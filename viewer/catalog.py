@@ -243,6 +243,22 @@ CATEGORIES: list[Category] = [
         ],
     ),
     Category(
+        "model-checked-rust", "Model-Checked Rust", "Kani book: getting started, tutorial and reference",
+        "Checking Rust for every possible input with the Kani model checker: harnesses, verdicts, bounds, and the stand-ins that reach past them.",
+        [
+            Chapter("using-kani", "Part 1", "Using Kani and reading its results",
+                    [V("read-the-verdict", "Read the Verdict", "A proof harness, every possible input, and what each result means", "model-checked-rust/part1")]),
+            Chapter("tutorial", "Part 2", "First steps, failures and loops",
+                    [V("one-in-four-billion", "One in Four Billion", "Panics, overflow, out-of-bounds access and loops, found for every input", "model-checked-rust/part2")]),
+            Chapter("reference-basics", "Part 3", "Arbitrary values and attributes",
+                    [V("up-to-sixteen", "Up to Sixteen", "Arbitrary values, harness attributes, bounded collections and the list of what you have", "model-checked-rust/part3")]),
+            Chapter("experimental-tools", "Part 4", "Autoharness, coverage and concrete playback",
+                    [V("write-measure-replay", "Write, Measure, Replay", "Harnesses Kani writes, coverage it measures, and counterexamples replayed as tests", "model-checked-rust/part4")]),
+            Chapter("stand-ins", "Part 5", "Stubs, contracts, loop contracts and quantifiers",
+                    [V("stand-ins", "Stand-Ins", "Stubs, function contracts and loop invariants, for what unrolling can't reach", "model-checked-rust/part5")]),
+        ],
+    ),
+    Category(
         "intro-ml", "Machine Learning", "Alpaydın, Introduction to Machine Learning (4th ed.)",
         "From estimating a distribution to reducing dimensions: the methods, why they work, and where they break.",
         [
