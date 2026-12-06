@@ -15,7 +15,7 @@ The format matches the earlier explainers: an animated reveal.js deck with an El
 
 | | |
 |---|---|
-| **Target runtime** | ≈ 14 min, ≈ 25 frames, in 9 sections. |
+| **Target runtime** | ≈ 14 min, ≈ 25 frames, in 9 sections. Built: 26 frames, 12:43 voiced. |
 | **Assumed audience** | A Rust programmer who has seen one contract proved (requires, ensures, `@`, `cargo creusot`), but has not written a loop invariant or a variant. |
 | **Thesis** | A prover never runs your code: it reasons from what you write down. You write down what holds *before* a function (`requires`), *after* it (`ensures`), *throughout* a loop (`invariant`), and what *shrinks* each time round (`variant`). When the provers need a stepping stone, `proof_assert!` gives them one. |
 | **One-line answer** | Contracts are the only thing callers see; invariants turn a loop into three loop-free checks; variants prove termination where it's checked; `proof_assert!` adds a goal in the middle. |

@@ -1,5 +1,5 @@
-/* Storyboard data for "Plus One, Proved": one entry per frame.
-   s: section index · d: seconds on screen (estimated from the narration when left out) · b: outline beat ids (OUTLINE.md §§ 1–10)
+/* Storyboard data for "In Order, Nothing Lost": one entry per frame.
+   s: section index · d: seconds on screen (estimated from the narration when left out) · b: outline beat ids (OUTLINE.md §§ 1–7)
    mo: motion steps; mo[0] is the opening state, mo[n] follows the n-th fragment
    vo: the narration as recorded, with {sN} cues (step N appears there) and <gap 4> for pause beats
    svg: () => sketch in a 1000 x 562.5 viewBox
@@ -11,15 +11,12 @@
 
   const SECTIONS = [
     { id: 'S0', name: 'Cold open', fam: 'in' },
-    { id: 'S1', name: 'What Creusot does', fam: 'pe' },
-    { id: 'S2', name: 'A new project', fam: 'em' },
-    { id: 'S3', name: 'The contract', fam: 'se' },
-    { id: 'S4', name: 'Compile and prove', fam: 'ac' },
-    { id: 'S5', name: 'One step at a time', fam: 'ge' },
-    { id: 'S6', name: 'When a proof fails', fam: 'tr' },
-    { id: 'S7', name: 'Existing projects', fam: 'er' },
-    { id: 'S8', name: 'The editor', fam: 'pe' },
-    { id: 'S9', name: 'Outro', fam: 'in' },
+    { id: 'S1', name: 'Gnome sort', fam: 'pe' },
+    { id: 'S2', name: 'The promise', fam: 'se' },
+    { id: 'S3', name: 'The loop invariant', fam: 'ac' },
+    { id: 'S4', name: 'Any ordered type', fam: 'ge' },
+    { id: 'S5', name: 'What the tick means', fam: 'tr' },
+    { id: 'S6', name: 'Outro', fam: 'in' },
   ];
 
   const F = [];
@@ -30,17 +27,17 @@
   const pz = () => ring(930, 62, 4, { l: 'pause · 4 s' });
   const PAUSE = 'Pause beat: the question sits on screen, the ring counts 4, 3, 2, 1 through 4.0 s of spliced silence (<gap 4>), a tick on each number, a chime when it empties. Only the ring moves during the pause.';
 
-  // Rust, coloured token by token: keywords lilac, types teal, numbers gold, comments dim, lifetimes rust;
-  // Creusot: requires gold, ensures green, result lilac, the view operator @ teal
-  const RKW = new Set(['fn', 'pub', 'let', 'mut', 'if', 'else', 'return', 'struct', 'enum', 'match', 'impl', 'use', 'mod', 'true', 'false', 'while', 'loop', 'for']);
-  const CK = { requires: 'a', ensures: 'g', result: 'v', invariant: 'a' };
+  // Rust + Pearlite, coloured token by token: keywords lilac, types teal, numbers gold, comments dim;
+  // contracts: requires gold, ensures green, invariant blue, result and the final-value ^ lilac, @ and snapshot! teal
+  const RKW = new Set(['fn', 'pub', 'let', 'mut', 'if', 'else', 'return', 'struct', 'enum', 'match', 'impl', 'use', 'mod', 'true', 'false', 'while', 'loop', 'for', 'forall', 'where']);
+  const CK = { requires: 'a', ensures: 'g', result: 'v', invariant: 'b', 'snapshot!': 'c', variant: 'l', check: 'l', terminates: 'l' };
   const RTOK = /(\/\/.*$)|('[a-zα-ω]\b)|("(?:[^"\\]|\\.)*")|([A-Za-z_]\w*!?)|(\d+\w*)|(\s+)|(.)/g;
   function rl(x, y, src, o = {}) {
     let out = '', m; RTOK.lastIndex = 0; const S = String(src);
     while ((m = RTOK.exec(S)) && m[0] !== '') {
       const [tok, com, lt, str, id, num] = m; let c = null;
-      if (com) c = 'd'; else if (lt) c = RU; else if (str || num) c = 'a'; else if (tok === '@') c = 'c';
-      else if (id) { if (CK[id]) c = CK[id]; else if (RKW.has(id)) c = 'v'; else if (/!$/.test(id)) c = 'r'; else if (/^([ui](8|16|32|64|128|size)|bool|Int|[A-Z]\w*)$/.test(id)) c = 'c'; }
+      if (com) c = 'd'; else if (lt) c = RU; else if (str || num) c = 'a'; else if (tok === '@') c = 'c'; else if (tok === '^') c = 'v';
+      else if (id) { if (CK[id]) c = CK[id]; else if (RKW.has(id)) c = 'v'; else if (/!$/.test(id)) c = 'r'; else if (/^([ui](8|16|32|64|128|size)|bool|Int|Self|[A-Z]\w*)$/.test(id)) c = 'c'; }
       out += c ? `<tspan fill="${col(c)}">${D.e(tok)}</tspan>` : D.e(tok);
       if (RTOK.lastIndex >= S.length) break;
     }
@@ -52,8 +49,9 @@
     return R_(x, y, w, rH(lines.length, s), RU, 0.05, { rx: 10, sw: 1.6 }) + lines.map((l, i) => rl(x + 16, y + 16 + i * lh + lh * 0.7, l, { s, op: o.dim && o.dim.includes(i) ? 0.35 : null })).join('');
   };
   const rY = (py, s, k) => py + 16 + k * s * 1.45 + s * 1.45 / 2;
-  const mark = (px, py, s, k, i0, i1, c, top = 16, fo = 0.22) => { const lh = s * 1.45; return R_(px + 16 + i0 * s * MW - 3, py + top + k * lh + 1, (i1 - i0) * s * MW + 6, lh - 2, c, fo, { rx: 4, sw: 1.6 }); };
-  const markIn = (px, py, s, k, srcLine, part, c, top = 16) => { const i0 = srcLine.indexOf(part); return mark(px, py, s, k, i0, i0 + [...part].length, c, top); };
+  const mark = (px, py, s, k, i0, i1, c, fo = 0.22) => { const lh = s * 1.45; return R_(px + 16 + i0 * s * MW - 3, py + 16 + k * lh + 1, (i1 - i0) * s * MW + 6, lh - 2, c, fo, { rx: 4, sw: 1.6 }); };
+  const markIn = (px, py, s, k, srcLine, part, c) => { const i0 = srcLine.indexOf(part); return mark(px, py, s, k, i0, i0 + [...part].length, c); };
+  const markLine = (px, py, s, k, srcLine, c) => { const i0 = srcLine.search(/\S/); return mark(px, py, s, k, i0, srcLine.length, c); };
   // a terminal: lines in mono; a leading "$ " is dimmed; t()'s {c|…} colour markup works inside lines
   const term = (x, y, w, lines, o = {}) => {
     const s = o.s || 17, lh = s * 1.55, h = o.h || 40 + lines.length * lh;
@@ -61,280 +59,314 @@
       t(x + 64, y + 18, o.title || 'terminal', { s: 12, c: 'd', m: 1 }) +
       lines.map((l, i) => t(x + 16, y + 36 + i * lh + s * 0.75, l.startsWith('$ ') ? '{d|$ }' + l.slice(2) : l, { s, m: 1, c: 'i', w: 500 })).join('');
   };
-  const tY = (y, s, k) => y + 36 + k * s * 1.55 + s * 0.75;
-  // a file tree: [name, depth, tag?, colour?]
-  const tree = (x, y, rows, o = {}) => rows.map(([n, dep, tag, c], i) => t(x + dep * 22, y + i * (o.lh || 34), n, { s: o.s || 18, m: 1, c: c || (n.endsWith('/') ? 'b' : 'i'), w: 600 }) +
-    (tag ? t(x + (o.tx || 260), y + i * (o.lh || 34), tag, { s: 15, c: 'd' }) : '')).join('');
-  // a goal ticket: a label like [integer overflow] and what it checks
-  const ticket = (x, y, lab, sub, c = 'a', o = {}) => box(x, y, o.w || 300, 64, c, { fo: 0.08, rx: 6, dash: o.dash }) + t(x + 14, y + 27, lab, { s: 16, m: 1, c, w: 700 }) + t(x + 14, y + 51, sub, { s: 14, m: 1, c: 'i' });
+  // a slice as a row of cells; n: gold border on that index; band: green band under the first k cells
+  const CW = 48, CG = 6;
+  const slice = (x, y, vals, o = {}) => {
+    const hi = {}; if (o.n != null) hi[o.n] = 'a'; Object.assign(hi, o.hi || {});
+    return (o.band ? R_(x - 6, y - 6, o.band * (CW + CG) - CG + 12, CW + 12, 'g', 0.12, { rx: 8, sw: 1.6 }) : '') +
+      cells(x, y, vals, { w: CW, h: CW, gap: CG, hi, c: o.c || 's', tc: o.tc, s: o.s || 20 }) +
+      (o.ghost != null ? box(x + o.ghost * (CW + CG), y, CW, CW, 'a', { fo: 0, dash: 1, rx: 6, sw: 1.6 }) : '');
+  };
+  const cx = (x, i) => x + i * (CW + CG) + CW / 2;
+  const sW = n => n * (CW + CG) - CG;
 
-  const TPL = ['use creusot_std::prelude::*;', '', '#[requires(a@ < i64::MAX@)]', '#[ensures(result@ == a@ + 1)]', 'pub fn add_one(a: i64) -> i64 {', '    a + 1', '}'];
+  const CODE_U = ['pub fn gnome_sort(v: &mut [usize]) {', '    let mut n = 0;', '    while n < v.len() {', '        if n == 0 || v[n - 1] <= v[n] {', '            n += 1;', '        } else {', '            v.swap(n - 1, n);', '            n -= 1;', '        }', '    }', '}'];
+  const ENS1 = ['#[ensures(forall<i, j> 0 <= i && i < j && j < v@.len()', '              ==> (^v)@[i] <= (^v)@[j])]'];
+  const ENS2 = '#[ensures((^v)@.permutation_of(v@))]';
+  const INV1 = ['    #[invariant(forall<i, j> 0 <= i && i < j && j < n@', '                ==> v@[i] <= v@[j])]'];
+  const INV2 = '    #[invariant(v@.permutation_of((**old_v)@))]';
+  const FULL = [...ENS1, ENS2, 'pub fn gnome_sort(v: &mut [usize]) {', '    let old_v = snapshot! { v };', '    let mut n = 0;', ...INV1, INV2, ...CODE_U.slice(2)];
 
   /* ============ S0 · Cold open ============ */
-  add({ s: 0, ti: 'A test checks the inputs you thought of', b: '1',
-    tech: 'Left: a test card, assert_eq!(add_one(2), 3) with a green ✓. Right: a cloud of grey dots labelled with sample inputs (0, −7, 41, 1,000,000 …) and one rose dot at the far edge labelled i64::MAX. Step 1: a contract card slides over the cloud: "for every a with a < max: result = a + 1". Step 2: all grey dots turn green; a gold fence closes off the rose dot, labelled "the precondition".',
-    mo: ['One test, one input.', 'A contract speaks about every input.', 'Every allowed input is covered.'],
-    vo: "Here's a unit test. It calls add one with two, and checks that the answer is three. It passes. But it only tells you about the input two. What about zero, or minus seven, or a million? And what about the very largest number an i64 can hold? {s1} A contract says what the function does for every input at once. For every a below the maximum, the result is a plus one. {s2} If a tool can prove that, every allowed input is covered, including the ones you'd never think to test. The edge case isn't forgotten either: the contract fences it off on purpose. That tool, for Rust, is Creusot.",
-    why: 'The gap between testing and proving, on the exact function the video will verify.',
+  add({ s: 0, ti: 'Two ways to sort', b: '1',
+    tech: 'Row 1: cells [3, 1, 2] → a box "a sort" → cells [1, 2, 3], green ✓. Step 1: row 2: the same input → "another sort" → [0, 0, 0], with a gold "in order!". Step 2: beside each output, two tags: row 1 "in order ✓ · nothing lost ✓", row 2 "in order ✓ · nothing lost ✗"; caption "a sort makes two promises".',
+    mo: ['A sort that works.', 'A sort that cheats.', 'Two promises.'],
+    vo: "Here's a sort. Three, one, two goes in, and one, two, three comes out. Clearly right. {s1} Here's another. Three, one, two goes in, and zero, zero, zero comes out. That's in order too. Every element is at most the next one. But it's obviously wrong: it threw the input away. {s2} So a correct sort makes two promises, not one. The output is in order, and nothing was lost or made up along the way. To prove a sort correct, you have to write down both.",
+    why: 'The two halves of a sort\'s specification, motivated by a sort that satisfies only one.',
     svg: () => {
-      const pts = [[640, 160, '0'], [720, 230, '−7'], [600, 300, '41'], [800, 170, '2'], [690, 360, '1,000,000'], [840, 300, '−3'], [770, 400, '12']];
-      const dot = ([x, y, l], c) => C_(x, y, 7, c, 0.8, { sw: 0 }) + t(x + 12, y + 5, l, { s: 14, c: 'd' });
-      return box(40, 140, 400, 120, 'g', { fo: 0.06 }) + rl(64, 188, 'assert_eq!(add_one(2), 3);', { s: 18 }) + check(410, 230, 'g', 30) + cap(40, 290, 'a test: one input') +
-        pts.map(p => fragOut(2, dot(p, 'd'))).join('') + C_(930, 470, 8, 'r', 0.9, { sw: 0 }) + t(985, 500, 'i64::MAX', { a: 'end', s: 15, c: 'r', m: 1 }) +
-        frag(1, box(540, 60, 420, 64, 'a', { fo: 0.12 }) + t(560, 100, 'for every a < max:  result = a + 1', { s: 19, w: 700 })) +
-        frag(2, pts.map(p => dot(p, 'g')).join('') + PA('M880 520 Q 870 440 960 430', 'a', { sw: 3 }) + t(870, 545, 'the precondition', { a: 'end', s: 15, c: 'a', w: 600 }));
+      const row = (y, lab, out, c) => slice(60, y, [3, 1, 2]) + arr(232, y + 24, 292, y + 24, 'd', { sw: 2 }) + box(300, y + 2, 170, 44, c, { fo: 0.08, l: lab, ls: 17 }) + arr(478, y + 24, 538, y + 24, 'd', { sw: 2 }) + slice(546, y, out, { c });
+      const tags = (y, ok2) => t(780, y + 18, 'in order', { s: 16, w: 600 }) + check(925, y + 20, 'g', 20) + t(780, y + 44, 'nothing lost', { s: 16, w: 600 }) + (ok2 ? check(925, y + 46, 'g', 20) : cross(925, y + 46, 'r', 20));
+      return hd('Two ways to sort') + row(130, 'a sort', [1, 2, 3], 'g') + check(726, 165, 'g', 28) +
+        frag(1, row(280, 'another sort', [0, 0, 0], 'r') + t(546, 360, 'in order!', { s: 16, c: 'a', w: 700 })) +
+        frag(2, R_(764, 120, 190, 80, 's', 0.06, { rx: 8, sw: 0 }) + tags(128, true) + R_(764, 270, 190, 80, 's', 0.06, { rx: 8, sw: 0 }) + tags(278, false) +
+          box(200, 440, 600, 56, 'g', { fo: 0.08, l: 'a sort makes two promises', ls: 20 }));
     } });
 
-  add({ s: 0, ti: 'Title: Plus One, Proved', b: '1',
-    tech: 'Title "Plus One, Proved" large; subtitle "A first proof with Creusot". Step 1: four numbered stops joined by arrows: 1 a new project · 2 the contract · 3 cargo creusot · 4 when a proof fails.',
-    mo: ['Plus One, Proved.', 'Four stops.'],
-    vo: "In this video we'll take one tiny function all the way to a proof. {s1} We'll make a new project, read its contract line by line, run the one command that proves it, and then break it on purpose, to see what a failing proof looks like and how to inspect it.",
+  add({ s: 0, ti: 'Title: In Order, Nothing Lost', b: '1',
+    tech: 'Title "In Order, Nothing Lost" large; subtitle "Proving a sort with Creusot". Step 1: four numbered stops joined by arrows: 1 the algorithm · 2 the promise · 3 the loop · 4 any ordered type.',
+    mo: ['In Order, Nothing Lost.', 'Four stops.'],
+    vo: "In this video we'll prove a sorting function correct, with Creusot, a verifier for Rust. {s1} First the algorithm, a tiny one. Then the promise, written as a contract. Then the loop, which needs some help before the proof goes through. And last, how to make it sort any ordered type, not just numbers.",
     why: 'A road map with four stops.',
     svg: () => {
-      const stops = [['a new project', 'b'], ['the contract', 'a'], ['cargo creusot', 'g'], ['when a proof fails', 'r']];
-      return t(500, 160, 'Plus One, Proved', { a: 'middle', s: 62, w: 800 }) + t(500, 206, 'A first proof with Creusot', { a: 'middle', s: 22, c: 'd' }) +
+      const stops = [['the algorithm', 'b'], ['the promise', 'g'], ['the loop', 'a'], ['any ordered type', 'v']];
+      return t(500, 160, 'In Order, Nothing Lost', { a: 'middle', s: 60, w: 800 }) + t(500, 206, 'Proving a sort with Creusot', { a: 'middle', s: 22, c: 'd' }) +
         frag(1, stops.map(([s, c], i) => C_(155 + i * 230, 320, 26, c, 0.18, { sw: 2.2 }) + t(155 + i * 230, 329, String(i + 1), { a: 'middle', s: 22, c, w: 800 }) +
           t(155 + i * 230, 384, s, { a: 'middle', s: 18, w: 600 }) + (i ? arr(155 + (i - 1) * 230 + 32, 320, 155 + i * 230 - 32, 320, 'd', { sw: 2 }) : '')).join(''));
     } });
 
-  /* ============ S1 · What Creusot does ============ */
-  add({ s: 1, ti: 'Rust in, goals out', b: '2',
-    tech: 'A conveyor: a Rust crate (rust orange) → creusot-rustc (blue machine) → Coma files (slate cards in a tray labelled verif/). Step 1: Why3 cuts each Coma file into small gold tickets labelled "goals" (verification conditions). Step 2: Why3find hands the tickets to five prover chips (Alt-Ergo, Z3, CVC5, CVC4, Colibri2); green ticks come back. Step 3: caption "all of it: cargo creusot".',
-    mo: ['Rust compiled to Coma.', 'Coma becomes goals.', 'Provers check the goals.', 'One command.'],
-    vo: "First, what Creusot actually does. It compiles your Rust crate with its own compiler into Coma, a language designed for verification, from a platform called Why3. {s1} Why3 turns the Coma code into verification conditions: small logical goals, each saying that one thing in your code is right. {s2} A tool called Why3find hands those goals to automatic provers, Alt-Ergo, Z3, CVC5 and others, which try to prove them. {s3} You don't run any of these by hand. One command does the whole thing: cargo creusot.",
-    why: 'The pipeline, so later commands and file names make sense.',
-    svg: () => hd('Rust in, goals out') +
-      box(40, 120, 150, 80, RU, { fo: 0.1, l: 'Rust crate', ls: 19 }) + arr(196, 160, 236, 160, 'd', { sw: 2.4 }) + box(240, 120, 190, 80, 'b', { fo: 0.1, l: 'creusot-rustc', ls: 18, lm: 1 }) + arr(436, 160, 476, 160, 'd', { sw: 2.4 }) +
-      R_(480, 104, 180, 112, 's', 0.05, { rx: 8, sw: 1.6 }) + [0, 1, 2].map(i => R_(494 + i * 50, 122, 40, 52, 's', 0.15, { rx: 4, sw: 1.4 }) + t(514 + i * 50, 154, 'C', { a: 'middle', s: 15, c: 's', w: 700 })).join('') + t(570, 204, 'verif/  ·  Coma', { a: 'middle', s: 14, c: 'd', m: 1 }) +
-      frag(1, arr(666, 160, 706, 160, 'd', { sw: 2.4 }) + t(686, 146, 'Why3', { a: 'middle', s: 13, c: 'd', w: 700 }) + [0, 1, 2, 3].map(i => R_(712 + (i % 2) * 64, 118 + Math.floor(i / 2) * 46, 56, 36, 'a', 0.15, { rx: 4, sw: 1.6 }) + t(740 + (i % 2) * 64, 141 + Math.floor(i / 2) * 46, 'goal', { a: 'middle', s: 13, c: 'a', w: 700 })).join('') + cap(712, 230, 'verification conditions')) +
-      frag(2, arr(790, 260, 790, 296, 'd', { sw: 2.4 }) + t(806, 284, 'Why3find', { s: 14, c: 'd', w: 700 }) +
-        ['Alt-Ergo', 'Z3', 'CVC5', 'CVC4', 'Colibri2'].map((p, i) => box(300 + i * 134, 310, 120, 54, 'v', { fo: 0.1, l: p, ls: 16 }) + check(360 + i * 134, 396, 'g', 26)).join('')) +
-      frag(3, box(250, 440, 500, 70, 'g', { fo: 0.08 }) + t(500, 484, 'all of it:  cargo creusot', { a: 'middle', s: 24, m: 1, w: 700 })) });
-
-  add({ s: 1, ti: 'Getting the tools', b: '2',
-    tech: 'Three route cards: "./INSTALL script" (clone the repo, run it; builds a local Opam switch, downloads provers) · "Nix" (nix shell github:creusot-rs/creusot, or a flake) · "by hand" (cargo install, Opam for why3, provers in a bin folder). Step 1: a terminal: $ cargo creusot version, with a dim sketch of its output: Creusot, its nightly toolchain, why3, why3find, provers.',
-    mo: ['Three ways to install.', 'Check what you have.'],
-    vo: "To install it, there are three routes. A script in the Creusot repository sets up everything, including the provers. If you use Nix, you can get a shell with Creusot in it, with no checkout at all. Or you can install each piece by hand. {s1} Whichever you choose, cargo creusot version tells you what you've got: the Creusot version, the nightly Rust toolchain it uses, and the versions of its tools.",
-    why: 'Installation in one frame; the rest of the video assumes it is done.',
+  /* ============ S1 · Gnome sort ============ */
+  add({ s: 1, ti: 'Gnome sort', b: '2',
+    tech: 'Left: the code of gnome_sort on &mut [usize] (11 lines, size 17). Step 1: the if line and n += 1 lit blue; label right "in order: step forward". Step 2: the else branch (swap, n -= 1) lit gold; label "out of order: swap, step back". Dim caption "one loop, one index".',
+    mo: ['The code.', 'Step forward.', 'Or swap and step back.'],
+    vo: "The algorithm is gnome sort. Picture a garden gnome walking along a row of flower pots, with an index, n, for where it stands. It's one while loop over a mutable slice of u-sizes. {s1} If the gnome is at the start, or the pot behind it is no bigger than the one in front, everything so far is in order, and it steps forward. {s2} Otherwise the two are out of order. It swaps them, and steps back, to check the swapped pot against the one before it.",
+    why: 'The program to be verified, small enough to keep on screen.',
     svg: () => {
-      const R = [['./INSTALL', 'one script: Why3, Why3find,', 'provers, all in a local switch', 'b'], ['Nix', 'a shell with Creusot in it,', 'no checkout needed', 'v'], ['by hand', 'cargo install, Opam for Why3,', 'provers in a bin folder', 'd']];
-      return hd('Getting the tools') + R.map(([a, b, c, k], i) => box(40 + i * 310, 90, 290, 130, k, { fo: 0.07 }) + t(60 + i * 310, 130, a, { s: 22, c: k, w: 800, m: i === 0 }) + t(60 + i * 310, 170, b, { s: 15 }) + t(60 + i * 310, 194, c, { s: 15 })).join('') +
-        frag(1, term(40, 270, 620, ['$ cargo creusot version', '{d|Creusot … · toolchain nightly-…}', '{d|why3 … · why3find … · provers …}']) + cap(680, 330, 'output sketched: versions vary', { s: 14 }));
+      const x = 40, y = 80, s = 17;
+      return hd('Gnome sort') + rcode(x, y, 520, CODE_U, { s }) + cap(40, 412, 'one loop, one index') +
+        frag(1, markLine(x, y, s, 3, CODE_U[3], 'b') + markLine(x, y, s, 4, CODE_U[4], 'b') + t(600, rY(y, s, 3) + 6, 'in order: step forward', { s: 19, c: 'b', w: 700 })) +
+        frag(2, markLine(x, y, s, 6, CODE_U[6], 'a') + markLine(x, y, s, 7, CODE_U[7], 'a') + t(600, rY(y, s, 6) + 6, 'out of order:', { s: 19, c: 'a', w: 700 }) + t(600, rY(y, s, 6) + 32, 'swap, step back', { s: 19, c: 'a', w: 700 }));
     } });
 
-  /* ============ S2 · A new project ============ */
-  add({ s: 2, ti: 'cargo creusot new', b: '3',
-    tech: 'Left: a terminal, $ cargo creusot new project-name. Step 1: right, a file tree grows: project-name/ · Cargo.toml ("depends on creusot-std") · why3find.json ("prover settings: leave it") · .gitignore · src/ · lib.rs ("an example with a contract", gold). Step 2: dim line "options: --main · --tests · --no-std".',
-    mo: ['One command.', 'A ready project.', 'A few options.'],
-    vo: "Now a project. Run cargo creusot new, with a name. {s1} You get a directory with that name, holding an ordinary Rust library, set up for Creusot. Cargo dot toml depends on creusot std, the library that provides contracts. why3find dot json holds settings for the provers: it's best left alone. There's a git ignore file. And source lib dot rs already contains an example function, with a contract. {s2} If you want a main file, a test suite, or a no std crate, there are flags for those too.",
-    why: 'What the starting point looks like on disk.',
-    svg: () => hd('A new project') + term(40, 90, 440, ['$ cargo creusot new project-name']) +
-      frag(1, tree(520, 110, [['project-name/', 0], ['Cargo.toml', 1, 'depends on creusot-std'], ['why3find.json', 1, 'prover settings: leave it'], ['.gitignore', 1, ''], ['src/', 1], ['lib.rs', 2, 'an example, with a contract', 'a']], { tx: 210 })) +
-      frag(2, cap(40, 470, 'options:  --main  ·  --tests  ·  --no-std', { s: 17 })) });
-
-  /* ============ S3 · The contract ============ */
-  add({ s: 3, ti: 'The example', b: '4',
-    tech: 'A Rust panel (size 22) with the generated src/lib.rs, 7 lines. Step 1: the use line lit slate: "brings in the contract attributes". Step 2: the requires line lit gold, label right "what every caller must promise". Step 3: the ensures line lit green, label "what the function promises back"; result lit lilac: "the return value". Step 4: the body lit plain: "the code itself: unchanged Rust".',
-    mo: ['The generated file.', 'The import.', 'The precondition.', 'The postcondition.', 'The code.'],
-    vo: "Here's the file you get. {s1} The first line imports Creusot's prelude, which brings in the contract attributes. Without it, they won't compile. {s2} Then the contract, as two attributes on the function. Requires is the precondition: what every caller must promise before calling. {s3} Ensures is the postcondition: what the function promises back. In it, result means the value the function returns. {s4} And below that, the function itself, which is completely ordinary Rust: it returns a plus one.",
-    why: 'Names each part of the contract before reading it.',
+  add({ s: 1, ti: 'A run on 3, 1, 2', b: '2',
+    tech: 'Eight snapshots of the slice in two columns, each a row of three cells with the cell at n framed gold (n = 3: a dashed gold ghost cell past the end), and a note right of it. Opening: row 1 "n = 0: step forward". Step 1: rows 2–4. Step 2: rows 5–7. Step 3: row 8 "n = 3: off the end, stop" and a green "sorted".',
+    mo: ['Start at n = 0.', 'The first swap.', 'The second swap.', 'Off the end.'],
+    vo: "Let's run it on three, one, two. At the start, n is zero, so it steps forward. {s1} Now it compares three with one. They're out of order, so it swaps them and steps back to zero. From there it steps forward again, and this time one and three are in order, so it moves on. {s2} Three and two are out of order: swap, step back. One and two are fine, step forward. Two and three are fine, step forward. {s3} Now n equals the length. The loop condition fails, the loop ends, and the slice is sorted.",
+    why: 'The behaviour the invariant will have to describe: n goes up and down, and everything before it stays in order.',
     svg: () => {
-      const x = 40, y = 90, s = 22, lab = (k, txt, c) => t(640, rY(y, s, k) + 7, txt, { s: 17, c, w: 700 });
-      return hd('The example') + rcode(x, y, 580, TPL, { s }) + t(x, 82, 'src/lib.rs', { s: 14, c: 'd', m: 1 }) +
-        frag(1, mark(x, y, s, 0, 0, 29, 's') + lab(0, 'brings in the attributes', 's')) +
-        frag(2, mark(x, y, s, 2, 0, 27, 'a') + lab(2, 'what every caller must promise', 'a')) +
-        frag(3, mark(x, y, s, 3, 0, 29, 'g') + lab(3, 'what the function promises back', 'g') + t(640, rY(y, s, 3) + 31, 'result: the value returned', { s: 15, c: 'v', w: 600 })) +
-        frag(4, mark(x, y, s, 5, 4, 9, 'i', 16, 0.1) + lab(5, 'ordinary Rust', 'i'));
+      const R = [[[3, 1, 2], 0, 'n = 0: step forward'], [[3, 1, 2], 1, '3 > 1: swap, step back'], [[1, 3, 2], 0, 'n = 0: step forward'], [[1, 3, 2], 1, '1 ≤ 3: step forward'],
+        [[1, 3, 2], 2, '3 > 2: swap, step back'], [[1, 2, 3], 1, '1 ≤ 2: step forward'], [[1, 2, 3], 2, '2 ≤ 3: step forward'], [[1, 2, 3], 3, 'n = 3: off the end, stop']];
+      const row = (k) => { const [v, n, note] = R[k], x = k < 4 ? 50 : 520, y = 90 + (k % 4) * 104;
+        return slice(x, y, v, n < 3 ? { n } : { ghost: 3 }) + t(x + 230, y + 30, note, { s: 16, w: 600, c: /swap/.test(note) ? 'a' : /stop/.test(note) ? 'g' : 'i' }); };
+      return hd('A run on 3, 1, 2') + row(0) + frag(1, row(1) + row(2) + row(3)) + frag(2, row(4) + row(5) + row(6)) + frag(3, row(7) + t(780, 520, 'sorted', { a: 'middle', s: 22, c: 'g', w: 800 }));
     } });
 
-  add({ s: 3, ti: 'The view operator', b: '4',
-    tech: 'Left: a fixed-width box "a : i64" with a ceiling line labelled i64::MAX = 9,223,372,036,854,775,807. Step 1: an @ arrow (teal) from the box to an endless number line on the right: "a@ : Int, a mathematical integer". Step 2: on the number line, "x < x + 1, always" in green; on the box side, "a + 1 can overflow" in rose. Step 3: caption "contracts do their arithmetic on the number line".',
-    mo: ['A machine integer has a ceiling.', '@ gives the plain number.', 'No overflow in the logic.', 'Contracts use the number line.'],
-    vo: "Notice the little at signs. An i64 is a machine integer: sixty-four bits, with a ceiling at about nine quintillion. {s1} The at sign is Creusot's view operator. It turns a Rust value into its mathematical meaning. For an i64, a at is an Int: an ordinary whole number, with no ceiling at all. {s2} On the number line, x is always less than x plus one. For machine integers that isn't true, because at the top, adding one overflows. {s3} So contracts do their arithmetic on the number line, where it behaves the way you'd expect, and that's why both sides of the ensures are viewed with at.",
-    why: 'Explains the one symbol a newcomer will trip over.',
-    svg: () => hd('The view operator @') +
-      box(60, 150, 200, 200, RU, { fo: 0.06 }) + line(60, 170, 260, 170, 'r', { sw: 3 }) + t(160, 160, 'i64::MAX', { a: 'middle', s: 14, c: 'r', m: 1 }) + t(160, 270, 'a : i64', { a: 'middle', s: 22, m: 1, w: 600 }) + cap(60, 380, '9,223,372,036,854,775,807') +
-      frag(1, arr(270, 250, 430, 250, 'c', { sw: 3 }) + t(350, 238, '@', { a: 'middle', s: 30, c: 'c', w: 800, m: 1 }) +
-        line(450, 250, 960, 250, 'c', { sw: 3 }) + [0, 1, 2, 3, 4, 5, 6].map(i => line(480 + i * 70, 242, 480 + i * 70, 258, 'c', { sw: 2 })).join('') + t(960, 236, '…', { a: 'end', s: 20, c: 'c' }) + t(450, 236, '…', { s: 20, c: 'c' }) +
-        t(600, 300, 'a@ : Int', { s: 22, m: 1, c: 'c', w: 600 }) + t(600, 328, 'a mathematical integer: no ceiling', { s: 16, c: 'd' })) +
-      frag(2, t(600, 380, 'x < x + 1, always', { s: 20, c: 'g', w: 700 }) + t(60, 420, 'a + 1 can overflow', { s: 18, c: 'r', w: 700 })) +
-      frag(3, box(300, 460, 600, 56, 'g', { fo: 0.08, l: 'contracts do their arithmetic on the number line', ls: 19 })) });
+  /* ============ S2 · The promise ============ */
+  add({ s: 2, ti: 'Contracts in one breath', b: '3',
+    tech: 'Three rows, each a coloured keyword pill and a one-line gloss: requires (gold) "what every caller must promise"; ensures (green) "what the function promises back"; @ (teal) "v@: the slice as a mathematical sequence; v@[i] is element i". Steps add rows 2 and 3. Above: the signature pub fn gnome_sort(v: &mut [usize]).',
+    mo: ['requires.', 'ensures.', 'The view, @.'],
+    vo: "First, the language of contracts, in one breath each. In Creusot, a contract is a set of attributes above the function. Requires is a precondition: what every caller must promise. Gnome sort doesn't need one: any slice will do. {s1} Ensures is a postcondition: what the function promises back. That's where both of our promises go. {s2} And the at sign is the view. It turns a Rust value into a mathematical one. For a slice, v at is the sequence of its elements, with no machine limits, and v at, index i, is element i.",
+    why: 'Just enough contract vocabulary for a viewer who has not seen Creusot before.',
+    svg: () => {
+      const rows = [['requires', 'a', 'what every caller must promise', 'not needed here: any slice will do'], ['ensures', 'g', 'what the function promises back', 'both promises go here'], ['@', 'c', 'v@: the slice as a mathematical sequence', 'v@[i]: element i']];
+      const r = (k) => { const [kw, c, g1, g2] = rows[k], y = 170 + k * 110;
+        return box(60, y, 150, 50, c, { fo: 0.12, l: kw, ls: 22, lm: 1 }) + t(240, y + 22, g1, { s: 20, w: 600 }) + t(240, y + 46, g2, { s: 16, c: 'd' }); };
+      return hd('Contracts in one breath') + rl(60, 120, 'pub fn gnome_sort(v: &mut [usize])', { s: 20 }) + r(0) + frag(1, r(1)) + frag(2, r(2));
+    } });
 
-  add({ s: 3, ti: 'Reading the contract', b: '4',
-    tech: 'Top: the two attribute lines (size 20). Step 1: below, the contract as one sentence, built in three coloured chunks: "for every a below i64::MAX" (gold) · "add_one(a) returns" (plain) · "a + 1, as a number" (green). Step 2: right, a mini terminal $ cargo build, and the two attribute lines greyed out beside it: "ordinary builds ignore contracts".',
-    mo: ['The contract.', 'As a sentence.', 'Ordinary builds ignore it.'],
-    vo: "Put together, the contract reads as one sentence. {s1} For every a that's below the maximum i64, add one returns a value which, as a number, is a plus one. That's a claim about every possible input at once. {s2} And it costs nothing at run time. When you build normally, with cargo build or cargo test, the attributes simply disappear. They only exist when Creusot compiles the crate.",
-    why: 'Turns the notation into a plain sentence, and removes a worry about run-time cost.',
-    svg: () => hd('Reading the contract') + rcode(40, 80, 600, TPL.slice(2, 4), { s: 20 }) +
-      frag(1, box(40, 200, 920, 110, 'p', { fo: 0.04 }) + t(64, 244, '{a|for every a below i64::MAX,}  add_one(a) returns', { s: 22, w: 600 }) + t(64, 286, '{g|a value that, as a number, is a + 1}', { s: 22, w: 600 })) +
-      frag(2, term(40, 350, 380, ['$ cargo build'], { title: 'a normal build' }) + rcode(460, 350, 500, TPL.slice(2, 4), { s: 17, dim: [0, 1] }) + t(460, 470, 'ordinary builds ignore the attributes', { s: 17, c: 'd', w: 600 })) });
+  add({ s: 2, ti: 'Going in, coming out', b: '3',
+    tech: 'Centre: the parameter v: &mut [usize] as a box. Step 1: left, v@ (teal) over cells [3, 1, 2], label "the slice going in". Step 2: right, ^v (lilac) over cells [1, 2, 3], label "the slice coming out: its final value"; dim note "a mutable borrow carries its current value and its final one".',
+    mo: ['A mutable borrow.', 'What goes in.', 'What comes out.'],
+    vo: "Gnome sort doesn't return anything. It changes the slice it borrows. So the promise is about two versions of that slice. {s1} In a contract, v at means the slice as it is when the function is called. Here, three, one, two. {s2} And hat v, written with a caret, means its final value: the slice as the caller gets it back, when the borrow ends. Creusot models every mutable borrow this way, as a current value plus a final one. Both of our promises are about hat v.",
+    why: 'The ^ operator, without which a postcondition about a &mut parameter cannot be written.',
+    svg: () => hd('Going in, coming out') + box(340, 110, 320, 56, RU, { fo: 0.06 }) + rl(372, 146, 'v: &mut [usize]', { s: 22 }) +
+      frag(1, arr(420, 172, 250, 250, 'c', { sw: 2.2 }) + rl(90, 250, 'v@', { s: 30 }) + slice(80, 280, [3, 1, 2], { c: 'c' }) + t(80, 370, 'the slice going in', { s: 18, c: 'c', w: 700 })) +
+      frag(2, arr(580, 172, 750, 250, 'v', { sw: 2.2 }) + rl(760, 250, '(^v)@', { s: 30 }) + slice(760, 280, [1, 2, 3], { c: 'v' }) + t(760, 370, 'the slice coming out', { s: 18, c: 'v', w: 700 }) + t(760, 394, 'its final value', { s: 16, c: 'd' }) +
+        t(500, 480, 'a mutable borrow carries its current value and its final one', { a: 'middle', s: 17, c: 'd' })) });
 
-  add({ s: 3, ti: 'Pause: why less-than?', b: '4',
-    tech: 'Large gold question card: "requires(a@ < i64::MAX@) — why <, and not ≤?". The body a + 1 shown small as a hint. Ring top right. Step 1: answer card (green): "at a = i64::MAX, a + 1 overflows; < keeps a + 1 in range".',
+  add({ s: 2, ti: 'In order', b: '3',
+    tech: 'The first ensures in a Rust panel (2 lines, size 19). Step 1: "for any two positions i before j, inside the slice" under the forall part, gold mark on forall … v@.len(). Step 2: green mark on (^v)@[i] <= (^v)@[j], gloss "the element at i is at most the element at j"; below, cells [1, 2, 3] with an arc from position i to j and "≤".',
+    mo: ['The first promise.', 'For any two positions.', 'In order.'],
+    vo: "Here's the first promise. {s1} Read it left to right. For all i and j, where i is at least zero, i comes before j, and j is inside the slice. The double arrow means implies. {s2} Then the element of the final slice at position i is at most the element at position j. Any two positions you pick, the earlier element is no bigger. That's exactly what in order means.",
+    why: 'Sortedness as a formula, read aloud as a sentence.',
+    svg: () => {
+      const x = 40, y = 90, s = 19;
+      return hd('In order') + rcode(x, y, 920, ENS1, { s }) +
+        frag(1, markIn(x, y, s, 0, ENS1[0], 'forall<i, j> 0 <= i && i < j && j < v@.len()', 'a') + t(60, 230, 'for any two positions i before j, inside the slice', { s: 20, c: 'a', w: 700 })) +
+        frag(2, markIn(x, y, s, 1, ENS1[1], '(^v)@[i] <= (^v)@[j]', 'g') + t(60, 270, '⇒ the element at i is at most the element at j', { s: 20, c: 'g', w: 700 }) +
+          slice(380, 360, [1, 2, 3], { c: 'v' }) + PA(`M${cx(380, 0)} 354 Q ${cx(380, 1)} 310 ${cx(380, 2)} 354`, 'g', { sw: 2.2 }) + t(cx(380, 1), 318, '≤', { a: 'middle', s: 20, c: 'g', w: 800 }) +
+          t(cx(380, 0), 436, 'i', { a: 'middle', s: 18, m: 1, c: 'a' }) + t(cx(380, 2), 436, 'j', { a: 'middle', s: 18, m: 1, c: 'a' }));
+    } });
+
+  add({ s: 2, ti: 'Pause: is in order enough?', b: '3',
+    tech: 'Gold question card: "Is this promise enough on its own? What wrong function would pass it?" with the first ensures beneath, small. Ring top right. Step 1: answer card: cells [0, 0, 0] with a green ✓ "in order" and a rose ✗ "but wrong"; note "write zeros everywhere, or copy the first element everywhere".',
     mo: ['The question; the ring counts down.', 'The answer.'],
-    vo: "A quick question. The precondition says a is strictly less than the maximum. Why less than, and not less than or equal? <gap 4> {s1} Because when a equals the maximum, a plus one doesn't fit in an i64. It would overflow: a panic in a debug build, a wrap-around in release. Strictly less than keeps a plus one in range, and that's exactly what the proof will need.",
-    why: 'Makes the viewer connect the precondition to the body before seeing the goals.',
-    svg: () => hd('Your turn') + pz() + box(100, 120, 800, 130, 'a', { fo: 0.07 }) + rl(130, 172, '#[requires(a@ < i64::MAX@)]', { s: 26 }) + t(130, 222, 'Why <, and not ≤?', { s: 24, w: 700 }) +
-      rcode(100, 280, 300, ['    a + 1'], { s: 20 }) + cap(420, 312, 'hint: the body') +
-      frag(1, box(100, 380, 800, 110, 'g', { fo: 0.08 }) + t(130, 424, 'at a = i64::MAX, a + 1 overflows', { s: 24, w: 700 }) + t(130, 464, '< keeps a + 1 in range', { s: 19, c: 'g', w: 600 })) });
+    vo: "A quick question. Is that promise enough on its own? Can you think of a wrong function that keeps it? <gap 4> {s1} Easily. A function that writes zero into every position leaves the slice in order. So does one that copies the first element everywhere. Neither one sorts anything. The first promise says nothing about which elements are there.",
+    why: 'Motivates the second postcondition: in order alone admits functions that discard the input.',
+    svg: () => hd('Your turn') + pz() + box(100, 100, 800, 150, 'a', { fo: 0.07 }) + t(130, 140, 'Is "in order" enough on its own?', { s: 24, w: 700 }) + t(130, 176, 'What wrong function would keep this promise?', { s: 20, c: 'd' }) +
+      rl(130, 222, '#[ensures(forall<i, j> … ==> (^v)@[i] <= (^v)@[j])]', { s: 16 }) +
+      frag(1, box(100, 290, 800, 190, 'g', { fo: 0.08 }) + slice(130, 320, [0, 0, 0], { c: 'r' }) + t(320, 340, 'in order', { s: 20, w: 700 }) + check(440, 342, 'g', 24) + t(480, 340, 'but wrong', { s: 20, c: 'r', w: 700 }) + cross(600, 342, 'r', 24) +
+        t(130, 420, 'write zeros everywhere, or copy the first element everywhere:', { s: 18, c: 'g', w: 600 }) + t(130, 450, 'the promise says nothing about which elements are there', { s: 18, c: 'g', w: 600 })) });
 
-  /* ============ S4 · Compile and prove ============ */
-  add({ s: 4, ti: 'Compile, then prove', b: '5',
-    tech: 'A terminal (wide): $ cargo creusot. Step 1: a blue progress bar "compile to Coma" fills. Step 2: a gold progress bar "prove" fills. Step 3: a green ✓ line; below the terminal, a green band "every function in the package meets its contract, for every input its precondition allows".',
-    mo: ['Run it.', 'Compile.', 'Prove.', 'What success means.'],
-    vo: "In the project directory, run cargo creusot. {s1} First it compiles the crate to Coma. {s2} Then it runs the provers on every goal. {s3} If that succeeds, you know that every function in the package meets its contract: for every argument that satisfies the precondition, the result satisfies the postcondition. Not for the inputs you tried. For all of them.",
-    why: 'The single command, and what its success actually guarantees.',
-    svg: () => hd('Compile, then prove') + term(40, 80, 920, ['$ cargo creusot', '', '', ''], { h: 190 }) +
-      frag(1, t(60, tY(80, 17, 1) + 4, 'compile to Coma', { s: 16, c: 'b', w: 600 }) + R_(260, tY(80, 17, 1) - 12, 400, 18, 'b', 0.5, { rx: 4, sw: 1 })) +
-      frag(2, t(60, tY(80, 17, 2) + 4, 'prove', { s: 16, c: 'a', w: 600 }) + R_(260, tY(80, 17, 2) - 12, 400, 18, 'a', 0.5, { rx: 4, sw: 1 })) +
-      frag(3, check(80, tY(80, 17, 3) + 8, 'g', 26) + t(104, tY(80, 17, 3) + 4, 'all goals proved', { s: 16, c: 'g', w: 700 }) +
-        box(40, 320, 920, 100, 'g', { fo: 0.08 }) + t(500, 362, 'every function meets its contract,', { a: 'middle', s: 22, w: 700 }) + t(500, 396, 'for every input its precondition allows', { a: 'middle', s: 20, c: 'g', w: 600 }) +
-        cap(40, 460, 'terminal output sketched', { s: 13 })) });
-
-  add({ s: 4, ti: 'Two goals', b: '5',
-    tech: 'Left: the template (size 18). Right: two gold tickets: [integer overflow] "a + 1 fits in an i64" and [add_one ensures] "result@ == a@ + 1". Step 1: a gold arrow from the requires line to the overflow ticket: "this is what the precondition is for"; the ticket gets a green ✓. Step 2: an arrow from the ensures line to the second ticket; green ✓. Dim caption: "the goals, in outline".',
-    mo: ['Two things to prove.', 'No overflow, thanks to requires.', 'The promise itself.'],
-    vo: "What does it actually have to prove, for add one? Two things. {s1} First, that a plus one doesn't overflow. Machine arithmetic in Rust can overflow, so every addition becomes a goal. This is where the precondition earns its keep: because a is less than the maximum, a plus one fits. {s2} Second, the ensures: that the returned value, viewed as a number, is a plus one. Both go through, and the function is verified.",
-    why: 'Shows where each part of the contract is used.',
+  add({ s: 2, ti: 'Nothing lost', b: '3',
+    tech: 'The second ensures, (^v)@.permutation_of(v@), in a Rust panel (size 22). Step 1: two "count" tables: going in {3: 1, 1: 1, 2: 1} and coming out {1: 1, 2: 1, 3: 1}, joined by a green "=" ; caption "same length, same count of every value". Step 2: the [0, 0, 0] output\'s table {0: 3} with a rose ≠.',
+    mo: ['The second promise.', 'Same counts.', 'The cheat fails it.'],
+    vo: "So here's the second promise: the final slice is a permutation of the original one. {s1} Permutation of has a precise meaning. Two sequences are permutations of each other when they have the same length and every value appears the same number of times in both. Three, one, two and one, two, three: one of each. {s2} The cheating sort fails it. Zero appears three times in its output, and not at all in the input. With both promises written, the contract is complete.",
+    why: 'The permutation postcondition, by its definition in creusot-std: equal length and equal element counts.',
     svg: () => {
-      const x = 40, y = 90, s = 17;
-      return hd('Two goals') + rcode(x, y, 460, TPL, { s }) +
-        ticket(600, 120, '[integer overflow]', 'a + 1 fits in an i64') + ticket(600, 260, '[add_one ensures]', 'result@ == a@ + 1', 'g') + cap(600, 360, 'the goals, in outline') +
-        frag(1, mark(x, y, s, 2, 0, 27, 'a') + arr(470, rY(y, s, 2), 594, 150, 'a', { sw: 2.4 }) + t(600, 212, 'uses the requires', { a: 'start', s: 14, c: 'a', w: 600 }) + check(930, 160, 'g', 30)) +
-        frag(2, mark(x, y, s, 3, 0, 29, 'g') + arr(470, rY(y, s, 3), 594, 290, 'g', { sw: 2.4 }) + check(930, 300, 'g', 30) + t(270, 350, 'verified', { a: 'middle', s: 26, c: 'g', w: 800 }));
+      const tab = (x, y, rows, c, lab) => t(x, y - 12, lab, { s: 15, c: 'd', w: 600 }) + rows.map(([v, k], i) => box(x, y + i * 40, 150, 34, c, { fo: 0.07, rx: 6, sw: 1.4 }) + t(x + 20, y + i * 40 + 23, `${v}`, { s: 18, m: 1, w: 700 }) + t(x + 130, y + i * 40 + 23, `× ${k}`, { a: 'end', s: 17, m: 1, c: 'd' })).join('');
+      return hd('Nothing lost') + rcode(40, 80, 600, [ENS2], { s: 22 }) +
+        frag(1, tab(60, 210, [[1, 1], [2, 1], [3, 1]], 'c', 'going in: 3, 1, 2') + t(260, 280, '=', { a: 'middle', s: 34, c: 'g', w: 800 }) + tab(300, 210, [[1, 1], [2, 1], [3, 1]], 'v', 'coming out: 1, 2, 3') +
+          t(60, 370, 'same length, same count of every value', { s: 18, c: 'g', w: 700 })) +
+        frag(2, t(560, 280, '≠', { a: 'middle', s: 34, c: 'r', w: 800 }) + tab(600, 210, [[0, 3]], 'r', 'the cheat: 0, 0, 0') + t(600, 300, 'zero appears three times', { s: 16, c: 'r' }) +
+          box(60, 420, 880, 60, 'g', { fo: 0.08, l: 'in order  +  nothing lost  =  sorted', ls: 21 }));
     } });
 
-  add({ s: 4, ti: 'Where the files go', b: '5',
-    tech: 'A file tree under project-name/: verif/ · project_name_rlib/ · project_name/ · add_one.coma (dashed, slate: "rebuilt every run, git-ignored") · add_one/ · proof.json (solid, green: "the proofs found: kept"). Step 1: the .gitignore lines shown at right: target, *.coma, .why3find … with *.coma lit. Step 2: green note "Coma is regenerated; proof.json travels with your code".',
-    mo: ['Output goes under verif/.', 'Coma files are ignored by git.', 'The proofs are kept.'],
-    vo: "The output lands in a folder called verif. Each function gets its own Coma file, named after the crate and the function. Next to it is a proof dot json file, recording the proofs that were found. {s1} The git ignore file that new created leaves out the Coma files, because they're rebuilt from your Rust on every run. {s2} But it doesn't leave out proof dot json. The proofs travel with your code, so the next run, yours or a colleague's, can start from them.",
-    why: 'Explains the files a newcomer will see appear, and which ones matter.',
-    svg: () => hd('Where the files go') +
-      tree(60, 110, [['project-name/', 0], ['verif/', 1], ['project_name_rlib/', 2], ['project_name/', 3], ['add_one.coma', 4, 'rebuilt every run', 's'], ['add_one/', 4], ['proof.json', 5, 'the proofs found', 'g']], { tx: 330, lh: 40 }) +
-      frag(1, box(700, 110, 260, 180, 's', { fo: 0.05 }) + t(716, 136, '.gitignore', { s: 14, c: 'd', m: 1, w: 700 }) + ['target', '_creusot_erasure', '*.coma', '.why3find', '.cargo'].map((l, i) => t(716, 166 + i * 24, l, { s: 16, m: 1, c: l === '*.coma' ? 'a' : 'i' })).join('') + R_(710, 166 + 2 * 24 - 17, 100, 22, 'a', 0.2, { rx: 4, sw: 1.4 })) +
-      frag(2, box(60, 420, 900, 70, 'g', { fo: 0.08 }) + t(510, 464, 'Coma is regenerated; proof.json travels with your code', { a: 'middle', s: 21, w: 700 })) });
+  add({ s: 2, ti: 'Compiles, but no proof yet', b: '3',
+    tech: 'Top: terminal $ cargo creusot --only=coma with a green "compiled" line. Step 1: second terminal $ cargo creusot ending with a rose ✗ "postconditions not proved" (sketch). Step 2: a loop icon with a question mark over the slice: "after the loop, v could be anything, as far as the provers know".',
+    mo: ['It compiles.', 'It doesn\'t prove.', 'Why.'],
+    vo: "With the contract written, the project compiles: dash dash only equals coma checks the contract without trying to prove it. {s1} But a full cargo creusot run fails. The postconditions aren't proved. {s2} The reason is the loop. The provers don't simulate a loop pass by pass. As far as they're concerned, a loop could do anything to the slice it changes, unless you tell them what stays true. That's the job of a loop invariant.",
+    why: 'Why the loop needs an invariant: provers reason about a loop only through what is stated about it.',
+    svg: () => hd('Compiles, but no proof yet') + term(40, 80, 520, ['$ cargo creusot --only=coma', '{g|✓ compiled}']) +
+      frag(1, term(40, 210, 520, ['$ cargo creusot', '{r|✗ postconditions not proved}'], { title: 'terminal · sketch' })) +
+      frag(2, PA('M760 230 a 70 70 0 1 1 -1 0', 'b', { sw: 3, dash: 1 }) + t(760, 312, '?', { a: 'middle', s: 60, c: 'b', w: 800 }) + slice(684, 380, ['?', '?', '?'], { c: 's' }) +
+        t(500, 490, 'after the loop, v could be anything, as far as the provers know', { a: 'middle', s: 19, c: 'b', w: 700 })) });
 
-  /* ============ S5 · One step at a time ============ */
-  add({ s: 5, ti: 'The two halves, separately', b: '6',
-    tech: 'A switchboard with three rows, each a command and two lamps (compile, prove): cargo creusot (both lit) · --only=coma (compile lit: "fast: typechecks the contracts") · --only=prove (prove lit: "careful: Coma may be stale"). Rows land one by one.',
-    mo: ['Both halves.', 'Compile only.', 'Prove only.'],
-    vo: "The two halves can be run separately. Plain cargo creusot does both. {s1} With only equals coma, it just compiles. That's quick, and it's a good way to check that your contracts are well-formed, that they typecheck, before you wait for any provers. {s2} With only equals prove, it skips compiling and just runs the provers. Be careful there: if you've changed your Rust since the last compile, the provers are working on out-of-date Coma.",
-    why: 'The two flags people use day to day, with their trade-offs.',
+  /* ============ S3 · The loop invariant ============ */
+  add({ s: 3, ti: 'What an invariant is', b: '4',
+    tech: 'A loop diagram: "before the loop" box → a circular arrow labelled "one pass of the body" → "after the loop" box. Step 1: on the entry arrow, blue "invariant holds on entry". Step 2: on the circle, "each pass keeps it". Step 3: on the exit box, "invariant + n < v.len() is false".',
+    mo: ['A loop.', 'True on entry.', 'Kept by each pass.', 'Yours after the loop.'],
+    vo: "An invariant is a statement about the loop's variables that's true every time the loop is about to test its condition. Creusot checks two things. {s1} First, that it holds when the loop is entered. {s2} Second, that one pass of the body, starting from any state where the invariant holds and the condition is true, ends in a state where it holds again. {s3} In return, after the loop, you get to assume the invariant, plus the fact that the condition is now false. That's all the provers know about the loop, so the invariant has to say enough.",
+    why: 'The three obligations of an invariant, in the order the provers use them.',
+    svg: () => hd('What an invariant is') + box(60, 220, 200, 70, 's', { fo: 0.06, l: 'before the loop', ls: 18 }) + PA('M500 170 a 90 90 0 1 1 -1 0', 'b', { sw: 3 }) + t(500, 270, 'one pass', { a: 'middle', s: 18, w: 600 }) + t(500, 294, 'of the body', { a: 'middle', s: 18, w: 600 }) +
+      box(740, 220, 200, 70, 's', { fo: 0.06, l: 'after the loop', ls: 18 }) + arr(262, 255, 404, 255, 'd', { sw: 2 }) + arr(596, 255, 738, 255, 'd', { sw: 2 }) +
+      frag(1, t(333, 200, 'holds on entry', { a: 'middle', s: 17, c: 'b', w: 700 })) +
+      frag(2, t(500, 400, 'each pass keeps it', { a: 'middle', s: 19, c: 'b', w: 700 }) + t(500, 426, 'invariant + condition true  ⇒  invariant again', { a: 'middle', s: 16, c: 'd' })) +
+      frag(3, t(840, 330, 'you may assume:', { a: 'middle', s: 16, c: 'd' }) + t(840, 356, 'the invariant', { a: 'middle', s: 18, c: 'b', w: 700 }) + t(840, 382, '+ condition false', { a: 'middle', s: 18, c: 'b', w: 700 })) });
+
+  add({ s: 3, ti: 'In order, so far', b: '4',
+    tech: 'The first invariant in a Rust panel (2 lines, size 18): forall<i, j> 0 <= i && i < j && j < n@ ==> v@[i] <= v@[j]. Step 1: gold mark on n@, gloss "only the first n elements". Step 2: cells [1, 3, 2] with n = 2, a green band under the first two cells labelled "sorted so far"; the third cell dim "not yet looked at".',
+    mo: ['The first clause.', 'Only up to n.', 'The sorted prefix.'],
+    vo: "The invariant has two clauses, and each mirrors one of the promises. The first is in order, but only so far. {s1} It's the same formula as before, about the current slice, v at, with one change: j stops at n, not at the end. So it says the first n elements are in order. {s2} That's exactly what the gnome keeps true. Everything behind it is sorted, and everything from n onwards hasn't been sorted yet.",
+    why: 'The sortedness clause of the invariant: the sorted prefix.',
     svg: () => {
-      const lamp = (x, y, on, c) => C_(x, y, 14, on ? c : 'k', on ? 0.6 : 0.1, { sw: 2 });
-      const row = (cmd, a, b, note, nc, i) => { const y = 150 + i * 100; return t(60, y + 6, cmd, { s: 21, m: 1, w: 600 }) + lamp(560, y, a, 'b') + lamp(660, y, b, 'a') + t(720, y + 6, note, { s: 16, c: nc, w: 600 }); };
-      return hd('The two halves, separately') + t(560, 110, 'compile', { a: 'middle', s: 14, c: 'b', w: 700 }) + t(660, 110, 'prove', { a: 'middle', s: 14, c: 'a', w: 700 }) +
-        row('cargo creusot', 1, 1, 'both', 'd', 0) + frag(1, row('cargo creusot --only=coma', 1, 0, 'fast: typechecks contracts', 'b', 1)) + frag(2, row('cargo creusot --only=prove', 0, 1, 'careful: Coma may be stale', 'r', 2));
+      const x = 40, y = 90, s = 18, L = INV1.map(l => l.slice(4));
+      return hd('In order, so far') + rcode(x, y, 920, L, { s }) +
+        frag(1, markIn(x, y, s, 0, L[0], 'n@', 'a') + t(60, 220, 'only the first n elements', { s: 20, c: 'a', w: 700 })) +
+        frag(2, slice(380, 300, [1, 3, 2], { band: 2, n: 2 }) + t(cx(380, 0) + 27, 390, 'sorted so far', { a: 'middle', s: 17, c: 'g', w: 700 }) + t(cx(380, 2), 280, 'n', { a: 'middle', s: 18, m: 1, c: 'a', w: 700 }) +
+          t(cx(380, 2) + 40, 330, 'not yet looked at', { s: 16, c: 'd' }));
     } });
 
-  add({ s: 5, ti: 'Just one function', b: '6',
-    tech: 'Top: a grid of eight Coma cards (add_one, sum_up_to, head, …) under verif/. Step 1: $ cargo creusot add_one: only the add_one card lights gold. Step 2: three accepted forms listed: a name (add_one) · a pattern (project_name::*) · a path (verif/…/add_one.coma); dim note "several at once works too".',
-    mo: ['Many functions, many files.', 'Pick one by name.', 'Names, patterns or paths.'],
-    vo: "In a real crate there are many functions, and so many Coma files. Proving all of them every time gets slow. {s1} You can name what you want: cargo creusot add one runs the proof search just for that function. {s2} The argument can be a plain name, a pattern with a star, like everything in a module, or the full path to a Coma file under verif. You can give several at once.",
-    why: 'How to keep the edit–prove loop fast.',
+  add({ s: 3, ti: 'A snapshot of the input', b: '4',
+    tech: 'Code line: let old_v = snapshot! { v }; (size 22). Step 1: a frame (camera bracket) around cells [3, 1, 2] labelled old_v, with the note "logic only: at run time it\'s nothing". Step 2: (**old_v)@ broken down: * for the snapshot, * for the &mut, @ for the sequence; dim note "old_v@ works too".',
+    mo: ['Take a snapshot.', 'Logic only.', 'Reading it back.'],
+    vo: "The second clause says nothing was lost so far. But lost compared to what? Inside the loop, v has already changed. We need a name for the slice as it was before the loop. So before the loop, take a snapshot. {s1} A snapshot is purely logical. It can be read in contracts and invariants, but not by the program. At run time it's nothing at all: it takes no space and does no work. {s2} Here old v is a snapshot of a mutable borrow. Star old v opens the snapshot, a second star follows the borrow, and the at sign gives the sequence. The shorter old v at is accepted too.",
+    why: 'Snapshots: how a specification refers to an earlier value.',
     svg: () => {
-      const N = ['add_one', 'sum_up_to', 'head', 'gnome_sort', 'push', 'pop_front', 'len', 'swap'];
-      return hd('Just one function') + N.map((n, i) => box(40 + (i % 4) * 230, 90 + Math.floor(i / 4) * 70, 210, 54, 's', { fo: 0.05, l: n + '.coma', ls: 15, lm: 1 })).join('') +
-        frag(1, R_(40, 90, 210, 54, 'a', 0.25, { rx: 10, sw: 2.6 }) + term(40, 250, 520, ['$ cargo creusot add_one'])) +
-        frag(2, t(600, 270, 'a name', { s: 15, c: 'd', w: 700 }) + t(600, 294, 'add_one', { s: 18, m: 1 }) + t(600, 330, 'a pattern', { s: 15, c: 'd', w: 700 }) + t(600, 354, 'project_name::*', { s: 18, m: 1 }) +
-          t(600, 390, 'a path', { s: 15, c: 'd', w: 700 }) + t(600, 414, 'verif/…/add_one.coma', { s: 18, m: 1 }) + cap(600, 460, 'several at once works too'));
+      const L = 'let old_v = snapshot! { v };';
+      return hd('A snapshot of the input') + rcode(40, 80, 560, [L], { s: 22 }) +
+        frag(1, R_(70, 200, 200, 110, 'c', 0.05, { rx: 6, sw: 2, dash: 1 }) + slice(90, 230, [3, 1, 2], { c: 'c' }) + t(80, 192, 'old_v', { s: 18, m: 1, c: 'c', w: 700 }) +
+          t(320, 240, 'logic only:', { s: 19, c: 'c', w: 700 }) + t(320, 268, 'contracts can read it, the program can\'t', { s: 17 }) + t(320, 296, 'at run time it\'s nothing', { s: 17, c: 'd' })) +
+        frag(2, rl(80, 400, '(**old_v)@', { s: 30 }) + t(110, 440, '↑', { a: 'middle', s: 18, c: 'd' }) + t(128, 440, '↑', { a: 'middle', s: 18, c: 'd' }) +
+          t(380, 380, '*  open the snapshot', { s: 17, m: 1 }) + t(380, 408, '*  follow the &mut', { s: 17, m: 1 }) + t(380, 436, '@  the sequence', { s: 17, m: 1, c: 'c' }) + t(380, 480, 'old_v@ is accepted too', { s: 16, c: 'd' }));
     } });
 
-  /* ============ S6 · When a proof fails ============ */
-  add({ s: 6, ti: 'Break it on purpose', b: '7',
-    tech: 'Left: the template with the ensures line changed to result@ == a@ + 2 (the 2 in rose). Step 1: terminal $ cargo creusot ends with a rose ✗ "1 goal unproved" (sketch). Step 2: the two tickets: [integer overflow] (green ✓) and [add_one ensures] with a blue "?".',
-    mo: ['A wrong promise.', 'The run fails.', 'One goal is stuck.'],
-    vo: "Let's break it, to see what failure looks like. Change the ensures to say the result is a plus two. The code still adds one, so the promise is now false. {s1} Run cargo creusot, and this time it fails. {s2} Not everything failed, though. Each goal is proved or not on its own, so you can see exactly which one is stuck.",
-    why: 'A failing proof, made on purpose, so the IDE has something to show.',
+  add({ s: 3, ti: 'Nothing lost, so far', b: '4',
+    tech: 'The second invariant, v@.permutation_of((**old_v)@) (size 20). Step 1: a card with the spec of slice::swap: requires i@ < self@.len(), j@ < self@.len(); ensures (^self)@.exchange(self@, i@, j@); gloss "the same sequence, with two elements exchanged". Step 2: a chain of cell rows old → after swap → after swap, joined by "permutation" arrows, caption "an exchange is a permutation; permutations chain".',
+    mo: ['The second clause.', 'What swap promises.', 'Why the clause survives.'],
+    vo: "Now the second clause reads naturally: the current slice is a permutation of the old one. {s1} Why does it stay true? The only line that changes the slice is the swap, and Creusot's standard library gives swap a contract: both indices must be in bounds, and the final slice is the old one with those two elements exchanged. {s2} Creusot's library also proves that any exchange is a permutation, and permutations chain. So after any number of swaps, the slice is still a permutation of the input.",
+    why: 'The permutation clause, and the library facts that make it provable without extra work.',
+    svg: () => hd('Nothing lost, so far') + rcode(40, 80, 620, [INV2.trim()], { s: 20 }) +
+      frag(1, box(40, 170, 600, 130, 'b', { fo: 0.05 }) + rl(60, 200, 'fn swap(&mut self, i: usize, j: usize)', { s: 16 }) + rl(60, 228, '#[requires(i@ < self@.len() && j@ < self@.len())]', { s: 15 }) +
+        rl(60, 254, '#[ensures((^self)@.exchange(self@, i@, j@))]', { s: 15 }) + t(60, 286, 'the same sequence, with two elements exchanged', { s: 16, c: 'b', w: 600 })) +
+      frag(2, slice(60, 350, [3, 1, 2], { c: 'c' }) + arr(232, 374, 310, 374, 'g', { sw: 2.2 }) + slice(320, 350, [1, 3, 2]) + arr(492, 374, 570, 374, 'g', { sw: 2.2 }) + slice(580, 350, [1, 2, 3]) +
+        t(271, 340, 'swap', { a: 'middle', s: 14, c: 'g' }) + t(531, 340, 'swap', { a: 'middle', s: 14, c: 'g' }) +
+        t(60, 450, 'an exchange is a permutation, and permutations chain', { s: 18, c: 'g', w: 700 })) });
+
+  add({ s: 3, ti: 'The annotated loop', b: '4',
+    tech: 'The whole annotated function in a Rust panel (17 lines, size 14): two ensures, the snapshot line, two #[invariant] lines above the while. Step 1: the forward branch lit blue; note right: "v[n-1] ≤ v[n] joins the sorted prefix (transitivity)". Step 2: the n == 0 || part lit gold; note "checked first: v[n - 1] and n -= 1 never go below zero".',
+    mo: ['Everything together.', 'The forward step.', 'The bounds.'],
+    vo: "Here's everything together: two promises above the function, a snapshot, and the two invariant clauses written just above the while. {s1} When the gnome steps forward, the prefix grows by one. The prefix was in order, and the new pot is at least the one before it, so the longer prefix is in order too. That last step uses transitivity, which the provers know about numbers. {s2} The proof also covers the bounds. Every index must be in range and n must never go below zero. That works because n equals zero is tested first: when it's true, the right side isn't evaluated, so n minus one is only computed when n is positive.",
+    why: 'The full annotated function, and the two facts behind the forward step and the bounds goals.',
     svg: () => {
-      const B = TPL.slice(); B[3] = '#[ensures(result@ == a@ + 2)]';
-      return hd('Break it on purpose') + rcode(40, 80, 460, B, { s: 17 }) + markIn(40, 80, 17, 3, B[3], '2', 'r') +
-        frag(1, term(40, 320, 460, ['$ cargo creusot', '{r|✗ 1 goal unproved}'], { title: 'terminal · sketch' })) +
-        frag(2, ticket(560, 120, '[integer overflow]', 'a + 1 fits in an i64', 'a') + check(900, 160, 'g', 30) +
-          ticket(560, 240, '[add_one ensures]', 'result@ == a@ + 2', 'b') + t(900, 290, '?', { a: 'middle', s: 34, c: 'b', w: 800 }));
+      const x = 40, y = 66, s = 14;
+      return hd('The annotated loop') + rcode(x, y, 560, FULL, { s }) +
+        frag(1, markLine(x, y, s, 10, FULL[10], 'b') + markLine(x, y, s, 11, FULL[11], 'b') + t(630, 250, 'v[n-1] ≤ v[n] joins', { s: 18, c: 'b', w: 700 }) + t(630, 276, 'the sorted prefix', { s: 18, c: 'b', w: 700 }) + t(630, 302, '(transitivity)', { s: 16, c: 'd' })) +
+        frag(2, markIn(x, y, s, 10, FULL[10], 'n == 0 ||', 'a') + t(630, 380, 'checked first:', { s: 18, c: 'a', w: 700 }) + t(630, 406, 'v[n - 1] and n -= 1', { s: 17, m: 1 }) + t(630, 432, 'never go below zero', { s: 18, c: 'a', w: 700 }));
     } });
 
-  add({ s: 6, ti: 'Pause: which goal still proves?', b: '7',
-    tech: 'Gold question card: "With ensures(result@ == a@ + 2), which goal still proves?" Two tickets as options below, unmarked. Ring top right. Step 1: [integer overflow] gets a green ✓ and the note "body and precondition unchanged: a + 1 still fits"; [add_one ensures] stays "?".',
+  add({ s: 3, ti: 'Pause: why does a step back keep the prefix sorted?', b: '4',
+    tech: 'Gold question card: "After a swap and n -= 1, why are the first n elements still in order?" Below: cells [1, 4, 6, 5, 2] with n = 3 (prefix of 3 under a green band); an arrow to the swapped state [1, 4, 5, 6, 2] with n = 2. Ring top right. Step 1: answer: the band over the first two cells, untouched, "the swap only touched positions n-1 and n; the new prefix stops before them".',
     mo: ['The question; the ring counts down.', 'The answer.'],
-    vo: "So, which of the two goals still goes through? <gap 4> {s1} The overflow goal. The body still computes a plus one, and the precondition still says a is below the maximum, so the addition still fits. Only the promise about the result is wrong, so only the ensures goal fails.",
-    why: 'Shows that goals are independent, and that a failure points at a specific claim.',
-    svg: () => hd('Your turn') + pz() + box(100, 110, 800, 110, 'a', { fo: 0.07 }) + rl(130, 156, '#[ensures(result@ == a@ + 2)]', { s: 24 }) + t(130, 200, 'Which goal still proves?', { s: 24, w: 700 }) +
-      ticket(100, 260, '[integer overflow]', 'a + 1 fits in an i64', 'a', { w: 380 }) + ticket(520, 260, '[add_one ensures]', 'result@ == a@ + 2', 'b', { w: 380 }) +
-      frag(1, check(450, 300, 'g', 34) + t(870, 304, '?', { a: 'middle', s: 32, c: 'b', w: 800 }) +
-        box(100, 370, 800, 100, 'g', { fo: 0.08 }) + t(130, 410, '[integer overflow] still proves', { s: 22, w: 700 }) + t(130, 446, 'body and precondition unchanged: a + 1 still fits', { s: 18, c: 'g', w: 600 })) });
+    vo: "Your turn. After a swap, n goes down by one. Why are the first n elements still in order? <gap 4> {s1} Because the swap didn't touch them. It only exchanged the elements at n minus one and n. After the step back, the prefix stops just before those two, so it's exactly the part that was already sorted, unchanged.",
+    why: 'The backward step\'s half of the preservation argument.',
+    svg: () => hd('Your turn') + pz() + box(60, 90, 820, 70, 'a', { fo: 0.07 }) + t(90, 133, 'After a swap and n -= 1, why are the first n still in order?', { s: 21, w: 700 }) +
+      slice(80, 230, [1, 4, 6, 5, 2], { band: 3, n: 3 }) + t(cx(80, 3), 214, 'n', { a: 'middle', s: 17, m: 1, c: 'a', w: 700 }) +
+      arr(370, 254, 450, 254, 'd', { sw: 2.2 }) + t(410, 240, 'swap, n -= 1', { a: 'middle', s: 13, c: 'd' }) +
+      slice(470, 230, [1, 4, 5, 6, 2], { n: 2, hi: { 3: 'a' } }) + t(cx(470, 2), 214, 'n', { a: 'middle', s: 17, m: 1, c: 'a', w: 700 }) +
+      frag(1, R_(464, 224, sW(2) + 12, CW + 12, 'g', 0.12, { rx: 8, sw: 1.6 }) + box(60, 340, 820, 130, 'g', { fo: 0.08 }) + t(90, 380, 'The swap only touched positions n-1 and n.', { s: 20, w: 700 }) +
+        t(90, 412, 'The new prefix stops just before them: unchanged, and already sorted.', { s: 18, c: 'g', w: 600 })) });
 
-  add({ s: 6, ti: 'Looking inside with -i', b: '7',
-    tech: 'Top: terminal $ cargo creusot add_one -i. Step 1: a three-pane window sketch titled "Why3 IDE": left pane a goal tree (add_one › [integer overflow] ✓, [add_one ensures] ?); top-right pane "Task" with hypothesis a@ < i64::MAX@ and the goal line ⊢ a@ + 1 = a@ + 2 (rose); bottom-right pane "messages". Step 2: caption "-i opens only when a proof fails".',
-    mo: ['Ask for the IDE.', 'Goals, the task, messages.', 'Only on failure.'],
-    vo: "To see why, add dash i. {s1} When a proof fails, this opens the Why3 IDE on that function. On the left is the tree of goals: proved ones get a green tick, unproved ones a question mark. Click the stuck goal, and the top right shows its task: what may be assumed, like the precondition, and what has to be shown. Here that's a plus one equals a plus two, which is plainly false. The bottom right shows messages from the provers. {s2} If everything proves, dash i doesn't open anything. It's only there for failures.",
-    why: 'The main tool for understanding a failed proof.',
-    svg: () => hd('Looking inside with -i') + term(40, 70, 560, ['$ cargo creusot add_one -i']) +
-      frag(1, R_(40, 160, 920, 340, 's', 0.04, { rx: 10, sw: 1.6 }) + t(56, 184, 'Why3 IDE', { s: 13, c: 'd', w: 700 }) + line(330, 196, 330, 490, 's', { sw: 1.4 }) + line(330, 400, 950, 400, 's', { sw: 1.4 }) +
-        t(56, 226, 'add_one', { s: 16, m: 1 }) + check(76, 264, 'g', 20) + t(96, 262, '[integer overflow]', { s: 14, m: 1 }) + t(76, 298, '?', { a: 'middle', s: 20, c: 'b', w: 800 }) + t(96, 296, '[add_one ensures]', { s: 14, m: 1, c: 'b', w: 700 }) + R_(50, 278, 270, 28, 'b', 0.12, { rx: 4, sw: 1.2 }) +
-        t(346, 226, 'Task', { s: 14, c: 'd', w: 700 }) + t(346, 266, 'a@ < i64::MAX@', { s: 18, m: 1, c: 'a' }) + t(346, 300, 'a@ + 1 = a@ + 2', { s: 18, m: 1, c: 'r', w: 700 }) + t(346, 336, 'assume above the line, show below it', { s: 14, c: 'd' }) + line(346, 280, 600, 280, 'd', { sw: 1.2 }) +
-        t(346, 426, 'messages', { s: 14, c: 'd', w: 700 }) + t(346, 456, 'provers: unknown / timeout', { s: 14, m: 1, c: 'd' })) +
-      frag(2, t(640, 110, '-i opens only on failure', { s: 19, c: 'b', w: 700 })) });
+  add({ s: 3, ti: 'After the loop', b: '4',
+    tech: 'Two columns. Left: "invariant" (blue): sorted up to n; permutation of old v. Middle: "+ condition false": n ≥ v.len(). Step 1: ⇒ right column (green): sorted everywhere; permutation of the input = the two ensures. Step 2: terminal $ cargo creusot with green "✓ all goals proved" (sketch).',
+    mo: ['What we know after the loop.', 'The two promises.', 'Proved.'],
+    vo: "After the loop, the provers know the invariant, and that the condition is false, so n is at least the length. {s1} Sorted up to n, with n at least the length, means the whole slice is sorted. And a permutation of the input is the second promise word for word. Those are the two postconditions. {s2} Run cargo creusot again, and every goal is proved: the two promises, the invariant on entry and on each pass, every index, and every subtraction.",
+    why: 'How invariant plus exit condition yields the postconditions.',
+    svg: () => hd('After the loop') + box(40, 100, 300, 120, 'b', { fo: 0.06 }) + t(60, 132, 'invariant', { s: 16, c: 'b', w: 700 }) + t(60, 164, 'sorted up to n', { s: 18 }) + t(60, 194, 'permutation of old v', { s: 18 }) +
+      t(370, 166, '+', { a: 'middle', s: 30, c: 'd' }) + box(400, 100, 220, 120, 'a', { fo: 0.06 }) + t(420, 132, 'condition false', { s: 16, c: 'a', w: 700 }) + t(420, 172, 'n ≥ v.len()', { s: 19, m: 1 }) +
+      frag(1, t(650, 168, '⇒', { a: 'middle', s: 30, c: 'g' })) + frag(1, box(680, 100, 280, 120, 'g', { fo: 0.08 }) + t(700, 132, 'the two promises', { s: 16, c: 'g', w: 700 }) + t(700, 164, 'sorted everywhere', { s: 18 }) + t(700, 194, 'nothing lost', { s: 18 })) +
+      frag(2, term(40, 280, 600, ['$ cargo creusot', '{g|✓ all goals proved}'], { title: 'terminal · sketch' }) + t(680, 330, 'promises, invariant,', { s: 17, c: 'd' }) + t(680, 356, 'every index, every subtraction', { s: 17, c: 'd' })) });
 
-  add({ s: 6, ti: '--ide-always and --replay', b: '7',
-    tech: 'Two cards. Left (blue): $ cargo creusot add_one --ide-always: "open the IDE even if it proves; exactly one file". Step 1: right (slate): $ … --ide-always --replay: "re-check the saved proofs; no new search, proof.json unchanged"; a green line "for a proof you are still fixing".',
-    mo: ['Open it anyway.', 'Skip the search.'],
-    vo: "Two more options. Dash dash ide always opens the IDE even when the proof succeeds, handy for looking around. It needs to pick out exactly one Coma file, so name one function. {s1} And when you know a proof will fail and you're working on it, searching from scratch after every change is slow. Dash dash replay skips the search. It just re-checks the proofs saved in proof dot json, without looking for new ones, and without updating the file.",
-    why: 'The two flags for working on a stubborn proof.',
-    svg: () => hd('Two more options') +
-      box(40, 100, 440, 300, 'b', { fo: 0.06 }) + t(60, 140, '--ide-always', { s: 22, m: 1, c: 'b', w: 700 }) + term(56, 166, 408, ['$ cargo creusot add_one --ide-always'], { s: 14 }) +
-      t(60, 270, 'opens the IDE even if it proves', { s: 17 }) + t(60, 300, 'must match exactly one Coma file', { s: 17, c: 'd' }) +
-      frag(1, box(520, 100, 440, 300, 's', { fo: 0.06 }) + t(540, 140, '--replay', { s: 22, m: 1, c: 's', w: 700 }) + term(536, 166, 408, ['$ cargo creusot add_one --replay'], { s: 14 }) +
-        t(540, 270, 're-checks the proofs in proof.json', { s: 17 }) + t(540, 300, 'no new search, file left unchanged', { s: 17, c: 'd' }) + t(540, 360, 'for a proof you are still fixing', { s: 16, c: 'g', w: 600 })) });
-
-  /* ============ S7 · Existing projects ============ */
-  add({ s: 7, ti: 'An existing project', b: '8',
-    tech: 'Left: an existing tree my-crate/ · Cargo.toml · src/ · lib.rs · parser.rs. Step 1: $ cargo creusot init (terminal above); Cargo.toml gets a green diff line "+ creusot-std = …"; why3find.json and .gitignore appear (green "+"); src/ gets a dim "untouched". Step 2: a gold note: "add use creusot_std::prelude::*; where you write contracts". Step 3: a dim card at the bottom: "older projects with why3session.xml: cargo creusot why3 ide FILE: does not recompile; prefer -i".',
-    mo: ['A crate you already have.', 'init adds what Creusot needs.', 'Then import the prelude.', 'The older workflow.'],
-    vo: "You don't have to start from scratch. In a crate you already have, run cargo creusot init. {s1} It adds creusot std to your dependencies, and creates why3find dot json and a git ignore file if they're missing. Your source files are left alone. {s2} So the one thing to add yourself is the prelude import, at the top of any file where you write contracts. {s3} You may also meet an older workflow, in projects that keep why3 session files: cargo creusot why3 ide, with a file. That just opens the IDE on whatever Coma is there, without recompiling, so with current Creusot, dash i is the better choice.",
-    why: 'Adding Creusot to real code, and recognising the legacy command.',
-    svg: () => hd('An existing project') + term(40, 74, 420, ['$ cargo creusot init']) +
-      tree(60, 180, [['my-crate/', 0], ['Cargo.toml', 1], ['src/', 1], ['lib.rs', 2], ['parser.rs', 2]], { lh: 36 }) +
-      frag(1, t(250, 216, '+ creusot-std = …', { s: 16, m: 1, c: 'g', w: 600 }) + t(82, 360, '+ why3find.json', { s: 17, m: 1, c: 'g', w: 600 }) + t(82, 392, '+ .gitignore', { s: 17, m: 1, c: 'g', w: 600 }) + t(250, 252, 'untouched', { s: 15, c: 'd' })) +
-      frag(2, box(500, 170, 460, 110, 'a', { fo: 0.07 }) + t(520, 204, 'add where you write contracts:', { s: 16, c: 'a', w: 700 }) + rl(520, 246, 'use creusot_std::prelude::*;', { s: 18 })) +
-      frag(3, box(40, 440, 920, 70, 's', { fo: 0.04 }) + t(60, 470, 'older projects (why3session.xml):  cargo creusot why3 ide FILE', { s: 16, m: 1, c: 'd' }) + t(60, 496, 'opens the IDE without recompiling; prefer cargo creusot -i', { s: 15, c: 'd' })) });
-
-  /* ============ S8 · The editor ============ */
-  add({ s: 8, ti: 'Contracts in the editor', b: '9',
-    tech: 'A settings panel ".vscode/settings.json" (mono, size 14): rust-analyzer.check.overrideCommand: ["cargo","creusot","--only=coma","--","--message-format=json"] and rust-analyzer.cargo.extraEnv: RUSTUP_TOOLCHAIN "nightly-2026-10-26", RUSTFLAGS "--cfg creusot --cfg feature=\\"creusot\\"". Step 1: glosses beside each key: "on save, run Creusot\'s compiler" (blue) · "see contracts as Creusot does" (teal); the nightly date gets a dim tag "yours: cargo creusot version". Step 2: a mini editor: #[ensures(reslt@ == a@ + 1)] with a red squiggle under reslt and "cannot find value" (sketch). Step 3: dim footnotes: "rustup only, not under Nix" · "only in Creusot projects".',
-    mo: ['Two settings.', 'What each one does.', 'Errors as you type.', 'Two caveats.'],
-    vo: "Last, the editor. Rust analyzer can check your contracts as you work, with two settings. {s1} The first replaces the check that runs on save with Creusot's compiler, in only coma mode, so contracts get typechecked too. The second sets the environment so the editor sees the crate the way Creusot does: Creusot's nightly toolchain, and the creusot config flag. The nightly in the example will differ from yours: cargo creusot version tells you which one. {s2} With that in place, a typo in a contract is underlined as soon as you save. {s3} Two caveats: the toolchain setting assumes rustup, so it doesn't work under Nix, and you'll want this only in projects that use Creusot.",
-    why: 'Faster feedback on contracts without running the provers.',
+  /* ============ S4 · Any ordered type ============ */
+  add({ s: 4, ti: 'Any ordered type', b: '5',
+    tech: 'The generic signature in a Rust panel (size 20): pub fn gnome_sort<T>(v: &mut [T]) / where / T: Ord + DeepModel, / T::DeepModelTy: OrdLogic,. Step 1: mark on Ord, note "Rust\'s ordering: what the code runs". Step 2: marks on DeepModel and OrdLogic, note "Creusot\'s: what the contracts mean by ≤".',
+    mo: ['The generic version.', 'Rust\'s ordering.', 'Creusot\'s ordering.'],
+    vo: "So far it only sorts u-sizes. Let's make it sort any type that can be compared. {s1} In Rust, totally ordered types implement Ord. That's what makes the comparison in the code work. {s2} Creusot asks for two more things. The type must have a deep model, and that model's type must implement Ord Logic. Ord is about what the program runs. Ord Logic is about what less-or-equal means inside a contract.",
+    why: 'The generic signature, before explaining why it has two kinds of ordering.',
     svg: () => {
-      const J = ['"rust-analyzer.check.overrideCommand": [', '  "cargo", "creusot", "--only=coma", "--", "--message-format=json"', '],', '"rust-analyzer.cargo.extraEnv": {', '  "RUSTUP_TOOLCHAIN": "nightly-2026-10-26",', '  "RUSTFLAGS": "--cfg creusot --cfg feature=\\"creusot\\""', '}'];
-      return hd('Contracts in the editor') + codeL(40, 74, 640, J.map(l => '  ' + l), { s: 14, title: '.vscode/settings.json' }) +
-        frag(1, t(700, 120, 'on save: Creusot\'s', { s: 16, c: 'b', w: 700 }) + t(700, 142, 'compiler, not cargo check', { s: 16, c: 'b', w: 700 }) + t(700, 214, 'see the crate the way', { s: 16, c: 'c', w: 700 }) + t(700, 236, 'Creusot does', { s: 16, c: 'c', w: 700 }) +
-          t(700, 268, 'nightly: yours from', { s: 14, c: 'd' }) + t(700, 288, 'cargo creusot version', { s: 14, c: 'd', m: 1 })) +
-        frag(2, R_(40, 320, 640, 90, 's', 0.04, { rx: 10, sw: 1.6 }) + rl(60, 360, '#[ensures(reslt@ == a@ + 1)]', { s: 18 }) + PA('M160 368 q 5 5 10 0 t 10 0 t 10 0 t 10 0 t 10 0 t 10 0', 'r', { sw: 2 }) + t(60, 396, 'error: cannot find value `reslt` (sketch)', { s: 14, c: 'r', m: 1 })) +
-        frag(3, cap(40, 460, 'rustup only: not under Nix  ·  turn it on only in Creusot projects', { s: 16 }));
+      const L = ['pub fn gnome_sort<T>(v: &mut [T])', 'where', '    T: Ord + DeepModel,', '    T::DeepModelTy: OrdLogic,', '{ … }'], x = 40, y = 90, s = 21;
+      return hd('Any ordered type') + rcode(x, y, 560, L, { s }) +
+        frag(1, markIn(x, y, s, 2, L[2], 'Ord', RU) + t(640, rY(y, s, 2) - 10, 'Rust\'s ordering:', { s: 19, c: RU, w: 700 }) + t(640, rY(y, s, 2) + 16, 'what the code runs', { s: 17 })) +
+        frag(2, markIn(x, y, s, 2, L[2], 'DeepModel', 'c') + markIn(x, y, s, 3, L[3], 'OrdLogic', 'c') + t(640, rY(y, s, 3) + 40, 'Creusot\'s ordering:', { s: 19, c: 'c', w: 700 }) + t(640, rY(y, s, 3) + 66, 'what a contract means by ≤', { s: 17 }));
     } });
 
-  /* ============ S9 · Outro ============ */
-  add({ s: 9, ti: 'The loop', b: '10',
-    tech: 'A loop of four stations around a circle: write a contract (gold) → cargo creusot (blue) → ✓ (green) or ✗ (rose) → -i (blue): look at the goal → fix the code or the contract → back to the start. Stations land one by one.',
-    mo: ['Write a contract.', 'Run cargo creusot.', 'A tick, or a goal to inspect.', 'Fix, and go round again.'],
-    vo: "So that's the whole loop. Write a contract above a function. {s1} Run cargo creusot. {s2} If you get a tick, you're done. If not, add dash i, and look at the goal that's stuck. {s3} Then fix whichever is wrong, the code or the contract, and go round again.",
-    why: 'The working loop in one picture.',
+  add({ s: 4, ti: 'Two kinds of less-or-equal', b: '5',
+    tech: 'Left card (rust): "a <= b in the code" — "calls an Ord impl: any code someone wrote". Right card (teal): "≤ in a contract" — "OrdLogic: a true total order, with laws: transitive, total, …". Step 1: a bridge arrow between them labelled with the library spec: result == (a.deep_model() <= b.deep_model()). Step 2: footnote "for integers, the deep model is the number itself".',
+    mo: ['Two less-or-equals.', 'The bridge.', 'For integers.'],
+    vo: "Why two? Because there are really two less-or-equals. In the code, a less-or-equal b calls the type's Ord implementation, which is ordinary code someone wrote. In a contract, less-or-equal has to be a genuine mathematical order, with laws the provers can use, like transitivity, which the forward step needed. That's Ord Logic. {s1} The deep model connects the two. It maps each value to a logical model, and Creusot's standard library specifies the comparison in code: its answer is the comparison of the two deep models. {s2} For integers, the deep model is just the number, which is why the u-size version never mentioned it.",
+    why: 'The bridge between program comparison and logical comparison, as specified in creusot-std.',
+    svg: () => hd('Two kinds of less-or-equal') + box(40, 100, 420, 150, RU, { fo: 0.06 }) + rl(60, 140, 'a <= b', { s: 24 }) + t(170, 140, 'in the code', { s: 17, c: 'd' }) + t(60, 184, 'calls an Ord impl:', { s: 18, w: 600 }) + t(60, 212, 'ordinary code someone wrote', { s: 17, c: 'd' }) +
+      box(540, 100, 420, 150, 'c', { fo: 0.06 }) + t(560, 140, '≤ in a contract', { s: 20, c: 'c', w: 700 }) + t(560, 184, 'Ord Logic: a true total order', { s: 18, w: 600 }) + t(560, 212, 'with laws: transitive, total, …', { s: 17, c: 'd' }) +
+      frag(1, arr(250, 260, 250, 330, 'd', { sw: 2 }) + arr(750, 330, 750, 260, 'd', { sw: 2 }) + box(40, 330, 920, 90, 'g', { fo: 0.07 }) + t(60, 360, 'the library\'s contract for a <= b in code:', { s: 16, c: 'd' }) +
+        rl(60, 398, '#[ensures(result == (a.deep_model() <= b.deep_model()))]', { s: 19 })) +
+      frag(2, t(500, 470, 'for integers, the deep model is the number itself', { a: 'middle', s: 19, c: 'a', w: 700 })) });
+
+  add({ s: 4, ti: 'The contract, generalized', b: '5',
+    tech: 'The generic ensures and first invariant, each comparison now on deep models: (^v)@[i].deep_model() <= (^v)@[j].deep_model() and v@[i].deep_model() <= v@[j].deep_model() (size 15). Step 1: an alternative line: (^v).deep_model() is the sequence of the elements\' deep models, as in sorted((^v).deep_model()). Step 2: footnote: #[derive(DeepModel)] with #[DeepModelTy(derive(OrdLogic, PartialOrdLogic))] for your own types.',
+    mo: ['Compare deep models.', 'Or the whole slice\'s model.', 'For your own types.'],
+    vo: "In the contract and the invariant, the comparisons change to match. Instead of comparing two elements, compare their deep models. Nothing else changes, and the proof goes through as before. {s1} You can also take the deep model of the whole slice, which is the sequence of its elements' models, and state sortedness about that in one go. {s2} And for your own structs, Creusot can derive a deep model, and derive Ord Logic for it, so your types can be sorted and proved too.",
+    why: 'What changes in the specification for the generic version, and how to get the traits for a user type.',
     svg: () => {
-      const cx = 500, cy = 300, r = 170, S = [['write a contract', 'a', -90], ['cargo creusot', 'b', 0], ['✓, or ✗ then -i', 'g', 90], ['fix code or contract', 'r', 180]];
-      const at = a => [cx + r * Math.cos(a * Math.PI / 180), cy + r * Math.sin(a * Math.PI / 180)];
-      const st = ([l, c, a]) => { const [x, y] = at(a); return R_(x - 120, y - 30, 240, 60, '#16181d', 1, { sw: 0, rx: 8 }) + box(x - 120, y - 30, 240, 60, c, { fo: 0.1, l, ls: 18 }); };
-      return hd('The loop') + C_(cx, cy, r, 'k', 0, { sw: 2, dash: 1 }) + st(S[0]) + S.slice(1).map((s, i) => frag(i + 1, st(s))).join('');
+      const L = ['#[ensures(forall<i, j> 0 <= i && i < j && j < v@.len()', '    ==> (^v)@[i].deep_model() <= (^v)@[j].deep_model())]', '#[ensures((^v)@.permutation_of(v@))]', '…', '#[invariant(forall<i, j> 0 <= i && i < j && j < n@', '    ==> v@[i].deep_model() <= v@[j].deep_model())]'], x = 40, y = 70, s = 16;
+      return hd('The contract, generalized') + rcode(x, y, 920, L, { s }) + [1, 5].map(k => { const i0 = L[k].indexOf('.deep_model()'), i1 = L[k].lastIndexOf('.deep_model()'); return mark(x, y, s, k, i0, i0 + 13, 'c') + mark(x, y, s, k, i1, i1 + 13, 'c'); }).join('') +
+        frag(1, t(60, 300, 'or, about the whole slice at once:', { s: 16, c: 'd' }) + rl(60, 332, '(^v).deep_model()', { s: 19 }) + t(300, 332, 'the sequence of its elements\' models', { s: 17 })) +
+        frag(2, box(40, 380, 920, 110, 's', { fo: 0.04 }) + t(60, 408, 'your own types:', { s: 16, c: 'd' }) + rl(60, 440, '#[derive(DeepModel)]', { s: 17 }) + rl(60, 470, '#[DeepModelTy(derive(OrdLogic, PartialOrdLogic))]', { s: 17 }));
     } });
 
-  add({ s: 9, ti: 'What a tick means', b: '10',
-    tech: 'The template again, small, with a big green ✓ beside it. Step 1: the sentence "for every a below i64::MAX, add_one(a) = a + 1" in green, and under it "every input, not a sample". Step 2: title card "Plus One, Proved".',
-    mo: ['A green tick.', 'What it means.', 'Plus one, proved.'],
-    vo: "And when you do get the tick, remember what it means. {s1} Not that add one worked on the inputs you tried, but that for every a the precondition allows, it returns a plus one. Every input, not a sample. {s2} Plus one, proved.",
+  /* ============ S5 · What the tick means ============ */
+  add({ s: 5, ti: 'If it returns', b: '6',
+    tech: 'A green card: "If gnome_sort returns, the slice is in order and nothing was lost." Step 1: a gold note under it: "It doesn\'t say that it returns." Step 2: a card with #[check(terminates)] and #[variant(…)] on the loop: "a quantity that strictly decreases on every pass".',
+    mo: ['What was proved.', 'What wasn\'t.', 'Asking for termination.'],
+    vo: "So what exactly did the tick prove? That if gnome sort returns, the slice is in order and nothing was lost. {s1} Notice the if. By default, Creusot proves this kind of conditional promise, called partial correctness. It doesn't promise that the function returns at all. A loop that ran forever would satisfy the contract. {s2} You can ask for more. Add check terminates to the function, and Creusot also has to prove termination. For a loop, that means a variant: a quantity that strictly decreases on every pass, and can't decrease forever.",
+    why: 'Partial versus total correctness: what a default Creusot proof does not cover.',
+    svg: () => hd('If it returns') + box(60, 100, 880, 90, 'g', { fo: 0.08 }) + t(90, 140, 'If gnome_sort returns, the slice is in order', { s: 22, w: 700 }) + t(90, 172, 'and nothing was lost.', { s: 22, w: 700 }) +
+      frag(1, t(90, 236, 'It doesn\'t say that it returns.', { s: 20, c: 'a', w: 700 }) + t(90, 264, 'partial correctness: the default', { s: 16, c: 'd' })) +
+      frag(2, rcode(60, 300, 560, ['#[check(terminates)]', 'pub fn gnome_sort(v: &mut [usize]) {', '    …', '    #[variant(…)]', '    while n < v.len() { … }'], { s: 16 }) +
+        t(660, 380, 'a variant: a quantity that', { s: 17, c: 'l', w: 700 }) + t(660, 404, 'strictly decreases every pass', { s: 17, c: 'l', w: 700 })) });
+
+  add({ s: 5, ti: 'Pause: why not n?', b: '6',
+    tech: 'Gold question card: "Why can\'t n, or v.len() - n, be the variant?" Ring top right. Below, the trace of n from the run on 3, 1, 2 as a small line chart: 0, 1, 0, 1, 2, 1, 2, 3. Step 1: the answer: up-arrows and down-arrows on the chart, "n goes up on a step and down on a swap; len - n does the opposite"; dim "a working variant is a nice challenge".',
+    mo: ['The question; the ring counts down.', 'The answer.'],
+    vo: "One last question. Why can't n be the variant? Or the length minus n? <gap 4> {s1} Because neither one moves in one direction. N goes up when the gnome steps forward and down when it swaps, and the length minus n does the opposite. A variant has to shrink on every single pass. Finding one that does is a nice challenge, and it's where termination proofs get interesting.",
+    why: 'Shows why termination is not free for this loop.',
+    svg: () => {
+      const ns = [0, 1, 0, 1, 2, 1, 2, 3], X = i => 160 + i * 90, Y = n => 440 - n * 50;
+      return hd('Your turn') + pz() + box(60, 90, 820, 70, 'a', { fo: 0.07 }) + t(90, 133, 'Why can\'t n, or v.len() - n, be the variant?', { s: 22, w: 700 }) +
+        t(100, 230, 'n', { s: 18, m: 1, c: 'a', w: 700 }) + line(140, 440, 820, 440, 'k') + PA('M' + ns.map((n, i) => `${X(i)} ${Y(n)}`).join(' L '), 'a', { sw: 2.5 }) +
+        ns.map((n, i) => C_(X(i), Y(n), 5, 'a', 1, { sw: 0 }) + t(X(i), 466, String(n), { a: 'middle', s: 14, m: 1, c: 'd' })).join('') +
+        frag(1, ns.slice(1).map((n, i) => t((X(i) + X(i + 1)) / 2, Math.min(Y(n), Y(ns[i])) - 12, n > ns[i] ? '↑' : '↓', { a: 'middle', s: 18, c: n > ns[i] ? 'g' : 'r', w: 800 })).join('') +
+          t(500, 510, 'n goes up on a step and down on a swap; len - n does the opposite', { a: 'middle', s: 17, c: 'i', w: 600 }) + t(500, 536, 'a working variant is a nice challenge', { a: 'middle', s: 15, c: 'd' }));
+    } });
+
+  /* ============ S6 · Outro ============ */
+  add({ s: 6, ti: 'Three ingredients', b: '7',
+    tech: 'Three numbered cards appear one by one: 1 "a two-part contract" — (^v) in order, permutation_of (green); 2 "an invariant that mirrors it" — sorted prefix, permutation of a snapshot (blue); 3 "a logical order" — DeepModel + OrdLogic (teal).',
+    mo: ['Three ingredients.', 'A two-part contract.', 'A mirroring invariant.', 'A logical order.'],
+    vo: "Let's recap. To prove a sort, you need three ingredients. {s1} A two-part contract about the final value: in order, and a permutation of the input. {s2} A loop invariant that mirrors it, so far: a sorted prefix, and a permutation of a snapshot taken before the loop. {s3} And to sort any type, a logical order: a deep model whose type implements Ord Logic, linked to the comparison your code actually runs.",
+    why: 'The takeaways in the order they were built.',
+    svg: () => {
+      const C = [['a two-part contract', 'g', '(^v) in order  +  permutation_of(v@)'], ['an invariant that mirrors it', 'b', 'sorted prefix  +  permutation of a snapshot'], ['a logical order', 'c', 'DeepModel  +  OrdLogic']];
+      return hd('Three ingredients') + C.map(([h, c, b], i) => frag(i + 1, box(80, 100 + i * 130, 840, 100, c, { fo: 0.08 }) + C_(130, 150 + i * 130, 24, c, 0.2, { sw: 2 }) + t(130, 158 + i * 130, String(i + 1), { a: 'middle', s: 22, c, w: 800 }) +
+        t(180, 140 + i * 130, h, { s: 22, w: 700 }) + t(180, 174 + i * 130, b, { s: 17, m: 1, c }))).join('');
+    } });
+
+  add({ s: 6, ti: 'In order, nothing lost', b: '7',
+    tech: 'The full annotated usize function, small (size 12), left, with a big green ✓ beside it. Step 1: "for every slice: if it returns, in order and nothing lost" in green. Step 2: title card "In Order, Nothing Lost".',
+    mo: ['A green tick.', 'What it means.', 'In order, nothing lost.'],
+    vo: "Eleven lines of Rust, a handful of lines of specification, and a proof that holds for every slice you could ever pass in, not just the ones you'd think to test. {s1} If it returns, the slice is sorted, and every element that went in came back out. {s2} In order, and nothing lost.",
     why: 'Closes on the guarantee, in one sentence.',
-    svg: () => rcode(40, 60, 460, TPL, { s: 17 }) + check(620, 210, 'g', 110) +
-      frag(1, t(500, 370, 'for every a below i64::MAX, add_one(a) = a + 1', { a: 'middle', s: 24, c: 'g', w: 700 }) + t(500, 410, 'every input, not a sample', { a: 'middle', s: 19, c: 'd' })) +
-      frag(2, t(500, 500, 'Plus One, Proved', { a: 'middle', s: 50, c: 'g', w: 800 })) });
+    svg: () => rcode(40, 40, 470, FULL, { s: 12 }) + check(720, 200, 'g', 110) +
+      frag(1, t(740, 290, 'for every slice: if it returns,', { a: 'middle', s: 20, c: 'g', w: 700 }) + t(740, 318, 'in order and nothing lost', { a: 'middle', s: 20, c: 'g', w: 700 })) +
+      frag(2, t(740, 420, 'In Order,', { a: 'middle', s: 44, c: 'g', w: 800 }) + t(740, 470, 'Nothing Lost', { a: 'middle', s: 44, c: 'g', w: 800 })) });
 
   // numbering and timing: d defaults to an estimate from the narration (2.55 words a second, plus gaps, plus 2 s)
   let start = 0;

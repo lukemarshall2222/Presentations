@@ -1,5 +1,5 @@
-/* Storyboard data for "Plus One, Proved": one entry per frame.
-   s: section index · d: seconds on screen (estimated from the narration when left out) · b: outline beat ids (OUTLINE.md §§ 1–10)
+/* Storyboard data for "Taken on Trust": one entry per frame.
+   s: section index · d: seconds on screen (estimated from the narration when left out) · b: outline beat ids (OUTLINE.md §§ 1–6)
    mo: motion steps; mo[0] is the opening state, mo[n] follows the n-th fragment
    vo: the narration as recorded, with {sN} cues (step N appears there) and <gap 4> for pause beats
    svg: () => sketch in a 1000 x 562.5 viewBox
@@ -11,15 +11,12 @@
 
   const SECTIONS = [
     { id: 'S0', name: 'Cold open', fam: 'in' },
-    { id: 'S1', name: 'What Creusot does', fam: 'pe' },
-    { id: 'S2', name: 'A new project', fam: 'em' },
-    { id: 'S3', name: 'The contract', fam: 'se' },
-    { id: 'S4', name: 'Compile and prove', fam: 'ac' },
-    { id: 'S5', name: 'One step at a time', fam: 'ge' },
-    { id: 'S6', name: 'When a proof fails', fam: 'tr' },
-    { id: 'S7', name: 'Existing projects', fam: 'er' },
-    { id: 'S8', name: 'The editor', fam: 'pe' },
-    { id: 'S9', name: 'Outro', fam: 'in' },
+    { id: 'S1', name: 'What it does', fam: 'pe' },
+    { id: 'S2', name: 'Where it can go', fam: 'em' },
+    { id: 'S3', name: 'How a lie spreads', fam: 'tr' },
+    { id: 'S4', name: 'Narrower trust', fam: 'se' },
+    { id: 'S5', name: 'Keeping it small', fam: 'ac' },
+    { id: 'S6', name: 'Outro', fam: 'in' },
   ];
 
   const F = [];
@@ -31,16 +28,16 @@
   const PAUSE = 'Pause beat: the question sits on screen, the ring counts 4, 3, 2, 1 through 4.0 s of spliced silence (<gap 4>), a tick on each number, a chime when it empties. Only the ring moves during the pause.';
 
   // Rust, coloured token by token: keywords lilac, types teal, numbers gold, comments dim, lifetimes rust;
-  // Creusot: requires gold, ensures green, result lilac, the view operator @ teal
-  const RKW = new Set(['fn', 'pub', 'let', 'mut', 'if', 'else', 'return', 'struct', 'enum', 'match', 'impl', 'use', 'mod', 'true', 'false', 'while', 'loop', 'for']);
-  const CK = { requires: 'a', ensures: 'g', result: 'v', invariant: 'a' };
+  // Creusot: requires gold, ensures green, result lilac, trusted blue, the view operator @ teal
+  const RKW = new Set(['fn', 'pub', 'let', 'mut', 'if', 'else', 'return', 'struct', 'enum', 'match', 'impl', 'use', 'mod', 'true', 'false', 'while', 'loop', 'for', 'unsafe', 'type', 'where', 'in', 'self']);
+  const CK = { requires: 'a', ensures: 'g', result: 'v', invariant: 'a', trusted: 'b', dead: 'd' };
   const RTOK = /(\/\/.*$)|('[a-zα-ω]\b)|("(?:[^"\\]|\\.)*")|([A-Za-z_]\w*!?)|(\d+\w*)|(\s+)|(.)/g;
   function rl(x, y, src, o = {}) {
     let out = '', m; RTOK.lastIndex = 0; const S = String(src);
     while ((m = RTOK.exec(S)) && m[0] !== '') {
       const [tok, com, lt, str, id, num] = m; let c = null;
       if (com) c = 'd'; else if (lt) c = RU; else if (str || num) c = 'a'; else if (tok === '@') c = 'c';
-      else if (id) { if (CK[id]) c = CK[id]; else if (RKW.has(id)) c = 'v'; else if (/!$/.test(id)) c = 'r'; else if (/^([ui](8|16|32|64|128|size)|bool|Int|[A-Z]\w*)$/.test(id)) c = 'c'; }
+      else if (id) { if (CK[id]) c = CK[id]; else if (RKW.has(id)) c = 'v'; else if (id === 'proof_assert!') c = 'c'; else if (/!$/.test(id)) c = 'r'; else if (/^([ui](8|16|32|64|128|size)|bool|Int|[A-Z]\w*)$/.test(id)) c = 'c'; }
       out += c ? `<tspan fill="${col(c)}">${D.e(tok)}</tspan>` : D.e(tok);
       if (RTOK.lastIndex >= S.length) break;
     }
@@ -68,273 +65,202 @@
   // a goal ticket: a label like [integer overflow] and what it checks
   const ticket = (x, y, lab, sub, c = 'a', o = {}) => box(x, y, o.w || 300, 64, c, { fo: 0.08, rx: 6, dash: o.dash }) + t(x + 14, y + 27, lab, { s: 16, m: 1, c, w: 700 }) + t(x + 14, y + 51, sub, { s: 14, m: 1, c: 'i' });
 
-  const TPL = ['use creusot_std::prelude::*;', '', '#[requires(a@ < i64::MAX@)]', '#[ensures(result@ == a@ + 1)]', 'pub fn add_one(a: i64) -> i64 {', '    a + 1', '}'];
 
   /* ============ S0 · Cold open ============ */
-  add({ s: 0, ti: 'A test checks the inputs you thought of', b: '1',
-    tech: 'Left: a test card, assert_eq!(add_one(2), 3) with a green ✓. Right: a cloud of grey dots labelled with sample inputs (0, −7, 41, 1,000,000 …) and one rose dot at the far edge labelled i64::MAX. Step 1: a contract card slides over the cloud: "for every a with a < max: result = a + 1". Step 2: all grey dots turn green; a gold fence closes off the rose dot, labelled "the precondition".',
-    mo: ['One test, one input.', 'A contract speaks about every input.', 'Every allowed input is covered.'],
-    vo: "Here's a unit test. It calls add one with two, and checks that the answer is three. It passes. But it only tells you about the input two. What about zero, or minus seven, or a million? And what about the very largest number an i64 can hold? {s1} A contract says what the function does for every input at once. For every a below the maximum, the result is a plus one. {s2} If a tool can prove that, every allowed input is covered, including the ones you'd never think to test. The edge case isn't forgotten either: the contract fences it off on purpose. That tool, for Rust, is Creusot.",
-    why: 'The gap between testing and proving, on the exact function the video will verify.',
-    svg: () => {
-      const pts = [[640, 160, '0'], [720, 230, '−7'], [600, 300, '41'], [800, 170, '2'], [690, 360, '1,000,000'], [840, 300, '−3'], [770, 400, '12']];
-      const dot = ([x, y, l], c) => C_(x, y, 7, c, 0.8, { sw: 0 }) + t(x + 12, y + 5, l, { s: 14, c: 'd' });
-      return box(40, 140, 400, 120, 'g', { fo: 0.06 }) + rl(64, 188, 'assert_eq!(add_one(2), 3);', { s: 18 }) + check(410, 230, 'g', 30) + cap(40, 290, 'a test: one input') +
-        pts.map(p => fragOut(2, dot(p, 'd'))).join('') + C_(930, 470, 8, 'r', 0.9, { sw: 0 }) + t(985, 500, 'i64::MAX', { a: 'end', s: 15, c: 'r', m: 1 }) +
-        frag(1, box(540, 60, 420, 64, 'a', { fo: 0.12 }) + t(560, 100, 'for every a < max:  result = a + 1', { s: 19, w: 700 })) +
-        frag(2, pts.map(p => dot(p, 'g')).join('') + PA('M880 520 Q 870 440 960 430', 'a', { sw: 3 }) + t(870, 545, 'the precondition', { a: 'end', s: 15, c: 'a', w: 600 }));
-    } });
+  add({ s: 0, ti: "Something you can't prove", b: '1',
+    tech: 'Left: a Rust panel, pub fn answer() -> u32 { other_crate::oracle() }. Right: a dashed slate box "other_crate", "built without Creusot · no contract", a big "?". Step 1: a terminal sketch with the warning "calling external function `oracle` with no contract will yield an impossible precondition", and a rose goal ticket [oracle requires false] with a ✗. Step 2: three small cards: no contracts (a crate built without Creusot) · can\'t model (starting a thread) · too hard (a proof, for now).',
+    mo: ['A call into the unknown.', 'An impossible precondition.', 'Code like this is everywhere.'],
+    vo: "Here's a function that calls into another crate, one that was never compiled with Creusot, and has no contract. Creusot can't see what oracle does, so it gives it the one contract that's always safe: a precondition of false. {s1} It warns you, and the call becomes a goal that no prover can ever meet. {s2} Sooner or later, every verified program reaches code like this. A library with no contracts. Something Creusot can't model, like starting a thread. Or a proof that's simply too hard, for now. For all of these, there's one way through.",
+    why: 'Shows why trust is needed before showing how it works.',
+    svg: () => hd("Something you can't prove") + rcode(40, 80, 520, ['pub fn answer() -> u32 {', '    other_crate::oracle()', '}'], { s: 18 }) +
+      box(600, 80, 360, 106, 's', { fo: 0.04, dash: 1 }) + t(620, 112, 'other_crate', { s: 18, m: 1, w: 700 }) + t(620, 140, 'built without Creusot', { s: 15, c: 'd' }) + t(620, 164, 'no contract', { s: 15, c: 'd' }) + t(920, 150, '?', { a: 'middle', s: 48, c: 's', w: 800 }) +
+      frag(1, term(40, 210, 920, ['{a|warning}: calling external function `oracle` with no contract', '         will yield an impossible precondition'], { title: 'cargo creusot · sketch', s: 16 }) +
+        ticket(40, 330, '[oracle requires false]', 'false: no prover can meet it', 'r', { w: 380 }) + cross(445, 372, 'r', 30)) +
+      frag(2, [['no contracts', 'a crate built', 'without Creusot'], ["can't model", 'starting a', 'thread'], ['too hard', 'a proof,', 'for now']].map(([a, b, c], i) =>
+        box(500 + i * 155, 330, 145, 100, 'a', { fo: 0.06 }) + t(514 + i * 155, 358, a, { s: 16, c: 'a', w: 700 }) + t(514 + i * 155, 386, b, { s: 14 }) + t(514 + i * 155, 408, c, { s: 14 })).join('')) });
 
-  add({ s: 0, ti: 'Title: Plus One, Proved', b: '1',
-    tech: 'Title "Plus One, Proved" large; subtitle "A first proof with Creusot". Step 1: four numbered stops joined by arrows: 1 a new project · 2 the contract · 3 cargo creusot · 4 when a proof fails.',
-    mo: ['Plus One, Proved.', 'Four stops.'],
-    vo: "In this video we'll take one tiny function all the way to a proof. {s1} We'll make a new project, read its contract line by line, run the one command that proves it, and then break it on purpose, to see what a failing proof looks like and how to inspect it.",
+  add({ s: 0, ti: 'Title: Taken on Trust', b: '1',
+    tech: 'Title "Taken on Trust" large; subtitle "Trusted code in Creusot". Step 1: four numbered stops joined by arrows: 1 what it does · 2 how a lie spreads · 3 narrower trust · 4 keeping it small.',
+    mo: ['Taken on Trust.', 'Four stops.'],
+    vo: "That way is an attribute called trusted. {s1} We'll see what it does, how a false trusted contract spreads into proofs that look perfectly fine, the narrower kinds of trust, and how to keep the trusted part of a program small.",
     why: 'A road map with four stops.',
     svg: () => {
-      const stops = [['a new project', 'b'], ['the contract', 'a'], ['cargo creusot', 'g'], ['when a proof fails', 'r']];
-      return t(500, 160, 'Plus One, Proved', { a: 'middle', s: 62, w: 800 }) + t(500, 206, 'A first proof with Creusot', { a: 'middle', s: 22, c: 'd' }) +
+      const stops = [['what it does', 'b'], ['how a lie spreads', 'r'], ['narrower trust', 'a'], ['keeping it small', 'g']];
+      return t(500, 160, 'Taken on Trust', { a: 'middle', s: 62, w: 800 }) + t(500, 206, 'Trusted code in Creusot', { a: 'middle', s: 22, c: 'd' }) +
         frag(1, stops.map(([s, c], i) => C_(155 + i * 230, 320, 26, c, 0.18, { sw: 2.2 }) + t(155 + i * 230, 329, String(i + 1), { a: 'middle', s: 22, c, w: 800 }) +
           t(155 + i * 230, 384, s, { a: 'middle', s: 18, w: 600 }) + (i ? arr(155 + (i - 1) * 230 + 32, 320, 155 + i * 230 - 32, 320, 'd', { sw: 2 }) : '')).join(''));
     } });
 
-  /* ============ S1 · What Creusot does ============ */
-  add({ s: 1, ti: 'Rust in, goals out', b: '2',
-    tech: 'A conveyor: a Rust crate (rust orange) → creusot-rustc (blue machine) → Coma files (slate cards in a tray labelled verif/). Step 1: Why3 cuts each Coma file into small gold tickets labelled "goals" (verification conditions). Step 2: Why3find hands the tickets to five prover chips (Alt-Ergo, Z3, CVC5, CVC4, Colibri2); green ticks come back. Step 3: caption "all of it: cargo creusot".',
-    mo: ['Rust compiled to Coma.', 'Coma becomes goals.', 'Provers check the goals.', 'One command.'],
-    vo: "First, what Creusot actually does. It compiles your Rust crate with its own compiler into Coma, a language designed for verification, from a platform called Why3. {s1} Why3 turns the Coma code into verification conditions: small logical goals, each saying that one thing in your code is right. {s2} A tool called Why3find hands those goals to automatic provers, Alt-Ergo, Z3, CVC5 and others, which try to prove them. {s3} You don't run any of these by hand. One command does the whole thing: cargo creusot.",
-    why: 'The pipeline, so later commands and file names make sense.',
-    svg: () => hd('Rust in, goals out') +
-      box(40, 120, 150, 80, RU, { fo: 0.1, l: 'Rust crate', ls: 19 }) + arr(196, 160, 236, 160, 'd', { sw: 2.4 }) + box(240, 120, 190, 80, 'b', { fo: 0.1, l: 'creusot-rustc', ls: 18, lm: 1 }) + arr(436, 160, 476, 160, 'd', { sw: 2.4 }) +
-      R_(480, 104, 180, 112, 's', 0.05, { rx: 8, sw: 1.6 }) + [0, 1, 2].map(i => R_(494 + i * 50, 122, 40, 52, 's', 0.15, { rx: 4, sw: 1.4 }) + t(514 + i * 50, 154, 'C', { a: 'middle', s: 15, c: 's', w: 700 })).join('') + t(570, 204, 'verif/  ·  Coma', { a: 'middle', s: 14, c: 'd', m: 1 }) +
-      frag(1, arr(666, 160, 706, 160, 'd', { sw: 2.4 }) + t(686, 146, 'Why3', { a: 'middle', s: 13, c: 'd', w: 700 }) + [0, 1, 2, 3].map(i => R_(712 + (i % 2) * 64, 118 + Math.floor(i / 2) * 46, 56, 36, 'a', 0.15, { rx: 4, sw: 1.6 }) + t(740 + (i % 2) * 64, 141 + Math.floor(i / 2) * 46, 'goal', { a: 'middle', s: 13, c: 'a', w: 700 })).join('') + cap(712, 230, 'verification conditions')) +
-      frag(2, arr(790, 260, 790, 296, 'd', { sw: 2.4 }) + t(806, 284, 'Why3find', { s: 14, c: 'd', w: 700 }) +
-        ['Alt-Ergo', 'Z3', 'CVC5', 'CVC4', 'Colibri2'].map((p, i) => box(300 + i * 134, 310, 120, 54, 'v', { fo: 0.1, l: p, ls: 16 }) + check(360 + i * 134, 396, 'g', 26)).join('')) +
-      frag(3, box(250, 440, 500, 70, 'g', { fo: 0.08 }) + t(500, 484, 'all of it:  cargo creusot', { a: 'middle', s: 24, m: 1, w: 700 })) });
+  /* ============ S1 · What it does ============ */
+  const ANS = ['#[trusted]', '#[ensures(result == 42u32)]', 'fn the_answer() -> u32 {', '    trusted_super_oracle("the answer to life, …")', '}'];
+  add({ s: 1, ti: 'One attribute', b: '2',
+    tech: 'A Rust panel: #[trusted] (blue), #[ensures(result == 42u32)], fn the_answer() calling trusted_super_oracle("the answer to life, …"). Label by #[trusted]: "don\'t check this function". Step 1: the body dims, label "not checked: no goals". Step 2: the ensures line lit green, label "assumed by every caller". Step 3: two cards: gold "callers still prove its requires", green "and get its ensures for free"; a blue line "don\'t check this; believe its contract".',
+    mo: ['The attribute.', 'The body is not checked.', 'The contract is believed.', 'Requires in, ensures out.'],
+    vo: "Put hash trusted on a function, and Creusot stops checking it. {s1} No goals are made for its body at all. Here it calls some oracle with no contract, and that's fine, because nobody looks inside. {s2} But the contract stays. Wherever the function is called, Creusot takes its ensures as given: the result is forty-two, no proof needed. {s3} Callers still have to meet its requires, if it has any, and in return they get its ensures for free. In short: don't check this function, but believe its contract.",
+    why: 'The meaning of the attribute in one picture.',
+    svg: () => hd('One attribute') + rcode(40, 80, 620, ANS, { s: 17 }) + t(680, rY(80, 17, 0) + 6, "don't check this function", { s: 16, c: 'b', w: 600 }) +
+      frag(1, R_(44, 80 + 16 + 3 * 24.65, 612, 24.65, '#16181d', 0.65, { sw: 0, rx: 2 }) + t(680, rY(80, 17, 3) + 6, 'not checked: no goals', { s: 16, c: 'd', w: 600 })) +
+      frag(2, markIn(40, 80, 17, 1, ANS[1], ANS[1], 'g') + t(680, rY(80, 17, 1) + 6, 'assumed by every caller', { s: 16, c: 'g', w: 600 })) +
+      frag(3, box(40, 280, 440, 100, 'a', { fo: 0.07 }) + t(60, 322, 'callers still prove', { s: 20, w: 700 }) + t(60, 352, 'its requires', { s: 18, c: 'a' }) +
+        box(520, 280, 440, 100, 'g', { fo: 0.07 }) + t(540, 322, 'and get its ensures', { s: 20, w: 700 }) + t(540, 352, 'for free', { s: 18, c: 'g' }) +
+        t(500, 450, "don't check this;  believe its contract", { a: 'middle', s: 24, c: 'b', w: 700 })) });
 
-  add({ s: 1, ti: 'Getting the tools', b: '2',
-    tech: 'Three route cards: "./INSTALL script" (clone the repo, run it; builds a local Opam switch, downloads provers) · "Nix" (nix shell github:creusot-rs/creusot, or a flake) · "by hand" (cargo install, Opam for why3, provers in a bin folder). Step 1: a terminal: $ cargo creusot version, with a dim sketch of its output: Creusot, its nightly toolchain, why3, why3find, provers.',
-    mo: ['Three ways to install.', 'Check what you have.'],
-    vo: "To install it, there are three routes. A script in the Creusot repository sets up everything, including the provers. If you use Nix, you can get a shell with Creusot in it, with no checkout at all. Or you can install each piece by hand. {s1} Whichever you choose, cargo creusot version tells you what you've got: the Creusot version, the nightly Rust toolchain it uses, and the versions of its tools.",
-    why: 'Installation in one frame; the rest of the video assumes it is done.',
+  const COMA = ['module M_victim_of_lie', '  let lie (return (x: UInt32.t)) = any', '    [ return (result: UInt32.t) ->', '      {[@expl:lie ensures] result = (10: UInt32.t)}', '      (! return {result}) ]', '  let victim_of_lie (return (x: UInt32.t)) = …', 'end'];
+  add({ s: 1, ti: 'What the provers see', b: '2',
+    tech: 'A slate Coma panel (trimmed from the generated file for a caller, victim_of_lie): module M_victim_of_lie, let lie … = any [ return (result) -> {[@expl:lie ensures] result = (10: UInt32.t)} … ], let victim_of_lie … = …, end. Step 1: "any" boxed blue, label "a black box: any result…". Step 2: the {result = 10} line boxed green, label "…that meets the ensures". Step 3: two module cards below: "module M_victim_of_lie · its goals" (slate) and a dashed rose "module M_lie · never generated".',
+    mo: ['The generated Coma.', 'Any result…', '…that meets the ensures.', 'No module of its own.'],
+    vo: "Here's what that looks like in the Coma Creusot generates, for a trusted function called lie, inside the module of a function that calls it. {s1} The body is gone. In its place is any: the function may return anything at all, {s2} as long as the result meets the ensures: here, that it equals ten. {s3} And lie gets no module of its own. Every checked function gets one, full of goals. A trusted function has none.",
+    why: 'Shows, in the real output, that trust means a contract with no body behind it.',
     svg: () => {
-      const R = [['./INSTALL', 'one script: Why3, Why3find,', 'provers, all in a local switch', 'b'], ['Nix', 'a shell with Creusot in it,', 'no checkout needed', 'v'], ['by hand', 'cargo install, Opam for Why3,', 'provers in a bin folder', 'd']];
-      return hd('Getting the tools') + R.map(([a, b, c, k], i) => box(40 + i * 310, 90, 290, 130, k, { fo: 0.07 }) + t(60 + i * 310, 130, a, { s: 22, c: k, w: 800, m: i === 0 }) + t(60 + i * 310, 170, b, { s: 15 }) + t(60 + i * 310, 194, c, { s: 15 })).join('') +
-        frag(1, term(40, 270, 620, ['$ cargo creusot version', '{d|Creusot … · toolchain nightly-…}', '{d|why3 … · why3find … · provers …}']) + cap(680, 330, 'output sketched: versions vary', { s: 14 }));
+      const s = 15, y0 = 80, lh = 26, X = 56, cw = s * MW;
+      const at = (k, part) => [X + COMA[k].indexOf(part) * cw - 3, y0 + 18 + k * lh, [...part].length * cw + 6];
+      const [ax, ay, aw] = at(1, 'any'), [ex, ey, ew] = at(3, '{[@expl:lie ensures] result = (10: UInt32.t)}');
+      return hd('What the provers see') + R_(40, y0, 640, 30 + COMA.length * lh, 's', 0.04, { rx: 10, sw: 1.6 }) +
+        COMA.map((l, i) => t(X, y0 + 34 + i * lh, l, { s, m: 1, c: i === 0 || i === 6 ? 's' : 'i' })).join('') + cap(40, y0 + 30 + COMA.length * lh + 22, 'trimmed from the generated Coma', { s: 13 }) +
+        frag(1, R_(ax, ay, aw, 22, 'b', 0.2, { rx: 4, sw: 1.6 }) + t(700, ay + 16, 'a black box: any result…', { s: 16, c: 'b', w: 600 })) +
+        frag(2, R_(ex, ey, ew, 22, 'g', 0.15, { rx: 4, sw: 1.6 }) + t(700, ey + 16, '…that meets the ensures', { s: 16, c: 'g', w: 600 })) +
+        frag(3, box(40, 360, 300, 80, 's', { fo: 0.06 }) + t(60, 392, 'module M_victim_of_lie', { s: 16, m: 1, w: 600 }) + t(60, 420, 'its goals', { s: 15, c: 'd' }) +
+          box(380, 360, 300, 80, 'r', { fo: 0.04, dash: 1 }) + t(400, 392, 'module M_lie', { s: 16, m: 1, c: 'r', w: 600 }) + t(400, 420, 'never generated: nothing to prove', { s: 15, c: 'd' }));
     } });
 
-  /* ============ S2 · A new project ============ */
-  add({ s: 2, ti: 'cargo creusot new', b: '3',
-    tech: 'Left: a terminal, $ cargo creusot new project-name. Step 1: right, a file tree grows: project-name/ · Cargo.toml ("depends on creusot-std") · why3find.json ("prover settings: leave it") · .gitignore · src/ · lib.rs ("an example with a contract", gold). Step 2: dim line "options: --main · --tests · --no-std".',
-    mo: ['One command.', 'A ready project.', 'A few options.'],
-    vo: "Now a project. Run cargo creusot new, with a name. {s1} You get a directory with that name, holding an ordinary Rust library, set up for Creusot. Cargo dot toml depends on creusot std, the library that provides contracts. why3find dot json holds settings for the provers: it's best left alone. There's a git ignore file. And source lib dot rs already contains an example function, with a contract. {s2} If you want a main file, a test suite, or a no std crate, there are flags for those too.",
-    why: 'What the starting point looks like on disk.',
-    svg: () => hd('A new project') + term(40, 90, 440, ['$ cargo creusot new project-name']) +
-      frag(1, tree(520, 110, [['project-name/', 0], ['Cargo.toml', 1, 'depends on creusot-std'], ['why3find.json', 1, 'prover settings: leave it'], ['.gitignore', 1, ''], ['src/', 1], ['lib.rs', 2, 'an example, with a contract', 'a']], { tx: 210 })) +
-      frag(2, cap(40, 470, 'options:  --main  ·  --tests  ·  --no-std', { s: 17 })) });
+  /* ============ S2 · Where it can go ============ */
+  const MODL = ['#[trusted]', 'mod foo {', '    pub fn my_unverified_code() -> u32 { 0 }', '    pub mod another_module {', '        pub fn im_out_of_control() -> u32 { 5 }', '    }', '}'];
+  add({ s: 2, ti: 'Functions, and whole modules', b: '3',
+    tech: 'A Rust panel (from the test suite): #[trusted] mod foo { pub fn my_unverified_code() … pub mod another_module { pub fn im_out_of_control() … } }. Step 1: a blue bracket down the module, blue "trusted" pills beside both functions; caption "closures inside a trusted function: trusted too". Step 2: a gold line "one line can switch off checking for a whole file".',
+    mo: ['A trusted module.', 'Everything inside is trusted.', 'Easy to overlook.'],
+    vo: "Trusted can go on any function or method. {s1} It can also go on a whole module, and then everything inside it is trusted, nested modules included. The same goes for closures inside a trusted function. {s2} That's convenient, and also easy to overlook: one line at the top of a module can switch off checking for a whole file.",
+    why: 'Trust is inherited; a viewer reading code needs to know to look upward.',
+    svg: () => hd('Functions, and whole modules') + rcode(40, 80, 600, MODL, { s: 16 }) +
+      frag(1, line(656, rY(80, 16, 1) - 10, 656, rY(80, 16, 6) + 8, 'b', { sw: 3 }) + pill(676, rY(80, 16, 2) - 16, 'trusted', 'b') + pill(676, rY(80, 16, 4) - 16, 'trusted', 'b') +
+        t(676, rY(80, 16, 0) + 6, 'everything inside', { s: 15, c: 'b', w: 600 }) + cap(40, 310, 'closures inside a trusted function: trusted too', { s: 17 })) +
+      frag(2, box(40, 370, 920, 80, 'a', { fo: 0.06 }) + t(500, 418, 'one line can switch off checking for a whole file', { a: 'middle', s: 22, c: 'a', w: 700 })) });
 
-  /* ============ S3 · The contract ============ */
-  add({ s: 3, ti: 'The example', b: '4',
-    tech: 'A Rust panel (size 22) with the generated src/lib.rs, 7 lines. Step 1: the use line lit slate: "brings in the contract attributes". Step 2: the requires line lit gold, label right "what every caller must promise". Step 3: the ensures line lit green, label "what the function promises back"; result lit lilac: "the return value". Step 4: the body lit plain: "the code itself: unchanged Rust".',
-    mo: ['The generated file.', 'The import.', 'The precondition.', 'The postcondition.', 'The code.'],
-    vo: "Here's the file you get. {s1} The first line imports Creusot's prelude, which brings in the contract attributes. Without it, they won't compile. {s2} Then the contract, as two attributes on the function. Requires is the precondition: what every caller must promise before calling. {s3} Ensures is the postcondition: what the function promises back. In it, result means the value the function returns. {s4} And below that, the function itself, which is completely ordinary Rust: it returns a plus one.",
-    why: 'Names each part of the contract before reading it.',
-    svg: () => {
-      const x = 40, y = 90, s = 22, lab = (k, txt, c) => t(640, rY(y, s, k) + 7, txt, { s: 17, c, w: 700 });
-      return hd('The example') + rcode(x, y, 580, TPL, { s }) + t(x, 82, 'src/lib.rs', { s: 14, c: 'd', m: 1 }) +
-        frag(1, mark(x, y, s, 0, 0, 29, 's') + lab(0, 'brings in the attributes', 's')) +
-        frag(2, mark(x, y, s, 2, 0, 27, 'a') + lab(2, 'what every caller must promise', 'a')) +
-        frag(3, mark(x, y, s, 3, 0, 29, 'g') + lab(3, 'what the function promises back', 'g') + t(640, rY(y, s, 3) + 31, 'result: the value returned', { s: 15, c: 'v', w: 600 })) +
-        frag(4, mark(x, y, s, 5, 4, 9, 'i', 16, 0.1) + lab(5, 'ordinary Rust', 'i'));
-    } });
+  const DUR = ['impl View for Duration {', '    type ViewTy = Int;', '', '    #[trusted]', '    #[logic(opaque)]', '    #[ensures(result >= 0 &&', '              result <= secs_to_nanos(u64::MAX@) + 999_999_999)]', '    fn view(self) -> Self::ViewTy { dead }', '}'];
+  add({ s: 2, ti: 'Logic functions: an axiom', b: '3',
+    tech: 'A Rust panel from Creusot\'s own library: impl View for Duration with a #[trusted] #[logic(opaque)] view whose ensures bounds the result (0 ≤ result ≤ secs_to_nanos(u64::MAX@) + 999_999_999) and whose body is dead. Labels: "a duration, in nanoseconds", "dead: no body". Step 1: a flow below: "logic function" → "ensures proved once" (green) → "a fact for every proof" (green). Step 2: the middle box crossed in rose, "skipped"; the last box turns blue: "an axiom: a fact no one proved".',
+    mo: ['A trusted logic function.', 'Normally: proved once, then a fact.', 'Trusted: a fact no one proved.'],
+    vo: "Logic functions, the ones that exist only in specifications, can be trusted too. This one comes from Creusot's own library. It gives the view of a Duration: its length in nanoseconds, as a mathematical integer. The body is dead, a placeholder: there's nothing to compute it from. {s1} Normally, a logic function's ensures is proved once, in its own module, and then handed to every proof that uses the function, as a fact. {s2} Trusted skips the proof, but keeps the fact. The ensures becomes an axiom: here, that a duration is never negative, and never longer than the longest one Rust can hold.",
+    why: 'Trusted logic functions are where libraries state facts they cannot derive.',
+    svg: () => hd('Logic functions: an axiom') + rcode(40, 70, 700, DUR, { s: 15 }) +
+      t(760, rY(70, 15, 1) + 5, 'a duration, in nanoseconds', { s: 14, c: 'd' }) + t(760, rY(70, 15, 7) + 5, 'dead: no body', { s: 14, c: 'd' }) +
+      frag(1, box(40, 340, 220, 64, 's', { fo: 0.06, l: 'logic function', ls: 17 }) + arr(266, 372, 316, 372, 'd') + box(320, 340, 280, 64, 'g', { fo: 0.08, l: 'ensures proved once', ls: 17 }) + arr(606, 372, 656, 372, 'd') +
+        box(660, 340, 300, 64, 'g', { fo: 0.08, l: 'a fact for every proof', ls: 17 })) +
+      frag(2, line(330, 350, 590, 396, 'r', { sw: 3 }) + line(330, 396, 590, 350, 'r', { sw: 3 }) + t(460, 432, 'skipped', { a: 'middle', s: 17, c: 'r', w: 700 }) +
+        R_(660, 340, 300, 64, '#16181d', 1, { sw: 0, rx: 10 }) + box(660, 340, 300, 64, 'b', { fo: 0.1, l: 'an axiom', ls: 18 }) + t(810, 432, 'a fact no one proved', { a: 'middle', s: 17, c: 'b', w: 700 })) });
 
-  add({ s: 3, ti: 'The view operator', b: '4',
-    tech: 'Left: a fixed-width box "a : i64" with a ceiling line labelled i64::MAX = 9,223,372,036,854,775,807. Step 1: an @ arrow (teal) from the box to an endless number line on the right: "a@ : Int, a mathematical integer". Step 2: on the number line, "x < x + 1, always" in green; on the box side, "a + 1 can overflow" in rose. Step 3: caption "contracts do their arithmetic on the number line".',
-    mo: ['A machine integer has a ceiling.', '@ gives the plain number.', 'No overflow in the logic.', 'Contracts use the number line.'],
-    vo: "Notice the little at signs. An i64 is a machine integer: sixty-four bits, with a ceiling at about nine quintillion. {s1} The at sign is Creusot's view operator. It turns a Rust value into its mathematical meaning. For an i64, a at is an Int: an ordinary whole number, with no ceiling at all. {s2} On the number line, x is always less than x plus one. For machine integers that isn't true, because at the top, adding one overflows. {s3} So contracts do their arithmetic on the number line, where it behaves the way you'd expect, and that's why both sides of the ensures are viewed with at.",
-    why: 'Explains the one symbol a newcomer will trip over.',
-    svg: () => hd('The view operator @') +
-      box(60, 150, 200, 200, RU, { fo: 0.06 }) + line(60, 170, 260, 170, 'r', { sw: 3 }) + t(160, 160, 'i64::MAX', { a: 'middle', s: 14, c: 'r', m: 1 }) + t(160, 270, 'a : i64', { a: 'middle', s: 22, m: 1, w: 600 }) + cap(60, 380, '9,223,372,036,854,775,807') +
-      frag(1, arr(270, 250, 430, 250, 'c', { sw: 3 }) + t(350, 238, '@', { a: 'middle', s: 30, c: 'c', w: 800, m: 1 }) +
-        line(450, 250, 960, 250, 'c', { sw: 3 }) + [0, 1, 2, 3, 4, 5, 6].map(i => line(480 + i * 70, 242, 480 + i * 70, 258, 'c', { sw: 2 })).join('') + t(960, 236, '…', { a: 'end', s: 20, c: 'c' }) + t(450, 236, '…', { s: 20, c: 'c' }) +
-        t(600, 300, 'a@ : Int', { s: 22, m: 1, c: 'c', w: 600 }) + t(600, 328, 'a mathematical integer: no ceiling', { s: 16, c: 'd' })) +
-      frag(2, t(600, 380, 'x < x + 1, always', { s: 20, c: 'g', w: 700 }) + t(60, 420, 'a + 1 can overflow', { s: 18, c: 'r', w: 700 })) +
-      frag(3, box(300, 460, 600, 56, 'g', { fo: 0.08, l: 'contracts do their arithmetic on the number line', ls: 19 })) });
+  const ASM = ['#[ensures(b)]', 'pub fn assume(b: bool) {', '    #[trusted]', '    proof_assert! { b };', '}'];
+  add({ s: 2, ti: 'One assertion', b: '3',
+    tech: 'Left: a Rust panel from the test suite: #[ensures(b)] pub fn assume(b: bool) { #[trusted] proof_assert! { b }; }. Right: a card "proof_assert!" ⇒ "a goal, then a fact". Step 1: a blue card "#[trusted] proof_assert!" ⇒ "a fact only". Step 2: a rose band: "any caller of assume can assume anything" / "fine in a test; not in real code".',
+    mo: ['An assertion.', 'Trusted: a fact only.', 'Assume anything.'],
+    vo: "The smallest thing you can trust is a single assertion. An ordinary proof assert is a goal: the provers have to show it holds, and after that, it's a fact. {s1} Marked trusted, it's only a fact. Nobody checks it. {s2} This little function, from Creusot's own tests, puts that to work. Whatever boolean you pass in, it promises it's true. A caller can assume anything at all, which is exactly why something like this belongs in a test, and not in real code.",
+    why: 'The finest grain of trust, and how quickly it becomes dangerous.',
+    svg: () => hd('One assertion') + rcode(40, 80, 460, ASM, { s: 18 }) +
+      box(540, 80, 420, 76, 's', { fo: 0.05 }) + t(560, 112, 'proof_assert!', { s: 17, m: 1, c: 'c', w: 600 }) + t(560, 140, '⇒ a goal, then a fact', { s: 16 }) +
+      frag(1, box(540, 176, 420, 76, 'b', { fo: 0.08 }) + t(560, 208, '#[trusted] proof_assert!', { s: 17, m: 1, c: 'b', w: 600 }) + t(560, 236, '⇒ a fact only', { s: 16, c: 'b' })) +
+      frag(2, box(40, 300, 920, 100, 'r', { fo: 0.06 }) + t(500, 342, 'any caller of assume can assume anything', { a: 'middle', s: 22, c: 'r', w: 700 }) + t(500, 376, 'fine in a test; not in real code', { a: 'middle', s: 17, c: 'd' })) });
 
-  add({ s: 3, ti: 'Reading the contract', b: '4',
-    tech: 'Top: the two attribute lines (size 20). Step 1: below, the contract as one sentence, built in three coloured chunks: "for every a below i64::MAX" (gold) · "add_one(a) returns" (plain) · "a + 1, as a number" (green). Step 2: right, a mini terminal $ cargo build, and the two attribute lines greyed out beside it: "ordinary builds ignore contracts".',
-    mo: ['The contract.', 'As a sentence.', 'Ordinary builds ignore it.'],
-    vo: "Put together, the contract reads as one sentence. {s1} For every a that's below the maximum i64, add one returns a value which, as a number, is a plus one. That's a claim about every possible input at once. {s2} And it costs nothing at run time. When you build normally, with cargo build or cargo test, the attributes simply disappear. They only exist when Creusot compiles the crate.",
-    why: 'Turns the notation into a plain sentence, and removes a worry about run-time cost.',
-    svg: () => hd('Reading the contract') + rcode(40, 80, 600, TPL.slice(2, 4), { s: 20 }) +
-      frag(1, box(40, 200, 920, 110, 'p', { fo: 0.04 }) + t(64, 244, '{a|for every a below i64::MAX,}  add_one(a) returns', { s: 22, w: 600 }) + t(64, 286, '{g|a value that, as a number, is a + 1}', { s: 22, w: 600 })) +
-      frag(2, term(40, 350, 380, ['$ cargo build'], { title: 'a normal build' }) + rcode(460, 350, 500, TPL.slice(2, 4), { s: 17, dim: [0, 1] }) + t(460, 470, 'ordinary builds ignore the attributes', { s: 17, c: 'd', w: 600 })) });
+  /* ============ S3 · How a lie spreads ============ */
+  const LIE = ['#[trusted]', '#[ensures(result == 10u32)]', 'pub fn lie() -> u32 {', "    5 // I'm evil", '}', '', '#[ensures(result == 10u32)]', 'pub fn victim_of_lie() -> u32 {', '    lie()', '}'];
+  add({ s: 3, ti: 'A lie', b: '4',
+    tech: 'A Rust panel from Creusot\'s test suite: trusted lie() promising 10 and returning 5 ("I\'m evil"), then victim_of_lie() promising 10 and calling lie(). Step 1: the 5 boxed rose, label "returns 5: nobody checks". Step 2: a green ticket [victim_of_lie ensures] result == 10u32 with ✓. Step 3: a rose band "run it: victim_of_lie() returns 5" / "the proof was right, given its assumption; the assumption was false".',
+    mo: ['A false promise.', 'Nobody checks.', 'The caller proves.', 'And returns 5.'],
+    vo: "Now, the danger. This trusted function promises to return ten, and returns five. {s1} Creusot doesn't look, so it doesn't notice. {s2} Below it is an ordinary function, not trusted, that promises ten and just calls lie. Its proof goes through, because it believed the promise. {s3} Run it, and it returns five. The proof was right, given its assumption. The assumption was false. This exact pair is in Creusot's own test suite, among the tests that are expected to succeed.",
+    why: 'The whole risk of trust in one concrete, real example.',
+    svg: () => hd('A lie') + rcode(40, 70, 520, LIE, { s: 16 }) +
+      frag(1, markIn(40, 70, 16, 3, LIE[3], '5', 'r') + t(580, rY(70, 16, 3) + 5, 'returns 5: nobody checks', { s: 16, c: 'r', w: 600 })) +
+      frag(2, ticket(580, 210, '[victim_of_lie ensures]', 'result == 10u32', 'g', { w: 360 }) + check(912, 252, 'g', 28)) +
+      frag(3, box(40, 370, 920, 100, 'r', { fo: 0.06 }) + t(500, 410, 'run it: victim_of_lie() returns 5', { a: 'middle', s: 22, c: 'r', w: 700, m: 1 }) +
+        t(500, 446, 'the proof was right, given its assumption; the assumption was false', { a: 'middle', s: 16, c: 'd' })) });
 
-  add({ s: 3, ti: 'Pause: why less-than?', b: '4',
-    tech: 'Large gold question card: "requires(a@ < i64::MAX@) — why <, and not ≤?". The body a + 1 shown small as a hint. Ring top right. Step 1: answer card (green): "at a = i64::MAX, a + 1 overflows; < keeps a + 1 in range".',
+  add({ s: 3, ti: 'Pause: what follows from false?', b: '4',
+    tech: PAUSE + ' Card: #[trusted] #[ensures(false)] pub fn my_unverified_code() -> u32 { 0 }; question "After calling it, what can the caller prove?". Ring top right. Step 1: green answer card: "Anything." / "after the call the provers assume false, and every goal follows" / "innocent_victim \'proves\' it returns 10, and returns 5".',
     mo: ['The question; the ring counts down.', 'The answer.'],
-    vo: "A quick question. The precondition says a is strictly less than the maximum. Why less than, and not less than or equal? <gap 4> {s1} Because when a equals the maximum, a plus one doesn't fit in an i64. It would overflow: a panic in a debug build, a wrap-around in release. Strictly less than keeps a plus one in range, and that's exactly what the proof will need.",
-    why: 'Makes the viewer connect the precondition to the body before seeing the goals.',
-    svg: () => hd('Your turn') + pz() + box(100, 120, 800, 130, 'a', { fo: 0.07 }) + rl(130, 172, '#[requires(a@ < i64::MAX@)]', { s: 26 }) + t(130, 222, 'Why <, and not ≤?', { s: 24, w: 700 }) +
-      rcode(100, 280, 300, ['    a + 1'], { s: 20 }) + cap(420, 312, 'hint: the body') +
-      frag(1, box(100, 380, 800, 110, 'g', { fo: 0.08 }) + t(130, 424, 'at a = i64::MAX, a + 1 overflows', { s: 24, w: 700 }) + t(130, 464, '< keeps a + 1 in range', { s: 19, c: 'g', w: 600 })) });
+    vo: "So here's a question. A trusted function promises ensures false. After calling it, what can the caller prove? <gap 4> {s1} Anything at all. After the call, the provers may assume false, and from false, every goal follows. In the same test file, a function called innocent victim calls two of these, then proves that it returns ten, while actually returning five.",
+    why: 'The extreme case makes the rule memorable: the ensures of trusted code is believed without limit.',
+    svg: () => hd('Your turn') + pz() + rcode(100, 100, 800, ['#[trusted]', '#[ensures(false)]', 'pub fn my_unverified_code() -> u32 { 0 }'], { s: 20 }) +
+      t(100, 262, 'After calling it, what can the caller prove?', { s: 24, w: 700 }) +
+      frag(1, box(100, 300, 800, 160, 'g', { fo: 0.07 }) + t(130, 344, 'Anything.', { s: 28, c: 'g', w: 800 }) +
+        t(130, 384, 'after the call the provers assume false, and every goal follows', { s: 18 }) +
+        t(130, 420, "innocent_victim 'proves' it returns 10, and returns 5", { s: 16, c: 'd', m: 1 })) });
 
-  /* ============ S4 · Compile and prove ============ */
-  add({ s: 4, ti: 'Compile, then prove', b: '5',
-    tech: 'A terminal (wide): $ cargo creusot. Step 1: a blue progress bar "compile to Coma" fills. Step 2: a gold progress bar "prove" fills. Step 3: a green ✓ line; below the terminal, a green band "every function in the package meets its contract, for every input its precondition allows".',
-    mo: ['Run it.', 'Compile.', 'Prove.', 'What success means.'],
-    vo: "In the project directory, run cargo creusot. {s1} First it compiles the crate to Coma. {s2} Then it runs the provers on every goal. {s3} If that succeeds, you know that every function in the package meets its contract: for every argument that satisfies the precondition, the result satisfies the postcondition. Not for the inputs you tried. For all of them.",
-    why: 'The single command, and what its success actually guarantees.',
-    svg: () => hd('Compile, then prove') + term(40, 80, 920, ['$ cargo creusot', '', '', ''], { h: 190 }) +
-      frag(1, t(60, tY(80, 17, 1) + 4, 'compile to Coma', { s: 16, c: 'b', w: 600 }) + R_(260, tY(80, 17, 1) - 12, 400, 18, 'b', 0.5, { rx: 4, sw: 1 })) +
-      frag(2, t(60, tY(80, 17, 2) + 4, 'prove', { s: 16, c: 'a', w: 600 }) + R_(260, tY(80, 17, 2) - 12, 400, 18, 'a', 0.5, { rx: 4, sw: 1 })) +
-      frag(3, check(80, tY(80, 17, 3) + 8, 'g', 26) + t(104, tY(80, 17, 3) + 4, 'all goals proved', { s: 16, c: 'g', w: 700 }) +
-        box(40, 320, 920, 100, 'g', { fo: 0.08 }) + t(500, 362, 'every function meets its contract,', { a: 'middle', s: 22, w: 700 }) + t(500, 396, 'for every input its precondition allows', { a: 'middle', s: 20, c: 'g', w: 600 }) +
-        cap(40, 460, 'terminal output sketched', { s: 13 })) });
+  add({ s: 3, ti: 'Lies in logic reach further', b: '4',
+    tech: 'Left (blue header "trusted program function"): a caller drawn as three blocks: "before" (slate), "lie()" (blue), "after: poisoned" (rose); caption "only the code after each call". Step 1, right (blue header "trusted logic function"): an arrow to "an axiom" (blue), which fans out to four rose "proof" cards; caption "every proof that mentions it". Step 2: gold line "read trusted logic functions most carefully".',
+    mo: ['A lie in a program function.', 'A lie in a logic function.', 'Read those most carefully.'],
+    vo: "There's a difference in reach. A false promise on a trusted program function poisons the code after each call to it. {s1} A false ensures on a trusted logic function is an axiom. Any proof that mentions that function gets it, wherever it is, even when the proof is about something else entirely. {s2} So trusted logic functions deserve the closest reading of all.",
+    why: 'Distinguishes local from global damage.',
+    svg: () => hd('Lies in logic reach further') + box(40, 90, 440, 56, 'b', { fo: 0.08, l: 'trusted program function', ls: 18 }) +
+      box(40, 190, 130, 50, 's', { fo: 0.06, l: 'before', ls: 16 }) + box(184, 190, 110, 50, 'b', { fo: 0.12, l: 'lie()', ls: 16, lm: 1 }) + box(308, 190, 172, 50, 'r', { fo: 0.12, l: 'after: poisoned', ls: 16 }) +
+      t(260, 280, 'only the code after each call', { a: 'middle', s: 16, c: 'd' }) +
+      frag(1, box(520, 90, 440, 56, 'b', { fo: 0.08, l: 'trusted logic function', ls: 18 }) + arr(740, 150, 740, 182, 'd') + box(640, 186, 200, 46, 'b', { fo: 0.12, l: 'an axiom', ls: 17 }) +
+        [0, 1, 2, 3].map(i => arr(740, 236, 576 + i * 110, 282, 'd', { sw: 1.8 }) + box(526 + i * 110, 286, 100, 44, 'r', { fo: 0.1, l: 'proof', ls: 15 })).join('') +
+        t(740, 362, 'every proof that mentions it', { a: 'middle', s: 16, c: 'd' })) +
+      frag(2, t(500, 450, 'read trusted logic functions most carefully', { a: 'middle', s: 22, c: 'a', w: 700 })) });
 
-  add({ s: 4, ti: 'Two goals', b: '5',
-    tech: 'Left: the template (size 18). Right: two gold tickets: [integer overflow] "a + 1 fits in an i64" and [add_one ensures] "result@ == a@ + 1". Step 1: a gold arrow from the requires line to the overflow ticket: "this is what the precondition is for"; the ticket gets a green ✓. Step 2: an arrow from the ensures line to the second ticket; green ✓. Dim caption: "the goals, in outline".',
-    mo: ['Two things to prove.', 'No overflow, thanks to requires.', 'The promise itself.'],
-    vo: "What does it actually have to prove, for add one? Two things. {s1} First, that a plus one doesn't overflow. Machine arithmetic in Rust can overflow, so every addition becomes a goal. This is where the precondition earns its keep: because a is less than the maximum, a plus one fits. {s2} Second, the ensures: that the returned value, viewed as a number, is a plus one. Both go through, and the function is verified.",
-    why: 'Shows where each part of the contract is used.',
-    svg: () => {
-      const x = 40, y = 90, s = 17;
-      return hd('Two goals') + rcode(x, y, 460, TPL, { s }) +
-        ticket(600, 120, '[integer overflow]', 'a + 1 fits in an i64') + ticket(600, 260, '[add_one ensures]', 'result@ == a@ + 1', 'g') + cap(600, 360, 'the goals, in outline') +
-        frag(1, mark(x, y, s, 2, 0, 27, 'a') + arr(470, rY(y, s, 2), 594, 150, 'a', { sw: 2.4 }) + t(600, 212, 'uses the requires', { a: 'start', s: 14, c: 'a', w: 600 }) + check(930, 160, 'g', 30)) +
-        frag(2, mark(x, y, s, 3, 0, 29, 'g') + arr(470, rY(y, s, 3), 594, 290, 'g', { sw: 2.4 }) + check(930, 300, 'g', 30) + t(270, 350, 'verified', { a: 'middle', s: 26, c: 'g', w: 800 }));
-    } });
+  /* ============ S4 · Narrower trust ============ */
+  add({ s: 4, ti: 'Trusted traits', b: '5',
+    tech: 'Top left: a Rust panel, pub struct S; unsafe impl Send for S {}. Top right: a terminal sketch, error: Expected implementation of trait `Send` for `S` to be marked as `#[trusted]`. Step 1: below, the accepted version from the test suite: #[trusted] mod m { unsafe impl Send for super::S {} }, with a green ✓. Step 2: a rules card: "#[trusted] trait: every impl must be #[trusted]" · "Send and Sync: the same" · "#[trusted] impl of an ordinary trait: error".',
+    mo: ['Rejected.', 'Accepted, when trusted.', 'The rules.'],
+    vo: "Traits can be trusted too. Saying that a type is safe to send to another thread is a claim Creusot can't check. So an impl of Send is rejected, unless it's marked trusted. {s1} Here the impl sits in a trusted module, and that's accepted. {s2} The same goes for Sync, and for any trait you mark trusted yourself: every impl of it must be trusted. The other way round is an error too: a trusted impl of an ordinary trait.",
+    why: 'Fills in the trait case, with the exact rules the checker enforces.',
+    svg: () => hd('Trusted traits') + rcode(40, 80, 460, ['pub struct S;', '', 'unsafe impl Send for S {}'], { s: 18 }) +
+      term(520, 80, 440, ['{r|error}: Expected implementation of', '  trait `Send` for `S` to be marked', '  as `#[trusted]`'], { s: 15, title: 'cargo creusot · sketch' }) +
+      frag(1, rcode(40, 220, 460, ['pub struct S;', '', '#[trusted]', 'mod m {', '    unsafe impl Send for super::S {}', '}'], { s: 18 }) + check(460, 336, 'g', 30)) +
+      frag(2, box(520, 230, 440, 170, 'a', { fo: 0.06 }) + t(540, 270, '#[trusted] trait: every impl', { s: 16, w: 600 }) + t(540, 294, 'must be #[trusted]', { s: 16, w: 600 }) +
+        t(540, 334, 'Send and Sync: the same', { s: 16, w: 600 }) + t(540, 374, '#[trusted] impl of an ordinary trait: error', { s: 16, c: 'r', w: 600 })) });
 
-  add({ s: 4, ti: 'Where the files go', b: '5',
-    tech: 'A file tree under project-name/: verif/ · project_name_rlib/ · project_name/ · add_one.coma (dashed, slate: "rebuilt every run, git-ignored") · add_one/ · proof.json (solid, green: "the proofs found: kept"). Step 1: the .gitignore lines shown at right: target, *.coma, .why3find … with *.coma lit. Step 2: green note "Coma is regenerated; proof.json travels with your code".',
-    mo: ['Output goes under verif/.', 'Coma files are ignored by git.', 'The proofs are kept.'],
-    vo: "The output lands in a folder called verif. Each function gets its own Coma file, named after the crate and the function. Next to it is a proof dot json file, recording the proofs that were found. {s1} The git ignore file that new created leaves out the Coma files, because they're rebuilt from your Rust on every run. {s2} But it doesn't leave out proof dot json. The proofs travel with your code, so the next run, yours or a colleague's, can start from them.",
-    why: 'Explains the files a newcomer will see appear, and which ones matter.',
-    svg: () => hd('Where the files go') +
-      tree(60, 110, [['project-name/', 0], ['verif/', 1], ['project_name_rlib/', 2], ['project_name/', 3], ['add_one.coma', 4, 'rebuilt every run', 's'], ['add_one/', 4], ['proof.json', 5, 'the proofs found', 'g']], { tx: 330, lh: 40 }) +
-      frag(1, box(700, 110, 260, 180, 's', { fo: 0.05 }) + t(716, 136, '.gitignore', { s: 14, c: 'd', m: 1, w: 700 }) + ['target', '_creusot_erasure', '*.coma', '.why3find', '.cargo'].map((l, i) => t(716, 166 + i * 24, l, { s: 16, m: 1, c: l === '*.coma' ? 'a' : 'i' })).join('') + R_(710, 166 + 2 * 24 - 17, 100, 22, 'a', 0.2, { rx: 4, sw: 1.4 })) +
-      frag(2, box(60, 420, 900, 70, 'g', { fo: 0.08 }) + t(510, 464, 'Coma is regenerated; proof.json travels with your code', { a: 'middle', s: 21, w: 700 })) });
+  const ROSE = ['#[trusted(terminates)]', '#[ensures(result@ == 0)]', 'pub fn rose<T>(r: Rose<T>) -> usize {', '    for r in r.1 {', '        rose(r);', '    }', '    0', '}'];
+  add({ s: 4, ti: 'Trusting one thing', b: '5',
+    tech: 'Left: a Rust panel from the test suite: #[trusted(terminates)] #[ensures(result@ == 0)] pub fn rose<T>(r: Rose<T>) -> usize, which recurses over a tree with no variant and returns 0. Caption "Rose: a tree type · rose has no variant". Step 1: a blue card "trusted(terminates)": "termination: taken on trust" · "callable from check(terminates)". Step 2: a dashed blue card "trusted(ghost) · for ghost code", a dim card "trusted(positive(T)) · on types", caption "none of these on logic functions".',
+    mo: ['A recursive function.', 'Trust only termination.', 'The other narrow forms.'],
+    vo: "Plain trusted switches off everything. There are narrower forms that trust just one property. {s1} Trusted terminates says: believe that this function terminates. Creusot skips its termination check, and lets functions that must terminate, the ones marked check terminates, call it anyway. Rose, here, walks a tree recursively with no variant, so its termination can't be checked. {s2} There's a matching form for ghost code, and one about the type parameters of recursive types. None of them is allowed on logic functions.",
+    why: 'Shows that trust can be narrow, which is the safer default.',
+    svg: () => hd('Trusting one thing') + rcode(40, 80, 520, ROSE, { s: 16 }) + cap(40, 320, 'Rose: a tree type  ·  rose has no variant', { s: 15 }) +
+      frag(1, box(600, 80, 360, 120, 'b', { fo: 0.08 }) + t(620, 114, 'trusted(terminates)', { s: 18, m: 1, c: 'b', w: 700 }) + t(620, 148, 'termination: taken on trust', { s: 16 }) + t(620, 176, 'callable from check(terminates)', { s: 15, c: 'd' })) +
+      frag(2, box(600, 220, 360, 56, 'b', { fo: 0.04, dash: 1 }) + t(620, 254, 'trusted(ghost)  ·  for ghost code', { s: 15, w: 600 }) +
+        box(600, 290, 360, 56, 'd', { fo: 0.04 }) + t(620, 324, 'trusted(positive(T))  ·  on types', { s: 15, c: 'd', w: 600 }) + cap(600, 380, 'none of these on logic functions', { s: 15 })) });
 
-  /* ============ S5 · One step at a time ============ */
-  add({ s: 5, ti: 'The two halves, separately', b: '6',
-    tech: 'A switchboard with three rows, each a command and two lamps (compile, prove): cargo creusot (both lit) · --only=coma (compile lit: "fast: typechecks the contracts") · --only=prove (prove lit: "careful: Coma may be stale"). Rows land one by one.',
-    mo: ['Both halves.', 'Compile only.', 'Prove only.'],
-    vo: "The two halves can be run separately. Plain cargo creusot does both. {s1} With only equals coma, it just compiles. That's quick, and it's a good way to check that your contracts are well-formed, that they typecheck, before you wait for any provers. {s2} With only equals prove, it skips compiling and just runs the provers. Be careful there: if you've changed your Rust since the last compile, the provers are working on out-of-date Coma.",
-    why: 'The two flags people use day to day, with their trade-offs.',
-    svg: () => {
-      const lamp = (x, y, on, c) => C_(x, y, 14, on ? c : 'k', on ? 0.6 : 0.1, { sw: 2 });
-      const row = (cmd, a, b, note, nc, i) => { const y = 150 + i * 100; return t(60, y + 6, cmd, { s: 21, m: 1, w: 600 }) + lamp(560, y, a, 'b') + lamp(660, y, b, 'a') + t(720, y + 6, note, { s: 16, c: nc, w: 600 }); };
-      return hd('The two halves, separately') + t(560, 110, 'compile', { a: 'middle', s: 14, c: 'b', w: 700 }) + t(660, 110, 'prove', { a: 'middle', s: 14, c: 'a', w: 700 }) +
-        row('cargo creusot', 1, 1, 'both', 'd', 0) + frag(1, row('cargo creusot --only=coma', 1, 0, 'fast: typechecks contracts', 'b', 1)) + frag(2, row('cargo creusot --only=prove', 0, 1, 'careful: Coma may be stale', 'r', 2));
-    } });
-
-  add({ s: 5, ti: 'Just one function', b: '6',
-    tech: 'Top: a grid of eight Coma cards (add_one, sum_up_to, head, …) under verif/. Step 1: $ cargo creusot add_one: only the add_one card lights gold. Step 2: three accepted forms listed: a name (add_one) · a pattern (project_name::*) · a path (verif/…/add_one.coma); dim note "several at once works too".',
-    mo: ['Many functions, many files.', 'Pick one by name.', 'Names, patterns or paths.'],
-    vo: "In a real crate there are many functions, and so many Coma files. Proving all of them every time gets slow. {s1} You can name what you want: cargo creusot add one runs the proof search just for that function. {s2} The argument can be a plain name, a pattern with a star, like everything in a module, or the full path to a Coma file under verif. You can give several at once.",
-    why: 'How to keep the edit–prove loop fast.',
-    svg: () => {
-      const N = ['add_one', 'sum_up_to', 'head', 'gnome_sort', 'push', 'pop_front', 'len', 'swap'];
-      return hd('Just one function') + N.map((n, i) => box(40 + (i % 4) * 230, 90 + Math.floor(i / 4) * 70, 210, 54, 's', { fo: 0.05, l: n + '.coma', ls: 15, lm: 1 })).join('') +
-        frag(1, R_(40, 90, 210, 54, 'a', 0.25, { rx: 10, sw: 2.6 }) + term(40, 250, 520, ['$ cargo creusot add_one'])) +
-        frag(2, t(600, 270, 'a name', { s: 15, c: 'd', w: 700 }) + t(600, 294, 'add_one', { s: 18, m: 1 }) + t(600, 330, 'a pattern', { s: 15, c: 'd', w: 700 }) + t(600, 354, 'project_name::*', { s: 18, m: 1 }) +
-          t(600, 390, 'a path', { s: 15, c: 'd', w: 700 }) + t(600, 414, 'verif/…/add_one.coma', { s: 18, m: 1 }) + cap(600, 460, 'several at once works too'));
-    } });
-
-  /* ============ S6 · When a proof fails ============ */
-  add({ s: 6, ti: 'Break it on purpose', b: '7',
-    tech: 'Left: the template with the ensures line changed to result@ == a@ + 2 (the 2 in rose). Step 1: terminal $ cargo creusot ends with a rose ✗ "1 goal unproved" (sketch). Step 2: the two tickets: [integer overflow] (green ✓) and [add_one ensures] with a blue "?".',
-    mo: ['A wrong promise.', 'The run fails.', 'One goal is stuck.'],
-    vo: "Let's break it, to see what failure looks like. Change the ensures to say the result is a plus two. The code still adds one, so the promise is now false. {s1} Run cargo creusot, and this time it fails. {s2} Not everything failed, though. Each goal is proved or not on its own, so you can see exactly which one is stuck.",
-    why: 'A failing proof, made on purpose, so the IDE has something to show.',
-    svg: () => {
-      const B = TPL.slice(); B[3] = '#[ensures(result@ == a@ + 2)]';
-      return hd('Break it on purpose') + rcode(40, 80, 460, B, { s: 17 }) + markIn(40, 80, 17, 3, B[3], '2', 'r') +
-        frag(1, term(40, 320, 460, ['$ cargo creusot', '{r|✗ 1 goal unproved}'], { title: 'terminal · sketch' })) +
-        frag(2, ticket(560, 120, '[integer overflow]', 'a + 1 fits in an i64', 'a') + check(900, 160, 'g', 30) +
-          ticket(560, 240, '[add_one ensures]', 'result@ == a@ + 2', 'b') + t(900, 290, '?', { a: 'middle', s: 34, c: 'b', w: 800 }));
-    } });
-
-  add({ s: 6, ti: 'Pause: which goal still proves?', b: '7',
-    tech: 'Gold question card: "With ensures(result@ == a@ + 2), which goal still proves?" Two tickets as options below, unmarked. Ring top right. Step 1: [integer overflow] gets a green ✓ and the note "body and precondition unchanged: a + 1 still fits"; [add_one ensures] stays "?".',
+  add({ s: 4, ti: 'Pause: still checked?', b: '5',
+    tech: PAUSE + ' Card: #[trusted(terminates)] #[ensures(result@ == 0)] pub fn rose<T>(r: Rose<T>) -> usize { … }; question "Is its ensures still proved?". Step 1: green answer card: "Yes: only termination is trusted" / "rose is not a trusted item: the generated Coma has module M_rose, with goals" / "the ensures is one of them".',
     mo: ['The question; the ring counts down.', 'The answer.'],
-    vo: "So, which of the two goals still goes through? <gap 4> {s1} The overflow goal. The body still computes a plus one, and the precondition still says a is below the maximum, so the addition still fits. Only the promise about the result is wrong, so only the ensures goal fails.",
-    why: 'Shows that goals are independent, and that a failure points at a specific claim.',
-    svg: () => hd('Your turn') + pz() + box(100, 110, 800, 110, 'a', { fo: 0.07 }) + rl(130, 156, '#[ensures(result@ == a@ + 2)]', { s: 24 }) + t(130, 200, 'Which goal still proves?', { s: 24, w: 700 }) +
-      ticket(100, 260, '[integer overflow]', 'a + 1 fits in an i64', 'a', { w: 380 }) + ticket(520, 260, '[add_one ensures]', 'result@ == a@ + 2', 'b', { w: 380 }) +
-      frag(1, check(450, 300, 'g', 34) + t(870, 304, '?', { a: 'middle', s: 32, c: 'b', w: 800 }) +
-        box(100, 370, 800, 100, 'g', { fo: 0.08 }) + t(130, 410, '[integer overflow] still proves', { s: 22, w: 700 }) + t(130, 446, 'body and precondition unchanged: a + 1 still fits', { s: 18, c: 'g', w: 600 })) });
+    vo: "A question. Rose is marked trusted terminates, and promises to return zero. Is that promise still checked? <gap 4> {s1} Yes. Trusted terminates takes only termination on trust. Rose isn't a trusted item, so it gets its own module and its own goals, and the ensures is one of them.",
+    why: 'Separates narrow trust from plain trusted.',
+    svg: () => hd('Your turn') + pz() + rcode(100, 90, 620, ['#[trusted(terminates)]', '#[ensures(result@ == 0)]', 'pub fn rose<T>(r: Rose<T>) -> usize { … }'], { s: 19 }) +
+      t(100, 250, 'Is its ensures still proved?', { s: 24, w: 700 }) +
+      frag(1, box(100, 290, 800, 160, 'g', { fo: 0.07 }) + t(130, 332, 'Yes: only termination is trusted', { s: 24, c: 'g', w: 800 }) +
+        t(130, 372, 'rose is not a trusted item: the generated Coma has module M_rose,', { s: 17 }) + t(130, 398, 'with goals', { s: 17 }) + t(130, 430, 'the ensures is one of them', { s: 16, c: 'd' })) });
 
-  add({ s: 6, ti: 'Looking inside with -i', b: '7',
-    tech: 'Top: terminal $ cargo creusot add_one -i. Step 1: a three-pane window sketch titled "Why3 IDE": left pane a goal tree (add_one › [integer overflow] ✓, [add_one ensures] ?); top-right pane "Task" with hypothesis a@ < i64::MAX@ and the goal line ⊢ a@ + 1 = a@ + 2 (rose); bottom-right pane "messages". Step 2: caption "-i opens only when a proof fails".',
-    mo: ['Ask for the IDE.', 'Goals, the task, messages.', 'Only on failure.'],
-    vo: "To see why, add dash i. {s1} When a proof fails, this opens the Why3 IDE on that function. On the left is the tree of goals: proved ones get a green tick, unproved ones a question mark. Click the stuck goal, and the top right shows its task: what may be assumed, like the precondition, and what has to be shown. Here that's a plus one equals a plus two, which is plainly false. The bottom right shows messages from the provers. {s2} If everything proves, dash i doesn't open anything. It's only there for failures.",
-    why: 'The main tool for understanding a failed proof.',
-    svg: () => hd('Looking inside with -i') + term(40, 70, 560, ['$ cargo creusot add_one -i']) +
-      frag(1, R_(40, 160, 920, 340, 's', 0.04, { rx: 10, sw: 1.6 }) + t(56, 184, 'Why3 IDE', { s: 13, c: 'd', w: 700 }) + line(330, 196, 330, 490, 's', { sw: 1.4 }) + line(330, 400, 950, 400, 's', { sw: 1.4 }) +
-        t(56, 226, 'add_one', { s: 16, m: 1 }) + check(76, 264, 'g', 20) + t(96, 262, '[integer overflow]', { s: 14, m: 1 }) + t(76, 298, '?', { a: 'middle', s: 20, c: 'b', w: 800 }) + t(96, 296, '[add_one ensures]', { s: 14, m: 1, c: 'b', w: 700 }) + R_(50, 278, 270, 28, 'b', 0.12, { rx: 4, sw: 1.2 }) +
-        t(346, 226, 'Task', { s: 14, c: 'd', w: 700 }) + t(346, 266, 'a@ < i64::MAX@', { s: 18, m: 1, c: 'a' }) + t(346, 300, 'a@ + 1 = a@ + 2', { s: 18, m: 1, c: 'r', w: 700 }) + t(346, 336, 'assume above the line, show below it', { s: 14, c: 'd' }) + line(346, 280, 600, 280, 'd', { sw: 1.2 }) +
-        t(346, 426, 'messages', { s: 14, c: 'd', w: 700 }) + t(346, 456, 'provers: unknown / timeout', { s: 14, m: 1, c: 'd' })) +
-      frag(2, t(640, 110, '-i opens only on failure', { s: 19, c: 'b', w: 700 })) });
+  /* ============ S5 · Keeping it small ============ */
+  const LINT = ['#![deny(creusot::trusted_code)]', '', '#[trusted]', '#[ensures(result == 1i32)]', 'fn foo() -> i32 { 1i32 }', '', '#[allow(creusot::trusted_code)]', '#[trusted]', '#[ensures(is_two(result))]', 'pub fn bar() -> i32 { foo() + 1 }'];
+  add({ s: 5, ti: 'Find every one', b: '6',
+    tech: 'Left: a Rust panel trimmed from a test: #![deny(creusot::trusted_code)], a trusted foo, then #[allow(creusot::trusted_code)] on a trusted bar. Label by the first line: "the lint: off by default". Step 1: foo\'s #[trusted] boxed rose; a terminal sketch: error: used the `#[trusted]` attribute --> trusted_code.rs:6:1. Step 2: the allow line boxed green, label "accepted: on purpose".',
+    mo: ['Deny the lint.', 'Every use is an error.', 'Allow it where you mean it.'],
+    vo: "So how do you keep trust under control? First, know where it is. Creusot has a lint for exactly this, called trusted code. It's off by default. Deny it at the top of your crate, {s1} and every trusted attribute becomes an error, with its location. {s2} Where you really mean it, allow the lint on that one item. Now every trusted thing in the crate is listed, and each one is a choice someone made on purpose.",
+    why: 'The practical tool for auditing trust.',
+    svg: () => hd('Find every one') + rcode(40, 70, 560, LINT, { s: 16 }) + t(620, rY(70, 16, 0) + 5, 'the lint: off by default', { s: 15, c: 'd' }) +
+      frag(1, markIn(40, 70, 16, 2, LINT[2], '#[trusted]', 'r') + term(620, 130, 340, ['{r|error}: used the', '  `#[trusted]` attribute', ' --> trusted_code.rs:6:1'], { s: 14, title: 'cargo creusot · sketch' })) +
+      frag(2, markIn(40, 70, 16, 6, LINT[6], LINT[6], 'g') + t(620, rY(70, 16, 7) + 5, 'accepted: on purpose', { s: 16, c: 'g', w: 600 })) });
 
-  add({ s: 6, ti: '--ide-always and --replay', b: '7',
-    tech: 'Two cards. Left (blue): $ cargo creusot add_one --ide-always: "open the IDE even if it proves; exactly one file". Step 1: right (slate): $ … --ide-always --replay: "re-check the saved proofs; no new search, proof.json unchanged"; a green line "for a proof you are still fixing".',
-    mo: ['Open it anyway.', 'Skip the search.'],
-    vo: "Two more options. Dash dash ide always opens the IDE even when the proof succeeds, handy for looking around. It needs to pick out exactly one Coma file, so name one function. {s1} And when you know a proof will fail and you're working on it, searching from scratch after every change is slow. Dash dash replay skips the search. It just re-checks the proofs saved in proof dot json, without looking for new ones, and without updating the file.",
-    why: 'The two flags for working on a stubborn proof.',
-    svg: () => hd('Two more options') +
-      box(40, 100, 440, 300, 'b', { fo: 0.06 }) + t(60, 140, '--ide-always', { s: 22, m: 1, c: 'b', w: 700 }) + term(56, 166, 408, ['$ cargo creusot add_one --ide-always'], { s: 14 }) +
-      t(60, 270, 'opens the IDE even if it proves', { s: 17 }) + t(60, 300, 'must match exactly one Coma file', { s: 17, c: 'd' }) +
-      frag(1, box(520, 100, 440, 300, 's', { fo: 0.06 }) + t(540, 140, '--replay', { s: 22, m: 1, c: 's', w: 700 }) + term(536, 166, 408, ['$ cargo creusot add_one --replay'], { s: 14 }) +
-        t(540, 270, 're-checks the proofs in proof.json', { s: 17 }) + t(540, 300, 'no new search, file left unchanged', { s: 17, c: 'd' }) + t(540, 360, 'for a proof you are still fixing', { s: 16, c: 'g', w: 600 })) });
+  const SPAWN = ['#[requires(…)]', '#[ensures(…)]', '#[trusted]', 'pub fn spawn<F, T>(f: F) -> JoinHandle<T>', 'where …', '{', '    ::std::thread::spawn(|| f(Tokens::new()))', '}'];
+  add({ s: 5, ti: 'Thin, and tested', b: '6',
+    tech: 'Left: Creusot\'s library\'s trusted thread spawn wrapper, contract elided: the body is one line, ::std::thread::spawn(|| f(Tokens::new())). Captions "Creusot\'s library: its thread spawn wrapper", "one line of body; the contract does the work". Step 1: right, a unit test: #[test] fn lie_keeps_its_promise() { assert_eq!(lie(), 10); }, then a rose "✗ left: 5, right: 10" and "cargo test: caught at once". Step 2: a gold band "your proofs also rest on the library\'s trusted parts".',
+    mo: ['Keep it thin.', 'Test it.', 'The library counts too.'],
+    vo: "Second, keep each trusted piece thin. Creusot's own library does this. Its version of thread spawn is trusted, but the body is a single line around the standard one, and the contract does the real work. There's little to read, and little to get wrong. {s1} Third, test it. A trusted function is still ordinary Rust, so a unit test can check its promise. This one catches lie straight away. {s2} And remember that your proofs rest on the library's trusted parts, as well as your own.",
+    why: 'Turns the risk into habits: thin wrappers, tests, awareness of the library.',
+    svg: () => hd('Thin, and tested') + rcode(40, 70, 500, SPAWN, { s: 15 }) + markIn(40, 70, 15, 6, SPAWN[6], SPAWN[6].trim(), 'b') +
+      cap(40, 300, "Creusot's library: its thread spawn wrapper", { s: 15 }) + cap(40, 326, 'one line of body; the contract does the work', { s: 15 }) +
+      frag(1, rcode(570, 70, 390, ['#[test]', 'fn lie_keeps_its_promise() {', '    assert_eq!(lie(), 10);', '}'], { s: 15 }) +
+        t(570, 216, '✗  left: 5, right: 10', { s: 16, m: 1, c: 'r', w: 600 }) + cap(570, 244, 'cargo test: caught at once', { s: 15 })) +
+      frag(2, box(40, 380, 920, 80, 'a', { fo: 0.06 }) + t(500, 428, "your proofs also rest on the library's trusted parts", { a: 'middle', s: 22, c: 'a', w: 700 })) });
 
-  /* ============ S7 · Existing projects ============ */
-  add({ s: 7, ti: 'An existing project', b: '8',
-    tech: 'Left: an existing tree my-crate/ · Cargo.toml · src/ · lib.rs · parser.rs. Step 1: $ cargo creusot init (terminal above); Cargo.toml gets a green diff line "+ creusot-std = …"; why3find.json and .gitignore appear (green "+"); src/ gets a dim "untouched". Step 2: a gold note: "add use creusot_std::prelude::*; where you write contracts". Step 3: a dim card at the bottom: "older projects with why3session.xml: cargo creusot why3 ide FILE: does not recompile; prefer -i".',
-    mo: ['A crate you already have.', 'init adds what Creusot needs.', 'Then import the prelude.', 'The older workflow.'],
-    vo: "You don't have to start from scratch. In a crate you already have, run cargo creusot init. {s1} It adds creusot std to your dependencies, and creates why3find dot json and a git ignore file if they're missing. Your source files are left alone. {s2} So the one thing to add yourself is the prelude import, at the top of any file where you write contracts. {s3} You may also meet an older workflow, in projects that keep why3 session files: cargo creusot why3 ide, with a file. That just opens the IDE on whatever Coma is there, without recompiling, so with current Creusot, dash i is the better choice.",
-    why: 'Adding Creusot to real code, and recognising the legacy command.',
-    svg: () => hd('An existing project') + term(40, 74, 420, ['$ cargo creusot init']) +
-      tree(60, 180, [['my-crate/', 0], ['Cargo.toml', 1], ['src/', 1], ['lib.rs', 2], ['parser.rs', 2]], { lh: 36 }) +
-      frag(1, t(250, 216, '+ creusot-std = …', { s: 16, m: 1, c: 'g', w: 600 }) + t(82, 360, '+ why3find.json', { s: 17, m: 1, c: 'g', w: 600 }) + t(82, 392, '+ .gitignore', { s: 17, m: 1, c: 'g', w: 600 }) + t(250, 252, 'untouched', { s: 15, c: 'd' })) +
-      frag(2, box(500, 170, 460, 110, 'a', { fo: 0.07 }) + t(520, 204, 'add where you write contracts:', { s: 16, c: 'a', w: 700 }) + rl(520, 246, 'use creusot_std::prelude::*;', { s: 18 })) +
-      frag(3, box(40, 440, 920, 70, 's', { fo: 0.04 }) + t(60, 470, 'older projects (why3session.xml):  cargo creusot why3 ide FILE', { s: 16, m: 1, c: 'd' }) + t(60, 496, 'opens the IDE without recompiling; prefer cargo creusot -i', { s: 15, c: 'd' })) });
-
-  /* ============ S8 · The editor ============ */
-  add({ s: 8, ti: 'Contracts in the editor', b: '9',
-    tech: 'A settings panel ".vscode/settings.json" (mono, size 14): rust-analyzer.check.overrideCommand: ["cargo","creusot","--only=coma","--","--message-format=json"] and rust-analyzer.cargo.extraEnv: RUSTUP_TOOLCHAIN "nightly-2026-10-26", RUSTFLAGS "--cfg creusot --cfg feature=\\"creusot\\"". Step 1: glosses beside each key: "on save, run Creusot\'s compiler" (blue) · "see contracts as Creusot does" (teal); the nightly date gets a dim tag "yours: cargo creusot version". Step 2: a mini editor: #[ensures(reslt@ == a@ + 1)] with a red squiggle under reslt and "cannot find value" (sketch). Step 3: dim footnotes: "rustup only, not under Nix" · "only in Creusot projects".',
-    mo: ['Two settings.', 'What each one does.', 'Errors as you type.', 'Two caveats.'],
-    vo: "Last, the editor. Rust analyzer can check your contracts as you work, with two settings. {s1} The first replaces the check that runs on save with Creusot's compiler, in only coma mode, so contracts get typechecked too. The second sets the environment so the editor sees the crate the way Creusot does: Creusot's nightly toolchain, and the creusot config flag. The nightly in the example will differ from yours: cargo creusot version tells you which one. {s2} With that in place, a typo in a contract is underlined as soon as you save. {s3} Two caveats: the toolchain setting assumes rustup, so it doesn't work under Nix, and you'll want this only in projects that use Creusot.",
-    why: 'Faster feedback on contracts without running the provers.',
-    svg: () => {
-      const J = ['"rust-analyzer.check.overrideCommand": [', '  "cargo", "creusot", "--only=coma", "--", "--message-format=json"', '],', '"rust-analyzer.cargo.extraEnv": {', '  "RUSTUP_TOOLCHAIN": "nightly-2026-10-26",', '  "RUSTFLAGS": "--cfg creusot --cfg feature=\\"creusot\\""', '}'];
-      return hd('Contracts in the editor') + codeL(40, 74, 640, J.map(l => '  ' + l), { s: 14, title: '.vscode/settings.json' }) +
-        frag(1, t(700, 120, 'on save: Creusot\'s', { s: 16, c: 'b', w: 700 }) + t(700, 142, 'compiler, not cargo check', { s: 16, c: 'b', w: 700 }) + t(700, 214, 'see the crate the way', { s: 16, c: 'c', w: 700 }) + t(700, 236, 'Creusot does', { s: 16, c: 'c', w: 700 }) +
-          t(700, 268, 'nightly: yours from', { s: 14, c: 'd' }) + t(700, 288, 'cargo creusot version', { s: 14, c: 'd', m: 1 })) +
-        frag(2, R_(40, 320, 640, 90, 's', 0.04, { rx: 10, sw: 1.6 }) + rl(60, 360, '#[ensures(reslt@ == a@ + 1)]', { s: 18 }) + PA('M160 368 q 5 5 10 0 t 10 0 t 10 0 t 10 0 t 10 0 t 10 0', 'r', { sw: 2 }) + t(60, 396, 'error: cannot find value `reslt` (sketch)', { s: 14, c: 'r', m: 1 })) +
-        frag(3, cap(40, 460, 'rustup only: not under Nix  ·  turn it on only in Creusot projects', { s: 16 }));
-    } });
-
-  /* ============ S9 · Outro ============ */
-  add({ s: 9, ti: 'The loop', b: '10',
-    tech: 'A loop of four stations around a circle: write a contract (gold) → cargo creusot (blue) → ✓ (green) or ✗ (rose) → -i (blue): look at the goal → fix the code or the contract → back to the start. Stations land one by one.',
-    mo: ['Write a contract.', 'Run cargo creusot.', 'A tick, or a goal to inspect.', 'Fix, and go round again.'],
-    vo: "So that's the whole loop. Write a contract above a function. {s1} Run cargo creusot. {s2} If you get a tick, you're done. If not, add dash i, and look at the goal that's stuck. {s3} Then fix whichever is wrong, the code or the contract, and go round again.",
-    why: 'The working loop in one picture.',
-    svg: () => {
-      const cx = 500, cy = 300, r = 170, S = [['write a contract', 'a', -90], ['cargo creusot', 'b', 0], ['✓, or ✗ then -i', 'g', 90], ['fix code or contract', 'r', 180]];
-      const at = a => [cx + r * Math.cos(a * Math.PI / 180), cy + r * Math.sin(a * Math.PI / 180)];
-      const st = ([l, c, a]) => { const [x, y] = at(a); return R_(x - 120, y - 30, 240, 60, '#16181d', 1, { sw: 0, rx: 8 }) + box(x - 120, y - 30, 240, 60, c, { fo: 0.1, l, ls: 18 }); };
-      return hd('The loop') + C_(cx, cy, r, 'k', 0, { sw: 2, dash: 1 }) + st(S[0]) + S.slice(1).map((s, i) => frag(i + 1, st(s))).join('');
-    } });
-
-  add({ s: 9, ti: 'What a tick means', b: '10',
-    tech: 'The template again, small, with a big green ✓ beside it. Step 1: the sentence "for every a below i64::MAX, add_one(a) = a + 1" in green, and under it "every input, not a sample". Step 2: title card "Plus One, Proved".',
-    mo: ['A green tick.', 'What it means.', 'Plus one, proved.'],
-    vo: "And when you do get the tick, remember what it means. {s1} Not that add one worked on the inputs you tried, but that for every a the precondition allows, it returns a plus one. Every input, not a sample. {s2} Plus one, proved.",
-    why: 'Closes on the guarantee, in one sentence.',
-    svg: () => rcode(40, 60, 460, TPL, { s: 17 }) + check(620, 210, 'g', 110) +
-      frag(1, t(500, 370, 'for every a below i64::MAX, add_one(a) = a + 1', { a: 'middle', s: 24, c: 'g', w: 700 }) + t(500, 410, 'every input, not a sample', { a: 'middle', s: 19, c: 'd' })) +
-      frag(2, t(500, 500, 'Plus One, Proved', { a: 'middle', s: 50, c: 'g', w: 800 })) });
+  /* ============ S6 · Outro ============ */
+  add({ s: 6, ti: 'What a tick means', b: '6',
+    tech: 'A big green ✓ and the sentence "if everything trusted is right, the rest is right". Step 1: four pills: keep it small · list it: the lint · test it · read it twice. Step 2: title card "Taken on Trust".',
+    mo: ['A tick, with a condition.', 'Four habits.', 'Taken on Trust.'],
+    vo: "So a green tick always comes with a condition. It says: if everything trusted is right, then the rest is right. {s1} Keep the trusted part small, list it with the lint, test it, and read it twice. {s2} Taken on trust, but only where you chose.",
+    why: 'Closes on the precise meaning of a proof that rests on trust.',
+    svg: () => check(500, 150, 'g', 90) + t(500, 230, 'if everything trusted is right,', { a: 'middle', s: 28, w: 700 }) + t(500, 270, 'the rest is right', { a: 'middle', s: 28, c: 'g', w: 700 }) +
+      frag(1, [['keep it small', 'b'], ['list it: the lint', 'a'], ['test it', 'g'], ['read it twice', 'v']].map(([l, c], i) => box(55 + i * 230, 320, 200, 50, c, { fo: 0.08, l, ls: 17 })).join('')) +
+      frag(2, t(500, 480, 'Taken on Trust', { a: 'middle', s: 50, c: 'b', w: 800 })) });
 
   // numbering and timing: d defaults to an estimate from the narration (2.55 words a second, plus gaps, plus 2 s)
   let start = 0;

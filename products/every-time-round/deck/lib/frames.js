@@ -1,9 +1,9 @@
-/* Storyboard data for "Plus One, Proved": one entry per frame.
-   s: section index · d: seconds on screen (estimated from the narration when left out) · b: outline beat ids (OUTLINE.md §§ 1–10)
+/* Storyboard data for "Every Time Round": one entry per frame.
+   s: section index · d: seconds on screen (estimated from the narration when left out) · b: outline beat ids (OUTLINE.md §§ 1–9)
    mo: motion steps; mo[0] is the opening state, mo[n] follows the n-th fragment
    vo: the narration as recorded, with {sN} cues (step N appears there) and <gap 4> for pause beats
    svg: () => sketch in a 1000 x 562.5 viewBox
-   The video stands alone: it never mentions a guide, documentation or section names. */
+   The video stands alone: it never mentions a guide, documentation, a tutorial or section names. */
 (function (G) {
   const D = G.SB_DRAW;
   const { t, box, pill, arr, line, frag, fragOut, check, cross, ring, doc, person,
@@ -11,15 +11,14 @@
 
   const SECTIONS = [
     { id: 'S0', name: 'Cold open', fam: 'in' },
-    { id: 'S1', name: 'What Creusot does', fam: 'pe' },
-    { id: 'S2', name: 'A new project', fam: 'em' },
-    { id: 'S3', name: 'The contract', fam: 'se' },
-    { id: 'S4', name: 'Compile and prove', fam: 'ac' },
-    { id: 'S5', name: 'One step at a time', fam: 'ge' },
-    { id: 'S6', name: 'When a proof fails', fam: 'tr' },
-    { id: 'S7', name: 'Existing projects', fam: 'er' },
-    { id: 'S8', name: 'The editor', fam: 'pe' },
-    { id: 'S9', name: 'Outro', fam: 'in' },
+    { id: 'S1', name: 'Contracts, in one frame', fam: 'pe' },
+    { id: 'S2', name: 'The contract', fam: 'em' },
+    { id: 'S3', name: 'Four ways out', fam: 'se' },
+    { id: 'S4', name: 'Loop invariants', fam: 'ac' },
+    { id: 'S5', name: 'Reading the goals', fam: 'ge' },
+    { id: 'S6', name: 'Completing the invariant', fam: 'tr' },
+    { id: 'S7', name: 'A for loop', fam: 'er' },
+    { id: 'S8', name: 'Outro', fam: 'in' },
   ];
 
   const F = [];
@@ -68,273 +67,303 @@
   // a goal ticket: a label like [integer overflow] and what it checks
   const ticket = (x, y, lab, sub, c = 'a', o = {}) => box(x, y, o.w || 300, 64, c, { fo: 0.08, rx: 6, dash: o.dash }) + t(x + 14, y + 27, lab, { s: 16, m: 1, c, w: 700 }) + t(x + 14, y + 51, sub, { s: 14, m: 1, c: 'i' });
 
+
+  // the loop, as first written
+  const W = ['pub fn sum_up_to(n: u64) -> u64 {', '    let mut sum = 0;', '    let mut i = 0;', '    while i < n {', '        i += 1;', '        sum += i;', '    }', '    sum', '}'];
   const TPL = ['use creusot_std::prelude::*;', '', '#[requires(a@ < i64::MAX@)]', '#[ensures(result@ == a@ + 1)]', 'pub fn add_one(a: i64) -> i64 {', '    a + 1', '}'];
+  const REQ = '#[requires(n@ * (n@ + 1) / 2 <= u64::MAX@)]', ENS = '#[ensures(result@ == n@ * (n@ + 1) / 2)]';
+  // a line of n dots per row: the triangle 1 + 2 + … + n
+  const tri = (x0, y0, n, sp, r, c, o = {}) => { let s = ''; for (let k = 1; k <= n; k++) for (let j = 0; j < k; j++) s += C_(x0 + j * sp, y0 + (k - 1) * sp, r, c, 0.85, { sw: 0 }); return s; };
+  // a number line, not to scale: 0 · 1,000 · 6,074,000,999 · u64::MAX
+  const NX = [[60, '0'], [160, '1,000'], [700, '6,074,000,999'], [940, 'u64::MAX']];
+  const nline = y => line(60, y, 940, y, 'd', { sw: 2 }) + NX.map(([x, l]) => line(x, y - 8, x, y + 8, 'd', { sw: 2 }) + t(x, y + 32, l, { a: 'middle', s: 14, m: 1, c: 'd' })).join('') + cap(940, y + 58, 'not to scale', { a: 'end', s: 13 });
+  const seg = (x1, x2, y, c, o = {}) => line(x1, y, x2, y, c, { sw: 7, ...o });
 
   /* ============ S0 · Cold open ============ */
-  add({ s: 0, ti: 'A test checks the inputs you thought of', b: '1',
-    tech: 'Left: a test card, assert_eq!(add_one(2), 3) with a green ✓. Right: a cloud of grey dots labelled with sample inputs (0, −7, 41, 1,000,000 …) and one rose dot at the far edge labelled i64::MAX. Step 1: a contract card slides over the cloud: "for every a with a < max: result = a + 1". Step 2: all grey dots turn green; a gold fence closes off the rose dot, labelled "the precondition".',
-    mo: ['One test, one input.', 'A contract speaks about every input.', 'Every allowed input is covered.'],
-    vo: "Here's a unit test. It calls add one with two, and checks that the answer is three. It passes. But it only tells you about the input two. What about zero, or minus seven, or a million? And what about the very largest number an i64 can hold? {s1} A contract says what the function does for every input at once. For every a below the maximum, the result is a plus one. {s2} If a tool can prove that, every allowed input is covered, including the ones you'd never think to test. The edge case isn't forgotten either: the contract fences it off on purpose. That tool, for Rust, is Creusot.",
-    why: 'The gap between testing and proving, on the exact function the video will verify.',
+  add({ s: 0, ti: 'A loop, and a test', b: '1',
+    tech: 'Left: sum_up_to(n: u64) -> u64 with a while loop (Rust panel). Right: a test card, #[test] assert_eq!(sum_up_to(4), 10) with a green ✓ and "1 + 2 + 3 + 4 = 10". Step 1: a gold card "for every n: result = 1 + 2 + … + n", and a dim row of other inputs: 0 · 7 · 1,000 · six billion · ?. Step 2: a blue band: "a loop: the prover needs to know what it keeps true, each time round".',
+    mo: ['A loop, and one test.', 'A contract covers every n.', 'A loop needs one more thing.'],
+    vo: "Here's a function that adds up the whole numbers from one to n, with a loop. And here's a test: sum up to four should be ten, because one plus two plus three plus four is ten. It passes. {s1} But a test checks one input. A contract can say what the answer is for every n at once, and Creusot can prove it. {s2} This time, though, the function has a loop. Before a prover can check a loop, it needs one more ingredient, and that ingredient is what this video is about.",
+    why: 'The function the whole video proves, and the new problem: a loop.',
+    svg: () => rcode(40, 70, 470, W, { s: 17 }) +
+      box(560, 70, 400, 130, 'g', { fo: 0.06 }) + rl(580, 112, '#[test]', { s: 16 }) + rl(580, 144, 'assert_eq!(sum_up_to(4), 10);', { s: 16 }) + check(930, 185, 'g', 28) + cap(580, 180, '1 + 2 + 3 + 4 = 10') +
+      frag(1, box(560, 230, 400, 64, 'a', { fo: 0.12 }) + t(580, 270, 'for every n:  result = 1 + 2 + … + n', { s: 18, w: 700 }) + cap(560, 330, '0  ·  7  ·  1,000  ·  six billion  ·  ?', { s: 16 })) +
+      frag(2, box(40, 400, 920, 100, 'b', { fo: 0.07 }) + t(500, 442, 'a loop: the prover needs to know what it keeps true', { a: 'middle', s: 22, w: 700 }) + t(500, 476, 'each time round', { a: 'middle', s: 18, c: 'b' })) });
+
+  add({ s: 0, ti: 'Title: Every Time Round', b: '1',
+    tech: 'Title "Every Time Round" large; subtitle "Proving a loop with Creusot". Step 1: five numbered stops joined by arrows: 1 the contract · 2 overflow · 3 the invariant · 4 reading the goals · 5 a for loop.',
+    mo: ['Every Time Round.', 'Five stops.'],
+    vo: "In this video we'll prove that loop. {s1} We'll write its contract, decide what to do about overflow, find the invariant the loop needs, read the goals the prover gets stuck on, and finally switch to a for loop.",
+    why: 'A road map with five stops.',
     svg: () => {
-      const pts = [[640, 160, '0'], [720, 230, '−7'], [600, 300, '41'], [800, 170, '2'], [690, 360, '1,000,000'], [840, 300, '−3'], [770, 400, '12']];
-      const dot = ([x, y, l], c) => C_(x, y, 7, c, 0.8, { sw: 0 }) + t(x + 12, y + 5, l, { s: 14, c: 'd' });
-      return box(40, 140, 400, 120, 'g', { fo: 0.06 }) + rl(64, 188, 'assert_eq!(add_one(2), 3);', { s: 18 }) + check(410, 230, 'g', 30) + cap(40, 290, 'a test: one input') +
-        pts.map(p => fragOut(2, dot(p, 'd'))).join('') + C_(930, 470, 8, 'r', 0.9, { sw: 0 }) + t(985, 500, 'i64::MAX', { a: 'end', s: 15, c: 'r', m: 1 }) +
-        frag(1, box(540, 60, 420, 64, 'a', { fo: 0.12 }) + t(560, 100, 'for every a < max:  result = a + 1', { s: 19, w: 700 })) +
-        frag(2, pts.map(p => dot(p, 'g')).join('') + PA('M880 520 Q 870 440 960 430', 'a', { sw: 3 }) + t(870, 545, 'the precondition', { a: 'end', s: 15, c: 'a', w: 600 }));
+      const stops = [['the contract', 'g'], ['overflow', 'r'], ['the invariant', 'a'], ['reading the goals', 'b'], ['a for loop', 'v']];
+      return t(500, 160, 'Every Time Round', { a: 'middle', s: 62, w: 800 }) + t(500, 206, 'Proving a loop with Creusot', { a: 'middle', s: 22, c: 'd' }) +
+        frag(1, stops.map(([s, c], i) => C_(100 + i * 200, 320, 26, c, 0.18, { sw: 2.2 }) + t(100 + i * 200, 329, String(i + 1), { a: 'middle', s: 22, c, w: 800 }) +
+          t(100 + i * 200, 384, s, { a: 'middle', s: 17, w: 600 }) + (i ? arr(100 + (i - 1) * 200 + 32, 320, 100 + i * 200 - 32, 320, 'd', { sw: 2 }) : '')).join(''));
     } });
 
-  add({ s: 0, ti: 'Title: Plus One, Proved', b: '1',
-    tech: 'Title "Plus One, Proved" large; subtitle "A first proof with Creusot". Step 1: four numbered stops joined by arrows: 1 a new project · 2 the contract · 3 cargo creusot · 4 when a proof fails.',
-    mo: ['Plus One, Proved.', 'Four stops.'],
-    vo: "In this video we'll take one tiny function all the way to a proof. {s1} We'll make a new project, read its contract line by line, run the one command that proves it, and then break it on purpose, to see what a failing proof looks like and how to inspect it.",
-    why: 'A road map with four stops.',
+  /* ============ S1 · Contracts, in one frame ============ */
+  add({ s: 1, ti: 'Contracts, in one frame', b: '2',
+    tech: 'The add_one example (Rust panel): requires line lit gold, ensures line lit green, labels right: "requires: what the caller promises" (gold), "ensures: what the function promises back" (green), "result: the value returned" (lilac, small). Step 1: teal band "a@ — a viewed as an Int: no ceiling, no overflow". Step 2: green band "proved = holds for every input the precondition allows".',
+    mo: ['Requires and ensures.', 'The view.', 'What proved means.'],
+    vo: "First, a quick recap of contracts. A contract sits above a function as attributes. Requires is the precondition: what every caller must promise. Ensures is the postcondition: what the function promises back, where result stands for the value returned. {s1} The at sign is the view operator. It turns a machine integer into a mathematical integer, an Int, which has no ceiling and never overflows, so a contract's arithmetic is exact. {s2} And when cargo creusot succeeds, the postcondition holds for every input the precondition allows.",
+    why: 'Just enough of the contract language to read the rest of the video.',
+    svg: () => hd('Contracts, in one frame') + rcode(40, 80, 470, TPL, { s: 17 }) + markIn(40, 80, 17, 2, TPL[2], TPL[2], 'a') + markIn(40, 80, 17, 3, TPL[3], TPL[3], 'g') +
+      t(540, 163, 'requires: what the caller promises', { s: 17, c: 'a', w: 700 }) + t(540, 188, 'ensures: what the function promises back', { s: 17, c: 'g', w: 700 }) + t(540, 212, 'result: the value returned', { s: 15, c: 'v' }) +
+      frag(1, box(40, 310, 920, 76, 'c', { fo: 0.06 }) + t(64, 357, 'a@', { s: 28, m: 1, c: 'c', w: 700 }) + t(130, 343, 'a viewed as an Int', { s: 19, w: 700 }) + t(130, 371, 'no ceiling, no overflow: the arithmetic is exact', { s: 16, c: 'd' })) +
+      frag(2, box(40, 410, 920, 70, 'g', { fo: 0.08 }) + t(500, 453, 'proved = holds for every input the precondition allows', { a: 'middle', s: 20, w: 700 })) });
+
+  /* ============ S2 · The contract ============ */
+  add({ s: 2, ti: 'Triangular numbers', b: '3',
+    tech: 'Left: green dots in a staircase, rows of 1, 2, 3, 4 (a triangle of 10). Right: "1 + 2 + 3 + 4 = 10". Step 1: a second, teal triangle fills the rest of a 4 × 5 rectangle (dashed outline); "two triangles: 4 × 5 = 20", "one triangle: 20 / 2 = 10". Step 2: gold card "1 + 2 + … + n = n (n + 1) / 2", caption "always whole: n or n + 1 is even".',
+    mo: ['A triangle of ten.', 'Two triangles make a rectangle.', 'The formula.'],
+    vo: "So what should the contract say? Adding up one to n gives the triangular numbers. Stack one dot, then two, then three, then four, and you get a triangle of ten dots. {s1} Put a second copy next to it, upside down, and the two together make a rectangle, four by five: twenty dots. So the triangle is half of that. {s2} In general, the sum is n times n plus one, over two. And since either n or n plus one is even, that's always a whole number.",
+    why: 'Where the formula in the postcondition comes from.',
     svg: () => {
-      const stops = [['a new project', 'b'], ['the contract', 'a'], ['cargo creusot', 'g'], ['when a proof fails', 'r']];
-      return t(500, 160, 'Plus One, Proved', { a: 'middle', s: 62, w: 800 }) + t(500, 206, 'A first proof with Creusot', { a: 'middle', s: 22, c: 'd' }) +
-        frag(1, stops.map(([s, c], i) => C_(155 + i * 230, 320, 26, c, 0.18, { sw: 2.2 }) + t(155 + i * 230, 329, String(i + 1), { a: 'middle', s: 22, c, w: 800 }) +
-          t(155 + i * 230, 384, s, { a: 'middle', s: 18, w: 600 }) + (i ? arr(155 + (i - 1) * 230 + 32, 320, 155 + i * 230 - 32, 320, 'd', { sw: 2 }) : '')).join(''));
+      let fill = ''; for (let k = 1; k <= 4; k++) for (let j = k; j <= 4; j++) fill += C_(120 + j * 50, 140 + (k - 1) * 50, 15, 'c', 0.6, { sw: 0 });
+      return hd('Triangular numbers') + tri(120, 140, 4, 50, 15, 'g') + t(520, 170, '1 + 2 + 3 + 4 = 10', { s: 26, m: 1 }) +
+        frag(1, fill + R_(92, 112, 256, 206, 'd', 0, { rx: 10, sw: 1.4, dash: 1 }) + t(520, 230, 'two triangles:  4 × 5 = 20', { s: 22 }) + t(520, 268, 'one triangle:  20 / 2 = 10', { s: 22 })) +
+        frag(2, box(470, 330, 490, 120, 'a', { fo: 0.1 }) + t(715, 380, '1 + 2 + … + n  =  n (n + 1) / 2', { a: 'middle', s: 23, m: 1, w: 700 }) + t(715, 425, 'always whole: n or n + 1 is even', { a: 'middle', s: 17, c: 'd' }));
     } });
 
-  /* ============ S1 · What Creusot does ============ */
-  add({ s: 1, ti: 'Rust in, goals out', b: '2',
-    tech: 'A conveyor: a Rust crate (rust orange) → creusot-rustc (blue machine) → Coma files (slate cards in a tray labelled verif/). Step 1: Why3 cuts each Coma file into small gold tickets labelled "goals" (verification conditions). Step 2: Why3find hands the tickets to five prover chips (Alt-Ergo, Z3, CVC5, CVC4, Colibri2); green ticks come back. Step 3: caption "all of it: cargo creusot".',
-    mo: ['Rust compiled to Coma.', 'Coma becomes goals.', 'Provers check the goals.', 'One command.'],
-    vo: "First, what Creusot actually does. It compiles your Rust crate with its own compiler into Coma, a language designed for verification, from a platform called Why3. {s1} Why3 turns the Coma code into verification conditions: small logical goals, each saying that one thing in your code is right. {s2} A tool called Why3find hands those goals to automatic provers, Alt-Ergo, Z3, CVC5 and others, which try to prove them. {s3} You don't run any of these by hand. One command does the whole thing: cargo creusot.",
-    why: 'The pipeline, so later commands and file names make sense.',
-    svg: () => hd('Rust in, goals out') +
-      box(40, 120, 150, 80, RU, { fo: 0.1, l: 'Rust crate', ls: 19 }) + arr(196, 160, 236, 160, 'd', { sw: 2.4 }) + box(240, 120, 190, 80, 'b', { fo: 0.1, l: 'creusot-rustc', ls: 18, lm: 1 }) + arr(436, 160, 476, 160, 'd', { sw: 2.4 }) +
-      R_(480, 104, 180, 112, 's', 0.05, { rx: 8, sw: 1.6 }) + [0, 1, 2].map(i => R_(494 + i * 50, 122, 40, 52, 's', 0.15, { rx: 4, sw: 1.4 }) + t(514 + i * 50, 154, 'C', { a: 'middle', s: 15, c: 's', w: 700 })).join('') + t(570, 204, 'verif/  ·  Coma', { a: 'middle', s: 14, c: 'd', m: 1 }) +
-      frag(1, arr(666, 160, 706, 160, 'd', { sw: 2.4 }) + t(686, 146, 'Why3', { a: 'middle', s: 13, c: 'd', w: 700 }) + [0, 1, 2, 3].map(i => R_(712 + (i % 2) * 64, 118 + Math.floor(i / 2) * 46, 56, 36, 'a', 0.15, { rx: 4, sw: 1.6 }) + t(740 + (i % 2) * 64, 141 + Math.floor(i / 2) * 46, 'goal', { a: 'middle', s: 13, c: 'a', w: 700 })).join('') + cap(712, 230, 'verification conditions')) +
-      frag(2, arr(790, 260, 790, 296, 'd', { sw: 2.4 }) + t(806, 284, 'Why3find', { s: 14, c: 'd', w: 700 }) +
-        ['Alt-Ergo', 'Z3', 'CVC5', 'CVC4', 'Colibri2'].map((p, i) => box(300 + i * 134, 310, 120, 54, 'v', { fo: 0.1, l: p, ls: 16 }) + check(360 + i * 134, 396, 'g', 26)).join('')) +
-      frag(3, box(250, 440, 500, 70, 'g', { fo: 0.08 }) + t(500, 484, 'all of it:  cargo creusot', { a: 'middle', s: 24, m: 1, w: 700 })) });
+  add({ s: 2, ti: 'The postcondition', b: '3',
+    tech: 'Left: the loop with an ensures line above it (green highlight): #[ensures(result@ == n@ * (n@ + 1) / 2)]. Step 1: terminal (sketch) $ cargo creusot --only=coma → green "✓ compiles", caption "the contract is well-formed". Step 2: terminal (sketch) $ cargo creusot → rose "✗ goals unproved", caption "too naive, so far".',
+    mo: ['The postcondition.', 'It compiles.', 'It does not prove.'],
+    vo: "So the postcondition says: the result, viewed as an Int, equals n times n plus one, over two, all in exact arithmetic. {s1} Running cargo creusot with only equals coma just compiles. That's a quick way to check the contract is well-formed: it typechecks, and it refers to things that exist. {s2} But the full run fails. As it stands, the contract is too naive.",
+    why: 'The first contract, and the first failure.',
+    svg: () => { const L = [ENS, ...W]; return hd('The postcondition') + rcode(40, 80, 470, L, { s: 16 }) + markIn(40, 80, 16, 0, L[0], L[0], 'g') +
+      frag(1, term(540, 90, 420, ['$ cargo creusot --only=coma', '{g|✓ compiles}'], { title: 'terminal · sketch' }) + cap(540, 210, 'the contract is well-formed: it typechecks')) +
+      frag(2, term(540, 260, 420, ['$ cargo creusot', '{r|✗ goals unproved}'], { title: 'terminal · sketch' }) + cap(540, 380, 'too naive, so far')); } });
 
-  add({ s: 1, ti: 'Getting the tools', b: '2',
-    tech: 'Three route cards: "./INSTALL script" (clone the repo, run it; builds a local Opam switch, downloads provers) · "Nix" (nix shell github:creusot-rs/creusot, or a flake) · "by hand" (cargo install, Opam for why3, provers in a bin folder). Step 1: a terminal: $ cargo creusot version, with a dim sketch of its output: Creusot, its nightly toolchain, why3, why3find, provers.',
-    mo: ['Three ways to install.', 'Check what you have.'],
-    vo: "To install it, there are three routes. A script in the Creusot repository sets up everything, including the provers. If you use Nix, you can get a shell with Creusot in it, with no checkout at all. Or you can install each piece by hand. {s1} Whichever you choose, cargo creusot version tells you what you've got: the Creusot version, the nightly Rust toolchain it uses, and the versions of its tools.",
-    why: 'Installation in one frame; the rest of the video assumes it is done.',
-    svg: () => {
-      const R = [['./INSTALL', 'one script: Why3, Why3find,', 'provers, all in a local switch', 'b'], ['Nix', 'a shell with Creusot in it,', 'no checkout needed', 'v'], ['by hand', 'cargo install, Opam for Why3,', 'provers in a bin folder', 'd']];
-      return hd('Getting the tools') + R.map(([a, b, c, k], i) => box(40 + i * 310, 90, 290, 130, k, { fo: 0.07 }) + t(60 + i * 310, 130, a, { s: 22, c: k, w: 800, m: i === 0 }) + t(60 + i * 310, 170, b, { s: 15 }) + t(60 + i * 310, 194, c, { s: 15 })).join('') +
-        frag(1, term(40, 270, 620, ['$ cargo creusot version', '{d|Creusot … · toolchain nightly-…}', '{d|why3 … · why3find … · provers …}']) + cap(680, 330, 'output sketched: versions vary', { s: 14 }));
-    } });
-
-  /* ============ S2 · A new project ============ */
-  add({ s: 2, ti: 'cargo creusot new', b: '3',
-    tech: 'Left: a terminal, $ cargo creusot new project-name. Step 1: right, a file tree grows: project-name/ · Cargo.toml ("depends on creusot-std") · why3find.json ("prover settings: leave it") · .gitignore · src/ · lib.rs ("an example with a contract", gold). Step 2: dim line "options: --main · --tests · --no-std".',
-    mo: ['One command.', 'A ready project.', 'A few options.'],
-    vo: "Now a project. Run cargo creusot new, with a name. {s1} You get a directory with that name, holding an ordinary Rust library, set up for Creusot. Cargo dot toml depends on creusot std, the library that provides contracts. why3find dot json holds settings for the provers: it's best left alone. There's a git ignore file. And source lib dot rs already contains an example function, with a contract. {s2} If you want a main file, a test suite, or a no std crate, there are flags for those too.",
-    why: 'What the starting point looks like on disk.',
-    svg: () => hd('A new project') + term(40, 90, 440, ['$ cargo creusot new project-name']) +
-      frag(1, tree(520, 110, [['project-name/', 0], ['Cargo.toml', 1, 'depends on creusot-std'], ['why3find.json', 1, 'prover settings: leave it'], ['.gitignore', 1, ''], ['src/', 1], ['lib.rs', 2, 'an example, with a contract', 'a']], { tx: 210 })) +
-      frag(2, cap(40, 470, 'options:  --main  ·  --tests  ·  --no-std', { s: 17 })) });
-
-  /* ============ S3 · The contract ============ */
-  add({ s: 3, ti: 'The example', b: '4',
-    tech: 'A Rust panel (size 22) with the generated src/lib.rs, 7 lines. Step 1: the use line lit slate: "brings in the contract attributes". Step 2: the requires line lit gold, label right "what every caller must promise". Step 3: the ensures line lit green, label "what the function promises back"; result lit lilac: "the return value". Step 4: the body lit plain: "the code itself: unchanged Rust".',
-    mo: ['The generated file.', 'The import.', 'The precondition.', 'The postcondition.', 'The code.'],
-    vo: "Here's the file you get. {s1} The first line imports Creusot's prelude, which brings in the contract attributes. Without it, they won't compile. {s2} Then the contract, as two attributes on the function. Requires is the precondition: what every caller must promise before calling. {s3} Ensures is the postcondition: what the function promises back. In it, result means the value the function returns. {s4} And below that, the function itself, which is completely ordinary Rust: it returns a plus one.",
-    why: 'Names each part of the contract before reading it.',
-    svg: () => {
-      const x = 40, y = 90, s = 22, lab = (k, txt, c) => t(640, rY(y, s, k) + 7, txt, { s: 17, c, w: 700 });
-      return hd('The example') + rcode(x, y, 580, TPL, { s }) + t(x, 82, 'src/lib.rs', { s: 14, c: 'd', m: 1 }) +
-        frag(1, mark(x, y, s, 0, 0, 29, 's') + lab(0, 'brings in the attributes', 's')) +
-        frag(2, mark(x, y, s, 2, 0, 27, 'a') + lab(2, 'what every caller must promise', 'a')) +
-        frag(3, mark(x, y, s, 3, 0, 29, 'g') + lab(3, 'what the function promises back', 'g') + t(640, rY(y, s, 3) + 31, 'result: the value returned', { s: 15, c: 'v', w: 600 })) +
-        frag(4, mark(x, y, s, 5, 4, 9, 'i', 16, 0.1) + lab(5, 'ordinary Rust', 'i'));
-    } });
-
-  add({ s: 3, ti: 'The view operator', b: '4',
-    tech: 'Left: a fixed-width box "a : i64" with a ceiling line labelled i64::MAX = 9,223,372,036,854,775,807. Step 1: an @ arrow (teal) from the box to an endless number line on the right: "a@ : Int, a mathematical integer". Step 2: on the number line, "x < x + 1, always" in green; on the box side, "a + 1 can overflow" in rose. Step 3: caption "contracts do their arithmetic on the number line".',
-    mo: ['A machine integer has a ceiling.', '@ gives the plain number.', 'No overflow in the logic.', 'Contracts use the number line.'],
-    vo: "Notice the little at signs. An i64 is a machine integer: sixty-four bits, with a ceiling at about nine quintillion. {s1} The at sign is Creusot's view operator. It turns a Rust value into its mathematical meaning. For an i64, a at is an Int: an ordinary whole number, with no ceiling at all. {s2} On the number line, x is always less than x plus one. For machine integers that isn't true, because at the top, adding one overflows. {s3} So contracts do their arithmetic on the number line, where it behaves the way you'd expect, and that's why both sides of the ensures are viewed with at.",
-    why: 'Explains the one symbol a newcomer will trip over.',
-    svg: () => hd('The view operator @') +
-      box(60, 150, 200, 200, RU, { fo: 0.06 }) + line(60, 170, 260, 170, 'r', { sw: 3 }) + t(160, 160, 'i64::MAX', { a: 'middle', s: 14, c: 'r', m: 1 }) + t(160, 270, 'a : i64', { a: 'middle', s: 22, m: 1, w: 600 }) + cap(60, 380, '9,223,372,036,854,775,807') +
-      frag(1, arr(270, 250, 430, 250, 'c', { sw: 3 }) + t(350, 238, '@', { a: 'middle', s: 30, c: 'c', w: 800, m: 1 }) +
-        line(450, 250, 960, 250, 'c', { sw: 3 }) + [0, 1, 2, 3, 4, 5, 6].map(i => line(480 + i * 70, 242, 480 + i * 70, 258, 'c', { sw: 2 })).join('') + t(960, 236, '…', { a: 'end', s: 20, c: 'c' }) + t(450, 236, '…', { s: 20, c: 'c' }) +
-        t(600, 300, 'a@ : Int', { s: 22, m: 1, c: 'c', w: 600 }) + t(600, 328, 'a mathematical integer: no ceiling', { s: 16, c: 'd' })) +
-      frag(2, t(600, 380, 'x < x + 1, always', { s: 20, c: 'g', w: 700 }) + t(60, 420, 'a + 1 can overflow', { s: 18, c: 'r', w: 700 })) +
-      frag(3, box(300, 460, 600, 56, 'g', { fo: 0.08, l: 'contracts do their arithmetic on the number line', ls: 19 })) });
-
-  add({ s: 3, ti: 'Reading the contract', b: '4',
-    tech: 'Top: the two attribute lines (size 20). Step 1: below, the contract as one sentence, built in three coloured chunks: "for every a below i64::MAX" (gold) · "add_one(a) returns" (plain) · "a + 1, as a number" (green). Step 2: right, a mini terminal $ cargo build, and the two attribute lines greyed out beside it: "ordinary builds ignore contracts".',
-    mo: ['The contract.', 'As a sentence.', 'Ordinary builds ignore it.'],
-    vo: "Put together, the contract reads as one sentence. {s1} For every a that's below the maximum i64, add one returns a value which, as a number, is a plus one. That's a claim about every possible input at once. {s2} And it costs nothing at run time. When you build normally, with cargo build or cargo test, the attributes simply disappear. They only exist when Creusot compiles the crate.",
-    why: 'Turns the notation into a plain sentence, and removes a worry about run-time cost.',
-    svg: () => hd('Reading the contract') + rcode(40, 80, 600, TPL.slice(2, 4), { s: 20 }) +
-      frag(1, box(40, 200, 920, 110, 'p', { fo: 0.04 }) + t(64, 244, '{a|for every a below i64::MAX,}  add_one(a) returns', { s: 22, w: 600 }) + t(64, 286, '{g|a value that, as a number, is a + 1}', { s: 22, w: 600 })) +
-      frag(2, term(40, 350, 380, ['$ cargo build'], { title: 'a normal build' }) + rcode(460, 350, 500, TPL.slice(2, 4), { s: 17, dim: [0, 1] }) + t(460, 470, 'ordinary builds ignore the attributes', { s: 17, c: 'd', w: 600 })) });
-
-  add({ s: 3, ti: 'Pause: why less-than?', b: '4',
-    tech: 'Large gold question card: "requires(a@ < i64::MAX@) — why <, and not ≤?". The body a + 1 shown small as a hint. Ring top right. Step 1: answer card (green): "at a = i64::MAX, a + 1 overflows; < keeps a + 1 in range".',
+  add({ s: 2, ti: 'Pause: why can’t it be proved?', b: '3',
+    tech: 'Gold question card: the ensures line, and "Why can’t this be proved yet?". Hint box: "sum += i;" and "hint: sum is a u64". Ring top right. Step 1: answer card (green): "a big n: the true sum is bigger than u64::MAX", "so sum += i overflows", "largest n whose sum fits: 6,074,000,999". ' + PAUSE,
     mo: ['The question; the ring counts down.', 'The answer.'],
-    vo: "A quick question. The precondition says a is strictly less than the maximum. Why less than, and not less than or equal? <gap 4> {s1} Because when a equals the maximum, a plus one doesn't fit in an i64. It would overflow: a panic in a debug build, a wrap-around in release. Strictly less than keeps a plus one in range, and that's exactly what the proof will need.",
-    why: 'Makes the viewer connect the precondition to the body before seeing the goals.',
-    svg: () => hd('Your turn') + pz() + box(100, 120, 800, 130, 'a', { fo: 0.07 }) + rl(130, 172, '#[requires(a@ < i64::MAX@)]', { s: 26 }) + t(130, 222, 'Why <, and not ≤?', { s: 24, w: 700 }) +
-      rcode(100, 280, 300, ['    a + 1'], { s: 20 }) + cap(420, 312, 'hint: the body') +
-      frag(1, box(100, 380, 800, 110, 'g', { fo: 0.08 }) + t(130, 424, 'at a = i64::MAX, a + 1 overflows', { s: 24, w: 700 }) + t(130, 464, '< keeps a + 1 in range', { s: 19, c: 'g', w: 600 })) });
+    vo: "Before fixing it, a question. Why can't this contract be proved as it stands? <gap 4> {s1} Because of overflow. sum is a u64, and for a big enough n, the true sum is larger than the biggest u64. Then sum plus equals i overflows, and the function never returns that answer. The cutoff is just over six billion: n can be at most 6,074,000,999 before the sum stops fitting.",
+    why: 'Makes the viewer find the overflow before the four fixes.',
+    svg: () => hd('Your turn') + pz() + box(100, 100, 800, 110, 'a', { fo: 0.07 }) + rl(130, 146, ENS, { s: 22 }) + t(130, 190, 'Why can’t this be proved yet?', { s: 24, w: 700 }) +
+      box(100, 235, 280, 54, RU, { fo: 0.06 }) + rl(124, 270, 'sum += i;', { s: 20 }) + cap(400, 268, 'hint: sum is a u64') +
+      frag(1, box(100, 320, 800, 160, 'g', { fo: 0.08 }) + t(130, 362, 'a big n: the true sum is bigger than u64::MAX', { s: 22, w: 700 }) + t(130, 400, 'so sum += i overflows', { s: 19, c: 'g' }) +
+        t(130, 444, 'largest n whose sum fits: 6,074,000,999', { s: 18, m: 1 })) });
 
-  /* ============ S4 · Compile and prove ============ */
-  add({ s: 4, ti: 'Compile, then prove', b: '5',
-    tech: 'A terminal (wide): $ cargo creusot. Step 1: a blue progress bar "compile to Coma" fills. Step 2: a gold progress bar "prove" fills. Step 3: a green ✓ line; below the terminal, a green band "every function in the package meets its contract, for every input its precondition allows".',
-    mo: ['Run it.', 'Compile.', 'Prove.', 'What success means.'],
-    vo: "In the project directory, run cargo creusot. {s1} First it compiles the crate to Coma. {s2} Then it runs the provers on every goal. {s3} If that succeeds, you know that every function in the package meets its contract: for every argument that satisfies the precondition, the result satisfies the postcondition. Not for the inputs you tried. For all of them.",
-    why: 'The single command, and what its success actually guarantees.',
-    svg: () => hd('Compile, then prove') + term(40, 80, 920, ['$ cargo creusot', '', '', ''], { h: 190 }) +
-      frag(1, t(60, tY(80, 17, 1) + 4, 'compile to Coma', { s: 16, c: 'b', w: 600 }) + R_(260, tY(80, 17, 1) - 12, 400, 18, 'b', 0.5, { rx: 4, sw: 1 })) +
-      frag(2, t(60, tY(80, 17, 2) + 4, 'prove', { s: 16, c: 'a', w: 600 }) + R_(260, tY(80, 17, 2) - 12, 400, 18, 'a', 0.5, { rx: 4, sw: 1 })) +
-      frag(3, check(80, tY(80, 17, 3) + 8, 'g', 26) + t(104, tY(80, 17, 3) + 4, 'all goals proved', { s: 16, c: 'g', w: 700 }) +
-        box(40, 320, 920, 100, 'g', { fo: 0.08 }) + t(500, 362, 'every function meets its contract,', { a: 'middle', s: 22, w: 700 }) + t(500, 396, 'for every input its precondition allows', { a: 'middle', s: 20, c: 'g', w: 600 }) +
-        cap(40, 460, 'terminal output sketched', { s: 13 })) });
+  /* ============ S3 · Four ways out ============ */
+  add({ s: 3, ti: 'A simple bound', b: '4',
+    tech: 'Top: Rust panel with #[requires(n@ < 1000)] (gold highlight), the ensures line and the signature. Middle: a number line, not to scale: 0 · 1,000 · 6,074,000,999 · u64::MAX. Step 1: green segment 0–1,000 "allowed"; a dashed grey stretch 1,000–6,074,000,999 "turned away, but would work"; rose segment after it "overflows".',
+    mo: ['Keep n small.', 'What it lets in.'],
+    vo: "There are several ways out. The simplest is a precondition that keeps n small: say, n below a thousand. {s1} That rules out overflow with lots of room to spare. But it also turns away nearly every input that would have worked fine: everything from a thousand up to six billion.",
+    why: 'The easy fix, and its cost.',
+    svg: () => { const L = ['#[requires(n@ < 1000)]', ENS, 'pub fn sum_up_to(n: u64) -> u64 { … }']; return hd('A simple bound') + rcode(40, 80, 560, L, { s: 18 }) + markIn(40, 80, 18, 0, L[0], 'n@ < 1000', 'a') + nline(300) +
+      frag(1, seg(60, 160, 300, 'g') + t(110, 270, 'allowed', { a: 'middle', s: 16, c: 'g', w: 700 }) + seg(160, 700, 300, 'd', { sw: 3, dash: 1 }) + t(430, 270, 'turned away, but would work', { a: 'middle', s: 16, c: 'd' }) +
+        seg(700, 940, 300, 'r') + t(820, 270, 'overflows', { a: 'middle', s: 16, c: 'r', w: 700 }) + cap(60, 440, 'easy to prove  ·  rules out almost every input that works', { s: 17 })); } });
 
-  add({ s: 4, ti: 'Two goals', b: '5',
-    tech: 'Left: the template (size 18). Right: two gold tickets: [integer overflow] "a + 1 fits in an i64" and [add_one ensures] "result@ == a@ + 1". Step 1: a gold arrow from the requires line to the overflow ticket: "this is what the precondition is for"; the ticket gets a green ✓. Step 2: an arrow from the ensures line to the second ticket; green ✓. Dim caption: "the goals, in outline".',
-    mo: ['Two things to prove.', 'No overflow, thanks to requires.', 'The promise itself.'],
-    vo: "What does it actually have to prove, for add one? Two things. {s1} First, that a plus one doesn't overflow. Machine arithmetic in Rust can overflow, so every addition becomes a goal. This is where the precondition earns its keep: because a is less than the maximum, a plus one fits. {s2} Second, the ensures: that the returned value, viewed as a number, is a plus one. Both go through, and the function is verified.",
-    why: 'Shows where each part of the contract is used.',
-    svg: () => {
-      const x = 40, y = 90, s = 17;
-      return hd('Two goals') + rcode(x, y, 460, TPL, { s }) +
-        ticket(600, 120, '[integer overflow]', 'a + 1 fits in an i64') + ticket(600, 260, '[add_one ensures]', 'result@ == a@ + 1', 'g') + cap(600, 360, 'the goals, in outline') +
-        frag(1, mark(x, y, s, 2, 0, 27, 'a') + arr(470, rY(y, s, 2), 594, 150, 'a', { sw: 2.4 }) + t(600, 212, 'uses the requires', { a: 'start', s: 14, c: 'a', w: 600 }) + check(930, 160, 'g', 30)) +
-        frag(2, mark(x, y, s, 3, 0, 29, 'g') + arr(470, rY(y, s, 3), 594, 290, 'g', { sw: 2.4 }) + check(930, 300, 'g', 30) + t(270, 350, 'verified', { a: 'middle', s: 26, c: 'g', w: 800 }));
-    } });
+  add({ s: 3, ti: 'The exact bound', b: '4',
+    tech: 'Rust panel with #[requires(n@ * (n@ + 1) / 2 <= u64::MAX@)] (gold), the ensures line and the signature. The number line again. Step 1: green from 0 to 6,074,000,999 "allowed: exactly the n whose answer fits"; rose after. Step 2: teal band "written with @: the multiplication is on Int, so this check can’t overflow" and green "the version we keep".',
+    mo: ['Require that the answer fits.', 'Exactly the right inputs.', 'Why the views matter.'],
+    vo: "The second way is exact: require that the answer itself fits. n times n plus one, over two, must be at most the largest u64. {s1} Now every n whose answer fits is allowed, and only those. {s2} Notice the precondition is written with views. The multiplication happens on mathematical integers, so the check itself can't overflow. This is the version we'll keep.",
+    why: 'The precise precondition, used for the rest of the video.',
+    svg: () => { const L = [REQ, ENS, 'pub fn sum_up_to(n: u64) -> u64 { … }']; return hd('The exact bound') + rcode(40, 80, 620, L, { s: 18 }) + markIn(40, 80, 18, 0, L[0], 'n@ * (n@ + 1) / 2 <= u64::MAX@', 'a') + nline(300) +
+      frag(1, seg(60, 700, 300, 'g') + t(380, 270, 'allowed: exactly the n whose answer fits', { a: 'middle', s: 16, c: 'g', w: 700 }) + seg(700, 940, 300, 'r') + t(820, 270, 'overflows', { a: 'middle', s: 16, c: 'r', w: 700 })) +
+      frag(2, box(40, 410, 920, 84, 'c', { fo: 0.06 }) + t(60, 444, 'written with @: the multiplication is on Int, so this check can’t overflow', { s: 18 }) + t(60, 476, 'the version we keep', { s: 16, c: 'g', w: 700 })); } });
 
-  add({ s: 4, ti: 'Where the files go', b: '5',
-    tech: 'A file tree under project-name/: verif/ · project_name_rlib/ · project_name/ · add_one.coma (dashed, slate: "rebuilt every run, git-ignored") · add_one/ · proof.json (solid, green: "the proofs found: kept"). Step 1: the .gitignore lines shown at right: target, *.coma, .why3find … with *.coma lit. Step 2: green note "Coma is regenerated; proof.json travels with your code".',
-    mo: ['Output goes under verif/.', 'Coma files are ignored by git.', 'The proofs are kept.'],
-    vo: "The output lands in a folder called verif. Each function gets its own Coma file, named after the crate and the function. Next to it is a proof dot json file, recording the proofs that were found. {s1} The git ignore file that new created leaves out the Coma files, because they're rebuilt from your Rust on every run. {s2} But it doesn't leave out proof dot json. The proofs travel with your code, so the next run, yours or a colleague's, can start from them.",
-    why: 'Explains the files a newcomer will see appear, and which ones matter.',
-    svg: () => hd('Where the files go') +
-      tree(60, 110, [['project-name/', 0], ['verif/', 1], ['project_name_rlib/', 2], ['project_name/', 3], ['add_one.coma', 4, 'rebuilt every run', 's'], ['add_one/', 4], ['proof.json', 5, 'the proofs found', 'g']], { tx: 330, lh: 40 }) +
-      frag(1, box(700, 110, 260, 180, 's', { fo: 0.05 }) + t(716, 136, '.gitignore', { s: 14, c: 'd', m: 1, w: 700 }) + ['target', '_creusot_erasure', '*.coma', '.why3find', '.cargo'].map((l, i) => t(716, 166 + i * 24, l, { s: 16, m: 1, c: l === '*.coma' ? 'a' : 'i' })).join('') + R_(710, 166 + 2 * 24 - 17, 100, 22, 'a', 0.2, { rx: 4, sw: 1.4 })) +
-      frag(2, box(60, 420, 900, 70, 'g', { fo: 0.08 }) + t(510, 464, 'Coma is regenerated; proof.json travels with your code', { a: 'middle', s: 21, w: 700 })) });
+  add({ s: 3, ti: 'Or change the promise', b: '4',
+    tech: 'Card 1 (lilac): "allow overflow, and say so": #[ensures(result@ == (n@ * (n@ + 1) / 2) % (u64::MAX@ + 1))], caption "the true sum, modulo 2^64". Step 1: card 2 (blue): "a result type big enough": the ensures line and pub fn sum_up_to(n: u64) -> u128 { … }. Step 2: teal note: u64::MAX@ + 1 "computed as an Int" vs u64::MAX + 1 "on a u64: wraps to 0" (rose).',
+    mo: ['Wrap, and say so.', 'Or widen the result.', 'One detail in the modulus.'],
+    vo: "The other two ways change what the function promises. One allows overflow, and says so: the result is the true sum, modulo two to the sixty-four. {s1} The other gives the result a type big enough for any answer: a u128. {s2} One detail in that modulus. It's u64 max, viewed, plus one, so the addition happens on Ints. Without the view it would be u64 arithmetic, where max plus one wraps around to zero.",
+    why: 'The two remaining options, with the modulus written so it typechecks.',
+    svg: () => hd('Or change the promise') +
+      box(40, 80, 920, 120, 'v', { fo: 0.06 }) + t(60, 112, 'allow overflow, and say so', { s: 18, c: 'v', w: 700 }) + rl(60, 152, '#[ensures(result@ == (n@ * (n@ + 1) / 2) % (u64::MAX@ + 1))]', { s: 16 }) + cap(60, 184, 'the true sum, modulo 2^64') +
+      frag(1, box(40, 220, 920, 140, 'b', { fo: 0.06 }) + t(60, 252, 'a result type big enough', { s: 18, c: 'b', w: 700 }) + rl(60, 292, ENS, { s: 16 }) + rl(60, 324, 'pub fn sum_up_to(n: u64) -> u128 { … }', { s: 16 }) + markIn(44, 292, 16, 0, 'pub fn sum_up_to(n: u64) -> u128 { … }', 'u128', 'b')) +
+      frag(2, box(40, 390, 920, 100, 'c', { fo: 0.06 }) + rl(60, 428, 'u64::MAX@ + 1', { s: 18 }) + t(250, 428, 'computed as an Int', { s: 18 }) + rl(60, 466, 'u64::MAX + 1', { s: 18 }) + t(250, 466, 'on a u64: wraps to 0', { s: 18, c: 'r' })) });
 
-  /* ============ S5 · One step at a time ============ */
-  add({ s: 5, ti: 'The two halves, separately', b: '6',
-    tech: 'A switchboard with three rows, each a command and two lamps (compile, prove): cargo creusot (both lit) · --only=coma (compile lit: "fast: typechecks the contracts") · --only=prove (prove lit: "careful: Coma may be stale"). Rows land one by one.',
-    mo: ['Both halves.', 'Compile only.', 'Prove only.'],
-    vo: "The two halves can be run separately. Plain cargo creusot does both. {s1} With only equals coma, it just compiles. That's quick, and it's a good way to check that your contracts are well-formed, that they typecheck, before you wait for any provers. {s2} With only equals prove, it skips compiling and just runs the provers. Be careful there: if you've changed your Rust since the last compile, the provers are working on out-of-date Coma.",
-    why: 'The two flags people use day to day, with their trade-offs.',
-    svg: () => {
-      const lamp = (x, y, on, c) => C_(x, y, 14, on ? c : 'k', on ? 0.6 : 0.1, { sw: 2 });
-      const row = (cmd, a, b, note, nc, i) => { const y = 150 + i * 100; return t(60, y + 6, cmd, { s: 21, m: 1, w: 600 }) + lamp(560, y, a, 'b') + lamp(660, y, b, 'a') + t(720, y + 6, note, { s: 16, c: nc, w: 600 }); };
-      return hd('The two halves, separately') + t(560, 110, 'compile', { a: 'middle', s: 14, c: 'b', w: 700 }) + t(660, 110, 'prove', { a: 'middle', s: 14, c: 'a', w: 700 }) +
-        row('cargo creusot', 1, 1, 'both', 'd', 0) + frag(1, row('cargo creusot --only=coma', 1, 0, 'fast: typechecks contracts', 'b', 1)) + frag(2, row('cargo creusot --only=prove', 0, 1, 'careful: Coma may be stale', 'r', 2));
-    } });
-
-  add({ s: 5, ti: 'Just one function', b: '6',
-    tech: 'Top: a grid of eight Coma cards (add_one, sum_up_to, head, …) under verif/. Step 1: $ cargo creusot add_one: only the add_one card lights gold. Step 2: three accepted forms listed: a name (add_one) · a pattern (project_name::*) · a path (verif/…/add_one.coma); dim note "several at once works too".',
-    mo: ['Many functions, many files.', 'Pick one by name.', 'Names, patterns or paths.'],
-    vo: "In a real crate there are many functions, and so many Coma files. Proving all of them every time gets slow. {s1} You can name what you want: cargo creusot add one runs the proof search just for that function. {s2} The argument can be a plain name, a pattern with a star, like everything in a module, or the full path to a Coma file under verif. You can give several at once.",
-    why: 'How to keep the edit–prove loop fast.',
-    svg: () => {
-      const N = ['add_one', 'sum_up_to', 'head', 'gnome_sort', 'push', 'pop_front', 'len', 'swap'];
-      return hd('Just one function') + N.map((n, i) => box(40 + (i % 4) * 230, 90 + Math.floor(i / 4) * 70, 210, 54, 's', { fo: 0.05, l: n + '.coma', ls: 15, lm: 1 })).join('') +
-        frag(1, R_(40, 90, 210, 54, 'a', 0.25, { rx: 10, sw: 2.6 }) + term(40, 250, 520, ['$ cargo creusot add_one'])) +
-        frag(2, t(600, 270, 'a name', { s: 15, c: 'd', w: 700 }) + t(600, 294, 'add_one', { s: 18, m: 1 }) + t(600, 330, 'a pattern', { s: 15, c: 'd', w: 700 }) + t(600, 354, 'project_name::*', { s: 18, m: 1 }) +
-          t(600, 390, 'a path', { s: 15, c: 'd', w: 700 }) + t(600, 414, 'verif/…/add_one.coma', { s: 18, m: 1 }) + cap(600, 460, 'several at once works too'));
-    } });
-
-  /* ============ S6 · When a proof fails ============ */
-  add({ s: 6, ti: 'Break it on purpose', b: '7',
-    tech: 'Left: the template with the ensures line changed to result@ == a@ + 2 (the 2 in rose). Step 1: terminal $ cargo creusot ends with a rose ✗ "1 goal unproved" (sketch). Step 2: the two tickets: [integer overflow] (green ✓) and [add_one ensures] with a blue "?".',
-    mo: ['A wrong promise.', 'The run fails.', 'One goal is stuck.'],
-    vo: "Let's break it, to see what failure looks like. Change the ensures to say the result is a plus two. The code still adds one, so the promise is now false. {s1} Run cargo creusot, and this time it fails. {s2} Not everything failed, though. Each goal is proved or not on its own, so you can see exactly which one is stuck.",
-    why: 'A failing proof, made on purpose, so the IDE has something to show.',
-    svg: () => {
-      const B = TPL.slice(); B[3] = '#[ensures(result@ == a@ + 2)]';
-      return hd('Break it on purpose') + rcode(40, 80, 460, B, { s: 17 }) + markIn(40, 80, 17, 3, B[3], '2', 'r') +
-        frag(1, term(40, 320, 460, ['$ cargo creusot', '{r|✗ 1 goal unproved}'], { title: 'terminal · sketch' })) +
-        frag(2, ticket(560, 120, '[integer overflow]', 'a + 1 fits in an i64', 'a') + check(900, 160, 'g', 30) +
-          ticket(560, 240, '[add_one ensures]', 'result@ == a@ + 2', 'b') + t(900, 290, '?', { a: 'middle', s: 34, c: 'b', w: 800 }));
-    } });
-
-  add({ s: 6, ti: 'Pause: which goal still proves?', b: '7',
-    tech: 'Gold question card: "With ensures(result@ == a@ + 2), which goal still proves?" Two tickets as options below, unmarked. Ring top right. Step 1: [integer overflow] gets a green ✓ and the note "body and precondition unchanged: a + 1 still fits"; [add_one ensures] stays "?".',
+  add({ s: 3, ti: 'Pause: which ones can be proved?', b: '4',
+    tech: 'Question: "With the loop exactly as written, which can be proved?" Four tickets (2 × 2): requires(n@ < 1000) "a simple bound" · requires(… <= u64::MAX@) "the exact bound" · ensures(… % (u64::MAX@ + 1)) "wrap" · -> u128 "widen". Ring top right. Step 1: ✓ on the two preconditions, ✗ on the other two; green answer card: "wrap: sum += i is checked for overflow, so the body needs wrapping_add" · "widen: Rust has no u128 += u64, so sum must be a u128 and each i converted". ' + PAUSE,
     mo: ['The question; the ring counts down.', 'The answer.'],
-    vo: "So, which of the two goals still goes through? <gap 4> {s1} The overflow goal. The body still computes a plus one, and the precondition still says a is below the maximum, so the addition still fits. Only the promise about the result is wrong, so only the ensures goal fails.",
-    why: 'Shows that goals are independent, and that a failure points at a specific claim.',
-    svg: () => hd('Your turn') + pz() + box(100, 110, 800, 110, 'a', { fo: 0.07 }) + rl(130, 156, '#[ensures(result@ == a@ + 2)]', { s: 24 }) + t(130, 200, 'Which goal still proves?', { s: 24, w: 700 }) +
-      ticket(100, 260, '[integer overflow]', 'a + 1 fits in an i64', 'a', { w: 380 }) + ticket(520, 260, '[add_one ensures]', 'result@ == a@ + 2', 'b', { w: 380 }) +
-      frag(1, check(450, 300, 'g', 34) + t(870, 304, '?', { a: 'middle', s: 32, c: 'b', w: 800 }) +
-        box(100, 370, 800, 100, 'g', { fo: 0.08 }) + t(130, 410, '[integer overflow] still proves', { s: 22, w: 700 }) + t(130, 446, 'body and precondition unchanged: a + 1 still fits', { s: 18, c: 'g', w: 600 })) });
+    vo: "So, with the loop exactly as it is, which of these four can actually be proved? <gap 4> {s1} Only the two preconditions. For the wrapping contract, the body still uses a plain plus equals, and Creusot checks every plain addition for overflow, so the body has to use wrapping add instead. And the u128 version doesn't even compile: sum becomes a u128, and Rust won't add a u64 to it. sum has to be declared as a u128, and each i converted as it's added. A contract describes the code. It doesn't change it.",
+    why: 'Shows that the last two options need the code to change too.',
+    svg: () => hd('Your turn') + pz() + t(100, 120, 'With the loop exactly as written, which can be proved?', { s: 24, w: 700 }) +
+      ticket(100, 150, 'requires(n@ < 1000)', 'a simple bound', 'a', { w: 380 }) + ticket(520, 150, 'requires(… <= u64::MAX@)', 'the exact bound', 'a', { w: 380 }) +
+      ticket(100, 236, 'ensures(… % (u64::MAX@ + 1))', 'wrap', 'v', { w: 380 }) + ticket(520, 236, '-> u128', 'widen', 'b', { w: 380 }) +
+      frag(1, check(455, 196, 'g', 28) + check(875, 196, 'g', 28) + cross(455, 282, 'r', 28) + cross(875, 282, 'r', 28) +
+        box(100, 330, 800, 150, 'g', { fo: 0.08 }) + t(130, 366, 'only the two preconditions', { s: 21, w: 700 }) +
+        t(130, 404, 'wrap: sum += i is checked for overflow, so the body needs wrapping_add', { s: 16 }) +
+        t(130, 436, 'widen: Rust has no u128 += u64, so sum must be a u128, each i converted', { s: 16 }) + t(130, 466, 'a contract describes the code; it doesn’t change it', { s: 16, c: 'g' })) });
 
-  add({ s: 6, ti: 'Looking inside with -i', b: '7',
-    tech: 'Top: terminal $ cargo creusot add_one -i. Step 1: a three-pane window sketch titled "Why3 IDE": left pane a goal tree (add_one › [integer overflow] ✓, [add_one ensures] ?); top-right pane "Task" with hypothesis a@ < i64::MAX@ and the goal line ⊢ a@ + 1 = a@ + 2 (rose); bottom-right pane "messages". Step 2: caption "-i opens only when a proof fails".',
-    mo: ['Ask for the IDE.', 'Goals, the task, messages.', 'Only on failure.'],
-    vo: "To see why, add dash i. {s1} When a proof fails, this opens the Why3 IDE on that function. On the left is the tree of goals: proved ones get a green tick, unproved ones a question mark. Click the stuck goal, and the top right shows its task: what may be assumed, like the precondition, and what has to be shown. Here that's a plus one equals a plus two, which is plainly false. The bottom right shows messages from the provers. {s2} If everything proves, dash i doesn't open anything. It's only there for failures.",
-    why: 'The main tool for understanding a failed proof.',
-    svg: () => hd('Looking inside with -i') + term(40, 70, 560, ['$ cargo creusot add_one -i']) +
-      frag(1, R_(40, 160, 920, 340, 's', 0.04, { rx: 10, sw: 1.6 }) + t(56, 184, 'Why3 IDE', { s: 13, c: 'd', w: 700 }) + line(330, 196, 330, 490, 's', { sw: 1.4 }) + line(330, 400, 950, 400, 's', { sw: 1.4 }) +
-        t(56, 226, 'add_one', { s: 16, m: 1 }) + check(76, 264, 'g', 20) + t(96, 262, '[integer overflow]', { s: 14, m: 1 }) + t(76, 298, '?', { a: 'middle', s: 20, c: 'b', w: 800 }) + t(96, 296, '[add_one ensures]', { s: 14, m: 1, c: 'b', w: 700 }) + R_(50, 278, 270, 28, 'b', 0.12, { rx: 4, sw: 1.2 }) +
-        t(346, 226, 'Task', { s: 14, c: 'd', w: 700 }) + t(346, 266, 'a@ < i64::MAX@', { s: 18, m: 1, c: 'a' }) + t(346, 300, 'a@ + 1 = a@ + 2', { s: 18, m: 1, c: 'r', w: 700 }) + t(346, 336, 'assume above the line, show below it', { s: 14, c: 'd' }) + line(346, 280, 600, 280, 'd', { sw: 1.2 }) +
-        t(346, 426, 'messages', { s: 14, c: 'd', w: 700 }) + t(346, 456, 'provers: unknown / timeout', { s: 14, m: 1, c: 'd' })) +
-      frag(2, t(640, 110, '-i opens only on failure', { s: 19, c: 'b', w: 700 })) });
+  /* ============ S4 · Loop invariants ============ */
+  add({ s: 4, ti: 'What a loop needs', b: '5',
+    tech: 'Dim line: "the contract is true now, but cargo creusot still can’t prove it". A flow: "on entry" (slate) → "loop body" (lilac, with a curved arrow looping over it) → "on exit" (slate). Step 1: a gold bar under the whole flow labelled "the invariant", with "holds" / "kept by every pass" / "still holds" under each part. Step 2: gold band "holds on entry + kept by each pass ⇒ holds on exit, after any number of passes", dim "that’s all the prover knows about the loop".',
+    mo: ['The prover can’t run the loop.', 'An invariant.', 'Why it works.'],
+    vo: "Say we keep the exact bound. The contract is now true, but cargo creusot still can't prove it. The problem is the loop. A prover can't run the loop for every possible n; it needs a summary of what the loop keeps true. {s1} That summary is called a loop invariant: a fact that holds when the loop starts, and still holds after every pass through the body. {s2} If it holds on entry, and each pass preserves it, then it holds on exit too, however many passes there were. And that is all the prover gets to know about the loop.",
+    why: 'The idea of an invariant, before any syntax.',
+    svg: () => hd('What a loop needs') + t(60, 110, 'the contract is true now, but cargo creusot still can’t prove it', { s: 18, c: 'd' }) +
+      box(60, 200, 180, 70, 's', { fo: 0.08, l: 'on entry', ls: 18 }) + arr(246, 235, 324, 235, 'd', { sw: 2.4 }) + box(330, 180, 300, 110, 'v', { fo: 0.1, l: 'loop body', ls: 20 }) +
+      PA('M420 180 C 420 120, 540 120, 540 176', 'v', { sw: 2.4 }) + arr(540, 168, 540, 178, 'v', { sw: 2.4 }) + arr(636, 235, 714, 235, 'd', { sw: 2.4 }) + box(720, 200, 200, 70, 's', { fo: 0.08, l: 'on exit', ls: 18 }) +
+      frag(1, line(60, 320, 920, 320, 'a', { sw: 5 }) + t(490, 312, 'the invariant', { a: 'middle', s: 15, c: 'a', w: 700 }) +
+        t(150, 350, 'holds', { a: 'middle', s: 16, c: 'a' }) + t(480, 350, 'kept by every pass', { a: 'middle', s: 16, c: 'a' }) + t(820, 350, 'still holds', { a: 'middle', s: 16, c: 'a' })) +
+      frag(2, box(60, 390, 880, 100, 'a', { fo: 0.08 }) + t(500, 430, 'holds on entry  +  kept by each pass  ⇒  holds on exit, after any number of passes', { a: 'middle', s: 18, w: 700 }) +
+        t(500, 466, 'that’s all the prover knows about the loop', { a: 'middle', s: 16, c: 'd' })) });
 
-  add({ s: 6, ti: '--ide-always and --replay', b: '7',
-    tech: 'Two cards. Left (blue): $ cargo creusot add_one --ide-always: "open the IDE even if it proves; exactly one file". Step 1: right (slate): $ … --ide-always --replay: "re-check the saved proofs; no new search, proof.json unchanged"; a green line "for a proof you are still fixing".',
-    mo: ['Open it anyway.', 'Skip the search.'],
-    vo: "Two more options. Dash dash ide always opens the IDE even when the proof succeeds, handy for looking around. It needs to pick out exactly one Coma file, so name one function. {s1} And when you know a proof will fail and you're working on it, searching from scratch after every change is slow. Dash dash replay skips the search. It just re-checks the proofs saved in proof dot json, without looking for new ones, and without updating the file.",
-    why: 'The two flags for working on a stubborn proof.',
-    svg: () => hd('Two more options') +
-      box(40, 100, 440, 300, 'b', { fo: 0.06 }) + t(60, 140, '--ide-always', { s: 22, m: 1, c: 'b', w: 700 }) + term(56, 166, 408, ['$ cargo creusot add_one --ide-always'], { s: 14 }) +
-      t(60, 270, 'opens the IDE even if it proves', { s: 17 }) + t(60, 300, 'must match exactly one Coma file', { s: 17, c: 'd' }) +
-      frag(1, box(520, 100, 440, 300, 's', { fo: 0.06 }) + t(540, 140, '--replay', { s: 22, m: 1, c: 's', w: 700 }) + term(536, 166, 408, ['$ cargo creusot add_one --replay'], { s: 14 }) +
-        t(540, 270, 're-checks the proofs in proof.json', { s: 17 }) + t(540, 300, 'no new search, file left unchanged', { s: 17, c: 'd' }) + t(540, 360, 'for a proof you are still fixing', { s: 16, c: 'g', w: 600 })) });
+  add({ s: 4, ti: 'A first invariant', b: '5',
+    tech: 'Left: Rust panel, the loop with #[invariant(i@ <= n@)] above the while (gold). Right, three checks appearing one by one with ✓: "on entry": i = 0 ⇒ 0 <= n · "after a pass": i < n ⇒ i + 1 <= n · "on exit": !(i < n) && i <= n ⇒ i == n. Step 4: teal band "#[invariant(i <= n)] works too: comparing needs no view; arithmetic is where @ matters".',
+    mo: ['The invariant.', 'On entry.', 'After a pass.', 'On exit.', 'Without the views.'],
+    vo: "Here's a first invariant, written as an attribute just above the while: i is at most n. {s1} On entry, i is zero, so that's true. {s2} In the body, the loop condition says i is below n, so after i goes up by one, i is still at most n. {s3} And at the exit, the loop condition is false, so i is not below n. Together with the invariant, that means i equals n. {s4} You could also write this one without the views. Comparing two machine integers is fine as it is; it's arithmetic where the view matters.",
+    why: 'Checks an invariant by hand at its three points.',
+    svg: () => { const L = ['let mut sum = 0;', 'let mut i = 0;', '#[invariant(i@ <= n@)]', 'while i < n {', '    i += 1;', '    sum += i;', '}']; return hd('A first invariant') + rcode(40, 80, 420, L, { s: 18 }) + markIn(40, 80, 18, 2, L[2], L[2], 'a') +
+      frag(1, t(500, 112, 'on entry', { s: 16, c: 'd', w: 700 }) + rl(500, 142, 'i = 0  ⇒  0 <= n', { s: 18 }) + check(940, 140, 'g', 24)) +
+      frag(2, t(500, 192, 'after a pass', { s: 16, c: 'd', w: 700 }) + rl(500, 222, 'i < n  ⇒  i + 1 <= n', { s: 18 }) + check(940, 220, 'g', 24)) +
+      frag(3, t(500, 272, 'on exit', { s: 16, c: 'd', w: 700 }) + rl(500, 302, '!(i < n) && i <= n  ⇒  i == n', { s: 18 }) + check(940, 300, 'g', 24)) +
+      frag(4, box(40, 380, 920, 90, 'c', { fo: 0.06 }) + rl(60, 420, '#[invariant(i <= n)]', { s: 18 }) + t(310, 418, 'works too: comparing needs no view', { s: 18 }) + t(310, 450, 'arithmetic is where @ matters', { s: 16, c: 'd' })); } });
 
-  /* ============ S7 · Existing projects ============ */
-  add({ s: 7, ti: 'An existing project', b: '8',
-    tech: 'Left: an existing tree my-crate/ · Cargo.toml · src/ · lib.rs · parser.rs. Step 1: $ cargo creusot init (terminal above); Cargo.toml gets a green diff line "+ creusot-std = …"; why3find.json and .gitignore appear (green "+"); src/ gets a dim "untouched". Step 2: a gold note: "add use creusot_std::prelude::*; where you write contracts". Step 3: a dim card at the bottom: "older projects with why3session.xml: cargo creusot why3 ide FILE: does not recompile; prefer -i".',
-    mo: ['A crate you already have.', 'init adds what Creusot needs.', 'Then import the prelude.', 'The older workflow.'],
-    vo: "You don't have to start from scratch. In a crate you already have, run cargo creusot init. {s1} It adds creusot std to your dependencies, and creates why3find dot json and a git ignore file if they're missing. Your source files are left alone. {s2} So the one thing to add yourself is the prelude import, at the top of any file where you write contracts. {s3} You may also meet an older workflow, in projects that keep why3 session files: cargo creusot why3 ide, with a file. That just opens the IDE on whatever Coma is there, without recompiling, so with current Creusot, dash i is the better choice.",
-    why: 'Adding Creusot to real code, and recognising the legacy command.',
-    svg: () => hd('An existing project') + term(40, 74, 420, ['$ cargo creusot init']) +
-      tree(60, 180, [['my-crate/', 0], ['Cargo.toml', 1], ['src/', 1], ['lib.rs', 2], ['parser.rs', 2]], { lh: 36 }) +
-      frag(1, t(250, 216, '+ creusot-std = …', { s: 16, m: 1, c: 'g', w: 600 }) + t(82, 360, '+ why3find.json', { s: 17, m: 1, c: 'g', w: 600 }) + t(82, 392, '+ .gitignore', { s: 17, m: 1, c: 'g', w: 600 }) + t(250, 252, 'untouched', { s: 15, c: 'd' })) +
-      frag(2, box(500, 170, 460, 110, 'a', { fo: 0.07 }) + t(520, 204, 'add where you write contracts:', { s: 16, c: 'a', w: 700 }) + rl(520, 246, 'use creusot_std::prelude::*;', { s: 18 })) +
-      frag(3, box(40, 440, 920, 70, 's', { fo: 0.04 }) + t(60, 470, 'older projects (why3session.xml):  cargo creusot why3 ide FILE', { s: 16, m: 1, c: 'd' }) + t(60, 496, 'opens the IDE without recompiling; prefer cargo creusot -i', { s: 15, c: 'd' })) });
-
-  /* ============ S8 · The editor ============ */
-  add({ s: 8, ti: 'Contracts in the editor', b: '9',
-    tech: 'A settings panel ".vscode/settings.json" (mono, size 14): rust-analyzer.check.overrideCommand: ["cargo","creusot","--only=coma","--","--message-format=json"] and rust-analyzer.cargo.extraEnv: RUSTUP_TOOLCHAIN "nightly-2026-10-26", RUSTFLAGS "--cfg creusot --cfg feature=\\"creusot\\"". Step 1: glosses beside each key: "on save, run Creusot\'s compiler" (blue) · "see contracts as Creusot does" (teal); the nightly date gets a dim tag "yours: cargo creusot version". Step 2: a mini editor: #[ensures(reslt@ == a@ + 1)] with a red squiggle under reslt and "cannot find value" (sketch). Step 3: dim footnotes: "rustup only, not under Nix" · "only in Creusot projects".',
-    mo: ['Two settings.', 'What each one does.', 'Errors as you type.', 'Two caveats.'],
-    vo: "Last, the editor. Rust analyzer can check your contracts as you work, with two settings. {s1} The first replaces the check that runs on save with Creusot's compiler, in only coma mode, so contracts get typechecked too. The second sets the environment so the editor sees the crate the way Creusot does: Creusot's nightly toolchain, and the creusot config flag. The nightly in the example will differ from yours: cargo creusot version tells you which one. {s2} With that in place, a typo in a contract is underlined as soon as you save. {s3} Two caveats: the toolchain setting assumes rustup, so it doesn't work under Nix, and you'll want this only in projects that use Creusot.",
-    why: 'Faster feedback on contracts without running the provers.',
+  /* ============ S5 · Reading the goals ============ */
+  add({ s: 5, ti: 'Open the IDE', b: '6',
+    tech: 'Terminal: $ cargo creusot -i verif/my_sums_rlib/my_sums/sum_up_to.coma. Step 1: the path, large, split into four coloured pieces with labels under each: verif/ "Coma files" · my_sums_rlib/ "crate + _rlib" · my_sums/ "module path" · sum_up_to.coma "the function". Step 2: slate note "crate my-sums → my_sums_rlib: the dash becomes an underscore".',
+    mo: ['Ask for the IDE, on one function.', 'Reading the path.', 'Dashes become underscores.'],
+    vo: "That invariant is a start, but cargo creusot still fails, so let's look at what the prover is stuck on. Dash i opens the Why3 IDE, and to focus on one function, you give it that function's Coma file. {s1} Coma files live under verif. Next comes a folder named after the crate, with underscore r-lib on the end, then the module path, and last the function's name, dot coma. {s2} The crate here is called my dash sums. In the folder names, the dash becomes an underscore, just as it does when you name the crate in Rust code.",
+    why: 'How to point the IDE at one function.',
     svg: () => {
-      const J = ['"rust-analyzer.check.overrideCommand": [', '  "cargo", "creusot", "--only=coma", "--", "--message-format=json"', '],', '"rust-analyzer.cargo.extraEnv": {', '  "RUSTUP_TOOLCHAIN": "nightly-2026-10-26",', '  "RUSTFLAGS": "--cfg creusot --cfg feature=\\"creusot\\""', '}'];
-      return hd('Contracts in the editor') + codeL(40, 74, 640, J.map(l => '  ' + l), { s: 14, title: '.vscode/settings.json' }) +
-        frag(1, t(700, 120, 'on save: Creusot\'s', { s: 16, c: 'b', w: 700 }) + t(700, 142, 'compiler, not cargo check', { s: 16, c: 'b', w: 700 }) + t(700, 214, 'see the crate the way', { s: 16, c: 'c', w: 700 }) + t(700, 236, 'Creusot does', { s: 16, c: 'c', w: 700 }) +
-          t(700, 268, 'nightly: yours from', { s: 14, c: 'd' }) + t(700, 288, 'cargo creusot version', { s: 14, c: 'd', m: 1 })) +
-        frag(2, R_(40, 320, 640, 90, 's', 0.04, { rx: 10, sw: 1.6 }) + rl(60, 360, '#[ensures(reslt@ == a@ + 1)]', { s: 18 }) + PA('M160 368 q 5 5 10 0 t 10 0 t 10 0 t 10 0 t 10 0 t 10 0', 'r', { sw: 2 }) + t(60, 396, 'error: cannot find value `reslt` (sketch)', { s: 14, c: 'r', m: 1 })) +
-        frag(3, cap(40, 460, 'rustup only: not under Nix  ·  turn it on only in Creusot projects', { s: 16 }));
+      const P = [['verif/', 'd', 'Coma files'], ['my_sums_rlib/', 'b', 'crate + _rlib'], ['my_sums/', 'c', 'module path'], ['sum_up_to.coma', 'a', 'the function']];
+      let x = 80, out = '';
+      for (const [s, c, l] of P) { const w = s.length * 22 * MW; out += t(x, 250, s, { s: 22, m: 1, c, w: 700 }) + line(x, 262, x + w, 262, c, { sw: 2 }) + t(x + w / 2, 292, l, { a: 'middle', s: 15, c: 'd' }); x += w + 22; }
+      return hd('Open the IDE') + term(40, 80, 920, ['$ cargo creusot -i verif/my_sums_rlib/my_sums/sum_up_to.coma']) + frag(1, out) +
+        frag(2, box(40, 360, 920, 80, 's', { fo: 0.06 }) + t(60, 408, 'crate my-sums  →  my_sums_rlib:  the dash becomes an underscore', { s: 19 }));
     } });
 
-  /* ============ S9 · Outro ============ */
-  add({ s: 9, ti: 'The loop', b: '10',
-    tech: 'A loop of four stations around a circle: write a contract (gold) → cargo creusot (blue) → ✓ (green) or ✗ (rose) → -i (blue): look at the goal → fix the code or the contract → back to the start. Stations land one by one.',
-    mo: ['Write a contract.', 'Run cargo creusot.', 'A tick, or a goal to inspect.', 'Fix, and go round again.'],
-    vo: "So that's the whole loop. Write a contract above a function. {s1} Run cargo creusot. {s2} If you get a tick, you're done. If not, add dash i, and look at the goal that's stuck. {s3} Then fix whichever is wrong, the code or the contract, and go round again.",
-    why: 'The working loop in one picture.',
+  add({ s: 5, ti: 'Five goals', b: '6',
+    tech: 'Left: the IDE goal tree under sum_up_to, five rows with blue "?": [loop invariant], [sum_up_to ensures], [integer overflow], [integer overflow], [loop invariant]. Right: the loop (Rust panel). Steps 1–5: one row at a time lights up with its number, the matching code is marked, and a numbered caption appears under the code: 1 "invariant holds on entry" (let mut i = 0) · 2 "i += 1 doesn’t overflow" · 3 "sum += i doesn’t overflow" · 4 "invariant holds after a pass" (closing brace) · 5 "ensures holds at the exit" (sum). Dim note bottom: "tree order is arbitrary".',
+    mo: ['Five goals.', 'Entry.', 'i += 1.', 'sum += i.', 'After a pass.', 'At the exit.'],
+    vo: "The tree on the left lists five goals. Each is a verification condition: a fact that must hold at one point in the program. {s1} The first loop invariant goal says the invariant holds when the loop starts. {s2} Inside the body, starting from any i and sum where the invariant and the loop condition hold, i plus equals one must not overflow. {s3} Nor may sum plus equals i. {s4} Then the invariant has to hold again at the end of the body. {s5} And at the exit, the postcondition must hold. It's listed second in the tree, which is just the order the goals happen to be generated in.",
+    why: 'Maps each goal to the program point it checks.',
     svg: () => {
-      const cx = 500, cy = 300, r = 170, S = [['write a contract', 'a', -90], ['cargo creusot', 'b', 0], ['✓, or ✗ then -i', 'g', 90], ['fix code or contract', 'r', 180]];
-      const at = a => [cx + r * Math.cos(a * Math.PI / 180), cy + r * Math.sin(a * Math.PI / 180)];
-      const st = ([l, c, a]) => { const [x, y] = at(a); return R_(x - 120, y - 30, 240, 60, '#16181d', 1, { sw: 0, rx: 8 }) + box(x - 120, y - 30, 240, 60, c, { fo: 0.1, l, ls: 18 }); };
-      return hd('The loop') + C_(cx, cy, r, 'k', 0, { sw: 2, dash: 1 }) + st(S[0]) + S.slice(1).map((s, i) => frag(i + 1, st(s))).join('');
+      const G = ['[loop invariant]', '[sum_up_to ensures]', '[integer overflow]', '[integer overflow]', '[loop invariant]'];
+      const L = ['let mut i = 0;', '#[invariant(i@ <= n@)]', 'while i < n {', '    i += 1;', '    sum += i;', '}', 'sum'];
+      const S = [[0, 0, '0', 'invariant holds on entry'], [2, 3, 'i += 1', 'i += 1 doesn’t overflow'], [3, 4, 'sum += i', 'sum += i doesn’t overflow'], [4, 5, '}', 'invariant holds after a pass'], [1, 6, 'sum', 'ensures holds at the exit']];
+      const rowY = i => 156 + i * 44;
+      return hd('Five goals') + R_(40, 80, 380, 330, 's', 0.04, { rx: 10, sw: 1.6 }) + t(56, 112, 'sum_up_to', { s: 16, m: 1, w: 700 }) +
+        G.map((g, i) => t(70, rowY(i), '?', { a: 'middle', s: 18, c: 'b', w: 800 }) + t(90, rowY(i), g, { s: 15, m: 1 })).join('') +
+        rcode(460, 80, 500, L, { s: 17 }) + cap(40, 440, 'tree order is arbitrary: the ensures goal is listed second', { s: 15 }) +
+        S.map(([r, k, part, cp], j) => frag(j + 1, R_(50, rowY(r) - 22, 360, 32, 'a', 0.12, { rx: 4, sw: 1.2 }) + t(400, rowY(r), String(j + 1), { a: 'end', s: 15, c: 'a', w: 800 }) +
+          markIn(460, 80, 17, k, L[k], part, 'a') + t(460, 316 + j * 26, `${j + 1} · ${cp}`, { s: 15, c: 'a' }))).join('');
     } });
 
-  add({ s: 9, ti: 'What a tick means', b: '10',
-    tech: 'The template again, small, with a big green ✓ beside it. Step 1: the sentence "for every a below i64::MAX, add_one(a) = a + 1" in green, and under it "every input, not a sample". Step 2: title card "Plus One, Proved".',
-    mo: ['A green tick.', 'What it means.', 'Plus one, proved.'],
-    vo: "And when you do get the tick, remember what it means. {s1} Not that add one worked on the inputs you tried, but that for every a the precondition allows, it returns a plus one. Every input, not a sample. {s2} Plus one, proved.",
-    why: 'Closes on the guarantee, in one sentence.',
-    svg: () => rcode(40, 60, 460, TPL, { s: 17 }) + check(620, 210, 'g', 110) +
-      frag(1, t(500, 370, 'for every a below i64::MAX, add_one(a) = a + 1', { a: 'middle', s: 24, c: 'g', w: 700 }) + t(500, 410, 'every input, not a sample', { a: 'middle', s: 19, c: 'd' })) +
-      frag(2, t(500, 500, 'Plus One, Proved', { a: 'middle', s: 50, c: 'g', w: 800 })) });
+  add({ s: 5, ti: 'Yellow and green', b: '6',
+    tech: 'Left: an IDE source tab "lib.rs" showing the whole annotated function; with [sum_up_to ensures] selected, the ensures line is lit yellow (gold) and the requires line and the invariant green. Right: legend "[sum_up_to ensures]", gold swatch "what it must prove", green swatch "what it may assume". Step 1: two small panels: the invariant (gold) with the 0 of let mut i = 0 marked green, caption "entry check"; the invariant with the 1 of i += 1 marked green, caption "after a pass".',
+    mo: ['What a goal proves and assumes.', 'Telling the two invariant goals apart.'],
+    vo: "To see where a goal comes from, click it, and open the lib dot rs tab. The code appears with highlights. Yellow is what the goal is trying to prove: here, the ensures clause. Green marks what it gets to assume: the requires clause, and the invariant. {s1} The two loop invariant goals both highlight the invariant in yellow. But one also highlights the zero that i starts at, so that's the entry check. The other highlights the one in i plus equals one, so that's the check after a pass.",
+    why: 'How to read a goal in the IDE without reading its logic.',
+    svg: () => {
+      const L = [REQ, ENS, 'pub fn sum_up_to(n: u64) -> u64 {', '    let mut sum = 0;', '    let mut i = 0;', '    #[invariant(i@ <= n@)]', '    while i < n {', '        i += 1;', '        sum += i;', '    }', '    sum', '}'];
+      const I = '#[invariant(i@ <= n@)]';
+      return hd('Yellow and green') + t(40, 74, 'lib.rs', { s: 13, c: 'd', m: 1 }) + rcode(40, 84, 560, L, { s: 15 }) + markIn(40, 84, 15, 1, L[1], ENS, 'a') + markIn(40, 84, 15, 0, L[0], REQ, 'g') + markIn(40, 84, 15, 5, L[5], I, 'g') +
+        t(640, 110, '[sum_up_to ensures]', { s: 16, m: 1, w: 700 }) + R_(640, 128, 22, 16, 'a', 0.4, { rx: 3, sw: 1.2 }) + t(672, 142, 'what it must prove', { s: 15 }) + R_(810, 128, 22, 16, 'g', 0.4, { rx: 3, sw: 1.2 }) + t(842, 142, 'may assume', { s: 15 }) +
+        frag(1, rcode(640, 180, 320, ['let mut i = 0;', I], { s: 16 }) + markIn(640, 180, 16, 0, 'let mut i = 0;', '0', 'g') + markIn(640, 180, 16, 1, I, I, 'a') + cap(640, 276, '[loop invariant]: entry check') +
+          rcode(640, 310, 320, [I, 'i += 1;'], { s: 16 }) + markIn(640, 310, 16, 0, I, I, 'a') + markIn(640, 310, 16, 1, 'i += 1;', '1', 'g') + cap(640, 406, '[loop invariant]: after a pass'));
+    } });
+
+  add({ s: 5, ti: 'What’s stuck', b: '6',
+    tech: 'Five goal rows with status and reason: [loop invariant] ✓ "on entry: i = 0" · [sum_up_to ensures] ? "nothing known about sum" · [integer overflow] ✓ "i += 1: i < n, so it fits" · [integer overflow] ? "sum += i: nothing known about sum" · [loop invariant] ✓ "after a pass". Step 1: gold band "the invariant says nothing about sum", dim "as far as the prover knows, after a few passes sum could be anything".',
+    mo: ['Three prove, two don’t.', 'Why.'],
+    vo: "Some of these already prove. Both invariant goals are fine, and so is i plus equals one: the loop condition says i is below n, so adding one can't overflow. {s1} But sum plus equals i can't be checked, and neither can the postcondition, for the same reason. The invariant says nothing at all about sum. As far as the prover knows, after a few passes sum could be anything.",
+    why: 'Turns the IDE reading into the diagnosis: the invariant is too weak.',
+    svg: () => {
+      const R = [['[loop invariant]', 'on entry: i = 0', 1], ['[sum_up_to ensures]', 'nothing known about sum', 0], ['[integer overflow]', 'i += 1: i < n, so it fits', 1], ['[integer overflow]', 'sum += i: nothing known about sum', 0], ['[loop invariant]', 'after a pass', 1]];
+      return hd('What’s stuck') + R.map(([g, why, ok], i) => (ok ? check(70, 124 + i * 54, 'g', 22) : t(70, 124 + i * 54, '?', { a: 'middle', s: 22, c: 'b', w: 800 })) +
+        t(100, 122 + i * 54, g, { s: 17, m: 1, c: ok ? 'i' : 'b', w: 700 }) + t(420, 122 + i * 54, why, { s: 16, c: ok ? 'd' : 'b' })).join('') +
+        frag(1, box(60, 400, 880, 90, 'a', { fo: 0.08 }) + t(80, 436, 'the invariant says nothing about sum', { s: 22, w: 700 }) + t(80, 470, 'as far as the prover knows, after a few passes sum could be anything', { s: 16, c: 'd' }));
+    } });
+
+  /* ============ S6 · Completing the invariant ============ */
+  add({ s: 6, ti: 'Pause: what about sum?', b: '7',
+    tech: 'Rust panel: #[invariant(i@ <= n@)], #[invariant(true /* ? */)] (the placeholder gold), the while loop. Question "What should the invariant say about sum?". Ring top right. Step 1: green answer card: #[invariant(sum@ == i@ * (i@ + 1) / 2)], "sum is the triangle of size i". ' + PAUSE,
+    mo: ['The question; the ring counts down.', 'The answer.'],
+    vo: "So what's missing? What should the invariant say about sum, each time round? <gap 4> {s1} That sum is the sum of the numbers up to i: the same triangle formula, with i in place of n. sum equals i times i plus one, over two.",
+    why: 'The viewer writes the key invariant.',
+    svg: () => { const L = ['#[invariant(i@ <= n@)]', '#[invariant(true /* ? */)]', 'while i < n {', '    i += 1;', '    sum += i;', '}']; return hd('Your turn') + pz() + rcode(100, 80, 560, L, { s: 20 }) + markIn(100, 80, 20, 1, L[1], 'true /* ? */', 'a') +
+      t(100, 326, 'What should the invariant say about sum?', { s: 24, w: 700 }) +
+      frag(1, box(100, 360, 800, 110, 'g', { fo: 0.08 }) + rl(130, 405, '#[invariant(sum@ == i@ * (i@ + 1) / 2)]', { s: 22 }) + t(130, 447, 'sum is the triangle of size i', { s: 18, c: 'g' })); } });
+
+  add({ s: 6, ti: 'Why it’s enough', b: '7',
+    tech: 'Top: the new invariant line. Four cards (2 × 2), one per step, each with a ✓: "on entry": 0 == 0 * 1 / 2, "i = 0, sum = 0" · "after a pass": sum + (i + 1) == (i + 1)(i + 2) / 2, "adds the next row" · "at the exit": i == n ⇒ sum == n (n + 1) / 2, "the postcondition" · "sum += i fits": new sum <= n (n + 1) / 2 <= u64::MAX, "by the precondition".',
+    mo: ['The new invariant.', 'On entry.', 'After a pass.', 'At the exit.', 'No overflow.'],
+    vo: "Check it the same way. {s1} On entry, i and sum are both zero, and zero is the triangle of size zero. {s2} In the body, adding the new i to a triangle of size i gives the triangle of size i plus one: one more row. {s3} At the exit, i equals n, so sum is exactly what the postcondition promises. {s4} And the overflow goal now has what it needs. The new sum is a triangle of size at most n, and the precondition says that fits in a u64.",
+    why: 'Each stuck goal, now provable, in plain arithmetic.',
+    svg: () => {
+      const C = [[40, 140, 'on entry', '0 == 0 * 1 / 2', 'i = 0, sum = 0', 'a'], [520, 140, 'after a pass', 'sum + (i + 1) == (i + 1)(i + 2) / 2', 'adds the next row', 'v'], [40, 300, 'at the exit', 'i == n  ⇒  sum == n (n + 1) / 2', 'the postcondition', 'g'], [520, 300, 'sum += i fits', 'new sum <= n (n + 1) / 2 <= u64::MAX', 'by the precondition', 'b']];
+      return hd('Why it’s enough') + rl(40, 106, '#[invariant(sum@ == i@ * (i@ + 1) / 2)]', { s: 20 }) +
+        C.map(([x, y, a, f, n, c], i) => frag(i + 1, box(x, y, 440, 130, c, { fo: 0.07 }) + t(x + 20, y + 32, a, { s: 17, c, w: 700 }) + t(x + 20, y + 74, f, { s: 16, m: 1 }) + t(x + 20, y + 110, n, { s: 15, c: 'd' }) + check(x + 410, y + 34, 'g', 24))).join('');
+    } });
+
+  add({ s: 6, ti: 'Proved', b: '7',
+    tech: 'Left: the whole while-loop version (Rust panel): requires, ensures, both invariants (gold). Step 1: terminal (sketch) $ cargo creusot → green "✓ all goals proved", and the five goal labels each with a green ✓.',
+    mo: ['The whole function.', 'Every goal proves.'],
+    vo: "Here's the whole function: the exact precondition, the postcondition, and two invariants. {s1} Run cargo creusot again, and every goal proves. The loop computes the triangle formula, for every n whose answer fits.",
+    why: 'The finished while-loop proof in one view.',
+    svg: () => {
+      const L = [REQ, ENS, 'pub fn sum_up_to(n: u64) -> u64 {', '    let mut sum = 0;', '    let mut i = 0;', '    #[invariant(i@ <= n@)]', '    #[invariant(sum@ == i@ * (i@ + 1) / 2)]', '    while i < n {', '        i += 1;', '        sum += i;', '    }', '    sum', '}'];
+      const G = ['[loop invariant]', '[sum_up_to ensures]', '[integer overflow]', '[integer overflow]', '[loop invariant]'];
+      return hd('Proved') + rcode(40, 75, 580, L, { s: 15 }) + markIn(40, 75, 15, 5, L[5], '#[invariant(i@ <= n@)]', 'a') + markIn(40, 75, 15, 6, L[6], '#[invariant(sum@ == i@ * (i@ + 1) / 2)]', 'a') +
+        frag(1, term(650, 80, 310, ['$ cargo creusot', '{g|✓ all goals proved}'], { title: 'terminal · sketch' }) + G.map((g, i) => check(664, 232 + i * 32, 'g', 20) + t(684, 232 + i * 32, g, { s: 14, m: 1 })).join(''));
+    } });
+
+  /* ============ S7 · A for loop ============ */
+  add({ s: 7, ti: 'A for loop', b: '8',
+    tech: 'Left: Rust panel: let mut sum = 0; for i in 1..=n { sum += i; } sum. Step 1: blue card "an iterator underneath": (1..=n).next(), "called until it returns None". Step 2: gold card "the invariant can’t name i": "before the first pass: no i yet", "after the last pass: no i any more".',
+    mo: ['The idiomatic version.', 'An iterator underneath.', 'No i to talk about.'],
+    vo: "A Rust programmer would write this with a for loop: for i in one to n inclusive, add i to sum. {s1} That's harder to verify. A for loop is really an iterator underneath, and the proof has to reason about it. {s2} And the invariant can't talk about i, because it has to hold before the first pass and after the last one, when there's no current value of i at all.",
+    why: 'Why the for loop needs a different invariant.',
+    svg: () => hd('A for loop') + rcode(40, 80, 460, ['let mut sum = 0;', 'for i in 1..=n {', '    sum += i;', '}', 'sum'], { s: 20 }) +
+      frag(1, box(540, 80, 420, 120, 'b', { fo: 0.07 }) + t(560, 115, 'an iterator underneath', { s: 19, c: 'b', w: 700 }) + rl(560, 152, '(1..=n).next()', { s: 17 }) + cap(560, 184, 'called until it returns None')) +
+      frag(2, box(540, 230, 420, 140, 'a', { fo: 0.07 }) + t(560, 265, 'the invariant can’t name i', { s: 19, c: 'a', w: 700 }) + t(560, 302, 'before the first pass: no i yet', { s: 16 }) + t(560, 334, 'after the last pass: no i any more', { s: 16 })) });
+
+  add({ s: 7, ti: 'produced', b: '8',
+    tech: 'Top: the range as teal chips 1 2 3 4 … n, "the range 1..=n". Rows growing: before: produced = [] · after 1 pass: [1] · after 2: [1, 2] · after 3: [1, 2, 3]; right: "produced.len() = passes so far = the last i". Step 1: gold band with #[invariant(sum@ == produced.len() * (produced.len() + 1) / 2)]. Step 2: teal band "no i <= n needed: i isn’t in scope, and the range’s own spec bounds what it produces".',
+    mo: ['What produced holds.', 'The invariant, restated.', 'The bound comes for free.'],
+    vo: "Instead, Creusot gives every for loop a special variable called produced: the sequence of values the iterator has handed out so far. It starts empty, and each pass adds one element. So its length is the number of passes so far, which is also the last value of i. {s1} The invariant becomes: sum is the triangle whose size is the length of produced. {s2} The other invariant, i at most n, isn't needed any more. i isn't even in scope there, and every for loop also gets an invariant of its own, from the range's specification, which already says what values it can hand out.",
+    why: 'The one new idea for for loops.',
+    svg: () => {
+      const V = ['1', '2', '3', '4', '…', 'n'];
+      const P = [['before', 'produced = []'], ['after 1 pass', 'produced = [1]'], ['after 2', 'produced = [1, 2]'], ['after 3', 'produced = [1, 2, 3]']];
+      return hd('produced') + V.map((v, i) => box(60 + i * 58, 80, 46, 40, 'c', { fo: 0.12, l: v, ls: 17, lm: 1 })).join('') + cap(420, 106, 'the range 1..=n') +
+        P.map(([a, b], i) => t(60, 172 + i * 36, a, { s: 16, c: 'd' }) + rl(200, 172 + i * 36, b, { s: 17 })).join('') +
+        t(600, 220, 'produced.len()', { s: 18, m: 1, c: 'c' }) + t(600, 252, '= passes so far = the last i', { s: 17 }) +
+        frag(1, box(40, 320, 920, 70, 'a', { fo: 0.08 }) + rl(60, 362, '#[invariant(sum@ == produced.len() * (produced.len() + 1) / 2)]', { s: 16 })) +
+        frag(2, box(40, 410, 920, 84, 'c', { fo: 0.06 }) + t(60, 442, 'no i <= n needed', { s: 18, w: 700 }) + t(60, 474, 'i isn’t in scope, and the range’s own spec already bounds what it produces', { s: 16, c: 'd' }));
+    } });
+
+  add({ s: 7, ti: 'One more wrinkle', b: '8',
+    tech: 'Rose card: the produced invariant with the division, ✗, "true, but the provers don’t manage it (division, probably)". Step 1: green card: #[invariant(sum@ * 2 == produced.len() * (produced.len() + 1))], ✓, "the same fact, multiplied out: no division". Step 2: slate band "when a true fact won’t prove, try saying it another way", dim "a normal part of working with automatic provers".',
+    mo: ['Stuck on division.', 'Multiply it out.', 'A general lesson.'],
+    vo: "In principle that's enough. In practice, the provers don't manage it, probably because of the division. {s1} So multiply both sides by two: twice sum equals the length times the length plus one. It's the same fact, with no division in it, and now the proof goes through. {s2} Small rewrites like this are a normal part of working with automatic provers. When a fact is true but won't prove, try saying it another way.",
+    why: 'A realistic hiccup, and how to get past it.',
+    svg: () => hd('One more wrinkle') +
+      box(40, 90, 920, 100, 'r', { fo: 0.05 }) + rl(60, 135, '#[invariant(sum@ == produced.len() * (produced.len() + 1) / 2)]', { s: 16 }) + t(60, 172, 'true, but the provers don’t manage it (division, probably)', { s: 16, c: 'r' }) + cross(930, 140, 'r', 28) +
+      frag(1, box(40, 220, 920, 100, 'g', { fo: 0.07 }) + rl(60, 265, '#[invariant(sum@ * 2 == produced.len() * (produced.len() + 1))]', { s: 16 }) + t(60, 302, 'the same fact, multiplied out: no division', { s: 16, c: 'g' }) + check(930, 270, 'g', 28)) +
+      frag(2, box(40, 360, 920, 96, 's', { fo: 0.06 }) + t(500, 400, 'when a true fact won’t prove, try saying it another way', { a: 'middle', s: 21, w: 700 }) + t(500, 434, 'a normal part of working with automatic provers', { a: 'middle', s: 16, c: 'd' })) });
+
+  add({ s: 7, ti: 'The for loop, proved', b: '8',
+    tech: 'Rust panel: the whole for-loop version: requires, ensures, let mut sum = 0, #[invariant(sum@ * 2 == produced.len() * (produced.len() + 1))] (gold), for i in 1..=n { sum += i; }, sum. Step 1: terminal (sketch) $ cargo creusot → green "✓ all goals proved"; right "same contract · one invariant · no counter".',
+    mo: ['The for version.', 'Proved.'],
+    vo: "Here's the for loop version in full: the same contract, one invariant about produced, and no counter to manage. {s1} And cargo creusot proves it.",
+    why: 'The finished for-loop proof.',
+    svg: () => { const L = [REQ, ENS, 'pub fn sum_up_to(n: u64) -> u64 {', '    let mut sum = 0;', '    #[invariant(sum@ * 2 == produced.len() * (produced.len() + 1))]', '    for i in 1..=n {', '        sum += i;', '    }', '    sum', '}'];
+      return hd('The for loop, proved') + rcode(40, 80, 640, L, { s: 15 }) + markIn(40, 80, 15, 4, L[4], L[4].trim(), 'a') +
+        frag(1, term(40, 360, 460, ['$ cargo creusot', '{g|✓ all goals proved}'], { title: 'terminal · sketch' }) + t(540, 412, 'same contract  ·  one invariant  ·  no counter', { s: 18, c: 'd' })); } });
+
+  /* ============ S8 · Outro ============ */
+  add({ s: 8, ti: 'Proving a loop', b: '9',
+    tech: 'Four numbered cards, one per step: 1 "Write the contract": what the function does, for every input (green) · 2 "Decide about the edges": overflow: a precondition, wrapping, or a wider type (rose) · 3 "Give the loop an invariant": true on entry · kept by each pass · strong enough at the exit (gold) · 4 "Stuck? Open it with -i": yellow: what to prove · green: what you may assume (blue).',
+    mo: ['The contract.', 'The edges.', 'The invariant.', 'Reading what’s stuck.'],
+    vo: "So here's the pattern for proving a loop. Write the contract: what the function does, for every input. {s1} Decide what happens at the edges, like overflow, and say it in the contract, or change the code to match. {s2} Give the loop an invariant: something true on entry, kept by every pass, and strong enough at the exit to give you the postcondition. {s3} And when a goal won't prove, open it, and read what it has to show and what it gets to assume.",
+    why: 'The method in four steps.',
+    svg: () => {
+      const C = [['Write the contract', 'what the function does, for every input', 'g'], ['Decide about the edges', 'overflow: a precondition, wrapping, or a wider type', 'r'], ['Give the loop an invariant', 'true on entry  ·  kept by each pass  ·  strong enough at the exit', 'a'], ['Stuck? Open it with -i', 'yellow: what to prove  ·  green: what you may assume', 'b']];
+      return hd('Proving a loop') + C.map(([a, b, c], i) => { const y = 80 + i * 108, body = box(40, y, 920, 90, c, { fo: 0.07 }) + C_(90, y + 45, 24, c, 0.18, { sw: 2 }) + t(90, y + 53, String(i + 1), { a: 'middle', s: 22, c, w: 800 }) + t(140, y + 38, a, { s: 21, w: 700 }) + t(140, y + 70, b, { s: 17, c: 'd' }); return i ? frag(i, body) : body; }).join('');
+    } });
+
+  add({ s: 8, ti: 'Every time round', b: '9',
+    tech: 'Left: a green triangle of dots, rows 1–5. Right: dim "a test checks the inputs you try", green "an invariant holds every time round". Step 1: title card "Every Time Round" in green.',
+    mo: ['Test versus invariant.', 'Every Time Round.'],
+    vo: "A test checks the inputs you thought to try. An invariant is a promise about every pass of the loop, for every n the contract allows. {s1} It holds every time round.",
+    why: 'Closes on the idea in the title.',
+    svg: () => tri(120, 120, 5, 42, 13, 'g') + t(440, 190, 'a test checks the inputs you try', { s: 24, c: 'd' }) + t(440, 240, 'an invariant holds every time round', { s: 24, c: 'g', w: 700 }) +
+      frag(1, t(500, 450, 'Every Time Round', { a: 'middle', s: 54, c: 'g', w: 800 })) });
 
   // numbering and timing: d defaults to an estimate from the narration (2.55 words a second, plus gaps, plus 2 s)
   let start = 0;
