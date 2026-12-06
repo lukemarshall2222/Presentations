@@ -13,6 +13,7 @@ work in progress stays out of the menus until it is finished. Add new videos her
 """
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import dataclass, field
 from functools import cached_property
@@ -37,6 +38,11 @@ class Video:
     def built(self) -> bool:
         return (self.deck / "index.html").is_file()
 
+    @property
+    def rendered(self) -> bool:
+        """True for a rendered video file (deck/video.json) rather than a reveal.js deck."""
+        return (self.deck / "video.json").is_file()
+
     @cached_property
     def frames(self) -> list[str]:
         html = (self.deck / "index.html").read_text(encoding="utf-8")
@@ -44,7 +50,11 @@ class Video:
 
     @cached_property
     def seconds(self) -> float:
-        """Runtime estimate: each frame's narration, plus the player's tail and advance gap."""
+        """Runtime estimate: each frame's narration, plus the player's tail and advance gap.
+        A rendered video (no deck player) states its length in deck/video.json instead."""
+        meta = self.deck / "video.json"
+        if meta.is_file():
+            return float(json.loads(meta.read_text(encoding="utf-8"))["seconds"])
         player = (self.deck / "lib" / "player.js").read_text(encoding="utf-8")
         tail = re.search(r"tl\.duration\(\)\)\s*\+\s*([\d.]+)", player)
         adv = re.search(r"Reveal\.next\(\);\s*\},\s*(\d+)\)", player)
@@ -149,7 +159,7 @@ CATEGORIES: list[Category] = [
     ),
     Category(
         "autonomous-systems", "Verification of Autonomous Systems", "Redfield et al.",
-        "Why autonomy is hard to verify, the open challenges, and how to assure and specify it.",
+        "Why autonomy is hard to verify, the open challenges, and how to assure, specify and compare it.",
         [
             Chapter("ch1", "Chapter 1", "Introduction",
                     [V("built-for-the-unknown", "Built for the Unknown", "What verification is, why autonomy breaks it, why it is needed anyway", "built-for-the-unknown")]),
@@ -159,6 +169,8 @@ CATEGORIES: list[Category] = [
                     [V("model-a-little", "Model a Little", "Formal requirements models, runtime monitors, shielded learning, agile MBSE", "model-a-little")]),
             Chapter("ch4", "Chapter 4", "Specification of autonomous behavior",
                     [V("where-the-spec-ends", "Where the Spec Ends", "Task–behavior duality, Capability Representations, Capability Analysis Tables", "where-the-spec-ends")]),
+            Chapter("ch5", "Chapter 5", "A framework for hierarchical verification",
+                    [V("no-better-than-its-parts", "No Better Than Its Parts", "Capabilities as functions with contracts, composing them, a distance between systems, and a ceiling on performance (rendered video)", "no-better-than-its-parts")]),
         ],
     ),
     Category(
@@ -336,7 +348,8 @@ CATEGORIES: list[Category] = [
                     [V("checking-the-chatbot", "Checking the Chatbot", "The ARc paper, arXiv 2511.09008 v2", "checking-the-chatbot")]),
             Chapter("ironoxide", "Topic", "The IronOxide kernel",
                     [V("never-late", "Never Late", "The tutorial: a Ravenscar-style Rust kernel for Cortex-M4", "never-late"),
-                     V("checked-twice", "Checked Twice", "What IronOxide proves, and what its hardware rig tests", "checked-twice")]),
+                     V("checked-twice", "Checked Twice", "What IronOxide proves, and what its hardware rig tests", "checked-twice"),
+                     V("inside-ironoxide", "Inside IronOxide", "Every component, the build pipeline, and the full tutorial, with animated diagrams (rendered video, 1 h 41 min)", "inside-ironoxide")]),
             Chapter("verus-cov", "Topic", "Proof coverage for Verus",
                     [V("what-the-proof-used", "What the Proof Used", "verus-cov: which lines a proof needed, and where it stops", "verus-cov")]),
         ],

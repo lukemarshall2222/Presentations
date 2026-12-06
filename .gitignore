@@ -31,6 +31,9 @@ __pycache__/
 /products/**/deck/BUILDING.md
 /products/**/.hashes.json
 
+# rendered videos are over GitHub's 100 MB file limit: rebuild with `ln -f out/<name>.mp4 deck/video.mp4`
+/products/**/deck/video.mp4
+
 # anywhere
 .DS_Store
 node_modules/

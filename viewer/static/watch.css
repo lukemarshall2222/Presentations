@@ -56,3 +56,16 @@ body.vw-idle, body.vw-idle * { cursor: none !important; }
 
 /* the deck's own captions sit above the bar */
 body.vw #uiCap { bottom: 96px; }
+
+/* ---- rendered videos (watch-video.js): the <video> fills the window, the bar sits over it ---- */
+body.vw-video { margin: 0; background: #000; overflow: hidden; }
+body.vw-video .wrap { display: block !important; height: 100vh; }
+body.vw-video nav { display: none !important; }        /* chapters live on the scrub bar here */
+body.vw-video video { width: 100vw; height: 100vh; object-fit: contain; background: #000; cursor: pointer; }
+#vw .vw-buf { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 2px; background: rgba(255, 255, 255, .22); }
+#vw .vw-btn.vw-on { color: var(--a); }
+#vw .vw-btn[hidden] { display: none; }
+/* captions clear the bar while it is showing */
+body.vw-video:not(.vw-idle) video::cue { line-height: 1.5; }
+body.vw-video video::-webkit-media-text-track-container { transform: translateY(-92px); transition: transform .3s; }
+body.vw-video.vw-idle video::-webkit-media-text-track-container { transform: translateY(-24px); }

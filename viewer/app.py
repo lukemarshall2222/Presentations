@@ -85,10 +85,15 @@ def watch(slug):
     html = (video.deck / "index.html").read_text(encoding="utf-8")
     back_url, back_label = back_link(cat, ch)
     config = {"title": video.title, "back": back_url, "backLabel": back_label, "home": url_for("home")}
+    # a deck gets the frame-by-frame overlay; a rendered video (deck/video.json) gets the <video> one
+    script = "watch.js"
+    if video.rendered:
+        script = "watch-video.js"
+        config["seconds"] = video.seconds
     overlay = (
         f'<link rel="stylesheet" href="{url_for("static", filename="watch.css")}">\n'
         f"<script>window.VIEWER = {json.dumps(config)};</script>\n"
-        f'<script src="{url_for("static", filename="watch.js")}"></script>\n'
+        f'<script src="{url_for("static", filename=script)}"></script>\n'
     )
     i = html.rfind("</body>")
     html = html[:i] + overlay + html[i:] if i >= 0 else html + overlay

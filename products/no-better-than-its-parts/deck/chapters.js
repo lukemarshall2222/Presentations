@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Hook","t":0},{"name":"The problem","t":24.1},{"name":"The capability card","t":124.03},{"name":"Functions and contracts","t":228.6},{"name":"Composing","t":301.57},{"name":"Distance","t":459.5},{"name":"Parts bound the whole","t":556.57},{"name":"The sweeping robot","t":657.77},{"name":"Limits and open work","t":840.2},{"name":"Recap","t":882.5}];
