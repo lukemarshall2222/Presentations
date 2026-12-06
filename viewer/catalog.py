@@ -184,10 +184,30 @@ CATEGORIES: list[Category] = [
         "Programming in Lean from the ground up.",
         [
             Chapter("ch1", "Introduction and Chapter 1", "Getting to know Lean",
-                    [V("everything-evaluates", "Everything Evaluates", "Part 1", "everything-evaluates/part1"),
-                     V("build-it-take-it-apart", "Build It, Take It Apart", "Part 2", "everything-evaluates/part2"),
-                     V("any-type-will-do", "Any Type Will Do", "Part 3", "everything-evaluates/part3"),
-                     V("saying-it-shorter", "Saying It Shorter", "Part 4", "everything-evaluates/part4")]),
+                    [V("everything-evaluates", "Everything Evaluates", "What Lean is, evaluation, types, functions and currying, types as values", "everything-evaluates/part1"),
+                     V("build-it-take-it-apart", "Build It, Take It Apart", "Structures, inductive types, pattern matching, recursion and termination", "everything-evaluates/part2"),
+                     V("any-type-will-do", "Any Type Will Do", "Polymorphism, lists, implicit arguments, Option, Prod, Sum, Unit, Empty", "everything-evaluates/part3"),
+                     V("saying-it-shorter", "Saying It Shorter", "Strings and slices, Lean's shorthand, and a look back", "everything-evaluates/part4")]),
+        ],
+    ),
+    Category(
+        "aeneas", "Aeneas", "AeneasVerif documentation · Ho & Protzenko, ICFP 2022",
+        "Verifying Rust by translating it to pure code with Charon and Aeneas: how to use it, and why it works.",
+        [
+            Chapter("getting-started", "Getting Started", "From Rust to a first proof",
+                    [V("rust-in-proof-out", "Rust In, Proof Out", "Charon, Aeneas, a Lean project, a first spec, step, and the build", "rust-in-proof-out")]),
+            Chapter("overview", "Overview", "Reading the generated Lean and proving things about it",
+                    [V("read-spec-step", "Read, Spec, Step", "Values for references, backward functions, Result, loops, specs with back, and the step proof pattern", "read-spec-step")]),
+            Chapter("paper", "Paper", "Rust verification by functional translation (ICFP 2022)",
+                    [V("forward-and-back", "Forward and Back", "A semantics with no memory, region abstractions, forward and backward functions, the verified hash table", "forward-and-back")]),
+        ],
+    ),
+    Category(
+        "creusot", "Creusot", "Creusot user guide",
+        "Verifying Rust with contracts: write what a function promises, then let cargo creusot and automatic provers check it.",
+        [
+            Chapter("quick-start", "Quick Start", "A first proof",
+                    [V("plus-one-proved", "Plus One, Proved", "A new project, requires and ensures with the @ view, cargo creusot and its goals, a failing proof and the IDE, init and the editor", "plus-one-proved")]),
         ],
     ),
     Category(
