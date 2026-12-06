@@ -259,6 +259,28 @@ CATEGORIES: list[Category] = [
         ],
     ),
     Category(
+        "purpose-built", "Purpose-Built", "White, Making Embedded Systems (2nd ed.), chapters 1–5",
+        "Writing software for embedded systems: diagrams and interfaces, datasheets and the bench, registers and buttons, timers and interrupts.",
+        [
+            Chapter("ch1", "Chapter 1", "Introduction",
+                    [V("made-for-one-job", "Made for One Job", "What makes a system embedded, and why its software is hard to build", "purpose-built/part1")]),
+            Chapter("ch2", "Chapter 2", "Creating a system architecture",
+                    [V("draw-it-four-ways", "Draw It Four Ways", "Four diagrams of one device, and a design that expects to change", "purpose-built/part2"),
+                     V("one-interface-any-pipe", "One Interface, Any Pipe", "A logging module, an interface that hides its pipe, and a sandbox to grow the code in", "purpose-built/part3")]),
+            Chapter("ch3", "Chapter 3", "Getting your hands on the hardware",
+                    [V("the-datasheet-is-the-api", "The Datasheet Is the API", "From schedule to bring-up: reading the datasheet the hardware comes with", "purpose-built/part4"),
+                     V("boxes-beeps-and-probes", "Boxes, Beeps and Probes", "Reading a schematic, keeping the board safe, and the meter and scope on your desk", "purpose-built/part5"),
+                     V("tests-on-command", "Tests on Command", "Tests the hardware can run, a command line to run them, and errors handled one way", "purpose-built/part6")]),
+            Chapter("ch4", "Chapter 4", "Inputs, outputs and timers",
+                    [V("flip-one-bit", "Flip One Bit", "Registers and bitwise operations, a blinking LED, and code that hides which pin it is", "purpose-built/part7"),
+                     V("every-button-bounces", "Every Button Bounces", "Reading a button, debouncing it, and deciding which LED to drive at runtime", "purpose-built/part8"),
+                     V("divide-by-200000", "Divide by 200,000", "Timers, the arithmetic of prescalers and compares, and pulse-width modulation", "purpose-built/part9")]),
+            Chapter("ch5", "Chapter 5", "Interrupts",
+                    [V("save-look-up-call-restore", "Save, Look Up, Call, Restore", "What happens, step by step, when an interrupt fires", "purpose-built/part10"),
+                     V("wait-for-the-tick", "Wait for the Tick", "Configuring interrupts, and when polling, a system tick or a small scheduler is better", "purpose-built/part11")]),
+        ],
+    ),
+    Category(
         "intro-ml", "Machine Learning", "Alpaydın, Introduction to Machine Learning (4th ed.)",
         "From estimating a distribution to reducing dimensions: the methods, why they work, and where they break.",
         [
