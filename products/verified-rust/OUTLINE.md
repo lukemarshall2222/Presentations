@@ -463,7 +463,7 @@ All code for this part was checked in `/private/tmp/claude-502/s/940143441927/sc
 
 ## Part 2. Recursion, loops and data *[pp. 51–95]*
 
-**Video:** "Every Time Round" — video 2 of 9 · ≈ 21 min · ≈ 34 frames · pause beats: 3 (§2.5 a tail-recursive version with the same precondition; §2.7 a loop that drops a fact its function already requires; §2.11 a call that needs two equal sequences to be equal)
+**Video:** "Down to Zero" — video 2 of 9 · ≈ 21 min · ≈ 34 frames · pause beats: 3 (§2.5 a tail-recursive version with the same precondition; §2.7 a loop that drops a fact its function already requires; §2.11 a call that needs two equal sequences to be equal)
 
 All code for this part was checked in `/private/tmp/claude-502/s/940143441927/scratchpad/vg/check/part2/` (84 small files, each with its `.out`) with Verus 0.2026.12.05.6b7d896. The output conventions of Part 1 hold: no `note: verifying root module`, and `error: aborting due to 1 previous error` after the results line. On screen, show only the error line, the caret line(s), any `failed …` label line, and the results line.
 
@@ -487,7 +487,7 @@ All code for this part was checked in `/private/tmp/claude-502/s/940143441927/sc
 
 **How it plays in the video:**
 - The lilac `triangle` panel, with a dot-triangle picture beside it growing 1, 3, 6, 10 … 55 dots. Under it a blue `fn test` with two teal asserts. `triangle(0) == 0` stamps green. `triangle(10) == 55` stamps red: `assertion failed`. Beside the red stamp, a pocket calculator shows `55`. "The definition is right. The number is right. Verus says no."
-- Beat: "This video is about recursion and loops: why the solver can't run a recursive definition as far as it likes, how you prove things about every n anyway, and how a loop carries a proof round with it every time it goes round." Title card: **Every Time Round** · Verified Rust · video 2 of 9.
+- Beat: "This video is about recursion and loops: why the solver can't run a recursive definition as far as it likes, how you prove things about every n anyway, and how a loop carries its proof with it all the way down to zero." Title card: **Down to Zero** · Verified Rust · video 2 of 9.
 
 **Terms introduced:** recursive spec function (named), triangular number.
 
@@ -3907,13 +3907,618 @@ The material honestly supports about 34 frames. The section text is about 6k wor
 
 ## Part 9. Reference *[pp. 369–561]*
 
-*(to be written)*
+**Video:** "The Fine Print" — video 9 of 9 · ≈ 21 min · ≈ 34 frames · pause beats: 3 (§9.4 a `&&&` list and an `&&` chain around the same `forall`, on the empty sequence; §9.8 `assert(false)` after a call that can only unwind; §9.10 `exec_spec_verified!` on a spec `avg` with no `recommends`)
+
+All code for this part was checked in `/private/tmp/claude-502/s/940143441927/scratchpad/vg/check/part9/` with Verus 0.2026.12.05.6b7d896 and the `cargo-verus` binary from the same build. There are 108 small files, each next to its `.out`. `run.sh` runs the plain ones; `run_flags.sh` re-runs the two that need `--compile` and writes `NAME.compile.out` (verification, then the binary's output and exit code). Of the 108, 107 went through `verus` directly. One (`81_verus_spec_cargo_main.rs`) is the `main.rs` of a cargo project in `cargo/spec_attr/`, run with both `cargo verus verify` and plain `cargo build` (default toolchain 1.98.1); its outputs are in `cargo/spec_attr_*.out`, summarised in `81_verus_spec_cargo_main.out`. The source's whole syntax-by-example listing (pp. 373–387) was also run as one file, `02_syntax_example.rs`: `46 verified, 0 errors`. The output conventions of Parts 1–8 hold: no `note: verifying root module`, and `error: aborting due to N previous error(s)` after the results line. On screen, show only the error line, the caret line(s), any `failed …` / `help:` / `note:` label line, and the results line. Paths in messages carry a crate prefix such as `$~51e_no_unwind_when_bail::`, which the screen cuts to the bare name.
+
+Six shapes of message are new here:
+1. **Termination:** `could not prove termination`, under the recursive call.
+2. **Parsing the spec language:** `non-associative operator requires additional parentheses` (a chain of `<==>`), and a `Chainable` trait error for `a == b == c` on booleans.
+3. **Invariant names:** `callee may open invariants that caller cannot`, with three labels (callee, caller, call site).
+4. **Unwinding:** `cannot show this call will not unwind, in function marked \`no_unwind\``, with the label `this condition needs to hold to show that the callee will not unwind` on the callee's `no_unwind when …`.
+5. **Signature inheritance:** `trait method implementation cannot declare \`requires\` clauses; these can only be inherited from the trait declaration` (and the same for an `unwind` specification).
+6. **Not supported yet:** `Verus does not currently support destructuring assignment` and `… function pointer types`.
+
+**The spine.** The fine print. A reference can't be narrated front to back, and half of it restates rules taught elsewhere, so this video is built around one question asked of one file: *can you read every line of this?* The file is `01_fine_print.rs`: 45 non-blank lines about decimal digits that verify. Between them they use a chained comparison on `char`, a `&&&` list, `<==`, a cast inside a cast, `matches … ==>` with `is`, `decreases … via`, `returns`, `no_unwind`, and a proof function whose parameter is ghost without saying so. It sits in the corner of every frame with nine numbered gold markers on those spots. The cold open asks about one of them: flip `<==` to `==>`, one character, and the file stops verifying.
+
+Each section starts from a marker, zooms out to the precise rule behind it, proves the rule with a small check (usually one that fails in a surprising way), and ends with the marker turning into a plain footnote number. The order is the order in which you read a line:
+- **What a value is** in a spec: integers, `char`, `Box`, `&`, `&mut`, raw pointers, strings.
+- **How an expression parses:** the precedence ladder, the arrows, `&&&` (pause beat 1).
+- **What the operators compute:** widening, the named wrapping operations, bits, casts; and the operators that are really method calls, `@`, `[]`, `has`, with `is` and `matches`.
+- **Whole items:** termination clauses (`decreases_to!`, `when`, `via`), every clause a signature can carry (pause beat 2 on `no_unwind when`), and variable modes.
+
+The last third leaves the file's syntax behind and asks what else the same code could be: spec functions turned into running code by `exec_spec_verified!` (pause beat 3), the same functions written as ordinary Rust with `#[verus_spec]`, then the attributes worth knowing, what isn't supported yet, and one card of precise rules for features taught elsewhere. The outro shows the file again, every marker resolved.
+
+### 9.1 Cold open
+
+**What the source covers:**
+- The cold open's file is new, written for this video from features the source lists: `01_fine_print.rs`, with `is_digit` (`'0' <= c <= '9'`), `all_digits` (a two-line `&&&` list), `bit_len` (recursion on `n >> 1`, with `decreases n via bit_len_ends` and a `#[via_fn]` proof), `digit_value` (`returns (c as u32 - '0' as u32) as u32`, `no_unwind`) and `first_digit`:
+  ```rust
+  fn first_digit(v: &Vec<char>) -> (r: Option<u32>)
+      ensures
+          r matches Some(d) ==> d < 10,
+          r is None <== v@.len() == 0,
+  ```
+- The source's implication page (p. 489): `P <== Q` is `Q ==> P`, "sometimes useful for readability when the consequent is more naturally written first".
+
+**Check:**
+- `01_fine_print.rs`: `5 verified, 0 errors` (with `#[trigger] s[i]` in `all_digits` to silence the trigger note).
+- `01b_fine_print_arrow.rs` (the last line flipped to `r is None ==> v@.len() == 0`): `postcondition not satisfied` under that line, `at the end of the function body` under the final `if`; `4 verified, 1 errors`. A vector `['x']` is non-empty and still gives `None`.
+
+**How it plays in the video:**
+- The whole file fills the screen in small type. The Z3 machine stamps green: `5 verified, 0 errors`. Nine numbered gold markers pop up over it, one at a time: (1) `'0' <= c <= '9'`, (2) `&&&`, (3) `<==`, (4) the double `as`, (5) `matches` and `is`, (6) `via`, (7) `returns`, (8) `no_unwind`, (9) the parameter `n` of the `#[via_fn]` proof. "This file verifies. Every line of it is legal Verus. How many of these lines could you explain, exactly?"
+- Zoom on the last two lines of `first_digit`'s contract. "This arrow points left. It says: if the vector is empty, the result is `None`." The `<==` flips to `==>`: red, `postcondition not satisfied`. A small drawn panel: a one-element vector holding `'x'` goes into `first_digit`, and `None` comes out (no code, just the picture). "One character, and it's a different promise. Here, the fine print *is* the meaning."
+- Title card: **The Fine Print** · Verified Rust · video 9 of 9. The file shrinks into the bottom-left corner, markers still lit, and stays there.
+
+**Terms introduced:** `<==` (named), fine print (the video's frame).
+
+---
+
+### 9.2 What to carry in *(refresher; no source pages)*
+
+**What the source covers:** nothing new; this frame restates what the rest of the video relies on, so it stands alone.
+
+**Check:**
+- `00_refresher.rs` (`double` with `requires x < 1000, ensures r == 2 * x`; a `spec fn min` with a `proof fn lemma_min`; a proof fn with `requires a == 3, b == 5` asserting `a - b == -2` for `a, b: u64`; a `main` calling `double(21)`): `4 verified, 0 errors`.
+
+**How it plays in the video:**
+- One frame, four tiles built up in turn, each with its colour chip:
+  1. *Contracts:* the card on `double`. "A caller must show the `requires` and may assume the `ensures`. It never sees the body."
+  2. *Three modes:* lilac spec (what's true), teal proof (why), blue exec (does the work). "Spec and proof code are ghost: checked, then erased."
+  3. *Spec arithmetic is mathematics:* `a - b` with 3 and 5 lands at -2 on the infinite `int` line, off the `u64` segment.
+  4. *Sequences and views:* `v@` turns a `Vec` into a `Seq`, and `forall|i: int| 0 <= i < s.len() ==> …` reads "for every index of `s`".
+
+**Terms introduced:** none new (contract, mode, ghost erasure, `int`, view, `forall` restated).
+
+---
+
+### 9.3 What a value means in a spec *[pp. 466–472, 485]*
+
+**What the source covers:**
+- **Every type gets a mathematical domain**, sometimes cut down by a validity predicate. Integer types are ℤ with a range; `bool` is {true, false}.
+- **`char` is an integer** in the ranges `[0, 0xD7FF] ∪ [0xE000, 0x10FFFF]` (Unicode scalar values; the surrogates 0xD800–0xDFFF are left out). Spec equality on `char` is integer equality. In spec code `char` converts to and from every integer type with `as`, which is more permissive than exec code.
+- **`Box<T>` and `&T` are just `T`.** `Box::new`, `&x` and `*x` are the identity in specs; equality is the pointee's.
+- **`&mut T` is an abstract type**, compatible with a triple (current value, pointer, borrow id), reasoned about through `*x` and `*final(x)`. There is no extensional equality: two mutable references are provably equal only if they come from the same borrow and nothing was written in between. Spec `==` on `&mut` differs from exec `==`, which compares the values.
+- **Raw pointers** `*const T` / `*mut T` are the triple `(addr(), metadata, provenance)`, and `*const`/`*mut` are the same in specs. Spec equality compares all three; exec `==` compares only address and metadata.
+- **`String` and `str`** are abstract, with a surjective view to `Seq<char>`. They have no extensional equality, so reason about equality through `@`. Ill-formed UTF-8 isn't supported. String literals are opaque until `reveal_strlit`.
+
+**Check:**
+- `10_char.rs`: `0 <= c as int <= 0x10FFFF`, `!(0xD800 <= c as int <= 0xDFFF)`, `'A' as u32 == 65`, `is_digit('7')` with `'0' <= c <= '9'` (a chain on `char`), `!is_digit('x')` and `(65u16 as char) == 'A'` all verify: `2 verified, 0 errors`.
+- `10b_char_exec_cast.rs` (`x as char` with `x: u16` in an exec fn): `error[E0604]: only \`u8\` can be cast as \`char\`, not \`u16\``, from rustc, with `help: consider using \`char::from_u32\` instead`.
+- `11b_box_ref_ok.rs`: `*Box::new(x) == x`, `Box::new(x) == Box::new(x)`, and `x == y` with `x: &u64, y: u64` all verify: `3 verified, 0 errors`. `11_box_ref.rs` (`Box<u64> == &u64`) is a type error (`SpecEq<&u64>` not implemented); `==` across wrappers works between `T` and `&T`, not between `Box<T>` and `&T`.
+- `12_mutref_eq.rs` (the source's two examples): `assertion failed` under `a_ref1 == a_ref2` (two borrows of `a`, both holding 0) and under `snapshot1 == snapshot3` (before and after `*a_ref = 30`); `a_ref1 == a_ref1` and `snapshot1 == snapshot2` verify. `1 verified, 2 errors`.
+- `13_ptr_eq.rs` (exec `let b = x == y;` on two `*mut u8`, then inside `if b`): `assert(x.addr() == y.addr())` verifies and `assert(x == y)` fails. `1 verified, 1 errors`. Exec equality didn't tell the solver anything about provenance.
+- `14_str_eq.rs` (`requires a@ == b@`, two `&str`): `assert(a == b)` fails; `15_string_view_eq.rs`: `a@ =~= b@` verifies. A literal's length is unknown without `reveal_strlit` (`lit_hidden`: `assertion failed` under `s@.len() == 3`); with it, `s@[0] == 'a'` verifies.
+
+**How it plays in the video:**
+- **Values as points** (one frame): the integer line again. `u8` is a bright segment from 0 to 255. Then `char` slides in as a segment from 0 to 0x10FFFF with a dark hole cut out at 0xD800–0xDFFF, labelled *surrogates: not chars*. Marker 1 in the corner file (`'0' <= c <= '9'`) lights: two short ticks at 48 and 57. "In a spec, a character is a number. That's why you can chain comparisons on it." A small split: lilac `(65u16 as char) == 'A'` green; blue `x as char` with `x: u16` red with rustc's E0604. "Specs can convert anything to anything; running code can't." Then `Box<T>` and `&T` drawn as glass wrappers around a value: *in a spec, the wrapper isn't there.*
+- **Two references to one thing** (one frame): `let a_ref1 = &mut a; let a_ref2 = &mut a;` drawn as two arrows into the same box holding 0. `assert(a_ref1 == a_ref2)`: red. Each arrow carries a sealed envelope (its final value, drawn with the sealed-envelope motif for `final`) and a small tag with its own borrow number. "A mutable reference isn't just an address and a value. It also carries what it will hold when the borrow ends. Two separate borrows are two separate things." Then the snapshot strip: `snapshot1`, `snapshot2`, a write of 30, `snapshot3`. The first two match (green); the third doesn't (red). Caption: *in a spec, `&mut` equality is "the same borrow, unchanged", never "same value"*.
+- **Equal when running, not when proving** (one frame): two raw pointers drawn as cards with three fields, `addr`, `metadata` and a coloured *provenance* stripe. The exec `x == y` compares the first two fields and returns `true`; inside the `if`, `x.addr() == y.addr()` goes green and `x == y` goes red, with the stripes highlighted in gold. Then two `&str` cards whose `@` views are both `"hi"`: `a@ == b@` green, `a == b` red. "For pointers and strings, compare what you can see: the address, or the view."
+
+**Terms introduced:** mathematical domain, validity range, Unicode scalar value (named), provenance (named), spec equality vs exec equality on `&mut`, pointers and strings.
+
+---
+
+### 9.4 Reading a spec expression *[pp. 473–477, 486–489]*
+
+**What the source covers:**
+- **Spec expressions** look like a subset of Rust, with differences: only pure calls; `let` but no `let mut`; `&&` and `||` don't short-circuit, because nothing in a spec has effects; `&`, `*` and `Box::new` are accepted only to satisfy the type checker.
+- **The precedence table**, tightest first: `.` `->`; `has` `is` `matches`; `*` `/` `%`; `+` `-`; `<<` `>>`; `&`; `^`; `|`; the comparisons `==` `!=` `<=` `<` `>=` `>` (which require parentheses); `&&`; `||`; `==>` (right-associative); `<==` (left-associative); `<==>` (requires parentheses); `..`; `=`; closures, `forall`, `exists`, `choose`; `&&&`; `|||`. Rust's own operators keep Rust's ordering.
+- **Implication:** `P ==> Q` is `!P || Q`; `P <== Q` is `Q ==> P`; `P <==> Q` is `P == Q`, and binds much more loosely than `==`, so it often needs no parentheses.
+- **Chained comparisons:** `a op1 b op2 c …` is the conjunction of adjacent pairs, with the middle values shared; the operators are `<`, `<=`, `>`, `>=`, `==`, and all operands must be integer types.
+- **`&&&` and `|||`:** prefix forms of `&&` and `||`, looser than every other operator, including `forall`. Each operand is introduced by its operator, so clauses can be added or reordered without touching the others.
+- **`=~=` and `=~~=`** mean exactly `==`; they only change what the solver tries (extensionality).
+
+**Check:**
+- `21_implication.rs`: `(a ==> b ==> c) == (a ==> (b ==> c))`, `(a ==> b ==> c) == (a && b ==> c)`, `(a <== b) == (b ==> a)`, `(a <== b <== c) == ((a <== b) <== c)`, `(a <==> b && c) == (a == (b && c))`, `(a ==> b <==> !a || b)`, and the source's `false <== false <== false` all verify: `3 verified, 0 errors`.
+- `22_chain_eq.rs`: `requires a <= b < c == d` gives `a < d`, and `a < b > c` (directions may mix) means `a < b && b > c`: `3 verified, 0 errors`. `22d_mixed_eq_imp.rs`: `a == b ==> c || !c` and `a == b <==> b == a` parse without parentheses and verify.
+- `22b_iff_chain.rs` (`a <==> b <==> c`): `error: non-associative operator requires additional parentheses`, caret on the second `<==>`.
+- `22c_eq_chain_bool.rs` (`a == b == c` with three `bool`s): three `the trait bound \`bool: vstd::prelude::Chainable\` is not satisfied` errors. A chain is for integers; on booleans write `(a == b) == c`.
+- `50c_returns_prec.rs` (`returns 2 * x as u16` for `x: u8`, return type `u16`): `type of \`returns\` clause does not match function return type`, `the \`returns\` clause has type \`int\``. `as` binds tighter than `*`, so this is `2 * (x as u16)`, widened to `int`. Shown here as the precedence trap that Rust's own ordering sets.
+- `24b_has_prec.rs` (`requires s has x + 1`): `error[E0599]: no method named \`spec_add\` found for type \`bool\``. `has` binds tighter than `+`, so this is `(s has x) + 1`.
+- `20_prefix_forall.rs`:
+  ```rust
+  spec fn p1(s: Seq<int>) -> bool {
+      &&& forall|i: int| 0 <= i < s.len() ==> s[i] > 0
+      &&& s.len() > 2
+  }
+
+  spec fn p2(s: Seq<int>) -> bool {
+      forall|i: int| 0 <= i < s.len() ==> s[i] > 0 && s.len() > 2
+  }
+  ```
+  With `s = Seq::<int>::empty()`, `assert(!p1(s))` and `assert(p2(s))` both verify: `2 verified, 0 errors`. `20b_pause_question.rs` (asserting `p1(s)` and `p2(s)`): `assertion failed` under `p1(s)` only. **Pause beat 1 answer: `p1(s)` is false, `p2(s)` is true.** In `p2`, `s.len() > 2` sits inside the `forall`, behind the `==>`, so on an empty sequence there's nothing to check.
+
+**How it plays in the video:**
+- **The ladder** (one frame): the precedence table drawn as a vertical ladder, *binds tighter* at the top and *binds looser* at the bottom. Rungs are coloured by family: field access; `has is matches`; arithmetic; bits; comparisons (marked *needs parentheses*); `&&` `||`; the three arrows; `forall exists choose`; `&&&` `|||` at the very bottom. Two traps drop onto their rungs:
+  - `2 * x as u16` with brackets drawing themselves around `x as u16`, and the red `the \`returns\` clause has type \`int\``. "`as` binds tighter than times. That's Rust's rule, and it holds in specs too."
+  - `s has x + 1` with brackets around `s has x`: red.
+
+  "When a spec says something odd, the first suspect is where the brackets really are."
+- **Arrows and chains** (one frame): three cards.
+  - `a ==> b ==> c` folds into `a && b ==> c` (right-associative).
+  - `r is None <== v@.len() == 0` from the corner file (marker 3 lights) is redrawn with its arrow turned round: `v@.len() == 0 ==> r is None`. "`<==` is the same arrow, read from the right."
+  - `a <==> b <==> c`: red, `non-associative operator requires additional parentheses`. `a <= b < c == d` unfolds into three `&&` parts; `a == b == c` on booleans: red. Caption: *chains are for integers (and `char`)*.
+- **Bullets** (one frame): `all_digits` from the corner file (marker 2) with its two `&&&` bullets. The ladder appears beside it with `&&&` at the very bottom, below `forall`. "`&&&` is the loosest operator in the language. Each bullet ends everything before it, a `forall` included. That's why it's safe to write long contracts as lists." A grey caption: *`=~=` and `=~~=` mean `==`; they only change what the solver tries*.
+- **Pause beat 1 (4 s countdown):** `p1` and `p2` side by side, and below them `let s = Seq::<int>::empty();` with two blank verdict boxes, `p1(s)` and `p2(s)`. On screen: *s is empty. Which of p1(s) and p2(s) is true?* Reveal: `p1(s)` red, `p2(s)` green. In `p2`, a lilac bracket stretches from `forall` to the end of the line, swallowing `s.len() > 2`, with the `==>` highlighted in gold; for an empty `s`, no `i` passes `0 <= i < 0`, so the whole thing is true. In `p1`, the bracket stops at the next `&&&`, and `s.len() > 2` stands alone: false. "`forall` reaches as far right as it can. `&&&` is the one thing that stops it."
+
+**Terms introduced:** operator precedence, associativity (left / right / non-associative), `<==`, prefix `&&&`/`|||` (restated with their rule), chained comparison (rule: integers only), no short-circuiting in specs.
+
+---
+
+### 9.5 Arithmetic, bits and casts: the edge cases *[pp. 478–484]*
+
+**What the source covers:**
+- **Result types:** `+`, `-` and `*` give `int` (except `nat + nat` and `nat * nat`, which give `nat`); `/` gives `int` for signed types and `int`, and keeps the type for unsigned types and `nat`; `%` keeps the type. Operands need not have the same type. The named `add`, `sub` and `mul` keep the operand type and truncate.
+- **Quotient and remainder** are Euclidean (remainder never negative), and unspecified for a zero divisor; restated with a table against Rust's `/` and `%`. `vstd` adds `pow`, `pow2` and `log`.
+- **Bit operators:** `&`, `|`, `^` need operands of one type and are independent of width, even for negatives. Shifts may mix types; a negative shift amount is unspecified, and in specs there's no upper bound on it. `>>` is width-independent; `<<` has the left operand's type and truncates (no widening). The default solver doesn't know these definitions: use `bit_vector` or `compute`.
+- **`as`:** any of the integer types, `int`, `nat` and `char` cast to any other. To `int`: always exact. To `nat`: unspecified if negative. To `char`: unspecified outside the valid range. To a fixed-width type: truncation (the low N bits), but that definition isn't exported to the default solver; use `bit_vector` or `compute`. A pointer cast to an integer means `ptr.addr() as …`; casting an integer to a pointer with `as` isn't supported.
+
+**Check:**
+- `30_result_types.rs` (`let s: int = a + b; let p: nat = n * m; let t: nat = n + m; let q: u8 = a / b; let r: u8 = a % b; let d: int = x / y; let e: i8 = x % y; let f: int = n - m;` with `a, b: u8`, `n, m: nat`, `x, y: i8`): `2 verified, 0 errors`. `30b_result_types_bad.rs` (`let d: i8 = x / y;`): `error[E0308]: mismatched types … expected \`i8\`, found \`int\``.
+- `31b_add_wrap_split.rs`: `add(3u8, 4u8) == 7u8` verifies with the default solver; `add(255u8, 1u8) == 0u8` fails (`assertion failed`) and verifies `by (bit_vector)`, as does `add(x, 1u8) == 0u8 || add(x, 1u8) == x + 1`. `5 verified, 1 errors`.
+- `33_bits.rs`: `assert(x & 0 == 0)` for `x: u8` fails with the default solver; `by (bit_vector)` proves it, `(1u8 << 8u8) == 0u8` and `(-1i8) & 5i8 == 5i8`. In exec code, `x << 8u8` on a `u8` gives `error: possible bit shift underflow/overflow`. `5 verified, 2 errors`.
+- `32b_cast_split.rs`:
+  - `assert((300u16 as u8) == 44)`: `assertion failed`, with `note: recommendation not met: value may be out of range of the target type (use \`#[verifier::truncate]\` on the cast to silence this warning)`.
+  - `by (bit_vector)`: verifies, and so does `(x as u8) == x % 256` for any `x: u16`.
+  - `x < 256` ⇒ `(x as u8) == x` verifies with the default solver.
+  - `((-1int) as nat) >= 0` verifies (it's a `nat`); `((-1int) as nat) == 0` fails.
+- **Correction:** the source says truncation can be reasoned about with the compute solver as well as `bit_vector`. In this version it can't.
+  - `32b_cast_split.rs`, `(300u16 as u8) == 44` `by (compute)`: `warning: computation clipped an integer that was out of range`, then `assertion failed … simplified to clip(u8, 300) == 44`.
+  - `32_cast.rs`, `by (compute_only)`: `error: \`assert_by_compute_only\` failed to simplify down to true; instead got: clip(u8, 300) == 44`.
+  - `31_add_wrap.rs`: the same for `add(255u8, 1u8) == 0u8` (`clip(u8, 256) == 0`).
+  - On screen, only `bit_vector` is offered for truncation.
+- `99_truncate.rs` (`let b = #[verifier::truncate] (x as u8);` then `assert(b == x % 256)`): `assertion failed` with no recommendation note. The attribute only silences the note. (`99b_truncate_bv.rs`: `by (bit_vector)` doesn't see `b`'s definition, because the bit-vector solver treats every free variable symbolically, so it fails too. Production note.)
+
+**How it plays in the video:**
+- **What type comes out** (one frame): a small table with operand chips going in and a result chip coming out. `u8 + u8 → int`, `nat * nat → nat`, `u8 / u8 → u8`, `i8 / i8 → int`, `u8 % u8 → u8`. The `i8 / i8` row flashes the red `expected \`i8\`, found \`int\``. Then marker 4 in the corner file lights: `(c as u32 - '0' as u32) as u32`. The inner subtraction drops onto the integer line as an `int`, and the outer `as u32` puts it back on the `u32` segment. "In a spec, subtracting two `u32`s gives an `int`. To promise a `u32` you have to say so." A strip below: `add(255u8, 1u8)` wraps to 0, drawn as a dial; *the named `add`, `sub`, `mul` stay in their type and wrap; the default solver knows them only when nothing wraps*.
+- **Bits** (one frame): `x & 0 == 0` red with the default solver, green `by (bit_vector)`. `1u8 << 8u8` drawn as eight bits sliding off the left edge into a bin: 0, no widening. Then the same shift in blue exec code: red, `possible bit shift underflow/overflow`. "The default solver treats bit operators as unknown functions. Ask the bit-vector solver."
+- **Casts** (one frame): four lanes into `as`:
+  - *to `int`*: always exact (green);
+  - *to `nat`*: a negative number goes in and a "?" chip comes out;
+  - *to `char`*: a number in the surrogate hole goes in and a "?" comes out;
+  - *to `u8`*: 300 goes in, a dial wraps to 44, but the default solver's stamp is red, with the note in grey. `by (bit_vector)` turns it green.
+
+  "Truncation is defined. It just isn't something the default solver knows. Inside the range, a cast is exact and nothing special is needed." Grey caption: *`#[verifier::truncate]` silences the note; it proves nothing.*
+
+**Terms introduced:** widening (restated as a result-type table), `add`/`sub`/`mul` (truncating), width-independent bit operators, truncation not exported, `#[verifier::truncate]`.
+
+---
+
+### 9.6 Operators that are really method calls *[pp. 497–501]*
+
+**What the source covers:**
+- **Desugaring:** `e@` is `e.view()`, `e[i]` in a spec is `e.spec_index(i)`, `a has b` is `a.spec_has(b)` and `a !has b` is `!a.spec_has(b)`, each resolved by ordinary Rust method lookup. In exec code `[]` is still Rust's indexing.
+- **`is` / `!is`:** the left side is an enum value and the right side an unqualified variant name.
+- **`matches`** has two forms. `e matches pat && cond` is a `match` that gives `cond` on a match and `false` otherwise. `e matches pat ==> cond` gives `true` otherwise. The pattern's variables are in scope in `cond`.
+
+**Check:**
+- `24c_has_custom.rs` (a `struct Bag { items: Vec<u64> }` with `spec fn spec_has(&self, x: u64) -> bool { self.items@.contains(x) }` and `spec fn spec_index(&self, i: int) -> u64 { self.items@[i] }`; a bag of 7 and 9): `b[1] == 9`, `b has 9` and `b !has 8` all verify, with no hints. `24_has_custom.rs`, the same with a `=~=` hint, and the source's `set![1, 2]` with `s has 1`, `s !has 3`: verifies. Both `3 verified, 0 errors`.
+- `24d_view_custom.rs` (`struct Celsius { tenths: i32 }` with a plain `spec fn view(&self) -> int { self.tenths / 10 }`, no `View` trait): `assert(t@ == 21)` for `tenths: 215` verifies.
+- `23_matches.rs`: for `x: Option<int> = None`, `!(x matches Some(v) && v > 3)`, `x matches Some(v) ==> v > 3`, `x is None`, `x !is Some` all verify; for `Some(5)` both forms and `x->0 == 5` verify. `3 verified, 0 errors`.
+
+**How it plays in the video:**
+- **Your type, the same operators** (one frame): the `Bag` struct with two short lilac methods, `spec_has` and `spec_index`. Then three lines light up one at a time, each with its desugaring sliding out beneath it in grey: `b has 9` → `b.spec_has(9)`, `b[1]` → `b.spec_index(1)`, `t@` → `t.view()` (on `Celsius`). All green. "These operators are spelled like syntax, but they're method calls. Give your type the method, and it gets the operator."
+- **Two ways to match** (one frame): marker 5 lights on `r matches Some(d) ==> d < 10` (and the `is` beside it) in the corner file. Two rows run the same `None` through both forms: `matches … &&` drops into a box marked *no match ⇒ false*, `matches … ==>` into *no match ⇒ true*. "The arrow form says: *if* it's a `Some`, then this holds. That's why the contract still holds when `first_digit` finds nothing." `is` and `!is` appear as one-line chips beside it.
+
+**Terms introduced:** desugaring, `spec_has` / `spec_index` / `view` as hooks, `!has`, matches-and vs matches-implies.
+
+---
+
+### 9.7 Termination fine print: `decreases_to!`, `when`, `via` *[pp. 502–504, 522–523, 535–538]*
+
+**What the source covers:**
+- **The check:** at every recursive call (including calls round a mutually recursive group), the caller's `decreases` measure must *decrease-to* the callee's. Mutually recursive functions need measures of the same length.
+- **`decreases_to!(e1, …, en => f1, …, fn)`** is that relation as a spec expression: lexicographic over the top-level lists. The relation covers all values:
+  - integers `x > y >= 0`;
+  - a datatype to a "potentially recursive" field (one that mentions the type or a type parameter);
+  - a `spec_fn` to its result;
+  - a `Seq` to an element, or to a strictly smaller subrange (`axiom_seq_len_decreases` is more general and must be called explicitly);
+  - a `Vec` to its view.
+
+  Tuples are datatypes, not lexicographic. `*final(x)` is not a subfield of `x`.
+- **`when cond`:** the condition may be assumed when proving termination, but the function is only defined where it holds. Outside it, the function is "some unknown function".
+- **Helping Verus prove termination:** a `proof { }` block inside the spec function (it helps only with termination), or `via f` naming a `#[via_fn]` proof function with the same parameters, for keeping the definition clean. The example is `floor_log2` on `n >> 1`, which needs `by (bit_vector)` to see `(n >> 1) < n`.
+
+**Check:**
+- `40_decreases_to.rs` (the source's examples, plus `20int, 9int => 11int, 15int`): all verify. `40b_decreases_to_fail.rs`: `8int => -2int` and `(20int, 9int) => (11int, 15int)` fail (`assertion failed`); `s => s.drop_last()` verifies. `40e_seq_push.rs`: `s.push(1) => s` and `s => s.update(0, 7)` both fail; length alone doesn't count, as the source says.
+- **Correction (minor):** the source's commented-out failing examples use unsuffixed literals (`decreases_to!(8 => -2)`, `(20, 9) => (11, 15)`). Uncommented, those are type errors (`40c_source_range.rs`: `type annotations needed … hint_please_add_suffix_on_literal_like_100u32_or_100int_or_100nat`), not failed assertions. The screen uses `8int` and so on. `40d_source_slice.rs`: the source's `s => s[1..3]` verifies.
+- `41_when_none.rs` (`spec fn steps(n: int) -> int decreases n { if n == 0 { 0 } else { 1 + steps(n - 1) } }`): `error: could not prove termination` under `steps(n - 1)`; `1 verified, 1 errors`.
+- `41b_when.rs` (the same with `when n >= 0`):
+  - `reveal_with_fuel(steps, 3); assert(steps(2) == 2);` verifies, and so does `steps(-1) == steps(-1)`.
+  - `steps(-1) == 1 + steps(-2)` fails. It is printed between two `note: recommendation not met` notes, each pointing at `when n >= 0` and at a call with a negative argument.
+  - `4 verified, 1 errors`.
+
+  So the `when` condition also acts as a `recommends`, which the source doesn't mention.
+- `42_floor_log2_plain.rs`: `could not prove termination` under `floor_log2(n >> 1)`. `42b_floor_log2_proof_block.rs` (the inline `proof { assert(n > 1 ==> (n >> 1) < n) by (bit_vector); }`, plus `floor_log2(8) == 3` `by (compute_only)`): `4 verified, 0 errors`. `42c_floor_log2_via.rs` (the `via` version): `3 verified, 0 errors`. `42d_via_empty.rs` (a `#[via_fn]` with an empty body): `could not prove termination` again.
+- `01_fine_print.rs`'s `bit_len` uses the same `via` pattern (`n != 0 ==> (n >> 1) < n`).
+
+**How it plays in the video:**
+- **What "smaller" means** (one frame): a staircase going down, with a pair on each step: `8 ⇒ 4` (green), `8 ⇒ -2` (red, the step below 0 is missing), `Some(8) ⇒ 8` (a box to its contents), `s ⇒ s[2]`, `s ⇒ s[1..3]`, `s.push(1) ⇒ s` (red: *not by length alone*). Then two lists: `12, 8, 1 ⇒ 12, 4, 50000` green, with the first equal pair greyed and the second pair circled: "a list decreases if its first difference goes down, whatever comes after." And `(20, 9) ⇒ (11, 15)` written as one tuple: red. "Inside a tuple, the order doesn't count. The comma list does."
+- **Defined only where it ends** (one frame): `steps` on the integer line. Without `when`, a recursive call at -1 points to -2, -3, … off the left edge: red, `could not prove termination`. Add `when n >= 0`: the right half of the line goes lilac (defined), the left half grey with a "?" (*some unknown function*). `steps(2) == 2` green; `steps(-1) == 1 + steps(-2)` red, with the grey `recommendation not met` note pointing at `when`. "`when` buys termination by giving up the values outside it."
+- **A proof that the measure shrinks** (one frame): `floor_log2` red under `floor_log2(n >> 1)`. Two fixes side by side:
+  - left, the `proof { … by (bit_vector) }` block inside the lilac body;
+  - right, the body clean, with `via floor_log2_decreases_proof` and a separate teal `#[via_fn]` function.
+
+  Both green. Then marker 6 in the corner file lights on `bit_len`'s `via`. "Same proof, kept out of the definition. Leave the `via` function empty and the red comes back."
+
+**Terms introduced:** decreases-to, `decreases_to!`, lexicographic order (restated), potentially recursive field, `when` clause, `via` / `#[via_fn]`.
+
+---
+
+### 9.8 Everything a signature can say *[pp. 519–530]*
+
+**What the source covers:**
+- **The three signature shapes:**
+  - An exec signature takes `requires`, `ensures`, `returns`, `opens_invariants` and an unwind clause. Its arguments and results must be exec.
+  - A proof signature adds an optional `by (integer_ring | bit_vector | nonlinear_arith)` and `decreases`; `axiom fn` is a proof fn with no body. Its arguments are ghost by default, or `tracked`.
+  - A spec signature takes `recommends` and `decreases`, an openness (`open`, `closed`, or `open(crate)` and the like; `closed` means `open(self)`), and `uninterp`.
+- **`returns e`** is sugar for `ensures result == e`, alone or with `ensures`. `#[verifier::allow_in_spec]` lets an exec function with `returns` be used in specs, meaning its `returns` value.
+- **`opens_invariants any | none | [names…]`:** exec defaults to `any`, proof to `none`.
+- **Unwinding:** no clause means the function may unwind; `no_unwind`; `no_unwind when cond` (if `cond` holds, the call won't unwind). Verus rules out common causes of unwinding (such as overflow) anyway. Nothing may unwind while an invariant is open; `Drop` must be `no_unwind`. The source's example:
+  ```rust
+  fn get(&self, i: usize) -> (res: T)
+      ensures i < self.len() && res == self[i]
+      no_unwind when i < self.len()
+  ```
+  "If the function returns normally, then `i < self.len()`."
+- **Inheritance:** a trait impl inherits `requires` (it can't add any), inherits `ensures` (it may add more), and inherits `opens_invariants` and the unwind clause unchanged. A call that resolves statically uses the impl's stronger spec.
+- **`FnOnce`:** `call_requires(f, args)` and `call_ensures(f, args, out)`. The source says the generated axioms are only implications (`requires ==> call_requires`, `call_ensures ==> ensures`) for every function. A non-static call is treated as if it might open any invariant.
+
+**Check:**
+- `50_returns.rs` (`#[verifier::allow_in_spec] fn double(x: u8) -> u16 returns (2 * x) as u16 { 2 * (x as u16) }`, a `spec fn quad(x: u8) -> int { 2 * double(x) }`, and a caller asserting `double(100) == 200` and `quad(3) == 12`): `3 verified, 0 errors`. `50b_returns_no_allow.rs` (no attribute): `error: cannot call function \`…double\` with mode exec` in `quad`.
+- `51d_panic.rs` (`if i >= n { panic!("out of bounds"); }`): `precondition not satisfied`, `failed precondition` on `false` in `vstd`'s specification of `core::panicking::panic`. Verified code can't simply panic: every `panic!` must be proved unreachable.
+- So the source's `get` can't be written with a `panic!` in its body, and `51g_get_no_bail.rs` (body just `v[i]`) fails `precondition not satisfied` on the index. `51e_no_unwind_when_bail.rs` gives it a body that unwinds through a trusted helper:
+  ```rust
+  #[verifier::external_body]
+  fn bail()
+      ensures
+          false,
+  {
+      panic!("index out of bounds");
+  }
+
+  fn get(v: &Vec<u64>, i: usize) -> (res: u64)
+      ensures
+          i < v.len() && res == v@[i as int],
+      no_unwind when i < v.len()
+  {
+      if i < v.len() {
+          v[i]
+      } else {
+          bail();
+          0
+      }
+  }
+  ```
+  In a `no_unwind` caller, `get(v, 1)` (with `v.len() == 3`) verifies. `get(v, 5)` gives `cannot show this call will not unwind, in function marked \`no_unwind\``, labelled `call to …get might unwind`, with `this condition needs to hold to show that the callee will not unwind` under `i < v.len()`. `4 verified, 1 errors`.
+- `51f_pause_get.rs` (the same `bail` and `get`; a caller with `requires v.len() == 3` doing `let y = get(v, 5); assert(false);`): `3 verified, 0 errors`. **Pause beat 2 answer: verifies.** The `ensures` says that if `get` returns, `5 < 3`. So the line after the call is reachable only if the call never returns normally.
+- `51_no_unwind_when.rs` and `51b_no_unwind_caller_bad.rs` (production notes): `vec![…]` inside a `no_unwind` function can't be shown not to unwind (allocation, `write_box_via_move`, `new_uninit`). The screen's callers take `v` as a parameter.
+- `52_opens_invariants.rs`: a function marked `opens_invariants none` may call another `opens_invariants none` function and a proof fn. A call to a plain exec fn gives `callee may open invariants that caller cannot`, with labels `invariants opened by callee` (on the callee), `invariants opened by caller` (on `none`) and `at this call-site`. Calling a generic `F: Fn(u8) -> u8` from such a function gives the same error. `4 verified, 2 errors`.
+- `53_inherit.rs` (trait `Scale` with `requires x < 100, ensures r >= x`; `impl Scale for Twice` adding `ensures r == 2 * x`): the concrete call `t.scale(10)` proves `r == 20`, and the generic call proves only `r >= 10`. `4 verified, 0 errors`. `53b_inherit_requires.rs` (the impl adds `requires x < 50`): `trait method implementation cannot declare \`requires\` clauses; these can only be inherited from the trait declaration`. `53c_inherit_nounwind.rs` (the impl adds `no_unwind`): `trait method implementation cannot declare an \`unwind\` specification; this can only be inherited from the trait declaration`.
+- **Correction:** `54_fnonce.rs` (a named `fn inc(x: u8) -> (r: u8) requires x < 10 ensures r == x + 1`) proves `call_requires(inc, (5u8,))` and also the converse directions:
+  - `call_ensures(inc, (5u8,), 6u8)` verifies;
+  - `!call_requires(inc, (50u8,))` verifies.
+
+  `7 verified, 0 errors`. `54b_fnonce_closure_trait.rs`: a closure with the same contract behaves the same way (both directions). For a trait method called through `S::m`, only the implication holds: `forall|r| call_ensures(S::m, (&s, 5u8), r) ==> r == 6` verifies and `call_ensures(S::m, (&s, 5u8), 6u8)` fails. So in this version, the implication-only form holds for trait methods, not for "all functions" as the source says. Not on screen beyond one caption.
+
+**How it plays in the video:**
+- **The full card** (one frame): the contract card from the refresher grows extra rows, each a labelled slot: `requires` · `ensures` · `returns` · `opens_invariants` · `no_unwind`. Beside it, the proof card adds `by (…)` and `decreases`, and the spec card has `recommends` · `decreases … when … via` · `open`/`closed` · `uninterp`. Marker 7 in the corner file lights on `digit_value`'s `returns`, and `returns e` folds into `ensures result == e`. Then `double` with `#[verifier::allow_in_spec]`: a lilac `quad` calls it and goes green; delete the attribute and it's red (`cannot call function … with mode exec`). "With `returns`, an exec function can stand in a spec as the value it returns."
+- **Two ways out of a function** (one frame): marker 8 lights on `digit_value`'s `no_unwind`, then `get` is drawn as a box with two exits, *returns* at the bottom and *unwinds* on the side (a trapdoor). The `ensures` is painted on the bottom exit only; `no_unwind when i < v.len()` is painted on the trapdoor as *closed when …*. The trapdoor's only way out is `bail()`, with an orange padlock. Before that, a red flash of `51d`: a plain `panic!` in verified code fails `precondition not satisfied`. "In verified code a panic is something you prove can't happen. So the only way through this trapdoor is code you trust." A `no_unwind` caller calls `get(v, 1)`: green. `get(v, 5)`: red, with the condition highlighted under the callee.
+- **Pause beat 2 (4 s countdown):**
+  ```rust
+  fn caller(v: &Vec<u64>)
+      requires
+          v.len() == 3,
+  {
+      let y = get(v, 5);
+      assert(false);
+  }
+  ```
+  with `get`'s card visible above it. On screen: *v has 3 elements. Does assert(false) verify?* Reveal: green, `3 verified, 0 errors`. The bottom exit's `ensures` is filled in with 5 and 3, `5 < 3`, and crossed out; the only exit left is the trapdoor, and `assert(false)` sits on a path nothing can reach. "If `get` returns, then 5 is less than 3. It doesn't, so the next line never runs, and anything is true there."
+- **Inherited, and generic** (one frame): three short beats on one frame.
+  - The `Scale` trait card, with an impl card under it. Adding an `ensures` line is green, and a concrete call sees `r == 20`. Adding a `requires` line is red, with the cut-down inheritance message. Adding `no_unwind` is red too. "An impl may promise more. It may never ask for more, or change how it exits."
+  - `opens_invariants`: a `none` function calling a plain exec function is red (`callee may open invariants that caller cannot`), and calling a closure is red as well. Caption: *exec defaults to `any`, proof to `none`; a call through a function value counts as `any`*.
+  - Grey caption: *for a function value, `call_requires` and `call_ensures` carry the contract; through a trait method, only one way.*
+
+**Terms introduced:** signature clause, `returns`, `#[verifier::allow_in_spec]`, `opens_invariants any / none`, unwinding (restated), `no_unwind when`, signature inheritance, static resolution, `call_requires` / `call_ensures` (restated).
+
+---
+
+### 9.9 Variable modes: ghost, tracked and the wrappers *[pp. 388–393; the mode lines of the syntax example, pp. 373–387]*
+
+**What the source covers:**
+- **Three variable modes:** `exec`, `ghost` and `tracked`; only `exec` variables exist in compiled code.
+  - Spec code: variables are always ghost.
+  - Proof code: ghost by default, `tracked` if marked.
+  - Exec code: exec by default; `let ghost` and `let tracked` are allowed, but those may only be assigned inside `proof { }`.
+- **Ghost vs tracked:** both are erased. Ghost values have no lifetime checking and can be created or copied freely. Tracked values are checked for ownership like real ones, which is what permission tokens rely on.
+- **Exec signatures and struct fields must be exec,** so ghost and tracked data travel inside `Ghost<T>` and `Tracked<T>`, unwrapped by `Ghost(x)` / `Tracked(x)` patterns, with `x@` for the inner value. A proof fn's `tracked` return applies to the whole return type, so mixed returns use `(Tracked<X>, Ghost<Y>)` or a `tracked struct` with `ghost`/`tracked` fields. `let tracked (Tracked(x), Ghost(y)) = …;` also lets exec code call a proof fn outside a proof block. A tracked `&mut` parameter is `Tracked(x): Tracked<&mut X>`, passed as `Tracked(&mut x)`.
+- A cheat sheet of seven call patterns.
+
+**Check:**
+- `60_ghost_assign.rs` (`let ghost mut x = 5int; proof { x = 7; } x = 9;`): `error: cannot access spec-mode place in executable context` under the `x` of `x = 9`. `60b_ghost_assign_ok.rs` (without that line, then `assert(x == 7)`): `2 verified, 0 errors`.
+- `63_tracked_move.rs` (`proof fn twice(tracked t: Token) { consume(t); consume(t); }`): rustc's `error[E0382]: use of moved value: \`t\``. `63c_ghost_copies.rs` (`let a = t; let b = t;` with a ghost `t: Token`): `4 verified, 0 errors`. `63b_ghost_to_tracked.rs` (passing a ghost `t` to a `tracked` parameter): `error: expression has mode spec, expected mode proof`.
+- `61_exec_param_ghost.rs` (`fn takes(x: u32, ghost bound: int)`): `error: expected \`:\``. `62_wrappers.rs` (`fn takes(x: u32, Ghost(bound): Ghost<int>) requires x < bound`, called as `takes(5, Ghost(10))`; the source's `test_tracked_mut` / `test_call_ghost_mut` with `*final(g) == *old(g) + 1`): `5 verified, 0 errors`.
+- **Correction:** the cheat sheet's first pattern, `proof fn example(tracked x: X, ghost y: Y)`, doesn't parse: `64a_cheat_sheet_source_ghost_kw.rs` gives `error: expected \`:\`` at `y`. Proof parameters are ghost by default, so write `y: Y`. `64_cheat_sheet.rs` (with `y: int`; a proof fn returning `(tracked ret: (Tracked<X>, Ghost<int>))` with `ensures ret.1@ == 7`, unwrapped in exec code by `let tracked (Tracked(x), Ghost(y)) = make();`, then `example_exec(Tracked(x), Ghost(y))`; and a `proof { example(x, y); }` call): `7 verified, 0 errors`.
+- Production note (not on screen): `61b_exec_param_int.rs`, an exec fn with a plain `bound: int` parameter, verifies and even compiles when nothing calls it; `61c_exec_param_int_call.rs` (called as `takes(5, 10)`) fails as a type error, `expected \`int\`, found integer`. The screen uses the `Ghost<int>` form only.
+
+**How it plays in the video:**
+- **Two kinds of ghost** (one frame): marker 9 lights in the corner file on `proof fn bit_len_ends(n: u64)`: "This `n` is ghost: in proof code, every variable is, unless you mark it `tracked`." Then a 3×3 table (rows spec / proof / exec code, columns ghost / tracked / exec variables) fills in with ticks. Two figures follow, both teal outlines:
+  - a *ghost*, which copies a `Token` twice without complaint (green);
+  - a *tracked* value, drawn as a teal coin, which is handed to `consume` and then can't be handed over again (red, `use of moved value`).
+
+  A ghost tries to pass itself off as the coin: red, `expression has mode spec, expected mode proof`. "Both are erased. A ghost value is just a fact. A tracked value behaves like something you own, so it can stand for a permission."
+- **Crossing into exec code** (one frame): a blue function signature with a gate in it.
+  - `ghost bound: int` tries to walk through: red, `expected \`:\``.
+  - It comes back wrapped as `Ghost(bound): Ghost<int>`, a lilac parcel in a blue box: green, and the call site writes `Ghost(10)`.
+  - The same for `Tracked(g): Tracked<&mut int>`, with `*final(g) == *old(g) + 1` and the caller's `assert(g == 11)`: green.
+  - Below, `let ghost mut x`: assigned inside `proof { }` green, assigned outside red (`cannot access spec-mode place in executable context`).
+
+  "Running code only passes running values. Ghosts ride along in a box the compiler can erase."
+- **The cheat sheet** (one frame): a card with four rows, each a signature and its call:
+  - `proof fn example(tracked x: X, y: Y)`, called as `proof { example(x, y); }`;
+  - `proof fn make() -> (tracked ret: (Tracked<X>, Ghost<Y>))`, called as `let tracked (Tracked(x), Ghost(y)) = make();`;
+  - `fn example(Tracked(x): Tracked<X>, Ghost(y): Ghost<Y>)`, called as `example(Tracked(x), Ghost(y))`;
+  - `fn f(Tracked(x): Tracked<&mut X>)`, called as `f(Tracked(&mut x))`.
+
+  Lower-case `tracked`/`ghost` declare a mode, and capitalised `Tracked(…)`/`Ghost(…)` wrap or unwrap. Hold for a beat; it's meant to be paused on.
+
+**Terms introduced:** variable mode, `ghost` / `tracked` / `exec` variables, `let ghost` / `let tracked`, `Ghost<T>` / `Tracked<T>` (restated), `Ghost(x)` / `Tracked(x)` patterns, tracked return, `tracked struct` (named).
+
+---
+
+### 9.10 Running a spec: `exec_spec_verified!` *[pp. 394–404, 462–464]*
+
+**What the source covers:**
+- **`exec_spec_verified!`** (a contributed `vstd` extension) takes spec items written in a supported fragment and generates exec versions with proofs of equivalence. Those proofs include termination, no overflow and no precondition violations. A `struct Point` gets an `ExecPoint` with a `DeepView`; a `spec fn on_line(points: Seq<Point>)` gets `fn exec_on_line(points: &[ExecPoint]) -> (res: bool) ensures res == on_line(points.deep_view())`.
+- **The fragment:**
+  - arithmetic, logic (including `&&&`), `if`/`match`/`matches`, calls and recursion;
+  - bounded quantifiers over primitive integers;
+  - `SpecString`, `Option`, `Result`, `Seq` (to `Vec`/slice), `Map` (to `HashMap`), `Set`, `Multiset`;
+  - user structs and enums, and primitive integers and `char`, but no `int`, `nat` or `real`.
+
+  Functions marked \* have unverified translations.
+- **Preconditions:** a spec fn has no `requires`, so its `recommends` becomes the generated function's `requires`. Missing or weak `recommends` makes the generated code fail (`precondition not satisfied`, `possible arithmetic underflow/overflow`).
+- **Common errors:** widening (`x + y` with `u64`s is `int`, so cast the result or use `add`); `Seq` indices must be `usize` cast to `int`; `Map` indexing needs a primitive key; no fully qualified paths; `impl` blocks only with `&self`, and no generics or trait impls.
+- **`exec_spec_unverified!`:** the same translation (and a larger fragment) marked `#[verifier::external_body]`. It's for running specs on test inputs; the generated code panics at run time on overflow.
+- **The reverse:** `#[verus_verify(dual_spec)]` on a `#[verus_spec]` exec function generates a spec function with the same logic and attaches it with `when_used_as_spec`; closed by default, or `open`/`opaque`.
+
+**Check:**
+- `70_exec_spec_verified.rs` (the source's `Point` / `on_line` example and its `main`): `8 verified, 0 errors`.
+- `73_exec_spec_is_digit.rs` (the corner file's `is_digit` and `all_digits` inside the macro, with `exec_all_digits(v.as_slice())` on `['4', '2']` and `exec_is_digit('x')`): `3 verified, 0 errors` (plus a trigger note).
+  - Two limitations the source doesn't list. A chained comparison `'0' <= c <= '9'` inside the macro is a type error (`73a_exec_spec_chain.rs`: `expected \`bool\`, found \`char\``), so write `'0' <= c && c <= '9'`.
+  - A manual `#[trigger]` inside the macro gives `cannot use both manual triggers (\`#[trigger]\` or \`#![trigger ...]\`) and \`#![auto]\``: the macro adds `#![auto]` itself.
+- `71a_exec_spec_avg.rs` (`spec fn avg(x: u64, y: u64) -> u64 { (x + y) / 2 }`): `error[E0308]: mismatched types … expected \`u64\`, found \`int\``.
+- `71b_exec_spec_avg.rs` (`((x + y) / 2) as u64`, no `recommends`): `error: possible arithmetic underflow/overflow` under `(x + y`; `1 verified, 1 errors`. **Pause beat 3 answer: fails.**
+- `71c_exec_spec_avg.rs` (with `recommends x + y <= u64::MAX`): `2 verified, 0 errors`. `71d_exec_spec_avg_run.compile.out`: `assert(a == 4)` after `let a = exec_avg(3, 5);` verifies, and the binary prints `exec_avg(3, 5) = 4`.
+- `72_exec_spec_unverified.compile.out` (`exec_spec_unverified!`, same `avg` without `recommends`, called from a plain `main`): `0 verified, 0 errors`. The binary prints `exec_avg(3, 5) = 4`, then panics with `attempt to add with overflow` for `exec_avg(u64::MAX, 1)`; exit 101.
+- `82_dual_spec.rs` (`#[verus_verify(dual_spec)]` on `f` without a `returns`, used in `g`'s `ensures r == f(x, 1)`): `postcondition not satisfied`. The exec `f`'s result isn't tied to its spec twin unless `f` says so. `82b_dual_spec_returns.rs` (with `returns f(x, y)`, as the source's example has): `3 verified, 0 errors`, including a `proof fn` asserting `f(2, 3) == 5`.
+
+**How it plays in the video:**
+- **A spec that runs** (one frame): `is_digit` and `all_digits` from the corner file, lilac, dropped into an `exec_spec_verified! { … }` frame. Out of the other side come blue `exec_is_digit` and `exec_all_digits(s: &[char])`, each with a teal `ensures res == all_digits(s.deep_view())` card and a green stamp. The chained comparison has to be split into `&&` first (red flash of the type error, then fixed). "Write it once as mathematics, and Verus writes the code and proves the code matches." A strip lists the fragment as chips: *integers and `char` (no `int`/`nat`)*, *bounded `forall`/`exists`*, *`Seq` → `Vec`*, *`Map` → `HashMap`*, *`Set` → `HashSet`*, *your structs and enums*.
+- **Pause beat 3 (4 s countdown):**
+  ```rust
+  exec_spec_verified! {
+
+  spec fn avg(x: u64, y: u64) -> u64 {
+      ((x + y) / 2) as u64
+  }
+
+  }
+  ```
+  On screen: *In the spec, x + y is an int. Does the generated exec_avg verify?* Reveal: red, `possible arithmetic underflow/overflow` under `x + y`. The generated blue `x + y` is drawn on a `u64` segment and shoots off its end. "The spec can't overflow. The code it turns into can."
+- **Recommends becomes requires** (one frame):
+  - `recommends x + y <= u64::MAX` types in on the lilac side, and a matching teal `requires` appears on the generated function. Green; the terminal prints `exec_avg(3, 5) = 4`.
+  - Below, `exec_spec_unverified!` makes the same function with an orange padlock: it runs, prints 4, then panics on `u64::MAX, 1`. "Unverified is for trying a spec on examples. Verified is for code you'll ship."
+  - A grey strip at the bottom, the other direction: *`#[verus_verify(dual_spec)]`: write exec code, get a spec twin*.
+
+**Terms introduced:** `exec_spec_verified!`, `exec_spec_unverified!`, generated exec items (`ExecPoint`, `exec_…`), `DeepView` (named), `recommends` → `requires`, `dual_spec` (named).
+
+---
+
+### 9.11 Verus without `verus!`: `#[verus_spec]` *[pp. 405–461]*
+
+**What the source covers:**
+- **Why:** to add specifications and proofs to an existing project without changing its syntax or its function APIs, to adopt verification gradually, and to keep code readable for people who don't use Verus.
+- **`#[verus_spec(ret => requires …, ensures …)]`** on a plain Rust function, with `ret =>` naming the result. `#[verus_verify(…)]` carries hints (`external`, `external_body`, `spinoff_prover`, `rlimit(n)`, `dual_spec`). Inside the function:
+  - `proof! { … }` is a proof block;
+  - `proof_decl! { … }` declares ghost or tracked locals that live across proof blocks;
+  - `#[verus_spec(invariant …)]` goes on a loop.
+
+  When Rust builds the code without Verus, the proof code is erased.
+- **Ghost and tracked arguments** ride along with `#[verus_spec(with Tracked(y): …, Ghost(w): … -> z: Ghost<u32>)]`, and callers use `proof_with!`. Two versions are generated: a verified one, and an unverified one with the original signature (and `requires false`).
+- The preferred mix is `#[verus_spec]` for exec functions and `verus!` for spec and proof functions. `proof_with!` doesn't work with exec functions written in `verus!` (`cannot find function \`_VERUS_VERIFIED_xxx\``); the workaround is a trusted wrapper.
+- About 50 pages of the section are Verus's own test cases for the attribute syntax.
+
+**Check:**
+- `84_verus_spec_digit.rs` (`is_digit` in a small `verus!` block; `digit_value` and `first_digit` from the corner file rewritten as plain Rust with `#[verus_spec(requires is_digit(c), returns (c as u32 - '0' as u32) as u32)]` and `#[verus_spec(r => ensures r matches Some(d) ==> d < 10)]`): `2 verified, 0 errors`.
+- `80_verus_spec.rs` (the source's `my_exec_fun` with `sum =>`; a `zeros(n)` whose `while` loop carries `#[verus_spec(invariant v.len() == i, i <= n, decreases n - i)]`; a `#[verus_spec] fn caller()` with `proof! { assert(s < 200); }`): `4 verified, 0 errors`. The attribute must sit on the `while` itself.
+  - `80b_verus_spec_nofeature.rs` (the same without `#![feature(proc_macro_hygiene)]`): `error[E0658]: macro attributes on expressions are unstable`. Function-level attributes don't need the feature, but loop attributes do (a nightly feature).
+  - Adding `#![feature(stmt_expr_attributes)]` as well is an error, `the feature \`stmt_expr_attributes\` has already been enabled`: Verus enables it itself.
+- `81_verus_spec_cargo_main.rs` (`cargo/spec_attr/src/main.rs`: a `#[verus_spec]` `add_small` with `requires x < 100, y < 100, ensures sum < 200`, a `#[verus_spec]` `thirty()` with a `proof!` block, and a plain `main` that prints `thirty()`):
+  - `cargo verus verify`: `2 verified, 0 errors`.
+  - Plain `cargo build`: succeeds (with `vstd`'s own warnings), and the binary prints `thirty() = 30`.
+  - A first try with `println!` inside a `#[verus_spec]` `main` failed under `cargo verus verify`: `std::io::_print` is not supported. Printing stays in unverified code.
+- `83_verus_spec_with.rs` (the source's `exec_tracked` with `with Tracked(y): Tracked<&mut int>, Ghost(w): Ghost<u32> -> z: Ghost<u32>`, `proof_with!(|= Ghost(x))`, `proof_decl!` and the caller's `proof_with!{Tracked(&mut y), Ghost(0) => Ghost(z)}`, plus an unverified caller using the plain signature): `2 verified, 0 errors`.
+
+**How it plays in the video:**
+- **The same function, two spellings** (one frame): `digit_value` and `first_digit` from the corner file on the left, inside `verus!`; on the right, the same code as plain Rust with the contract lifted into a `#[verus_spec(…)]` attribute above each signature. The bodies line up line for line and are identical. Both stamp green. "The contract moves into an attribute. The function itself goes back to being plain Rust that any Rust tool can read." Two small inserts:
+  - `proof! { assert(s < 200); }` inside a body;
+  - `#[verus_spec(invariant …)]` above a `while`, with a grey caption *loop attributes need `#![feature(proc_macro_hygiene)]`*.
+- **Two builds, one file** (one frame): the cargo project. Two terminals side by side.
+  - `cargo verus verify`: `2 verified, 0 errors`.
+  - Plain `cargo build` then `./target/debug/spec_attr`: `thirty() = 30`. The attributes and the `proof!` block fade out of the plain build (ghost erasure).
+
+  "Verus checks it. Cargo just builds it." A small card at the bottom shows `with Tracked(y): …, Ghost(w): …` and `proof_with!`, captioned *ghost arguments ride alongside; unverified callers see the original signature*. Caption: *the usual mix: `#[verus_spec]` for exec code, `verus!` for spec and proof*.
+
+**Terms introduced:** `#[verus_spec]`, `#[verus_verify]`, `proof!`, `proof_decl!`, `with` / `proof_with!` (named), incremental adoption.
+
+---
+
+### 9.12 Attributes worth knowing, and what isn't supported yet *[pp. 369–372, 542–551, 555–559]*
+
+**What the source covers:**
+- **The attribute list** (27 entries). Several are new here:
+  - `#![verifier::custom_err("…")]` on a `requires`/`ensures` clause, or `#[…]` on an `assert`/`assume`, replaces the error message.
+  - `proof_note("…")` adds a note to the message and to the JSON output (`func-details`). The two can't be combined.
+  - `#[verifier::truncate]` silences the out-of-range cast note.
+  - `allow_in_spec` (in §9.8), `prophetic` (marks spec values that depend on the future, such as `*final(x)`), `allow_complex_invariants`, `assume_external_impl`, `memoize`, `inline`, `rlimit(infinity)`, `all_triggers`, `auto`.
+- **`global layout T is size == n, align == m`:** gives Verus `size_of`/`align_of` facts, which it otherwise doesn't have, and adds a static check that they are right. The source says that check "only happens when codegen is run". For `usize`, it also fixes the integer range (by default Verus allows either 32 or 64 bits).
+- **Unions:** read through `is_variant(u, "x")` and `get_union_field::<U, T>(u, "x")` in specs. Exec reads like `u.x` (inside `unsafe`) are checked for the right variant.
+- **Statics** must be `exec static` and can't be read in specs.
+- **The supported-features table**, "last updated 2026-05-13", lists:
+  - *not supported:* async functions and blocks, `await`, destructuring assignment, function pointer types, `Pin`, hardware intrinsics, printing and I/O, transmute, `Debug`/`serde`, user-defined `Drop`, std `Mutex`/`RwLock`;
+  - *partially supported:* associated constants, const functions and items, statics, const generics, nested items, `for`, `as`, array fill expressions, index expressions, floating point, pointers, closure types (no mutable captures), `dyn`, `impl` types, iterators, GATs (lifetimes only), standard operator traits, panic-unwinding, multi-crate projects, verified + unverified crates;
+  - *`vstd` alternatives for:* `Cell`/`RefCell`, atomics, `UnsafeCell`.
+- `--record` packages a run (sources, output, versions) into a zip for bug reports.
+
+**Check:**
+- `90_custom_err.rs` (`#![verifier::custom_err("cannot withdraw more than the balance")]` on `requires amount <= balance`, called as `withdraw(10, 20)`): `error: cannot withdraw more than the balance` under the call. The usual `precondition not satisfied` text is gone.
+- `90b_proof_note.rs` (`#![verifier::proof_note("REQ-7: no overdrafts")]` instead): `precondition not satisfied`, with `failed precondition` and `note: REQ-7: no overdrafts` stacked under the clause.
+- `91b_usize_default.rs` (`assert(x <= 0xffffffff)` for `x: usize`): fails. `91_global_usize.rs` (`global layout usize is size == 4;` then the same assert and `usize::BITS == 32`): `2 verified, 0 errors`.
+  - **Correction:** in that same plain run (no `--compile`), rustc then reports `error[E0080]: evaluation panicked: does not have the expected size` on the `verus!` block, and the exit code is 1.
+  - So the size check does happen in an ordinary verification run here, on this 64-bit machine, not only at codegen as the source says.
+  - `91c_global_usize8.rs` (`size == 8`): `2 verified, 0 errors`, no error.
+- `92_unsupported.rs` (`(x, y) = (y, x);`): `error: Verus does not currently support destructuring assignment`. `92c_fn_ptr.rs` (`f: fn(u64) -> u64`): `error: Verus does not currently support function pointer types`. `92g_debug_mutex.rs` (`std::sync::Mutex::new(5u64)`): `` `std::sync::poison::mutex::Mutex` is not supported (note: you may be able to add a Verus specification to this type with the `external_type_specification` attribute) …`` with a `help:` declaration, and the same for `…::new`.
+- **Correction (the table is out of date):** async works in this version.
+  - `92d_async_ensures.rs` (`async fn fetch() -> (r: u64) ensures r == 8 { 7 }`): `postcondition not satisfied`. The async function was verified.
+  - `92f_async_await_spec.rs` (`fetch` with `ensures r == 7`, and `caller` doing `let a = fetch().await; a + a` with `ensures r == 14`): `3 verified, 0 errors`.
+  - The table's "Async functions / await: Not supported" doesn't match this build. Likewise "User-defined destructors (`Drop`): Not supported" doesn't match the verified `Drop` with `opens_invariants none` and `no_unwind` (`part8/32d_drop_ok.rs`, `3 verified, 0 errors`).
+  - The screen lists neither async nor `Drop` as unsupported. `92h_debug.rs`: `#[derive(Debug)]` on a struct inside `verus!` verifies (the derived impl is ignored).
+- `93_union.rs` (the source's union example): `error: requirement not met: to access this field, the union must be in the correct variant` under `u.y`; `is_variant(u, "x")`, `get_union_field::<U, u8>(u, "x") == 3` and `u.x == 3` verify. `1 verified, 1 errors`.
+- `94_static.rs` (`exec static LIMIT: u64 = 100;` read in exec code): verifies. `94b_static_unmarked.rs` (`static` without `exec`): `explicitly mark the \`static\` item as \`exec\` and use an \`ensures\` clause`. `94c_static_spec.rs` (`ensures r == LIMIT`): `cannot read static with mode exec`. Not on screen; production note.
+
+**How it plays in the video:**
+- **Four attributes worth knowing** (one frame), four cards:
+  - `custom_err`: the `withdraw` call goes red and the error line reads in plain English, *cannot withdraw more than the balance*. "For a contract other people will trip over, say what went wrong in their words."
+  - `proof_note`: the same failure, with `note: REQ-7: no overdrafts` under the clause. "Or tie the obligation back to the requirement it came from."
+  - `global layout usize is size == 4`: `x <= 0xffffffff` flips from red to green. Then a caption in grey with a small red E0080: *Verus also checks the claim against the machine you build on.*
+  - `#[verifier::truncate]`: the out-of-range note disappears and the assert is still red. *Silences the note; proves nothing.*
+
+  A thin strip along the bottom names the rest without explaining them: `prophetic` · `memoize` · `inline` · `rlimit(infinity)` · `all_triggers` · `allow_complex_invariants` · `assume_external_impl`.
+- **Not yet** (one frame): the supported-features table drawn as a long shelf of labelled boxes, mostly green.
+  - A few red boxes are pulled forward, each with the real error: destructuring assignment `(x, y) = (y, x)`, a `fn(u64) -> u64` pointer type, `std::sync::Mutex` (with its `help:` line offering an `external_type_specification`). Grey labels on the shelf: *`Pin`*, *transmute*, *printing and I/O* (with a pointer: *through trusted code*).
+  - Amber boxes for *partially supported*: `for`, iterators, closures (no mutable captures), `dyn`, floats, raw pointers, const generics.
+  - One union card: reading the wrong field goes red, *Verus checks which variant you're in*.
+
+  "Verus covers most of the Rust you write, and it says exactly where it stops. When it doesn't support something, it tells you so before it proves anything."
+
+**Terms introduced:** `#[verifier::custom_err]`, `#[verifier::proof_note]`, `global layout`, `is_variant` / `get_union_field` (named), supported / partially supported / not supported.
+
+---
+
+### 9.13 One precise rule each *[pp. 490–496, 505–518, 539–541]*
+
+**What the source covers:** formal pages for features taught elsewhere: quantifiers, `choose`, trigger annotations and trigger groups, `assert`, `assume`, `assert … by`, `assert forall … by`, `assert … by (prover)`, `reveal`/`hide`/`reveal_with_fuel`, `reveal_strlit`, the four prover modes, and type invariants. Each adds a precise rule. These four are the most useful:
+- **`choose` is deterministic:** the same `choose` expression always gives the same value. Without an `exists`, it gives an arbitrary value with no guarantee.
+- **`assert(Q) by (nonlinear_arith | bit_vector) requires P`:** `P` is proved with the full context, then `P ==> Q` in isolation, and `Q` is assumed afterwards. Without `requires`, the specialised solver sees none of the surrounding facts.
+- **Type invariants** are checked at every constructor, after every assignment to a field, and after every call that takes a `&mut` to the value. They apply to exec and tracked objects, not to spec values, and there is no way to break one temporarily. `use_type_invariant` makes the invariant available.
+- **Trigger groups:** a quantifier fires when *any* group matches, and a group matches only when *all* its expressions do. The source adds a `#[trigger(n)]` form for numbered groups.
+
+**Check:**
+- `95_choose_det.rs`, with a `spec fn big(x: int) -> bool { x > 5 }`:
+  - two `choose|x: int| big(x)` are equal (verifies);
+  - `big(c)` for an unsupported choice fails, after `note: recommendation not met: cannot prove that there exist values that satisfy the condition of the choose expression`;
+  - with `assert(big(6))` first, it verifies;
+  - `choose|x: int| never(x)` (no witness possible) still gives a value equal to itself.
+
+  `4 verified, 1 errors`. A first version with `choose|x: int| x > 5` was rejected: `could not automatically infer triggers for this quantifier`.
+- `97_nonlinear_requires.rs`: with `requires 0 <= x <= 10, 0 <= y <= 10` on the function, `assert(x * y <= 100) by (nonlinear_arith);` fails; the same with the bounds repeated in the assert's own `requires` verifies. `4 verified, 1 errors`.
+- `98_type_inv.rs` (`struct Range { lo: u8, hi: u8 }` with `#[verifier::type_invariant] spec fn inv(self) -> bool { self.lo <= self.hi }`): `widen` (increments `hi`) verifies; `shift_lo` (increments `lo`) gives `error: value may fail to meet its declared type invariant after assignment`, with `type invariant declared here` on `inv`. `2 verified, 1 errors`.
+- **Correction:** `96_trigger_groups.rs` (`forall|x: int| #[trigger(1)] f(x) && #[trigger(2)] g(x) ==> x > 0`): `error: invalid trigger attribute: to provide a trigger expression, use the \`#![trigger <expr>]\` attribute`. In this version the `verus!` macro rejects any `#[trigger(…)]` with arguments (`builtin_macros/src/syntax.rs`), although the verifier itself understands numbered groups. Write separate groups as `#![trigger f(x)] #![trigger g(x)]`. `96b_trigger_groups_root.rs` (that form, and `#![all_triggers]`): `3 verified, 0 errors`.
+
+**How it plays in the video:**
+- One frame, four cards, each with one line of code and its stamp:
+  1. *`choose` is a function:* two identical `choose` expressions, joined by a green `==`. "The same question always gets the same answer, even when there's no right one."
+  2. *Specialist solvers start blind:* `x * y <= 100` `by (nonlinear_arith)` red; with its own `requires`, green. "They see only what you hand them."
+  3. *A type invariant is checked after every write:* `shift_lo` red at `self.lo = self.lo + 1`.
+  4. *Any group fires, all of a group must match:* `#![trigger f(x)] #![trigger g(x)]` drawn as two keys, each opening the lock alone.
+
+  Keep it quick; each card is one sentence.
+
+**Terms introduced:** deterministic choice, specialist solver context (restated as a rule), type-invariant obligation points, trigger group (restated as a rule).
+
+---
+
+### 9.14 Outro
+
+**How it plays in the video:**
+- The corner file comes back full screen. Its nine gold markers turn one by one into small numbered footnotes, each with a three-word gloss in the margin: (1) *a char is a number* · (2) *&&& ends a forall* · (3) *<== reads backwards* · (4) *spec subtraction is int* · (5) *no match ⇒ true* · (6) *via proves it shrinks* · (7) *returns is ensures r ==* · (8) *never the trapdoor* · (9) *proof variables are ghost*.
+- Recap as four short lines, each with its colour chip:
+  1. *Values:* in a spec, every type means a piece of mathematics; `&mut`, pointers and strings are equal only in the ways you can prove.
+  2. *Expressions:* the brackets are where precedence puts them; `forall` reaches right until a `&&&` stops it.
+  3. *Signatures:* `returns`, `no_unwind when`, `opens_invariants`, and the rule that an impl may promise more but never ask for more.
+  4. *Other spellings:* `exec_spec_verified!` turns specs into checked code; `#[verus_spec]` keeps a function plain Rust.
+- One closing line, over the green stamp: "Say exactly what the code must do, and let the solver check it for every input. That's all Verus asks, and now you can read all of it."
+- End card: *Verified Rust · video 9 of 9*.
+
+**Terms introduced:** none.
+
+---
+
+**Cut, and why:**
+- **Test-suite and grammar text:**
+  - the roughly 50 pages of `#[verus_spec]` test cases (one example per idea is enough);
+  - the `verus-grammar` productions and the full list of spec-expression forms;
+  - the long `exec_spec` function list with its unverified-translation stars, plus `exec_spec_type!`, `MemContents`, the `Map`-indexing, fully-qualified-path and `impl`-block errors (two of the macro's limits appear as captions instead).
+- **Pages that restate a taught feature** with no new rule beyond the §9.13 card:
+  - `assert`, `assume`, `assert … by`, `assert forall … by`, `reveal`/`hide`/`reveal_with_fuel`, `reveal_strlit`;
+  - the `bit_vector`, `nonlinear_arith`, `integer_ring` and compute pages (truncation and bit operators keep one frame in §9.5);
+  - quantifier semantics, `--triggers-mode`, `@` and `[]` beyond their desugaring;
+  - the empty `recommends` page.
+- **Trust-boundary pages** (that material has its own video, and this one stays standalone): `assume_specification` and its `Sized` matching table, external trait specifications, `external_trait_extension` and the `obeys_*` pattern, `assume_external_impl` beyond its name. The `assume_specification` page's `swap` example writes `*a == *old(b)`, the form found to be rejected when this material was checked for the trust-boundary video (`part8/03_wrapper_swap.out`); it isn't shown here.
+- **Rare or deep features:**
+  - `#[verifier::prophetic]` and prophecy variables;
+  - `opens_invariants [names…]`;
+  - `tracked struct` declarations beyond a name, and `spec(checked)`;
+  - `open(crate)` and the other openness variants beyond one slot on the card;
+  - statics (checked, niche), raw-pointer cast rules and `ptr_from_data`;
+  - the pointers-and-cells page (links only), `--record`;
+  - `axiom_seq_len_decreases`, `*final(x)` in `decreases`, mutual-recursion measure lengths;
+  - `allow_complex_invariants`;
+  - the exec-`int`-parameter oddity (production note in §9.9).
+- **Duplicated tables:** the Euclidean-division table (an introduction to integers already covers it, and the result-type table is the new part), and `pow`/`pow2`/`log`.
+
+These are lookup material, or rules already met. The time goes to what changes how a line is read: what values mean (`&mut`, pointers and strings that look equal and aren't), where the brackets really are (pause beat 1), what a signature can promise about how a function exits (pause beat 2), and the two ways to write the same code differently: specs turned into running code (pause beat 3), and plain Rust with attributes.
+
+The material honestly supports about 34 frames. The section is about 33k words, but roughly two thirds of it is test listings, grammar and pages that restate taught features. The checks supplied most of the frames' content: the flipped arrow, the provenance stripe, the empty-sequence `forall`, the `assert(false)` after an unwinding call, the overflowing `avg`, the plain `cargo build`. They also turned up seven places where this Verus version and the source disagree.
+
+**Frame plan:**
+- 9.1 Cold open — 2
+- 9.2 What to carry in — 1
+- 9.3 What a value means in a spec — 3
+- 9.4 Reading a spec expression — 4 (pause beat 1)
+- 9.5 Arithmetic, bits and casts: the edge cases — 3
+- 9.6 Operators that are really method calls — 2
+- 9.7 Termination fine print: `decreases_to!`, `when`, `via` — 3
+- 9.8 Everything a signature can say — 4 (pause beat 2)
+- 9.9 Variable modes: ghost, tracked and the wrappers — 3
+- 9.10 Running a spec: `exec_spec_verified!` — 3 (pause beat 3)
+- 9.11 Verus without `verus!`: `#[verus_spec]` — 2
+- 9.12 Attributes worth knowing, and what isn't supported yet — 2
+- 9.13 One precise rule each — 1
+- 9.14 Outro — 1
+- **Total: 34 frames, ≈ 21 min**
 
 ---
 
 ## 10. Running order and runtime
 
-*(filled in when all nine parts are written: one row per video with its working title, frame estimate, runtime estimate and pause beats.)*
+| # | Working title | Part | Frames | Runtime | Pause beats |
+|---|---|---|---|---|---|
+| 1 | Three Kinds of Code | Getting started and three kinds of code | ≈ 33 | ≈ 20 min | 3 |
+| 2 | Down to Zero | Recursion, loops and data | ≈ 34 | ≈ 21 min | 3 |
+| 3 | What the Solver Sees | Quantifiers and triggers | ≈ 32 | ≈ 20 min | 3 |
+| 4 | True but Unproved | Developing proofs and the SMT solver | ≈ 35 | ≈ 21 min | 3 |
+| 5 | The Rust You Already Write | Verifying everyday Rust | ≈ 33 | ≈ 20 min | 3 |
+| 6 | Ownership You Can't See | Unsafe code, ownership and concurrency | ≈ 30 | ≈ 19 min | 3 |
+| 7 | A Tree That Is a Map | Case study: a verified binary search tree | ≈ 32 | ≈ 20 min | 3 |
+| 8 | Where the Proof Stops | Trust boundaries and real projects | ≈ 34 | ≈ 21 min | 3 |
+| 9 | The Fine Print | Reference | ≈ 34 | ≈ 21 min | 3 |
+| | **Total** | | **≈ 297** | **≈ 3 h 03 min** | **27** |
+
+Each video stands alone. Watched in order, each one assumes only a one-frame refresher of what came before.
 
 ---
 
