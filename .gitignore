@@ -1,0 +1,36 @@
+.claude
+material/
+skills-lock.json
+
+# Only what's needed to watch the videos is tracked: the viewer app, each built deck,
+# and each project's outline and storyboard. Everything else is ignored.
+
+# top level: only the viewer and the projects
+/*
+!/.gitignore
+!/viewer/
+!/products/
+
+# viewer: not its virtualenv or caches
+/viewer/.venv/
+__pycache__/
+*.pyc
+
+# projects: keep OUTLINE.md, storyboard/ and deck/ (also one level down, in part folders)
+/products/*/*
+!/products/*/OUTLINE.md
+!/products/*/storyboard/
+!/products/*/deck/
+!/products/*/part*/
+/products/*/part*/*
+!/products/*/part*/OUTLINE.md
+!/products/*/part*/storyboard/
+!/products/*/part*/deck/
+
+# inside decks: build notes and caches are not needed to play them
+/products/**/deck/BUILDING.md
+/products/**/.hashes.json
+
+# anywhere
+.DS_Store
+node_modules/

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ ch.title }} · {{ cat.title }}{% endblock %}
+{% block crumbs %}<span>›</span><a href="{{ url_for('category', cat_slug=cat.slug) }}">{{ cat.title }}</a><span>›</span><span aria-current="page">{{ ch.label }}</span>{% endblock %}
+{% block head %}
+<p class="kicker">{{ cat.title }} · {{ ch.label }}</p>
+<h1>{{ ch.title }}</h1>
+{% endblock %}
+{% macro video_list(items) %}
+<ul class="cards">
+{% for v in items %}
+  <li><a class="card video" href="{{ url_for('watch', slug=v.slug) }}">
+    <span class="play" aria-hidden="true">▶</span>
+    <span class="body">
+      <span class="title">{{ v.title }}</span>
+      <span class="desc">{{ v.covers }}</span>
+    </span>
+    <span class="meta">{{ v.runtime }}<br>{{ v.frames|length }} frames</span>
+  </a></li>
+{% endfor %}
+</ul>
+{% endmacro %}
+{% block menu %}
+{% set vids = ch.shown_videos %}{% set sets = ch.shown_problem_sets %}
+{% if vids and sets %}
+<section><h2>Videos</h2>{{ video_list(vids) }}</section>
+<section><h2>Problem sets</h2>{{ video_list(sets) }}</section>
+{% else %}
+{{ video_list(vids or sets) }}
+{% endif %}
+{% endblock %}

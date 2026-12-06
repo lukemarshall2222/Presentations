@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Videos{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="{{ url_for('static', filename='menu.css') }}">
+</head>
+<body>
+<header class="top">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="{{ url_for('home') }}">All videos</a>
+    {% block crumbs %}{% endblock %}
+  </nav>
+</header>
+<main class="page">
+  <div class="head">{% block head %}{% endblock %}</div>
+  <div class="menu" tabindex="-1">{% block menu %}{% endblock %}</div>
+</main>
+</body>
+</html>

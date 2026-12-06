@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block head %}
+<h1>Videos</h1>
+<p class="sub">{{ count|plural('video') }} · about {{ fmt_hours(total) }} · pick a book or topic</p>
+{% endblock %}
+{% block menu %}
+<ul class="cards">
+{% for cat in cats %}
+  <li><a class="card" href="{{ url_for('category', cat_slug=cat.slug) }}">
+    <span class="body">
+      <span class="kicker">{{ cat.source }}</span>
+      <span class="title">{{ cat.title }}</span>
+      <span class="desc">{{ cat.blurb }}</span>
+    </span>
+    <span class="meta">{{ cat.video_count|plural('video') }}<br>{{ fmt_hours(cat.seconds) }}</span>
+    <span class="chev" aria-hidden="true">›</span>
+  </a></li>
+{% endfor %}
+</ul>
+{% endblock %}

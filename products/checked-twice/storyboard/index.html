@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checked Twice Storyboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.css">
+<link rel="stylesheet" href="storyboard.css">
+</head>
+<body>
+<div class="reveal"><div class="slides" id="slides">
+  <section class="ttl">
+    <div class="ttl-grid">
+      <div>
+        <h1>Checked Twice</h1>
+        <p class="sub">Storyboard for an explainer of what IronOxide proves, what it tests on real boards, and how: Verus, Aeneas and Lean, Creusot and Kani on one side, a rig of three nRF52840 boards and a logic analyzer on the other. The video never mentions the documents it is drawn from.</p>
+        <p class="meta" id="sbMeta"></p>
+        <h3>Colour language, fixed for the whole video</h3>
+        <ul class="legend">
+          <li><i style="background:#5ec4b6"></i>Verus: contracts on the Rust source</li>
+          <li><i style="background:#8a9cff"></i>Aeneas → Lean: proofs on the compiled code</li>
+          <li><i style="background:#d58fe0"></i>Creusot: proofs on application code</li>
+          <li><i style="background:#f0a35e"></i>Kani: bounded, bit-precise checks</li>
+          <li><i style="background:#b39dff"></i>Verified checkers run on every build</li>
+          <li><i style="background:#f2d16b"></i>Trusted: stated and assumed (the padlock)</li>
+          <li><i style="background:#e08a5b"></i>The Kernel and its parts</li>
+          <li><i style="background:#ffbf5e"></i>Time, and every number measured on the rig</li>
+          <li><i style="background:#9aa3b5"></i>Hardware: chip, boards, probes, the analyzer</li>
+          <li><i style="background:linear-gradient(90deg,#6aa9ff 33%,#ee8fd8 33% 66%,#cdb98f 66%)"></i>Partitions (rig scenes only): part0 sky, part2 rose, part1 sand</li>
+          <li><i style="background:#5fd99a"></i>Proved, ✓, PASS</li>
+          <li><i style="background:#ff6b6b"></i>FAIL, fault, killed mutant, open finding</li>
+        </ul>
+        <h3>Keys</h3>
+        <ul class="keyl">
+          <li><kbd>→</kbd>next motion step or frame</li>
+          <li><kbd>F</kbd>frame only, full size</li>
+          <li><kbd>A</kbd>show every step at once</li>
+          <li><kbd>Esc</kbd>contact sheet of all frames</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Sections · click to jump</h3>
+        <ol class="idx" id="sbIndex"></ol>
+      </div>
+    </div>
+  </section>
+</div></div>
+<div class="keys">→ step · F frame only · A all steps · Esc contact sheet</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.js"></script>
+<script src="draw.js"></script>
+<script src="frames.js"></script>
+<script src="frames2.js"></script>
+<script src="frames3.js"></script>
+<script src="frames4.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

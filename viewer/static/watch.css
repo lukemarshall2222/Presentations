@@ -1,0 +1,58 @@
+/* Player overlay added by the viewer on top of a deck. */
+#vw { --a: #ffbf5e; --ink: #ebe7e0; --dim: #9aa1ad; font-family: Figtree, system-ui, sans-serif; color: var(--ink); }
+#vw .vw-bar { transition: opacity .35s ease; }
+body.vw-idle #vw .vw-bar { opacity: 0; pointer-events: none; }
+body.vw-idle, body.vw-idle * { cursor: none !important; }
+
+#vw .vw-back {
+  flex: 0 1 auto; display: inline-flex; align-items: center; gap: 8px; min-width: 0; max-width: 40%;
+  padding: 6px 14px 6px 10px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .14);
+  color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 600;
+}
+#vw .vw-back span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#vw .vw-back .vw-arrow { font-size: 22px; line-height: 0; margin-top: -2px; color: var(--a); }
+#vw .vw-back:hover { background: rgba(255, 255, 255, .1); border-color: rgba(255, 191, 94, .5); }
+
+#vw .vw-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: 26px 22px 12px;
+  background: linear-gradient(to top, rgba(10, 11, 14, .92), rgba(10, 11, 14, .55) 60%, rgba(10, 11, 14, 0));
+}
+
+#vw .vw-track { position: relative; height: 18px; display: flex; align-items: center; cursor: pointer; touch-action: none; }
+#vw .vw-rail { position: relative; width: 100%; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .2); transition: height .12s; }
+#vw .vw-track:hover .vw-rail, #vw.vw-dragging .vw-rail { height: 7px; }
+#vw .vw-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 2px; background: var(--a); }
+#vw .vw-ticks i { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: rgba(10, 11, 14, .55); }
+#vw .vw-knob {
+  position: absolute; top: 50%; left: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%;
+  background: var(--a); box-shadow: 0 0 0 3px rgba(10, 11, 14, .5); transform: scale(0); transition: transform .12s;
+}
+#vw .vw-track:hover .vw-knob, #vw.vw-dragging .vw-knob { transform: scale(1); }
+#vw .vw-tip {
+  position: absolute; bottom: 24px; left: 0; padding: 5px 10px; border-radius: 6px; white-space: nowrap; pointer-events: none;
+  background: rgba(17, 19, 24, .95); border: 1px solid rgba(255, 255, 255, .1); font-size: 13px; color: var(--ink);
+}
+#vw .vw-tip b { font: 700 12px 'JetBrains Mono', ui-monospace, monospace; color: var(--a); margin-right: 6px; }
+
+#vw .vw-row { display: flex; align-items: center; gap: 14px; margin-top: 8px; min-width: 0; }
+#vw .vw-btn {
+  flex: none; width: 40px; height: 40px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; color: var(--ink); cursor: pointer;
+}
+#vw .vw-btn svg { width: 26px; height: 26px; fill: currentColor; }
+#vw .vw-btn:hover { background: rgba(255, 255, 255, .1); color: var(--a); }
+#vw .vw-btn:focus-visible { outline: 2px solid var(--a); outline-offset: 2px; }
+#vw .vw-time { flex: none; font: 500 14px 'JetBrains Mono', ui-monospace, monospace; color: var(--ink); }
+#vw .vw-frame { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; color: var(--dim); }
+#vw .vw-spacer { flex: 1; }
+
+#vw .vw-toast {
+  position: fixed; left: 50%; top: 18px; transform: translateX(-50%); z-index: 70; max-width: 80vw; padding: 10px 16px;
+  border-radius: 10px; background: rgba(17, 19, 24, .95); border: 1px solid rgba(255, 191, 94, .4); font-size: 14px;
+}
+
+/* scenes are built here, off screen, only to measure how long each one runs */
+.vw-probe { position: fixed; left: -20000px; top: 0; width: 1600px; height: 900px; visibility: hidden; pointer-events: none; overflow: hidden; }
+
+/* the deck's own captions sit above the bar */
+body.vw #uiCap { bottom: 96px; }

@@ -1,0 +1,226 @@
+"""What the viewer shows: every video, grouped by the book (or topic) it explains.
+
+A category is a book or a set of topics. It holds chapters (or topics), and each chapter holds
+explainer videos and, if there are any, worked-problem videos ("problem sets").
+
+Menus follow from the counts:
+- a chapter with exactly one video links straight to that video;
+- a chapter with several videos, or with problem sets, gets its own page, with the explainers and
+  the problem sets in separate lists when it has both.
+
+A video is shown only once its deck is built (products/<path>/deck/index.html exists), so
+work in progress stays out of the menus until it is finished. Add new videos here.
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from functools import cached_property
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+PRODUCTS = ROOT / "products"
+
+
+@dataclass
+class Video:
+    slug: str      # unique, used in the URL
+    title: str
+    covers: str    # one line on what it covers
+    path: str      # folder under products/ that holds deck/
+
+    @property
+    def deck(self) -> Path:
+        return PRODUCTS / self.path / "deck"
+
+    @property
+    def built(self) -> bool:
+        return (self.deck / "index.html").is_file()
+
+    @cached_property
+    def frames(self) -> list[str]:
+        html = (self.deck / "index.html").read_text(encoding="utf-8")
+        return re.findall(r'data-scene="([^"]+)"', html)
+
+    @cached_property
+    def seconds(self) -> float:
+        """Runtime estimate: each frame's narration, plus the player's tail and advance gap."""
+        player = (self.deck / "lib" / "player.js").read_text(encoding="utf-8")
+        tail = re.search(r"tl\.duration\(\)\)\s*\+\s*([\d.]+)", player)
+        adv = re.search(r"Reveal\.next\(\);\s*\},\s*(\d+)\)", player)
+        per_frame = (float(tail.group(1)) if tail else 0.3) + (int(adv.group(1)) / 1000 if adv else 0.2)
+        total = 0.0
+        for fid in self.frames:
+            f = self.deck / "audio" / f"{fid}.js"
+            m = re.search(r'"duration":\s*([\d.]+)', f.read_text(encoding="utf-8")) if f.is_file() else None
+            total += (float(m.group(1)) if m else 6.0) + per_frame
+        return total
+
+    @property
+    def runtime(self) -> str:
+        s = round(self.seconds)
+        return f"{s // 60}:{s % 60:02d}"
+
+
+@dataclass
+class Chapter:
+    slug: str
+    label: str     # "Chapter 1", "Chapters 1–2", "Topic"
+    title: str
+    videos: list[Video] = field(default_factory=list)
+    problem_sets: list[Video] = field(default_factory=list)
+
+    @property
+    def shown_videos(self) -> list[Video]:
+        return [v for v in self.videos if v.built]
+
+    @property
+    def shown_problem_sets(self) -> list[Video]:
+        return [v for v in self.problem_sets if v.built]
+
+    @property
+    def everything(self) -> list[Video]:
+        return self.shown_videos + self.shown_problem_sets
+
+    @property
+    def single(self) -> Video | None:
+        """The one video, when the chapter needs no page of its own."""
+        items = self.everything
+        return items[0] if len(items) == 1 else None
+
+
+@dataclass
+class Category:
+    slug: str
+    title: str
+    source: str    # authors, or what the topics are
+    blurb: str
+    chapters: list[Chapter]
+
+    @property
+    def shown_chapters(self) -> list[Chapter]:
+        return [c for c in self.chapters if c.everything]
+
+    @property
+    def video_count(self) -> int:
+        return sum(len(c.everything) for c in self.shown_chapters)
+
+    @property
+    def seconds(self) -> float:
+        return sum(v.seconds for c in self.shown_chapters for v in c.everything)
+
+
+V = Video
+CATEGORIES: list[Category] = [
+    Category(
+        "type-theory", "Type Theory and Formal Proof", "Nederpelt & Geuvers",
+        "Lambda calculus from untyped terms to propositions as types.",
+        [
+            Chapter("ch1", "Chapter 1", "Untyped lambda calculus",
+                    [V("nothing-but-functions", "Nothing But Functions", "Untyped lambda calculus", "nothing-but-functions")],
+                    [V("pause-and-try", "Pause and Try", "Odd exercises 1.1–1.19, worked", "pause-and-try")]),
+            Chapter("ch2", "Chapter 2", "Simply typed lambda calculus",
+                    [V("only-what-fits", "Only What Fits", "Simply typed lambda calculus", "only-what-fits")],
+                    [V("pause-and-type", "Pause and Type", "Odd exercises 2.1–2.17, worked", "pause-and-type")]),
+            Chapter("ch3", "Chapter 3", "Second order typed lambda calculus",
+                    [V("for-every-type", "For Every Type", "λ2 / System F", "for-every-type")]),
+            Chapter("ch4", "Chapter 4", "Types dependent on types",
+                    [V("types-from-types", "Types From Types", "λω, types that depend on types", "types-from-types")]),
+            Chapter("ch5", "Chapter 5", "Types dependent on terms",
+                    [V("types-from-terms", "Types From Terms", "λP, propositions as types", "types-from-terms")]),
+        ],
+    ),
+    Category(
+        "multivariable-calculus", "Multivariable Calculus with Applications", "Lax & Terrell",
+        "Vectors, matrices and functions of several variables, with every odd problem worked.",
+        [
+            Chapter("ch1", "Chapter 1", "Vectors and matrices",
+                    [V("arrows-and-angles", "Arrows and Angles", "§1.1–1.5: vectors, length, angle", "arrows-and-angles"),
+                     V("volumes-and-matrices", "Volumes and Matrices", "§1.6–1.9: determinants, volume, matrices", "volumes-and-matrices")],
+                    [V("pause-and-plot-1", "Pause and Plot: In the Plane", "Odd problems, part 1 of 3", "pause-and-plot/part1"),
+                     V("pause-and-plot-2", "Pause and Plot: Any Number of Dimensions", "Odd problems, part 2 of 3", "pause-and-plot/part2"),
+                     V("pause-and-plot-3", "Pause and Plot: Volumes and Matrices", "Odd problems, part 3 of 3", "pause-and-plot/part3")]),
+            Chapter("ch2", "Chapter 2", "Functions",
+                    [V("close-enough", "Close Enough", "§2.1–2.3: functions of several variables, continuity, coordinates", "close-enough")],
+                    [V("pause-and-map-1", "Pause and Map: Level Sets and Linear Maps", "Odd problems, part 1 of 3", "pause-and-map/part1"),
+                     V("pause-and-map-2", "Pause and Map: Tolerance and Precision", "Odd problems, part 2 of 3", "pause-and-map/part2"),
+                     V("pause-and-map-3", "Pause and Map: Round Coordinates", "Odd problems, part 3 of 3", "pause-and-map/part3")]),
+        ],
+    ),
+    Category(
+        "autonomous-systems", "Verification of Autonomous Systems", "Redfield et al.",
+        "Why autonomy is hard to verify, the open challenges, and how to assure and specify it.",
+        [
+            Chapter("ch1", "Chapter 1", "Introduction",
+                    [V("built-for-the-unknown", "Built for the Unknown", "What verification is, why autonomy breaks it, why it is needed anyway", "built-for-the-unknown")]),
+            Chapter("ch2", "Chapter 2", "Verification challenges",
+                    [V("every-arrow-crossed", "Every Arrow Crossed", "The double-V test diagram and 27 open research challenges", "every-arrow-crossed")]),
+            Chapter("ch3", "Chapter 3", "Assuring autonomy",
+                    [V("model-a-little", "Model a Little", "Formal requirements models, runtime monitors, shielded learning, agile MBSE", "model-a-little")]),
+            Chapter("ch4", "Chapter 4", "Specification of autonomous behavior",
+                    [V("where-the-spec-ends", "Where the Spec Ends", "Task–behavior duality, Capability Representations, Capability Analysis Tables", "where-the-spec-ends")]),
+        ],
+    ),
+    Category(
+        "embedded-robotics", "Introduction to Embedded Systems and Robotics", "Kakoty, Goswami & Vinjamuri",
+        "From Chip to Grip: how a robot senses, thinks and moves.",
+        [
+            Chapter("ch1-2", "Chapters 1–2", "Embedded systems and robots",
+                    [V("sense-decide-act", "Sense, Decide, Act", "What an embedded system is, what makes a robot, a robot's body", "chip-to-grip/part1")]),
+            Chapter("ch3", "Chapter 3", "Sensors and actuators",
+                    [V("senses-and-muscles", "Senses and Muscles", "Sensors, actuators, power rails, the H-bridge and PWM", "chip-to-grip/part2")]),
+            Chapter("ch4", "Chapter 4", "Microcontrollers",
+                    [V("a-computer-on-a-chip", "A Computer on a Chip", "Buses, from C to flash, blinking an LED, two bits driving a motor", "chip-to-grip/part3")]),
+            Chapter("ch5-6", "Chapters 5–6", "Frames and kinematics",
+                    [V("where-is-the-hand", "Where Is the Hand?", "Frames, rotations, DH, forward and inverse kinematics, the Jacobian", "chip-to-grip/part4")]),
+            Chapter("ch6-7", "Chapters 6–7", "Dynamics and control",
+                    [V("closing-the-loop", "Closing the Loop", "Dynamics, feedback, PID, LQR, architectures, fuzzy logic, one neuron", "chip-to-grip/part5")]),
+            Chapter("ch8", "Chapter 8", "Robots built for real",
+                    [V("built-for-real", "Built for Real", "A gas-sensing rover, a muscle-controlled hand, smarter fingers, the workbench", "chip-to-grip/part6")]),
+        ],
+    ),
+    Category(
+        "functional-lean", "Functional Programming in Lean", "Christiansen",
+        "Programming in Lean from the ground up.",
+        [
+            Chapter("ch1", "Introduction and Chapter 1", "Getting to know Lean",
+                    [V("everything-evaluates", "Everything Evaluates", "Part 1", "everything-evaluates/part1"),
+                     V("build-it-take-it-apart", "Build It, Take It Apart", "Part 2", "everything-evaluates/part2"),
+                     V("any-type-will-do", "Any Type Will Do", "Part 3", "everything-evaluates/part3"),
+                     V("saying-it-shorter", "Saying It Shorter", "Part 4", "everything-evaluates/part4")]),
+        ],
+    ),
+    Category(
+        "verifying-software", "Verifying Software", "Papers, tools and a verified kernel",
+        "How programs are checked, a paper on checking chatbots, the IronOxide kernel, and proof coverage for Verus.",
+        [
+            Chapter("ways-to-verify", "Topic", "Ways to verify programs",
+                    [V("three-ways-to-trust-code", "Three Ways to Trust Code", "Model checkers vs deductive verifiers vs proof assistants", "proving-programs")]),
+            Chapter("arc-paper", "Topic", "Automated Reasoning checks (the ARc paper)",
+                    [V("checking-the-chatbot", "Checking the Chatbot", "The ARc paper, arXiv 2511.09008 v2", "checking-the-chatbot")]),
+            Chapter("ironoxide", "Topic", "The IronOxide kernel",
+                    [V("never-late", "Never Late", "The tutorial: a Ravenscar-style Rust kernel for Cortex-M4", "never-late"),
+                     V("checked-twice", "Checked Twice", "What IronOxide proves, and what its hardware rig tests", "checked-twice")]),
+            Chapter("verus-cov", "Topic", "Proof coverage for Verus",
+                    [V("what-the-proof-used", "What the Proof Used", "verus-cov: which lines a proof needed, and where it stops", "verus-cov")]),
+        ],
+    ),
+]
+
+
+def shown_categories() -> list[Category]:
+    return [c for c in CATEGORIES if c.shown_chapters]
+
+
+def find_video(slug: str) -> tuple[Category, Chapter, Video] | None:
+    for cat in CATEGORIES:
+        for ch in cat.chapters:
+            for v in ch.videos + ch.problem_sets:
+                if v.slug == slug:
+                    return cat, ch, v
+    return None
+
+
+def fmt_hours(seconds: float) -> str:
+    m = round(seconds / 60)
+    return f"{m // 60} h {m % 60:02d} min" if m >= 60 else f"{m} min"

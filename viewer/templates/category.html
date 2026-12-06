@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ cat.title }}{% endblock %}
+{% block crumbs %}<span>›</span><span aria-current="page">{{ cat.title }}</span>{% endblock %}
+{% block head %}
+<p class="kicker">{{ cat.source }}</p>
+<h1>{{ cat.title }}</h1>
+<p class="sub">{{ cat.blurb }}</p>
+{% endblock %}
+{% block menu %}
+<ul class="cards">
+{% for ch in cat.shown_chapters %}
+  {% set one = ch.single %}
+  <li><a class="card{{ ' video' if one }}" href="{{ chapter_link(cat, ch) }}">
+    {% if one %}<span class="play" aria-hidden="true">▶</span>{% endif %}
+    <span class="body">
+      <span class="kicker">{{ ch.label }}</span>
+      <span class="title">{{ ch.title }}</span>
+      {% if one %}
+      <span class="desc"><b>{{ one.title }}</b> · {{ one.covers }}</span>
+      {% else %}
+      <span class="desc">{{ ch.shown_videos|length|plural('video') }}{% if ch.shown_problem_sets %} · {{ ch.shown_problem_sets|length|plural('problem set') }}{% endif %}</span>
+      {% endif %}
+    </span>
+    <span class="meta">{% if one %}{{ one.runtime }}{% else %}{{ fmt_hours(ch.everything|sum(attribute='seconds')) }}{% endif %}</span>
+    <span class="chev" aria-hidden="true">›</span>
+  </a></li>
+{% endfor %}
+</ul>
+{% endblock %}

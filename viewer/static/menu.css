@@ -1,0 +1,51 @@
+:root {
+  --bg: #16181d; --panel: #1d2027; --panel-hi: #242832; --ink: #ebe7e0; --dim: #8b919c;
+  --soft: #c9ced6; --a: #ffbf5e; --line: #2c313b; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font-family: Figtree, system-ui, sans-serif; }
+body { display: flex; flex-direction: column; }
+a { color: inherit; }
+
+.top { flex: none; padding: 14px 28px; border-bottom: 1px solid var(--line); }
+.crumbs { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; font-size: 15px; color: var(--dim); }
+.crumbs a { color: var(--soft); text-decoration: none; }
+.crumbs a:hover { color: var(--a); }
+.crumbs [aria-current] { color: var(--ink); }
+
+/* the page fills the window; the menu is the part that scrolls */
+.page { flex: 1; min-height: 0; display: flex; flex-direction: column; width: min(920px, 100%); margin: 0 auto; padding: 0 28px; }
+.head { flex: none; padding: 34px 0 18px; }
+.head h1 { margin: 4px 0 6px; font-size: 40px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+.head .sub { margin: 0; color: var(--soft); font-size: 17px; }
+.kicker { display: block; font: 700 12px 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--a); margin: 0; }
+.menu { flex: 1; min-height: 0; overflow-y: auto; padding: 4px 6px 40px 0; scrollbar-color: var(--line) transparent; }
+.menu h2 { font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); margin: 26px 0 10px; }
+.menu section:first-child h2 { margin-top: 6px; }
+
+.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.card {
+  display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 18px;
+  padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel);
+  text-decoration: none; transition: background .15s, border-color .15s, transform .15s;
+}
+.card:hover, .card:focus-visible { background: var(--panel-hi); border-color: #444b58; outline: none; }
+.card:focus-visible { box-shadow: 0 0 0 3px rgba(255, 191, 94, .45); }
+.card .body { grid-column: 2; display: grid; gap: 4px; min-width: 0; }
+.card .title { font-size: 21px; font-weight: 700; line-height: 1.2; }
+.card .desc { color: var(--soft); font-size: 15px; line-height: 1.4; }
+.card .desc b { color: var(--ink); font-weight: 600; }
+.card .meta { grid-column: 3; text-align: right; font: 500 13px/1.5 'JetBrains Mono', ui-monospace, monospace; color: var(--dim); white-space: nowrap; }
+.card .chev { grid-column: 4; font-size: 28px; color: var(--dim); line-height: 1; }
+.card:hover .chev { color: var(--a); }
+.card .play {
+  grid-column: 1; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--a); color: var(--bg); font-size: 14px; padding-left: 3px;
+}
+.card:not(.video) .body { grid-column: 1 / 3; }
+
+@media (max-width: 600px) {
+  .head h1 { font-size: 30px; }
+  .card { gap: 12px; padding: 14px; }
+  .card .meta { display: none; }
+}
