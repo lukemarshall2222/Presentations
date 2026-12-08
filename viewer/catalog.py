@@ -43,6 +43,16 @@ class Video:
         """True for a rendered video file (deck/video.json) rather than a reveal.js deck."""
         return (self.deck / "video.json").is_file()
 
+    @property
+    def youtube(self) -> str | None:
+        """The YouTube link of a rendered video whose file is no longer kept here
+        (deck/video.json has "youtube" and deck/video.mp4 is gone)."""
+        meta = self.deck / "video.json"
+        if not meta.is_file() or (self.deck / "video.mp4").is_file():
+            return None
+        url = json.loads(meta.read_text(encoding="utf-8")).get("youtube")
+        return url if isinstance(url, str) and url.startswith("https://") else None
+
     @cached_property
     def frames(self) -> list[str]:
         html = (self.deck / "index.html").read_text(encoding="utf-8")
@@ -349,7 +359,8 @@ CATEGORIES: list[Category] = [
             Chapter("ironoxide", "Topic", "The IronOxide kernel",
                     [V("never-late", "Never Late", "The tutorial: a Ravenscar-style Rust kernel for Cortex-M4", "never-late"),
                      V("checked-twice", "Checked Twice", "What IronOxide proves, and what its hardware rig tests", "checked-twice"),
-                     V("inside-ironoxide", "Inside IronOxide", "Every component, the build pipeline, and the full tutorial, with animated diagrams (rendered video, 1 h 41 min)", "inside-ironoxide")]),
+                     V("inside-ironoxide", "Inside IronOxide", "Every component, the build pipeline, and the full tutorial, with animated diagrams (rendered video, 1 h 41 min)", "inside-ironoxide"),
+                     V("never-twice", "Never Twice", "116 defects found while building IronOxide: how each was found, how it was fixed, and what stops it coming back (rendered video)", "never-twice")]),
             Chapter("verus-cov", "Topic", "Proof coverage for Verus",
                     [V("what-the-proof-used", "What the Proof Used", "verus-cov: which lines a proof needed, and where it stops", "verus-cov")]),
         ],

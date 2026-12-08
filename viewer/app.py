@@ -82,6 +82,8 @@ def watch(slug):
     if not found or not found[2].built:
         abort(404)
     cat, ch, video = found
+    if video.youtube:  # the file was uploaded and deleted here: watch it on YouTube
+        return redirect(video.youtube)
     html = (video.deck / "index.html").read_text(encoding="utf-8")
     back_url, back_label = back_link(cat, ch)
     config = {"title": video.title, "back": back_url, "backLabel": back_label, "home": url_for("home")}

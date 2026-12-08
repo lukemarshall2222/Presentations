@@ -10,6 +10,7 @@ skills-lock.json
 !/.gitignore
 !/viewer/
 !/products/
+!/tools/
 
 # viewer: not its virtualenv or caches
 /viewer/.venv/
@@ -37,3 +38,8 @@ __pycache__/
 # anywhere
 .DS_Store
 node_modules/
+
+# upload credentials and tokens
+/tools/youtube-upload/client_secret*.json
+/tools/youtube-upload/.token.json
+# upload records sit in out/, which is already ignored

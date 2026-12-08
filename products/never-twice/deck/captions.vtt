@@ -1,0 +1,2530 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:04.190
+On the twenty-ninth of October, a small Rust kernel ran on its
+
+2
+00:00:04.120 --> 00:00:06.310
+real chip for the first time.
+
+3
+00:00:06.440 --> 00:00:10.030
+It set a timer for a moment that had already passed.
+
+4
+00:00:10.040 --> 00:00:12.110
+Before the timer could come round again,
+
+5
+00:00:12.000 --> 00:00:14.110
+the watchdog reset the chip.
+
+6
+00:00:14.600 --> 00:00:18.750
+Five weeks later, a theorem about deadlines had a green tick.
+
+7
+00:00:19.240 --> 00:00:21.550
+It stood on a stack of assumptions.
+
+8
+00:00:21.720 --> 00:00:24.430
+One of them could not be true of any run in which
+
+9
+00:00:24.320 --> 00:00:26.390
+a Job took a lock twice.
+
+10
+00:00:26.520 --> 00:00:30.510
+The theorem was proven, and for those runs it said nothing.
+
+11
+00:00:31.000 --> 00:00:35.310
+Between those two days, a hundred and sixteen kinds of defect were
+
+12
+00:00:35.320 --> 00:00:37.790
+found in this kernel, and fixed.
+
+13
+00:00:37.720 --> 00:00:40.110
+Eleven more are written down as still open.
+
+14
+00:00:40.680 --> 00:00:42.670
+This is how each one was found,
+
+15
+00:00:42.600 --> 00:00:44.430
+and what stops it coming back.
+
+16
+00:00:44.933 --> 00:00:50.843
+Never twice: a hundred and sixteen defects in a verified real-time kernel.
+
+17
+00:00:52.733 --> 00:00:55.363
+The kernel is called IronOxide.
+
+18
+00:00:55.453 --> 00:01:01.203
+It runs on a Cortex-M4 microcontroller, an N-R-F fifty-two eight-forty,
+
+19
+00:01:01.093 --> 00:01:03.883
+and its work is organised as Tasks.
+
+20
+00:01:04.013 --> 00:01:07.763
+When a Task is released, it runs one Job to completion,
+
+21
+00:01:07.653 --> 00:01:10.283
+and the Job must finish by its deadline.
+
+22
+00:01:10.413 --> 00:01:14.163
+Each Job also has a Budget: the most processor time it may
+
+23
+00:01:14.093 --> 00:01:14.963
+use.
+
+24
+00:01:15.467 --> 00:01:18.257
+Applications are split into Partitions.
+
+25
+00:01:18.347 --> 00:01:20.657
+Each one lives in its own memory,
+
+26
+00:01:20.547 --> 00:01:23.057
+walled off by the memory protection unit,
+
+27
+00:01:22.987 --> 00:01:24.897
+with its own response to a fault.
+
+28
+00:01:25.227 --> 00:01:28.737
+If a fault escalates, the system goes to a safe state,
+
+29
+00:01:28.707 --> 00:01:30.577
+where nothing more is released.
+
+30
+00:01:31.067 --> 00:01:33.617
+Everything starts from one declaration.
+
+31
+00:01:33.947 --> 00:01:36.977
+A Generator turns it into tables and code;
+
+32
+00:01:36.867 --> 00:01:41.697
+the compiler links one binary; two checkers read that binary back;
+
+33
+00:01:41.587 --> 00:01:45.857
+and an Analyzer computes each Task's worst-case response time.
+
+34
+00:01:46.367 --> 00:01:48.757
+Four provers check the claims.
+
+35
+00:01:48.927 --> 00:01:50.997
+Verus proves the Rust source.
+
+36
+00:01:51.327 --> 00:01:54.437
+Aeneas translates the compiled code into Lean,
+
+37
+00:01:54.367 --> 00:01:55.637
+where it is proved again.
+
+38
+00:01:56.047 --> 00:01:58.917
+Kani checks compiled code bit for bit,
+
+39
+00:01:58.847 --> 00:02:00.077
+at one size.
+
+40
+00:02:00.127 --> 00:02:02.877
+And Creu-zoh proves the application code.
+
+41
+00:02:03.007 --> 00:02:07.957
+Planted bugs, called mutants, check that the proofs reject what they should.
+
+42
+00:02:08.467 --> 00:02:11.977
+And a rig of three boards, with debug probes and a logic
+
+43
+00:02:11.907 --> 00:02:15.577
+analyzer, runs the real binaries and judges them.
+
+44
+00:02:16.067 --> 00:02:18.857
+A second program was built on the kernel:
+
+45
+00:02:18.787 --> 00:02:23.057
+a pacemaker pulse generator, following a published specification.
+
+46
+00:02:23.187 --> 00:02:26.617
+It is a test application, not a medical device.
+
+47
+00:02:27.100 --> 00:02:28.650
+Those are the parts.
+
+48
+00:02:28.780 --> 00:02:31.570
+All of this was built in about two months.
+
+49
+00:02:31.540 --> 00:02:33.330
+Here is what went wrong in it.
+
+50
+00:02:35.233 --> 00:02:40.343
+A defect, here, is anything that was wrong and was then changed:
+
+51
+00:02:40.273 --> 00:02:44.183
+flight code that misbehaved, a tool that accepted what it should have
+
+52
+00:02:44.113 --> 00:02:48.263
+refused, a statement that was false or said nothing,
+
+53
+00:02:48.153 --> 00:02:50.743
+or a check that passed for the wrong reason.
+
+54
+00:02:50.913 --> 00:02:54.183
+Tuning a Budget after measuring it does not count,
+
+55
+00:02:54.113 --> 00:02:56.583
+and neither does a margin that was accepted.
+
+56
+00:02:57.067 --> 00:03:00.497
+Each defect was written down with four things:
+
+57
+00:03:00.427 --> 00:03:02.977
+how it was found, what it was,
+
+58
+00:03:02.907 --> 00:03:05.937
+how it was corrected, and what would catch it if it came
+
+59
+00:03:05.867 --> 00:03:06.417
+back.
+
+60
+00:03:06.827 --> 00:03:09.177
+That last part is the fence.
+
+61
+00:03:09.307 --> 00:03:13.057
+Sometimes it is a proof, sometimes a planted mutant,
+
+62
+00:03:12.987 --> 00:03:14.657
+a test or a rig step.
+
+63
+00:03:15.067 --> 00:03:18.657
+Sometimes there is nothing yet, and then the record says so.
+
+64
+00:03:19.167 --> 00:03:21.717
+The defects were found in six ways.
+
+65
+00:03:21.807 --> 00:03:23.197
+By running the code.
+
+66
+00:03:23.247 --> 00:03:24.437
+By reading it.
+
+67
+00:03:24.527 --> 00:03:26.837
+By a proof that would not go through.
+
+68
+00:03:26.927 --> 00:03:28.917
+By the build's own checks.
+
+69
+00:03:29.007 --> 00:03:31.517
+By a search written for one question.
+
+70
+00:03:31.567 --> 00:03:34.597
+And by a second program built on the kernel.
+
+71
+00:03:35.100 --> 00:03:38.290
+The story follows roughly the order things were found,
+
+72
+00:03:38.220 --> 00:03:41.010
+from early October to early December.
+
+73
+00:03:42.900 --> 00:03:47.530
+The first demonstration ran under emulation on the twenty-third of October.
+
+74
+00:03:47.700 --> 00:03:51.530
+A sporadic Task's interrupt is masked after each event,
+
+75
+00:03:51.420 --> 00:03:53.170
+to keep a minimum spacing.
+
+76
+00:03:53.300 --> 00:03:55.850
+But the unmask was tied to the Job,
+
+77
+00:03:55.820 --> 00:03:57.290
+not to the end of that window.
+
+78
+00:03:57.780 --> 00:04:00.090
+When the Job ended inside the window,
+
+79
+00:03:59.980 --> 00:04:01.930
+the source stayed masked for good.
+
+80
+00:04:02.420 --> 00:04:05.290
+Now the unmask is its own timed event,
+
+81
+00:04:05.180 --> 00:04:08.170
+and a proof bounds how often a source can be taken.
+
+82
+00:04:08.667 --> 00:04:13.217
+On the same day: the memory protection unit's loader moved a region
+
+83
+00:04:13.107 --> 00:04:16.657
+to a new address while the region was still switched on,
+
+84
+00:04:16.587 --> 00:04:20.337
+and for a moment it covered memory it should not.
+
+85
+00:04:20.267 --> 00:04:22.977
+Now each region is switched off first,
+
+86
+00:04:22.947 --> 00:04:25.377
+then moved, then switched back on.
+
+87
+00:04:25.867 --> 00:04:29.777
+A Job that panicked faulted before the panic could be handled,
+
+88
+00:04:29.747 --> 00:04:32.497
+because the panic routine sat in Kernel memory,
+
+89
+00:04:32.427 --> 00:04:34.417
+which a Job cannot run.
+
+90
+00:04:34.307 --> 00:04:37.697
+And the panic's own branch read which Job was running after the
+
+91
+00:04:37.787 --> 00:04:41.777
+response had already ended it, so it planned no unwind.
+
+92
+00:04:41.667 --> 00:04:44.737
+The conformance suite's fault injection found both.
+
+93
+00:04:45.233 --> 00:04:48.943
+The first build-check step checked no binary at all.
+
+94
+00:04:49.073 --> 00:04:52.903
+It looked for a name, matched it against a package identifier,
+
+95
+00:04:52.833 --> 00:04:55.223
+found nothing, and reported success.
+
+96
+00:04:55.633 --> 00:04:59.063
+A check that runs on nothing is not a pass.
+
+97
+00:04:59.153 --> 00:05:02.903
+It was fixed the same day, and this mistake comes back later,
+
+98
+00:05:02.793 --> 00:05:04.183
+in a bigger form.
+
+99
+00:05:04.700 --> 00:05:07.970
+The Link Checker builds a call graph from the binary.
+
+100
+00:05:07.900 --> 00:05:10.850
+It dropped every edge from a function to itself,
+
+101
+00:05:10.820 --> 00:05:13.570
+so direct recursion was never reported.
+
+102
+00:05:13.460 --> 00:05:17.170
+And its rule for indirect calls rested on coincidence:
+
+103
+00:05:17.100 --> 00:05:20.850
+the only candidate targets were data words that happened to equal a
+
+104
+00:05:20.860 --> 00:05:22.130
+function's address.
+
+105
+00:05:22.633 --> 00:05:26.143
+Six days later, the kernel ran on the real chip,
+
+106
+00:05:26.073 --> 00:05:27.023
+and locked up.
+
+107
+00:05:27.513 --> 00:05:30.623
+The board's timer compares against an absolute count.
+
+108
+00:05:30.953 --> 00:05:34.463
+The kernel set compares as little as two ticks ahead,
+
+109
+00:05:34.393 --> 00:05:37.023
+but writing the compare takes longer than that,
+
+110
+00:05:36.953 --> 00:05:40.063
+so the moment had passed before the compare was in place.
+
+111
+00:05:40.153 --> 00:05:43.343
+It would only match after the counter went all the way round.
+
+112
+00:05:43.753 --> 00:05:46.943
+Now the driver checks, and if the moment has passed,
+
+113
+00:05:46.873 --> 00:05:49.023
+it raises the interrupt itself.
+
+114
+00:05:49.533 --> 00:05:52.643
+The boot also failed one of its own checks:
+
+115
+00:05:52.533 --> 00:05:54.963
+it had not waited for the crystal oscillator.
+
+116
+00:05:55.373 --> 00:05:59.603
+The clock's status register reads running for the internal oscillator too.
+
+117
+00:06:00.013 --> 00:06:02.803
+Now the boot starts the crystal and waits for it.
+
+118
+00:06:03.053 --> 00:06:06.083
+The safe state reported which check had failed:
+
+119
+00:06:06.013 --> 00:06:08.803
+a check doing its job on the first day.
+
+120
+00:06:09.300 --> 00:06:12.810
+On the chip, two Tasks faulted at every release,
+
+121
+00:06:12.740 --> 00:06:14.810
+which the emulator never showed.
+
+122
+00:06:14.980 --> 00:06:19.130
+Small wrapper functions had been inlined across crates and linked into Kernel
+
+123
+00:06:19.060 --> 00:06:21.450
+code, which a Job cannot execute.
+
+124
+00:06:21.780 --> 00:06:25.450
+The Link Checker has a rule that reports exactly this,
+
+125
+00:06:25.380 --> 00:06:27.450
+but it had not been run on that binary.
+
+126
+00:06:27.860 --> 00:06:30.570
+Now every wrapper is kept out of line,
+
+127
+00:06:30.460 --> 00:06:33.050
+and the Link Checker runs on every binary.
+
+128
+00:06:34.967 --> 00:06:38.157
+On the first of November the rig started running,
+
+129
+00:06:38.047 --> 00:06:40.077
+and its first bugs were its own.
+
+130
+00:06:40.487 --> 00:06:43.917
+With three boards attached, the wrong one was flashed,
+
+131
+00:06:43.887 --> 00:06:46.317
+because the probe was chosen by position.
+
+132
+00:06:46.487 --> 00:06:50.077
+Now each board is named by its probe's serial number.
+
+133
+00:06:50.567 --> 00:06:53.837
+The board also reset whenever the probe was unplugged.
+
+134
+00:06:54.087 --> 00:06:58.237
+With no debugger attached, the program's exit call is a fault,
+
+135
+00:06:58.167 --> 00:07:00.877
+then a lockup, then a watchdog reset,
+
+136
+00:07:00.767 --> 00:07:03.837
+and the next boot failed its check of why it had reset.
+
+137
+00:07:04.247 --> 00:07:07.357
+Now the safe state checks for a debugger first.
+
+138
+00:07:07.447 --> 00:07:09.517
+That one changed flight code.
+
+139
+00:07:10.033 --> 00:07:12.183
+Then the rig found a real one.
+
+140
+00:07:12.513 --> 00:07:16.263
+About one run in eight missed the control Task's deadline at a
+
+141
+00:07:16.153 --> 00:07:18.143
+hundred and ninety milliseconds.
+
+142
+00:07:18.273 --> 00:07:23.383
+The kernel's trace showed the stimulus interrupt entering every twenty-seven microseconds.
+
+143
+00:07:23.793 --> 00:07:26.983
+Near the end of a run, the kernel refuses a release that
+
+144
+00:07:26.913 --> 00:07:31.663
+would land after the end, but the refusal left the source unmasked.
+
+145
+00:07:31.793 --> 00:07:36.023
+A level-triggered source that nobody clears fires again at once:
+
+146
+00:07:35.953 --> 00:07:38.983
+an interrupt storm that starved every Task.
+
+147
+00:07:39.393 --> 00:07:42.103
+Now a refusal masks the source.
+
+148
+00:07:42.600 --> 00:07:46.590
+The response suite found that restarting a Partition did nothing.
+
+149
+00:07:46.760 --> 00:07:51.070
+The kernel acknowledged the request and left the Partition as it was,
+
+150
+00:07:51.000 --> 00:07:54.270
+so a restarted counter never went back to zero.
+
+151
+00:07:54.440 --> 00:07:57.550
+Now a restart zeroes the Partition's memory,
+
+152
+00:07:57.480 --> 00:07:59.230
+and that loop is proven.
+
+153
+00:07:59.733 --> 00:08:03.323
+Each Task has a release slot and a deadline slot,
+
+154
+00:08:03.213 --> 00:08:06.283
+and the kernel served due slots in slot order:
+
+155
+00:08:06.213 --> 00:08:07.323
+release first.
+
+156
+00:08:07.813 --> 00:08:11.563
+Now suppose a Job is still running when its Task's next release
+
+157
+00:08:11.493 --> 00:08:14.643
+and its own deadline fall due at the same instant.
+
+158
+00:08:14.773 --> 00:08:18.763
+The release is served first, and is held behind the running Job.
+
+159
+00:08:19.267 --> 00:08:22.697
+So what happens to the running Job's deadline miss?
+
+160
+00:08:26.581 --> 00:08:29.984
+It is lost, and reported one period later,
+
+161
+00:08:29.888 --> 00:08:32.371
+as if it belonged to the next Job.
+
+162
+00:08:32.261 --> 00:08:36.651
+Now an instant's deadline events are served before everything else.
+
+163
+00:08:37.167 --> 00:08:41.477
+A refused request for a memory transfer returned into the very Job
+
+164
+00:08:41.407 --> 00:08:42.917
+it had just ended.
+
+165
+00:08:43.087 --> 00:08:47.237
+It was the panic mistake again: reading which Job is running after
+
+166
+00:08:47.127 --> 00:08:48.597
+the response had ended it.
+
+167
+00:08:49.007 --> 00:08:51.477
+This time in the transfer branch, and,
+
+168
+00:08:51.367 --> 00:08:54.277
+on inspection, in the raise branch too.
+
+169
+00:08:54.767 --> 00:08:58.677
+A Job killed by a timer entry had a supervisor call already
+
+170
+00:08:58.607 --> 00:08:59.717
+pending.
+
+171
+00:08:59.647 --> 00:09:02.117
+The call was served with no running Job,
+
+172
+00:09:02.007 --> 00:09:05.717
+and the kernel panicked at thirty-six point nine seconds.
+
+173
+00:09:05.647 --> 00:09:08.757
+The first guard then let the call run twice.
+
+174
+00:09:08.767 --> 00:09:12.037
+Now ending a Job also clears its pending call.
+
+175
+00:09:12.533 --> 00:09:16.523
+The Budget account dropped the segment being charged at every timed event
+
+176
+00:09:16.453 --> 00:09:19.083
+that was not the Job's own Budget event.
+
+177
+00:09:19.253 --> 00:09:22.603
+The first execution-time measurements came out negative,
+
+178
+00:09:22.613 --> 00:09:24.763
+wrapped round to huge numbers.
+
+179
+00:09:25.267 --> 00:09:29.897
+In rig builds, the Link Checker counted the kernel's stack room wrongly:
+
+180
+00:09:29.827 --> 00:09:33.897
+seven hundred and seventy-six bytes left, against a worst case of three
+
+181
+00:09:33.907 --> 00:09:36.457
+thousand five hundred and sixty-four.
+
+182
+00:09:36.387 --> 00:09:39.257
+The first measurement runs died within a second.
+
+183
+00:09:39.767 --> 00:09:42.317
+The rig also tests the hardware model.
+
+184
+00:09:42.447 --> 00:09:45.837
+The model said a compare two ticks ahead would fire.
+
+185
+00:09:46.167 --> 00:09:50.317
+On the chip, compares zero to seven ticks ahead never fired,
+
+186
+00:09:50.247 --> 00:09:52.157
+and eight or more always did.
+
+187
+00:09:52.487 --> 00:09:54.797
+The model now says sixteen.
+
+188
+00:09:55.300 --> 00:09:59.690
+In the target's table of registers, the serial bus peripheral's two list
+
+189
+00:09:59.620 --> 00:10:03.770
+registers pointed at read-only counters, four bytes away.
+
+190
+00:10:04.267 --> 00:10:08.657
+A Partition variable declared with a non-zero value was zero at run
+
+191
+00:10:08.587 --> 00:10:12.097
+time, because Partition memory is zeroed at reset,
+
+192
+00:10:12.027 --> 00:10:13.377
+not loaded.
+
+193
+00:10:13.267 --> 00:10:16.017
+A new compile-time check caught it at once,
+
+194
+00:10:15.947 --> 00:10:19.617
+and showed that a rig test had been accepting an unwritten record.
+
+195
+00:10:20.100 --> 00:10:23.210
+Five smaller defects of the rig's builds:
+
+196
+00:10:23.140 --> 00:10:27.530
+a probe that faulted itself, a record overwritten on reboot,
+
+197
+00:10:27.460 --> 00:10:29.930
+a counter read before it had wrapped,
+
+198
+00:10:29.860 --> 00:10:32.330
+a word lost under the flash loader,
+
+199
+00:10:32.260 --> 00:10:35.770
+and a debugger that caught the very reset a test needed.
+
+200
+00:10:36.267 --> 00:10:40.897
+After about one restart in ninety, a transfer started again within a
+
+201
+00:10:40.787 --> 00:10:43.857
+hundred and fifty microseconds of being stopped.
+
+202
+00:10:43.787 --> 00:10:47.537
+A shortcut the Partition had set turned the kernel's stop into a
+
+203
+00:10:47.627 --> 00:10:48.497
+start.
+
+204
+00:10:48.507 --> 00:10:51.137
+Now the kernel clears the shortcuts first,
+
+205
+00:10:51.027 --> 00:10:52.977
+and the stop order is proven.
+
+206
+00:10:54.867 --> 00:10:58.777
+In one stress run, the log Task finished above its Budget,
+
+207
+00:10:58.747 --> 00:11:00.697
+and nothing was reported.
+
+208
+00:11:00.627 --> 00:11:03.150
+The fault was bisected to one binary,
+
+209
+00:11:03.054 --> 00:11:05.657
+and reproduced to the exact cycle.
+
+210
+00:11:05.587 --> 00:11:08.857
+When a charge taken at another event pushed the account past the
+
+211
+00:11:08.907 --> 00:11:13.497
+Budget, the Budget event assumed the overrun had already been reported.
+
+212
+00:11:13.427 --> 00:11:16.897
+Now a flag records the report, and a mutant that leaves the
+
+213
+00:11:16.787 --> 00:11:19.497
+flag unset is caught by the proof.
+
+214
+00:11:20.000 --> 00:11:23.510
+The same hunt found two blind spots in the rig's judge.
+
+215
+00:11:23.840 --> 00:11:27.110
+It decided the run never froze from the last five hundred and
+
+216
+00:11:27.040 --> 00:11:30.910
+twelve events, so an earlier freeze had been overwritten.
+
+217
+00:11:31.040 --> 00:11:34.150
+And the overrun it was meant to inject never fired,
+
+218
+00:11:34.120 --> 00:11:37.110
+because its trigger watched a counter that never moved.
+
+219
+00:11:37.600 --> 00:11:40.790
+Then a usage fault, in the control Task,
+
+220
+00:11:40.720 --> 00:11:42.630
+once, in a short timing run.
+
+221
+00:11:43.120 --> 00:11:45.590
+The rig was taught to print the fault record,
+
+222
+00:11:45.520 --> 00:11:48.750
+and the next campaign reproduced it three times.
+
+223
+00:11:48.880 --> 00:11:52.390
+The processor was returning to the Task while another exception,
+
+224
+00:11:52.400 --> 00:11:55.510
+another Partition's dispatch, was still active.
+
+225
+00:11:56.000 --> 00:12:00.070
+A dispatch stub switches interrupts back on a few instructions before it
+
+226
+00:12:00.000 --> 00:12:01.070
+returns.
+
+227
+00:12:01.200 --> 00:12:03.750
+If a higher dispatch arrives in that gap,
+
+228
+00:12:03.680 --> 00:12:05.350
+the return goes wrong.
+
+229
+00:12:05.520 --> 00:12:09.350
+Over an hour, there are hundreds of thousands of dispatches.
+
+230
+00:12:09.440 --> 00:12:12.590
+About once an hour, one lands in the window.
+
+231
+00:12:12.880 --> 00:12:17.510
+A second window was found later, at the stub's very first instruction.
+
+232
+00:12:18.000 --> 00:12:19.590
+The first fix was wrong.
+
+233
+00:12:19.520 --> 00:12:23.870
+The vector re-pended itself, and a build that widens the window showed
+
+234
+00:12:23.760 --> 00:12:28.630
+a livelock: three hundred and sixty-two thousand entries in under a second.
+
+235
+00:12:29.040 --> 00:12:32.150
+The second fix masks faults across the return.
+
+236
+00:12:32.240 --> 00:12:35.830
+The third, at the entry instruction, defers the vector,
+
+237
+00:12:35.720 --> 00:12:38.470
+and the stub it preempted owes the unwind.
+
+238
+00:12:38.967 --> 00:12:42.797
+The fence is that widened build, kept as a test.
+
+239
+00:12:42.727 --> 00:12:46.717
+With the fix, a hundred and eighty-nine occurrences were handled in three
+
+240
+00:12:46.727 --> 00:12:47.757
+minutes.
+
+241
+00:12:47.767 --> 00:12:52.237
+Without it, the first fault came after a hundred and forty-one milliseconds.
+
+242
+00:12:54.133 --> 00:12:58.603
+On the thirteenth of November, a reviewer read the evaluation branch line
+
+243
+00:12:58.533 --> 00:12:59.803
+by line.
+
+244
+00:12:59.733 --> 00:13:02.763
+Each finding was put to two attempts to refute it,
+
+245
+00:13:02.693 --> 00:13:06.123
+and each fix is one commit with one mutant.
+
+246
+00:13:06.053 --> 00:13:08.363
+None of these had been seen on hardware.
+
+247
+00:13:08.867 --> 00:13:13.097
+The boot's clear-all for the event-routing channels wrote to the enable register
+
+248
+00:13:13.107 --> 00:13:14.937
+instead of the clear register.
+
+249
+00:13:15.347 --> 00:13:17.937
+All thirty-two channels were switched on.
+
+250
+00:13:18.067 --> 00:13:21.337
+Now it writes the clear register, and a boot check reads the
+
+251
+00:13:21.387 --> 00:13:22.377
+result back.
+
+252
+00:13:22.867 --> 00:13:27.177
+The windows for memory transfers were mapped writable to their owner,
+
+253
+00:13:27.107 --> 00:13:31.337
+so a Partition could program a transfer itself and bypass the kernel's
+
+254
+00:13:31.427 --> 00:13:32.137
+checks.
+
+255
+00:13:32.307 --> 00:13:34.857
+Now they are read-only to the Partition,
+
+256
+00:13:34.747 --> 00:13:36.617
+and a boot check confirms it.
+
+257
+00:13:37.100 --> 00:13:41.330
+For four classes of peripheral, the kernel's transfer tables wrote a byte
+
+258
+00:13:41.260 --> 00:13:44.050
+length where the peripheral counts something else.
+
+259
+00:13:44.220 --> 00:13:47.330
+Those classes now have no mediated registers,
+
+260
+00:13:47.260 --> 00:13:50.210
+and an application that owns one is refused.
+
+261
+00:13:50.700 --> 00:13:54.610
+Any role on a message channel could report a rejected message against
+
+262
+00:13:54.580 --> 00:13:58.690
+its peer, and so trigger the peer Partition's fault response.
+
+263
+00:13:58.860 --> 00:14:03.330
+Now only the receiving role can, and only after a delivery.
+
+264
+00:14:03.833 --> 00:14:07.023
+A committed record already showed the next one:
+
+265
+00:14:06.913 --> 00:14:11.903
+a hundred and forty-four overlapping releases, but only a hundred and thirty-six
+
+266
+00:14:11.833 --> 00:14:13.183
+logged misses.
+
+267
+00:14:13.353 --> 00:14:16.943
+When a Job ended, the deadline of a release held behind it
+
+268
+00:14:16.873 --> 00:14:19.823
+was switched off, so its miss was never logged.
+
+269
+00:14:20.153 --> 00:14:23.503
+The fix kept the slot armed while a release was held.
+
+270
+00:14:23.673 --> 00:14:25.183
+Remember that fix.
+
+271
+00:14:25.667 --> 00:14:28.937
+One kernel entry can end two Jobs at once.
+
+272
+00:14:29.027 --> 00:14:33.577
+The kernel unwound one level, and returned into the second Job's context.
+
+273
+00:14:33.907 --> 00:14:36.537
+Now each level records the one below it,
+
+274
+00:14:36.507 --> 00:14:38.297
+and the unwind chains.
+
+275
+00:14:38.800 --> 00:14:41.030
+Four more from the same reading.
+
+276
+00:14:41.200 --> 00:14:44.870
+An interrupt source left masked after its Job was ended.
+
+277
+00:14:45.200 --> 00:14:48.070
+Kernel entries that trusted the stack pointer,
+
+278
+00:14:47.960 --> 00:14:50.430
+and wrote a frame with no upper bound.
+
+279
+00:14:50.560 --> 00:14:54.310
+A spacing violation that punished the Task that was released,
+
+280
+00:14:54.280 --> 00:14:55.990
+not the one that sent.
+
+281
+00:14:55.880 --> 00:14:59.110
+And a safe state that waited for an interrupt that could never
+
+282
+00:14:59.120 --> 00:15:01.910
+come, so the watchdog reset the chip.
+
+283
+00:15:02.400 --> 00:15:04.470
+The reviewer read the evidence too.
+
+284
+00:15:04.960 --> 00:15:07.510
+Two mutants had been counted as killed,
+
+285
+00:15:07.440 --> 00:15:10.470
+but their runs had ended in a solver's resource limit.
+
+286
+00:15:10.960 --> 00:15:14.710
+A proof that runs out of resources says nothing about the mutant.
+
+287
+00:15:15.120 --> 00:15:19.190
+The proofs were restructured so that both fail a named condition.
+
+288
+00:15:19.700 --> 00:15:24.170
+And the verification plan called three facts proven that were held only
+
+289
+00:15:24.100 --> 00:15:29.370
+by inspection, with one sentence about interrupt masking wrong as written.
+
+290
+00:15:29.540 --> 00:15:32.650
+They were stated and proven, with mutants,
+
+291
+00:15:32.540 --> 00:15:34.250
+and the plan was corrected.
+
+292
+00:15:36.133 --> 00:15:39.323
+A proof that will not go through is a question:
+
+293
+00:15:39.253 --> 00:15:42.603
+is the proof missing something, or is the code wrong?
+
+294
+00:15:42.773 --> 00:15:45.243
+These are the times it was the code.
+
+295
+00:15:45.733 --> 00:15:50.363
+The deadline theorem needed this: a Job takes its Budget event only
+
+296
+00:15:50.333 --> 00:15:53.003
+when nothing is waiting to be dispatched.
+
+297
+00:15:52.933 --> 00:15:54.523
+It was not true.
+
+298
+00:15:54.453 --> 00:15:57.403
+The timer entry runs above a pending dispatch,
+
+299
+00:15:57.333 --> 00:15:59.883
+and could serve the Budget event first.
+
+300
+00:15:59.853 --> 00:16:03.403
+So the kernel changed: the Budget event is switched off at the
+
+301
+00:16:03.333 --> 00:16:06.843
+entry that pends a dispatch, and the overrun is found when the
+
+302
+00:16:06.773 --> 00:16:08.123
+Job resumes.
+
+303
+00:16:08.633 --> 00:16:11.983
+Proving the assembly stubs against a machine model:
+
+304
+00:16:11.913 --> 00:16:15.503
+a frame at address zero would read as no dispatch,
+
+305
+00:16:15.513 --> 00:16:18.383
+after the kernel had already started the Job.
+
+306
+00:16:18.713 --> 00:16:23.063
+Stating a postcondition: a send that failed still took a slot in
+
+307
+00:16:22.953 --> 00:16:26.623
+the queue, an empty message the receiver would have taken.
+
+308
+00:16:26.713 --> 00:16:28.303
+Now the slot is put back.
+
+309
+00:16:28.800 --> 00:16:31.230
+Back to the deadline fix from the audit.
+
+310
+00:16:31.360 --> 00:16:35.630
+It kept a Task's deadline slot armed whenever a release was held.
+
+311
+00:16:35.760 --> 00:16:38.070
+But a deferred release is held too,
+
+312
+00:16:37.960 --> 00:16:40.230
+and it arms the slot only later.
+
+313
+00:16:40.733 --> 00:16:45.043
+So a Job ends in time, a deferred release is held,
+
+314
+00:16:44.933 --> 00:16:47.043
+and the slot stays armed.
+
+315
+00:16:46.973 --> 00:16:48.243
+What is in the slot?
+
+316
+00:16:52.122 --> 00:16:54.992
+The ended Job's own deadline.
+
+317
+00:16:54.922 --> 00:16:58.752
+When that time comes, a Job that finished in time is reported
+
+318
+00:16:58.682 --> 00:16:59.992
+as a miss.
+
+319
+00:16:59.882 --> 00:17:03.312
+Trying to prove the slot is cleared at a Job's end found
+
+320
+00:17:03.242 --> 00:17:04.032
+it.
+
+321
+00:17:03.962 --> 00:17:07.232
+Now it is cleared unless a release is pending.
+
+322
+00:17:07.733 --> 00:17:12.123
+Proving the stubs' machine code against a model of the instruction set:
+
+323
+00:17:12.013 --> 00:17:16.043
+the stub's floating-point push sets a control bit that the stub models
+
+324
+00:17:15.973 --> 00:17:17.243
+did not have.
+
+325
+00:17:17.413 --> 00:17:21.403
+Both models were corrected, and every build now compares its stubs with
+
+326
+00:17:21.293 --> 00:17:22.603
+the proven code.
+
+327
+00:17:23.100 --> 00:17:27.170
+Restructuring the register code for Kani showed two address guards that were
+
+328
+00:17:27.100 --> 00:17:28.250
+too wide.
+
+329
+00:17:28.380 --> 00:17:31.410
+An exception number past the end of the arrays would have reached
+
+330
+00:17:31.300 --> 00:17:32.770
+the system control block.
+
+331
+00:17:33.180 --> 00:17:37.170
+Both guards were narrowed, and both mistakes are now mutants.
+
+332
+00:17:37.667 --> 00:17:41.977
+Proving the Config Checker's arithmetic found that a malformed model could make
+
+333
+00:17:41.907 --> 00:17:46.777
+it underflow, overflow a shift, or overflow an address.
+
+334
+00:17:46.707 --> 00:17:49.337
+None could come from the Generator's output,
+
+335
+00:17:49.267 --> 00:17:52.457
+but the checker is now proven on every input.
+
+336
+00:17:52.967 --> 00:17:56.957
+The Link Checker decodes every instruction to bound each stack.
+
+337
+00:17:57.287 --> 00:18:00.877
+It did not read one form of subtract from the stack pointer,
+
+338
+00:18:00.767 --> 00:18:03.757
+the form used to allocate a frame of a kilobyte or more.
+
+339
+00:18:04.167 --> 00:18:08.157
+The pacemaker's therapy stack was reported as three thousand two hundred and
+
+340
+00:18:08.127 --> 00:18:09.277
+twenty-four bytes.
+
+341
+00:18:09.607 --> 00:18:12.797
+It is fifteen thousand eight hundred and sixty-four.
+
+342
+00:18:12.967 --> 00:18:15.997
+Now an instruction that can change the stack pointer in a form
+
+343
+00:18:15.927 --> 00:18:18.877
+the decoder does not read fails the build.
+
+344
+00:18:19.367 --> 00:18:22.397
+Jump tables were decoded as if they were instructions,
+
+345
+00:18:22.647 --> 00:18:26.477
+and some writes of the program counter were not read as branches.
+
+346
+00:18:26.647 --> 00:18:29.437
+Now each function is walked from its entry,
+
+347
+00:18:29.367 --> 00:18:31.677
+with a checked certificate of its flow.
+
+348
+00:18:32.167 --> 00:18:36.157
+And the Analyzer had no term for the timer work of lower-priority
+
+349
+00:18:36.087 --> 00:18:38.797
+Tasks, which runs above every Task.
+
+350
+00:18:39.207 --> 00:18:43.197
+It was found while charging each overhead where the kernel spends it.
+
+351
+00:18:45.100 --> 00:18:49.090
+Two more audits followed, on the twenty-ninth of November and the third
+
+352
+00:18:49.020 --> 00:18:52.290
+of December, and nearly everything they found,
+
+353
+00:18:52.220 --> 00:18:53.810
+they found by reading.
+
+354
+00:18:54.300 --> 00:18:57.970
+A stack fault waiting behind a kernel entry that had just ended
+
+355
+00:18:57.900 --> 00:19:00.210
+a Job was charged to the kernel,
+
+356
+00:19:00.140 --> 00:19:01.890
+which meant the safe state.
+
+357
+00:19:02.060 --> 00:19:04.450
+Now it is charged to the Partition.
+
+358
+00:19:04.620 --> 00:19:08.210
+A build made to provoke it showed six stack violations,
+
+359
+00:19:08.220 --> 00:19:11.570
+each a Partition restart, and no kernel fault.
+
+360
+00:19:12.067 --> 00:19:15.737
+A Budget event was armed from a stale reading of the clock,
+
+361
+00:19:15.667 --> 00:19:18.057
+in one case thirty ticks early.
+
+362
+00:19:18.227 --> 00:19:21.817
+Now every kernel entry reads the time first.
+
+363
+00:19:22.300 --> 00:19:26.050
+A frame too large for the stack's remaining room was not treated
+
+364
+00:19:25.980 --> 00:19:27.690
+as a stack violation.
+
+365
+00:19:27.900 --> 00:19:31.170
+Reading the clock wrote state that an entry was holding,
+
+366
+00:19:31.100 --> 00:19:32.610
+through a second reference.
+
+367
+00:19:32.700 --> 00:19:36.690
+And the floating-point unit was configured after code that might use it.
+
+368
+00:19:37.200 --> 00:19:41.350
+An overflow of the kernel's own stack ran silently into the kernel's
+
+369
+00:19:41.400 --> 00:19:44.150
+data, because the stack sat above it.
+
+370
+00:19:44.120 --> 00:19:46.630
+Now the stack is at the bottom of memory,
+
+371
+00:19:46.560 --> 00:19:48.550
+so an overflow faults.
+
+372
+00:19:49.033 --> 00:19:52.783
+And seven smaller ones: a sixteenth Partition;
+
+373
+00:19:52.673 --> 00:19:55.583
+a window just below a Partition's memory;
+
+374
+00:19:55.513 --> 00:20:00.143
+releases in the safe state; a register value that selected another serial
+
+375
+00:20:00.073 --> 00:20:04.223
+mode; a transfer restarted over a reclaimed buffer;
+
+376
+00:20:04.113 --> 00:20:07.583
+a call number decoded outside verified code;
+
+377
+00:20:07.513 --> 00:20:11.663
+and the reset handler's raw loops, verified code since the sixth of
+
+378
+00:20:11.593 --> 00:20:12.543
+December.
+
+379
+00:20:13.033 --> 00:20:16.543
+A model of the stub's supervisor call did not write the reply
+
+380
+00:20:16.513 --> 00:20:20.223
+into a Job's frame when the frame sat above the main stack.
+
+381
+00:20:20.113 --> 00:20:23.663
+It was corrected with a premise, and that premise is proven from
+
+382
+00:20:23.593 --> 00:20:27.103
+the memory layout for each of the fourteen configurations.
+
+383
+00:20:27.600 --> 00:20:32.150
+The Partition interface: a buffer's lent flag that could be cleared by
+
+384
+00:20:32.080 --> 00:20:36.550
+swapping buffers; Resource cells reachable without the lock;
+
+385
+00:20:36.480 --> 00:20:39.510
+message padding that crossed the Partition boundary;
+
+386
+00:20:39.520 --> 00:20:42.190
+and one slot borrowed twice.
+
+387
+00:20:42.320 --> 00:20:45.270
+Each is now a compile error or a proof.
+
+388
+00:20:45.767 --> 00:20:47.717
+That is the kernel's half.
+
+389
+00:20:47.847 --> 00:20:51.997
+Every pin has a fence, a few still marked not rerun.
+
+390
+00:20:52.487 --> 00:20:55.517
+Next: the tools that build and check it,
+
+391
+00:20:55.487 --> 00:20:57.357
+and the proofs themselves.
+
+392
+00:20:59.267 --> 00:21:03.737
+An independent review of the deadlock proof found a case it missed:
+
+393
+00:21:03.667 --> 00:21:08.137
+two sporadic Tasks, each released only by the other's message,
+
+394
+00:21:08.067 --> 00:21:10.137
+so neither is ever released.
+
+395
+00:21:10.467 --> 00:21:12.617
+Every protocol theorem passed.
+
+396
+00:21:12.947 --> 00:21:15.177
+Now the Generator refuses it.
+
+397
+00:21:15.667 --> 00:21:18.937
+The Generator numbered a role's states in reverse,
+
+398
+00:21:18.987 --> 00:21:21.417
+building each list tail first.
+
+399
+00:21:21.467 --> 00:21:25.177
+Later, a failed table search answered state zero.
+
+400
+00:21:25.147 --> 00:21:28.377
+Both are fixed, and the role tables are now verified.
+
+401
+00:21:28.867 --> 00:21:33.657
+The audits found six things the Generator accepted that it should refuse:
+
+402
+00:21:33.587 --> 00:21:38.137
+a raise of another Partition's signal; sizes taken modulo two to the
+
+403
+00:21:38.067 --> 00:21:43.177
+thirty-two; a chain deadline under one tick that became no deadline;
+
+404
+00:21:43.147 --> 00:21:47.017
+name clashes; a chain hop against its channel's flow;
+
+405
+00:21:46.947 --> 00:21:51.257
+and a generated crate that never compared its image with the configuration.
+
+406
+00:21:51.767 --> 00:21:55.277
+The Config Checker recomputes what the Generator derived,
+
+407
+00:21:55.207 --> 00:21:59.277
+and three times they disagreed: a lock stack of one for an
+
+408
+00:21:59.207 --> 00:22:04.077
+application with no Resource; three timer slots where a discarding Task has
+
+409
+00:22:04.087 --> 00:22:08.197
+two; and channel storage looked for under the wrong crate name.
+
+410
+00:22:08.327 --> 00:22:11.357
+And five tables that no tool read at all,
+
+411
+00:22:11.287 --> 00:22:12.717
+until the audits.
+
+412
+00:22:13.233 --> 00:22:17.063
+The Profile Lint reads source for forbidden constructs,
+
+413
+00:22:16.993 --> 00:22:20.983
+but some code it never read: code behind a feature switch,
+
+414
+00:22:20.913 --> 00:22:25.263
+loops inside macro tokens, attributes in three places.
+
+415
+00:22:25.473 --> 00:22:26.863
+Now it reads them.
+
+416
+00:22:26.993 --> 00:22:31.223
+And the conformance runner accepted cases without the evidence they promised.
+
+417
+00:22:31.733 --> 00:22:36.043
+Three kinds of kernel entry cost nothing in the timing analysis:
+
+418
+00:22:35.933 --> 00:22:38.923
+the deferred dispatch from the once-an-hour fault,
+
+419
+00:22:38.813 --> 00:22:42.923
+a dispatch taken twice, and a stale supervisor call.
+
+420
+00:22:43.333 --> 00:22:44.603
+They have terms now.
+
+421
+00:22:44.933 --> 00:22:47.883
+The proof of how often they happen is still open.
+
+422
+00:22:48.367 --> 00:22:52.277
+The Analyzer took a measured record from another configuration's build.
+
+423
+00:22:52.687 --> 00:22:56.197
+Of two records for one item, it took the first,
+
+424
+00:22:56.127 --> 00:22:57.157
+not the largest.
+
+425
+00:22:57.487 --> 00:23:00.357
+And it reported a failure as rejected.
+
+426
+00:23:00.867 --> 00:23:04.697
+The Analyzer can also export its Task sets to Uppaal,
+
+427
+00:23:04.587 --> 00:23:08.137
+a model checker, and the export had never been checked.
+
+428
+00:23:08.307 --> 00:23:11.977
+In it, nothing forced an eligible Task to start,
+
+429
+00:23:11.907 --> 00:23:15.337
+so a deadline miss was reachable in all fifty models,
+
+430
+00:23:15.467 --> 00:23:18.177
+including the eleven the Analyzer passes.
+
+431
+00:23:18.387 --> 00:23:20.697
+Two new export versions fixed it.
+
+432
+00:23:20.787 --> 00:23:23.497
+That corpus has not been rerun since.
+
+433
+00:23:24.000 --> 00:23:29.030
+The Protocol Checker decides whether a conversation over a channel can deadlock.
+
+434
+00:23:29.000 --> 00:23:34.150
+Once its exploration was verified, a search generated a hundred thousand protocols
+
+435
+00:23:34.240 --> 00:23:36.470
+and ran each through both.
+
+436
+00:23:36.400 --> 00:23:40.310
+Four hundred and thirty-seven were accepted by the checker and refused by
+
+437
+00:23:40.200 --> 00:23:45.670
+the verified side: an unbounded stream accepted with a bound of one.
+
+438
+00:23:45.680 --> 00:23:49.510
+After the fix, an enumeration of more than one point three million
+
+439
+00:23:49.440 --> 00:23:51.430
+small protocols agrees.
+
+440
+00:23:51.933 --> 00:23:56.323
+Four smaller ones became refusals: a dropped role state,
+
+441
+00:23:56.253 --> 00:24:00.483
+a label with two payloads, reserved words used as names,
+
+442
+00:24:00.453 --> 00:24:03.683
+and bounds that came from an unverified explorer.
+
+443
+00:24:04.167 --> 00:24:08.717
+Even the processor model in Lean was tested against two emulators:
+
+444
+00:24:08.687 --> 00:24:12.597
+three disagreements, none in an instruction a stub uses.
+
+445
+00:24:12.727 --> 00:24:15.997
+Now fifteen thousand six hundred and four states,
+
+446
+00:24:15.967 --> 00:24:18.877
+and two hundred and forty-three thousand encodings,
+
+447
+00:24:18.807 --> 00:24:19.677
+agree.
+
+448
+00:24:21.567 --> 00:24:24.677
+These are defects of the evidence, not of the kernel.
+
+449
+00:24:25.007 --> 00:24:28.597
+A tick is easy to get if the statement asks for nothing.
+
+450
+00:24:29.100 --> 00:24:33.170
+A search written to test the protocol proof found a small protocol
+
+451
+00:24:33.100 --> 00:24:37.010
+that the checker accepted and the specification refused.
+
+452
+00:24:36.900 --> 00:24:41.330
+The specification did not follow a continue out through a nested loop.
+
+453
+00:24:41.220 --> 00:24:44.450
+It was corrected, and the search stays as a test.
+
+454
+00:24:44.933 --> 00:24:48.603
+Two conditions that no real configuration could meet.
+
+455
+00:24:48.773 --> 00:24:51.643
+One asked every Task for a release slot,
+
+456
+00:24:51.573 --> 00:24:54.443
+and a discarding sporadic Task has none,
+
+457
+00:24:54.373 --> 00:24:57.323
+so the theorem said nothing about such configurations.
+
+458
+00:24:57.733 --> 00:25:00.843
+Another was stated for every eight-bit identifier,
+
+459
+00:25:00.733 --> 00:25:03.563
+and was false of every configuration generated.
+
+460
+00:25:03.893 --> 00:25:08.043
+Now each condition is proven for each generated configuration,
+
+461
+00:25:07.973 --> 00:25:10.683
+so an impossible one fails the build.
+
+462
+00:25:11.200 --> 00:25:15.030
+Every table accessor returns: that was false,
+
+463
+00:25:15.040 --> 00:25:17.270
+because four of them fail out of range.
+
+464
+00:25:17.680 --> 00:25:20.070
+Now it is asked only in range,
+
+465
+00:25:20.000 --> 00:25:23.110
+and every caller is proven to stay in range.
+
+466
+00:25:23.600 --> 00:25:25.750
+Remember the once-an-hour window.
+
+467
+00:25:26.080 --> 00:25:28.870
+The deadline theorem assumed that an exception,
+
+468
+00:25:28.840 --> 00:25:31.910
+once taken, finds the state it expects.
+
+469
+00:25:32.080 --> 00:25:35.670
+In that window, it does not, so the theorem did not cover
+
+470
+00:25:35.600 --> 00:25:35.910
+it.
+
+471
+00:25:36.400 --> 00:25:40.710
+Now the window is proven too, and the Analyzer charges for it.
+
+472
+00:25:41.200 --> 00:25:45.590
+The theorem from the start: deadlines met at the machine level,
+
+473
+00:25:45.560 --> 00:25:47.190
+under a stack of assumptions.
+
+474
+00:25:47.680 --> 00:25:51.030
+Looking for one execution that satisfies them all,
+
+475
+00:25:51.040 --> 00:25:54.950
+one turned out to be impossible: it cannot hold of any run
+
+476
+00:25:54.880 --> 00:25:58.150
+in which a Job enters a critical section twice.
+
+477
+00:25:58.080 --> 00:26:01.510
+So those theorems were true, and empty.
+
+478
+00:26:01.440 --> 00:26:05.750
+They were restated for each execution, and checked against real runs.
+
+479
+00:26:06.233 --> 00:26:10.543
+Now there is a witness register: every set of assumptions must name
+
+480
+00:26:10.473 --> 00:26:14.623
+a real execution that satisfies it, or be listed as open,
+
+481
+00:26:14.553 --> 00:26:16.463
+and the build checks it.
+
+482
+00:26:16.513 --> 00:26:17.903
+Three are open.
+
+483
+00:26:18.400 --> 00:26:23.350
+And smaller statements were corrected: a property worded the wrong way round;
+
+484
+00:26:23.280 --> 00:26:25.910
+a premise a proof could not do without;
+
+485
+00:26:25.840 --> 00:26:29.350
+a bound claimed to follow from validation that does not;
+
+486
+00:26:29.280 --> 00:26:31.830
+a statement that was false as first written,
+
+487
+00:26:31.760 --> 00:26:34.550
+and proving it found two pacemaker bugs;
+
+488
+00:26:34.480 --> 00:26:37.430
+the cost of a kernel entry stated too low;
+
+489
+00:26:37.320 --> 00:26:41.270
+and the kernel's blocking term defined three ways in one month.
+
+490
+00:26:41.280 --> 00:26:45.830
+Even wrong dates in forty-five files, written without reading the clock.
+
+491
+00:26:47.733 --> 00:26:52.163
+The verification job turns every step into a piece of evidence.
+
+492
+00:26:52.293 --> 00:26:55.563
+A step that did not run, or had nothing to check,
+
+493
+00:26:55.493 --> 00:26:59.003
+was stored as a pass, in thirty-one places.
+
+494
+00:26:59.173 --> 00:27:01.003
+Now it is inconclusive.
+
+495
+00:27:01.413 --> 00:27:04.923
+It is the day-one mistake again, in a bigger form.
+
+496
+00:27:05.433 --> 00:27:10.543
+The gate on trusted code, code that is assumed rather than proven,
+
+497
+00:27:10.473 --> 00:27:13.983
+let an entry with an empty name cover every construct of its
+
+498
+00:27:13.913 --> 00:27:15.023
+kind.
+
+499
+00:27:14.913 --> 00:27:19.743
+Tightened, it found sixty-nine trusted constructs that no entry covered.
+
+500
+00:27:20.233 --> 00:27:23.823
+The mutant judge counted any failure as a kill,
+
+501
+00:27:23.753 --> 00:27:25.903
+even a mutant that never compiled.
+
+502
+00:27:26.393 --> 00:27:29.183
+Now it waits for the prover's own refusal.
+
+503
+00:27:29.700 --> 00:27:32.490
+Lean's build does not fail on sorry,
+
+504
+00:27:32.380 --> 00:27:34.970
+the placeholder for an unfinished proof.
+
+505
+00:27:35.140 --> 00:27:37.930
+So the job counted the word in Lean's output,
+
+506
+00:27:37.860 --> 00:27:40.010
+and failed on anything above zero.
+
+507
+00:27:40.340 --> 00:27:42.890
+It searched for the word in straight quotes.
+
+508
+00:27:42.980 --> 00:27:45.050
+Lean prints it in backticks.
+
+509
+00:27:45.533 --> 00:27:47.283
+What did that gate report?
+
+510
+00:27:51.175 --> 00:27:52.285
+Zero.
+
+511
+00:27:52.215 --> 00:27:56.405
+Every time, including with an unfinished proof in the tree.
+
+512
+00:27:56.295 --> 00:27:58.525
+Now both spellings are counted.
+
+513
+00:27:59.033 --> 00:28:03.983
+Smaller ones: a mutation runner that copied seven point two gigabytes per
+
+514
+00:28:03.913 --> 00:28:08.863
+mutant; a step count printed as thirty-one out of twenty-six;
+
+515
+00:28:08.753 --> 00:28:12.783
+a model-checking driver that held its lock so long it explored almost
+
+516
+00:28:12.793 --> 00:28:16.783
+nothing; and link mutations that found nothing to change,
+
+517
+00:28:16.753 --> 00:28:19.583
+because the compiler had folded the function away.
+
+518
+00:28:20.067 --> 00:28:23.817
+On the rig, the cycle test's result depended on where the linker
+
+519
+00:28:23.747 --> 00:28:27.577
+put one loop: five and a half or ten point six cycles
+
+520
+00:28:27.507 --> 00:28:29.337
+an iteration, by alignment.
+
+521
+00:28:29.667 --> 00:28:34.617
+A Task's account moved from seventy-eight thousand to forty-four thousand cycles with
+
+522
+00:28:34.547 --> 00:28:36.177
+no change to the code.
+
+523
+00:28:36.307 --> 00:28:39.417
+With the loop aligned, a real excess showed:
+
+524
+00:28:39.347 --> 00:28:41.897
+twelve percent against a ten percent limit.
+
+525
+00:28:42.227 --> 00:28:45.497
+Re-judged without the kernel entries that switch nothing,
+
+526
+00:28:45.427 --> 00:28:47.097
+it was seven point six.
+
+527
+00:28:47.187 --> 00:28:49.737
+The method changed, not the limit.
+
+528
+00:28:50.233 --> 00:28:53.503
+After the interface change that hid Resource cells,
+
+529
+00:28:53.473 --> 00:28:56.983
+three pacemaker rig scripts looked them up by their old names.
+
+530
+00:28:57.113 --> 00:29:01.663
+The lookups came back empty, and eleven of twenty steps failed.
+
+531
+00:29:01.593 --> 00:29:04.463
+Nothing ties those names to the Generator's yet.
+
+532
+00:29:04.967 --> 00:29:07.997
+And six more judges that accepted too much,
+
+533
+00:29:07.967 --> 00:29:11.917
+or judged the wrong thing: a late Job before the first counter
+
+534
+00:29:11.847 --> 00:29:15.437
+wrap; stack paint on a core that was still running;
+
+535
+00:29:15.367 --> 00:29:20.397
+five hundred and twelve stale events; a symbolic loop bound accepted without
+
+536
+00:29:20.287 --> 00:29:24.717
+a reason; instrumentation that the corrected safe state broke;
+
+537
+00:29:24.647 --> 00:29:27.437
+and a utilisation that only seemed to jump,
+
+538
+00:29:27.407 --> 00:29:31.117
+because an earlier figure was analysed without its sibling records.
+
+539
+00:29:33.033 --> 00:29:36.143
+The pacemaker is a second user of the kernel:
+
+540
+00:29:36.033 --> 00:29:40.703
+pacing logic, a hardware layer, communication and diagnostics,
+
+541
+00:29:40.673 --> 00:29:44.463
+each in its own Partition, with a simulated heart on the stimulus
+
+542
+00:29:44.473 --> 00:29:45.343
+board.
+
+543
+00:29:45.233 --> 00:29:48.543
+It is a test application, not a medical device.
+
+544
+00:29:49.033 --> 00:29:52.543
+It found three defects in the kernel and its tools:
+
+545
+00:29:52.473 --> 00:29:55.903
+an idle serial peripheral that never reports stopped,
+
+546
+00:29:55.833 --> 00:29:59.743
+so a buffer stayed lent, which the application works around;
+
+547
+00:29:59.753 --> 00:30:02.863
+channel storage looked for under the wrong crate name;
+
+548
+00:30:02.753 --> 00:30:05.903
+and the stack instruction the Link Checker could not read.
+
+549
+00:30:06.400 --> 00:30:10.390
+The first scheme for arming a pace needed five corrections,
+
+550
+00:30:10.400 --> 00:30:13.830
+every one found by model tests and runs on the board,
+
+551
+00:30:13.760 --> 00:30:15.430
+and none by review.
+
+552
+00:30:15.933 --> 00:30:20.003
+A restart of the therapy Partition just after a pulse paced again
+
+553
+00:30:20.013 --> 00:30:21.883
+twenty-one milliseconds later.
+
+554
+00:30:22.013 --> 00:30:26.003
+A restart clears the Partition's memory but leaves the timer as it
+
+555
+00:30:25.933 --> 00:30:26.683
+was.
+
+556
+00:30:26.813 --> 00:30:30.323
+A pulse that had ended but not been reported was handed to
+
+557
+00:30:30.213 --> 00:30:33.203
+the new Partition as if at instant zero,
+
+558
+00:30:33.133 --> 00:30:35.603
+so the next pace was armed in the past,
+
+559
+00:30:35.533 --> 00:30:37.283
+and fired at once.
+
+560
+00:30:37.333 --> 00:30:41.283
+Now every start clears both compares and both pins.
+
+561
+00:30:41.767 --> 00:30:45.997
+In two modes, continuous noise on the atrial line was tracked as
+
+562
+00:30:45.927 --> 00:30:51.757
+heartbeats: the ventricle paced every five hundred milliseconds for sixteen seconds.
+
+563
+00:30:51.687 --> 00:30:54.477
+Now the noise is flagged in those modes too.
+
+564
+00:30:54.967 --> 00:30:59.117
+When the fallback rate began, the mode changed one event late,
+
+565
+00:30:59.047 --> 00:31:02.917
+and for one cycle the atrium was paced into the fast rhythm.
+
+566
+00:31:03.127 --> 00:31:06.797
+No requirement was broken, but it was decided that the mode should
+
+567
+00:31:06.727 --> 00:31:08.237
+change at that event.
+
+568
+00:31:08.733 --> 00:31:13.043
+Four more: a pace recorded with an interval of zero;
+
+569
+00:31:12.973 --> 00:31:17.203
+data still supplied below the battery level where it must stop;
+
+570
+00:31:17.133 --> 00:31:19.603
+a forced pulse that was never reported,
+
+571
+00:31:19.533 --> 00:31:23.523
+so its chamber never paced again; and a magnet applied during the
+
+572
+00:31:23.613 --> 00:31:25.843
+fallback, pacing at the wrong rate.
+
+573
+00:31:26.333 --> 00:31:31.123
+An audit asked for this: a chamber whose last pace is unconfirmed
+
+574
+00:31:31.213 --> 00:31:34.083
+always has a pace armed or forced.
+
+575
+00:31:34.093 --> 00:31:37.283
+Trying to prove it found a late report that left the atrium
+
+576
+00:31:37.213 --> 00:31:38.883
+unpaced for good.
+
+577
+00:31:38.813 --> 00:31:42.643
+A random search for the same statement found a second path.
+
+578
+00:31:42.653 --> 00:31:46.590
+Now an invariant is proven for every Job of that Partition,
+
+579
+00:31:46.466 --> 00:31:50.243
+and the search has found nothing in nineteen hundred runs since.
+
+580
+00:31:50.733 --> 00:31:54.163
+Its containers were outgrown: the therapy stack,
+
+581
+00:31:54.093 --> 00:31:57.283
+twice, and the code region, three times,
+
+582
+00:31:57.213 --> 00:32:00.003
+once with a run script that hid the failure.
+
+583
+00:32:00.500 --> 00:32:04.810
+A judge left not compiling after the parameter set grew a twenty-ninth
+
+584
+00:32:04.740 --> 00:32:09.210
+word; a crate never linted, while a note said it was;
+
+585
+00:32:09.140 --> 00:32:11.770
+a check that expected the wrong marker;
+
+586
+00:32:11.700 --> 00:32:13.850
+a proof at the solvers' time limit,
+
+587
+00:32:13.860 --> 00:32:18.090
+split into five; and a Budget of three hundred and fifty microseconds
+
+588
+00:32:18.020 --> 00:32:21.290
+that restarted the therapy, raised by decision.
+
+589
+00:32:21.800 --> 00:32:27.230
+And the measurements themselves: a debug probe that disturbed what it measured;
+
+590
+00:32:27.120 --> 00:32:30.910
+an injected fault that depended on where the pulses fell;
+
+591
+00:32:30.800 --> 00:32:33.790
+and a capture that began at fourteen seconds,
+
+592
+00:32:33.760 --> 00:32:36.350
+while flashing took fourteen point one.
+
+593
+00:32:38.233 --> 00:32:40.223
+Eleven things are still open.
+
+594
+00:32:40.633 --> 00:32:44.943
+One stimulus pulse in two hundred and three thousand went unanswered,
+
+595
+00:32:44.873 --> 00:32:47.103
+once, and was never reproduced.
+
+596
+00:32:47.433 --> 00:32:49.983
+Two findings block a machine-level proof.
+
+597
+00:32:50.313 --> 00:32:53.023
+Two layout assumptions are still premises.
+
+598
+00:32:53.113 --> 00:32:56.703
+A preempted Job's registers are visible to the next Job,
+
+599
+00:32:56.633 --> 00:32:58.623
+which may belong to another Partition.
+
+600
+00:32:58.953 --> 00:33:01.743
+The message-copy proof rests on an assumption.
+
+601
+00:33:02.073 --> 00:33:04.463
+The spread of release jitter is recorded,
+
+602
+00:33:04.393 --> 00:33:05.343
+not explained.
+
+603
+00:33:05.673 --> 00:33:08.623
+Two analysis failures were accepted as margin,
+
+604
+00:33:08.553 --> 00:33:11.343
+and released Resources are reported as a count.
+
+605
+00:33:11.433 --> 00:33:15.743
+Pacemaker findings remain open, and a stronger form of pacing goes on
+
+606
+00:33:15.673 --> 00:33:16.943
+is unproven.
+
+607
+00:33:17.033 --> 00:33:19.343
+The Uppaal corpus was left out.
+
+608
+00:33:19.433 --> 00:33:22.943
+And many checks were last run before later changes.
+
+609
+00:33:23.433 --> 00:33:25.023
+Eleven lines.
+
+610
+00:33:25.193 --> 00:33:27.263
+The point is not that they are few.
+
+611
+00:33:27.593 --> 00:33:29.743
+It is that they are written down.
+
+612
+00:33:31.633 --> 00:33:34.183
+Put every defect back on the calendar,
+
+613
+00:33:34.113 --> 00:33:36.903
+and sort each week by how it was found.
+
+614
+00:33:37.073 --> 00:33:39.863
+In October, they were found by running the code.
+
+615
+00:33:40.193 --> 00:33:43.423
+In November, by proofs that would not go through.
+
+616
+00:33:43.553 --> 00:33:47.703
+By December, by reading, and in the proofs and checks themselves.
+
+617
+00:33:48.193 --> 00:33:50.903
+The bugs did not stop when the proofs started.
+
+618
+00:33:51.153 --> 00:33:52.343
+They moved.
+
+619
+00:33:52.833 --> 00:33:55.703
+Running the code and reading it found the most,
+
+620
+00:33:55.673 --> 00:33:56.823
+about a third each.
+
+621
+00:33:57.233 --> 00:34:00.823
+Proofs that would not go through found about one in six.
+
+622
+00:34:01.333 --> 00:34:03.323
+Fixes caused bugs.
+
+623
+00:34:03.413 --> 00:34:05.883
+Checks that existed did not always run.
+
+624
+00:34:06.213 --> 00:34:09.483
+And no single way of finding them covers everything:
+
+625
+00:34:09.413 --> 00:34:12.923
+each layer of the map leaves gaps that another fills.
+
+626
+00:34:14.833 --> 00:34:17.783
+Every defect here was found by something:
+
+627
+00:34:17.713 --> 00:34:21.063
+a board, a reader, a proof, a search,
+
+628
+00:34:20.953 --> 00:34:22.103
+a second program.
+
+629
+00:34:22.433 --> 00:34:24.903
+And every fix left a check behind,
+
+630
+00:34:24.833 --> 00:34:28.343
+so the same mistake cannot pass the same way twice.
+
+631
+00:34:28.273 --> 00:34:30.903
+What has no check yet is written down.
+
+632
+00:34:31.400 --> 00:34:32.990
+Never twice.
+
