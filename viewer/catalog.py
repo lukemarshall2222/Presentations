@@ -329,12 +329,14 @@ CATEGORIES: list[Category] = [
     ),
     Category(
         "programming-languages", "Programming Languages: Concepts and Constructs", "Sethi, 2nd ed.",
-        "What programming languages are for, how a program reaches the machine, and how a language's syntax is described.",
+        "What programming languages are for, how a program reaches the machine, how a language's syntax is described, and how statements structure control flow.",
         [
             Chapter("ch1", "Chapter 1", "The role of programming languages",
                     [V("convenience-first", "Convenience First", "Machine code to Fortran, problems of scale, four paradigms, compilers and interpreters (rendered video)", "convenience-first")]),
             Chapter("ch2", "Chapter 2", "Language description: syntactic structure",
                     [V("the-easy-part", "The Easy Part", "Prefix, infix and postfix, abstract syntax trees, tokens, BNF, ambiguity, expression grammars, EBNF and syntax charts (rendered video)", "the-easy-part")]),
+            Chapter("ch3", "Chapter 3", "Statements: structured programming",
+                    [V("one-way-in", "One Way In, One Way Out", "Single-entry/single-exit statements, for and case, semicolons and closing keywords, break/continue/goto, invariants, proof rules, control flow in C (rendered video)", "one-way-in")]),
         ],
     ),
     Category(

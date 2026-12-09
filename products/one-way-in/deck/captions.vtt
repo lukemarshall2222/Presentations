@@ -1,0 +1,1430 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.150
+Here are two programs that do the same job.
+
+2
+00:00:03.240 --> 00:00:07.110
+Each reads a list of numbers and removes adjacent duplicates.
+
+3
+00:00:07.240 --> 00:00:08.910
+Watch where control goes.
+
+4
+00:00:09.240 --> 00:00:11.870
+On the left, it jumps from line to line,
+
+5
+00:00:11.840 --> 00:00:13.470
+wherever a go-to sends it.
+
+6
+00:00:13.800 --> 00:00:16.270
+On the right, it flows down the page,
+
+7
+00:00:16.200 --> 00:00:19.390
+and loops back exactly where the indentation says it will.
+
+8
+00:00:19.800 --> 00:00:23.710
+Same input, same output: one, two, three,
+
+9
+00:00:23.640 --> 00:00:24.750
+one, four.
+
+10
+00:00:25.233 --> 00:00:30.343
+One computer scientist set a goal: programs so well structured that the
+
+11
+00:00:30.273 --> 00:00:33.783
+effort to understand them grows only with their length.
+
+12
+00:00:33.953 --> 00:00:38.943
+Progress through the computation should be understood as progress through the text.
+
+13
+00:00:39.233 --> 00:00:41.143
+Two ideas get us there.
+
+14
+00:00:41.313 --> 00:00:44.503
+Statements with one way in and one way out.
+
+15
+00:00:44.673 --> 00:00:49.943
+And invariants: conditions that hold every time control reaches a point.
+
+16
+00:00:51.833 --> 00:00:56.983
+In imperative programming, the values of variables change as a program runs.
+
+17
+00:00:57.113 --> 00:01:00.223
+The assignment, x gets two plus three,
+
+18
+00:01:00.233 --> 00:01:02.543
+computes five and gives it to x.
+
+19
+00:01:02.633 --> 00:01:05.103
+The old value of x is simply forgotten.
+
+20
+00:01:05.593 --> 00:01:10.543
+An array allows random access: A of i gets x changes one
+
+21
+00:01:10.473 --> 00:01:12.623
+element, picked by its position.
+
+22
+00:01:12.713 --> 00:01:16.383
+And a call like read of x changes a value too.
+
+23
+00:01:16.867 --> 00:01:20.297
+A program is a short description of what may be a long
+
+24
+00:01:20.227 --> 00:01:21.177
+computation.
+
+25
+00:01:21.507 --> 00:01:24.697
+This one line, for i from one to three,
+
+26
+00:01:24.627 --> 00:01:29.577
+write i and i times i, stands for three separate actions.
+
+27
+00:01:29.667 --> 00:01:33.097
+And with while there is input, do something,
+
+28
+00:01:33.027 --> 00:01:36.657
+the number of repetitions isn't known until the program runs.
+
+29
+00:01:36.707 --> 00:01:40.057
+The static text is not the dynamic computation.
+
+30
+00:01:40.147 --> 00:01:42.537
+Trouble starts when a reader can't tell,
+
+31
+00:01:42.467 --> 00:01:45.497
+from the text, what will happen when it runs.
+
+32
+00:01:46.000 --> 00:01:49.030
+Two principles shaped imperative languages.
+
+33
+00:01:49.200 --> 00:01:53.670
+Structured programming: the structure of the text should help us understand what
+
+34
+00:01:53.560 --> 00:01:54.790
+the program does.
+
+35
+00:01:55.120 --> 00:02:00.390
+And efficiency: a language must let the machine underneath be used directly
+
+36
+00:02:00.320 --> 00:02:01.710
+and efficiently.
+
+37
+00:02:02.000 --> 00:02:03.270
+These don't fight.
+
+38
+00:02:03.360 --> 00:02:06.710
+Carefully structured programs can be just as fast,
+
+39
+00:02:06.720 --> 00:02:08.870
+and because they are easier to read,
+
+40
+00:02:08.760 --> 00:02:10.390
+they are easier to tune.
+
+41
+00:02:12.300 --> 00:02:16.370
+Take the job from the start: remove adjacent duplicates.
+
+42
+00:02:16.860 --> 00:02:21.090
+One one two two two three one four four becomes one two
+
+43
+00:02:21.100 --> 00:02:22.490
+three one four.
+
+44
+00:02:22.780 --> 00:02:27.170
+Think in runs, not elements: groups of equal neighbours.
+
+45
+00:02:27.260 --> 00:02:31.410
+Read x, write x, then skip past its duplicates.
+
+46
+00:02:31.420 --> 00:02:34.210
+But how do we know the duplicates are behind us?
+
+47
+00:02:34.300 --> 00:02:37.050
+Only by reading one element too far,
+
+48
+00:02:37.020 --> 00:02:40.130
+because an element has to be read before we can decide anything
+
+49
+00:02:40.300 --> 00:02:41.170
+about it.
+
+50
+00:02:41.260 --> 00:02:43.890
+That extra element starts the next run.
+
+51
+00:02:44.400 --> 00:02:47.830
+An assertion is a true or false condition on the state of
+
+52
+00:02:47.760 --> 00:02:49.070
+a computation.
+
+53
+00:02:49.200 --> 00:02:53.590
+An invariant is an assertion that holds every time control reaches its
+
+54
+00:02:53.520 --> 00:02:54.070
+point.
+
+55
+00:02:54.560 --> 00:02:59.310
+So design from one: here, x is the first element of a
+
+56
+00:02:59.200 --> 00:02:59.750
+run.
+
+57
+00:03:00.080 --> 00:03:03.710
+Each time control reaches the pin, the claim is true.
+
+58
+00:03:03.920 --> 00:03:07.950
+One point in the text speaks for five moments in the computation.
+
+59
+00:03:08.080 --> 00:03:10.870
+That makes invariants a bridge between the two.
+
+60
+00:03:11.280 --> 00:03:14.710
+After the repeat, we have read one element too many,
+
+61
+00:03:14.680 --> 00:03:18.150
+and x gets next makes the pin true again.
+
+62
+00:03:20.067 --> 00:03:23.657
+A program is structured if the flow of control is evident from
+
+63
+00:03:23.587 --> 00:03:24.777
+its syntax.
+
+64
+00:03:24.867 --> 00:03:28.777
+And evident has a precise meaning: single entry,
+
+65
+00:03:28.707 --> 00:03:29.937
+single exit.
+
+66
+00:03:30.067 --> 00:03:33.417
+In if E then S one else S two,
+
+67
+00:03:33.667 --> 00:03:36.457
+control enters at the top, tests E,
+
+68
+00:03:36.387 --> 00:03:38.857
+and takes S one, or S two,
+
+69
+00:03:38.787 --> 00:03:41.337
+then leaves by one exit at the bottom.
+
+70
+00:03:41.267 --> 00:03:43.417
+There is no other way in.
+
+71
+00:03:43.427 --> 00:03:46.057
+Every statement in Pascal has this shape,
+
+72
+00:03:46.147 --> 00:03:47.497
+except the go-to.
+
+73
+00:03:48.000 --> 00:03:50.830
+Control flows through a sequence in order.
+
+74
+00:03:50.960 --> 00:03:55.110
+Temp gets x, x gets y, y gets temp:
+
+75
+00:03:55.000 --> 00:03:56.710
+the values swap.
+
+76
+00:03:56.720 --> 00:04:01.110
+Wrapped in begin and end, the three become one compound statement,
+
+77
+00:04:01.040 --> 00:04:03.910
+which can go wherever a single statement can.
+
+78
+00:04:03.840 --> 00:04:07.590
+Even begin end, with nothing inside, is a statement.
+
+79
+00:04:08.100 --> 00:04:12.570
+A conditional's flow is described only in terms of its own parts,
+
+80
+00:04:12.500 --> 00:04:15.650
+so it can be understood without the rest of the program.
+
+81
+00:04:15.940 --> 00:04:20.010
+For nested choices, chain them: if, else if,
+
+82
+00:04:19.940 --> 00:04:24.170
+else if, instead of nesting ifs inside then parts.
+
+83
+00:04:24.420 --> 00:04:27.690
+The leap-year rule from the Gregorian calendar works this way.
+
+84
+00:04:28.100 --> 00:04:30.490
+Divisible by four hundred: leap.
+
+85
+00:04:30.820 --> 00:04:34.250
+Otherwise, divisible by one hundred: not leap.
+
+86
+00:04:34.580 --> 00:04:37.690
+Otherwise, divisible by four: leap.
+
+87
+00:04:38.180 --> 00:04:41.370
+Seventeen fifty-six falls through to the third test,
+
+88
+00:04:41.260 --> 00:04:42.570
+and is a leap year.
+
+89
+00:04:43.067 --> 00:04:43.857
+Your turn.
+
+90
+00:04:44.267 --> 00:04:46.657
+Is nineteen hundred a leap year?
+
+91
+00:04:46.587 --> 00:04:47.937
+Is two thousand?
+
+92
+00:04:51.818 --> 00:04:54.728
+Two thousand is caught by the first test:
+
+93
+00:04:54.618 --> 00:04:58.568
+divisible by four hundred, so it's a leap year.
+
+94
+00:04:58.458 --> 00:05:02.728
+Nineteen hundred passes the first test, and is caught by the second:
+
+95
+00:05:02.618 --> 00:05:06.101
+divisible by one hundred, so it's not.
+
+96
+00:05:06.005 --> 00:05:08.008
+Put the tests in a different order,
+
+97
+00:05:07.898 --> 00:05:10.488
+and nineteen hundred comes out wrong.
+
+98
+00:05:10.378 --> 00:05:13.088
+The order of the tests is the rule.
+
+99
+00:05:13.600 --> 00:05:17.710
+While tests first, so its body may run zero times.
+
+100
+00:05:17.840 --> 00:05:21.110
+Repeat runs its body first, then tests,
+
+101
+00:05:21.040 --> 00:05:23.430
+so it always runs at least once.
+
+102
+00:05:23.600 --> 00:05:27.110
+With the condition already settled, while does nothing,
+
+103
+00:05:27.040 --> 00:05:28.950
+and repeat does one pass.
+
+104
+00:05:29.280 --> 00:05:31.270
+Each can be written with the other.
+
+105
+00:05:31.440 --> 00:05:37.110
+Repeat S until E is S, then while not E do S.
+
+106
+00:05:37.280 --> 00:05:38.710
+Here is the whole program.
+
+107
+00:05:39.040 --> 00:05:40.230
+Read x.
+
+108
+00:05:40.320 --> 00:05:43.270
+While x is not zero: write x,
+
+109
+00:05:43.200 --> 00:05:47.230
+read until next differs from x, and x gets next.
+
+110
+00:05:47.360 --> 00:05:50.790
+Ending its input with a zero, it turns our list into one
+
+111
+00:05:50.800 --> 00:05:52.470
+two three one four.
+
+112
+00:05:54.367 --> 00:05:58.757
+A for loop is definite iteration: the number of passes is known
+
+113
+00:05:58.687 --> 00:05:59.957
+when it starts.
+
+114
+00:06:00.127 --> 00:06:04.277
+For i gets one to limit, set A of i to zero,
+
+115
+00:06:04.207 --> 00:06:06.597
+runs with i equal to one, two,
+
+116
+00:06:06.527 --> 00:06:08.557
+and so on, up to limit.
+
+117
+00:06:08.847 --> 00:06:12.117
+A for loop's design turns on four questions.
+
+118
+00:06:12.127 --> 00:06:14.597
+Are the step and the limit computed once,
+
+119
+00:06:14.527 --> 00:06:16.197
+or on every pass?
+
+120
+00:06:16.127 --> 00:06:19.557
+Is the limit tested before or after each pass?
+
+121
+00:06:19.567 --> 00:06:21.797
+May the body change the index?
+
+122
+00:06:21.967 --> 00:06:25.317
+And is the index defined after the loop?
+
+123
+00:06:25.367 --> 00:06:31.077
+Pascal's answers: once; before, so the body can be skipped entirely;
+
+124
+00:06:31.167 --> 00:06:32.757
+no; and no.
+
+125
+00:06:33.267 --> 00:06:36.377
+A case statement evaluates an expression once,
+
+126
+00:06:36.307 --> 00:06:38.977
+and runs the statement whose constant matches.
+
+127
+00:06:39.107 --> 00:06:43.097
+Here, the value is three, so only that arm opens.
+
+128
+00:06:43.267 --> 00:06:47.017
+Constants may come in any order, need not be consecutive,
+
+129
+00:06:46.947 --> 00:06:48.777
+and may share a statement.
+
+130
+00:06:48.707 --> 00:06:51.297
+But no constant may appear twice.
+
+131
+00:06:51.587 --> 00:06:53.097
+Languages differ.
+
+132
+00:06:53.027 --> 00:06:56.177
+In Pascal, it's an error if nothing matches.
+
+133
+00:06:56.307 --> 00:06:59.577
+Modula-2 adds a default case, and ranges,
+
+134
+00:06:59.547 --> 00:07:01.897
+so ten digit constants fold into one.
+
+135
+00:07:02.467 --> 00:07:06.377
+One language designer called the case statement the proposal he was still
+
+136
+00:07:06.387 --> 00:07:07.657
+most proud of.
+
+137
+00:07:08.167 --> 00:07:11.717
+Most statements translate straight into efficient jumps.
+
+138
+00:07:11.847 --> 00:07:15.037
+While E do S becomes: test E,
+
+139
+00:07:15.287 --> 00:07:17.877
+jump out if it's false, run S,
+
+140
+00:07:17.847 --> 00:07:19.277
+and jump back to the top.
+
+141
+00:07:19.847 --> 00:07:21.837
+Case statements are the exception.
+
+142
+00:07:22.167 --> 00:07:24.797
+One compiler of the time built a jump table,
+
+143
+00:07:24.887 --> 00:07:28.237
+indexed by the value, but only if at least half its entries
+
+144
+00:07:28.167 --> 00:07:29.317
+would be used.
+
+145
+00:07:29.447 --> 00:07:33.197
+With constants one, eleven, and a hundred and twenty-one,
+
+146
+00:07:33.127 --> 00:07:35.757
+the table needs a hundred and twenty-one entries,
+
+147
+00:07:35.647 --> 00:07:37.517
+and only three are used.
+
+148
+00:07:37.407 --> 00:07:40.677
+So that compiler used a chain of tests instead.
+
+149
+00:07:41.047 --> 00:07:43.197
+Few cases: tests.
+
+150
+00:07:43.127 --> 00:07:45.757
+Dense cases: a jump table.
+
+151
+00:07:46.087 --> 00:07:48.317
+Sparse and many: a hash table.
+
+152
+00:07:50.233 --> 00:07:53.983
+Where the keywords and semicolons go has nothing to do with what
+
+153
+00:07:53.873 --> 00:07:58.583
+a program means, but it does affect how usable a language is.
+
+154
+00:07:58.873 --> 00:08:02.543
+One language designer said of his own language that an accident of
+
+155
+00:08:02.473 --> 00:08:05.663
+syntax contributed to its perceived complexity.
+
+156
+00:08:06.153 --> 00:08:08.463
+He meant the star that follows a pointer.
+
+157
+00:08:09.193 --> 00:08:12.863
+Two concerns follow: where the semicolons go,
+
+158
+00:08:12.873 --> 00:08:15.263
+and the else that dangles.
+
+159
+00:08:15.767 --> 00:08:20.637
+In Pascal, semicolons separate statements: they stand between them.
+
+160
+00:08:21.047 --> 00:08:24.557
+The alternative is for semicolons to terminate statements,
+
+161
+00:08:24.487 --> 00:08:28.277
+one after each, which is believed to cause fewer errors.
+
+162
+00:08:28.567 --> 00:08:30.957
+Here is the parse tree for three statements,
+
+163
+00:08:30.887 --> 00:08:31.677
+separated.
+
+164
+00:08:32.167 --> 00:08:36.717
+Pascal allows an empty statement, so an extra semicolon before end is
+
+165
+00:08:36.647 --> 00:08:39.757
+harmless: the tree just grows an empty leaf.
+
+166
+00:08:39.927 --> 00:08:43.037
+Even a line full of semicolons parses.
+
+167
+00:08:42.967 --> 00:08:45.597
+But that makes semicolons significant.
+
+168
+00:08:45.567 --> 00:08:48.397
+One more can change what a program does.
+
+169
+00:08:48.900 --> 00:08:53.130
+Here's one stray semicolon: if expr then,
+
+170
+00:08:53.060 --> 00:08:54.730
+semicolon, stmt.
+
+171
+00:08:55.140 --> 00:08:58.170
+When expr is false, does stmt run?
+
+172
+00:09:02.066 --> 00:09:04.056
+Yes, always.
+
+173
+00:09:03.986 --> 00:09:06.416
+The semicolon ends the if.
+
+174
+00:09:06.306 --> 00:09:09.256
+Its then part is an empty statement,
+
+175
+00:09:09.186 --> 00:09:12.736
+and stmt is simply the next statement in sequence.
+
+176
+00:09:12.626 --> 00:09:16.496
+And a semicolon just before else is a syntax error:
+
+177
+00:09:16.386 --> 00:09:20.056
+it ends the if, and no statement starts with else.
+
+178
+00:09:20.567 --> 00:09:23.957
+Modula-2 gives its constructs a closing end.
+
+179
+00:09:24.087 --> 00:09:27.597
+A whole statement list fits between then and end,
+
+180
+00:09:27.567 --> 00:09:29.997
+so stray semicolons there are harmless.
+
+181
+00:09:30.407 --> 00:09:32.997
+It also settles the dangling else.
+
+182
+00:09:33.127 --> 00:09:36.877
+In Pascal, an else that could belong to either of two ifs
+
+183
+00:09:36.807 --> 00:09:38.437
+goes to the nearest one.
+
+184
+00:09:38.567 --> 00:09:42.437
+In Modula-2, the ends make you write which one you mean.
+
+185
+00:09:42.647 --> 00:09:47.117
+The price is more keywords: a chain of else-ifs ends in a
+
+186
+00:09:47.047 --> 00:09:48.157
+pile of ends.
+
+187
+00:09:48.567 --> 00:09:54.957
+So Modula-2 adds else-if, written e-l-s-i-f, and the whole chain needs just
+
+188
+00:09:54.967 --> 00:09:56.077
+one end.
+
+189
+00:09:57.967 --> 00:10:01.477
+Two statements handle special cases inside loops.
+
+190
+00:10:01.647 --> 00:10:04.677
+Break sends control out of the enclosing loop.
+
+191
+00:10:05.007 --> 00:10:08.917
+Handle a short special case, break, and the rest of the body
+
+192
+00:10:08.927 --> 00:10:10.917
+only ever sees normal cases.
+
+193
+00:10:11.407 --> 00:10:14.837
+Continue sends control back to the start of the loop,
+
+194
+00:10:14.807 --> 00:10:18.797
+once the normal case is done and the loop's invariant holds again.
+
+195
+00:10:19.007 --> 00:10:22.037
+There's a plainer reason too: without them,
+
+196
+00:10:21.967 --> 00:10:25.957
+special cases nest deeper and deeper inside else parts.
+
+197
+00:10:26.467 --> 00:10:29.017
+Here's a while loop with a break inside,
+
+198
+00:10:28.987 --> 00:10:30.617
+drawn as a flow diagram.
+
+199
+00:10:30.947 --> 00:10:34.057
+The loop still has one entry and one exit.
+
+200
+00:10:34.147 --> 00:10:37.257
+But control can reach that exit two ways:
+
+201
+00:10:37.187 --> 00:10:39.977
+when the test fails, or through the break.
+
+202
+00:10:40.387 --> 00:10:43.897
+Break and continue were in a design from the nineteen-forties,
+
+203
+00:10:43.787 --> 00:10:47.257
+the Plankalkool, which lay forgotten for decades,
+
+204
+00:10:47.227 --> 00:10:49.577
+so they were reinvented more than once.
+
+205
+00:10:49.667 --> 00:10:53.577
+And break adds real power: some loops with a break can't be
+
+206
+00:10:53.507 --> 00:10:55.817
+written with only if and while.
+
+207
+00:10:55.907 --> 00:11:00.297
+Add true-or-false flags, though, and if and while can express any flow
+
+208
+00:11:00.227 --> 00:11:01.577
+diagram at all.
+
+209
+00:11:02.067 --> 00:11:05.457
+Return leaves a procedure, carrying a value.
+
+210
+00:11:05.587 --> 00:11:09.657
+A linear search can return the position the moment it finds x,
+
+211
+00:11:09.547 --> 00:11:12.217
+and return zero if the loop runs out.
+
+212
+00:11:12.387 --> 00:11:15.697
+Go-to L jumps to the statement labelled L.
+
+213
+00:11:15.827 --> 00:11:19.177
+But neither the go-to nor the label tells you where the other
+
+214
+00:11:19.107 --> 00:11:19.977
+one is.
+
+215
+00:11:20.147 --> 00:11:24.737
+Go-tos can make unreadable programs, yet they still have a place.
+
+216
+00:11:24.867 --> 00:11:27.417
+Programs are not always written by people,
+
+217
+00:11:27.307 --> 00:11:30.297
+and a program that generates code may need them.
+
+218
+00:11:32.200 --> 00:11:36.350
+In one experiment, more than a hundred professional programmers were given a
+
+219
+00:11:36.320 --> 00:11:39.790
+short description of binary search, and asked to write it.
+
+220
+00:11:39.960 --> 00:11:44.150
+Given ample time, only about ten percent got it right.
+
+221
+00:11:44.440 --> 00:11:50.110
+With single-entry, single-exit statements, a statement's behaviour can be described by conditions
+
+222
+00:11:50.040 --> 00:11:54.510
+at its entry and exit: a precondition and a postcondition.
+
+223
+00:11:54.680 --> 00:11:58.750
+Around a while loop, a precondition says when it can run,
+
+224
+00:11:58.640 --> 00:12:01.870
+an invariant inside says when it can stay,
+
+225
+00:12:01.800 --> 00:12:05.230
+and a postcondition says what holds when it leaves.
+
+226
+00:12:05.733 --> 00:12:08.683
+Take: while x is at least y,
+
+227
+00:12:08.613 --> 00:12:10.523
+x gets x minus y.
+
+228
+00:12:11.093 --> 00:12:15.523
+Every time control reaches the assignment, x is at least y.
+
+229
+00:12:15.653 --> 00:12:16.923
+Not just the first time.
+
+230
+00:12:17.093 --> 00:12:18.443
+Not just the fifth time.
+
+231
+00:12:18.773 --> 00:12:22.203
+Every time, whatever the rest of the program does.
+
+232
+00:12:22.453 --> 00:12:26.203
+Start with x at least zero, and y greater than zero.
+
+233
+00:12:26.773 --> 00:12:30.523
+Inside the loop, the test adds: x at least y.
+
+234
+00:12:30.933 --> 00:12:34.363
+After the subtraction, x is still at least zero,
+
+235
+00:12:34.333 --> 00:12:36.363
+because the old x was at least y.
+
+236
+00:12:36.693 --> 00:12:39.323
+So the invariant holds for the next pass,
+
+237
+00:12:39.213 --> 00:12:41.723
+and on the way out, the test has failed.
+
+238
+00:12:42.233 --> 00:12:43.503
+Now a table.
+
+239
+00:12:43.833 --> 00:12:46.743
+Its elements sit in A of one to n,
+
+240
+00:12:46.713 --> 00:12:49.183
+and position zero is unused.
+
+241
+00:12:49.353 --> 00:12:53.263
+Find of x should return the position where x was most recently
+
+242
+00:12:53.193 --> 00:12:56.183
+inserted, or zero if it isn't there.
+
+243
+00:12:56.313 --> 00:13:00.143
+The obvious search starts from the last element and makes two tests
+
+244
+00:13:00.073 --> 00:13:04.463
+per element: are any left, and is this one x?
+
+245
+00:13:04.967 --> 00:13:07.437
+Design it from the postcondition instead.
+
+246
+00:13:07.767 --> 00:13:11.437
+The search should end with: x isn't in the table,
+
+247
+00:13:11.367 --> 00:13:14.997
+or the most recent x is at position i.
+
+248
+00:13:15.127 --> 00:13:17.437
+Put x in the spare slot first,
+
+249
+00:13:17.327 --> 00:13:18.237
+as a sentinel.
+
+250
+00:13:18.647 --> 00:13:22.877
+Now both cases read the same: x equals A of i,
+
+251
+00:13:22.807 --> 00:13:25.597
+and x isn't to the right of i.
+
+252
+00:13:25.687 --> 00:13:29.837
+The answer is just i, and zero means not found.
+
+253
+00:13:30.007 --> 00:13:34.157
+Searching backwards, the condition for staying in the loop is x not
+
+254
+00:13:34.087 --> 00:13:35.637
+equal to A of i.
+
+255
+00:13:35.767 --> 00:13:36.917
+Three lines.
+
+256
+00:13:37.047 --> 00:13:40.397
+Find three stops at four, the most recent three.
+
+257
+00:13:40.487 --> 00:13:42.717
+Find nine stops at three.
+
+258
+00:13:42.647 --> 00:13:46.317
+Find four runs all the way, and stops at the sentinel:
+
+259
+00:13:46.247 --> 00:13:47.277
+zero.
+
+260
+00:13:47.207 --> 00:13:49.757
+One test per element instead of two.
+
+261
+00:13:51.667 --> 00:13:56.137
+Subtle code stays subtle, however clearly its control flow is written.
+
+262
+00:13:56.707 --> 00:13:59.497
+Proof rules are the theory behind invariants.
+
+263
+00:13:59.827 --> 00:14:03.257
+They're written as triples: P, S, Q.
+
+264
+00:14:03.747 --> 00:14:07.177
+If P holds before S, and S terminates,
+
+265
+00:14:07.107 --> 00:14:08.777
+then Q holds after.
+
+266
+00:14:09.187 --> 00:14:13.897
+That's partial correctness: it promises nothing if S never ends.
+
+267
+00:14:14.067 --> 00:14:17.257
+Total correctness adds a proof that it does end.
+
+268
+00:14:17.147 --> 00:14:20.537
+For example: if j minus one is zero,
+
+269
+00:14:20.507 --> 00:14:23.177
+then after j gets j minus one,
+
+270
+00:14:23.107 --> 00:14:24.537
+j is zero.
+
+271
+00:14:25.033 --> 00:14:28.703
+Each rule reasons from a statement's parts to the statement.
+
+272
+00:14:29.273 --> 00:14:32.943
+Composition: if S one takes P to Q,
+
+273
+00:14:32.873 --> 00:14:35.343
+and S two takes Q to R,
+
+274
+00:14:35.313 --> 00:14:39.223
+then S one then S two takes P to R.
+
+275
+00:14:39.513 --> 00:14:43.583
+Conditional: if S one works when P and E hold,
+
+276
+00:14:43.513 --> 00:14:46.943
+and S two works when P holds and E doesn't,
+
+277
+00:14:46.873 --> 00:14:49.463
+then the whole if works from P.
+
+278
+00:14:49.753 --> 00:14:53.503
+And while: if the body, started with P and E,
+
+279
+00:14:53.433 --> 00:14:57.023
+gives back P, then the loop, started with P,
+
+280
+00:14:57.033 --> 00:14:58.943
+ends with P and not E.
+
+281
+00:14:59.513 --> 00:15:03.743
+That is exactly what single entry, single exit makes possible.
+
+282
+00:15:04.233 --> 00:15:07.183
+The assignment rule has nothing above the line,
+
+283
+00:15:07.113 --> 00:15:10.703
+so it's called an axiom, which is why rules like these are
+
+284
+00:15:10.713 --> 00:15:13.303
+called an axiomatic semantics.
+
+285
+00:15:13.513 --> 00:15:16.943
+Whatever must hold of x after x gets E,
+
+286
+00:15:16.873 --> 00:15:18.623
+must hold of E before.
+
+287
+00:15:19.033 --> 00:15:23.223
+So the precondition is Q, with E in place of x.
+
+288
+00:15:23.513 --> 00:15:27.343
+If i is positive, then after j gets i,
+
+289
+00:15:27.273 --> 00:15:28.383
+j is positive.
+
+290
+00:15:28.793 --> 00:15:33.023
+If i minus one is positive, then after j gets i minus
+
+291
+00:15:32.953 --> 00:15:34.703
+one, j is positive.
+
+292
+00:15:35.033 --> 00:15:37.343
+And if j minus one is positive,
+
+293
+00:15:37.273 --> 00:15:40.063
+then after j gets j minus one,
+
+294
+00:15:39.993 --> 00:15:41.103
+j is positive.
+
+295
+00:15:41.513 --> 00:15:45.183
+The old j is before, and the new j after.
+
+296
+00:15:45.700 --> 00:15:46.810
+Your turn.
+
+297
+00:15:46.980 --> 00:15:52.170
+What precondition guarantees that j is positive after j gets j minus
+
+298
+00:15:52.180 --> 00:15:52.810
+one?
+
+299
+00:15:56.698 --> 00:16:01.008
+Substitute: j minus one is greater than zero.
+
+300
+00:16:00.938 --> 00:16:04.848
+And the rule of consequence lets us simplify that to j greater
+
+301
+00:16:04.818 --> 00:16:06.368
+than one.
+
+302
+00:16:06.298 --> 00:16:10.128
+Pascal's statements were designed so that rules like these are easy to
+
+303
+00:16:10.458 --> 00:16:11.141
+write.
+
+304
+00:16:11.045 --> 00:16:15.488
+Invariants on flow diagrams came first, in nineteen sixty-seven,
+
+305
+00:16:15.378 --> 00:16:18.048
+and these rules followed in sixty-nine.
+
+306
+00:16:19.933 --> 00:16:22.403
+C has almost all of these statements,
+
+307
+00:16:22.333 --> 00:16:23.363
+spelled differently.
+
+308
+00:16:23.693 --> 00:16:27.523
+It drops begin, then, do and end,
+
+309
+00:16:27.453 --> 00:16:31.443
+groups statements with braces, and puts every test in parentheses.
+
+310
+00:16:31.773 --> 00:16:35.043
+In C, a single equals sign assigns,
+
+311
+00:16:34.973 --> 00:16:39.843
+double equals tests equality, and exclamation equals tests inequality.
+
+312
+00:16:40.173 --> 00:16:44.083
+So the search loop becomes: while x is not equal to A
+
+313
+00:16:44.013 --> 00:16:45.843
+of i, minus minus i.
+
+314
+00:16:46.253 --> 00:16:49.443
+And do, while, tests after the body,
+
+315
+00:16:49.373 --> 00:16:50.643
+as repeat does.
+
+316
+00:16:51.133 --> 00:16:54.483
+In C, an assignment is also an expression.
+
+317
+00:16:54.893 --> 00:16:58.403
+C gets getchar reads a character into c,
+
+318
+00:16:58.493 --> 00:17:01.443
+and also has that character as its value.
+
+319
+00:17:01.413 --> 00:17:05.683
+So, while c gets getchar is not end of file,
+
+320
+00:17:05.613 --> 00:17:09.243
+put char c, copies its input to its output.
+
+321
+00:17:09.373 --> 00:17:11.203
+When the end of the file arrives,
+
+322
+00:17:11.093 --> 00:17:13.523
+the test fails and the loop ends.
+
+323
+00:17:13.693 --> 00:17:16.563
+The same loop can be written as while one,
+
+324
+00:17:16.493 --> 00:17:17.923
+with a break inside.
+
+325
+00:17:18.013 --> 00:17:21.763
+A nonzero test counts as true, so the only way out is
+
+326
+00:17:21.653 --> 00:17:22.483
+the break.
+
+327
+00:17:22.967 --> 00:17:25.277
+C's for has three parts.
+
+328
+00:17:25.367 --> 00:17:27.837
+The first runs once, before the loop.
+
+329
+00:17:28.167 --> 00:17:30.757
+The second is the test for staying in.
+
+330
+00:17:30.887 --> 00:17:33.357
+The third runs before each next pass.
+
+331
+00:17:33.767 --> 00:17:35.517
+Any of them may be left out,
+
+332
+00:17:35.407 --> 00:17:37.757
+and a missing test counts as true,
+
+333
+00:17:37.687 --> 00:17:41.997
+so for, semicolon, semicolon, reads as forever.
+
+334
+00:17:42.727 --> 00:17:45.117
+Here's a loop that skips blanks, tabs,
+
+335
+00:17:45.007 --> 00:17:47.477
+and newlines, and counts the lines.
+
+336
+00:17:47.687 --> 00:17:52.037
+A blank or a tab: continue, which reads the next character.
+
+337
+00:17:52.167 --> 00:17:54.797
+A newline: count it, and go round.
+
+338
+00:17:55.127 --> 00:17:57.037
+Anything else: break.
+
+339
+00:17:58.933 --> 00:18:01.563
+Structured statements took a while to win.
+
+340
+00:18:01.973 --> 00:18:05.483
+Sentinels were already in use in nineteen fifty-one.
+
+341
+00:18:05.413 --> 00:18:10.203
+Fortran, in fifty-seven, had assignments, arrays, and the do loop,
+
+342
+00:18:10.133 --> 00:18:11.563
+the ancestor of for.
+
+343
+00:18:11.973 --> 00:18:16.603
+Algol sixty had structured statements, yet the examples in its own report
+
+344
+00:18:16.613 --> 00:18:18.043
+still used go-tos.
+
+345
+00:18:18.453 --> 00:18:21.643
+The first published warnings came in sixty-three.
+
+346
+00:18:21.533 --> 00:18:25.643
+And in sixty-eight, a famous letter said the go-to is just too
+
+347
+00:18:25.573 --> 00:18:29.403
+primitive: it is too much an invitation to make a mess of
+
+348
+00:18:29.333 --> 00:18:30.603
+one's program.
+
+349
+00:18:31.100 --> 00:18:32.490
+Three ideas.
+
+350
+00:18:32.620 --> 00:18:34.850
+One way in and one way out,
+
+351
+00:18:34.780 --> 00:18:37.170
+so control flow can be read off the text.
+
+352
+00:18:37.660 --> 00:18:42.130
+Invariants: conditions that hold every time control gets there,
+
+353
+00:18:42.060 --> 00:18:43.330
+so design from them.
+
+354
+00:18:43.660 --> 00:18:47.570
+And syntax matters, down to a single semicolon.
+
+355
+00:18:48.300 --> 00:18:50.010
+Back to the two programs.
+
+356
+00:18:50.140 --> 00:18:52.930
+One of them can be understood one piece at a time.
+
+357
+00:18:53.180 --> 00:18:55.330
+One way in, one way out.
+
