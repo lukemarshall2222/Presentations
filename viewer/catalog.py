@@ -357,6 +357,8 @@ CATEGORIES: list[Category] = [
             Chapter("ch4", "Chapter 4", "Parametric methods",
                     [V("as-likely-as-possible", "As Likely as Possible", "Likelihood, maximum likelihood for Bernoulli, multinomial and Gaussian, bias, variance and MSE, priors, MAP and Bayes' estimates", "parametric-methods/part1"),
                      V("just-wiggly-enough", "Just Wiggly Enough", "Gaussian classifiers, regression as least squares, the bias/variance dilemma, cross-validation, ridge, AIC/BIC/MDL, Bayesian model choice", "parametric-methods/part2")]),
+            Chapter("ch5", "Chapter 5", "Multivariate methods",
+                    [V("measured-in-ellipses", "Measured in Ellipses", "Mean vector and covariance, correlation, missing values, the multivariate normal and Mahalanobis distance, Gaussian classes from quadratic to nearest mean, RDA, discrete features, multiple regression (rendered video)", "measured-in-ellipses")]),
             Chapter("ch6", "Chapter 6", "Dimensionality reduction",
                     [V("keep-the-spread", "Keep the Spread", "Why fewer inputs, subset selection, and principal component analysis", "fewer-dimensions/part1"),
                      V("hidden-causes-faithful-maps", "Hidden Causes, Faithful Maps", "Feature embedding, factor analysis, SVD and matrix factorization, multidimensional scaling", "fewer-dimensions/part2"),
