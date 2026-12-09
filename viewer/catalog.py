@@ -306,6 +306,8 @@ CATEGORIES: list[Category] = [
         "intro-ml", "Machine Learning", "Alpaydın, Introduction to Machine Learning (4th ed.)",
         "From estimating a distribution to reducing dimensions: the methods, why they work, and where they break.",
         [
+            Chapter("ch1", "Chapter 1", "Introduction",
+                    [V("an-algorithm-from-data", "An Algorithm From Data", "What machine learning is: association, classification, regression, unsupervised and reinforcement learning, its history, and what building it well asks (rendered video)", "an-algorithm-from-data")]),
             Chapter("ch4", "Chapter 4", "Parametric methods",
                     [V("as-likely-as-possible", "As Likely as Possible", "Likelihood, maximum likelihood for Bernoulli, multinomial and Gaussian, bias, variance and MSE, priors, MAP and Bayes' estimates", "parametric-methods/part1"),
                      V("just-wiggly-enough", "Just Wiggly Enough", "Gaussian classifiers, regression as least squares, the bias/variance dilemma, cross-validation, ridge, AIC/BIC/MDL, Bayesian model choice", "parametric-methods/part2")]),

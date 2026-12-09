@@ -1,0 +1,1434 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.990
+You can recognize a friend from a photograph,
+
+2
+00:00:02.920 --> 00:00:05.310
+in any light, after a new haircut,
+
+3
+00:00:05.240 --> 00:00:07.150
+behind a pair of glasses.
+
+4
+00:00:07.080 --> 00:00:09.230
+And you can read a handwritten A,
+
+5
+00:00:09.160 --> 00:00:11.630
+in almost anyone's handwriting.
+
+6
+00:00:11.560 --> 00:00:14.830
+But ask how you do it, and there's no answer.
+
+7
+00:00:14.760 --> 00:00:18.590
+We do it without knowing how, and because we can't explain it,
+
+8
+00:00:18.520 --> 00:00:20.870
+we can't write it down as a program.
+
+9
+00:00:21.080 --> 00:00:24.830
+Try a rule: two slanted strokes meeting at a point,
+
+10
+00:00:24.720 --> 00:00:26.430
+and a bar across.
+
+11
+00:00:26.360 --> 00:00:29.630
+It works for this A, and fails for this one.
+
+12
+00:00:29.560 --> 00:00:34.110
+There's no description of A that covers every A and nothing else.
+
+13
+00:00:34.080 --> 00:00:36.990
+Yet all those A's have something in common.
+
+14
+00:00:37.500 --> 00:00:42.050
+What we do have is examples: photographs by the million,
+
+15
+00:00:41.980 --> 00:00:43.890
+handwriting by the million.
+
+16
+00:00:44.060 --> 00:00:46.370
+So here is the idea of machine learning.
+
+17
+00:00:46.620 --> 00:00:50.610
+If we can't write the algorithm, we learn it from the examples.
+
+18
+00:00:52.500 --> 00:00:56.570
+An algorithm is a sequence of instructions that turns an input into
+
+19
+00:00:56.500 --> 00:00:57.610
+an output.
+
+20
+00:00:57.780 --> 00:01:00.490
+Add up a bill: two fifty, four,
+
+21
+00:01:00.420 --> 00:01:02.890
+and six makes twelve fifty.
+
+22
+00:01:02.820 --> 00:01:05.290
+Sort a list: the same idea.
+
+23
+00:01:05.460 --> 00:01:08.410
+For many tasks, we have an algorithm.
+
+24
+00:01:08.340 --> 00:01:11.770
+For some, despite decades of research, we don't.
+
+25
+00:01:12.500 --> 00:01:14.330
+Crossing a crowded room.
+
+26
+00:01:14.300 --> 00:01:17.050
+Holding a conversation in a foreign language.
+
+27
+00:01:17.300 --> 00:01:18.650
+Recognizing a face.
+
+28
+00:01:19.167 --> 00:01:23.237
+So start somewhere else: with a very general model that has many
+
+29
+00:01:23.167 --> 00:01:24.037
+parameters.
+
+30
+00:01:24.367 --> 00:01:26.677
+Depending on how the parameters are set,
+
+31
+00:01:26.567 --> 00:01:28.717
+it can do all sorts of tasks.
+
+32
+00:01:28.847 --> 00:01:31.237
+Set them one way, and it filters spam.
+
+33
+00:01:31.567 --> 00:01:34.477
+Set them another way, and it predicts prices.
+
+34
+00:01:34.687 --> 00:01:38.597
+Learning means adjusting the parameters so that the model fits the training
+
+35
+00:01:38.527 --> 00:01:40.117
+data as well as it can.
+
+36
+00:01:40.527 --> 00:01:44.597
+The trained model, one particular setting of that general template,
+
+37
+00:01:44.527 --> 00:01:46.917
+becomes the algorithm for the task.
+
+38
+00:01:47.433 --> 00:01:48.783
+Here is a definition.
+
+39
+00:01:49.193 --> 00:01:54.863
+Machine learning is programming computers to optimize a performance criterion using example
+
+40
+00:01:54.793 --> 00:01:56.783
+data or past experience.
+
+41
+00:01:57.273 --> 00:02:01.103
+A learned model can be predictive, telling us what will happen,
+
+42
+00:02:01.033 --> 00:02:04.303
+or descriptive, telling us what's in the data,
+
+43
+00:02:04.233 --> 00:02:05.103
+or both.
+
+44
+00:02:05.600 --> 00:02:07.590
+Two disciplines meet here.
+
+45
+00:02:07.760 --> 00:02:12.310
+Statistics builds the models, because the core task is making inferences from
+
+46
+00:02:12.240 --> 00:02:13.310
+a sample.
+
+47
+00:02:13.520 --> 00:02:18.470
+Computer science has two jobs: efficient algorithms to train on large amounts
+
+48
+00:02:18.400 --> 00:02:22.070
+of data, and efficient ways to store and use the model once
+
+49
+00:02:22.000 --> 00:02:23.350
+it's learned.
+
+50
+00:02:23.280 --> 00:02:27.910
+In some applications, speed and memory matter as much as accuracy.
+
+51
+00:02:29.800 --> 00:02:35.470
+Every purchase, every film rented, every page visited and every post,
+
+52
+00:02:35.440 --> 00:02:37.550
+even a walk with a phone in your pocket,
+
+53
+00:02:37.480 --> 00:02:38.830
+generates data.
+
+54
+00:02:38.920 --> 00:02:43.470
+And we want that data used: we want services that fit us.
+
+55
+00:02:43.640 --> 00:02:47.310
+A supermarket chain records every sale: the date,
+
+56
+00:02:47.200 --> 00:02:50.270
+the customer, the goods, the amounts, and the total.
+
+57
+00:02:50.680 --> 00:02:53.230
+That's a lot of data every day,
+
+58
+00:02:53.160 --> 00:02:56.750
+and what the chain wants is to predict who will buy what.
+
+59
+00:02:57.267 --> 00:03:00.697
+Nobody knows exactly who will buy this flavour of ice cream.
+
+60
+00:03:01.027 --> 00:03:03.817
+Behaviour changes with time and place.
+
+61
+00:03:03.987 --> 00:03:05.257
+But it isn't random.
+
+62
+00:03:05.587 --> 00:03:07.817
+People who buy beer buy chips.
+
+63
+00:03:08.067 --> 00:03:11.177
+They buy ice cream in summer and hot chocolate in winter.
+
+64
+00:03:11.507 --> 00:03:12.937
+There are patterns.
+
+65
+00:03:13.267 --> 00:03:17.257
+We may never identify the whole process that produces the data,
+
+66
+00:03:17.187 --> 00:03:20.457
+but we can build a good, useful approximation of it.
+
+67
+00:03:20.547 --> 00:03:23.497
+And if the near future looks like the past the data came
+
+68
+00:03:23.427 --> 00:03:26.297
+from, its predictions will be right too.
+
+69
+00:03:26.800 --> 00:03:31.030
+Machine learning applied to large databases is called data mining.
+
+70
+00:03:31.360 --> 00:03:34.830
+Mine tonnes of earth and you get a little precious metal.
+
+71
+00:03:34.960 --> 00:03:38.150
+Process masses of data and you get a simple,
+
+72
+00:03:38.080 --> 00:03:39.190
+valuable model.
+
+73
+00:03:39.600 --> 00:03:43.990
+It's used everywhere: in finance, for credit and fraud;
+
+74
+00:03:43.920 --> 00:03:48.150
+in manufacturing, for control and troubleshooting; in medicine,
+
+75
+00:03:48.040 --> 00:03:52.790
+for diagnosis; in telecommunications, to run networks well;
+
+76
+00:03:52.720 --> 00:03:56.070
+in science, on data too large for people;
+
+77
+00:03:56.000 --> 00:03:59.510
+and on the web, which nobody could search by hand.
+
+78
+00:03:59.680 --> 00:04:02.230
+It's also part of artificial intelligence.
+
+79
+00:04:02.560 --> 00:04:06.230
+A system that learns can adapt as its world changes,
+
+80
+00:04:06.160 --> 00:04:09.750
+so its designer doesn't have to foresee every situation.
+
+81
+00:04:11.667 --> 00:04:15.257
+The first kind of learning answers a simple question:
+
+82
+00:04:15.227 --> 00:04:16.857
+what goes with what?
+
+83
+00:04:17.027 --> 00:04:18.737
+Look at shopping baskets.
+
+84
+00:04:18.867 --> 00:04:22.697
+If people who buy X usually also buy Y,
+
+85
+00:04:22.627 --> 00:04:26.057
+then a customer who bought X but not Y is a likely
+
+86
+00:04:25.987 --> 00:04:27.497
+customer for Y.
+
+87
+00:04:27.667 --> 00:04:33.017
+What's learned is a conditional probability: P of Y given X,
+
+88
+00:04:32.947 --> 00:04:37.177
+the probability of buying Y, given that the customer bought X.
+
+89
+00:04:37.667 --> 00:04:40.617
+Suppose the data gives the probability of chips,
+
+90
+00:04:40.587 --> 00:04:43.177
+given beer, as point seven.
+
+91
+00:04:43.107 --> 00:04:47.657
+Then the rule reads: seventy percent of customers who buy beer also
+
+92
+00:04:47.587 --> 00:04:48.777
+buy chips.
+
+93
+00:04:48.947 --> 00:04:52.217
+The condition can also include who the customer is,
+
+94
+00:04:52.187 --> 00:04:54.137
+like their age, where that's known.
+
+95
+00:04:54.547 --> 00:04:58.137
+The same idea serves a bookseller, with books and authors,
+
+96
+00:04:58.067 --> 00:05:01.497
+and a film service, recommending what you might enjoy from what you've
+
+97
+00:05:01.507 --> 00:05:01.977
+watched.
+
+98
+00:05:02.467 --> 00:05:07.337
+One caution: if seventy percent of all customers buy chips anyway,
+
+99
+00:05:07.267 --> 00:05:09.417
+then beer tells us nothing new.
+
+100
+00:05:11.333 --> 00:05:14.123
+The second kind answers: which class?
+
+101
+00:05:14.613 --> 00:05:18.043
+A bank lends money, to be paid back with interest.
+
+102
+00:05:18.133 --> 00:05:20.603
+It wants to know the risk in advance:
+
+103
+00:05:20.533 --> 00:05:23.803
+the probability that this customer won't pay it all back.
+
+104
+00:05:24.213 --> 00:05:27.563
+It knows things about each applicant, like income,
+
+105
+00:05:27.453 --> 00:05:29.563
+savings, profession and age.
+
+106
+00:05:29.893 --> 00:05:33.403
+And it has records of past loans with the same information,
+
+107
+00:05:33.373 --> 00:05:35.243
+and whether each one was repaid.
+
+108
+00:05:35.653 --> 00:05:39.163
+From those particular cases, it learns a general rule,
+
+109
+00:05:39.093 --> 00:05:42.603
+and uses it to accept or refuse a new application.
+
+110
+00:05:43.100 --> 00:05:49.090
+With two attributes, income and savings, each past customer becomes a point:
+
+111
+00:05:49.140 --> 00:05:51.970
+plus for low-risk, minus for high-risk.
+
+112
+00:05:52.380 --> 00:05:56.290
+A rule that fits them: if income is above theta one,
+
+113
+00:05:56.220 --> 00:05:59.490
+and savings are above theta two, then low-risk.
+
+114
+00:05:59.660 --> 00:06:01.250
+Otherwise, high-risk.
+
+115
+00:06:01.660 --> 00:06:05.810
+A function like this, which separates the examples of different classes,
+
+116
+00:06:05.740 --> 00:06:07.330
+is called a discriminant.
+
+117
+00:06:07.660 --> 00:06:09.490
+Its main use is prediction.
+
+118
+00:06:09.820 --> 00:06:11.890
+If the future is like the past,
+
+119
+00:06:11.820 --> 00:06:15.170
+a new applicant who lands in the corner is low-risk.
+
+120
+00:06:15.667 --> 00:06:16.737
+Your turn.
+
+121
+00:06:16.867 --> 00:06:20.137
+An applicant earns far more than theta one,
+
+122
+00:06:20.067 --> 00:06:23.177
+but their savings are just below theta two.
+
+123
+00:06:23.347 --> 00:06:24.777
+What does the rule say?
+
+124
+00:06:28.650 --> 00:06:30.000
+High-risk.
+
+125
+00:06:29.970 --> 00:06:34.560
+Both conditions must hold, so the low-risk region is a corner.
+
+126
+00:06:34.490 --> 00:06:38.680
+However large the income, it can't make up for low savings.
+
+127
+00:06:38.570 --> 00:06:42.240
+A model of a different shape could trade one against the other.
+
+128
+00:06:42.170 --> 00:06:43.520
+This one can't.
+
+129
+00:06:44.033 --> 00:06:46.263
+Instead of a yes or a no,
+
+130
+00:06:46.193 --> 00:06:48.423
+the model can give a probability.
+
+131
+00:06:48.593 --> 00:06:53.063
+Say the probability that this customer is high-risk is point eight.
+
+132
+00:06:53.073 --> 00:06:56.023
+Then they're eighty percent likely to be high-risk,
+
+133
+00:06:55.953 --> 00:06:58.663
+and twenty percent likely to be low-risk.
+
+134
+00:06:58.913 --> 00:07:03.863
+Seen this way, classification learns an association from a customer's attributes to
+
+135
+00:07:03.793 --> 00:07:06.823
+their class, just like beer and chips.
+
+136
+00:07:06.713 --> 00:07:09.943
+The bank then weighs what it stands to gain against what it
+
+137
+00:07:09.873 --> 00:07:11.463
+stands to lose.
+
+138
+00:07:11.393 --> 00:07:14.076
+The probability informs that decision.
+
+139
+00:07:13.980 --> 00:07:15.223
+It doesn't make it.
+
+140
+00:07:17.133 --> 00:07:20.963
+Optical character recognition reads characters from images,
+
+141
+00:07:20.893 --> 00:07:23.843
+with as many classes as there are characters.
+
+142
+00:07:23.853 --> 00:07:28.163
+Handwriting is the hard case, like zip codes on envelopes.
+
+143
+00:07:28.053 --> 00:07:31.123
+A character isn't a scatter of random dots.
+
+144
+00:07:31.013 --> 00:07:35.683
+It's made of strokes, and that regularity can be learned from samples.
+
+145
+00:07:35.613 --> 00:07:39.603
+Storing one picture of each character and matching it pixel by pixel
+
+146
+00:07:39.853 --> 00:07:42.563
+fails as soon as the writing changes.
+
+147
+00:07:42.493 --> 00:07:46.563
+That's one reason barcodes, cheaper and more reliable to read,
+
+148
+00:07:46.493 --> 00:07:48.403
+are still everywhere.
+
+149
+00:07:48.893 --> 00:07:50.323
+Language helps too.
+
+150
+00:07:50.573 --> 00:07:54.963
+Letters are constrained by words, so even with one letter unreadable,
+
+151
+00:07:54.893 --> 00:07:56.563
+we can still read the word.
+
+152
+00:07:57.067 --> 00:08:01.617
+Faces are harder still: more classes, larger images,
+
+153
+00:08:01.547 --> 00:08:05.777
+and a face is three-dimensional, so pose and lighting change the picture
+
+154
+00:08:05.667 --> 00:08:06.737
+a lot.
+
+155
+00:08:06.627 --> 00:08:10.017
+Glasses hide the eyes, and a beard hides the chin.
+
+156
+00:08:10.747 --> 00:08:14.017
+In medical diagnosis, the inputs are age,
+
+157
+00:08:14.107 --> 00:08:17.897
+history and symptoms, and the classes are illnesses.
+
+158
+00:08:17.867 --> 00:08:21.697
+Some tests haven't been done, so some inputs are missing.
+
+159
+00:08:21.627 --> 00:08:24.870
+A wrong decision is costly, so when in doubt,
+
+160
+00:08:24.747 --> 00:08:28.897
+the classifier should reject, and pass the case to a doctor.
+
+161
+00:08:28.827 --> 00:08:33.137
+In speech, the input is a sound unfolding in time.
+
+162
+00:08:33.467 --> 00:08:36.897
+Age, gender and accent change how a word sounds,
+
+163
+00:08:37.067 --> 00:08:40.977
+and as with reading, a learned model of the language is critical.
+
+164
+00:08:41.467 --> 00:08:42.257
+Your turn.
+
+165
+00:08:42.667 --> 00:08:46.137
+A face photo of a hundred by a hundred pixels is a
+
+166
+00:08:46.027 --> 00:08:48.337
+list of ten thousand numbers.
+
+167
+00:08:48.587 --> 00:08:51.777
+Shift the same photo one pixel to the right.
+
+168
+00:08:51.947 --> 00:08:54.097
+Are the two lists close to each other?
+
+169
+00:08:57.976 --> 00:08:59.646
+Not necessarily.
+
+170
+00:08:59.576 --> 00:09:03.366
+They can be very different, even though the face is the same.
+
+171
+00:09:03.256 --> 00:09:07.926
+So recognizers first normalize the picture: they find the eyes,
+
+172
+00:09:07.816 --> 00:09:11.166
+and move and resize the image to line them up.
+
+173
+00:09:11.096 --> 00:09:14.886
+Or they use features that don't change when the image moves,
+
+174
+00:09:14.776 --> 00:09:17.966
+like the distance between the eyes compared with the width of the
+
+175
+00:09:17.896 --> 00:09:18.766
+face.
+
+176
+00:09:19.267 --> 00:09:22.617
+Spam filters learn from mail the user has marked,
+
+177
+00:09:22.507 --> 00:09:25.897
+and they keep adapting as spammers change tactics.
+
+178
+00:09:25.827 --> 00:09:29.497
+They should set suspect mail aside rather than delete it,
+
+179
+00:09:29.427 --> 00:09:33.977
+because losing a good message is worse than letting a spam through.
+
+180
+00:09:34.067 --> 00:09:37.737
+Language gives many more tasks: summarizing documents,
+
+181
+00:09:37.787 --> 00:09:42.177
+finding trending topics, judging whether a review is happy or not.
+
+182
+00:09:42.387 --> 00:09:46.057
+For translation, after decades of hand-written rules,
+
+183
+00:09:45.987 --> 00:09:49.417
+the approach that worked was to give a program huge numbers of
+
+184
+00:09:49.347 --> 00:09:53.377
+matching sentence pairs, and let it find the mapping itself.
+
+185
+00:09:53.667 --> 00:09:57.657
+And biometrics recognizes people by face, fingerprint,
+
+186
+00:09:57.747 --> 00:10:00.217
+iris, signature, voice or walk.
+
+187
+00:10:00.787 --> 00:10:06.217
+Several independent inputs make forgery harder, and learning combines their votes,
+
+188
+00:10:06.267 --> 00:10:08.697
+weighted by how reliable each one is.
+
+189
+00:10:10.600 --> 00:10:13.670
+A learned rule gives more than predictions.
+
+190
+00:10:13.800 --> 00:10:18.190
+The bank's rule also describes what low-risk customers are like:
+
+191
+00:10:18.120 --> 00:10:21.710
+knowledge the bank can use, for example in advertising.
+
+192
+00:10:22.200 --> 00:10:24.910
+A rule is also a kind of compression,
+
+193
+00:10:24.880 --> 00:10:27.710
+because it's simpler than the data it explains.
+
+194
+00:10:27.880 --> 00:10:29.870
+Once you know the rules of addition,
+
+195
+00:10:29.800 --> 00:10:33.230
+you don't need to memorize the sum of every pair of numbers.
+
+196
+00:10:33.733 --> 00:10:36.363
+Learning can also find exceptions.
+
+197
+00:10:36.533 --> 00:10:40.923
+Find the simplest rule that covers as many typical cases as possible,
+
+198
+00:10:40.853 --> 00:10:43.803
+and whatever falls outside is an outlier.
+
+199
+00:10:43.973 --> 00:10:46.443
+It may be an anomaly that needs attention,
+
+200
+00:10:46.413 --> 00:10:49.963
+like fraud, or a new case that's perfectly valid,
+
+201
+00:10:49.893 --> 00:10:53.243
+which is why this is also called novelty detection.
+
+202
+00:10:55.133 --> 00:10:57.763
+The third kind answers: which number?
+
+203
+00:10:58.333 --> 00:10:59.843
+Take used cars.
+
+204
+00:10:59.933 --> 00:11:04.083
+The inputs are brand, year, engine size and mileage,
+
+205
+00:11:04.013 --> 00:11:05.763
+and the output is the price.
+
+206
+00:11:06.093 --> 00:11:09.923
+When the output is a number, the problem is called regression.
+
+207
+00:11:10.093 --> 00:11:13.683
+With mileage as the only input, past sales are points on a
+
+208
+00:11:13.733 --> 00:11:16.163
+plane, and a straight line fits them:
+
+209
+00:11:16.093 --> 00:11:20.083
+y equals w times x, plus w zero.
+
+210
+00:11:19.973 --> 00:11:25.283
+The slope, w, is negative: the price falls as the mileage rises.
+
+211
+00:11:25.213 --> 00:11:28.803
+And w zero is where the line meets the price axis:
+
+212
+00:11:28.733 --> 00:11:31.923
+the price it predicts for a car with no miles at all.
+
+213
+00:11:32.433 --> 00:11:36.743
+Classification and regression are both called supervised learning,
+
+214
+00:11:36.713 --> 00:11:40.623
+because the training data gives the right output for every input.
+
+215
+00:11:40.753 --> 00:11:43.583
+The model is defined up to its parameters.
+
+216
+00:11:43.713 --> 00:11:47.463
+Start from a poor guess, and turn the parameters until the model's
+
+217
+00:11:47.553 --> 00:11:50.903
+outputs are as close as they can get to the right ones.
+
+218
+00:11:50.833 --> 00:11:53.463
+In general, y is g of x,
+
+219
+00:11:53.393 --> 00:11:56.983
+given theta, and learning chooses theta.
+
+220
+00:11:56.913 --> 00:11:59.143
+If a straight line is too restrictive,
+
+221
+00:11:59.073 --> 00:12:02.423
+use a curve, and fit its parameters the same way.
+
+222
+00:12:02.933 --> 00:12:04.923
+The number can be a steering angle.
+
+223
+00:12:05.253 --> 00:12:09.563
+A self-driving car turns its camera and GPS inputs into the angle
+
+224
+00:12:09.453 --> 00:12:12.883
+of the wheel, and its training data can come from recording a
+
+225
+00:12:12.773 --> 00:12:13.723
+human driver.
+
+226
+00:12:14.053 --> 00:12:18.363
+And sometimes only the order matters, like a list of films sorted
+
+227
+00:12:18.293 --> 00:12:21.083
+by how much you'll probably enjoy each one.
+
+228
+00:12:23.000 --> 00:12:25.830
+The fourth kind has no right answers.
+
+229
+00:12:25.960 --> 00:12:30.470
+In supervised learning, a supervisor provides the correct outputs.
+
+230
+00:12:30.600 --> 00:12:35.310
+In unsupervised learning, there's no supervisor, only inputs,
+
+231
+00:12:35.200 --> 00:12:37.870
+and the aim is to find the structure in them:
+
+232
+00:12:37.800 --> 00:12:40.190
+what occurs often, and what doesn't.
+
+233
+00:12:40.360 --> 00:12:43.550
+Statisticians call this density estimation.
+
+234
+00:12:44.033 --> 00:12:48.583
+One way is clustering: finding groups of similar inputs.
+
+235
+00:12:48.753 --> 00:12:51.623
+A company can group its customers by profile,
+
+236
+00:12:51.553 --> 00:12:54.183
+and design services for each group.
+
+237
+00:12:54.073 --> 00:12:57.663
+A customer who fits no group may reveal a niche.
+
+238
+00:12:57.953 --> 00:13:00.423
+Documents can be clustered too.
+
+239
+00:13:00.353 --> 00:13:03.783
+Represent each news story as a bag of words:
+
+240
+00:13:03.673 --> 00:13:07.063
+a list with a one for every word in a fixed vocabulary
+
+241
+00:13:06.993 --> 00:13:08.423
+that appears in it.
+
+242
+00:13:08.393 --> 00:13:12.583
+Endings like S and I-N-G are cut off,
+
+243
+00:13:12.513 --> 00:13:16.063
+and little words like "of" and "and" are dropped.
+
+244
+00:13:16.193 --> 00:13:19.383
+Stories that share words land in the same group:
+
+245
+00:13:19.313 --> 00:13:21.943
+politics, sports, the arts.
+
+246
+00:13:23.833 --> 00:13:26.543
+The fifth kind learns from the outcome.
+
+247
+00:13:27.033 --> 00:13:30.423
+Sometimes the output is a sequence of actions.
+
+248
+00:13:30.553 --> 00:13:33.263
+No single action is right or wrong;
+
+249
+00:13:33.193 --> 00:13:36.463
+an action is good if it's part of a good policy,
+
+250
+00:13:36.393 --> 00:13:38.303
+a sequence that reaches the goal.
+
+251
+00:13:38.793 --> 00:13:42.063
+In chess, a move is good only as part of a game
+
+252
+00:13:41.993 --> 00:13:42.783
+that's won.
+
+253
+00:13:43.193 --> 00:13:47.583
+Games have few rules, but an enormous number of possible games.
+
+254
+00:13:47.673 --> 00:13:51.023
+They're easy to describe, and hard to play well.
+
+255
+00:13:51.533 --> 00:13:54.323
+A robot searching for a goal learns,
+
+256
+00:13:54.293 --> 00:13:58.323
+over many trial runs, a sequence of moves that gets there quickly
+
+257
+00:13:58.333 --> 00:13:59.763
+without hitting anything.
+
+258
+00:13:59.933 --> 00:14:03.763
+It's harder when the robot senses only part of its world:
+
+259
+00:14:03.693 --> 00:14:05.923
+it may know there's a wall on its left,
+
+260
+00:14:05.933 --> 00:14:08.243
+but not where it is in the room.
+
+261
+00:14:08.173 --> 00:14:11.523
+And harder still when several robots must cooperate,
+
+262
+00:14:11.453 --> 00:14:13.203
+like a team playing soccer.
+
+263
+00:14:13.700 --> 00:14:14.730
+Your turn.
+
+264
+00:14:14.820 --> 00:14:16.890
+Which kind of learning is each?
+
+265
+00:14:17.060 --> 00:14:19.770
+Predicting tomorrow's sales total for a shop.
+
+266
+00:14:20.180 --> 00:14:22.890
+Sorting a pile of news stories into groups,
+
+267
+00:14:22.820 --> 00:14:24.450
+with no topics given.
+
+268
+00:14:24.580 --> 00:14:27.850
+And learning to win at chess from whole games,
+
+269
+00:14:27.780 --> 00:14:29.210
+won and lost.
+
+270
+00:14:33.083 --> 00:14:37.073
+The sales total is a number: that's regression.
+
+271
+00:14:36.963 --> 00:14:39.993
+The news stories come with no right answers:
+
+272
+00:14:39.883 --> 00:14:43.113
+that's clustering, which is unsupervised.
+
+273
+00:14:43.003 --> 00:14:47.713
+And chess is reinforcement learning, because a single move is only good
+
+274
+00:14:47.683 --> 00:14:49.553
+as part of a winning game.
+
+275
+00:14:51.467 --> 00:14:55.057
+Evolution builds in our bodies and our reflexes.
+
+276
+00:14:55.227 --> 00:14:57.937
+But it also gave us a brain that learns,
+
+277
+00:14:57.867 --> 00:15:00.657
+so we can adapt to what evolution couldn't predict.
+
+278
+00:15:00.987 --> 00:15:04.977
+When a situation comes round again, we re-cognize it,
+
+279
+00:15:04.907 --> 00:15:07.697
+we know it again, and recall what worked.
+
+280
+00:15:08.187 --> 00:15:12.337
+Machine learning doesn't try to explain how people or animals learn.
+
+281
+00:15:12.667 --> 00:15:16.497
+Like any engineering, it aims to build useful systems.
+
+282
+00:15:16.667 --> 00:15:19.857
+Almost all of science is fitting models to data,
+
+283
+00:15:19.787 --> 00:15:22.817
+extracting general rules from particular cases.
+
+284
+00:15:23.147 --> 00:15:24.897
+That's called induction.
+
+285
+00:15:24.987 --> 00:15:27.537
+And today there's simply too much data,
+
+286
+00:15:27.467 --> 00:15:30.177
+and too few people to analyze it by hand.
+
+287
+00:15:30.667 --> 00:15:33.457
+The same ideas grew up in several fields,
+
+288
+00:15:33.427 --> 00:15:34.897
+under different names.
+
+289
+00:15:35.067 --> 00:15:41.377
+In statistics, learning is estimation, and classification is discriminant analysis.
+
+290
+00:15:41.547 --> 00:15:47.697
+In engineering, classification is pattern recognition, and signal processing brought hidden Markov
+
+291
+00:15:47.627 --> 00:15:49.057
+models for speech.
+
+292
+00:15:49.227 --> 00:15:52.657
+In business, it's data mining, business intelligence,
+
+293
+00:15:52.587 --> 00:15:54.257
+or knowledge discovery.
+
+294
+00:15:54.427 --> 00:15:57.617
+Sometimes the same algorithm was invented twice,
+
+295
+00:15:57.547 --> 00:16:00.577
+in two fields, following two different paths.
+
+296
+00:16:01.067 --> 00:16:06.497
+In the late nineteen-eighties, chips with thousands of processors revived artificial neural
+
+297
+00:16:06.427 --> 00:16:07.537
+networks.
+
+298
+00:16:07.707 --> 00:16:12.017
+Over time, most of their learning methods turned out to be statistics,
+
+299
+00:16:11.947 --> 00:16:14.897
+and claims of brain-like computation faded.
+
+300
+00:16:15.467 --> 00:16:19.857
+In the nineties came kernel methods, built on measures of similarity,
+
+301
+00:16:19.787 --> 00:16:24.257
+and a lesson: a good representation of the data is critical.
+
+302
+00:16:24.507 --> 00:16:28.017
+Generative models explained data through hidden factors,
+
+303
+00:16:27.947 --> 00:16:31.377
+with Bayesian reasoning about what's believed beforehand.
+
+304
+00:16:31.627 --> 00:16:36.897
+By the twenty-tens, cheap storage and computing made very large datasets usable.
+
+305
+00:16:37.307 --> 00:16:41.857
+Neural networks returned as deep learning, with many layers trained on lots
+
+306
+00:16:41.787 --> 00:16:44.897
+of data, and beat earlier methods at images,
+
+307
+00:16:45.107 --> 00:16:46.777
+translation and games.
+
+308
+00:16:46.987 --> 00:16:49.617
+And there are still open questions.
+
+309
+00:16:51.533 --> 00:16:56.003
+Big data needs computing power, spread over many machines:
+
+310
+00:16:56.013 --> 00:16:58.643
+different models on different parts of the data,
+
+311
+00:16:58.613 --> 00:17:02.883
+then merged, or one big model split across many chips,
+
+312
+00:17:02.813 --> 00:17:04.243
+like an assembly line.
+
+313
+00:17:04.413 --> 00:17:06.883
+Graphics chips turned out to be ideal,
+
+314
+00:17:06.853 --> 00:17:09.923
+because they process large blocks of data in parallel.
+
+315
+00:17:10.333 --> 00:17:14.483
+At the other end, small connected devices must learn with little memory
+
+316
+00:17:14.413 --> 00:17:18.123
+and power, for example with fewer digits per number.
+
+317
+00:17:18.333 --> 00:17:20.043
+Software matters too.
+
+318
+00:17:20.173 --> 00:17:24.483
+The Go-playing system AlphaGo impressed as much for spreading its work across
+
+319
+00:17:24.413 --> 00:17:26.403
+many chips as for its learning.
+
+320
+00:17:26.733 --> 00:17:29.363
+And learning is only one part of a product.
+
+321
+00:17:29.693 --> 00:17:33.043
+A self-driving car's pedestrian detector is useless,
+
+322
+00:17:33.093 --> 00:17:36.003
+however accurate, if it can't decide in time.
+
+323
+00:17:36.500 --> 00:17:40.090
+Data is valuable, and it belongs to people.
+
+324
+00:17:40.260 --> 00:17:42.890
+They should know what's collected and why,
+
+325
+00:17:42.780 --> 00:17:44.970
+and be able to see it, correct it,
+
+326
+00:17:44.860 --> 00:17:45.770
+or delete it.
+
+327
+00:17:46.260 --> 00:17:48.650
+Anonymizing it is harder than it looks.
+
+328
+00:17:48.980 --> 00:17:52.090
+Hiding the name and the ID number isn't enough,
+
+329
+00:17:52.020 --> 00:17:55.210
+because a birth date and a zip code together can be enough
+
+330
+00:17:55.140 --> 00:17:56.530
+to pick someone out.
+
+331
+00:17:56.660 --> 00:17:59.130
+And training data comes from the past,
+
+332
+00:17:59.100 --> 00:18:03.050
+which may lack diversity: a bank may once have had more men
+
+333
+00:18:02.980 --> 00:18:04.410
+than women as customers.
+
+334
+00:18:04.820 --> 00:18:08.490
+Detecting and correcting that bias is an active field.
+
+335
+00:18:09.000 --> 00:18:11.190
+Can we trust a learned model?
+
+336
+00:18:11.320 --> 00:18:14.830
+It's checked on a test set it never saw during training,
+
+337
+00:18:14.760 --> 00:18:17.990
+and a small error there suggests it generalizes.
+
+338
+00:18:18.120 --> 00:18:21.030
+But the test set is only a small sample too.
+
+339
+00:18:21.160 --> 00:18:24.670
+Some trained models can be fooled by tiny changes:
+
+340
+00:18:24.600 --> 00:18:26.910
+an input altered by a little noise,
+
+341
+00:18:26.800 --> 00:18:28.310
+and the answer flips.
+
+342
+00:18:28.440 --> 00:18:33.070
+Training involves randomness too, so two models trained on almost the same
+
+343
+00:18:33.080 --> 00:18:35.710
+data can disagree about the same input.
+
+344
+00:18:36.040 --> 00:18:38.910
+That's why there's a push for interpretable models,
+
+345
+00:18:38.880 --> 00:18:41.630
+whose reasons an expert can read and check.
+
+346
+00:18:41.720 --> 00:18:44.350
+It's the aim of explainable AI.
+
+347
+00:18:44.867 --> 00:18:47.817
+Put it all together, and you get a newer name,
+
+348
+00:18:47.747 --> 00:18:51.257
+data science: machine learning as the theory,
+
+349
+00:18:51.187 --> 00:18:54.937
+high-performance computing as the engineering, and privacy,
+
+350
+00:18:54.907 --> 00:18:57.497
+ethics and law as the social part.
+
+351
+00:18:59.400 --> 00:19:02.110
+We couldn't write the algorithm for a face,
+
+352
+00:19:02.040 --> 00:19:03.710
+or for a handwritten A.
+
+353
+00:19:04.120 --> 00:19:06.350
+But we could write a general model,
+
+354
+00:19:06.280 --> 00:19:09.550
+give it examples, and let the data set its parameters.
+
+355
+00:19:09.960 --> 00:19:13.630
+That trained model is the algorithm: learned,
+
+356
+00:19:13.560 --> 00:19:14.350
+not written.
+
+357
+00:19:14.760 --> 00:19:18.030
+When we can't write the algorithm, but have examples,
+
+358
+00:19:17.920 --> 00:19:19.950
+the data writes it for us.
+
