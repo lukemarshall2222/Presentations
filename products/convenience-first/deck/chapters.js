@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"What a language is for","t":65},{"name":"Down at the machine","t":150.5},{"name":"Why higher-level languages won","t":402.67},{"name":"Problems of scale","t":482.8},{"name":"Four ways of thinking","t":667.5},{"name":"Choosing a language","t":909.03},{"name":"Bridging the gap","t":963.73},{"name":"Close","t":1134.5}];
