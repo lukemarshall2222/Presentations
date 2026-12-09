@@ -344,6 +344,8 @@ CATEGORIES: list[Category] = [
                     [V("one-way-in", "One Way In, One Way Out", "Single-entry/single-exit statements, for and case, semicolons and closing keywords, break/continue/goto, invariants, proof rules, control flow in C (rendered video)", "one-way-in")]),
             Chapter("ch4", "Chapter 4", "Types: data representation",
                     [V("days-not-integers", "Days Are Not Integers", "Basic types, array layout and address arithmetic, records and variants, sets as bits, pointers and garbage, string tables in Pascal and C, type checking (rendered video)", "days-not-integers")]),
+            Chapter("ch5", "Chapter 5", "Procedure activations",
+                    [V("a-frame-for-every-call", "A Frame for Every Call", "Procedures, parameter passing (value, reference, value-result, name), lexical and dynamic scope, macros, nested scopes, activation records, the stack, C frames, tail calls, Pascal access links and displays (rendered video)", "a-frame-for-every-call")]),
         ],
     ),
     Category(

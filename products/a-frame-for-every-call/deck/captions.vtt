@@ -1,0 +1,1538 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:05.070
+In nineteen forty-four, programs were put together by copying pieces of coding
+
+2
+00:00:05.000 --> 00:00:06.990
+out of each other's notebooks.
+
+3
+00:00:06.920 --> 00:00:10.510
+A useful block was copied from one page to the next.
+
+4
+00:00:10.400 --> 00:00:13.390
+A procedure gives a piece like that a name.
+
+5
+00:00:13.400 --> 00:00:17.310
+Calling the name runs the piece, which is the procedure's body.
+
+6
+00:00:17.240 --> 00:00:20.670
+And each run of the body is called an activation.
+
+7
+00:00:21.167 --> 00:00:25.797
+When Algol sixty was designed, recursive procedures went in almost as an
+
+8
+00:00:25.727 --> 00:00:26.997
+afterthought.
+
+9
+00:00:26.927 --> 00:00:30.997
+One designer later admitted that they hadn't understood the implications,
+
+10
+00:00:30.927 --> 00:00:32.837
+except for McCarthy.
+
+11
+00:00:32.887 --> 00:00:36.917
+Another recalled that his group already had a plan for storage allocation,
+
+12
+00:00:36.887 --> 00:00:39.077
+even for recursive situations.
+
+13
+00:00:39.127 --> 00:00:42.757
+Because if one procedure can be running several times at once,
+
+14
+00:00:42.687 --> 00:00:44.757
+where do its variables live?
+
+15
+00:00:44.687 --> 00:00:47.237
+That question is the rest of this video.
+
+16
+00:00:49.133 --> 00:00:52.963
+A name in a program reaches a value in three steps.
+
+17
+00:00:53.013 --> 00:00:55.523
+First, from the name to a declaration.
+
+18
+00:00:55.853 --> 00:00:59.603
+The same x might be a coordinate in a drawing procedure and
+
+19
+00:00:59.533 --> 00:01:01.523
+a grammar symbol in a parser.
+
+20
+00:01:01.693 --> 00:01:03.883
+Which one does this x mean?
+
+21
+00:01:04.013 --> 00:01:05.763
+That's decided by scope.
+
+22
+00:01:06.333 --> 00:01:09.283
+Second, from the declaration to a location.
+
+23
+00:01:09.613 --> 00:01:13.203
+Each activation binds the procedure's variables to storage.
+
+24
+00:01:13.613 --> 00:01:16.403
+Third, from the location to a value.
+
+25
+00:01:16.813 --> 00:01:21.283
+x gets x plus one changes the value in x's location,
+
+26
+00:01:21.213 --> 00:01:22.963
+not the location itself.
+
+27
+00:01:23.467 --> 00:01:26.537
+The three steps happen at three different times.
+
+28
+00:01:26.667 --> 00:01:30.017
+Names are matched to declarations at compile time.
+
+29
+00:01:30.107 --> 00:01:35.057
+Declarations get locations at activation time, fresh for each activation.
+
+30
+00:01:35.307 --> 00:01:38.617
+And values change at run time, by assignment.
+
+31
+00:01:38.747 --> 00:01:43.537
+So in a recursive procedure, one local variable means a different location
+
+32
+00:01:43.467 --> 00:01:45.937
+in every activation that's in progress.
+
+33
+00:01:47.833 --> 00:01:53.503
+Function procedures extend the built-in operators, so they're called inside expressions,
+
+34
+00:01:53.433 --> 00:01:54.863
+like sine of angle.
+
+35
+00:01:55.193 --> 00:01:59.183
+Proper procedures extend the statements, like read of ch.
+
+36
+00:01:59.593 --> 00:02:02.703
+A call is written prefix: the name,
+
+37
+00:02:02.633 --> 00:02:05.023
+then the actual parameters in parentheses.
+
+38
+00:02:05.433 --> 00:02:09.743
+This one line holds three calls: a function with no parameters,
+
+39
+00:02:09.633 --> 00:02:12.463
+a procedure with none, and a procedure with one.
+
+40
+00:02:12.873 --> 00:02:15.303
+C writes the empty parentheses anyway.
+
+41
+00:02:15.353 --> 00:02:17.103
+Pascal leaves them out.
+
+42
+00:02:17.600 --> 00:02:20.630
+A procedure declaration names four parts.
+
+43
+00:02:20.720 --> 00:02:21.710
+Its name.
+
+44
+00:02:21.760 --> 00:02:25.270
+Its formal parameters, placeholders for the actuals.
+
+45
+00:02:25.360 --> 00:02:27.030
+An optional result type.
+
+46
+00:02:27.280 --> 00:02:28.390
+And a body.
+
+47
+00:02:28.800 --> 00:02:32.710
+Here, square takes an integer x and returns an integer.
+
+48
+00:02:33.040 --> 00:02:36.230
+Most languages return a result with a return statement.
+
+49
+00:02:36.480 --> 00:02:40.150
+Pascal assigns to the function's own name instead,
+
+50
+00:02:40.040 --> 00:02:42.870
+and the last value assigned is what comes back.
+
+51
+00:02:43.367 --> 00:02:44.877
+Here's a complete program.
+
+52
+00:02:45.287 --> 00:02:48.557
+Area approximates the area under a curve f,
+
+53
+00:02:48.487 --> 00:02:51.197
+from a to b, with one straight line.
+
+54
+00:02:51.287 --> 00:02:53.717
+And f itself is a parameter.
+
+55
+00:02:53.847 --> 00:02:58.717
+Area of two, five and square gives forty-three point five.
+
+56
+00:02:58.647 --> 00:03:00.997
+The true area is thirty-nine.
+
+57
+00:03:01.127 --> 00:03:04.877
+A better approximation means changing only the body of area.
+
+58
+00:03:04.967 --> 00:03:09.837
+With two, four, then eight segments, it closes in on thirty-nine,
+
+59
+00:03:09.767 --> 00:03:12.157
+and nothing that calls area changes.
+
+60
+00:03:12.667 --> 00:03:16.817
+A procedure is recursive if it can be activated from inside its
+
+61
+00:03:16.787 --> 00:03:18.017
+own body.
+
+62
+00:03:17.907 --> 00:03:21.537
+The factorial of n is one if n is zero,
+
+63
+00:03:21.467 --> 00:03:25.537
+and otherwise n times the factorial of n minus one.
+
+64
+00:03:25.507 --> 00:03:28.337
+So f of three needs f of two,
+
+65
+00:03:28.267 --> 00:03:31.777
+which needs f of one, which needs f of zero.
+
+66
+00:03:31.707 --> 00:03:34.577
+Four activations are in progress at once.
+
+67
+00:03:34.547 --> 00:03:38.017
+Then the results climb back: one, one,
+
+68
+00:03:38.027 --> 00:03:39.457
+two, six.
+
+69
+00:03:39.967 --> 00:03:40.997
+Why bother?
+
+70
+00:03:41.327 --> 00:03:44.597
+A name like sort says what a procedure does,
+
+71
+00:03:44.527 --> 00:03:45.637
+not how.
+
+72
+00:03:45.807 --> 00:03:49.237
+Hiding the how means that, if getch has to handle the end
+
+73
+00:03:49.127 --> 00:03:51.877
+of the input, only getch changes.
+
+74
+00:03:52.047 --> 00:03:55.957
+Procedures split a program into pieces that can be understood alone.
+
+75
+00:03:56.287 --> 00:03:59.957
+And libraries of them, like sine, log and read,
+
+76
+00:03:59.887 --> 00:04:01.877
+extend the language itself.
+
+77
+00:04:03.767 --> 00:04:05.517
+In a call P of A of j,
+
+78
+00:04:05.407 --> 00:04:09.037
+the actual could stand for three different things.
+
+79
+00:04:09.287 --> 00:04:12.797
+Its value, its location, or its text.
+
+80
+00:04:12.727 --> 00:04:16.237
+Those give call by value, call by reference,
+
+81
+00:04:16.167 --> 00:04:17.357
+and call by name.
+
+82
+00:04:17.687 --> 00:04:21.837
+Pascal passes by value, unless the formal is marked var,
+
+83
+00:04:21.807 --> 00:04:23.517
+which passes by reference.
+
+84
+00:04:23.687 --> 00:04:26.157
+C passes only by value.
+
+85
+00:04:26.087 --> 00:04:28.077
+C plus plus has both.
+
+86
+00:04:28.567 --> 00:04:32.477
+Under call by value, the formal gets a copy of the actual's
+
+87
+00:04:32.407 --> 00:04:34.957
+value, and then the body runs.
+
+88
+00:04:35.127 --> 00:04:39.437
+Square of two plus three: two plus three becomes five,
+
+89
+00:04:39.367 --> 00:04:42.797
+x becomes five, and the answer is twenty-five.
+
+90
+00:04:42.727 --> 00:04:44.477
+It works most of the time.
+
+91
+00:04:44.967 --> 00:04:48.397
+But a procedure that reads a character into its formal leaves the
+
+92
+00:04:48.327 --> 00:04:50.437
+caller's variable untouched.
+
+93
+00:04:50.487 --> 00:04:54.397
+And a swap with value parameters exchanges its own copies,
+
+94
+00:04:54.327 --> 00:04:57.277
+and leaves a and b exactly as they were.
+
+95
+00:04:57.767 --> 00:05:02.317
+Under call by reference, the formal becomes another name for the actual's
+
+96
+00:05:02.487 --> 00:05:03.037
+location.
+
+97
+00:05:03.367 --> 00:05:06.557
+So the actual must have one: a variable,
+
+98
+00:05:06.527 --> 00:05:08.637
+or an assignable part of a structure.
+
+99
+00:05:08.967 --> 00:05:11.957
+The location is fixed when the call begins.
+
+100
+00:05:12.247 --> 00:05:16.237
+Swap i and A of i, with i equal to two and
+
+101
+00:05:16.247 --> 00:05:18.317
+A of two equal to ninety-nine.
+
+102
+00:05:18.647 --> 00:05:23.197
+After the swap, i is ninety-nine and A of two is two,
+
+103
+00:05:23.127 --> 00:05:25.557
+even though i changed halfway.
+
+104
+00:05:25.687 --> 00:05:30.077
+Early Fortran didn't check for locations, so swapping one and two could
+
+105
+00:05:30.007 --> 00:05:31.997
+swap the constants themselves.
+
+106
+00:05:32.500 --> 00:05:36.810
+C only passes values, but a value can be a pointer.
+
+107
+00:05:36.980 --> 00:05:41.090
+Swap c passes the address of a and the address of b.
+
+108
+00:05:41.220 --> 00:05:46.490
+Inside, star p x means the variable that p x points to.
+
+109
+00:05:46.420 --> 00:05:50.570
+Three assignments through the pointers, and a and b themselves are swapped.
+
+110
+00:05:52.467 --> 00:05:55.577
+Call by value result works in two halves.
+
+111
+00:05:55.667 --> 00:05:59.577
+On entry, each actual's value is copied into the formal,
+
+112
+00:05:59.507 --> 00:06:01.497
+and its location is kept.
+
+113
+00:06:01.427 --> 00:06:05.417
+On exit, each formal's final value is copied back out to that
+
+114
+00:06:05.347 --> 00:06:06.377
+location.
+
+115
+00:06:06.547 --> 00:06:10.217
+So swap of i and A of i still works:
+
+116
+00:06:10.107 --> 00:06:13.097
+the location A of two was kept on entry,
+
+117
+00:06:12.987 --> 00:06:17.177
+and the copy out reaches it, even though i is now ninety-nine.
+
+118
+00:06:17.667 --> 00:06:19.337
+Ada has three modes.
+
+119
+00:06:19.267 --> 00:06:21.937
+In passes a value in.
+
+120
+00:06:22.067 --> 00:06:23.897
+Out only copies back.
+
+121
+00:06:24.227 --> 00:06:27.497
+And in out may be implemented either by reference,
+
+122
+00:06:27.427 --> 00:06:30.617
+or by copying in and out, as the compiler chooses.
+
+123
+00:06:31.027 --> 00:06:33.737
+That only works if both give the same answer.
+
+124
+00:06:33.987 --> 00:06:37.257
+They can differ when two names refer to one location,
+
+125
+00:06:37.187 --> 00:06:38.057
+an alias.
+
+126
+00:06:38.387 --> 00:06:42.217
+So Ada calls programs that depend on aliases erroneous,
+
+127
+00:06:42.147 --> 00:06:44.777
+even though a compiler can't always catch them.
+
+128
+00:06:45.267 --> 00:06:46.057
+Your turn.
+
+129
+00:06:46.467 --> 00:06:49.657
+Procedure foo, with formals x and y,
+
+130
+00:06:49.747 --> 00:06:52.617
+has one statement: i gets y.
+
+131
+00:06:53.107 --> 00:06:56.857
+The program sets i to two and j to three,
+
+132
+00:06:56.787 --> 00:06:59.177
+then calls foo of i and j.
+
+133
+00:06:59.667 --> 00:07:02.057
+So x is an alias for i.
+
+134
+00:07:02.547 --> 00:07:06.537
+What is i afterwards, by reference, and by value result?
+
+135
+00:07:10.423 --> 00:07:14.493
+By reference, i gets y sets i to three,
+
+136
+00:07:14.383 --> 00:07:15.213
+and that's that.
+
+137
+00:07:15.703 --> 00:07:20.413
+By value result, x still holds the two that was copied in,
+
+138
+00:07:20.343 --> 00:07:23.933
+and copying x back out restores i to two.
+
+139
+00:07:25.833 --> 00:07:29.543
+Scope rules decide which declaration a name refers to.
+
+140
+00:07:29.673 --> 00:07:32.623
+Lexical scope decides from the program text,
+
+141
+00:07:32.553 --> 00:07:33.743
+at compile time.
+
+142
+00:07:34.073 --> 00:07:37.503
+A name means the nearest declaration around it in the text.
+
+143
+00:07:37.913 --> 00:07:40.303
+Dynamic scope decides at run time.
+
+144
+00:07:40.553 --> 00:07:44.103
+A name means the most recent declaration that's still active in the
+
+145
+00:07:43.993 --> 00:07:45.103
+chain of calls.
+
+146
+00:07:45.513 --> 00:07:47.503
+Most languages are lexical.
+
+147
+00:07:47.593 --> 00:07:49.743
+Early Lisp was dynamic.
+
+148
+00:07:50.233 --> 00:07:51.023
+Your turn.
+
+149
+00:07:51.153 --> 00:07:53.503
+Program L declares n.
+
+150
+00:07:53.433 --> 00:07:57.343
+Procedure W writes n, but declares none.
+
+151
+00:07:57.753 --> 00:08:01.503
+Procedure D declares its own n, sets it to D,
+
+152
+00:08:01.393 --> 00:08:02.623
+and calls W.
+
+153
+00:08:02.953 --> 00:08:05.743
+The main program sets its n to L,
+
+154
+00:08:05.673 --> 00:08:07.983
+calls W, and then calls D.
+
+155
+00:08:08.473 --> 00:08:10.783
+What does it print under lexical scope,
+
+156
+00:08:10.713 --> 00:08:12.543
+and under dynamic scope?
+
+157
+00:08:16.434 --> 00:08:20.904
+Lexically, W's n is the one around W in the text,
+
+158
+00:08:20.834 --> 00:08:23.384
+so it prints L, L.
+
+159
+00:08:23.314 --> 00:08:27.117
+Dynamically, the second call comes from inside D,
+
+160
+00:08:27.021 --> 00:08:29.184
+and finds D's n.
+
+161
+00:08:29.154 --> 00:08:30.584
+L, D.
+
+162
+00:08:31.100 --> 00:08:35.970
+McCarthy, who designed Lisp, called its dynamic scope just a bug.
+
+163
+00:08:36.460 --> 00:08:39.210
+Rename D's local n to r.
+
+164
+00:08:39.340 --> 00:08:42.730
+Now there's only one n, and the program prints L,
+
+165
+00:08:42.620 --> 00:08:44.130
+L under both rules.
+
+166
+00:08:44.620 --> 00:08:49.210
+Consistently renaming local names shouldn't change what a program does.
+
+167
+00:08:49.340 --> 00:08:53.010
+A language that obeys that principle has lexical scope,
+
+168
+00:08:52.940 --> 00:08:56.690
+because renaming can give every name a single declaration,
+
+169
+00:08:56.620 --> 00:08:58.450
+and that's the lexical one.
+
+170
+00:09:00.333 --> 00:09:03.443
+One way to explain a call is to copy the body in
+
+171
+00:09:03.373 --> 00:09:04.163
+its place.
+
+172
+00:09:04.493 --> 00:09:06.963
+A macro processor does exactly that.
+
+173
+00:09:07.373 --> 00:09:12.483
+C's preprocessor replaces every MAXBUF with four before compiling.
+
+174
+00:09:12.573 --> 00:09:16.483
+For a procedure, the actuals' text replaces the formals,
+
+175
+00:09:16.413 --> 00:09:19.283
+and then the body's text replaces the call.
+
+176
+00:09:19.800 --> 00:09:23.310
+Expand the call of W inside D this way,
+
+177
+00:09:23.240 --> 00:09:26.150
+and D's body now contains write n.
+
+178
+00:09:26.280 --> 00:09:29.310
+That n is captured by D's own declaration.
+
+179
+00:09:29.560 --> 00:09:31.710
+The program prints L, D.
+
+180
+00:09:32.120 --> 00:09:34.750
+Naive copying gives dynamic scope.
+
+181
+00:09:35.267 --> 00:09:37.777
+Swap of i and A of i,
+
+182
+00:09:37.747 --> 00:09:43.017
+by macro, becomes: z gets i, i gets A of i,
+
+183
+00:09:42.947 --> 00:09:44.457
+A of i gets z.
+
+184
+00:09:44.867 --> 00:09:49.017
+With i equal to two and A of two equal to ninety-nine,
+
+185
+00:09:48.947 --> 00:09:52.217
+z gets two and i becomes ninety-nine.
+
+186
+00:09:52.387 --> 00:09:55.257
+Then the last line sets A of ninety-nine,
+
+187
+00:09:55.187 --> 00:09:56.457
+not A of two.
+
+188
+00:09:56.707 --> 00:09:58.137
+The swap misses.
+
+189
+00:09:58.633 --> 00:10:02.383
+Algol sixty had call by name, which also copies,
+
+190
+00:10:02.313 --> 00:10:04.383
+but renames to avoid capture.
+
+191
+00:10:04.873 --> 00:10:08.463
+When the actuals replace the formals, a local of the body that
+
+192
+00:10:08.393 --> 00:10:10.583
+clashes with them is renamed.
+
+193
+00:10:10.713 --> 00:10:14.303
+When the body replaces the call, a local at the call site
+
+194
+00:10:14.233 --> 00:10:16.783
+that clashes with the body is renamed too.
+
+195
+00:10:17.193 --> 00:10:19.343
+The result keeps lexical scope.
+
+196
+00:10:19.673 --> 00:10:22.703
+Call by name is now mostly history.
+
+197
+00:10:24.600 --> 00:10:28.590
+A binding occurrence introduces a name: a declaration,
+
+198
+00:10:28.560 --> 00:10:30.030
+or a formal parameter.
+
+199
+00:10:30.440 --> 00:10:32.670
+Every other occurrence is bound.
+
+200
+00:10:33.160 --> 00:10:36.030
+In swap, the binding occurrences of x,
+
+201
+00:10:35.960 --> 00:10:39.630
+y and z each tie to their uses in the body.
+
+202
+00:10:39.560 --> 00:10:41.350
+Their scope is the body.
+
+203
+00:10:41.480 --> 00:10:44.430
+Only the name swap can be used outside.
+
+204
+00:10:44.933 --> 00:10:48.443
+In C, declarations can open any block,
+
+205
+00:10:48.373 --> 00:10:51.523
+so a variable can be declared right where it's needed.
+
+206
+00:10:51.733 --> 00:10:54.523
+Blocks nest, and so do scopes.
+
+207
+00:10:54.613 --> 00:10:58.683
+A declaration's scope is its block, nested blocks included,
+
+208
+00:10:58.613 --> 00:11:00.963
+except where the name is declared again.
+
+209
+00:11:01.093 --> 00:11:03.483
+Each redeclaration makes a hole.
+
+210
+00:11:03.653 --> 00:11:05.763
+c has no holes at all.
+
+211
+00:11:05.893 --> 00:11:09.643
+A use of a name refers to the innermost enclosing declaration of
+
+212
+00:11:09.573 --> 00:11:12.283
+it: the most closely nested rule.
+
+213
+00:11:12.767 --> 00:11:17.757
+Pascal nests procedures inside procedures, and the same rule applies.
+
+214
+00:11:17.887 --> 00:11:22.037
+In an expression evaluator, expr contains term,
+
+215
+00:11:21.967 --> 00:11:25.477
+which contains factor, and each declares its own val.
+
+216
+00:11:25.807 --> 00:11:29.197
+Inside factor, val means factor's own.
+
+217
+00:11:29.327 --> 00:11:34.037
+Inside getch, nested in scan, ch means the one declared for the
+
+218
+00:11:33.967 --> 00:11:35.317
+whole program.
+
+219
+00:11:37.200 --> 00:11:40.350
+Control is in one activation at a time.
+
+220
+00:11:40.480 --> 00:11:44.870
+When P calls Q, P waits, and when Q finishes,
+
+221
+00:11:44.800 --> 00:11:46.030
+P resumes.
+
+222
+00:11:46.160 --> 00:11:50.390
+A traced factorial shows it: entering f of three,
+
+223
+00:11:50.360 --> 00:11:54.150
+two, one, zero, then leaving zero, one,
+
+224
+00:11:54.120 --> 00:11:54.950
+two, three.
+
+225
+00:11:55.360 --> 00:11:58.550
+The entries and exits nest like parentheses:
+
+226
+00:11:58.480 --> 00:12:00.230
+last in, first out.
+
+227
+00:12:00.640 --> 00:12:02.430
+Coroutines are different.
+
+228
+00:12:02.480 --> 00:12:05.510
+They can hand control back and resume later.
+
+229
+00:12:06.000 --> 00:12:09.830
+An activation tree draws each activation as a node,
+
+230
+00:12:09.720 --> 00:12:12.470
+with the activations it calls as its children,
+
+231
+00:12:12.400 --> 00:12:13.350
+left to right.
+
+232
+00:12:13.760 --> 00:12:17.990
+Here, the factorial computes n minus one by calling pred.
+
+233
+00:12:18.400 --> 00:12:21.430
+So f of three calls pred of three,
+
+234
+00:12:21.360 --> 00:12:25.270
+then f of two, and so on down to f of zero.
+
+235
+00:12:25.200 --> 00:12:27.030
+Seven activations in all.
+
+236
+00:12:27.533 --> 00:12:31.283
+Each activation gets an activation record, or frame.
+
+237
+00:12:31.693 --> 00:12:34.643
+It holds the parameters, the local variables,
+
+238
+00:12:34.573 --> 00:12:38.803
+a slot for the function's result, saved state for resuming the caller,
+
+239
+00:12:38.773 --> 00:12:39.843
+and two links.
+
+240
+00:12:40.333 --> 00:12:43.123
+Every activation of f has the same layout.
+
+241
+00:12:43.453 --> 00:12:46.483
+But f of three and f of two are live at the
+
+242
+00:12:46.413 --> 00:12:49.683
+same time, so each needs its own n.
+
+243
+00:12:50.200 --> 00:12:52.830
+A control link points to the caller's frame.
+
+244
+00:12:52.920 --> 00:12:56.750
+An access link points to the frame of the procedure that encloses
+
+245
+00:12:56.680 --> 00:12:57.950
+this one in the text.
+
+246
+00:12:58.360 --> 00:12:59.790
+Back to program L.
+
+247
+00:13:00.120 --> 00:13:04.590
+Under dynamic scope, W finds n by following control links to the
+
+248
+00:13:04.520 --> 00:13:06.110
+nearest frame with an n.
+
+249
+00:13:06.440 --> 00:13:08.910
+From the second W, that's D's.
+
+250
+00:13:09.240 --> 00:13:13.390
+Under lexical scope, W's n is always L's,
+
+251
+00:13:13.320 --> 00:13:15.870
+so W's frame needs a link to L's,
+
+252
+00:13:15.840 --> 00:13:16.990
+wherever that is.
+
+253
+00:13:17.500 --> 00:13:20.770
+Frames could live in a heap, kept as long as anything can
+
+254
+00:13:20.700 --> 00:13:24.210
+reach them, with garbage collection sweeping up the rest.
+
+255
+00:13:24.380 --> 00:13:27.330
+Pascal and C use a stack instead,
+
+256
+00:13:27.260 --> 00:13:30.690
+an idea introduced to handle recursion in Algol sixty.
+
+257
+00:13:31.180 --> 00:13:35.730
+P calls Q, Q calls R: frames go on P,
+
+258
+00:13:35.740 --> 00:13:38.370
+Q, R, and come off R, Q,
+
+259
+00:13:38.380 --> 00:13:38.770
+P.
+
+260
+00:13:39.260 --> 00:13:43.450
+The cost: a frame is gone when its activation ends.
+
+261
+00:13:43.820 --> 00:13:47.850
+So these languages allow only procedures written in the source,
+
+262
+00:13:47.820 --> 00:13:50.130
+never ones made while the program runs.
+
+263
+00:13:50.633 --> 00:13:54.383
+A static variable is allocated once, before the run,
+
+264
+00:13:54.313 --> 00:13:56.783
+and shared by every activation.
+
+265
+00:13:56.713 --> 00:13:58.743
+It keeps its value between them.
+
+266
+00:13:58.873 --> 00:14:03.023
+In a language without recursion, every variable could be static.
+
+267
+00:14:03.193 --> 00:14:07.623
+Here, a static count in a C factorial counts activations.
+
+268
+00:14:07.673 --> 00:14:10.463
+After f of three, count is four,
+
+269
+00:14:10.433 --> 00:14:13.023
+while each activation had its own result.
+
+270
+00:14:14.933 --> 00:14:16.923
+C procedures can't nest.
+
+271
+00:14:17.013 --> 00:14:20.763
+A name is either local to its procedure or global to all
+
+272
+00:14:20.693 --> 00:14:23.563
+of them, so C needs control links,
+
+273
+00:14:23.493 --> 00:14:25.243
+but no access links.
+
+274
+00:14:25.413 --> 00:14:27.883
+A running C program has its code,
+
+275
+00:14:27.853 --> 00:14:30.683
+its static globals, a stack of frames,
+
+276
+00:14:30.653 --> 00:14:34.123
+and at the other end, a heap for data allocated by library
+
+277
+00:14:34.053 --> 00:14:34.923
+calls.
+
+278
+00:14:35.093 --> 00:14:38.123
+Blocks that never run at the same time can share the same
+
+279
+00:14:38.053 --> 00:14:39.643
+space in a frame.
+
+280
+00:14:39.573 --> 00:14:43.963
+And passing a procedure is simple, because everything it uses outside itself
+
+281
+00:14:43.893 --> 00:14:44.923
+is global.
+
+282
+00:14:45.433 --> 00:14:49.263
+A C frame, from the top: incoming parameters,
+
+283
+00:14:49.193 --> 00:14:52.463
+saved state with the control link, local variables,
+
+284
+00:14:52.433 --> 00:14:55.663
+temporaries, and outgoing parameters for the next call.
+
+285
+00:14:55.993 --> 00:14:59.903
+The caller evaluates the actuals and saves what it needs to resume.
+
+286
+00:15:00.153 --> 00:15:04.463
+The callee reserves its locals, runs, leaves its result where the caller
+
+287
+00:15:04.393 --> 00:15:06.143
+can find it, and returns.
+
+288
+00:15:06.473 --> 00:15:10.303
+Every variable sits at the frame pointer plus a displacement fixed at
+
+289
+00:15:10.233 --> 00:15:11.263
+compile time.
+
+290
+00:15:11.513 --> 00:15:15.503
+And print f, whose arguments vary, reads its first one,
+
+291
+00:15:15.393 --> 00:15:17.503
+the format, to find the rest.
+
+292
+00:15:18.000 --> 00:15:21.750
+A function that returns the value of a local is fine.
+
+293
+00:15:21.640 --> 00:15:24.710
+The value is copied out before the frame goes.
+
+294
+00:15:24.640 --> 00:15:27.590
+But returning the address of a local is not.
+
+295
+00:15:27.520 --> 00:15:31.510
+That frame is popped on return, and the pointer now dangles.
+
+296
+00:15:31.440 --> 00:15:34.150
+Using it gives unpredictable results.
+
+297
+00:15:34.633 --> 00:15:37.983
+Binary search looks for T in a sorted table.
+
+298
+00:15:38.073 --> 00:15:40.223
+An empty range means no.
+
+299
+00:15:40.313 --> 00:15:43.023
+If the middle element is T, yes.
+
+300
+00:15:43.113 --> 00:15:46.623
+Otherwise, search the half that can still hold T.
+
+301
+00:15:46.793 --> 00:15:51.623
+The table holds zero, eleven, twenty-two, up to seventy-seven.
+
+302
+00:15:51.753 --> 00:15:56.223
+Searching one to seven for fifty-five, the middle is forty-four,
+
+303
+00:15:56.153 --> 00:15:56.943
+too small.
+
+304
+00:15:57.273 --> 00:16:00.783
+Then five to seven: sixty-six, too big.
+
+305
+00:16:00.873 --> 00:16:03.823
+Then five to five: fifty-five.
+
+306
+00:16:03.913 --> 00:16:07.583
+Found, and yes is passed back up through three frames.
+
+307
+00:16:08.100 --> 00:16:09.130
+Your turn.
+
+308
+00:16:09.220 --> 00:16:12.650
+Same table, same search, but for forty,
+
+309
+00:16:12.620 --> 00:16:13.930
+which isn't there.
+
+310
+00:16:14.100 --> 00:16:17.290
+How many activations of search, and what comes back?
+
+311
+00:16:21.187 --> 00:16:22.217
+Four.
+
+312
+00:16:22.147 --> 00:16:25.337
+One to seven, with forty-four too big.
+
+313
+00:16:25.267 --> 00:16:28.537
+One to three, with twenty-two too small.
+
+314
+00:16:28.467 --> 00:16:31.657
+Three to three, with thirty-three too small.
+
+315
+00:16:31.627 --> 00:16:34.217
+And four to three, which is empty.
+
+316
+00:16:34.147 --> 00:16:35.977
+So the answer is no.
+
+317
+00:16:36.467 --> 00:16:40.857
+Each recursive call here is the last thing its activation does:
+
+318
+00:16:40.787 --> 00:16:42.017
+a tail call.
+
+319
+00:16:42.147 --> 00:16:44.737
+The caller's frame just waits to be popped.
+
+320
+00:16:44.867 --> 00:16:48.457
+So replace the call with assignments to lo and hi,
+
+321
+00:16:48.347 --> 00:16:49.817
+and a jump back to the top.
+
+322
+00:16:50.227 --> 00:16:53.097
+Now there's one frame, overwritten in place.
+
+323
+00:16:53.427 --> 00:16:56.697
+k is four, then six, then five.
+
+324
+00:16:58.600 --> 00:17:01.550
+Program U contains V and A.
+
+325
+00:17:01.720 --> 00:17:04.910
+V contains W, and A contains B.
+
+326
+00:17:05.320 --> 00:17:08.550
+A variable of U can be seen in all five.
+
+327
+00:17:08.680 --> 00:17:10.990
+One of V, in V and W.
+
+328
+00:17:11.320 --> 00:17:13.550
+One of W, only in W.
+
+329
+00:17:13.880 --> 00:17:16.030
+Procedure names follow the same rule.
+
+330
+00:17:16.440 --> 00:17:18.910
+V can be called from V, W,
+
+331
+00:17:18.840 --> 00:17:22.750
+A and B, but W from neither A nor B.
+
+332
+00:17:23.267 --> 00:17:27.337
+A Pascal frame, in a layout based on the portable Pascal P
+
+333
+00:17:27.267 --> 00:17:30.937
+compiler, which helped spread Pascal to many machines.
+
+334
+00:17:31.107 --> 00:17:34.217
+Next to the C frame, it adds an access link,
+
+335
+00:17:34.147 --> 00:17:36.057
+and a slot for the function's result.
+
+336
+00:17:36.387 --> 00:17:39.817
+The caller reserves the top part, up to the parameters,
+
+337
+00:17:39.747 --> 00:17:41.897
+and the callee reserves the rest.
+
+338
+00:17:42.400 --> 00:17:47.190
+M contains P, P contains Q, and Q contains R.
+
+339
+00:17:47.120 --> 00:17:49.990
+P declares x, y and z.
+
+340
+00:17:50.320 --> 00:17:54.910
+P calls Q, Q calls R, and R calls P again.
+
+341
+00:17:55.040 --> 00:18:00.070
+After M, P, Q, R, each callee is nested in its caller,
+
+342
+00:18:00.000 --> 00:18:02.190
+so both links point to the caller.
+
+343
+00:18:02.320 --> 00:18:04.270
+Then R calls P.
+
+344
+00:18:04.400 --> 00:18:07.030
+The new P's control link points to R,
+
+345
+00:18:06.960 --> 00:18:09.270
+but its access link points to M,
+
+346
+00:18:09.200 --> 00:18:11.270
+which encloses P in the text.
+
+347
+00:18:11.360 --> 00:18:14.790
+P can recurse, so the number of frames between a P and
+
+348
+00:18:14.800 --> 00:18:17.190
+M can't be known in advance.
+
+349
+00:18:17.120 --> 00:18:19.910
+The access link finds M at run time.
+
+350
+00:18:20.400 --> 00:18:22.550
+Nesting depth works like height.
+
+351
+00:18:22.880 --> 00:18:25.910
+M is at depth one, P two,
+
+352
+00:18:25.840 --> 00:18:27.990
+Q three, R four.
+
+353
+00:18:28.400 --> 00:18:31.590
+A nonlocal is reached by following access links,
+
+354
+00:18:31.520 --> 00:18:34.790
+one for each level between the use and the declaration,
+
+355
+00:18:34.720 --> 00:18:36.950
+then a fixed displacement.
+
+356
+00:18:36.880 --> 00:18:39.510
+y in Q is one link away.
+
+357
+00:18:39.440 --> 00:18:41.590
+z in R is two.
+
+358
+00:18:41.520 --> 00:18:45.430
+And when R calls P, three links from R reach M,
+
+359
+00:18:45.360 --> 00:18:47.910
+where the new P's access link must point.
+
+360
+00:18:48.400 --> 00:18:52.390
+A procedure passed as a parameter carries an access link with it,
+
+361
+00:18:52.280 --> 00:18:54.030
+to its own surroundings.
+
+362
+00:18:54.160 --> 00:18:58.070
+When it's finally called, that link becomes the access link of its
+
+363
+00:18:58.000 --> 00:18:59.110
+new frame.
+
+364
+00:18:59.600 --> 00:19:03.830
+A display is an array, d one to d four here,
+
+365
+00:19:03.800 --> 00:19:07.190
+where d of i points to the most recent frame at depth
+
+366
+00:19:07.200 --> 00:19:07.950
+i.
+
+367
+00:19:08.080 --> 00:19:10.790
+A nonlocal is one array lookup away.
+
+368
+00:19:11.280 --> 00:19:14.230
+One way to keep it right is to save the whole display
+
+369
+00:19:14.160 --> 00:19:16.790
+on every call, which costs time.
+
+370
+00:19:17.120 --> 00:19:20.950
+A cheaper way, when no procedures are passed as parameters:
+
+371
+00:19:20.840 --> 00:19:24.870
+the callee at depth i saves only the old d of i,
+
+372
+00:19:24.760 --> 00:19:28.430
+in its own frame, and points d of i at itself.
+
+373
+00:19:28.560 --> 00:19:31.190
+On return, it puts the old one back.
+
+374
+00:19:33.100 --> 00:19:38.210
+Recursion reached Algol sixty through one clarifying sentence in its report.
+
+375
+00:19:38.380 --> 00:19:43.570
+Its consequence was immediate: several activations of one procedure can be live
+
+376
+00:19:43.500 --> 00:19:47.250
+at once, so variables can't all be placed before the run.
+
+377
+00:19:47.980 --> 00:19:53.050
+Dijkstra described displays in nineteen sixty, and Randell and Russell's Algol sixty
+
+378
+00:19:52.940 --> 00:19:56.290
+compiler of nineteen sixty-four used a stack,
+
+379
+00:19:56.260 --> 00:19:59.250
+displays, and arrays sized at run time.
+
+380
+00:19:59.767 --> 00:20:03.037
+So, a name reaches its value in three steps.
+
+381
+00:20:03.447 --> 00:20:06.957
+Scope matches it to a declaration, from the text.
+
+382
+00:20:06.967 --> 00:20:11.517
+Every call gets a fresh frame, with a location for each declaration.
+
+383
+00:20:11.447 --> 00:20:15.197
+And assignment changes the values while the program runs.
+
+384
+00:20:15.127 --> 00:20:17.117
+A frame for every call.
+
