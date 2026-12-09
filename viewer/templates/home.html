@@ -8,7 +8,7 @@
 {% for cat in cats %}
   <li><a class="card" href="{{ url_for('category', cat_slug=cat.slug) }}">
     <span class="body">
-      <span class="kicker">{{ cat.source }}</span>
+      <span class="kicker">{{ cat.scope }}</span>
       <span class="title">{{ cat.title }}</span>
       <span class="desc">{{ cat.blurb }}</span>
     </span>

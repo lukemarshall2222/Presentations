@@ -85,10 +85,19 @@ class Video:
 @dataclass
 class Chapter:
     slug: str
-    label: str     # "Chapter 1", "Chapters 1–2", "Topic"
+    label: str     # "Chapter 1", "Chapters 1–2", "Quick Start", "Paper", "Project"
     title: str
     videos: list[Video] = field(default_factory=list)
     problem_sets: list[Video] = field(default_factory=list)
+
+    @property
+    def numbers(self) -> list[int]:
+        """Book chapter numbers in the label ("Chapters 5–6" -> [5, 6])."""
+        m = re.search(r"Chapters? (\d+)(?:–(\d+))?", self.label)
+        if not m:
+            return []
+        a = int(m.group(1))
+        return list(range(a, int(m.group(2) or a) + 1))
 
     @property
     def shown_videos(self) -> list[Video]:
@@ -112,10 +121,41 @@ class Chapter:
 @dataclass
 class Category:
     slug: str
-    title: str
-    source: str    # authors, or what the topics are
+    title: str     # the book's title, or what the source is ("Creusot documentation")
+    scope_note: str  # what is covered, when the chapter labels can't say it; "" to work it out
     blurb: str
     chapters: list[Chapter]
+
+    @property
+    def scope(self) -> str:
+        """The kicker above the title: the chapters covered, then any papers and projects,
+        e.g. "Chapters 1–4, 6, 9" or "Getting Started, Overview · 1 paper"."""
+        shown = self.shown_chapters
+        parts: list[str] = []
+        if self.scope_note:
+            parts.append(self.scope_note)
+        else:
+            nums = sorted({n for c in shown for n in c.numbers})
+            if nums:
+                runs: list[list[int]] = []
+                for n in nums:
+                    if runs and n == runs[-1][-1] + 1:
+                        runs[-1].append(n)
+                    else:
+                        runs.append([n])
+                text = ", ".join(f"{r[0]}–{r[-1]}" if len(r) > 1 else str(r[0]) for r in runs)
+                chap = f"{'Chapters' if len(nums) > 1 else 'Chapter'} {text}"
+                if any(c.label.startswith("Introduction") for c in shown):
+                    chap = "Introduction and " + chap
+                parts.append(chap)
+            sections = [c.label for c in shown if not c.numbers and c.label not in ("Topic", "Paper", "Project")]
+            if sections:
+                parts.append(", ".join(sections))
+        for kind in ("Topic", "Paper", "Project"):
+            n = sum(c.label == kind for c in shown)
+            if n:
+                parts.append(f"{n} {kind.lower()}{'s' if n > 1 else ''}")
+        return " · ".join(parts)
 
     @property
     def shown_chapters(self) -> list[Chapter]:
@@ -133,7 +173,7 @@ class Category:
 V = Video
 CATEGORIES: list[Category] = [
     Category(
-        "type-theory", "Type Theory and Formal Proof", "Nederpelt & Geuvers",
+        "type-theory", "Type Theory and Formal Proof", "",
         "Lambda calculus from untyped terms to propositions as types.",
         [
             Chapter("ch1", "Chapter 1", "Untyped lambda calculus",
@@ -151,7 +191,7 @@ CATEGORIES: list[Category] = [
         ],
     ),
     Category(
-        "multivariable-calculus", "Multivariable Calculus with Applications", "Lax & Terrell",
+        "multivariable-calculus", "Multivariable Calculus with Applications", "",
         "Vectors, matrices and functions of several variables, with every odd problem worked.",
         [
             Chapter("ch1", "Chapter 1", "Vectors and matrices",
@@ -168,7 +208,7 @@ CATEGORIES: list[Category] = [
         ],
     ),
     Category(
-        "autonomous-systems", "Verification of Autonomous Systems", "Redfield et al.",
+        "autonomous-systems", "Verification of Autonomous Systems", "",
         "Why autonomy is hard to verify, the open challenges, and how to assure, specify and compare it.",
         [
             Chapter("ch1", "Chapter 1", "Introduction",
@@ -184,7 +224,7 @@ CATEGORIES: list[Category] = [
         ],
     ),
     Category(
-        "embedded-robotics", "Introduction to Embedded Systems and Robotics", "Kakoty, Goswami & Vinjamuri",
+        "embedded-robotics", "Introduction to Embedded Systems and Robotics", "",
         "From Chip to Grip: how a robot senses, thinks and moves.",
         [
             Chapter("ch1-2", "Chapters 1–2", "Embedded systems and robots",
@@ -202,7 +242,7 @@ CATEGORIES: list[Category] = [
         ],
     ),
     Category(
-        "functional-lean", "Functional Programming in Lean", "Christiansen",
+        "functional-lean", "Functional Programming in Lean", "",
         "Programming in Lean from the ground up.",
         [
             Chapter("ch1", "Introduction and Chapter 1", "Getting to know Lean",
@@ -213,7 +253,7 @@ CATEGORIES: list[Category] = [
         ],
     ),
     Category(
-        "aeneas", "Aeneas", "AeneasVerif documentation · Ho & Protzenko, ICFP 2022",
+        "aeneas", "Aeneas documentation", "",
         "Verifying Rust by translating it to pure code with Charon and Aeneas: how to use it, and why it works.",
         [
             Chapter("getting-started", "Getting Started", "From Rust to a first proof",
@@ -225,7 +265,7 @@ CATEGORIES: list[Category] = [
         ],
     ),
     Category(
-        "creusot", "Creusot", "Creusot user guide",
+        "creusot", "Creusot documentation", "",
         "Verifying Rust with contracts: write what a function promises, then let cargo creusot and automatic provers check it.",
         [
             Chapter("quick-start", "Quick Start", "A first proof",
@@ -241,7 +281,7 @@ CATEGORIES: list[Category] = [
         ],
     ),
     Category(
-        "verified-rust", "Verified Rust", "Verus guide: tutorial and reference",
+        "verified-rust", "Verus documentation", "Tutorial and reference",
         "Writing Rust that is proved correct with Verus: specifications, proofs, the SMT solver, and the Rust it covers.",
         [
             Chapter("getting-started", "Part 1", "Getting started and the three kinds of code",
@@ -265,7 +305,7 @@ CATEGORIES: list[Category] = [
         ],
     ),
     Category(
-        "model-checked-rust", "Model-Checked Rust", "Kani book: getting started, tutorial and reference",
+        "model-checked-rust", "Kani documentation", "Getting started, tutorial and reference",
         "Checking Rust for every possible input with the Kani model checker: harnesses, verdicts, bounds, and the stand-ins that reach past them.",
         [
             Chapter("using-kani", "Part 1", "Using Kani and reading its results",
@@ -281,7 +321,7 @@ CATEGORIES: list[Category] = [
         ],
     ),
     Category(
-        "purpose-built", "Purpose-Built", "White, Making Embedded Systems (2nd ed.), chapters 1–5",
+        "purpose-built", "Making Embedded Systems", "",
         "Writing software for embedded systems: diagrams and interfaces, datasheets and the bench, registers and buttons, timers and interrupts.",
         [
             Chapter("ch1", "Chapter 1", "Introduction",
@@ -304,7 +344,7 @@ CATEGORIES: list[Category] = [
         ],
     ),
     Category(
-        "intro-ml", "Machine Learning", "Alpaydın, Introduction to Machine Learning (4th ed.)",
+        "intro-ml", "Introduction to Machine Learning", "",
         "From estimating a distribution to reducing dimensions: the methods, why they work, and where they break.",
         [
             Chapter("ch1", "Chapter 1", "Introduction",
@@ -333,7 +373,7 @@ CATEGORIES: list[Category] = [
         ],
     ),
     Category(
-        "programming-languages", "Programming Languages: Concepts and Constructs", "Sethi, 2nd ed.",
+        "programming-languages", "Programming Languages: Concepts and Constructs", "",
         "What programming languages are for, how a program reaches the machine, how a language's syntax is described, and how statements structure control flow.",
         [
             Chapter("ch1", "Chapter 1", "The role of programming languages",
@@ -349,7 +389,7 @@ CATEGORIES: list[Category] = [
         ],
     ),
     Category(
-        "rust-book", "The Rust Programming Language", "Klabnik, Nichols & Krycho, 3rd ed. (Rust 1.85, edition 2024)",
+        "rust-book", "The Rust Programming Language", "",
         "Rust from the first install to structs: Cargo, a first program, the core language, ownership and borrowing, and methods.",
         [
             Chapter("ch1", "Chapter 1", "Getting started",
@@ -370,19 +410,19 @@ CATEGORIES: list[Category] = [
         ],
     ),
     Category(
-        "verifying-software", "Verifying Software", "Papers, tools and a verified kernel",
+        "verifying-software", "Verifying Software", "",
         "How programs are checked, a paper on checking chatbots, the IronOxide kernel, and proof coverage for Verus.",
         [
             Chapter("ways-to-verify", "Topic", "Ways to verify programs",
                     [V("three-ways-to-trust-code", "Three Ways to Trust Code", "Model checkers vs deductive verifiers vs proof assistants", "proving-programs")]),
-            Chapter("arc-paper", "Topic", "Automated Reasoning checks (the ARc paper)",
+            Chapter("arc-paper", "Paper", "Automated Reasoning checks (the ARc paper)",
                     [V("checking-the-chatbot", "Checking the Chatbot", "The ARc paper, arXiv 2511.09008 v2", "checking-the-chatbot")]),
-            Chapter("ironoxide", "Topic", "The IronOxide kernel",
+            Chapter("ironoxide", "Project", "The IronOxide kernel",
                     [V("never-late", "Never Late", "The tutorial: a Ravenscar-style Rust kernel for Cortex-M4", "never-late"),
                      V("checked-twice", "Checked Twice", "What IronOxide proves, and what its hardware rig tests", "checked-twice"),
                      V("inside-ironoxide", "Inside IronOxide", "Every component, the build pipeline, and the full tutorial, with animated diagrams (rendered video, 1 h 41 min)", "inside-ironoxide"),
                      V("never-twice", "Never Twice", "116 defects found while building IronOxide: how each was found, how it was fixed, and what stops it coming back (rendered video)", "never-twice")]),
-            Chapter("verus-cov", "Topic", "Proof coverage for Verus",
+            Chapter("verus-cov", "Project", "Proof coverage for Verus",
                     [V("what-the-proof-used", "What the Proof Used", "verus-cov: which lines a proof needed, and where it stops", "verus-cov")]),
         ],
     ),
