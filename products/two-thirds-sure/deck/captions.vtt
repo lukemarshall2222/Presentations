@@ -1,0 +1,1306 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:01.590
+A coin goes up.
+
+2
+00:00:01.640 --> 00:00:03.230
+Heads, or tails?
+
+3
+00:00:03.320 --> 00:00:04.710
+Nobody can say.
+
+4
+00:00:04.840 --> 00:00:07.790
+That's why we toss coins, buy lottery tickets,
+
+5
+00:00:07.720 --> 00:00:09.110
+and get insurance.
+
+6
+00:00:09.240 --> 00:00:12.670
+And yet nothing about the toss is truly random.
+
+7
+00:00:12.840 --> 00:00:15.950
+Know the coin's exact shape, where it starts,
+
+8
+00:00:15.880 --> 00:00:17.950
+the force and direction of the flick,
+
+9
+00:00:17.880 --> 00:00:20.710
+and where and how it's caught, and you could work out the
+
+10
+00:00:20.600 --> 00:00:22.670
+result before it lands.
+
+11
+00:00:23.167 --> 00:00:25.037
+We never know all of that.
+
+12
+00:00:25.167 --> 00:00:27.637
+So we do the next best thing:
+
+13
+00:00:27.567 --> 00:00:31.557
+we treat the outcome as random, and reason with probabilities.
+
+14
+00:00:32.047 --> 00:00:36.157
+This video is about deciding well when you can't know for sure.
+
+15
+00:00:36.287 --> 00:00:37.717
+Which class to choose.
+
+16
+00:00:37.967 --> 00:00:39.717
+What a mistake would cost.
+
+17
+00:00:39.967 --> 00:00:41.877
+When to refuse to decide.
+
+18
+00:00:42.127 --> 00:00:45.957
+And, from the same probabilities, which things go together.
+
+19
+00:00:46.447 --> 00:00:48.197
+Let's start with the coin.
+
+20
+00:00:50.100 --> 00:00:53.450
+Call the outcome we see x: the observable.
+
+21
+00:00:53.780 --> 00:00:57.130
+Call everything that decides it, but that we can't see,
+
+22
+00:00:57.060 --> 00:00:59.930
+z: the unobservable variables.
+
+23
+00:01:00.100 --> 00:01:03.210
+In reality, x is a fixed function of them.
+
+24
+00:01:03.540 --> 00:01:05.530
+x equals f of z.
+
+25
+00:01:05.860 --> 00:01:09.370
+But z is hidden from us, so we can't model f.
+
+26
+00:01:09.460 --> 00:01:12.810
+Instead, we model x as a random variable,
+
+27
+00:01:12.780 --> 00:01:15.210
+drawn from a probability distribution.
+
+28
+00:01:15.140 --> 00:01:18.410
+The randomness stands in for the knowledge we lack.
+
+29
+00:01:18.380 --> 00:01:20.730
+Maybe the process is deterministic.
+
+30
+00:01:20.660 --> 00:01:23.290
+To us, it behaves as if it weren't.
+
+31
+00:01:23.800 --> 00:01:27.390
+Let X be one for heads, and zero for tails.
+
+32
+00:01:27.720 --> 00:01:30.590
+A variable like this is called Bernoulli:
+
+33
+00:01:30.520 --> 00:01:35.790
+it's one with probability p, and zero with probability one minus p.
+
+34
+00:01:35.960 --> 00:01:38.510
+If we know p, prediction is easy.
+
+35
+00:01:38.600 --> 00:01:41.390
+Say heads if p is above one half.
+
+36
+00:01:41.480 --> 00:01:44.910
+Choosing the more likely outcome keeps the chance of error,
+
+37
+00:01:44.840 --> 00:01:47.310
+one minus the probability of our choice,
+
+38
+00:01:47.240 --> 00:01:48.910
+as small as it can be.
+
+39
+00:01:49.080 --> 00:01:52.030
+If p is below one half, say tails.
+
+40
+00:01:52.120 --> 00:01:55.550
+And for a fair coin, where p is exactly one half,
+
+41
+00:01:55.440 --> 00:01:57.710
+there's nothing better to do than guess,
+
+42
+00:01:57.640 --> 00:01:59.550
+or toss a coin of your own.
+
+43
+00:02:00.067 --> 00:02:01.977
+Usually we don't know p.
+
+44
+00:02:02.307 --> 00:02:04.497
+That's where statistics comes in.
+
+45
+00:02:04.627 --> 00:02:07.817
+We have a sample, the outcomes of past tosses,
+
+46
+00:02:07.747 --> 00:02:09.817
+and we estimate p from it.
+
+47
+00:02:09.987 --> 00:02:14.537
+Nine tosses: heads, heads, heads, tails, heads,
+
+48
+00:02:14.627 --> 00:02:17.377
+tails, tails, heads, heads.
+
+49
+00:02:17.507 --> 00:02:20.057
+The estimate is the fraction of heads:
+
+50
+00:02:19.987 --> 00:02:22.737
+six out of nine, which is two thirds.
+
+51
+00:02:22.867 --> 00:02:25.977
+With that estimate we'd predict heads every time,
+
+52
+00:02:25.867 --> 00:02:28.537
+and expect to be wrong about a third of the time.
+
+53
+00:02:30.433 --> 00:02:33.383
+A bank has past customers who were low-risk,
+
+54
+00:02:33.393 --> 00:02:36.423
+because they paid back their loans, or high-risk,
+
+55
+00:02:36.353 --> 00:02:37.863
+because they didn't.
+
+56
+00:02:37.793 --> 00:02:40.823
+It wants to learn the class "high-risk customer",
+
+57
+00:02:40.713 --> 00:02:43.863
+so it can accept or reject new applicants.
+
+58
+00:02:43.793 --> 00:02:46.983
+It observes two things it believes are informative:
+
+59
+00:02:46.913 --> 00:02:49.383
+yearly income, and savings.
+
+60
+00:02:49.313 --> 00:02:51.863
+Everything else, like the state of the economy,
+
+61
+00:02:51.793 --> 00:02:55.543
+or the applicant's plans and character, would settle the question,
+
+62
+00:02:55.473 --> 00:02:57.303
+but can't be observed.
+
+63
+00:02:57.273 --> 00:03:01.303
+So each applicant is two numbers, and whether they default is,
+
+64
+00:03:01.193 --> 00:03:04.103
+to the bank, a Bernoulli variable C,
+
+65
+00:03:04.033 --> 00:03:06.903
+with C equal to one for high risk.
+
+66
+00:03:06.833 --> 00:03:10.023
+Its probability now depends on what we can see:
+
+67
+00:03:09.953 --> 00:03:14.263
+the probability of high risk, given this income and these savings.
+
+68
+00:03:14.767 --> 00:03:19.477
+When an application arrives, choose high risk if its probability is greater
+
+69
+00:03:19.407 --> 00:03:23.557
+than the probability of low risk, and low risk otherwise.
+
+70
+00:03:23.727 --> 00:03:25.717
+Since the two add up to one,
+
+71
+00:03:25.647 --> 00:03:28.997
+that's the same as asking whether the probability of high risk is
+
+72
+00:03:28.927 --> 00:03:30.517
+above one half.
+
+73
+00:03:30.687 --> 00:03:32.677
+Here, high risk wins.
+
+74
+00:03:32.767 --> 00:03:34.437
+Here, low risk does.
+
+75
+00:03:34.687 --> 00:03:37.397
+And here, high risk, just.
+
+76
+00:03:37.567 --> 00:03:41.317
+The probability of error is one minus the larger of the two.
+
+77
+00:03:41.727 --> 00:03:45.077
+It's the coin again, except that the chance now depends on the
+
+78
+00:03:45.007 --> 00:03:46.037
+inputs.
+
+79
+00:03:46.207 --> 00:03:49.717
+So the question is: how do we get that probability?
+
+80
+00:03:51.633 --> 00:03:55.463
+Bayes' rule builds that probability from three pieces.
+
+81
+00:03:55.633 --> 00:03:59.863
+The first is the prior: the chance that a customer is high-risk
+
+82
+00:03:59.873 --> 00:04:02.263
+before we look at their income or savings.
+
+83
+00:04:02.673 --> 00:04:06.903
+It's simply the share of high-risk customers among all customers:
+
+84
+00:04:06.833 --> 00:04:08.263
+say, twenty percent.
+
+85
+00:04:08.753 --> 00:04:11.703
+The priors of the two classes add up to one.
+
+86
+00:04:12.200 --> 00:04:15.150
+The second piece is the class likelihood:
+
+87
+00:04:15.080 --> 00:04:18.430
+how likely this income is among high-risk customers,
+
+88
+00:04:18.400 --> 00:04:19.950
+and among low-risk ones.
+
+89
+00:04:20.360 --> 00:04:23.230
+It's what the data tells us about each class.
+
+90
+00:04:23.400 --> 00:04:27.630
+The third is the evidence: how likely this input is at all,
+
+91
+00:04:27.560 --> 00:04:28.950
+high-risk or not.
+
+92
+00:04:29.160 --> 00:04:31.950
+Weight each class's likelihood by its prior,
+
+93
+00:04:31.880 --> 00:04:33.030
+and add them up.
+
+94
+00:04:33.160 --> 00:04:35.230
+We write a small p for these,
+
+95
+00:04:35.200 --> 00:04:38.910
+because income is a measurement, and a capital P for the chance
+
+96
+00:04:38.800 --> 00:04:39.870
+of a class.
+
+97
+00:04:40.367 --> 00:04:42.037
+Now put the pieces together.
+
+98
+00:04:42.447 --> 00:04:46.037
+The posterior is the prior, times the likelihood,
+
+99
+00:04:46.007 --> 00:04:47.797
+divided by the evidence.
+
+100
+00:04:47.967 --> 00:04:51.237
+It's what we believe about the class after seeing the input.
+
+101
+00:04:51.727 --> 00:04:55.557
+Dividing by the evidence makes the posteriors of the two classes add
+
+102
+00:04:55.487 --> 00:04:56.277
+up to one.
+
+103
+00:04:56.767 --> 00:04:59.317
+Where the priors and likelihoods come from,
+
+104
+00:04:59.287 --> 00:05:02.117
+estimating them from data, is a separate problem.
+
+105
+00:05:02.447 --> 00:05:04.597
+Here, we assume we know them.
+
+106
+00:05:05.100 --> 00:05:05.970
+Try this one.
+
+107
+00:05:05.900 --> 00:05:09.450
+A disease affects one person in a million.
+
+108
+00:05:09.580 --> 00:05:13.010
+A test catches it ninety-nine times in a hundred,
+
+109
+00:05:12.940 --> 00:05:16.450
+but it's also positive for one healthy person in a thousand.
+
+110
+00:05:16.940 --> 00:05:19.170
+Your test comes back positive.
+
+111
+00:05:19.340 --> 00:05:22.370
+Roughly how likely is it that you have the disease?
+
+112
+00:05:26.259 --> 00:05:28.369
+Picture a million people.
+
+113
+00:05:28.259 --> 00:05:31.422
+About a thousand healthy people test positive.
+
+114
+00:05:31.326 --> 00:05:33.929
+And the one sick person, almost certainly,
+
+115
+00:05:33.859 --> 00:05:35.129
+does too.
+
+116
+00:05:35.139 --> 00:05:38.529
+So among about a thousand and one positive results,
+
+117
+00:05:38.419 --> 00:05:42.369
+one is the disease: about one in a thousand.
+
+118
+00:05:42.259 --> 00:05:44.769
+Bayes' rule gives the same answer.
+
+119
+00:05:44.659 --> 00:05:48.756
+The positive test made the disease a thousand times more likely,
+
+120
+00:05:48.632 --> 00:05:51.169
+and it's still very unlikely.
+
+121
+00:05:51.059 --> 00:05:54.329
+The tiny prior outweighs the accurate test.
+
+122
+00:05:56.233 --> 00:06:00.463
+In general there are K classes, which don't overlap and cover every
+
+123
+00:06:00.393 --> 00:06:01.223
+case.
+
+124
+00:06:01.353 --> 00:06:04.143
+A digit reader, for instance, has ten.
+
+125
+00:06:04.313 --> 00:06:07.743
+Each class has a prior, and the priors add up to one.
+
+126
+00:06:08.153 --> 00:06:12.143
+Each class's posterior is its likelihood times its prior,
+
+127
+00:06:12.073 --> 00:06:15.103
+divided by the same total for all the classes together.
+
+128
+00:06:15.593 --> 00:06:19.543
+For the fewest errors, choose the class with the highest posterior.
+
+129
+00:06:19.673 --> 00:06:21.743
+That's the Bayes' classifier.
+
+130
+00:06:23.633 --> 00:06:26.663
+So far, every mistake has counted the same.
+
+131
+00:06:26.993 --> 00:06:28.983
+For the bank, they don't.
+
+132
+00:06:29.153 --> 00:06:33.143
+Accepting a good customer earns money, and turning away a bad one
+
+133
+00:06:33.073 --> 00:06:34.183
+avoids a loss.
+
+134
+00:06:34.513 --> 00:06:38.903
+But wrongly accepting an applicant who defaults may cost far more than
+
+135
+00:06:38.873 --> 00:06:41.063
+wrongly turning away one who'd have paid.
+
+136
+00:06:41.633 --> 00:06:46.343
+In medical diagnosis, or earthquake prediction, the two kinds of mistake are
+
+137
+00:06:46.313 --> 00:06:48.023
+even further from equal.
+
+138
+00:06:48.533 --> 00:06:50.923
+Call deciding a class an action.
+
+139
+00:06:51.333 --> 00:06:54.203
+The loss of each action, for each true class,
+
+140
+00:06:54.133 --> 00:06:57.083
+goes in a table: one row per action,
+
+141
+00:06:57.013 --> 00:06:59.123
+one column per true class.
+
+142
+00:06:59.253 --> 00:07:01.243
+Being right costs nothing.
+
+143
+00:07:01.813 --> 00:07:05.283
+Now take an input, and the posteriors of its classes.
+
+144
+00:07:05.413 --> 00:07:08.763
+The expected risk of an action is its loss for each true
+
+145
+00:07:08.693 --> 00:07:11.803
+class, weighted by how likely that class is,
+
+146
+00:07:11.733 --> 00:07:12.603
+and added up.
+
+147
+00:07:13.013 --> 00:07:15.403
+Choose the action with the least risk.
+
+148
+00:07:15.900 --> 00:07:21.330
+Suppose every correct decision costs zero, and every error costs one.
+
+149
+00:07:21.740 --> 00:07:24.050
+That's called the zero-one loss.
+
+150
+00:07:24.220 --> 00:07:28.370
+Then the risk of choosing a class is everything except that class's
+
+151
+00:07:28.300 --> 00:07:31.730
+own posterior: one minus its posterior.
+
+152
+00:07:32.220 --> 00:07:36.210
+So minimizing risk means choosing the most probable class:
+
+153
+00:07:36.100 --> 00:07:37.970
+the Bayes' classifier again.
+
+154
+00:07:38.140 --> 00:07:39.650
+But that's a special case.
+
+155
+00:07:39.980 --> 00:07:45.250
+Real applications rarely have symmetric losses, and going from posteriors to risks
+
+156
+00:07:45.260 --> 00:07:47.330
+is only a small extra step.
+
+157
+00:07:47.833 --> 00:07:48.863
+Your turn.
+
+158
+00:07:48.953 --> 00:07:50.263
+Two classes.
+
+159
+00:07:50.393 --> 00:07:53.383
+Wrongly choosing class one costs ten.
+
+160
+00:07:53.513 --> 00:07:56.583
+Wrongly choosing class two costs five.
+
+161
+00:07:56.713 --> 00:07:58.903
+Being right costs nothing.
+
+162
+00:07:59.113 --> 00:08:02.463
+How probable must class one be before you choose it?
+
+163
+00:08:06.354 --> 00:08:10.744
+Choosing class one risks ten times the chance that it's wrong.
+
+164
+00:08:10.754 --> 00:08:14.504
+Choosing class two risks five times the chance that class one is
+
+165
+00:08:14.794 --> 00:08:15.424
+right.
+
+166
+00:08:15.314 --> 00:08:17.584
+They balance at two thirds.
+
+167
+00:08:17.474 --> 00:08:20.264
+Below two thirds, choose class two.
+
+168
+00:08:20.194 --> 00:08:22.584
+Above it, choose class one.
+
+169
+00:08:22.514 --> 00:08:26.944
+With equal costs, the boundary would sit where the two posteriors cross,
+
+170
+00:08:26.834 --> 00:08:28.371
+at one half.
+
+171
+00:08:28.327 --> 00:08:31.504
+Because the expensive mistake is choosing class one,
+
+172
+00:08:31.394 --> 00:08:33.984
+you choose it only when you're quite sure,
+
+173
+00:08:33.874 --> 00:08:36.424
+and the boundary moves into its territory.
+
+174
+00:08:38.333 --> 00:08:42.083
+A digit reader on postal codes that misreads a digit sends the
+
+175
+00:08:42.013 --> 00:08:43.803
+envelope to the wrong city.
+
+176
+00:08:43.933 --> 00:08:47.963
+So if it's unsure, a person should read the code instead.
+
+177
+00:08:48.093 --> 00:08:50.723
+A person is slower and costs more,
+
+178
+00:08:50.693 --> 00:08:52.403
+but is more likely to be right.
+
+179
+00:08:52.813 --> 00:08:57.043
+So add an action: reject, also called doubt.
+
+180
+00:08:57.213 --> 00:09:00.723
+Right answers cost zero, errors cost one,
+
+181
+00:09:00.653 --> 00:09:04.563
+and a reject costs lambda, somewhere between zero and one.
+
+182
+00:09:04.893 --> 00:09:08.203
+The risk of rejecting is lambda, whatever the class.
+
+183
+00:09:08.253 --> 00:09:12.003
+The risk of choosing a class is one minus its posterior.
+
+184
+00:09:12.173 --> 00:09:16.643
+So: choose the most probable class if its posterior is above one
+
+185
+00:09:16.573 --> 00:09:17.523
+minus lambda.
+
+186
+00:09:17.773 --> 00:09:19.203
+Otherwise, reject.
+
+187
+00:09:19.693 --> 00:09:22.643
+If lambda were zero, rejecting would be free,
+
+188
+00:09:22.573 --> 00:09:24.163
+and we'd always reject.
+
+189
+00:09:24.253 --> 00:09:27.283
+If it were one or more, a reject would cost as much
+
+190
+00:09:27.213 --> 00:09:29.603
+as an error, and we'd never reject.
+
+191
+00:09:30.100 --> 00:09:34.010
+Back to the loss table, now with a reject that costs one.
+
+192
+00:09:34.500 --> 00:09:37.970
+Rejecting carries a risk of one, whatever happens.
+
+193
+00:09:38.100 --> 00:09:42.450
+Choose class one only when its posterior is above nine tenths.
+
+194
+00:09:42.580 --> 00:09:47.450
+Choose class two only when class one's posterior is below one fifth.
+
+195
+00:09:47.540 --> 00:09:49.370
+In between, reject.
+
+196
+00:09:49.700 --> 00:09:53.290
+Around the boundary, where the classes are closest to a tie,
+
+197
+00:09:53.220 --> 00:09:55.330
+there's now a band of doubt.
+
+198
+00:09:55.540 --> 00:09:59.450
+The same idea can be chained: a cascade of deciders,
+
+199
+00:09:59.380 --> 00:10:02.410
+each costlier and more accurate than the last,
+
+200
+00:10:02.340 --> 00:10:04.810
+each passing its rejects to the next.
+
+201
+00:10:06.700 --> 00:10:09.570
+Every rule so far has the same shape.
+
+202
+00:10:09.660 --> 00:10:13.170
+Give each class a score, called a discriminant function,
+
+203
+00:10:13.100 --> 00:10:15.490
+and choose the class with the highest score.
+
+204
+00:10:15.580 --> 00:10:17.730
+The score can be minus the risk,
+
+205
+00:10:17.660 --> 00:10:20.450
+so the highest score means the lowest risk.
+
+206
+00:10:20.540 --> 00:10:23.690
+Under zero-one loss, it can be the posterior.
+
+207
+00:10:23.740 --> 00:10:26.690
+And since the evidence is the same for every class,
+
+208
+00:10:26.620 --> 00:10:29.650
+it can simply be the likelihood times the prior.
+
+209
+00:10:29.740 --> 00:10:31.170
+The scores change.
+
+210
+00:10:31.180 --> 00:10:32.850
+The decisions don't.
+
+211
+00:10:33.367 --> 00:10:38.237
+In two dimensions, with three classes, the scores divide the input space
+
+212
+00:10:38.167 --> 00:10:43.277
+into decision regions: one per class, the inputs where that class's score
+
+213
+00:10:43.207 --> 00:10:44.117
+wins.
+
+214
+00:10:44.247 --> 00:10:48.637
+Between them run the decision boundaries, where the top scores tie.
+
+215
+00:10:48.567 --> 00:10:52.157
+With a reject option, a region of doubt can sit between the
+
+216
+00:10:52.287 --> 00:10:53.197
+classes.
+
+217
+00:10:53.127 --> 00:10:56.397
+An input's decision is simply the region it falls in.
+
+218
+00:10:56.900 --> 00:11:00.170
+With two classes, one function is enough:
+
+219
+00:11:00.100 --> 00:11:02.250
+the first score minus the second.
+
+220
+00:11:02.580 --> 00:11:06.410
+Choose class one if it's positive, and class two otherwise.
+
+221
+00:11:06.820 --> 00:11:10.090
+A two-class classifier is called a dichotomizer.
+
+222
+00:11:10.420 --> 00:11:13.610
+One for three or more classes is a polychotomizer.
+
+223
+00:11:14.100 --> 00:11:17.290
+The two classes can also be compared as a ratio.
+
+224
+00:11:17.380 --> 00:11:20.890
+The ratio of the posteriors is the likelihood ratio,
+
+225
+00:11:20.940 --> 00:11:22.730
+times the ratio of the priors.
+
+226
+00:11:23.060 --> 00:11:26.090
+Take logs, and the product becomes a sum:
+
+227
+00:11:26.020 --> 00:11:28.890
+the log odds is the log likelihood ratio,
+
+228
+00:11:28.900 --> 00:11:30.650
+plus the log prior ratio.
+
+229
+00:11:31.060 --> 00:11:34.410
+When the priors are equal, the prior term vanishes,
+
+230
+00:11:34.300 --> 00:11:36.890
+and the likelihood ratio decides alone.
+
+231
+00:11:38.800 --> 00:11:42.030
+The same conditional probabilities have another use.
+
+232
+00:11:42.160 --> 00:11:45.990
+An association rule, X then Y, says:
+
+233
+00:11:46.080 --> 00:11:48.870
+people who buy X also buy Y.
+
+234
+00:11:49.440 --> 00:11:52.790
+X is the antecedent, and Y is the consequent.
+
+235
+00:11:53.200 --> 00:11:57.430
+Finding such rules in shopping data is called basket analysis.
+
+236
+00:11:57.600 --> 00:11:59.270
+Here are six baskets.
+
+237
+00:11:59.760 --> 00:12:02.030
+Milk, bananas and chocolate.
+
+238
+00:12:02.160 --> 00:12:03.550
+Milk and chocolate.
+
+239
+00:12:03.680 --> 00:12:05.230
+Milk and bananas.
+
+240
+00:12:05.360 --> 00:12:06.150
+Chocolate.
+
+241
+00:12:06.160 --> 00:12:06.950
+Chocolate.
+
+242
+00:12:06.960 --> 00:12:08.390
+And milk and chocolate.
+
+243
+00:12:08.800 --> 00:12:11.750
+Take the rule: milk, then bananas.
+
+244
+00:12:12.267 --> 00:12:16.417
+Its support is the share of all baskets that hold both:
+
+245
+00:12:16.427 --> 00:12:17.777
+two of six.
+
+246
+00:12:17.947 --> 00:12:20.577
+Support says whether a rule matters at all.
+
+247
+00:12:20.827 --> 00:12:23.857
+A strong rule about three customers is worthless.
+
+248
+00:12:24.347 --> 00:12:29.057
+Its confidence is the share of milk baskets that also hold bananas:
+
+249
+00:12:28.987 --> 00:12:30.337
+two of four.
+
+250
+00:12:30.507 --> 00:12:34.617
+Turn it around, bananas then milk, and it's two of two.
+
+251
+00:12:34.747 --> 00:12:37.457
+Only half the milk buyers buy bananas,
+
+252
+00:12:37.387 --> 00:12:40.097
+but everyone who buys bananas buys milk.
+
+253
+00:12:40.667 --> 00:12:45.537
+Lift divides the confidence by how common the consequent is anyway.
+
+254
+00:12:45.627 --> 00:12:48.657
+Near one, the two items look independent.
+
+255
+00:12:48.827 --> 00:12:52.097
+Above one, the first makes the second more likely,
+
+256
+00:12:52.027 --> 00:12:54.177
+and below one, less.
+
+257
+00:12:54.107 --> 00:12:57.937
+Milk then bananas has a lift of one and a half.
+
+258
+00:12:57.867 --> 00:13:01.617
+A company sets a minimum support and a minimum confidence,
+
+259
+00:13:01.547 --> 00:13:05.057
+and searches its database for every rule above both.
+
+260
+00:13:05.567 --> 00:13:06.357
+Try this.
+
+261
+00:13:06.847 --> 00:13:10.437
+Three of the four milk buyers also bought chocolate:
+
+262
+00:13:10.367 --> 00:13:12.677
+a confidence of three quarters.
+
+263
+00:13:12.847 --> 00:13:15.637
+Does buying milk make chocolate more likely?
+
+264
+00:13:19.516 --> 00:13:24.426
+Look at everyone: five of the six customers bought chocolate anyway.
+
+265
+00:13:24.316 --> 00:13:28.106
+The lift is three quarters, divided by five sixths:
+
+266
+00:13:27.996 --> 00:13:30.866
+zero point nine, just below one.
+
+267
+00:13:30.796 --> 00:13:34.826
+Milk buyers are slightly less likely than average to buy chocolate.
+
+268
+00:13:34.716 --> 00:13:37.546
+High confidence alone doesn't show a link.
+
+269
+00:13:37.436 --> 00:13:40.746
+Bananas then milk, with a lift of one and a half,
+
+270
+00:13:40.636 --> 00:13:41.346
+does.
+
+271
+00:13:43.233 --> 00:13:47.143
+A real sales database is huge, so the rules have to be
+
+272
+00:13:47.153 --> 00:13:49.463
+found in a few passes over it.
+
+273
+00:13:49.353 --> 00:13:53.223
+An algorithm called Apriori works in two steps.
+
+274
+00:13:53.273 --> 00:13:58.263
+First, it finds the frequent itemsets: sets of items with enough support.
+
+275
+00:13:58.153 --> 00:14:02.103
+The key fact is that adding an item can never increase support,
+
+276
+00:14:02.033 --> 00:14:05.223
+so a set can be frequent only if all of its subsets
+
+277
+00:14:05.193 --> 00:14:05.943
+are.
+
+278
+00:14:05.873 --> 00:14:07.943
+It works level by level.
+
+279
+00:14:07.873 --> 00:14:10.183
+One pass counts single items.
+
+280
+00:14:10.073 --> 00:14:13.303
+The next counts pairs built from frequent items,
+
+281
+00:14:13.273 --> 00:14:16.343
+then triples from frequent pairs, and so on.
+
+282
+00:14:16.273 --> 00:14:18.663
+With a minimum support of two baskets,
+
+283
+00:14:18.593 --> 00:14:22.663
+bananas with chocolate isn't frequent, so the triple that contains it is
+
+284
+00:14:22.593 --> 00:14:24.103
+never even counted.
+
+285
+00:14:24.033 --> 00:14:25.383
+Two passes.
+
+286
+00:14:25.273 --> 00:14:28.543
+If the largest frequent itemset has n items,
+
+287
+00:14:28.433 --> 00:14:30.743
+it takes at most n plus one.
+
+288
+00:14:31.233 --> 00:14:35.463
+Second, it turns each frequent itemset into rules,
+
+289
+00:14:35.393 --> 00:14:38.983
+by splitting its items between antecedent and consequent,
+
+290
+00:14:38.913 --> 00:14:41.143
+and keeping the rules with enough confidence.
+
+291
+00:14:41.633 --> 00:14:43.943
+Milk then chocolate passes.
+
+292
+00:14:44.033 --> 00:14:46.103
+Chocolate then milk doesn't.
+
+293
+00:14:46.193 --> 00:14:48.183
+Bananas then milk passes.
+
+294
+00:14:48.513 --> 00:14:51.103
+Milk then bananas doesn't.
+
+295
+00:14:51.473 --> 00:14:54.623
+Rules with more items in the consequent are more specific,
+
+296
+00:14:54.593 --> 00:14:58.423
+and more useful, and the same kind of pruning works here.
+
+297
+00:14:58.513 --> 00:15:02.463
+Moving an item from the consequent into the antecedent can never lower
+
+298
+00:15:02.593 --> 00:15:03.303
+confidence.
+
+299
+00:15:03.313 --> 00:15:06.263
+So moving one the other way can never raise it,
+
+300
+00:15:06.193 --> 00:15:09.543
+and a rule with two items in its consequent can be confident
+
+301
+00:15:09.633 --> 00:15:12.183
+only if both of its one-item versions are.
+
+302
+00:15:12.700 --> 00:15:15.890
+A rule records that two things go together,
+
+303
+00:15:15.820 --> 00:15:17.970
+not that one causes the other.
+
+304
+00:15:18.140 --> 00:15:20.530
+Often a hidden variable explains it.
+
+305
+00:15:20.940 --> 00:15:25.410
+People who buy baby food, diapers and milk together most likely have
+
+306
+00:15:25.340 --> 00:15:26.370
+a baby at home.
+
+307
+00:15:26.860 --> 00:15:31.090
+One hidden cause is a simpler explanation than three links among the
+
+308
+00:15:31.020 --> 00:15:32.130
+items.
+
+309
+00:15:32.460 --> 00:15:36.850
+By the late twenty-tens this had grown into recommendation systems.
+
+310
+00:15:37.020 --> 00:15:39.970
+Picture a table of customers by items:
+
+311
+00:15:39.900 --> 00:15:44.050
+huge, and mostly empty, because each customer buys only a few of
+
+312
+00:15:43.980 --> 00:15:44.290
+them.
+
+313
+00:15:44.780 --> 00:15:46.690
+But people don't shop at random.
+
+314
+00:15:47.020 --> 00:15:50.210
+A few hidden factors, like having a baby,
+
+315
+00:15:50.140 --> 00:15:54.450
+explain much of what they buy, so a much smaller description captures
+
+316
+00:15:54.380 --> 00:15:55.330
+the table.
+
+317
+00:15:57.233 --> 00:16:00.983
+People have long looked for certainty in strange places:
+
+318
+00:16:00.913 --> 00:16:03.783
+stars, crystal balls, coffee cups.
+
+319
+00:16:04.353 --> 00:16:08.583
+Reasoning from evidence with probability is only a few hundred years old.
+
+320
+00:16:08.913 --> 00:16:11.463
+The coin is still random to us.
+
+321
+00:16:11.633 --> 00:16:13.383
+But the recipe is clear.
+
+322
+00:16:13.713 --> 00:16:17.383
+Turn what you know into probabilities, with Bayes' rule.
+
+323
+00:16:17.713 --> 00:16:20.743
+Weigh each choice by what its mistakes would cost.
+
+324
+00:16:20.993 --> 00:16:23.143
+And when no choice is sure enough,
+
+325
+00:16:23.073 --> 00:16:23.783
+say so.
+
+326
+00:16:24.193 --> 00:16:26.663
+That's deciding under uncertainty.
+
