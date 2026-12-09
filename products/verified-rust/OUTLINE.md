@@ -3,6 +3,8 @@
 
 *An outline for a nine-video series on the Verus guide, "Verus Tutorial and Reference" (verus-lang.github.io/verus/guide, printed 2026-12-05 as `material/Verus-Tutorial.pdf`, 561 pages). The text was read from the guide's Markdown source at the same date (verus-lang/verus commit 6b7d896, `docs/guide/src`) with every included example file inlined; the per-section bundles are in `source/sec1.md` … `source/sec9.md`. Code was checked with Verus 0.2026.12.05.6b7d896 (the same commit) and its bundled Z3 4.16.0.*
 
+**Remotion remake (2026-12-09):** each part now also has its own outline in the newer Remotion format, `partN/OUTLINE.md`: one slide per recorded frame, the recorded voiceover quoted verbatim and reused unchanged from `partN/deck/audio`, and one animation per slide timed to its cues and spoken words. This file stays as the record the voiced decks were built from.
+
 This is one outline for the whole guide. It is split into nine parts, and each part is one video. Every part is written so it can be watched on its own: anything it needs from another part comes back as a short refresher on screen, never as "as we saw".
 
 The format matches the earlier explainers: an animated reveal.js deck with an ElevenLabs voiceover, in the simplified Polylog style.
