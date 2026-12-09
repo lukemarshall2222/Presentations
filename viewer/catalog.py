@@ -309,6 +309,8 @@ CATEGORIES: list[Category] = [
         [
             Chapter("ch1", "Chapter 1", "Introduction",
                     [V("an-algorithm-from-data", "An Algorithm From Data", "What machine learning is: association, classification, regression, unsupervised and reinforcement learning, its history, and what building it well asks (rendered video)", "an-algorithm-from-data")]),
+            Chapter("ch2", "Chapter 2", "Supervised learning",
+                    [V("between-s-and-g", "Between S and G", "Hypothesis classes, S, G and the margin, VC dimension, PAC learning, noise and Occam's razor, regression, inductive bias, model selection (rendered video)", "between-s-and-g")]),
             Chapter("ch4", "Chapter 4", "Parametric methods",
                     [V("as-likely-as-possible", "As Likely as Possible", "Likelihood, maximum likelihood for Bernoulli, multinomial and Gaussian, bias, variance and MSE, priors, MAP and Bayes' estimates", "parametric-methods/part1"),
                      V("just-wiggly-enough", "Just Wiggly Enough", "Gaussian classifiers, regression as least squares, the bias/variance dilemma, cross-validation, ridge, AIC/BIC/MDL, Bayesian model choice", "parametric-methods/part2")]),

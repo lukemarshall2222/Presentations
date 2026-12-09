@@ -1,0 +1,1290 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.870
+A car company wants to know what people mean by a family
+
+2
+00:00:03.800 --> 00:00:04.550
+car.
+
+3
+00:00:04.680 --> 00:00:08.270
+So it shows a group of people photographs of many cars,
+
+4
+00:00:08.200 --> 00:00:11.030
+and asks: family car, or not?
+
+5
+00:00:11.240 --> 00:00:14.590
+The cars they say yes to are positive examples.
+
+6
+00:00:14.520 --> 00:00:18.110
+The cars they say no to are negative examples.
+
+7
+00:00:18.120 --> 00:00:22.750
+Learning the class means finding a description that every positive example fits,
+
+8
+00:00:22.680 --> 00:00:25.310
+and no negative example fits.
+
+9
+00:00:25.320 --> 00:00:28.350
+Then you can predict for a car nobody has labelled,
+
+10
+00:00:28.280 --> 00:00:31.230
+or read off what people expect of a family car.
+
+11
+00:00:31.733 --> 00:00:33.083
+Here's the surprise.
+
+12
+00:00:33.413 --> 00:00:37.843
+Almost any set of examples fits many descriptions equally well.
+
+13
+00:00:37.973 --> 00:00:40.523
+The examples alone don't pick one.
+
+14
+00:00:40.693 --> 00:00:43.163
+So what does learning add to the examples?
+
+15
+00:00:43.413 --> 00:00:45.403
+How much data does it need?
+
+16
+00:00:45.333 --> 00:00:47.403
+And how can you tell whether it worked?
+
+17
+00:00:49.300 --> 00:00:53.770
+After talking with experts, two features seem to separate family cars from
+
+18
+00:00:53.660 --> 00:00:56.570
+the rest: price, and engine power.
+
+19
+00:00:57.060 --> 00:01:01.850
+Seats or colour might matter too, but choosing two keeps things simple,
+
+20
+00:01:01.780 --> 00:01:04.650
+and that choice means ignoring everything else.
+
+21
+00:01:04.820 --> 00:01:07.210
+So each car becomes a point.
+
+22
+00:01:07.140 --> 00:01:11.370
+x one is its price, and x two is its engine power.
+
+23
+00:01:11.340 --> 00:01:16.330
+Its label, r, is one for a family car and zero otherwise.
+
+24
+00:01:16.260 --> 00:01:18.970
+The training set is N such points.
+
+25
+00:01:19.467 --> 00:01:22.017
+The experts also suggest a shape.
+
+26
+00:01:22.107 --> 00:01:25.137
+A family car's price lies in some range,
+
+27
+00:01:25.107 --> 00:01:26.977
+and so does its engine power.
+
+28
+00:01:27.067 --> 00:01:29.777
+Price between p one and p two,
+
+29
+00:01:29.707 --> 00:01:32.977
+and engine power between e one and e two:
+
+30
+00:01:32.907 --> 00:01:34.177
+that's a rectangle.
+
+31
+00:01:34.267 --> 00:01:37.457
+Fixing the shape fixes the hypothesis class:
+
+32
+00:01:37.387 --> 00:01:38.857
+all rectangles.
+
+33
+00:01:38.987 --> 00:01:43.777
+Learning is now finding four numbers, the parameters of one hypothesis.
+
+34
+00:01:43.947 --> 00:01:45.857
+Nobody knows the right four.
+
+35
+00:01:45.947 --> 00:01:47.697
+That's what the data is for.
+
+36
+00:01:48.200 --> 00:01:50.510
+The true class is unknown.
+
+37
+00:01:50.600 --> 00:01:53.110
+The training set is all we have.
+
+38
+00:01:53.400 --> 00:01:57.350
+A hypothesis makes a mistake when it disagrees with a label.
+
+39
+00:01:57.480 --> 00:02:00.190
+If it says no and the truth is yes,
+
+40
+00:02:00.120 --> 00:02:01.790
+that's a false negative.
+
+41
+00:02:01.880 --> 00:02:04.590
+If it says yes and the truth is no,
+
+42
+00:02:04.520 --> 00:02:06.230
+that's a false positive.
+
+43
+00:02:06.360 --> 00:02:10.430
+The empirical error counts those mistakes over the training set.
+
+44
+00:02:10.360 --> 00:02:13.350
+The goal is a rectangle with no mistakes,
+
+45
+00:02:13.240 --> 00:02:14.990
+or as few as possible.
+
+46
+00:02:16.900 --> 00:02:19.690
+If price and power can be any numbers,
+
+47
+00:02:19.660 --> 00:02:22.810
+infinitely many rectangles make no mistakes.
+
+48
+00:02:22.900 --> 00:02:26.330
+They agree on the training data, and can disagree about a new
+
+49
+00:02:26.340 --> 00:02:27.530
+car near the edge.
+
+50
+00:02:27.860 --> 00:02:30.330
+That's the problem of generalization.
+
+51
+00:02:30.500 --> 00:02:32.090
+Two of them are special.
+
+52
+00:02:32.580 --> 00:02:37.610
+S, the most specific hypothesis, is the tightest rectangle around the positives.
+
+53
+00:02:38.020 --> 00:02:42.410
+G, the most general, is the largest rectangle that still keeps every
+
+54
+00:02:42.340 --> 00:02:43.490
+negative out.
+
+55
+00:02:43.620 --> 00:02:46.770
+Every rectangle between them makes no mistakes.
+
+56
+00:02:46.820 --> 00:02:49.570
+Together, they form the version space.
+
+57
+00:02:49.700 --> 00:02:52.490
+A different training set gives a different S,
+
+58
+00:02:52.380 --> 00:02:55.450
+a different G, and a different version space.
+
+59
+00:02:55.967 --> 00:03:00.557
+It seems natural to pick a rectangle halfway between S and G.
+
+60
+00:03:00.687 --> 00:03:04.917
+That maximizes the margin: the distance from the boundary to the nearest
+
+61
+00:03:05.127 --> 00:03:05.917
+examples.
+
+62
+00:03:06.047 --> 00:03:09.237
+The examples that sit right at the margin define it.
+
+63
+00:03:09.327 --> 00:03:12.597
+All the others could be removed without changing anything.
+
+64
+00:03:12.767 --> 00:03:16.437
+And if a mistake is costly, a car that lands between S
+
+65
+00:03:16.327 --> 00:03:18.517
+and G is a case of doubt:
+
+66
+00:03:18.447 --> 00:03:21.717
+the system can reject it, and pass it to a person.
+
+67
+00:03:22.233 --> 00:03:23.023
+Your turn.
+
+68
+00:03:23.153 --> 00:03:28.183
+Every rectangle between S and G fits the data perfectly.
+
+69
+00:03:28.393 --> 00:03:32.703
+Suppose a false positive costs much more than a false negative.
+
+70
+00:03:32.873 --> 00:03:36.423
+Should your rectangle sit nearer S, nearer G,
+
+71
+00:03:36.473 --> 00:03:37.583
+or halfway?
+
+72
+00:03:41.459 --> 00:03:43.049
+Nearer S.
+
+73
+00:03:43.019 --> 00:03:46.369
+On clean data, S makes no false positives,
+
+74
+00:03:46.259 --> 00:03:48.209
+only false negatives.
+
+75
+00:03:48.099 --> 00:03:52.009
+G makes no false negatives, only false positives.
+
+76
+00:03:51.899 --> 00:03:54.889
+If the two costs are equal, halfway.
+
+77
+00:03:55.400 --> 00:03:57.950
+Some examples teach more than others.
+
+78
+00:03:58.040 --> 00:04:02.270
+A near miss, a car very like the family cars but labelled
+
+79
+00:04:02.360 --> 00:04:06.710
+no, lands between S and G, and moves the boundary.
+
+80
+00:04:06.840 --> 00:04:10.110
+And if the learner can choose which cars a person labels,
+
+81
+00:04:10.040 --> 00:04:12.830
+it should ask about the ones between S and G.
+
+82
+00:04:13.240 --> 00:04:15.430
+A yes pushes S out.
+
+83
+00:04:15.480 --> 00:04:17.630
+A no pulls G in.
+
+84
+00:04:17.720 --> 00:04:20.510
+Either way, the region of doubt shrinks.
+
+85
+00:04:20.600 --> 00:04:22.350
+That's active learning.
+
+86
+00:04:24.267 --> 00:04:27.777
+All this assumes the true class really is a rectangle.
+
+87
+00:04:28.187 --> 00:04:29.217
+Suppose it isn't.
+
+88
+00:04:29.547 --> 00:04:33.377
+Then wherever the rectangle goes, some points are wrong.
+
+89
+00:04:33.707 --> 00:04:38.177
+The hypothesis class needs enough capacity to hold the class being learned.
+
+90
+00:04:38.507 --> 00:04:40.657
+And capacity can be measured.
+
+91
+00:04:41.167 --> 00:04:42.717
+Take three points.
+
+92
+00:04:42.847 --> 00:04:45.797
+Each can be labelled positive or negative,
+
+93
+00:04:45.727 --> 00:04:47.637
+so there are two to the three,
+
+94
+00:04:47.567 --> 00:04:49.557
+eight, ways to label them.
+
+95
+00:04:49.727 --> 00:04:51.637
+If for every one of those eight,
+
+96
+00:04:51.567 --> 00:04:57.477
+some rectangle takes exactly the positives, then rectangles shatter these three points.
+
+97
+00:04:57.807 --> 00:05:01.557
+The largest number of points a hypothesis class can shatter is its
+
+98
+00:05:01.487 --> 00:05:05.557
+V C dimension, named after Vapnik and Chervonenkis.
+
+99
+00:05:05.887 --> 00:05:07.557
+It measures capacity.
+
+100
+00:05:08.067 --> 00:05:10.177
+Four points in a diamond.
+
+101
+00:05:10.307 --> 00:05:14.537
+All sixteen labellings, and every one has a rectangle.
+
+102
+00:05:14.507 --> 00:05:17.177
+So rectangles can shatter four points.
+
+103
+00:05:17.267 --> 00:05:19.737
+It only takes one set of four.
+
+104
+00:05:19.667 --> 00:05:21.977
+These four in a row can't be shattered,
+
+105
+00:05:21.987 --> 00:05:25.497
+because no rectangle takes both ends and skips the middle.
+
+106
+00:05:25.427 --> 00:05:26.777
+That doesn't matter.
+
+107
+00:05:26.707 --> 00:05:29.177
+But no five points can be shattered.
+
+108
+00:05:29.107 --> 00:05:33.417
+Take the leftmost, rightmost, highest and lowest as positives,
+
+109
+00:05:33.347 --> 00:05:38.377
+and make the fifth negative: any rectangle around the four swallows it.
+
+110
+00:05:38.307 --> 00:05:42.297
+So the V C dimension of rectangles is exactly four.
+
+111
+00:05:42.800 --> 00:05:43.590
+Your turn.
+
+112
+00:05:44.000 --> 00:05:47.550
+A straight line splits the plane into a positive side and a
+
+113
+00:05:47.440 --> 00:05:48.470
+negative side.
+
+114
+00:05:48.960 --> 00:05:51.910
+Four points sit at the corners of a square:
+
+115
+00:05:51.840 --> 00:05:54.390
+the two on one diagonal are positive,
+
+116
+00:05:54.320 --> 00:05:56.510
+the two on the other are negative.
+
+117
+00:05:56.640 --> 00:05:58.710
+Can any line separate them?
+
+118
+00:06:02.601 --> 00:06:03.711
+No.
+
+119
+00:06:03.681 --> 00:06:07.391
+Any line that puts both positives on one side puts a negative
+
+120
+00:06:07.321 --> 00:06:08.751
+there too.
+
+121
+00:06:08.681 --> 00:06:10.964
+But three points, not in a row,
+
+122
+00:06:10.868 --> 00:06:12.791
+can be split every way.
+
+123
+00:06:12.681 --> 00:06:16.031
+So the V C dimension of a line is three.
+
+124
+00:06:16.533 --> 00:06:18.523
+This sounds pessimistic.
+
+125
+00:06:18.613 --> 00:06:21.483
+Does a rectangle only learn four points?
+
+126
+00:06:21.653 --> 00:06:22.443
+No.
+
+127
+00:06:22.613 --> 00:06:26.283
+V C dimension asks about every possible labelling,
+
+128
+00:06:26.173 --> 00:06:28.603
+and the real world is smoother than that:
+
+129
+00:06:28.533 --> 00:06:31.323
+nearby cars usually get the same label.
+
+130
+00:06:31.493 --> 00:06:35.243
+Plenty of datasets far bigger than four points can be learned by
+
+131
+00:06:35.173 --> 00:06:36.763
+one rectangle.
+
+132
+00:06:36.693 --> 00:06:41.643
+So small capacity is useful, and usually better than huge capacity.
+
+133
+00:06:41.533 --> 00:06:46.763
+A lookup table can memorize anything; its V C dimension is infinite.
+
+134
+00:06:46.693 --> 00:06:48.923
+And faced with a car it hasn't seen,
+
+135
+00:06:48.853 --> 00:06:50.443
+it has nothing to say.
+
+136
+00:06:52.333 --> 00:06:54.523
+How many examples are enough?
+
+137
+00:06:54.653 --> 00:06:56.163
+There are two wishes.
+
+138
+00:06:56.253 --> 00:07:00.883
+Approximately correct: the error is at most some small number,
+
+139
+00:07:01.013 --> 00:07:01.523
+epsilon.
+
+140
+00:07:01.853 --> 00:07:07.043
+And probably correct: that holds with probability at least one minus delta,
+
+141
+00:07:06.933 --> 00:07:08.603
+for some small delta.
+
+142
+00:07:08.733 --> 00:07:13.123
+Together: probably approximately correct, or P A C.
+
+143
+00:07:13.613 --> 00:07:18.163
+Given epsilon and delta, find the number of examples that guarantees them,
+
+144
+00:07:18.173 --> 00:07:20.483
+whatever the distribution the cars come from,
+
+145
+00:07:20.413 --> 00:07:22.243
+as long as it stays the same.
+
+146
+00:07:22.733 --> 00:07:25.363
+Use S, the tightest rectangle.
+
+147
+00:07:25.693 --> 00:07:29.923
+It sits inside the true rectangle, so its only mistakes are positives
+
+148
+00:07:29.813 --> 00:07:31.043
+in the band between them.
+
+149
+00:07:31.453 --> 00:07:34.563
+Put a strip along each side of the true rectangle,
+
+150
+00:07:34.533 --> 00:07:37.283
+each holding probability epsilon over four.
+
+151
+00:07:37.773 --> 00:07:40.563
+If a training example lands in every strip,
+
+152
+00:07:40.493 --> 00:07:44.643
+S reaches into every strip, and its error is at most epsilon.
+
+153
+00:07:45.133 --> 00:07:49.603
+One example misses a given strip with probability one minus epsilon over
+
+154
+00:07:49.613 --> 00:07:50.003
+four.
+
+155
+00:07:50.413 --> 00:07:53.203
+All N of them miss it with that number to the power
+
+156
+00:07:53.133 --> 00:07:53.603
+N.
+
+157
+00:07:54.013 --> 00:07:58.243
+So some strip is missed with probability at most four times that,
+
+158
+00:07:58.173 --> 00:08:00.643
+and that's what has to be at most delta.
+
+159
+00:08:01.133 --> 00:08:05.123
+Since one minus x is at most e to the minus x,
+
+160
+00:08:05.053 --> 00:08:08.643
+it's enough that four e to the minus epsilon N over four
+
+161
+00:08:08.653 --> 00:08:10.123
+is at most delta.
+
+162
+00:08:10.253 --> 00:08:13.123
+That gives N at least four over epsilon,
+
+163
+00:08:13.053 --> 00:08:15.803
+times the natural log of four over delta.
+
+164
+00:08:15.933 --> 00:08:18.243
+For an error of at most ten percent,
+
+165
+00:08:18.173 --> 00:08:22.883
+with ninety-five percent confidence, that's one hundred and seventy-six examples.
+
+166
+00:08:23.213 --> 00:08:26.163
+Halve the error bound, and you need twice as many:
+
+167
+00:08:26.093 --> 00:08:27.923
+three hundred and fifty-one.
+
+168
+00:08:27.853 --> 00:08:30.803
+Halve delta instead, and it barely moves,
+
+169
+00:08:30.693 --> 00:08:32.483
+to two hundred and four.
+
+170
+00:08:32.413 --> 00:08:36.483
+Error costs linearly; confidence, logarithmically.
+
+171
+00:08:38.400 --> 00:08:41.990
+Noise is any unwanted anomaly in the data.
+
+172
+00:08:42.080 --> 00:08:45.990
+Inputs may be recorded imprecisely, which shifts the points.
+
+173
+00:08:45.920 --> 00:08:49.430
+Labels may be wrong; that's called teacher noise.
+
+174
+00:08:49.400 --> 00:08:52.790
+Or attributes we never measured may affect the label.
+
+175
+00:08:52.720 --> 00:08:55.430
+Two cars look the same in price and power,
+
+176
+00:08:55.360 --> 00:08:57.430
+but differ in something hidden.
+
+177
+00:08:57.360 --> 00:09:01.030
+Their effect looks random, so it counts as noise too.
+
+178
+00:09:00.960 --> 00:09:05.110
+With noise, a rectangle may not be able to reach zero error.
+
+179
+00:09:05.600 --> 00:09:09.910
+A complex shape with many control points can wrap around every example
+
+180
+00:09:09.920 --> 00:09:11.670
+and make no mistakes.
+
+181
+00:09:11.840 --> 00:09:15.190
+A rectangle, four numbers, may make a couple.
+
+182
+00:09:15.280 --> 00:09:19.510
+Unless its error is much worse, the rectangle is the better choice.
+
+183
+00:09:19.600 --> 00:09:24.070
+It's simpler to use: inside or outside is easy to check.
+
+184
+00:09:23.960 --> 00:09:26.950
+It's simpler to train, with fewer parameters,
+
+185
+00:09:26.880 --> 00:09:29.830
+and it changes less when the data changes a little.
+
+186
+00:09:29.760 --> 00:09:31.510
+That's less variance.
+
+187
+00:09:31.400 --> 00:09:35.190
+But a model can also be too simple and too rigid;
+
+188
+00:09:35.160 --> 00:09:36.550
+that's bias.
+
+189
+00:09:36.480 --> 00:09:39.030
+The best model balances the two.
+
+190
+00:09:38.960 --> 00:09:42.950
+It's simpler to explain: two ranges, one per feature.
+
+191
+00:09:42.880 --> 00:09:45.590
+And if the noise is real and the class really is a
+
+192
+00:09:45.520 --> 00:09:50.710
+rectangle, it's the better classifier, because single bad examples don't bend it.
+
+193
+00:09:51.200 --> 00:09:54.390
+Given similar training error, a simple model,
+
+194
+00:09:54.360 --> 00:09:57.350
+but not too simple, generalizes better.
+
+195
+00:09:57.520 --> 00:10:02.150
+That's Occam's razor: simpler explanations are more plausible,
+
+196
+00:10:02.120 --> 00:10:05.350
+and unnecessary complexity should be shaved off.
+
+197
+00:10:07.233 --> 00:10:10.423
+Now there are three classes: family cars,
+
+198
+00:10:10.473 --> 00:10:15.543
+sports cars, and luxury sedans, and each car belongs to exactly one.
+
+199
+00:10:15.953 --> 00:10:18.343
+Treat them as three two-class problems.
+
+200
+00:10:18.753 --> 00:10:23.303
+Each class gets its own hypothesis: its own cars are the positives,
+
+201
+00:10:23.233 --> 00:10:25.303
+and everyone else's are the negatives.
+
+202
+00:10:25.633 --> 00:10:28.983
+Ideally exactly one hypothesis says yes.
+
+203
+00:10:29.233 --> 00:10:33.143
+Where none does, or two do, the classifier is in doubt,
+
+204
+00:10:33.073 --> 00:10:34.223
+and rejects.
+
+205
+00:10:34.353 --> 00:10:38.743
+The error now counts mistakes over every example and every class.
+
+206
+00:10:39.233 --> 00:10:44.903
+A single family-car rectangle treats everything else as one big negative region.
+
+207
+00:10:45.073 --> 00:10:48.023
+Sometimes the negatives have a structure of their own,
+
+208
+00:10:47.993 --> 00:10:51.703
+like sports cars, and deserve their own hypothesis.
+
+209
+00:10:51.713 --> 00:10:54.663
+Then a luxury sedan, which fits neither,
+
+210
+00:10:54.593 --> 00:10:55.623
+can be rejected.
+
+211
+00:10:56.113 --> 00:10:58.103
+Classes may not look alike, either.
+
+212
+00:10:58.433 --> 00:11:01.543
+Handwritten digits all spread in a similar way.
+
+213
+00:11:01.633 --> 00:11:04.823
+But in medical data, healthy people are alike,
+
+214
+00:11:04.753 --> 00:11:07.703
+and each sick person is sick in their own way.
+
+215
+00:11:09.600 --> 00:11:12.430
+In regression the output is a number.
+
+216
+00:11:12.560 --> 00:11:17.430
+With no noise, finding a function through every point is interpolation:
+
+217
+00:11:17.360 --> 00:11:20.590
+five points fix a polynomial of degree four.
+
+218
+00:11:20.720 --> 00:11:23.110
+Predicting outside the range of the data,
+
+219
+00:11:23.040 --> 00:11:25.670
+as in forecasting, is extrapolation.
+
+220
+00:11:26.160 --> 00:11:30.470
+In regression, the output is an unknown function plus noise,
+
+221
+00:11:30.400 --> 00:11:34.390
+and the noise is the effect of hidden variables we can't observe.
+
+222
+00:11:34.900 --> 00:11:37.770
+Pick a hypothesis class, say a line,
+
+223
+00:11:37.700 --> 00:11:41.010
+like predicting a used car's price from its mileage.
+
+224
+00:11:41.140 --> 00:11:45.450
+Numbers can be close or far, so the error can measure distance:
+
+225
+00:11:45.380 --> 00:11:49.130
+the average squared difference between the true outputs and the line's.
+
+226
+00:11:49.540 --> 00:11:52.450
+Each square here is one example's error.
+
+227
+00:11:52.580 --> 00:11:55.850
+The best line makes their total as small as possible,
+
+228
+00:11:55.740 --> 00:11:58.290
+and the absolute difference is another choice.
+
+229
+00:11:58.420 --> 00:12:02.650
+Setting the derivatives to zero gives the two parameters exactly.
+
+230
+00:12:03.167 --> 00:12:06.277
+If a line is too rigid, try a quadratic,
+
+231
+00:12:06.247 --> 00:12:07.757
+or any higher order.
+
+232
+00:12:07.887 --> 00:12:10.397
+The training error always goes down.
+
+233
+00:12:10.527 --> 00:12:13.717
+But a sixth-order polynomial threads every point,
+
+234
+00:12:13.647 --> 00:12:15.477
+and misses the trend.
+
+235
+00:12:15.447 --> 00:12:20.277
+Occam's razor applies to regression too: match the model's complexity to the
+
+236
+00:12:20.287 --> 00:12:22.117
+function behind the data.
+
+237
+00:12:24.033 --> 00:12:27.543
+Take the simplest learning problem: d inputs,
+
+238
+00:12:27.553 --> 00:12:31.143
+each zero or one, and a zero-or-one output.
+
+239
+00:12:31.313 --> 00:12:33.863
+There are two to the d possible inputs,
+
+240
+00:12:33.793 --> 00:12:36.423
+and each can be labelled zero or one,
+
+241
+00:12:36.353 --> 00:12:39.863
+so there are two to the two to the d possible functions.
+
+242
+00:12:39.953 --> 00:12:44.063
+With two inputs, that's four inputs and sixteen functions.
+
+243
+00:12:44.113 --> 00:12:46.983
+With three, two hundred and fifty-six.
+
+244
+00:12:46.953 --> 00:12:50.983
+With ten inputs, a number with three hundred and nine digits.
+
+245
+00:12:51.500 --> 00:12:54.210
+Learning can be seen as elimination.
+
+246
+00:12:54.380 --> 00:12:58.370
+Start with every hypothesis, and drop the ones that disagree with each
+
+247
+00:12:58.500 --> 00:12:59.010
+example.
+
+248
+00:12:59.420 --> 00:13:03.730
+Told that x one equals zero and x two equals one gives
+
+249
+00:13:03.740 --> 00:13:06.450
+zero, eight of the sixteen go.
+
+250
+00:13:06.620 --> 00:13:10.530
+To reach a single function, you'd need every possible example.
+
+251
+00:13:10.620 --> 00:13:13.010
+With fewer, many remain.
+
+252
+00:13:13.500 --> 00:13:14.210
+Your turn.
+
+253
+00:13:14.340 --> 00:13:19.090
+With two yes-or-no inputs, there are sixteen possible functions.
+
+254
+00:13:19.260 --> 00:13:23.410
+You're told the correct output for three of the four possible inputs.
+
+255
+00:13:23.580 --> 00:13:26.850
+How many functions are still consistent with what you've seen?
+
+256
+00:13:30.741 --> 00:13:31.851
+Two.
+
+257
+00:13:31.781 --> 00:13:36.251
+Each example halves the candidates: sixteen, eight,
+
+258
+00:13:36.261 --> 00:13:37.931
+four, two.
+
+259
+00:13:37.861 --> 00:13:41.131
+Only the fourth input's answer is still unknown.
+
+260
+00:13:41.633 --> 00:13:46.983
+So learning is an ill-posed problem: the data alone can't settle it.
+
+261
+00:13:47.153 --> 00:13:52.103
+Extra assumptions, called the inductive bias, are what make learning possible.
+
+262
+00:13:52.513 --> 00:13:54.343
+Choosing rectangles is one.
+
+263
+00:13:54.673 --> 00:13:57.983
+Preferring the one with the largest margin is another.
+
+264
+00:13:58.193 --> 00:14:02.103
+For regression, choosing a line, and the line with the least squared
+
+265
+00:14:02.033 --> 00:14:04.023
+error, is the same thing.
+
+266
+00:14:05.933 --> 00:14:08.963
+More capacity learns more kinds of functions.
+
+267
+00:14:09.293 --> 00:14:12.163
+Deciding where to stop is model selection.
+
+268
+00:14:12.493 --> 00:14:15.843
+The aim is rarely to reproduce the training data;
+
+269
+00:14:15.773 --> 00:14:18.443
+it's to predict well on new cases.
+
+270
+00:14:18.573 --> 00:14:22.363
+Too simple a class underfits, like a line on data from a
+
+271
+00:14:22.253 --> 00:14:22.963
+cubic.
+
+272
+00:14:23.213 --> 00:14:24.643
+A cubic matches.
+
+273
+00:14:24.973 --> 00:14:29.043
+Too complex a class overfits, and learns the noise along with the
+
+274
+00:14:28.973 --> 00:14:29.603
+curve.
+
+275
+00:14:29.933 --> 00:14:34.163
+Two rectangles for data from one rectangle wander the same way.
+
+276
+00:14:34.667 --> 00:14:38.417
+Three things trade off: the complexity of the class,
+
+277
+00:14:38.347 --> 00:14:42.457
+the amount of training data, and the error on new examples.
+
+278
+00:14:42.667 --> 00:14:46.417
+As complexity grows, the training error keeps falling,
+
+279
+00:14:46.347 --> 00:14:49.297
+but the error on new examples falls at first,
+
+280
+00:14:49.267 --> 00:14:51.057
+then rises again.
+
+281
+00:14:51.027 --> 00:14:53.857
+More data lowers the error on new examples,
+
+282
+00:14:53.787 --> 00:14:55.457
+but only up to a point.
+
+283
+00:14:55.967 --> 00:14:59.477
+Estimate that error with data the learner didn't train on.
+
+284
+00:14:59.967 --> 00:15:03.877
+Split the data: fit each candidate on the training set,
+
+285
+00:15:03.807 --> 00:15:07.277
+and keep the one with the lowest error on the validation set.
+
+286
+00:15:07.407 --> 00:15:09.477
+To report the error of the winner,
+
+287
+00:15:09.407 --> 00:15:11.957
+use a third set it never touched:
+
+288
+00:15:11.847 --> 00:15:12.837
+the test set.
+
+289
+00:15:13.247 --> 00:15:14.437
+It's like a course.
+
+290
+00:15:14.607 --> 00:15:17.637
+The worked examples in class are the training set,
+
+291
+00:15:17.527 --> 00:15:20.997
+the exams are the validation set, and the problems you meet at
+
+292
+00:15:20.927 --> 00:15:22.917
+work later are the test set.
+
+293
+00:15:23.327 --> 00:15:27.477
+Reuse last year's exam, and a smart student skips the lectures and
+
+294
+00:15:27.407 --> 00:15:28.837
+memorizes the answers.
+
+295
+00:15:29.407 --> 00:15:34.117
+Each split is one random sample, so repeat it on several splits,
+
+296
+00:15:34.047 --> 00:15:37.557
+and only trust a difference between two models that's bigger than their
+
+297
+00:15:37.487 --> 00:15:38.757
+usual wobble.
+
+298
+00:15:40.667 --> 00:15:43.777
+In general, the sample is N examples,
+
+299
+00:15:43.707 --> 00:15:48.897
+independent and identically distributed, with an output that's zero or one,
+
+300
+00:15:48.827 --> 00:15:51.057
+one of K classes, or a number.
+
+301
+00:15:51.467 --> 00:15:53.297
+Three decisions make a learner.
+
+302
+00:15:53.787 --> 00:15:56.817
+A model, g of x given theta:
+
+303
+00:15:56.707 --> 00:15:59.697
+the hypothesis class, chosen by the designer,
+
+304
+00:15:59.627 --> 00:16:02.057
+where theta picks one hypothesis.
+
+305
+00:16:02.187 --> 00:16:05.617
+A loss, which measures how far the model's output is from the
+
+306
+00:16:05.547 --> 00:16:06.257
+right one.
+
+307
+00:16:06.507 --> 00:16:10.977
+And an optimization procedure that finds the theta with the smallest total
+
+308
+00:16:10.907 --> 00:16:11.697
+loss.
+
+309
+00:16:11.867 --> 00:16:13.857
+Sometimes there's a formula.
+
+310
+00:16:13.907 --> 00:16:17.777
+Often there isn't, and then it matters whether there's one best answer,
+
+311
+00:16:17.707 --> 00:16:19.377
+or several local ones.
+
+312
+00:16:19.867 --> 00:16:23.697
+It works when the model has enough capacity to contain the truth,
+
+313
+00:16:23.627 --> 00:16:26.737
+there's enough data to pin down a good hypothesis,
+
+314
+00:16:26.747 --> 00:16:28.977
+and the optimizer can find it.
+
+315
+00:16:29.147 --> 00:16:33.217
+And learning algorithms differ in exactly these three things:
+
+316
+00:16:33.107 --> 00:16:36.337
+the model, the loss, and the optimization.
+
+317
+00:16:38.233 --> 00:16:41.983
+The surveyed cars fit infinitely many rectangles.
+
+318
+00:16:42.153 --> 00:16:47.103
+Learning chose a shape, counted mistakes, and searched for the best rectangle,
+
+319
+00:16:47.033 --> 00:16:49.623
+then checked it on cars it had never seen.
+
+320
+00:16:49.833 --> 00:16:52.543
+Many hypotheses fit the examples.
+
+321
+00:16:52.593 --> 00:16:55.583
+Learning picks one, with an assumption you choose,
+
+322
+00:16:55.513 --> 00:16:58.063
+and checks it on data it never saw.
+
