@@ -342,6 +342,8 @@ CATEGORIES: list[Category] = [
                     [V("the-easy-part", "The Easy Part", "Prefix, infix and postfix, abstract syntax trees, tokens, BNF, ambiguity, expression grammars, EBNF and syntax charts (rendered video)", "the-easy-part")]),
             Chapter("ch3", "Chapter 3", "Statements: structured programming",
                     [V("one-way-in", "One Way In, One Way Out", "Single-entry/single-exit statements, for and case, semicolons and closing keywords, break/continue/goto, invariants, proof rules, control flow in C (rendered video)", "one-way-in")]),
+            Chapter("ch4", "Chapter 4", "Types: data representation",
+                    [V("days-not-integers", "Days Are Not Integers", "Basic types, array layout and address arithmetic, records and variants, sets as bits, pointers and garbage, string tables in Pascal and C, type checking (rendered video)", "days-not-integers")]),
         ],
     ),
     Category(

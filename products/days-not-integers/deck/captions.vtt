@@ -1,0 +1,1382 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.550
+A parking lot counts the cars that come in each day.
+
+2
+00:00:03.600 --> 00:00:06.710
+Inside the program, a day is just an integer.
+
+3
+00:00:06.840 --> 00:00:10.990
+January first is one, February first is thirty-two,
+
+4
+00:00:10.920 --> 00:00:14.110
+and May the sixth is one hundred and twenty-six.
+
+5
+00:00:14.160 --> 00:00:16.350
+Tomorrow is easy: add one.
+
+6
+00:00:16.520 --> 00:00:20.990
+But you can multiply two integers, and multiplying two days means nothing
+
+7
+00:00:20.880 --> 00:00:21.950
+at all.
+
+8
+00:00:21.880 --> 00:00:25.390
+And is May the sixth really one hundred and twenty-six?
+
+9
+00:00:25.320 --> 00:00:28.110
+In a leap year, it's one hundred and twenty-seven.
+
+10
+00:00:28.000 --> 00:00:31.390
+The representation is not the thing it represents.
+
+11
+00:00:31.900 --> 00:00:36.690
+A design for a programming language from nineteen forty-five built every data
+
+12
+00:00:36.620 --> 00:00:39.970
+structure out of bit strings, arranged in levels,
+
+13
+00:00:39.900 --> 00:00:43.170
+so that any part of any structure could be named.
+
+14
+00:00:43.100 --> 00:00:45.410
+That's the idea in one line.
+
+15
+00:00:45.340 --> 00:00:49.250
+Everything is bits, and types say what the bits mean,
+
+16
+00:00:49.180 --> 00:00:52.050
+how they're laid out, and what may be done with them.
+
+17
+00:00:53.967 --> 00:00:57.357
+Data in imperative languages has three habits.
+
+18
+00:00:57.487 --> 00:01:00.117
+Its structures have parts you can assign to,
+
+19
+00:01:00.047 --> 00:01:01.677
+one value at a time.
+
+20
+00:01:01.807 --> 00:01:05.957
+Their size and layout are usually fixed before the program runs.
+
+21
+00:01:06.047 --> 00:01:09.797
+And storage is allocated and freed explicitly.
+
+22
+00:01:09.727 --> 00:01:12.997
+Languages built around values, rather than storage,
+
+23
+00:01:12.927 --> 00:01:14.517
+hide all of this.
+
+24
+00:01:14.687 --> 00:01:16.597
+Here, we look underneath.
+
+25
+00:01:17.100 --> 00:01:21.810
+Basic types, like integers, characters, reals and booleans,
+
+26
+00:01:21.740 --> 00:01:23.570
+fit in machine locations.
+
+27
+00:01:23.660 --> 00:01:27.170
+They're first-class: they can be named, computed,
+
+28
+00:01:27.300 --> 00:01:30.890
+assigned and passed, and their operations are built in.
+
+29
+00:01:31.180 --> 00:01:35.090
+Constructed types are built up from simpler ones and laid out across
+
+30
+00:01:35.020 --> 00:01:39.810
+several locations: arrays, records, sets and pointers.
+
+31
+00:01:39.980 --> 00:01:43.730
+A type expression describes how a representation is built,
+
+32
+00:01:43.660 --> 00:01:47.250
+such as array zero to ninety-nine of char.
+
+33
+00:01:47.767 --> 00:01:51.237
+Think of types as colours painted on values.
+
+34
+00:01:51.367 --> 00:01:55.517
+Integers blue, characters green, reals orange.
+
+35
+00:01:55.687 --> 00:01:59.917
+A colour means nothing by itself, but once there's a colour scheme,
+
+36
+00:01:59.807 --> 00:02:01.437
+it can be put to work.
+
+37
+00:02:01.687 --> 00:02:05.117
+Types are used to represent the objects of an application,
+
+38
+00:02:05.047 --> 00:02:07.117
+to lay out values in the machine,
+
+39
+00:02:07.047 --> 00:02:09.917
+and to check that operators are applied properly.
+
+40
+00:02:11.833 --> 00:02:14.863
+In Pascal, a simple type is a name,
+
+41
+00:02:14.753 --> 00:02:16.943
+an enumeration, or a subrange.
+
+42
+00:02:17.273 --> 00:02:20.623
+A type is a simple type, or an array,
+
+43
+00:02:20.513 --> 00:02:23.023
+a record, a set, or a pointer.
+
+44
+00:02:23.193 --> 00:02:25.263
+These rules compose freely.
+
+45
+00:02:25.353 --> 00:02:28.063
+Start with char, make an array of them,
+
+46
+00:02:27.993 --> 00:02:31.023
+put the array in a record, and point to the record.
+
+47
+00:02:31.533 --> 00:02:34.043
+Each of these has a layout in memory.
+
+48
+00:02:34.173 --> 00:02:37.363
+A basic value takes a fixed amount of space:
+
+49
+00:02:37.293 --> 00:02:40.963
+a character perhaps a byte, an integer a word.
+
+50
+00:02:41.053 --> 00:02:45.563
+Array elements sit in consecutive locations, all the same size.
+
+51
+00:02:45.693 --> 00:02:49.603
+Record fields sit side by side, each with its own type and
+
+52
+00:02:49.533 --> 00:02:50.323
+size.
+
+53
+00:02:50.413 --> 00:02:53.923
+A pointer fits in one word, whatever it points to.
+
+54
+00:02:53.853 --> 00:02:57.123
+And a set is one bit per possible element:
+
+55
+00:02:57.013 --> 00:02:59.763
+the set holding two, three and five,
+
+56
+00:02:59.693 --> 00:03:03.603
+out of one to five, is zero one one zero one.
+
+57
+00:03:04.100 --> 00:03:08.210
+Take the entries in an index: a term and a page number.
+
+58
+00:03:08.340 --> 00:03:11.010
+Backus, John, page eleven.
+
+59
+00:03:11.220 --> 00:03:15.050
+A general-purpose language knows nothing about index entries,
+
+60
+00:03:14.980 --> 00:03:17.170
+so we build one out of types.
+
+61
+00:03:17.300 --> 00:03:20.730
+An entry is a record holding a term and a page number.
+
+62
+00:03:21.060 --> 00:03:24.970
+The term is itself a record: an array of a hundred characters,
+
+63
+00:03:24.900 --> 00:03:25.930
+and a length.
+
+64
+00:03:26.020 --> 00:03:29.370
+So the word Mariner sits in elements one to seven,
+
+65
+00:03:29.260 --> 00:03:31.130
+and the length says seven.
+
+66
+00:03:33.033 --> 00:03:36.463
+An enumeration names a short, ordered list:
+
+67
+00:03:36.393 --> 00:03:39.423
+Monday through Sunday, as seven constants.
+
+68
+00:03:39.593 --> 00:03:42.543
+A name can belong to only one enumeration,
+
+69
+00:03:42.513 --> 00:03:45.023
+so Friday always means a day.
+
+70
+00:03:45.193 --> 00:03:48.463
+Ord gives a name's position, counting from zero,
+
+71
+00:03:48.393 --> 00:03:50.303
+so Sunday is six.
+
+72
+00:03:50.473 --> 00:03:55.023
+Successor and predecessor step to the next and previous names.
+
+73
+00:03:55.153 --> 00:03:58.143
+Tomorrow is: if it's Sunday, then Monday,
+
+74
+00:03:58.153 --> 00:03:59.623
+else the successor.
+
+75
+00:03:59.833 --> 00:04:02.943
+Boolean is the enumeration false, true.
+
+76
+00:04:03.033 --> 00:04:06.623
+And char is an enumeration fixed by the machine;
+
+77
+00:04:06.553 --> 00:04:09.423
+the A S C I I set has a hundred and twenty-eight
+
+78
+00:04:09.593 --> 00:04:10.303
+characters.
+
+79
+00:04:10.800 --> 00:04:14.350
+Integers and reals are whatever the machine provides.
+
+80
+00:04:14.480 --> 00:04:19.110
+Pascal's operators sit on four levels: comparisons at the bottom,
+
+81
+00:04:19.040 --> 00:04:22.790
+then plus, minus and or, then times,
+
+82
+00:04:22.920 --> 00:04:26.550
+divide, div, mod and and, then not.
+
+83
+00:04:26.960 --> 00:04:31.430
+So five div three is one, and five mod three is two.
+
+84
+00:04:31.760 --> 00:04:34.950
+Because and binds tighter than a comparison,
+
+85
+00:04:34.880 --> 00:04:38.310
+i at least zero and x not equal to A of i
+
+86
+00:04:38.320 --> 00:04:39.750
+needs its parentheses.
+
+87
+00:04:40.080 --> 00:04:44.870
+C's and-and is short-circuit: the second test runs only if the first
+
+88
+00:04:44.800 --> 00:04:45.750
+one passed.
+
+89
+00:04:46.000 --> 00:04:49.350
+With i at minus one, A of i is never even looked
+
+90
+00:04:49.280 --> 00:04:52.470
+at, so the index stays inside the array.
+
+91
+00:04:52.967 --> 00:04:55.437
+A subrange keeps part of a type,
+
+92
+00:04:55.407 --> 00:04:58.637
+such as the integers zero to ninety-nine.
+
+93
+00:04:58.567 --> 00:05:03.117
+Subranges are of integers or enumerations, never reals,
+
+94
+00:05:03.047 --> 00:05:05.757
+and they're typically used for array bounds.
+
+95
+00:05:06.087 --> 00:05:10.157
+Basic types use the machine's own representation where they can:
+
+96
+00:05:10.087 --> 00:05:13.357
+a character in a byte, an integer in a word,
+
+97
+00:05:13.287 --> 00:05:15.197
+a real in two words.
+
+98
+00:05:15.700 --> 00:05:19.890
+Here's a classic C program that copies its input to its output.
+
+99
+00:05:20.020 --> 00:05:22.650
+Its only variable is declared an integer,
+
+100
+00:05:22.580 --> 00:05:23.530
+not a character.
+
+101
+00:05:23.940 --> 00:05:24.770
+Why?
+
+102
+00:05:24.980 --> 00:05:28.970
+In C, characters are automatically converted to integers,
+
+103
+00:05:28.900 --> 00:05:32.250
+and get char has to return every possible character,
+
+104
+00:05:32.220 --> 00:05:34.970
+plus one more value: end of file,
+
+105
+00:05:34.940 --> 00:05:36.490
+which no character equals.
+
+106
+00:05:36.900 --> 00:05:39.530
+A character can't hold that extra value;
+
+107
+00:05:39.420 --> 00:05:40.650
+an integer can.
+
+108
+00:05:41.060 --> 00:05:46.090
+Pascal converts explicitly instead: ord gives a character's code,
+
+109
+00:05:46.020 --> 00:05:49.290
+and chr turns a code back into a character.
+
+110
+00:05:51.200 --> 00:05:55.110
+An array's defining property is that A of i can be reached
+
+111
+00:05:55.080 --> 00:05:58.150
+quickly, for any i, at run time.
+
+112
+00:05:58.040 --> 00:06:01.670
+The index is often an integer, but it doesn't have to be:
+
+113
+00:06:01.600 --> 00:06:04.710
+years, days, or characters work too.
+
+114
+00:06:04.600 --> 00:06:09.270
+A lexical analyzer reading this line can send each operator character straight
+
+115
+00:06:09.200 --> 00:06:13.430
+through an array indexed by characters, and out comes its token.
+
+116
+00:06:13.320 --> 00:06:15.910
+The digits gather into numbers instead.
+
+117
+00:06:16.400 --> 00:06:19.190
+Should an array's bounds be part of its type?
+
+118
+00:06:19.600 --> 00:06:22.030
+Pascal originally said yes.
+
+119
+00:06:22.160 --> 00:06:25.590
+So an array of ten integers and an array of a hundred
+
+120
+00:06:25.600 --> 00:06:29.910
+had different types, and one sort procedure couldn't accept both.
+
+121
+00:06:30.080 --> 00:06:33.190
+The fix is to pass the bounds as parameters.
+
+122
+00:06:33.700 --> 00:06:36.970
+Layout fixes where elements sit relative to each other.
+
+123
+00:06:37.300 --> 00:06:39.890
+Allocation reserves real addresses.
+
+124
+00:06:39.940 --> 00:06:42.010
+They can happen at different times.
+
+125
+00:06:42.180 --> 00:06:44.970
+Say each element is w bytes wide,
+
+126
+00:06:44.860 --> 00:06:46.730
+and the first one sits at base.
+
+127
+00:06:47.060 --> 00:06:50.410
+Then element i starts at i times w,
+
+128
+00:06:50.420 --> 00:06:52.970
+plus base minus low times w.
+
+129
+00:06:53.300 --> 00:06:57.170
+That bracket is a constant: it's where element zero would be.
+
+130
+00:06:57.220 --> 00:06:58.810
+It's computed once.
+
+131
+00:06:58.900 --> 00:07:01.690
+At run time only i times w,
+
+132
+00:07:01.660 --> 00:07:06.330
+plus that constant, remains: the same few instructions for any i.
+
+133
+00:07:06.420 --> 00:07:08.330
+That's random access.
+
+134
+00:07:08.833 --> 00:07:09.623
+Your turn.
+
+135
+00:07:10.033 --> 00:07:12.663
+An array runs from five to nine,
+
+136
+00:07:12.593 --> 00:07:16.423
+four bytes per element, starting at address one hundred.
+
+137
+00:07:16.353 --> 00:07:18.423
+Where does element seven start?
+
+138
+00:07:22.312 --> 00:07:26.182
+The constant is one hundred minus five times four:
+
+139
+00:07:26.072 --> 00:07:27.449
+eighty.
+
+140
+00:07:27.405 --> 00:07:31.982
+Seven times four is twenty-eight, and twenty-eight plus eighty is one hundred
+
+141
+00:07:31.912 --> 00:07:34.062
+and eight, the third element.
+
+142
+00:07:34.567 --> 00:07:37.197
+An array of arrays is a matrix:
+
+143
+00:07:37.207 --> 00:07:39.037
+here, three rows of two.
+
+144
+00:07:39.447 --> 00:07:42.877
+Memory is one long row, so the matrix has to be laid
+
+145
+00:07:42.807 --> 00:07:43.877
+out flat.
+
+146
+00:07:44.007 --> 00:07:48.957
+Row-major order puts each row together, so the last subscript varies fastest.
+
+147
+00:07:49.287 --> 00:07:52.597
+Column-major order puts each column together instead.
+
+148
+00:07:52.727 --> 00:07:56.797
+Either way, the address is a run-time part plus a constant.
+
+149
+00:07:57.300 --> 00:07:59.010
+When are the bounds known?
+
+150
+00:07:59.140 --> 00:08:02.410
+At compile time, in Pascal and in C.
+
+151
+00:08:02.900 --> 00:08:06.330
+When a procedure is entered, as Algol sixty allowed.
+
+152
+00:08:06.580 --> 00:08:10.170
+Or at any moment, as with C plus plus's new.
+
+153
+00:08:10.340 --> 00:08:14.090
+In C, a static array keeps its contents from one call to
+
+154
+00:08:14.020 --> 00:08:18.330
+the next, while an ordinary local array gets fresh storage on every
+
+155
+00:08:18.260 --> 00:08:18.730
+call.
+
+156
+00:08:19.060 --> 00:08:21.410
+And whole array values are rare.
+
+157
+00:08:21.540 --> 00:08:26.570
+One example is an initializer, which pours six values into six elements.
+
+158
+00:08:28.467 --> 00:08:30.737
+A record type is a template.
+
+159
+00:08:30.867 --> 00:08:34.617
+A complex number has two fields, re and im.
+
+160
+00:08:35.027 --> 00:08:38.457
+Storage only appears when variables are declared:
+
+161
+00:08:38.467 --> 00:08:40.057
+x, y and z.
+
+162
+00:08:40.467 --> 00:08:45.177
+Fields are reached by name: z dot re gets x dot re
+
+163
+00:08:45.187 --> 00:08:46.537
+plus y dot re.
+
+164
+00:08:46.867 --> 00:08:50.257
+Pascal also lets you assign a whole record at once.
+
+165
+00:08:50.307 --> 00:08:52.617
+And since fields are found by name,
+
+166
+00:08:52.547 --> 00:08:54.697
+reordering them changes nothing.
+
+167
+00:08:55.200 --> 00:08:56.310
+Compare the two.
+
+168
+00:08:56.720 --> 00:08:59.590
+An array's element is chosen at run time,
+
+169
+00:08:59.520 --> 00:09:01.310
+by computing an index.
+
+170
+00:09:01.440 --> 00:09:05.190
+A record's field is chosen by a name that's fixed at compile
+
+171
+00:09:05.120 --> 00:09:05.670
+time.
+
+172
+00:09:06.080 --> 00:09:09.510
+So array elements must all have the same type,
+
+173
+00:09:09.440 --> 00:09:11.270
+while record fields can differ.
+
+174
+00:09:11.840 --> 00:09:16.230
+Both layouts are fixed in advance; what differs is when the element
+
+175
+00:09:16.160 --> 00:09:17.270
+is chosen.
+
+176
+00:09:17.767 --> 00:09:20.477
+Some objects share only some properties.
+
+177
+00:09:20.967 --> 00:09:24.557
+In an expression tree, a leaf has no children,
+
+178
+00:09:24.447 --> 00:09:28.957
+a unary operator has one, and a binary operator has two.
+
+179
+00:09:29.127 --> 00:09:31.597
+A variant record has a common part,
+
+180
+00:09:31.527 --> 00:09:35.197
+a tag field, and a variant part whose shape depends on the
+
+181
+00:09:35.247 --> 00:09:36.157
+tag.
+
+182
+00:09:36.087 --> 00:09:39.837
+As the tag changes from leaf to unary to binary,
+
+183
+00:09:39.767 --> 00:09:42.877
+the variant part has no fields, then one,
+
+184
+00:09:42.847 --> 00:09:44.077
+then two.
+
+185
+00:09:43.967 --> 00:09:48.317
+The variant part always takes as much space as its largest variant.
+
+186
+00:09:48.800 --> 00:09:50.110
+Here's the catch.
+
+187
+00:09:50.240 --> 00:09:54.470
+Compilers rarely check that the tag matches the fields in use,
+
+188
+00:09:54.360 --> 00:09:56.710
+and the tag can even be left out.
+
+189
+00:09:56.880 --> 00:09:59.270
+This record has no tag at all:
+
+190
+00:09:59.200 --> 00:10:02.390
+just an integer or a real, sharing one space.
+
+191
+00:10:02.880 --> 00:10:05.430
+Write the real one point zero into it.
+
+192
+00:10:05.680 --> 00:10:07.710
+Then print it as an integer.
+
+193
+00:10:07.840 --> 00:10:12.310
+The program is accepted, and on one machine it printed sixteen thousand,
+
+194
+00:10:12.240 --> 00:10:15.110
+five hundred and twelve: the bits of a real,
+
+195
+00:10:15.040 --> 00:10:16.630
+read as an integer.
+
+196
+00:10:16.880 --> 00:10:20.870
+Variant records are where a type system can be quietly fooled.
+
+197
+00:10:22.767 --> 00:10:26.277
+A set of the numbers one to five is five bits,
+
+198
+00:10:26.207 --> 00:10:27.797
+one per possible element.
+
+199
+00:10:28.207 --> 00:10:31.157
+So set operations become bit operations.
+
+200
+00:10:31.567 --> 00:10:34.277
+Union keeps a bit if either set has it.
+
+201
+00:10:34.527 --> 00:10:37.157
+Intersection keeps it only if both do.
+
+202
+00:10:37.247 --> 00:10:40.997
+Difference keeps the first set's bit unless the second set has it.
+
+203
+00:10:41.247 --> 00:10:43.717
+A membership test just looks at one bit.
+
+204
+00:10:44.207 --> 00:10:46.917
+The catch is that a set has to fit in a word
+
+205
+00:10:46.927 --> 00:10:51.157
+or a few, so implementations limit how many elements a set may
+
+206
+00:10:51.087 --> 00:10:51.797
+have.
+
+207
+00:10:52.300 --> 00:10:53.090
+Your turn.
+
+208
+00:10:53.500 --> 00:10:57.010
+How many different values can a variable of type set of one
+
+209
+00:10:57.020 --> 00:10:58.770
+to three hold?
+
+210
+00:10:58.700 --> 00:11:01.090
+And which bits encode the set one,
+
+211
+00:11:01.100 --> 00:11:01.730
+three?
+
+212
+00:11:05.622 --> 00:11:10.652
+Eight: every subset, from the empty set up to all three.
+
+213
+00:11:10.662 --> 00:11:14.012
+And one, three, is one zero one.
+
+214
+00:11:14.500 --> 00:11:16.650
+Sets also tidy up code.
+
+215
+00:11:17.060 --> 00:11:22.170
+The lexical analyzer's long case labels, all those operator characters and all
+
+216
+00:11:22.100 --> 00:11:27.130
+ten digits, become two membership tests: is the character in the set
+
+217
+00:11:27.020 --> 00:11:28.090
+of operators?
+
+218
+00:11:28.340 --> 00:11:30.170
+Is it in the set of digits?
+
+219
+00:11:32.067 --> 00:11:33.097
+Why point?
+
+220
+00:11:33.507 --> 00:11:38.457
+Efficiency: moving a small pointer is cheaper than moving a large structure.
+
+221
+00:11:38.787 --> 00:11:42.777
+And dynamic data: structures that grow and shrink.
+
+222
+00:11:43.107 --> 00:11:46.297
+But the size and layout of every type is fixed before the
+
+223
+00:11:46.227 --> 00:11:51.097
+program runs, so growth has to come from adding fixed-size cells and
+
+224
+00:11:51.027 --> 00:11:52.137
+linking them together.
+
+225
+00:11:52.627 --> 00:11:54.617
+New makes a cell on the heap.
+
+226
+00:11:54.867 --> 00:11:56.777
+The up-arrow follows a pointer.
+
+227
+00:11:57.107 --> 00:11:58.857
+Nil points nowhere.
+
+228
+00:11:58.947 --> 00:12:01.497
+And dispose gives the cell back.
+
+229
+00:12:02.000 --> 00:12:05.190
+A list cell holds a value and a link to the next
+
+230
+00:12:05.120 --> 00:12:05.670
+cell.
+
+231
+00:12:06.080 --> 00:12:08.710
+Four statements add a cell at the front:
+
+232
+00:12:08.640 --> 00:12:11.350
+make a new cell, fill in its value,
+
+233
+00:12:11.280 --> 00:12:14.510
+link it to the old front, and make it the new front.
+
+234
+00:12:14.720 --> 00:12:17.430
+Start from an empty list, and add one,
+
+235
+00:12:17.440 --> 00:12:19.430
+two, three, then four.
+
+236
+00:12:19.840 --> 00:12:22.190
+The cells can sit anywhere in memory.
+
+237
+00:12:22.240 --> 00:12:24.550
+It's the links that make the list:
+
+238
+00:12:24.600 --> 00:12:27.110
+four, three, two, one.
+
+239
+00:12:27.600 --> 00:12:29.190
+Two things can go wrong.
+
+240
+00:12:29.120 --> 00:12:33.110
+A dangling pointer points to storage that's been freed,
+
+241
+00:12:33.080 --> 00:12:34.550
+or put to another use.
+
+242
+00:12:34.960 --> 00:12:37.950
+Following it gives unpredictable results.
+
+243
+00:12:38.080 --> 00:12:41.110
+And garbage is storage that's still allocated,
+
+244
+00:12:41.040 --> 00:12:42.630
+but can no longer be reached.
+
+245
+00:12:42.960 --> 00:12:46.230
+A program that makes garbage has a memory leak.
+
+246
+00:12:46.733 --> 00:12:47.523
+Your turn.
+
+247
+00:12:47.853 --> 00:12:50.643
+p and q each point to their own cell.
+
+248
+00:12:51.053 --> 00:12:54.603
+Then: p gets q, and dispose of p.
+
+249
+00:12:54.733 --> 00:12:58.003
+Which cell is garbage, and which pointers dangle?
+
+250
+00:13:01.884 --> 00:13:05.714
+p gets q abandons p's own cell:
+
+251
+00:13:05.644 --> 00:13:06.994
+that's a leak.
+
+252
+00:13:07.084 --> 00:13:10.634
+Dispose of p frees the cell that both of them point to,
+
+253
+00:13:10.524 --> 00:13:13.354
+so p and q both dangle.
+
+254
+00:13:13.244 --> 00:13:17.114
+Pascal's defence is to confine pointers to the heap.
+
+255
+00:13:17.004 --> 00:13:19.754
+A pointer can never point into a variable,
+
+256
+00:13:19.644 --> 00:13:22.714
+so only dispose can make one dangle.
+
+257
+00:13:22.604 --> 00:13:28.354
+Pascal stresses safety; C stresses flexibility, and trusts the programmer.
+
+258
+00:13:28.867 --> 00:13:31.657
+Pointers also stand in for big objects.
+
+259
+00:13:31.907 --> 00:13:35.737
+Here, e and f point to two index entries.
+
+260
+00:13:35.827 --> 00:13:39.657
+To swap them, swap the pointers: three small moves,
+
+261
+00:13:39.547 --> 00:13:41.457
+and the entries never budge.
+
+262
+00:13:41.587 --> 00:13:45.977
+But e up-arrow gets f up-arrow copies the whole entry,
+
+263
+00:13:45.907 --> 00:13:49.657
+a hundred characters and more, one element at a time.
+
+264
+00:13:49.827 --> 00:13:52.617
+Hide the pointer work behind a few procedures,
+
+265
+00:13:52.547 --> 00:13:55.977
+and the loop that removed duplicates from a list of integers now
+
+266
+00:13:55.907 --> 00:13:58.937
+works, unchanged, on index entries.
+
+267
+00:14:00.833 --> 00:14:04.743
+A typesetting program keeps all its strings in one big array of
+
+268
+00:14:04.913 --> 00:14:09.143
+characters, and a second array says where each string starts.
+
+269
+00:14:09.153 --> 00:14:12.743
+Here, the strings are tech, tee-roff, and Word.
+
+270
+00:14:13.153 --> 00:14:16.103
+A string's length is where the next one starts,
+
+271
+00:14:16.033 --> 00:14:19.703
+minus where it starts: three, five, and four.
+
+272
+00:14:20.033 --> 00:14:23.383
+The catch: those starts are plain integers.
+
+273
+00:14:23.633 --> 00:14:27.063
+Nothing checks that they're only ever used to find characters.
+
+274
+00:14:27.567 --> 00:14:31.517
+A C parser generator does the same thing with real pointers.
+
+275
+00:14:31.647 --> 00:14:34.917
+Each string ends with a special end-of-string mark,
+
+276
+00:14:34.847 --> 00:14:38.277
+and each start entry points straight at a first character.
+
+277
+00:14:38.447 --> 00:14:40.757
+Here, the strings are C P L,
+
+278
+00:14:40.927 --> 00:14:44.357
+B C P L, C, and C plus plus.
+
+279
+00:14:44.847 --> 00:14:48.277
+In C, an array name points to its first element,
+
+280
+00:14:48.207 --> 00:14:51.077
+and A plus i points to element i.
+
+281
+00:14:51.247 --> 00:14:54.757
+Copying a string is a loop of two moving pointers:
+
+282
+00:14:54.687 --> 00:14:58.037
+copy one character, stop if it was the end mark,
+
+283
+00:14:58.167 --> 00:15:00.357
+otherwise step both pointers forward.
+
+284
+00:15:00.687 --> 00:15:04.517
+That pointer arithmetic is exactly what Pascal lacks.
+
+285
+00:15:06.433 --> 00:15:10.343
+In Pascal and C, a variable's type is fixed;
+
+286
+00:15:10.313 --> 00:15:11.863
+only its value changes.
+
+287
+00:15:12.193 --> 00:15:16.023
+In Lisp and Smalltalk, a variable can hold any type at run
+
+288
+00:15:15.953 --> 00:15:16.503
+time.
+
+289
+00:15:16.913 --> 00:15:20.743
+A type system gives every expression a type at compile time,
+
+290
+00:15:20.633 --> 00:15:22.263
+and rejects any it can't.
+
+291
+00:15:22.753 --> 00:15:28.183
+The original Fortran rules: names starting with I through N are integers,
+
+292
+00:15:28.233 --> 00:15:32.183
+others are reals, and a decimal point makes a number real.
+
+293
+00:15:32.113 --> 00:15:34.903
+So I plus J is an integer,
+
+294
+00:15:34.833 --> 00:15:39.223
+X plus Y is a real, and X plus I is rejected.
+
+295
+00:15:39.733 --> 00:15:43.003
+The basic rule: a function from A to B,
+
+296
+00:15:42.933 --> 00:15:46.043
+applied to something in A, gives something in B.
+
+297
+00:15:46.453 --> 00:15:49.963
+Plus is overloaded: one rule for integers,
+
+298
+00:15:50.013 --> 00:15:51.323
+another for reals.
+
+299
+00:15:51.413 --> 00:15:55.083
+Later languages accept two times three point one four two,
+
+300
+00:15:55.253 --> 00:15:58.723
+by quietly turning the two into two point zero.
+
+301
+00:15:58.853 --> 00:16:00.283
+That's coercion.
+
+302
+00:16:00.373 --> 00:16:03.243
+And a polymorphic stack is defined once,
+
+303
+00:16:03.133 --> 00:16:05.643
+with the type of its elements as a parameter.
+
+304
+00:16:06.133 --> 00:16:08.043
+When are two types the same?
+
+305
+00:16:08.453 --> 00:16:12.203
+Declare x and y together as arrays of ten integers,
+
+306
+00:16:12.133 --> 00:16:14.683
+and z separately, the same way.
+
+307
+00:16:14.853 --> 00:16:17.963
+In Pascal, x and y have the same type,
+
+308
+00:16:17.893 --> 00:16:19.083
+but z doesn't.
+
+309
+00:16:19.333 --> 00:16:21.163
+In C, all three do.
+
+310
+00:16:21.493 --> 00:16:25.643
+That's structural equivalence: types are the same if they're built the same
+
+311
+00:16:25.573 --> 00:16:26.043
+way.
+
+312
+00:16:26.453 --> 00:16:29.003
+Name equivalence asks for the same name.
+
+313
+00:16:29.413 --> 00:16:31.083
+Types can even be circular.
+
+314
+00:16:31.333 --> 00:16:35.003
+A link points to a cell, and a cell contains a link:
+
+315
+00:16:34.933 --> 00:16:38.443
+link, cell, link, cell, forever.
+
+316
+00:16:38.933 --> 00:16:43.083
+Static checking examines the program once, before it runs.
+
+317
+00:16:43.253 --> 00:16:46.923
+Dynamic checking adds code that checks while it runs:
+
+318
+00:16:46.853 --> 00:16:50.203
+it's slower, and an error can hide for a long time in
+
+319
+00:16:50.133 --> 00:16:52.043
+code that rarely runs.
+
+320
+00:16:52.293 --> 00:16:56.603
+A type system is strong if everything it accepts runs without type
+
+321
+00:16:56.773 --> 00:17:00.843
+errors, and weak if it lets some unsafe programs through.
+
+322
+00:17:00.773 --> 00:17:02.763
+But strong isn't everything.
+
+323
+00:17:02.693 --> 00:17:05.963
+A system that rejects every program is strong,
+
+324
+00:17:05.893 --> 00:17:07.323
+and useless.
+
+325
+00:17:07.253 --> 00:17:10.203
+So ask three questions of any language:
+
+326
+00:17:10.133 --> 00:17:12.923
+is the checking static or dynamic?
+
+327
+00:17:12.853 --> 00:17:15.683
+How many safe programs does it accept?
+
+328
+00:17:15.653 --> 00:17:18.123
+And is it strong, or weak?
+
+329
+00:17:20.033 --> 00:17:22.343
+These ideas have a family tree.
+
+330
+00:17:22.673 --> 00:17:26.583
+Building types up level by level goes back to the Plankalkool.
+
+331
+00:17:26.913 --> 00:17:30.183
+Arrays came from Fortran and Algol sixty,
+
+332
+00:17:30.153 --> 00:17:32.103
+made for scientific computing.
+
+333
+00:17:32.273 --> 00:17:35.303
+Records came from Cobol, for business data.
+
+334
+00:17:35.393 --> 00:17:40.583
+And Algol W, in nineteen sixty-six, put records and pointers together,
+
+335
+00:17:40.513 --> 00:17:42.263
+and led on to Pascal.
+
+336
+00:17:42.767 --> 00:17:43.957
+Three ideas.
+
+337
+00:17:44.167 --> 00:17:48.277
+A representation is not the thing it represents.
+
+338
+00:17:48.607 --> 00:17:51.477
+Layout is how bits sit in memory:
+
+339
+00:17:51.407 --> 00:17:55.077
+arrays by computed position, records by name,
+
+340
+00:17:55.007 --> 00:17:58.597
+sets as bits, pointers as a single word.
+
+341
+00:17:58.767 --> 00:18:02.917
+And checking is the set of rules that rejects X plus I,
+
+342
+00:18:02.847 --> 00:18:04.837
+with holes where it can be fooled.
+
+343
+00:18:05.727 --> 00:18:07.557
+So, May the sixth?
+
+344
+00:18:07.567 --> 00:18:11.717
+It's one hundred and twenty-six, or one hundred and twenty-seven.
+
+345
+00:18:11.967 --> 00:18:13.717
+Days are not integers.
+
