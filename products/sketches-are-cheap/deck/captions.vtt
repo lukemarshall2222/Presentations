@@ -1,0 +1,1886 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.030
+There are two ways to meet an embedded system.
+
+2
+00:00:03.160 --> 00:00:06.270
+One is a blank page: an idea,
+
+3
+00:00:06.160 --> 00:00:08.670
+a goal, and nothing built yet.
+
+4
+00:00:08.840 --> 00:00:12.750
+The other is somebody else's product: a close deadline,
+
+5
+00:00:12.640 --> 00:00:15.710
+a lot of code, and very little documentation.
+
+6
+00:00:16.200 --> 00:00:18.990
+Designing from the blank page is composition.
+
+7
+00:00:19.320 --> 00:00:23.630
+Taking the existing thing apart to see how it works is decomposition.
+
+8
+00:00:24.040 --> 00:00:26.670
+Either way, the first step is the same.
+
+9
+00:00:27.080 --> 00:00:28.030
+Draw it.
+
+10
+00:00:29.467 --> 00:00:32.977
+Even a small device has so many details that it's hard to
+
+11
+00:00:32.907 --> 00:00:36.257
+see which parts are simple, and which hide dependencies.
+
+12
+00:00:36.667 --> 00:00:40.897
+A good design starts as an OK design that gets improved,
+
+13
+00:00:40.907 --> 00:00:43.337
+ideally before any of it is built.
+
+14
+00:00:43.467 --> 00:00:46.977
+A drawing of the whole system shows where the pieces are,
+
+15
+00:00:46.907 --> 00:00:50.017
+how they depend on each other, and where a new feature would
+
+16
+00:00:50.027 --> 00:00:50.617
+go.
+
+17
+00:00:50.747 --> 00:00:52.337
+Sketches are cheap.
+
+18
+00:00:55.000 --> 00:00:58.070
+An embedded system rests on its hardware.
+
+19
+00:00:58.200 --> 00:01:01.950
+If the hardware is unstable, the software looks buggy,
+
+20
+00:01:01.880 --> 00:01:04.830
+so the first job is to tell a change in the hardware
+
+21
+00:01:04.920 --> 00:01:06.510
+from a bug in the software.
+
+22
+00:01:07.000 --> 00:01:10.670
+It's often better to work down from what the product must do.
+
+23
+00:01:10.840 --> 00:01:14.990
+Here, we start from the bottom, because everything above depends on that
+
+24
+00:01:14.920 --> 00:01:15.630
+hardware.
+
+25
+00:01:16.120 --> 00:01:19.390
+Meanwhile, the hardware designers are drawing their own version.
+
+26
+00:01:19.800 --> 00:01:23.870
+Soon there's a draft schematic and a draft software architecture,
+
+27
+00:01:23.800 --> 00:01:27.230
+and on a first project, both are usually based on an earlier
+
+28
+00:01:27.160 --> 00:01:28.110
+design.
+
+29
+00:01:28.600 --> 00:01:31.870
+Starting from the bottom doesn't mean choosing parts yet.
+
+30
+00:01:32.280 --> 00:01:35.950
+Assume some processor exists that does everything you need,
+
+31
+00:01:35.920 --> 00:01:38.510
+and some memory chip, and some screen.
+
+32
+00:01:38.680 --> 00:01:41.710
+Work out the architecture with those ideal parts,
+
+33
+00:01:41.640 --> 00:01:43.710
+and leave the specifics for later.
+
+34
+00:01:43.880 --> 00:01:47.710
+The boxes in these drawings stand for the ideal of each thing,
+
+35
+00:01:47.640 --> 00:01:49.390
+not one particular part.
+
+36
+00:01:49.900 --> 00:01:52.530
+These drawings are not documentation.
+
+37
+00:01:52.620 --> 00:01:55.810
+They're ways of thinking about the system from different sides.
+
+38
+00:01:56.140 --> 00:01:59.730
+Keep them messy enough that redrawing them from scratch is no great
+
+39
+00:01:59.660 --> 00:02:00.370
+loss.
+
+40
+00:02:00.460 --> 00:02:03.730
+Pencil and paper keep your attention on the information,
+
+41
+00:02:03.700 --> 00:02:04.850
+not the drawing tool.
+
+42
+00:02:05.420 --> 00:02:08.770
+Draw at two scales: the piece you're working on,
+
+43
+00:02:08.660 --> 00:02:11.810
+and the whole product, to see where your piece fits.
+
+44
+00:02:11.980 --> 00:02:15.890
+When a drawing gets too complex, bundle some boxes into one,
+
+45
+00:02:15.820 --> 00:02:17.730
+and give it a page of its own.
+
+46
+00:02:18.060 --> 00:02:21.730
+Four kinds of drawing each show something the others hide:
+
+47
+00:02:21.660 --> 00:02:25.890
+the context diagram, the block diagram, the organigram,
+
+48
+00:02:25.820 --> 00:02:27.570
+and the layering diagram.
+
+49
+00:02:29.467 --> 00:02:32.497
+The first drawing is the device in the world.
+
+50
+00:02:32.907 --> 00:02:36.017
+For a child's toy, that's a couple of stick figures and some
+
+51
+00:02:35.947 --> 00:02:36.897
+buttons.
+
+52
+00:02:37.067 --> 00:02:40.017
+For a device in a network of seismic sensors,
+
+53
+00:02:39.947 --> 00:02:40.737
+it's bigger.
+
+54
+00:02:41.307 --> 00:02:44.897
+The device talks to a server, the server talks to other people's
+
+55
+00:02:44.827 --> 00:02:48.577
+devices, and a local scientist reads the device directly.
+
+56
+00:02:49.067 --> 00:02:52.377
+When the ground shakes, the server sends an early warning to an
+
+57
+00:02:52.267 --> 00:02:53.537
+emergency service.
+
+58
+00:02:53.947 --> 00:02:57.537
+The drawing reaches far beyond the one piece being built.
+
+59
+00:02:58.033 --> 00:03:00.663
+Don't draw the inside of any box,
+
+60
+00:03:00.593 --> 00:03:01.703
+not even your own.
+
+61
+00:03:01.953 --> 00:03:03.423
+That isn't the point here.
+
+62
+00:03:03.553 --> 00:03:08.183
+Draw the relationships, and ask: what problem does it solve?
+
+63
+00:03:08.113 --> 00:03:10.663
+What goes in and out of the device?
+
+64
+00:03:10.593 --> 00:03:11.863
+Of the users?
+
+65
+00:03:11.753 --> 00:03:13.623
+Of the system as a whole?
+
+66
+00:03:13.633 --> 00:03:17.143
+Ideally, this drawing helps define the requirements.
+
+67
+00:03:17.073 --> 00:03:20.743
+More realistically, it reminds you what the device is for,
+
+68
+00:03:20.673 --> 00:03:22.583
+once you're deep in the software.
+
+69
+00:03:24.467 --> 00:03:27.977
+The block diagram starts from the physical parts in front of you.
+
+70
+00:03:28.387 --> 00:03:31.737
+Think of them as objects, whatever the language:
+
+71
+00:03:31.667 --> 00:03:34.857
+each chip attached to the processor is an object,
+
+72
+00:03:34.787 --> 00:03:37.017
+and so is each way of talking to a chip.
+
+73
+00:03:37.427 --> 00:03:41.977
+Draw the processor in the middle, the communication objects just inside it,
+
+74
+00:03:41.907 --> 00:03:44.937
+and each chip attached to its communication object.
+
+75
+00:03:45.433 --> 00:03:49.743
+Take a flash memory chip: cheap storage that keeps its contents with
+
+76
+00:03:49.633 --> 00:03:50.863
+the power off.
+
+77
+00:03:51.033 --> 00:03:54.143
+Many talk over the Serial Peripheral Interface,
+
+78
+00:03:54.193 --> 00:03:55.583
+usually said spy.
+
+79
+00:03:56.073 --> 00:03:59.263
+This processor can't run its program from the flash,
+
+80
+00:03:59.193 --> 00:04:01.103
+so the flash holds data.
+
+81
+00:04:01.273 --> 00:04:03.263
+The schematic shows every pin.
+
+82
+00:04:03.593 --> 00:04:07.423
+The hardware block diagram shrinks it to two boxes and a line.
+
+83
+00:04:07.833 --> 00:04:12.023
+In the software block diagram, a small spy box appears inside the
+
+84
+00:04:11.913 --> 00:04:14.983
+processor: there will be spy code to write.
+
+85
+00:04:15.113 --> 00:04:18.143
+Then a flash box, for the flash-specific code.
+
+86
+00:04:18.553 --> 00:04:21.423
+For now, it looks a lot like the hardware diagram.
+
+87
+00:04:21.753 --> 00:04:24.783
+It will drift away as software boxes are added.
+
+88
+00:04:25.300 --> 00:04:28.890
+Keep the communication box separate from the chip it reaches.
+
+89
+00:04:28.980 --> 00:04:32.650
+If several chips share one bus, they all connect to the same
+
+90
+00:04:32.580 --> 00:04:36.730
+box, and the drawing warns you: this resource is shared.
+
+91
+00:04:36.900 --> 00:04:40.730
+Expect contention, two users wanting it at once.
+
+92
+00:04:40.900 --> 00:04:42.730
+And keep the details out.
+
+93
+00:04:42.980 --> 00:04:45.610
+The schematic's details belong in your head,
+
+94
+00:04:45.580 --> 00:04:47.210
+or on another sheet.
+
+95
+00:04:47.140 --> 00:04:50.810
+The aim is pieces small enough to summarize in a box.
+
+96
+00:04:51.300 --> 00:04:53.530
+Then add what each chip is for.
+
+97
+00:04:53.860 --> 00:04:56.570
+If the flash holds images for a screen,
+
+98
+00:04:56.500 --> 00:04:59.850
+boxes for the display go inside the processor:
+
+99
+00:04:59.780 --> 00:05:04.010
+images, text and fonts, generated graphics, rendering,
+
+100
+00:05:03.900 --> 00:05:07.610
+a screen buffer, the parallel interface to the L C D,
+
+101
+00:05:07.500 --> 00:05:10.410
+and the backlight with its P W M output.
+
+102
+00:05:10.580 --> 00:05:14.810
+Outside, the flash holds a version, image data and font data.
+
+103
+00:05:15.220 --> 00:05:17.690
+Add any other structure you can think of:
+
+104
+00:05:17.820 --> 00:05:20.250
+buffers, state machines, algorithms.
+
+105
+00:05:20.660 --> 00:05:23.130
+Too many boxes is better than too few.
+
+106
+00:05:23.460 --> 00:05:25.930
+And expect to draw it several times.
+
+107
+00:05:26.433 --> 00:05:28.183
+Inheriting a codebase?
+
+108
+00:05:28.273 --> 00:05:31.303
+Start with its source files, or its folders.
+
+109
+00:05:31.473 --> 00:05:35.663
+Someone decided these were modules, so each becomes a box.
+
+110
+00:05:35.793 --> 00:05:39.103
+Where the boxes go is a puzzle that takes a while.
+
+111
+00:05:39.233 --> 00:05:42.983
+One drawing may feel like enough, but the other three often show
+
+112
+00:05:42.913 --> 00:05:49.263
+what it hides: bottlenecks, misunderstood requirements, a feature the hardware can't deliver.
+
+113
+00:05:49.393 --> 00:05:52.823
+The weak spots are often the boxes that move the most between
+
+114
+00:05:52.753 --> 00:05:53.783
+drawings.
+
+115
+00:05:55.667 --> 00:05:59.097
+The organigram is an organization chart for the software.
+
+116
+00:05:59.507 --> 00:06:02.217
+Main is at the top, then the features,
+
+117
+00:06:02.187 --> 00:06:06.057
+most complex first: display, sensor, logging.
+
+118
+00:06:06.387 --> 00:06:09.577
+Then what each one uses, down to the hardware.
+
+119
+00:06:09.747 --> 00:06:12.457
+Upper boxes tell lower boxes what to do.
+
+120
+00:06:12.707 --> 00:06:15.977
+Lower boxes carry out orders, answer questions,
+
+121
+00:06:15.907 --> 00:06:18.297
+and tell their boss when something goes wrong.
+
+122
+00:06:18.387 --> 00:06:20.537
+The traffic goes both ways.
+
+123
+00:06:20.467 --> 00:06:22.937
+New boxes may appear while you draw it.
+
+124
+00:06:22.867 --> 00:06:25.577
+They probably belong on the block diagram too.
+
+125
+00:06:26.067 --> 00:06:29.577
+Text and fonts, and images, both use the flash.
+
+126
+00:06:29.907 --> 00:06:33.017
+Ideally each part would serve one function,
+
+127
+00:06:32.947 --> 00:06:36.777
+but cost and speed often force several jobs onto one chip or
+
+128
+00:06:36.787 --> 00:06:37.897
+one bus.
+
+129
+00:06:38.067 --> 00:06:41.577
+Sharing is often necessary, but it's a red flag:
+
+130
+00:06:41.467 --> 00:06:43.497
+the code must avoid contention.
+
+131
+00:06:43.827 --> 00:06:45.417
+Here the danger is small.
+
+132
+00:06:45.667 --> 00:06:48.857
+Rendering is the boss of both, so it can make sure only
+
+133
+00:06:48.867 --> 00:06:51.177
+one of them uses the flash at a time.
+
+134
+00:06:51.667 --> 00:06:52.457
+Your turn.
+
+135
+00:06:52.867 --> 00:06:55.417
+Every unit now needs a serial number,
+
+136
+00:06:55.467 --> 00:06:58.537
+programmed at the factory and reported on request.
+
+137
+00:06:58.707 --> 00:07:01.097
+You could add a small memory chip for it,
+
+138
+00:07:01.027 --> 00:07:03.577
+or store it in the flash you already have.
+
+139
+00:07:03.747 --> 00:07:05.577
+What does each choice cost?
+
+140
+00:07:09.456 --> 00:07:14.526
+A new chip adds cost, board complexity and software complexity.
+
+141
+00:07:14.416 --> 00:07:18.699
+The flash has room, so only the software gets more complex.
+
+142
+00:07:18.603 --> 00:07:20.926
+But now the flash has two bosses:
+
+143
+00:07:20.816 --> 00:07:24.366
+rendering, and logging, printing the serial number.
+
+144
+00:07:24.256 --> 00:07:27.499
+If logging asks while the display is reading images,
+
+145
+00:07:27.403 --> 00:07:31.446
+from another thread or an interrupt, the two can collide and corrupt
+
+146
+00:07:31.336 --> 00:07:32.526
+the data.
+
+147
+00:07:32.416 --> 00:07:35.486
+A flag that says who owns the flash fixes it,
+
+148
+00:07:35.376 --> 00:07:36.246
+here.
+
+149
+00:07:36.733 --> 00:07:40.723
+Each piece like this, where using one thing means watching out for
+
+150
+00:07:40.813 --> 00:07:44.163
+another, makes the system a little less robust,
+
+151
+00:07:44.133 --> 00:07:46.043
+and it's hard to write down.
+
+152
+00:07:46.173 --> 00:07:49.403
+Every shared resource deserves a moment's thought.
+
+153
+00:07:49.693 --> 00:07:54.403
+Back to the org chart: someone with two managers gets conflicting orders.
+
+154
+00:07:54.493 --> 00:07:58.643
+Best avoided; or the module has to manage itself a little.
+
+155
+00:07:59.213 --> 00:08:03.443
+For an existing codebase, build the organigram by stepping through the code
+
+156
+00:08:03.333 --> 00:08:04.243
+in a debugger.
+
+157
+00:08:04.653 --> 00:08:07.923
+Start in main, step into the interesting functions,
+
+158
+00:08:07.853 --> 00:08:09.763
+and don't get lost in the details.
+
+159
+00:08:10.093 --> 00:08:12.643
+After a few passes, you know the way.
+
+160
+00:08:14.533 --> 00:08:18.923
+The layering diagram sizes each box by how complex it's likely to
+
+161
+00:08:18.893 --> 00:08:19.243
+be.
+
+162
+00:08:19.733 --> 00:08:22.363
+Start at the bottom with the communication boxes.
+
+163
+00:08:22.693 --> 00:08:25.643
+If you're unsure, make them all the same size.
+
+164
+00:08:25.733 --> 00:08:28.643
+Then stack the boxes that use them on top.
+
+165
+00:08:28.773 --> 00:08:32.523
+The rule: every box must touch everything it uses.
+
+166
+00:08:32.933 --> 00:08:36.523
+Here, the flash sits on spy, and the serial number,
+
+167
+00:08:36.573 --> 00:08:39.683
+text and fonts, and images sit on the flash.
+
+168
+00:08:39.813 --> 00:08:43.803
+Rendering spans the top, and logging sits on the serial number.
+
+169
+00:08:44.300 --> 00:08:45.970
+Now the sneaky rule.
+
+170
+00:08:46.460 --> 00:08:51.170
+Size means complexity, and a box with many users must grow to
+
+171
+00:08:51.140 --> 00:08:51.970
+touch them all.
+
+172
+00:08:52.460 --> 00:08:56.850
+So a shared box gets bigger, because sharing adds complexity,
+
+173
+00:08:56.780 --> 00:08:59.130
+even when the module looks simple.
+
+174
+00:08:59.420 --> 00:09:01.370
+Rendering started small.
+
+175
+00:09:01.500 --> 00:09:04.610
+Moving data from flash to the L C D is easy.
+
+176
+00:09:04.940 --> 00:09:07.730
+But once it had to control everything beneath it,
+
+177
+00:09:07.660 --> 00:09:08.850
+it had to stretch.
+
+178
+00:09:09.340 --> 00:09:11.650
+On the project this example comes from,
+
+179
+00:09:11.540 --> 00:09:14.530
+it became a large module, and then two.
+
+180
+00:09:15.800 --> 00:09:19.430
+Boxes always used together can become one layer.
+
+181
+00:09:19.560 --> 00:09:23.870
+The L C D and its parallel interface touch only each other:
+
+182
+00:09:23.960 --> 00:09:25.430
+perhaps one module.
+
+183
+00:09:25.560 --> 00:09:28.670
+The same for the backlight and its P W M output.
+
+184
+00:09:29.080 --> 00:09:32.870
+Look sideways too: text and fonts, and images,
+
+185
+00:09:32.840 --> 00:09:35.230
+have the same box above and below.
+
+186
+00:09:35.560 --> 00:09:39.310
+And several modules reaching for one box is a reason to split
+
+187
+00:09:39.240 --> 00:09:39.550
+it.
+
+188
+00:09:39.880 --> 00:09:43.230
+A flash driver just for the serial number could read it once
+
+189
+00:09:43.160 --> 00:09:46.150
+at start-up, and leave the flash to the display.
+
+190
+00:09:46.280 --> 00:09:47.950
+The point isn't the drawing.
+
+191
+00:09:48.120 --> 00:09:50.030
+It's the options it shows.
+
+192
+00:09:51.933 --> 00:09:56.003
+With the drawings done, one question is worth more time than any
+
+193
+00:09:55.933 --> 00:09:59.043
+other: what is going to change?
+
+194
+00:09:59.213 --> 00:10:01.923
+At this stage, almost anything could.
+
+195
+00:10:02.093 --> 00:10:03.763
+Some things look safe.
+
+196
+00:10:03.853 --> 00:10:07.523
+The device needs a display, flash seems the best place for the
+
+197
+00:10:07.613 --> 00:10:10.883
+pictures, and many flash chips use spy.
+
+198
+00:10:10.813 --> 00:10:13.923
+But which flash chip will probably change.
+
+199
+00:10:13.853 --> 00:10:16.403
+So might the L C D, the images,
+
+200
+00:10:16.333 --> 00:10:18.883
+the fonts, and how they're stored.
+
+201
+00:10:18.813 --> 00:10:22.323
+That's why each box stands for the ideal of its thing,
+
+202
+00:10:22.253 --> 00:10:24.163
+not one particular part.
+
+203
+00:10:24.667 --> 00:10:28.657
+The drawings lead to interfaces that don't depend on what's inside the
+
+204
+00:10:28.587 --> 00:10:30.817
+boxes: encapsulation.
+
+205
+00:10:31.307 --> 00:10:35.617
+Some boxes could be merged, if that cuts complexity without losing much
+
+206
+00:10:35.587 --> 00:10:36.417
+flexibility.
+
+207
+00:10:36.987 --> 00:10:38.697
+Look for four things.
+
+208
+00:10:38.827 --> 00:10:41.657
+A box used by only one other box.
+
+209
+00:10:41.707 --> 00:10:44.337
+If the two would change together, combine them.
+
+210
+00:10:44.827 --> 00:10:49.777
+Boxes always used together: an interface over them is a hardware abstraction
+
+211
+00:10:49.707 --> 00:10:50.417
+layer.
+
+212
+00:10:50.587 --> 00:10:54.257
+Boxes with many dependencies: can they be split,
+
+213
+00:10:54.187 --> 00:10:55.697
+or the dependencies grouped?
+
+214
+00:10:56.107 --> 00:10:59.617
+And neighbours whose interface fits in a few sentences.
+
+215
+00:11:00.027 --> 00:11:03.377
+Here, the L C D's parallel interface is simple,
+
+216
+00:11:03.347 --> 00:11:06.497
+and nothing else needs it, so it can hide inside the L
+
+217
+00:11:06.427 --> 00:11:07.537
+C D module.
+
+218
+00:11:07.627 --> 00:11:12.097
+And without rendering, fonts, images, the L C D and the backlight
+
+219
+00:11:12.027 --> 00:11:13.857
+would all reach for each other.
+
+220
+00:11:14.027 --> 00:11:18.337
+Good encapsulation makes a cleaner drawing, and the other way round.
+
+221
+00:11:18.833 --> 00:11:21.983
+The drawings also show how to divide the work.
+
+222
+00:11:22.113 --> 00:11:25.103
+Which parts could you describe and hand to a helper?
+
+223
+00:11:25.233 --> 00:11:29.063
+Not the dull parts: tests, documentation, chores.
+
+224
+00:11:29.473 --> 00:11:31.223
+That drives good helpers away.
+
+225
+00:11:31.633 --> 00:11:34.703
+Hand over a whole box, or a whole subtree.
+
+226
+00:11:34.833 --> 00:11:38.823
+Describing the dependencies shows how tangled they really are,
+
+227
+00:11:38.753 --> 00:11:42.983
+or that a simple flag, a semaphore saying who owns the resource,
+
+228
+00:11:42.873 --> 00:11:44.223
+is enough to start.
+
+229
+00:11:44.353 --> 00:11:47.463
+With no helpers at all, do the exercise anyway.
+
+230
+00:11:47.793 --> 00:11:50.343
+It shows where the dependencies can be cut,
+
+231
+00:11:50.313 --> 00:11:51.863
+and where to be careful.
+
+232
+00:11:52.367 --> 00:11:55.717
+Now assume the helper's code is a little bit wrong.
+
+233
+00:11:56.207 --> 00:11:58.637
+What walls can protect yours from it?
+
+234
+00:11:58.767 --> 00:12:01.437
+Picture the data crossing between boxes.
+
+235
+00:12:01.567 --> 00:12:03.797
+What's the least that has to cross?
+
+236
+00:12:03.967 --> 00:12:07.077
+Would moving one box into the group mean much less?
+
+237
+00:12:07.247 --> 00:12:09.157
+And how can the data be stored,
+
+238
+00:12:09.087 --> 00:12:12.637
+so it stays safe and usable for everyone who needs it?
+
+239
+00:12:12.847 --> 00:12:16.517
+The less that passes between boxes, and the better each part is
+
+240
+00:12:16.527 --> 00:12:20.677
+boxed in behind its interface, the more everyone can test and build
+
+241
+00:12:20.647 --> 00:12:21.797
+their own part.
+
+242
+00:12:23.700 --> 00:12:27.050
+Interfaces can also be found from the bottom up,
+
+243
+00:12:27.100 --> 00:12:29.530
+starting with the drivers that talk to the hardware.
+
+244
+00:12:30.020 --> 00:12:34.650
+Top-down starts from what you want, bottom-up from what you have,
+
+245
+00:12:34.580 --> 00:12:37.130
+and in practice you go back and forth:
+
+246
+00:12:37.060 --> 00:12:38.170
+yo-yo design.
+
+247
+00:12:38.900 --> 00:12:42.730
+Many embedded drivers copy the way Unix talks to devices,
+
+248
+00:12:42.620 --> 00:12:44.250
+the POSIX interface.
+
+249
+00:12:44.420 --> 00:12:46.370
+Open gets the driver ready.
+
+250
+00:12:46.420 --> 00:12:48.050
+Close cleans up.
+
+251
+00:12:48.180 --> 00:12:50.330
+Read gets data from the device.
+
+252
+00:12:50.500 --> 00:12:52.250
+Write sends data to it.
+
+253
+00:12:52.580 --> 00:12:57.170
+And eye-octal, input output control, is everything else.
+
+254
+00:12:57.300 --> 00:13:01.130
+Kernel programmers discourage it, but it's still very popular.
+
+255
+00:13:01.633 --> 00:13:04.343
+In Unix, the driver lives in the kernel.
+
+256
+00:13:04.673 --> 00:13:08.663
+Open takes a device's name and hands back a file descriptor,
+
+257
+00:13:08.593 --> 00:13:10.583
+which the other four calls then take.
+
+258
+00:13:10.913 --> 00:13:15.223
+Without an operating system, keep the model and drop the descriptor.
+
+259
+00:13:15.393 --> 00:13:17.943
+The call might be spy dot open,
+
+260
+00:13:17.913 --> 00:13:22.663
+or spy underscore open, or an eye-octal that changes the clock speed.
+
+261
+00:13:22.993 --> 00:13:26.103
+Either way, each driver's quirks are straightened out,
+
+262
+00:13:26.033 --> 00:13:28.983
+and anyone reading the code knows what to expect.
+
+263
+00:13:29.153 --> 00:13:33.223
+Some drivers add select or poll, to wait for a change,
+
+264
+00:13:33.193 --> 00:13:35.543
+and em-map, to share memory.
+
+265
+00:13:35.433 --> 00:13:38.663
+And if the hardware is a round peg for this square hole,
+
+266
+00:13:38.593 --> 00:13:39.783
+don't force it.
+
+267
+00:13:40.300 --> 00:13:45.250
+The adapter pattern, or wrapper, turns an awkward interface into one that's
+
+268
+00:13:45.140 --> 00:13:46.570
+easier to use.
+
+269
+00:13:46.700 --> 00:13:49.970
+It's usually written over an ugly software library.
+
+270
+00:13:50.140 --> 00:13:52.850
+But hardware is often just as awkward,
+
+271
+00:13:52.780 --> 00:13:55.250
+so each driver is an adapter.
+
+272
+00:13:55.420 --> 00:13:59.090
+A spy bus and an I squared C bus have different shapes
+
+273
+00:13:59.060 --> 00:14:01.810
+underneath, and the same shape on top:
+
+274
+00:14:01.740 --> 00:14:05.770
+open, close, read, write, eye-octal.
+
+275
+00:14:05.900 --> 00:14:10.210
+With one common interface, the hardware can change while the code above
+
+276
+00:14:10.140 --> 00:14:11.170
+stays the same.
+
+277
+00:14:11.580 --> 00:14:14.690
+Ideally, only the bottom layer is rewritten.
+
+278
+00:14:15.200 --> 00:14:16.470
+Drivers stack.
+
+279
+00:14:16.880 --> 00:14:21.350
+Opening the display opens the flash, which opens the spy driver:
+
+280
+00:14:21.320 --> 00:14:22.990
+three levels of adapters.
+
+281
+00:14:23.040 --> 00:14:23.750
+Your turn.
+
+282
+00:14:24.160 --> 00:14:27.510
+The spy flash is replaced by a double-E prom on an I
+
+283
+00:14:27.440 --> 00:14:28.630
+squared C bus.
+
+284
+00:14:28.880 --> 00:14:30.630
+Which modules have to change?
+
+285
+00:14:34.504 --> 00:14:39.374
+Only the bottom of the stack: spy becomes I squared C,
+
+286
+00:14:39.304 --> 00:14:41.774
+and flash becomes double-E prom.
+
+287
+00:14:42.184 --> 00:14:44.654
+With the same interface at each level,
+
+288
+00:14:44.584 --> 00:14:47.254
+the display code may not change at all.
+
+289
+00:14:47.544 --> 00:14:52.174
+The price: layers add complexity, memory and delay.
+
+290
+00:14:52.584 --> 00:14:55.854
+Unless the system is very tight, that's usually worth it.
+
+291
+00:14:56.344 --> 00:14:59.214
+And each interface gets one more call:
+
+292
+00:14:59.144 --> 00:15:02.974
+a test function, so each module can be checked on its own.
+
+293
+00:15:04.867 --> 00:15:08.457
+Almost every module needs an initialization function,
+
+294
+00:15:08.347 --> 00:15:11.897
+and a high-level module initializes the modules it depends on.
+
+295
+00:15:12.227 --> 00:15:15.177
+A good init function can be called more than once,
+
+296
+00:15:15.067 --> 00:15:17.137
+by different users, safely.
+
+297
+00:15:17.267 --> 00:15:21.177
+A very good one also resets its subsystem to a known good
+
+298
+00:15:21.107 --> 00:15:23.457
+state after a partial failure.
+
+299
+00:15:23.747 --> 00:15:27.497
+From here, go through each box and fill in what it's responsible
+
+300
+00:15:27.427 --> 00:15:28.097
+for.
+
+301
+00:15:28.227 --> 00:15:31.057
+There's no need to keep all four drawings up to date.
+
+302
+00:15:31.107 --> 00:15:33.657
+Keep whichever is most useful to the team.
+
+303
+00:15:34.167 --> 00:15:38.477
+Take a logging module: requirements first, interface second.
+
+304
+00:15:38.967 --> 00:15:43.357
+A warning first: logging can slow a processor down a lot,
+
+305
+00:15:43.327 --> 00:15:45.117
+and change its timing.
+
+306
+00:15:45.047 --> 00:15:49.277
+At worst, a log is one L E D blinking Morse code.
+
+307
+00:15:49.207 --> 00:15:51.997
+Usually it's text, sent somewhere.
+
+308
+00:15:51.887 --> 00:15:54.717
+There's always more to say than the pipe can carry,
+
+309
+00:15:54.647 --> 00:15:59.037
+and the pipe changes: a spare serial port on the development kit,
+
+310
+00:15:58.967 --> 00:16:02.877
+gone on the custom board, a debug packet over the network,
+
+311
+00:16:02.767 --> 00:16:06.557
+a buffer in RAM, read while the processor is stopped.
+
+312
+00:16:06.487 --> 00:16:09.517
+So the interface must work over any of them.
+
+313
+00:16:09.447 --> 00:16:13.357
+Messages must be per subsystem, so you can listen to one area
+
+314
+00:16:13.287 --> 00:16:14.237
+at a time.
+
+315
+00:16:14.327 --> 00:16:18.157
+And each has a priority level, so the critical ones from elsewhere
+
+316
+00:16:18.087 --> 00:16:19.437
+still get through.
+
+317
+00:16:19.933 --> 00:16:22.803
+The interface fits in one line of C:
+
+318
+00:16:22.733 --> 00:16:26.563
+log, with a subsystem, a level and a message.
+
+319
+00:16:26.733 --> 00:16:30.963
+Levels run from debug, through info, warning and error,
+
+320
+00:16:30.853 --> 00:16:34.363
+to critical, plus none, to turn a subsystem off.
+
+321
+00:16:34.493 --> 00:16:38.323
+It takes a plain string, not print F's variable arguments,
+
+322
+00:16:38.293 --> 00:16:41.203
+because print F is one of the first things cut when memory
+
+323
+00:16:41.133 --> 00:16:42.203
+runs short.
+
+324
+00:16:42.333 --> 00:16:44.403
+A second call adds one number.
+
+325
+00:16:44.813 --> 00:16:48.323
+If the system allows it, levels can be changed remotely:
+
+326
+00:16:48.253 --> 00:16:52.323
+start with everything verbose, and raise each subsystem to errors once it's
+
+327
+00:16:52.253 --> 00:16:52.963
+cleared.
+
+328
+00:16:53.053 --> 00:16:56.123
+A global switch proves logging isn't interfering.
+
+329
+00:16:56.173 --> 00:16:59.043
+And nobody else touches the pipe underneath.
+
+330
+00:16:59.533 --> 00:17:03.603
+Sooner or later, someone needs to know exactly which code is running.
+
+331
+00:17:03.933 --> 00:17:06.563
+On a desktop, that's the About box.
+
+332
+00:17:06.653 --> 00:17:09.443
+On a device, print the version at boot,
+
+333
+00:17:09.413 --> 00:17:13.043
+or answer it on request, or put it at a fixed address
+
+334
+00:17:12.973 --> 00:17:14.563
+where it can be read.
+
+335
+00:17:14.533 --> 00:17:18.403
+Three parts work: major, minor and build,
+
+336
+00:17:18.333 --> 00:17:20.723
+with one byte each for major and minor,
+
+337
+00:17:20.693 --> 00:17:22.003
+and two for the build.
+
+338
+00:17:22.413 --> 00:17:24.043
+Bump the build often.
+
+339
+00:17:24.093 --> 00:17:25.403
+Numbers are cheap.
+
+340
+00:17:25.533 --> 00:17:29.123
+Anything built or updated separately should carry a version,
+
+341
+00:17:29.013 --> 00:17:31.243
+and the code checks it before use.
+
+342
+00:17:31.373 --> 00:17:35.363
+The test of a good interface: nobody depends on how logging is
+
+343
+00:17:35.293 --> 00:17:36.083
+done.
+
+344
+00:17:36.013 --> 00:17:37.203
+They just call it.
+
+345
+00:17:39.100 --> 00:17:43.010
+When an interface comes easily, the urge is to start building right
+
+346
+00:17:42.940 --> 00:17:43.770
+away.
+
+347
+00:17:43.900 --> 00:17:44.770
+Hold back.
+
+348
+00:17:45.180 --> 00:17:49.650
+A module gold-plated before its neighbour's interface is defined may not fit
+
+349
+00:17:49.580 --> 00:17:50.050
+with it.
+
+350
+00:17:50.540 --> 00:17:53.330
+Then look at the state each module keeps,
+
+351
+00:17:53.220 --> 00:17:55.170
+what it remembers between calls.
+
+352
+00:17:55.500 --> 00:17:56.930
+The less, the better.
+
+353
+00:17:57.420 --> 00:18:02.570
+Logging's is small: one on-off flag, and one level per subsystem.
+
+354
+00:18:02.700 --> 00:18:05.570
+You could hide none of it, and pass a structure to every
+
+355
+00:18:05.500 --> 00:18:07.090
+function that might log.
+
+356
+00:18:07.260 --> 00:18:09.290
+For logging, that's too much.
+
+357
+00:18:09.420 --> 00:18:12.130
+But it's exactly what an open file is:
+
+358
+00:18:12.060 --> 00:18:16.450
+a handle carrying positions, a buffer, and where the file sits.
+
+359
+00:18:16.967 --> 00:18:20.717
+C has no classes, but it can still hide data.
+
+360
+00:18:20.887 --> 00:18:23.757
+A variable at the top of a file is public:
+
+361
+00:18:23.727 --> 00:18:25.917
+any file can reach it with extern.
+
+362
+00:18:26.247 --> 00:18:28.637
+Spaghetti code is built on these.
+
+363
+00:18:28.727 --> 00:18:31.517
+Add static, and no other file can see it.
+
+364
+00:18:31.927 --> 00:18:33.597
+Static means two things.
+
+365
+00:18:33.927 --> 00:18:37.117
+Outside a function: hide this from other files.
+
+366
+00:18:37.447 --> 00:18:40.957
+Inside a function: keep this value between calls.
+
+367
+00:18:41.367 --> 00:18:44.797
+Gather a module's private variables into one structure,
+
+368
+00:18:44.727 --> 00:18:46.477
+and keep one private copy.
+
+369
+00:18:46.727 --> 00:18:48.797
+Or, to be more like an object,
+
+370
+00:18:48.727 --> 00:18:52.157
+an init function allocates the structure with mal-ock,
+
+371
+00:18:52.087 --> 00:18:55.837
+sets logging off, and hands it to the caller to pass around.
+
+372
+00:18:56.333 --> 00:19:00.323
+Another way to give the whole system one log is the singleton,
+
+373
+00:19:00.213 --> 00:19:02.803
+a class with exactly one instance.
+
+374
+00:19:02.893 --> 00:19:06.163
+Anyone can use it, but only through that instance,
+
+375
+00:19:06.053 --> 00:19:07.843
+and there's no public constructor.
+
+376
+00:19:08.333 --> 00:19:12.083
+In C plus plus, a static function creates the instance if it
+
+377
+00:19:12.013 --> 00:19:14.403
+doesn't exist yet, and returns it.
+
+378
+00:19:14.293 --> 00:19:18.483
+The constructor is hidden, and one static pointer holds the instance.
+
+379
+00:19:18.493 --> 00:19:22.323
+Any single resource many parts need, like a serial port,
+
+380
+00:19:22.253 --> 00:19:24.643
+can use one to avoid conflicts.
+
+381
+00:19:24.613 --> 00:19:29.763
+And it allows lazy allocation: a module never used never takes memory.
+
+382
+00:19:30.267 --> 00:19:34.737
+Keeping a module's variables private makes the whole system more robust.
+
+383
+00:19:35.147 --> 00:19:38.657
+But sometimes something outside needs a way in:
+
+384
+00:19:38.547 --> 00:19:42.097
+a test, or code that must reuse the module's RAM.
+
+385
+00:19:42.507 --> 00:19:46.177
+In C, instead of dropping static, cheat a little,
+
+386
+00:19:46.107 --> 00:19:48.657
+and hand out a pointer to the private data.
+
+387
+00:19:48.827 --> 00:19:53.057
+Use it sparingly, and guard it, so a production build refuses to
+
+388
+00:19:52.987 --> 00:19:54.137
+compile it.
+
+389
+00:19:54.427 --> 00:19:58.097
+Whatever state a module keeps, the design needs a way to check
+
+390
+00:19:58.027 --> 00:19:58.577
+it.
+
+391
+00:20:00.467 --> 00:20:04.937
+The algorithm boxes are left, and a good architecture keeps the algorithm
+
+392
+00:20:04.867 --> 00:20:06.577
+as separate as possible.
+
+393
+00:20:06.707 --> 00:20:09.977
+A common pattern for it is model-view-controller.
+
+394
+00:20:10.387 --> 00:20:13.017
+The model holds the data and the logic:
+
+395
+00:20:12.947 --> 00:20:15.097
+for a weather station, the forecasting.
+
+396
+00:20:15.427 --> 00:20:18.297
+The view is what the user sees and does:
+
+397
+00:20:18.227 --> 00:20:21.337
+a picture of a sun, or a table of statistics,
+
+398
+00:20:21.267 --> 00:20:23.217
+two views of the same data.
+
+399
+00:20:23.347 --> 00:20:27.417
+The controller sits between them, turning a button press into an event
+
+400
+00:20:27.307 --> 00:20:30.817
+for the model, so each side can change without the other.
+
+401
+00:20:31.027 --> 00:20:33.497
+Everyone agrees there are three parts.
+
+402
+00:20:33.387 --> 00:20:35.097
+The arrows vary.
+
+403
+00:20:35.027 --> 00:20:37.737
+M V C is like the word sanguine:
+
+404
+00:20:37.747 --> 00:20:40.137
+bloodthirsty, or cheerfully hopeful.
+
+405
+00:20:40.227 --> 00:20:41.737
+You need the context.
+
+406
+00:20:42.233 --> 00:20:45.823
+The same split lets you check an algorithm off the device,
+
+407
+00:20:45.713 --> 00:20:46.983
+in a sandbox.
+
+408
+00:20:47.113 --> 00:20:50.383
+If its inputs and outputs go through interfaces,
+
+409
+00:20:50.313 --> 00:20:53.183
+files on your computer can stand in for the hardware.
+
+410
+00:20:53.673 --> 00:20:56.223
+Run the same data again and again,
+
+411
+00:20:56.113 --> 00:20:59.983
+with a far better debugger, and rerun it after every change as
+
+412
+00:20:59.873 --> 00:21:01.103
+a regression test.
+
+413
+00:21:01.513 --> 00:21:03.343
+The files are the view.
+
+414
+00:21:03.433 --> 00:21:05.383
+The model must not change.
+
+415
+00:21:05.433 --> 00:21:07.343
+The controller is what's swapped.
+
+416
+00:21:07.833 --> 00:21:10.943
+For an M P three player, one view reads a file of
+
+417
+00:21:10.873 --> 00:21:14.303
+button presses; another writes what would go to the dack.
+
+418
+00:21:14.633 --> 00:21:16.783
+The input reads like a script.
+
+419
+00:21:16.953 --> 00:21:17.983
+Power on.
+
+420
+00:21:18.073 --> 00:21:21.823
+Press play at one second: nothing, no song is loaded.
+
+421
+00:21:22.153 --> 00:21:23.983
+Search for a song at two.
+
+422
+00:21:24.073 --> 00:21:25.983
+Press play at two and a half,
+
+423
+00:21:25.873 --> 00:21:27.183
+and it plays.
+
+424
+00:21:27.113 --> 00:21:30.463
+The output is a log, and if the wrong song plays,
+
+425
+00:21:30.393 --> 00:21:32.943
+add the song's ID to every line.
+
+426
+00:21:33.433 --> 00:21:35.703
+The split works at any size.
+
+427
+00:21:35.833 --> 00:21:36.543
+Your turn.
+
+428
+00:21:37.033 --> 00:21:39.983
+You only want to test the code that reads a song file
+
+429
+00:21:39.953 --> 00:21:41.823
+and sends it to the dack.
+
+430
+00:21:41.713 --> 00:21:44.143
+What is the model, what is the view,
+
+431
+00:21:44.073 --> 00:21:45.663
+and what is the controller?
+
+432
+00:21:49.551 --> 00:21:52.381
+The view is the inputs and outputs:
+
+433
+00:21:52.271 --> 00:21:55.101
+the file name in, the bitstream out,
+
+434
+00:21:54.991 --> 00:21:57.354
+even with no person involved.
+
+435
+00:21:57.258 --> 00:22:00.448
+The model is the logic that converts the file.
+
+436
+00:22:00.324 --> 00:22:02.848
+And the controller is the file handler,
+
+437
+00:22:02.804 --> 00:22:06.181
+because that's what changes between computer and device.
+
+438
+00:22:06.667 --> 00:22:09.417
+How many inputs does the algorithm have?
+
+439
+00:22:09.547 --> 00:22:11.817
+Several may need one file each.
+
+440
+00:22:11.867 --> 00:22:13.617
+Could the sandbox reach lower?
+
+441
+00:22:13.867 --> 00:22:17.137
+A bigger model means more code tested under control.
+
+442
+00:22:17.467 --> 00:22:22.577
+But a sandbox can be expensive: variable sizes and compilers differ between
+
+443
+00:22:22.507 --> 00:22:24.057
+computer and device.
+
+444
+00:22:24.107 --> 00:22:27.457
+So hold off building it unless the algorithm is complex,
+
+445
+00:22:27.387 --> 00:22:29.257
+or the hardware is far off.
+
+446
+00:22:29.307 --> 00:22:32.737
+But knowing where it would go, and keeping that path open,
+
+447
+00:22:32.667 --> 00:22:34.977
+leaves room for when things go wrong.
+
+448
+00:22:36.867 --> 00:22:40.617
+Sketches are cheap, and much easier to change than a system's worth
+
+449
+00:22:40.547 --> 00:22:41.817
+of code.
+
+450
+00:22:41.747 --> 00:22:44.537
+The four drawings ask their questions early,
+
+451
+00:22:44.467 --> 00:22:47.577
+during design instead of during development.
+
+452
+00:22:47.507 --> 00:22:50.777
+The context diagram is a you-are-here map,
+
+453
+00:22:50.707 --> 00:22:52.777
+for talking about requirements.
+
+454
+00:22:52.707 --> 00:22:55.897
+The block diagram shows what each part is for,
+
+455
+00:22:55.827 --> 00:22:58.217
+and it's the one colleagues use most.
+
+456
+00:22:58.107 --> 00:23:01.777
+The organigram asks who is bossing this module around.
+
+457
+00:23:01.907 --> 00:23:04.617
+The layering diagram shows what to group,
+
+458
+00:23:04.547 --> 00:23:06.977
+what to hide, and what to split.
+
+459
+00:23:07.267 --> 00:23:11.937
+No design stays still, and the drawings needn't follow every change.
+
+460
+00:23:11.827 --> 00:23:14.057
+And when a box gets too detailed,
+
+461
+00:23:13.987 --> 00:23:15.417
+give it its own page.
+
+462
+00:23:15.933 --> 00:23:19.523
+One last exercise: pick an object in the room,
+
+463
+00:23:19.453 --> 00:23:23.763
+a conference phone or a projector, and describe its architecture.
+
+464
+00:23:24.253 --> 00:23:28.403
+Start with inputs and outputs, as boxes on paper:
+
+465
+00:23:28.533 --> 00:23:32.643
+speaker and display out, buttons and microphone in,
+
+466
+00:23:32.573 --> 00:23:34.723
+every connector on the back.
+
+467
+00:23:34.693 --> 00:23:40.483
+Ask what each implies: a microphone means an analog-to-digital converter somewhere.
+
+468
+00:23:40.453 --> 00:23:44.563
+Call the lowest boxes drivers, the next ones objects,
+
+469
+00:23:44.493 --> 00:23:47.603
+and say what could be reused in the next model.
+
+470
+00:23:47.533 --> 00:23:50.163
+What matters isn't perfect detail.
+
+471
+00:23:50.053 --> 00:23:53.603
+It's breaking the thing into pieces, and drawing something.
+
