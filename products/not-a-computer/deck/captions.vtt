@@ -1,0 +1,1358 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.350
+A microwave runs software.
+
+2
+00:00:02.440 --> 00:00:05.710
+So does a car, a satellite, a tag on the back of
+
+3
+00:00:05.600 --> 00:00:10.190
+a whale, a heart monitor, and the remote control on your sofa.
+
+4
+00:00:10.120 --> 00:00:13.390
+Look inside any of them and there is a small chip,
+
+5
+00:00:13.320 --> 00:00:14.750
+running code.
+
+6
+00:00:14.640 --> 00:00:17.150
+But ask most people what a computer is,
+
+7
+00:00:17.040 --> 00:00:19.390
+and they point at the box on the desk:
+
+8
+00:00:19.320 --> 00:00:22.830
+a general-purpose machine that can run anything.
+
+9
+00:00:22.760 --> 00:00:25.950
+So if these aren't computers, what are they?
+
+10
+00:00:26.467 --> 00:00:28.057
+It depends who you ask.
+
+11
+00:00:28.387 --> 00:00:32.537
+To someone who builds servers, an app on a phone is embedded:
+
+12
+00:00:32.467 --> 00:00:34.377
+it runs inside a device.
+
+13
+00:00:34.787 --> 00:00:38.457
+To someone who writes code for tiny eight-bit processors,
+
+14
+00:00:38.387 --> 00:00:40.777
+a phone has a whole operating system,
+
+15
+00:00:40.707 --> 00:00:41.897
+so it hardly counts.
+
+16
+00:00:42.467 --> 00:00:44.697
+So set the technology aside.
+
+17
+00:00:44.787 --> 00:00:47.977
+Here is a definition that doesn't argue about it:
+
+18
+00:00:47.867 --> 00:00:52.217
+an embedded system is a computerized system that is purpose-built for its
+
+19
+00:00:52.427 --> 00:00:53.257
+application.
+
+20
+00:00:53.427 --> 00:00:57.657
+Everything hard about its software follows from those three words.
+
+21
+00:00:59.567 --> 00:01:03.077
+A general-purpose computer carries a little of everything,
+
+22
+00:01:03.007 --> 00:01:05.797
+because it doesn't know what it will be asked to do.
+
+23
+00:01:05.967 --> 00:01:08.957
+A purpose-built system knows exactly.
+
+24
+00:01:09.087 --> 00:01:13.557
+Its mission is narrower, so it drops whatever the job doesn't need.
+
+25
+00:01:13.487 --> 00:01:15.237
+The hardware shows it.
+
+26
+00:01:15.167 --> 00:01:18.677
+A processor may run more slowly, to save battery.
+
+27
+00:01:18.607 --> 00:01:22.197
+It may have less memory, so it's cheaper to manufacture.
+
+28
+00:01:22.127 --> 00:01:24.997
+And processors come only in certain speeds,
+
+29
+00:01:24.927 --> 00:01:27.557
+with only some of the peripherals you might want.
+
+30
+00:01:28.067 --> 00:01:30.297
+The software has limits too.
+
+31
+00:01:30.467 --> 00:01:35.177
+Some systems must be deterministic: they do exactly the same thing every
+
+32
+00:01:35.107 --> 00:01:35.657
+time.
+
+33
+00:01:35.987 --> 00:01:39.177
+Run it three times, lay the runs on top of each other,
+
+34
+00:01:39.107 --> 00:01:41.177
+and there is no difference at all.
+
+35
+00:01:41.507 --> 00:01:45.977
+Some must be real-time: always reacting to an event fast enough.
+
+36
+00:01:46.147 --> 00:01:48.537
+Fast enough, not fastest.
+
+37
+00:01:48.627 --> 00:01:51.017
+Answering earlier earns nothing extra.
+
+38
+00:01:51.267 --> 00:01:53.977
+But answering late is simply wrong.
+
+39
+00:01:54.467 --> 00:01:57.097
+Then there's what happens when something breaks.
+
+40
+00:01:57.507 --> 00:02:00.097
+Some systems must be fault-tolerant.
+
+41
+00:02:00.227 --> 00:02:03.497
+A tag on a whale can lose a sensor and keep working
+
+42
+00:02:03.427 --> 00:02:07.897
+with what's left, degrading gracefully, because nobody is going to swim out
+
+43
+00:02:07.827 --> 00:02:09.097
+and fix it.
+
+44
+00:02:08.987 --> 00:02:10.457
+A satellite is the same.
+
+45
+00:02:10.947 --> 00:02:12.937
+Others must do the opposite.
+
+46
+00:02:12.867 --> 00:02:17.097
+A heart monitor that silently stops is the worst outcome.
+
+47
+00:02:17.027 --> 00:02:19.470
+It should stop at the first sign of trouble,
+
+48
+00:02:19.374 --> 00:02:21.737
+and say clearly what went wrong.
+
+49
+00:02:21.707 --> 00:02:24.377
+Which one is right depends on the job.
+
+50
+00:02:24.307 --> 00:02:27.017
+The field isn't behind the rest of software.
+
+51
+00:02:26.907 --> 00:02:29.097
+It is solving different problems.
+
+52
+00:02:31.000 --> 00:02:34.510
+On a desktop, the compiler and the program run on the same
+
+53
+00:02:34.440 --> 00:02:35.150
+machine.
+
+54
+00:02:35.560 --> 00:02:37.830
+Embedded code doesn't work that way.
+
+55
+00:02:37.960 --> 00:02:40.030
+You write the source on your computer,
+
+56
+00:02:39.920 --> 00:02:43.390
+and a cross-compiler and linker turn it into an image file for
+
+57
+00:02:43.320 --> 00:02:44.870
+a different processor.
+
+58
+00:02:45.000 --> 00:02:47.550
+Your own computer can't run that image.
+
+59
+00:02:47.520 --> 00:02:49.790
+So it's loaded across to the target,
+
+60
+00:02:49.760 --> 00:02:51.830
+into the processor's code space.
+
+61
+00:02:51.960 --> 00:02:53.790
+Built here, runs there.
+
+62
+00:02:54.200 --> 00:02:57.310
+The cross-compiler usually comes from the chip's vendor,
+
+63
+00:02:57.280 --> 00:02:59.190
+or from a list it recommends.
+
+64
+00:02:59.320 --> 00:03:02.190
+Many larger processors use the GNU tools,
+
+65
+00:03:02.160 --> 00:03:03.710
+such as G C C.
+
+66
+00:03:04.200 --> 00:03:09.310
+Embedded compilers often support only C, or C and C plus plus.
+
+67
+00:03:09.240 --> 00:03:13.510
+And some embedded C plus plus compilers implement only part of the
+
+68
+00:03:13.400 --> 00:03:14.350
+language.
+
+69
+00:03:14.520 --> 00:03:19.310
+Multiple inheritance, exceptions and templates are the parts most commonly missing.
+
+70
+00:03:19.960 --> 00:03:23.710
+By the mid twenty-twenties, other languages were gaining ground,
+
+71
+00:03:23.640 --> 00:03:27.070
+but C and C plus plus were still the most common.
+
+72
+00:03:28.967 --> 00:03:34.077
+Whatever the language, the ideas of object-oriented design still apply:
+
+73
+00:03:34.047 --> 00:03:37.597
+encapsulation, modularity and data abstraction.
+
+74
+00:03:37.927 --> 00:03:41.677
+They make a design robust, maintainable and flexible,
+
+75
+00:03:41.647 --> 00:03:42.877
+even in plain C.
+
+76
+00:03:43.207 --> 00:03:47.277
+And from the outside, a whole embedded system behaves like an object.
+
+77
+00:03:47.607 --> 00:03:50.797
+A remote control is one box with one job,
+
+78
+00:03:50.727 --> 00:03:52.237
+talking to a television.
+
+79
+00:03:52.327 --> 00:03:55.917
+A controller on a factory floor is one object in a larger
+
+80
+00:03:55.967 --> 00:04:00.237
+system, and so is the sensor that decides when an airbag fires.
+
+81
+00:04:00.733 --> 00:04:04.603
+But don't follow every object-oriented principle to the letter.
+
+82
+00:04:04.733 --> 00:04:08.563
+An embedded design is pulled in too many directions at once:
+
+83
+00:04:08.653 --> 00:04:12.563
+cost, power, timing, memory, size and schedule.
+
+84
+00:04:12.973 --> 00:04:15.683
+No single rule survives all of that.
+
+85
+00:04:15.853 --> 00:04:21.203
+Recognize the trade-offs, then balance the software's design goals against the system's.
+
+86
+00:04:21.373 --> 00:04:24.163
+The language matters less than the concepts.
+
+87
+00:04:24.253 --> 00:04:26.883
+Good design carries across languages.
+
+88
+00:04:28.800 --> 00:04:32.630
+On a desktop you debug on the machine the program runs on.
+
+89
+00:04:32.880 --> 00:04:35.910
+It has room for both, and the hardware doesn't even know it's
+
+90
+00:04:35.880 --> 00:04:36.790
+being debugged.
+
+91
+00:04:37.200 --> 00:04:39.670
+An embedded system splits that in two.
+
+92
+00:04:40.080 --> 00:04:43.550
+Besides a cross-compiler, you need a cross-debugger.
+
+93
+00:04:43.680 --> 00:04:47.270
+It runs on your computer, stops and steps through code,
+
+94
+00:04:47.280 --> 00:04:51.750
+shows variables, and resets the processor, all through a debug interface on
+
+95
+00:04:51.680 --> 00:04:52.510
+the chip.
+
+96
+00:04:52.640 --> 00:04:56.790
+That interface is usually called jay-tag, whether or not it follows that
+
+97
+00:04:56.720 --> 00:04:57.830
+standard.
+
+98
+00:04:58.160 --> 00:05:00.630
+S W D is another kind.
+
+99
+00:05:00.560 --> 00:05:04.230
+It exists so that something outside can listen in on the processor
+
+100
+00:05:04.160 --> 00:05:05.510
+as it works.
+
+101
+00:05:05.480 --> 00:05:08.870
+That support costs the chip resources, and money,
+
+102
+00:05:08.800 --> 00:05:11.430
+so some processors offer only part of it.
+
+103
+00:05:11.933 --> 00:05:16.403
+To stop at a line, the debugger usually edits the program itself.
+
+104
+00:05:16.493 --> 00:05:20.323
+It reaches into memory and replaces the instruction on that line with
+
+105
+00:05:20.253 --> 00:05:22.483
+one that says: stop here.
+
+106
+00:05:22.653 --> 00:05:25.283
+When the processor gets there, it halts,
+
+107
+00:05:25.293 --> 00:05:27.363
+exactly on that line.
+
+108
+00:05:27.293 --> 00:05:29.763
+That works when the code runs from RAM,
+
+109
+00:05:29.693 --> 00:05:30.883
+which can be written.
+
+110
+00:05:31.400 --> 00:05:32.470
+Your turn.
+
+111
+00:05:32.600 --> 00:05:36.670
+This program runs straight from flash, and flash can't be patched like
+
+112
+00:05:36.600 --> 00:05:36.990
+that.
+
+113
+00:05:37.480 --> 00:05:40.670
+So how can the processor still stop on the right line?
+
+114
+00:05:44.566 --> 00:05:47.156
+It can't write the stop instruction.
+
+115
+00:05:47.046 --> 00:05:52.276
+Instead, it holds the breakpoint's address in a register inside the processor:
+
+116
+00:05:52.246 --> 00:05:54.116
+a hardware breakpoint.
+
+117
+00:05:54.006 --> 00:05:57.396
+It compares that address with every instruction it runs,
+
+118
+00:05:57.286 --> 00:05:59.316
+and halts on a match.
+
+119
+00:05:59.206 --> 00:06:03.956
+Each breakpoint needs its own register, and registers cost hardware.
+
+120
+00:06:03.846 --> 00:06:07.356
+So there are only a few, often as few as two.
+
+121
+00:06:07.867 --> 00:06:12.097
+The device between your computer and the chip goes by many names:
+
+122
+00:06:11.987 --> 00:06:15.937
+a hardware debugger, a programmer, a debug probe,
+
+123
+00:06:15.867 --> 00:06:18.897
+an in-circuit emulator, a jay-tag adapter.
+
+124
+00:06:19.387 --> 00:06:22.257
+Sometimes they mean the same thing, loosely.
+
+125
+00:06:22.347 --> 00:06:24.417
+Sometimes they are separate devices.
+
+126
+00:06:24.747 --> 00:06:27.617
+Either way, it is specific to a processor,
+
+127
+00:06:27.547 --> 00:06:30.737
+or a family of them, so the one from your last project
+
+128
+00:06:30.747 --> 00:06:32.377
+may not fit the next.
+
+129
+00:06:32.507 --> 00:06:34.817
+Buy enough of them, for enough people,
+
+130
+00:06:34.707 --> 00:06:36.257
+and the cost adds up.
+
+131
+00:06:36.767 --> 00:06:40.037
+To skip the probe, or the processor's limits,
+
+132
+00:06:39.967 --> 00:06:42.917
+many systems are debugged mostly with print F,
+
+133
+00:06:42.847 --> 00:06:46.357
+or lighter logging, sent out of a spare serial port to a
+
+134
+00:06:46.287 --> 00:06:46.917
+terminal.
+
+135
+00:06:47.247 --> 00:06:49.197
+It is enormously useful.
+
+136
+00:06:49.327 --> 00:06:52.437
+But logging takes time, and so does a debugger.
+
+137
+00:06:52.847 --> 00:06:56.037
+Take the logging out, and the timing changes back,
+
+138
+00:06:55.967 --> 00:06:57.877
+and some bugs appear only then.
+
+139
+00:06:58.207 --> 00:07:00.277
+Others appear only while you're watching.
+
+140
+00:07:00.687 --> 00:07:03.157
+So add one more item to the list:
+
+141
+00:07:03.087 --> 00:07:06.517
+make the software debuggable, on purpose.
+
+142
+00:07:08.433 --> 00:07:12.503
+A system built for one task cuts out whatever that task doesn't
+
+143
+00:07:12.433 --> 00:07:13.223
+need.
+
+144
+00:07:13.393 --> 00:07:16.423
+Five resources are always in question.
+
+145
+00:07:16.353 --> 00:07:18.103
+Memory, the RAM.
+
+146
+00:07:18.193 --> 00:07:20.783
+Code space, in ROM or flash.
+
+147
+00:07:20.833 --> 00:07:23.383
+Processor cycles, or speed.
+
+148
+00:07:23.433 --> 00:07:25.703
+Power, which means battery life.
+
+149
+00:07:25.633 --> 00:07:27.783
+And the processor's peripherals.
+
+150
+00:07:27.753 --> 00:07:29.783
+Each one is cut to the job.
+
+151
+00:07:30.267 --> 00:07:32.737
+To some extent, they can be traded.
+
+152
+00:07:32.907 --> 00:07:36.257
+Write code that takes more space but runs faster,
+
+153
+00:07:36.187 --> 00:07:39.457
+and you buy back processor cycles with code space.
+
+154
+00:07:39.387 --> 00:07:43.217
+Or run the processor more slowly, and pay in speed to save
+
+155
+00:07:43.147 --> 00:07:44.257
+power.
+
+156
+00:07:44.187 --> 00:07:47.857
+But even with trades, every supply is limited.
+
+157
+00:07:47.787 --> 00:07:52.577
+Resource constraints are among the most pressing problems an embedded system has.
+
+158
+00:07:53.067 --> 00:07:54.137
+Your turn.
+
+159
+00:07:54.267 --> 00:07:58.177
+The product needs a serial port, and the processor you chose doesn't
+
+160
+00:07:58.107 --> 00:07:59.377
+have one.
+
+161
+00:07:59.307 --> 00:08:01.457
+What can you spend to get one anyway?
+
+162
+00:08:05.345 --> 00:08:08.188
+Pins, and processor time.
+
+163
+00:08:08.092 --> 00:08:11.935
+The software drives the pins itself, one bit at a time,
+
+164
+00:08:11.825 --> 00:08:14.495
+with the timing a serial line expects.
+
+165
+00:08:14.385 --> 00:08:15.708
+It works.
+
+166
+00:08:15.612 --> 00:08:18.375
+But those cycles were meant for something else.
+
+167
+00:08:20.267 --> 00:08:23.257
+Working with hardware adds its own problems.
+
+168
+00:08:23.387 --> 00:08:25.617
+When a new board is first brought up,
+
+169
+00:08:25.547 --> 00:08:28.497
+a bug could be in the hardware or the software,
+
+170
+00:08:28.387 --> 00:08:30.497
+and it isn't always clear which.
+
+171
+00:08:30.587 --> 00:08:31.937
+You have to look at both.
+
+172
+00:08:32.427 --> 00:08:36.337
+Unlike on a desktop, software can do real damage:
+
+173
+00:08:36.307 --> 00:08:39.537
+drive a pin the wrong way and the hardware may not survive.
+
+174
+00:08:39.947 --> 00:08:42.577
+And you have to know what the hardware can do.
+
+175
+00:08:42.907 --> 00:08:46.017
+That knowledge may not carry over to the next board,
+
+176
+00:08:45.947 --> 00:08:47.537
+so you learn fast.
+
+177
+00:08:48.033 --> 00:08:51.143
+Once it works, the system is manufactured,
+
+178
+00:08:51.073 --> 00:08:54.183
+something most software engineers never have to think about.
+
+179
+00:08:54.673 --> 00:08:57.063
+It must be made at a reasonable cost,
+
+180
+00:08:56.993 --> 00:09:00.823
+many times over, and every copy must come out the same.
+
+181
+00:09:01.233 --> 00:09:04.503
+Supporting the factory is part of the software's job.
+
+182
+00:09:05.000 --> 00:09:07.790
+Then the devices go out into the field.
+
+183
+00:09:07.680 --> 00:09:10.750
+A consumer product goes into millions of homes,
+
+184
+00:09:10.720 --> 00:09:13.150
+and every bug goes with it.
+
+185
+00:09:13.080 --> 00:09:16.350
+In medical, aviation and other critical products,
+
+186
+00:09:16.280 --> 00:09:19.870
+a bug may be catastrophic, which is why there is so much
+
+187
+00:09:19.800 --> 00:09:21.150
+paperwork.
+
+188
+00:09:21.080 --> 00:09:24.110
+And some equipment goes where nobody can retrieve it,
+
+189
+00:09:24.040 --> 00:09:27.310
+like a monitor set inside a volcano's crater.
+
+190
+00:09:27.200 --> 00:09:29.070
+It had better work.
+
+191
+00:09:29.000 --> 00:09:32.350
+The life a device leads after it leaves you is part of
+
+192
+00:09:32.240 --> 00:09:33.870
+the software's design.
+
+193
+00:09:35.767 --> 00:09:39.997
+The biggest challenge is the one every branch of engineering shares:
+
+194
+00:09:39.927 --> 00:09:40.917
+change.
+
+195
+00:09:41.047 --> 00:09:44.997
+The product's goals move, and so do the project's needs.
+
+196
+00:09:45.127 --> 00:09:48.397
+At first you hack something together to try it out.
+
+197
+00:09:48.327 --> 00:09:51.357
+As the goals settle, you build infrastructure:
+
+198
+00:09:51.407 --> 00:09:54.717
+debug support, robustness, flexibility.
+
+199
+00:09:54.647 --> 00:09:57.997
+And each piece costs development time, RAM,
+
+200
+00:09:57.967 --> 00:10:00.717
+code space and cycles you have to find.
+
+201
+00:10:00.647 --> 00:10:03.597
+What you start with is not what you finish with,
+
+202
+00:10:03.527 --> 00:10:06.397
+and development is rarely ever finished.
+
+203
+00:10:06.900 --> 00:10:09.650
+Being purpose-built has a side effect.
+
+204
+00:10:09.780 --> 00:10:14.330
+A system made for exactly one application fits it perfectly,
+
+205
+00:10:14.340 --> 00:10:18.810
+until the application changes, and then it may not bend at all.
+
+206
+00:10:18.980 --> 00:10:23.290
+The real work is predicting which constraints will become a problem later,
+
+207
+00:10:23.180 --> 00:10:27.050
+and designing software flexible enough for the paths the product is most
+
+208
+00:10:26.980 --> 00:10:28.290
+likely to take.
+
+209
+00:10:28.500 --> 00:10:30.410
+Get out your crystal ball.
+
+210
+00:10:32.300 --> 00:10:36.610
+An embedded system is like a jigsaw whose pieces fit only one
+
+211
+00:10:36.540 --> 00:10:37.330
+way.
+
+212
+00:10:37.500 --> 00:10:40.810
+Force a piece, and the picture stops matching the box.
+
+213
+00:10:40.940 --> 00:10:43.490
+But there is no single final picture.
+
+214
+00:10:43.820 --> 00:10:46.610
+The puzzle changes over its whole life:
+
+215
+00:10:46.580 --> 00:10:52.050
+conception, prototyping, board bring-up, debugging, testing, release,
+
+216
+00:10:52.180 --> 00:10:54.210
+maintenance, and round again.
+
+217
+00:10:54.380 --> 00:10:57.810
+Being flexible means coping with that whole life,
+
+218
+00:10:57.740 --> 00:10:59.330
+not just today's job.
+
+219
+00:10:59.833 --> 00:11:02.783
+So borrow the best ideas of software design.
+
+220
+00:11:03.353 --> 00:11:08.623
+Modularity: split the functions into subsystems, and hide the data each one
+
+221
+00:11:08.553 --> 00:11:09.503
+uses.
+
+222
+00:11:09.673 --> 00:11:14.623
+Encapsulation: connect them only through interfaces, so they know little about each
+
+223
+00:11:14.553 --> 00:11:15.263
+other.
+
+224
+00:11:15.433 --> 00:11:18.543
+Once they are loosely coupled, you can change one part,
+
+225
+00:11:18.473 --> 00:11:21.823
+and be confident the change stops at the interface.
+
+226
+00:11:21.793 --> 00:11:22.823
+Where to cut?
+
+227
+00:11:22.953 --> 00:11:25.983
+Ask which parts can change independently.
+
+228
+00:11:25.913 --> 00:11:28.276
+A sensor, and the channel it talks over,
+
+229
+00:11:28.180 --> 00:11:30.863
+are two things, so they're two modules.
+
+230
+00:11:31.367 --> 00:11:33.997
+Separate modules can be tested separately.
+
+231
+00:11:34.327 --> 00:11:37.437
+And a bug caught before release is a gift.
+
+232
+00:11:37.527 --> 00:11:40.517
+The earlier it's caught, the cheaper it is to fix.
+
+233
+00:11:40.567 --> 00:11:42.877
+You don't have to wait for someone else to find it.
+
+234
+00:11:43.287 --> 00:11:46.477
+Decide how you'll test a piece of code while you're writing it.
+
+235
+00:11:46.807 --> 00:11:50.637
+Tests make the code better, and they document it too.
+
+236
+00:11:51.133 --> 00:11:54.843
+Comments prevent bugs too, but not this kind.
+
+237
+00:11:54.973 --> 00:11:58.323
+Increment the index says nothing the code doesn't.
+
+238
+00:11:58.413 --> 00:12:01.363
+Write instead for the person who will read it a year from
+
+239
+00:12:01.293 --> 00:12:01.923
+now.
+
+240
+00:12:02.013 --> 00:12:05.123
+Probably you, having forgotten the clever trick,
+
+241
+00:12:05.053 --> 00:12:06.963
+maybe even forgotten writing it.
+
+242
+00:12:07.053 --> 00:12:10.243
+Assume they're as sharp as you, and tell them what the code
+
+243
+00:12:10.253 --> 00:12:12.883
+does and why, not how.
+
+244
+00:12:13.400 --> 00:12:17.870
+On a system short of resources, it's tempting to optimize early and
+
+245
+00:12:17.800 --> 00:12:18.670
+often.
+
+246
+00:12:18.840 --> 00:12:20.070
+Resist it.
+
+247
+00:12:20.200 --> 00:12:24.110
+Speeding up a function that rarely runs does almost nothing,
+
+248
+00:12:24.040 --> 00:12:27.430
+if another one, running constantly, takes the time.
+
+249
+00:12:27.640 --> 00:12:28.990
+Make it work.
+
+250
+00:12:29.000 --> 00:12:29.950
+Test it.
+
+251
+00:12:29.880 --> 00:12:34.110
+Measure where the resources go, and only then make the big consumers
+
+252
+00:12:34.120 --> 00:12:35.710
+smaller or faster.
+
+253
+00:12:37.600 --> 00:12:41.830
+Here's a familiar moment: a working system on a maker board,
+
+254
+00:12:41.720 --> 00:12:44.390
+an Arduino or a Raspberry Pi Pico.
+
+255
+00:12:44.720 --> 00:12:47.790
+It does nearly everything you wanted, and all that's left,
+
+256
+00:12:47.680 --> 00:12:49.270
+it seems, is to ship it.
+
+257
+00:12:49.760 --> 00:12:52.510
+But the prototype is not the product.
+
+258
+00:12:52.640 --> 00:12:54.550
+How will the firmware be updated?
+
+259
+00:12:54.800 --> 00:12:56.870
+Does it need to sleep, to save power?
+
+260
+00:12:57.200 --> 00:12:59.950
+Is there a watchdog, for when everything goes wrong?
+
+261
+00:13:00.080 --> 00:13:02.550
+How much room is left for future fixes?
+
+262
+00:13:02.880 --> 00:13:05.430
+How do you make thousands instead of one?
+
+263
+00:13:05.520 --> 00:13:07.350
+And how do you test for safety,
+
+264
+00:13:07.280 --> 00:13:11.510
+for nonsense commands, for corner cases, and for broken hardware?
+
+265
+00:13:12.000 --> 00:13:15.590
+Often the off-the-shelf board can't be the product anyway.
+
+266
+00:13:15.680 --> 00:13:19.390
+It may be too delicate, held together with fragile wires.
+
+267
+00:13:19.440 --> 00:13:20.590
+Too expensive.
+
+268
+00:13:20.560 --> 00:13:22.230
+Too hungry for power.
+
+269
+00:13:22.240 --> 00:13:24.230
+The wrong size or shape.
+
+270
+00:13:24.200 --> 00:13:27.270
+Or unable to survive where the product is going:
+
+271
+00:13:27.200 --> 00:13:29.030
+the heat and cold of a car,
+
+272
+00:13:29.040 --> 00:13:31.310
+getting wet, or going to space.
+
+273
+00:13:31.440 --> 00:13:33.830
+So you design a custom board.
+
+274
+00:13:34.333 --> 00:13:38.963
+A custom board usually loses the programming and debugging hardware that development
+
+275
+00:13:38.893 --> 00:13:42.683
+boards carry, and you leave the simplified tools behind.
+
+276
+00:13:42.813 --> 00:13:46.643
+But an external probe lets you see inside the running code,
+
+277
+00:13:46.573 --> 00:13:48.083
+far beyond print F.
+
+278
+00:13:48.573 --> 00:13:52.643
+With the vendor's hardware abstraction layer and an ordinary compiler,
+
+279
+00:13:52.573 --> 00:13:55.243
+code gets smaller, and often faster.
+
+280
+00:13:55.373 --> 00:13:57.763
+With nothing between you and the processor,
+
+281
+00:13:57.693 --> 00:14:01.043
+you can make the handling deterministic and real-time,
+
+282
+00:14:00.973 --> 00:14:03.763
+use a real-time operating system if you need one,
+
+283
+00:14:03.693 --> 00:14:06.723
+and understand the licences of the libraries you ship.
+
+284
+00:14:07.233 --> 00:14:11.303
+Still, there is a chasm between one unit on your desk and
+
+285
+00:14:11.193 --> 00:14:13.223
+a million in the field.
+
+286
+00:14:13.153 --> 00:14:15.223
+It looks narrower than it is.
+
+287
+00:14:15.393 --> 00:14:18.823
+All the features working once, in perfect conditions,
+
+288
+00:14:18.793 --> 00:14:21.063
+doesn't mean the project is done.
+
+289
+00:14:20.953 --> 00:14:23.623
+Sooner or later the device has to be smaller,
+
+290
+00:14:23.513 --> 00:14:28.663
+faster or cheaper, and that is when the resource constraints really begin.
+
+291
+00:14:30.567 --> 00:14:33.437
+Here is a question worth being able to answer.
+
+292
+00:14:33.607 --> 00:14:35.277
+Write hello world.
+
+293
+00:14:35.607 --> 00:14:38.837
+Then make it greet a name from the command line.
+
+294
+00:14:38.967 --> 00:14:42.717
+That means main takes its arguments, and prints the first one if
+
+295
+00:14:42.647 --> 00:14:43.437
+there is one.
+
+296
+00:14:43.767 --> 00:14:46.237
+Run it with nothing, and it says hello,
+
+297
+00:14:46.287 --> 00:14:47.197
+world.
+
+298
+00:14:47.127 --> 00:14:49.677
+Run it with there, and it says hello,
+
+299
+00:14:49.607 --> 00:14:50.397
+there.
+
+300
+00:14:50.567 --> 00:14:55.837
+The right header, the command-line arguments, and fixing whatever the compiler reports:
+
+301
+00:14:55.767 --> 00:14:57.197
+that's the first half.
+
+302
+00:14:57.700 --> 00:15:00.770
+The second half is where embedded begins.
+
+303
+00:15:00.900 --> 00:15:03.730
+Before main runs, what has to happen?
+
+304
+00:15:03.860 --> 00:15:05.850
+Name as many steps as you can.
+
+305
+00:15:09.742 --> 00:15:13.172
+The program just runs is not the answer.
+
+306
+00:15:13.667 --> 00:15:15.857
+Trace it backwards from main.
+
+307
+00:15:16.067 --> 00:15:19.977
+Startup code, often called start or C start,
+
+308
+00:15:19.907 --> 00:15:20.857
+runs first.
+
+309
+00:15:21.267 --> 00:15:25.337
+It sets up the stack, gives variables their starting values,
+
+310
+00:15:25.267 --> 00:15:29.177
+points the exception vectors somewhere so interrupts are handled,
+
+311
+00:15:29.227 --> 00:15:33.177
+starts the critical peripherals, and runs the constructors of any C plus
+
+312
+00:15:33.107 --> 00:15:34.137
+plus objects.
+
+313
+00:15:34.707 --> 00:15:38.217
+Some of that the compiler supplies, and some is in your own
+
+314
+00:15:38.147 --> 00:15:39.857
+initialization code.
+
+315
+00:15:40.067 --> 00:15:44.377
+Before that, the processor found the startup code through the reset vector,
+
+316
+00:15:44.267 --> 00:15:45.737
+in its vector table.
+
+317
+00:15:46.233 --> 00:15:49.783
+And before any of that, someone flipped a switch.
+
+318
+00:15:49.913 --> 00:15:53.023
+Why isn't the device running one microsecond later?
+
+319
+00:15:53.113 --> 00:15:55.183
+Because the power has to come up,
+
+320
+00:15:55.113 --> 00:15:58.783
+often in a set order, and ramp up to its level.
+
+321
+00:15:58.713 --> 00:16:00.703
+The clock has to settle.
+
+322
+00:16:00.593 --> 00:16:03.983
+And the processor holds itself in reset for a while before it
+
+323
+00:16:03.913 --> 00:16:05.023
+starts.
+
+324
+00:16:04.953 --> 00:16:08.703
+Every embedded program starts long before its first line.
+
+325
+00:16:10.600 --> 00:16:12.350
+So, back to the shelf.
+
+326
+00:16:12.760 --> 00:16:15.870
+None of these is a computer in the everyday sense.
+
+327
+00:16:15.960 --> 00:16:18.190
+Each one is purpose-built.
+
+328
+00:16:18.120 --> 00:16:20.350
+That's why its hardware is cut down,
+
+329
+00:16:20.240 --> 00:16:22.990
+and its software may have to be deterministic,
+
+330
+00:16:22.960 --> 00:16:26.230
+real-time, fault-tolerant, or quick to stop.
+
+331
+00:16:26.360 --> 00:16:30.270
+It's built on one machine and run and debugged on another,
+
+332
+00:16:30.200 --> 00:16:32.350
+where even watching changes the timing.
+
+333
+00:16:32.680 --> 00:16:36.750
+Its resources are always short, it goes from a factory into a
+
+334
+00:16:36.680 --> 00:16:39.150
+field, and the job keeps changing.
+
+335
+00:16:39.640 --> 00:16:43.470
+So keep modules behind interfaces, test early,
+
+336
+00:16:43.400 --> 00:16:49.070
+comment for the future, optimize last, and remember the prototype is not
+
+337
+00:16:48.960 --> 00:16:49.990
+the product.
+
+338
+00:16:50.120 --> 00:16:53.390
+Built for one job, it has to be designed to survive the
+
+339
+00:16:53.320 --> 00:16:54.270
+next one.
+

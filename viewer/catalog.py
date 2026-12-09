@@ -285,7 +285,8 @@ CATEGORIES: list[Category] = [
         "Writing software for embedded systems: diagrams and interfaces, datasheets and the bench, registers and buttons, timers and interrupts.",
         [
             Chapter("ch1", "Chapter 1", "Introduction",
-                    [V("made-for-one-job", "Made for One Job", "What makes a system embedded, and why its software is hard to build", "purpose-built/part1")]),
+                    [V("made-for-one-job", "Made for One Job", "What makes a system embedded, and why its software is hard to build", "purpose-built/part1"),
+                     V("not-a-computer", "Not a Computer", "Purpose-built hardware, cross-compiling and remote debugging, five scarce resources, design for change, and what runs before main() (rendered video)", "not-a-computer")]),
             Chapter("ch2", "Chapter 2", "Creating a system architecture",
                     [V("draw-it-four-ways", "Draw It Four Ways", "Four diagrams of one device, and a design that expects to change", "purpose-built/part2"),
                      V("one-interface-any-pipe", "One Interface, Any Pipe", "A logging module, an interface that hides its pipe, and a sandbox to grow the code in", "purpose-built/part3")]),
