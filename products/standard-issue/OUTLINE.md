@@ -2148,6 +2148,198 @@ The deck is `part2/deck`:
 
 ---
 
+## Storyboard notes, Part 4 · A Structure Is an Environment (2026-12-10)
+
+The storyboard is `part4/storyboard/index.html`. It has 20 scenes in 6 chapters, with 109 stills. The stills are frames of the video itself: one per narration cue, plus each scene's end state. The thumbnail is `part4/storyboard/thumbnail.png` (`scenes/thumb.tsx`): the series title card with the framed `S` and its signature, both computed.
+
+| Measure | Time |
+|---|---|
+| Script-based estimate (`node tools/timing.mjs`) | 12:44 |
+| Real estimate at eleven_v4's 12.3 characters a second (9,594 characters, plus the three 4 s countdowns, scene gaps and bumpers) | about 13:35 |
+
+The outline budgets about 20 minutes. Every beat's points are present and nothing was cut, so the narration simply runs shorter. Like Parts 1 and 3, the outline's per-section times were generous.
+
+The Remotion project is `part4/video/`, copied from `part1/video` (the series kit). Its node_modules is an APFS clone. No audio has been made.
+
+### The engine: Part 1's, plus a modules layer
+
+`src/sml.ts` is Part 1's engine, with additions only, each marked `MODULES`. No core-language reply changes.
+
+**Syntax:**
+- `structure S = …`, `structure S : SIG = …` and `and`-joined bindings;
+- `struct … end`, structure paths, and `strexp : sigexp` ascription;
+- `signature SIG = sig … end`, with `val`, `type` (with or without a definition), `datatype`, `exception` and `structure` specifications;
+- `open`;
+- `exception Crap = Barf`.
+
+Qualified names (`S.x`, `S.T.len`, `'a T.List`, `E.Var` in patterns) resolve through nested structure environments, statically and at run time.
+
+**Transparent signature matching (`Infer.match`):**
+- Specifications are checked in order. Each type specification is first realised to the structure's own type, so later specifications' type names mean the structure's, which is the rule 4·S3.2 states.
+- A `val` specification is checked "at least as general": the specification's type variables become rigid constants, the structure's scheme is instantiated fresh, and the two must unify. A failure reports `Signature mismatch: n / Looking for a: 'a list / I have found a: int list`.
+- Type arity is checked, and so are datatype constructors and exception types.
+- The result is a view holding only what the signature specifies. Constructors specified with `val` become plain variables in it, so `fun f(S.Nil) = …` gives `Not a constructor: S.Nil`.
+- The run-time structure is cut to the same view.
+
+**Printing:**
+- `> structure S : sig … end` and `> signature SIG = sig … end`.
+- A structure's own types print bare inside its signature and with their path outside it: `'a T.List`.
+- A constraint through a qualified abbreviation keeps its name: `S.x : S.t` replies `3 : S.t`.
+
+**Helpers for scenes:**
+- `Session.rows(path)`: a framed structure's rows.
+- `Session.specs(path)`: a structure's signature lines.
+- `Session.raw(name)`: run-time values, used to draw the substitution tree.
+- `sigNames(parseSig(…))`: sorts each name a signature uses into *pervasive*, *local* or *free*. S0403's legs and S0404's closed check use it.
+
+**One core fix.** A constructor applied to a tuple printed with doubled parentheses: `Cons ((1,Nil))`. It now prints `Cons (1,Nil)`. Part 1 never showed such a value. Its 118-check test still passes, run against this engine.
+
+**Tests.** `part4/check/engine-test4.ts`, run with `sh part4/check/run-engine-test4.sh`: **71 of 71 pass**, and the same script reruns Part 1's 118 against the Part 4 engine (**118 of 118**). They cover every phrase Part 4 shows and every accept/reject verdict that `check/modules` pins in OCaml:
+- a01–a26: qualified names, `open`, matching, the two views, polymorphic matching and its rejection;
+- exceptions and the `Crap = Barf` alias;
+- the type constructor match, and the pause's (a) and (b) accepted, (c) and (d) rejected;
+- the three datatype views: hidden `S.Nil`, constructors usable as values but not in patterns, the datatype specification;
+- the source's swapped `Append` giving `[3,1,2]`;
+- 8, 2 and `T.Barf`;
+- `'a T.List -> int`, `SIGS`, and `g(f(y), z)`.
+
+Every scene also asserts its own replies when it loads, so a scene refuses to render if a value changes.
+
+### Parts 4–5 shared components: `src/modmotifs.tsx`
+
+Part 5 can copy this file. It needs Part 4's `sml.ts` for `Session.rows`, `Session.specs` and matching.
+
+| Component | What it does |
+|---|---|
+| `FramedStructure` | The binding tower, boxed. It is the series' `Tower` with its `frame` prop, unchanged. Type and exception rows are `TypePlate`s in the same slots. The name is engraved into the lintel on a cue. |
+| `structRows`, `structPlates`, `frameLayout`, `rowId` | A structure's rows from the engine; plates for them; every plate's rectangle and the box and lintel. |
+| `TypePlate`, `paintSpec` | A plate for non-value rows (`type t = int`, `exception Barf`), and colouring for specification lines. |
+| `SigCard` | A signature as a card. Rows can sit at given y positions, so they line up with a frame's plates when the card docks. |
+| `ArgBoxes` | A type constructor's argument boxes: `□ t`, `'a t`, `int t`. |
+| `Leg` | A name's leg to its ground: it lands green, or dangles red. |
+| `ExnToken` | An exception as a red disc, with a name on each face. |
+| `Listing` | A code listing without the prompt. It can type in line by line, on per-line cues, with highlights. |
+
+### Narration
+
+The narration is written as data in `video/src/script/p1.mjs` (chapters 0–2) and `p2.mjs` (chapters 3–5). It has `{cue}` marks and a `<gap 4>` at each of the three pauses. Spoken forms follow Appendix B and are listed at the top of `script.mjs`: "M L", "alpha", "cons", "S dot x", "S dot T dot len", "alpha T dot List", "SIG prime", "SIG double prime", "MacQueen". Code is never read symbol by symbol.
+
+- S0201's imagined binding is read once, in words. The phrase on screen is tagged *illustration · M L doesn't print this*.
+- S0202 says "for each name specified with a type", not "for each `val x : τ`", so no Greek is spoken.
+
+### Changes from the per-slide animations
+
+| Scene | Change | Why |
+|---|---|---|
+| S0001 | `val x = 3 : int` is set at the left as the environment's example, on "after val x equals three". `type symbol` is an extra gold row across the gap between *parser* and *symbols*, not one of their rows; it stretches as the gap widens. | |
+| S0002 | The algebra line is in STIX: `(ℤ, +, 0) : (+ : binary, 0 : constant)`. The cut narrows the `struct … end` box from its left edge to the `sig … end` box's width, so the colons stay in one column. The cut-off strip fades as a dashed ghost. | |
+| S0003 | The tabs flip over vertically (rotateX). Each back keeps its phrase, small and dim, beside the type chip. The datatype's back lists `Nil : 'a List` and `Cons : 'a * 'a List -> 'a List`. | |
+| S0101 | `type t = int`, `val x = 3` and the `fun f` line type in on the narration's words "t", "x" and "f"; each plate drops as its line completes. The lintel's **S** is engraved just after "structure binding". The top-level tower is empty (nothing has been bound at top level), with *no new plate* under it. | |
+| S0102 | The unbound message is the engine's `Unbound value identifier: x`, not the outline's "Unbound variable x". It is the series' engine wording (Part 3 uses the same). The checkerboard gap is the empty tower's first plate slot. The chevron's walks: lintel, dot, row; for `S.f(S.x)`, lintel to `f`, back to the lintel, to `x`, faster. | |
+| S0103 | The walls fold as a box net: the side and bottom walls become flaps lying outward, and the lintel flips over the top edge with its S kept upright. The `let … in … end` brackets are a teal enclosure with `let open S` at its head and `in f(x) end` at its foot. At "inside" the brackets dim, the frame closes and steps outside them. At top level, `open S;` then `f(x);` gives `6` after the plates land. | |
+| S0201 | The value half slides into a framed structure, the type half into a signature card. The colon becomes a small hinge with lines to each. | |
+| S0202 | The SIG card docks beside the frame, on its left, rather than over it. Each row's type then slides across into the plate's type, and the two fuse. | Text laid over text was illegible. |
+| S0203 | The card docks beside the frame, as in S0202. | Same reason. |
+| S0203 | `s`'s row turns pure #00ff00, including its text, then `colorKey`'s similarity ramps 0 → 0.55, so the whole row keys out. | Text left in its own colour would have survived the key. |
+| S0203 | In the two views, each view's signature is printed above its frame. Dashed lines run up to the one original. | |
+| S0204 | The chips and slots are pill shapes. The clear chip is white-edged and colourless. The cycling `'a list` slot shows the current instance's name under it. In the answer, the slot is blue (`int list`) when `[3,4]` lands; at its first change to `bool list` (green) the chip turns red, `true :: S.n;` is typed beside it, and the engine's rejection prints. | |
+| S0205 | The token turns once at the alias. At "zero" it flies up from beside the frame showing `Barf`. At "one" a second flight leaves showing `Crap` and turns in the air to land showing `Barf`. | |
+| S0301 | The specification is on a card beside the frame. `= int` is a flap off the card's right edge that swings back behind it; a blue sliver stays at the edge. The argument boxes are shown twice: empty `□ t`, then `'a t` with *arity 1*. | |
+| S0302 | The tint runs in one band holding row 1 of both listings: the structure's `type 'a t = 'a * bool` (violet) and the signature's `type 'a t` (grey). Its end stop sweeps right, so the signature's row turns violet. `int t` then reads out as the engine's `int * bool`. A green line joins it to `S.x`'s `: int * bool`, and `ArgBoxes` shows `int t = int * bool`. | `linearGradientTint` replaces the colour of everything it covers, so the band is limited to that row. |
+| S0303 | The rewrites type in letter by letter from the engine's types: (b) `bool * int`; (c) `int * int`, with `x is bool * int` beneath and its first column red. In (d), the argument boxes return: `S: 'a t` against `(d): t`. | |
+| S0304 | The pattern template icon is a dashed ring with two dashed holes, the series' pattern look; it is a small SVG. The icons' states come from running each view: `S.Append(S.Cons(1,S.Nil),S.Nil)` to build, `fun f(S.Nil) = 0 \| f(_) = 1` to take apart. Each view is matched in its own session as `S`. | |
+| S0401 | `S.y`'s value is also drawn large, `S.y = 8`, so the halftone reads; a plate's 27 px glyph is too small for dots. The dots are `halftoneLinearGradient` in solid teal masked to the glyph. Both stops sweep left to right with sizes 0 and 17, while the plain gold 8 fades in. T then lifts off, and `S.y;` still gives `8`. | |
+| S0402 | `T.Barf` flies from `S`'s frame toward `S`'s signature card. `noiseDisplacement` ramps as it passes the frame's right edge. A clear copy of the token sits by `S.g(0) handle T.Barf => 0`. | |
+| S0402 | `S.g(0)`'s reply is the engine's `uncaught exception Barf`. | SML prints the exception's name without the path. |
+| S0403 | The ground is one `pattern` effect over a tile of `+  ::  int  ->`. The gap under `T.List` is a hole edged in red dashes, captioned *nothing under T*. Which legs land is computed by `sigNames`: `T.List` free; `->` and `int` pervasive. At "one unit" the card and ground fade and the frames move together. | |
+| S0404 | The telescope is three nested tubes, `S`, `T` and `len`, under the scene. Beside it, `S.T.len;` gives `fn : 'a S.T.List -> int`. In the closure phase, the leg runs from `T.List` in `SIGS`'s last line around to `List` in the nested `SIGT`. | |
+| S0404 | The substitution tree is the engine's result value, read through `Session.raw`. `g(x, z)` and `g(f(y), z)` are checked on load. | |
+| S0404 | The arrow in `s : x → f(y)` is `→`. | `↦` is not certain in JetBrains Mono. |
+| S0501 | The sleeve is drawn wider than the frame so the signature text fits: at least 700 px. The pocketed frame is at 0.86 scale. | |
+
+### Heavy effects as placed
+
+| Effect | Scene | Meaning |
+|---|---|---|
+| `checkerboard` | S0102 | The gap where the unbound `x` would be |
+| `colorKey` | S0203 | Matching keys out what the signature doesn't mention (phase 1, and both views in phase 2: one meaning) |
+| `linearGradientTint` | S0302 | The signature's `t` taking on the structure's definition |
+| `halftoneLinearGradient` | S0401 | Dependence by construction fading once `S` is built |
+| `noiseDisplacement` | S0402 | `T.Barf`'s name unreadable outside `T`'s sight |
+| `pattern` | S0403 | The pervasives as the ground a closed signature stands on |
+
+Mid-effect frames were rendered with `tools/frame.mjs` and checked, because cue stills miss them:
+- S0401 f520 and f640;
+- S0203 f236;
+- S0302 f470;
+- S0404 f300;
+- S0205 f760.
+
+### Source or outline errors found
+
+None beyond the outline's Appendix A, whose corrections the engine reproduces (A.4.3: the source's `Append` gives `Cons (3,Cons (1,Cons (2,Nil)))`).
+
+There is one wording difference from the outline: unbound names use the engine's `Unbound value identifier: x` throughout, not "Unbound variable x".
+
+### Pitfalls found
+
+- `linearGradientTint` replaces each covered pixel's colour, so it can't pick out one token. Keep its `Fx` to the band that should change colour.
+- `colorKey` keeps anything that isn't key green, text included. Turn the whole element green before keying it out.
+- A `TypePlate` placed in a `Tower` slot needs the Tower's own plate hidden by `style()`. `FramedStructure` does this.
+- With the machine shared by other renders, the `npx remotion still … Board` call died silently. `node tools/frame.mjs OUT.jpg ID@fN …` rendered the same frames reliably.
+- Plain inline `transform` strings need units: `translateY(${n}px)`. A missing `px` was silently ignored, and T never lifted until it was fixed.
+
+## Video notes, Part 4 (2026-12-10)
+
+**Files:**
+- The video is `part4/out/standard-issue-part4.mp4`, 12:43 (12:42.9), 1920×1080 at 30 fps, with AAC stereo audio.
+- Beside it in `part4/out/` are `chapters.txt`, `standard-issue-part4.srt` (234 cues) and `thumbnail.png`.
+- `part4/deck/` holds the player page:
+  - `index.html`, from Logic Plus Control's page, retitled;
+  - `video.mp4`, a hard link to the MP4;
+  - `thumb.jpg`;
+  - `chapters.js`, `video.json` and `captions.vtt`.
+
+**Narration:**
+- eleven_v4 with the Clyde voice; 9,618 characters billed.
+- Narration time is 12:21, including the three 4 s countdowns.
+- The real rate is **13.2 characters a second** (9,594 spoken characters in 729 s), faster than the 12.3 the storyboard assumed.
+- The video therefore runs 12:43, against the storyboard's 13:35 estimate.
+
+**Chapters:**
+
+| Starts | Chapter |
+|---|---|
+| 0:00 | Cold open |
+| 2:12 | Structures |
+| 3:40 | Signatures and matching |
+| 6:56 | Types in signatures |
+| 9:15 | Dependence and substructures |
+| 12:07 | Close |
+
+**STT check:**
+- 20 scenes checked, none flagged; the lowest similarity is 0.925.
+- I also read the transcripts:
+  - "MacQueen" comes back as "McQueen", which sounds the same;
+  - `SIG′` is spoken "sig prime";
+  - `S.x` and `T.List` are read as dotted names, as intended.
+- No spoken-form fixes were needed.
+
+**After voicing:**
+- The storyboard was restilled with real timing (109 stills; index.html now shows the voiced timing), and every scene's end state was checked. No animation ends too early or too late, and none overlap, so no fixes were needed.
+- From the MP4, these frames were extracted and checked:
+  - all 20 scene end frames;
+  - all 3 countdown frames, which show only the question and the ring;
+  - mid-effect frames: the S0401 halftone, the S0402 `noiseDisplacement`, the S0203 key green, the S0102 checkerboard and the S0403 legs.
+
+**Pitfalls:**
+- The first render attempt failed with a 404 for `public/audio/S0404.mp3` from `localhost:3002`, while other projects were rendering at the same time. The retry succeeded.
+- Since a shared port could in principle have served another project's identically named audio, the MP4's audio was checked against this project's own narration. I compared RMS envelopes of 6 s windows at five scenes (S0001, S0204, S0303, S0404, S0501). Each matched its own scene at 0.955–0.988, against at most 0.41 for any other scene.
+- The bundled ffmpeg has no `s16le` muxer; write WAV instead.
+- An orphaned headless Chrome from an earlier `remotion still` call in this project was stopped (only this project's own).
+
+---
+
 ## Appendix A: Corrections and machine checks
 
 ### A.1 Source errors, corrected silently on screen
