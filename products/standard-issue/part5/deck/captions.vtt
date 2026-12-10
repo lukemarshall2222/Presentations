@@ -1,0 +1,990 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:01.670
+A quick refresher.
+
+2
+00:00:01.800 --> 00:00:04.830
+A structure is an environment you can name:
+
+3
+00:00:04.760 --> 00:00:10.110
+declarations between struct and end, reached from outside with qualified names,
+
+4
+00:00:10.080 --> 00:00:11.470
+like S dot x.
+
+5
+00:00:11.720 --> 00:00:16.030
+A signature is its type, written between sig and end.
+
+6
+00:00:15.960 --> 00:00:19.150
+And matching a structure against a signature checks it,
+
+7
+00:00:19.120 --> 00:00:21.030
+and cuts it down to a view.
+
+8
+00:00:21.160 --> 00:00:22.190
+But look.
+
+9
+00:00:22.120 --> 00:00:25.230
+This signature says only that there is a type t,
+
+10
+00:00:25.120 --> 00:00:27.870
+and a function x from t to t.
+
+11
+00:00:27.800 --> 00:00:30.270
+It says nothing about what t is.
+
+12
+00:00:30.360 --> 00:00:33.230
+Yet S dot x of three answers three,
+
+13
+00:00:33.160 --> 00:00:34.270
+of type int.
+
+14
+00:00:34.280 --> 00:00:37.950
+And S dot x of three, constrained to type S dot t,
+
+15
+00:00:37.840 --> 00:00:39.230
+is accepted too.
+
+16
+00:00:39.320 --> 00:00:42.310
+Everyone can see that S dot t is int.
+
+17
+00:00:42.360 --> 00:00:45.110
+Matching hid nothing about the type.
+
+18
+00:00:45.400 --> 00:00:47.550
+So today: hiding properly.
+
+19
+00:00:47.800 --> 00:00:50.270
+Functions from structures to structures.
+
+20
+00:00:50.440 --> 00:00:52.910
+Assembling a whole program out of them.
+
+21
+00:00:52.920 --> 00:00:57.310
+And, at the end, how M L talks to files and terminals.
+
+22
+00:00:59.200 --> 00:01:03.110
+An abstraction limits what is known about a structure to exactly what
+
+23
+00:01:03.080 --> 00:01:04.390
+its signature says.
+
+24
+00:01:04.720 --> 00:01:07.590
+Harper's M L had a declaration for it,
+
+25
+00:01:07.520 --> 00:01:08.950
+called abstraction.
+
+26
+00:01:09.360 --> 00:01:13.110
+Standard M L today writes it with an opaque colon:
+
+27
+00:01:13.040 --> 00:01:15.590
+a colon followed by a greater-than sign.
+
+28
+00:01:16.000 --> 00:01:18.230
+Now S dot t is a new,
+
+29
+00:01:18.160 --> 00:01:19.190
+abstract type.
+
+30
+00:01:19.520 --> 00:01:22.550
+Outside S, nobody knows it is int.
+
+31
+00:01:22.640 --> 00:01:26.070
+So S dot x of three is a type error:
+
+32
+00:01:26.000 --> 00:01:29.710
+x wants an S dot t, and three is an int.
+
+33
+00:01:29.840 --> 00:01:32.870
+A plain colon is called transparent ascription.
+
+34
+00:01:33.120 --> 00:01:35.350
+The opaque colon hides.
+
+35
+00:01:35.867 --> 00:01:38.977
+The core language has an abstract type of its own,
+
+36
+00:01:38.907 --> 00:01:40.297
+the abs type.
+
+37
+00:01:40.427 --> 00:01:43.297
+Here, alpha set is a list underneath,
+
+38
+00:01:43.227 --> 00:01:45.417
+with an empty set and a union.
+
+39
+00:01:45.547 --> 00:01:48.177
+What gets out is the type alpha set,
+
+40
+00:01:48.067 --> 00:01:51.937
+the value empty set, and union, from a pair of sets to
+
+41
+00:01:51.867 --> 00:01:54.417
+a set, with the constructor set hidden,
+
+42
+00:01:54.347 --> 00:01:57.297
+so no client depends on the representation.
+
+43
+00:01:57.227 --> 00:02:00.257
+The same thing as an abstraction: a signature,
+
+44
+00:02:00.267 --> 00:02:03.857
+Set, and a structure sealed with the opaque colon.
+
+45
+00:02:03.827 --> 00:02:07.297
+Its exports are the same three, edge for edge.
+
+46
+00:02:07.467 --> 00:02:12.097
+Outside, Set dot set is unbound, and Set dot empty set has
+
+47
+00:02:12.107 --> 00:02:13.937
+type alpha Set dot set.
+
+48
+00:02:14.433 --> 00:02:15.943
+Which is more flexible?
+
+49
+00:02:16.433 --> 00:02:19.623
+An abstraction doesn't have to fit the mould of a data type
+
+50
+00:02:19.513 --> 00:02:20.583
+with operations.
+
+51
+00:02:20.913 --> 00:02:23.143
+It need not declare a type at all,
+
+52
+00:02:23.033 --> 00:02:25.943
+and the type it hides need not be a datatype.
+
+53
+00:02:26.353 --> 00:02:29.623
+An abs type, though, is an ordinary declaration,
+
+54
+00:02:29.553 --> 00:02:32.223
+so it can appear anywhere a declaration can.
+
+55
+00:02:32.353 --> 00:02:37.423
+Abstractions, like structure bindings, appear only at top level or inside a
+
+56
+00:02:37.313 --> 00:02:38.263
+structure.
+
+57
+00:02:38.433 --> 00:02:42.343
+In practice that costs little, since types are usually declared at top
+
+58
+00:02:42.273 --> 00:02:43.143
+level anyway.
+
+59
+00:02:43.553 --> 00:02:46.303
+Harper advised preferring abstractions.
+
+60
+00:02:46.433 --> 00:02:49.383
+Today's M L still has the abs type,
+
+61
+00:02:49.313 --> 00:02:51.943
+but the opaque colon is the usual way.
+
+62
+00:02:52.433 --> 00:02:55.303
+Complex numbers, behind a signature.
+
+63
+00:02:55.233 --> 00:03:00.103
+Complex declares a type, complex; an exception,
+
+64
+00:03:00.033 --> 00:03:04.023
+Divide; a way to build a number from its real and imaginary
+
+65
+00:03:03.953 --> 00:03:09.063
+parts; the four operations; equality; and the two parts back.
+
+66
+00:03:09.553 --> 00:03:13.543
+The implementation, Rect, is sealed with the opaque colon.
+
+67
+00:03:13.793 --> 00:03:16.663
+It stores a pair of reals under a constructor,
+
+68
+00:03:16.593 --> 00:03:19.063
+rect, and uses the usual rules.
+
+69
+00:03:19.393 --> 00:03:23.063
+Plus of one plus two i, and three plus four i,
+
+70
+00:03:22.993 --> 00:03:24.663
+is four plus six i.
+
+71
+00:03:25.073 --> 00:03:28.583
+Times multiplies the lengths and adds the angles:
+
+72
+00:03:28.593 --> 00:03:30.663
+minus five, plus ten i.
+
+73
+00:03:31.153 --> 00:03:34.823
+Divide divides the lengths and subtracts the angles:
+
+74
+00:03:34.753 --> 00:03:38.423
+zero point four four, plus zero point zero eight i.
+
+75
+00:03:38.833 --> 00:03:41.463
+And dividing by zero raises Divide.
+
+76
+00:03:42.033 --> 00:03:42.743
+Your turn.
+
+77
+00:03:43.073 --> 00:03:46.263
+Outside Rect, which of these three type-check?
+
+78
+00:03:50.137 --> 00:03:53.567
+Only b, which gives one point zero.
+
+79
+00:03:53.457 --> 00:03:57.167
+The constructor rect is unbound outside Rect,
+
+80
+00:03:57.097 --> 00:03:59.847
+and a complex is not known to be a pair,
+
+81
+00:03:59.737 --> 00:04:01.967
+so c is a type error.
+
+82
+00:04:03.867 --> 00:04:06.497
+A functor maps structures to structures.
+
+83
+00:04:06.827 --> 00:04:11.537
+Elsewhere it's called a parameterized module, or a generic package;
+
+84
+00:04:11.467 --> 00:04:14.977
+the name echoes the mathematics behind structure and signature.
+
+85
+00:04:15.467 --> 00:04:19.857
+This one, F, takes any structure P that matches sig,
+
+86
+00:04:19.787 --> 00:04:22.897
+a type t with an equality test eq,
+
+87
+00:04:22.827 --> 00:04:25.457
+and returns one that matches sig too:
+
+88
+00:04:25.467 --> 00:04:29.457
+pairs of P's values, compared component by component.
+
+89
+00:04:29.387 --> 00:04:33.177
+In general, the result signature can differ from the parameter's.
+
+90
+00:04:33.467 --> 00:04:36.897
+Applying it: S has t equal to int,
+
+91
+00:04:36.867 --> 00:04:39.457
+and eq is the built-in equality.
+
+92
+00:04:39.387 --> 00:04:42.177
+F of S is a structure, S S,
+
+93
+00:04:42.147 --> 00:04:44.817
+whose t is int star int.
+
+94
+00:04:44.787 --> 00:04:49.137
+S S dot eq of one two and one two is true.
+
+95
+00:04:49.067 --> 00:04:52.097
+With one three, the second components differ:
+
+96
+00:04:52.027 --> 00:04:52.657
+false.
+
+97
+00:04:53.147 --> 00:04:55.937
+Functor bindings appear only at top level.
+
+98
+00:04:56.433 --> 00:05:00.903
+Matching lets an argument have more than its parameter signature asks for,
+
+99
+00:05:00.873 --> 00:05:03.623
+so one functor takes many structures.
+
+100
+00:05:03.793 --> 00:05:07.303
+T has t, eq, and an extra function,
+
+101
+00:05:07.233 --> 00:05:07.983
+f.
+
+102
+00:05:08.113 --> 00:05:11.223
+Its t and eq pass through the slot;
+
+103
+00:05:11.153 --> 00:05:13.863
+f doesn't fit, and is simply left behind.
+
+104
+00:05:14.273 --> 00:05:17.863
+F of T has t equal to string star int,
+
+105
+00:05:17.913 --> 00:05:19.543
+star, string star int.
+
+106
+00:05:20.273 --> 00:05:21.463
+Only one argument?
+
+107
+00:05:21.953 --> 00:05:24.263
+Several structures can be packed into one,
+
+108
+00:05:24.193 --> 00:05:25.303
+as substructures.
+
+109
+00:05:25.553 --> 00:05:29.143
+Structures passed together are usually closely related anyway,
+
+110
+00:05:29.073 --> 00:05:30.583
+so it's rarely a nuisance.
+
+111
+00:05:31.233 --> 00:05:36.343
+One rule, the functor closure restriction: a functor's body refers only to
+
+112
+00:05:36.273 --> 00:05:40.743
+its parameter, its own local names, earlier functors and signatures,
+
+113
+00:05:40.673 --> 00:05:41.943
+and the built-ins.
+
+114
+00:05:42.033 --> 00:05:45.783
+No other values, types or exceptions from the environment.
+
+115
+00:05:46.300 --> 00:05:49.570
+A functor's body can be any structure expression.
+
+116
+00:05:49.740 --> 00:05:52.850
+G of P is F of F of P:
+
+117
+00:05:52.780 --> 00:05:54.610
+two F's in series.
+
+118
+00:05:54.780 --> 00:05:57.770
+G of S compares pairs of pairs.
+
+119
+00:05:57.900 --> 00:06:02.210
+One two, three four, equals itself, but not one two,
+
+120
+00:06:02.180 --> 00:06:03.010
+three five.
+
+121
+00:06:03.260 --> 00:06:05.090
+Functors can't be recursive.
+
+122
+00:06:05.500 --> 00:06:08.130
+And I of P is just P:
+
+123
+00:06:08.020 --> 00:06:11.050
+a machine that is nothing but its two openings.
+
+124
+00:06:11.260 --> 00:06:11.970
+Your turn.
+
+125
+00:06:12.300 --> 00:06:15.490
+This S has t, eq, and f.
+
+126
+00:06:15.820 --> 00:06:17.890
+What does I of S contain?
+
+127
+00:06:21.774 --> 00:06:24.324
+Only t and eq.
+
+128
+00:06:24.214 --> 00:06:28.724
+The result signature cuts f away, so I is not the identity
+
+129
+00:06:28.654 --> 00:06:29.524
+function.
+
+130
+00:06:30.033 --> 00:06:34.343
+Sets as a functor: the ordering becomes the argument.
+
+131
+00:06:34.513 --> 00:06:38.743
+Ord has a type of elements, an equality and a less-than.
+
+132
+00:06:38.673 --> 00:06:42.343
+Set has a set type, its ordering as a substructure,
+
+133
+00:06:42.273 --> 00:06:44.343
+and the usual operations.
+
+134
+00:06:44.233 --> 00:06:47.783
+The functor keeps each set as a sorted list.
+
+135
+00:06:47.833 --> 00:06:51.223
+Applied to the integers, with equals and less-than:
+
+136
+00:06:51.153 --> 00:06:55.303
+union merges two sorted lists, so one three five,
+
+137
+00:06:55.273 --> 00:06:59.463
+and two three four, give one two three four five.
+
+138
+00:06:59.513 --> 00:07:02.343
+Intersect keeps only the elements in both:
+
+139
+00:07:02.273 --> 00:07:03.383
+three.
+
+140
+00:07:03.313 --> 00:07:07.703
+Member stops early, once it passes the place the element would be.
+
+141
+00:07:07.633 --> 00:07:10.263
+Four is not in one three five:
+
+142
+00:07:10.193 --> 00:07:12.343
+the search stops at five.
+
+143
+00:07:12.393 --> 00:07:13.463
+Five is.
+
+144
+00:07:15.367 --> 00:07:16.957
+A sketch of a parser.
+
+145
+00:07:17.367 --> 00:07:21.037
+It turns an input string into an abstract syntax tree,
+
+146
+00:07:20.927 --> 00:07:23.197
+and records symbols in a symbol table.
+
+147
+00:07:23.527 --> 00:07:26.637
+It has four units, each with a signature:
+
+148
+00:07:26.567 --> 00:07:30.157
+symbols, the abstract syntax, the symbol table,
+
+149
+00:07:30.087 --> 00:07:30.957
+and the parser.
+
+150
+00:07:31.287 --> 00:07:33.677
+The hierarchy follows essential use.
+
+151
+00:07:33.927 --> 00:07:36.797
+The parser contains the syntax and the table,
+
+152
+00:07:36.727 --> 00:07:38.917
+and both of those contain the symbols.
+
+153
+00:07:39.047 --> 00:07:42.397
+It's abbreviated and idealized, but plausible.
+
+154
+00:07:42.900 --> 00:07:49.050
+Written directly, as structures: Symbol; Abst Syntax and Symbol Table,
+
+155
+00:07:49.020 --> 00:07:53.290
+each containing structure Symbol, equals Symbol; and Parser,
+
+156
+00:07:53.260 --> 00:07:56.730
+whose parse looks up an identifier's name in the table.
+
+157
+00:07:56.700 --> 00:08:00.970
+Abst Syntax dot idname returns a Symbol dot symbol,
+
+158
+00:08:00.900 --> 00:08:03.770
+and Symbol Table dot lookup takes one.
+
+159
+00:08:03.740 --> 00:08:07.610
+That line type-checks only because both include the same Symbol.
+
+160
+00:08:07.580 --> 00:08:10.570
+With two different structures matching the symbol signature,
+
+161
+00:08:10.500 --> 00:08:11.370
+it wouldn't.
+
+162
+00:08:11.867 --> 00:08:14.297
+Now fix a bug in the symbol table.
+
+163
+00:08:14.427 --> 00:08:18.017
+Every structure written in terms of it has to be recompiled.
+
+164
+00:08:18.107 --> 00:08:21.537
+With dozens of structures, of thousands of lines each,
+
+165
+00:08:21.467 --> 00:08:23.057
+that is unworkable.
+
+166
+00:08:22.987 --> 00:08:26.097
+What's wanted is to recompile one unit alone,
+
+167
+00:08:26.027 --> 00:08:27.257
+and relink.
+
+168
+00:08:27.547 --> 00:08:31.617
+M L's answer: never write a structure directly.
+
+169
+00:08:31.627 --> 00:08:34.977
+Write each unit as a functor of the units it depends on,
+
+170
+00:08:34.907 --> 00:08:37.617
+with no argument if it depends on none.
+
+171
+00:08:37.627 --> 00:08:40.097
+Linking is then just application.
+
+172
+00:08:40.187 --> 00:08:41.377
+First the symbols.
+
+173
+00:08:41.387 --> 00:08:44.577
+Then the table and the syntax, both built from them.
+
+174
+00:08:44.507 --> 00:08:46.817
+Then the parser, from the pieces.
+
+175
+00:08:46.827 --> 00:08:49.297
+Functors play the part of a linking loader.
+
+176
+00:08:49.800 --> 00:08:50.990
+There's a snag.
+
+177
+00:08:51.400 --> 00:08:56.030
+Inside Parser Fun, parse knows only the signatures of its pieces,
+
+178
+00:08:55.960 --> 00:08:58.230
+not that they were built from one Symbol.
+
+179
+00:08:58.360 --> 00:09:03.470
+So looking up an identifier's name mixes two possibly different symbol types,
+
+180
+00:09:03.400 --> 00:09:05.070
+and Parser Fun is rejected.
+
+181
+00:09:05.560 --> 00:09:09.950
+The fix is a sharing specification, in the pieces' signature:
+
+182
+00:09:09.880 --> 00:09:14.510
+Symbol Table dot Symbol, equals Abst Syntax dot Symbol.
+
+183
+00:09:14.680 --> 00:09:18.030
+Only pieces built on the same Symbol can now be passed,
+
+184
+00:09:17.960 --> 00:09:19.630
+and Parser Fun type-checks.
+
+185
+00:09:20.120 --> 00:09:23.630
+There are two forms: structure sharing, as here,
+
+186
+00:09:23.560 --> 00:09:27.150
+and type sharing, when all that matters is the one type.
+
+187
+00:09:27.320 --> 00:09:31.070
+Sharing type, Symbol Table dot Symbol dot symbol,
+
+188
+00:09:31.080 --> 00:09:34.510
+equals Abst Syntax dot Symbol dot symbol.
+
+189
+00:09:35.000 --> 00:09:37.590
+Why must sharing be stated at all?
+
+190
+00:09:37.720 --> 00:09:39.990
+Because types are generative.
+
+191
+00:09:40.120 --> 00:09:45.710
+Two datatype declarations, even letter-for-letter identical, define different types.
+
+192
+00:09:46.200 --> 00:09:49.150
+So does each evaluation of one declaration,
+
+193
+00:09:49.120 --> 00:09:52.590
+such as each application of a functor that declares a datatype.
+
+194
+00:09:53.240 --> 00:09:53.950
+Your turn.
+
+195
+00:09:54.280 --> 00:09:56.510
+Is this accepted as parser pieces?
+
+196
+00:10:00.391 --> 00:10:01.501
+No.
+
+197
+00:10:01.431 --> 00:10:05.688
+Two applications of Symbol Fun give two distinct symbol types,
+
+198
+00:10:05.564 --> 00:10:08.341
+and the sharing specification fails.
+
+199
+00:10:08.231 --> 00:10:10.661
+So, back to the bug fix.
+
+200
+00:10:10.551 --> 00:10:14.061
+Fix Symbol Fun, and re-evaluate its binding.
+
+201
+00:10:14.071 --> 00:10:16.274
+Then repeat the applications.
+
+202
+00:10:16.178 --> 00:10:20.301
+The other functors needn't be recompiled, only reapplied.
+
+203
+00:10:22.200 --> 00:10:26.430
+M L's input and output are built on character streams:
+
+204
+00:10:26.360 --> 00:10:29.550
+finite or infinite sequences of characters.
+
+205
+00:10:29.720 --> 00:10:32.750
+An instream takes characters from a producer,
+
+206
+00:10:32.720 --> 00:10:34.990
+such as a terminal or a file.
+
+207
+00:10:34.920 --> 00:10:37.670
+An outstream sends them to a consumer.
+
+208
+00:10:37.960 --> 00:10:42.070
+Here are the primitives, with their names in today's Standard M L.
+
+209
+00:10:42.360 --> 00:10:46.350
+Standard in and standard out are connected to the terminal.
+
+210
+00:10:46.520 --> 00:10:49.710
+Open in and open out connect a file,
+
+211
+00:10:49.640 --> 00:10:51.830
+raising I O if they can't.
+
+212
+00:10:52.040 --> 00:10:55.070
+Input N reads up to n characters,
+
+213
+00:10:55.000 --> 00:10:58.270
+waiting if they aren't there yet, and returning fewer at the end
+
+214
+00:10:58.160 --> 00:10:58.990
+of the stream.
+
+215
+00:10:59.480 --> 00:11:02.750
+Lookahead peeks at the next character without taking it.
+
+216
+00:11:03.160 --> 00:11:06.030
+End of stream asks whether anything remains.
+
+217
+00:11:06.520 --> 00:11:09.630
+Input line reads a line, up to the newline.
+
+218
+00:11:10.040 --> 00:11:14.670
+Output writes, and close in and close out close;
+
+219
+00:11:14.600 --> 00:11:17.390
+writing to a closed stream raises I O.
+
+220
+00:11:17.880 --> 00:11:20.990
+Print is shorthand for output to standard out.
+
+221
+00:11:21.400 --> 00:11:24.990
+And use, given a file name, loads the file as if it
+
+222
+00:11:24.920 --> 00:11:28.190
+were typed in, which is handy for large programs.
+
+223
+00:11:28.700 --> 00:11:32.690
+The Towers of Hanoi solver, printing each move.
+
+224
+00:11:32.620 --> 00:11:35.890
+It moves n disks from peg A to peg B,
+
+225
+00:11:35.820 --> 00:11:38.930
+using C, checks that every move is legal,
+
+226
+00:11:38.900 --> 00:11:41.490
+and prints the disk and the two pegs.
+
+227
+00:11:41.420 --> 00:11:45.570
+For three disks, a binary counter ticking once per line names the
+
+228
+00:11:45.620 --> 00:11:49.090
+disk each line moves: the lowest bit that's set.
+
+229
+00:11:49.020 --> 00:11:51.570
+That's seven moves: two to the three,
+
+230
+00:11:51.580 --> 00:11:52.530
+minus one.
+
+231
+00:11:53.033 --> 00:11:56.543
+Print board prints an n by n board to a stream,
+
+232
+00:11:56.473 --> 00:11:59.983
+with a Q where a queen stands and a dot elsewhere,
+
+233
+00:11:59.913 --> 00:12:01.023
+row by row.
+
+234
+00:12:01.513 --> 00:12:04.943
+Here is a four-queens placement: row one,
+
+235
+00:12:04.953 --> 00:12:05.743
+column two.
+
+236
+00:12:06.153 --> 00:12:07.983
+Row two, column four.
+
+237
+00:12:08.393 --> 00:12:10.143
+Row three, column one.
+
+238
+00:12:10.553 --> 00:12:12.543
+Row four, column three.
+
+239
+00:12:14.433 --> 00:12:18.823
+So: an abstraction hides everything the signature doesn't say.
+
+240
+00:12:19.153 --> 00:12:23.503
+A functor is a structure with its dependencies left as parameters.
+
+241
+00:12:23.633 --> 00:12:26.583
+A program is linked by applying functors,
+
+242
+00:12:26.513 --> 00:12:29.503
+and sharing states which parts must be the same.
+
+243
+00:12:29.633 --> 00:12:34.343
+Because types are generative, sharing is a real condition that can fail,
+
+244
+00:12:34.273 --> 00:12:35.783
+not a formality.
+
+245
+00:12:35.953 --> 00:12:39.463
+Write each part as a function of the parts it needs.
+
+246
+00:12:39.473 --> 00:12:43.703
+Building the program is applying them, and sharing says which pieces must
+
+247
+00:12:43.633 --> 00:12:44.663
+be the same.
+

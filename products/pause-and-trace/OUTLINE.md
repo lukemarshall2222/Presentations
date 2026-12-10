@@ -1566,6 +1566,209 @@ assign([N|Ns], Edges, Colors, [(N,C)|Rest]) :-
 
 ---
 
+## Storyboard notes, Part 1: *Names, Cells and Frames* (2026-12-10)
+
+The storyboard is `part1/storyboard/index.html`. It has 32 scenes in 7 chapters and 201 stills; each still is a frame of the video itself, one per narration cue plus each scene's end state.
+
+| Estimate | Runtime | Basis |
+|---|---|---|
+| Script-based | 12:00 | Estimator rate of 14.3 characters a second, so it runs fast. |
+| Real | about 12:35 | eleven_v4's measured 12.3 characters a second: 8,257 characters of narration, plus 13 pauses of 4 s, about 0.65 s per scene and 6 bumpers. |
+
+The Remotion project is `part1/video/`, built from the *Logic Plus Control* kit (`node_modules` is an APFS clone). It is also the **series kit**: Parts 2 and 3 should be copied from it (see *Reusable components* below).
+
+### Chapters
+
+The bumpers and the chapter pill show a kicker: *Problem k of 5* for Chapters 1–5, and a ✓ with *Recap* for Chapter 6.
+
+| Chapter | Contents |
+|---|---|
+| 0 | Intro |
+| 1 | Toolkit A and Problem 1 |
+| 2 | Toolkit B and Problem 2 |
+| 3 | Problem 3 |
+| 4 | Toolkit C and Problem 4 |
+| 5 | Problem 5 |
+| 6 | Recap |
+
+To support the kickers, `script.mjs` exports TITLE, SLUG, CHAPTERS and KICKERS. `chrome.tsx`, `tools/stills.mjs` and `tools/meta.mjs` read them, so no tool hard-codes a title any more.
+
+### Narration
+- **Where it lives.** `video/src/script/p1.mjs`, with `{cue}` marks. Each of the 13 question scenes ends `{try} … <gap 4>`.
+  - "Pause the video and try it." is said only on the first question. After that the cue is "Your turn." or "Try it.".
+- **Tightened.** The outline's drafted voiceover was 8,961 characters, about 13.5 minutes at the real rate. It was cut to 8,257 characters. No point was dropped. The longest answers (S0407, S0209, S0504) lost their restatements, and their details are shown on screen instead.
+- **Takeaway banners (R5) are shown, not read.** They land on the scene's last sentence. Reading all 19 would add about 1,300 characters, about 1:45.
+- **Lexicon.** It is in the comment at the top of `script.mjs`:
+  - `a[i]` is "a of i";
+  - `*p` is "star p";
+  - `add5` is "add five".
+
+### Every value is computed
+- **`video/src/model.ts`** holds small executable models:
+  - `runP1(mode)`, which runs Problem 1's fragment under value, reference and name. It gives the store after each step and which cell `x := 0` wrote.
+  - A tiny interpreter that runs nested procedures and functions under static or dynamic scope:
+    - `showProgram(dynamic, rename)` gives 1 / 2, and 1 / 1 after the rename;
+    - `mlG2(dynamic)` gives 1 / 2.
+  - `frames(calls)`, which gives each frame's control and access links by the static-chain rule. It gives the recursion picture's links.
+  - `adder(5).apply(3)`, which is 8.
+  - `swapTrace`, which gives (5, 3) and the aliased run 6, 0, 0.
+  - `reachable()`, for the collector picture.
+- **`video/check/model-test.ts`** checks the models against `check/semantics_check.py` and `check/ml/answers.ml`: 17/17. Run it with `npx esbuild check/model-test.ts --bundle --platform=node | node`.
+- **The C run.** The `7` printed by the C program comes from a run: `check/c/dangling.c` was recompiled with clang on 2026-12-10. It printed 7 with the same warning, and it is labelled *one run, on one machine*.
+- **Code listings** match the outline character for character, ending with Problem 5's `swap`.
+
+### Heavy effects, as placed (each once, one meaning)
+
+| Effect | Scene | Meaning |
+|---|---|---|
+| `invert` | S0207 | The negative reply `val it = 2 : int` that dynamic scope would give. |
+| `shadowsHighlights` | S0304 | adder's frame darkens; the pale gold `n = 5` slot stays lit. |
+| `scanlines` | S0405 | The terminal that prints `$ ./a.out` and `7`. |
+| `fractalNoise` | S0407 | The unreachable cell `c5` dissolves. |
+| `turbulentDisplace` | S0504 | The proof column buckles on the last "zero", then settles beside the ✗. |
+
+`shadowsHighlights` is four stacked passes of the one effect. A single pass barely changes the dark navy cards: (26,41,82) became (18,33,66). The frame now has a mid-tone fill and darkens about 35%.
+
+### Changes from the per-slide animations
+
+**Chapters 0–1**
+- **S0101.**
+  - The tiny store has `i = 1` beside `a[1] = 10`, because the by-name arrow has to run to `i` first.
+  - The unbound `x` is a dashed empty slot.
+  - The three-picture legend sits at the foot of the device column, not in the card's margin.
+- **S0103.** The narration is reordered: "Here's a fragment that does it. Why does it work?" comes first, so the fragment is on screen when the box draws round `x := 0` on "assigns". The time ruler marks `p(a[i])`, `i := 2` and `x := 0`.
+- **S0104.**
+  - Each take also sets `i` to 2 before `x := 0`, as the code does.
+  - The table fills one row per take, at that take's "zero", not all at once on "three different arrays". The snapshots go bold and the answer box lands on "three", and the banner comes 0.7 s later.
+
+**Chapter 2**
+- **S0201.**
+  - The dynamic-scope sightline runs along a strip labelled *active bindings, newest first*: `x = 2` in p, then `x = 1` in main.
+  - The frame stack is main, p, show. The control link runs from show to p, the access link from show to main.
+- **S0203.**
+  - The gold step from show's `x` runs in the blank band under show's line, out through the two gutter brackets (*show*, *program*) and up to `x := 1`. Drawn over the line, it looked like a strike-through.
+  - The result chips sit under the program rather than beside `print(x)`.
+- **S0205.** The coordinate tags (*illustration: (depth, offset)*) go on four names:
+  - the global `x` and the `x` in `print(x)`, both `(1, 0)`;
+  - p's renamed local, `(2, 0)`.
+- **S0207.** An R4 answer box was added: *ML answers 1, not 2: ML is statically scoped*.
+
+**Chapter 3**
+- **S0302.**
+  - The crossing arcs carry an *illustration* tag, and their ✗ is labelled *not a call*.
+  - The stack's frames are named P, Q and R. R is the one that pops; the snipped arrow aims at it.
+- **S0304.**
+  - The W2 working is shown as four rows under the pane.
+  - The line from the reply `8` to the clasped `n = 5` is routed round the rows.
+
+**Chapter 4**
+- **S0401.** The device acts on the cell row by row: it docks, it is given back (dashed, *dangling*), a garbage cell drifts away, and for *alias* a new cell replaces the freed one so the second arrow docks on a live cell. The four situations stay as icons along the bottom.
+- **S0405.** g's frame is stamped into the released slot with a scale thump. The arrow `p` now ends on the 7.
+- **S0407.**
+  - The heap's edges come from `model.ts`: c1→c2, c1→c3, c2→c4, c3→c4, c5→c3. So c4 has two reachable referrers, which are the amber alias on "What's left is aliasing".
+  - c5 points into the live heap but is unreachable, which is the cell the collector reclaims.
+
+**Chapters 5–6**
+- **S0502.** The eight labels clip onto the cell's edges in their four pairs:
+  - `x`, `y` on the sides;
+  - `*p`, `x` on the top corners;
+  - `a[i]`, `a[j]` on the bottom corners;
+  - `u.i`, `u.f` on the top and bottom.
+- **S0504.**
+  - `swap(a, b)` and `swap(a, a)` use the same cells.
+  - The aliased trace line, *line 1: 6 · line 2: 0 · line 3: 0*, comes from `swapTrace`.
+  - The ✗'s reason is *with an alias, a becomes 0*.
+- **S0506.** The four nodes drop into array slots 0–3. `a[i]` and `a[j]` clip under slot 1, a callback to S0502's clipped labels.
+- **S0601.** The execution arrow steps off the bottom 1.8 s after "And aliasing", still inside the narration.
+
+### Reusable components (`video/src/series.tsx`; Parts 2–3 copy it unchanged)
+
+**Question and answer elements**
+
+| Component | Element | What it does |
+|---|---|---|
+| `QCard` | R1 | Deals in on `{q}`. Its `Seg[]` text prints until `{try}`. Segments can take a colour or underline on a cue, plus an inline glyph (`after`) and optional code. |
+| `QScene` | R1 + R2 | A whole question slide: the card plus the countdown `Ring` at the top right. |
+| `QStrip` | R3 | The question as a strip along the top of a work frame. `shrink` animates it down from the card's position on a problem's first work frame. |
+| `Answer` | R4 | The green answer box, landing with a spring. |
+| `Wrong` | R4 | A red ✗ with its one-line reason. |
+| `Takeaway` | R5 | The *In plain words* banner, sliding up at y 948. |
+
+**Toolkit and store pictures**
+
+| Component | What it does |
+|---|---|
+| `Toolkit` (R6) | A teal card whose rows print on cues. Its device goes beside it, drawn by the scene. |
+| `INK`, `Link` (R8) | Part 1's inks: value grey, reference blue, name violet; control link solid amber, access link dashed teal. |
+| `Cell` | A store cell, with an optional address, a dashed outline when released, and its label below or to the left. |
+| `FrameCard` | An activation record with slots; `released` greys it out. |
+
+**Code and working**
+
+| Component | What it does |
+|---|---|
+| `Listing` | A code card in `ml`, `pascal`, `c`, `prolog` or `plain`, with a per-line typewriter (`show`) and line highlights. |
+| `Pane` | An interaction pane: `- ` ML prompts, `?- ` Prolog queries, `$ ` shell lines, and teal replies, each typing in from a cue. |
+| `paintCode`, `codeX`, `codeY` | Syntax colouring, and the geometry for pointing at a token. |
+| `Rows` | Working lines with grey reasons, to the right or below. |
+
+**Helpers**
+
+| Helper | What it does |
+|---|---|
+| `Fx` | Wraps HTML so a `@remotion/effects` effect can act on it. |
+| `Illus` | The *illustration* tag. |
+| `Lab`, `Mono` | Plain and monospace labels. |
+| `Strike` | A line struck through a box. |
+| `typedN`, `ez`, `lerp`, `clamp01` | Timing and interpolation helpers. |
+| `L` | Layout constants: the strip, work area, banner and ring positions. |
+
+**Elsewhere in the project**
+- `scenes/thumb.tsx`: the series thumbnail. Change `SUB` and `CARD` for Parts 2 and 3.
+- The KICKERS-aware `chrome.tsx`.
+- `tools/stills.mjs` and `tools/meta.mjs`, which take the title and slug from the script.
+
+**For Part 3:** `prolog.ts` was not carried over. Copy it from `products/logic-plus-control/video/src/prolog.ts`, as the outline's Appendix C plans.
+
+### Pitfalls found
+- **Toolkit rows didn't wrap.** An inline `span` with a `clip-path` inside a flex row stops the text wrapping. Clip a block with `minWidth: 0` instead.
+- **`shadowsHighlights` is gentle.** On dark fills it is nearly invisible. Use a mid-tone fill and stacked passes.
+- **The `Arrow` component's `bend` sign depends on the direction of travel.** A positive bend bulges to the left of the travel direction, so arcs drawn right to left need the opposite sign.
+- **Stills don't show the chrome.** The `Board` composition leaves out the chapter pill and progress bar, so they appear only in the render.
+- **The project has no `tsconfig.json`,** so nothing type-checks it. The model test is bundled with esbuild.
+
+## Video notes, Part 1 (2026-12-10)
+
+- **Video:** `part1/out/pause-and-trace-1.mp4`, 11:49 (709.5 s).
+  - The file name comes from the kit's SLUG. The srt is `pause-and-trace-1.srt`.
+  - The narration is 11:18 (678.3 s), including the 13 four-second countdowns.
+  - Voice: eleven_v4, Clyde.
+  - `deck/` holds `index.html`, retitled; `video.mp4`, a hard link to the MP4; `thumb.jpg`; and `chapters.js`, `video.json` and `captions.vtt`.
+- **Chapters:**
+
+  | Start | Chapter |
+  |---|---|
+  | 0:00 | Intro |
+  | 0:20 | One fragment, three answers |
+  | 2:04 | Static or dynamic scope |
+  | 5:18 | When a frame must outlive its call |
+  | 6:37 | What pointers break |
+  | 9:09 | Two names for one cell |
+  | 11:26 | Five problems, five lessons |
+
+- **Real rate:** 13.18 characters per second: 8,254 spoken characters over 626.3 s of speech. That is faster than Logic Plus Control's 12.3, so the video runs shorter than the storyboard's 12:35 real estimate.
+- **Speech-to-text fixes:** one, in S0207. "ML" was heard as "NL" three times, and "ML. x is one" ran together as "MLX". The script now says "M L", and "The same idea in M L. First, x is one." After regenerating, the transcript is correct. The checker still scores the scene 0.87 similar only because the script spells "M L" where the transcript writes "ML". The other 31 scenes passed first time.
+- **Post-voicing fixes:** none. The stills were re-rendered "as voiced" (11:49), and all 32 end states were reviewed. In the MP4:
+  - all 13 countdown frames show the ring alone over a still card;
+  - all 32 end frames are correct;
+  - the chapter pill reads, for example, *PROBLEM 2 OF 5 · STATIC OR DYNAMIC SCOPE*;
+  - the five heavy-effect frames were checked.
+- **Pitfalls:**
+  - Inside a `while read … < file` loop, `npx remotion ffmpeg` swallows the loop's input and the loop stops after one pass. Give it `</dev/null`.
+  - A frame grab from a 130 MB MP4 takes several seconds each while other renders are running.
+
+---
+
 ## Appendix A: Checks, and corrections
 
 ### A.1 Machine checks (`check/run_all.py`: 133/133 pass)

@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"Structures","t":132.2},{"name":"Signatures and matching","t":220.5},{"name":"Types in signatures","t":416.3},{"name":"Dependence and substructures","t":555.2},{"name":"Close","t":727.8}];

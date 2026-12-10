@@ -434,6 +434,8 @@ CATEGORIES: list[Category] = [
                      V("a-small-ml-in-ml", "A Small ML in ML", "An interpreter for a tiny ML built from functors; four versions of its type checker: the bare checker, lists, type variables and unification, new types behind the same signatures, variables and let-polymorphism (rendered video, part 4 of 4)", "ml-in-the-large/part4")]),
             Chapter("harper", "Paper", "Introduction to Standard ML (Harper)",
                     [V("every-phrase-has-a-type", "Every Phrase Has a Type", "Talking to ML: every phrase has a value and a type; basic types; tuples, lists and records; bindings and environments; patterns (rendered video, part 1 of 5)", "standard-issue/part1")]),
+            Chapter("problems", "Topic", "Worked problems: scope, types, continuations and search", [],
+                    [V("names-cells-and-frames", "Names, Cells and Frames", "Worked problems: parameter passing, static and dynamic scope, frames that outlive their calls, what pointers break, aliases (rendered video, part 1 of 3)", "pause-and-trace/part1")]),
         ],
     ),
     # pl-readings: end
