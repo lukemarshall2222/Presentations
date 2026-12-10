@@ -284,6 +284,10 @@ CATEGORIES: list[Category] = [
             Chapter("trusted", "Trusted", "What #[trusted] assumes, and what it can break",
                     [V("taken-on-trust", "Taken on Trust", "Trusted functions and logic, how a false contract spreads, trusted traits, narrower trust, and the trusted_code lint", "taken-on-trust"),
                      V("taken-on-trust-video", "Taken on Trust", "Trusted functions and logic, how a false contract spreads, trusted traits, narrower trust, and the trusted_code lint (rendered video)", "taken-on-trust/remake")]),
+            Chapter("representation-of-types", "Representation of Types", "What each Rust type becomes in logic, and mutable borrows as prophecies",
+                    [V("the-last-value-written", "The Last Value Written", "Scalars, slices, shared references and boxes, structs and enums; &mut as current, final and id; resolving; final reborrows; why ids are needed (rendered video)", "the-last-value-written")]),
+            Chapter("pearlite", "Pearlite", "The language of specs: Rust without effects, plus logic",
+                    [V("written-never-run", "Written, Never Run", "Where Pearlite lives, the Rust it keeps, logic-only calls, Int and machine arithmetic, logical equality, implication, quantifiers, final and view (rendered video)", "written-never-run")]),
         ],
     ),
     Category(

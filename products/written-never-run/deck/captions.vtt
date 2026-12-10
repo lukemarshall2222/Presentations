@@ -1,0 +1,630 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:04.270
+Here's a precondition on a function that takes a slice of i32.
+
+2
+00:00:04.600 --> 00:00:09.470
+It says: for every integer i between zero and the slice's length,
+
+3
+00:00:09.400 --> 00:00:11.710
+the element at i, as a number,
+
+4
+00:00:11.640 --> 00:00:12.510
+is zero.
+
+5
+00:00:13.080 --> 00:00:14.430
+It looks like Rust.
+
+6
+00:00:14.760 --> 00:00:15.870
+It isn't quite.
+
+7
+00:00:16.280 --> 00:00:20.030
+For all integers i: there are infinitely many of them,
+
+8
+00:00:19.960 --> 00:00:22.110
+and no computer could run this line.
+
+9
+00:00:22.200 --> 00:00:23.230
+It doesn't need to.
+
+10
+00:00:23.400 --> 00:00:24.590
+It's never run.
+
+11
+00:00:24.680 --> 00:00:27.630
+The prover reads it, and when you build the program,
+
+12
+00:00:27.560 --> 00:00:29.470
+the compiler throws it away.
+
+13
+00:00:29.967 --> 00:00:34.957
+This is Pearlite, the language every Creusot specification is written in.
+
+14
+00:00:35.087 --> 00:00:37.957
+If you've written a requires or an ensures,
+
+15
+00:00:37.847 --> 00:00:39.717
+you've written Pearlite already.
+
+16
+00:00:39.887 --> 00:00:42.757
+We'll look at where it lives, the Rust it keeps,
+
+17
+00:00:42.687 --> 00:00:46.197
+how it treats numbers and equality, and the words it adds that
+
+18
+00:00:46.127 --> 00:00:47.557
+Rust doesn't have.
+
+19
+00:00:49.467 --> 00:00:51.857
+Pearlite turns up in five places.
+
+20
+00:00:52.187 --> 00:00:55.697
+In contracts: requires and ensures.
+
+21
+00:00:55.787 --> 00:00:57.937
+In loop invariants and variants.
+
+22
+00:00:58.187 --> 00:01:02.257
+In proof_assert!, an assertion that only the prover checks.
+
+23
+00:01:02.507 --> 00:01:06.057
+In snapshot, which records a value for later proofs.
+
+24
+00:01:06.107 --> 00:01:08.657
+And in the body of a logic function:
+
+25
+00:01:08.547 --> 00:01:11.377
+a function that exists only for proofs.
+
+26
+00:01:11.867 --> 00:01:14.577
+In an attribute or an assertion macro,
+
+27
+00:01:14.507 --> 00:01:16.897
+you get all of Pearlite for free:
+
+28
+00:01:16.787 --> 00:01:19.297
+the contract is already read as Pearlite.
+
+29
+00:01:19.707 --> 00:01:22.097
+A logic function's body is different.
+
+30
+00:01:22.427 --> 00:01:26.657
+There, you're writing ordinary Rust, so to use the extra syntax,
+
+31
+00:01:26.587 --> 00:01:29.857
+like for all, you wrap it in pearlite!.
+
+32
+00:01:30.267 --> 00:01:34.097
+Wherever it's written, none of it ends up in the compiled program.
+
+33
+00:01:36.000 --> 00:01:39.750
+Pearlite keeps the parts of Rust that compute a value:
+
+34
+00:01:39.680 --> 00:01:44.630
+match, if, let, function calls, operators, field access,
+
+35
+00:01:44.520 --> 00:01:48.390
+tuples and struct literals, and a star to look through a reference.
+
+36
+00:01:48.720 --> 00:01:52.070
+It drops anything that changes something: no loops,
+
+37
+00:01:52.000 --> 00:01:55.110
+no assignment, no writing through a mutable borrow,
+
+38
+00:01:55.040 --> 00:01:57.630
+no early return, no question mark.
+
+39
+00:01:57.680 --> 00:02:02.070
+And no println! or vec: the only macros are Pearlite's own.
+
+40
+00:02:02.160 --> 00:02:04.310
+A specification describes.
+
+41
+00:02:04.320 --> 00:02:05.670
+It doesn't do.
+
+42
+00:02:06.167 --> 00:02:09.557
+One more rule decides which functions you can call.
+
+43
+00:02:09.687 --> 00:02:12.637
+From Pearlite, you may call logic functions,
+
+44
+00:02:12.607 --> 00:02:13.957
+and nothing else.
+
+45
+00:02:14.087 --> 00:02:18.877
+Creusot's library supplies plenty, and some methods stand in for one:
+
+46
+00:02:18.807 --> 00:02:21.117
+the length of a sequence works in a spec.
+
+47
+00:02:21.447 --> 00:02:26.237
+But ordinary functions are off limits, even harmless-looking ones like a vector's
+
+48
+00:02:26.247 --> 00:02:26.637
+len.
+
+49
+00:02:27.047 --> 00:02:30.237
+Ordinary code might loop, panic or write,
+
+50
+00:02:30.167 --> 00:02:31.997
+so the compiler stops it.
+
+51
+00:02:32.500 --> 00:02:36.490
+Here's a logic function that takes a vector and returns v dot
+
+52
+00:02:36.420 --> 00:02:38.450
+len, then its view.
+
+53
+00:02:38.580 --> 00:02:39.690
+Does it compile?
+
+54
+00:02:43.576 --> 00:02:44.606
+No.
+
+55
+00:02:44.576 --> 00:02:48.206
+Vec::len is ordinary code, and this is the error.
+
+56
+00:02:48.096 --> 00:02:51.086
+The logic way is v@.len():
+
+57
+00:02:51.016 --> 00:02:54.979
+take the vector's view, a sequence, and ask for its length,
+
+58
+00:02:54.883 --> 00:02:56.806
+which is already an integer.
+
+59
+00:02:56.696 --> 00:02:58.806
+It works the other way round, too:
+
+60
+00:02:58.696 --> 00:03:01.646
+ordinary code can't call a logic function.
+
+61
+00:03:03.533 --> 00:03:06.323
+Numbers are where Pearlite surprises people.
+
+62
+00:03:06.733 --> 00:03:10.163
+In Pearlite, a plain five is an Int:
+
+63
+00:03:10.093 --> 00:03:12.883
+a mathematical integer, with no maximum.
+
+64
+00:03:13.373 --> 00:03:17.523
+Five u32, with a suffix, is a u32,
+
+65
+00:03:17.453 --> 00:03:19.523
+and arithmetic stays in its type.
+
+66
+00:03:19.933 --> 00:03:23.683
+x plus one u32, for a u32 x,
+
+67
+00:03:23.613 --> 00:03:25.283
+is thirty-two-bit addition.
+
+68
+00:03:25.613 --> 00:03:28.483
+Past the top, it wraps around to zero.
+
+69
+00:03:29.000 --> 00:03:32.270
+And x plus one doesn't type-check at all:
+
+70
+00:03:32.200 --> 00:03:35.950
+that's a u32 plus an Int, two different types.
+
+71
+00:03:36.360 --> 00:03:38.510
+The habit is to lift first.
+
+72
+00:03:38.680 --> 00:03:41.470
+x@, the view of a u32,
+
+73
+00:03:41.360 --> 00:03:45.950
+is an Int, so x@ plus one is ordinary arithmetic,
+
+74
+00:03:45.880 --> 00:03:47.870
+with no overflow to worry about.
+
+75
+00:03:48.367 --> 00:03:51.037
+So: is this true in Pearlite?
+
+76
+00:03:51.167 --> 00:03:56.917
+For every u32 x, x plus one u32 is greater than x.
+
+77
+00:04:00.801 --> 00:04:01.831
+No.
+
+78
+00:04:01.761 --> 00:04:06.511
+At the largest u32, adding one wraps around to zero.
+
+79
+00:04:06.401 --> 00:04:10.511
+The version that's true lifts first: for every x,
+
+80
+00:04:10.481 --> 00:04:14.191
+x@ plus one is greater than x@.
+
+81
+00:04:14.081 --> 00:04:17.431
+That's also why the precondition at the start takes the view of
+
+82
+00:04:17.401 --> 00:04:18.658
+each element.
+
+83
+00:04:18.614 --> 00:04:21.831
+Without it, the two sides of the equals sign would have different
+
+84
+00:04:22.121 --> 00:04:22.791
+types.
+
+85
+00:04:23.300 --> 00:04:25.330
+Equality is different too.
+
+86
+00:04:25.460 --> 00:04:29.930
+In ordinary code, == calls the type's PartialEq,
+
+87
+00:04:29.860 --> 00:04:32.650
+which its author can define however they like.
+
+88
+00:04:32.580 --> 00:04:36.330
+In Pearlite, == means the same value.
+
+89
+00:04:36.220 --> 00:04:40.090
+It doesn't call PartialEq at all, and it works for any type,
+
+90
+00:04:40.100 --> 00:04:42.090
+with or without PartialEq.
+
+91
+00:04:42.600 --> 00:04:45.870
+Comparisons like less-than are another matter.
+
+92
+00:04:46.360 --> 00:04:48.990
+They need the type to have a logical order.
+
+93
+00:04:49.160 --> 00:04:52.550
+Numbers, Int and the standard types have one.
+
+94
+00:04:52.680 --> 00:04:57.950
+A type of your own gets one by deriving or implementing PartialOrdLogic,
+
+95
+00:04:57.880 --> 00:05:00.430
+the logical counterpart of PartialOrd.
+
+96
+00:05:02.333 --> 00:05:05.683
+Rust already uses the fat arrow in match arms,
+
+97
+00:05:05.613 --> 00:05:09.603
+so Pearlite writes implication as implies.
+
+98
+00:05:09.773 --> 00:05:13.443
+a implies b means: if a, then b.
+
+99
+00:05:13.853 --> 00:05:15.923
+True implies true holds.
+
+100
+00:05:16.253 --> 00:05:18.163
+False implies true holds.
+
+101
+00:05:18.573 --> 00:05:20.883
+False implies false holds too.
+
+102
+00:05:21.213 --> 00:05:24.643
+The only false case is true implies false.
+
+103
+00:05:25.133 --> 00:05:29.163
+Implication binds more loosely than and, and or.
+
+104
+00:05:29.293 --> 00:05:33.443
+So "i is at least zero, and i is below n,
+
+105
+00:05:33.373 --> 00:05:37.283
+implies P" reads as: if i is in range,
+
+106
+00:05:37.213 --> 00:05:38.083
+then P.
+
+107
+00:05:38.413 --> 00:05:39.443
+That's what you want.
+
+108
+00:05:39.933 --> 00:05:42.803
+A chain of implications groups to the right:
+
+109
+00:05:42.733 --> 00:05:47.923
+a implies b implies c means a implies the whole of "b
+
+110
+00:05:47.893 --> 00:05:49.123
+implies c".
+
+111
+00:05:49.633 --> 00:05:53.063
+Now, with v empty, is this true?
+
+112
+00:05:53.233 --> 00:05:57.223
+For all integers i, if i is between zero and the length
+
+113
+00:05:57.153 --> 00:06:01.783
+of v's view, then the element at i is greater than zero.
+
+114
+00:06:05.672 --> 00:06:06.862
+Yes.
+
+115
+00:06:06.792 --> 00:06:10.942
+No i gets past the guard, because nothing lies between zero and
+
+116
+00:06:11.152 --> 00:06:13.942
+zero, so the right side is never checked.
+
+117
+00:06:13.832 --> 00:06:16.622
+It's true because there's nothing to check.
+
+118
+00:06:17.133 --> 00:06:20.563
+for all, followed by a variable and its type,
+
+119
+00:06:20.533 --> 00:06:23.123
+says a property holds for every value:
+
+120
+00:06:23.053 --> 00:06:26.683
+here, every integer, and there are infinitely many.
+
+121
+00:06:26.813 --> 00:06:30.563
+No loop could check them all, which is the clearest reason Pearlite
+
+122
+00:06:30.493 --> 00:06:31.443
+is never run.
+
+123
+00:06:31.933 --> 00:06:34.563
+exists says it holds for at least one.
+
+124
+00:06:34.813 --> 00:06:37.283
+You can bind several variables at once,
+
+125
+00:06:37.213 --> 00:06:39.203
+and leave out a type when it's clear.
+
+126
+00:06:39.700 --> 00:06:41.050
+There are two spellings.
+
+127
+00:06:41.140 --> 00:06:44.330
+The angle-bracket form is Pearlite's own.
+
+128
+00:06:44.420 --> 00:06:47.050
+The closure form, for all of a closure,
+
+129
+00:06:47.020 --> 00:06:51.050
+is plain Rust, so it works in a logic function's body without
+
+130
+00:06:50.940 --> 00:06:52.650
+pearlite!.
+
+131
+00:06:52.980 --> 00:06:55.850
+A quantifier can also carry a trigger:
+
+132
+00:06:55.740 --> 00:06:58.650
+a hint that tells the prover when to use it.
+
+133
+00:06:58.580 --> 00:07:00.090
+You'll rarely need one.
+
+134
+00:07:02.000 --> 00:07:05.030
+Two operators exist only for specs.
+
+135
+00:07:05.200 --> 00:07:07.990
+When x is a borrow you can write through,
+
+136
+00:07:07.920 --> 00:07:10.310
+star x is its value now.
+
+137
+00:07:10.480 --> 00:07:14.950
+Caret x is its final value: the last value it will hold,
+
+138
+00:07:14.880 --> 00:07:17.430
+the one handed back when the borrow ends.
+
+139
+00:07:17.600 --> 00:07:21.350
+Here, the final value is the current one plus one.
+
+140
+00:07:21.680 --> 00:07:24.070
+Only a spec can talk about the future.
+
+141
+00:07:24.567 --> 00:07:28.397
+The other is the view, an at sign after a value.
+
+142
+00:07:28.727 --> 00:07:33.757
+It's the value's mathematical version: a u32's view is an Int,
+
+143
+00:07:33.687 --> 00:07:36.717
+and a slice's or a vector's view is a Seq.
+
+144
+00:07:37.047 --> 00:07:39.517
+Most specs are written about views.
+
+145
+00:07:41.433 --> 00:07:45.583
+So Pearlite keeps Rust's pure expressions: match,
+
+146
+00:07:45.513 --> 00:07:50.463
+if, let, operators, fields, and calls to logic functions.
+
+147
+00:07:50.553 --> 00:07:52.703
+And it adds the words of logic:
+
+148
+00:07:52.633 --> 00:07:57.103
+for all, exists, implies, logical equality, Int,
+
+149
+00:07:57.193 --> 00:07:59.343
+the final value, and the view.
+
+150
+00:07:59.993 --> 00:08:01.023
+Three habits.
+
+151
+00:08:01.353 --> 00:08:04.383
+Lift numbers with the view before doing arithmetic.
+
+152
+00:08:04.713 --> 00:08:07.023
+Ask a vector's view for its length,
+
+153
+00:08:06.953 --> 00:08:07.903
+not the vector.
+
+154
+00:08:08.153 --> 00:08:11.103
+And guard every for all with an implication.
+
+155
+00:08:11.593 --> 00:08:14.223
+A spec is written in Rust's vocabulary,
+
+156
+00:08:14.153 --> 00:08:17.423
+but it's never run, and that's what lets it say more than
+
+157
+00:08:17.433 --> 00:08:18.463
+code can.
+
