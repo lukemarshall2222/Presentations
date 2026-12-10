@@ -196,6 +196,7 @@ CATEGORIES: list[Category] = [
         [
             Chapter("ch1", "Chapter 1", "Vectors and matrices",
                     [V("arrows-and-angles", "Arrows and Angles", "§1.1–1.5: vectors, length, angle", "arrows-and-angles"),
+                     V("arrows-and-angles-video", "Arrows and Angles", "§1.1–1.5: vectors, length, angle (rendered video, Manim)", "arrows-and-angles/remake"),
                      V("volumes-and-matrices", "Volumes and Matrices", "§1.6–1.9: determinants, volume, matrices", "volumes-and-matrices")],
                     [V("pause-and-plot-1", "Pause and Plot: In the Plane", "Odd problems, part 1 of 3", "pause-and-plot/part1"),
                      V("pause-and-plot-2", "Pause and Plot: Any Number of Dimensions", "Odd problems, part 2 of 3", "pause-and-plot/part2"),
