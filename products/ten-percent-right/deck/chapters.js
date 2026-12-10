@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"The problem","t":74.1},{"name":"Writing the program","t":151.3},{"name":"Understanding the program","t":350.4},{"name":"Implementing and testing","t":528.53},{"name":"Principles of verification","t":616.2},{"name":"The role of verification","t":698.17},{"name":"Industrial strength","t":762.7},{"name":"Close","t":845.87}];

@@ -1,0 +1,1258 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:04.990
+Jon Bentley gave professional programmers, at Bell Labs and at IBM,
+
+2
+00:00:04.920 --> 00:00:08.550
+a small task: write a binary search.
+
+3
+00:00:08.680 --> 00:00:11.310
+They had an hour, any language they liked,
+
+4
+00:00:11.200 --> 00:00:13.070
+and pseudocode was fine.
+
+5
+00:00:13.240 --> 00:00:15.710
+Almost all of them said they had finished.
+
+6
+00:00:15.880 --> 00:00:18.990
+Then they spent thirty minutes testing their code.
+
+7
+00:00:19.160 --> 00:00:22.830
+Session after session, with over a hundred programmers,
+
+8
+00:00:22.840 --> 00:00:25.270
+about ninety percent found a bug.
+
+9
+00:00:25.400 --> 00:00:28.910
+And Bentley wasn't always convinced by the code of the other ten.
+
+10
+00:00:29.400 --> 00:00:30.830
+They aren't alone.
+
+11
+00:00:31.320 --> 00:00:35.910
+In Donald Knuth's history, the first binary search was published in nineteen
+
+12
+00:00:35.880 --> 00:00:40.670
+forty-six, and the first one without bugs in nineteen sixty-two:
+
+13
+00:00:40.600 --> 00:00:42.390
+sixteen years later.
+
+14
+00:00:42.600 --> 00:00:46.670
+In the late sixties, people talked of programs that would verify other
+
+15
+00:00:46.840 --> 00:00:47.870
+programs.
+
+16
+00:00:47.800 --> 00:00:51.390
+By the eighties there was still little more than talk.
+
+17
+00:00:51.320 --> 00:00:56.110
+What the research did deliver was a fundamental understanding of programming,
+
+18
+00:00:56.040 --> 00:00:59.310
+and that helps you write correct code by hand.
+
+19
+00:00:59.240 --> 00:01:03.070
+Keep it in proportion: writing the code is a small part of
+
+20
+00:01:03.000 --> 00:01:04.110
+the job.
+
+21
+00:01:04.040 --> 00:01:07.790
+Do the problem, the algorithm and the data structures well,
+
+22
+00:01:07.720 --> 00:01:10.510
+and correct code is usually easy.
+
+23
+00:01:10.440 --> 00:01:13.790
+This is about the rare piece that's genuinely subtle.
+
+24
+00:01:15.700 --> 00:01:18.330
+First, say exactly what's wanted.
+
+25
+00:01:18.660 --> 00:01:22.010
+We're given a sorted array X, one to N,
+
+26
+00:01:21.940 --> 00:01:26.090
+with N at least zero, and elements that never decrease:
+
+27
+00:01:26.020 --> 00:01:28.330
+X one is at most X two,
+
+28
+00:01:28.260 --> 00:01:30.250
+and so on up to X N.
+
+29
+00:01:30.420 --> 00:01:32.810
+We're also given a target, T.
+
+30
+00:01:32.980 --> 00:01:35.450
+The answer goes in an integer P.
+
+31
+00:01:35.620 --> 00:01:39.130
+P equals zero means T is nowhere in the array.
+
+32
+00:01:39.220 --> 00:01:42.010
+Otherwise P is between one and N,
+
+33
+00:01:41.940 --> 00:01:44.170
+and X of P equals T.
+
+34
+00:01:44.340 --> 00:01:47.530
+The elements could be integers, reals or strings;
+
+35
+00:01:47.420 --> 00:01:49.050
+the code shouldn't care.
+
+36
+00:01:48.980 --> 00:01:52.490
+And N may be zero: the empty array is allowed.
+
+37
+00:01:53.000 --> 00:01:54.510
+The idea is simple.
+
+38
+00:01:54.840 --> 00:01:57.790
+Keep track of a range in which T must be,
+
+39
+00:01:57.720 --> 00:01:59.310
+if it's anywhere at all.
+
+40
+00:01:59.480 --> 00:02:02.230
+At first, the range is the whole array.
+
+41
+00:02:02.360 --> 00:02:05.070
+Compare T with the middle element of the range,
+
+42
+00:02:05.000 --> 00:02:07.470
+and throw away the half where it can't be.
+
+43
+00:02:07.640 --> 00:02:11.070
+Stop when T is found, or when the range is empty.
+
+44
+00:02:11.240 --> 00:02:15.310
+Each comparison halves the range, so it takes about log base two
+
+45
+00:02:15.240 --> 00:02:18.510
+of N comparisons: for a thousand items,
+
+46
+00:02:18.400 --> 00:02:19.870
+at most ten probes.
+
+47
+00:02:20.280 --> 00:02:23.070
+A sequential search averages about five hundred.
+
+48
+00:02:23.560 --> 00:02:26.030
+Most programmers think that with this in hand,
+
+49
+00:02:25.920 --> 00:02:26.990
+the code is easy.
+
+50
+00:02:27.400 --> 00:02:30.590
+If you'd like to find out, stop the video now and write
+
+51
+00:02:30.520 --> 00:02:30.990
+it.
+
+52
+00:02:32.900 --> 00:02:36.330
+Bentley starts by writing the key idea down:
+
+53
+00:02:36.260 --> 00:02:39.690
+if T is anywhere in X, one to N,
+
+54
+00:02:39.620 --> 00:02:41.290
+then it's in a certain range.
+
+55
+00:02:41.700 --> 00:02:44.970
+His shorthand is must be, range.
+
+56
+00:02:45.140 --> 00:02:48.250
+In the sketch, that claim sits in braces at the top of
+
+57
+00:02:48.140 --> 00:02:49.130
+the loop.
+
+58
+00:02:49.060 --> 00:02:54.010
+It's the loop invariant: an assertion, a claim about the program's state,
+
+59
+00:02:53.940 --> 00:02:57.690
+that's true at the beginning and end of every iteration.
+
+60
+00:02:57.620 --> 00:03:01.210
+From here on, every line we write must keep it true.
+
+61
+00:03:01.700 --> 00:03:06.250
+Represent the range by two indices, L for lower and U for
+
+62
+00:03:06.180 --> 00:03:06.730
+upper.
+
+63
+00:03:07.220 --> 00:03:09.770
+What makes must be, L to U,
+
+64
+00:03:09.940 --> 00:03:11.290
+true at the start?
+
+65
+00:03:11.620 --> 00:03:14.890
+L becomes one, and U becomes N:
+
+66
+00:03:14.820 --> 00:03:17.530
+if T is in the array, it's in X,
+
+67
+00:03:17.460 --> 00:03:20.250
+one to N, which is exactly what we know.
+
+68
+00:03:20.340 --> 00:03:23.450
+The range is empty when L is greater than U.
+
+69
+00:03:23.540 --> 00:03:27.050
+Then T is nowhere, so P is set to zero and we
+
+70
+00:03:27.020 --> 00:03:28.410
+break out of the loop.
+
+71
+00:03:28.300 --> 00:03:31.210
+The middle, M, becomes L plus U,
+
+72
+00:03:31.180 --> 00:03:32.330
+div two.
+
+73
+00:03:32.340 --> 00:03:36.010
+Div is integer division: seven div two is three,
+
+74
+00:03:35.940 --> 00:03:37.690
+and so is six div two.
+
+75
+00:03:38.200 --> 00:03:40.830
+Now compare T with X of M.
+
+76
+00:03:41.160 --> 00:03:42.710
+There are three cases.
+
+77
+00:03:42.840 --> 00:03:45.950
+If X of M equals T, it's easy:
+
+78
+00:03:45.920 --> 00:03:48.030
+P becomes M, and break.
+
+79
+00:03:48.200 --> 00:03:50.590
+If X of M is less than T,
+
+80
+00:03:50.520 --> 00:03:53.790
+then everything from X one up to X of M is less
+
+81
+00:03:53.720 --> 00:03:56.790
+than T, so T can't be anywhere in X,
+
+82
+00:03:56.680 --> 00:03:57.790
+one to M.
+
+83
+00:03:57.960 --> 00:04:00.670
+With the invariant, if T is anywhere,
+
+84
+00:04:00.600 --> 00:04:02.710
+it's in M plus one to U.
+
+85
+00:04:02.840 --> 00:04:05.310
+To make must be, L to U,
+
+86
+00:04:05.280 --> 00:04:08.430
+true again, L becomes M plus one.
+
+87
+00:04:08.600 --> 00:04:11.070
+The third case is the mirror image:
+
+88
+00:04:11.000 --> 00:04:13.230
+U becomes M minus one.
+
+89
+00:04:13.733 --> 00:04:16.683
+Put together, the whole program is short:
+
+90
+00:04:16.653 --> 00:04:19.243
+ten lines of code and one invariant.
+
+91
+00:04:19.733 --> 00:04:23.563
+Stating the invariant precisely, and keeping an eye on it while writing
+
+92
+00:04:23.493 --> 00:04:26.363
+each line, turned the sketch into code.
+
+93
+00:04:26.853 --> 00:04:30.043
+That gives some confidence, but not certainty.
+
+94
+00:04:30.213 --> 00:04:33.483
+Before going on, convince yourself that it's right.
+
+95
+00:04:34.000 --> 00:04:38.950
+For example, take the first ten primes and search for seventeen.
+
+96
+00:04:38.880 --> 00:04:41.510
+L is one and U is ten,
+
+97
+00:04:41.440 --> 00:04:43.430
+so M is five.
+
+98
+00:04:43.360 --> 00:04:46.550
+X of five is eleven, less than seventeen,
+
+99
+00:04:46.480 --> 00:04:48.430
+so L becomes six.
+
+100
+00:04:48.560 --> 00:04:51.430
+M is eight: nineteen is too big,
+
+101
+00:04:51.360 --> 00:04:53.430
+so U becomes seven.
+
+102
+00:04:53.360 --> 00:04:56.390
+M is six: thirteen is too small,
+
+103
+00:04:56.320 --> 00:04:58.390
+so L becomes seven.
+
+104
+00:04:58.320 --> 00:05:01.430
+M is seven, and X of seven is seventeen.
+
+105
+00:05:01.840 --> 00:05:04.150
+Found: P is seven.
+
+106
+00:05:04.320 --> 00:05:07.830
+Four probes, the most it ever takes for ten items.
+
+107
+00:05:08.333 --> 00:05:11.283
+Same array; now search for eight.
+
+108
+00:05:11.453 --> 00:05:14.403
+Which values does it probe, and what is P?
+
+109
+00:05:18.286 --> 00:05:21.396
+M is five: eleven is too big,
+
+110
+00:05:21.366 --> 00:05:23.476
+so U becomes four.
+
+111
+00:05:23.406 --> 00:05:26.436
+M is two: three is too small,
+
+112
+00:05:26.366 --> 00:05:28.436
+so L becomes three.
+
+113
+00:05:28.366 --> 00:05:31.196
+M is three: five is too small,
+
+114
+00:05:31.086 --> 00:05:33.236
+so L becomes four.
+
+115
+00:05:33.166 --> 00:05:35.996
+M is four: seven is too small,
+
+116
+00:05:35.886 --> 00:05:38.036
+so L becomes five.
+
+117
+00:05:37.966 --> 00:05:40.956
+Now L is five and U is four.
+
+118
+00:05:40.846 --> 00:05:44.156
+The range is empty, so P is zero.
+
+119
+00:05:44.046 --> 00:05:47.916
+The invariant makes that answer right: if eight were anywhere,
+
+120
+00:05:47.806 --> 00:05:50.116
+it would be in an empty range.
+
+121
+00:05:52.000 --> 00:05:55.830
+To be sure, Bentley analysed the program at a picky level of
+
+122
+00:05:55.760 --> 00:05:59.830
+detail; in practice he'd go through it much less formally.
+
+123
+00:06:00.000 --> 00:06:02.470
+Developing the code went top-down.
+
+124
+00:06:02.560 --> 00:06:07.310
+Checking it goes bottom-up, from single lines to how they work together.
+
+125
+00:06:07.520 --> 00:06:11.470
+Here is the program with an assertion between every pair of lines.
+
+126
+00:06:11.600 --> 00:06:13.910
+Lines one to three are easy.
+
+127
+00:06:13.840 --> 00:06:17.750
+Line one is true by definition, and the assignment on line two
+
+128
+00:06:17.840 --> 00:06:19.190
+gives line three.
+
+129
+00:06:19.700 --> 00:06:22.410
+The argument for the loop has three parts,
+
+130
+00:06:22.380 --> 00:06:24.010
+each tied to the invariant.
+
+131
+00:06:24.420 --> 00:06:28.130
+Initialization: it's true when the loop begins.
+
+132
+00:06:28.260 --> 00:06:31.930
+Preservation: if it holds at the start of an iteration and the
+
+133
+00:06:31.940 --> 00:06:34.930
+body runs, it still holds afterwards.
+
+134
+00:06:35.060 --> 00:06:39.610
+Termination: when the loop ends, the result we want holds;
+
+135
+00:06:39.540 --> 00:06:41.050
+here, P is right.
+
+136
+00:06:41.540 --> 00:06:44.410
+That step uses what the invariant gives us.
+
+137
+00:06:44.500 --> 00:06:49.130
+Initialization is quick: line three is the same as line five.
+
+138
+00:06:49.060 --> 00:06:51.850
+So the invariant holds when the loop begins.
+
+139
+00:06:52.367 --> 00:06:55.557
+Now preservation, path by path.
+
+140
+00:06:55.887 --> 00:06:59.797
+Lines six to nine: if L is greater than U,
+
+141
+00:06:59.687 --> 00:07:03.317
+the range is empty, and if T were anywhere it would be
+
+142
+00:07:03.247 --> 00:07:04.837
+in an empty range.
+
+143
+00:07:04.807 --> 00:07:08.837
+So T is nowhere, and setting P to zero is correct:
+
+144
+00:07:08.727 --> 00:07:10.037
+the first exit.
+
+145
+00:07:10.127 --> 00:07:13.397
+Otherwise L is at most U, and M,
+
+146
+00:07:13.327 --> 00:07:16.037
+their average rounded down, lies between them.
+
+147
+00:07:16.767 --> 00:07:21.317
+Lines nineteen to twenty-one: if X of M equals T,
+
+148
+00:07:21.247 --> 00:07:25.357
+P becomes M: the second exit, also correct.
+
+149
+00:07:25.647 --> 00:07:30.517
+Lines twenty-two to twenty-six: if T is less than X of M,
+
+150
+00:07:30.447 --> 00:07:33.717
+then T is less than everything from X of M up,
+
+151
+00:07:33.647 --> 00:07:36.277
+so it can't be anywhere from M to N.
+
+152
+00:07:36.367 --> 00:07:40.277
+With the invariant, T must be in L to M minus one,
+
+153
+00:07:40.207 --> 00:07:43.477
+and U becomes M minus one keeps it true.
+
+154
+00:07:43.407 --> 00:07:46.277
+The first case has exactly the same form.
+
+155
+00:07:46.247 --> 00:07:50.117
+So every path either leaves correctly or keeps the invariant:
+
+156
+00:07:50.047 --> 00:07:52.677
+if the loop stops, P is right.
+
+157
+00:07:53.167 --> 00:07:56.517
+It could still have a bug: it might never halt,
+
+158
+00:07:56.407 --> 00:07:59.157
+the most common error in the programmers' code.
+
+159
+00:07:59.327 --> 00:08:02.517
+So show that the range shrinks every iteration.
+
+160
+00:08:02.687 --> 00:08:04.877
+M is inside the range.
+
+161
+00:08:05.007 --> 00:08:08.677
+If the first case runs, L moves up past M;
+
+162
+00:08:08.607 --> 00:08:11.637
+if the third runs, U moves down below it.
+
+163
+00:08:11.807 --> 00:08:14.997
+Either way the range loses at least one element,
+
+164
+00:08:14.927 --> 00:08:17.157
+so the loop must stop.
+
+165
+00:08:17.127 --> 00:08:22.517
+Now, one character off: replace L becomes M plus one with L
+
+166
+00:08:22.447 --> 00:08:26.224
+becomes M, and search for two in the array one,
+
+167
+00:08:26.180 --> 00:08:26.997
+two.
+
+168
+00:08:26.927 --> 00:08:27.797
+What happens?
+
+169
+00:08:31.671 --> 00:08:34.421
+L is one and U is two,
+
+170
+00:08:34.311 --> 00:08:36.621
+so M is one.
+
+171
+00:08:36.551 --> 00:08:38.701
+X of one is less than two,
+
+172
+00:08:38.631 --> 00:08:40.661
+so L becomes one.
+
+173
+00:08:40.551 --> 00:08:44.261
+Nothing changed, and the loop repeats forever.
+
+174
+00:08:44.151 --> 00:08:47.581
+Yet it would still find one, so a quick test could miss
+
+175
+00:08:47.511 --> 00:08:48.221
+it.
+
+176
+00:08:50.133 --> 00:08:54.843
+Pseudocode let us invent a control structure and ignore any one language.
+
+177
+00:08:55.253 --> 00:08:57.563
+Eventually it has to be real code.
+
+178
+00:08:57.973 --> 00:09:00.523
+To show that the language doesn't make it easy,
+
+179
+00:09:00.413 --> 00:09:05.163
+Bentley used BASIC, whose few control structures and short global names get
+
+180
+00:09:05.093 --> 00:09:06.843
+in the way of real programs.
+
+181
+00:09:07.253 --> 00:09:11.643
+The comments carry the precondition, the postcondition and the invariant into the
+
+182
+00:09:11.573 --> 00:09:12.123
+code.
+
+183
+00:09:12.453 --> 00:09:15.803
+Because it was translated from carefully checked pseudocode,
+
+184
+00:09:15.733 --> 00:09:17.723
+there was good reason to believe it.
+
+185
+00:09:18.233 --> 00:09:21.183
+Before using it, Bentley tested it anyway.
+
+186
+00:09:21.593 --> 00:09:24.223
+For each N from zero to ten,
+
+187
+00:09:24.153 --> 00:09:27.343
+he built an array from zero to N plus one,
+
+188
+00:09:27.273 --> 00:09:29.743
+with X of I equal to I.
+
+189
+00:09:29.913 --> 00:09:33.023
+He searched for every value from one to N;
+
+190
+00:09:32.953 --> 00:09:36.063
+for every half-value, which must give zero;
+
+191
+00:09:36.033 --> 00:09:38.463
+and for zero and N plus one,
+
+192
+00:09:38.393 --> 00:09:41.583
+which are in the array but outside the search bounds.
+
+193
+00:09:41.753 --> 00:09:45.183
+That's two N plus three searches for each size,
+
+194
+00:09:45.113 --> 00:09:48.863
+a hundred and forty-three in all, and the first version passed them
+
+195
+00:09:48.793 --> 00:09:49.823
+all.
+
+196
+00:09:49.713 --> 00:09:53.983
+The sizes cover the empty array, the usual bug sizes of one,
+
+197
+00:09:53.913 --> 00:09:57.583
+two and three, and powers of two and their neighbours.
+
+198
+00:09:57.513 --> 00:10:01.023
+By hand, dreadfully boring; for a computer,
+
+199
+00:10:00.953 --> 00:10:02.543
+no time at all.
+
+200
+00:10:02.433 --> 00:10:05.983
+The version with L becomes M gets stuck as early as N
+
+201
+00:10:05.913 --> 00:10:08.543
+equals one, searching for one and a half.
+
+202
+00:10:09.113 --> 00:10:13.263
+Sound principles to derive the code, analysis to verify it,
+
+203
+00:10:13.153 --> 00:10:15.903
+and a computer to bombard it with tests.
+
+204
+00:10:17.800 --> 00:10:21.470
+The weakness of this exercise is its level of detail;
+
+205
+00:10:21.400 --> 00:10:23.790
+in practice you'd argue more informally.
+
+206
+00:10:24.120 --> 00:10:26.590
+But the details show general principles.
+
+207
+00:10:27.080 --> 00:10:32.270
+Assertions state the relations between input, variables and output:
+
+208
+00:10:32.200 --> 00:10:34.830
+the state of a program, said precisely.
+
+209
+00:10:35.400 --> 00:10:38.110
+Sequence: do this, then that.
+
+210
+00:10:38.520 --> 00:10:42.270
+Put an assertion between the statements, and check each step on its
+
+211
+00:10:42.200 --> 00:10:43.270
+own.
+
+212
+00:10:43.800 --> 00:10:48.270
+Selection, an if or a case: check each choice separately,
+
+213
+00:10:48.200 --> 00:10:50.510
+and use the fact that it was chosen.
+
+214
+00:10:50.760 --> 00:10:53.390
+After if I is greater than J,
+
+215
+00:10:53.280 --> 00:10:56.110
+you may assume that I is greater than J.
+
+216
+00:10:56.600 --> 00:11:00.990
+Iteration: initialization, preservation and termination.
+
+217
+00:11:01.480 --> 00:11:04.670
+The first two work like mathematical induction:
+
+218
+00:11:04.640 --> 00:11:07.790
+true at the start, true after every pass,
+
+219
+00:11:07.720 --> 00:11:09.470
+so true whenever we look.
+
+220
+00:11:09.960 --> 00:11:14.510
+Termination is proved separately, usually with a quantity that must shrink.
+
+221
+00:11:15.240 --> 00:11:19.150
+Subroutines: state the purpose with two assertions.
+
+222
+00:11:19.240 --> 00:11:22.350
+The precondition must be true before the call;
+
+223
+00:11:22.280 --> 00:11:25.990
+the postcondition is what the routine guarantees on return.
+
+224
+00:11:26.120 --> 00:11:30.030
+They're a contract: if you call me with the precondition true,
+
+225
+00:11:29.960 --> 00:11:32.110
+I'll establish the postcondition.
+
+226
+00:11:32.280 --> 00:11:34.510
+Once the body is proved to meet them,
+
+227
+00:11:34.440 --> 00:11:37.870
+use them without ever again looking at the implementation.
+
+228
+00:11:39.767 --> 00:11:43.597
+When one programmer convinces another that code is correct,
+
+229
+00:11:43.527 --> 00:11:46.077
+the main tool is the test case:
+
+230
+00:11:46.007 --> 00:11:47.957
+run it by hand on an input.
+
+231
+00:11:48.087 --> 00:11:49.957
+That's good for finding bugs.
+
+232
+00:11:50.087 --> 00:11:53.597
+But programmers understand programs more deeply than that,
+
+233
+00:11:53.527 --> 00:11:57.517
+or they couldn't write them, and verification gives them a language for
+
+234
+00:11:57.447 --> 00:11:57.757
+it.
+
+235
+00:11:58.167 --> 00:12:00.637
+Explain every line as you write it,
+
+236
+00:12:00.567 --> 00:12:04.157
+and keep the important explanations in the code as assertions.
+
+237
+00:12:04.487 --> 00:12:06.717
+Some languages have an assert statement.
+
+238
+00:12:07.047 --> 00:12:09.917
+The assertion is checked as the program runs;
+
+239
+00:12:09.847 --> 00:12:12.557
+a false one is reported, and the run stops.
+
+240
+00:12:12.887 --> 00:12:16.437
+The checking can usually be switched off when it costs too much.
+
+241
+00:12:16.567 --> 00:12:20.397
+When debugging, a violated assertion points at the bug.
+
+242
+00:12:20.487 --> 00:12:22.957
+And in code no one has touched for years,
+
+243
+00:12:23.007 --> 00:12:25.757
+assertions about its state are invaluable.
+
+244
+00:12:26.267 --> 00:12:28.657
+Bentley admits to a trap.
+
+245
+00:12:28.987 --> 00:12:32.657
+When you build a program, the hard parts work the first time,
+
+246
+00:12:32.667 --> 00:12:35.537
+because that's where you used the careful techniques.
+
+247
+00:12:35.467 --> 00:12:37.697
+The bugs are in the easy parts,
+
+248
+00:12:37.587 --> 00:12:40.017
+where you fell back on old habits.
+
+249
+00:12:39.947 --> 00:12:42.417
+Good reason to use the techniques throughout.
+
+250
+00:12:44.300 --> 00:12:49.250
+The informal tools work for anyone: specify the inputs and outputs of
+
+251
+00:12:49.180 --> 00:12:51.970
+every module, develop the code from them,
+
+252
+00:12:51.900 --> 00:12:53.290
+and verify it.
+
+253
+00:12:53.580 --> 00:12:59.330
+Harlan Mills described verification at IBM's Federal Systems Division in nineteen eighty,
+
+254
+00:12:59.260 --> 00:13:02.690
+as part of a course required of all its programmers.
+
+255
+00:13:02.660 --> 00:13:06.450
+One project delivered three million words of code and data,
+
+256
+00:13:06.420 --> 00:13:11.010
+with two hundred staff-years of effort, on time and under budget.
+
+257
+00:13:11.500 --> 00:13:14.850
+Full verification systems weren't ready for production,
+
+258
+00:13:14.820 --> 00:13:16.530
+but research was under way.
+
+259
+00:13:17.020 --> 00:13:20.050
+Gypsy, at the University of Texas at Austin,
+
+260
+00:13:19.980 --> 00:13:23.810
+led by Don Good, combines a method with tools:
+
+261
+00:13:23.740 --> 00:13:28.050
+the programmer writes specifications and code, and the system keeps track of
+
+262
+00:13:28.020 --> 00:13:30.330
+them and helps prove most theorems.
+
+263
+00:13:30.460 --> 00:13:34.930
+It verified a message flow modulator of five hundred fifty-six lines,
+
+264
+00:13:34.860 --> 00:13:38.210
+and a network interface of four thousand two hundred eleven,
+
+265
+00:13:38.140 --> 00:13:40.050
+running on two computers.
+
+266
+00:13:40.020 --> 00:13:43.970
+Both were tested extensively, and testing found no bugs.
+
+267
+00:13:44.140 --> 00:13:48.370
+The fine print: only the smaller one was proved fully correct;
+
+268
+00:13:48.300 --> 00:13:51.130
+the larger was shown to have certain properties.
+
+269
+00:13:51.260 --> 00:13:55.530
+And productivity was two to four lines per programmer per day.
+
+270
+00:13:55.820 --> 00:14:00.610
+Edsger Dijkstra championed developing a program hand in hand with its proof,
+
+271
+00:14:00.540 --> 00:14:05.570
+and David Gries's The Science of Programming is the introduction Bentley recommends.
+
+272
+00:14:07.467 --> 00:14:11.297
+Here's a puzzle David Gries calls the Coffee Can Problem.
+
+273
+00:14:11.787 --> 00:14:14.897
+A can holds some black beans and some white,
+
+274
+00:14:14.827 --> 00:14:17.577
+with a pile of extra black beans beside it.
+
+275
+00:14:17.787 --> 00:14:20.737
+Until one bean is left, pick two.
+
+276
+00:14:20.907 --> 00:14:24.017
+If they're the same colour, throw both out and put in a
+
+277
+00:14:23.987 --> 00:14:24.897
+black one.
+
+278
+00:14:25.067 --> 00:14:28.297
+If they're different, put the white one back and throw out the
+
+279
+00:14:28.187 --> 00:14:29.177
+black.
+
+280
+00:14:29.467 --> 00:14:32.377
+Start with three white and five black.
+
+281
+00:14:32.587 --> 00:14:34.497
+What colour is the last bean?
+
+282
+00:14:38.370 --> 00:14:39.480
+White.
+
+283
+00:14:39.450 --> 00:14:42.920
+Each step removes one bean, so it ends.
+
+284
+00:14:42.810 --> 00:14:46.480
+The number of whites goes down by two or not at all,
+
+285
+00:14:46.370 --> 00:14:50.480
+so it stays odd, and an odd number can't reach zero.
+
+286
+00:14:50.370 --> 00:14:54.480
+The last bean is white exactly when the whites start odd;
+
+287
+00:14:54.370 --> 00:14:56.040
+the blacks don't matter.
+
+288
+00:14:56.533 --> 00:15:00.283
+Bentley said his proof was unfinished by some standards:
+
+289
+00:15:00.213 --> 00:15:03.483
+it ignored runtime errors like word overflow.
+
+290
+00:15:03.733 --> 00:15:05.323
+History caught up.
+
+291
+00:15:05.493 --> 00:15:10.123
+In two thousand six, Joshua Bloch reported that Java's binary search,
+
+292
+00:15:10.053 --> 00:15:14.923
+derived from Bentley's, failed for arrays of about a billion elements:
+
+293
+00:15:14.893 --> 00:15:19.963
+on thirty-two-bit integers, L plus U overflows past two to the thirty-one
+
+294
+00:15:19.893 --> 00:15:22.043
+minus one and goes negative.
+
+295
+00:15:22.453 --> 00:15:25.763
+The usual repair: M becomes L plus,
+
+296
+00:15:25.733 --> 00:15:27.723
+U minus L, div two.
+
+297
+00:15:28.213 --> 00:15:32.283
+The invariant was right; the claim that M lies between L and
+
+298
+00:15:32.293 --> 00:15:35.963
+U had silently assumed unbounded integers.
+
+299
+00:15:36.467 --> 00:15:39.697
+Gries also tells a story about typewriters.
+
+300
+00:15:39.827 --> 00:15:42.937
+The keyboard layout was fixed in the eighteen-seventies,
+
+301
+00:15:42.867 --> 00:15:47.177
+he says, to slow typists down so the keys wouldn't jam;
+
+302
+00:15:47.107 --> 00:15:50.777
+better layouts never caught on, because too much is invested in the
+
+303
+00:15:50.707 --> 00:15:51.657
+old one.
+
+304
+00:15:51.827 --> 00:15:55.657
+The average programmer, he says, is a QWERTY programmer,
+
+305
+00:15:55.707 --> 00:15:59.497
+thinking with the mental tools of the nineteen-forties and fifties.
+
+306
+00:15:59.427 --> 00:16:02.057
+His way out needs no new hardware:
+
+307
+00:16:01.987 --> 00:16:04.737
+mental tools matter more than notation.
+
+308
+00:16:04.867 --> 00:16:08.057
+You can use these principles even if the program must end up
+
+309
+00:16:07.987 --> 00:16:09.217
+in Fortran.
+
+310
+00:16:09.347 --> 00:16:12.777
+One programs into a language, not in it.
+
+311
+00:16:12.707 --> 00:16:15.097
+So write down what must stay true,
+
+312
+00:16:15.027 --> 00:16:17.097
+and let it choose each line.
+
+313
+00:16:17.267 --> 00:16:20.857
+Ten lines, one invariant, three things to check,
+
+314
+00:16:20.787 --> 00:16:23.897
+one thing that must shrink, and then the tests.
+
