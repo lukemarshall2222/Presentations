@@ -1,0 +1,622 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.430
+Here's a function that calls into another crate,
+
+2
+00:00:03.000 --> 00:00:04.670
+one that was never compiled with Creu-zoh,
+
+3
+00:00:05.160 --> 00:00:05.950
+and has no contract.
+
+4
+00:00:06.840 --> 00:00:10.270
+Creu-zoh can't see what oracle does, so it gives it the one
+
+5
+00:00:10.360 --> 00:00:13.950
+contract that's always safe: a precondition of false.
+
+6
+00:00:14.840 --> 00:00:17.790
+It warns you, and the call becomes a goal that no prover
+
+7
+00:00:18.120 --> 00:00:18.750
+can ever meet.
+
+8
+00:00:19.800 --> 00:00:23.470
+Sooner or later, every verified program reaches code like this.
+
+9
+00:00:23.960 --> 00:00:25.390
+A library with no contracts.
+
+10
+00:00:26.360 --> 00:00:29.070
+Something Creu-zoh can't model, like starting a thread.
+
+11
+00:00:29.720 --> 00:00:31.470
+Or a proof that's simply too hard,
+
+12
+00:00:32.120 --> 00:00:32.430
+for now.
+
+13
+00:00:33.160 --> 00:00:35.310
+For all of these, there's one way through.
+
+14
+00:00:36.467 --> 00:00:38.697
+That way is an attribute called trusted.
+
+15
+00:00:39.667 --> 00:00:43.497
+We'll see what it does, how a false trusted contract spreads into
+
+16
+00:00:43.627 --> 00:00:47.097
+proofs that look perfectly fine, the narrower kinds of trust,
+
+17
+00:00:47.747 --> 00:00:50.217
+and how to keep the trusted part of a program small.
+
+18
+00:00:52.833 --> 00:00:56.583
+Put hash trusted on a function, and Creu-zoh stops checking it.
+
+19
+00:00:57.233 --> 00:00:59.223
+No goals are made for its body at all.
+
+20
+00:00:59.953 --> 00:01:02.103
+Here it calls some oracle with no contract,
+
+21
+00:01:02.793 --> 00:01:04.823
+and that's fine, because nobody looks inside.
+
+22
+00:01:05.793 --> 00:01:06.903
+But the contract stays.
+
+23
+00:01:07.953 --> 00:01:11.543
+Wherever the function is called, Creu-zoh takes its ensures as given:
+
+24
+00:01:12.193 --> 00:01:14.823
+the result is forty-two, no proof needed.
+
+25
+00:01:15.713 --> 00:01:17.223
+Callers still have to meet its requires,
+
+26
+00:01:17.913 --> 00:01:21.223
+if it has any, and in return they get its ensures for
+
+27
+00:01:21.233 --> 00:01:21.383
+free.
+
+28
+00:01:22.193 --> 00:01:25.623
+In short: don't check this function, but believe its contract.
+
+29
+00:01:26.933 --> 00:01:29.483
+Here's what that looks like in the Coma Creu-zoh generates,
+
+30
+00:01:30.133 --> 00:01:33.643
+for a trusted function called lie, inside the module of a function
+
+31
+00:01:33.973 --> 00:01:34.603
+that calls it.
+
+32
+00:01:35.253 --> 00:01:36.363
+The body is gone.
+
+33
+00:01:37.093 --> 00:01:40.763
+In its place is any: the function may return anything at all,
+
+34
+00:01:41.173 --> 00:01:42.683
+as long as the result meets the ensures:
+
+35
+00:01:43.733 --> 00:01:45.003
+here, that it equals ten.
+
+36
+00:01:45.733 --> 00:01:47.803
+And lie gets no module of its own.
+
+37
+00:01:48.373 --> 00:01:50.763
+Every checked function gets one, full of goals.
+
+38
+00:01:51.493 --> 00:01:53.163
+A trusted function has none.
+
+39
+00:01:55.700 --> 00:01:57.850
+Trusted can go on any function or method.
+
+40
+00:01:58.580 --> 00:02:00.090
+It can also go on a whole module,
+
+41
+00:02:00.700 --> 00:02:02.490
+and then everything inside it is trusted,
+
+42
+00:02:03.140 --> 00:02:04.370
+nested modules included.
+
+43
+00:02:05.140 --> 00:02:07.610
+The same goes for closures inside a trusted function.
+
+44
+00:02:08.420 --> 00:02:10.730
+That's convenient, and also easy to overlook:
+
+45
+00:02:11.660 --> 00:02:14.290
+one line at the top of a module can switch off checking
+
+46
+00:02:14.380 --> 00:02:15.210
+for a whole file.
+
+47
+00:02:16.367 --> 00:02:19.517
+Logic functions, the ones that exist only in specifications,
+
+48
+00:02:20.607 --> 00:02:21.477
+can be trusted too.
+
+49
+00:02:22.367 --> 00:02:24.357
+This one comes from Creu-zoh's own library.
+
+50
+00:02:25.327 --> 00:02:26.597
+It gives the view of a Duration:
+
+51
+00:02:27.567 --> 00:02:30.437
+its length in nanoseconds, as a mathematical integer.
+
+52
+00:02:31.727 --> 00:02:35.957
+The body is dead, a placeholder: there's nothing to compute it from.
+
+53
+00:02:37.007 --> 00:02:40.037
+Normally, a logic function's ensures is proved once,
+
+54
+00:02:40.447 --> 00:02:43.557
+in its own module, and then handed to every proof that uses
+
+55
+00:02:43.807 --> 00:02:44.917
+the function, as a fact.
+
+56
+00:02:45.807 --> 00:02:48.357
+Trusted skips the proof, but keeps the fact.
+
+57
+00:02:49.167 --> 00:02:53.557
+The ensures becomes an axiom: here, that a duration is never negative,
+
+58
+00:02:54.207 --> 00:02:56.757
+and never longer than the longest one Rust can hold.
+
+59
+00:02:57.900 --> 00:03:00.610
+The smallest thing you can trust is a single assertion.
+
+60
+00:03:01.660 --> 00:03:03.650
+An ordinary proof assert is a goal:
+
+61
+00:03:04.420 --> 00:03:05.810
+the provers have to show it holds,
+
+62
+00:03:06.420 --> 00:03:07.890
+and after that, it's a fact.
+
+63
+00:03:08.700 --> 00:03:10.850
+Marked trusted, it's only a fact.
+
+64
+00:03:11.420 --> 00:03:12.290
+Nobody checks it.
+
+65
+00:03:12.940 --> 00:03:15.250
+This little function, from Creu-zoh's own tests,
+
+66
+00:03:15.860 --> 00:03:16.610
+puts that to work.
+
+67
+00:03:17.260 --> 00:03:20.370
+Whatever boolean you pass in, it promises it's true.
+
+68
+00:03:21.020 --> 00:03:22.930
+A caller can assume anything at all,
+
+69
+00:03:23.340 --> 00:03:26.290
+which is exactly why something like this belongs in a test,
+
+70
+00:03:26.860 --> 00:03:27.890
+and not in real code.
+
+71
+00:03:30.433 --> 00:03:31.463
+Now, the danger.
+
+72
+00:03:32.433 --> 00:03:34.983
+This trusted function promises to return ten,
+
+73
+00:03:35.633 --> 00:03:36.423
+and returns five.
+
+74
+00:03:37.393 --> 00:03:39.783
+Creu-zoh doesn't look, so it doesn't notice.
+
+75
+00:03:40.513 --> 00:03:43.143
+Below it is an ordinary function, not trusted,
+
+76
+00:03:43.793 --> 00:03:46.023
+that promises ten and just calls lie.
+
+77
+00:03:46.953 --> 00:03:49.623
+Its proof goes through, because it believed the promise.
+
+78
+00:03:50.273 --> 00:03:51.863
+Run it, and it returns five.
+
+79
+00:03:52.753 --> 00:03:54.423
+The proof was right, given its assumption.
+
+80
+00:03:55.233 --> 00:03:56.423
+The assumption was false.
+
+81
+00:03:57.313 --> 00:04:00.023
+This exact pair is in Creu-zoh's own test suite,
+
+82
+00:04:00.593 --> 00:04:02.543
+among the tests that are expected to succeed.
+
+83
+00:04:03.800 --> 00:04:04.990
+So here's a question.
+
+84
+00:04:05.640 --> 00:04:08.590
+A trusted function promises ensures false.
+
+85
+00:04:09.480 --> 00:04:11.870
+After calling it, what can the caller prove?
+
+86
+00:04:16.391 --> 00:04:17.181
+Anything at all.
+
+87
+00:04:17.911 --> 00:04:20.461
+After the call, the provers may assume false,
+
+88
+00:04:21.138 --> 00:04:23.021
+and from false, every goal follows.
+
+89
+00:04:23.991 --> 00:04:28.301
+In the same test file, a function called innocent victim calls two
+
+90
+00:04:28.311 --> 00:04:30.861
+of these, then proves that it returns ten,
+
+91
+00:04:31.431 --> 00:04:32.941
+while actually returning five.
+
+92
+00:04:34.333 --> 00:04:35.523
+There's a difference in reach.
+
+93
+00:04:36.413 --> 00:04:40.483
+A false promise on a trusted program function poisons the code after
+
+94
+00:04:40.653 --> 00:04:41.523
+each call to it.
+
+95
+00:04:42.013 --> 00:04:45.363
+A false ensures on a trusted logic function is an axiom.
+
+96
+00:04:46.173 --> 00:04:48.643
+Any proof that mentions that function gets it,
+
+97
+00:04:49.053 --> 00:04:52.243
+wherever it is, even when the proof is about something else entirely.
+
+98
+00:04:53.213 --> 00:04:56.643
+So trusted logic functions deserve the closest reading of all.
+
+99
+00:04:59.033 --> 00:05:00.463
+Traits can be trusted too.
+
+100
+00:05:01.353 --> 00:05:04.223
+Saying that a type is safe to send to another thread is
+
+101
+00:05:04.233 --> 00:05:05.743
+a claim Creu-zoh can't check.
+
+102
+00:05:06.473 --> 00:05:08.063
+So an impl of Send is rejected,
+
+103
+00:05:08.953 --> 00:05:10.383
+unless it's marked trusted.
+
+104
+00:05:11.433 --> 00:05:13.423
+Here the impl sits in a trusted module,
+
+105
+00:05:13.993 --> 00:05:14.823
+and that's accepted.
+
+106
+00:05:15.593 --> 00:05:18.543
+The same goes for Sync, and for any trait you mark trusted
+
+107
+00:05:18.913 --> 00:05:21.583
+yourself: every impl of it must be trusted.
+
+108
+00:05:22.553 --> 00:05:24.063
+The other way round is an error too:
+
+109
+00:05:24.713 --> 00:05:26.863
+a trusted impl of an ordinary trait.
+
+110
+00:05:27.833 --> 00:05:29.663
+Plain trusted switches off everything.
+
+111
+00:05:30.633 --> 00:05:33.103
+There are narrower forms that trust just one property.
+
+112
+00:05:34.073 --> 00:05:37.663
+Trusted terminates says: believe that this function terminates.
+
+113
+00:05:38.713 --> 00:05:42.983
+Creu-zoh skips its termination check, and lets functions that must terminate,
+
+114
+00:05:43.393 --> 00:05:46.103
+the ones marked check terminates, call it anyway.
+
+115
+00:05:46.953 --> 00:05:50.143
+Rose, here, walks a tree recursively with no variant,
+
+116
+00:05:50.873 --> 00:05:52.463
+so its termination can't be checked.
+
+117
+00:05:53.353 --> 00:05:55.103
+There's a matching form for ghost code,
+
+118
+00:05:55.633 --> 00:05:58.063
+and one about the type parameters of recursive types.
+
+119
+00:05:58.873 --> 00:06:00.623
+None of them is allowed on logic functions.
+
+120
+00:06:01.933 --> 00:06:02.323
+A question.
+
+121
+00:06:03.293 --> 00:06:07.123
+Rose is marked trusted terminates, and promises to return zero.
+
+122
+00:06:08.013 --> 00:06:09.283
+Is that promise still checked?
+
+123
+00:06:13.636 --> 00:06:13.786
+Yes.
+
+124
+00:06:14.556 --> 00:06:17.386
+Trusted terminates takes only termination on trust.
+
+125
+00:06:18.356 --> 00:06:22.026
+Rose isn't a trusted item, so it gets its own module and
+
+126
+00:06:22.116 --> 00:06:25.066
+its own goals, and the ensures is one of them.
+
+127
+00:06:27.433 --> 00:06:29.503
+So how do you keep trust under control?
+
+128
+00:06:30.473 --> 00:06:31.983
+First, know where it is.
+
+129
+00:06:32.713 --> 00:06:34.703
+Creu-zoh has a lint for exactly this,
+
+130
+00:06:35.113 --> 00:06:36.143
+called trusted code.
+
+131
+00:06:36.793 --> 00:06:37.783
+It's off by default.
+
+132
+00:06:38.393 --> 00:06:39.743
+Deny it at the top of your crate,
+
+133
+00:06:40.073 --> 00:06:42.303
+and every trusted attribute becomes an error,
+
+134
+00:06:42.713 --> 00:06:43.383
+with its location.
+
+135
+00:06:44.153 --> 00:06:47.263
+Where you really mean it, allow the lint on that one item.
+
+136
+00:06:47.913 --> 00:06:50.063
+Now every trusted thing in the crate is listed,
+
+137
+00:06:50.673 --> 00:06:53.103
+and each one is a choice someone made on purpose.
+
+138
+00:06:54.400 --> 00:06:57.110
+Second, keep each trusted piece thin.
+
+139
+00:06:57.840 --> 00:06:59.590
+Creu-zoh's own library does this.
+
+140
+00:07:00.160 --> 00:07:01.910
+Its version of thread spawn is trusted,
+
+141
+00:07:02.640 --> 00:07:05.350
+but the body is a single line around the standard one,
+
+142
+00:07:05.760 --> 00:07:07.430
+and the contract does the real work.
+
+143
+00:07:08.080 --> 00:07:10.230
+There's little to read, and little to get wrong.
+
+144
+00:07:11.120 --> 00:07:12.550
+Third, test it.
+
+145
+00:07:12.960 --> 00:07:15.150
+A trusted function is still ordinary Rust,
+
+146
+00:07:15.760 --> 00:07:17.510
+so a unit test can check its promise.
+
+147
+00:07:18.320 --> 00:07:20.190
+This one catches lie straight away.
+
+148
+00:07:20.720 --> 00:07:23.910
+And remember that your proofs rest on the library's trusted parts,
+
+149
+00:07:24.320 --> 00:07:25.110
+as well as your own.
+
+150
+00:07:27.567 --> 00:07:30.317
+So a green tick always comes with a condition.
+
+151
+00:07:31.007 --> 00:07:33.477
+It says: if everything trusted is right,
+
+152
+00:07:34.047 --> 00:07:34.997
+then the rest is right.
+
+153
+00:07:35.727 --> 00:07:38.597
+Keep the trusted part small, list it with the lint,
+
+154
+00:07:39.247 --> 00:07:40.597
+test it, and read it twice.
+
+155
+00:07:41.487 --> 00:07:44.117
+Taken on trust, but only where you chose.
+

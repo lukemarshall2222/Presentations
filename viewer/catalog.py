@@ -281,7 +281,8 @@ CATEGORIES: list[Category] = [
                     [V("before-after-throughout", "Before, After, Throughout", "Erasure and cfg(creusot), requires and ensures, loop invariants, variants and termination, proof_assert!", "before-after-throughout"),
                      V("before-after-throughout-video", "Before, After, Throughout", "Erasure and cfg(creusot), requires and ensures, loop invariants, variants and termination, proof_assert! (rendered video)", "before-after-throughout/remake")]),
             Chapter("trusted", "Trusted", "What #[trusted] assumes, and what it can break",
-                    [V("taken-on-trust", "Taken on Trust", "Trusted functions and logic, how a false contract spreads, trusted traits, narrower trust, and the trusted_code lint", "taken-on-trust")]),
+                    [V("taken-on-trust", "Taken on Trust", "Trusted functions and logic, how a false contract spreads, trusted traits, narrower trust, and the trusted_code lint", "taken-on-trust"),
+                     V("taken-on-trust-video", "Taken on Trust", "Trusted functions and logic, how a false contract spreads, trusted traits, narrower trust, and the trusted_code lint (rendered video)", "taken-on-trust/remake")]),
         ],
     ),
     Category(
