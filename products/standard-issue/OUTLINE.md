@@ -1837,6 +1837,181 @@ None beyond the outline's Appendix A. The engine agrees with every Part 1 reply 
 
 ---
 
+## Storyboard notes, Part 5 · Functors Do the Linking (2026-12-10)
+
+The storyboard is `part5/storyboard/index.html`. It has 18 scenes in 6 chapters, one per beat of the outline, and 115 stills. Every still is a frame of the video itself: one per narration cue, plus each scene's end state.
+
+| Measure | Time |
+|---|---|
+| Script-based estimate (`node tools/timing.mjs`, 14.3 characters a second) | 13:15 |
+| Real estimate at eleven_v4's 12.3 characters a second (9,997 characters, plus the three 4 s countdowns, scene gaps and bumpers) | about 14:05 |
+
+The outline asks for about 20 minutes. The narration covers every point in it and runs short only because the beats are short when read; nothing was padded.
+
+The Remotion project is `part5/video/`, copied from `part1/video` (the series kit). Its node_modules is an APFS clone. No audio has been made.
+
+### What was added to the series kit
+
+`motifs.tsx` is unchanged. These were added:
+
+- **`src/sml.ts`: the modules system.** Added as a new section at the end of the engine, plus small hooks in the core.
+  - **What it covers:**
+    - signatures;
+    - structures, with qualified names such as `A.B.x`;
+    - transparent (`:`) and opaque (`:>`) ascription;
+    - functors with zero or one parameter;
+    - substructures;
+    - structure and type sharing;
+    - generative datatypes;
+    - `print`, `Int.toString`, and `TextIO.output`/`stdOut`, which write to a buffer read with `output()`.
+  - **How it follows the 1997 Definition:**
+    - A structure matches a signature when it has every specified type and value, each value at least as general as its specification. Specification type variables are rigid.
+    - Opaque ascription replaces the specified types with new abstract types, which print as `-`.
+    - A functor is checked once, against a generic instance of its parameter signature. Its body is elaborated afresh at each application, so a datatype declared in it is a new type every time.
+  - **New Session methods:** `rows(path)`, `stampOf(type)`, `value(path)`, `typeText(type)`.
+  - **Core hooks:**
+    - `type` declarations are now resolved where they are declared (type functions), so `S.t` means the same thing outside `S`.
+    - An annotation by a qualified abbreviation keeps its name, giving `3 : S.t`.
+    - Datatypes declared in a structure print with its path, as in `IntSet.set`.
+  - Part 1's 118 engine checks still pass against this copy.
+- **`src/mod5.tsx`: Part 5's drawing pieces.**
+
+  | Piece | What it draws |
+  |---|---|
+  | `Frame` | A structure: the tower's frame, with the bare name on the lintel, holding type rows and value plates |
+  | `SigCard` | A signature |
+  | `Machine` | THE FUNCTOR MACHINE: an intake and an outlet shaped like signatures, one labelled slot per component |
+  | `Listing` | A code listing |
+  | `Zoom` | Draws its contents at a larger scale |
+
+  Part 4 published `modmotifs.tsx` only after these were built. `Frame` and `SigCard` were then restyled to match it: the bare name on the lintel, and a solid blue signature rim with a `sig NAME` tab. Part 5 keeps its top-down row order.
+- **`src/programs.ts`:** every ML program Part 5 runs. **`scenes/common.tsx`:** `runAll`, `rowsOf` and `same`.
+
+### Every value is computed
+
+- **The engine test.** `part5/check/engine-test.ts`, run with `part5/check/run-engine-test.sh`, passes 44 of 44.
+  - It runs every phrase and program on screen, and checks each reply against the value or verdict that the outline's OCaml cases confirm (`check/modules/cases` b01–b17, c01, c02).
+  - It covers:
+    - `3 : int` and `3 : S.t`;
+    - the opaque `S.x(3)` clash;
+    - `Set.set` unbound, and `- : 'a Set.set`;
+    - 4+6i, −5+10i, 0.44+0.08i and `Divide`;
+    - the three pause answers;
+    - `SS.eq` true and false, `SS.t` and `TT.t`, and `G(S)`;
+    - `I(S)` holding only `t` and `eq`;
+    - `{1,2,3,4,5}`, `{3}`, and member false and true;
+    - ParserFun rejected without sharing and accepted with structure sharing or with type sharing;
+    - the hand-wired call, and its clash with a second `Symbol`;
+    - two `SymbolFun()` applications giving two types, and the sharing violation;
+    - the 7 Hanoi lines and the 4×4 board.
+- **The scenes run the same programs.**
+  - Each scene runs its programs when it loads and refuses to render if a fact it shows has changed.
+  - For example, it checks that the rotated arrows land on the engine's `times` and `divide`, that the angle is 53.1° and the stretch is 5, that `member`'s walk agrees with its result, that each Hanoi line moves the disk the counter's lowest set bit names, and that the queens sit where the placement says.
+- **Two outline values were tidied.**
+  - The `#1` and `#2` serial numbers are the order of the engine's internal type stamps.
+  - The parser's `ParserFun` body is a stub around the one line the outline shows (`SymbolTable.lookup(AbstSyntax.idname(t), symtable)`), as the OCaml check does.
+
+### Narration
+
+- **Where it is.** The narration is in `video/src/script/p1.mjs` (chapters 0–2) and `p2.mjs` (chapters 3–5). Its spoken forms are listed at the top of `script.mjs`: "M L", "the opaque colon", "S dot x", "Symbol Fun", "Abst Syntax", "parser pieces", "I O", and numbers in words.
+- **Not read aloud.** The narration never says "the book" or similar. Harper is named only as history: he had a declaration called `abstraction`, and he advised preferring abstractions.
+- **Cues added** so key moments get a still:
+  - `{match}` in S0001;
+  - `{four}` in S0301;
+  - `{only}` in S0304;
+  - `{fails}` in S0305;
+  - `{stop}` in S0204.
+
+### Heavy effects as placed
+
+| Effect | Scene | What it shows |
+|---|---|---|
+| `filmBurn` | S0001 | `SIG`'s `type t` row burns from its centre, and `= int` shows through |
+| `linearGradient` | S0101 | The opaque panel painting down over the frame's insides |
+| `radialWipe` | S0303 | Sweeps round from the patched `SymbolTable` and greys only the units that depend on it |
+| `zoomBlur` | S0305 | One pulse per application as they run again |
+| `cylinder` | S0401 | The producer's paper roll |
+| `evolve` | S0403 | Each board row, revealed as `printboard` writes it |
+
+Each effect is used once, with its outline meaning. The only exception is `zoomBlur`: it pulses four times, once per application, with one meaning. Mid-effect frames of `filmBurn`, `radialWipe`, `zoomBlur` and `evolve` were checked.
+
+### Changes from the per-slide animations
+
+| Scene | Change | Reason |
+|---|---|---|
+| S0001, S0101 | The frame and card are drawn 1.3 times larger. The leak is shown by laying the card on the frame and burning the card's row. | At the series' plate size they left most of the screen empty. |
+| S0101 | The panel's row names also show the abstract interface `x : S.t -> S.t`, from the engine. | — |
+| S0102 | Right-hand silhouette rows show the abstraction's exports with the `Set.` prefix dropped, as the signature writes them; the scene checks they are identical to the abstype's. The hidden constructor is a dark panel over the `datatype` line. | — |
+| S0103 | The `:>` chip settles in the top-level band's strip. | — |
+| S0104 | The implementation isn't shown (the outline describes it), but it runs. `eq` compares reals with `<`, because `real` has no equality in SML '97. | — |
+| S0201 | The component comparisons are boxes `P.eq(1,1) ✓`. A frame's value types are written in terms of its `t` (`t * t -> bool`), as the signature writes them; the engine's expanded types are checked to match. | — |
+| S0202 | The packing of two structures into one is tagged *illustration*. The closure-restriction lines are labelled pills. | — |
+| S0203 | The recursive pipe is a red dashed arc struck through above G. The answer's `I(S)` frame shows the view's own rows (`eq : int * int -> bool`). | — |
+| S0204 | The `member` walk is on a copy of `a` under the union row. | — |
+| S0301 | A one-line flow caption comes before the four signature cards. The diagram's caption reads "a box inside another: used essentially by it". | — |
+| S0302 | The one `Symbol` sits outside the parser. Each unit's `structure Symbol = Symbol` row threads to it. The second structure is `Symbol2`, and both are ascribed to `SYMBOL`. | Unascribed, `eqsymbol` is polymorphic and no clash arises; the engine showed this. |
+| S0303, S0305 | The units become small functor machines whose ports are labelled `sym`, `syn`, `tab`, `pcs` and `par`. | — |
+| S0304 | The machine's openings read `PIECES` and `PARSER`. With type sharing, only the `type symbol` rows meet between the pieces. | `PARSER_PIECES` didn't fit the opening. |
+| S0401 | The strip advances in steps on the cues: three characters torn off, a peek, then the end. The consumer roller and `print "hi\n"` are plain drawings. The old names are a bottom caption. | — |
+| S0501 | The panel callback is a CSS gradient, not the effect. The machines are wired in application order. | — |
+
+### Source or outline errors found
+
+None beyond the outline's Appendix A.4. One clarification for the record: the outline's 5·S3.2 claim ("with two different structures matching `SYMBOL`, it wouldn't") holds only if the structures are ascribed to `SYMBOL`. Without that, `eqsymbol` stays polymorphic and the call type-checks.
+
+### Pitfalls found
+
+- `Cap` inside an unwidthed `In` collapses to zero width and wraps word by word. Give `In` (or the `Cap`) a width.
+- Components that animate (`Machine`, `Frame`) are invisible in a `Still` such as the thumbnail, unless the frame is pinned with `FrameCtx`.
+- A frame's translucent background dims anything drawn under it. Draw moving rows after (above) the frame they land in.
+- `radialWipe` erases a whole canvas, so put only the units that should change inside its `Fx`.
+- `filmBurn` burns to transparent with a hot edge. Lay what should show through underneath, not inside.
+
+## Video notes, Part 5 (2026-12-10)
+
+The video is `part5/out/standard-issue-part5.mp4`. It runs 12:46 and was rendered at concurrency 3.
+
+**Narration**
+- eleven_v4 with the Clyde voice; 12:26 of speech (746.2 s).
+- About 10,018 characters were billed, so the real rate is about **13.4 characters a second**. That is faster than the 12.3 assumed for the storyboard, which is why the video is shorter than its 14:05 estimate.
+
+**Files**
+- In `out/`: `chapters.txt`, `standard-issue-part5.srt` (247 cues) and `thumbnail.png`.
+- In `deck/`:
+  - `index.html`, the Logic Plus Control page with its title changed;
+  - `chapters.js`, `video.json` and `captions.vtt`;
+  - `thumb.jpg`;
+  - `video.mp4`, a hard link to the render.
+- The storyboard was regenerated "as voiced".
+
+**Chapters**
+
+| Start | Chapter |
+|---|---|
+| 0:00 | Cold open |
+| 0:57 | Abstractions |
+| 4:02 | Functors |
+| 7:13 | The modules system in practice |
+| 10:20 | Talking to the world |
+| 12:12 | Close |
+
+**STT check** (cache: scratchpad `stt-cache-standard-issue-p5.json`)
+- 18 scenes were checked and 2 flagged: S0102 (similarity 0.956, repeated "set") and S0302 (0.878, repeated "symbol").
+- From the transcripts, both are the transcript's formatting, not the speech. It writes "dot" as `.` (`set.set`, `AbstSyntax.IDName`), and the names really are repeated in the narration ("structure Symbol, equals Symbol").
+- The speech is right, so no script change was needed.
+
+**After voicing**
+- I checked every scene's end state in the "as voiced" stills, then in the MP4: all 18 end frames, the three countdown frames, and frames partway through `filmBurn`, `linearGradient` and `radialWipe`.
+- The countdowns show only the question and the ring.
+- Nothing needed changing.
+
+**Pitfalls**
+- Midway through, the "as voiced" restill failed with "not a valid Remotion project (404)": its temporary bundle disappeared while the machine was loaded. Rerunning `tools/stills.mjs` for the remaining scenes fixed it, and that run rewrote `index.html` in full.
+- `ch6anim/when.mjs` offsets are in **frames**, not seconds.
+- In zsh, `$id:end` applies the `:e` modifier, which turns `S0001:end` into `nd`. Write `${id}:end`.
+
+---
+
 ## Appendix A: Corrections and machine checks
 
 ### A.1 Source errors, corrected silently on screen
