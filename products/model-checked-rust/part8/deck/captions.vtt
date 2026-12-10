@@ -1,0 +1,906 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.070
+Here is a small harness.
+
+2
+00:00:02.120 --> 00:00:04.670
+It takes a mutable reference to x,
+
+3
+00:00:04.640 --> 00:00:08.110
+turns it into a raw pointer, and from that pointer makes two
+
+4
+00:00:08.120 --> 00:00:11.390
+more mutable references, a and b.
+
+5
+00:00:11.320 --> 00:00:14.110
+Both are live, both point at the same place,
+
+6
+00:00:14.080 --> 00:00:15.710
+and both are used.
+
+7
+00:00:15.640 --> 00:00:19.550
+Rust's rules say this program has undefined behaviour:
+
+8
+00:00:19.520 --> 00:00:22.750
+two live mutable references to the same place.
+
+9
+00:00:23.233 --> 00:00:25.303
+So does Kani flag it?
+
+10
+00:00:29.189 --> 00:00:30.219
+No.
+
+11
+00:00:30.149 --> 00:00:33.379
+Thirty-five checks, and none of them failed.
+
+12
+00:00:33.269 --> 00:00:35.379
+Verification successful.
+
+13
+00:00:35.269 --> 00:00:38.939
+The aliasing rule isn't one of the things Kani checks.
+
+14
+00:00:39.433 --> 00:00:41.183
+That's not a bug in Kani.
+
+15
+00:00:41.113 --> 00:00:43.943
+It's a limit, and it's written down.
+
+16
+00:00:44.073 --> 00:00:47.583
+Every verdict Kani gives stands on conditions,
+
+17
+00:00:47.513 --> 00:00:49.863
+and this video is about reading them.
+
+18
+00:00:49.993 --> 00:00:51.503
+On one condition.
+
+19
+00:00:52.000 --> 00:00:54.150
+Four things to carry in.
+
+20
+00:00:54.480 --> 00:00:58.310
+A proof harness checks a function for every input that Kani any
+
+21
+00:00:58.240 --> 00:00:59.590
+can produce.
+
+22
+00:00:59.520 --> 00:01:02.470
+Kani adds checks of its own, for overflow,
+
+23
+00:01:02.400 --> 00:01:06.950
+bounds, pointers and panics, and each comes back as success,
+
+24
+00:01:07.040 --> 00:01:10.150
+failure, unreachable or undetermined.
+
+25
+00:01:10.080 --> 00:01:12.230
+Loops are unrolled up to a limit,
+
+26
+00:01:12.160 --> 00:01:16.150
+and an unwinding assertion fails if the limit was too low.
+
+27
+00:01:16.080 --> 00:01:18.310
+And where Kani can't model a line,
+
+28
+00:01:18.240 --> 00:01:20.470
+it puts a failing check in its place,
+
+29
+00:01:20.400 --> 00:01:23.030
+which only matters if a harness can reach it.
+
+30
+00:01:24.933 --> 00:01:27.443
+Kani's limits come in two kinds.
+
+31
+00:01:27.573 --> 00:01:29.163
+Some are inherent.
+
+32
+00:01:29.253 --> 00:01:32.043
+They come from bounded model checking itself,
+
+33
+00:01:31.973 --> 00:01:35.323
+from properties no tool can decide for every program,
+
+34
+00:01:35.253 --> 00:01:37.243
+and from undefined behaviour.
+
+35
+00:01:37.653 --> 00:01:38.923
+Those won't change.
+
+36
+00:01:39.493 --> 00:01:43.163
+Others just aren't done yet: features that aren't modelled,
+
+37
+00:01:43.093 --> 00:01:46.523
+checks with gaps, lists that have fallen behind.
+
+38
+00:01:46.693 --> 00:01:50.843
+Those change with every release, so everything here was run on Kani
+
+39
+00:01:50.773 --> 00:01:54.603
+zero point six eight, and where Kani's own lists disagree with the
+
+40
+00:01:54.613 --> 00:01:57.083
+tool, the tool is what counts.
+
+41
+00:01:57.600 --> 00:02:00.710
+Here's what Kani checks without being asked:
+
+42
+00:02:00.640 --> 00:02:05.590
+arithmetic overflow, division by zero, every pointer dereference,
+
+43
+00:02:05.600 --> 00:02:10.950
+array bounds, panics, shift distances, and conversions from float to integer.
+
+44
+00:02:11.120 --> 00:02:14.630
+Shift a value by any amount, and Kani finds the shift that
+
+45
+00:02:14.560 --> 00:02:15.990
+goes too far.
+
+46
+00:02:15.920 --> 00:02:18.790
+Convert any float to an integer without checking,
+
+47
+00:02:18.720 --> 00:02:20.870
+and Kani finds the NaN.
+
+48
+00:02:20.800 --> 00:02:24.150
+Read a u32 starting one byte into a buffer,
+
+49
+00:02:24.080 --> 00:02:26.630
+and Kani reports the misaligned pointer.
+
+50
+00:02:27.133 --> 00:02:30.643
+One item on Kani's own list needs a correction:
+
+51
+00:02:30.653 --> 00:02:31.883
+memory leaks.
+
+52
+00:02:32.013 --> 00:02:35.523
+Forget a box, and in Kani zero point six eight the run
+
+53
+00:02:35.453 --> 00:02:36.883
+is still successful.
+
+54
+00:02:36.973 --> 00:02:38.963
+There's no leak check by default.
+
+55
+00:02:39.293 --> 00:02:43.283
+Ask CBMC for one, with the memory leak check flag,
+
+56
+00:02:43.213 --> 00:02:47.323
+and it's there: dynamically allocated memory never freed.
+
+57
+00:02:47.453 --> 00:02:49.603
+Each default check has an off switch.
+
+58
+00:02:49.933 --> 00:02:52.963
+But integer overflow is Rust's own check,
+
+59
+00:02:53.093 --> 00:02:57.763
+compiled into your code, so turning off Kani's overflow checks doesn't make
+
+60
+00:02:57.693 --> 00:03:00.003
+an overflowing add go away.
+
+61
+00:03:00.500 --> 00:03:02.970
+Two more checks are off until you ask for them.
+
+62
+00:03:03.300 --> 00:03:07.130
+Transmute a zero into a non-zero u32,
+
+63
+00:03:07.020 --> 00:03:09.370
+and by default, Kani says nothing.
+
+64
+00:03:09.700 --> 00:03:13.930
+Turn on valid value checks, and the invalid value lights up:
+
+65
+00:03:14.100 --> 00:03:19.210
+undefined behaviour, an invalid value of type NonZero u32.
+
+66
+00:03:19.700 --> 00:03:24.010
+Now read a u32 from fresh memory that was never written.
+
+67
+00:03:24.100 --> 00:03:26.250
+By default, that's successful too.
+
+68
+00:03:26.740 --> 00:03:30.010
+Turn on uninit checks, and the read fails:
+
+69
+00:03:30.020 --> 00:03:32.010
+reading from an uninitialized pointer.
+
+70
+00:03:32.340 --> 00:03:35.290
+Both flags are unstable, and may change.
+
+71
+00:03:35.800 --> 00:03:38.550
+And some things Kani doesn't check at all.
+
+72
+00:03:38.680 --> 00:03:41.630
+Data races, because it checks sequential code.
+
+73
+00:03:41.960 --> 00:03:46.830
+Aliasing, and mutating immutable data, because it doesn't track lifetimes.
+
+74
+00:03:47.080 --> 00:03:49.710
+Inline assembly, because it can't model it.
+
+75
+00:03:49.960 --> 00:03:53.790
+The ABI and target features, which it leaves to rustc.
+
+76
+00:03:54.040 --> 00:03:56.910
+And invalid values, unless the flag is on.
+
+77
+00:03:57.560 --> 00:03:59.710
+The cold open hit the second row.
+
+78
+00:04:00.120 --> 00:04:03.630
+If breaking a rule causes a crash or a wrong answer,
+
+79
+00:04:03.560 --> 00:04:05.430
+Kani catches the symptom.
+
+80
+00:04:05.480 --> 00:04:07.630
+It doesn't catch the rule being broken.
+
+81
+00:04:07.960 --> 00:04:12.190
+So a verdict assumes there's no undefined behaviour of the kinds Kani
+
+82
+00:04:12.160 --> 00:04:13.230
+doesn't check.
+
+83
+00:04:13.733 --> 00:04:15.803
+Why does that matter so much?
+
+84
+00:04:15.973 --> 00:04:20.443
+Once a program has undefined behaviour, the language says nothing about what
+
+85
+00:04:20.373 --> 00:04:23.803
+it means, and then there's nothing left for a proof to be
+
+86
+00:04:23.813 --> 00:04:24.843
+about.
+
+87
+00:04:24.773 --> 00:04:29.483
+So a verdict holds only if the program has no undefined behaviour.
+
+88
+00:04:29.613 --> 00:04:33.723
+Inside unsafe code, a successful run is strong evidence,
+
+89
+00:04:33.653 --> 00:04:35.323
+not a certificate.
+
+90
+00:04:35.293 --> 00:04:39.403
+Pair it with the opt-in checks, and keep the unsafe part small.
+
+91
+00:04:39.333 --> 00:04:43.563
+Even Rust's own list of undefined behaviour says it isn't complete.
+
+92
+00:04:45.467 --> 00:04:48.337
+A few more conditions sit under every verdict.
+
+93
+00:04:48.747 --> 00:04:55.217
+The checker itself: CBMC is pinned to one version and regression-tested,
+
+94
+00:04:55.147 --> 00:04:56.737
+but it's software too.
+
+95
+00:04:56.907 --> 00:05:02.337
+The bound: only trust successful if every unwinding assertion passed.
+
+96
+00:05:02.267 --> 00:05:06.657
+One bound too low, and fifty-one checks stay undetermined.
+
+97
+00:05:06.587 --> 00:05:11.777
+The object count: by default, pointers can name about sixty-five thousand separate
+
+98
+00:05:11.907 --> 00:05:12.897
+objects.
+
+99
+00:05:12.827 --> 00:05:17.777
+Function pointers: sound but noisy, and the unstable flag that makes them
+
+100
+00:05:17.787 --> 00:05:20.657
+precise can also make them unsound.
+
+101
+00:05:20.627 --> 00:05:24.657
+And a few standard library helpers, for derived Debug output,
+
+102
+00:05:24.547 --> 00:05:28.737
+are replaced by Kani's own models, each one an assumption.
+
+103
+00:05:29.233 --> 00:05:33.303
+Here's a claim about floating point: the sine of one is greater
+
+104
+00:05:33.233 --> 00:05:35.143
+than zero point eight.
+
+105
+00:05:35.073 --> 00:05:38.343
+Run it, and the sine of one is zero point eight four
+
+106
+00:05:38.353 --> 00:05:39.143
+one.
+
+107
+00:05:39.153 --> 00:05:40.663
+True when you run it.
+
+108
+00:05:40.593 --> 00:05:42.103
+What does Kani say?
+
+109
+00:05:46.533 --> 00:05:48.123
+Kani says failed.
+
+110
+00:05:48.053 --> 00:05:52.523
+To Kani, the sine of anything but zero is some number between
+
+111
+00:05:52.533 --> 00:05:56.523
+minus one and one, and zero point five is one of those.
+
+112
+00:05:57.013 --> 00:06:01.163
+That's sound: the real answer is always among the possibilities.
+
+113
+00:06:01.493 --> 00:06:04.923
+But it's imprecise: it can fail on a true claim.
+
+114
+00:06:05.333 --> 00:06:10.123
+Over-approximation errs toward false alarms, never toward false comfort.
+
+115
+00:06:10.533 --> 00:06:13.563
+A stub with a tighter range can rescue the proof,
+
+116
+00:06:13.493 --> 00:06:16.203
+but make it tighter than every real platform,
+
+117
+00:06:16.093 --> 00:06:17.963
+and the proof is no longer sound.
+
+118
+00:06:18.773 --> 00:06:23.483
+One correction: Kani's list says square root is approximated too.
+
+119
+00:06:23.573 --> 00:06:26.283
+In zero point six eight, it's exact.
+
+120
+00:06:26.800 --> 00:06:29.190
+How much of Rust does Kani cover?
+
+121
+00:06:29.680 --> 00:06:32.310
+Kani rates each feature of the language.
+
+122
+00:06:32.400 --> 00:06:37.510
+Of seventy-one, fifty-seven are fully supported, thirteen partly,
+
+123
+00:06:37.440 --> 00:06:39.910
+and one isn't: await.
+
+124
+00:06:40.080 --> 00:06:43.510
+The partial ones cluster in the advanced type system:
+
+125
+00:06:43.400 --> 00:06:48.230
+closures, pointers, trait objects, types whose size is only known at run
+
+126
+00:06:48.160 --> 00:06:50.310
+time, and destructors.
+
+127
+00:06:50.480 --> 00:06:52.950
+Supported, with known gaps.
+
+128
+00:06:52.920 --> 00:06:56.310
+And two of the undefined behaviour rows are out of date:
+
+129
+00:06:56.240 --> 00:06:59.990
+misaligned reads are caught, and invalid values are too,
+
+130
+00:06:59.920 --> 00:07:00.950
+with the flag.
+
+131
+00:07:01.467 --> 00:07:04.977
+Track caller and Location caller are ordinary Rust.
+
+132
+00:07:05.307 --> 00:07:07.857
+They let a function report where it was called from.
+
+133
+00:07:08.187 --> 00:07:11.177
+Here, a harness just asks for a line number.
+
+134
+00:07:11.307 --> 00:07:12.577
+Will it verify?
+
+135
+00:07:17.033 --> 00:07:17.583
+No.
+
+136
+00:07:17.833 --> 00:07:21.983
+Caller location is not currently supported, and the other seven checks are
+
+137
+00:07:21.913 --> 00:07:22.783
+undetermined.
+
+138
+00:07:23.273 --> 00:07:28.383
+An unsupported line becomes assert false, then assume false:
+
+139
+00:07:28.313 --> 00:07:31.903
+it fails if it's reached, and nothing after it is explored.
+
+140
+00:07:31.993 --> 00:07:34.983
+If no harness reaches it, it costs nothing.
+
+141
+00:07:35.113 --> 00:07:39.663
+So when a report turns amber, look for "not currently supported" before
+
+142
+00:07:39.593 --> 00:07:41.423
+believing anything else in it.
+
+143
+00:07:43.333 --> 00:07:45.723
+Sometimes Kani doesn't try at all.
+
+144
+00:07:46.133 --> 00:07:50.683
+Global assembly could affect everything, so Kani stops the build,
+
+145
+00:07:50.613 --> 00:07:54.163
+with an escape hatch that warns the results may be impacted.
+
+146
+00:07:54.373 --> 00:07:57.403
+Threads are meant to be compiled as if they were sequential,
+
+147
+00:07:57.333 --> 00:07:58.203
+with a warning.
+
+148
+00:07:58.533 --> 00:08:03.123
+In this version, spawning a thread crashes Kani's compiler instead.
+
+149
+00:08:03.253 --> 00:08:07.323
+Atomics do compile, on the assumption that there's only one thread.
+
+150
+00:08:07.653 --> 00:08:10.923
+Either way, nothing about concurrency is being checked.
+
+151
+00:08:11.173 --> 00:08:13.723
+For that, use a tool built for it,
+
+152
+00:08:13.653 --> 00:08:14.843
+such as Loom.
+
+153
+00:08:15.333 --> 00:08:18.123
+A panic in Rust can end two ways.
+
+154
+00:08:18.213 --> 00:08:21.843
+Abort stops at once, and that's the one Kani models.
+
+155
+00:08:21.973 --> 00:08:25.323
+Unwinding runs drop and cleanup code on the way out,
+
+156
+00:08:25.253 --> 00:08:29.723
+and Kani doesn't model it, so cleanup that only runs while unwinding
+
+157
+00:08:29.693 --> 00:08:30.923
+is never checked.
+
+158
+00:08:31.433 --> 00:08:34.703
+Kani keeps a list of compiler intrinsics too:
+
+159
+00:08:34.633 --> 00:08:40.303
+two hundred and twenty-two, seventy-three supported, a hundred and thirty-six partly,
+
+160
+00:08:40.273 --> 00:08:41.983
+and thirteen not.
+
+161
+00:08:42.153 --> 00:08:44.943
+A hundred and one of the partial ones are atomics,
+
+162
+00:08:44.913 --> 00:08:46.703
+assumed single-threaded.
+
+163
+00:08:46.593 --> 00:08:49.903
+The rest are float maths, which is over-approximated,
+
+164
+00:08:49.873 --> 00:08:54.383
+and pointer and transmute operations, where not every condition is checked.
+
+165
+00:08:54.353 --> 00:08:59.663
+Unstable Rust features, like generators, C variadics and explicit tail calls,
+
+166
+00:08:59.593 --> 00:09:00.783
+are out of scope.
+
+167
+00:09:00.873 --> 00:09:03.583
+And lists like these lag the tool:
+
+168
+00:09:03.553 --> 00:09:07.663
+drop in place is marked unsupported, and works in zero point six
+
+169
+00:09:07.593 --> 00:09:08.223
+eight.
+
+170
+00:09:08.733 --> 00:09:11.763
+Some functions Kani replaces on purpose.
+
+171
+00:09:11.853 --> 00:09:14.643
+The assert macros skip string formatting.
+
+172
+00:09:14.893 --> 00:09:17.203
+Debug assert becomes assert.
+
+173
+00:09:17.453 --> 00:09:20.243
+The print macros skip formatting and output.
+
+174
+00:09:20.493 --> 00:09:23.483
+Unreachable skips formatting, and panics.
+
+175
+00:09:23.533 --> 00:09:26.523
+And exit and abort become panics.
+
+176
+00:09:26.653 --> 00:09:29.523
+Overrides make proofs faster and quieter.
+
+177
+00:09:29.853 --> 00:09:33.283
+The cost is that the code they replace isn't the code being
+
+178
+00:09:33.213 --> 00:09:34.003
+checked.
+
+179
+00:09:34.500 --> 00:09:35.930
+Three consequences.
+
+180
+00:09:35.860 --> 00:09:41.410
+Debug assert vanishes from release builds, but Kani always checks it.
+
+181
+00:09:41.540 --> 00:09:43.930
+A harness that can reach exit fails.
+
+182
+00:09:44.260 --> 00:09:48.890
+And print skips formatting, so a panic inside a Display implementation,
+
+183
+00:09:48.860 --> 00:09:51.850
+which only runs when printing, is invisible:
+
+184
+00:09:51.860 --> 00:09:54.170
+zero checks, successful.
+
+185
+00:09:54.100 --> 00:09:57.610
+So a verdict assumes that what you care about isn't inside an
+
+186
+00:09:57.540 --> 00:09:58.490
+override.
+
+187
+00:10:00.400 --> 00:10:03.030
+If you think Kani has missed a real bug,
+
+188
+00:10:02.920 --> 00:10:07.670
+a false negative, that's the one bug a verifier must not have,
+
+189
+00:10:07.600 --> 00:10:11.670
+so Kani's issue tracker gives it a soundness label of its own.
+
+190
+00:10:11.720 --> 00:10:14.470
+Report it with the smallest harness that shows it.
+
+191
+00:10:14.967 --> 00:10:19.997
+So before believing "verification successful", check what it stands on.
+
+192
+00:10:20.487 --> 00:10:24.237
+No undefined behaviour of the kinds Kani doesn't check.
+
+193
+00:10:24.327 --> 00:10:26.717
+Every unwinding assertion passed.
+
+194
+00:10:26.967 --> 00:10:31.917
+No approximated maths behind a failure, and no stub tighter than reality.
+
+195
+00:10:32.247 --> 00:10:35.717
+No line marked "not currently supported" was reached.
+
+196
+00:10:35.767 --> 00:10:37.357
+The code is sequential.
+
+197
+00:10:37.527 --> 00:10:40.717
+And what you care about isn't inside an override.
+
+198
+00:10:41.233 --> 00:10:43.263
+Two questions people ask.
+
+199
+00:10:43.393 --> 00:10:47.023
+First: why doesn't kani::assume(false) fail?
+
+200
+00:10:47.153 --> 00:10:51.023
+Because an impossible assumption blocks every path after it.
+
+201
+00:10:51.153 --> 00:10:55.143
+Here, x is greater than two hundred and less than a hundred.
+
+202
+00:10:55.473 --> 00:10:59.543
+Everything after it is unreachable, and the verdict is successful,
+
+203
+00:10:59.513 --> 00:11:01.103
+having checked nothing.
+
+204
+00:11:01.393 --> 00:11:05.223
+The habit that catches it: put a kani::cover!(true) after your
+
+205
+00:11:05.193 --> 00:11:06.023
+assumptions.
+
+206
+00:11:06.273 --> 00:11:09.463
+If it's unreachable, you've assumed too much.
+
+207
+00:11:09.967 --> 00:11:15.157
+Second: implementing Kani Arbitrary for a type from another crate fails with
+
+208
+00:11:15.087 --> 00:11:17.477
+error E zero one one seven.
+
+209
+00:11:17.887 --> 00:11:22.437
+That's Rust's orphan rule: you can't implement someone else's trait for someone
+
+210
+00:11:22.367 --> 00:11:23.317
+else's type.
+
+211
+00:11:23.647 --> 00:11:28.197
+So write a plain function instead, that builds the value from nondeterministic
+
+212
+00:11:28.127 --> 00:11:28.757
+parts.
+
+213
+00:11:29.407 --> 00:11:32.357
+Three covers show that every variant is reachable.
+
+214
+00:11:32.607 --> 00:11:36.517
+For standard library types, you can ask for an implementation in Kani's
+
+215
+00:11:36.487 --> 00:11:37.557
+own library.
+
+216
+00:11:38.067 --> 00:11:41.577
+So: Kani checks a list of things by default,
+
+217
+00:11:41.547 --> 00:11:43.457
+and two more if you ask.
+
+218
+00:11:43.587 --> 00:11:45.577
+Leaks, only on request.
+
+219
+00:11:45.827 --> 00:11:49.417
+It doesn't check aliasing, races or the ABI,
+
+220
+00:11:49.387 --> 00:11:52.217
+and undefined behaviour voids every verdict.
+
+221
+00:11:52.467 --> 00:11:54.697
+And it models what it can't run:
+
+222
+00:11:54.747 --> 00:11:58.537
+approximated maths, unsupported lines that fail if reached,
+
+223
+00:11:58.467 --> 00:12:01.177
+overrides, and a few outright refusals.
+
+224
+00:12:01.507 --> 00:12:04.857
+A Kani verdict is true on one condition:
+
+225
+00:12:04.787 --> 00:12:08.457
+that nothing in your program lies outside what Kani models.
+
+226
+00:12:08.867 --> 00:12:11.577
+Knowing that edge is part of using it.
+

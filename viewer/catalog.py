@@ -320,6 +320,10 @@ CATEGORIES: list[Category] = [
                     [V("stand-ins", "Stand-Ins", "Stubs, function contracts and loop invariants, for what unrolling can't reach", "model-checked-rust/part5")]),
             Chapter("application", "Part 6", "Choosing a tool, starting on real code, slow proofs",
                     [V("follow-the-tests", "Follow the Tests", "Where to point Kani in a real codebase, and what to do when it won't finish", "model-checked-rust/part6")]),
+            Chapter("dev-docs", "Part 7", "How Kani is built, tested, measured and kept sound",
+                    [V("who-checks-the-checker", "Who Checks the Checker", "Kani's own workbench: no false negatives, seeing what Kani sees, tests, benchmarks", "model-checked-rust/part7")]),
+            Chapter("limitations", "Part 8", "What a Kani verdict rests on: what it checks, models, refuses and replaces",
+                    [V("on-one-condition", "On One Condition", "Undefined behaviour, approximated maths, unsupported features, overrides, and the FAQ", "model-checked-rust/part8")]),
         ],
     ),
     Category(

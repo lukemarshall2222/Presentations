@@ -30,7 +30,7 @@ with a two-byte body.
 
 8
 00:00:20.867 --> 00:00:22.737
-Now a Kah-nee harness.
+Now a Kani harness.
 
 9
 00:00:22.787 --> 00:00:24.457
@@ -46,7 +46,7 @@ calls parse, and stops.
 
 12
 00:00:29.267 --> 00:00:32.457
-Kah-nee checks every one of those buffers at once.
+Kani checks every one of those buffers at once.
 
 13
 00:00:32.627 --> 00:00:34.137
@@ -82,7 +82,7 @@ What do you do with the answer?
 
 21
 00:00:53.120 --> 00:00:55.430
-And what if Kah-nee never answers?
+And what if Kani never answers?
 
 22
 00:00:55.920 --> 00:00:57.350
@@ -98,11 +98,11 @@ A proof harness looks like a test,
 
 25
 00:01:02.553 --> 00:01:05.663
-but Kah-nee checks it for every input at once.
+but Kani checks it for every input at once.
 
 26
 00:01:05.913 --> 00:01:09.663
-Inputs come from Kah-nee any, or Kah-nee any where,
+Inputs come from Kani any, or Kani any where,
 
 27
 00:01:09.593 --> 00:01:10.543
@@ -110,7 +110,7 @@ with a condition.
 
 28
 00:01:11.033 --> 00:01:15.343
-Kah-nee assume narrows them, and bounded any gives a collection of every
+Kani assume narrows them, and bounded any gives a collection of every
 
 29
 00:01:15.273 --> 00:01:17.103
@@ -118,7 +118,7 @@ length up to a bound.
 
 30
 00:01:17.353 --> 00:01:20.863
-Loops are unrolled, up to a bound you set with the Kah-nee
+Loops are unrolled, up to a bound you set with the Kani
 
 31
 00:01:20.833 --> 00:01:22.543
@@ -130,7 +130,7 @@ If the loop could still go round,
 
 33
 00:01:24.433 --> 00:01:29.903
-the unwinding assertion fails, so Kah-nee never stops early without saying so.
+the unwinding assertion fails, so Kani never stops early without saying so.
 
 34
 00:01:29.873 --> 00:01:32.383
@@ -146,7 +146,7 @@ successful, or failed.
 
 37
 00:01:39.513 --> 00:01:42.703
-Experimental features need a dash Z flag.
+Experimental features need a -Z flag.
 
 38
 00:01:44.600 --> 00:01:48.830
@@ -254,7 +254,7 @@ Fuzzing and property testing find bugs.
 
 64
 00:03:00.867 --> 00:03:04.297
-Kah-nee gives you a proof, or a counterexample.
+Kani gives you a proof, or a counterexample.
 
 65
 00:03:04.800 --> 00:03:08.830
@@ -274,7 +274,7 @@ check?
 
 69
 00:03:17.680 --> 00:03:20.150
-In general, that's N-P-complete.
+In general, that's NP-complete.
 
 70
 00:03:20.400 --> 00:03:24.790
@@ -358,7 +358,7 @@ Two threads interleave: either one can go next.
 
 90
 00:04:12.687 --> 00:04:15.437
-Kah-nee doesn't verify concurrent code.
+Kani doesn't verify concurrent code.
 
 91
 00:04:15.487 --> 00:04:18.277
@@ -374,7 +374,7 @@ For concurrency, look at Loom, which checks every interleaving,
 
 94
 00:04:23.727 --> 00:04:25.877
-so it's sound, like Kah-nee.
+so it's sound, like Kani.
 
 95
 00:04:25.807 --> 00:04:28.757
@@ -474,7 +474,7 @@ random list of operations against a simple model.
 
 119
 00:05:39.000 --> 00:05:42.590
-That doesn't carry straight over: Kah-nee wants short,
+That doesn't carry straight over: Kani wants short,
 
 120
 00:05:42.680 --> 00:05:44.110
@@ -510,7 +510,7 @@ Lists and trees of unbounded size.
 
 128
 00:06:05.880 --> 00:06:09.070
-Input and output, which Kah-nee doesn't model.
+Input and output, which Kani doesn't model.
 
 129
 00:06:09.160 --> 00:06:10.510
@@ -542,7 +542,7 @@ A first proof has three parts.
 
 136
 00:06:26.727 --> 00:06:30.637
-Inputs from Kah-nee any, with as few constraints as possible.
+Inputs from Kani any, with as few constraints as possible.
 
 137
 00:06:30.727 --> 00:06:32.277
@@ -558,7 +558,7 @@ This harness asserts nothing.
 
 140
 00:06:36.967 --> 00:06:39.837
-Will Kah-nee report anything, and why?
+Will Kani report anything, and why?
 
 141
 00:06:44.300 --> 00:06:47.250
@@ -566,7 +566,7 @@ Yes: verification failed.
 
 142
 00:06:47.260 --> 00:06:51.410
-Every index, every addition and every slice is a check that Kah-nee
+Every index, every addition and every slice is a check that Kani
 
 143
 00:06:51.340 --> 00:06:52.850
@@ -582,7 +582,7 @@ and you wrote none.
 
 146
 00:06:56.540 --> 00:06:59.410
-The harness gave Kah-nee every possible buffer,
+The harness gave Kani every possible buffer,
 
 147
 00:06:59.340 --> 00:07:01.490
@@ -646,7 +646,7 @@ But did the proof see the whole parser?
 
 162
 00:07:36.713 --> 00:07:41.823
-Kah-nee's coverage report answers that: every region of parse is covered.
+Kani's coverage report answers that: every region of parse is covered.
 
 163
 00:07:42.073 --> 00:07:45.103
@@ -718,7 +718,7 @@ a loop over its bytes.
 
 180
 00:08:33.727 --> 00:08:36.597
-Set the Kah-nee unwind attribute to one.
+Set the Kani unwind attribute to one.
 
 181
 00:08:36.767 --> 00:08:39.317
@@ -862,7 +862,7 @@ one arbitrary turn that stands for all of them.
 
 216
 00:10:22.347 --> 00:10:28.337
-That's Kah-nee's loop contracts feature, experimental, behind its own dash Z flag.
+That's Kani's loop contracts feature, experimental, behind its own -Z flag.
 
 217
 00:10:28.833 --> 00:10:31.863
@@ -878,7 +878,7 @@ with both numbers at most a thousand and twenty-three.
 
 220
 00:10:39.793 --> 00:10:41.943
-Same question, same Kah-nee.
+Same question, same Kani.
 
 221
 00:10:42.193 --> 00:10:44.503
@@ -894,7 +894,7 @@ One flag decided whether it finished at all.
 
 224
 00:10:51.873 --> 00:10:56.903
-The S-M-T solvers, Z-three, bitwuzla and C-V-C-five,
+The SMT solvers, Z3, bitwuzla and cvc5,
 
 225
 00:10:56.833 --> 00:10:58.423
@@ -974,7 +974,7 @@ Is this proof slow?
 
 244
 00:11:56.900 --> 00:11:59.610
-Kah-nee fails it in a fiftieth of a second.
+Kani fails it in a fiftieth of a second.
 
 245
 00:12:00.020 --> 00:12:02.810
@@ -1022,7 +1022,7 @@ a stub.
 
 256
 00:12:29.007 --> 00:12:31.397
-Kah-nee trusts it, without checking it.
+Kani trusts it, without checking it.
 
 257
 00:12:31.887 --> 00:12:35.957
@@ -1042,11 +1042,11 @@ This function reads through a raw pointer at any index,
 
 261
 00:12:45.860 --> 00:12:49.210
-and by default Kah-nee reports three failures.
+and by default Kani reports three failures.
 
 262
 00:12:49.340 --> 00:12:53.490
-Prove-safety-only, which needs dash Z unstable options,
+Prove-safety-only, which needs -Z unstable options,
 
 263
 00:12:53.500 --> 00:12:57.410
@@ -1062,7 +1062,7 @@ No-memory-safety-checks drops the out-of-bounds read instead.
 
 266
 00:13:03.740 --> 00:13:07.130
-Every check you turn off is a bug Kah-nee promises not to
+Every check you turn off is a bug Kani promises not to
 
 267
 00:13:07.020 --> 00:13:07.730
@@ -1074,7 +1074,7 @@ Use it to focus, never to get a green stamp.
 
 269
 00:13:13.233 --> 00:13:18.903
-Which tool: fuzz and property-test first, and reach for Kah-nee for exhaustive,
+Which tool: fuzz and property-test first, and reach for Kani for exhaustive,
 
 270
 00:13:18.953 --> 00:13:19.863
@@ -1106,7 +1106,7 @@ shrink the question, stub, and check the property first.
 
 277
 00:13:42.433 --> 00:13:45.543
-Kah-nee has been applied this way to code in the Rust standard
+Kani has been applied this way to code in the Rust standard
 
 278
 00:13:45.793 --> 00:13:49.223

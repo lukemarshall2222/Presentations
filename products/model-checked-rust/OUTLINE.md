@@ -1,9 +1,9 @@
 # Model-Checked Rust *(working title for the series)*
-### Checking Rust code with Kani: proof harnesses, nondeterministic inputs, reading the results, and the features that make bounded proofs scale, and applying it to real code, in six standalone videos
+### Checking Rust code with Kani: proof harnesses, nondeterministic inputs, reading the results, and the features that make bounded proofs scale, applying it to real code, how Kani itself is built and tested, and what its verdicts assume, in eight standalone videos
 
 *An outline for a five-video series on the Kani book, "The Kani Rust Verifier" (model-checking.github.io/kani, printed 2026-12-05 as `material/Kani-guide.pdf`, 199 pages). It covers the book's first three sections that teach the tool: Getting started (from "Using Kani" on; installation is left out), the Tutorial, and the Reference. The Crates documentation page is skipped. The text was read from the book's Markdown source (model-checking/kani commit 02261a0, 2026-11-30, `docs/src`) with every included example inlined; the per-video bundles are in `source/part1.md` … `source/part5.md`, made by `source/bundle.py`. Code was checked with Kani 0.68.0 (CBMC 6.11.0).*
 
-This is one outline for all six videos. Part 6 was added on 2026-12-10, from the book's fourth section, Application, which the printed PDF does not include. Each part is one video, and each is written so it can be watched on its own: anything it needs from another part comes back as a short refresher on screen, never as "as we saw".
+This is one outline for all eight videos. Parts 6, 7 and 8 were added on 2026-12-10: Part 6 from the fourth section, Application; Part 7 from the fifth, Developer documentation; and Part 8 from the sixth, Limitations, with the closing FAQ page as its epilogue. The printed PDF includes none of them. Each part is one video, and each is written so it can be watched on its own: anything it needs from another part comes back as a short refresher on screen, never as "as we saw".
 
 The format matches the earlier explainers, and the series is the sibling of Verified Rust: an animated reveal.js deck with an ElevenLabs voiceover, in the simplified Polylog style.
 - **Standalone.** A video assumes no other video. It never says "the guide", "the book", "the tutorial", "the reference", "this chapter", "this section", "a later section", "see …", a page title used as a pointer, or a page or section number. Tags like *[pp. 12–27]* are production notes only.
@@ -18,7 +18,7 @@ The format matches the earlier explainers, and the series is the sibling of Veri
 
 | | |
 |---|---|
-| **Series** | Six videos, one per part below. Videos 1–5 were built as "Model-Checked Rust · video N of 5"; video 6, added later, is labelled "Model-Checked Rust · video 6", so the built five stay unchanged. Each is about 15–22 min (about 25–35 frames), with two or three pause beats (a 4-second countdown) where the viewer predicts what Kani will report. |
+| **Series** | Eight videos, one per part below. Videos 1–5 were built as "Model-Checked Rust · video N of 5"; videos 6–8, added later, are labelled "Model-Checked Rust · video N", so the built five stay unchanged. Each is about 15–22 min (about 25–35 frames), with two or three pause beats (a 4-second countdown) where the viewer predicts what Kani will report. |
 | **Assumed audience** | A Rust programmer: comfortable with ownership, borrowing, `struct`/`enum`, traits, `Vec`, `Option`/`Result`, `cargo test`, and ideally property-based testing. Has never used a model checker, a SAT solver or a formal verification tool. No mathematics beyond "for every input". |
 | **Thesis** | Kani checks a Rust function for every value its inputs could take, not just the ones a test picks. You write a proof harness, much like a test, but its inputs come from `kani::any()`; Kani turns the harness and the code it calls into one big logical question and hands it to a SAT solver through CBMC. The answer is either "no input breaks it", or a concrete counterexample. The proof is bounded: loops are unrolled up to a limit, and Kani tells you when the limit was not enough. |
 | **One-line answer** | Write a harness, let every input be possible, and let Kani show you the one that breaks your code. |
@@ -3094,6 +3094,1694 @@ fn parse_any_buffer() {
 
 ---
 
+## Part 7. Developer documentation: how Kani is built, tested, measured and kept sound *[docs `dev-documentation.md`, `conventions.md`, `cbmc-hacks.md`, `rustc-hacks.md`, `stable-mir.md`, `cheat-sheets.md`, `testing.md`, `regression-testing.md`, `performance-comparisons.md`, `benchcomp-cli.md`, `benchcomp-conf.md`, `benchcomp-parse.md`, `profiling.md`; not in the printed PDF]*
+
+**Video:** "Who Checks the Checker" *(working title)* — video 7 · 15:36 · 32 slides · pause beats: 3
+- §7.1: a harness whose only obstacle is one `asm!("nop")` that Kani can't model. Will it verify?
+- §7.9: the generated C tests `Option<bool>` by asking whether its byte is 2. Why 2?
+- §7.12: the loop gets its own bound of 12 through `--unwindset`. What does Kani report now?
+
+**Source.** This part covers the fifth section, Developer documentation, which follows Application. It has thirteen short pages, 1,272 lines of Markdown in all. The longest are `rustc-hacks.md` (250 lines, mostly editor setup) and `regression-testing.md` (214). The printed PDF has only the first three sections, so the text was read from `source/docs/`, at model-checking/kani commit 02261a0 (2026-11-30). The section says plainly that it is written for people who work on Kani, not for its users, and that its commands and configurations may stop working without notice. The video says so too.
+
+**Check setup.**
+- The Kani repository was fetched at the same commit, so the scripts, test files and configuration on screen are the real ones and not the docs' paraphrases. It is the full SHA `02261a064d757bbaa5dd10e51f35d26d957131c3`, in scratchpad `kani/repo/kani`.
+- Everything a user can run was run with the installed Kani 0.68.0 (CBMC 6.11.0), in `/private/tmp/claude-502/s/466989949776/scratchpad/kani/check/part7/`:
+  - copies of three of Kani's own tests: `asm_reach.rs`, `asm_unreach.rs` and `assert_eq.rs`;
+  - the loop example, `loops.rs`;
+  - `fixme_lib.rs`;
+  - a 14-line `dbg/t.rs` used for every "see what Kani sees" flag.
+- Each run is recorded in its `.out`, capped with `../part6/bin/to`.
+- Commands that need a Kani source checkout and its own build were not run, and the video labels them *from Kani's repository*. That covers `cargo build-dev`, `kani-regression.sh`, `compiletest`, `benchcomp`, samply and a custom `rustc`. Their scripts and configuration files were read at the commit instead.
+
+**Where the source and the tool disagree.** The video follows the tool.
+1. `--cbmc-args` and `--gen-c` now need `-Z unstable-options`. Without it, Kani 0.68 stops with "The `--cbmc-args` option is unstable and requires `-Z unstable-options` to be used."
+2. `--show-loops` on the source's loop example lists one loop label, not three. The label's hash differs too: it is mangled and changes between builds, as the source warns.
+3. `KANI_LOG=...=trace` gives no trace lines on a release build. Kani prints a hint that "`kani_compiler::kani_middle=trace` would enable the TRACE level", and tells you to remove the `max_level_debug` feature. Debug-level lines still come out (148 of them for the small file), and that is the level the video uses.
+4. The docs' `cd docs; ./build-docs.sh` is now `scripts/build-docs.sh`.
+5. The docs' Python unit tests "test the CBMC JSON parser". At this commit the CBMC output parser is Rust, `kani-driver/src/cbmc_output_parser.rs`, and the Python unit tests in `tools/benchcomp/test/` test benchcomp.
+6. The docs' example `benchcomp` config uses a `dump_graph` visualization. No visualizer of that name exists at this commit; the visualizers are `run_command`, `error_on_regression`, `dump_yaml` and `dump_markdown_results_table`. The video shows only those.
+7. Profiling output is named `driver-<date>.json.gz`, not `driver.json.gz` (`scripts/cargo-kani`).
+8. `kani-fixme` is no longer a separate set of files. At this commit `tests/kani-fixme` is a symlink to `tests/kani`, which is consistent with the docs' description: the same files, run in reverse.
+9. `KANI_REACH_DEBUG` produced no `.dot` file on the release build, as the docs say it won't ("only work on debug builds").
+
+**The spine.** The earlier videos are about using Kani. This one opens the box. A verifier is a program too, so how do the people who build it keep it honest? It moves in four steps.
+1. **The rule.** Kani must never say "no error" when there is one. Anything it can't model becomes a loud failure, never a silent guess. The cold open runs one of Kani's own regression tests to show it.
+2. **Seeing what Kani sees.** One 14-line harness is followed through every stage Kani can show: the files it keeps, the MIR it compiles, the C it hands to CBMC, the type layout, the logs, and CBMC's own options, down to a bound for a single loop.
+3. **Keeping it honest.**
+   - One script runs before every merge: formatting, unit tests and fifteen suite runs.
+   - Tests come in kinds: verify, expected output, UI, whole packages, borrowed code, scripts.
+   - "Fixme" tests are bugs written down as tests that are expected to fail.
+4. **Keeping it fast, and keeping up with the compiler.**
+   - benchcomp compares versions and fails the build on a slowdown, with thresholds tuned to solver noise.
+   - samply shows where Kani's own time goes.
+   - Kani sits on top of `rustc` and is moving to its stable interface, StableMIR.
+
+**Recurring example.** The `dbg/t.rs` harness is invented for the video and labelled *for example* on screen. It has a function `first(o: Option<bool>) -> bool`, which matches on `Some(b) => b`, `None => false`, and a harness that checks `first(o)` implies `o.is_some()`. Every flag in the middle part runs on it. The cold open's harness, the loop example and the `assert_eq!` test are Kani's own files, shown as they are.
+
+**Standalone and tone.**
+- The video says "Kani's developers" or "people working on Kani", never "the developer documentation" as a pointer.
+- The repository is named once, as "Kani's source repository on GitHub". No people, issue numbers or project history appear. Links that end in an issue number are cut to `…/issues/…`.
+- Every tool that needs `-Z` or a source checkout carries the orange padlock and the note *may change without notice*.
+
+**Animation (added 2026-12-10).** Written for Remotion, like Part 6. Each section is one to three slides, 32 in all, and each slide's animation sits directly under its beat as *Animation, slide 7-x-y · …*.
+- **One animation per slide,** and each shows what the narration is on. No device is used twice in this video. None of Part 6's devices returns: the card deal, the ladder, the input squares, the byte strip, the codebase map, the race lanes, the call tree. Nor does any of Parts 1–5's signature devices: the unwind dial, the cut coil. Devices from other series were checked too: no turnstile, chute, tripwire, pegboard or nested frames. Restraint follows `REMOTION_GUIDE.md` §11: one moving idea at a time, only while it is talked about, and nothing moves during a countdown.
+- **Recurring elements** (deliberate):
+  - from the series (§11 of this outline): the role colours and the code panel's gutter bars, the CBMC machine and its verdict stamps, gold for bounds, and the countdown ring;
+  - **the padlock legend**, this video's own. Three keys on a ring stand for three kinds of tool: a green open padlock (*works on an installed Kani*), an orange padlock (*needs `-Z unstable-options`*) and a slate padlock (*needs Kani's source*). After 7-3-1 the legend docks top-right, and each command on screen wears the matching small padlock;
+  - **the pipeline strip** from 7-7-1: four stations, `kani` → Kani's compiler → CBMC → report. It stays as a thin breadcrumb along the top through 7-12-2, with the station being shown lit;
+  - **the `t.rs` panel**, the example harness, always at the same place on the left (7-7-1 to 7-10-1);
+  - two named callbacks: **the blurred `asm!` block** (7-1-1, then 7-5-2 and 7-15-1) and **the back of the stamp** (7-1-3, then 7-21-1).
+- **Heavy effects,** each used once and for one meaning, all from the least-used end of the ledger (three earlier uses each) and none shared with Part 6:
+  - `blur` (7-1-1: the assembly Kani can't see into);
+  - `bevelAlpha` (7-6-1: the copyright notice pressed into every file);
+  - `pixelDissolve` (7-7-1: the temporary files Kani normally deletes);
+  - `tvSignalOff` (7-11-1: Kani's output parser crashing, the video's one fault beat);
+  - `whiteNoise` (7-16-2: the solver's timing noise);
+  - `vignette` (7-17-1: "focus on subtree only" in a flamegraph);
+  - `longShadows` (7-18-1: Kani in the shadow of the compiler it is built on);
+  - `noiseDisplacement` (7-19-1: the compiler's internal API shifting with every nightly).
+- Invented material (`t.rs`, the 16 × 16 value grid, the flamegraph's bars) carries *for example* on screen. Kani's own files show their real paths.
+
+**Storyboard (2026-12-10).** Built as a Remotion project in `part7/video`, on the Part 6 kit. The narration is in `src/script.mjs`, one scene per slide (S0001–S0502). Its written forms go through `src/spoken.mjs` for the voice (MIR, rustc, YAML, benchcomp, KANI_LOG, CBMC; Kani as "Kah-nee"). The stills and narration are in `part7/storyboard/index.html`: 32 scenes in six parts (Cold open, The rule, See what Kani sees, Keeping it honest, Fast and current, Close), 183 stills, 17:13 estimated from the script with no audio yet. The real `--debug` lines shown in 7-10-2 are sampled from `dbg/debug.out` into `src/debuglines.json`. Where the storyboard differs from the animation text below:
+- **7-11-1:** `tvSignalOff` blends the crashed terminal into a no-signal test pattern rather than collapsing it to a line, and dims it under the label *no signal: Kani crashed, no report*.
+- **7-18-1:** the Kani block stands beside the compiler, not on top of it, joined by a dashed *uses its crates* link, so that the compiler's long shadow can fall across it.
+- **7-11-2:** the rolled hash lands on `6JP7pnlEvdt`, labelled *another build (for example)*.
+- **7-9-1:** the C is cut, with empty `;` lines and blank lines removed, and the panel title says so.
+- **Labelled *for example*:**
+  - the false-negative code card in 7-4-1;
+  - the flag-line file and `config.yml` in 7-14-3;
+  - the flamegraph in 7-17-1.
+- **7-13-1:** the `cargo clean` / `cargo build-dev` cheat-sheet line isn't on screen, because the narration doesn't say it.
+- **Shortened beats:**
+  - 7-13-1's main-line commit dots are fixed;
+  - the nightly date in 7-19-1 ticks forward and lands on the pinned `2026-11-23`.
+
+**Video (2026-12-10).** `part7/out/who-checks-the-checker.mp4`, 15:36, 1920×1080. It was voiced by Clyde on eleven_v4: 13,130 characters, plus 498 to redo S0003 and S0405, where Kani first came out as "Kané" and "Kane".
+- **Speech-to-text check:** after the redo, only spelling differences against the script (Kani heard as "carney" or "connie", the solver and tool names joined or split).
+- **Captions:** they now map the voice's spellings back to written forms (Kani, CBMC, MIR, rustc, YAML). The same fix was applied to Part 6's captions.
+- **Full-size frame check:** three fixes before the final render: the licence plates' text overflowing in 7-6-1, the TODO thread crossing its file path, and the long shadow hiding the Kani block in 7-18-1.
+- It plays from `part7/deck/` and is in the viewer as Part 7. The storyboard was rebuilt from the voiced timing.
+
+---
+
+### 7.1 Cold open *(conventions.md, "Verification errors"; tests/expected/report/unsupported/)*
+
+**What the source covers:**
+- When Kani can't model an instruction or a local construct, it does not fail to compile. It puts an assertion failure in its place, through `codegen_unimplemented()`, which blocks execution whenever that construct is reached.
+- A crate still verifies, as long as no harness can reach the construct.
+- If a harness can reach it, verification fails, and every check except the failed ones is marked `UNDETERMINED`.
+
+**Check:** `asm_reach.rs` is Kani's own regression test `tests/expected/report/unsupported/reachable/test.rs`, copied unchanged. It ran on 0.68.0 (`asm_reach.out`):
+- Compile time: `warning: Found the following unsupported constructs: - TerminatorKind::InlineAsm (1)`, then `Verification will fail if one or more of these constructs is reachable.`
+- Check 1, `unsupp.unsupported_construct.1`: `FAILURE`, "TerminatorKind::InlineAsm is not currently supported by Kani. Please post your example at …/issues/…".
+- Check 2, `assertion failed: x == 0`: `UNDETERMINED`.
+- Summary: `** 1 of 2 failed (1 undetermined)`, then `VERIFICATION:- FAILED`, then `** WARNING: A Rust construct that is not currently supported by Kani was found to be reachable. Check the results for more details.`
+- The test's own `expected` file lists exactly these lines, so 0.68 matches the repository.
+- The `#![feature(asm)]` line produces two unrelated warnings, "stable since 1.59.0" and "unused variable". They are cut from the screen.
+
+**What the video says:**
+- A tiny harness on screen:
+  ```rust
+  fn unsupp(x: &mut u8) {
+      unsafe {
+          std::arch::asm!("nop");
+      }
+  }
+
+  #[kani::proof]
+  fn main() {
+      let mut x = 0;
+      unsupp(&mut x);
+      assert!(x == 0);
+  }
+  ```
+  `nop` does nothing, and nothing touches `x`. The assertion is plainly true.
+- But Kani can't see inside assembly. **Pause beat 1:** "Kani can't model that one line. What does it report: SUCCESSFUL, FAILED, or something else?" (countdown)
+- Reveal: `VERIFICATION:- FAILED`. The unsupported construct is the one failure. The assertion everyone can see is true is marked `UNDETERMINED`: not proved, not refuted. Then the closing warning line.
+- "Kani would rather tell you it doesn't know than tell you something false. Today: how the people who build Kani keep it that way."
+- Title card: **Who Checks the Checker** · Model-Checked Rust · video 7.
+
+*Animation, slide 7-1-1 · A harness Kani can't see into*
+- The code panel types in line by line, with gutter bars: blue for `fn unsupp`, teal for the harness.
+- As the narration reaches "Kani can't see inside assembly", the three lines of the `unsafe { asm!("nop"); }` block go soft under `blur`. Every other line stays sharp. A small slate tag clips to the blurred block: *opaque to Kani*.
+- `assert!(x == 0);` gets a thin white underline, *plainly true*. Nothing else moves.
+
+*Animation, slide 7-1-2 · Pause beat 1, then the answer*
+- The countdown ring runs in the top-right corner. Nothing moves while it runs. The panel stays exactly as 7-1-1 left it, under the question *Kani can't model one line. SUCCESSFUL, FAILED, or something else?*
+- Reveal: the report prints line by line in a terminal to the right.
+  - Check 1 lands with a red ✗: *unsupported construct*.
+  - Check 2 lands amber with a "?": `UNDETERMINED`, on `assertion failed: x == 0`.
+- A dotted slate thread then draws from the "?" back to the blurred block. The red `VERIFICATION:- FAILED` stamp lands, and the `** WARNING …` line slides in under it as a full-width banner.
+
+*Animation, slide 7-1-3 · Title*
+- The FAILED stamp lifts off the terminal and turns over in 3D, one slow half-turn. Its back is a plain report card with three empty boxes: *tested · measured · sound*.
+- The card settles at the left, and the title sets beside it: **Who Checks the Checker** · Model-Checked Rust · video 7. The card is kept for 7-21-1.
+
+**Terms introduced:** unsupported construct (restated), UNDETERMINED (restated).
+
+---
+
+### 7.2 What to carry in *(refresher; no source pages)*
+
+**What the source covers:** nothing new. This frame restates the Kani basics the video relies on, so it stands alone.
+
+**Check:** every snippet comes from files run here: `dbg/t.rs` (`plain.out`), `loops.rs` (`unw_base.out`) and `assert_eq.rs` (`assert_eq.out`).
+
+**What the video says:** one frame, four tiles.
+1. *A harness:* `#[kani::proof]`, inputs from `kani::any()`, and Kani checks it for every input at once.
+2. *Results per check:* `SUCCESS`, `FAILURE`, `UNREACHABLE` and `UNDETERMINED`, then the stamp, `VERIFICATION:- SUCCESSFUL` or `FAILED`.
+3. *Loops are unrolled:* `#[kani::unwind(N)]` caps the unrolling, and an *unwinding assertion* fails if N wasn't enough.
+4. *Under the hood:* Kani compiles the harness and everything it calls, then hands the result to a model checker, CBMC, which asks a SAT solver.
+
+*Animation, slide 7-2-1 · What to carry in*
+- One real harness, `check_initialize_prefix` from Kani's loop example, sits in the centre. Four clear acetate sheets slide over it from the right, one per tile, and each sheet marks one layer of the same code:
+  1. *A harness:* a teal bracket around `#[kani::proof]`.
+  2. *Every input:* lilac on `kani::any()` and gold on `kani::assume(length <= LIMIT)`.
+  3. *Loops are unrolled:* gold on `#[kani::unwind(1)]`, with the note *too low → the unwinding assertion fails*.
+  4. *Under the hood:* a small CBMC machine prints the four status chips beside the panel.
+- Each sheet's label stays in its corner. When the fourth is down, nothing moves.
+
+**Terms introduced:** none new.
+
+---
+
+### 7.3 Kani's own workbench *(dev-documentation.md)*
+
+**What the source covers:**
+- Kani is open source and open to outside contributions. The easiest contribution is to report an issue you hit while using it.
+- The developer material covers coding conventions, command cheat sheets, working with CBMC, working with `rustc`, testing, the move to StableMIR, and profiling.
+- A note: it is meant for Kani developers, not users. The project is under heavy development, and commands or configurations may stop working without notice, so users shouldn't rely on them.
+
+**Check:** the drift list above shows the warning is real. Four commands or files described in the docs had already moved or changed at the commit read.
+
+**What the video says:**
+- Kani is open source. "The cheapest way to help is to report a problem you hit."
+- This video tours the workbench that Kani's own developers use. Some of it helps anyone who uses Kani, like seeing what Kani compiled or giving one loop its own bound. All of it is for people working on Kani, and it can change without notice.
+- On screen: a padlock key for the video:
+  - *works on an installed Kani*;
+  - *needs `-Z unstable-options`*;
+  - *needs Kani's source*.
+
+*Animation, slide 7-3-1 · Kani's own workbench*
+- A plain bench line runs across the lower third. Four small icons set along it as the narration names what's coming:
+  - an eye (*see what Kani sees*);
+  - a test tube (*tests*);
+  - a stopwatch (*speed*);
+  - a compiler gear (*built on `rustc`*).
+- A speech bubble, *report a problem: the cheapest help there is*, pops once over the bench and fades.
+- **The padlock legend:** a key ring drops in, holding three keys, and each key turns in its own padlock as it is read:
+  - green, which springs open: *works on an installed Kani*;
+  - orange: *needs `-Z unstable-options`*;
+  - slate: *needs Kani's source*.
+- The ring shrinks and docks in the top-right corner, where it stays as the legend. The last line sets: *all of it can change without notice*.
+
+**Terms introduced:** none.
+
+---
+
+### 7.4 One rule above the rest: no false negatives *(conventions.md, "Code for soundness")*
+
+**What the source covers:**
+- Kani exists to give assurance that critical Rust code is free of certain classes of security and correctness problems, so the tool must be *sound*.
+- For the errors Kani can check, it must never report "no error" when there is one: no *false negatives*.
+- So development leans toward correctness. Any incorrect modelling that could make the analysis unsound, and that can't be fixed soon, must be mitigated.
+
+**Check:** none (a principle). §7.5 shows its three forms.
+
+**What the video says:**
+- A 2 × 2 grid: the code has a bug or doesn't, and Kani says FAILED or SUCCESSFUL.
+  - *False positive:* Kani reports a problem that isn't one. It's annoying, but you go and look.
+  - *False negative:* Kani says SUCCESSFUL on buggy code. That is the one a verifier must never produce, because nobody goes and looks.
+- "Sound means: for the problems Kani checks, SUCCESSFUL is never a lie. Everything else in Kani's own house rules bends around that."
+
+*Animation, slide 7-4-1 · No false negatives*
+- A 2 × 2 grid draws on. Its columns are *the code has a bug* and *the code is fine*; its rows are *Kani says FAILED* and *Kani says SUCCESSFUL*. Each cell fills as it is named.
+  - *False positive* (fine, but FAILED) turns amber, and a small eye icon reads *you go and look*.
+  - *False negative* (bug, but SUCCESSFUL) shows a code card with a green SUCCESSFUL stamp on it. As the narration says "nobody goes and looks", the stamp turns translucent, and the red bug underneath shows through.
+- The other three cells dim to 30%. The line sets: *for what Kani checks, SUCCESSFUL is never a lie.*
+
+**Terms introduced:** sound, false negative, false positive.
+
+---
+
+### 7.5 Three ways to fail safely *(conventions.md, "Compilation errors", "Internal compiler errors", "Verification errors")*
+
+**What the source covers:**
+- **Compilation errors:** a construct Kani can't handle at all gets a clear, user-friendly error. For example, Kani can't handle the unwind panic strategy, so it fails compilation for a crate that uses it. Messages follow `rustc`'s diagnostic style guide, through the compiler's own error utilities, or the driver's `util` module.
+- **Internal compiler errors:** developers are encouraged to check their assumptions inside the compiler with `assert!()` or `unreachable!()`, with a meaningful message. A crash is a worse experience than a result, but better than a wrong answer.
+- **Verification errors:** when a construct that has no global effect can't be modelled, `codegen_unimplemented()` puts a failing assertion in its place. Code that never reaches it still verifies. Code that does reach it fails, with the other checks `UNDETERMINED`.
+
+**Check:**
+- The two compile-time refusals are quoted from `kani-compiler/src/codegen_cprover_gotoc/compiler_interface.rs` at the commit (lines 657–665):
+  - "Kani requires overflow checks in order to provide a sound analysis."
+  - "Kani can only handle abort panic strategy (-C panic=abort)."
+- The compiler holds 438 `assert!(` / `unreachable!(` calls (a grep count, given on screen as "hundreds").
+- The doc comment on `codegen_unimplemented_stmt` (`codegen/assert.rs`) says the same two things: "Fail verification in a machine-detectable manner if reachable" and "Warn about unsupported features at compile-time".
+- `asm_unreach.rs` is Kani's test `report/unsupported/unreachable`. It puts the `asm!` call behind `if x + y == 6`, where `x = 0` and `y = 5`, a branch that can never run. On 0.68 (`asm_unreach.out`):
+  - the compile-time warning still lists `InlineAsm (1)`;
+  - all checks report `SUCCESS`, including the unsupported-construct check, and the result is `VERIFICATION:- SUCCESSFUL`.
+
+**What the video says:**
+- Three doors, from earliest to latest:
+  1. *Refuse to compile:* the two real messages above. Kani turns overflow checks on and needs `panic=abort`. Without them, a result could be wrong, so it won't give one.
+  2. *Stop with an internal error:* Kani's compiler is full of `assert!` and `unreachable!` lines guarding its own assumptions. "If an assumption breaks, Kani crashes with a message rather than carry on with a wrong model."
+  3. *Fail the verification, only where it matters:* the cold open's harness again, then its twin with the `asm!` behind a branch that can't run. Same warning at compile time, but now `VERIFICATION:- SUCCESSFUL`. "An unsupported line costs you nothing until a harness can reach it."
+- One line under all three: *if Kani can't be right, it says so*.
+
+*Animation, slide 7-5-1 · Refuse, or stop*
+- A horizontal path runs from *compile* to *verify*, with three door frames along it. This slide opens the first two.
+- **Door 1, refuse to compile:** two refusal slips push out of a slot in the first door, one after the other, each with its real text:
+  - "Kani requires overflow checks in order to provide a sound analysis."
+  - "Kani can only handle abort panic strategy (-C panic=abort)."
+- **Door 2, stop with an internal error:** a small fuse box opens in the second door. One fuse is labelled *an assumption*: `assert!(…)` / `unreachable!(…)`. Current flows through it as a line of moving dots. A dot of the wrong shape arrives, the fuse blows with one bright flick, the circuit opens, and a message tag drops from it: *a crash with a message, not a wrong model*. A counter under the box reads *hundreds of these in Kani's compiler*.
+
+*Animation, slide 7-5-2 · Fail, only where it matters* (callback: the blurred `asm!` block)
+- **Door 3** opens onto two panels side by side: the cold open's harness, with its blurred block, and its twin.
+- In the twin, `if x + y == 6` evaluates in place: `0 + 5 == 6` becomes `false`. The path from the `if` into the blurred block is hatched in gold and labelled *never runs*.
+- One compile-time warning card, *Found the following unsupported constructs: InlineAsm (1)*, drops between the two and splits into two copies, one landing on each panel: the same warning for both.
+- Then the stamps: red FAILED on the left, green SUCCESSFUL on the right. The line *if Kani can't be right, it says so* sets across all three doors.
+
+**Terms introduced:** internal compiler error (ICE).
+
+---
+
+### 7.6 House rules *(conventions.md, "Formatting", "Exceptions", "Copyright notice", "Create detailed issues for TODO tasks", "Performant but readable")*
+
+**What the source covers:**
+- **Formatting is automated,** and CI checks it on every pull request:
+  - `rustfmt` for Rust, configured by `rustfmt.toml`;
+  - `clippy`, being enabled, with some lints still disabled;
+  - `clang-format` for C and `autopep8` for Python.
+- **Exceptions are local:** use an `#[allow]` on the code, never a crate-wide switch.
+- **Every source file starts with a copyright and licence notice.** Changes to another project's file keep its header and add a "Modifications Copyright" line. An automated check enforces this, with an exclude list.
+- **A TODO comment is fine,** if it doesn't hurt users or correctness and it links to an issue that describes the task.
+- **Performant but readable:**
+  - don't trade code quality for a small gain;
+  - sort match arms, enum variants and struct fields alphabetically;
+  - prefer concise, meaningful names, exhaustive matches, and declarative code over imperative.
+
+**Check:**
+- At the commit:
+  - `rustfmt.toml` sets edition 2024, `style_edition = "2024"` and `use_small_heuristics = "Max"`.
+  - `.cargo/config.toml` disables `clippy::expect_fun_call`, `or_fun_call` and `new_without_default` on purpose, and `needless-borrow` and `bool-to-int-with-if` as "new lints that we are not compliant yet".
+  - `scripts/ci/copyright-exclude` lists `.json`, `.md`, `.png`, `Cargo.lock` and others.
+- Every Kani file read for this part begins with the two-line notice.
+- Real TODO: `kani-compiler/src/kani_middle/attributes.rs`, line 1276: `// TODO: Argument validation should be done as part of the kani_macros crate`, followed by a line with an issue link. The link is shown cut to `…/issues/…`.
+
+**What the video says:**
+- One frame, four cards:
+  1. *Formatting is a machine's job:* `rustfmt`, `clippy`, `clang-format` and `autopep8`, all checked in CI.
+  2. *Exceptions stay local:* an `#[allow(…)]` on one item, not the whole crate.
+  3. *Every file says whose it is:* the two-line notice, `// Copyright Kani Contributors` and `// SPDX-License-Identifier: Apache-2.0 OR MIT`.
+  4. *A TODO points at an issue:* the real comment above.
+- One line for the style rule: *fast, but not at the price of reading it*. Sort alphabetically, match exhaustively, and say what, not how.
+
+*Animation, slide 7-6-1 · House rules*
+- Four cards, set one at a time in a row:
+  1. *Formatting is a machine's job:* a ragged block of Rust snaps to clean alignment in one beat. The four tool names sit beneath it.
+  2. *Exceptions stay local:* an `#[allow(…)]` sticker presses onto one function. A crate-wide switch beside it greys out and takes an X.
+  3. *Every file says whose it is:* a stack of three file tabs. The two-line notice is pressed into each tab's header as a raised metal plate, with `bevelAlpha` giving it the bevel, as if stamped into every file.
+  4. *A TODO points at an issue:* the real comment from `attributes.rs`, with an elastic thread running from its end to a small tag reading `…/issues/…`.
+- The style line sets under all four: *fast, but not at the price of reading it.*
+
+**Terms introduced:** none.
+
+---
+
+### 7.7 What Kani keeps *(cheat-sheets.md "Debug"; rustc-hacks.md "Inspecting the MIR")*
+
+**What the source covers:**
+- `--keep-temps` keeps the CBMC symbol table and the GOTO program that Kani would otherwise delete.
+- Kani's compiler runs a *reachability analysis*: starting from each harness, it collects every function the harness can reach, including those from dependencies and `std`, and compiles only those.
+
+**Check:**
+- `dbg/t.rs`:
+  ```rust
+  fn first(o: Option<bool>) -> bool {
+      match o {
+          Some(b) => b,
+          None => false,
+      }
+  }
+
+  #[kani::proof]
+  fn check_first() {
+      let o: Option<bool> = kani::any();
+      if first(o) {
+          assert!(o.is_some());
+      }
+  }
+  ```
+  The plain run gives `VERIFICATION:- SUCCESSFUL` (`plain.out`).
+- `kani t.rs --keep-temps` (`keep.out`) left these files beside `t.rs`:
+  - `libt.rlib` and `t.kani-metadata.json`;
+  - for the harness: `….out`, the GOTO binary (36 KB); `….symtab.out`; `….pretty_name_map.json`; and `….type_map.json`.
+
+  The harness files are named by the mangled harness name, `t__RNvCsc7KNWHoKrPE_1t11check_first`.
+
+**What the video says:**
+- The example harness, labelled *for example*: `first` and the harness, a few lines each.
+- Kani's pipeline as a row of stations, with each station's real file under it from `--keep-temps`:
+  1. `kani` starts the run;
+  2. Kani's compiler, built on `rustc`, compiles only what the harness can reach, and writes `….symtab.out` and the GOTO program (`….out`);
+  3. CBMC reads the GOTO program and asks the solver;
+  4. Kani reads CBMC's answer back and prints the report.
+- "Normally all of that is deleted. `--keep-temps` keeps it, and the next three flags let you read it."
+
+*Animation, slide 7-7-1 · What Kani keeps*
+- The `t.rs` panel sets on the left, labelled *for example*. It stays there through 7-10-1.
+- **The pipeline strip** draws across the right: four stations joined by arrows, `kani` → Kani's compiler (built on `rustc`) → CBMC → report. Under each station its real files appear as small file chips:
+  - `….symtab.out` and `….out` (the GOTO program, 36 KB) under the compiler;
+  - the kept JSON maps beside them.
+- "Normally all of that is deleted": the file chips break up and vanish under `pixelDissolve`.
+- "`--keep-temps` keeps it": the flag types into the command above the strip, the chips build back up pixel by pixel in reverse, and a small teal pin fixes them in place.
+- The strip then shrinks to the top edge as the breadcrumb, with the compiler station lit.
+
+**Terms introduced:** GOTO program, reachability analysis, `--keep-temps`.
+
+---
+
+### 7.8 What Kani compiles: the MIR *(rustc-hacks.md "Inspecting the MIR"; cheat-sheets.md)*
+
+**What the source covers:**
+- Setting `RUSTFLAGS=--emit=mir` shows the MIR that goes into code generation. Of the files written, the one to read ends in `kani.mir`.
+- It holds the entire MIR collected by the reachability analysis, including functions from dependencies and `std`. A function body that is specialised several times is dumped once per specialisation, even when the body doesn't change.
+
+**Check:** `RUSTFLAGS=--emit=mir kani t.rs` (`dbg/mir/mir.out`) wrote `t.mir` (102 lines) and `t__…check_first.symtab.kani.mir` (220 lines).
+- The `.kani.mir` file holds 12 functions. Two are the user's, `t::first` and `t::check_first`. The rest are Kani's: `kani::any::<Option<bool>>`, `<bool as kani::Arbitrary>::any`, `kani::assume`, `kani::any_raw::<u8>` and others, plus `Option::<bool>::is_some` from `core`.
+- `first` in MIR (lines 100–128):
+  - `bb0`: `_2 = discriminant(_1); switchInt(move _2) -> [0: bb2, 1: bb3, otherwise: bb1];`
+  - `bb1`: `unreachable;`
+  - `bb2`: `_0 = false;`
+  - `bb3`: `_3 = ((_1 as variant#1).0: bool); _0 = _3;`
+  - `bb4`: `return;`
+
+**What the video says:**
+- `RUSTFLAGS=--emit=mir kani t.rs`, then open the file ending `kani.mir`.
+- *MIR* is the Rust compiler's own simplified form of a function: basic blocks, each ending in a jump. Kani translates MIR, not Rust source.
+- `first` in MIR, side by side with its Rust. The `match` becomes `discriminant`, then `switchInt` with three exits: `None` (0), `Some` (1), and an `otherwise` that is `unreachable`.
+- The function list: a 14-line file becomes 220 lines of MIR. "That's the reachability analysis at work: `kani::any`, `assume` and `is_some` from the standard library all come along, because the harness can reach them. Nothing it can't reach is compiled."
+
+*Animation, slide 7-8-1 · What Kani compiles: the MIR*
+- `first` in Rust sits beside `first` in MIR. Thin connector lines draw from the `match` to `discriminant(_1)` and `switchInt`. Three arrows leave `switchInt`:
+  - `0` to `bb2`, `_0 = false`;
+  - `1` to `bb3`, the `Some` field;
+  - `otherwise` to `bb1`, `unreachable`, which is greyed.
+- **Reachability:** the whole `.kani.mir` file appears as a tall, thin minimap on the right edge. Its line count counts up from 14 to 220. Bands in the minimap take role colours: the user's two functions blue, Kani's `any`, `assume` and `any_raw` teal, and `Option::is_some` from `core` slate. The twelve function names list beside their bands.
+- The line sets: *only what the harness can reach is compiled.*
+
+**Terms introduced:** MIR, basic block.
+
+---
+
+### 7.9 The same function in C *(cheat-sheets.md "Debug"; cbmc-hacks.md)*
+
+**What the source covers:** `--gen-c` writes the GOTO program back out as C-like code (`.c`) that a person can read.
+
+**Check:** `kani t.rs -Z unstable-options --gen-c` (`dbg/genc.out`) printed "Generated C code written to …check_first.c" and "Demangled GotoC code written to …check_first.demangled.c" (13 KB and 11 KB). `first` in the demangled file (lines 283–324):
+  ```c
+  _Bool first(struct std::option::Option<bool> o)
+  {
+    ...
+    var_2 = *((unsigned char *)&o) - 2 == 0 ? 0 + 0 : 1;
+    switch(var_2)
+    {
+      case 0:
+        goto bb2;
+      case 1:
+        break;
+      default:
+      ...
+        /* unreachable code */
+        assert(0);
+        __CPROVER_assume(0);
+    }
+
+  bb3:
+    ;
+    b = o.Some.0;
+    var_0 = b;
+    goto bb4;
+
+  bb2:
+    ;
+    var_0 = 0;
+    ...
+  ```
+- In the harness, the user's assertion appears as `/* [KANI_CHECK_ID_…] assertion failed: o.is_some() */ assert(var_4 != 0);`, followed by `__CPROVER_assume(var_4 != 0);`.
+- Without `-Z unstable-options`, 0.68 refuses: "The `--gen-c` option is unstable and requires `-Z unstable-options` to be used."
+
+**What the video says:**
+- `kani t.rs -Z unstable-options --gen-c` (padlock: *needs `-Z unstable-options`*). Two files come out, and the one to read is `….demangled.c`.
+- `first` in that C. The MIR's blocks are still there, `bb2`, `bb3` and `bb4`. The `unreachable` block has become `assert(0)`, so if Kani were wrong about it being unreachable, it would be a failed check, not a silent assumption.
+- One line stands out: `*((unsigned char *)&o) - 2 == 0`. The discriminant is read as one byte, and the value is `None` exactly when that byte is 2.
+- **Pause beat 2:** "`Option<bool>` is `None` when its byte is 2. Why 2?" (countdown)
+- Reveal in §7.10.
+
+*Animation, slide 7-9-1 · The same function in C*
+- The orange padlock lights on the command: `-Z unstable-options --gen-c`. Two file chips come out, and the `.demangled.c` one opens.
+- **Label migration:** the MIR block labels from 7-8-1, `bb2`, `bb3` and `bb4`, lift off and fly to their places in the C, keeping their colours. So the blocks are visibly the same ones.
+- `unreachable` flies too, and on landing turns into `assert(0);` with a red outline: *if Kani were wrong about this, it would be a failed check*.
+- A slow push-in to the line `*((unsigned char *)&o) - 2 == 0`, and a gold ring draws around the `2`.
+
+*Animation, slide 7-9-2 · Pause beat 2*
+- The push-in holds, with the gold ring on the `2`. The question sets: *`Option<bool>` is `None` when its byte is 2. Why 2?*
+- The countdown ring runs. Nothing moves.
+
+**Terms introduced:** `--gen-c`.
+
+---
+
+### 7.10 Layouts and logs *(rustc-hacks.md "Debugging type layout", "Enable rustc logs"; cheat-sheets.md "Debug")*
+
+**What the source covers:**
+- **Type layout:** pass `-Zprint-type-sizes` to the compiler, through `RUSTFLAGS`, to print the layout it computes. The docs' example output for `Option<bool>` is 1 byte with alignment 1. `Some` is 1 byte with field `.0` 1 byte, and `None` is 0 bytes.
+- **Logs:**
+  - `kani --debug file.rs` turns on debug logging;
+  - `KANI_LOG` gives finer control over source and verbosity, for example `KANI_LOG="kani_compiler::kani_middle=trace"`;
+  - `RUSTC_LOG` controls the Rust compiler's own logs, but its debug and trace levels need a custom `rustc` build.
+- **The reachability graph:** with `KANI_REACH_DEBUG` set, Kani writes a DOT graph of the reachability traversal, filtered to paths that end at functions whose names contain its value. This only works on debug builds.
+
+**Check:**
+- `RUSTFLAGS=-Zprint-type-sizes kani t.rs` (`dbg/ts/ts.out`) printed four lines, identical to the docs:
+  ```
+  print-type-size type: `std::option::Option<bool>`: 1 bytes, alignment: 1 bytes
+  print-type-size     variant `Some`: 1 bytes
+  print-type-size         field `.0`: 1 bytes
+  print-type-size     variant `None`: 0 bytes
+  ```
+- `kani t.rs --debug` (`dbg/debug.out`) gave 1,017 lines, 578 of them `DEBUG`. The first one is `DEBUG kani_driver::project: build compile krate="t" input="t.rs" …`.
+- `KANI_LOG="kani_compiler::kani_middle=trace"` (`dbg/log.out`) printed the hint that trace needs the `max_level_debug` feature removed, plus the debug-level lines. One of them is `DEBUG kani_compiler::kani_middle::provide run_mir_passes, def_id=DefId(0:4 ~ t[8d3a]::first)`. The video uses `=debug`, which was run too (`dbg/log_debug.out`): 144 `DEBUG kani_compiler::kani_middle…` lines, no hint, `VERIFICATION:- SUCCESSFUL`.
+- `KANI_REACH_DEBUG= kani t.rs` wrote no `.dot` file on the installed release build.
+
+**What the video says:**
+- `RUSTFLAGS=-Zprint-type-sizes kani t.rs`, and the four real lines.
+- Pause answered: `Option<bool>` is one byte, the same size as a `bool`, and `None` takes no bytes of its own. A `bool` only ever holds 0 or 1, so the compiler stores `None` in a value a `bool` can't have, 2. That's why the C tests for 2. "You can't know that from the Rust, but Kani has to: it models the bytes."
+- Logs, in one tile:
+  - `kani --debug` is the broad switch;
+  - `KANI_LOG="kani_compiler::kani_middle=debug"` narrows it to one module, with one real line shown;
+  - "the finer trace level, and the reachability graph from `KANI_REACH_DEBUG`, need a debug build of Kani itself" (padlock: *needs Kani's source*).
+
+*Animation, slide 7-10-1 · One byte, 256 values*
+- The four real `print-type-size` lines type in at the top right.
+- Beneath them, a 16 × 16 grid of small cells draws on: every value one byte can hold, 0 to 255, labelled *for example: one byte*.
+  - On "a `bool` only ever holds 0 or 1", cells 0 and 1 light blue (`false`, `true`).
+  - On "`None` takes no bytes of its own", a lilac `None` token drops into cell 2 and sits there.
+  - The other 253 cells stay grey.
+- A thin line links cell 2 to the gold-ringed `2` in a small inset of the C line from 7-9-1. Pause answered.
+
+*Animation, slide 7-10-2 · Logs*
+- **`kani --debug`:** log lines stream upward fast in a terminal, with a line counter running to 1,017 at the side.
+- **`KANI_LOG="kani_compiler::kani_middle=debug"`:** lines that don't match collapse like an accordion into hairlines. The matching lines close up into a short stack, and one real line holds still, in full: `DEBUG kani_compiler::kani_middle::provide run_mir_passes, … first`.
+- **A third tile** with the slate padlock: *trace level · the reachability graph (`KANI_REACH_DEBUG`)*, *need a debug build of Kani*. Its tiny greyed graph sketch never lights.
+
+**Terms introduced:** type layout, niche (said once as "a value the type can't have", the name shown small).
+
+---
+
+### 7.11 Talking to CBMC directly *(cbmc-hacks.md "CBMC arguments")*
+
+**What the source covers:**
+- Kani accepts common CBMC options as its own, such as `--default-unwind <n>`. For anything else there is `--cbmc-args`.
+- `--cbmc-args` switches modes: every argument after it goes to CBMC, so all of Kani's own arguments must come first. The form is `cargo kani [<kani-args>]* --cbmc-args [<cbmc-args>]*`.
+- If CBMC won't print a verification result for the options given, add Kani's `--output-format old` to turn off Kani's processing of CBMC's output.
+
+**Check:**
+- `kani loops.rs --output-format old --cbmc-args --show-loops` on 0.68: refused, "The `--cbmc-args` option is unstable and requires `-Z unstable-options` to be used."
+- `kani loops.rs -Z unstable-options --output-format old --cbmc-args --show-loops` (`show_loops.out`) printed:
+  ```
+  Loop _RNvCskxCDb1bS9oT_5loops17initialize_prefix.0:
+    file loops.rs line 11 column 5 function initialize_prefix
+  ```
+  It then ended with `Complete - 1 successfully verified harnesses, 0 failures, 1 total.`, although nothing was verified.
+- The same command without `--output-format old` (`show_loops_new.out`) made Kani panic at `kani-driver/src/cbmc_output_parser.rs:477:21`: `called Result::unwrap() on an Err value: Error("data did not match any variant of untagged enum ParserItem" …)`.
+- `loops.rs` is the source's own loop example (`docs/src/tutorial/loops-unwinding/src/lib.rs`), unchanged:
+  - `initialize_prefix(length, buffer)` returns early if `length > buffer.len()`, then runs `for i in 0..=length { buffer[i] = 0; }`;
+  - the harness has `#[kani::unwind(1)] // deliberately too low`, a buffer of 10 bytes, and `kani::assume(length <= LIMIT)`.
+
+**What the video says:**
+- The command line split at `--cbmc-args`: Kani's arguments on the left in teal, CBMC's on the right in slate. "Everything after the switch goes to CBMC. Kani's own arguments go before it." In 0.68 the switch itself needs `-Z unstable-options` (padlock).
+- Why `--output-format old` matters: shown side by side, the same `--show-loops` command with and without it. Without it, Kani tries to read a verification result that isn't there and crashes. With it, CBMC's own text comes straight through. Kani still prints "1 successfully verified harnesses" afterwards, so the video adds a small note: *ignore the summary, nothing was verified*.
+- What `--show-loops` gives: one loop, and its label. The function name is mangled, followed by `.0`, the loop's index. "That label is how you talk to CBMC about one loop. It's built from a mangled name, so it changes between builds: copy it fresh each time."
+
+*Animation, slide 7-11-1 · Talking to CBMC directly* (heavy effect: the fault beat)
+- The command sits as one long bar. At `--cbmc-args` it snaps in two:
+  - the left half, Kani's arguments, slides to a teal Kani box;
+  - the right half slides into the slate CBMC machine.
+  The orange padlock lights on `-Z unstable-options`.
+- Two terminals below run the same `--show-loops` command.
+  - **Without `--output-format old`,** the left terminal starts printing CBMC's preamble. Then Kani's parser fails, and the terminal collapses to a bright line and a dot under `tvSignalOff`. The panic text sets as a caption under the dark screen: `called Result::unwrap() on an Err value … ParserItem`.
+  - **With `--output-format old`,** CBMC's own lines come straight through on the right, ending in the loop label.
+
+*Animation, slide 7-11-2 · A label for one loop*
+- The label `_RNvCskxCDb1bS9oT_5loops17initialize_prefix.0` sits large, and braces draw under its parts:
+  - *mangled function name*, with the readable part `initialize_prefix` lit inside it;
+  - `.0`, *loop index 0*.
+- On "it changes between builds", the hash characters `CskxCDb1bS9oT` roll like a slot reel and land on different characters. The tag *copy it fresh each time* pins under it.
+- Kani's closing summary line, `1 successfully verified harnesses`, prints under the label, takes a thin strike-through, and gets the note *ignore this: nothing was verified*.
+
+**Terms introduced:** `--cbmc-args`, `--output-format old`, loop label.
+
+---
+
+### 7.12 One bound per loop *(cbmc-hacks.md "Individual loop bounds")*
+
+**What the source covers:**
+- `--default-unwind <n>` sets the bound for every loop in a harness. Using the highest bound everywhere is safe, but the solver may take longer, because every loop is unrolled that far.
+- To bound loops one at a time, get their labels with `--show-loops`, then pass CBMC `--unwindset label_1:bound_1,label_2:bound_2,…`.
+- The labels come from mangled function names and an index, so they are likely to change between versions. The method is "highly unstable".
+
+**Check:**
+- `kani loops.rs` as written (`unw_base.out`) fails, with `Failed Checks: unwinding assertion loop 0`: the `unwind(1)` is too low, as its comment says.
+- `kani loops.rs -Z unstable-options --cbmc-args --unwindset _RNvCskxCDb1bS9oT_5loops17initialize_prefix.0:12` (`unwset_12.out`):
+  - the unwinding assertion now holds;
+  - `** 1 of 52 failed`, with `Failed Checks: index out of bounds: the length is less than or equal to the given index`;
+  - `VERIFICATION:- FAILED`, in about 0.2 s.
+- `:11` gives the same result (`unwset_11.out`).
+- The failure is a real bug in the example: `0..=length` writes `buffer[length]`, so `length = 10` on a 10-byte buffer is out of bounds. The CBMC bound overrides the harness's own `#[kani::unwind(1)]` for that loop.
+
+**What the video says:**
+- `loops.rs` on screen: the function, and the harness with `#[kani::unwind(1)] // deliberately too low`. Run as is, it gives `unwinding assertion loop 0`: FAILURE. One turn isn't enough.
+- One loop, one bound: `-Z unstable-options --cbmc-args --unwindset <label>:12`.
+- **Pause beat 3:** "The loop now has twelve turns, more than it can ever take. What does Kani report?" (countdown)
+- Reveal: still `VERIFICATION:- FAILED`, but for a different reason: `index out of bounds`. With the bound out of the way, Kani reaches the real bug. `0..=length` includes `length`, so a length of 10 writes `buffer[10]`.
+- "Per-loop bounds matter when one loop needs to be deep and the rest don't: only that loop pays. But the label is a mangled name, so this is a tool for a debugging session, not something to put in a build script."
+
+*Animation, slide 7-12-1 · One bound per loop*
+- The `loops.rs` panel: `initialize_prefix` above and the harness below, with `#[kani::unwind(1)] // deliberately too low` in gold.
+- Run as is, a single red row prints: `unwinding assertion loop 0`: FAILURE.
+- The `--unwindset <label>:12` flag types into the command. A gold paper clip slides onto the `for i in 0..=length` line, and only that line, carrying the tag `:12`. The rest of the code is untouched.
+
+*Animation, slide 7-12-2 · Pause beat 3, then the real bug*
+- The question sets: *twelve turns, more than the loop can ever take. What does Kani report?* The countdown ring runs, and nothing moves.
+- Reveal: still a red FAILED, but the failed row now reads `index out of bounds`.
+- Beside it, a row of ten cells, the buffer, labelled `buffer: [u8; 10]`. With `length = 10`, an index marker steps along from 0 to 9, ticking each cell. At 10 it steps past the end onto a red dashed ghost cell, `buffer[10]`.
+- In the code, the `=` of `..=` flashes gold once.
+
+**Terms introduced:** `--unwindset`, `--default-unwind` (restated).
+
+---
+
+### 7.13 One script before every merge *(testing.md; regression-testing.md opening; cheat-sheets.md "Build", "Test")*
+
+**What the source covers:**
+- Kani is tested for two reasons:
+  1. to catch *regressions*, features that worked and stopped working after a change, by running a broad set of working tests before any change is committed;
+  2. to collect *metrics*, quantitative measures of the software.
+- `./scripts/kani-regression.sh` runs it all: the Kani test suites, Rust unit tests, Python unit tests and script-based tests. It runs on every pull request that is opened, updated or merged, so it's worth running locally first.
+- From the cheat sheet:
+  - build with `cargo build-dev`, after a `cargo clean` if `rustc` panics with "failed to lookup `SourceFile` in new context";
+  - delete the regression caches under `build/<target>/tests/`;
+  - run one suite with `cargo run -p compiletest -- --suite kani --mode kani`.
+
+**Check:**
+- `scripts/kani-regression.sh` at the commit (130 lines) runs, in order:
+  1. a CBMC and kissat version check;
+  2. the format check, `kani-fmt.sh --check`;
+  3. `cargo build-dev`;
+  4. unit tests for `cprover_bindings`, `kani-compiler`, `kani-driver`, `kani_metadata`, `compiletest` and `kani-cov`, plus the `kani` library with concrete playback and the macros;
+  5. a `TESTS` list of 15 suite/mode pairs, each run through `compiletest` with a per-test timeout, `KANI_REGRESSION_TEST_TIMEOUT`, which defaults to 2400 s;
+  6. Firecracker codegen, a `--manifest-path` check and a workspace build that must have no warnings.
+- `cargo build-dev` is an alias in `.cargo/config.toml`: `run --target-dir target/tools -p build-kani -- build-dev`.
+- Kani was not built or tested here.
+
+**What the video says:**
+- Two reasons, two words: *regressions* (it worked, a change broke it) and *metrics* (measure it, so you can tell).
+- One script runs before every change lands: `./scripts/kani-regression.sh`, with its real stages as a short pipeline:
+  - formatting;
+  - build;
+  - unit tests;
+  - fifteen test-suite runs, each test with a time limit;
+  - a codegen check on Firecracker, a real-world virtual machine monitor.
+- The 40-minute per-test cap gets one sentence: it is there so that a test that never finishes shows up as a failure with output, rather than a stuck build.
+- The cheat-sheet line to remember is `cargo clean` before `cargo build-dev` when the compiler panics about a `SourceFile`.
+- Padlock: *needs Kani's source*.
+
+*Animation, slide 7-13-1 · One script before every merge*
+- A small git graph: the `main` line runs across the screen, and a pull-request branch curves toward it. Where they would meet sits a lock cylinder drawn in cross-section, with six pin stacks:
+  - *format*;
+  - *build*;
+  - *unit tests*;
+  - *15 suite runs*, which counts up 1 to 15 as it rises;
+  - *Firecracker codegen*;
+  - *workspace, no warnings*.
+- As each stage is named, its pin rises to the shear line.
+- When all six line up, the cylinder turns, and the branch joins `main`.
+- Beside the suites pin, a small hourglass: *each test: 40 minutes at most, so a hang shows up as a failure*. The slate padlock sits on the script name. The cheat-sheet line, `cargo clean` then `cargo build-dev`, sets at the bottom.
+
+**Terms introduced:** regression, regression testing, `compiletest`.
+
+---
+
+### 7.14 Which suite a test belongs in *(regression-testing.md "Kani testing suites", "Testing stages", "Testing options")*
+
+**What the source covers:**
+- Most tests are single Rust files run as `kani file.rs <options>`. Kani extends `compiletest`, the Rust compiler's test framework, to run them, which gives it parallel runs for free.
+- The suites:
+  - `kani` passes if verification succeeds;
+  - `firecracker`, `prusti` and `smack` work the same way, on code taken from those projects;
+  - `kani-fixme` runs the ignored tests;
+  - `expected` also requires every line of a `*.expected` file to appear in the output;
+  - `ui` is like `expected`, but for warnings and other user-facing output;
+  - `cargo-kani` runs whole packages, with arguments in `Cargo.toml` and an expected file per harness;
+  - `cargo-ui` is the package version of `ui`;
+  - `script-based-pre` runs scripts and checks their output and exit codes.
+- The rule of thumb:
+  - only codegen and verification success matter, as for a pattern that used to crash: `kani` or `cargo-kani`;
+  - user-facing output: `ui` or `cargo-ui`;
+  - a specific check passing or failing: `expected`.
+- Single-file tests run in three stages:
+  1. `check`: is it valid Rust?
+  2. `codegen`: can Kani generate GOTO-C?
+  3. `verify`: CBMC's result.
+
+  A failure names the stage, as in `error: test failed: expected check success, got failure`. The older `// kani-<stage>-fail` header still works, but `expected` tests are preferred because they say which failure is expected.
+- Options for one test go in a top-of-file comment, `// kani-flags: <options>`, for example `// kani-flags: --default-unwind 4`. Package tests put them in `Cargo.toml`.
+- Exec mode, in `script-based-pre`: a directory with a `config.yml` naming `script`, an optional `expected` and an optional `exit_code` (0 if not given). The docs' example script echoes a line and exits 1.
+- Rust unit tests cover `cprover_bindings`, `kani-compiler` and `cargo-kani`. Python unit tests cover the CBMC JSON parser (out of date, see the drift list).
+
+**Check:**
+- `assert_eq.rs` is Kani's test `tests/expected/assert-eq/main.rs`:
+  ```rust
+  #[kani::proof]
+  fn main() {
+      let x = 1;
+      let y = 2;
+      assert_eq!(x + 1, y);
+      assert_eq!(x, y); //Expected failure
+      assert_ne!(x, y);
+  }
+  ```
+  Its `expected` file lists `SUCCESS` for `x + 1 == y`, `FAILURE` for `x == y` and `UNREACHABLE` for `x != y`. On 0.68 (`assert_eq.out`), those are Checks 2–4 exactly: Check 1 is overflow (`SUCCESS`), then `** 1 of 4 failed (1 unreachable)` and `VERIFICATION:- FAILED`. So a test that *fails verification* is a passing `expected` test.
+- `tests/` at the commit holds 20 suite folders. The largest are `expected` (1,255 files), `kani` (696), `script-based-pre` (509) and `ui` (350).
+- 147 files in `tests/kani` carry a `// kani-flags:` line. The most common is `-Z stubbing` (35 files), then `-Zfunction-contracts` (15).
+
+**What the video says:**
+- A shelf of suites, with each label from the real `TESTS` list. Two questions sort a new test onto the shelf:
+  - *Do you only care that it compiles and verifies?* Then `kani`, or `cargo-kani` for a package.
+  - *Do you care what it prints?* Then `expected` for check results, and `ui` for warnings and messages.
+- The `assert_eq!` test and its `expected` file side by side. Each expected line lights as the real 0.68 output matches it. "This test passes because verification fails, in exactly the way the file says."
+- Three stages a test can fail at, `check`, `codegen` and `verify`, as three gates. A failing test names its gate.
+- `// kani-flags:` at the top of a test file is how a test asks for options. The most common one in Kani's own suite is `-Z stubbing`.
+- One tile for script tests: a `config.yml` with `script`, `expected` and `exit_code`, for checks no single Rust file can express.
+
+*Animation, slide 7-14-1 · Which suite a test belongs in*
+- A test card with two punch positions in its top edge: *only compile & verify?* and *check what it prints?*
+- The column of suite names from the real `TESTS` list sets on the right, each with a thin bar for its file count. `expected` is longest at 1,255 files, then `kani` at 696.
+- Three example cards are punched, one at a time, and fed into a reader slot. Each lights its suite name as it passes:
+  - punched at the first position: `kani`;
+  - punched at the second, for check results: `expected`;
+  - punched at the second, for warnings: `ui`.
+
+*Animation, slide 7-14-2 · A test that passes because verification fails*
+- The `assert_eq!` test on the left, its `expected` file in the middle, and the real 0.68 output on the right.
+- Each expected line draws a connector to its match in the output, and both ends light: `SUCCESS`, then `FAILURE`, then `UNREACHABLE`.
+- The output's red `VERIFICATION:- FAILED` stamp lands. Beside it, a green badge pops: *test passes*.
+
+*Animation, slide 7-14-3 · Stages, flags and scripts*
+- A file folder with three tabs, *check*, *codegen* and *verify*. A failing test's folder slides in with its *check* tab red, and the real message prints: `expected check success, got failure`.
+- The top line of a test file, `// kani-flags: -Z stubbing`, lights. A small bar chart grows up from it: the most common flags across Kani's own tests, 35, then 15, then 9.
+- A last card for script tests: `config.yml`, with three keys, `script`, `expected` and `exit_code`, which tick on one by one.
+
+**Terms introduced:** test suite, `.expected` file, `kani-flags`, exec mode.
+
+---
+
+### 7.15 Fixme: a bug, written down as a test *(regression-testing.md "Fixme tests")*
+
+**What the source covers:**
+- A test whose name contains `fixme` or `ignore` is one Kani doesn't support yet: it returns the wrong verification result.
+- The `kani-fixme` suite runs only those tests, from the `kani` folder, and *expects them to fail*. A fixme test passes when it fails.
+- Contributions of fixme tests that show a bug or an unsupported feature are welcome. Ideally they comment on the expected result, the actual result and the related issues.
+- When a change makes a fixme test pass, rename it so its name no longer says `fixme` or `ignore`.
+
+**Check:**
+- At the commit, `tests/kani-fixme` is a symlink to `tests/kani`. 23 files there have `fixme` or `ignore` in their name.
+- Among them is `tests/kani/Asm/main_fixme.rs`, the same unsupported `asm!("nop")` as the cold open, in a fixme test.
+- `tests/kani/Unwind-Attribute/fixme_lib.rs`:
+  - it says "Added to fix me because there are no tests for the annotations themselves";
+  - its `main` harness asserts `1 == 2`;
+  - run on 0.68 (`fixme_plain.out`), both harnesses fail: `Complete - 0 successfully verified harnesses, 2 failures, 2 total.`
+
+  It isn't shown, because its comment is about missing tests and not a clean example.
+
+**What the video says:**
+- A test with `fixme` in its name is a known wrong answer, kept on purpose. The `kani-fixme` suite runs those and expects them to fail.
+- Callback: the cold open's `asm!("nop")` has a fixme test of its own, `Asm/main_fixme.rs`, shown with its file name.
+- "When someone teaches Kani to handle it, the test starts passing, the suite turns red, and the fix is to rename the file. A bug report you can run, which tells you when it's fixed."
+- One line for viewers: "If you find something Kani gets wrong, a small fixme test is one of the most useful things you can send."
+
+*Animation, slide 7-15-1 · Fixme: a bug, written down as a test* (callback: the blurred `asm!` block)
+- The file tab `Asm/main_fixme.rs` opens on the same blurred `asm!("nop")` block from the cold open.
+- A two-line key sets for the `kani-fixme` suite: *FAILED → ✓ · SUCCESSFUL → ✗*. The suite expects the wrong answer.
+- **Time-lapse:** a label reads *someday: Kani learns to model this*. The blur clears from the block, the run turns green SUCCESSFUL, and the `kani-fixme` suite badge turns red.
+- A text cursor walks into the file name and deletes `_fixme`, and the badge returns to green.
+- The viewer line sets: *a small fixme test is one of the most useful things you can send.*
+
+**Terms introduced:** fixme test.
+
+---
+
+### 7.16 Is Kani getting slower? benchcomp *(performance-comparisons.md; benchcomp-cli.md; benchcomp-conf.md; benchcomp-parse.md)*
+
+**What the source covers:**
+- `benchcomp`, in Kani's repository, runs several *variants* of a command on one or more benchmark suites, parses each suite's results, and emits visualizations or acts on them.
+- Example uses:
+  - compare the current and previous Kani, and exit 1 on a regression;
+  - graph performance across historical versions;
+  - compare SAT solvers, flags or environment variables.
+- Features:
+  - copies each suite into a fresh directory per variant, so build leftovers can't skew timings;
+  - parses different kinds of suite into one format;
+  - driven by one config file you can share or check in;
+  - extensible with your own parsers and visualizations;
+  - caches runs, so `benchcomp visualize` can redraw without re-running.
+- Quick start: `git worktree add new HEAD`, then `git worktree add old $(git describe --tags --abbrev=0)`, then `benchcomp --config tools/benchcomp/configs/perf-regression.yaml`. The CI config exits 1 if `success`, `solver_runtime`, `number_vccs` or similar regress, and prints a Markdown table for GitHub's CI summary.
+- The pipeline is `run`, then `collate`, then `visualize`, each also a subcommand:
+  - each suite × variant runs and is parsed to its own YAML;
+  - collate merges them into `result.yaml`;
+  - visualize draws graphs, writes Markdown or fails on regression.
+- A **variant** is a command line, a directory and an environment (with `${var}` expansion).
+- **Filters** are external commands that get the results as JSON on stdin and return YAML.
+- **Parsers** are built in (`module: kani_perf`), or any executable (`command: ./my-cool-parser.sh`) that prints YAML with a `metrics` and a `benchmarks` section, run once per variant. To contribute one, give it a `main(working_directory)` returning the dict and put it in `tools/benchcomp/benchcomp/parsers`.
+
+**Check:**
+- `tools/benchcomp/configs/perf-regression.yaml` at the commit:
+  - two variants, `kani_new` and `kani_old`, in the directories `new` and `old`, each running `scripts/kani-perf.sh` with `RUST_TEST_THREADS: "1"`;
+  - one suite, `kani_perf`, using the `kani_perf` parser;
+  - visualizations: `dump_yaml`, then `dump_markdown_results_table` with diff columns for `number_vccs` and `number_program_steps`, bold when they change by more than 10%, and % change for the runtimes, bold above 50%, then `error_on_regression`.
+- Its `solver_runtime` rule has a comment with real measurements. Over seven runs, benchmarks whose formulas were identical had old→new solver-time ratios from 0.41× to 2.41×, and one harness ranged from 38.8 s to 116.0 s. So a slowdown only counts above 4× when the VCC count, step count and solver instance size are unchanged, and above 1.5× otherwise. A harness that newly needs 10 s or more of solver time also counts.
+- `tests/perf` holds suites such as `btreeset`, `hashset`, `s2n-quic`, `smol_str`, `string` and `vec`.
+- benchcomp was not run here.
+
+**What the video says:**
+- The question: "Did this change make Kani slower?" A timing compared once is noise, so Kani has a tool for it, `benchcomp` (padlock: *needs Kani's source*).
+- Its three steps as a pipeline:
+  1. *run* each suite under each variant, in a fresh copy;
+  2. *collate* everything into one `result.yaml`;
+  3. *visualize*: a table, or exit code 1 on a regression.
+- A variant is three things: a command, a directory and an environment. The real CI config's two variants are `kani_old` (the last release, checked out with `git worktree`) and `kani_new` (the change).
+- The real threshold, as one striking fact: on identical formulas, the solver's time still swung from 0.41× to 2.41×. So the CI rule only calls a slowdown real past 4× when the formula didn't change, and past 1.5× when it did. "Measuring a solver means measuring its noise first."
+- One tile: a parser is any program that prints YAML, `metrics` then `benchmarks`, so a team can compare its own harnesses across Kani versions or solvers the same way.
+
+*Animation, slide 7-16-1 · Is Kani getting slower? benchcomp*
+- The slate padlock is on `benchcomp`.
+- **The variants:** a repository trunk splits into two worktree folders: `old` (the last release tag) and `new` (HEAD). Each folder is labelled with its three parts: command, directory, environment.
+- **Run:** each folder runs `scripts/kani-perf.sh` and produces a YAML sheet.
+- **Collate:** the two sheets slide together into one, `result.yaml`.
+- **Visualize:** the merged sheet feeds three outputs, set left to right with their real names: `dump_yaml`, `dump_markdown_results_table` and `error_on_regression`. The last one ends in the exit code `1`.
+
+*Animation, slide 7-16-2 · Measure the noise first*
+- A horizontal axis of old→new solver-time ratio, with a mark at 1×.
+- A bar for "the same formula, run again" sits on it and jitters under `whiteNoise`. The grain swells and settles, and the bar's end swings across a shaded band from 0.41× to 2.41×.
+- Two threshold lines then draw: gold *1.5× — the formula changed* and red *4× — the formula didn't*. One example bar at 3× settles under the 4× line, labelled *same formula: not called a slowdown*.
+- A last tile: a parser is any program that prints YAML. Two keys, `metrics:` and `benchmarks:`, type in.
+
+**Terms introduced:** benchmark suite, variant, regression threshold.
+
+---
+
+### 7.17 Where Kani's time goes: profiling *(profiling.md)*
+
+**What the source covers:**
+- Kani is profiled with `samply`, which samples the stack periodically to build flamegraphs.
+- Steps:
+  1. Install samply.
+  2. Build Kani with `cargo build-dev --profile profiling`: release optimisations, with debug info kept.
+  3. Put that Kani on your `PATH` and run `FLAMEGRAPH=[OPTION] cargo kani` in a crate. `driver` profiles the whole driver run; `compiler` profiles each call to Kani's compiler. The two are recorded separately because samply usually can't follow the driver's subprocess.
+- The default rate is 8000 Hz, set in `session.rs` for the compiler and in the `cargo-kani` script for the driver.
+- Run `cargo clean` just before profiling the compiler, or some of the workspace won't be recompiled.
+- Output goes to `flamegraphs/`: one driver file and one `compiler-{crate}.json.gz` per crate. `samply load` opens it in a local viewer. The `kani-compiler` process is usually at the bottom of the thread list. "Focus on subtree only" zooms in on one function.
+
+**Check:**
+- At the commit:
+  - `Cargo.toml` has `[profile.profiling]`: `inherits = "release"`, `debug = true`, `strip = "none"`, `lto = "off"`;
+  - `scripts/cargo-kani` sets `FLAMEGRAPH_SAMPLING_RATE=8000`, and with `FLAMEGRAPH=driver` runs `samply record … -o flamegraphs/driver-<date>.json.gz --save-only`;
+  - `kani-driver/src/session.rs` reads the `FLAMEGRAPH` variable.
+- samply was not run here.
+
+**What the video says:**
+- benchcomp says *whether* Kani got slower, and a profiler says *where*.
+- Recipe in four lines (padlock: *needs Kani's source*):
+  1. build with the `profiling` profile (release speed, debug symbols kept);
+  2. `cargo clean`;
+  3. `FLAMEGRAPH=compiler cargo kani` (or `=driver`);
+  4. `samply load flamegraphs/….json.gz`.
+- A flamegraph explained in one sentence: each bar is a function, its width is the share of time, and the functions it calls sit on top of it. "Focus on subtree only" zooms in on one bar.
+- Why two settings: the driver starts the compiler as a separate process, and the profiler can't follow it across, so each is measured on its own.
+
+*Animation, slide 7-17-1 · Where Kani's time goes: profiling*
+- The slate padlock is on the four-line recipe, which sets at the left.
+- A flamegraph builds from the bottom on the right, labelled *for example*. Sample dots, *8000 a second*, land on the stacks, and each bar widens as its dots arrive. Callers sit at the bottom and callees on top.
+- "Focus on subtree only": `vignette` darkens everything outside one subtree, and that subtree then widens to fill the frame.
+- **Why two settings:** two process lanes, *driver* and *compiler*, with a dotted spawn arrow between them. A small probe icon travels along the driver lane and stops at the process boundary, unable to cross.
+
+**Terms introduced:** profiler, flamegraph, sampling rate.
+
+---
+
+### 7.18 Built on the Rust compiler *(rustc-hacks.md)*
+
+**What the source covers:**
+- Kani is built on `rustc`. Its crates aren't on crates.io and need bootstrapping, so they aren't declared in Kani's `Cargo.toml`.
+- **Editor support:**
+  - **VS Code:** set `rust-analyzer.rustc.source` to `"discover"`, and the workspace symbol search scope to include dependencies. Mark the crates that use `rustc` with `[package.metadata.rust-analyzer] rustc_private=true`, and install `rustc-dev` with `rustup`.
+  - **Debugging in VS Code:** use the CodeLLDB extension, with a snippet at the start of `main` that asks VS Code to attach to the current process. Nightly pretty-printing is poor; the docs' note dates from June 2022.
+  - **RustRover / CLion:** add optional path dependencies on the `rustc` crates, plus a feature that enables them, and toggle it in the IDE. Roll this back before opening a PR.
+  - **Emacs:** lsp-mode, rust-mode and rust-analyzer, with `lsp-rust-analyzer-rustc-source` pointing at the matching `rustc`'s `Cargo.toml`. Optional flycheck, company and clippy. TRAMP remote use is unstable.
+- **A custom `rustc`,** for verbose logs, a debug build to step through, or testing changes:
+  1. start from the commit matching the workspace's `rustc --version`;
+  2. clone and build stage 2 (`./configure …; ./x.py build -i --stage 2`);
+  3. `rustup toolchain link custom-toolchain build/<target>/stage2`, and copy the tools into it;
+  4. `rustup override set custom-toolchain`, then `cargo clean` and `cargo build-dev`.
+
+**Check:**
+- `rust-toolchain.toml` at the commit pins `channel = "nightly-2026-11-23"` with `rustc-dev` among its components.
+- `kani-dependencies` pins CBMC 6.11.0, kissat 4.0.1 and z3 5.3.3 (macOS).
+- The installed 0.68.0's generated C refers to `nightly-2026-08-21` in a library path (`dbg/…demangled.c`). Each release pins its own nightly.
+- Nothing here was run.
+
+**What the video says:**
+- Kani is a plug-in to the Rust compiler, not a separate parser. It uses the compiler's own crates, which aren't published on crates.io, so Kani pins one exact nightly toolchain (the real line from `rust-toolchain.toml`).
+- What that costs a developer, as three short tiles:
+  - *your editor needs telling:* rust-analyzer has to be pointed at the compiler's source (`rustc.source = "discover"`, `rustc_private = true`);
+  - *a debugger has to attach:* a few lines at the top of `main` ask the editor to attach to the running Kani;
+  - *you may need your own compiler:* build `rustc` stage 2 at the same commit, link it as a toolchain, and override it for the Kani workspace.
+- Padlock: *needs Kani's source*. Editor config text is not shown line by line.
+
+*Animation, slide 7-18-1 · Built on the Rust compiler*
+- A wide, heavy slab, *the Rust compiler's crates (not on crates.io)*, with a small teal Kani block standing on top of it.
+- As the narration says Kani pins one exact nightly, `longShadows` throws the slab's long shadow across the Kani block. A tag types on: `channel = "nightly-2026-11-23"`.
+- Three tiles rise from below, one at a time:
+  - *your editor needs telling:* `rustc.source = "discover"`, `rustc_private = true`;
+  - *a debugger has to attach:* a small "attach" arrow from an editor window to a running Kani;
+  - *you may need your own compiler:* stage 2 → `rustup toolchain link` → `rustup override`.
+- The slate padlock is on all three.
+
+**Terms introduced:** `rustc_private`, toolchain pin, stage 2 build.
+
+---
+
+### 7.19 StableMIR: a stable door into the compiler *(stable-mir.md)*
+
+**What the source covers:**
+- Kani works with the Rust compiler team on *StableMIR*, a stable API for third-party tools. Kani already uses the new APIs, though they aren't stable yet.
+- They live in the compiler crate `rustc_public`, kept close to the internal interfaces but cleaner:
+  1. the compiler context (`TyCtxt`) is hidden, cached thread-locally, so StableMIR code must run inside a `run` call;
+  2. `DefId` is split into specific types, such as `FnDef` and `StaticDef`;
+  3. methods move from `TyCtxt` onto types: `TyCtxt.instance_mir` becomes `Instance::body`;
+  4. `Instance::body` comes already instantiated (monomorphised), with types resolved and constants evaluated.
+- **Performance:** `Ty` is just an identifier, and `TyKind` is built on demand by `Ty::kind` and not cached, so callers should cache it themselves. The first experiments showed a small penalty, with no effect on overall compile time.
+- **Bridging:** `rustc_internal::internal()` and `rustc_internal::stable()` convert both ways. They are in `rustc_public_bridge`, are not planned for stabilisation, and may be incomplete. Don't call anything else in that crate except `run`.
+- **Read-only:** use StableMIR to get information, not to create or modify items; that may cause an internal compiler error.
+- **Naming:**
+  - when names clash, add `Stable` or `Internal`;
+  - a migrated module defaults to stable names, and an unmigrated one adds `Stable` to stable items;
+  - for example, `codegen_ty(&mut self, Ty)` and `codegen_ty_stable(&mut self, TyStable)`.
+
+**Check:**
+- At the commit:
+  - `codegen_ty` is in `codegen/typ.rs` (line 585);
+  - `codegen_ty_stable` is in `codegen/ty_stable.rs` (line 24);
+  - of the compiler's 81 source files (`kani-compiler/src`), 62 have a `use rustc_public::` line and 48 a `use rustc_middle::` line;
+  - `rustc_internal::internal`/`stable` appear 243 times.
+- Nothing was run.
+
+**What the video says:**
+- The problem: Kani reads the compiler's internal data structures, and those change with every nightly. That's why Kani pins a nightly, and why moving it forward is work.
+- StableMIR is a public, stable interface to the same information, built with the compiler team. Kani has been moving onto it, and at the commit read both interfaces live side by side.
+- Three differences, as before/after pairs:
+  - `tcx.instance_mir(…)` becomes `instance.body()`, so methods live on the thing they describe;
+  - one `DefId` for everything becomes `FnDef`, `StaticDef` and the rest, so the type says what it is;
+  - `Ty` is an ID and `TyKind` is fetched on demand: "cheap to pass around; ask for details only when you need them, and keep them".
+- Bridging: `internal()` and `stable()` convert either way, and StableMIR is read-only.
+- Naming, with the real pair: `codegen_ty` and `codegen_ty_stable`.
+
+*Animation, slide 7-19-1 · StableMIR: a stable door into the compiler*
+- The compiler is drawn as a wall with two doors.
+  - The left door, *internal API*, has a surface that wavers under `noiseDisplacement`. A nightly date above it ticks forward, and on each tick the shapes of its labels shift.
+  - The right door, *StableMIR (`rustc_public`)*, stays perfectly still.
+- Kani's wires run from the Kani block to both doors. Two counters set on the wires: *62 files* on the stable door and *48* on the internal one: *both, side by side*.
+
+*Animation, slide 7-19-2 · What changes*
+- Three before/after rows. In each, the left expression slides right and morphs character by character into its counterpart:
+  - `tcx.instance_mir(…)` becomes `instance.body()`;
+  - one `DefId` splits into three type tokens: `FnDef`, `StaticDef`, …;
+  - a small `Ty` token, an ID, unfolds into a `TyKind` card on demand. The card drops into a cache box marked *keep it*.
+- A two-way arrow, `internal()` ⇄ `stable()`, links the two doors. A pencil icon beside StableMIR greys out: *read-only*.
+- `codegen_ty` and `codegen_ty_stable` align one above the other, with the suffix `_stable` lit.
+
+**Terms introduced:** StableMIR, `rustc_public`, monomorphisation (said as "with the generic types filled in").
+
+---
+
+### 7.20 The workbench in one page *(cheat-sheets.md "CBMC", "Git")*
+
+**What the source covers:**
+- **CBMC directly, from C:**
+  - `goto-cc file.c -o file.out`;
+  - `goto-instrument --print-internal-representation file.out`, or `cbmc --show-symbol-table --json-ui`, or `cbmc --show-goto-functions`;
+  - recover C with `goto-instrument --dump-c`.
+- **Git:**
+  - Kani merges pull requests by *squash and merge*: the PR title becomes the commit message, and its commits become a bulleted body that can be edited at merge time, so "typo fix" commits don't matter;
+  - add your fork as a remote;
+  - reset everything, submodules included;
+  - merge `origin/main` into a PR branch rather than rebase, since squashing makes the extra merge harmless;
+  - check out a PR locally with `git fetch origin pull/$ID/head:pr/$ID`;
+  - push to someone else's PR;
+  - `git grep`;
+  - move a commit made to `main` by mistake onto a branch.
+
+**Check:** these are standard `git` and CBMC tools, shown as the docs give them. Not run here: no source checkout was built, and there is no C example.
+
+**What the video says:**
+- One summary card, grouped, each line a command with its purpose. Padlock: *needs Kani's source* where it applies.
+  - *Build and test:*
+    - `cargo build-dev`;
+    - `./scripts/kani-regression.sh`;
+    - `cargo run -p compiletest -- --suite kani --mode kani`.
+  - *See what Kani sees:*
+    - `--keep-temps`;
+    - `RUSTFLAGS=--emit=mir`;
+    - `-Z unstable-options --gen-c`;
+    - `RUSTFLAGS=-Zprint-type-sizes`;
+    - `--debug` and `KANI_LOG`.
+  - *Talk to CBMC:*
+    - `-Z unstable-options --output-format old --cbmc-args --show-loops`;
+    - `--unwindset <label>:N`.
+  - *Contribute:* squash and merge, so the PR title is the commit message, and "typo fix" commits disappear.
+
+*Animation, slide 7-20-1 · The workbench in one page*
+- A blank page with four group headers: *Build and test*, *See what Kani sees*, *Talk to CBMC*, *Contribute*.
+- Each command flies into its group from a thumbnail of the slide where it was shown. The thumbnails flash up briefly around the page edge, then fade. Each line keeps its small padlock from the legend.
+- The last group fills with one line, *squash and merge: the PR title is the commit message*. Nothing else moves.
+
+**Terms introduced:** squash and merge.
+
+---
+
+### 7.21 Outro *(no new source)*
+
+**What the source covers:** a summary of the section.
+
+**Check:** none.
+
+**What the video says:**
+- Recap in four lines:
+  - *the rule:* no false negatives. Refuse to compile, crash with a message, or fail the check, but never say SUCCESSFUL on a guess;
+  - *seeing what Kani sees:* kept files, MIR, generated C, type layouts, logs, and CBMC's own options down to one loop's bound;
+  - *keeping it honest:* one regression script before every merge, suites sorted by what a test cares about, and fixme tests as runnable bug reports;
+  - *keeping it fast and current:* benchcomp tuned to solver noise, flamegraphs, and a move onto StableMIR.
+- One-line answer: **A verifier earns your trust the same way your code does: it's tested, it's measured, and when it can't be sure, it says so.**
+- Card: Model-Checked Rust · video 7.
+
+*Animation, slide 7-21-1 · Outro* (callback: the back of the stamp, from 7-1-3)
+- The report card from the back of the stamp returns, with its three empty boxes: *tested · measured · sound*.
+- The four recap lines set one at a time beside it. As each is read, a box ticks:
+  - *the rule* ticks **sound**;
+  - *seeing what Kani sees* adds a fourth, smaller line on the card, *seen*, and ticks it;
+  - *keeping it honest* ticks **tested**;
+  - *fast and current* ticks **measured**.
+- The answer line sets in white under the card, then the card: Model-Checked Rust · video 7.
+
+**Terms introduced:** none.
+
+---
+
+## Part 8. Limitations: what a verdict assumes, what Kani checks and doesn't, unsupported features, overrides, and two questions *[docs `limitations.md`, `soundness.md`, `undefined-behaviour.md`, `rust-feature-support.md`, `rust-feature-support/intrinsics.md`, `rust-feature-support/unstable.md`, `overrides.md`, and `faq.md`; not in the printed PDF]*
+
+**Video:** "On One Condition" *(working title)* — video 8 · 12:14 · 27 slides · pause beats: 3
+- §8.1: two `&mut` to the same `u32`, which Rust calls undefined behaviour. Does Kani flag it?
+- §8.9: `assert!(1.0_f64.sin() > 0.8)`, which is true when run. What does Kani say?
+- §8.11: a `#[track_caller]` function asks for its caller's line. Will the harness verify?
+
+**Source.** The sixth section, Limitations, follows Developer documentation. It has seven pages, 682 lines of Markdown, and two of them are mostly tables:
+- `rust-feature-support.md`: 202 lines, a 90-row table against the Rust Reference;
+- `intrinsics.md`: 279 lines, 222 compiler intrinsics and 21 platform intrinsics.
+
+The book's last page, the **FAQ** (`faq.md`, 59 lines, two questions), is too short for a video of its own, so it closes this one as a labelled epilogue (§8.17) that can be cut cleanly. The text was read from `source/docs/` (model-checking/kani commit 02261a0, 2026-11-30). The section's overview names only three of its pages; `soundness.md` sits among them in the table of contents and is the most useful page for users.
+
+**Check setup.** Every claim a user could test was run with Kani 0.68.0 (CBMC 6.11.0), one small file per claim, in `/private/tmp/claude-502/s/466989949776/scratchpad/kani/check/part8/`. Each run is recorded in its `.out` and capped with `../part6/bin/to`. The Kani repository at the same commit (scratchpad `kani/repo/kani`) was read for anything the docs refer to: the `sin` model's own test, and the driver's property list. All code on screen is from these files, or quoted from the docs and labelled.
+
+**Where the source and the tool disagree.** These are the most drift of any part, because the pages are partly lists that age. The video follows the tool and says so where it matters.
+1. **Memory leaks are not checked by default.** `soundness.md` lists "Memory leaks" among the default checks.
+   - `leak.rs` (`std::mem::forget(Box::new(7u32))`) gives `VERIFICATION:- SUCCESSFUL`.
+   - Only `-Z unstable-options --cbmc-args --memory-leak-check` reports it (`leak_cbmc.out`: `Failed Checks: dynamically allocated memory never freed`).
+   - The driver at the commit has a description for CBMC's `memory-leak` property (`cbmc_property_renderer.rs`), but nothing passes the check.
+2. **`--no-overflow-checks` doesn't silence integer overflow.** `soundness.md` says each default check "can be individually disabled with `--no-XXX-checks`". But `overflow_no.out` (`a + b` on two `u8`) still fails with `attempt to add with overflow`. That check is Rust's own overflow panic, and Kani compiles with overflow checks on and requires them (it refuses to compile without them).
+3. **Global assembly is an error, not a warning.**
+   - `soundness.md` says `global_asm!` "is ignored with a warning".
+   - `rust-feature-support.md` says Kani "aborts execution", and the tool agrees (`globalasm.out`): "Crate globalasm contains global ASM, which is not supported by Kani. Rerun with `-Z unstable-options --ignore-global-asm` to suppress this error (**Verification results may be impacted**)."
+4. **Concurrent code doesn't always "compile as sequential".** `thread::spawn` (`thread.out`) still crashes the compiler in 0.68: `thread 'rustc' panicked at kani-compiler/src/intrinsics.rs:243:17`. Atomics do compile, as the docs say (`atomic.rs`: `fetch_add` then `load`, `SUCCESSFUL`).
+5. **`sqrt` is exact now.** `rust-feature-support.md` lists `sqrt` as over-approximated, along with `sin` and `cos`. But `sqrt3.rs` proves `2.0_f64.sqrt()` lies between 1.414 and 1.415, and `sin` still behaves as described (§8.9).
+6. **Two "No" rows are out of date.**
+   - "Dereferencing unaligned raw pointers: No": `unaligned.out` fails with `misaligned pointer dereference: address must be a multiple of its type's alignment`, and `soundness.md` lists misaligned pointers as checked.
+   - The intrinsic `drop_in_place: No`: `dropinplace.out` drops a `Vec` in place and verifies.
+7. **A note on the `sin` model.** The docs say `sin`/`cos` "basically return a nondeterministic value between -1 and 1". Kani's own test (`tests/kani/Intrinsics/Math/Trigonometry/sinf64.rs`) adds one exception: 0.0 returns 0.0. So `sin(0.0) == 0.0` verifies (`sin2.out`), and the demonstration uses 1.0 instead.
+
+**The spine.** Every earlier video ended on a verdict. This one is about the fine print under it. `SUCCESSFUL` means "no failing check was found", and that rests on three conditions:
+- the program has no undefined behaviour Kani doesn't check for;
+- every unwinding assertion passed;
+- the features the program uses are ones Kani models faithfully.
+
+The video moves in four steps:
+1. **What Kani checks**, by default and opt-in, each shown failing on a tiny real harness.
+2. **What it doesn't, and why that matters:** undefined behaviour voids the whole program's meaning, and with it the verdict.
+3. **How Kani handles what it can't model:**
+   - over-approximation, which is sound but can cry wolf;
+   - `assert(false)` for unsupported constructs;
+   - errors for what it can't contain at all;
+   - overrides for what it models on purpose.
+4. **Two questions people ask,** and the answer line: *a verdict is true on one condition: that nothing in the code is outside what Kani models.*
+
+**Standalone and tone.**
+- The video never says "this chapter", "the soundness page" or "the table below". It says "Kani's documentation keeps a list" at most once, without a pointer.
+- Issue numbers are not shown.
+- Where a doc claim is out of date, the video shows what 0.68 does and adds one line: *Kani's own list says otherwise; the tool is what counts.*
+- The aliasing example, the `sin` example, the `track_caller` example and the other small harnesses are invented for the video and labelled *for example*. The FAQ's `Rating` code is the docs' own.
+
+**Animation (added 2026-12-10).** Written for Remotion, like Parts 6 and 7. Each section is one to three slides, 27 in all, and each slide's animation sits directly under its beat as *Animation, slide 8-x-y · …*.
+- **One animation per slide,** each showing what the narration is on, and no device used twice in this video. Restraint follows `REMOTION_GUIDE.md` §11: one moving idea at a time, only while it's talked about, and nothing moves during a countdown.
+- **Devices already used elsewhere were checked and avoided:**
+  - Part 7's acetate sheets, fuse box, tumbler lock, punch cards, value grid, pipeline strip, key ring and stamp flip;
+  - Part 6's card deal, ladder, byte strip, codebase map and race lanes;
+  - Verified Rust 8's asterisks and footnotes, for exclusions;
+  - dominoes, the return-address label, and carved or engraved text (Part 3).
+- **Recurring elements** (deliberate):
+  - from the series: the role colours and the gutter bars, the CBMC machine and its verdict stamps, the orange padlock on `-Z` flags, and the countdown ring;
+  - **the verdict plinth**, this video's own. The green `VERIFICATION:- SUCCESSFUL` stamp stands on a small plinth. Each condition the video names adds one labelled pillar under it, six in all:
+    1. *no unchecked UB*;
+    2. *bounds held*;
+    3. *nothing unsupported reached*;
+    4. *no maths false alarm*;
+    5. *not hidden by an override*;
+    6. *sequential*.
+
+    The plinth appears in 8-1-3, docks small in the bottom-right corner, and gains a pillar each time a condition is named. 8-16-1 brings it back full size, and in 8-7-1 its ground melts.
+- **Heavy effects,** each used once and for one meaning, from the least-used end of the ledger (three earlier uses each), none shared with Parts 6 or 7:
+  - `shine` (8-1-2: the polished-looking SUCCESSFUL on undefined code);
+  - `vibrance` (8-5-1: turning a check on brings hidden colour up);
+  - `liquidContours` (8-7-1: a program with UB loses its meaning);
+  - `contrast` (8-9-2: `sin`'s sharp value washed into a grey band);
+  - `gridlines` (8-10-1: the Rust Reference laid out as a grid);
+  - `lightning` (8-12-1: Kani's compiler crashing on `thread::spawn`, the video's one fault beat);
+  - `dropShadow` (8-14-1: an override hovering over the code it replaces).
+- Invented harnesses carry *for example*. The FAQ's `Rating` code and every printed output are real.
+
+**Storyboard (2026-12-10).** Built as a Remotion project in `part8/video`, on the Part 7 kit. The narration is in `src/script.mjs`, one scene per slide (S0001–S0405). This video's own pieces (the plinth and the real code from `check/part8`) are in `src/motifs8.tsx`. The voice's forms go through `src/spoken.mjs`, which adds u32, NaN, ABI, and `(true)`/`(false)` read as words. The stills and narration are in `part8/storyboard/index.html`: 27 scenes in five parts (Cold open, What gets checked, What gets modelled, Refused and replaced, Close), about 13:10 estimated from the script, with no audio yet. Where the storyboard differs from the animation text below:
+- **The pillar order** follows the order the narration names the conditions: UB, bounds, maths, unsupported, sequential, override.
+- **8-1-3:** the plinth docks as soon as the title appears.
+- **8-2-1:** the four Polaroids sit in a row.
+- **8-5-1:** `vibrance` runs from muted (-0.55) to vivid (+0.9) as the flag goes on.
+- **8-7-1:** `liquidContours` is a pattern generator, so the code panel fades under a contour field rather than bending. A strip of the same field ripples under the plinth's base.
+- **8-9-2:** the stub trap is drawn in a magnified inset around 0.84, with the platform ticks labelled *for example*.
+- **8-11-2:** the report rows are the real check names (`Location::<'_>::line.pointer_dereference.1`–`6`).
+- **8-16-1:** instead of thumbnails, each lit pillar lists its condition with a fading *from: <slide title>* line.
+- **8-18-1:** each recap line lights a group of pillars.
+
+**Video (2026-12-10).** `part8/out/on-one-condition.mp4`, 12:14, 1920×1080. It was voiced by Clyde on eleven_v4: 10,233 characters, plus 561 to redo S0303, where Kani first came out as "Kane".
+- **Speech-to-text check:** after the redo, only spelling differences against the script (Kani heard as "connie" or "carny", British spellings, numbers as digits).
+- **Captions:** they map the voice's spellings back to written forms (Kani, u32, NaN, ABI, `kani::assume(false)`, `kani::cover!(true)`).
+- **Full-size frame check:** every cue and scene end (128 frames) at the voiced timing; nothing needed changing. The storyboard was rebuilt from the voiced timing.
+- It plays from `part8/deck/` (chapters, captions, thumbnail) and is in the viewer as Part 8.
+
+---
+
+### 8.1 Cold open *(soundness.md, "What Kani Does NOT Check"; example invented)*
+
+**What the source covers:**
+- Kani does not detect pointer aliasing violations (Stacked Borrows / Tree Borrows). It doesn't track reference lifetimes or enforce Rust's aliasing rules.
+- If an aliasing violation causes a memory-safety or assertion failure, Kani detects the symptom but not the cause.
+
+**Check:** `alias.rs` ran on 0.68 (`alias.out`): `** 0 of 35 failed`, `VERIFICATION:- SUCCESSFUL`.
+```rust
+#[kani::proof]
+fn two_mut_refs() {
+    let mut x = 0u32;
+    let p = &mut x as *mut u32;
+    let a = unsafe { &mut *p };
+    let b = unsafe { &mut *p };
+    *a += 1;
+    *b += 1;
+    assert!(x == 2);
+}
+```
+Two live `&mut` to the same place is undefined behaviour in Rust, though this program happens to compute 2.
+
+**What the video says:**
+- The harness, labelled *for example*. Two mutable references to one `u32`, made through a raw pointer, both used.
+- "Rust's rules say this program has undefined behaviour: two live mutable references to the same place."
+- **Pause beat 1:** "Does Kani flag it?" (countdown)
+- Reveal: `VERIFICATION:- SUCCESSFUL`, 35 checks, none failed. The aliasing rule isn't one of them.
+- "That's not a bug in Kani. It's a limit, written down. Every verdict Kani gives comes with conditions. This video is about reading them."
+- Title card: **On One Condition** · Model-Checked Rust · video 8.
+
+*Animation, slide 8-1-1 · Two mutable references*
+- The harness types in, labelled *for example*, with gutter bars teal.
+- A small box labelled `x: u32` sits right of the panel. As `let a` and `let b` appear, one arrow draws from each line to the same box: two arrows, one target, both amber.
+- On "Rust's rules say", a tag pins beside the box: *two live `&mut` to one place = undefined behaviour*.
+
+*Animation, slide 8-1-2 · Pause beat 1, then the answer* (heavy effect)
+- The question sets, *Does Kani flag it?*, and the countdown ring runs. Nothing moves.
+- Reveal: a terminal prints `** 0 of 35 failed`, and the green SUCCESSFUL stamp lands. A `shine` sweep glints across the stamp once: it looks spotless.
+- The two amber arrows from 8-1-1 stay drawn beside it, unchanged.
+
+*Animation, slide 8-1-3 · Title: the plinth*
+- The SUCCESSFUL stamp lifts, and a stone plinth slides in under it, empty, with room for pillars. A thin gold line traces the plinth's base: *every verdict stands on conditions*.
+- The title sets above: **On One Condition** · Model-Checked Rust · video 8.
+- Stamp and plinth shrink into the bottom-right corner, where they stay as the recurring plinth with no pillars yet.
+
+**Terms introduced:** undefined behaviour (UB), aliasing.
+
+---
+
+### 8.2 What to carry in *(refresher; no source pages)*
+
+**What the source covers:** nothing new.
+
+**Check:** snippets from `overflow.out`, `assume_false.out` and `check/part7/asm_reach.out`.
+
+**What the video says:** four tiles.
+1. *A harness* checks a function for every input from `kani::any()`.
+2. *Checks:* Kani adds checks of its own (overflow, bounds, pointers, panics), and each comes back `SUCCESS`, `FAILURE`, `UNREACHABLE` or `UNDETERMINED`.
+3. *Bounded:* loops unroll up to a limit, and an *unwinding assertion* fails if the limit was too low.
+4. *Unsupported constructs:* where Kani can't model a line, it puts a failing check in its place, which only matters if a harness can reach it.
+
+*Animation, slide 8-2-1 · What to carry in: four Polaroids*
+- Four Polaroid frames drop onto the frame, slightly rotated. Each develops, fading from blank grey into its picture, as its tile is named:
+  1. a harness line with `kani::any()`;
+  2. four status chips;
+  3. a loop with *unwinding assertion* in red;
+  4. a line reading *not currently supported* in amber.
+- Once all four have developed, nothing moves.
+
+**Terms introduced:** none new.
+
+---
+
+### 8.3 Two kinds of limit *(limitations.md)*
+
+**What the source covers:**
+- Like other tools, Kani has limitations. Some are inherent, coming from the techniques it is built on, or from the undecidability of the properties it tries to prove. Others are a matter of time and effort, such as specific unsupported Rust features.
+- What follows covers undefined behaviour, the current support for Rust features, and overrides.
+
+**Check:** none (no code).
+
+**What the video says:**
+- Two piles:
+  - *inherent:* bounded model checking, undecidable properties, and undefined behaviour;
+  - *not yet:* features not modelled, gaps in checks, and stale lists.
+- "The first pile won't change. The second changes with every release, so this video shows what Kani 0.68 actually does, and says where Kani's own lists have fallen behind."
+
+*Animation, slide 8-3-1 · Two kinds of limit*
+- **Left, *inherent*:** the items print straight into the dark ground in heavy type, *bounded model checking*, *undecidable properties*, *undefined behaviour*, as if they were part of the floor.
+- **Right, *not yet*:** a blackboard with the same kind of list in chalk, *features not modelled*, *gaps in checks*, *stale lists*.
+- On "changes with every release", an eraser wipes one line on the board, and a chalk tag, *Kani 0.68: tested*, writes itself in the corner.
+
+**Terms introduced:** inherent limitation, undecidable (said as "no tool can decide it for every program").
+
+---
+
+### 8.4 What Kani checks by default *(soundness.md, "Enabled by default")*
+
+**What the source covers:**
+- On by default:
+  - arithmetic overflow (add, sub, mul, div, rem, shift, negation);
+  - division by zero (integer and float);
+  - pointer dereference validity: null, dangling, deallocated or dead, out of bounds, misaligned;
+  - array and slice bounds;
+  - panics: `assert!`, `unwrap()`, `expect()`, `panic!()`, `unreachable!()` and any other panic path;
+  - shift distance: negative, or past the bit width;
+  - float-to-integer conversion of non-finite values;
+  - memory leaks.
+- Each "can be individually disabled with `--no-XXX-checks` flags".
+
+**Check:**
+- `shift.rs` (`1u32 << s` for any `s`): `attempt to shift left with overflow`, FAILED.
+- `float2int.rs` (`f.to_int_unchecked::<i32>()` for any `f32`): two failures, "attempt to convert a non-finite value to an integer" and "… a value out of range of the target integer".
+- `unaligned.rs` (reading a `u32` at byte offset 1): `misaligned pointer dereference: address must be a multiple of its type's alignment`.
+- `leak.rs`: **SUCCESSFUL**. There is no leak check by default; see drift 1. `--cbmc-args --memory-leak-check` turns it on.
+- `overflow_no.rs` with `--no-overflow-checks`: still `attempt to add with overflow` (drift 2).
+- Flags in `kani --help` (0.68): `--no-default-checks`, `--no-memory-safety-checks`, `--no-overflow-checks`, `--no-undefined-function-checks`, `--no-unwinding-checks`.
+
+**What the video says:**
+- A checklist of the default checks. Three of them are shown failing on three-line harnesses (shift, float to int, misaligned read), each with its real one-line failure.
+- One row in the list gets a correction: *memory leaks*. On 0.68 a forgotten `Box` verifies. Leak checking is real, but you have to ask CBMC for it: `-Z unstable-options --cbmc-args --memory-leak-check` reports "dynamically allocated memory never freed".
+- The off switches: the five `--no-…-checks` flags. One caution: integer overflow is Rust's own check, compiled into the code, so `--no-overflow-checks` doesn't make `a + b` overflow go away.
+
+*Animation, slide 8-4-1 · Default checks, firing*
+- The default-check list builds down the left side, eight rows.
+- On the right, three tiny harness cards (*for example*) each have a small smoke alarm mounted above them. As each runs, its alarm's light blinks red, and its real one-line failure prints under the card:
+  - shift → `attempt to shift left with overflow`;
+  - float to int → `…non-finite value to an integer`;
+  - misaligned read → `misaligned pointer dereference…`.
+- The matching row in the list ticks as each alarm fires.
+
+*Animation, slide 8-4-2 · One correction, and the off switches*
+- The *memory leaks* row gets a gold correction tag, *only on request*.
+- A tiny `Box` card floats up and away from its harness (`mem::forget`). No alarm sounds, and the run prints SUCCESSFUL.
+- Then `--cbmc-args --memory-leak-check` types on, with the orange padlock. The run repeats, and a fourth smoke alarm blinks: `dynamically allocated memory never freed`.
+- **The off switches:** five toggle switches labelled with the `--no-…-checks` flags. The overflow toggle flips off, but the `a + b` card's alarm still blinks red, under the note *Rust's own check: compiled in*.
+
+**Terms introduced:** default checks.
+
+---
+
+### 8.5 Checks you turn on *(soundness.md, "Opt-in (unstable)"; rust-feature-support.md, "Uninitialized memory")*
+
+**What the source covers:**
+- `-Z valid-value-checks`: values must meet their type's validity rules (`bool` is 0 or 1, `char` is a valid scalar value, enum discriminants are in range). Writing invalid bytes isn't reported by itself; reading them as that type is. It tracks one byte, chosen nondeterministically, per harness.
+- `-Z uninit-checks`: memory must be initialised before it is read through pointers. Partial and experimental.
+- Without the flag, `kani::any()` only ever produces valid values, but a `transmute` to an invalid value (such as `0` into `NonZeroU32`) isn't caught.
+
+**Check:**
+- `nonzero2.rs` (`let _n: NonZeroU32 = unsafe { transmute(0u32) };`):
+  - plain: `** 0 of 0 failed`, **SUCCESSFUL**;
+  - with `-Z valid-value-checks` (`nonzero2_vv.out`): `Undefined Behavior: Invalid value of type std::num::NonZero<u32>`, FAILED.
+- `uninit2.rs` (read a `u32` from a fresh `alloc(Layout::new::<u32>())`):
+  - plain: SUCCESSFUL;
+  - with `-Z uninit-checks` (`uninit2_z.out`): `Undefined Behavior: Reading from an uninitialized pointer of type *mut u32`, FAILED.
+- A first attempt through `MaybeUninit::uninit()` (`uninit_z.out`) failed for a different reason: "Interaction between raw pointers and unions is not yet supported." That shows what "partial" means. It is not shown.
+
+**What the video says:**
+- Two before/after pairs. Each is the same harness, run twice, with the verdict changing when the flag goes on:
+  - a zero transmuted into a `NonZeroU32`;
+  - a read from fresh, never-written memory.
+- Both are padlocked `-Z`, unstable, with the docs' own warning that they may change.
+
+*Animation, slide 8-5-1 · `-Z valid-value-checks`* (heavy effect)
+- The harness `transmute(0u32)` into `NonZeroU32` runs plain, and a green SUCCESSFUL appears. The frame's colours are slightly muted.
+- The flag types on with its orange padlock. As the run repeats, `vibrance` swells the whole frame's colour, and the value `0` inside the `NonZeroU32` box glows red: `Undefined Behavior: Invalid value of type NonZero<u32>`. Then the stamp turns red.
+
+*Animation, slide 8-5-2 · `-Z uninit-checks`*
+- A freshly allocated `u32` is drawn as four byte cells filled with grey static and a "?" each: never written.
+- The read arrow from `let v = *p` reaches the cells, and the plain run is green.
+- With the flag on, the same arrow turns red where it touches the static: `Reading from an uninitialized pointer of type *mut u32`.
+
+**Terms introduced:** valid value, uninitialised memory.
+
+---
+
+### 8.6 What Kani doesn't check *(soundness.md, "What Kani Does NOT Check"; undefined-behaviour.md, list)*
+
+**What the source covers:** not detected, or detected only as a symptom:
+- data races (sequential code only);
+- aliasing violations, and mutation of immutable data: no tracking of reference lifetimes, so caught only if they cause an observable failure;
+- incorrect inline assembly (not supported);
+- ABI violations and code compiled for platform features the platform lacks (Kani relies on `rustc`);
+- invalid values from `transmute`, unless `-Z valid-value-checks` is on;
+- undefined behaviour through compiler intrinsics: best effort.
+
+**Check:** `alias.rs` (cold open) and `nonzero2.rs` (§8.5) are the runs behind two of the rows. The rest are statements of scope and weren't tested.
+
+**What the video says:**
+- A second checklist, *not checked*, each row with its reason in a few words:
+  - *data races:* sequential only;
+  - *aliasing:* lifetimes aren't tracked;
+  - *mutating immutable data:* likewise;
+  - *inline assembly:* not modelled;
+  - *ABI and target features:* left to `rustc`;
+  - *invalid values:* only with the flag.
+- Callback to the cold open: the aliasing row is the one it hit. "Kani catches the symptom if there is one: a crash, a wrong answer. It doesn't catch the rule being broken."
+
+*Animation, slide 8-6-1 · What Kani doesn't check*
+- Six rows build as dashed-outline ghost cards, each with a closed-eye icon and its reason in a few words.
+- Callback: on "the aliasing row", that row fills in with a miniature of 8-1-1's two arrows meeting one box.
+- The docked plinth gains its first pillar: *no unchecked UB*.
+
+**Terms introduced:** ABI (said once as "how functions are called at the machine level").
+
+---
+
+### 8.7 Undefined behaviour voids the verdict *(undefined-behaviour.md)*
+
+**What the source covers:**
+- Rust's definition of UB is broad, and UB can have unexpected, non-local effects. It "affects the entire program".
+- A program with UB has no defined semantics. In principle it, and its MIR, could do anything, including break the guarantees Kani checks. So every verification result carries the proviso that the program has no UB.
+- Rust's own list of UB is not exhaustive: there is no formal model of what unsafe code may do.
+
+**Check:** none (a principle).
+
+**What the video says:**
+- The proviso, stated plainly: *a verdict holds only if the program has no undefined behaviour*. That includes the kinds Kani doesn't check.
+- Why: once a program has UB, the language says nothing about what it means, so there is nothing left for a proof to be about.
+- The practical reading: inside `unsafe`, Kani's SUCCESSFUL is strong evidence, not a certificate. Pair it with the opt-in checks, and keep `unsafe` small enough to reason about.
+- One line: even Rust's own list of undefined behaviour says it isn't complete.
+
+*Animation, slide 8-7-1 · UB voids the verdict* (heavy effect)
+- The cold open's harness returns, centre, with its SUCCESSFUL stamp standing on the plinth beside it.
+- On "nothing left for a proof to be about", `liquidContours` takes the code panel. Its lines dissolve into flowing contour bands, and the ground under the plinth ripples the same way. The stamp tilts, but doesn't fall.
+- The proviso sets in plain type above it: *a verdict holds only if the program has no undefined behaviour*.
+- Then the waves calm, and the panel re-forms.
+
+**Terms introduced:** semantics (said as "what the program means").
+
+---
+
+### 8.8 The other conditions *(soundness.md, "Soundness Caveats")*
+
+**What the source covers:**
+- **CBMC** is mature, but like any complex software may have bugs. Kani pins one CBMC version and runs CBMC's regression suite in CI.
+- **Bounded verification:** results are sound only if every unwinding assertion passes.
+- **Floating point:** bit-precise IEEE 754 for standard operations. Platform-specific behaviour, such as x87 extended precision, may differ.
+- **Object size limits:** pointers use a fixed number of object bits, 16 by default (`--cbmc-args --object-bits N`). A program with more than 2^N objects may wrap incorrectly.
+- **Function pointers:** an unresolved one is modelled as a call to any function with a compatible signature. That is sound but may give spurious failures. The unstable `--restrict-vtable` narrows the targets, but it is a known soundness issue: it can drop valid targets and miss real failures.
+- **Standard-library models:** Kani swaps in its own versions of the two formatting helpers that `#[derive(Debug)]` calls (`debug_struct_fields_finish`, `debug_c_like_enum_write_str`). The real ones use `memchr`, whose word-at-a-time loop makes CBMC much slower. Each model is an assumption that it behaves like the original. A `#[kani::stub]` of one of them overrides the model.
+
+**Check:**
+- In 0.68's `kani -Z unstable-options --help`: `--ignore-global-asm`, `--no-restrict-vtable`, and `restrict-vtable` among the `-Z` features.
+- Object bits and `--restrict-vtable` were not run. An object-count overflow needs more than 65,536 allocations, which is slow to run and is only described.
+- `check/part7/unw_base.out` (`1 of 52 failed (51 undetermined)`) is the bounded-verification example.
+
+**What the video says:**
+- Five more conditions, as a column of small cards, each with its one-line meaning:
+  1. *the checker itself:* CBMC, pinned and regression-tested;
+  2. *the bound:* only trust SUCCESSFUL if every unwinding assertion passed (callback image: 51 checks left undetermined behind one too-low bound);
+  3. *object count:* up to 2^16 objects by default;
+  4. *function pointers:* sound but noisy, and the unstable flag that makes them precise can make them unsound;
+  5. *a few standard-library models:* Kani's own `Debug` formatting helpers, each one an assumption.
+- Floats get their own beat (§8.9).
+
+*Animation, slide 8-8-1 · The other conditions: a scroll*
+- A paper scroll unrolls downward from the top edge. Five numbered clauses print onto it in turn, each with its one-line meaning.
+- Clause 2, *the bound*, carries a small inset: one red row above 51 amber rows.
+- On clause 2, the docked plinth gains *bounds held*. The scroll stays unrolled.
+
+**Terms introduced:** object bits (said as "how many separate objects a pointer can name"), model (restated).
+
+---
+
+### 8.9 Sound, but it can cry wolf: floating point *(rust-feature-support.md, "Floating point operations"; intrinsics.md, maths rows)*
+
+**What the source covers:**
+- Floats are supported, but some operations are **over-approximated**: trigonometric functions, and `sqrt` too, per the docs. `sin` and `cos` return a nondeterministic value between -1 and 1, largely ignoring their input.
+- That range always includes the real value, so proofs stay sound. But Kani can raise errors that can't happen when the code runs, which makes it unsuitable for some properties of numerical code, such as precision.
+- A failing proof can sometimes be repaired with a stub that approximates more closely. But real behaviour varies by platform, OS, architecture and compiler, so a stub that is too precise can make the proof unsound.
+- The intrinsics table marks `exp`, `log`, `pow`, `fma`, `sin` and `cos` (f32 and f64) "Partial: results are overapproximated".
+
+**Check:**
+- `sin1.rs` (`let x: f64 = 1.0; assert!(x.sin() > 0.8);`): **FAILED**, `assertion failed: x.sin() > 0.8`. The same expression run natively (`sin1_run`) prints `0.8414709848078965`, so the assertion is true.
+- `sin2.rs`: `sin(0.0) == 0.0` verifies, because the model special-cases 0.0 (Kani's own test says so).
+- `sqrt3.rs`: `2.0_f64.sqrt()` is proved to lie between 1.414 and 1.415. `sqrt` is no longer over-approximated (drift 5).
+
+**What the video says:**
+- `assert!(1.0_f64.sin() > 0.8)`. Run it, and `sin(1.0)` is 0.841…
+- **Pause beat 2:** "True when you run it. What does Kani say?" (countdown)
+- Reveal: FAILED. To Kani, `sin` of anything but zero is "some number between -1 and 1", and 0.5 is one of those.
+- The trade, said plainly: *sound* (the real answer is always among the possibilities), but *imprecise* (it can fail on a true claim). Over-approximation errs toward false alarms, never toward false comfort.
+- The fix and its trap: a stub that returns a tighter range can rescue the proof, but if it's tighter than every real platform, the proof is no longer sound.
+- One correction line: `sqrt` used to be on this list. In 0.68 it's exact (the 1.414 proof).
+
+*Animation, slide 8-9-1 · Pause beat 2*
+- A horizontal number line from -1 to 1. A gold tick marks 0.8, and a white dot marks 0.841, under a terminal line `0.8414709848078965` labelled *run natively*.
+- The code line `assert!(x.sin() > 0.8)` sits above, and the question sets: *True when you run it. What does Kani say?*
+- The countdown ring runs. Nothing moves.
+
+*Animation, slide 8-9-2 · Sound, but imprecise* (heavy effect)
+- Reveal: in Kani's view, the white dot smears into a band covering the whole line from -1 to 1. As it spreads, `contrast` drops across the line until the band is flat grey.
+- A red dot lands inside the band at 0.5, and the red FAILED stamp appears.
+- Two labels set: *sound: the real answer is in the band* and *imprecise: so are wrong ones*.
+- **The stub trap:** a narrow gold band labelled *stub* slides in around 0.84. Three small platform ticks then appear, and one falls just outside the narrow band and turns red: *too tight is unsound*.
+- A last line: *`sqrt` is exact in 0.68*. The plinth gains *no maths false alarm*.
+
+**Terms introduced:** over-approximation, spurious failure (restated as "a false alarm").
+
+---
+
+### 8.10 How much of Rust Kani covers *(rust-feature-support.md, the table)*
+
+**What the source covers:**
+- The table follows the Rust Reference, rating each feature **Yes** (no known issue), **Partial** (known issues) or **No** (analyses shouldn't be trusted).
+- 71 language rows: 57 Yes, 13 Partial and 1 No (`await` expressions).
+- **Partial:** patterns; closure, pointer, function-pointer, trait-object, impl-trait, type-parameter and inferred types; dynamically sized types; type coercions; destructors; special types and traits. The underlying semantics of some advanced features aren't formally defined.
+- Special types: `Box`, `Rc`, `Arc`, `Pin`, `Deref`, `Copy` and `Clone` are Yes. `UnsafeCell`, `PhantomData`, operator traits and `Drop` are Partial.
+- UB rows: only dangling raw pointers are Yes, and intrinsics are Partial. The rest are No: data races, unaligned raw pointers, aliasing, mutating immutable data, unsupported platform features, invalid values.
+
+**Check:** counted from the table at the commit. The "unaligned raw pointers: No" row is contradicted by 0.68 (`unaligned.out`), and "invalid values: No" is out of date where `-Z valid-value-checks` is on (`nonzero2_vv.out`).
+
+**What the video says:**
+- The table as a wall of 71 small tiles, coloured by rating: mostly green, a band of amber in the type system, and one red (`await`).
+- Where the amber sits: the advanced parts of the type system (trait objects, closures, function pointers, DSTs) and destructors. "Not 'unsupported': supported, with known gaps. Worth a second look if your proof leans on them."
+- The UB rows, briefly, with the two that 0.68 does better than the table says (misaligned reads are caught; invalid values are, with a flag).
+
+*Animation, slide 8-10-1 · How much of Rust Kani covers* (heavy effect)
+- `gridlines` draws a faint grid across the frame: the Rust Reference as a map.
+- 71 small tiles flip onto the grid in Reference order, coloured by rating: green, amber, and one red (`await`).
+- A slow push-in to the amber cluster (closures, pointers, trait objects, DSTs, destructors), with a bracket reading *supported, with known gaps*.
+- Below, the UB rows flip in. Two of them, *unaligned raw pointers* and *invalid values*, flip again to green-edged tiles tagged *0.68 does better*.
+
+**Terms introduced:** none new (DST said as "types whose size is only known at run time").
+
+---
+
+### 8.11 Unsupported, but only if reached *(rust-feature-support.md, "Code generation for unsupported features"; intrinsics.md)*
+
+**What the source covers:**
+- The general rule: an unsupported feature compiles to `assert(false)` followed by `assume(false)`. The assert fails verification if the statement is reachable, and the assume stops exploring that path. Code that doesn't reach it verifies normally, so industrial crates with unsupported corners can still be checked.
+- Any intrinsic not in the tables is unsupported. `caller_location` is one of the 13 marked No.
+
+**Check:** `trackcaller.rs` ran on 0.68 (`trackcaller.out`):
+```rust
+use std::panic::Location;
+
+#[track_caller]
+fn whence() -> u32 {
+    Location::caller().line()
+}
+
+#[kani::proof]
+fn caller_location() {
+    let l = whence();
+    assert!(l > 0);
+}
+```
+`Check 1: std::panic::Location::<'_>::caller.unsupported_construct.1 … FAILURE`, "caller_location is not currently supported by Kani. …", then `** 1 of 8 failed (7 undetermined)` and `VERIFICATION:- FAILED`.
+
+**What the video says:**
+- `#[track_caller]` and `Location::caller()` are ordinary Rust: they are how a function reports where it was called from.
+- **Pause beat 3:** "This harness just asks for a line number. Will it verify?" (countdown)
+- Reveal: FAILED, with one failure, *caller_location is not currently supported*, and the other seven checks undetermined.
+- The rule behind it: an unsupported line becomes `assert(false)`, then `assume(false)`. It fails if reached, and nothing after it is explored. If no harness reaches it, it costs nothing.
+- Reading the report: one unsupported construct can turn a whole report amber. Look for *not currently supported* before believing anything else in it.
+
+*Animation, slide 8-11-1 · Pause beat 3*
+- The `track_caller` harness types in, labelled *for example*. A speech bubble on `Location::caller()` asks *who called me?*, and a thin arrow points up to the call `whence()` in the harness.
+- The question sets: *This harness just asks for a line number. Will it verify?*
+- The countdown ring runs. Nothing moves.
+
+*Animation, slide 8-11-2 · Unsupported, but only if reached*
+- Reveal: one red row, `caller_location is not currently supported by Kani`. From it, the seven rows below turn amber one after another, like a stain spreading: `** 1 of 8 failed (7 undetermined)`, FAILED.
+- **The rule:** the unsupported line is replaced by two small blocks, `assert(false)` in red and `assume(false)` drawn as a wall. The path past the wall fades out.
+- A side branch that never reaches the line stays green.
+- The plinth gains *nothing unsupported reached*.
+
+**Terms introduced:** none new (unsupported construct restated).
+
+---
+
+### 8.12 Where Kani stops instead *(rust-feature-support.md, "Code generation…", "Assembly", "Concurrency", "Panic strategies"; soundness.md)*
+
+**What the source covers:**
+- In a few cases Kani aborts, because an unsupported feature could affect the analysis everywhere. Global assembly is the example.
+- Assembly isn't supported, inline or global.
+- Concurrency is out of scope: verifying concurrent programs is an open research problem. Kani warns when it meets concurrent code and compiles it as if it were sequential.
+- Panic strategies: Kani doesn't support stack unwinding, only abort. Code that relies on unwinding to clean up resources or restore consistency isn't checked on that path.
+
+**Check:**
+- `globalasm.rs` (`std::arch::global_asm!("nop");`) is a compile error: "Crate globalasm contains global ASM, which is not supported by Kani. Rerun with `-Z unstable-options --ignore-global-asm` to suppress this error (**Verification results may be impacted**)." (drift 3)
+- `thread.rs` (`thread::spawn(|| 1u8)` then `join`) panics the compiler in 0.68 (drift 4).
+- `atomic.rs` verifies: atomics are compiled as atomic blocks and assumed sequential.
+- The panic-strategy point was not run on its own. The compiler's own refusal is in `kani-compiler/src/codegen_cprover_gotoc/compiler_interface.rs` at the commit ("Kani can only handle abort panic strategy").
+
+**What the video says:**
+- When the risk is global, Kani refuses outright. `global_asm!` stops the build, and an escape hatch exists (`--ignore-global-asm`) with its own warning, *results may be impacted*.
+- Threads: the intended behaviour is "warn, and treat it as sequential". On 0.68, spawning a thread crashes Kani's compiler instead. Atomics compile, on the assumption that only one thread exists. "Either way, nothing about concurrency is being checked." For concurrency, use a tool built for it, such as Loom.
+- Panics: Kani models abort, not unwinding, so cleanup that only runs while unwinding is never checked.
+
+*Animation, slide 8-12-1 · Where Kani stops instead* (heavy effect: the fault beat)
+- **Global assembly:** the compile error card drops in, real text. Beside it, a side door labelled `--ignore-global-asm`, with a warning sign: *results may be impacted*.
+- **Threads:** the `thread::spawn` harness feeds into a box labelled *Kani's compiler*. One `lightning` strike hits the box, and the panic line prints under it: `thread 'rustc' panicked at kani-compiler/src/intrinsics.rs:243:17`.
+- **Atomics:** a quiet card follows, `fetch_add` then `load`, SUCCESSFUL, captioned *assumed single-threaded*.
+- The plinth gains *sequential*.
+
+*Animation, slide 8-12-2 · Panics: abort, not unwind*
+- A panic point at the top splits into two exits.
+  - *Abort* runs straight down to a stop sign, lit.
+  - *Unwind* runs through two boxes, `drop()` and *cleanup*, and is dimmed, with the label *never checked by Kani*.
+
+**Terms introduced:** panic strategy (abort / unwind).
+
+---
+
+### 8.13 Intrinsics and unstable features *(intrinsics.md; rust-feature-support/unstable.md)*
+
+**What the source covers:**
+- **Compiler intrinsics:** 222 listed, 73 Yes, 136 Partial and 13 No. Anything not listed is unsupported.
+  - All 101 atomic intrinsics are Partial. They compile as an atomic block, but the code is assumed sequential, so results "should not be trusted".
+  - The float maths intrinsics are Partial (over-approximated).
+  - `offset`, `ptr_offset_from` and `transmute` are Partial: they don't check every UB condition.
+  - The volatile intrinsics are Partial.
+  - No: `caller_location`, `drop_in_place`, `frem_fast`, `move_val_init`, `nontemporal_store`, the four `prefetch_*`, `rustc_peek`, `try`, `round_ties_even_f16`/`f128`.
+- **Platform (SIMD) intrinsics:** 21 listed, all Yes. `simd_rem` doesn't check float overflow.
+- **Unstable Rust features** are out of scope, and any support for them is unstable too. Not supported: generators, C-variadics, explicit tail calls (`become`).
+
+**Check:**
+- Counted from the tables at the commit.
+- `drop_in_place` verifies on 0.68 (`dropinplace.out`, drift 6).
+- `caller_location` was confirmed unsupported (§8.11).
+
+**What the video says:**
+- One bar per table: compiler intrinsics 73 / 136 / 13, and SIMD 21 / 0 / 0. Most of the amber is the 101 atomic variants.
+- What "Partial" means here, in three groups: *atomics* (assumed single-threaded), *float maths* (over-approximated), and *pointer and transmute* (not every UB condition checked).
+- Unstable Rust: out of scope, with three examples named.
+- One line: lists like these lag the tool. `drop_in_place` is marked No and works on 0.68. "When it matters, try it."
+
+*Animation, slide 8-13-1 · Intrinsics and unstable features*
+- Two horizontal bars grow from the left:
+  - *compiler intrinsics:* green 73 · amber 136 · red 13;
+  - *SIMD:* green 21.
+- The amber segment splits to show a dense hatched block, *101 atomic variants*. Three labels pin to the rest of the amber: *assumed single-threaded*, *over-approximated maths*, *not every UB condition checked*.
+- Three tags, *generators*, *C-variadics* and `become`, slide into a box marked *out of scope*.
+- A `drop_in_place` tile stamped *No* turns over to show *works in 0.68*.
+
+**Terms introduced:** intrinsic (said as "an operation the compiler provides directly").
+
+---
+
+### 8.14 What Kani replaces on purpose: overrides *(overrides.md; soundness.md, "Models of standard library functions")*
+
+**What the source covers:**
+- Model checking doesn't run the program. It encodes it, and some library functions, such as system calls and I/O, need modelling to be analysable. Kani overrides some standard-library definitions:
+  - `assert`, `assert_eq` and `assert_ne` skip string formatting, give a more informative message, and add instrumentation;
+  - `debug_assert*` are rewritten as the matching `assert*`;
+  - `print`, `eprint`, `println` and `eprintln` skip formatting and I/O;
+  - `unreachable!` skips formatting and invokes `panic!()`;
+  - `std::process::abort` and `exit` invoke `panic!()`.
+
+**Check:**
+- `print.rs`: a `Display` impl whose `fmt` panics, printed with `println!("{}", Loud)`. Result: `** 0 of 0 failed`, **SUCCESSFUL**. The formatting never ran, so the panic inside it was never checked.
+- `debugassert.rs`: `debug_assert!(x < 255)` for any `u8` gives `Failed Checks: assertion failed: x < 255`. `debug_assert!` is always checked.
+- `exit.rs`: `std::process::exit(0)` when `x == 3` gives `Failed Checks: Function exit() was invoked`, FAILED.
+
+**What the video says:**
+- Overrides as a short table: *what you write* → *what Kani does instead*.
+- Three consequences, each with its real run:
+  - `debug_assert!` is checked even though it vanishes from release builds;
+  - `exit()` counts as a failure, so a harness that can reach `exit` fails;
+  - `println!` skips formatting, so a bug inside a `Display` impl that only runs when printing is invisible to Kani.
+- "Overrides make proofs faster and quieter. The cost is that the code they replace isn't the code being checked."
+
+*Animation, slide 8-14-1 · Overrides* (heavy effect)
+- Five rows. In each, the original card sits flat (`println!`, `assert!`, `debug_assert!`, `unreachable!`, `exit`), and the override card lifts in over it.
+- `dropShadow` grows under the override, so the original sits in its shadow, faded: *not the code being checked*.
+
+*Animation, slide 8-14-2 · Three consequences*
+- Three mini runs side by side:
+  1. `debug_assert!`: a *release build* toggle hides the line, but Kani's run still shows it, FAILED;
+  2. `exit(0)`: FAILED, `Function exit() was invoked`;
+  3. `println!` of a `Display` whose `fmt` panics: the `fmt` body sits behind a closed door marked *skipped*, and the run is SUCCESSFUL with `0 of 0` checks.
+- The plinth gains *not hidden by an override*.
+
+**Terms introduced:** override.
+
+---
+
+### 8.15 Finding a soundness bug *(soundness.md, "Reporting Soundness Issues")*
+
+**What the source covers:** if you believe Kani missed a real issue (a false negative), file a bug report with the soundness label on Kani's issue tracker.
+
+**Check:** none.
+
+**What the video says:**
+- One line, as a the rule the whole series rests on: a false negative is the one bug a verifier must not have, so Kani's tracker gives it a label of its own. If you find one, report it, with the smallest harness that shows it.
+
+*Animation, slide 8-15-1 · Finding a soundness bug*
+- A bug-report card slides up with a label chip, `[F] Soundness`. A small harness file clips to it, captioned *the smallest harness that shows it*.
+- One line sets under it: *the one bug a verifier must not have*.
+
+**Terms introduced:** none.
+
+---
+
+### 8.16 Reading a verdict, all conditions together *(synthesis; no new source)*
+
+**What the source covers:** nothing new. This beat gathers the conditions from §8.4–§8.14.
+
+**Check:** none.
+
+**What the video says:** a checklist to run before believing `VERIFICATION:- SUCCESSFUL`:
+1. no unwinding assertion failed or was switched off;
+2. no *not currently supported* line was reached;
+3. the code under test has no UB of the kinds Kani doesn't check (aliasing, races, ABI), or you've used the opt-in checks;
+4. no over-approximated maths is hiding a false alarm, or masking a stub that's too precise;
+5. what you care about isn't inside an overridden function (printing, formatting, exit);
+6. it's sequential code.
+
+Each point refers back to the run that showed it.
+
+*Animation, slide 8-16-1 · Reading a verdict*
+- The docked plinth grows back to centre, full size, with the SUCCESSFUL stamp on top and all six pillars under it.
+- Each pillar lights in turn as its check is read, and a tiny thumbnail of the slide where it was shown flashes beside it.
+- When the sixth lights, the plinth stands complete. Nothing else moves.
+
+**Terms introduced:** none.
+
+---
+
+### 8.17 Epilogue: two questions people ask *(faq.md)*
+
+**What the source covers:**
+1. **`kani::assume(false)` doesn't fail. Why?** An assumption that is false blocks every path after it, so the checks after it show as `UNREACHABLE`; that's expected. If you didn't expect it, use `kani::cover!` to see which conditions are possible, in case the harness is over-constrained.
+2. **Implementing `kani::Arbitrary` for a type from another crate gives error E0117.** That's Rust's orphan rule. Write a function that builds the value from nondeterministic parts instead (the docs' `Rating` example: match `kani::any()` on 0, 1 and anything else). For `std` types, request an `Arbitrary` impl in Kani's library. Otherwise, vendor the crate or contribute the impl to it.
+
+**Check:**
+- `assume_false.rs` / `cover_assume.rs` (`kani::assume(x > 200 && x < 100)`, then `kani::cover!(true)` and `assert!(x == 0)`): the assertion is `UNREACHABLE`, the cover is `UNREACHABLE` (`** 0 of 1 cover properties satisfied (1 unreachable)`), and the verdict is `SUCCESSFUL`.
+- `orphan.rs` (`impl kani::Arbitrary for std::net::Ipv4Addr`): `error[E0117]: only traits defined in the current crate can be implemented for types defined outside of the crate`.
+- `rating.rs` (the docs' `Rating` and `any_rating`, unchanged, with three `kani::cover!`s): all three variants `SATISFIED`.
+
+**What the video says:**
+- Labelled on screen *two questions people ask*.
+- Question 1: an impossible assumption gives SUCCESSFUL with everything after it unreachable. "Successful, and checked nothing." The habit that catches it: add a `kani::cover!(true)` after your assumptions. If it's unreachable, you've assumed too much.
+- Question 2: the orphan-rule error, and the workaround, a plain function that builds the value (the real `Rating` code), with the three covers proving every variant is reachable.
+
+*Animation, slide 8-17-1 · Epilogue: `assume(false)`*
+- A small label sets in a corner: *two questions people ask*.
+- A number line from 0 to 255. Two ranges draw on it, `x > 200` and `x < 100`. Their overlap is highlighted, and it is empty.
+- The code after the assumption greys out as UNREACHABLE. The SUCCESSFUL stamp lands as an outline only, hollow: *successful, and checked nothing*.
+- `kani::cover!(true)` types in, and its row shows UNREACHABLE in amber: *you've assumed too much*.
+
+*Animation, slide 8-17-2 · Epilogue: the orphan rule*
+- Two shipping crates on a dock: *your crate* and `std`, with a customs line painted between them.
+- An `impl kani::Arbitrary for Ipv4Addr` card tries to cross the line and is stopped by a barrier stamped `E0117`.
+- The workaround drives up instead: the real `any_rating` function, building a `Rating` from `kani::any()`. Three cover rows light SATISFIED, one per variant.
+
+**Terms introduced:** orphan rule.
+
+---
+
+### 8.18 Outro *(no new source)*
+
+**What the source covers:** none.
+
+**Check:** none.
+
+**What the video says:**
+- Recap in three lines:
+  - *checked:* the default list, plus two opt-in checks; leaks only on request;
+  - *not checked:* aliasing, races and ABI, and UB voids every verdict;
+  - *modelled:* over-approximated maths, unsupported lines as `assert(false)`, overrides, and a few outright refusals.
+- One-line answer: **A Kani verdict is true on one condition: that nothing in your program lies outside what Kani models. Knowing that edge is part of using it.**
+- Card: Model-Checked Rust · video 8.
+
+*Animation, slide 8-18-1 · Outro*
+- The three recap lines set one by one. With each, the matching pillars of the plinth (bottom right) glow briefly: *checked*, *not checked*, *modelled*.
+- The plinth slides to centre under the answer line, set in white: *A Kani verdict is true on one condition…*
+- Card: Model-Checked Rust · video 8.
+
+**Terms introduced:** none.
+
+---
+
 ## 10. Running order and runtime
 
 | # | Working title | Part | Frames | Runtime | Pause beats |
@@ -3104,7 +4792,9 @@ fn parse_any_buffer() {
 | 4 | Write, Measure, Replay | Experimental: automatic harnesses, coverage, concrete playback | ≈ 30 | ≈ 19 min | 3 |
 | 5 | Stand-Ins | Experimental: stubbing, function contracts, loop contracts, quantifiers | ≈ 30 | ≈ 20 min | 3 |
 | 6 | Follow the Tests | Application: choosing a tool, where to start on real code, debugging slow proofs | 28 | 13:58 | 3 |
-| | **Total** | | **≈ 179** | **≈ 1 h 50 min** | **18** |
+| 7 | Who Checks the Checker | Developer documentation: soundness rules, seeing what Kani sees, testing, benchmarking, profiling, `rustc` and StableMIR | 32 | 15:36 | 3 |
+| 8 | On One Condition | Limitations (and the FAQ): what a verdict assumes, checks on and off, UB, unsupported features, overrides | 27 | 12:14 | 3 |
+| | **Total** | | **≈ 238** | **≈ 2 h 18 min** | **24** |
 
 Each video stands alone. Watched in order, each one assumes only a one-frame refresher of what came before.
 
@@ -3114,7 +4804,7 @@ Each video stands alone. Watched in order, each one assumes only a one-frame ref
 
 ## 11. Visual language and recurring motifs
 
-These hold across all six videos so that a viewer who watches several sees one system. They match the sibling series Verified Rust wherever the idea is the same.
+These hold across all eight videos so that a viewer who watches several sees one system. They match the sibling series Verified Rust wherever the idea is the same.
 
 - **Ground and type:** near-black ground (#16181d), warm paper-white text, Figtree for words, JetBrains Mono (no ligatures) for code.
 - **Roles have colours, everywhere:**

@@ -1,0 +1,1230 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.070
+Here is a harness from Kani's own test suite.
+
+2
+00:00:03.320 --> 00:00:07.790
+A function called unsupp runs one line of inline assembly:
+
+3
+00:00:07.720 --> 00:00:10.670
+nop, the instruction that does nothing.
+
+4
+00:00:10.840 --> 00:00:13.270
+Kani can't see inside assembly.
+
+5
+00:00:13.320 --> 00:00:15.710
+To Kani, that block is opaque.
+
+6
+00:00:15.800 --> 00:00:19.950
+And nothing touches x, so the assertion that x is still zero
+
+7
+00:00:19.920 --> 00:00:21.230
+is plainly true.
+
+8
+00:00:21.733 --> 00:00:24.323
+Kani can't model that one line.
+
+9
+00:00:24.453 --> 00:00:25.883
+So what does it report?
+
+10
+00:00:25.973 --> 00:00:29.003
+Successful, failed, or something else?
+
+11
+00:00:32.887 --> 00:00:36.357
+The first check is the unsupported construct itself,
+
+12
+00:00:36.247 --> 00:00:37.877
+and it fails.
+
+13
+00:00:37.767 --> 00:00:42.477
+The assertion everyone can see is true comes back undetermined:
+
+14
+00:00:42.407 --> 00:00:44.917
+not proved, and not refuted.
+
+15
+00:00:44.807 --> 00:00:48.037
+It sits behind a line Kani couldn't model.
+
+16
+00:00:47.927 --> 00:00:52.717
+Verification failed, with a warning that a construct Kani doesn't support was
+
+17
+00:00:52.647 --> 00:00:53.757
+reachable.
+
+18
+00:00:54.267 --> 00:00:57.537
+Kani would rather tell you it doesn't know than tell you something
+
+19
+00:00:57.467 --> 00:00:58.377
+false.
+
+20
+00:00:58.507 --> 00:01:00.937
+A verifier is a program too.
+
+21
+00:01:01.067 --> 00:01:04.817
+So how do the people who build Kani keep it that way?
+
+22
+00:01:04.787 --> 00:01:06.337
+Who checks the checker.
+
+23
+00:01:06.833 --> 00:01:10.823
+Four things to carry in, all on one real harness.
+
+24
+00:01:11.073 --> 00:01:13.783
+A proof harness is marked Kani proof,
+
+25
+00:01:13.713 --> 00:01:16.743
+and Kani checks it for every input at once.
+
+26
+00:01:16.913 --> 00:01:21.223
+Inputs come from Kani any, and Kani assume narrows them.
+
+27
+00:01:21.153 --> 00:01:25.543
+Loops are unrolled, up to a bound set with the unwind attribute.
+
+28
+00:01:25.473 --> 00:01:29.303
+Set it too low, and the unwinding assertion fails.
+
+29
+00:01:29.233 --> 00:01:33.143
+Underneath, Kani compiles the harness and everything it calls,
+
+30
+00:01:33.073 --> 00:01:35.383
+and hands the result to a model checker,
+
+31
+00:01:35.313 --> 00:01:39.383
+CBMC, which asks a sat solver.
+
+32
+00:01:39.353 --> 00:01:42.663
+Each check comes back as success, failure,
+
+33
+00:01:42.593 --> 00:01:44.903
+unreachable or undetermined.
+
+34
+00:01:46.800 --> 00:01:50.950
+Kani is open source, and this video tours the workbench its own
+
+35
+00:01:50.880 --> 00:01:54.310
+developers use: how to see what Kani sees,
+
+36
+00:01:54.240 --> 00:01:56.950
+how it's tested, how its speed is measured,
+
+37
+00:01:56.840 --> 00:01:59.270
+and how it's built on the Rust compiler.
+
+38
+00:01:59.360 --> 00:02:02.870
+If you only take one thing: the cheapest way to help is
+
+39
+00:02:02.800 --> 00:02:04.390
+to report a problem you hit.
+
+40
+00:02:04.880 --> 00:02:07.990
+Some of these tools work on any installed Kani.
+
+41
+00:02:08.000 --> 00:02:10.230
+Some need the unstable options flag.
+
+42
+00:02:10.320 --> 00:02:12.310
+And some need Kani's source.
+
+43
+00:02:12.560 --> 00:02:15.110
+All of it is for people working on Kani,
+
+44
+00:02:15.000 --> 00:02:17.030
+and it can change without notice.
+
+45
+00:02:17.533 --> 00:02:20.083
+Start with the one rule above the rest.
+
+46
+00:02:20.413 --> 00:02:23.283
+Either the code has a bug or it doesn't,
+
+47
+00:02:23.213 --> 00:02:26.003
+and Kani says failed or successful.
+
+48
+00:02:26.413 --> 00:02:29.363
+A false positive reports a problem that isn't there.
+
+49
+00:02:29.693 --> 00:02:32.043
+It's annoying, but you go and look.
+
+50
+00:02:32.173 --> 00:02:35.763
+A false negative says successful on code that has a bug.
+
+51
+00:02:36.173 --> 00:02:38.963
+That's the one a verifier must never produce,
+
+52
+00:02:38.973 --> 00:02:40.963
+because nobody goes and looks.
+
+53
+00:02:41.133 --> 00:02:44.723
+Kani is meant to be sound: for the problems it checks,
+
+54
+00:02:44.653 --> 00:02:46.883
+successful is never a lie.
+
+55
+00:02:47.053 --> 00:02:50.403
+Everything else in Kani's house rules bends around that.
+
+56
+00:02:50.900 --> 00:02:53.610
+When Kani meets something it can't handle,
+
+57
+00:02:53.540 --> 00:02:55.930
+there are three ways to fail safely,
+
+58
+00:02:55.860 --> 00:02:57.770
+from earliest to latest.
+
+59
+00:02:57.940 --> 00:03:00.410
+The first is to refuse to compile.
+
+60
+00:03:00.820 --> 00:03:05.770
+Kani requires overflow checks, because without them the analysis wouldn't be sound.
+
+61
+00:03:06.100 --> 00:03:09.050
+And it can only handle the abort panic strategy.
+
+62
+00:03:09.380 --> 00:03:11.930
+Without these, a result could be wrong,
+
+63
+00:03:11.860 --> 00:03:13.330
+so it won't give one.
+
+64
+00:03:13.540 --> 00:03:16.530
+The second is to stop with an internal error.
+
+65
+00:03:16.660 --> 00:03:21.370
+Kani's compiler guards its own assumptions with assert and unreachable,
+
+66
+00:03:21.300 --> 00:03:24.490
+so if one breaks, Kani crashes with a message,
+
+67
+00:03:24.460 --> 00:03:26.690
+rather than carry on with a wrong model.
+
+68
+00:03:26.820 --> 00:03:29.930
+There are hundreds of these checks in Kani's compiler.
+
+69
+00:03:30.433 --> 00:03:33.463
+The third way is to fail the verification,
+
+70
+00:03:33.433 --> 00:03:35.063
+but only where it matters.
+
+71
+00:03:35.553 --> 00:03:37.783
+Here is the cold open's harness again,
+
+72
+00:03:37.713 --> 00:03:40.343
+beside its twin from the same test suite.
+
+73
+00:03:40.513 --> 00:03:44.583
+In the twin, the assembly sits behind a branch that can't run:
+
+74
+00:03:44.513 --> 00:03:47.223
+zero plus five is never six.
+
+75
+00:03:47.393 --> 00:03:49.863
+Both get the same warning at compile time.
+
+76
+00:03:50.193 --> 00:03:52.103
+But the twin verifies.
+
+77
+00:03:52.193 --> 00:03:56.103
+An unsupported line costs you nothing, until a harness can reach it.
+
+78
+00:03:56.433 --> 00:03:59.223
+If Kani can't be right, it says so.
+
+79
+00:03:59.733 --> 00:04:01.723
+The rest of the house rules are short.
+
+80
+00:04:02.053 --> 00:04:05.883
+Formatting is a machine's job: rustfmt, clippy,
+
+81
+00:04:05.893 --> 00:04:10.443
+clang-format and autopep8, all checked on every pull request.
+
+82
+00:04:10.853 --> 00:04:15.163
+An exception stays local: an allow attribute on one item,
+
+83
+00:04:15.093 --> 00:04:17.123
+never a switch for the whole crate.
+
+84
+00:04:17.253 --> 00:04:21.883
+Every source file starts with the same two-line copyright and licence notice,
+
+85
+00:04:21.813 --> 00:04:23.883
+and an automated check enforces it.
+
+86
+00:04:24.213 --> 00:04:27.243
+A TODO is fine, as long as it points at an issue
+
+87
+00:04:27.173 --> 00:04:28.603
+that describes the work.
+
+88
+00:04:28.853 --> 00:04:32.043
+And code should be fast, but not at the price of reading
+
+89
+00:04:31.973 --> 00:04:32.523
+it.
+
+90
+00:04:34.433 --> 00:04:38.023
+To see what Kani sees, here's a small example:
+
+91
+00:04:37.913 --> 00:04:41.623
+a function called first, that takes an optional boolean,
+
+92
+00:04:41.553 --> 00:04:44.503
+and a harness that checks one fact about it.
+
+93
+00:04:44.393 --> 00:04:48.183
+A run goes through four stations: the Kani command,
+
+94
+00:04:48.113 --> 00:04:52.743
+Kani's compiler, built on rustc, then CBMC,
+
+95
+00:04:52.673 --> 00:04:54.023
+then the report.
+
+96
+00:04:53.913 --> 00:04:57.303
+The compiler writes a symbol table and a GOTO program,
+
+97
+00:04:57.233 --> 00:04:59.623
+the form CBMC reads.
+
+98
+00:04:59.753 --> 00:05:01.943
+Normally, all of that is deleted.
+
+99
+00:05:01.873 --> 00:05:05.383
+The keep temps flag keeps it, and the next few flags let
+
+100
+00:05:05.313 --> 00:05:06.263
+you read it.
+
+101
+00:05:06.767 --> 00:05:10.517
+Set the Rust flag emit equals MIR,
+
+102
+00:05:10.447 --> 00:05:14.277
+and open the file that ends in Kani dot MIR.
+
+103
+00:05:14.607 --> 00:05:18.837
+MIR is the compiler's own simplified form of a function:
+
+104
+00:05:18.887 --> 00:05:21.317
+basic blocks, each ending in a jump.
+
+105
+00:05:21.727 --> 00:05:26.037
+Kani translates MIR, not Rust source.
+
+106
+00:05:26.527 --> 00:05:29.157
+The match becomes a discriminant and a switch,
+
+107
+00:05:29.087 --> 00:05:34.037
+with three exits: none, some, and an otherwise that's unreachable.
+
+108
+00:05:34.447 --> 00:05:35.757
+And the whole file?
+
+109
+00:05:35.887 --> 00:05:40.357
+A fourteen-line example becomes two hundred and twenty lines of MIR.
+
+110
+00:05:40.767 --> 00:05:45.397
+Kani any, assume, and is some from the standard library all come
+
+111
+00:05:45.447 --> 00:05:47.837
+along, because the harness can reach them.
+
+112
+00:05:47.967 --> 00:05:50.917
+Only what the harness can reach is compiled.
+
+113
+00:05:51.433 --> 00:05:55.343
+The gen C flag, which needs the unstable options flag,
+
+114
+00:05:55.273 --> 00:05:57.983
+writes the GOTO program back out as C.
+
+115
+00:05:58.393 --> 00:06:01.623
+The MIR's blocks are still there, by name.
+
+116
+00:06:01.753 --> 00:06:05.103
+The unreachable block has become assert zero:
+
+117
+00:06:05.033 --> 00:06:07.823
+if Kani were wrong about it being unreachable,
+
+118
+00:06:07.753 --> 00:06:11.103
+that would be a failed check, not a silent assumption.
+
+119
+00:06:11.273 --> 00:06:13.303
+And one line stands out.
+
+120
+00:06:13.433 --> 00:06:15.903
+It reads the option as a single byte,
+
+121
+00:06:15.793 --> 00:06:19.503
+and the value is none exactly when that byte is two.
+
+122
+00:06:20.000 --> 00:06:24.070
+An optional boolean is none when its byte is two.
+
+123
+00:06:24.000 --> 00:06:25.110
+Why two?
+
+124
+00:06:29.567 --> 00:06:33.957
+Ask the compiler for type sizes, with the print type sizes flag.
+
+125
+00:06:34.287 --> 00:06:38.037
+An optional boolean is one byte, the same as a boolean,
+
+126
+00:06:37.967 --> 00:06:40.357
+and none takes no bytes of its own.
+
+127
+00:06:40.767 --> 00:06:43.917
+One byte can hold two hundred and fifty-six values.
+
+128
+00:06:43.967 --> 00:06:47.077
+A boolean only ever uses zero and one.
+
+129
+00:06:47.167 --> 00:06:51.317
+So the compiler stores none in a value a boolean can't have:
+
+130
+00:06:51.327 --> 00:06:51.717
+two.
+
+131
+00:06:52.047 --> 00:06:53.957
+You can't see that in the Rust,
+
+132
+00:06:53.887 --> 00:06:57.637
+but Kani has to know it, because Kani models the bytes.
+
+133
+00:06:58.133 --> 00:07:02.123
+For what Kani itself is doing, there's the debug flag:
+
+134
+00:07:02.013 --> 00:07:05.003
+a little over a thousand lines, for this small example.
+
+135
+00:07:05.413 --> 00:07:09.963
+The KANI_LOG variable narrows that to one module of Kani's compiler,
+
+136
+00:07:09.893 --> 00:07:11.243
+at the level you ask for.
+
+137
+00:07:11.573 --> 00:07:15.403
+The finer trace level, and a graph of what the reachability analysis
+
+138
+00:07:15.333 --> 00:07:18.763
+visited, need a debug build of Kani itself.
+
+139
+00:07:19.267 --> 00:07:22.937
+Kani passes the common CBMC options for you.
+
+140
+00:07:23.267 --> 00:07:27.097
+For anything else, there's the CBMC args flag.
+
+141
+00:07:27.187 --> 00:07:31.337
+It's a switch: everything after it goes to CBMC,
+
+142
+00:07:31.267 --> 00:07:33.937
+so Kani's own arguments go before it.
+
+143
+00:07:34.067 --> 00:07:38.497
+In this version, the switch itself needs the unstable options flag.
+
+144
+00:07:38.787 --> 00:07:43.977
+Here's one CBMC option, show loops, which lists every loop and prints
+
+145
+00:07:43.907 --> 00:07:45.977
+no verification result.
+
+146
+00:07:45.987 --> 00:07:49.497
+Without the old output format, Kani tries to read a result that
+
+147
+00:07:49.427 --> 00:07:51.497
+isn't there, and crashes.
+
+148
+00:07:51.427 --> 00:07:55.017
+With it, CBMC's own text comes straight through.
+
+149
+00:07:55.533 --> 00:07:58.563
+What show loops gives you is a label for each loop.
+
+150
+00:07:58.813 --> 00:08:02.163
+It's the function's mangled name, and the loop's index,
+
+151
+00:08:02.173 --> 00:08:02.723
+zero.
+
+152
+00:08:03.133 --> 00:08:06.243
+That name is mangled, so it changes between builds.
+
+153
+00:08:06.493 --> 00:08:08.403
+Copy it fresh each time.
+
+154
+00:08:08.493 --> 00:08:10.483
+And ignore Kani's summary under it.
+
+155
+00:08:10.653 --> 00:08:14.083
+It says one harness verified, but nothing was.
+
+156
+00:08:14.567 --> 00:08:16.637
+Here's Kani's own loop example.
+
+157
+00:08:16.967 --> 00:08:19.757
+The function zeroes a prefix of a buffer,
+
+158
+00:08:19.687 --> 00:08:22.637
+and the harness unwinds the loop only once,
+
+159
+00:08:22.607 --> 00:08:24.397
+deliberately too low.
+
+160
+00:08:24.567 --> 00:08:27.717
+Run as it is, the unwinding assertion fails.
+
+161
+00:08:27.767 --> 00:08:29.597
+One turn isn't enough.
+
+162
+00:08:29.687 --> 00:08:33.277
+A bound for every loop would make the solver unroll every loop
+
+163
+00:08:33.247 --> 00:08:34.277
+that far.
+
+164
+00:08:34.407 --> 00:08:36.957
+So give this loop, and only this loop,
+
+165
+00:08:36.927 --> 00:08:40.797
+its own bound: unwind set, with the loop's label,
+
+166
+00:08:40.727 --> 00:08:41.837
+and twelve.
+
+167
+00:08:42.333 --> 00:08:45.963
+Twelve turns, more than the loop can ever take.
+
+168
+00:08:46.093 --> 00:08:47.523
+What does Kani report?
+
+169
+00:08:51.397 --> 00:08:54.427
+Still failed, but for a different reason:
+
+170
+00:08:54.357 --> 00:08:56.667
+index out of bounds.
+
+171
+00:08:56.597 --> 00:08:58.307
+With the bound out of the way,
+
+172
+00:08:58.197 --> 00:09:00.627
+Kani reaches the real bug.
+
+173
+00:09:00.517 --> 00:09:04.587
+The range includes its end, so a length of ten writes byte
+
+174
+00:09:04.597 --> 00:09:06.787
+ten of a ten-byte buffer.
+
+175
+00:09:06.677 --> 00:09:08.867
+It's a tool for a debugging session,
+
+176
+00:09:08.757 --> 00:09:12.507
+not a build script: the label is a mangled name.
+
+177
+00:09:14.400 --> 00:09:18.310
+Kani is tested for two reasons: to catch regressions,
+
+178
+00:09:18.280 --> 00:09:22.190
+things that worked and stopped working, and to measure it.
+
+179
+00:09:22.400 --> 00:09:25.310
+One script runs before every change lands.
+
+180
+00:09:25.360 --> 00:09:29.270
+It checks formatting, builds Kani, runs the unit tests,
+
+181
+00:09:29.240 --> 00:09:33.750
+then fifteen test-suite runs, a code generation check on Firecracker,
+
+182
+00:09:33.640 --> 00:09:37.510
+a real virtual machine monitor, and a build of the whole workspace
+
+183
+00:09:37.440 --> 00:09:38.710
+with no warnings.
+
+184
+00:09:39.040 --> 00:09:41.430
+Only then does the change merge.
+
+185
+00:09:41.520 --> 00:09:43.990
+Each test gets forty minutes at most,
+
+186
+00:09:43.920 --> 00:09:47.110
+so a test that never finishes shows up as a failure,
+
+187
+00:09:47.080 --> 00:09:48.550
+not a stuck build.
+
+188
+00:09:49.067 --> 00:09:53.457
+Kani's tests are sorted into suites, and two questions decide where a
+
+189
+00:09:53.387 --> 00:09:54.657
+new one goes.
+
+190
+00:09:54.827 --> 00:09:58.257
+If all you care about is that it compiles and verifies,
+
+191
+00:09:58.187 --> 00:10:00.097
+it goes in the Kani suite.
+
+192
+00:10:00.267 --> 00:10:02.897
+If you care which checks pass and fail,
+
+193
+00:10:02.827 --> 00:10:04.457
+it goes in expected.
+
+194
+00:10:04.587 --> 00:10:07.217
+And if you care about warnings and messages,
+
+195
+00:10:07.147 --> 00:10:08.897
+it goes in ui.
+
+196
+00:10:09.400 --> 00:10:11.670
+Here's a real expected test.
+
+197
+00:10:11.800 --> 00:10:15.470
+Its expected file lists success for the first assertion,
+
+198
+00:10:15.400 --> 00:10:18.910
+failure for the second, and unreachable for the third,
+
+199
+00:10:18.840 --> 00:10:21.230
+because the failure stops the run.
+
+200
+00:10:21.160 --> 00:10:24.030
+Each line matches Kani's real output.
+
+201
+00:10:23.960 --> 00:10:27.310
+So verification fails, and the test passes,
+
+202
+00:10:27.240 --> 00:10:30.350
+because it failed exactly the way the file says.
+
+203
+00:10:30.867 --> 00:10:34.217
+A single-file test can fail at three gates:
+
+204
+00:10:34.147 --> 00:10:37.337
+check, which asks whether it's valid Rust;
+
+205
+00:10:37.267 --> 00:10:41.737
+codegen, whether Kani can translate it; and verify.
+
+206
+00:10:41.627 --> 00:10:44.217
+A failing test names its gate.
+
+207
+00:10:44.147 --> 00:10:47.337
+A test asks for options in a comment at the top:
+
+208
+00:10:47.267 --> 00:10:48.857
+Kani flags.
+
+209
+00:10:48.747 --> 00:10:52.617
+The most common one in Kani's own suite turns on stubbing.
+
+210
+00:10:52.547 --> 00:10:55.657
+And for checks no single Rust file can express,
+
+211
+00:10:55.587 --> 00:10:59.097
+a script test names a script, its expected output,
+
+212
+00:10:59.027 --> 00:11:00.457
+and its exit code.
+
+213
+00:11:00.967 --> 00:11:03.197
+Remember the assembly from the cold open?
+
+214
+00:11:03.527 --> 00:11:05.277
+It has a test of its own,
+
+215
+00:11:05.247 --> 00:11:07.117
+with fixme in its name.
+
+216
+00:11:07.527 --> 00:11:10.557
+A fixme test is a known wrong answer,
+
+217
+00:11:10.487 --> 00:11:11.917
+kept on purpose.
+
+218
+00:11:12.007 --> 00:11:14.357
+Its suite expects it to fail.
+
+219
+00:11:14.487 --> 00:11:16.877
+When someone teaches Kani to model it,
+
+220
+00:11:16.767 --> 00:11:19.997
+the test starts passing, and the suite turns red.
+
+221
+00:11:20.407 --> 00:11:22.557
+The fix is to rename the file.
+
+222
+00:11:22.807 --> 00:11:25.917
+A bug report you can run, which tells you when it's fixed.
+
+223
+00:11:26.327 --> 00:11:28.717
+If you find something Kani gets wrong,
+
+224
+00:11:28.647 --> 00:11:31.757
+a small fixme test is one of the most useful things you
+
+225
+00:11:31.687 --> 00:11:32.637
+can send.
+
+226
+00:11:34.533 --> 00:11:37.243
+Did this change make Kani slower?
+
+227
+00:11:37.493 --> 00:11:40.763
+One timing compared once tells you very little,
+
+228
+00:11:40.733 --> 00:11:43.003
+so Kani has a tool for it:
+
+229
+00:11:42.933 --> 00:11:44.083
+benchcomp.
+
+230
+00:11:44.213 --> 00:11:46.323
+It runs variants of a command.
+
+231
+00:11:46.453 --> 00:11:49.883
+A variant is a command, a directory and an environment.
+
+232
+00:11:50.213 --> 00:11:52.603
+In Kani's own setup there are two:
+
+233
+00:11:52.533 --> 00:11:54.803
+the last release, and the change.
+
+234
+00:11:54.933 --> 00:11:57.723
+Each runs the performance suite in a fresh copy,
+
+235
+00:11:57.653 --> 00:11:59.883
+the results are collated into one file,
+
+236
+00:11:59.773 --> 00:12:03.083
+and then visualized: as YAML, as a table,
+
+237
+00:12:03.013 --> 00:12:06.203
+or as an exit code of one if anything regressed.
+
+238
+00:12:06.700 --> 00:12:08.850
+But what counts as slower?
+
+239
+00:12:09.020 --> 00:12:13.170
+Run the same formula again, and the solver's time still swings,
+
+240
+00:12:13.100 --> 00:12:15.330
+from under half to well over double.
+
+241
+00:12:15.740 --> 00:12:19.250
+So the rule in Kani's own setup only calls it a slowdown
+
+242
+00:12:19.180 --> 00:12:22.290
+at one and a half times when the formula changed,
+
+243
+00:12:22.220 --> 00:12:24.450
+and only past four times when it didn't.
+
+244
+00:12:24.940 --> 00:12:28.530
+Measuring a solver means measuring its noise first.
+
+245
+00:12:28.620 --> 00:12:31.810
+And a parser is any program that prints YAML,
+
+246
+00:12:31.740 --> 00:12:35.010
+so a team can compare its own harnesses the same way.
+
+247
+00:12:35.500 --> 00:12:38.370
+benchcomp says whether Kani got slower.
+
+248
+00:12:38.460 --> 00:12:40.530
+A profiler says where.
+
+249
+00:12:40.700 --> 00:12:44.210
+Build Kani with debug symbols kept, clean,
+
+250
+00:12:44.140 --> 00:12:47.410
+run cargo Kani with the flamegraph variable set,
+
+251
+00:12:47.340 --> 00:12:48.450
+and load the result.
+
+252
+00:12:48.940 --> 00:12:52.610
+The profiler samples the stack eight thousand times a second.
+
+253
+00:12:52.940 --> 00:12:56.210
+Each bar is a function, its width is its share of the
+
+254
+00:12:56.140 --> 00:12:59.210
+time, and the functions it calls sit on top.
+
+255
+00:12:59.340 --> 00:13:02.290
+Focus on one subtree, and that's all you see.
+
+256
+00:13:02.780 --> 00:13:06.050
+There are two settings, driver and compiler,
+
+257
+00:13:05.980 --> 00:13:09.490
+because the driver starts the compiler as a separate process,
+
+258
+00:13:09.380 --> 00:13:11.810
+and the profiler can't follow it across.
+
+259
+00:13:12.300 --> 00:13:13.890
+Kani isn't a separate parser.
+
+260
+00:13:13.820 --> 00:13:18.450
+It's built on the Rust compiler, using the compiler's own crates,
+
+261
+00:13:18.460 --> 00:13:20.930
+which aren't published on crates.io.
+
+262
+00:13:21.100 --> 00:13:24.210
+So Kani pins one exact nightly toolchain,
+
+263
+00:13:24.140 --> 00:13:26.290
+and works in the compiler's shadow.
+
+264
+00:13:26.460 --> 00:13:28.850
+That costs a developer three things.
+
+265
+00:13:28.940 --> 00:13:31.730
+Your editor needs pointing at the compiler's source.
+
+266
+00:13:32.060 --> 00:13:35.170
+A debugger has to attach to the running Kani.
+
+267
+00:13:35.100 --> 00:13:38.130
+And sometimes you need your own build of the compiler,
+
+268
+00:13:38.020 --> 00:13:40.690
+at the same commit, linked as a toolchain.
+
+269
+00:13:41.200 --> 00:13:44.390
+Kani reads the compiler's internal data structures,
+
+270
+00:13:44.320 --> 00:13:46.710
+and those change with every nightly.
+
+271
+00:13:46.640 --> 00:13:49.110
+That's why moving the pin forward is work.
+
+272
+00:13:49.600 --> 00:13:54.390
+StableMIR is a public, stable interface to the same information,
+
+273
+00:13:54.360 --> 00:13:56.230
+built with the compiler team.
+
+274
+00:13:56.120 --> 00:13:59.510
+Kani has been moving onto it, and today both doors are in
+
+275
+00:13:59.440 --> 00:14:01.270
+use, side by side.
+
+276
+00:14:01.767 --> 00:14:02.877
+What changes?
+
+277
+00:14:03.367 --> 00:14:06.157
+Methods move onto the thing they describe:
+
+278
+00:14:06.087 --> 00:14:08.077
+an instance has a body.
+
+279
+00:14:08.247 --> 00:14:11.997
+One kind of ID for everything becomes a type per kind of
+
+280
+00:14:11.927 --> 00:14:16.477
+thing, so a function definition can't be confused with a static.
+
+281
+00:14:16.567 --> 00:14:18.797
+And a type is just an ID,
+
+282
+00:14:18.727 --> 00:14:21.917
+with its details fetched on demand and not cached,
+
+283
+00:14:21.847 --> 00:14:23.637
+so you keep what you fetch.
+
+284
+00:14:23.767 --> 00:14:27.677
+Two functions convert between the stable and internal forms,
+
+285
+00:14:27.607 --> 00:14:30.077
+and StableMIR is read-only.
+
+286
+00:14:30.327 --> 00:14:33.357
+And where both exist, the stable one says so,
+
+287
+00:14:33.287 --> 00:14:34.397
+in its name.
+
+288
+00:14:36.300 --> 00:14:38.610
+Here's the workbench on one page.
+
+289
+00:14:38.700 --> 00:14:40.330
+Build and test.
+
+290
+00:14:40.460 --> 00:14:44.770
+See what Kani sees: kept files, MIR,
+
+291
+00:14:44.700 --> 00:14:47.170
+C, type sizes and logs.
+
+292
+00:14:47.260 --> 00:14:51.250
+Talk to CBMC, down to one loop's bound.
+
+293
+00:14:51.580 --> 00:14:56.130
+And contribute: Kani squashes each pull request into one commit,
+
+294
+00:14:56.060 --> 00:14:58.450
+so its title is the commit message.
+
+295
+00:14:58.967 --> 00:15:00.797
+So who checks the checker?
+
+296
+00:15:00.727 --> 00:15:03.717
+A rule: no false negatives.
+
+297
+00:15:03.767 --> 00:15:07.197
+Refuse, crash with a message, or fail the check,
+
+298
+00:15:07.127 --> 00:15:09.757
+but never say successful on a guess.
+
+299
+00:15:09.927 --> 00:15:13.837
+Tools to see what Kani sees, from the MIR down to one
+
+300
+00:15:13.767 --> 00:15:14.717
+loop's bound.
+
+301
+00:15:14.967 --> 00:15:19.437
+A regression script before every merge, and fixme tests as bug reports
+
+302
+00:15:19.367 --> 00:15:20.277
+you can run.
+
+303
+00:15:20.327 --> 00:15:23.117
+And benchmarks tuned to the solver's noise,
+
+304
+00:15:23.047 --> 00:15:25.917
+flamegraphs, and a stable door into the compiler.
+
+305
+00:15:26.327 --> 00:15:29.997
+A verifier earns your trust the same way your code does:
+
+306
+00:15:29.927 --> 00:15:33.357
+it's tested, it's measured, and when it can't be sure,
+
+307
+00:15:33.287 --> 00:15:34.397
+it says so.
+
