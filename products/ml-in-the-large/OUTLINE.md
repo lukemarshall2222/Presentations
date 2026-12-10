@@ -1865,6 +1865,184 @@ Each is used once.
 
 ---
 
+## Storyboard notes, Part 2 · *Signatures First* (2026-12-10)
+
+The storyboard is `part2/storyboard/index.html`:
+- **Scenes.** 19 scenes in 8 chapters, one per beat.
+- **Stills.** 151 stills, frames of the video itself: one per narration cue, plus each scene's end state.
+- **Running time.** 16:36 by the script estimate, which assumes 14.3 characters per second and runs fast. At the voice's real pace of about 12.3 characters per second, the 12,814 narrated characters take about 17:22, and the whole video about 18:00 with the three 4 s pauses, seven chapter bumpers and the scene gaps. The outline asked for about 19 minutes.
+- **Thumbnail.** `part2/out/thumbnail.png`: the title, a dashed `OTable` signature and the notched functor shape.
+- **The project.** It is `part2/video/`, copied from the Part 1 series kit. These files are unchanged: `kit.tsx`, `chrome.tsx`, `lib.tsx`, `motifs.tsx`, `timeline.mjs`, `tools/`, and `heap.ts`, which `motifs.tsx` imports a type from. Part 2's own files are:
+  - `src/script/p2.mjs`;
+  - `src/code.ts`;
+  - `src/symtbl.ts`;
+  - `src/scenes/a–f.tsx`;
+  - `src/scenes/common.tsx`;
+  - `src/scenes/thumb.tsx`.
+
+### Narration
+- **Where it lives.** Written as data in `video/src/script/p2.mjs`. It has `{cue}` marks and a `<gap 4>` at each of the three pause beats: S0303 (pause 4), S0501 (pause 5) and S0602 (pause 6).
+- **Spoken forms.** Listed in a comment at the top of `src/script.mjs`:
+  - "O table" and "T table";
+  - "Sym table" and "the Sym table functor";
+  - "Int map" and "Fast int map";
+  - "eq type" and "T B L";
+  - "colon greater-than";
+  - every long identifier read with "dot";
+  - "A B" and "C D";
+  - "square root".
+- **Length.** Every point in the outline is kept. Nothing was cut from the outline's cut-order list (S6.3, S7.2's first listing, Pebble), because the narration already fits.
+- **Shown rather than read.**
+  - The listings.
+  - The toy run's four `update` calls and their lookups.
+  - The `use` lines.
+  - The result signature with the actual types.
+- **No reference to "Lecture 2", "the exercise" or anything outside the video.** The outline's worked answers (the parameter signatures and `update`, and the broken build) are given as plain steps and as a question.
+
+### Every value is computed
+- **The symbol-table engine.** `video/src/symtbl.ts` is a TypeScript port of the symbol table in `check/snippets.py`:
+  - `SymTblFct` over `FastIntMap`, an association list whose `update` conses on the front;
+  - `Identifier`, whose toy hash is the length of the symbol.
+
+  It provides `update`, `lookup`, and `trace`, which records the hash, the bucket, where `find` matched, and which exception was raised first. It also provides the bucket view.
+- **The check.** `part2/check/symtbl.ml` runs the same table in OCaml. `node part2/check/run-symtbl-test.mjs` compares the two: **12/12 lines match**. Run it with `node part2/check/run-symtbl-test.mjs`.
+- **What comes from the engine.** Every bucket, pair, step and value on screen:
+  - `"pi"` ↦ bucket 2;
+  - after `pi`, `e`, `ab`, `cd`: bucket 1 is `[e]` and bucket 2 is `[cd, ab, pi]`;
+  - `lookup(t, "pi")` finds `3.14159` as the third pair;
+  - `"tau"` ↦ 3, where `IntMap.apply` raises `NotFound`, which becomes `Lookup`;
+  - `lookup(t, "x")` raises `Lookup` from `find`;
+  - `sqrt` of pi's value is `1.77245`, which equals the outline's checked value.
+- **Listings.** `video/src/code.ts` holds them. Every listing is the outline's text character for character, as checked by a script against `OUTLINE.md`. The one exception is `SYMTBL_OT` (S0202), where the outline writes `structure SymTbl : OTable = struct ... end`. Its body is filled in from the `SymTbl : TTable` listing, so that `TBL` and `find` have something to grey out.
+- **Accepted and rejected claims.** All of these are the outline's checked claims (`check/snippets.py`):
+  - `find` hidden;
+  - the sharing failure;
+  - `"declared"` without `= string`;
+  - the good build;
+  - the broken build.
+
+### Changes from the per-slide animations
+- **2·S0-1.**
+  - The three panels are the series' module shapes: structure solid, signature dashed, functor notched.
+  - Each holds a six-line excerpt of the symbol table, cut with `...` as the outline's listings are.
+  - "Cannot take functors": a dashed arrow from the functor panel into the notch of a second functor shape labelled *another functor*, struck out in red.
+- **2·S0-2.**
+  - The sack's list is nine declaration names of the symbol table, in a scrambled order, handwritten in Caveat. It is tagged *illustration*.
+  - The bundles are *symbols*, *values* and *the table*.
+  - A faint trace of the list stays on the sack after the items lift off.
+  - "In the large": a module box `M1` holding only `g` and `h`, and a module that uses `M1.f`. The link between them is crossed: *no f in M1*.
+- **2·S0-3.**
+  - The two strata are filled with dots. On "Pebble" the boundary fades and the dots mix; on "stratified" they return.
+  - The rising core phrase is `fun lookup ...`. It settles inside a structure outline.
+  - The sinking structure is `structure SymTbl = ...`. It stops with its bottom on the boundary.
+  - The three word pairs are set along the top.
+- **2·S1-1.** `fisheye` bulges the middle layer and relaxes before `OTable` is written in, so the code is never warped. Each use of `Sym` and `Val` is outlined in place, and joined from the end of its line to the dashed ghost structure.
+- **2·S1-2.**
+  - The association list is the same four pairs, newest first. The pointer walks to `"pi"` in four steps.
+  - The array has slots `0 … n`, and `"pi"` bounces off.
+  - The card drops into bucket 2 from above, with `hash "pi" = 2` and a *toy hash: length* tag.
+  - `TTable` sets below, its `datatype table` line lit.
+- **2·S2-1.**
+  - The table's internals are drawn as buckets 0–3 inside a `SymTbl` box. Only these are shown; the symbols have lengths 1–3.
+  - The missing-bucket symbol is `"tau"`, which is computed. It is tagged *for example* rather than *illustration*.
+  - The token waits below the empty bucket as `raise IntMap.NotFound`. It reads `raise Lookup` once it crosses the box's bottom border.
+- **2·S2-2.**
+  - Phase one is the constrained listing, with `TBL` and `find` greyed.
+  - Phase two: one violet `struct ... end` block, *one environment*, with two tags hung on it, each headed by its binding line.
+  - The `fun lookup ...` box lifts under `dropShadow`.
+  - The `:>` note is a caption.
+- **2·S3-1.**
+  - The two listings stand side by side with every `IntMap.`, `Val.` and `Sym.` underlined in dashed red.
+  - On "functor" the lines move into place as the functor's result signature and body, and the headers fade.
+  - The parameter lines write in on "Int map", "Val" and "Sym". Each turns its identifier's underlines solid green throughout.
+- **2·S3-2.** The cards light in turn: `IntMapSig`, `ValSig`, then the `eqtype` line, then the `empty` lines in both listings. The toy run is drawn on buckets 0–3:
+  - each `update` call is listed;
+  - every chip ticks green on "each lookup";
+  - the absent symbol is `"x"`, which raises `Lookup`.
+- **2·S3-3.**
+  - The functor is a notched shape with three dashed slots; the argument structures slide into them.
+  - The answer's holes are dashed boxes sized for the actual types.
+  - `↑ string` and `↑ real` are set under the listing card, pointing up at the holes. Set under the holes, they would have read as `end = string`.
+- **2·S4-1.** `Val` and `Sym` wait left of the table's box with straight arrows into its wall. On "contains" they slide inside. `SymTblSig` lights its two `structure` lines, and the functor lights `structure Val = Val` and `structure Sym = Sym`.
+- **2·S5-1.**
+  - The answer sets the two types as `next:  Lex.Sym.sym` and `wants: SymTbl.Sym.sym`, prefixes tinted teal and amber. The caption under the parameter diagram reads *nothing says the two Syms are one*.
+  - `magnify` is a small lens that reads along the first type, then the second.
+  - The parameter diagram returns with the two `Sym` boxes tinted and nothing drawn between them.
+- **2·S5-2.** The barriers above slots 2 and 3 are red bars. Each disappears as its token drops in and turns green.
+- **2·S6-1.**
+  - The unnamed `IntMapFct()` block is labelled *(unnamed)*.
+  - The traced wires are teal for `TTable.Sym` and amber for `Lex.Sym`, and the `Sym` block glows where they meet.
+  - The listing lights each declaration as its block drops.
+- **2·S6-2.** The two `SymFct()` blocks are teal and amber. The *two applications* caption is set under the listing.
+- **2·S6-3.**
+  - `ParseFct`'s five `use` lines are from the listing.
+  - Which files `SymTblFct` (three) and `LexFct` (two) read is an example, tagged *for example*.
+  - The crossed-out copies read *a copy of signature SymSig*.
+- **2·S7-1.**
+  - `SmallTbl`'s contents stay `sig ... end`, as the source writes it.
+  - "Each functor asks for just the signature it uses" is shown with two functors, tagged *for example*: `UseTbl(structure T: SmallTbl)` lights the inner card, and `DebugTbl(structure T: BigTbl)` the outer frame.
+- **2·S7-2.**
+  - `curves` pulls the midtones down in six steps as the six names light in the `open` line.
+  - Six arrows, each with a `?`, draw out from the end of the `lookup` line.
+  - The closing point, signatures and functors only, is a green caption box.
+- **2·S7-3.** The five icons are small SVGs: the bulged middle layer, `Sym` with a solid green underline, nested boxes, a token in a slot with a tick, and a three-block board.
+
+### Heavy effects, as placed
+
+| Effect | Scene | What it shows |
+|---|---|---|
+| `burlap` | S0002 | the bottom-up program as a list on a sack |
+| `fisheye` | S0101 | starting in the middle layer |
+| `dropShadow` | S0202 | the one `lookup` function behind two views |
+| `magnify` | S0501 | the two different `Sym` prefixes |
+| `curves` | S0702 | the code darkening as `open`s pile up |
+
+Each is used once, as the outline places it.
+
+### Recurring elements
+- **The hash buckets.** `BucketRow` and `BucketPairs` in `scenes/common.tsx`, used in S0102, S0201 and S0302.
+- **The build board.** `BuildBoard`, used in S0601 and S0602. Part 4 calls it back in 4·S2-2, so copy it from here.
+
+Part 1's module shapes (`ModShape`), listing (`SmlListing`) and `Question` card are reused unchanged.
+
+### Pitfalls found
+- **Paths drawn by moving their endpoint.** A Bézier drawn by lerping its endpoint with fixed control points loops while it draws. `DPath` in `common.tsx` draws with `pathLength={1}` and a dash offset instead.
+- **Whitespace in flex containers.** `paintSml`'s spans lose their spaces when they are direct children of a flex container: `fun lookup` became `funlookup`. Wrap them in a `white-space: pre` span.
+- **`magnify`'s `size`** is a radius in pixels of the canvas. A lens bigger than the line spacing magnifies two lines into each other.
+- **`burlap`** textures only the painted pixels of its canvas, so a sack shape under it reads as cloth with the background untouched.
+
+## Video notes, Part 2 · *Signatures First* (2026-12-10)
+
+- **The video.** `part2/out/ml-in-the-large-2-signatures-first.mp4` runs **15:08** (908.2 s) and has 8 chapters. Narration is 14:44 (884.0 s): eleven_v4, Clyde, all 19 scenes real.
+- **Pace.** 12,814 spoken characters (12,838 billed) took 884 s, about **14.5 characters per second**. That is much faster than the 12.3 the brief assumed, so the video came in at 15:08 rather than the ~18 estimated.
+- **Chapters:**
+
+  | Starts | Chapter |
+  |---|---|
+  | 0:00 | Cold open |
+  | 2:40 | Sketch with signatures |
+  | 4:11 | A structure, and different views of it |
+  | 5:54 | Functors close the gaps |
+  | 8:43 | Substructures |
+  | 9:27 | Sharing |
+  | 11:19 | Building the system |
+  | 13:05 | Style |
+
+- **Files written:**
+  - `out/chapters.txt`, `out/ml-in-the-large-2-signatures-first.srt` (284 cues) and `out/thumbnail.png`;
+  - in `deck/`: `index.html` (title *Signatures First*), `chapters.js`, `video.json`, `captions.vtt`, `thumb.jpg`, and `video.mp4`, a hard link to the MP4.
+- **STT check** (cache `$S/stt-cache-ml-in-the-large-p2.json`). Three scenes were flagged: S0101 (similarity 0.95), S0501 (0.95) and S0602 (0.90). All three flags are the intended repeated words in long identifiers read aloud ("Sym dot sym", "Lex dot Sym dot sym"). The transcripts match the script, so no fixes or regenerations were needed.
+- **Fix after voicing.** S0603 opened with 18 s of narration over one static caption. Its two sentences are now set as they are spoken, the second on the word "even", with the session caveat under it.
+- **Checked in the MP4.**
+  - All 19 end frames.
+  - The three countdowns (S0303, S0501, S0602): only the question and the ring show.
+  - Frames from each heavy effect: burlap, fisheye, dropShadow, magnify, curves.
+- **Pitfalls found.**
+  - On a loaded machine, one `npx remotion ffmpeg` per frame took minutes each. Running one ffmpeg call with many `-ss … -i` inputs and `-map i:v` outputs, through `node node_modules/.bin/remotion ffmpeg`, pulled all 27 frames in one pass.
+  - Stdout piped through `tail` stays empty until the command exits, so progress was watched by counting `public/audio/*.json`.
+
+---
+
 ## Appendix A: Corrections, dates and checks
 
 1. **Source errors, corrected silently on screen.**

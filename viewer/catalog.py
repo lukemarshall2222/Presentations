@@ -441,7 +441,8 @@ CATEGORIES: list[Category] = [
         "Classic readings on programming languages: writing correct programs, type classes, Standard ML in the core and in the large, and worked problems on scope, types and search.",
         [
             Chapter("tofte", "Paper", "Four lectures on Standard ML (Tofte)",
-                    [V("heaps-of-anything", "Heaps of Anything", "The Standard ML core language by way of a heap: values, datatypes, pattern matching, exceptions; structures and signatures; functors that build a heap of any ordered item (rendered video, part 1 of 4)", "ml-in-the-large/part1")]),
+                    [V("heaps-of-anything", "Heaps of Anything", "The Standard ML core language by way of a heap: values, datatypes, pattern matching, exceptions; structures and signatures; functors that build a heap of any ordered item (rendered video, part 1 of 4)", "ml-in-the-large/part1"),
+                     V("signatures-first", "Signatures First", "Sketching a system with signatures; one structure, different views; functors closing the gaps; substructures; sharing; building the system; style (rendered video, part 2 of 4)", "ml-in-the-large/part2")]),
         ],
     ),
     # pl-readings: end

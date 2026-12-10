@@ -1,0 +1,1138 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:04.110
+This video is about writing a whole system in M L's modules
+
+2
+00:00:04.040 --> 00:00:06.510
+language, which has three constructs.
+
+3
+00:00:06.840 --> 00:00:09.870
+A structure is a package of declarations:
+
+4
+00:00:09.960 --> 00:00:14.470
+types, datatypes, values, exceptions, even other structures.
+
+5
+00:00:14.600 --> 00:00:17.190
+A signature is the type of a structure.
+
+6
+00:00:17.240 --> 00:00:20.990
+It specifies types, and gives the types of values and exceptions.
+
+7
+00:00:21.320 --> 00:00:25.310
+And a functor is a function from structures to structures.
+
+8
+00:00:25.240 --> 00:00:29.070
+Functors cannot take functors as arguments, or return them.
+
+9
+00:00:29.080 --> 00:00:33.150
+Even so, this simple notion of functor is a powerful extension of
+
+10
+00:00:33.040 --> 00:00:34.510
+the core language.
+
+11
+00:00:34.440 --> 00:00:38.430
+A whole system can be written using only signatures and functors,
+
+12
+00:00:38.320 --> 00:00:40.830
+and then built by applying the functors.
+
+13
+00:00:41.333 --> 00:00:45.563
+An interactive language tempts you to work strictly bottom up:
+
+14
+00:00:45.493 --> 00:00:48.603
+declare one value or type after another,
+
+15
+00:00:48.573 --> 00:00:50.763
+each in terms of the ones before.
+
+16
+00:00:50.933 --> 00:00:54.763
+A program written that way ends up like a long shopping list,
+
+17
+00:00:54.693 --> 00:00:57.283
+its items in the order they came to mind.
+
+18
+00:00:57.493 --> 00:01:01.323
+Large programs need dividing into fairly independent units,
+
+19
+00:01:01.253 --> 00:01:06.243
+which can be written, read, compiled and changed in relative isolation.
+
+20
+00:01:06.453 --> 00:01:11.563
+One approach is language-independent tools that organise collections of programs,
+
+21
+00:01:11.493 --> 00:01:15.123
+usually by making programmers document them in set ways.
+
+22
+00:01:15.253 --> 00:01:19.403
+The trouble is keeping the documentation consistent with the programs.
+
+23
+00:01:19.573 --> 00:01:23.083
+The other approach, taken by Ada and by M L,
+
+24
+00:01:23.013 --> 00:01:26.003
+is to put modules into the language itself.
+
+25
+00:01:26.213 --> 00:01:31.043
+Many operations in programming in the large mirror programming in the small.
+
+26
+00:01:31.173 --> 00:01:34.283
+It is a type error in the small to add true and
+
+27
+00:01:34.213 --> 00:01:34.843
+seven.
+
+28
+00:01:35.093 --> 00:01:37.963
+It should be a type error in the large to combine a
+
+29
+00:01:37.893 --> 00:01:42.203
+module that assumes M1 provides f with an M1 that has no
+
+30
+00:01:42.133 --> 00:01:44.603
+f, or an f of the wrong type.
+
+31
+00:01:45.100 --> 00:01:49.490
+That suggests one language for small and large programs alike.
+
+32
+00:01:49.660 --> 00:01:52.770
+Pebble, by Rod Burstall and Butler Lampson,
+
+33
+00:01:52.780 --> 00:01:56.370
+does just that: records can contain types,
+
+34
+00:01:56.300 --> 00:01:58.530
+so a module is itself a value,
+
+35
+00:01:58.420 --> 00:02:00.330
+and can be passed to a function.
+
+36
+00:02:00.620 --> 00:02:04.290
+M L's type checker is built on a strict separation of compile
+
+37
+00:02:04.220 --> 00:02:09.010
+time and run time, so operations on types must stay more restricted
+
+38
+00:02:08.940 --> 00:02:11.010
+than operations on values.
+
+39
+00:02:10.900 --> 00:02:13.730
+The result is a stratified language.
+
+40
+00:02:13.620 --> 00:02:17.010
+The modules language contains phrases of the core language,
+
+41
+00:02:16.940 --> 00:02:18.850
+but not the other way round.
+
+42
+00:02:19.180 --> 00:02:20.770
+A word on words.
+
+43
+00:02:21.260 --> 00:02:25.010
+Module just means a relatively independent program unit.
+
+44
+00:02:25.100 --> 00:02:29.050
+Where other languages say package, M L says structure.
+
+45
+00:02:29.180 --> 00:02:32.370
+The type of a module has been called a package description,
+
+46
+00:02:32.300 --> 00:02:35.770
+or an interface; M L says signature.
+
+47
+00:02:35.900 --> 00:02:40.290
+And where Ada has generic packages, M L has functors.
+
+48
+00:02:42.200 --> 00:02:44.110
+Suppose we are writing a parser.
+
+49
+00:02:44.520 --> 00:02:48.590
+Rather than start at the top, start at an intermediate level:
+
+50
+00:02:48.480 --> 00:02:52.670
+a symbol table, which stores and retrieves information about symbols.
+
+51
+00:02:53.080 --> 00:02:56.870
+In M L, you sketch a structure by writing its signature.
+
+52
+00:02:57.000 --> 00:03:01.390
+This one, O table, is opaque: it reveals few details of the
+
+53
+00:03:01.680 --> 00:03:02.550
+implementation.
+
+54
+00:03:02.680 --> 00:03:05.150
+We don't know yet what symbols will be,
+
+55
+00:03:05.080 --> 00:03:07.470
+or what values will be stored with them,
+
+56
+00:03:07.400 --> 00:03:10.830
+so we imagine structures, Sym and Val,
+
+57
+00:03:10.760 --> 00:03:13.230
+that declare the types sym and value.
+
+58
+00:03:13.640 --> 00:03:16.630
+Sym dot sym is a long type constructor.
+
+59
+00:03:16.760 --> 00:03:19.550
+Sym and Val are free in O table:
+
+60
+00:03:19.480 --> 00:03:22.590
+it mentions them, but nothing in it declares them.
+
+61
+00:03:23.100 --> 00:03:27.170
+An association list of symbol and value pairs would do,
+
+62
+00:03:27.100 --> 00:03:29.090
+but the table will be used heavily,
+
+63
+00:03:29.020 --> 00:03:31.810
+and finding a symbol means walking the list,
+
+64
+00:03:31.780 --> 00:03:33.090
+pair by pair.
+
+65
+00:03:33.260 --> 00:03:37.090
+An array is no good: arrays map integers to values,
+
+66
+00:03:37.020 --> 00:03:38.170
+not symbols.
+
+67
+00:03:38.300 --> 00:03:41.650
+The Standard M L of the time didn't even include arrays,
+
+68
+00:03:41.580 --> 00:03:44.050
+though most implementations provided them.
+
+69
+00:03:44.220 --> 00:03:45.810
+So use a hash table.
+
+70
+00:03:46.140 --> 00:03:50.370
+Require Sym to provide a hash function from symbols to integers,
+
+71
+00:03:50.300 --> 00:03:54.730
+and assume a structure, Int map, that maps integers to values.
+
+72
+00:03:54.860 --> 00:03:58.130
+Here the hash is a toy, the length of the symbol,
+
+73
+00:03:58.060 --> 00:03:59.970
+so pi hashes to two.
+
+74
+00:04:00.380 --> 00:04:03.250
+Different symbols can hash to the same integer,
+
+75
+00:04:03.180 --> 00:04:06.210
+so the map takes each integer to a list of symbol and
+
+76
+00:04:06.140 --> 00:04:08.530
+value pairs: a row of buckets.
+
+77
+00:04:08.860 --> 00:04:11.570
+T table is the signature of that design.
+
+78
+00:04:13.467 --> 00:04:16.177
+Here is the structure itself, Sym table.
+
+79
+00:04:16.107 --> 00:04:20.577
+Lookup hashes the symbol, fetches that bucket from the map,
+
+80
+00:04:20.507 --> 00:04:23.297
+and find searches the bucket, pair by pair,
+
+81
+00:04:23.227 --> 00:04:25.017
+until the symbol matches.
+
+82
+00:04:25.147 --> 00:04:28.737
+Pi is the third pair along, and out comes its value.
+
+83
+00:04:28.907 --> 00:04:31.057
+If the map has no bucket at all,
+
+84
+00:04:30.987 --> 00:04:33.537
+as for tau, which hashes to three,
+
+85
+00:04:33.467 --> 00:04:37.297
+Int map dot apply raises Int map dot Not found.
+
+86
+00:04:37.627 --> 00:04:41.057
+Lookup's handler turns it into this table's own exception,
+
+87
+00:04:41.107 --> 00:04:45.057
+Lookup, so users of the table never see the map's exceptions.
+
+88
+00:04:45.567 --> 00:04:50.597
+A signature constraint on the binding hides everything the signature doesn't mention:
+
+89
+00:04:50.607 --> 00:04:54.357
+here, the constructor T B L, and the function find.
+
+90
+00:04:54.687 --> 00:04:56.597
+Find is no longer visible.
+
+91
+00:04:57.087 --> 00:05:01.317
+Often no single signature is best, because different parts of a program
+
+92
+00:05:01.287 --> 00:05:03.397
+should see different amounts of detail.
+
+93
+00:05:03.487 --> 00:05:06.037
+The parser should use the opaque view;
+
+94
+00:05:05.927 --> 00:05:08.517
+a structure that prints the table, for testing,
+
+95
+00:05:08.487 --> 00:05:09.837
+needs to know more.
+
+96
+00:05:10.047 --> 00:05:13.957
+M L's designers decided it is vital to admit different views of
+
+97
+00:05:13.887 --> 00:05:15.277
+the same structure.
+
+98
+00:05:15.407 --> 00:05:17.717
+One way is to bind it more than once,
+
+99
+00:05:17.647 --> 00:05:22.037
+with different constraints: Sym table, constrained by T table,
+
+100
+00:05:21.967 --> 00:05:24.877
+and Small table, constrained by O table.
+
+101
+00:05:25.007 --> 00:05:28.597
+Evaluating struct, end yields one environment.
+
+102
+00:05:28.847 --> 00:05:31.637
+Dynamically, there is just one lookup function,
+
+103
+00:05:31.567 --> 00:05:32.597
+shared by both.
+
+104
+00:05:32.927 --> 00:05:36.837
+Statically there are two views, and since it is the same function,
+
+105
+00:05:36.767 --> 00:05:38.997
+the two lookups must have the same type.
+
+106
+00:05:39.327 --> 00:05:43.317
+So the types Sym table dot table and Small table dot table
+
+107
+00:05:43.327 --> 00:05:44.357
+are shared.
+
+108
+00:05:44.447 --> 00:05:46.917
+This constraint is the transparent kind.
+
+109
+00:05:47.407 --> 00:05:50.997
+Today's Standard M L also has colon greater-than,
+
+110
+00:05:50.927 --> 00:05:53.557
+which would make Small table's table a new,
+
+111
+00:05:53.687 --> 00:05:54.677
+abstract type.
+
+112
+00:05:56.567 --> 00:06:00.357
+Neither O table nor Sym table makes sense on its own.
+
+113
+00:06:00.487 --> 00:06:03.517
+Both mention structures that are declared nowhere:
+
+114
+00:06:03.447 --> 00:06:05.677
+Sym, Val and Int map.
+
+115
+00:06:06.007 --> 00:06:09.197
+Neither can be compiled in the initial top-level environment.
+
+116
+00:06:09.527 --> 00:06:12.557
+We need to abstract them over their free identifiers,
+
+117
+00:06:12.487 --> 00:06:14.477
+and that abstraction is a functor.
+
+118
+00:06:14.887 --> 00:06:18.557
+Int map, Val and Sym become its formal parameters,
+
+119
+00:06:18.527 --> 00:06:19.877
+each with a signature.
+
+120
+00:06:20.007 --> 00:06:22.317
+In the result signature and in the body,
+
+121
+00:06:22.247 --> 00:06:23.677
+they are now bound.
+
+122
+00:06:23.767 --> 00:06:26.717
+It remains to declare the three parameter signatures,
+
+123
+00:06:26.647 --> 00:06:28.877
+and that needs no structures at all.
+
+124
+00:06:29.367 --> 00:06:33.437
+Writing the parameter signatures is healthy: it makes you sum up what
+
+125
+00:06:33.327 --> 00:06:35.437
+a symbol table needs to know.
+
+126
+00:06:35.687 --> 00:06:38.637
+Of integer maps: a type of maps,
+
+127
+00:06:38.527 --> 00:06:41.677
+an exception, Not found, an empty map,
+
+128
+00:06:41.607 --> 00:06:43.517
+apply and update.
+
+129
+00:06:43.687 --> 00:06:45.837
+Of values, only a type.
+
+130
+00:06:46.167 --> 00:06:50.557
+Of symbols, a hash function; and eq type says that symbols can
+
+131
+00:06:50.487 --> 00:06:53.517
+be compared with equals, which find needs.
+
+132
+00:06:53.927 --> 00:06:56.477
+The sketch had no way to make a table in the first
+
+133
+00:06:56.407 --> 00:06:59.597
+place, so empty joins the signatures here.
+
+134
+00:06:59.687 --> 00:07:04.117
+A real design does this: extend the signatures when you need to.
+
+135
+00:07:04.327 --> 00:07:06.797
+Now run it, with a toy integer map,
+
+136
+00:07:06.687 --> 00:07:08.717
+and symbols hashed by length.
+
+137
+00:07:08.807 --> 00:07:12.437
+Update pi, and its pair goes on the front of bucket two.
+
+138
+00:07:12.487 --> 00:07:14.157
+E goes into bucket one.
+
+139
+00:07:14.407 --> 00:07:17.517
+A B and C D both hash to two,
+
+140
+00:07:17.447 --> 00:07:19.197
+so they go in front of pi.
+
+141
+00:07:19.287 --> 00:07:23.277
+Each lookup finds its value, and a symbol that isn't there raises
+
+142
+00:07:23.327 --> 00:07:23.917
+Lookup.
+
+143
+00:07:24.433 --> 00:07:29.143
+With actual structures, Fast int map, Data and Identifier,
+
+144
+00:07:29.153 --> 00:07:33.263
+written later, a particular table is one application away.
+
+145
+00:07:33.553 --> 00:07:38.503
+Dynamically, a functor's body is evaluated not when the functor is declared,
+
+146
+00:07:38.473 --> 00:07:42.503
+but once for each application, just as a function's body runs once
+
+147
+00:07:42.433 --> 00:07:43.623
+per call.
+
+148
+00:07:43.953 --> 00:07:48.503
+At the application, the compiler checks that each argument matches its parameter's
+
+149
+00:07:48.633 --> 00:07:49.383
+signature.
+
+150
+00:07:49.553 --> 00:07:53.863
+If Identifier had no type sym, or Fast int map's apply took
+
+151
+00:07:53.793 --> 00:07:57.943
+three arguments instead of two, the application would be rejected,
+
+152
+00:07:57.873 --> 00:08:01.183
+so inconsistent structures can't be put together.
+
+153
+00:08:01.553 --> 00:08:02.263
+Your turn.
+
+154
+00:08:02.753 --> 00:08:07.743
+Identifier dot sym is string, and Data dot value is real.
+
+155
+00:08:07.953 --> 00:08:10.503
+Does square root of My table dot lookup,
+
+156
+00:08:10.433 --> 00:08:12.583
+of t and pi, type-check?
+
+157
+00:08:16.469 --> 00:08:17.419
+Yes.
+
+158
+00:08:17.589 --> 00:08:21.792
+My table's signature is not simply the functor's result signature,
+
+159
+00:08:21.696 --> 00:08:25.139
+which mentions the formal parameters Sym and Val.
+
+160
+00:08:25.029 --> 00:08:28.979
+It is that signature with the actual argument types put in:
+
+161
+00:08:28.869 --> 00:08:32.499
+Identifier dot sym, and Data dot value.
+
+162
+00:08:32.389 --> 00:08:35.019
+That is, string and real.
+
+163
+00:08:34.949 --> 00:08:38.859
+With pi stored as three point one four one five nine,
+
+164
+00:08:38.789 --> 00:08:42.699
+the square root is one point seven seven two four five.
+
+165
+00:08:44.600 --> 00:08:48.110
+My table's signature depends on the actual arguments,
+
+166
+00:08:48.040 --> 00:08:51.950
+so no one signature describes every table the functor can make.
+
+167
+00:08:52.440 --> 00:08:55.790
+How, then, could we write a parser functor that works with any
+
+168
+00:08:55.720 --> 00:08:56.270
+of them?
+
+169
+00:08:57.000 --> 00:09:02.030
+Make the dependency explicit: a symbol table contains its Val and its
+
+170
+00:09:01.960 --> 00:09:02.510
+Sym.
+
+171
+00:09:02.920 --> 00:09:07.470
+In Sym table sig, the specifications of Val and Sym no longer
+
+172
+00:09:07.480 --> 00:09:12.110
+refer to structures outside the signature; Val and Sym are bound in
+
+173
+00:09:12.080 --> 00:09:12.750
+it.
+
+174
+00:09:13.000 --> 00:09:16.870
+Structures can contain other structures, called substructures.
+
+175
+00:09:17.000 --> 00:09:20.590
+To make the functor's result match, declare them in the body,
+
+176
+00:09:20.520 --> 00:09:25.150
+binding them to the formal parameters: structure Val equals Val,
+
+177
+00:09:25.080 --> 00:09:27.550
+and structure Sym equals Sym.
+
+178
+00:09:29.467 --> 00:09:34.017
+A lexical analyser reads characters and assembles them into symbols,
+
+179
+00:09:33.987 --> 00:09:36.497
+such as reserved words and identifiers.
+
+180
+00:09:36.907 --> 00:09:40.897
+Its signature, Lex sig, has a Sym substructure,
+
+181
+00:09:40.867 --> 00:09:43.617
+because a lexer needs to know about symbols;
+
+182
+00:09:43.547 --> 00:09:47.217
+to declare Lex sig before any particular Sym exists,
+
+183
+00:09:47.107 --> 00:09:48.577
+we are forced to include it.
+
+184
+00:09:49.147 --> 00:09:52.137
+A first attempt at the parser takes a symbol table and a
+
+185
+00:09:52.027 --> 00:09:52.657
+lexer.
+
+186
+00:09:52.987 --> 00:09:55.137
+It gets the next symbol from the lexer,
+
+187
+00:09:55.027 --> 00:09:57.217
+and records it in the table as declared.
+
+188
+00:09:57.787 --> 00:09:58.497
+Your turn.
+
+189
+00:09:58.907 --> 00:10:00.897
+Why is this not type correct?
+
+190
+00:10:04.785 --> 00:10:08.695
+Next has the type Lex dot Sym dot sym,
+
+191
+00:10:08.625 --> 00:10:12.535
+but update's second argument must be a Sym table dot Sym dot
+
+192
+00:10:12.545 --> 00:10:13.735
+sym.
+
+193
+00:10:13.665 --> 00:10:16.495
+We said that each depends on a Sym structure,
+
+194
+00:10:16.385 --> 00:10:18.988
+never that they depend on the same one.
+
+195
+00:10:18.892 --> 00:10:21.775
+And the type checker won't identify the two types,
+
+196
+00:10:21.665 --> 00:10:26.095
+because the functor must work for any arguments that satisfy its parameters,
+
+197
+00:10:25.985 --> 00:10:28.935
+not only for ones that happen to share more.
+
+198
+00:10:28.945 --> 00:10:31.655
+So the parser functor is rejected.
+
+199
+00:10:32.167 --> 00:10:35.277
+So the sharing that is needed must be specified,
+
+200
+00:10:35.207 --> 00:10:37.037
+just as the needed components are.
+
+201
+00:10:37.367 --> 00:10:39.837
+Update has three typed slots.
+
+202
+00:10:39.927 --> 00:10:45.517
+A sharing specification, sharing Sym table dot Sym equals Lex dot Sym,
+
+203
+00:10:45.447 --> 00:10:47.197
+lets next into the second.
+
+204
+00:10:47.527 --> 00:10:48.717
+One more is needed.
+
+205
+00:10:48.967 --> 00:10:52.957
+Declared is a string, so the table's values must be strings.
+
+206
+00:10:53.287 --> 00:10:57.597
+That is a type sharing, written today as where type Val dot
+
+207
+00:10:57.527 --> 00:10:59.197
+value equals string.
+
+208
+00:10:59.527 --> 00:11:03.117
+With both, the functor is accepted; without the string,
+
+209
+00:11:03.127 --> 00:11:04.877
+declared is rejected.
+
+210
+00:11:05.047 --> 00:11:08.317
+Sharing can be specified for structures and for types,
+
+211
+00:11:08.247 --> 00:11:10.397
+but not for values or exceptions.
+
+212
+00:11:10.647 --> 00:11:14.877
+The 1997 revision of Standard M L forbids sharing with a type
+
+213
+00:11:14.767 --> 00:11:17.597
+that is already defined, such as string,
+
+214
+00:11:17.527 --> 00:11:19.677
+and where type takes its place.
+
+215
+00:11:21.567 --> 00:11:25.397
+The parser has been written using only signatures and functors,
+
+216
+00:11:25.367 --> 00:11:28.397
+without a single top-level structure declaration.
+
+217
+00:11:28.687 --> 00:11:32.437
+Now turn to the basics, and write functors that implement Sym and
+
+218
+00:11:32.447 --> 00:11:32.997
+Val.
+
+219
+00:11:33.327 --> 00:11:36.237
+They can be nullary, with no formal parameters.
+
+220
+00:11:36.367 --> 00:11:41.157
+The whole system is then built by functor applications and structure declarations:
+
+221
+00:11:41.087 --> 00:11:44.757
+Val, Sym, a table from the Sym table functor,
+
+222
+00:11:44.687 --> 00:11:47.077
+with a fresh integer map, a lexer,
+
+223
+00:11:46.967 --> 00:11:48.077
+and the parser.
+
+224
+00:11:48.207 --> 00:11:52.437
+The compiler checks that the sharing the parser functor specifies really holds
+
+225
+00:11:52.327 --> 00:11:53.877
+of the actual arguments.
+
+226
+00:11:53.967 --> 00:11:58.037
+Here it does: T table dot Sym and Lex dot Sym are
+
+227
+00:11:58.047 --> 00:11:58.997
+both Sym.
+
+228
+00:11:59.087 --> 00:12:00.837
+The build is accepted.
+
+229
+00:12:01.333 --> 00:12:04.043
+Here is the same build, written another way.
+
+230
+00:12:04.373 --> 00:12:05.243
+Your turn.
+
+231
+00:12:05.333 --> 00:12:06.443
+What goes wrong?
+
+232
+00:12:10.319 --> 00:12:14.549
+The Sym functor is applied twice, and each application makes a new
+
+233
+00:12:14.559 --> 00:12:17.189
+structure, with a new sym type.
+
+234
+00:12:17.159 --> 00:12:21.589
+So T table dot Sym and Lex dot Sym are different,
+
+235
+00:12:21.519 --> 00:12:26.309
+the parser functor's sharing fails, and the last declaration is rejected:
+
+236
+00:12:26.239 --> 00:12:30.469
+Lex dot Sym dot sym is not T table dot Sym dot
+
+237
+00:12:30.399 --> 00:12:31.109
+sym.
+
+238
+00:12:31.600 --> 00:12:35.430
+Some M L implementations can compile declarations,
+
+239
+00:12:35.360 --> 00:12:41.030
+functor declarations for example, so that the compiled code persists between sessions.
+
+240
+00:12:41.200 --> 00:12:46.550
+Even without that, signatures and functors already let you compile modules separately,
+
+241
+00:12:46.480 --> 00:12:48.710
+though the result won't outlive the session.
+
+242
+00:12:49.600 --> 00:12:52.030
+Most M L systems have a use function,
+
+243
+00:12:52.000 --> 00:12:54.230
+which reads source from a file.
+
+244
+00:12:54.240 --> 00:12:56.710
+Keep each signature in a file of its own,
+
+245
+00:12:56.640 --> 00:12:59.830
+and use the ones you need at the start of each module.
+
+246
+00:12:59.760 --> 00:13:02.670
+That avoids repeating a signature in many files,
+
+247
+00:13:02.640 --> 00:13:05.590
+and having to update every copy when it changes.
+
+248
+00:13:07.500 --> 00:13:10.290
+Keep signatures as small as possible.
+
+249
+00:13:10.460 --> 00:13:15.530
+Written this way, a functor's parameters show exactly which components it needs.
+
+250
+00:13:15.660 --> 00:13:17.890
+Different functors need different detail.
+
+251
+00:13:18.220 --> 00:13:21.490
+Instead of growing one signature until it is huge,
+
+252
+00:13:21.420 --> 00:13:26.930
+enrich a small one with include: Big table includes Small table,
+
+253
+00:13:26.860 --> 00:13:29.890
+and adds debugging information and a print function.
+
+254
+00:13:29.980 --> 00:13:33.810
+Then each functor asks for just the signature it uses.
+
+255
+00:13:34.300 --> 00:13:38.290
+Signatures may contain free structure and type identifiers,
+
+256
+00:13:38.220 --> 00:13:41.730
+and structures may contain free identifiers of any kind.
+
+257
+00:13:42.220 --> 00:13:45.810
+That allows a structure Parser, constrained by a signature,
+
+258
+00:13:45.700 --> 00:13:47.410
+to be made by a functor.
+
+259
+00:13:47.580 --> 00:13:52.290
+But it also allows this: a parser that rebinds seven structures by
+
+260
+00:13:52.300 --> 00:13:52.850
+name.
+
+261
+00:13:53.340 --> 00:13:56.850
+The programmer has tried to show what the parser depends on,
+
+262
+00:13:56.740 --> 00:13:58.770
+but if a couple are missing from the list,
+
+263
+00:13:58.700 --> 00:14:02.690
+nothing notices, so a reader can't trust that it is complete.
+
+264
+00:14:02.860 --> 00:14:07.010
+To find lookup's type, a reader looks in Table's declaration,
+
+265
+00:14:07.020 --> 00:14:09.250
+then in its signature, if it has one,
+
+266
+00:14:09.180 --> 00:14:11.250
+and otherwise in the code.
+
+267
+00:14:11.140 --> 00:14:14.370
+Worst of all, at a call of lookup there is no telling
+
+268
+00:14:14.340 --> 00:14:17.490
+whether it has side effects that matter to other structures.
+
+269
+00:14:17.660 --> 00:14:21.530
+Structuring into substructures is then purely cosmetic.
+
+270
+00:14:21.820 --> 00:14:24.130
+Then there is the misuse of open.
+
+271
+00:14:24.300 --> 00:14:28.290
+Open S adds all of S's bindings to the current environment.
+
+272
+00:14:28.700 --> 00:14:31.250
+That helps with one structure used everywhere,
+
+273
+00:14:31.180 --> 00:14:32.970
+such as My pervasives.
+
+274
+00:14:33.100 --> 00:14:37.810
+But open six structures at once, and finding lookup is pure guesswork.
+
+275
+00:14:38.380 --> 00:14:42.050
+Most of this criticism fades if a system is written as signatures
+
+276
+00:14:41.980 --> 00:14:42.930
+and functors.
+
+277
+00:14:43.340 --> 00:14:47.490
+A functor's parameter list is exhaustive, because its body can see nothing
+
+278
+00:14:47.420 --> 00:14:51.730
+else, and each parameter's signature says what lookup is.
+
+279
+00:14:52.233 --> 00:14:54.783
+The method, one line each.
+
+280
+00:14:54.873 --> 00:14:56.543
+Sketch in signatures.
+
+281
+00:14:56.633 --> 00:14:59.823
+Abstract over free identifiers with functors.
+
+282
+00:14:59.913 --> 00:15:02.623
+Put dependencies in as substructures.
+
+283
+00:15:02.713 --> 00:15:04.223
+State the sharing.
+
+284
+00:15:04.153 --> 00:15:05.903
+And assemble at the end.
+
