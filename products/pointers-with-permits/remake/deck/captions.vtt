@@ -1,0 +1,1198 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.190
+Here's a line of Rust from a linked list.
+
+2
+00:00:02.840 --> 00:00:04.990
+It takes a raw pointer, casts it,
+
+3
+00:00:05.160 --> 00:00:08.030
+and dereferences it, inside an unsafe block.
+
+4
+00:00:08.760 --> 00:00:11.150
+Inside that block, the compiler stops checking.
+
+5
+00:00:11.960 --> 00:00:15.150
+You are promising, by hand, that the pointer isn't null,
+
+6
+00:00:15.680 --> 00:00:17.670
+that it points at a link that is still alive,
+
+7
+00:00:18.080 --> 00:00:20.430
+and that nothing else is using that link right now.
+
+8
+00:00:21.080 --> 00:00:24.270
+Get any of that wrong, and the program has undefined behaviour.
+
+9
+00:00:25.400 --> 00:00:26.510
+So who checks the promise?
+
+10
+00:00:27.400 --> 00:00:29.470
+In this video, a verifier does.
+
+11
+00:00:30.200 --> 00:00:32.830
+With Creu-zoh, each raw pointer comes with a permission,
+
+12
+00:00:33.560 --> 00:00:35.550
+a value that only the proof can see,
+
+13
+00:00:36.080 --> 00:00:38.510
+and every dereference has to show the right one.
+
+14
+00:00:39.567 --> 00:00:40.517
+Pointers with permits.
+
+15
+00:00:41.647 --> 00:00:44.957
+We'll take a linked list built on raw pointers and prove it
+
+16
+00:00:44.927 --> 00:00:46.117
+correct in four moves.
+
+17
+00:00:47.087 --> 00:00:48.437
+Give every pointer a permission.
+
+18
+00:00:49.407 --> 00:00:51.637
+Tie the permissions to the pointers with an invariant.
+
+19
+00:00:52.687 --> 00:00:55.077
+Describe the list as a plain sequence of values.
+
+20
+00:00:56.047 --> 00:00:58.197
+And then verify its three methods.
+
+21
+00:01:00.900 --> 00:01:02.890
+First, a quick refresher on contracts.
+
+22
+00:01:04.020 --> 00:01:06.170
+A contract sits on a function as attributes.
+
+23
+00:01:07.220 --> 00:01:09.610
+Requires is what every caller must promise.
+
+24
+00:01:10.420 --> 00:01:12.810
+Ensures is what the function promises back,
+
+25
+00:01:13.380 --> 00:01:16.010
+and inside it, result names the value returned.
+
+26
+00:01:17.060 --> 00:01:20.490
+The at sign is the view: the logical model of a value.
+
+27
+00:01:21.220 --> 00:01:23.770
+For a machine integer, that's its mathematical value.
+
+28
+00:01:24.340 --> 00:01:26.650
+For our list, it'll be the sequence of its elements.
+
+29
+00:01:27.540 --> 00:01:30.650
+And a mutable borrow has two moments worth talking about.
+
+30
+00:01:31.220 --> 00:01:33.450
+Star v is the value when the call starts.
+
+31
+00:01:34.260 --> 00:01:36.410
+Hat v is the value when the borrow ends,
+
+32
+00:01:36.980 --> 00:01:38.410
+after the function is done with it.
+
+33
+00:01:38.900 --> 00:01:42.330
+So a contract can say exactly how a method changes its argument.
+
+34
+00:01:44.967 --> 00:01:45.917
+Here's the data structure.
+
+35
+00:01:46.807 --> 00:01:48.637
+A linked list is a chain of links.
+
+36
+00:01:49.447 --> 00:01:52.477
+Each link holds a value, and a raw pointer to the next
+
+37
+00:01:52.647 --> 00:01:52.797
+link.
+
+38
+00:01:53.367 --> 00:01:54.957
+The last one's pointer is null.
+
+39
+00:01:55.687 --> 00:01:58.237
+The list itself keeps two pointers: first,
+
+40
+00:01:58.607 --> 00:02:01.037
+to the front link, and last, to the back one.
+
+41
+00:02:01.607 --> 00:02:05.197
+With both ends in hand, push back and pop front each take
+
+42
+00:02:05.367 --> 00:02:07.437
+constant time, so it makes a good queue,
+
+43
+00:02:08.007 --> 00:02:09.837
+and push front is constant time too.
+
+44
+00:02:10.567 --> 00:02:12.797
+But the last link is now reachable two ways,
+
+45
+00:02:13.447 --> 00:02:15.757
+through last and through the link before it,
+
+46
+00:02:16.167 --> 00:02:18.237
+and one of those paths has to change it.
+
+47
+00:02:18.647 --> 00:02:21.757
+That kind of sharing is just what safe Rust rules out.
+
+48
+00:02:22.407 --> 00:02:24.157
+So this list is written with raw pointers,
+
+49
+00:02:24.807 --> 00:02:25.117
+and unsafe.
+
+50
+00:02:26.567 --> 00:02:28.397
+In code, that's two structs.
+
+51
+00:02:29.287 --> 00:02:31.037
+A link has a value of type T,
+
+52
+00:02:31.607 --> 00:02:34.477
+and next, a const raw pointer to another link.
+
+53
+00:02:35.127 --> 00:02:38.237
+The list has first and last, two more raw pointers.
+
+54
+00:02:39.127 --> 00:02:40.317
+Any of these can be null.
+
+55
+00:02:40.967 --> 00:02:42.957
+A null next marks the end of the chain,
+
+56
+00:02:43.487 --> 00:02:46.237
+and an empty list has both first and last null.
+
+57
+00:02:46.887 --> 00:02:48.717
+That's all the data there is at run time.
+
+58
+00:02:49.767 --> 00:02:53.277
+Each method has a pointer operation that the compiler can't check,
+
+59
+00:02:53.927 --> 00:02:54.957
+and they come in three kinds.
+
+60
+00:02:56.007 --> 00:02:58.077
+Push back allocates a link in a box,
+
+61
+00:02:58.527 --> 00:03:01.597
+and turns it into a raw pointer with box into raw.
+
+62
+00:03:02.247 --> 00:03:05.917
+Then it dereferences last, to update that link's next field.
+
+63
+00:03:06.807 --> 00:03:08.237
+Pop front goes the other way.
+
+64
+00:03:08.887 --> 00:03:11.997
+Box from raw turns the first pointer back into a box,
+
+65
+00:03:12.567 --> 00:03:13.837
+so the link can be taken out,
+
+66
+00:03:14.047 --> 00:03:14.797
+and the memory freed.
+
+67
+00:03:15.927 --> 00:03:19.037
+In the starting code, each method is marked trusted,
+
+68
+00:03:19.447 --> 00:03:21.357
+which tells Creu-zoh to take it on faith,
+
+69
+00:03:21.687 --> 00:03:22.797
+without checking anything.
+
+70
+00:03:23.367 --> 00:03:25.917
+To verify a method, you delete that marker,
+
+71
+00:03:26.167 --> 00:03:27.917
+and then the proof has to go through.
+
+72
+00:03:30.067 --> 00:03:33.177
+To check those operations, Creu-zoh uses ghost permissions.
+
+73
+00:03:34.227 --> 00:03:36.777
+A permission is a token that goes with one pointer.
+
+74
+00:03:37.587 --> 00:03:41.337
+For our links, its type is Perm of const Link of T.
+
+75
+00:03:42.067 --> 00:03:43.017
+It holds two things.
+
+76
+00:03:43.747 --> 00:03:45.657
+The ward is the pointer it protects.
+
+77
+00:03:46.307 --> 00:03:48.937
+The val is the value that pointer points to:
+
+78
+00:03:49.427 --> 00:03:52.537
+here, a whole link, with its value and its next pointer.
+
+79
+00:03:53.187 --> 00:03:55.817
+And holding the permission is what lets you use the memory.
+
+80
+00:03:56.547 --> 00:03:59.097
+To dereference a pointer, you have to show a permission,
+
+81
+00:03:59.707 --> 00:04:01.977
+and its ward has to be that very pointer.
+
+82
+00:04:03.200 --> 00:04:04.950
+Two rules make permissions work.
+
+83
+00:04:05.760 --> 00:04:07.830
+First, a permission can't be copied.
+
+84
+00:04:08.640 --> 00:04:10.550
+There is exactly one for each pointer,
+
+85
+00:04:11.280 --> 00:04:14.710
+so Rust's ordinary ownership rules now do the alias tracking:
+
+86
+00:04:15.600 --> 00:04:18.550
+whoever holds the permission is the only one who can use the
+
+87
+00:04:18.680 --> 00:04:18.830
+pointer.
+
+88
+00:04:19.600 --> 00:04:22.550
+If you know separation logic, it's the points-to assertion,
+
+89
+00:04:23.320 --> 00:04:24.430
+made into a Rust value.
+
+90
+00:04:25.440 --> 00:04:27.350
+Second, permissions are ghost.
+
+91
+00:04:28.160 --> 00:04:29.670
+They exist only for the proof.
+
+92
+00:04:30.440 --> 00:04:32.670
+When the code is compiled normally, they're erased,
+
+93
+00:04:33.280 --> 00:04:34.790
+so they cost nothing at run time.
+
+94
+00:04:35.867 --> 00:04:38.097
+So the list needs somewhere to keep its permissions.
+
+95
+00:04:39.147 --> 00:04:40.577
+A list is a sequence of links,
+
+96
+00:04:41.227 --> 00:04:42.737
+so we keep a sequence of permissions,
+
+97
+00:04:43.467 --> 00:04:45.377
+one for each link, in the same order.
+
+98
+00:04:46.027 --> 00:04:47.697
+That's a new field, seek.
+
+99
+00:04:48.427 --> 00:04:50.417
+Its type reads from the inside out:
+
+100
+00:04:51.187 --> 00:04:53.137
+permissions for link pointers, in a Seek,
+
+101
+00:04:53.507 --> 00:04:56.177
+the logical sequence type, all wrapped in Ghost,
+
+102
+00:04:56.747 --> 00:04:58.897
+so the whole field is erased when the code is compiled.
+
+103
+00:04:59.947 --> 00:05:01.137
+New has to fill it in.
+
+104
+00:05:01.867 --> 00:05:04.097
+Seek new conjures an empty ghost sequence.
+
+105
+00:05:04.747 --> 00:05:07.537
+It costs nothing, because it never exists at run time.
+
+106
+00:05:10.067 --> 00:05:12.537
+Now the permissions and the pointers have to agree.
+
+107
+00:05:13.267 --> 00:05:16.337
+Nothing in the types says that the first permission's ward is the
+
+108
+00:05:16.307 --> 00:05:17.417
+first pointer, for example.
+
+109
+00:05:18.227 --> 00:05:19.577
+We say it with a type invariant.
+
+110
+00:05:20.707 --> 00:05:23.737
+You implement the Invariant trait: one logic function,
+
+111
+00:05:24.347 --> 00:05:27.937
+invariant, that says what every well-formed list looks like.
+
+112
+00:05:28.467 --> 00:05:30.057
+Creu-zoh then uses it automatically.
+
+113
+00:05:31.027 --> 00:05:34.217
+A function that takes a list may assume the invariant on entry.
+
+114
+00:05:34.947 --> 00:05:37.417
+A function that returns one must prove it on exit.
+
+115
+00:05:38.147 --> 00:05:41.097
+And for a mutable borrow, it's assumed for the value at the
+
+116
+00:05:41.227 --> 00:05:43.577
+start, and proved again for the value at the end.
+
+117
+00:05:44.227 --> 00:05:47.737
+In between, inside the method, it's allowed to be broken for a
+
+118
+00:05:47.827 --> 00:05:47.977
+while.
+
+119
+00:05:48.867 --> 00:05:49.497
+Here's the invariant.
+
+120
+00:05:50.387 --> 00:05:52.857
+It has two cases, joined by or.
+
+121
+00:05:53.667 --> 00:05:55.337
+The first is the empty list.
+
+122
+00:05:55.827 --> 00:05:59.657
+The sequence of permissions is empty, and first and last are both
+
+123
+00:05:59.827 --> 00:05:59.977
+null.
+
+124
+00:06:00.787 --> 00:06:04.057
+Is null logic is the version of is null you can use
+
+125
+00:06:04.147 --> 00:06:04.577
+in a specification.
+
+126
+00:06:05.987 --> 00:06:08.177
+The second case covers every other list,
+
+127
+00:06:08.547 --> 00:06:10.297
+and that's where the chain of links is described.
+
+128
+00:06:11.600 --> 00:06:14.230
+When the list isn't empty, four things hold.
+
+129
+00:06:15.040 --> 00:06:17.150
+First is the ward of the first permission.
+
+130
+00:06:17.840 --> 00:06:20.950
+The star is there because ward returns a reference to the pointer,
+
+131
+00:06:21.520 --> 00:06:22.630
+and we want the pointer itself.
+
+132
+00:06:23.680 --> 00:06:25.510
+Last is the ward of the final permission,
+
+133
+00:06:26.160 --> 00:06:27.670
+at index length minus one.
+
+134
+00:06:28.480 --> 00:06:29.270
+The links are chained.
+
+135
+00:06:30.080 --> 00:06:32.550
+For every i, the next field of link i,
+
+136
+00:06:33.080 --> 00:06:36.550
+read through its permission's val, is the ward of permission i plus
+
+137
+00:06:36.720 --> 00:06:36.870
+one.
+
+138
+00:06:37.520 --> 00:06:39.270
+And the last link's next is null,
+
+139
+00:06:39.760 --> 00:06:41.910
+so the chain ends where last says it does.
+
+140
+00:06:42.480 --> 00:06:44.710
+Together, that's a precise picture of memory:
+
+141
+00:06:45.440 --> 00:06:47.910
+these pointers, these links, in this order.
+
+142
+00:06:50.467 --> 00:06:53.897
+With the invariant in place, we can describe what a list means,
+
+143
+00:06:54.627 --> 00:06:55.897
+without any pointers at all.
+
+144
+00:06:56.547 --> 00:06:57.097
+That's the view.
+
+145
+00:06:57.907 --> 00:07:00.217
+The View trait asks for a type and a function.
+
+146
+00:07:01.027 --> 00:07:04.137
+The type is Seek of T, a sequence of values.
+
+147
+00:07:04.947 --> 00:07:06.697
+The function takes the sequence of permissions,
+
+148
+00:07:07.427 --> 00:07:09.897
+and maps each one to the value inside its link.
+
+149
+00:07:10.547 --> 00:07:12.217
+So a list whose links hold three,
+
+150
+00:07:12.827 --> 00:07:15.017
+one and four has the view three,
+
+151
+00:07:15.547 --> 00:07:16.137
+one, four.
+
+152
+00:07:16.707 --> 00:07:19.417
+Every contract from here on talks about that sequence,
+
+153
+00:07:20.067 --> 00:07:21.097
+and never about memory.
+
+154
+00:07:22.300 --> 00:07:23.810
+The simplest method is new.
+
+155
+00:07:24.540 --> 00:07:27.650
+Its contract says the view of the result is the empty sequence.
+
+156
+00:07:28.540 --> 00:07:29.610
+The proof is short.
+
+157
+00:07:30.300 --> 00:07:32.930
+Seek starts empty, and both pointers are null,
+
+158
+00:07:33.420 --> 00:07:37.090
+so the invariant's first case holds, and mapping over an empty sequence
+
+159
+00:07:37.660 --> 00:07:38.530
+gives an empty sequence.
+
+160
+00:07:39.420 --> 00:07:41.090
+That's our first verified method.
+
+161
+00:07:43.633 --> 00:07:44.503
+Now push back.
+
+162
+00:07:45.153 --> 00:07:48.823
+Its contract compares the list's view before and after the call.
+
+163
+00:07:49.553 --> 00:07:51.463
+The view at the end, hat self,
+
+164
+00:07:51.953 --> 00:07:53.863
+at, equals the view at the start,
+
+165
+00:07:54.513 --> 00:07:57.383
+star self, at, with value added at the back.
+
+166
+00:07:58.193 --> 00:07:59.943
+Adding at the back is called snock.
+
+167
+00:08:00.673 --> 00:08:04.343
+It's cons spelled backwards, and cons adds at the front.
+
+168
+00:08:05.467 --> 00:08:06.657
+One thing to watch for.
+
+169
+00:08:07.387 --> 00:08:10.497
+Seek has two kinds of operations, and they aren't interchangeable.
+
+170
+00:08:11.787 --> 00:08:14.657
+Logic functions, like snock, cons and tail,
+
+171
+00:08:15.467 --> 00:08:15.937
+describe sequences.
+
+172
+00:08:16.987 --> 00:08:20.257
+Each returns a new sequence, and they're what you write in contracts
+
+173
+00:08:20.707 --> 00:08:20.977
+and invariants.
+
+174
+00:08:22.187 --> 00:08:25.697
+Ghost functions, like push back, pop front and get mute,
+
+175
+00:08:26.267 --> 00:08:29.377
+change a ghost sequence in place, inside ghost code.
+
+176
+00:08:30.027 --> 00:08:32.257
+Writing push back in a contract won't work:
+
+177
+00:08:32.827 --> 00:08:35.617
+it's a ghost method that takes the sequence by mutable reference.
+
+178
+00:08:36.427 --> 00:08:37.697
+The contract needs snock.
+
+179
+00:08:38.507 --> 00:08:40.737
+And the ghost methods are called by their plain names,
+
+180
+00:08:41.307 --> 00:08:44.177
+len, get mute, push back, with no suffix.
+
+181
+00:08:45.400 --> 00:08:47.550
+To prove the body, three things change,
+
+182
+00:08:48.280 --> 00:08:49.630
+one for each pointer operation.
+
+183
+00:08:50.680 --> 00:08:51.790
+The first is the allocation.
+
+184
+00:08:52.920 --> 00:08:55.310
+Box into raw turns the box into a pointer,
+
+185
+00:08:55.840 --> 00:08:56.830
+and keeps nothing else.
+
+186
+00:08:57.560 --> 00:08:59.790
+Perm from box does the same at run time,
+
+187
+00:09:00.360 --> 00:09:02.430
+but it also hands back the new link's permission,
+
+188
+00:09:02.960 --> 00:09:03.710
+as a ghost value.
+
+189
+00:09:04.440 --> 00:09:07.390
+Its contract says the permission's ward is the new pointer,
+
+190
+00:09:08.000 --> 00:09:09.950
+and its val is the link we just built.
+
+191
+00:09:11.000 --> 00:09:12.670
+The second change is the dereference.
+
+192
+00:09:13.880 --> 00:09:16.910
+When the list isn't empty, push back reaches through last,
+
+193
+00:09:17.480 --> 00:09:18.910
+to set that link's next field.
+
+194
+00:09:19.640 --> 00:09:22.190
+Perm as mute does that, and it takes two arguments:
+
+195
+00:09:23.040 --> 00:09:25.630
+the pointer, and a mutable borrow of its permission.
+
+196
+00:09:26.600 --> 00:09:28.270
+The permission comes from a ghost block.
+
+197
+00:09:29.000 --> 00:09:30.830
+Inside, we take the length of seek,
+
+198
+00:09:31.320 --> 00:09:34.310
+subtract one, and get a mutable borrow of that entry.
+
+199
+00:09:34.920 --> 00:09:38.590
+The suffix in one int makes the one a mathematical integer,
+
+200
+00:09:39.240 --> 00:09:40.950
+which is what seek is indexed by.
+
+201
+00:09:41.640 --> 00:09:45.630
+As mute has a precondition: the pointer must be the permission's ward.
+
+202
+00:09:46.360 --> 00:09:48.990
+If the proof can't show that, the call doesn't verify.
+
+203
+00:09:50.367 --> 00:09:50.917
+Here's a question.
+
+204
+00:09:51.887 --> 00:09:55.397
+As mute needs the permission whose ward is self dot last.
+
+205
+00:09:56.287 --> 00:09:59.077
+We passed the permission at index length minus one.
+
+206
+00:09:59.887 --> 00:10:01.957
+How does the prover know that's the right one?
+
+207
+00:10:06.249 --> 00:10:06.799
+From the invariant.
+
+208
+00:10:07.969 --> 00:10:10.079
+Push back takes the list by mutable borrow,
+
+209
+00:10:10.809 --> 00:10:12.799
+so the invariant is assumed at the start,
+
+210
+00:10:13.476 --> 00:10:16.639
+and in the non-empty case it says that last is the ward
+
+211
+00:10:16.729 --> 00:10:19.199
+of the permission at index length minus one.
+
+212
+00:10:19.849 --> 00:10:22.159
+That's exactly the precondition of as mute.
+
+213
+00:10:23.467 --> 00:10:26.097
+The third change files the new permission away.
+
+214
+00:10:26.747 --> 00:10:29.057
+A ghost block pushes it onto the back of seek.
+
+215
+00:10:29.787 --> 00:10:32.057
+Into inner takes it out of its Ghost wrapper,
+
+216
+00:10:32.427 --> 00:10:34.097
+which is allowed inside ghost code.
+
+217
+00:10:34.907 --> 00:10:35.697
+Here's the whole method.
+
+218
+00:10:36.427 --> 00:10:39.617
+At run time, nothing has changed except the two Perm calls,
+
+219
+00:10:40.267 --> 00:10:43.457
+and they compile back to the same raw pointer operations as before.
+
+220
+00:10:44.347 --> 00:10:45.857
+Everything in the ghost blocks disappears.
+
+221
+00:10:47.300 --> 00:10:48.970
+Why does it all hold at the end?
+
+222
+00:10:49.860 --> 00:10:50.730
+Walk the two cases.
+
+223
+00:10:51.620 --> 00:10:55.050
+If the list was empty, first and last both become the new
+
+224
+00:10:55.140 --> 00:10:55.290
+pointer.
+
+225
+00:10:56.260 --> 00:10:59.130
+Seek has one permission, whose ward is that pointer,
+
+226
+00:10:59.860 --> 00:11:01.370
+and its link's next is null.
+
+227
+00:11:02.100 --> 00:11:04.250
+That's the non-empty case, with one link.
+
+228
+00:11:04.900 --> 00:11:08.650
+Otherwise, the old last link's next now points at the new link,
+
+229
+00:11:09.140 --> 00:11:11.770
+which is exactly the ward of the new permission at the end
+
+230
+00:11:11.860 --> 00:11:14.330
+of seek, and the new link's next is null.
+
+231
+00:11:15.060 --> 00:11:17.530
+The chain is one link longer, and still well-formed.
+
+232
+00:11:18.580 --> 00:11:20.970
+And the view, mapping each permission to its value,
+
+233
+00:11:21.500 --> 00:11:22.650
+gains value at the end.
+
+234
+00:11:23.220 --> 00:11:23.770
+That's snock.
+
+235
+00:11:26.300 --> 00:11:29.250
+Pop front returns an option, because the list might be empty.
+
+236
+00:11:30.060 --> 00:11:31.650
+Its contract matches on the result.
+
+237
+00:11:32.860 --> 00:11:35.010
+None means the list was empty at the start,
+
+238
+00:11:35.300 --> 00:11:36.610
+and it's still empty at the end.
+
+239
+00:11:37.500 --> 00:11:39.770
+Some x means the list wasn't empty,
+
+240
+00:11:40.220 --> 00:11:43.090
+x was its first element, and what's left is the tail:
+
+241
+00:11:43.700 --> 00:11:45.170
+the old sequence without its head.
+
+242
+00:11:45.980 --> 00:11:48.930
+Tail is the logic function here, not the ghost pop front,
+
+243
+00:11:49.460 --> 00:11:50.610
+for the same reason as snock.
+
+244
+00:11:51.667 --> 00:11:53.337
+The body changes in two places.
+
+245
+00:11:54.227 --> 00:11:57.577
+First, a ghost block pops the first permission off seek.
+
+246
+00:11:58.307 --> 00:12:00.697
+We know there is one: first isn't null,
+
+247
+00:12:01.147 --> 00:12:03.457
+so by the invariant, the list isn't empty.
+
+248
+00:12:04.307 --> 00:12:07.337
+Second, box from raw becomes Perm to box.
+
+249
+00:12:08.147 --> 00:12:09.497
+It takes the pointer and the permission,
+
+250
+00:12:10.227 --> 00:12:12.617
+requires that the pointer is the permission's ward,
+
+251
+00:12:13.027 --> 00:12:14.057
+and consumes the permission.
+
+252
+00:12:14.907 --> 00:12:16.217
+The link comes out of the box,
+
+253
+00:12:16.587 --> 00:12:17.577
+and the memory is freed.
+
+254
+00:12:18.307 --> 00:12:21.577
+And since the permission is gone, nothing can use that pointer again.
+
+255
+00:12:22.700 --> 00:12:23.890
+Look at the end of the body.
+
+256
+00:12:24.620 --> 00:12:28.210
+If first is now null, last is set to null as well.
+
+257
+00:12:29.020 --> 00:12:30.450
+Why does the proof need that line?
+
+258
+00:12:34.899 --> 00:12:36.649
+Because the list just became empty.
+
+259
+00:12:37.539 --> 00:12:40.649
+The invariant's empty case needs both pointers to be null.
+
+260
+00:12:41.672 --> 00:12:44.809
+Without that line, last would still point at the link we just
+
+261
+00:12:44.899 --> 00:12:47.769
+freed, and the invariant would fail at the end of the method.
+
+262
+00:12:50.400 --> 00:12:52.150
+Push front follows the same recipe.
+
+263
+00:12:53.040 --> 00:12:55.590
+The contract says the view gains value at the front.
+
+264
+00:12:56.240 --> 00:12:56.710
+That's cons.
+
+265
+00:12:57.600 --> 00:13:00.790
+The body allocates a link whose next is the current first,
+
+266
+00:13:01.360 --> 00:13:04.630
+with Perm new, which is just from box applied to a new
+
+267
+00:13:04.720 --> 00:13:04.870
+box.
+
+268
+00:13:05.600 --> 00:13:07.190
+It points first at the new link,
+
+269
+00:13:07.600 --> 00:13:09.310
+and last too if the list was empty.
+
+270
+00:13:09.840 --> 00:13:13.030
+And a ghost block pushes the new permission onto the front of
+
+271
+00:13:13.040 --> 00:13:13.190
+seek.
+
+272
+00:13:14.233 --> 00:13:18.063
+Push front reads self dot first, and stores it in the new
+
+273
+00:13:18.153 --> 00:13:18.303
+link.
+
+274
+00:13:19.113 --> 00:13:21.103
+But it never asks seek for a permission.
+
+275
+00:13:21.993 --> 00:13:22.863
+Why is that allowed?
+
+276
+00:13:27.137 --> 00:13:28.967
+Because it never goes through that pointer.
+
+277
+00:13:30.124 --> 00:13:32.167
+Copying a raw pointer is always safe.
+
+278
+00:13:32.897 --> 00:13:36.007
+Only reading or writing the memory behind it needs a permission.
+
+279
+00:13:37.084 --> 00:13:41.127
+And the invariant still holds: the new link's next is the old
+
+280
+00:13:41.377 --> 00:13:44.447
+first, which is the ward of the old first permission,
+
+281
+00:13:44.817 --> 00:13:45.927
+now at index one.
+
+282
+00:13:48.533 --> 00:13:49.723
+So what did we get?
+
+283
+00:13:50.293 --> 00:13:54.603
+Every unsafe operation in the list, the dereference and both box conversions,
+
+284
+00:13:55.413 --> 00:13:59.163
+now goes through a permission, and Creu-zoh has proved each one's precondition.
+
+285
+00:14:00.293 --> 00:14:02.603
+No null pointers, no use after free,
+
+286
+00:14:03.013 --> 00:14:04.043
+no unchecked aliasing.
+
+287
+00:14:04.933 --> 00:14:07.803
+On top of that, the contracts are a full functional spec:
+
+288
+00:14:08.573 --> 00:14:10.363
+the list behaves as a queue of values.
+
+289
+00:14:11.293 --> 00:14:13.403
+And none of the proof machinery survives compilation.
+
+290
+00:14:14.373 --> 00:14:16.363
+The ghost field and the ghost blocks are erased,
+
+291
+00:14:17.093 --> 00:14:20.443
+so the verified list runs exactly like the unverified one.
+
+292
+00:14:21.433 --> 00:14:23.903
+Here's the recipe, for any pointer structure.
+
+293
+00:14:24.633 --> 00:14:25.903
+Give each pointer a permission.
+
+294
+00:14:26.793 --> 00:14:28.543
+Keep the permissions next to the pointers,
+
+295
+00:14:29.193 --> 00:14:30.983
+and tie the two together with an invariant.
+
+296
+00:14:32.193 --> 00:14:33.663
+Describe the structure with a view.
+
+297
+00:14:34.473 --> 00:14:38.143
+Then swap each raw pointer operation for the version that takes a
+
+298
+00:14:38.073 --> 00:14:38.223
+permission.
+
+299
+00:14:39.193 --> 00:14:40.463
+Pointers, with permits.
+
