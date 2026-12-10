@@ -1,0 +1,1426 @@
+WEBVTT
+
+1
+00:00:00.280 --> 00:00:02.350
+These three types have the same shape.
+
+2
+00:00:03.160 --> 00:00:05.470
+Something, arrow, the same something.
+
+3
+00:00:06.600 --> 00:00:09.150
+If you've written generic code, you've met this idea.
+
+4
+00:00:10.040 --> 00:00:12.350
+List of T is a type for every T,
+
+5
+00:00:12.920 --> 00:00:14.750
+but List on its own isn't a type:
+
+6
+00:00:15.400 --> 00:00:16.430
+nothing is just a List.
+
+7
+00:00:17.120 --> 00:00:18.950
+Give it a type, and out comes one.
+
+8
+00:00:19.560 --> 00:00:21.230
+So here's a machine for this shape.
+
+9
+00:00:21.720 --> 00:00:24.510
+Feed it beta, and beta to beta rolls out.
+
+10
+00:00:25.080 --> 00:00:27.390
+Feed it gamma, and you get gamma to gamma.
+
+11
+00:00:27.920 --> 00:00:30.510
+A function that takes a type and returns a type:
+
+12
+00:00:31.000 --> 00:00:31.550
+a type constructor.
+
+13
+00:00:32.933 --> 00:00:36.083
+Ordinary functions are terms that depend on terms.
+
+14
+00:00:36.773 --> 00:00:39.643
+Type constructors are types that depend on types.
+
+15
+00:00:40.213 --> 00:00:42.763
+And letting types compute raises three questions.
+
+16
+00:00:43.893 --> 00:00:46.683
+If a machine makes types, what is its type?
+
+17
+00:00:47.493 --> 00:00:49.483
+Once types can be built in endless ways,
+
+18
+00:00:50.253 --> 00:00:51.963
+who checks that a type is well formed?
+
+19
+00:00:52.853 --> 00:00:54.443
+And when a type computes to another,
+
+20
+00:00:55.173 --> 00:00:56.043
+is it the same type?
+
+21
+00:00:56.933 --> 00:00:58.843
+Answering them takes a tower of levels,
+
+22
+00:00:59.413 --> 00:01:00.203
+and seven rules.
+
+23
+00:01:02.833 --> 00:01:05.143
+First, a quick recap of simple types.
+
+24
+00:01:06.033 --> 00:01:08.823
+Types are built from type variables with one arrow:
+
+25
+00:01:09.713 --> 00:01:12.823
+alpha to beta is the type of functions from alpha to beta.
+
+26
+00:01:13.713 --> 00:01:18.943
+Terms are variables, applications, and functions, and every function says the type
+
+27
+00:01:18.993 --> 00:01:19.463
+of its input.
+
+28
+00:01:20.353 --> 00:01:24.343
+A judgement says: in this context, this term has this type.
+
+29
+00:01:25.073 --> 00:01:27.543
+The context lists the types of the free variables.
+
+30
+00:01:29.000 --> 00:01:29.470
+Three rules.
+
+31
+00:01:29.960 --> 00:01:34.590
+The variable rule: a variable has the type its declaration says.
+
+32
+00:01:35.560 --> 00:01:38.590
+The application rule: a function from A to B,
+
+33
+00:01:39.000 --> 00:01:40.830
+applied to an A, gives a B.
+
+34
+00:01:41.720 --> 00:01:46.190
+The abstraction rule: if M has type B assuming x has type
+
+35
+00:01:46.440 --> 00:01:50.670
+A, then lambda x, M is a function from A to B,
+
+36
+00:01:51.120 --> 00:01:52.910
+and the assumption moves into the lambda.
+
+37
+00:01:54.120 --> 00:01:57.870
+Derivations are written with flags: each declaration is a flag,
+
+38
+00:01:58.400 --> 00:02:01.550
+and its pole runs down beside every line that may use it.
+
+39
+00:02:02.467 --> 00:02:06.057
+Computing is beta-reduction: feed a function an argument,
+
+40
+00:02:06.667 --> 00:02:08.777
+and the argument flows into every x.
+
+41
+00:02:09.747 --> 00:02:12.857
+Subject Reduction says computing never changes a type:
+
+42
+00:02:13.467 --> 00:02:15.017
+both sides here have type beta.
+
+43
+00:02:15.907 --> 00:02:17.577
+And one more thing, easy to miss.
+
+44
+00:02:18.307 --> 00:02:21.457
+In simple types, the set of types is fixed in advance.
+
+45
+00:02:22.227 --> 00:02:24.937
+Any arrow expression is a type, no questions asked.
+
+46
+00:02:25.987 --> 00:02:28.057
+Here, terms depend only on terms.
+
+47
+00:02:29.147 --> 00:02:30.617
+Remember that fixed set of types.
+
+48
+00:02:31.227 --> 00:02:32.777
+It's about to stop being true.
+
+49
+00:02:35.233 --> 00:02:38.703
+Take the type alpha to alpha, and abstract over alpha.
+
+50
+00:02:39.313 --> 00:02:41.943
+The result, lambda alpha, alpha to alpha,
+
+51
+00:02:42.513 --> 00:02:44.983
+isn't a type: nothing has it as its type.
+
+52
+00:02:45.633 --> 00:02:47.063
+It's a machine that makes types.
+
+53
+00:02:48.033 --> 00:02:51.783
+Feed it beta and compute: beta flows into both alphas,
+
+54
+00:02:52.153 --> 00:02:53.303
+and you get beta to beta.
+
+55
+00:02:54.113 --> 00:02:56.263
+Feed it gamma, and you get gamma to gamma.
+
+56
+00:02:56.993 --> 00:02:59.383
+Feed it a whole arrow type, gamma to beta,
+
+57
+00:03:00.033 --> 00:03:01.783
+and you get that type, arrow itself.
+
+58
+00:03:02.713 --> 00:03:05.223
+It's ordinary beta-reduction, one level up.
+
+59
+00:03:06.133 --> 00:03:07.883
+Machines can take more than one type.
+
+60
+00:03:08.613 --> 00:03:11.043
+This one takes two, alpha and beta,
+
+61
+00:03:11.573 --> 00:03:13.403
+and builds the function type between them.
+
+62
+00:03:13.973 --> 00:03:16.843
+Feed it nat and bool, and out comes nat to bool.
+
+63
+00:03:17.533 --> 00:03:20.363
+Two type parameters, like a map from keys to values.
+
+64
+00:03:21.667 --> 00:03:23.337
+So what is the type of a machine?
+
+65
+00:03:24.307 --> 00:03:27.017
+Alpha is a type: alpha has type star.
+
+66
+00:03:27.827 --> 00:03:29.897
+And alpha to alpha is a type too.
+
+67
+00:03:30.707 --> 00:03:34.537
+So lambda alpha, alpha to alpha takes something of type star,
+
+68
+00:03:35.107 --> 00:03:36.777
+and returns something of type star.
+
+69
+00:03:37.507 --> 00:03:39.177
+Its type is star to star.
+
+70
+00:03:40.067 --> 00:03:43.257
+The two-input machine has type star, to star to star.
+
+71
+00:03:44.147 --> 00:03:45.897
+Star was the type of all types.
+
+72
+00:03:46.707 --> 00:03:48.697
+Now we need more super-types like it.
+
+73
+00:03:49.347 --> 00:03:52.377
+Star to star is the type of a machine that turns one
+
+74
+00:03:52.467 --> 00:03:53.257
+type into another.
+
+75
+00:03:55.867 --> 00:03:57.777
+These super-types are called kinds.
+
+76
+00:03:58.827 --> 00:04:02.017
+A kind is either star, or an arrow between kinds.
+
+77
+00:04:02.907 --> 00:04:05.137
+They group to the right, just like arrow types:
+
+78
+00:04:05.867 --> 00:04:08.257
+star to star to star means star,
+
+79
+00:04:08.787 --> 00:04:09.617
+to star to star.
+
+80
+00:04:10.427 --> 00:04:11.057
+Here are a few.
+
+81
+00:04:11.787 --> 00:04:11.937
+Star.
+
+82
+00:04:12.827 --> 00:04:13.457
+Star to star.
+
+83
+00:04:14.187 --> 00:04:15.457
+Star to star to star.
+
+84
+00:04:16.347 --> 00:04:18.417
+And kinds with a star to star on the left,
+
+85
+00:04:18.867 --> 00:04:20.097
+for machines that take machines.
+
+86
+00:04:21.067 --> 00:04:22.817
+Kinds are the types of type constructors.
+
+87
+00:04:24.367 --> 00:04:26.037
+If kinds are types of a sort,
+
+88
+00:04:26.607 --> 00:04:28.397
+there can be variables of any kind.
+
+89
+00:04:29.167 --> 00:04:31.557
+Here, alpha has kind star to star:
+
+90
+00:04:32.327 --> 00:04:33.357
+an unknown machine.
+
+91
+00:04:34.127 --> 00:04:36.837
+Apply it to gamma, a type, and you get a type.
+
+92
+00:04:37.647 --> 00:04:39.357
+Now abstract over the machine itself.
+
+93
+00:04:40.327 --> 00:04:42.837
+Its hopper takes a machine, and its kind is:
+
+94
+00:04:43.367 --> 00:04:44.677
+star to star, to star.
+
+95
+00:04:45.647 --> 00:04:47.317
+Feed it the simplest machine there is,
+
+96
+00:04:47.687 --> 00:04:50.437
+the identity on types, and it computes to gamma.
+
+97
+00:04:51.247 --> 00:04:53.557
+And this one passes a machine straight through.
+
+98
+00:04:54.367 --> 00:04:57.317
+In Haskell, this is how you write code that works for any
+
+99
+00:04:57.407 --> 00:05:00.517
+container: lists, optional values, trees.
+
+100
+00:05:01.127 --> 00:05:02.837
+The container itself is the parameter.
+
+101
+00:05:04.233 --> 00:05:06.543
+Here's a machine that takes a type and a machine,
+
+102
+00:05:07.193 --> 00:05:08.383
+and runs the machine twice.
+
+103
+00:05:09.273 --> 00:05:12.063
+Its kind is star, to star to star,
+
+104
+00:05:12.593 --> 00:05:12.863
+to star.
+
+105
+00:05:13.833 --> 00:05:16.783
+Feed it nat and List, and out comes a list of lists
+
+106
+00:05:16.993 --> 00:05:17.263
+of numbers.
+
+107
+00:05:18.233 --> 00:05:21.663
+Feed it the identity machine instead, and you get nat back:
+
+108
+00:05:22.233 --> 00:05:23.903
+running it twice changes nothing.
+
+109
+00:05:26.433 --> 00:05:28.343
+And what is the type of star to star?
+
+110
+00:05:29.233 --> 00:05:32.503
+One more symbol: box, the type of all kinds.
+
+111
+00:05:33.473 --> 00:05:36.503
+Star has type box, and so does every other kind.
+
+112
+00:05:37.313 --> 00:05:39.143
+Star and box are called the sorts,
+
+113
+00:05:39.753 --> 00:05:41.863
+and the letter s will stand for either one.
+
+114
+00:05:42.593 --> 00:05:44.583
+So now there are four levels: terms,
+
+115
+00:05:45.273 --> 00:05:47.863
+then types and type constructors, then kinds,
+
+116
+00:05:48.593 --> 00:05:49.463
+then box alone.
+
+117
+00:05:50.033 --> 00:05:52.183
+A judgement climbs one floor per colon:
+
+118
+00:05:52.873 --> 00:05:55.703
+a term, its type, star, box.
+
+119
+00:05:56.273 --> 00:05:58.743
+A machine like List starts one floor up.
+
+120
+00:05:59.313 --> 00:06:00.503
+Nothing has type List.
+
+121
+00:06:01.153 --> 00:06:02.343
+Only List of something.
+
+122
+00:06:03.633 --> 00:06:05.223
+Is there a floor above box?
+
+123
+00:06:06.033 --> 00:06:06.183
+No.
+
+124
+00:06:06.913 --> 00:06:08.903
+No judgement ever gives box a type,
+
+125
+00:06:09.553 --> 00:06:12.863
+and so nothing like M to box is ever a kind either.
+
+126
+00:06:13.553 --> 00:06:17.383
+The reason is short: every rule concludes something about star,
+
+127
+00:06:17.993 --> 00:06:21.223
+a variable, an arrow, an application or a lambda,
+
+128
+00:06:21.793 --> 00:06:24.103
+or passes along a subject it already had.
+
+129
+00:06:24.913 --> 00:06:25.943
+None of them is box.
+
+130
+00:06:27.153 --> 00:06:28.663
+Four floors, and a roof.
+
+131
+00:06:29.800 --> 00:06:30.190
+Your turn.
+
+132
+00:06:30.920 --> 00:06:32.430
+What is the kind of each of these?
+
+133
+00:06:33.240 --> 00:06:35.150
+The first passes a machine through.
+
+134
+00:06:35.880 --> 00:06:37.630
+The second is the twice machine.
+
+135
+00:06:38.440 --> 00:06:40.270
+And the third is itself a kind.
+
+136
+00:06:41.080 --> 00:06:42.830
+Pause the video, and work them out.
+
+137
+00:06:46.127 --> 00:06:49.637
+The first: star to star, to star to star.
+
+138
+00:06:50.767 --> 00:06:53.557
+The second: star, to star to star,
+
+139
+00:06:54.047 --> 00:06:54.357
+to star.
+
+140
+00:06:55.327 --> 00:06:58.757
+And the third is a kind, so its type is box.
+
+141
+00:07:01.300 --> 00:07:04.170
+In simple types, the types were a fixed set,
+
+142
+00:07:04.620 --> 00:07:05.450
+handed in from outside.
+
+143
+00:07:06.580 --> 00:07:10.570
+Now types are built by computing, and junk is easy to write.
+
+144
+00:07:11.300 --> 00:07:14.730
+This expression feeds a machine into a hopper that wants a type.
+
+145
+00:07:15.300 --> 00:07:16.250
+It looks like a type.
+
+146
+00:07:16.900 --> 00:07:17.210
+It isn't.
+
+147
+00:07:18.100 --> 00:07:21.130
+So from here on, nothing is a type just because it looks
+
+148
+00:07:21.340 --> 00:07:21.730
+like one.
+
+149
+00:07:22.500 --> 00:07:25.530
+Something is a type only if the rules derive that it has
+
+150
+00:07:25.620 --> 00:07:29.370
+type star, and a kind only if they derive that it has
+
+151
+00:07:29.460 --> 00:07:30.010
+type box.
+
+152
+00:07:31.060 --> 00:07:34.170
+The system checks its own types, with the same kind of judgement
+
+153
+00:07:34.500 --> 00:07:35.570
+it uses for terms.
+
+154
+00:07:36.667 --> 00:07:37.937
+Two rules start everything.
+
+155
+00:07:38.987 --> 00:07:40.577
+The sort rule is the one axiom:
+
+156
+00:07:41.467 --> 00:07:44.257
+in the empty context, star has type box.
+
+157
+00:07:45.227 --> 00:07:48.497
+The new variable rule says: if A has type s,
+
+158
+00:07:48.987 --> 00:07:52.177
+a sort, you may add x of type A to the context,
+
+159
+00:07:52.867 --> 00:07:54.497
+and then x has type A.
+
+160
+00:07:55.227 --> 00:07:58.417
+So a declaration only goes on the shelf once its type has
+
+161
+00:07:58.427 --> 00:08:00.177
+been shown to be a type or a kind.
+
+162
+00:08:01.067 --> 00:08:02.257
+And it does double duty.
+
+163
+00:08:02.987 --> 00:08:05.377
+With s as box, it declares type variables:
+
+164
+00:08:06.267 --> 00:08:09.857
+alpha of type star, or beta of kind star to star.
+
+165
+00:08:10.667 --> 00:08:13.217
+With s as star, it declares term variables:
+
+166
+00:08:14.187 --> 00:08:15.137
+x of type alpha.
+
+167
+00:08:16.367 --> 00:08:17.317
+Here's a first derivation.
+
+168
+00:08:18.527 --> 00:08:21.717
+Star has type box, so we may declare alpha,
+
+169
+00:08:22.207 --> 00:08:22.437
+a type.
+
+170
+00:08:23.407 --> 00:08:26.917
+Alpha is a type, so we may declare x of type alpha.
+
+171
+00:08:27.727 --> 00:08:29.637
+The same three lines, as flags.
+
+172
+00:08:30.367 --> 00:08:33.197
+But this rule only ever derives the last declaration.
+
+173
+00:08:33.967 --> 00:08:37.957
+In the context alpha, x, we can't even say that alpha is
+
+174
+00:08:37.940 --> 00:08:38.197
+a type.
+
+175
+00:08:38.927 --> 00:08:40.877
+Nor in the context alpha, beta.
+
+176
+00:08:41.567 --> 00:08:44.117
+And here's a puzzle: in the context alpha,
+
+177
+00:08:44.527 --> 00:08:46.437
+beta, beta is a type.
+
+178
+00:08:47.087 --> 00:08:49.957
+Beta is the last declaration, and it still fails.
+
+179
+00:08:50.927 --> 00:08:52.517
+Pause, and think about why.
+
+180
+00:08:55.890 --> 00:09:00.120
+To declare beta, the variable rule needs star to have type box,
+
+181
+00:09:00.663 --> 00:09:01.640
+in the context alpha.
+
+182
+00:09:02.503 --> 00:09:05.520
+And the sort rule only works in the empty context.
+
+183
+00:09:08.033 --> 00:09:09.543
+The fix is called weakening.
+
+184
+00:09:10.513 --> 00:09:13.543
+If you've derived that A has type B in some context,
+
+185
+00:09:14.353 --> 00:09:17.223
+and C is a well-formed type or kind there,
+
+186
+00:09:17.793 --> 00:09:20.543
+then you may add x of type C to the end of
+
+187
+00:09:20.513 --> 00:09:23.143
+the context, and A still has type B.
+
+188
+00:09:24.033 --> 00:09:26.503
+What you know stays true when you assume more,
+
+189
+00:09:27.073 --> 00:09:28.943
+as long as the new assumption makes sense.
+
+190
+00:09:29.793 --> 00:09:33.863
+Adding at the end is enough: inserting a declaration anywhere else follows
+
+191
+00:09:34.113 --> 00:09:34.503
+from it.
+
+192
+00:09:35.333 --> 00:09:37.723
+Now the puzzles fall one by one.
+
+193
+00:09:38.453 --> 00:09:40.683
+Alpha is a type in the context alpha,
+
+194
+00:09:41.173 --> 00:09:44.163
+x: weaken line two by line two itself,
+
+195
+00:09:44.933 --> 00:09:47.963
+used once as what we know, and once to check that alpha
+
+196
+00:09:48.213 --> 00:09:48.763
+is well formed.
+
+197
+00:09:49.733 --> 00:09:52.443
+Star has type box in the context alpha:
+
+198
+00:09:53.253 --> 00:09:54.843
+weaken the sort axiom by itself.
+
+199
+00:09:55.813 --> 00:09:58.683
+With that, alpha is a type in the context alpha,
+
+200
+00:09:59.293 --> 00:09:59.443
+beta.
+
+201
+00:09:59.973 --> 00:10:01.723
+And beta is a type there too:
+
+202
+00:10:02.213 --> 00:10:04.363
+the variable rule finally has its premiss.
+
+203
+00:10:05.373 --> 00:10:06.163
+Everything is derivable.
+
+204
+00:10:07.173 --> 00:10:10.523
+But look at the trees: the very first line gets written out
+
+205
+00:10:10.853 --> 00:10:11.243
+seven times.
+
+206
+00:10:12.633 --> 00:10:14.943
+Here are the same results as one flag derivation.
+
+207
+00:10:15.993 --> 00:10:19.503
+Each fact is written once, and later lines just point back at
+
+208
+00:10:19.513 --> 00:10:19.663
+it.
+
+209
+00:10:20.313 --> 00:10:22.863
+The first line appears once instead of seven times,
+
+210
+00:10:23.433 --> 00:10:26.303
+and line two, written once, is used four times.
+
+211
+00:10:27.273 --> 00:10:28.183
+Trees repeat themselves.
+
+212
+00:10:29.113 --> 00:10:29.743
+Flags don't.
+
+213
+00:10:32.300 --> 00:10:35.570
+Now that types must be derived, we need a rule to build
+
+214
+00:10:35.780 --> 00:10:35.930
+them.
+
+215
+00:10:36.460 --> 00:10:40.130
+The formation rule: if A and B both have sort s,
+
+216
+00:10:40.700 --> 00:10:41.730
+so does A to B.
+
+217
+00:10:42.460 --> 00:10:45.010
+With s as star, it builds arrow types:
+
+218
+00:10:45.900 --> 00:10:48.850
+alpha to beta is a type, from lines six and seven.
+
+219
+00:10:49.580 --> 00:10:52.050
+With s as box, it builds arrow kinds:
+
+220
+00:10:52.940 --> 00:10:54.370
+star to star is a kind.
+
+221
+00:10:55.260 --> 00:10:57.810
+One rule, for arrow types and arrow kinds.
+
+222
+00:10:58.620 --> 00:11:00.290
+Same move, one floor apart.
+
+223
+00:11:01.500 --> 00:11:03.090
+Application stays as it was.
+
+224
+00:11:03.900 --> 00:11:07.970
+Abstraction gains a second premiss: the function type it hands out,
+
+225
+00:11:08.460 --> 00:11:11.010
+A to B, must itself be well formed.
+
+226
+00:11:11.900 --> 00:11:13.730
+And both rules work on two floors.
+
+227
+00:11:14.620 --> 00:11:18.050
+With s as star, they build ordinary functions on terms.
+
+228
+00:11:19.020 --> 00:11:22.130
+With s as box, the same rules build type constructors,
+
+229
+00:11:23.020 --> 00:11:24.530
+like the machine that takes a machine.
+
+230
+00:11:25.820 --> 00:11:27.650
+One thing is missing on purpose.
+
+231
+00:11:28.140 --> 00:11:31.250
+In this system, no term takes a type as input.
+
+232
+00:11:31.820 --> 00:11:34.930
+Its functions on types live entirely on the type floor.
+
+233
+00:11:35.767 --> 00:11:36.957
+Let's type a type computation.
+
+234
+00:11:38.007 --> 00:11:41.597
+In the context beta, a type, what is lambda alpha,
+
+235
+00:11:42.247 --> 00:11:44.077
+alpha to alpha, applied to beta?
+
+236
+00:11:45.287 --> 00:11:46.477
+First build the machine.
+
+237
+00:11:47.127 --> 00:11:49.597
+Alpha to alpha is a type, by formation.
+
+238
+00:11:50.327 --> 00:11:53.677
+Star to star is a kind, by formation on the box floor.
+
+239
+00:11:54.327 --> 00:11:57.917
+So by abstraction, the machine has kind star to star.
+
+240
+00:11:58.727 --> 00:12:01.117
+Beta is a type, so by application,
+
+241
+00:12:01.287 --> 00:12:03.517
+the whole expression has kind star.
+
+242
+00:12:04.167 --> 00:12:06.637
+And beta to beta, what it computes to,
+
+243
+00:12:06.887 --> 00:12:07.837
+is a type too.
+
+244
+00:12:08.487 --> 00:12:10.797
+Both sides of the reduction have the same kind:
+
+245
+00:12:11.527 --> 00:12:13.357
+Subject Reduction, one floor up.
+
+246
+00:12:15.500 --> 00:12:17.730
+Derivations like these are mostly bookkeeping.
+
+247
+00:12:18.780 --> 00:12:21.450
+Just to establish that alpha to beta is a type,
+
+248
+00:12:21.980 --> 00:12:23.890
+the full tree needs five other judgements,
+
+249
+00:12:24.540 --> 00:12:25.650
+and every one of them is obvious.
+
+250
+00:12:26.540 --> 00:12:28.450
+The routine steps are always the same:
+
+251
+00:12:29.100 --> 00:12:32.770
+the sort, variable and weakening rules, the formation rule,
+
+252
+00:12:33.180 --> 00:12:34.450
+and the second premiss of abstraction.
+
+253
+00:12:35.660 --> 00:12:37.890
+All they do is check that something is well formed.
+
+254
+00:12:39.100 --> 00:12:40.130
+So we skip them.
+
+255
+00:12:40.780 --> 00:12:42.930
+Here's the full derivation of our type computation.
+
+256
+00:12:44.060 --> 00:12:46.450
+Shortened, it's two flags and three lines:
+
+257
+00:12:47.500 --> 00:12:50.930
+alpha to alpha is a type, so the machine has kind star
+
+258
+00:12:51.100 --> 00:12:53.730
+to star, so the application has kind star.
+
+259
+00:12:54.540 --> 00:12:57.170
+Abstraction is cited with its first premiss only.
+
+260
+00:12:57.900 --> 00:13:00.370
+It's less precise, and that's a real cost.
+
+261
+00:13:00.860 --> 00:13:03.490
+But people make mistakes in long, boring stretches,
+
+262
+00:13:04.300 --> 00:13:06.690
+and a computer can fill in every skipped step.
+
+263
+00:13:07.420 --> 00:13:10.450
+Write the interesting steps, and let a machine check the rest.
+
+264
+00:13:13.160 --> 00:13:14.190
+Now, a surprise.
+
+265
+00:13:15.680 --> 00:13:19.150
+Declare beta, a type, and x of type lambda alpha,
+
+266
+00:13:19.800 --> 00:13:21.550
+alpha to alpha, applied to beta.
+
+267
+00:13:22.440 --> 00:13:24.830
+By the variable rule, x has that type.
+
+268
+00:13:25.480 --> 00:13:27.550
+And that type computes to beta to beta.
+
+269
+00:13:28.280 --> 00:13:30.910
+So surely, x has type beta to beta?
+
+270
+00:13:31.640 --> 00:13:32.070
+It doesn't.
+
+271
+00:13:32.680 --> 00:13:33.470
+Not with these rules.
+
+272
+00:13:34.280 --> 00:13:37.070
+No rule ever changes a type by computing it.
+
+273
+00:13:37.560 --> 00:13:40.630
+Everyone can see that the type computes to beta to beta.
+
+274
+00:13:41.200 --> 00:13:42.030
+The rules can't.
+
+275
+00:13:43.167 --> 00:13:44.997
+So we add a rule: conversion.
+
+276
+00:13:46.207 --> 00:13:50.117
+If A has type B, and B prime is a well-formed type
+
+277
+00:13:50.367 --> 00:13:53.317
+or kind, and B and B prime are beta-equal,
+
+278
+00:13:54.367 --> 00:13:55.957
+then A has type B prime.
+
+279
+00:13:56.847 --> 00:13:59.357
+With it, x has type beta to beta,
+
+280
+00:13:59.727 --> 00:14:00.037
+at last.
+
+281
+00:14:00.847 --> 00:14:02.037
+And it works in both directions.
+
+282
+00:14:03.007 --> 00:14:06.917
+A function of type alpha to alpha also has type lambda beta,
+
+283
+00:14:07.647 --> 00:14:11.237
+beta to beta, applied to alpha: the unreduced form.
+
+284
+00:14:12.367 --> 00:14:15.237
+Why does conversion check that B prime is well formed?
+
+285
+00:14:16.127 --> 00:14:17.917
+B already is, and they're equal.
+
+286
+00:14:18.447 --> 00:14:20.517
+But equal up to computing isn't enough.
+
+287
+00:14:21.327 --> 00:14:24.597
+Beta to gamma equals lambda alpha, beta to gamma,
+
+288
+00:14:25.167 --> 00:14:28.037
+applied to anything at all, because alpha isn't used.
+
+289
+00:14:28.927 --> 00:14:30.557
+Apply it to y, a term.
+
+290
+00:14:31.167 --> 00:14:33.517
+The machine wants a type, and gets a term:
+
+291
+00:14:34.127 --> 00:14:34.277
+junk.
+
+292
+00:14:35.007 --> 00:14:37.117
+Yet it computes to a perfectly good type.
+
+293
+00:14:37.727 --> 00:14:39.957
+So conversion insists on its second premiss.
+
+294
+00:14:40.807 --> 00:14:44.597
+In shortened derivations, we skip that check when B prime is obviously
+
+295
+00:14:45.007 --> 00:14:45.157
+fine.
+
+296
+00:14:46.300 --> 00:14:48.290
+Three ideas, side by side.
+
+297
+00:14:49.820 --> 00:14:52.850
+Subject Reduction is a theorem: compute the subject,
+
+298
+00:14:53.020 --> 00:14:53.890
+and the type stays.
+
+299
+00:14:55.020 --> 00:14:57.890
+Type Reduction goes the other way: compute the type,
+
+300
+00:14:58.060 --> 00:14:59.410
+and the subject keeps it.
+
+301
+00:15:00.060 --> 00:15:02.530
+That one isn't provable without a new rule;
+
+302
+00:15:02.860 --> 00:15:04.610
+it's a special case of conversion.
+
+303
+00:15:05.180 --> 00:15:09.170
+And conversion itself lets you swap a type for any well-formed type
+
+304
+00:15:09.180 --> 00:15:10.370
+it's beta-equal to.
+
+305
+00:15:11.180 --> 00:15:13.730
+Computing the subject never needed a new rule.
+
+306
+00:15:14.380 --> 00:15:15.730
+Computing the type did.
+
+307
+00:15:17.967 --> 00:15:20.597
+Here is the whole system: seven rules.
+
+308
+00:15:21.567 --> 00:15:22.197
+The sort axiom.
+
+309
+00:15:23.087 --> 00:15:25.797
+The variable rule and weakening, which build contexts.
+
+310
+00:15:26.847 --> 00:15:29.157
+Formation, which builds types and kinds.
+
+311
+00:15:30.047 --> 00:15:31.157
+Application and abstraction.
+
+312
+00:15:32.207 --> 00:15:32.597
+And conversion.
+
+313
+00:15:33.807 --> 00:15:36.837
+Five of them mention a sort, and so work on two floors
+
+314
+00:15:37.007 --> 00:15:37.317
+at once.
+
+315
+00:15:38.127 --> 00:15:40.957
+Application works on both floors without needing one.
+
+316
+00:15:41.800 --> 00:15:44.190
+Most of the guarantees of simple types survive:
+
+317
+00:15:45.280 --> 00:15:49.310
+computing preserves types, results don't depend on the order of computing,
+
+318
+00:15:50.120 --> 00:15:51.870
+and every computation ends.
+
+319
+00:15:53.160 --> 00:15:53.710
+One changes.
+
+320
+00:15:54.680 --> 00:15:57.310
+A term no longer has exactly one type.
+
+321
+00:15:58.040 --> 00:16:00.430
+Any two types of the same term are beta-equal.
+
+322
+00:16:01.640 --> 00:16:05.070
+Here, x has type lambda alpha, alpha to alpha,
+
+323
+00:16:05.640 --> 00:16:08.550
+applied to beta, and also beta to beta.
+
+324
+00:16:09.240 --> 00:16:11.550
+A term has one type, up to computing.
+
+325
+00:16:14.333 --> 00:16:18.723
+Types depending on types first appeared in Jean-Yves Girard's thesis in nineteen
+
+326
+00:16:18.973 --> 00:16:23.683
+seventy-two, combined with polymorphism, where terms take types as inputs.
+
+327
+00:16:24.653 --> 00:16:26.803
+He called the result System F omega.
+
+328
+00:16:27.773 --> 00:16:31.283
+The functions on numbers it can define are exactly those that higher-order
+
+329
+00:16:31.773 --> 00:16:33.243
+arithmetic can prove total.
+
+330
+00:16:34.013 --> 00:16:37.123
+On its own, lambda omega is mostly a stepping stone.
+
+331
+00:16:37.933 --> 00:16:41.683
+Put it together with polymorphism, and three of the four cells light
+
+332
+00:16:41.853 --> 00:16:42.003
+up.
+
+333
+00:16:43.000 --> 00:16:44.750
+You can see kinds in real languages.
+
+334
+00:16:45.720 --> 00:16:49.390
+Haskell writes the kind of the list constructor as star to star,
+
+335
+00:16:50.160 --> 00:16:54.190
+and Either, which takes two types, as star to star to star.
+
+336
+00:16:55.080 --> 00:16:57.310
+A length function needs both ideas at once:
+
+337
+00:16:58.040 --> 00:17:00.990
+for every type alpha, a list of alpha gives a number.
+
+338
+00:17:01.640 --> 00:17:03.390
+The for every comes from polymorphism.
+
+339
+00:17:04.520 --> 00:17:06.510
+The list of alpha comes from type constructors.
+
+340
+00:17:07.480 --> 00:17:09.550
+And some languages, like Haskell and Scala,
+
+341
+00:17:10.280 --> 00:17:12.030
+let you take List itself as a parameter.
+
+342
+00:17:13.400 --> 00:17:15.150
+In short: lambda omega.
+
+343
+00:17:15.960 --> 00:17:17.390
+Types that depend on types.
+
+344
+00:17:18.360 --> 00:17:21.230
+New: type constructors, kinds, and box.
+
+345
+00:17:22.120 --> 00:17:24.830
+Seven rules, most of them working on two floors.
+
+346
+00:17:25.560 --> 00:17:29.150
+And it keeps the guarantees, with types unique up to conversion.
+
+347
+00:17:31.600 --> 00:17:35.190
+Let types take types as inputs, and you get type constructors.
+
+348
+00:17:36.080 --> 00:17:38.630
+They need kinds, and kinds need a box.
+
+349
+00:17:39.520 --> 00:17:41.590
+Types are no longer handed in from outside:
+
+350
+00:17:42.200 --> 00:17:45.910
+the system derives them, with rules that work on two floors at
+
+351
+00:17:45.920 --> 00:17:46.070
+once.
+
+352
+00:17:46.800 --> 00:17:50.510
+And because types can compute, one more rule says that a type
+
+353
+00:17:50.640 --> 00:17:52.670
+and what it computes to are the same.
+
+354
+00:17:53.280 --> 00:17:56.790
+Terms on terms, terms on types, types on types.
+
+355
+00:17:57.760 --> 00:18:01.430
+One combination is left: a type that depends on a term.
+
+356
+00:18:02.432 --> 00:18:04.070
+That's where type theory goes next.
+

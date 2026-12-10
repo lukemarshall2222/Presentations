@@ -1,0 +1,1214 @@
+WEBVTT
+
+1
+00:00:00.280 --> 00:00:02.910
+Here's the function that hands back whatever you give it.
+
+2
+00:00:03.400 --> 00:00:05.230
+Or rather, here are several of them:
+
+3
+00:00:05.720 --> 00:00:08.350
+one for numbers, one for booleans, one for functions.
+
+4
+00:00:09.400 --> 00:00:12.430
+With simple types, every function is stuck at one type.
+
+5
+00:00:13.000 --> 00:00:15.150
+A general version, with some fixed type alpha,
+
+6
+00:00:15.720 --> 00:00:16.550
+won't take a number.
+
+7
+00:00:17.160 --> 00:00:20.510
+What we want is one identity, tuned to a type when you
+
+8
+00:00:20.600 --> 00:00:20.990
+use it.
+
+9
+00:00:21.560 --> 00:00:23.790
+So let the function take the type as an input.
+
+10
+00:00:24.400 --> 00:00:26.750
+Hand it nat, or bool, or a function type,
+
+11
+00:00:27.240 --> 00:00:29.310
+and out comes the identity for that type.
+
+12
+00:00:30.200 --> 00:00:33.070
+So far, terms depend only on other terms.
+
+13
+00:00:34.040 --> 00:00:35.790
+Now terms can depend on types.
+
+14
+00:00:36.760 --> 00:00:39.790
+That takes one new kind of type and three new rules,
+
+15
+00:00:40.480 --> 00:00:42.750
+and it keeps every guarantee of simple types:
+
+16
+00:00:43.600 --> 00:00:48.350
+unique types, types preserved by computing, and computations that always end.
+
+17
+00:00:49.040 --> 00:00:52.910
+And it can build numbers, booleans and data structures out of nothing
+
+18
+00:00:53.160 --> 00:00:53.550
+but types.
+
+19
+00:00:56.167 --> 00:00:57.757
+A quick recap of simple types.
+
+20
+00:00:58.727 --> 00:01:01.597
+Types are built from type variables with a single arrow:
+
+21
+00:01:02.487 --> 00:01:05.757
+sigma to tau is the type of functions from sigma to tau.
+
+22
+00:01:06.567 --> 00:01:10.637
+A judgement says: in this context, this term has this type.
+
+23
+00:01:11.367 --> 00:01:13.757
+The context lists the types of the free variables.
+
+24
+00:01:14.807 --> 00:01:17.197
+And every lambda carries the type of its variable.
+
+25
+00:01:18.500 --> 00:01:18.970
+Three rules.
+
+26
+00:01:19.780 --> 00:01:24.330
+The variable rule: a variable has the type its declaration says.
+
+27
+00:01:25.300 --> 00:01:28.570
+The application rule: a function from sigma to tau,
+
+28
+00:01:29.060 --> 00:01:31.130
+applied to a sigma, gives a tau.
+
+29
+00:01:31.860 --> 00:01:34.810
+The abstraction rule: if M has type tau,
+
+30
+00:01:35.540 --> 00:01:38.410
+assuming x has type sigma, then lambda x,
+
+31
+00:01:38.900 --> 00:01:41.210
+M is a function from sigma to tau,
+
+32
+00:01:41.740 --> 00:01:43.450
+and the assumption moves into the lambda.
+
+33
+00:01:44.580 --> 00:01:48.610
+Derivations are written with flags: each declaration is a flag,
+
+34
+00:01:48.940 --> 00:01:52.170
+and its pole runs down beside every line that may use it.
+
+35
+00:01:53.067 --> 00:01:54.577
+What do simple types buy?
+
+36
+00:01:55.387 --> 00:01:57.377
+Every term has at most one type.
+
+37
+00:01:58.107 --> 00:01:59.937
+Computing never changes a type.
+
+38
+00:02:00.507 --> 00:02:02.177
+And every computation ends.
+
+39
+00:02:03.067 --> 00:02:08.097
+Here, terms depend only on terms: a lambda abstracts a term variable,
+
+40
+00:02:08.907 --> 00:02:10.577
+and application feeds in a term.
+
+41
+00:02:11.387 --> 00:02:12.657
+That's called first order.
+
+42
+00:02:13.387 --> 00:02:16.417
+But it's rigid: each function is built for one type,
+
+43
+00:02:16.867 --> 00:02:17.617
+and stays there.
+
+44
+00:02:18.267 --> 00:02:20.497
+And on numbers, you can add and multiply,
+
+45
+00:02:21.067 --> 00:02:21.937
+and not much else.
+
+46
+00:02:24.300 --> 00:02:28.210
+Here it is: lambda alpha, lambda x of type alpha,
+
+47
+00:02:28.860 --> 00:02:29.010
+x.
+
+48
+00:02:29.900 --> 00:02:31.410
+The first lambda takes a type.
+
+49
+00:02:32.060 --> 00:02:34.930
+Its own type is star, the type of all types:
+
+50
+00:02:35.860 --> 00:02:38.290
+alpha, star, just says alpha is a type.
+
+51
+00:02:38.940 --> 00:02:41.250
+On its own, it isn't an identity yet.
+
+52
+00:02:41.740 --> 00:02:44.130
+Hand it a type, say nat, and compute:
+
+53
+00:02:44.940 --> 00:02:48.690
+the nat flows into every alpha, and out comes the identity on
+
+54
+00:02:48.700 --> 00:02:48.850
+numbers.
+
+55
+00:02:49.660 --> 00:02:52.690
+Hand it nat to bool, and you get the identity on functions.
+
+56
+00:02:53.660 --> 00:02:55.170
+A term that depends on a type:
+
+57
+00:02:55.820 --> 00:02:57.010
+that's called second order.
+
+58
+00:02:58.067 --> 00:03:00.937
+A second example: applying a function twice.
+
+59
+00:03:01.907 --> 00:03:03.577
+In simple types you can write it,
+
+60
+00:03:03.907 --> 00:03:06.697
+but only for one fixed type and one fixed function.
+
+61
+00:03:07.667 --> 00:03:11.097
+Abstract over both: first the type, then the function.
+
+62
+00:03:11.907 --> 00:03:12.617
+Call it D.
+
+63
+00:03:13.347 --> 00:03:15.097
+Give it nat, and you get apply-twice,
+
+64
+00:03:16.227 --> 00:03:16.697
+for numbers.
+
+65
+00:03:17.267 --> 00:03:20.457
+Give it the successor function too, and you get the function that
+
+66
+00:03:20.467 --> 00:03:21.017
+adds two.
+
+67
+00:03:21.667 --> 00:03:24.057
+One type argument, then two term arguments.
+
+68
+00:03:25.433 --> 00:03:29.103
+And composition: three type arguments, then two functions,
+
+69
+00:03:29.753 --> 00:03:33.023
+f and g, and the result is g after f.
+
+70
+00:03:33.833 --> 00:03:35.423
+Feed it three types and two functions,
+
+71
+00:03:36.113 --> 00:03:37.823
+and it computes to exactly the composite.
+
+72
+00:03:39.113 --> 00:03:41.423
+From A to B, then from B to C:
+
+73
+00:03:42.073 --> 00:03:43.263
+one arrow straight across.
+
+74
+00:03:44.153 --> 00:03:47.583
+This is what programmers call generics: write the code once,
+
+75
+00:03:47.953 --> 00:03:48.863
+and pass in the types.
+
+76
+00:03:51.500 --> 00:03:53.890
+What type should the polymorphic identity have?
+
+77
+00:03:54.700 --> 00:03:57.450
+We know the inner part has type alpha to alpha.
+
+78
+00:03:58.060 --> 00:03:59.970
+So here's a guess: it takes a type,
+
+79
+00:04:00.420 --> 00:04:02.130
+and returns an alpha to alpha.
+
+80
+00:04:02.940 --> 00:04:04.850
+But rename the bound alpha to beta.
+
+81
+00:04:05.580 --> 00:04:09.250
+That's the same term, since renaming a bound variable changes nothing.
+
+82
+00:04:09.900 --> 00:04:11.330
+Yet the guessed type changes.
+
+83
+00:04:12.300 --> 00:04:14.930
+The problem: on the left, alpha is bound.
+
+84
+00:04:15.580 --> 00:04:16.850
+On the right, it has escaped.
+
+85
+00:04:18.167 --> 00:04:20.557
+The fix is a new binder, for types:
+
+86
+00:04:21.487 --> 00:04:21.637
+pi.
+
+87
+00:04:22.407 --> 00:04:26.477
+Pi alpha, alpha to alpha, reads: for every type alpha,
+
+88
+00:04:27.087 --> 00:04:28.917
+a function from alpha to alpha.
+
+89
+00:04:29.927 --> 00:04:31.997
+Now the alpha in the type is bound too,
+
+90
+00:04:32.327 --> 00:04:34.797
+so renaming works on both sides at once.
+
+91
+00:04:35.447 --> 00:04:38.077
+Twice gets the type: for every alpha,
+
+92
+00:04:38.327 --> 00:04:41.037
+a function on alpha, to a function on alpha.
+
+93
+00:04:41.767 --> 00:04:45.437
+And composition: for every alpha, beta and gamma.
+
+94
+00:04:46.267 --> 00:04:47.297
+Why the letter pi?
+
+95
+00:04:48.347 --> 00:04:51.137
+Picture a polymorphic function as an endless tuple,
+
+96
+00:04:51.787 --> 00:04:55.137
+with one component for every type: the identity on numbers,
+
+97
+00:04:55.747 --> 00:04:57.897
+the identity on booleans, and so on.
+
+98
+00:04:58.587 --> 00:05:01.137
+In mathematics, pi is the product sign,
+
+99
+00:05:01.627 --> 00:05:03.217
+the way sigma is the sum sign.
+
+100
+00:05:04.027 --> 00:05:06.737
+A pi-type is the product of all those types.
+
+101
+00:05:09.267 --> 00:05:09.977
+Now the rules.
+
+102
+00:05:10.467 --> 00:05:14.457
+The second-order abstraction rule is a twin of the ordinary one.
+
+103
+00:05:15.187 --> 00:05:18.297
+If M has type A, assuming alpha is a type,
+
+104
+00:05:18.947 --> 00:05:21.977
+then lambda alpha, M has type pi alpha,
+
+105
+00:05:22.627 --> 00:05:22.777
+A.
+
+106
+00:05:23.507 --> 00:05:26.297
+The declaration moves off the context and into the lambda,
+
+107
+00:05:26.867 --> 00:05:27.337
+just as before.
+
+108
+00:05:28.227 --> 00:05:29.737
+But this time it's a type declaration,
+
+109
+00:05:30.587 --> 00:05:32.937
+and the type gains a pi instead of an arrow.
+
+110
+00:05:33.747 --> 00:05:36.777
+So contexts can now hold type declarations too.
+
+111
+00:05:37.767 --> 00:05:39.677
+And the second-order application rule.
+
+112
+00:05:40.487 --> 00:05:43.037
+If M has type pi alpha, A,
+
+113
+00:05:43.527 --> 00:05:47.437
+and B is a type, then M applied to B has type
+
+114
+00:05:47.767 --> 00:05:49.677
+A, with B in place of alpha.
+
+115
+00:05:50.567 --> 00:05:54.957
+The polymorphic identity, applied to nat, has type nat to nat.
+
+116
+00:05:55.767 --> 00:05:59.037
+The side condition matters: B has to be a type,
+
+117
+00:05:59.487 --> 00:06:00.477
+or it wouldn't fit the slot.
+
+118
+00:06:02.933 --> 00:06:05.723
+Here's the whole system, called lambda two.
+
+119
+00:06:06.533 --> 00:06:10.363
+Types: type variables, arrows, and now pi-types.
+
+120
+00:06:11.493 --> 00:06:13.803
+Terms come in five shapes: a variable;
+
+121
+00:06:14.773 --> 00:06:17.563
+two kinds of application, to a term or to a type;
+
+122
+00:06:18.333 --> 00:06:21.883
+and two kinds of abstraction, over a term or over a type.
+
+123
+00:06:22.773 --> 00:06:24.363
+So there are two kinds of variables:
+
+124
+00:06:25.133 --> 00:06:29.523
+term variables like x and y, and type variables like alpha and
+
+125
+00:06:29.573 --> 00:06:29.723
+beta.
+
+126
+00:06:30.533 --> 00:06:32.443
+And runs of binders can be written together.
+
+127
+00:06:33.733 --> 00:06:35.083
+Contexts change too.
+
+128
+00:06:35.893 --> 00:06:38.043
+A statement can now say a term has a type,
+
+129
+00:06:38.653 --> 00:06:40.043
+or that something is a type.
+
+130
+00:06:40.853 --> 00:06:43.883
+And since type variables are now variables like any other,
+
+131
+00:06:44.453 --> 00:06:46.963
+they have to be declared before anything uses them.
+
+132
+00:06:47.653 --> 00:06:48.843
+Start from the empty context.
+
+133
+00:06:49.733 --> 00:06:50.443
+Declare alpha.
+
+134
+00:06:51.413 --> 00:06:53.963
+Now x can have type alpha to alpha.
+
+135
+00:06:54.773 --> 00:06:57.003
+Declare beta, and y can use both.
+
+136
+00:06:57.893 --> 00:07:01.403
+Swap x above alpha, and x would be using a type that
+
+137
+00:07:01.413 --> 00:07:02.283
+doesn't exist yet.
+
+138
+00:07:02.853 --> 00:07:04.123
+That's not a valid context.
+
+139
+00:07:05.500 --> 00:07:08.130
+Put the rules side by side, and there's a gap.
+
+140
+00:07:08.940 --> 00:07:12.450
+The second-order application rule needs to know that B is a type.
+
+141
+00:07:13.260 --> 00:07:16.290
+But no rule ever concludes that something has type star,
+
+142
+00:07:17.020 --> 00:07:18.370
+so that rule could never be used.
+
+143
+00:07:19.340 --> 00:07:22.690
+The fix is a formation rule: B is a type,
+
+144
+00:07:23.260 --> 00:07:25.930
+as long as every type variable in it has been declared.
+
+145
+00:07:26.860 --> 00:07:29.010
+Like the variable rule, it has no premises,
+
+146
+00:07:29.740 --> 00:07:31.170
+so it only appears at the leaves.
+
+147
+00:07:32.400 --> 00:07:36.150
+So lambda two has six rules: the three of simple types,
+
+148
+00:07:36.600 --> 00:07:38.790
+and three new ones, a twin for each.
+
+149
+00:07:39.600 --> 00:07:42.230
+A term is legal if, in some valid context,
+
+150
+00:07:42.880 --> 00:07:43.670
+it has some type.
+
+151
+00:07:46.200 --> 00:07:47.870
+Let's derive Twice's type.
+
+152
+00:07:48.520 --> 00:07:50.790
+Start from what we want, with nothing assumed.
+
+153
+00:07:51.720 --> 00:07:53.630
+The term starts with a second-order lambda,
+
+154
+00:07:54.360 --> 00:07:56.910
+so the second-order abstraction rule must come last:
+
+155
+00:07:57.800 --> 00:07:59.950
+raise a flag, alpha is a type,
+
+156
+00:08:00.520 --> 00:08:01.870
+and ask for the type of the body.
+
+157
+00:08:02.760 --> 00:08:06.430
+Two ordinary lambdas: two more flags, f and x.
+
+158
+00:08:07.240 --> 00:08:11.150
+What's left is plain simple types: f x has type alpha,
+
+159
+00:08:11.800 --> 00:08:13.390
+and so does f of f x.
+
+160
+00:08:14.533 --> 00:08:16.043
+Now the types flow back down.
+
+161
+00:08:16.853 --> 00:08:19.403
+Closing the x flag gives alpha to alpha.
+
+162
+00:08:20.133 --> 00:08:22.723
+Closing the f flag gives a function on alpha,
+
+163
+00:08:23.093 --> 00:08:24.403
+to a function on alpha.
+
+164
+00:08:24.853 --> 00:08:27.523
+And closing the alpha flag turns it into a pi:
+
+165
+00:08:27.973 --> 00:08:29.083
+for every type alpha.
+
+166
+00:08:29.893 --> 00:08:32.683
+That's exactly the type we guessed, now derived.
+
+167
+00:08:34.000 --> 00:08:34.990
+Now use it.
+
+168
+00:08:35.520 --> 00:08:38.310
+With nothing assumed, D has this pi type.
+
+169
+00:08:38.960 --> 00:08:41.030
+Because junk in the context doesn't matter,
+
+170
+00:08:41.640 --> 00:08:43.670
+the judgement holds in any valid context.
+
+171
+00:08:44.560 --> 00:08:46.070
+In one where nat is a type,
+
+172
+00:08:46.480 --> 00:08:49.510
+the second-order application rule gives D nat a type:
+
+173
+00:08:50.160 --> 00:08:52.550
+a function on numbers, to a function on numbers.
+
+174
+00:08:53.360 --> 00:08:57.430
+Add the successor function, and D nat suc maps numbers to numbers.
+
+175
+00:08:58.160 --> 00:09:00.710
+Add the number two, and the whole thing is a number.
+
+176
+00:09:01.440 --> 00:09:03.910
+Each argument peels one layer off the type.
+
+177
+00:09:06.367 --> 00:09:08.837
+Computing works the same way, at both levels.
+
+178
+00:09:09.647 --> 00:09:11.637
+Apply a term-level lambda to a term,
+
+179
+00:09:12.247 --> 00:09:13.877
+and the term flows into the holes.
+
+180
+00:09:14.687 --> 00:09:16.677
+Apply a type-level lambda to a type,
+
+181
+00:09:17.247 --> 00:09:18.797
+and the type flows into the holes,
+
+182
+00:09:19.207 --> 00:09:20.837
+which now sit inside type annotations.
+
+183
+00:09:21.967 --> 00:09:23.877
+And bound type variables can be renamed,
+
+184
+00:09:24.527 --> 00:09:25.797
+just like bound term variables.
+
+185
+00:09:27.167 --> 00:09:29.877
+Here's Twice, applied to nat, the successor,
+
+186
+00:09:30.687 --> 00:09:31.077
+and two.
+
+187
+00:09:32.127 --> 00:09:33.317
+First the type goes in.
+
+188
+00:09:33.807 --> 00:09:34.277
+Then the function.
+
+189
+00:09:35.087 --> 00:09:38.597
+Then the number, leaving the successor of the successor of two.
+
+190
+00:09:39.407 --> 00:09:41.637
+Every line has the same type, nat.
+
+191
+00:09:42.287 --> 00:09:43.477
+You could derive each one.
+
+192
+00:09:44.207 --> 00:09:48.357
+Or use Subject Reduction once: computing never changes a type.
+
+193
+00:09:50.733 --> 00:09:52.643
+What about the guarantees of simple types?
+
+194
+00:09:53.453 --> 00:09:57.203
+Almost all of them carry over: every free variable is declared,
+
+195
+00:09:57.853 --> 00:10:01.123
+junk in the context doesn't matter, and the shape of a term
+
+196
+00:10:01.213 --> 00:10:01.843
+picks its rule.
+
+197
+00:10:02.693 --> 00:10:06.243
+Types are unique, substitution and computing preserve types,
+
+198
+00:10:06.893 --> 00:10:08.563
+and every computation ends.
+
+199
+00:10:09.213 --> 00:10:11.683
+The one casualty is shuffling the context freely,
+
+200
+00:10:12.413 --> 00:10:15.323
+because a declaration can now depend on an earlier one.
+
+201
+00:10:16.200 --> 00:10:16.670
+Your turn.
+
+202
+00:10:17.400 --> 00:10:21.150
+In how many orders can these four declarations make a valid context?
+
+203
+00:10:22.200 --> 00:10:23.630
+Pause the video, and count.
+
+204
+00:10:25.240 --> 00:10:25.390
+...
+
+205
+00:10:25.560 --> 00:10:25.710
+Five.
+
+206
+00:10:26.400 --> 00:10:28.670
+Alpha and beta must both come before f,
+
+207
+00:10:29.160 --> 00:10:30.510
+and alpha before x.
+
+208
+00:10:33.227 --> 00:10:33.857
+Now the surprise.
+
+209
+00:10:34.987 --> 00:10:38.017
+Define a type called Nat: for any type alpha,
+
+210
+00:10:38.707 --> 00:10:40.737
+given a step function and a starting point,
+
+211
+00:10:41.307 --> 00:10:41.937
+produce an alpha.
+
+212
+00:10:42.747 --> 00:10:43.937
+Its values are the numerals.
+
+213
+00:10:44.987 --> 00:10:47.617
+Zero takes a type, a step, and a start,
+
+214
+00:10:48.107 --> 00:10:49.057
+and returns the start.
+
+215
+00:10:50.067 --> 00:10:51.457
+One applies the step once.
+
+216
+00:10:52.267 --> 00:10:53.297
+Two applies it twice.
+
+217
+00:10:54.107 --> 00:10:56.577
+Hand Two the type nat, the successor function,
+
+218
+00:10:56.987 --> 00:10:59.057
+and zero, and it computes to two.
+
+219
+00:10:59.787 --> 00:11:01.497
+No numbers were added to the language.
+
+220
+00:11:02.027 --> 00:11:03.537
+The type is the data type.
+
+221
+00:11:04.600 --> 00:11:07.870
+Successor: take a numeral n, run it,
+
+222
+00:11:08.280 --> 00:11:10.070
+then apply the step one more time.
+
+223
+00:11:10.680 --> 00:11:12.910
+The successor of One computes to Two.
+
+224
+00:11:14.120 --> 00:11:18.470
+Addition: run n from the start, then run m on top of
+
+225
+00:11:18.440 --> 00:11:19.070
+the result.
+
+226
+00:11:19.720 --> 00:11:21.870
+One plus two gives three steps.
+
+227
+00:11:22.700 --> 00:11:24.050
+Booleans work the same way.
+
+228
+00:11:24.780 --> 00:11:27.970
+A Bool is anything that, given two options of any type,
+
+229
+00:11:28.420 --> 00:11:28.930
+picks one.
+
+230
+00:11:29.580 --> 00:11:31.890
+True picks the first, and False the second.
+
+231
+00:11:32.780 --> 00:11:34.130
+Negation swaps the options.
+
+232
+00:11:34.860 --> 00:11:37.970
+And: if u is true, the answer is v;
+
+233
+00:11:38.620 --> 00:11:39.650
+otherwise, false.
+
+234
+00:11:40.540 --> 00:11:42.690
+Lists and trees can be built the same way.
+
+235
+00:11:43.733 --> 00:11:45.243
+So how strong is this?
+
+236
+00:11:45.893 --> 00:11:49.163
+With simple types, on numbers, you could add and multiply,
+
+237
+00:11:49.933 --> 00:11:50.523
+and little else.
+
+238
+00:11:51.413 --> 00:11:55.803
+Lambda two can define every function that second-order arithmetic can prove total:
+
+239
+00:11:56.613 --> 00:11:59.643
+exponentiation, Ackermann's function, and far beyond.
+
+240
+00:12:00.453 --> 00:12:02.763
+And still, every computation ends.
+
+241
+00:12:04.067 --> 00:12:06.457
+One more type: for every type alpha,
+
+242
+00:12:07.107 --> 00:12:07.497
+an alpha.
+
+243
+00:12:08.307 --> 00:12:10.217
+A value of every type at once.
+
+244
+00:12:11.107 --> 00:12:14.377
+Read as logic, it says every proposition is true:
+
+245
+00:12:15.107 --> 00:12:15.497
+it's falsity.
+
+246
+00:12:16.467 --> 00:12:20.537
+No closed term has this type, which means falsity has no proof:
+
+247
+00:12:21.227 --> 00:12:22.137
+the logic is consistent.
+
+248
+00:12:23.267 --> 00:12:26.177
+But assume you had one, and you could produce a value of
+
+249
+00:12:26.267 --> 00:12:27.177
+any type you like.
+
+250
+00:12:27.747 --> 00:12:29.497
+From falsity, anything follows.
+
+251
+00:12:32.200 --> 00:12:35.710
+Polymorphic functions have a striking property, called parametricity.
+
+252
+00:12:37.160 --> 00:12:40.710
+A function that works for every type can't look inside the type
+
+253
+00:12:40.720 --> 00:12:43.790
+it's given: it has to treat it as a sealed box.
+
+254
+00:12:44.520 --> 00:12:48.430
+A function that adds one to numbers but empties lists isn't like
+
+255
+00:12:48.640 --> 00:12:51.070
+that: it has to inspect the type first.
+
+256
+00:12:51.800 --> 00:12:55.790
+One consequence: the only closed term of type for every alpha,
+
+257
+00:12:56.520 --> 00:12:58.190
+alpha to alpha, is the identity.
+
+258
+00:12:59.240 --> 00:13:01.630
+The type alone tells you what the function does.
+
+259
+00:13:02.867 --> 00:13:07.057
+Here's something simple types forbid: a function applied to itself.
+
+260
+00:13:08.067 --> 00:13:09.737
+In lambda two, it can be typed.
+
+261
+00:13:10.627 --> 00:13:11.657
+Let x be polymorphic.
+
+262
+00:13:12.787 --> 00:13:14.377
+Feed it the type sigma to sigma,
+
+263
+00:13:14.827 --> 00:13:17.017
+and it becomes a function on sigma to sigma.
+
+264
+00:13:17.667 --> 00:13:20.857
+Feed it sigma, and it becomes something of type sigma to sigma:
+
+265
+00:13:21.507 --> 00:13:23.497
+exactly the input the first one wants.
+
+266
+00:13:24.147 --> 00:13:26.937
+Erase the types, and it's x applied to x.
+
+267
+00:13:27.587 --> 00:13:30.297
+But the term that loops forever still has no type,
+
+268
+00:13:30.867 --> 00:13:32.777
+and every computation still ends.
+
+269
+00:13:34.000 --> 00:13:35.590
+There's a circle hiding here.
+
+270
+00:13:36.160 --> 00:13:39.510
+For every alpha, alpha to alpha is itself a type,
+
+271
+00:13:40.320 --> 00:13:42.790
+yet it talks about every type, itself included.
+
+272
+00:13:43.840 --> 00:13:45.670
+Definitions like that are called impredicative.
+
+273
+00:13:47.040 --> 00:13:49.550
+Bertrand Russell banned them from his theory of types,
+
+274
+00:13:49.840 --> 00:13:50.390
+fearing contradictions.
+
+275
+00:13:51.600 --> 00:13:54.070
+Girard showed that here, the circle is harmless:
+
+276
+00:13:55.080 --> 00:13:56.510
+lambda two is consistent.
+
+277
+00:13:57.600 --> 00:13:58.310
+There is a price.
+
+278
+00:13:59.360 --> 00:14:02.710
+With simple types, a compiler can work out the types for you.
+
+279
+00:14:03.280 --> 00:14:07.150
+With full lambda two, it can't: type inference is undecidable.
+
+280
+00:14:08.400 --> 00:14:10.470
+So real languages stop just short.
+
+281
+00:14:11.200 --> 00:14:14.070
+They use a weaker polymorphism that keeps inference automatic:
+
+282
+00:14:15.120 --> 00:14:17.870
+the polymorphism in languages like ML and Haskell.
+
+283
+00:14:20.533 --> 00:14:21.643
+It was discovered twice.
+
+284
+00:14:22.613 --> 00:14:25.723
+Jean-Yves Girard defined it in his thesis in nineteen seventy-two,
+
+285
+00:14:26.773 --> 00:14:31.723
+calling it System F, to capture the functions that second-order arithmetic proves
+
+286
+00:14:32.213 --> 00:14:32.363
+total.
+
+287
+00:14:33.093 --> 00:14:35.483
+Two years later, John Reynolds found it independently,
+
+288
+00:14:36.453 --> 00:14:40.203
+as the polymorphic lambda calculus, to capture what it means for a
+
+289
+00:14:40.213 --> 00:14:42.763
+program to work uniformly at every type.
+
+290
+00:14:43.893 --> 00:14:47.083
+New: terms that depend on types, and pi-types.
+
+291
+00:14:48.213 --> 00:14:50.923
+Kept: every guarantee of simple types.
+
+292
+00:14:51.733 --> 00:14:54.283
+The cost: types can't always be inferred.
+
+293
+00:14:55.333 --> 00:14:58.123
+For more, there's Proofs and Types, by Girard,
+
+294
+00:14:58.653 --> 00:14:59.563
+Lafont and Taylor.
+
+295
+00:15:02.280 --> 00:15:06.590
+Let terms take types as inputs, and one function serves every type.
+
+296
+00:15:07.200 --> 00:15:10.030
+A new binder, pi, says for every type.
+
+297
+00:15:10.680 --> 00:15:13.830
+Two new rules use it, and one more says what counts as
+
+298
+00:15:13.800 --> 00:15:14.190
+a type.
+
+299
+00:15:14.920 --> 00:15:19.390
+Everything simple types promised still holds, and numbers and booleans fall out
+
+300
+00:15:19.400 --> 00:15:20.110
+of the types themselves.
+
+301
+00:15:21.200 --> 00:15:24.190
+Terms can depend on terms, and now on types.
+
+302
+00:15:24.840 --> 00:15:26.910
+What if types could depend on things too?
+
+303
+00:15:27.560 --> 00:15:29.230
+That's where type theory goes next.
+

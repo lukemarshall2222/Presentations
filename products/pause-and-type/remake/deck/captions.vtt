@@ -1,0 +1,1002 @@
+WEBVTT
+
+1
+00:00:00.360 --> 00:00:03.070
+Nine problems on the simply typed lambda calculus.
+
+2
+00:00:04.040 --> 00:00:06.110
+For each one, I'll read the question,
+
+3
+00:00:06.440 --> 00:00:08.030
+then give you four seconds of quiet.
+
+4
+00:00:08.840 --> 00:00:11.310
+That's your cue to pause the video and work it out.
+
+5
+00:00:11.960 --> 00:00:12.990
+Then we'll go through it together.
+
+6
+00:00:14.300 --> 00:00:15.170
+Here's what we'll need.
+
+7
+00:00:15.900 --> 00:00:17.490
+Types are letters and arrows.
+
+8
+00:00:18.460 --> 00:00:21.730
+Arrows group to the right, while application groups to the left.
+
+9
+00:00:22.540 --> 00:00:24.290
+A judgement says that, in a context,
+
+10
+00:00:24.900 --> 00:00:25.890
+a term has a type.
+
+11
+00:00:26.780 --> 00:00:29.810
+Then there are three rules, one for each kind of term.
+
+12
+00:00:30.620 --> 00:00:32.690
+A variable takes its type from the context.
+
+13
+00:00:33.580 --> 00:00:36.930
+An application needs the argument to fit the function's input.
+
+14
+00:00:37.500 --> 00:00:40.050
+And a lambda takes a declaration out of the context,
+
+15
+00:00:40.700 --> 00:00:41.890
+and turns it into an arrow.
+
+16
+00:00:43.033 --> 00:00:45.223
+Next, how to write it all down.
+
+17
+00:00:45.993 --> 00:00:47.663
+Derivations go in flag format.
+
+18
+00:00:48.553 --> 00:00:51.903
+Each assumption is a flag, and its pole shows where it may
+
+19
+00:00:51.913 --> 00:00:52.223
+be used.
+
+20
+00:00:53.033 --> 00:00:56.063
+In the shortened form, we leave out the lines that only look
+
+21
+00:00:56.153 --> 00:00:56.543
+up a variable.
+
+22
+00:00:57.513 --> 00:01:00.463
+A term with a type in some context is called legal,
+
+23
+00:01:01.153 --> 00:01:03.743
+and a term of a type is an inhabitant of that type.
+
+24
+00:01:04.473 --> 00:01:06.143
+And to prove something about every derivation,
+
+25
+00:01:07.153 --> 00:01:08.383
+take the last rule used.
+
+26
+00:01:09.113 --> 00:01:11.423
+Assume it's already true for that rule's premisses,
+
+27
+00:01:12.073 --> 00:01:13.023
+and show it for the conclusion.
+
+28
+00:01:15.800 --> 00:01:16.510
+Problem one.
+
+29
+00:01:17.320 --> 00:01:20.430
+Here are five little terms, with no types written in.
+
+30
+00:01:21.080 --> 00:01:24.430
+For each one, find types for x and y that make it
+
+31
+00:01:24.440 --> 00:01:26.430
+work, or show that none can.
+
+32
+00:01:27.160 --> 00:01:28.670
+Pause the video and try it.
+
+33
+00:01:33.533 --> 00:01:36.283
+In a, x is applied to x itself.
+
+34
+00:01:37.213 --> 00:01:40.323
+So x needs an arrow type, and it also has to be
+
+35
+00:01:40.333 --> 00:01:41.203
+that arrow's input.
+
+36
+00:01:42.013 --> 00:01:45.443
+No type is its own input, so a has no type.
+
+37
+00:01:46.333 --> 00:01:50.243
+In b, x takes y, and the result takes y again.
+
+38
+00:01:50.813 --> 00:01:54.923
+So x takes two alphas: it's alpha to alpha to beta,
+
+39
+00:01:55.253 --> 00:01:56.563
+and the whole term is a beta.
+
+40
+00:01:57.493 --> 00:02:01.123
+In c, x takes y, and then the result takes x.
+
+41
+00:02:01.813 --> 00:02:04.563
+So x's own type would have to appear inside itself,
+
+42
+00:02:04.973 --> 00:02:06.043
+as its second input.
+
+43
+00:02:06.573 --> 00:02:09.363
+That's impossible, so c has no type either.
+
+44
+00:02:10.500 --> 00:02:14.010
+In d, x is used twice: on y,
+
+45
+00:02:14.500 --> 00:02:15.770
+and on x of y.
+
+46
+00:02:16.500 --> 00:02:20.570
+Both inputs must match its output, so x is alpha to alpha,
+
+47
+00:02:21.100 --> 00:02:22.250
+and the term is an alpha.
+
+48
+00:02:23.140 --> 00:02:27.370
+In e, y takes x, and gives back something x can take.
+
+49
+00:02:27.860 --> 00:02:30.410
+So y has type alpha-to-beta, to alpha,
+
+50
+00:02:30.940 --> 00:02:32.210
+and the term is a beta.
+
+51
+00:02:32.900 --> 00:02:34.250
+Three of the five can be typed.
+
+52
+00:02:35.060 --> 00:02:37.050
+In plain words: the two that fail,
+
+53
+00:02:37.580 --> 00:02:38.410
+fail for one reason.
+
+54
+00:02:39.220 --> 00:02:41.530
+Some variable's type would have to contain itself.
+
+55
+00:02:44.167 --> 00:02:44.877
+Problem two.
+
+56
+00:02:45.687 --> 00:02:49.917
+Here are two famous terms: K, which keeps its first argument,
+
+57
+00:02:50.647 --> 00:02:53.837
+and S, which shares its third argument with the other two.
+
+58
+00:02:54.567 --> 00:02:55.677
+Find a type for each.
+
+59
+00:02:56.487 --> 00:02:56.877
+Your turn.
+
+60
+00:03:01.900 --> 00:03:02.610
+Start with K.
+
+61
+00:03:02.940 --> 00:03:05.117
+K takes an alpha and a beta,
+
+62
+00:03:05.660 --> 00:03:06.890
+and gives back the alpha.
+
+63
+00:03:07.500 --> 00:03:10.330
+So K is alpha to beta to alpha.
+
+64
+00:03:11.020 --> 00:03:13.410
+For S, start with z, as an alpha.
+
+65
+00:03:14.220 --> 00:03:17.170
+y takes z, so y is alpha to beta.
+
+66
+00:03:17.900 --> 00:03:20.370
+And x takes z, and then y of z,
+
+67
+00:03:20.860 --> 00:03:23.410
+so x is alpha to beta to gamma.
+
+68
+00:03:24.220 --> 00:03:27.570
+Now the body checks: x z, then y z,
+
+69
+00:03:28.140 --> 00:03:30.130
+then the whole application, which is a gamma.
+
+70
+00:03:30.860 --> 00:03:33.050
+Close the three lambdas, one at a time.
+
+71
+00:03:33.500 --> 00:03:34.850
+And that's the type of S.
+
+72
+00:03:35.580 --> 00:03:38.610
+In plain words: work outward from the innermost variable,
+
+73
+00:03:39.220 --> 00:03:40.690
+and every other type is forced.
+
+74
+00:03:43.300 --> 00:03:44.010
+Problem three.
+
+75
+00:03:44.900 --> 00:03:47.210
+These two terms differ in just one letter.
+
+76
+00:03:48.020 --> 00:03:51.770
+For each one, add a type to every bound variable so that
+
+77
+00:03:51.780 --> 00:03:55.210
+the term has a type, or show that no choice works.
+
+78
+00:03:56.020 --> 00:03:56.490
+Try it.
+
+79
+00:04:01.333 --> 00:04:04.363
+In a, the inner lambda just returns y.
+
+80
+00:04:05.013 --> 00:04:07.483
+So if y is a beta, and z a gamma,
+
+81
+00:04:08.053 --> 00:04:08.523
+it's a gamma-to-beta.
+
+82
+00:04:09.733 --> 00:04:12.443
+x takes that, and then y, and gives some delta.
+
+83
+00:04:13.253 --> 00:04:15.723
+Write those types in, and that's a full annotation.
+
+84
+00:04:16.613 --> 00:04:19.403
+In b, the inner lambda returns x itself,
+
+85
+00:04:20.133 --> 00:04:21.483
+and x is applied to it.
+
+86
+00:04:21.893 --> 00:04:24.603
+So the type of x would have to contain the type of
+
+87
+00:04:24.613 --> 00:04:24.763
+x.
+
+88
+00:04:25.333 --> 00:04:27.243
+Just like in problem one, that's impossible.
+
+89
+00:04:28.213 --> 00:04:32.203
+In plain words: swapping one letter turns a legal term into one
+
+90
+00:04:32.293 --> 00:04:33.323
+with no type at all.
+
+91
+00:04:35.800 --> 00:04:37.790
+Problem four comes in three versions.
+
+92
+00:04:38.600 --> 00:04:42.350
+In maths: show that composing two functions gives a function.
+
+93
+00:04:43.160 --> 00:04:45.710
+In logic: prove that implication chains.
+
+94
+00:04:46.520 --> 00:04:50.270
+And in lambda arrow: find a context where this term has a
+
+95
+00:04:50.280 --> 00:04:50.430
+type.
+
+96
+00:04:51.240 --> 00:04:52.910
+Then say what the three have in common.
+
+97
+00:04:53.640 --> 00:04:54.110
+Your turn.
+
+98
+00:04:59.033 --> 00:04:59.823
+Start with the maths.
+
+99
+00:05:00.633 --> 00:05:02.063
+Take any x in A.
+
+100
+00:05:02.793 --> 00:05:06.063
+f sends it into B, and g sends that into C.
+
+101
+00:05:06.873 --> 00:05:10.943
+Since x was arbitrary, g after f is a function from A
+
+102
+00:05:11.073 --> 00:05:11.423
+to C.
+
+103
+00:05:12.233 --> 00:05:15.823
+In logic, assume A implies B, B implies C,
+
+104
+00:05:16.313 --> 00:05:16.703
+and A.
+
+105
+00:05:17.433 --> 00:05:19.503
+Two uses of modus ponens give B,
+
+106
+00:05:19.993 --> 00:05:20.623
+and then C.
+
+107
+00:05:21.433 --> 00:05:23.583
+Now close the three assumptions one at a time,
+
+108
+00:05:24.073 --> 00:05:25.023
+from the inside out.
+
+109
+00:05:26.000 --> 00:05:28.590
+In lambda arrow, x and y are free,
+
+110
+00:05:28.960 --> 00:05:30.150
+so give them matching types.
+
+111
+00:05:30.960 --> 00:05:34.670
+Say x is alpha to beta, and y is beta to gamma.
+
+112
+00:05:35.280 --> 00:05:38.230
+Under a flag for z, two applications give a gamma,
+
+113
+00:05:38.800 --> 00:05:41.350
+and the lambda closes it into alpha to gamma.
+
+114
+00:05:42.000 --> 00:05:43.110
+Now line up the three.
+
+115
+00:05:43.840 --> 00:05:47.750
+An arbitrary element, an assumption, and a flag are the same move.
+
+116
+00:05:48.400 --> 00:05:52.630
+Applying a function, modus ponens, and the application rule are the same
+
+117
+00:05:52.800 --> 00:05:52.950
+move.
+
+118
+00:05:53.600 --> 00:05:55.110
+And so are the three ways of closing.
+
+119
+00:05:55.920 --> 00:05:58.230
+The logic version just closes two more assumptions:
+
+120
+00:05:59.080 --> 00:06:00.870
+the ones the other two kept as given.
+
+121
+00:06:01.440 --> 00:06:04.550
+In plain words: composing functions, chaining implications,
+
+122
+00:06:05.440 --> 00:06:08.070
+and typing y of x z are one derivation,
+
+123
+00:06:08.960 --> 00:06:09.830
+read three ways.
+
+124
+00:06:12.467 --> 00:06:13.177
+Problem five.
+
+125
+00:06:14.147 --> 00:06:17.737
+Here's a context with three variables, and two judgements to check.
+
+126
+00:06:18.547 --> 00:06:20.137
+Give a derivation for each one.
+
+127
+00:06:20.867 --> 00:06:21.337
+Try it.
+
+128
+00:06:26.200 --> 00:06:27.790
+The context gives three flags.
+
+129
+00:06:28.600 --> 00:06:31.710
+For a, raise two more, for u and v.
+
+130
+00:06:32.440 --> 00:06:34.390
+y takes v, and gives an alpha.
+
+131
+00:06:35.040 --> 00:06:37.110
+Then z takes that, and gives a beta.
+
+132
+00:06:37.720 --> 00:06:41.390
+Close v, then u, and the type is exactly the one claimed.
+
+133
+00:06:42.200 --> 00:06:44.937
+u and x are never used, and that does no harm.
+
+134
+00:06:45.967 --> 00:06:47.957
+For b, the same five flags.
+
+135
+00:06:49.007 --> 00:06:51.557
+x takes u twice: once to get a delta-to-alpha,
+
+136
+00:06:52.767 --> 00:06:53.877
+then again to get an alpha.
+
+137
+00:06:54.687 --> 00:06:56.197
+z turns that into a beta.
+
+138
+00:06:56.847 --> 00:06:58.757
+And the two lambdas close as before.
+
+139
+00:06:59.487 --> 00:07:01.797
+In plain words: type checking is mechanical.
+
+140
+00:07:02.847 --> 00:07:04.997
+Each line follows from the shape of the term.
+
+141
+00:07:07.533 --> 00:07:08.243
+Problem six.
+
+142
+00:07:09.213 --> 00:07:11.283
+Find a term of each of these two types,
+
+143
+00:07:11.853 --> 00:07:13.923
+with nothing in the context to start from.
+
+144
+00:07:14.573 --> 00:07:14.963
+Your turn.
+
+145
+00:07:20.000 --> 00:07:20.950
+Start with a.
+
+146
+00:07:21.760 --> 00:07:23.910
+Each arrow on the outside becomes a flag:
+
+147
+00:07:24.800 --> 00:07:25.910
+x, y, and z.
+
+148
+00:07:26.640 --> 00:07:28.150
+What's left to make is a gamma.
+
+149
+00:07:28.880 --> 00:07:31.830
+Only x can make a gamma, and it needs two alphas.
+
+150
+00:07:32.720 --> 00:07:34.550
+y is an alpha, so give it y,
+
+151
+00:07:35.040 --> 00:07:35.190
+twice.
+
+152
+00:07:36.080 --> 00:07:40.030
+x y is alpha to gamma, and x y y is a
+
+153
+00:07:40.000 --> 00:07:40.150
+gamma.
+
+154
+00:07:40.880 --> 00:07:42.710
+Close the flags for z and y.
+
+155
+00:07:43.440 --> 00:07:45.190
+z is never used, and that's fine.
+
+156
+00:07:45.920 --> 00:07:48.550
+So the answer is lambda x, lambda y,
+
+157
+00:07:49.040 --> 00:07:50.950
+lambda z, x y y.
+
+158
+00:07:52.100 --> 00:07:52.810
+Now b.
+
+159
+00:07:53.540 --> 00:07:55.930
+Again three flags, and a gamma to make.
+
+160
+00:07:56.580 --> 00:07:59.210
+Only y gives a gamma, but it needs an alpha.
+
+161
+00:07:59.940 --> 00:08:03.930
+Only x gives an alpha, and what x needs is exactly y.
+
+162
+00:08:04.700 --> 00:08:08.170
+So x y is an alpha, and y of x y is
+
+163
+00:08:08.180 --> 00:08:08.410
+the gamma.
+
+164
+00:08:09.140 --> 00:08:09.690
+Close the flags.
+
+165
+00:08:10.420 --> 00:08:13.050
+The answer is y, applied to x of y,
+
+166
+00:08:13.420 --> 00:08:14.090
+under three lambdas.
+
+167
+00:08:14.980 --> 00:08:16.810
+In plain words: to make an atom,
+
+168
+00:08:17.460 --> 00:08:19.930
+find what produces it, and work back to its inputs.
+
+169
+00:08:22.633 --> 00:08:23.343
+Problem seven.
+
+170
+00:08:24.233 --> 00:08:26.863
+Now the context gives you an x to work with.
+
+171
+00:08:27.433 --> 00:08:28.943
+Find a term of each type.
+
+172
+00:08:29.673 --> 00:08:30.143
+Try it.
+
+173
+00:08:35.000 --> 00:08:35.950
+Start with a.
+
+174
+00:08:36.680 --> 00:08:39.230
+The outer arrows give flags y and z.
+
+175
+00:08:40.040 --> 00:08:42.430
+x makes the gamma from an alpha and a beta.
+
+176
+00:08:43.320 --> 00:08:46.030
+z is the alpha, and y of z is the beta.
+
+177
+00:08:46.920 --> 00:08:49.950
+So the answer is x z, applied to y z.
+
+178
+00:08:50.600 --> 00:08:52.750
+That's x used the way S would use it.
+
+179
+00:08:53.720 --> 00:08:56.270
+In b, the flags are y and z again.
+
+180
+00:08:57.000 --> 00:08:59.870
+x wants an alpha, a beta, and an alpha again.
+
+181
+00:09:00.360 --> 00:09:02.510
+So give it y, then z of y,
+
+182
+00:09:02.840 --> 00:09:03.390
+then y.
+
+183
+00:09:04.200 --> 00:09:04.830
+Now c.
+
+184
+00:09:05.560 --> 00:09:07.310
+Raise flags for y and z.
+
+185
+00:09:07.960 --> 00:09:08.910
+The goal is a gamma.
+
+186
+00:09:09.720 --> 00:09:12.110
+y could make the gamma, but it needs an alpha.
+
+187
+00:09:12.840 --> 00:09:15.790
+Only z makes an alpha, and z needs a beta,
+
+188
+00:09:16.360 --> 00:09:16.990
+which we don't have.
+
+189
+00:09:17.640 --> 00:09:18.670
+So use x instead.
+
+190
+00:09:19.560 --> 00:09:21.550
+x wants a function from beta to gamma,
+
+191
+00:09:22.080 --> 00:09:23.870
+and we can build one: take a beta,
+
+192
+00:09:24.440 --> 00:09:26.670
+u, turn it into an alpha with z,
+
+193
+00:09:27.240 --> 00:09:28.750
+then into a gamma with y.
+
+194
+00:09:29.400 --> 00:09:31.790
+Hand that function to x, and there's our gamma.
+
+195
+00:09:32.440 --> 00:09:34.630
+Close the two flags, and that's the answer.
+
+196
+00:09:35.240 --> 00:09:37.950
+In plain words: when the input you need is a function,
+
+197
+00:09:38.720 --> 00:09:39.870
+build it with one more lambda.
+
+198
+00:09:42.500 --> 00:09:43.210
+Problem eight.
+
+199
+00:09:44.100 --> 00:09:47.050
+Thinning says that if a term has a type in some context,
+
+200
+00:09:47.860 --> 00:09:49.930
+it keeps that type in any bigger context.
+
+201
+00:09:50.980 --> 00:09:52.810
+The proof goes by induction on the derivation,
+
+202
+00:09:53.700 --> 00:09:55.290
+and the lambda case is done for you.
+
+203
+00:09:55.940 --> 00:09:58.490
+Do the variable case, and the application case.
+
+204
+00:09:59.300 --> 00:09:59.610
+Your turn.
+
+205
+00:10:04.633 --> 00:10:07.183
+Suppose the last step was the variable rule.
+
+206
+00:10:07.913 --> 00:10:10.863
+Then x, of type sigma, is in the small context.
+
+207
+00:10:11.833 --> 00:10:14.543
+Everything in the small context is in the big one too.
+
+208
+00:10:15.193 --> 00:10:18.303
+So the variable rule gives the same judgement in the big context.
+
+209
+00:10:19.273 --> 00:10:23.103
+That rule has no premisses, so no induction hypothesis is needed.
+
+210
+00:10:24.233 --> 00:10:27.103
+Now suppose the last step was the application rule.
+
+211
+00:10:27.833 --> 00:10:28.623
+It had two premisses.
+
+212
+00:10:29.753 --> 00:10:33.343
+By the induction hypothesis, both still hold in the big context.
+
+213
+00:10:34.313 --> 00:10:37.103
+Apply the rule there, and you get the conclusion in the big
+
+214
+00:10:37.193 --> 00:10:37.343
+context.
+
+215
+00:10:38.393 --> 00:10:41.023
+The lambda case adds a declaration to both contexts.
+
+216
+00:10:42.073 --> 00:10:45.183
+That's why the hypothesis has to hold for every bigger context.
+
+217
+00:10:46.153 --> 00:10:49.583
+In plain words: the rules only look things up in the context,
+
+218
+00:10:50.393 --> 00:10:52.623
+so extra declarations never get in the way.
+
+219
+00:10:55.100 --> 00:10:56.690
+Last one, problem nine.
+
+220
+00:10:57.580 --> 00:11:01.170
+Prove that in a given context, a term can't have two different
+
+221
+00:11:01.420 --> 00:11:01.570
+types.
+
+222
+00:11:02.460 --> 00:11:05.890
+You can use the generation lemma: the shape of a term tells
+
+223
+00:11:06.060 --> 00:11:07.570
+you which rule gave it its type,
+
+224
+00:11:08.140 --> 00:11:09.450
+and what the premisses were.
+
+225
+00:11:09.980 --> 00:11:10.370
+Try it.
+
+226
+00:11:15.233 --> 00:11:16.503
+Go by the shape of M.
+
+227
+00:11:17.233 --> 00:11:21.383
+If M is a variable, generation says both types come from the
+
+228
+00:11:21.633 --> 00:11:21.783
+context.
+
+229
+00:11:22.433 --> 00:11:25.063
+But a context declares each variable only once,
+
+230
+00:11:25.633 --> 00:11:26.663
+so they're the same type.
+
+231
+00:11:27.433 --> 00:11:31.223
+If M is an application, generation gives P two arrow types.
+
+232
+00:11:32.113 --> 00:11:35.143
+By the induction hypothesis on P, they're the same arrow.
+
+233
+00:11:35.873 --> 00:11:39.463
+So their outputs match, and those outputs are sigma and tau.
+
+234
+00:11:40.533 --> 00:11:43.163
+Now the last case: M is a lambda.
+
+235
+00:11:44.053 --> 00:11:47.483
+Generation, used twice, gives two types for the body,
+
+236
+00:11:47.893 --> 00:11:49.803
+both in the context extended with x.
+
+237
+00:11:50.533 --> 00:11:53.643
+And the input type, rho, is written right there in the term,
+
+238
+00:11:54.133 --> 00:11:55.643
+so both types start with rho.
+
+239
+00:11:56.413 --> 00:11:59.243
+The induction hypothesis says the two body types agree.
+
+240
+00:12:00.133 --> 00:12:02.763
+It's used in a bigger context, which is why it has to
+
+241
+00:12:02.813 --> 00:12:03.963
+hold for every context.
+
+242
+00:12:04.693 --> 00:12:07.323
+Same input, same output: the same type.
+
+243
+00:12:08.053 --> 00:12:12.283
+Without the annotations, this would fail: the identity function would have many
+
+244
+00:12:12.453 --> 00:12:12.603
+types.
+
+245
+00:12:13.413 --> 00:12:17.283
+In plain words: Church-style terms carry their types with them,
+
+246
+00:12:17.573 --> 00:12:19.083
+so the type is never in doubt.
+
+247
+00:12:21.533 --> 00:12:22.403
+That's all nine.
+
+248
+00:12:23.213 --> 00:12:25.683
+If one tripped you up, go back to its four seconds,
+
+249
+00:12:26.253 --> 00:12:28.163
+and try it again before watching the answer.
+
+250
+00:12:28.973 --> 00:12:30.163
+Pause, and type.
+

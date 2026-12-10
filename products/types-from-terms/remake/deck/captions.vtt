@@ -1,0 +1,1490 @@
+WEBVTT
+
+1
+00:00:00.280 --> 00:00:02.510
+Here's a type with a number inside it:
+
+2
+00:00:03.000 --> 00:00:04.830
+vectors of exactly three numbers.
+
+3
+00:00:05.920 --> 00:00:07.550
+Four, one, seven fits.
+
+4
+00:00:08.280 --> 00:00:11.390
+Four, one doesn't: wrong length, so wrong type.
+
+5
+00:00:12.120 --> 00:00:14.190
+Change the three, and you get a different type:
+
+6
+00:00:14.800 --> 00:00:16.270
+a type that depends on a value.
+
+7
+00:00:17.240 --> 00:00:19.790
+And here's a stranger one: a type that is a statement.
+
+8
+00:00:20.760 --> 00:00:21.550
+Three is prime.
+
+9
+00:00:22.440 --> 00:00:24.030
+What would a value of this type be?
+
+10
+00:00:24.680 --> 00:00:24.990
+A proof.
+
+11
+00:00:26.200 --> 00:00:29.150
+Ordinary functions are terms that depend on terms.
+
+12
+00:00:30.200 --> 00:00:33.470
+Now let types depend on terms, and two things happen.
+
+13
+00:00:34.200 --> 00:00:37.390
+Types become families: one type for every value.
+
+14
+00:00:38.200 --> 00:00:40.190
+And logic moves into the type system.
+
+15
+00:00:40.920 --> 00:00:43.630
+A statement is a type, a proof is a program,
+
+16
+00:00:44.440 --> 00:00:46.510
+and checking a proof is just type checking.
+
+17
+00:00:49.133 --> 00:00:50.803
+A quick recap of simple types.
+
+18
+00:00:51.773 --> 00:00:55.123
+Types are built from type names and variables with one arrow.
+
+19
+00:00:55.933 --> 00:01:00.963
+Terms are variables, applications, and functions, and every function says the type
+
+20
+00:01:01.093 --> 00:01:01.523
+of its input.
+
+21
+00:01:02.413 --> 00:01:06.403
+A judgement says: in this context, this term has this type.
+
+22
+00:01:07.133 --> 00:01:10.883
+And one more symbol: star, the type of all types.
+
+23
+00:01:11.773 --> 00:01:15.043
+Nat has type star means: nat is a type.
+
+24
+00:01:16.167 --> 00:01:17.437
+Three rules do the work.
+
+25
+00:01:18.567 --> 00:01:22.077
+Variable: a variable has the type its declaration says.
+
+26
+00:01:23.047 --> 00:01:25.597
+Application: a function from A to B,
+
+27
+00:01:26.087 --> 00:01:27.597
+fed an A, gives a B.
+
+28
+00:01:28.407 --> 00:01:32.957
+Abstraction: if M has type B, assuming x has type A,
+
+29
+00:01:33.527 --> 00:01:36.797
+then the function lambda x, M has type A to B.
+
+30
+00:01:37.687 --> 00:01:41.597
+Derivations are written with flags: each declaration is a flag,
+
+31
+00:01:42.127 --> 00:01:45.277
+and its pole runs down beside every line that may use it.
+
+32
+00:01:46.167 --> 00:01:49.837
+Computing is beta-reduction: feed a function an argument,
+
+33
+00:01:50.447 --> 00:01:52.077
+and it flows into every x.
+
+34
+00:01:52.807 --> 00:01:56.397
+And in simple types, a function's output type is fixed in advance.
+
+35
+00:01:57.367 --> 00:02:00.317
+Nat to nat returns a nat, whatever you feed it.
+
+36
+00:02:00.887 --> 00:02:03.597
+Hold on to that: the output type is fixed.
+
+37
+00:02:04.327 --> 00:02:05.997
+That's the part we're about to change.
+
+38
+00:02:08.467 --> 00:02:10.217
+Take the multiples of a number n.
+
+39
+00:02:11.027 --> 00:02:12.457
+Zero gives just zero.
+
+40
+00:02:13.267 --> 00:02:14.937
+One gives every natural number.
+
+41
+00:02:15.667 --> 00:02:16.697
+Two gives the evens.
+
+42
+00:02:17.507 --> 00:02:19.977
+One set, one type, for every number.
+
+43
+00:02:20.787 --> 00:02:23.737
+As a function, that's lambda n, S of n:
+
+44
+00:02:24.307 --> 00:02:26.297
+it takes a term and returns a type.
+
+45
+00:02:26.907 --> 00:02:29.737
+Its type is nat to star: a number in,
+
+46
+00:02:30.147 --> 00:02:30.777
+a type out.
+
+47
+00:02:31.427 --> 00:02:33.137
+This is called a family of types,
+
+48
+00:02:33.467 --> 00:02:34.777
+or an indexed type.
+
+49
+00:02:35.667 --> 00:02:36.937
+Programmers know this one.
+
+50
+00:02:37.667 --> 00:02:40.457
+V of n is the type of vectors of length n:
+
+51
+00:02:41.187 --> 00:02:42.937
+another family, nat to star.
+
+52
+00:02:43.907 --> 00:02:46.057
+V zero holds only the empty vector,
+
+53
+00:02:46.787 --> 00:02:47.977
+V three holds triples.
+
+54
+00:02:48.947 --> 00:02:52.777
+With types like these, a function can promise to return exactly three
+
+55
+00:02:52.947 --> 00:02:57.097
+things, or refuse an empty vector, before the program ever runs.
+
+56
+00:02:58.333 --> 00:03:01.043
+Now let the family produce statements instead of sets.
+
+57
+00:03:01.933 --> 00:03:04.643
+P of n is the statement: n is prime.
+
+58
+00:03:05.533 --> 00:03:06.803
+Again nat to star.
+
+59
+00:03:07.613 --> 00:03:10.563
+Feed it three: three is prime, which is true.
+
+60
+00:03:11.213 --> 00:03:14.083
+Feed it four: four is prime, which is false.
+
+61
+00:03:14.893 --> 00:03:18.483
+A function from values to statements is what logic calls a predicate.
+
+62
+00:03:19.373 --> 00:03:21.123
+That's the P in lambda P.
+
+63
+00:03:22.167 --> 00:03:24.957
+Feeding a family a value is ordinary beta-reduction.
+
+64
+00:03:26.247 --> 00:03:28.957
+Lambda n, S of n, applied to three,
+
+65
+00:03:29.607 --> 00:03:30.717
+computes to S of three.
+
+66
+00:03:31.527 --> 00:03:33.997
+Lambda n, P of n, applied to three,
+
+67
+00:03:34.487 --> 00:03:37.917
+computes to P of three: the statement that three is prime.
+
+68
+00:03:39.047 --> 00:03:40.637
+A term flows into a type.
+
+69
+00:03:41.447 --> 00:03:42.877
+Types that depend on terms.
+
+70
+00:03:45.667 --> 00:03:47.737
+Here's a function a programmer might want:
+
+71
+00:03:48.307 --> 00:03:50.457
+zeros, which returns n zeros.
+
+72
+00:03:51.507 --> 00:03:53.657
+Zeros of three has type V three.
+
+73
+00:03:54.387 --> 00:03:56.457
+Zeros of five has type V five.
+
+74
+00:03:57.387 --> 00:03:58.777
+Now write its type as an arrow:
+
+75
+00:03:59.507 --> 00:04:00.817
+nat to V of...
+
+76
+00:04:01.507 --> 00:04:01.657
+what?
+
+77
+00:04:02.227 --> 00:04:03.897
+An arrow's output type is fixed.
+
+78
+00:04:04.507 --> 00:04:05.817
+It can't mention the input.
+
+79
+00:04:06.467 --> 00:04:09.377
+We need a type whose output depends on the value that goes
+
+80
+00:04:09.507 --> 00:04:09.657
+in.
+
+81
+00:04:10.766 --> 00:04:12.463
+The answer is the pi type.
+
+82
+00:04:13.353 --> 00:04:15.583
+Zeros has type: pi n in nat,
+
+83
+00:04:16.073 --> 00:04:16.623
+V of n.
+
+84
+00:04:17.273 --> 00:04:19.263
+Read it: for every n in nat,
+
+85
+00:04:19.713 --> 00:04:20.383
+a V of n.
+
+86
+00:04:20.953 --> 00:04:22.623
+The output type mentions the input.
+
+87
+00:04:23.353 --> 00:04:25.703
+And when it doesn't, pi is just the arrow:
+
+88
+00:04:26.313 --> 00:04:28.863
+pi n in nat, nat is nat to nat.
+
+89
+00:04:29.513 --> 00:04:32.703
+So the ordinary arrow is the special case where the output doesn't
+
+90
+00:04:32.953 --> 00:04:33.663
+look at the input.
+
+91
+00:04:34.353 --> 00:04:36.063
+Pi is the arrow, grown up.
+
+92
+00:04:36.553 --> 00:04:40.303
+It's also called a dependent product: if the input type had just
+
+93
+00:04:40.473 --> 00:04:42.903
+two values, a pi type would be a pair,
+
+94
+00:04:43.353 --> 00:04:44.303
+one output for each.
+
+95
+00:04:45.300 --> 00:04:47.610
+The type of a family, nat to star,
+
+96
+00:04:48.100 --> 00:04:51.050
+is a pi type too: pi n in nat,
+
+97
+00:04:51.460 --> 00:04:51.610
+star.
+
+98
+00:04:52.420 --> 00:04:53.690
+And it has a type of its own:
+
+99
+00:04:54.340 --> 00:04:56.090
+box, the type of all kinds.
+
+100
+00:04:56.980 --> 00:05:00.010
+Star has type box, and so does nat to star.
+
+101
+00:05:01.060 --> 00:05:05.370
+Picture four floors: terms, types, kinds, and box.
+
+102
+00:05:06.340 --> 00:05:07.930
+A vector sits on the ground floor,
+
+103
+00:05:08.540 --> 00:05:10.650
+its type V three one floor up.
+
+104
+00:05:11.220 --> 00:05:13.290
+The family V lives on floor two,
+
+105
+00:05:13.820 --> 00:05:15.130
+its kind on floor three.
+
+106
+00:05:16.100 --> 00:05:19.210
+One thing lambda P leaves out: star to star.
+
+107
+00:05:20.020 --> 00:05:22.330
+A pi's input must be a type of values,
+
+108
+00:05:22.980 --> 00:05:23.890
+never star itself.
+
+109
+00:05:24.740 --> 00:05:26.810
+Families of types over values, yes.
+
+110
+00:05:27.380 --> 00:05:30.170
+Machines that turn types into types, no.
+
+111
+00:05:32.633 --> 00:05:35.063
+In lambda P, nothing is a type,
+
+112
+00:05:35.353 --> 00:05:37.743
+or a kind, until the rules derive it.
+
+113
+00:05:38.713 --> 00:05:40.303
+Four rules carry over unchanged.
+
+114
+00:05:41.593 --> 00:05:45.263
+Sort: the one axiom, star has type box.
+
+115
+00:05:46.393 --> 00:05:49.743
+Variable: a declaration goes on the shelf once its type has been
+
+116
+00:05:49.993 --> 00:05:52.623
+checked, whether that type is a type or a kind.
+
+117
+00:05:53.193 --> 00:05:56.143
+Weakening: you can add a declaration at the end,
+
+118
+00:05:56.313 --> 00:05:58.143
+as long as its type is well formed.
+
+119
+00:05:58.793 --> 00:06:02.543
+And conversion: a type can be swapped for one it computes to,
+
+120
+00:06:02.793 --> 00:06:04.943
+as long as the new one is well formed too.
+
+121
+00:06:05.700 --> 00:06:09.210
+Three rules change, and each change says the same thing.
+
+122
+00:06:09.940 --> 00:06:13.490
+Formation builds a pi type: if A is a type,
+
+123
+00:06:13.860 --> 00:06:16.730
+and B is well formed assuming x of type A,
+
+124
+00:06:17.300 --> 00:06:19.770
+then pi x in A, B is well formed.
+
+125
+00:06:20.740 --> 00:06:23.690
+Notice the second premiss: x goes on the shelf,
+
+126
+00:06:24.220 --> 00:06:25.690
+because B may mention x.
+
+127
+00:06:26.420 --> 00:06:27.930
+And the first is pinned at star:
+
+128
+00:06:28.740 --> 00:06:30.410
+the input is always a value.
+
+129
+00:06:31.300 --> 00:06:33.370
+The dial works on the second premiss only.
+
+130
+00:06:34.100 --> 00:06:37.770
+On star, it builds function types like pi n in nat,
+
+131
+00:06:38.020 --> 00:06:38.170
+nat.
+
+132
+00:06:38.900 --> 00:06:40.890
+On box, it builds the kinds of families,
+
+133
+00:06:41.580 --> 00:06:43.290
+like pi n in nat, star.
+
+134
+00:06:44.500 --> 00:06:45.930
+Application changes too.
+
+135
+00:06:46.660 --> 00:06:49.290
+If M has type pi x in A,
+
+136
+00:06:49.780 --> 00:06:54.250
+B, and N has type A, then M applied to N has
+
+137
+00:06:54.420 --> 00:06:56.810
+type B, with N in place of x.
+
+138
+00:06:57.620 --> 00:06:59.530
+The argument goes into the output type.
+
+139
+00:07:00.220 --> 00:07:03.770
+So zeros, applied to three, has type V three.
+
+140
+00:07:04.500 --> 00:07:06.890
+The three flows along the wire, into the type.
+
+141
+00:07:07.967 --> 00:07:10.197
+And abstraction now hands out pi types:
+
+142
+00:07:11.007 --> 00:07:14.117
+if M has type B assuming x of type A,
+
+143
+00:07:14.767 --> 00:07:18.117
+then lambda x, M has type pi x in A,
+
+144
+00:07:18.367 --> 00:07:20.837
+B, provided that pi type is well formed.
+
+145
+00:07:21.567 --> 00:07:24.437
+For example, lambda n, zeros of n,
+
+146
+00:07:24.847 --> 00:07:27.637
+has type pi n in nat, V of n.
+
+147
+00:07:28.607 --> 00:07:32.197
+That's the whole system: seven rules, and only three of them changed.
+
+148
+00:07:33.007 --> 00:07:34.917
+All three changes say the same thing:
+
+149
+00:07:35.527 --> 00:07:37.717
+the output may depend on the input.
+
+150
+00:07:40.333 --> 00:07:41.763
+Let's derive something from scratch.
+
+151
+00:07:42.813 --> 00:07:45.283
+Star has type box: the sort rule.
+
+152
+00:07:46.013 --> 00:07:48.003
+Let A be a type: a flag.
+
+153
+00:07:48.813 --> 00:07:51.843
+Under it, A is a type, by the variable rule,
+
+154
+00:07:52.413 --> 00:07:54.883
+and star still has type box, by weakening.
+
+155
+00:07:55.773 --> 00:07:57.843
+Raise a flag, x of type A,
+
+156
+00:07:58.413 --> 00:08:00.403
+and star has type box there too.
+
+157
+00:08:00.973 --> 00:08:03.363
+Close it, and formation gives line five:
+
+158
+00:08:04.133 --> 00:08:05.763
+A to star has type box.
+
+159
+00:08:06.573 --> 00:08:07.923
+A type of values on the left,
+
+160
+00:08:08.413 --> 00:08:11.683
+star on the right: different floors on each side of the arrow.
+
+161
+00:08:12.333 --> 00:08:14.003
+That's the kind of a predicate on A.
+
+162
+00:08:15.067 --> 00:08:17.217
+Now let P be a predicate on A:
+
+163
+00:08:17.867 --> 00:08:18.417
+another flag.
+
+164
+00:08:19.307 --> 00:08:23.137
+Variable gives P, and weakening carries A and star along.
+
+165
+00:08:23.947 --> 00:08:25.857
+Raise x of type A again.
+
+166
+00:08:26.507 --> 00:08:28.257
+P applied to x is a type:
+
+167
+00:08:28.787 --> 00:08:29.937
+a statement about x.
+
+168
+00:08:30.587 --> 00:08:33.137
+Close the flag, and formation gives line twelve:
+
+169
+00:08:34.027 --> 00:08:35.937
+pi x in A, P of x,
+
+170
+00:08:36.307 --> 00:08:36.737
+is a type.
+
+171
+00:08:37.507 --> 00:08:39.697
+This time x really occurs in the body.
+
+172
+00:08:40.187 --> 00:08:41.377
+A real dependent type.
+
+173
+00:08:42.433 --> 00:08:43.543
+Now we build a term.
+
+174
+00:08:44.353 --> 00:08:47.143
+First the type: under flags x and y,
+
+175
+00:08:47.633 --> 00:08:52.103
+line thirteen, then fourteen: P of x to P of x is
+
+176
+00:08:52.073 --> 00:08:52.343
+a type.
+
+177
+00:08:53.073 --> 00:08:56.423
+Close x, and fifteen: pi x in A,
+
+178
+00:08:56.993 --> 00:08:58.183
+P of x to P of x,
+
+179
+00:08:58.593 --> 00:08:59.303
+is a type too.
+
+180
+00:09:00.433 --> 00:09:03.303
+Now the term: raise x and y again.
+
+181
+00:09:04.033 --> 00:09:05.623
+y has type P of x.
+
+182
+00:09:06.513 --> 00:09:08.663
+Abstract over y, then over x.
+
+183
+00:09:09.313 --> 00:09:12.983
+Line eighteen: lambda x, lambda y, y,
+
+184
+00:09:13.393 --> 00:09:16.583
+has type pi x in A, P of x to P of
+
+185
+00:09:16.833 --> 00:09:16.983
+x.
+
+186
+00:09:17.800 --> 00:09:20.230
+Look at which floor each rule worked on.
+
+187
+00:09:20.760 --> 00:09:22.510
+Box, in the lines about kinds.
+
+188
+00:09:23.400 --> 00:09:24.430
+Star, in the rest.
+
+189
+00:09:25.320 --> 00:09:27.070
+One set of rules, two floors.
+
+190
+00:09:27.880 --> 00:09:30.830
+And most of those lines only check that something is well formed.
+
+191
+00:09:31.560 --> 00:09:35.630
+Skip them, and the derivation shrinks from eighteen numbered lines to four.
+
+192
+00:09:36.280 --> 00:09:38.110
+A computer can fill the rest back in.
+
+193
+00:09:39.100 --> 00:09:41.730
+Line eighteen answers three questions at once.
+
+194
+00:09:42.620 --> 00:09:43.810
+Is this term well typed?
+
+195
+00:09:44.700 --> 00:09:45.730
+Does it have this type?
+
+196
+00:09:46.460 --> 00:09:49.090
+And: is there any term of this type at all?
+
+197
+00:09:49.900 --> 00:09:51.090
+Hold on to that last one.
+
+198
+00:09:51.580 --> 00:09:53.250
+It's about to turn into a different question:
+
+199
+00:09:54.140 --> 00:09:55.170
+is this statement true?
+
+200
+00:09:57.880 --> 00:09:58.670
+Here's the big idea.
+
+201
+00:09:59.480 --> 00:10:01.270
+A set is coded as a type,
+
+202
+00:10:01.600 --> 00:10:04.750
+and its elements as terms: nat is a type,
+
+203
+00:10:05.200 --> 00:10:06.590
+and three has type nat.
+
+204
+00:10:07.280 --> 00:10:08.910
+And a proposition is a type too.
+
+205
+00:10:09.600 --> 00:10:10.830
+Its terms are its proofs.
+
+206
+00:10:11.800 --> 00:10:14.830
+p has type A means: p proves A.
+
+207
+00:10:15.520 --> 00:10:17.310
+Such a p is called a proof object.
+
+208
+00:10:18.200 --> 00:10:21.390
+Start a dictionary: sets and propositions on one side,
+
+209
+00:10:22.080 --> 00:10:22.750
+types on the other.
+
+210
+00:10:23.800 --> 00:10:25.630
+Truth becomes a question about types.
+
+211
+00:10:26.680 --> 00:10:29.470
+Three is prime: there's a term of this type,
+
+212
+00:10:29.840 --> 00:10:31.470
+a proof, so the lamp lights.
+
+213
+00:10:32.360 --> 00:10:35.430
+Four is prime: no term of this type can exist.
+
+214
+00:10:36.000 --> 00:10:37.070
+The lamp stays dark.
+
+215
+00:10:38.200 --> 00:10:40.350
+A proposition is true when it is inhabited,
+
+216
+00:10:41.080 --> 00:10:42.510
+and false when it is not.
+
+217
+00:10:43.160 --> 00:10:45.470
+If there's a term, the statement is true,
+
+218
+00:10:45.720 --> 00:10:47.310
+and the term is its proof.
+
+219
+00:10:48.133 --> 00:10:51.323
+A predicate on a set S has type S to star.
+
+220
+00:10:52.213 --> 00:10:55.443
+For each a in S, P of a is a statement,
+
+221
+00:10:55.933 --> 00:10:58.843
+and it holds for a exactly when that statement is inhabited.
+
+222
+00:10:59.893 --> 00:11:01.643
+Some lamps light, some don't.
+
+223
+00:11:02.373 --> 00:11:03.923
+That's the fifth row of the dictionary.
+
+224
+00:11:06.433 --> 00:11:07.223
+What about implies?
+
+225
+00:11:08.593 --> 00:11:10.423
+A implies B is true.
+
+226
+00:11:11.233 --> 00:11:14.103
+That means: if A is true, B is true.
+
+227
+00:11:14.833 --> 00:11:16.983
+If A is inhabited, B is inhabited.
+
+228
+00:11:18.033 --> 00:11:21.383
+So there is a function turning proofs of A into proofs of
+
+229
+00:11:21.393 --> 00:11:21.543
+B.
+
+230
+00:11:22.353 --> 00:11:23.943
+So A to B is inhabited.
+
+231
+00:11:25.073 --> 00:11:26.903
+Implication is the function arrow.
+
+232
+00:11:27.633 --> 00:11:31.263
+A proof of an implication is a function that turns proofs into
+
+233
+00:11:31.313 --> 00:11:31.463
+proofs.
+
+234
+00:11:32.767 --> 00:11:33.237
+Try one.
+
+235
+00:11:34.047 --> 00:11:36.837
+A implies that, if A implies B,
+
+236
+00:11:37.327 --> 00:11:37.797
+then B.
+
+237
+00:11:38.847 --> 00:11:40.757
+Find a term of type A to,
+
+238
+00:11:41.247 --> 00:11:42.677
+A to B, to B.
+
+239
+00:11:43.487 --> 00:11:43.957
+Pause here.
+
+240
+00:11:47.317 --> 00:11:51.067
+Take a proof x of A, and a function f from A
+
+241
+00:11:51.157 --> 00:11:51.827
+to B.
+
+242
+00:11:52.437 --> 00:11:53.627
+Apply f to x.
+
+243
+00:11:54.357 --> 00:11:57.307
+Using an implication is just applying a function.
+
+244
+00:11:57.797 --> 00:11:58.667
+And chaining implications?
+
+245
+00:11:59.717 --> 00:12:02.827
+That's function composition: g after f.
+
+246
+00:12:03.733 --> 00:12:05.323
+For all works the same way.
+
+247
+00:12:05.973 --> 00:12:08.203
+For all x in S, P of x,
+
+248
+00:12:08.373 --> 00:12:08.763
+is true.
+
+249
+00:12:09.573 --> 00:12:12.123
+So for each x, P of x is inhabited.
+
+250
+00:12:13.173 --> 00:12:16.443
+So there's a function sending each x to a proof of P
+
+251
+00:12:16.533 --> 00:12:16.843
+of x.
+
+252
+00:12:17.413 --> 00:12:19.563
+And that function's type is a pi type:
+
+253
+00:12:20.333 --> 00:12:22.123
+pi x in S, P of x.
+
+254
+00:12:22.773 --> 00:12:23.883
+For all is pi.
+
+255
+00:12:24.613 --> 00:12:27.643
+The wire from x into P of x is the for each
+
+256
+00:12:27.893 --> 00:12:28.043
+x.
+
+257
+00:12:29.100 --> 00:12:32.370
+Logic has rules for using and proving for all.
+
+258
+00:12:33.180 --> 00:12:36.370
+Using it: if P holds for every x in S,
+
+259
+00:12:36.780 --> 00:12:39.730
+and N is in S, then P holds for N.
+
+260
+00:12:40.540 --> 00:12:43.730
+Put application beside it: the for all is the pi,
+
+261
+00:12:44.300 --> 00:12:47.570
+and P of N is B, with N in place of x.
+
+262
+00:12:48.460 --> 00:12:51.490
+Proving it: if P holds for an arbitrary x,
+
+263
+00:12:51.820 --> 00:12:52.610
+it holds for all.
+
+264
+00:12:53.180 --> 00:12:56.370
+That's abstraction, with the flag x of type A.
+
+265
+00:12:57.100 --> 00:12:59.850
+The type side adds two things: contexts,
+
+266
+00:13:00.220 --> 00:13:00.850
+and proof objects.
+
+267
+00:13:01.660 --> 00:13:04.690
+And abstraction adds one check that logic takes for granted.
+
+268
+00:13:05.420 --> 00:13:08.770
+The rules for implies are the arrow cases of the same two.
+
+269
+00:13:09.420 --> 00:13:11.570
+Logic's rules weren't added to the type system.
+
+270
+00:13:12.220 --> 00:13:13.170
+They were already there.
+
+271
+00:13:14.167 --> 00:13:15.757
+Now read our derivation again.
+
+272
+00:13:16.407 --> 00:13:18.957
+Line twelve says: for all x in A,
+
+273
+00:13:19.447 --> 00:13:20.637
+P of x, is a proposition.
+
+274
+00:13:21.767 --> 00:13:26.157
+Line fifteen: for all x, P of x implies P of x,
+
+275
+00:13:26.407 --> 00:13:26.797
+is a proposition.
+
+276
+00:13:27.767 --> 00:13:30.397
+And line eighteen proves it, with lambda x,
+
+277
+00:13:30.727 --> 00:13:31.917
+lambda y, y.
+
+278
+00:13:32.487 --> 00:13:32.757
+A tautology.
+
+279
+00:13:33.767 --> 00:13:35.517
+But for all x, P of x,
+
+280
+00:13:35.807 --> 00:13:38.797
+on its own, has no inhabitant: it isn't a tautology.
+
+281
+00:13:39.927 --> 00:13:40.717
+Here's the whole dictionary.
+
+282
+00:13:41.527 --> 00:13:44.397
+Notice what's missing: no not, no and,
+
+283
+00:13:44.967 --> 00:13:46.237
+no or, no exists.
+
+284
+00:13:47.207 --> 00:13:48.797
+Just implies and for all.
+
+285
+00:13:49.407 --> 00:13:50.877
+That's minimal predicate logic.
+
+286
+00:13:53.433 --> 00:13:54.543
+Now a real theorem.
+
+287
+00:13:55.513 --> 00:13:58.863
+Let S be a set, and Q a relation on it.
+
+288
+00:13:59.513 --> 00:14:01.583
+If Q holds for every pair x,
+
+289
+00:14:01.753 --> 00:14:04.223
+y, then it holds for every pair u,
+
+290
+00:14:04.473 --> 00:14:04.623
+u.
+
+291
+00:14:05.433 --> 00:14:08.783
+In ordinary logic: assume Q holds for all pairs.
+
+292
+00:14:09.753 --> 00:14:11.023
+Let u be in S.
+
+293
+00:14:11.753 --> 00:14:14.143
+Then Q holds for u and every y.
+
+294
+00:14:14.873 --> 00:14:16.543
+So Q of u, u.
+
+295
+00:14:17.353 --> 00:14:20.063
+That was for arbitrary u, so for all u.
+
+296
+00:14:20.633 --> 00:14:21.903
+And that proves the implication.
+
+297
+00:14:23.367 --> 00:14:25.437
+To code it, Q needs two arguments.
+
+298
+00:14:26.487 --> 00:14:29.277
+Curry it: instead of Q of the pair a,
+
+299
+00:14:29.447 --> 00:14:32.557
+b, feed Q an a, then a b.
+
+300
+00:14:33.207 --> 00:14:35.837
+So Q has type S to S to star.
+
+301
+00:14:36.647 --> 00:14:39.197
+And the theorem becomes a type: pi x,
+
+302
+00:14:39.527 --> 00:14:42.477
+pi y, Q x y, to pi u,
+
+303
+00:14:42.887 --> 00:14:43.757
+Q u u.
+
+304
+00:14:44.407 --> 00:14:46.717
+Our job: find a term of that type.
+
+305
+00:14:47.767 --> 00:14:49.117
+Work backwards from the goal.
+
+306
+00:14:49.847 --> 00:14:53.277
+It's an arrow, so use abstraction: assume z,
+
+307
+00:14:53.847 --> 00:14:56.717
+a proof of the left side, and the new goal is pi
+
+308
+00:14:56.967 --> 00:14:58.397
+u, Q u u.
+
+309
+00:14:59.047 --> 00:15:03.197
+That's a pi, so abstraction again: assume u in S.
+
+310
+00:15:03.847 --> 00:15:05.757
+Now the goal is Q u u.
+
+311
+00:15:06.407 --> 00:15:07.357
+And now go forwards.
+
+312
+00:15:08.327 --> 00:15:10.637
+z applied to u has type pi y,
+
+313
+00:15:11.087 --> 00:15:13.437
+Q u y: u goes in for x.
+
+314
+00:15:14.007 --> 00:15:16.637
+Apply it to u again: Q u u.
+
+315
+00:15:17.267 --> 00:15:18.237
+The goal is filled.
+
+316
+00:15:19.613 --> 00:15:22.723
+Here's the answer: lambda z, lambda u,
+
+317
+00:15:23.293 --> 00:15:24.163
+z u u.
+
+318
+00:15:24.893 --> 00:15:26.243
+This little term is the proof.
+
+319
+00:15:26.893 --> 00:15:29.523
+It codes every step: from the term alone,
+
+320
+00:15:29.733 --> 00:15:31.123
+you can rebuild the whole derivation.
+
+321
+00:15:32.173 --> 00:15:34.323
+And checking the proof means checking its type.
+
+322
+00:15:35.053 --> 00:15:37.923
+Hand it to a type checker, and the type checker checks your
+
+323
+00:15:37.933 --> 00:15:38.083
+mathematics.
+
+324
+00:15:39.213 --> 00:15:43.203
+One subtlety: the type you compute might differ from the statement you
+
+325
+00:15:43.173 --> 00:15:44.643
+wrote, only by computing.
+
+326
+00:15:45.613 --> 00:15:47.203
+Conversion makes them count as the same.
+
+327
+00:15:49.667 --> 00:15:50.217
+Your turn.
+
+328
+00:15:50.867 --> 00:15:53.337
+If P implies Q for every x,
+
+329
+00:15:53.747 --> 00:15:57.817
+and P holds for every y, then Q holds for every z.
+
+330
+00:15:58.627 --> 00:16:01.657
+Abstraction has already raised the flags: f,
+
+331
+00:16:02.067 --> 00:16:02.857
+g, and z.
+
+332
+00:16:03.667 --> 00:16:05.497
+Find a term of type Q z.
+
+333
+00:16:06.307 --> 00:16:06.777
+Pause here.
+
+334
+00:16:10.069 --> 00:16:13.819
+f applied to z turns a proof of P z into a
+
+335
+00:16:13.909 --> 00:16:14.779
+proof of Q z.
+
+336
+00:16:15.669 --> 00:16:18.219
+g applied to z is a proof of P z.
+
+337
+00:16:19.109 --> 00:16:21.179
+Plug one into the other: f z,
+
+338
+00:16:21.749 --> 00:16:22.139
+g z.
+
+339
+00:16:22.949 --> 00:16:24.859
+Each assumption is a function.
+
+340
+00:16:25.109 --> 00:16:28.659
+You prove the statement by plugging them together until the types line
+
+341
+00:16:28.709 --> 00:16:28.859
+up.
+
+342
+00:16:31.333 --> 00:16:32.603
+These ideas have a history.
+
+343
+00:16:33.573 --> 00:16:36.443
+Haskell Curry had the first glimpses of dependent types.
+
+344
+00:16:37.173 --> 00:16:40.283
+Nicolaas de Bruijn's Automath, from the late nineteen sixties,
+
+345
+00:16:41.013 --> 00:16:44.123
+was the first system to formalise mathematics in type theory.
+
+346
+00:16:44.933 --> 00:16:48.523
+William Howard wrote down propositions as types in nineteen sixty-eight,
+
+347
+00:16:49.413 --> 00:16:51.243
+though it was published only in nineteen eighty.
+
+348
+00:16:52.053 --> 00:16:55.603
+That's why it's called Curry–Howard, or Curry–Howard–de Bruijn.
+
+349
+00:16:56.373 --> 00:16:59.403
+Per Martin-Löf built a type theory on lambda P,
+
+350
+00:16:59.813 --> 00:17:01.963
+with dependent pairs and inductive types.
+
+351
+00:17:02.693 --> 00:17:06.923
+And Edinburgh LF uses lambda P as a framework for defining logics.
+
+352
+00:17:08.233 --> 00:17:10.383
+Today's proof assistants run on these ideas:
+
+353
+00:17:11.353 --> 00:17:14.303
+Coq, now called Rocq, Agda, and Nuprl.
+
+354
+00:17:15.193 --> 00:17:18.863
+And vectors that carry their length are everyday code in languages like
+
+355
+00:17:18.953 --> 00:17:19.823
+Agda and Idris.
+
+356
+00:17:20.793 --> 00:17:23.223
+In every one of them, a proof is a term,
+
+357
+00:17:23.713 --> 00:17:25.263
+and checking it is type checking.
+
+358
+00:17:26.400 --> 00:17:28.150
+In short: lambda P.
+
+359
+00:17:28.880 --> 00:17:30.230
+Types that depend on terms.
+
+360
+00:17:31.360 --> 00:17:34.070
+New: families of types and pi types.
+
+361
+00:17:34.960 --> 00:17:37.590
+Seven rules, three of them rewritten for pi.
+
+362
+00:17:38.320 --> 00:17:39.990
+It codes minimal predicate logic.
+
+363
+00:17:40.880 --> 00:17:43.510
+And the big idea: propositions as types,
+
+364
+00:17:44.320 --> 00:17:45.110
+proofs as terms.
+
+365
+00:17:47.880 --> 00:17:51.150
+Let types depend on terms, and you get families of types,
+
+366
+00:17:51.800 --> 00:17:54.510
+and functions whose output type depends on their input.
+
+367
+00:17:55.440 --> 00:17:58.590
+Read those types as statements, and their terms are proofs.
+
+368
+00:17:59.440 --> 00:18:02.310
+Implies is the arrow, for all is pi,
+
+369
+00:18:02.800 --> 00:18:05.270
+and the rules of logic are application and abstraction.
+
+370
+00:18:06.360 --> 00:18:08.670
+But this logic has no not, no and,
+
+371
+00:18:09.160 --> 00:18:10.510
+no or, no exists.
+
+372
+00:18:11.280 --> 00:18:14.910
+To get them, we need more: the extensions have to be combined.
+

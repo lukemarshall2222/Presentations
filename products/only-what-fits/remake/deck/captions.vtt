@@ -1,0 +1,1458 @@
+WEBVTT
+
+1
+00:00:00.280 --> 00:00:02.030
+Here's a function applied to itself.
+
+2
+00:00:03.040 --> 00:00:03.790
+Try to give it a type.
+
+3
+00:00:04.600 --> 00:00:08.110
+The first x is a function, from some sigma to some tau.
+
+4
+00:00:08.920 --> 00:00:11.870
+The second x is its input, so it has type sigma.
+
+5
+00:00:12.720 --> 00:00:13.870
+But it's the same x.
+
+6
+00:00:14.520 --> 00:00:16.830
+So sigma-to-tau would have to equal sigma:
+
+7
+00:00:17.640 --> 00:00:19.790
+a box that contains itself, forever.
+
+8
+00:00:20.600 --> 00:00:21.550
+There is no such type.
+
+9
+00:00:22.600 --> 00:00:23.230
+Here's the promise.
+
+10
+00:00:24.200 --> 00:00:28.430
+Some terms misbehave: one eats itself, one never finishes,
+
+11
+00:00:29.320 --> 00:00:31.470
+one gives every function a fixed point.
+
+12
+00:00:32.280 --> 00:00:35.230
+Give every variable a type, check three small rules,
+
+13
+00:00:35.840 --> 00:00:37.150
+and all of them are filtered out.
+
+14
+00:00:37.800 --> 00:00:40.190
+What gets through always computes to an answer.
+
+15
+00:00:40.920 --> 00:00:44.710
+And, oddly, every typed term turns out to be a proof:
+
+16
+00:00:45.320 --> 00:00:46.910
+a type can be read as a theorem.
+
+17
+00:00:49.533 --> 00:00:52.243
+The lambda calculus has three ways to build a term:
+
+18
+00:00:53.013 --> 00:00:55.523
+a variable, an application, and an abstraction,
+
+19
+00:00:56.493 --> 00:00:58.323
+the function taking x to M.
+
+20
+00:00:58.973 --> 00:01:02.483
+And one rule to run it: plug the input into every hole
+
+21
+00:01:02.573 --> 00:01:03.363
+the variable left.
+
+22
+00:01:04.293 --> 00:01:06.243
+Some terms can be run in more than one order,
+
+23
+00:01:06.813 --> 00:01:09.203
+but the paths meet again: an answer,
+
+24
+00:01:09.613 --> 00:01:10.963
+if there is one, is unique.
+
+25
+00:01:12.200 --> 00:01:16.190
+This language is tiny, and it can compute anything a computer can.
+
+26
+00:01:17.000 --> 00:01:17.870
+But it's too liberal.
+
+27
+00:01:18.600 --> 00:01:19.990
+It lets a function eat itself.
+
+28
+00:01:20.760 --> 00:01:22.510
+It lets calculations run forever.
+
+29
+00:01:23.400 --> 00:01:25.710
+And it gives every function a fixed point,
+
+30
+00:01:26.280 --> 00:01:27.310
+even "add one".
+
+31
+00:01:28.200 --> 00:01:29.950
+Three troubles, and one cure.
+
+32
+00:01:31.167 --> 00:01:33.637
+In mathematics, a function comes with a domain:
+
+33
+00:01:34.607 --> 00:01:35.957
+the things it's allowed to take.
+
+34
+00:01:36.767 --> 00:01:38.837
+Square on the natural numbers takes three,
+
+35
+00:01:39.327 --> 00:01:40.677
+and refuses three and a half.
+
+36
+00:01:41.567 --> 00:01:43.317
+Square on the rationals takes both.
+
+37
+00:01:44.127 --> 00:01:45.557
+Same rule, different function.
+
+38
+00:01:46.447 --> 00:01:47.397
+That's the missing ingredient.
+
+39
+00:01:48.287 --> 00:01:48.837
+Let's add it.
+
+40
+00:01:51.133 --> 00:01:54.323
+Types start with type variables: alpha, beta,
+
+41
+00:01:54.933 --> 00:01:55.963
+gamma, and so on.
+
+42
+00:01:56.573 --> 00:01:58.723
+Then there's exactly one way to build more:
+
+43
+00:01:59.453 --> 00:02:03.123
+if sigma and tau are types, so is sigma arrow tau,
+
+44
+00:02:03.693 --> 00:02:05.603
+the type of functions from one to the other.
+
+45
+00:02:06.173 --> 00:02:06.603
+That's all.
+
+46
+00:02:07.213 --> 00:02:09.443
+Gamma, beta to gamma, and so on,
+
+47
+00:02:09.893 --> 00:02:11.043
+nested as deep as you like.
+
+48
+00:02:12.173 --> 00:02:15.523
+One quick warning: these alphas and betas are types.
+
+49
+00:02:15.773 --> 00:02:17.363
+They have nothing to do with renaming,
+
+50
+00:02:17.933 --> 00:02:18.643
+or with beta-reduction.
+
+51
+00:02:20.033 --> 00:02:24.503
+Type variables stand for basic types, like nat for natural numbers,
+
+52
+00:02:25.073 --> 00:02:25.383
+or list.
+
+53
+00:02:26.273 --> 00:02:28.023
+An arrow type is a type of functions:
+
+54
+00:02:28.993 --> 00:02:32.263
+nat to real is every function from naturals to reals.
+
+55
+00:02:33.073 --> 00:02:35.543
+And an arrow type can take a function as its input.
+
+56
+00:02:36.873 --> 00:02:41.303
+One distinction to keep: the set of natural numbers belongs to mathematics;
+
+57
+00:02:42.273 --> 00:02:44.343
+nat is how a program represents it.
+
+58
+00:02:44.933 --> 00:02:46.443
+Two conventions save brackets.
+
+59
+00:02:47.413 --> 00:02:50.683
+Arrows group to the right, and application groups to the left.
+
+60
+00:02:51.333 --> 00:02:52.363
+They're made for each other.
+
+61
+00:02:53.173 --> 00:02:55.243
+If f takes a rho, then a sigma,
+
+62
+00:02:55.733 --> 00:02:59.323
+and gives a tau, then f x has type sigma to tau,
+
+63
+00:02:59.893 --> 00:03:01.883
+and f x y has type tau.
+
+64
+00:03:02.693 --> 00:03:04.683
+Each argument peels off one arrow.
+
+65
+00:03:05.833 --> 00:03:09.423
+Write M colon sigma for "M has type sigma".
+
+66
+00:03:10.273 --> 00:03:12.383
+Each variable gets exactly one type.
+
+67
+00:03:13.273 --> 00:03:14.303
+Now, common sense.
+
+68
+00:03:15.033 --> 00:03:18.703
+An application M N makes sense only if M is a function
+
+69
+00:03:19.193 --> 00:03:22.943
+and N fits its input: then the result has the output type.
+
+70
+00:03:23.593 --> 00:03:28.143
+An abstraction, lambda x M, maps x's type to M's type.
+
+71
+00:03:28.713 --> 00:03:32.143
+The identity function, for instance, has type sigma to sigma.
+
+72
+00:03:32.793 --> 00:03:34.143
+And x applied to itself?
+
+73
+00:03:34.873 --> 00:03:37.343
+It would need sigma-to-tau to equal sigma.
+
+74
+00:03:37.993 --> 00:03:38.783
+No type at all.
+
+75
+00:03:39.433 --> 00:03:41.903
+A term that does have some type is called typable.
+
+76
+00:03:44.600 --> 00:03:45.790
+Who writes the types down?
+
+77
+00:03:46.400 --> 00:03:50.710
+In Church's style, every bound variable gets its type right where it's
+
+78
+00:03:50.760 --> 00:03:50.910
+introduced.
+
+79
+00:03:51.960 --> 00:03:54.510
+In Curry's style, you write no types at all,
+
+80
+00:03:54.920 --> 00:03:56.750
+and work out whether some types would fit.
+
+81
+00:03:57.800 --> 00:03:58.590
+Curry style.
+
+82
+00:03:59.240 --> 00:04:01.430
+Take this term, with no types at all.
+
+83
+00:04:02.000 --> 00:04:04.590
+It's an application, so the left part is a function,
+
+84
+00:04:05.240 --> 00:04:06.830
+from some A to some B.
+
+85
+00:04:07.640 --> 00:04:09.630
+B must itself be a function type,
+
+86
+00:04:09.960 --> 00:04:11.790
+and z's type must match what it returns.
+
+87
+00:04:12.920 --> 00:04:15.230
+Then y and x pick up constraints too,
+
+88
+00:04:15.640 --> 00:04:17.590
+and two of them force types to be equal.
+
+89
+00:04:18.200 --> 00:04:19.630
+What's left is a general scheme.
+
+90
+00:04:20.440 --> 00:04:23.070
+Fill it in however you like, and the term has a type:
+
+91
+00:04:23.560 --> 00:04:25.190
+in fact, many different ones.
+
+92
+00:04:26.133 --> 00:04:30.123
+Church style: the bound variables carry their types at their lambdas.
+
+93
+00:04:31.013 --> 00:04:34.123
+The free ones, x and y, get theirs from a context:
+
+94
+00:04:34.893 --> 00:04:35.563
+a list of declarations.
+
+95
+00:04:36.853 --> 00:04:38.683
+Put it all together and you get a judgement:
+
+96
+00:04:39.573 --> 00:04:42.203
+in this context, this term has this type.
+
+97
+00:04:43.253 --> 00:04:46.363
+In mathematics and logic, types are usually fixed in advance,
+
+98
+00:04:47.173 --> 00:04:48.923
+so from here on we'll write them down.
+
+99
+00:04:51.367 --> 00:04:51.997
+Some vocabulary.
+
+100
+00:04:53.127 --> 00:04:55.517
+Terms now carry a type on every lambda.
+
+101
+00:04:56.407 --> 00:04:58.517
+A statement says a term has a type.
+
+102
+00:04:59.127 --> 00:05:01.517
+A declaration is a statement about a variable.
+
+103
+00:05:02.487 --> 00:05:04.357
+A context is a list of declarations,
+
+104
+00:05:05.127 --> 00:05:06.597
+each about a different variable.
+
+105
+00:05:07.287 --> 00:05:10.117
+And a judgement puts a context in front of a statement.
+
+106
+00:05:10.727 --> 00:05:12.317
+The context can even be empty.
+
+107
+00:05:13.533 --> 00:05:16.963
+A rule has premises above a line and a conclusion below:
+
+108
+00:05:17.933 --> 00:05:21.203
+if everything above holds, you may conclude what's below.
+
+109
+00:05:22.173 --> 00:05:22.963
+There are three rules.
+
+110
+00:05:23.933 --> 00:05:28.083
+The variable rule: a variable has whatever type the context says.
+
+111
+00:05:28.973 --> 00:05:32.883
+The application rule: if M is a function from sigma to tau,
+
+112
+00:05:33.373 --> 00:05:36.963
+and N has type sigma, then M N has type tau.
+
+113
+00:05:37.773 --> 00:05:42.083
+And the abstraction rule: if M has type tau when x has
+
+114
+00:05:42.173 --> 00:05:45.043
+type sigma, then lambda x of type sigma,
+
+115
+00:05:45.453 --> 00:05:47.763
+M, is a function from sigma to tau.
+
+116
+00:05:48.653 --> 00:05:52.563
+Above the line, x is free, so the context must say what
+
+117
+00:05:52.573 --> 00:05:52.963
+it is.
+
+118
+00:05:53.733 --> 00:05:56.883
+Below, x is bound, and the lambda carries its type.
+
+119
+00:05:57.693 --> 00:05:59.683
+One rule for each way of building a term.
+
+120
+00:06:00.833 --> 00:06:02.703
+Here's the abstraction rule in action.
+
+121
+00:06:03.313 --> 00:06:06.263
+Above the line, z is free in y z,
+
+122
+00:06:06.833 --> 00:06:08.743
+so the context has to say what it is.
+
+123
+00:06:09.473 --> 00:06:11.703
+Apply the rule, and the declaration moves:
+
+124
+00:06:12.473 --> 00:06:14.103
+off the shelf, and into the lambda.
+
+125
+00:06:14.913 --> 00:06:18.183
+The context shrinks by one, and the type grows an arrow.
+
+126
+00:06:18.913 --> 00:06:20.983
+Free above the line; bound below.
+
+127
+00:06:22.133 --> 00:06:23.283
+Let's derive a type.
+
+128
+00:06:23.893 --> 00:06:26.123
+Two variables, typed straight from the context:
+
+129
+00:06:27.133 --> 00:06:27.883
+y, and z.
+
+130
+00:06:28.613 --> 00:06:32.363
+The application rule joins them: y z has type beta.
+
+131
+00:06:33.173 --> 00:06:37.283
+Then abstraction, twice: first z moves into its lambda,
+
+132
+00:06:37.773 --> 00:06:38.123
+then y.
+
+133
+00:06:38.773 --> 00:06:41.643
+The context is empty, and the term has type alpha-to-beta,
+
+134
+00:06:42.573 --> 00:06:43.563
+to alpha, to beta.
+
+135
+00:06:44.293 --> 00:06:47.083
+A term with a derivation like this is called legal.
+
+136
+00:06:47.973 --> 00:06:49.803
+And every rule can be read two ways:
+
+137
+00:06:50.613 --> 00:06:52.603
+downward, from what you have to what follows;
+
+138
+00:06:53.333 --> 00:06:55.963
+or upward, from what you want to what you need.
+
+139
+00:06:57.100 --> 00:06:59.570
+Line the rules up against mathematics, logic,
+
+140
+00:07:00.060 --> 00:07:00.970
+and our type system.
+
+141
+00:07:01.660 --> 00:07:06.050
+Applying a function, using an implication, and the application rule are the
+
+142
+00:07:06.060 --> 00:07:09.090
+same move: from "A to B" and an A,
+
+143
+00:07:09.580 --> 00:07:09.970
+get a B.
+
+144
+00:07:10.700 --> 00:07:14.690
+And building a function, proving an implication by assuming A and deriving
+
+145
+00:07:15.100 --> 00:07:18.050
+B, and the abstraction rule are the same move too.
+
+146
+00:07:18.780 --> 00:07:22.130
+The assumption in logic is exactly the declaration in the context.
+
+147
+00:07:24.900 --> 00:07:27.930
+A tree shows the structure, but it spreads out fast.
+
+148
+00:07:28.820 --> 00:07:30.890
+So write the same derivation as a list:
+
+149
+00:07:31.620 --> 00:07:35.050
+one judgement per line, with a note saying which rule made it,
+
+150
+00:07:35.300 --> 00:07:36.010
+and from which lines.
+
+151
+00:07:36.900 --> 00:07:38.170
+The order is almost free.
+
+152
+00:07:38.900 --> 00:07:40.170
+Lines one and two can swap.
+
+153
+00:07:40.940 --> 00:07:44.010
+The only rule is that a line comes after the lines it
+
+154
+00:07:44.020 --> 00:07:44.170
+uses.
+
+155
+00:07:45.400 --> 00:07:46.910
+Look at the left of every line:
+
+156
+00:07:47.640 --> 00:07:49.870
+the same context, over and over.
+
+157
+00:07:50.760 --> 00:07:54.110
+Flag notation writes each declaration once, as a flag,
+
+158
+00:07:54.800 --> 00:07:58.030
+and its pole runs down beside every line that may use it.
+
+159
+00:07:58.600 --> 00:08:02.030
+When an abstraction discharges a declaration, its pole ends.
+
+160
+00:08:02.840 --> 00:08:04.430
+And since the variable rule is trivial,
+
+161
+00:08:05.080 --> 00:08:06.110
+we can let it happen silently.
+
+162
+00:08:07.400 --> 00:08:07.790
+Three lines.
+
+163
+00:08:08.680 --> 00:08:11.710
+From here on, flags: they read top to bottom,
+
+164
+00:08:12.040 --> 00:08:12.990
+like a proof in a textbook.
+
+165
+00:08:15.700 --> 00:08:18.330
+Every typing problem asks about one of the slots.
+
+166
+00:08:19.220 --> 00:08:21.610
+Given a term, does it have a type at all?
+
+167
+00:08:22.420 --> 00:08:24.330
+Given a whole judgement, is it right?
+
+168
+00:08:25.060 --> 00:08:28.170
+And given a type, is there any term of that type?
+
+169
+00:08:29.060 --> 00:08:32.290
+In simple types, all three can be settled by an algorithm.
+
+170
+00:08:32.980 --> 00:08:36.010
+In richer systems, that third question often can't.
+
+171
+00:08:37.233 --> 00:08:40.503
+Now the first question, done the way you'd actually do it:
+
+172
+00:08:41.073 --> 00:08:43.143
+start from what you want, and work upward.
+
+173
+00:08:43.953 --> 00:08:47.463
+The term is a lambda, so only the abstraction rule can produce
+
+174
+00:08:47.713 --> 00:08:50.743
+it: raise a flag, and ask for the type of the body.
+
+175
+00:08:51.313 --> 00:08:52.823
+Another lambda, another flag.
+
+176
+00:08:53.633 --> 00:08:57.543
+Now an application, so the application rule splits the goal in two.
+
+177
+00:08:58.273 --> 00:09:00.823
+Both are variables, answered straight from the flags.
+
+178
+00:09:01.633 --> 00:09:04.183
+Then the types flow back down, and we have a derivation.
+
+179
+00:09:05.633 --> 00:09:08.823
+Change one letter, so z has type beta.
+
+180
+00:09:09.633 --> 00:09:10.423
+Run the same search.
+
+181
+00:09:11.233 --> 00:09:13.463
+At the application, y wants an alpha,
+
+182
+00:09:14.033 --> 00:09:15.063
+but z is a beta.
+
+183
+00:09:15.873 --> 00:09:16.743
+The plug won't fit.
+
+184
+00:09:17.313 --> 00:09:18.583
+This term has no type.
+
+185
+00:09:19.733 --> 00:09:22.283
+Second question: check a whole judgement.
+
+186
+00:09:23.253 --> 00:09:26.363
+The term is an application, so split it in two,
+
+187
+00:09:26.693 --> 00:09:29.523
+and make a note: the types still have to match.
+
+188
+00:09:30.133 --> 00:09:33.603
+The argument, y x, is typed straight from the context:
+
+189
+00:09:34.253 --> 00:09:34.403
+beta.
+
+190
+00:09:35.093 --> 00:09:37.083
+The function takes a beta and a gamma,
+
+191
+00:09:37.373 --> 00:09:38.283
+and returns the beta.
+
+192
+00:09:39.013 --> 00:09:40.803
+So the input it wants is beta,
+
+193
+00:09:41.133 --> 00:09:42.443
+and the argument is a beta.
+
+194
+00:09:43.173 --> 00:09:43.483
+It fits.
+
+195
+00:09:44.093 --> 00:09:44.843
+The judgement holds.
+
+196
+00:09:46.133 --> 00:09:48.123
+Third question: here's a type.
+
+197
+00:09:48.853 --> 00:09:49.883
+Is there a term of it?
+
+198
+00:09:50.533 --> 00:09:53.483
+It's an arrow type, so try the abstraction rule:
+
+199
+00:09:54.133 --> 00:09:57.163
+assume an x of type A, and look for something of type
+
+200
+00:09:57.413 --> 00:09:58.123
+B to A.
+
+201
+00:09:59.013 --> 00:10:01.963
+Another arrow: assume a y of type B,
+
+202
+00:10:02.453 --> 00:10:03.483
+and now we need an A.
+
+203
+00:10:04.213 --> 00:10:05.483
+But x is right there.
+
+204
+00:10:06.133 --> 00:10:09.243
+Then build back down: lambda y, x.
+
+205
+00:10:09.893 --> 00:10:12.763
+Then lambda x, lambda y, x.
+
+206
+00:10:14.053 --> 00:10:16.603
+Checking starts from a term and works out types;
+
+207
+00:10:17.573 --> 00:10:20.203
+finding starts from a type and works out terms.
+
+208
+00:10:21.033 --> 00:10:22.783
+Now read that again, as logic.
+
+209
+00:10:23.673 --> 00:10:25.583
+Assume x is a proof of A.
+
+210
+00:10:26.233 --> 00:10:28.223
+Assume y is a proof of B.
+
+211
+00:10:28.953 --> 00:10:31.263
+Then x is still a proof of A.
+
+212
+00:10:31.993 --> 00:10:35.503
+So the function taking y to x turns any proof of B
+
+213
+00:10:35.833 --> 00:10:39.503
+into a proof of A: it proves B implies A.
+
+214
+00:10:40.153 --> 00:10:43.743
+And the whole term proves A implies B implies A.
+
+215
+00:10:44.553 --> 00:10:47.503
+Propositions are types, and proofs are terms.
+
+216
+00:10:48.393 --> 00:10:52.383
+The term is the proof: the whole derivation can be rebuilt from
+
+217
+00:10:52.473 --> 00:10:52.623
+it.
+
+218
+00:10:53.113 --> 00:10:55.663
+Find a term of a type, and you've proved a theorem.
+
+219
+00:10:56.800 --> 00:10:57.190
+Your turn.
+
+220
+00:10:58.000 --> 00:11:00.590
+Find a term of this type, with nothing assumed.
+
+221
+00:11:01.440 --> 00:11:02.910
+Pause the video, and try.
+
+222
+00:11:05.520 --> 00:11:05.670
+...
+
+223
+00:11:05.627 --> 00:11:08.230
+Here's one: take x, y, and z,
+
+224
+00:11:08.760 --> 00:11:11.270
+and return x applied to y, twice.
+
+225
+00:11:12.080 --> 00:11:13.190
+Z is never used.
+
+226
+00:11:14.040 --> 00:11:16.950
+And as logic: if two A's give you C,
+
+227
+00:11:17.600 --> 00:11:18.870
+then from an A and a B,
+
+228
+00:11:19.320 --> 00:11:19.910
+you get C.
+
+229
+00:11:22.367 --> 00:11:27.717
+First guarantee: in any derivable judgement, every free variable of the term
+
+230
+00:11:27.967 --> 00:11:28.997
+is declared in the context.
+
+231
+00:11:30.127 --> 00:11:33.797
+Every dangling wire lands somewhere: on a declared variable.
+
+232
+00:11:34.847 --> 00:11:36.917
+Free variables get their types from the context,
+
+233
+00:11:37.727 --> 00:11:41.797
+bound ones from their lambda, so no variable's type is ever in
+
+234
+00:11:41.807 --> 00:11:41.957
+doubt.
+
+235
+00:11:43.033 --> 00:11:45.103
+How do you prove something about every derivation?
+
+236
+00:11:46.153 --> 00:11:50.063
+By structural induction: assume it holds for the premises of the last
+
+237
+00:11:50.313 --> 00:11:52.143
+rule, and show it holds for the conclusion.
+
+238
+00:11:53.193 --> 00:11:54.623
+Three rules, three cases.
+
+239
+00:11:55.513 --> 00:11:57.903
+For a variable, it's in the context by definition.
+
+240
+00:11:58.873 --> 00:12:02.743
+For an application, the free variables of M N are those of
+
+241
+00:12:02.793 --> 00:12:03.983
+M and those of N.
+
+242
+00:12:04.553 --> 00:12:08.543
+For an abstraction, the lambda removes exactly the variable it took off
+
+243
+00:12:08.553 --> 00:12:08.863
+the shelf.
+
+244
+00:12:09.593 --> 00:12:13.783
+It looks like reasoning backwards, but really the property just rides down
+
+245
+00:12:13.793 --> 00:12:15.583
+the derivation, rule by rule.
+
+246
+00:12:16.733 --> 00:12:19.363
+Three more facts, all saying the same thing:
+
+247
+00:12:20.093 --> 00:12:22.003
+junk in the context doesn't matter.
+
+248
+00:12:22.813 --> 00:12:25.203
+Add a declaration of a variable you never use:
+
+249
+00:12:25.933 --> 00:12:26.403
+still derivable.
+
+250
+00:12:27.293 --> 00:12:28.963
+Remove one: still derivable.
+
+251
+00:12:29.933 --> 00:12:31.763
+Shuffle the order: still derivable.
+
+252
+00:12:32.653 --> 00:12:36.003
+Add junk, remove junk, shuffle: nothing changes.
+
+253
+00:12:36.893 --> 00:12:39.203
+We keep contexts as ordered lists anyway,
+
+254
+00:12:39.613 --> 00:12:43.283
+because in richer type systems, one declaration can depend on another.
+
+255
+00:12:44.500 --> 00:12:48.290
+Look at the rules again: there's exactly one for each shape of
+
+256
+00:12:48.260 --> 00:12:48.410
+term.
+
+257
+00:12:49.140 --> 00:12:51.050
+So any derivation can be read backwards:
+
+258
+00:12:51.900 --> 00:12:54.570
+the shape of the term tells you which rule came last.
+
+259
+00:12:55.380 --> 00:12:56.650
+That's the Generation Lemma.
+
+260
+00:12:57.380 --> 00:12:57.690
+Two consequences.
+
+261
+00:12:58.900 --> 00:13:01.690
+Every piece of a legal term is legal on its own.
+
+262
+00:13:02.260 --> 00:13:06.010
+And in a given context, a term has at most one type,
+
+263
+00:13:06.580 --> 00:13:09.210
+unlike in Curry's style, where many types fit.
+
+264
+00:13:11.600 --> 00:13:15.510
+Computing works exactly as before: plug the argument into the holes,
+
+265
+00:13:15.960 --> 00:13:16.950
+and drop the type annotation.
+
+266
+00:13:17.920 --> 00:13:20.230
+Here's a typed term that can be run two ways.
+
+267
+00:13:20.960 --> 00:13:24.950
+Watch the badges: every term along both paths has the same type,
+
+268
+00:13:25.440 --> 00:13:25.590
+beta.
+
+269
+00:13:26.320 --> 00:13:28.070
+And since reduction never looks at types,
+
+270
+00:13:28.640 --> 00:13:32.150
+the paths still meet: Church-Rosser holds with types too.
+
+271
+00:13:33.200 --> 00:13:36.630
+Here's why types survive: the Substitution Lemma.
+
+272
+00:13:37.760 --> 00:13:41.670
+Substitute N for x, where N has the same type as x,
+
+273
+00:13:42.080 --> 00:13:44.470
+and the result has the same type as before.
+
+274
+00:13:45.040 --> 00:13:48.550
+To the type checker, an x of type sigma and an N
+
+275
+00:13:48.560 --> 00:13:50.710
+of type sigma look exactly alike.
+
+276
+00:13:51.767 --> 00:13:54.157
+That gives the big one: Subject Reduction.
+
+277
+00:13:55.207 --> 00:13:58.717
+If a term has a type, everything it reduces to has the
+
+278
+00:13:58.727 --> 00:13:59.197
+same type.
+
+279
+00:13:59.927 --> 00:14:02.557
+Three plus five is a number, and so is eight.
+
+280
+00:14:03.287 --> 00:14:05.517
+Our checked term reduces in one step,
+
+281
+00:14:06.007 --> 00:14:07.957
+and its type stays gamma to beta.
+
+282
+00:14:08.567 --> 00:14:11.037
+The proof's key case is a single beta step.
+
+283
+00:14:11.927 --> 00:14:15.117
+Generation splits the redex into a function and its argument,
+
+284
+00:14:15.687 --> 00:14:16.637
+and opens up the lambda.
+
+285
+00:14:17.527 --> 00:14:21.317
+The types are forced to match: the input has exactly the type
+
+286
+00:14:21.367 --> 00:14:22.317
+the function expects.
+
+287
+00:14:23.127 --> 00:14:25.197
+Then the Substitution Lemma finishes it.
+
+288
+00:14:26.100 --> 00:14:28.250
+And the other big one: Strong Normalisation.
+
+289
+00:14:29.700 --> 00:14:31.930
+Every legal term reaches a normal form,
+
+290
+00:14:32.540 --> 00:14:33.850
+whatever order you compute in.
+
+291
+00:14:34.500 --> 00:14:37.770
+Picture a gauge on the term that drops with every step and
+
+292
+00:14:37.780 --> 00:14:40.490
+can never go below zero: it has to stop.
+
+293
+00:14:41.380 --> 00:14:43.450
+Finite isn't the same as fast, though:
+
+294
+00:14:44.020 --> 00:14:45.930
+nobody says how high the gauge starts.
+
+295
+00:14:46.900 --> 00:14:49.770
+And no general-purpose programming language can promise this:
+
+296
+00:14:50.460 --> 00:14:53.690
+any language powerful enough has programs that never end.
+
+297
+00:14:56.167 --> 00:14:58.077
+Now the troubles, one at a time.
+
+298
+00:14:58.967 --> 00:15:01.757
+Suppose some term M could be applied to itself.
+
+299
+00:15:02.807 --> 00:15:05.677
+Generation says the first M has a function type,
+
+300
+00:15:06.167 --> 00:15:09.277
+sigma to tau, and the second has its input type,
+
+301
+00:15:09.687 --> 00:15:09.837
+sigma.
+
+302
+00:15:10.727 --> 00:15:13.437
+Uniqueness of types says those are the same type.
+
+303
+00:15:14.167 --> 00:15:14.317
+Impossible.
+
+304
+00:15:15.367 --> 00:15:16.917
+No term can be applied to itself.
+
+305
+00:15:18.167 --> 00:15:20.317
+The second trouble falls to Strong Normalisation:
+
+306
+00:15:21.767 --> 00:15:23.517
+every typed computation ends.
+
+307
+00:15:24.407 --> 00:15:25.757
+And the term that looped forever?
+
+308
+00:15:26.567 --> 00:15:28.277
+It can't even be written with types.
+
+309
+00:15:28.767 --> 00:15:30.717
+It's built out of x applied to itself.
+
+310
+00:15:31.687 --> 00:15:31.997
+Two down.
+
+311
+00:15:33.200 --> 00:15:36.470
+The third: does every function have a fixed point?
+
+312
+00:15:37.120 --> 00:15:39.190
+Take any function from sigma to tau,
+
+313
+00:15:39.600 --> 00:15:43.670
+where sigma and tau differ, and suppose F of M equals M.
+
+314
+00:15:44.320 --> 00:15:47.910
+Then M has type sigma, and F of M has type tau.
+
+315
+00:15:48.720 --> 00:15:51.110
+By Church-Rosser, they reduce to a common term,
+
+316
+00:15:51.520 --> 00:15:51.670
+N.
+
+317
+00:15:52.400 --> 00:15:54.870
+By Subject Reduction, N has type tau,
+
+318
+00:15:55.360 --> 00:15:56.470
+and also type sigma.
+
+319
+00:15:57.280 --> 00:15:57.430
+Contradiction.
+
+320
+00:15:58.480 --> 00:15:59.990
+All three problems, gone.
+
+321
+00:16:00.640 --> 00:16:03.590
+And everything good about the untyped calculus carries over.
+
+322
+00:16:06.373 --> 00:16:07.323
+So what's the catch?
+
+323
+00:16:08.133 --> 00:16:11.083
+Numbers still work: apply f, n times,
+
+324
+00:16:11.693 --> 00:16:13.483
+and every numeral has the same type.
+
+325
+00:16:14.133 --> 00:16:15.803
+You can add them, and multiply them.
+
+326
+00:16:16.493 --> 00:16:17.403
+And that's about it.
+
+327
+00:16:18.053 --> 00:16:21.763
+Simple types fix everything, and in doing so they take away too
+
+328
+00:16:21.893 --> 00:16:25.443
+much: this system can't express most computable functions.
+
+329
+00:16:26.467 --> 00:16:27.897
+You can buy the power back.
+
+330
+00:16:28.547 --> 00:16:32.457
+The language P C F adds a fixed-point constant at every type,
+
+331
+00:16:32.947 --> 00:16:34.297
+which unfolds itself on demand.
+
+332
+00:16:35.267 --> 00:16:39.977
+It's Turing-complete again, and, of course, non-termination comes back with it.
+
+333
+00:16:40.547 --> 00:16:42.457
+It's the classic model of functional programming,
+
+334
+00:16:43.187 --> 00:16:46.297
+including the choice of evaluation order: call by value,
+
+335
+00:16:46.867 --> 00:16:49.977
+which evaluates the argument first, or call by name,
+
+336
+00:16:50.507 --> 00:16:51.617
+which plugs it in unevaluated.
+
+337
+00:16:53.133 --> 00:16:54.883
+Curry's style lives on in compilers.
+
+338
+00:16:56.013 --> 00:17:00.043
+Programmers don't want to write types, so the compiler works them out.
+
+339
+00:17:00.573 --> 00:17:03.443
+It finds the most general type, the principal type,
+
+340
+00:17:04.013 --> 00:17:06.883
+and every other type the term could have is an instance of
+
+341
+00:17:06.893 --> 00:17:07.043
+it.
+
+342
+00:17:07.613 --> 00:17:11.523
+The algorithm solves equations between types, just as we did by hand,
+
+343
+00:17:12.253 --> 00:17:14.163
+and it was found independently by Hindley,
+
+344
+00:17:14.653 --> 00:17:15.443
+Curry, and Milner.
+
+345
+00:17:16.667 --> 00:17:17.217
+A little history.
+
+346
+00:17:17.947 --> 00:17:20.657
+Bertrand Russell invented the first type theory,
+
+347
+00:17:21.147 --> 00:17:23.937
+early in the twentieth century, for the foundations of mathematics.
+
+348
+00:17:25.147 --> 00:17:29.377
+In nineteen forty, Alonzo Church simplified it and wrote it in lambda
+
+349
+00:17:29.867 --> 00:17:32.257
+notation: the simply typed lambda calculus.
+
+350
+00:17:33.467 --> 00:17:38.497
+Turing proved the first normalisation result; Sanchis and Tait proved strong normalisation
+
+351
+00:17:39.027 --> 00:17:39.457
+in the sixties.
+
+352
+00:17:40.427 --> 00:17:42.337
+The whole system fits on one card.
+
+353
+00:17:43.227 --> 00:17:45.777
+To go further, Hindley covers the logic side,
+
+354
+00:17:46.187 --> 00:17:47.697
+and Pierce the programming side.
+
+355
+00:17:50.167 --> 00:17:51.997
+One arrow, and three rules.
+
+356
+00:17:52.887 --> 00:17:55.037
+A variable is what the context says,
+
+357
+00:17:55.687 --> 00:18:00.117
+an application must fit, and an abstraction moves a declaration into the
+
+358
+00:18:00.087 --> 00:18:00.237
+lambda.
+
+359
+00:18:01.127 --> 00:18:03.477
+Everything that passes computes to an answer,
+
+360
+00:18:03.927 --> 00:18:06.850
+and every type that has a term is a theorem with a
+
+361
+00:18:06.807 --> 00:18:06.957
+proof.
+
+362
+00:18:07.767 --> 00:18:10.437
+To do real mathematics we need richer types,
+
+363
+00:18:10.967 --> 00:18:12.717
+without letting the old troubles back in.
+
+364
+00:18:13.367 --> 00:18:15.277
+That's where type theory goes next.
+
