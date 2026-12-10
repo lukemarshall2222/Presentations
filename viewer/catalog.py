@@ -400,6 +400,8 @@ CATEGORIES: list[Category] = [
             Chapter("ch7", "Chapter 7", "Object-oriented programming",
                     [V("the-receiver-decides", "The Receiver Decides", "Objects and messages, classes and hierarchies, inheritance and overriding, extending by subclassing; C++ derived and public base classes, virtual functions, constructor order (rendered video, part 1 of 2)", "the-receiver-decides/part1"),
                      V("everything-is-an-object", "Everything Is an Object", "A prime sieve of C++ objects, subtypes; private base classes and the privacy principle; Smalltalk: everything an object, message syntax, blocks, self and super (rendered video, part 2 of 2)", "the-receiver-decides/part2")]),
+            Chapter("ch8", "Chapter 8", "Elements of functional programming",
+                    [V("turn-and-sew", "Turn and Sew", "Little Quilt (values, turn and sew, expressions, functions, let and val); types as values and operations, products, lists and functions; ML types and datatypes; recursion; innermost vs outermost evaluation and short circuits; lexical scope; type inference, structural equivalence, overloading, coercion, polymorphism (rendered video)", "turn-and-sew")]),
         ],
     ),
     Category(

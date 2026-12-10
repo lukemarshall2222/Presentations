@@ -1,0 +1,1350 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.910
+Functional programming began as computing with expressions.
+
+2
+00:00:04.040 --> 00:00:05.550
+Two is a constant.
+
+3
+00:00:05.880 --> 00:00:07.230
+x is a variable.
+
+4
+00:00:07.560 --> 00:00:10.110
+Log n is a function applied to n.
+
+5
+00:00:10.440 --> 00:00:11.910
+Two plus three.
+
+6
+00:00:12.040 --> 00:00:16.430
+And expressions can hold conditionals: if x is greater than y,
+
+7
+00:00:16.360 --> 00:00:19.950
+then x, else y, is the larger of the two.
+
+8
+00:00:20.440 --> 00:00:23.870
+Pure functional programming starts from one principle:
+
+9
+00:00:23.800 --> 00:00:27.070
+the value of an expression depends only on the values of its
+
+10
+00:00:27.040 --> 00:00:28.430
+subexpressions.
+
+11
+00:00:28.400 --> 00:00:31.950
+That rules out assignment, which can change a variable's value in the
+
+12
+00:00:31.920 --> 00:00:33.630
+middle of an evaluation.
+
+13
+00:00:33.560 --> 00:00:36.350
+A change like that is called a side effect.
+
+14
+00:00:36.867 --> 00:00:41.337
+Functional programs can be simple, because the emphasis is on values,
+
+15
+00:00:41.267 --> 00:00:42.937
+not on a machine's storage.
+
+16
+00:00:43.427 --> 00:00:46.937
+Storage is allocated as it's needed, and when nothing can reach it
+
+17
+00:00:46.867 --> 00:00:49.257
+any more, it's reclaimed automatically.
+
+18
+00:00:49.587 --> 00:00:51.017
+That's garbage collection.
+
+19
+00:00:51.507 --> 00:00:55.817
+And they can be powerful, because functions are first-class:
+
+20
+00:00:55.747 --> 00:00:58.297
+a function can be the value of an expression,
+
+21
+00:00:58.227 --> 00:01:00.217
+it can be passed as an argument,
+
+22
+00:01:00.187 --> 00:01:02.497
+and it can be put in a data structure.
+
+23
+00:01:02.707 --> 00:01:05.657
+The working language here is Standard M L,
+
+24
+00:01:05.547 --> 00:01:08.937
+but the ideas apply to any language built on expressions.
+
+25
+00:01:10.833 --> 00:01:13.943
+Here's a small language, called Little Quilt.
+
+26
+00:01:14.273 --> 00:01:17.223
+It manipulates just one kind of value:
+
+27
+00:01:17.193 --> 00:01:21.463
+quilts, geometric objects with a height, a width and a texture.
+
+28
+00:01:21.873 --> 00:01:25.143
+Like the integers and reals of the earliest languages,
+
+29
+00:01:25.033 --> 00:01:27.543
+they can be pictured without any language at all.
+
+30
+00:01:28.033 --> 00:01:31.623
+There are two primitive pieces: a square with arcs,
+
+31
+00:01:31.513 --> 00:01:33.263
+and a square with bands.
+
+32
+00:01:33.393 --> 00:01:35.943
+Each has a dot in its north-east corner,
+
+33
+00:01:35.873 --> 00:01:38.343
+so you can see which way it has been turned.
+
+34
+00:01:38.833 --> 00:01:40.703
+There are two operations.
+
+35
+00:01:40.833 --> 00:01:43.943
+Turn rotates a quilt ninety degrees clockwise.
+
+36
+00:01:44.433 --> 00:01:47.463
+Sew attaches one quilt to the right of another,
+
+37
+00:01:47.353 --> 00:01:48.663
+of the same height.
+
+38
+00:01:48.833 --> 00:01:51.223
+So a quilt is a primitive piece,
+
+39
+00:01:51.193 --> 00:01:55.863
+or a quilt turned, or two quilts of equal height sewn together.
+
+40
+00:01:55.953 --> 00:01:58.023
+And nothing else is a quilt.
+
+41
+00:01:59.933 --> 00:02:03.723
+The first step toward a language is to give things names.
+
+42
+00:02:03.853 --> 00:02:07.043
+Call the pieces a, for arcs, and b,
+
+43
+00:02:06.973 --> 00:02:10.883
+for bands, and call the operations turn and sew.
+
+44
+00:02:11.293 --> 00:02:15.403
+Like words in a language, these constants are where it starts.
+
+45
+00:02:15.613 --> 00:02:18.083
+Then expressions mirror the rules.
+
+46
+00:02:18.173 --> 00:02:22.323
+An expression is a, or b, or turn of an expression,
+
+47
+00:02:22.253 --> 00:02:24.403
+or sew of two expressions.
+
+48
+00:02:24.900 --> 00:02:28.250
+The meaning of an expression is the quilt it denotes,
+
+49
+00:02:28.180 --> 00:02:31.130
+built up from the quilts its subexpressions denote.
+
+50
+00:02:31.540 --> 00:02:32.450
+Try it.
+
+51
+00:02:32.660 --> 00:02:35.690
+Sew, of turn, of turn of b,
+
+52
+00:02:35.780 --> 00:02:36.490
+and a.
+
+53
+00:02:36.980 --> 00:02:38.250
+What quilt is that?
+
+54
+00:02:42.141 --> 00:02:44.131
+Build it from the bottom.
+
+55
+00:02:44.181 --> 00:02:46.291
+b is the bands piece.
+
+56
+00:02:46.221 --> 00:02:49.771
+Turn it once, and the dot moves to the south-east;
+
+57
+00:02:49.661 --> 00:02:52.651
+turn it again, and it's in the south-west.
+
+58
+00:02:52.541 --> 00:02:55.011
+Then sew that to the left of a,
+
+59
+00:02:54.941 --> 00:02:57.518
+whose dot is still in the north-east.
+
+60
+00:02:57.394 --> 00:03:00.211
+The same answer can be laid out as a table:
+
+61
+00:03:00.141 --> 00:03:03.731
+five subexpressions, each with the quilt it denotes.
+
+62
+00:03:05.633 --> 00:03:09.063
+Turning a quilt counterclockwise isn't built in,
+
+63
+00:03:08.993 --> 00:03:11.383
+and neither is putting one quilt above another.
+
+64
+00:03:11.713 --> 00:03:13.463
+But both can be programmed.
+
+65
+00:03:13.953 --> 00:03:17.783
+Unturn of x is turn, turn, turn of x:
+
+66
+00:03:17.713 --> 00:03:19.623
+three turns make an unturn.
+
+67
+00:03:20.113 --> 00:03:22.903
+Pile of x and y turns both,
+
+68
+00:03:22.833 --> 00:03:25.863
+sews turn of y to the left of turn of x,
+
+69
+00:03:25.793 --> 00:03:27.303
+and unturns the result.
+
+70
+00:03:27.633 --> 00:03:29.583
+That puts x on top.
+
+71
+00:03:29.873 --> 00:03:33.343
+Once declared, these work just as if they were built in.
+
+72
+00:03:33.553 --> 00:03:36.823
+Pile, of unturn of b, and turn of b,
+
+73
+00:03:37.073 --> 00:03:40.263
+puts the north-west b above the south-east b.
+
+74
+00:03:40.767 --> 00:03:44.997
+A let-expression makes declarations local to one expression:
+
+75
+00:03:44.927 --> 00:03:49.237
+let, declarations, in, an expression, end.
+
+76
+00:03:49.647 --> 00:03:52.157
+And val gives a name to a value.
+
+77
+00:03:52.287 --> 00:03:57.797
+So the same quilt reads: let val b-n-w be unturn of b,
+
+78
+00:03:57.727 --> 00:04:00.757
+and val b-s-e be turn of b,
+
+79
+00:04:00.687 --> 00:04:03.477
+in pile of b-n-w and b-s-e.
+
+80
+00:04:03.967 --> 00:04:06.517
+The names say where each dot went.
+
+81
+00:04:06.607 --> 00:04:09.477
+Any other names would do, and the quilt would be exactly the
+
+82
+00:04:09.407 --> 00:04:10.197
+same.
+
+83
+00:04:10.700 --> 00:04:14.450
+A single let-expression can build a whole quilt.
+
+84
+00:04:14.340 --> 00:04:16.970
+It declares unturn and pile.
+
+85
+00:04:17.100 --> 00:04:20.850
+Then double-A piles a above a turned twice,
+
+86
+00:04:20.780 --> 00:04:24.690
+and double-B piles the north-west b above the south-east b.
+
+87
+00:04:25.020 --> 00:04:28.050
+P sews double-B to the left of double-A,
+
+88
+00:04:28.060 --> 00:04:31.410
+and q sews double-A to the left of double-B.
+
+89
+00:04:31.500 --> 00:04:34.450
+The result piles p above q.
+
+90
+00:04:34.700 --> 00:04:38.450
+That's the whole language: two values, two operations,
+
+91
+00:04:38.380 --> 00:04:40.530
+and names for functions and values.
+
+92
+00:04:40.860 --> 00:04:43.330
+Its syntax is borrowed from M L,
+
+93
+00:04:43.300 --> 00:04:45.890
+so it might as well be called Quilt-M L.
+
+94
+00:04:46.060 --> 00:04:48.930
+Keep the names, take another language's syntax,
+
+95
+00:04:48.820 --> 00:04:51.890
+and you'd have Quilt-Haskell, or Quilt-Scheme.
+
+96
+00:04:53.800 --> 00:04:56.590
+Behind every such language are types.
+
+97
+00:04:57.000 --> 00:04:59.230
+A type is a set of values,
+
+98
+00:04:59.160 --> 00:05:01.070
+together with a set of operations.
+
+99
+00:05:01.560 --> 00:05:05.630
+Each way of building values comes with operations to construct them and
+
+100
+00:05:05.520 --> 00:05:06.590
+to inspect them.
+
+101
+00:05:07.160 --> 00:05:10.590
+Values use the machine but aren't tied to it:
+
+102
+00:05:10.520 --> 00:05:14.830
+strings are basic values, even though no machine has them built in.
+
+103
+00:05:15.000 --> 00:05:19.150
+A basic type has atomic values, with no structure inside,
+
+104
+00:05:19.080 --> 00:05:20.990
+like true and false.
+
+105
+00:05:21.160 --> 00:05:25.710
+The one operation every basic type has is a test for equality.
+
+106
+00:05:26.200 --> 00:05:29.390
+A product of two types, A star B,
+
+107
+00:05:29.400 --> 00:05:31.070
+consists of pairs.
+
+108
+00:05:31.240 --> 00:05:35.630
+One, comma, the string one, pairs an integer with a string.
+
+109
+00:05:35.960 --> 00:05:39.390
+Projections take a pair apart: first of x,
+
+110
+00:05:39.320 --> 00:05:42.110
+y is x, and second of x,
+
+111
+00:05:42.040 --> 00:05:43.150
+y is y.
+
+112
+00:05:43.640 --> 00:05:47.390
+A list is a finite sequence, all of one type:
+
+113
+00:05:47.320 --> 00:05:50.030
+one, two, three is an int list.
+
+114
+00:05:50.120 --> 00:05:52.750
+The empty list is written as empty brackets,
+
+115
+00:05:52.680 --> 00:05:53.550
+or nil.
+
+116
+00:05:53.960 --> 00:05:57.950
+Null tests for the empty list, head gives the first element,
+
+117
+00:05:57.880 --> 00:06:01.550
+tail gives the rest, and cons builds a list from a head
+
+118
+00:06:01.480 --> 00:06:02.270
+and a tail.
+
+119
+00:06:02.600 --> 00:06:05.710
+One, two, three equals one cons two,
+
+120
+00:06:05.720 --> 00:06:09.870
+three, which equals one cons two cons three cons nil.
+
+121
+00:06:10.200 --> 00:06:12.190
+Cons groups from the right.
+
+122
+00:06:12.700 --> 00:06:16.530
+A function type, A to B, is the set of functions from
+
+123
+00:06:16.540 --> 00:06:17.490
+A to B.
+
+124
+00:06:17.980 --> 00:06:20.850
+Turn is a function from quilts to quilts.
+
+125
+00:06:21.340 --> 00:06:24.610
+A is the domain and B is the range.
+
+126
+00:06:24.780 --> 00:06:28.450
+A function is total if it's defined for every element of its
+
+127
+00:06:28.540 --> 00:06:30.610
+domain, and partial if it isn't.
+
+128
+00:06:31.100 --> 00:06:33.890
+Application takes a function and an argument.
+
+129
+00:06:34.620 --> 00:06:39.650
+M L writes f a, and parentheses don't change the value.
+
+130
+00:06:39.820 --> 00:06:44.130
+Application groups from the left: f a b means f a,
+
+131
+00:06:44.060 --> 00:06:45.330
+applied to b.
+
+132
+00:06:47.233 --> 00:06:50.583
+M L has four predeclared basic types:
+
+133
+00:06:50.513 --> 00:06:55.783
+bool, with true and false; int, with the integers and their arithmetic;
+
+134
+00:06:55.713 --> 00:06:57.383
+real; and string.
+
+135
+00:06:57.953 --> 00:07:01.783
+Strings are atomic: M L can't pick a character straight out of
+
+136
+00:07:01.713 --> 00:07:02.463
+one.
+
+137
+00:07:02.673 --> 00:07:05.983
+New basic types are declared by listing their values.
+
+138
+00:07:06.113 --> 00:07:10.823
+Data type direction equals north-east, south-east, south-west,
+
+139
+00:07:10.793 --> 00:07:11.543
+north-west.
+
+140
+00:07:11.953 --> 00:07:16.583
+These four names are value constructors: they make values of type direction
+
+141
+00:07:16.593 --> 00:07:17.703
+out of nothing.
+
+142
+00:07:18.200 --> 00:07:22.110
+There are three type constructors, in decreasing precedence:
+
+143
+00:07:22.040 --> 00:07:25.710
+list, written after its operand; then star,
+
+144
+00:07:25.600 --> 00:07:28.510
+for products; then the arrow, for functions.
+
+145
+00:07:29.000 --> 00:07:32.750
+So int list to, string star string,
+
+146
+00:07:32.680 --> 00:07:36.190
+list is a function from lists of integers to lists of pairs
+
+147
+00:07:36.120 --> 00:07:37.230
+of strings.
+
+148
+00:07:37.400 --> 00:07:40.510
+And a type declaration gives a type a name:
+
+149
+00:07:40.520 --> 00:07:43.790
+type int-pair equals int star int.
+
+150
+00:07:44.300 --> 00:07:48.450
+M L doesn't draw pictures, so to work with quilts,
+
+151
+00:07:48.380 --> 00:07:50.250
+a quilt becomes data.
+
+152
+00:07:50.380 --> 00:07:52.650
+A quilt is a list of rows.
+
+153
+00:07:52.700 --> 00:07:55.010
+A row is a list of squares.
+
+154
+00:07:54.940 --> 00:07:58.050
+And a square has a texture and a direction.
+
+155
+00:07:58.020 --> 00:08:02.210
+So: data type texture equals arcs or bands;
+
+156
+00:08:02.180 --> 00:08:07.730
+type square equals texture star direction; type row equals square list;
+
+157
+00:08:07.660 --> 00:08:10.210
+and type quilt equals row list.
+
+158
+00:08:10.380 --> 00:08:14.130
+Piece a becomes a list of one row of one square:
+
+159
+00:08:14.100 --> 00:08:16.050
+arcs, north-east.
+
+160
+00:08:15.980 --> 00:08:19.650
+Sew a and b, and you get one row of two squares.
+
+161
+00:08:21.567 --> 00:08:24.997
+A function in a programming language comes with an algorithm.
+
+162
+00:08:25.327 --> 00:08:29.077
+Its declaration has three parts: the function's name,
+
+163
+00:08:29.007 --> 00:08:32.197
+its parameter, and a rule for computing a result.
+
+164
+00:08:32.607 --> 00:08:35.717
+Fun successor n equals n plus one.
+
+165
+00:08:36.207 --> 00:08:40.597
+In successor of two plus three, n is the formal parameter,
+
+166
+00:08:40.527 --> 00:08:43.397
+and two plus three is the actual parameter.
+
+167
+00:08:43.487 --> 00:08:46.277
+The parentheses belong to the actual parameter,
+
+168
+00:08:46.207 --> 00:08:47.557
+not to the application.
+
+169
+00:08:48.207 --> 00:08:51.637
+Abs of n is: if n is greater than zero,
+
+170
+00:08:51.567 --> 00:08:54.837
+then n, else zero minus n.
+
+171
+00:08:55.333 --> 00:08:58.603
+A function is recursive if it can activate itself.
+
+172
+00:08:59.093 --> 00:09:02.203
+Len of x is zero if x is empty,
+
+173
+00:09:02.133 --> 00:09:05.083
+else one plus len of the tail of x.
+
+174
+00:09:05.493 --> 00:09:08.603
+So the length of hello, world is one plus the length of
+
+175
+00:09:08.613 --> 00:09:12.243
+world, which is one plus one plus zero.
+
+176
+00:09:12.533 --> 00:09:16.123
+Fib of n is one when n is zero or one,
+
+177
+00:09:16.013 --> 00:09:19.963
+and otherwise fib of n minus one plus fib of n minus
+
+178
+00:09:19.893 --> 00:09:20.643
+two.
+
+179
+00:09:20.773 --> 00:09:24.363
+That gives one, one, two, three, five,
+
+180
+00:09:24.333 --> 00:09:25.803
+eight, thirteen.
+
+181
+00:09:27.700 --> 00:09:29.850
+How is an expression evaluated?
+
+182
+00:09:30.260 --> 00:09:33.530
+The rules here say what result must be computed,
+
+183
+00:09:33.460 --> 00:09:35.690
+not how a real implementation does it.
+
+184
+00:09:36.100 --> 00:09:40.730
+Under innermost evaluation, the actual parameter is evaluated first.
+
+185
+00:09:41.780 --> 00:09:45.770
+Successor of two plus three: evaluate two plus three,
+
+186
+00:09:45.700 --> 00:09:46.970
+to five.
+
+187
+00:09:46.900 --> 00:09:49.530
+Substitute five for n in the body,
+
+188
+00:09:49.540 --> 00:09:50.810
+n plus one.
+
+189
+00:09:51.220 --> 00:09:54.570
+Evaluate five plus one, and return six.
+
+190
+00:09:54.580 --> 00:09:58.090
+Each evaluation of a function body is an activation.
+
+191
+00:09:58.180 --> 00:10:00.250
+This is call-by-value.
+
+192
+00:10:00.180 --> 00:10:04.650
+It's efficient, it's widely used, and Standard M L uses it.
+
+193
+00:10:04.580 --> 00:10:08.250
+But it evaluates every argument, whether it's needed or not.
+
+194
+00:10:08.767 --> 00:10:13.637
+If, then, else, evaluates only one of its two branches:
+
+195
+00:10:13.527 --> 00:10:15.517
+the condition decides which.
+
+196
+00:10:15.647 --> 00:10:18.597
+And a recursive call needs nothing new.
+
+197
+00:10:18.527 --> 00:10:22.677
+Len of hello, world is one plus len of world,
+
+198
+00:10:22.607 --> 00:10:26.037
+which is one plus one plus len of the empty list,
+
+199
+00:10:25.967 --> 00:10:28.757
+which is one plus one plus zero:
+
+200
+00:10:28.687 --> 00:10:29.397
+two.
+
+201
+00:10:29.900 --> 00:10:35.650
+Under outermost evaluation, the actual parameter is substituted unevaluated,
+
+202
+00:10:35.580 --> 00:10:38.050
+and evaluated only when it's needed.
+
+203
+00:10:38.220 --> 00:10:41.090
+When both methods finish, they give the same result.
+
+204
+00:10:41.660 --> 00:10:46.690
+Take McCarthy's ninety-one function: f of x is x minus ten if
+
+205
+00:10:46.700 --> 00:10:50.610
+x is over a hundred, and otherwise f of f of x
+
+206
+00:10:50.540 --> 00:10:51.730
+plus eleven.
+
+207
+00:10:51.900 --> 00:10:53.170
+Apply it to a hundred.
+
+208
+00:10:53.580 --> 00:10:57.410
+Innermost goes to f of f of a hundred and eleven,
+
+209
+00:10:57.340 --> 00:10:59.570
+then f of a hundred and one,
+
+210
+00:10:59.580 --> 00:11:01.010
+then ninety-one.
+
+211
+00:11:01.180 --> 00:11:05.330
+Outermost copies f of a hundred plus eleven into three places.
+
+212
+00:11:05.660 --> 00:11:08.650
+The one in the test evaluates to a hundred and one.
+
+213
+00:11:08.780 --> 00:11:11.570
+Without care, it's evaluated again later.
+
+214
+00:11:11.980 --> 00:11:14.930
+A clever implementation remembers the value.
+
+215
+00:11:15.020 --> 00:11:17.730
+The answer is ninety-one either way.
+
+216
+00:11:18.233 --> 00:11:23.583
+And-also and or-else evaluate their right operand only if they must.
+
+217
+00:11:23.993 --> 00:11:28.383
+True or-else F is true, even if F would never finish.
+
+218
+00:11:29.033 --> 00:11:32.063
+Now write or as an ordinary function:
+
+219
+00:11:31.993 --> 00:11:36.063
+or of x and y is: if x then true,
+
+220
+00:11:36.073 --> 00:11:36.863
+else y.
+
+221
+00:11:37.273 --> 00:11:37.903
+Try it.
+
+222
+00:11:38.313 --> 00:11:41.903
+Or of true and F, where F never finishes.
+
+223
+00:11:42.233 --> 00:11:46.223
+What happens under innermost evaluation, and under outermost?
+
+224
+00:11:50.102 --> 00:11:54.412
+Innermost evaluates F first, and never finishes.
+
+225
+00:11:54.342 --> 00:12:00.612
+Outermost substitutes F unevaluated, gets if true then true else F,
+
+226
+00:12:00.502 --> 00:12:02.252
+and returns true.
+
+227
+00:12:02.262 --> 00:12:05.505
+So in a call-by-value language like M L,
+
+228
+00:12:05.409 --> 00:12:08.119
+or-else can't be written as a function.
+
+229
+00:12:07.995 --> 00:12:10.572
+It has to be built into the language.
+
+230
+00:12:12.467 --> 00:12:15.297
+Renaming a parameter should change nothing.
+
+231
+00:12:15.427 --> 00:12:18.537
+Successor of x equals x plus one,
+
+232
+00:12:18.507 --> 00:12:22.137
+or successor of n equals n plus one:
+
+233
+00:12:22.067 --> 00:12:24.617
+successor of five is six either way.
+
+234
+00:12:25.107 --> 00:12:28.537
+That principle, that bound variables can be renamed,
+
+235
+00:12:28.467 --> 00:12:30.457
+is the basis of lexical scope.
+
+236
+00:12:30.787 --> 00:12:34.537
+But in add-y of x equals x plus y,
+
+237
+00:12:34.467 --> 00:12:36.057
+y isn't a parameter.
+
+238
+00:12:36.387 --> 00:12:38.457
+So which context gives it a value?
+
+239
+00:12:38.867 --> 00:12:44.697
+Lexical scope, or static scope, says: the program text around the declaration.
+
+240
+00:12:45.200 --> 00:12:48.710
+In let val x equals E-one in E-two end,
+
+241
+00:12:49.040 --> 00:12:51.430
+the x after val is a binding.
+
+242
+00:12:51.760 --> 00:12:54.470
+The x's in E-two are within its scope,
+
+243
+00:12:54.360 --> 00:12:55.350
+and they're bound.
+
+244
+00:12:55.600 --> 00:12:57.910
+The x's in E-one are not.
+
+245
+00:12:58.080 --> 00:13:01.750
+So let val x equals two in x plus x,
+
+246
+00:13:01.640 --> 00:13:04.230
+and the same with z, have the same value.
+
+247
+00:13:04.560 --> 00:13:08.310
+And in let val x equals three in let val y equals
+
+248
+00:13:08.320 --> 00:13:11.830
+four in x times x plus y times y,
+
+249
+00:13:11.760 --> 00:13:16.230
+each binding reaches its two uses, and the value is twenty-five.
+
+250
+00:13:16.733 --> 00:13:21.123
+When one name is bound twice, rename the inner binding first,
+
+251
+00:13:21.013 --> 00:13:22.843
+and the scopes become clear.
+
+252
+00:13:22.973 --> 00:13:23.843
+Try it.
+
+253
+00:13:24.013 --> 00:13:29.203
+Let val x equal two, in, let val x equal x plus
+
+254
+00:13:29.133 --> 00:13:31.723
+one, in x times x.
+
+255
+00:13:31.853 --> 00:13:33.123
+What is its value?
+
+256
+00:13:37.004 --> 00:13:38.434
+Nine.
+
+257
+00:13:38.524 --> 00:13:43.154
+Rename the inner x to y: let val y equal x plus
+
+258
+00:13:43.084 --> 00:13:45.874
+one, in y times y.
+
+259
+00:13:45.804 --> 00:13:48.914
+With x equal to two, y is three,
+
+260
+00:13:48.844 --> 00:13:51.234
+and y times y is nine.
+
+261
+00:13:51.733 --> 00:13:56.123
+In let fun f of x equals E-one in E-two,
+
+262
+00:13:56.013 --> 00:13:58.763
+the formal x is visible only in the body,
+
+263
+00:13:58.693 --> 00:13:59.643
+E-one.
+
+264
+00:13:59.733 --> 00:14:03.323
+But f is visible in both E-one and E-two,
+
+265
+00:14:03.253 --> 00:14:06.043
+so a use of f in its own body is a recursive
+
+266
+00:14:05.973 --> 00:14:06.923
+call.
+
+267
+00:14:07.253 --> 00:14:12.203
+Let fun even of x equal: x equals zero or-else even of
+
+268
+00:14:12.213 --> 00:14:14.963
+x minus two, in even of eight.
+
+269
+00:14:15.093 --> 00:14:15.883
+That's true.
+
+270
+00:14:16.133 --> 00:14:19.283
+For odd or negative x, it never stops.
+
+271
+00:14:19.493 --> 00:14:23.403
+And let val x equal two, in let fun f of x
+
+272
+00:14:23.333 --> 00:14:26.003
+equal x plus one, in f of x,
+
+273
+00:14:26.053 --> 00:14:29.403
+binds x twice, and evaluates to three.
+
+274
+00:14:29.733 --> 00:14:32.763
+Functions that call each other must be bound together,
+
+275
+00:14:32.733 --> 00:14:36.443
+with and: even and odd, bound together,
+
+276
+00:14:36.373 --> 00:14:40.763
+give even of twenty-four, true, and odd of twenty-four,
+
+277
+00:14:40.693 --> 00:14:41.563
+false.
+
+278
+00:14:43.467 --> 00:14:46.977
+A type system is a set of rules that gives each expression
+
+279
+00:14:46.907 --> 00:14:50.897
+a type, and rejects any expression it can't give one.
+
+280
+00:14:50.907 --> 00:14:55.097
+Since two is an integer, two plus two is an integer too.
+
+281
+00:14:55.387 --> 00:14:59.537
+M L infers types: two plus two replies,
+
+282
+00:14:59.467 --> 00:15:02.617
+val it equals four, colon int.
+
+283
+00:15:02.907 --> 00:15:05.137
+Each operator has a rule.
+
+284
+00:15:05.067 --> 00:15:08.577
+For plus: if E and F have type int,
+
+285
+00:15:08.507 --> 00:15:10.257
+so does E plus F.
+
+286
+00:15:10.767 --> 00:15:14.197
+At the heart of every type system is the rule for applying
+
+287
+00:15:14.087 --> 00:15:17.557
+a function: if f has type A to B,
+
+288
+00:15:17.527 --> 00:15:21.477
+and a has type A, then f of a has type B.
+
+289
+00:15:21.967 --> 00:15:26.357
+Written in prefix form, plus is a function from int star int
+
+290
+00:15:26.367 --> 00:15:28.837
+to int, applied to a pair.
+
+291
+00:15:29.167 --> 00:15:31.637
+So when are two types equal?
+
+292
+00:15:31.807 --> 00:15:36.037
+Under structural equivalence, a type name equals itself;
+
+293
+00:15:36.007 --> 00:15:39.797
+type expressions are equal if the same constructor is applied to equal
+
+294
+00:15:39.727 --> 00:15:43.957
+types; and a declared name equals what it names.
+
+295
+00:15:44.287 --> 00:15:46.837
+M L uses structural equivalence.
+
+296
+00:15:46.927 --> 00:15:48.917
+So the reply for the quilt a,
+
+297
+00:15:48.927 --> 00:15:53.637
+a texture star direction list list, is the same type as quilt.
+
+298
+00:15:54.133 --> 00:15:58.763
+Plus is overloaded: it's integer addition in two plus two,
+
+299
+00:15:58.693 --> 00:16:02.443
+and real addition in two point oh plus two point oh.
+
+300
+00:16:02.413 --> 00:16:05.883
+Its rule is really two rules, one for int and one for
+
+301
+00:16:05.893 --> 00:16:06.683
+real.
+
+302
+00:16:06.853 --> 00:16:10.763
+Fun add of x and y equals x plus y can't tell
+
+303
+00:16:10.693 --> 00:16:13.403
+from the function alone which plus is meant,
+
+304
+00:16:13.333 --> 00:16:15.643
+so M L picks integer addition.
+
+305
+00:16:15.733 --> 00:16:19.963
+A type anywhere settles it: give add a result type of real,
+
+306
+00:16:19.853 --> 00:16:22.763
+and it becomes real star real to real.
+
+307
+00:16:23.267 --> 00:16:27.097
+A coercion is a conversion that a language inserts on its own.
+
+308
+00:16:27.587 --> 00:16:31.737
+Most languages treat two times three point one four two as two
+
+309
+00:16:31.747 --> 00:16:34.577
+point oh times three point one four two.
+
+310
+00:16:34.867 --> 00:16:38.537
+M L doesn't coerce: it rejects the expression,
+
+311
+00:16:38.467 --> 00:16:41.577
+because times wants two operands of the same type.
+
+312
+00:16:42.147 --> 00:16:46.937
+Conversions are written out: real of two is two point oh.
+
+313
+00:16:46.947 --> 00:16:49.497
+Head of one, two, three is one,
+
+314
+00:16:49.427 --> 00:16:50.377
+an int.
+
+315
+00:16:50.547 --> 00:16:53.177
+Head of a, b, c is a,
+
+316
+00:16:53.107 --> 00:16:53.817
+a string.
+
+317
+00:16:54.307 --> 00:16:57.177
+The type of head is alpha list to alpha,
+
+318
+00:16:57.147 --> 00:16:59.017
+where alpha is a type parameter.
+
+319
+00:16:59.507 --> 00:17:03.337
+Head is polymorphic: it applies to lists of any type.
+
+320
+00:17:05.233 --> 00:17:09.383
+Lisp's list primitives were inspired by F-L-P-L,
+
+321
+00:17:09.273 --> 00:17:14.903
+a list-processing extension of Fortran, and Lisp was designed partly because F-L-P-L
+
+322
+00:17:14.833 --> 00:17:18.423
+had no recursion, and no conditionals inside expressions.
+
+323
+00:17:19.233 --> 00:17:22.103
+M L is in the tradition of Landin's ISWIM,
+
+324
+00:17:22.033 --> 00:17:25.463
+from nineteen sixty-six: If You See What I Mean.
+
+325
+00:17:25.713 --> 00:17:28.983
+Robin Milner created M L in the nineteen-seventies,
+
+326
+00:17:28.913 --> 00:17:33.623
+and the standardization of Standard M L began in nineteen eighty-three.
+
+327
+00:17:33.633 --> 00:17:39.383
+Turner's SASL, K-R-C and Miranda won people over to lazy evaluation,
+
+328
+00:17:39.313 --> 00:17:44.263
+a close kin of outermost evaluation, and Haskell consolidated years of that
+
+329
+00:17:44.393 --> 00:17:45.303
+research.
+
+330
+00:17:45.633 --> 00:17:50.823
+Backus's critique, in nineteen seventy-eight, drew wide attention to the whole field.
+
+331
+00:17:51.333 --> 00:17:55.723
+So: values and operations first, then names for them,
+
+332
+00:17:55.653 --> 00:17:57.003
+and you have a language.
+
+333
+00:17:57.173 --> 00:18:00.083
+Types are sets of values with operations,
+
+334
+00:18:00.053 --> 00:18:02.963
+built by products, lists and functions.
+
+335
+00:18:03.093 --> 00:18:06.443
+Evaluation can go inside out, or outside in.
+
+336
+00:18:06.853 --> 00:18:11.723
+Scope follows from renaming, and type checking from one rule for application.
+
+337
+00:18:12.133 --> 00:18:13.963
+Turn, and sew.
+
