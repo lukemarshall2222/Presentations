@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Refresher","t":0},{"name":"Applying functions","t":42.9},{"name":"Defining functions","t":168.1},{"name":"Clauses and the most general type","t":313.87},{"name":"Higher-order functions","t":459.27},{"name":"Three worked problems","t":669.23},{"name":"Polymorphism and overloading","t":785.3},{"name":"Close","t":909}];

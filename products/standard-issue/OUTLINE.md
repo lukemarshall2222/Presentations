@@ -2012,6 +2012,142 @@ The video is `part5/out/standard-issue-part5.mp4`. It runs 12:46 and was rendere
 
 ---
 
+## Storyboard notes, Part 2 · Functions Are Values (2026-12-10)
+
+The storyboard is `part2/storyboard/index.html`. It has 22 scenes in 8 chapters, with 140 stills. The stills are frames of the video itself: one per narration cue, plus each scene's end state.
+
+| Measure | Time |
+|---|---|
+| Script-based estimate (`node tools/timing.mjs`, 14.3 characters a second) | 15:31 |
+| Real estimate at eleven_v4's 12.3 characters a second (11,581 characters, plus the three 4 s countdowns, scene gaps and chapter bumpers) | about 16:20 |
+
+The Remotion project is `part2/video/`. It is a copy of the series kit `part1/video`, and its node_modules is an APFS clone. No audio has been made.
+
+- `src/sml.ts` and `src/motifs.tsx` are unchanged from Part 1; nothing needed adding.
+- `script.mjs` now exports `TITLE` and `SLUG`.
+- The scenes are in `src/scenes/a.tsx` to `e.tsx`, with Part 2's helpers in `src/scenes/common.tsx`.
+
+### Narration
+
+The narration is written as data in `video/src/script/p1.mjs` (chapters 0–3) and `p2.mjs` (chapters 4–7). It has `{cue}` marks and a `<gap 4>` at each of the three pauses. Spoken forms follow Appendix B and are listed at the top of `script.mjs`:
+- `'c` is "gamma", which Appendix B doesn't list;
+- σ and τ are "sigma" and "tau";
+- `e'` is "e prime";
+- `@` is "at".
+
+The narration runs about 15¾ minutes at 12.3 cps, against the outline's ~21. Every beat's points are present. The worked lines the outline lists are shown on screen and not read out, for example the `local … pi …` declaration and the check exchanges in S0602. One cue was added, `{clash}` in S0102, so the type clash of `not 3` gets a still.
+
+### Values
+
+Every reply, value and type on screen comes from the engine at render time. Wherever a scene draws a value itself (trees, cells, chips, wire labels, the tower), it is taken from the engine or checked against it with `must()`, so a scene throws if a reply changes.
+
+`part2/check/engine-test.ts` runs every phrase Part 2 shows. Run it with `part2/check/run-engine-test.sh`, which bundles it with the esbuild in part2's node_modules. **76 of 76 pass.**
+
+The derived traces are computed by small TypeScript models, each checked against the engine's reply:
+
+| Scene | Trace | Checked against |
+|---|---|---|
+| S0202 | The `fact` nest's arguments 5…0, by stepping `x-1` in the engine until `x=0` | the engine |
+| S0203 | The `fact 1, fact 0, fact ~1, …` stream, from the engine's `n - 1` | the engine |
+| S0302 | `append`'s by-hand unwinding | `append([1,2],[3])` |
+| S0303 | `r`'s walk lengths (0, 1, 2) and `rev`'s one move per element | `r [1,2,3]` and `reverse [1,2,3]` |
+| S0403 | Each element's result | `map twice l` and `map listify l` |
+| S0404 | The value on the wire (10, then 20) | `fourtimes 5` |
+| S0501 | The doubling | `powerset [1,2]` and `powerset [1,2,3]` |
+| S0502 | The call count and distinct sub-counts, from a port of `cc` | 4562 |
+| S0503 | The rod states, from the engine's move list, checked never to put a larger disk on a smaller | the engine's move list |
+| S0602 | The real adder's mantissas and exponents (`1.5 × 2^1 + 1.0 × 2^1 = 1.25 × 2^2`) | `3.0+2.0` |
+| S0603 | The gauge's pass and fail for each type, by running `v = v` | the engine |
+
+### Changes from the per-slide animations
+
+| Scene | Change | Why |
+|---|---|---|
+| S0001 | After the callbacks, a small closing caption appears: *Now: functions · applied · defined · typed · values like any other*. | It matches the narration's last sentence. |
+| S0101 | The infix rewrite shows `op + (e1, e2)` rather than `+ (e1, e2)`. Marker 3 sits between `e` and `e'`. The `append` pair is gathered from two loose `l1`, `l2` tokens. | `op +` is how Standard ML writes `+` applied to a pair, and the engine accepts it. |
+| S0102 | A `{clash}` cue was added. The engine prints the clash location of an application in parentheses: `Type clash in: (not 3)`. | Part 1's engine style, unchanged. |
+| S0102 | `len "abc"` docks on the same bar, relabelled `len : string -> int`, after the `len` plate lands. | |
+| S0103 | The equality column is computed by running `v = v` in the engine for `1`, `"a"`, `(1, true)` and `not`. | |
+| S0201 | The rewrite backspaces `plus` and types `val (x, y) = ` in front of `(4, 5)`, then the body `x+y` becomes `4+5`. The `local … pi …` declaration is shown as an exchange at the end; `fun abs` isn't shown. | `fun abs` is not narrated; space. |
+| S0202 | The Droste nest is drawn as nested frames labelled `fact 5` to `fact 0`; the innermost is solid gold, *stops*. For `f(x) = f(x)`, nine same-size frames recede diagonally and fade. | |
+| S0203 | `new_if`'s reply type, `bool * 'a * 'a -> 'a`, is shown; the outline gives none. The built-in `if` card is `if 0=0 then 1 else 0*fact(0-1)`, evaluated by the engine with the real `fact`, so `fact(~1)` is never called. | |
+| S0301 | Branch labels sit below the branch ends, so the arriving `nil` and `[2,3]` tree stay clear of them. | |
+| S0302 | The *by hand* lines and the examples fade out when the most general type assembles. The type sits mid-screen with its four threads up to the definition line. | |
+| S0303 | Each `append(r t, [h])` is shown as its cells, the new element hovering, a ▲ cursor walking to the end, and a *steps to the end* counter. `rev` shows input and `y` rows with a *steps* counter. | |
+| S0401 | `map` is defined silently in the scene's session, as ML's built-in `map` would be; `map` is only defined on screen in S0403. The dimmed code under the iris is a second copy of the listing. | |
+| S0402 | The engine prints `times : int -> int -> int`; the outline writes `int -> (int -> int)`, the same type. The `twice` card is subtitled *x = 2 inside*. | ML prints no parentheses there. |
+| S0403 | `tile()` mirrors every other copy, so the tiled card is left–right symmetric and the names are laid on top. A nearly transparent backing makes the tile exactly one cell wide. `twice` is defined silently. | |
+| S0404 | The wire labels (`'c`, `'a`, `'b`) are cut from the engine's type for `compose`. | |
+| S0405 | The plate's arrow runs from the tower to the value card. *Can't call itself* is `fn n => … ?(n-1)` with a red dashed reach that fades. The callback nest is six frames under a `fun fact` line. | |
+| S0501 | The second doubling is of `powerset [2,3]`, with a caption. | That is what `powerset [1,2,3]` actually doubles. |
+| S0502 | The call tree's first seven rings are drawn, with labels only on the first ring (`cc(99, 6 kinds)`, `cc(100, 5 kinds)`). Repeated sub-counts flash in shared colours under the blur. The count-up line also shows *calls made: 545,667 for 788 different sub-counts*. | The call count comes from a port of `cc`. |
+| S0503 | The rods sit lower right, tagged *illustration*. The highlighted pair in the reply moves with each move. | |
+| S0601 | The machine is one tall `append` box with three rows passing through it. The crates are counted from the computed lists. | |
+| S0602 | The int adder is a column sum; the real adder shows mantissa and exponent, computed. Both are tagged *illustration*. The cover plate comes back down for `fun plus`, *nothing says which*. | |
+| S0603 | Passing types file into a column right of the gauge. The pebble is CSS, not `bevelAlpha`. The rejection `member(twice, [twice])` is shown from the engine; the narration says it, and the outline's animation doesn't. | `bevelAlpha` stays in S0103. |
+| S0701 | The tower uses value plates (`n = 5`, `l`, `m = 20`) among the function plates. It is centred-right, with the closing line on the left. | |
+
+### Heavy effects as placed
+
+| Effect | Scene | What it shows |
+|---|---|---|
+| `bevelAlpha` | S0103 | The function `not` as a polished pebble; the same pebble shape in miniature marks `bool -> bool` in the equality column |
+| `lightTrail` | S0203 | `fact 1, fact 0, fact ~1, …` streaming downward forever, trails pointing back up |
+| `irisWipe` | S0401 | A circle opening from the `x` in `(x, y)` until it frames `pairwith(x` |
+| `tile` | S0403 | One function card repeated over every element of `[1,2,3,4,5]`, for `twice` and then for `listify` |
+| `radialProgressiveBlur` | S0502 | The outer rings of `cc`'s call tree |
+
+Each is used once, with its outline meaning. The S0603 pebble that catches on the gauge is a plain CSS gradient, not `bevelAlpha`, so the effect stays in one scene.
+
+### Source or outline errors found
+
+None beyond the outline's Appendix A. The engine agrees with every Part 2 reply in the outline, including the corrected `compose` type and the curried `map (fn x => [x]) [1,2,3]`.
+
+One small inconsistency in the outline: its `times` reply is written `int -> (int -> int)`, but ML prints `int -> int -> int`. The engine's form is used.
+
+### Pitfalls found
+
+- **`tile()` copies.** `tile()` repeats the bounding box of the non-transparent pixels and mirrors every other copy. Use a symmetric source, and give it a nearly transparent full-cell backing so the copies line up with the cells. Growing a wrapper's width under `overflow: hidden` reveals the copies one by one without breaking HtmlInCanvas.
+- **`lightTrail`.** It is faint at its defaults. Use intensity about 3, distance about 260 and decay about 0.96, with the direction pointing against the motion (90 for text moving down).
+- **Stills.** Stills fall 16 frames after a cue, so a key moment between cues needs its own cue; `{clash}` was added in S0102.
+- **Rendering under load.** A stills run started as `(… &)` inside a Bash call died with the call. Use a background task instead. With several projects rendering at once, a 7-scene run took about 5 minutes.
+
+## Video notes, Part 2 (2026-12-10)
+
+The final video is `part2/out/standard-issue-part2.mp4`, **15:28**, rendered at concurrency 3. The narration is 15:02, voiced by Clyde on eleven_v4: 11,581 characters at **12.84 characters a second**, a little faster than Part 1's assumed 12.3.
+
+The sidecars are in `part2/out`: `chapters.txt`, `standard-issue-part2.srt` (299 cues) and `thumbnail.png`.
+
+The deck is `part2/deck`:
+- `index.html`, from the Logic Plus Control deck, retitled;
+- `video.mp4`, a hard link to the render;
+- `chapters.js`, `video.json` and `captions.vtt`;
+- `thumb.jpg`.
+
+| Start | Chapter |
+|---|---|
+| 0:00 | Refresher |
+| 0:42 | Applying functions |
+| 2:48 | Defining functions |
+| 5:13 | Clauses and the most general type |
+| 7:39 | Higher-order functions |
+| 11:09 | Three worked problems |
+| 13:05 | Polymorphism and overloading |
+| 15:09 | Close |
+
+- **STT check.** It checked 22 scenes and flagged 2, with lowest similarity 0.893.
+  - S0001 and S0302 were flagged only for the intended "cons … cons" repetition.
+  - The transcripts render "M L" as "ML" or "NL", and "hd"/"tl" as "HD"/"TL". The audio is right, so nothing was regenerated.
+- **Post-voicing fixes.** Real durations left two fixed-length animations short of time:
+  - S0503: the seven Hanoi moves now start 10 frames after the cue, 17 frames apart, so move 7 lands before the scene ends.
+  - S0102: `len "abc"` docks 4 frames after its cue instead of 26, so the output `3` is out before the scene ends.
+
+  Both scenes were restilled. The storyboard was regenerated as voiced.
+- **MP4 check.** I checked frames from the MP4 itself: all three countdowns (S0203, S0303, S0404), each with only the question and the ring on screen; all 22 scene end frames; and one mid-effect frame for each of `bevelAlpha`, `lightTrail`, `irisWipe`, `tile` and `radialProgressiveBlur`. All are correct.
+- **Pitfall.** Under load, `remotion still` for the thumbnail timed out connecting to Chrome. The Thumb composition hadn't changed, so the storyboard's `thumbnail.png` was reused for `out/thumbnail.png` and `deck/thumb.jpg`.
+
+---
+
 ## Appendix A: Corrections and machine checks
 
 ### A.1 Source errors, corrected silently on screen
