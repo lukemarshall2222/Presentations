@@ -282,6 +282,10 @@ CATEGORIES: list[Category] = [
                     [V("the-last-value-written", "The Last Value Written", "Scalars, slices, shared references and boxes, structs and enums; &mut as current, final and id; resolving; final reborrows; why ids are needed (rendered video)", "the-last-value-written")]),
             Chapter("pearlite", "Pearlite", "The language of specs: Rust without effects, plus logic",
                     [V("written-never-run", "Written, Never Run", "Where Pearlite lives, the Rust it keeps, logic-only calls, Int and machine arithmetic, logical equality, implication, quantifiers, final and view (rendered video)", "written-never-run")]),
+            Chapter("logic-functions", "Logic Functions", "Functions for proofs only: recursion, visibility, prophecy, lemmas and laws",
+                    [V("pure-and-total", "Pure and Total", "What #[logic] means, termination and variants, open and opaque, prophetic functions, lemmas and proof by induction, trait laws (rendered video)", "pure-and-total")]),
+            Chapter("views", "Views", "Models of types: View, @ and DeepModel",
+                    [V("seen-from-outside", "Seen From Outside", "The View trait and @, a view for your own type, the standard views, views through references, deep models and their derive, the &'static sizedness workaround (rendered video)", "seen-from-outside")]),
         ],
     ),
     Category(

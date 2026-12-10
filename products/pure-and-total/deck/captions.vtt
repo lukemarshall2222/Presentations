@@ -1,0 +1,630 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:01.990
+Here are three contracts.
+
+2
+00:00:02.040 --> 00:00:06.430
+Each one says the same thing: every element of some sequence is
+
+3
+00:00:06.440 --> 00:00:07.150
+one.
+
+4
+00:00:07.240 --> 00:00:09.150
+And each one says it in full,
+
+5
+00:00:09.080 --> 00:00:11.870
+with the same long for-all line.
+
+6
+00:00:12.040 --> 00:00:13.950
+Specs repeat themselves.
+
+7
+00:00:14.040 --> 00:00:16.150
+In code, you'd write a function.
+
+8
+00:00:16.200 --> 00:00:18.790
+In specs, you write a logic function.
+
+9
+00:00:18.920 --> 00:00:20.910
+Say it once, give it a name,
+
+10
+00:00:20.840 --> 00:00:23.030
+and every contract gets shorter.
+
+11
+00:00:23.160 --> 00:00:28.270
+Here it is: all_ones, a function that only proofs ever call.
+
+12
+00:00:28.767 --> 00:00:30.837
+Logic functions in Creusot.
+
+13
+00:00:31.247 --> 00:00:34.197
+What they are, when their recursion ends,
+
+14
+00:00:34.127 --> 00:00:37.317
+who gets to see their bodies, and the two things they turn
+
+15
+00:00:37.247 --> 00:00:40.117
+into: lemmas and laws.
+
+16
+00:00:42.000 --> 00:00:45.230
+A logic function is marked with the logic attribute.
+
+17
+00:00:45.360 --> 00:00:47.750
+logic_add adds two Ints.
+
+18
+00:00:48.160 --> 00:00:52.390
+It exists only for proofs: it's never compiled into the program,
+
+19
+00:00:52.320 --> 00:00:56.470
+which is why it can take and return mathematical integers and sequences.
+
+20
+00:00:56.640 --> 00:00:58.710
+add_one is ordinary code.
+
+21
+00:00:58.960 --> 00:01:02.470
+Its ensures uses logic_add to say what it computes.
+
+22
+00:01:02.960 --> 00:01:06.790
+The same pattern again: all_ones is the logic function,
+
+23
+00:01:06.800 --> 00:01:09.110
+written with a pearlite! block,
+
+24
+00:01:09.040 --> 00:01:12.310
+and make_ones is the code its contract describes.
+
+25
+00:01:12.800 --> 00:01:16.710
+In exchange, a logic function must be pure and total.
+
+26
+00:01:17.200 --> 00:01:19.630
+Pure: it has no effects.
+
+27
+00:01:19.680 --> 00:01:22.470
+The same arguments always give the same answer.
+
+28
+00:01:22.960 --> 00:01:25.790
+Total: every call has an answer.
+
+29
+00:01:25.840 --> 00:01:29.790
+There's no input it fails on, and no call that runs forever.
+
+30
+00:01:29.920 --> 00:01:33.190
+That second rule is what recursion has to respect.
+
+31
+00:01:33.700 --> 00:01:35.930
+Calls stay on their own side.
+
+32
+00:01:36.020 --> 00:01:39.210
+A logic function calls only logic functions,
+
+33
+00:01:39.140 --> 00:01:42.370
+and program code calls only program code.
+
+34
+00:01:42.660 --> 00:01:45.530
+Ask a logic function to call a vector's len,
+
+35
+00:01:45.460 --> 00:01:48.970
+and Creusot refuses: ordinary code could loop,
+
+36
+00:01:49.060 --> 00:01:50.730
+panic or write.
+
+37
+00:01:50.700 --> 00:01:53.130
+Call a logic function from ordinary code,
+
+38
+00:01:53.020 --> 00:01:57.290
+and it refuses again: a logic function has no compiled form to
+
+39
+00:01:57.220 --> 00:01:58.010
+call.
+
+40
+00:01:59.900 --> 00:02:02.450
+A logic function is a definition.
+
+41
+00:02:02.620 --> 00:02:06.770
+Here's one that promises false, and defines itself as itself.
+
+42
+00:02:07.260 --> 00:02:10.530
+A definition that never finishes could stand for anything,
+
+43
+00:02:10.660 --> 00:02:12.410
+including a proof of false.
+
+44
+00:02:12.540 --> 00:02:14.130
+Does Creusot accept it?
+
+45
+00:02:18.003 --> 00:02:21.073
+It's rejected before any prover sees it:
+
+46
+00:02:20.963 --> 00:02:23.793
+a recursive logic function needs a variant,
+
+47
+00:02:23.683 --> 00:02:26.953
+or an argument that gets structurally smaller.
+
+48
+00:02:27.467 --> 00:02:30.497
+The structural way: match on a value,
+
+49
+00:02:30.427 --> 00:02:32.777
+and recurse only on a part of it.
+
+50
+00:02:32.987 --> 00:02:35.697
+length takes a list of Cons cells.
+
+51
+00:02:35.627 --> 00:02:39.297
+Each call peels off one Cons and passes the rest on,
+
+52
+00:02:39.307 --> 00:02:41.137
+adding one each time.
+
+53
+00:02:41.107 --> 00:02:45.137
+At Nil it returns zero, and the sum comes back up.
+
+54
+00:02:45.067 --> 00:02:48.977
+Creusot checks that every call gets a strictly smaller part of the
+
+55
+00:02:48.947 --> 00:02:50.097
+same argument.
+
+56
+00:02:50.600 --> 00:02:54.670
+When the argument doesn't shrink structurally, give a variant:
+
+57
+00:02:54.560 --> 00:02:59.630
+an expression that strictly decreases with every call and can't decrease forever.
+
+58
+00:02:59.800 --> 00:03:03.550
+In variant_int, x drops by one each call,
+
+59
+00:03:03.440 --> 00:03:06.310
+and the precondition keeps it at zero or more.
+
+60
+00:03:06.440 --> 00:03:08.550
+At zero, it stops.
+
+61
+00:03:08.840 --> 00:03:13.150
+num_of_pos is the realistic case: it counts the positive elements of a
+
+62
+00:03:13.320 --> 00:03:17.710
+slice between i and j, and its variant is j minus i.
+
+63
+00:03:19.600 --> 00:03:24.470
+Inside its module, the prover can unfold a logic function's body.
+
+64
+00:03:24.560 --> 00:03:27.510
+Outside the module, by default, it can't:
+
+65
+00:03:27.440 --> 00:03:29.590
+it sees only the contract.
+
+66
+00:03:29.920 --> 00:03:35.830
+adds_one_closed keeps working out here, because its ensures says what it returns.
+
+67
+00:03:35.920 --> 00:03:39.590
+adds_one_open has no contract, but it's marked open,
+
+68
+00:03:39.520 --> 00:03:42.150
+so outsiders see the body itself.
+
+69
+00:03:42.400 --> 00:03:45.030
+open can take an argument, like pub:
+
+70
+00:03:45.120 --> 00:03:48.870
+open crate, or open super, to say how far the body is
+
+71
+00:03:49.120 --> 00:03:49.590
+shared.
+
+72
+00:03:50.100 --> 00:03:53.930
+Outside the module, which of these lets a proof show that f
+
+73
+00:03:53.860 --> 00:03:55.850
+of two is three?
+
+74
+00:03:55.820 --> 00:04:02.250
+adds_one_closed, adds_one_open, or adds_one_bare, with no contract and no open?
+
+75
+00:04:06.139 --> 00:04:07.649
+The first two.
+
+76
+00:04:07.659 --> 00:04:10.769
+adds_one_bare is just a name out here:
+
+77
+00:04:10.779 --> 00:04:13.329
+nothing is known about it beyond its module.
+
+78
+00:04:13.833 --> 00:04:18.063
+opaque goes further: the body is hidden from everyone,
+
+79
+00:04:18.033 --> 00:04:19.743
+even the rest of the module.
+
+80
+00:04:19.913 --> 00:04:23.103
+With no body at all, written as dead,
+
+81
+00:04:23.033 --> 00:04:26.143
+generate_int is some integer, and nothing more.
+
+82
+00:04:26.633 --> 00:04:30.223
+With a contract, an opaque function is still useful:
+
+83
+00:04:30.153 --> 00:04:32.383
+the body is hidden from every caller,
+
+84
+00:04:32.313 --> 00:04:35.583
+and used only to prove the function's own ensures.
+
+85
+00:04:35.753 --> 00:04:38.383
+So an opaque function can have a contract.
+
+86
+00:04:38.713 --> 00:04:40.863
+That's how lemmas are usually written.
+
+87
+00:04:42.767 --> 00:04:46.277
+A borrow you can write through carries a final value:
+
+88
+00:04:46.167 --> 00:04:49.317
+the last value it will hold, read with the caret.
+
+89
+00:04:49.647 --> 00:04:52.277
+A contract talks about the whole call,
+
+90
+00:04:52.207 --> 00:04:54.717
+so it can read that future value safely.
+
+91
+00:04:54.847 --> 00:04:58.837
+A snapshot can't: a snapshot captures a value now,
+
+92
+00:04:58.727 --> 00:05:00.837
+and the final value isn't there yet.
+
+93
+00:05:01.333 --> 00:05:05.003
+So a logic function that uses the caret has to say so.
+
+94
+00:05:05.333 --> 00:05:10.123
+Without the modifier, Creusot rejects it: it called a prophetic function in
+
+95
+00:05:10.013 --> 00:05:11.923
+a plain logic context.
+
+96
+00:05:12.053 --> 00:05:15.003
+Mark it logic prophetic, and it compiles.
+
+97
+00:05:15.333 --> 00:05:18.763
+Contracts can call it, and so can other prophetic functions.
+
+98
+00:05:19.093 --> 00:05:22.123
+Snapshots and ordinary logic functions can't.
+
+99
+00:05:24.033 --> 00:05:27.463
+A lemma is a logic function you keep for its contract,
+
+100
+00:05:27.393 --> 00:05:28.663
+not its value.
+
+101
+00:05:28.833 --> 00:05:31.383
+add_gt_zero returns nothing.
+
+102
+00:05:31.713 --> 00:05:35.303
+Its precondition is x plus y greater than zero,
+
+103
+00:05:35.193 --> 00:05:38.983
+and its postcondition is that x or y is positive.
+
+104
+00:05:39.073 --> 00:05:42.343
+Wherever you call it with arguments that meet the precondition,
+
+105
+00:05:42.273 --> 00:05:44.623
+the postcondition becomes known for them.
+
+106
+00:05:44.753 --> 00:05:47.263
+This one proves with an empty body.
+
+107
+00:05:47.473 --> 00:05:50.103
+A body can also guide the prover:
+
+108
+00:05:50.113 --> 00:05:52.023
+here, it splits the cases.
+
+109
+00:05:52.533 --> 00:05:56.443
+From program code, you call a lemma inside snapshot,
+
+110
+00:05:56.373 --> 00:05:58.363
+where it costs nothing at run time.
+
+111
+00:05:58.693 --> 00:06:02.363
+Here, the lemma says the count of positive elements goes up by
+
+112
+00:06:02.373 --> 00:06:04.043
+one at a positive element.
+
+113
+00:06:04.373 --> 00:06:07.323
+The next proof_assert! can now use that fact.
+
+114
+00:06:07.833 --> 00:06:12.543
+Some facts need induction, and provers don't do induction on their own.
+
+115
+00:06:13.113 --> 00:06:15.903
+A recursive lemma is an induction proof,
+
+116
+00:06:15.913 --> 00:06:17.343
+written as a function.
+
+117
+00:06:17.513 --> 00:06:21.463
+This one says the count of positive elements never decreases as the
+
+118
+00:06:21.353 --> 00:06:22.463
+range grows.
+
+119
+00:06:22.953 --> 00:06:27.423
+Each recursive call is one step: from j to j plus one.
+
+120
+00:06:27.753 --> 00:06:30.863
+When j reaches k, the base case holds,
+
+121
+00:06:30.753 --> 00:06:33.583
+and the facts come back down, step by step.
+
+122
+00:06:33.913 --> 00:06:37.423
+The variant, k minus j, is what makes it a proof and
+
+123
+00:06:37.353 --> 00:06:38.143
+not a loop.
+
+124
+00:06:38.393 --> 00:06:42.303
+And because it's opaque, callers see only its ensures.
+
+125
+00:06:42.800 --> 00:06:46.070
+Traits often promise more than their types can say.
+
+126
+00:06:46.560 --> 00:06:49.670
+A lemma inside a trait writes the promise down.
+
+127
+00:06:50.240 --> 00:06:54.150
+Commutative has an operation, op, and a lemma:
+
+128
+00:06:54.080 --> 00:06:57.670
+op of a and b equals op of b and a.
+
+129
+00:06:58.080 --> 00:07:01.590
+Every implementation then owes a proof of that lemma.
+
+130
+00:07:03.500 --> 00:07:06.690
+Here, commutative is an ordinary lemma.
+
+131
+00:07:06.860 --> 00:07:11.490
+This function computes x op y, then asserts that it equals y
+
+132
+00:07:11.420 --> 00:07:12.570
+op x.
+
+133
+00:07:12.700 --> 00:07:14.370
+Does the assertion prove?
+
+134
+00:07:18.259 --> 00:07:19.929
+Not on its own.
+
+135
+00:07:19.859 --> 00:07:21.929
+The lemma has to be called first,
+
+136
+00:07:21.859 --> 00:07:24.249
+to bring the fact into the proof.
+
+137
+00:07:24.179 --> 00:07:26.249
+With the call, it proves.
+
+138
+00:07:26.733 --> 00:07:29.443
+Mark the lemma as a law instead.
+
+139
+00:07:29.613 --> 00:07:33.603
+Now, whenever op is used, the law comes along with it,
+
+140
+00:07:33.493 --> 00:07:36.563
+and the assertion proves with no call at all.
+
+141
+00:07:36.893 --> 00:07:38.123
+Three rules.
+
+142
+00:07:38.253 --> 00:07:41.283
+A law takes no generic parameters of its own.
+
+143
+00:07:41.373 --> 00:07:45.283
+An implementation may repeat the law attribute or leave it off,
+
+144
+00:07:45.213 --> 00:07:49.003
+and leaving it off stops the autoloading for that implementation.
+
+145
+00:07:49.133 --> 00:07:53.203
+And an implementation can't add a law the trait doesn't have.
+
+146
+00:07:55.100 --> 00:07:56.850
+So, the modifiers.
+
+147
+00:07:57.260 --> 00:08:00.290
+With none, a body is visible in its module.
+
+148
+00:08:00.620 --> 00:08:02.490
+open shares it further.
+
+149
+00:08:02.620 --> 00:08:07.250
+opaque hides it from everyone, except the proof of its own contract.
+
+150
+00:08:07.220 --> 00:08:11.410
+prophetic may read final values, but not from a snapshot.
+
+151
+00:08:11.340 --> 00:08:14.850
+And law marks a trait lemma that loads itself.
+
+152
+00:08:14.820 --> 00:08:18.050
+Three more exist for special cases: sealed,
+
+153
+00:08:18.220 --> 00:08:20.210
+inline and indirect.
+
+154
+00:08:20.100 --> 00:08:23.170
+A logic function is a definition: pure,
+
+155
+00:08:23.100 --> 00:08:26.210
+total, and only as visible as you make it.
+
+156
+00:08:26.140 --> 00:08:28.770
+Give it a contract and no interesting value,
+
+157
+00:08:28.700 --> 00:08:29.970
+and it's a lemma.
+

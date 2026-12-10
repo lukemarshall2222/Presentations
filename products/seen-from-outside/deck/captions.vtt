@@ -1,0 +1,606 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.030
+Here's a stack, for example.
+
+2
+00:00:02.360 --> 00:00:05.550
+It keeps its elements in a vector called items,
+
+3
+00:00:05.480 --> 00:00:07.070
+and that field is private.
+
+4
+00:00:07.640 --> 00:00:10.110
+Now picture a paper screen in front of it,
+
+5
+00:00:10.040 --> 00:00:11.230
+with a lamp behind.
+
+6
+00:00:11.720 --> 00:00:14.750
+What reaches the screen is the stack's shadow:
+
+7
+00:00:14.680 --> 00:00:16.550
+three elements in a row.
+
+8
+00:00:16.840 --> 00:00:19.310
+So how do you write the contract for push?
+
+9
+00:00:19.800 --> 00:00:22.990
+Callers can't see items, and they shouldn't have to.
+
+10
+00:00:23.160 --> 00:00:26.430
+Whether it's a vector, a linked list or an array is your
+
+11
+00:00:26.360 --> 00:00:26.990
+business.
+
+12
+00:00:27.400 --> 00:00:30.430
+What a caller needs is what the stack means:
+
+13
+00:00:30.320 --> 00:00:32.030
+a sequence of elements.
+
+14
+00:00:32.120 --> 00:00:34.510
+The shadow is all they ever see.
+
+15
+00:00:35.000 --> 00:00:36.710
+Seen from outside.
+
+16
+00:00:36.840 --> 00:00:39.110
+Views as models of types.
+
+17
+00:00:39.240 --> 00:00:42.670
+First the trait behind them, then a view of your own,
+
+18
+00:00:42.600 --> 00:00:44.590
+then the views you get for free,
+
+19
+00:00:44.520 --> 00:00:47.230
+and last, a deeper kind of model.
+
+20
+00:00:49.133 --> 00:00:53.683
+In Creusot, a type's logical model comes from a trait called View.
+
+21
+00:00:54.013 --> 00:00:56.883
+It has an associated type, the view type,
+
+22
+00:00:56.813 --> 00:01:00.643
+and one method, view, that maps a value to it.
+
+23
+00:01:00.653 --> 00:01:04.563
+view is a logic function, so it only ever runs in proofs.
+
+24
+00:01:04.453 --> 00:01:08.483
+In a spec, x followed by an at sign means x dot
+
+25
+00:01:08.493 --> 00:01:09.523
+view.
+
+26
+00:01:09.453 --> 00:01:12.003
+That's the at sign you've seen on vectors.
+
+27
+00:01:11.933 --> 00:01:15.603
+It lights the lamp, and the screen shows the value's view:
+
+28
+00:01:15.533 --> 00:01:20.883
+a vector of three u32s becomes a sequence of three u32s.
+
+29
+00:01:20.893 --> 00:01:22.483
+Notice what the elements are.
+
+30
+00:01:22.573 --> 00:01:27.443
+A view is shallow: the sequence still holds the u32s themselves,
+
+31
+00:01:27.373 --> 00:01:29.363
+not some deeper version of them.
+
+32
+00:01:31.267 --> 00:01:33.577
+Here's a view for a type of your own.
+
+33
+00:01:33.747 --> 00:01:37.897
+MyPair has two fields, and its view type is a plain pair.
+
+34
+00:01:38.067 --> 00:01:41.097
+The view function returns the two fields as a tuple.
+
+35
+00:01:41.427 --> 00:01:44.697
+Then a constructor can promise that the view of its result is
+
+36
+00:01:44.627 --> 00:01:46.577
+the pair of its arguments.
+
+37
+00:01:46.867 --> 00:01:50.297
+One correction to this example as it's usually printed:
+
+38
+00:01:50.227 --> 00:01:53.657
+a struct with named fields is built with its field names in
+
+39
+00:01:53.587 --> 00:01:56.057
+braces, not with parentheses.
+
+40
+00:01:56.567 --> 00:01:57.757
+Back to the stack.
+
+41
+00:01:58.087 --> 00:02:00.637
+Its view type is a sequence of T,
+
+42
+00:02:00.527 --> 00:02:03.077
+and its view is the view of items.
+
+43
+00:02:03.207 --> 00:02:06.797
+That body sits inside the module, which can see the field.
+
+44
+00:02:07.127 --> 00:02:11.437
+From outside the module, the stack has no visible insides at all,
+
+45
+00:02:11.407 --> 00:02:12.477
+only its edges.
+
+46
+00:02:12.727 --> 00:02:15.837
+What callers get are the contracts pinned to the wall.
+
+47
+00:02:16.247 --> 00:02:19.357
+new promises that the view is the empty sequence.
+
+48
+00:02:19.607 --> 00:02:23.117
+And push promises that the view of the final value is the
+
+49
+00:02:23.127 --> 00:02:25.517
+current view with x added at the end.
+
+50
+00:02:25.847 --> 00:02:29.757
+That's what snoc means: one element added at the end.
+
+51
+00:02:30.267 --> 00:02:31.457
+One to try.
+
+52
+00:02:31.867 --> 00:02:36.097
+Outside the module, make a new stack and push five onto it.
+
+53
+00:02:36.267 --> 00:02:39.297
+Can a client prove that the view's length is one?
+
+54
+00:02:43.171 --> 00:02:44.441
+It can.
+
+55
+00:02:44.371 --> 00:02:48.601
+new says the view starts empty, and push says it gains one
+
+56
+00:02:48.531 --> 00:02:49.641
+element.
+
+57
+00:02:49.571 --> 00:02:51.281
+No field was needed.
+
+58
+00:02:51.171 --> 00:02:53.081
+The wall never opens.
+
+59
+00:02:54.967 --> 00:02:57.597
+Most types you'll use already have a view.
+
+60
+00:02:57.927 --> 00:03:02.077
+Every integer type, from u8 up to i128,
+
+61
+00:03:02.007 --> 00:03:04.957
+views as Int, the unbounded integer.
+
+62
+00:03:05.367 --> 00:03:08.677
+That's why adding one to a view never overflows.
+
+63
+00:03:08.807 --> 00:03:12.237
+A char views as Int too: its code point.
+
+64
+00:03:12.327 --> 00:03:15.357
+A NonZero views as whatever its integer does.
+
+65
+00:03:15.607 --> 00:03:19.037
+And a String or a string slice views as a sequence of
+
+66
+00:03:18.967 --> 00:03:19.917
+chars.
+
+67
+00:03:20.433 --> 00:03:22.743
+Containers become sequences.
+
+68
+00:03:22.833 --> 00:03:26.743
+A Vec, a slice, an array and a VecDeque all view
+
+69
+00:03:26.673 --> 00:03:28.503
+as a Seq of their elements.
+
+70
+00:03:28.593 --> 00:03:31.183
+A Box views as whatever it holds.
+
+71
+00:03:31.233 --> 00:03:33.783
+A HashMap views as a finite map,
+
+72
+00:03:33.673 --> 00:03:36.143
+and a HashSet as a finite set.
+
+73
+00:03:36.273 --> 00:03:39.623
+Notice the keys: they're kept as their deep model.
+
+74
+00:03:39.713 --> 00:03:40.743
+More on that soon.
+
+75
+00:03:41.073 --> 00:03:44.543
+And bool, Option and tuples have no view at all.
+
+76
+00:03:44.593 --> 00:03:48.103
+They're already logical values, so there's nothing to translate.
+
+77
+00:03:48.600 --> 00:03:50.310
+What about references?
+
+78
+00:03:50.360 --> 00:03:53.030
+There's no view for a reference itself.
+
+79
+00:03:53.160 --> 00:03:55.950
+But the at sign is written as a method call,
+
+80
+00:03:55.880 --> 00:03:59.230
+and Rust follows references for method calls automatically.
+
+81
+00:03:59.560 --> 00:04:01.950
+So on a shared reference to a slice,
+
+82
+00:04:01.880 --> 00:04:04.990
+or a borrow of a Vec, the view is the view of
+
+83
+00:04:04.920 --> 00:04:06.390
+what it points at.
+
+84
+00:04:06.680 --> 00:04:09.550
+Here's v, a borrow you can write through,
+
+85
+00:04:09.520 --> 00:04:11.630
+pointing at a Vec of u32s.
+
+86
+00:04:12.120 --> 00:04:15.310
+What is v's view, and how would you write the vector as
+
+87
+00:04:15.200 --> 00:04:17.070
+it is when the borrow ends?
+
+88
+00:04:20.966 --> 00:04:26.156
+v's view is the current contents, a sequence of u32s.
+
+89
+00:04:26.086 --> 00:04:29.196
+The contents at the end are the view of the final value
+
+90
+00:04:29.126 --> 00:04:30.556
+of v.
+
+91
+00:04:30.526 --> 00:04:34.556
+Vec's own push uses both: the view of the final value is
+
+92
+00:04:34.486 --> 00:04:37.916
+the current view, with one element added at the end.
+
+93
+00:04:39.800 --> 00:04:42.550
+A view doesn't have to look like the fields.
+
+94
+00:04:42.680 --> 00:04:47.070
+Here's a struct from Creusot's tests with a single i32 field,
+
+95
+00:04:47.000 --> 00:04:48.670
+a, set to three.
+
+96
+00:04:48.840 --> 00:04:53.390
+Its view is a whole function, from integers to zero or one:
+
+97
+00:04:53.320 --> 00:04:56.190
+one for every i from zero up to a,
+
+98
+00:04:56.120 --> 00:04:57.950
+and zero everywhere else.
+
+99
+00:04:58.040 --> 00:05:00.590
+And this view is opaque and trusted.
+
+100
+00:05:00.760 --> 00:05:04.430
+It isn't computed; it's declared by its postcondition.
+
+101
+00:05:04.520 --> 00:05:07.950
+That's a promise, and a trusted promise has to be right.
+
+102
+00:05:08.360 --> 00:05:12.270
+With that model, incrementing a just sets the function to one at
+
+103
+00:05:12.200 --> 00:05:13.550
+the old value of a.
+
+104
+00:05:13.880 --> 00:05:17.870
+What matters is choosing the model that makes the contracts simple.
+
+105
+00:05:19.767 --> 00:05:22.477
+So far, every view has been shallow.
+
+106
+00:05:22.967 --> 00:05:25.837
+Take a vector of vectors of u32s.
+
+107
+00:05:26.167 --> 00:05:28.717
+Its view is a sequence of vectors:
+
+108
+00:05:28.607 --> 00:05:31.837
+the outline of the panes, but not what's in them.
+
+109
+00:05:32.007 --> 00:05:34.797
+Its deep model goes all the way down:
+
+110
+00:05:34.727 --> 00:05:36.877
+a sequence of sequences of Ints.
+
+111
+00:05:37.367 --> 00:05:41.917
+Equality, ordering and hashing compare contents all the way down,
+
+112
+00:05:41.847 --> 00:05:45.197
+so their specs need a model that goes all the way down.
+
+113
+00:05:45.127 --> 00:05:47.197
+That's what the deep model is for.
+
+114
+00:05:47.700 --> 00:05:50.010
+Here's how the standard library uses it.
+
+115
+00:05:50.420 --> 00:05:56.290
+PartialEq's eq is specified as equality of the two deep models.
+
+116
+00:05:56.420 --> 00:06:00.570
+And binary search requires the slice's deep model to be sorted,
+
+117
+00:06:00.500 --> 00:06:03.210
+and compares deep models to find its answer.
+
+118
+00:06:03.700 --> 00:06:06.250
+You don't have to write a deep model by hand.
+
+119
+00:06:06.420 --> 00:06:07.450
+You can derive it.
+
+120
+00:06:07.780 --> 00:06:11.050
+For a struct Foo with a u32 field,
+
+121
+00:06:10.980 --> 00:06:14.170
+bar, the derive generates a twin struct,
+
+122
+00:06:14.100 --> 00:06:19.130
+FooDeepModel, where bar is an Int: each field replaced by its own
+
+123
+00:06:19.060 --> 00:06:20.050
+deep model.
+
+124
+00:06:20.180 --> 00:06:23.210
+Ask for the logical orderings on the generated type,
+
+125
+00:06:23.140 --> 00:06:26.650
+as this Point does, and the type can be sorted and searched
+
+126
+00:06:26.580 --> 00:06:28.010
+with full specs.
+
+127
+00:06:28.500 --> 00:06:29.690
+One to try.
+
+128
+00:06:30.100 --> 00:06:32.330
+Derive a deep model for a Score,
+
+129
+00:06:32.220 --> 00:06:36.250
+for example, with a String name and u32 points.
+
+130
+00:06:36.420 --> 00:06:39.050
+What type is points in the deep model?
+
+131
+00:06:42.946 --> 00:06:46.696
+Int: the deep model of a u32.
+
+132
+00:06:46.626 --> 00:06:49.496
+And name becomes a sequence of chars.
+
+133
+00:06:51.400 --> 00:06:52.670
+One snag.
+
+134
+00:06:53.160 --> 00:06:57.630
+Rust requires a function's return type, and an associated type like the
+
+135
+00:06:57.560 --> 00:07:00.910
+view type, to have a size known at compile time.
+
+136
+00:07:01.320 --> 00:07:04.990
+A slice or a string slice has no fixed size,
+
+137
+00:07:04.920 --> 00:07:08.350
+and neither does a generic type that might be unsized,
+
+138
+00:07:08.280 --> 00:07:11.430
+so a logic function can't simply return one.
+
+139
+00:07:11.640 --> 00:07:15.790
+The workaround is to return a static shared reference to it instead.
+
+140
+00:07:16.120 --> 00:07:18.990
+In Rust, that's a pointer with a known size.
+
+141
+00:07:19.240 --> 00:07:22.270
+And in logic, a shared reference is its value,
+
+142
+00:07:22.240 --> 00:07:24.030
+so nothing changes in the proof.
+
+143
+00:07:24.520 --> 00:07:28.990
+Creusot's own tests do exactly this, with a comment calling it a
+
+144
+00:07:28.920 --> 00:07:29.710
+hack.
+
+145
+00:07:31.600 --> 00:07:32.230
+So.
+
+146
+00:07:32.160 --> 00:07:35.350
+A view, written with the at sign,
+
+147
+00:07:35.280 --> 00:07:39.030
+is what a value means: shallow, and made for specs.
+
+148
+00:07:39.440 --> 00:07:42.790
+A deep model is the same idea all the way down,
+
+149
+00:07:42.720 --> 00:07:45.350
+for equality, ordering and hashing.
+
+150
+00:07:45.520 --> 00:07:48.070
+Specify a type by what it represents.
+
+151
+00:07:48.320 --> 00:07:51.830
+Callers reason about that, and never see your fields.
+
