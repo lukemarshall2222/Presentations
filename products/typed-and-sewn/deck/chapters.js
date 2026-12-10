@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"Exploring a list","t":68.5},{"name":"Declaring functions by cases","t":202.37},{"name":"Functions as first-class values","t":348.87},{"name":"Implicit types","t":512.03},{"name":"Datatypes","t":584.27},{"name":"Exceptions","t":717},{"name":"A little language, built in ML","t":828.53},{"name":"Close","t":957.27}];

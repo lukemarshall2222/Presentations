@@ -404,6 +404,8 @@ CATEGORIES: list[Category] = [
                      V("everything-is-an-object", "Everything Is an Object", "A prime sieve of C++ objects, subtypes; private base classes and the privacy principle; Smalltalk: everything an object, message syntax, blocks, self and super (rendered video, part 2 of 2)", "the-receiver-decides/part2")]),
             Chapter("ch8", "Chapter 8", "Elements of functional programming",
                     [V("turn-and-sew", "Turn and Sew", "Little Quilt (values, turn and sew, expressions, functions, let and val); types as values and operations, products, lists and functions; ML types and datatypes; recursion; innermost vs outermost evaluation and short circuits; lexical scope; type inference, structural equivalence, overloading, coercion, polymorphism (rendered video)", "turn-and-sew")]),
+            Chapter("ch9", "Chapter 9", "Functional programming in a typed language",
+                    [V("typed-and-sewn", "Typed and Sewn", "ML lists, append and reverse, winding and unwinding; declaring functions by cases and patterns; map, remove_if, reduce, anonymous functions; type inference and parametric polymorphism; datatypes, trees, symbolic differentiation; exceptions and handlers; Little Quilt implemented in ML (rendered video)", "typed-and-sewn")]),
         ],
     ),
     Category(
