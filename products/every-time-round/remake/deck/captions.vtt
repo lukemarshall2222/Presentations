@@ -1,0 +1,934 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.230
+Here's a function that adds up the whole numbers from one to
+
+2
+00:00:03.400 --> 00:00:04.350
+n, with a loop.
+
+3
+00:00:04.920 --> 00:00:07.950
+And here's a test: sum up to four should be ten,
+
+4
+00:00:08.520 --> 00:00:11.710
+because one plus two plus three plus four is ten.
+
+5
+00:00:12.280 --> 00:00:12.590
+It passes.
+
+6
+00:00:13.480 --> 00:00:15.070
+But a test checks one input.
+
+7
+00:00:15.720 --> 00:00:18.750
+A contract can say what the answer is for every n at
+
+8
+00:00:18.760 --> 00:00:20.910
+once, and Creu-zoh can prove it.
+
+9
+00:00:21.480 --> 00:00:23.550
+This time, though, the function has a loop.
+
+10
+00:00:24.200 --> 00:00:25.790
+Before a prover can check a loop,
+
+11
+00:00:26.120 --> 00:00:29.950
+it needs one more ingredient, and that ingredient is what this video
+
+12
+00:00:30.160 --> 00:00:30.430
+is about.
+
+13
+00:00:31.567 --> 00:00:33.557
+In this video we'll prove that loop.
+
+14
+00:00:34.127 --> 00:00:36.917
+We'll write its contract, decide what to do about overflow,
+
+15
+00:00:37.887 --> 00:00:41.597
+find the invariant the loop needs, read the goals the prover gets
+
+16
+00:00:41.607 --> 00:00:44.437
+stuck on, and finally switch to a for loop.
+
+17
+00:00:46.800 --> 00:00:48.710
+First, a quick recap of contracts.
+
+18
+00:00:49.760 --> 00:00:52.070
+A contract sits above a function as attributes.
+
+19
+00:00:53.120 --> 00:00:56.790
+Requires is the precondition: what every caller must promise.
+
+20
+00:00:57.680 --> 00:01:01.430
+Ensures is the postcondition: what the function promises back,
+
+21
+00:01:02.040 --> 00:01:04.350
+where result stands for the value returned.
+
+22
+00:01:05.120 --> 00:01:06.870
+The at sign is the view operator.
+
+23
+00:01:07.680 --> 00:01:10.470
+It turns a machine integer into a mathematical integer,
+
+24
+00:01:11.040 --> 00:01:13.750
+an Int, which has no ceiling and never overflows,
+
+25
+00:01:14.720 --> 00:01:16.550
+so a contract's arithmetic is exact.
+
+26
+00:01:17.440 --> 00:01:22.150
+And when cargo creu-zoh succeeds, the postcondition holds for every input the
+
+27
+00:01:22.280 --> 00:01:23.030
+precondition allows.
+
+28
+00:01:25.733 --> 00:01:27.403
+So what should the contract say?
+
+29
+00:01:28.293 --> 00:01:31.003
+Adding up one to n gives the triangular numbers.
+
+30
+00:01:31.813 --> 00:01:34.363
+Stack one dot, then two, then three,
+
+31
+00:01:34.853 --> 00:01:37.403
+then four, and you get a triangle of ten dots.
+
+32
+00:01:38.213 --> 00:01:39.723
+Put a second copy next to it,
+
+33
+00:01:39.893 --> 00:01:42.443
+upside down, and the two together make a rectangle,
+
+34
+00:01:43.173 --> 00:01:45.043
+four by five: twenty dots.
+
+35
+00:01:45.653 --> 00:01:47.363
+So the triangle is half of that.
+
+36
+00:01:47.973 --> 00:01:51.083
+In general, the sum is n times n plus one,
+
+37
+00:01:51.413 --> 00:01:51.883
+over two.
+
+38
+00:01:52.453 --> 00:01:55.043
+And since either n or n plus one is even,
+
+39
+00:01:55.493 --> 00:01:56.763
+that's always a whole number.
+
+40
+00:01:57.900 --> 00:02:01.570
+So the postcondition says: the result, viewed as an Int,
+
+41
+00:02:02.100 --> 00:02:04.810
+equals n times n plus one, over two,
+
+42
+00:02:05.340 --> 00:02:06.370
+all in exact arithmetic.
+
+43
+00:02:07.820 --> 00:02:11.490
+Running cargo creu-zoh with only equals coma just compiles.
+
+44
+00:02:12.380 --> 00:02:14.530
+That's a quick way to check the contract is well-formed:
+
+45
+00:02:15.420 --> 00:02:18.290
+it typechecks, and it refers to things that exist.
+
+46
+00:02:18.780 --> 00:02:20.370
+But the full run fails.
+
+47
+00:02:20.700 --> 00:02:23.010
+As it stands, the contract is too naive.
+
+48
+00:02:24.167 --> 00:02:25.917
+Before fixing it, a question.
+
+49
+00:02:26.807 --> 00:02:29.197
+Why can't this contract be proved as it stands?
+
+50
+00:02:33.806 --> 00:02:34.516
+Because of overflow.
+
+51
+00:02:35.646 --> 00:02:39.076
+sum is a u-sixty-four, and for a big enough n,
+
+52
+00:02:39.486 --> 00:02:41.956
+the true sum is larger than the biggest u-sixty-four.
+
+53
+00:02:43.326 --> 00:02:47.956
+Then sum plus equals i overflows, and the function never returns that
+
+54
+00:02:48.046 --> 00:02:48.196
+answer.
+
+55
+00:02:49.166 --> 00:02:51.116
+The cutoff is just over six billion:
+
+56
+00:02:51.886 --> 00:02:53.596
+n can be at most six billion,
+
+57
+00:02:54.073 --> 00:02:58.196
+seventy-four million, nine hundred and ninety-nine before the sum stops fitting.
+
+58
+00:03:00.800 --> 00:03:01.990
+There are several ways out.
+
+59
+00:03:02.560 --> 00:03:05.350
+The simplest is a precondition that keeps n small:
+
+60
+00:03:06.240 --> 00:03:07.590
+say, n below a thousand.
+
+61
+00:03:08.480 --> 00:03:10.950
+That rules out overflow with lots of room to spare.
+
+62
+00:03:11.720 --> 00:03:14.710
+But it also turns away nearly every input that would have worked
+
+63
+00:03:14.880 --> 00:03:18.070
+fine: everything from a thousand up to six billion.
+
+64
+00:03:19.300 --> 00:03:23.530
+The second way is exact: require that the answer itself fits.
+
+65
+00:03:24.500 --> 00:03:26.570
+n times n plus one, over two,
+
+66
+00:03:27.060 --> 00:03:28.890
+must be at most the largest u-sixty-four.
+
+67
+00:03:30.580 --> 00:03:33.050
+Now every n whose answer fits is allowed,
+
+68
+00:03:33.380 --> 00:03:34.330
+and only those.
+
+69
+00:03:35.060 --> 00:03:37.290
+Notice the precondition is written with views.
+
+70
+00:03:37.700 --> 00:03:42.810
+The multiplication happens on mathematical integers, so the check itself can't overflow.
+
+71
+00:03:43.460 --> 00:03:44.730
+This is the version we'll keep.
+
+72
+00:03:45.467 --> 00:03:47.937
+The other two ways change what the function promises.
+
+73
+00:03:48.987 --> 00:03:53.217
+One allows overflow, and says so: the result is the true sum,
+
+74
+00:03:53.627 --> 00:03:54.817
+modulo two to the sixty-four.
+
+75
+00:03:55.947 --> 00:03:58.817
+The other gives the result a type big enough for any answer:
+
+76
+00:03:59.547 --> 00:03:59.937
+a u-one-twenty-eight.
+
+77
+00:04:01.867 --> 00:04:03.057
+One detail in that modulus.
+
+78
+00:04:03.867 --> 00:04:09.057
+It's u-sixty-four max, viewed, plus one, so the addition happens on Ints.
+
+79
+00:04:09.867 --> 00:04:12.177
+Without the view it would be u-sixty-four arithmetic,
+
+80
+00:04:12.987 --> 00:04:15.457
+where max plus one wraps around to zero.
+
+81
+00:04:16.267 --> 00:04:18.577
+So, with the loop exactly as it is,
+
+82
+00:04:19.147 --> 00:04:21.217
+which of these four can actually be proved?
+
+83
+00:04:25.828 --> 00:04:26.778
+Only the two preconditions.
+
+84
+00:04:28.095 --> 00:04:31.738
+For the wrapping contract, the body still uses a plain plus equals,
+
+85
+00:04:32.548 --> 00:04:35.018
+and Creu-zoh checks every plain addition for overflow,
+
+86
+00:04:35.908 --> 00:04:38.498
+so the body has to use wrapping add instead.
+
+87
+00:04:39.001 --> 00:04:41.818
+And the u-one-twenty-eight version doesn't even compile:
+
+88
+00:04:42.388 --> 00:04:47.098
+sum becomes a u-one-twenty-eight, and Rust won't add a u-sixty-four to it.
+
+89
+00:04:47.748 --> 00:04:49.418
+sum has to be declared as a u-one-twenty-eight,
+
+90
+00:04:50.655 --> 00:04:52.538
+and each i converted as it's added.
+
+91
+00:04:53.268 --> 00:04:55.018
+A contract describes the code.
+
+92
+00:04:55.588 --> 00:04:56.618
+It doesn't change it.
+
+93
+00:04:58.933 --> 00:05:00.443
+Say we keep the exact bound.
+
+94
+00:05:01.253 --> 00:05:05.403
+The contract is now true, but cargo creu-zoh still can't prove it.
+
+95
+00:05:05.973 --> 00:05:07.243
+The problem is the loop.
+
+96
+00:05:07.973 --> 00:05:10.683
+A prover can't run the loop for every possible n;
+
+97
+00:05:11.333 --> 00:05:13.483
+it needs a summary of what the loop keeps true.
+
+98
+00:05:14.333 --> 00:05:16.203
+That summary is called a loop invariant:
+
+99
+00:05:17.253 --> 00:05:18.843
+a fact that holds when the loop starts,
+
+100
+00:05:19.493 --> 00:05:22.123
+and still holds after every pass through the body.
+
+101
+00:05:22.773 --> 00:05:25.643
+If it holds on entry, and each pass preserves it,
+
+102
+00:05:26.133 --> 00:05:29.403
+then it holds on exit too, however many passes there were.
+
+103
+00:05:30.053 --> 00:05:32.763
+And that is all the prover gets to know about the loop.
+
+104
+00:05:33.733 --> 00:05:37.563
+Here's a first invariant, written as an attribute just above the while:
+
+105
+00:05:38.573 --> 00:05:39.963
+i is at most n.
+
+106
+00:05:40.693 --> 00:05:43.483
+On entry, i is zero, so that's true.
+
+107
+00:05:44.013 --> 00:05:47.403
+In the body, the loop condition says i is below n,
+
+108
+00:05:48.053 --> 00:05:49.723
+so after i goes up by one,
+
+109
+00:05:50.213 --> 00:05:51.883
+i is still at most n.
+
+110
+00:05:52.533 --> 00:05:54.683
+And at the exit, the loop condition is false,
+
+111
+00:05:55.293 --> 00:05:56.923
+so i is not below n.
+
+112
+00:05:57.573 --> 00:06:01.003
+Together with the invariant, that means i equals n.
+
+113
+00:06:01.733 --> 00:06:03.803
+You could also write this one without the views.
+
+114
+00:06:04.293 --> 00:06:06.923
+Comparing two machine integers is fine as it is;
+
+115
+00:06:07.453 --> 00:06:09.083
+it's arithmetic where the view matters.
+
+116
+00:06:11.700 --> 00:06:15.850
+That invariant is a start, but cargo creu-zoh still fails,
+
+117
+00:06:16.740 --> 00:06:19.010
+so let's look at what the prover is stuck on.
+
+118
+00:06:19.700 --> 00:06:24.090
+Dash i opens the Why3 IDE, and to focus on one function,
+
+119
+00:06:24.740 --> 00:06:26.410
+you give it that function's Coma file.
+
+120
+00:06:27.140 --> 00:06:28.650
+Coma files live under verif.
+
+121
+00:06:29.620 --> 00:06:31.610
+Next comes a folder named after the crate,
+
+122
+00:06:32.100 --> 00:06:35.290
+with underscore r-lib on the end, then the module path,
+
+123
+00:06:35.860 --> 00:06:38.170
+and last the function's name, dot coma.
+
+124
+00:06:38.980 --> 00:06:41.210
+The crate here is called my dash sums.
+
+125
+00:06:42.100 --> 00:06:44.770
+In the folder names, the dash becomes an underscore,
+
+126
+00:06:45.220 --> 00:06:47.450
+just as it does when you name the crate in Rust code.
+
+127
+00:06:48.500 --> 00:06:50.650
+The tree on the left lists five goals.
+
+128
+00:06:51.460 --> 00:06:55.690
+Each is a verification condition: a fact that must hold at one
+
+129
+00:06:55.780 --> 00:06:56.410
+point in the program.
+
+130
+00:06:57.300 --> 00:07:00.970
+The first loop invariant goal says the invariant holds when the loop
+
+131
+00:07:01.140 --> 00:07:01.290
+starts.
+
+132
+00:07:02.260 --> 00:07:06.010
+Inside the body, starting from any i and sum where the invariant
+
+133
+00:07:06.500 --> 00:07:10.730
+and the loop condition hold, i plus equals one must not overflow.
+
+134
+00:07:11.780 --> 00:07:13.690
+Nor may sum plus equals i.
+
+135
+00:07:14.420 --> 00:07:17.210
+Then the invariant has to hold again at the end of the
+
+136
+00:07:17.140 --> 00:07:17.290
+body.
+
+137
+00:07:17.940 --> 00:07:20.410
+And at the exit, the postcondition must hold.
+
+138
+00:07:20.900 --> 00:07:23.890
+It's listed second in the tree, which is just the order the
+
+139
+00:07:23.860 --> 00:07:25.450
+goals happen to be generated in.
+
+140
+00:07:26.367 --> 00:07:27.957
+To see where a goal comes from,
+
+141
+00:07:28.367 --> 00:07:31.077
+click it, and open the lib dot rs tab.
+
+142
+00:07:31.807 --> 00:07:32.997
+The code appears with highlights.
+
+143
+00:07:33.967 --> 00:07:36.197
+Yellow is what the goal is trying to prove:
+
+144
+00:07:36.847 --> 00:07:38.117
+here, the ensures clause.
+
+145
+00:07:38.927 --> 00:07:40.517
+Green marks what it gets to assume:
+
+146
+00:07:41.287 --> 00:07:43.157
+the requires clause, and the invariant.
+
+147
+00:07:44.207 --> 00:07:47.757
+The two loop invariant goals both highlight the invariant in yellow.
+
+148
+00:07:48.287 --> 00:07:51.397
+But one also highlights the zero that i starts at,
+
+149
+00:07:51.727 --> 00:07:52.917
+so that's the entry check.
+
+150
+00:07:53.487 --> 00:07:56.197
+The other highlights the one in i plus equals one,
+
+151
+00:07:56.687 --> 00:07:58.277
+so that's the check after a pass.
+
+152
+00:07:59.500 --> 00:08:00.930
+Some of these already prove.
+
+153
+00:08:01.820 --> 00:08:05.810
+Both invariant goals are fine, and so is i plus equals one:
+
+154
+00:08:06.500 --> 00:08:08.930
+the loop condition says i is below n,
+
+155
+00:08:09.460 --> 00:08:10.930
+so adding one can't overflow.
+
+156
+00:08:11.900 --> 00:08:14.570
+But sum plus equals i can't be checked,
+
+157
+00:08:15.020 --> 00:08:17.370
+and neither can the postcondition, for the same reason.
+
+158
+00:08:17.940 --> 00:08:20.210
+The invariant says nothing at all about sum.
+
+159
+00:08:20.860 --> 00:08:24.130
+As far as the prover knows, after a few passes sum could
+
+160
+00:08:24.140 --> 00:08:24.610
+be anything.
+
+161
+00:08:27.000 --> 00:08:28.030
+So what's missing?
+
+162
+00:08:29.000 --> 00:08:30.910
+What should the invariant say about sum,
+
+163
+00:08:31.440 --> 00:08:32.030
+each time round?
+
+164
+00:08:36.482 --> 00:08:39.272
+That sum is the sum of the numbers up to i:
+
+165
+00:08:39.922 --> 00:08:42.872
+the same triangle formula, with i in place of n.
+
+166
+00:08:43.602 --> 00:08:45.992
+sum equals i times i plus one,
+
+167
+00:08:46.322 --> 00:08:46.792
+over two.
+
+168
+00:08:48.000 --> 00:08:48.950
+Check it the same way.
+
+169
+00:08:49.520 --> 00:08:52.230
+On entry, i and sum are both zero,
+
+170
+00:08:52.960 --> 00:08:54.950
+and zero is the triangle of size zero.
+
+171
+00:08:55.760 --> 00:08:58.790
+In the body, adding the new i to a triangle of size
+
+172
+00:08:59.120 --> 00:09:01.750
+i gives the triangle of size i plus one:
+
+173
+00:09:02.400 --> 00:09:03.030
+one more row.
+
+174
+00:09:03.760 --> 00:09:07.870
+At the exit, i equals n, so sum is exactly what the
+
+175
+00:09:07.840 --> 00:09:08.630
+postcondition promises.
+
+176
+00:09:09.520 --> 00:09:11.670
+And the overflow goal now has what it needs.
+
+177
+00:09:12.320 --> 00:09:15.190
+The new sum is a triangle of size at most n,
+
+178
+00:09:15.640 --> 00:09:17.910
+and the precondition says that fits in a u-sixty-four.
+
+179
+00:09:19.533 --> 00:09:22.003
+Here's the whole function: the exact precondition,
+
+180
+00:09:22.853 --> 00:09:24.723
+the postcondition, and two invariants.
+
+181
+00:09:25.853 --> 00:09:28.883
+Run cargo creu-zoh again, and every goal proves.
+
+182
+00:09:29.733 --> 00:09:33.763
+The loop computes the triangle formula, for every n whose answer fits.
+
+183
+00:09:36.400 --> 00:09:38.870
+A Rust programmer would write this with a for loop:
+
+184
+00:09:39.600 --> 00:09:41.630
+for i in one to n inclusive,
+
+185
+00:09:42.160 --> 00:09:43.190
+add i to sum.
+
+186
+00:09:44.080 --> 00:09:45.030
+That's harder to verify.
+
+187
+00:09:46.000 --> 00:09:48.230
+A for loop is really an iterator underneath,
+
+188
+00:09:48.840 --> 00:09:50.550
+and the proof has to reason about it.
+
+189
+00:09:51.040 --> 00:09:53.030
+And the invariant can't talk about i,
+
+190
+00:09:53.360 --> 00:09:56.550
+because it has to hold before the first pass and after the
+
+191
+00:09:56.560 --> 00:09:59.270
+last one, when there's no current value of i at all.
+
+192
+00:10:00.233 --> 00:10:04.543
+Instead, Creu-zoh gives every for loop a special variable called produced:
+
+193
+00:10:05.593 --> 00:10:08.623
+the sequence of values the iterator has handed out so far.
+
+194
+00:10:09.353 --> 00:10:12.463
+It starts empty, and each pass adds one element.
+
+195
+00:10:13.113 --> 00:10:15.663
+So its length is the number of passes so far,
+
+196
+00:10:16.073 --> 00:10:18.063
+which is also the last value of i.
+
+197
+00:10:18.833 --> 00:10:23.183
+The invariant becomes: sum is the triangle whose size is the length
+
+198
+00:10:23.273 --> 00:10:23.663
+of produced.
+
+199
+00:10:24.593 --> 00:10:26.783
+The other invariant, i at most n,
+
+200
+00:10:27.193 --> 00:10:28.183
+isn't needed any more.
+
+201
+00:10:28.753 --> 00:10:32.423
+i isn't even in scope there, and every for loop also gets
+
+202
+00:10:32.433 --> 00:10:34.823
+an invariant of its own, from the range's specification,
+
+203
+00:10:35.673 --> 00:10:37.983
+which already says what values it can hand out.
+
+204
+00:10:38.967 --> 00:10:40.197
+In principle that's enough.
+
+205
+00:10:40.967 --> 00:10:43.357
+In practice, the provers don't manage it,
+
+206
+00:10:43.927 --> 00:10:44.877
+probably because of the division.
+
+207
+00:10:45.847 --> 00:10:50.637
+So multiply both sides by two: twice sum equals the length times
+
+208
+00:10:50.887 --> 00:10:51.917
+the length plus one.
+
+209
+00:10:52.567 --> 00:10:54.957
+It's the same fact, with no division in it,
+
+210
+00:10:55.287 --> 00:10:56.717
+and now the proof goes through.
+
+211
+00:10:57.767 --> 00:11:01.197
+Small rewrites like this are a normal part of working with automatic
+
+212
+00:11:01.367 --> 00:11:01.517
+provers.
+
+213
+00:11:02.407 --> 00:11:04.437
+When a fact is true but won't prove,
+
+214
+00:11:05.007 --> 00:11:06.077
+try saying it another way.
+
+215
+00:11:07.133 --> 00:11:08.803
+Here's the for loop version in full:
+
+216
+00:11:09.493 --> 00:11:12.003
+the same contract, one invariant about produced,
+
+217
+00:11:12.693 --> 00:11:13.843
+and no counter to manage.
+
+218
+00:11:14.653 --> 00:11:16.403
+And cargo creu-zoh proves it.
+
+219
+00:11:18.700 --> 00:11:20.850
+So here's the pattern for proving a loop.
+
+220
+00:11:21.660 --> 00:11:23.890
+Write the contract: what the function does,
+
+221
+00:11:24.380 --> 00:11:25.090
+for every input.
+
+222
+00:11:25.900 --> 00:11:28.290
+Decide what happens at the edges, like overflow,
+
+223
+00:11:29.100 --> 00:11:31.970
+and say it in the contract, or change the code to match.
+
+224
+00:11:32.780 --> 00:11:35.730
+Give the loop an invariant: something true on entry,
+
+225
+00:11:36.300 --> 00:11:39.730
+kept by every pass, and strong enough at the exit to give
+
+226
+00:11:39.700 --> 00:11:40.130
+you the postcondition.
+
+227
+00:11:41.260 --> 00:11:43.570
+And when a goal won't prove, open it,
+
+228
+00:11:43.900 --> 00:11:46.330
+and read what it has to show and what it gets to
+
+229
+00:11:46.300 --> 00:11:46.450
+assume.
+
+230
+00:11:47.667 --> 00:11:50.377
+A test checks the inputs you thought to try.
+
+231
+00:11:51.027 --> 00:11:54.137
+An invariant is a promise about every pass of the loop,
+
+232
+00:11:54.627 --> 00:11:56.497
+for every n the contract allows.
+
+233
+00:11:57.187 --> 00:11:58.697
+It holds every time round.
+

@@ -273,6 +273,7 @@ CATEGORIES: list[Category] = [
                      V("plus-one-proved-video", "Plus One, Proved", "A new project, requires and ensures with the @ view, cargo creusot and its goals, a failing proof and the IDE, init and the editor (rendered video)", "plus-one-proved/remake")]),
             Chapter("tutorial", "Tutorial", "Three worked proofs: a sum, a sort, a linked list",
                     [V("every-time-round", "Every Time Round", "Part 1: sum_up_to, four ways to handle overflow, loop invariants, the Why3 IDE, and the for loop's produced", "every-time-round"),
+                     V("every-time-round-video", "Every Time Round", "Part 1: sum_up_to, four ways to handle overflow, loop invariants, the Why3 IDE, and the for loop's produced (rendered video)", "every-time-round/remake"),
                      V("in-order-nothing-lost", "In Order, Nothing Lost", "Part 2: gnome sort, sorted and a permutation, the two invariants, and the generic version with deep models", "in-order-nothing-lost"),
                      V("pointers-with-permits", "Pointers With Permits", "Part 3: a raw-pointer linked list with ghost permissions, a type invariant, a Seq view, push_back, pop_front and push_front", "pointers-with-permits")]),
             Chapter("basic-concepts", "Basic Concepts", "Contracts, invariants, variants and proof_assert",

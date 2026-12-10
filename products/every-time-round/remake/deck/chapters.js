@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"Contracts, in one frame","t":45.2},{"name":"The contract","t":84.13},{"name":"Four ways out","t":179.2},{"name":"Loop invariants","t":297.33},{"name":"Reading the goals","t":370.1},{"name":"Completing the invariant","t":505.4},{"name":"A for loop","t":574.8},{"name":"Outro","t":677.1}];
