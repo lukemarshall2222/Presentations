@@ -1,0 +1,1498 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.510
+Here's a small Rust crate with four functions.
+
+2
+00:00:03.480 --> 00:00:07.070
+estimate size sorts a number into one of five size classes.
+
+3
+00:00:07.960 --> 00:00:10.990
+average and midpoint both find the middle of two numbers.
+
+4
+00:00:11.800 --> 00:00:14.750
+And initial returns the first character of a name.
+
+5
+00:00:15.480 --> 00:00:17.390
+There are no tests here, and no harnesses.
+
+6
+00:00:18.440 --> 00:00:21.550
+Now run one command: cargo kani autoharness,
+
+7
+00:00:22.560 --> 00:00:24.030
+with dash Z autoharness.
+
+8
+00:00:25.320 --> 00:00:27.710
+Kani picks three of the four functions to check,
+
+9
+00:00:27.960 --> 00:00:30.110
+and sets initial aside, with a reason.
+
+10
+00:00:30.920 --> 00:00:33.390
+Then it checks each one for every possible input.
+
+11
+00:00:34.200 --> 00:00:34.910
+midpoint passes.
+
+12
+00:00:35.720 --> 00:00:38.190
+average fails, and so does estimate size.
+
+13
+00:00:39.080 --> 00:00:40.830
+Kani wrote a harness for three functions,
+
+14
+00:00:41.560 --> 00:00:43.710
+checked every input, and found two bugs.
+
+15
+00:00:44.520 --> 00:00:45.470
+We didn't write a line.
+
+16
+00:00:46.600 --> 00:00:48.510
+But a result is only half the story.
+
+17
+00:00:49.320 --> 00:00:50.510
+estimate size failed.
+
+18
+00:00:51.320 --> 00:00:52.510
+Which input broke it?
+
+19
+00:00:53.000 --> 00:00:53.710
+midpoint passed.
+
+20
+00:00:54.440 --> 00:00:56.750
+But did its checks actually reach every line?
+
+21
+00:00:57.560 --> 00:00:58.350
+That's three jobs.
+
+22
+00:00:59.080 --> 00:00:59.630
+Write the harnesses.
+
+23
+00:01:00.520 --> 00:01:02.110
+Measure how much of the code they reached.
+
+24
+00:01:02.760 --> 00:01:05.790
+And replay a failure as an ordinary test you can step through.
+
+25
+00:01:06.520 --> 00:01:08.150
+Kani has a tool for each of them,
+
+26
+00:01:08.440 --> 00:01:09.790
+and all three are experimental.
+
+27
+00:01:10.600 --> 00:01:13.070
+This video is about all three: write,
+
+28
+00:01:13.840 --> 00:01:14.630
+measure, replay.
+
+29
+00:01:17.300 --> 00:01:19.410
+First, four things to carry in.
+
+30
+00:01:20.020 --> 00:01:22.410
+A proof harness is a test with every input.
+
+31
+00:01:23.300 --> 00:01:26.330
+kani any stands for every u-thirty-two at once,
+
+32
+00:01:27.060 --> 00:01:30.810
+so this one call checks estimate size for all four billion of
+
+33
+00:01:30.820 --> 00:01:30.970
+them.
+
+34
+00:01:31.580 --> 00:01:33.330
+Assumptions narrow that cloud.
+
+35
+00:01:34.020 --> 00:01:37.090
+With kani assume, x less than four thousand and ninety-six,
+
+36
+00:01:38.100 --> 00:01:40.490
+inputs the assumption rules out are never checked.
+
+37
+00:01:41.420 --> 00:01:45.050
+Each check gets a status, and one failure fails the harness.
+
+38
+00:01:45.860 --> 00:01:48.810
+Here the panic is reachable, so the verdict is failed.
+
+39
+00:01:49.700 --> 00:01:50.730
+And proofs are bounded.
+
+40
+00:01:51.580 --> 00:01:54.250
+Kani unrolls each loop a fixed number of times.
+
+41
+00:01:55.060 --> 00:01:58.490
+If that isn't enough, it says so with a failed unwinding assertion.
+
+42
+00:01:59.380 --> 00:02:00.330
+It doesn't stay quiet.
+
+43
+00:02:02.867 --> 00:02:04.697
+All three tools sit behind a flag,
+
+44
+00:02:05.427 --> 00:02:06.297
+because they're experimental.
+
+45
+00:02:07.187 --> 00:02:09.817
+Ask for autoharness without it, and Kani refuses:
+
+46
+00:02:10.867 --> 00:02:15.177
+the autoharness subcommand is unstable and requires dash Z autoharness.
+
+47
+00:02:16.387 --> 00:02:18.017
+Add the flag, and it runs.
+
+48
+00:02:18.707 --> 00:02:20.057
+The other two work the same way.
+
+49
+00:02:20.707 --> 00:02:24.617
+Coverage is the coverage option, and its key is dash Z source-coverage.
+
+50
+00:02:25.827 --> 00:02:28.297
+Concrete playback is the concrete playback option,
+
+51
+00:02:28.787 --> 00:02:30.777
+and its key is dash Z concrete-playback.
+
+52
+00:02:32.227 --> 00:02:34.697
+dash Z is short for dash dash unstable,
+
+53
+00:02:35.587 --> 00:02:38.537
+and kani dash dash help lists every feature.
+
+54
+00:02:39.347 --> 00:02:41.897
+The flag means you always know when you're using one,
+
+55
+00:02:42.347 --> 00:02:46.017
+because experimental options and output can change from one version to the
+
+56
+00:02:45.987 --> 00:02:46.137
+next.
+
+57
+00:02:48.600 --> 00:02:51.550
+Here's the harness you'd write by hand for estimate size:
+
+58
+00:02:52.200 --> 00:02:54.750
+make an arbitrary x, then call the function.
+
+59
+00:02:55.560 --> 00:02:56.190
+Look at its shape.
+
+60
+00:02:56.920 --> 00:02:59.150
+Nothing in it is really about estimate size.
+
+61
+00:03:00.040 --> 00:03:03.550
+For any function f, make each argument with kani any,
+
+62
+00:03:04.040 --> 00:03:04.910
+then call f.
+
+63
+00:03:05.480 --> 00:03:08.030
+That's so predictable that Kani can write it for you.
+
+64
+00:03:08.440 --> 00:03:11.150
+For every function it can, it makes one of these harnesses,
+
+65
+00:03:11.840 --> 00:03:13.910
+and checks everything that can go wrong inside:
+
+66
+00:03:14.560 --> 00:03:17.950
+panics, overflow, division by zero, bad memory access.
+
+67
+00:03:18.840 --> 00:03:22.350
+These harnesses live inside Kani, and your source doesn't change.
+
+68
+00:03:23.240 --> 00:03:25.550
+Use cargo kani autoharness for a package,
+
+69
+00:03:26.200 --> 00:03:29.070
+or kani autoharness with a file name for one file.
+
+70
+00:03:29.640 --> 00:03:31.710
+Either way, with dash Z autoharness.
+
+71
+00:03:33.267 --> 00:03:34.937
+The output comes in three stages.
+
+72
+00:03:35.907 --> 00:03:39.937
+Before anything runs, two tables: the functions Kani selected,
+
+73
+00:03:40.347 --> 00:03:42.457
+and the ones it skipped, each with a reason.
+
+74
+00:03:43.347 --> 00:03:46.457
+Then the harnesses run in parallel, one checker per thread,
+
+75
+00:03:47.027 --> 00:03:49.377
+so results arrive in whatever order they finish.
+
+76
+00:03:49.987 --> 00:03:51.577
+Every line is tagged with its thread,
+
+77
+00:03:52.147 --> 00:03:53.817
+and each harness prints a short verdict.
+
+78
+00:03:54.627 --> 00:03:58.137
+If memory runs out, dash j caps the number of threads.
+
+79
+00:03:58.867 --> 00:04:00.457
+At the end comes the summary table,
+
+80
+00:04:01.147 --> 00:04:03.617
+successes first, and one line with the totals.
+
+81
+00:04:04.227 --> 00:04:05.737
+That table is the one to read.
+
+82
+00:04:06.800 --> 00:04:08.870
+When you want to read one failure in full,
+
+83
+00:04:09.480 --> 00:04:11.030
+add output-format regular.
+
+84
+00:04:12.320 --> 00:04:14.310
+Now the harnesses run one at a time,
+
+85
+00:04:14.560 --> 00:04:17.830
+and each prints every check, the way plain Kani does.
+
+86
+00:04:18.960 --> 00:04:23.270
+estimate size: check one, status failure, oh no,
+
+87
+00:04:23.600 --> 00:04:26.070
+a failing corner case, at line ten.
+
+88
+00:04:27.040 --> 00:04:30.470
+average fails a different check: attempt to add with overflow.
+
+89
+00:04:31.120 --> 00:04:33.350
+a plus b is computed as a u-thirty-two,
+
+90
+00:04:34.480 --> 00:04:37.830
+and two big u-thirty-twos add up past the top of the range.
+
+91
+00:04:38.480 --> 00:04:42.790
+midpoint halves first, so nothing overflows, and every check passes.
+
+92
+00:04:43.440 --> 00:04:45.830
+So the terse output is for scanning a crate,
+
+93
+00:04:46.160 --> 00:04:48.710
+and regular output is for reading one failure.
+
+94
+00:04:50.933 --> 00:04:52.123
+Which functions get a harness?
+
+95
+00:04:52.613 --> 00:04:55.883
+Every function defined in the crate you're checking is a candidate:
+
+96
+00:04:56.733 --> 00:04:59.083
+free functions, methods, trait implementations.
+
+97
+00:05:00.293 --> 00:05:02.523
+Functions from your dependencies are not.
+
+98
+00:05:03.173 --> 00:05:05.083
+Each candidate goes through a row of checks,
+
+99
+00:05:05.573 --> 00:05:06.283
+in a fixed order.
+
+100
+00:05:07.013 --> 00:05:08.763
+Can it run outside compile time?
+
+101
+00:05:09.413 --> 00:05:11.403
+Is it generic, with no type that fits?
+
+102
+00:05:12.133 --> 00:05:12.843
+Does it have a body?
+
+103
+00:05:13.573 --> 00:05:14.443
+Does it match your filters?
+
+104
+00:05:15.253 --> 00:05:17.083
+Can Kani make every one of its arguments?
+
+105
+00:05:18.053 --> 00:05:20.843
+The first check a function fails is the reason it's skipped,
+
+106
+00:05:21.413 --> 00:05:23.803
+and usually that's an argument Kani can't make.
+
+107
+00:05:24.453 --> 00:05:27.003
+initial takes a string slice, which needs a flag.
+
+108
+00:05:27.813 --> 00:05:30.763
+lookup takes a hash map, which has no Arbitrary implementation.
+
+109
+00:05:31.973 --> 00:05:34.283
+The table tells you which argument, and why.
+
+110
+00:05:35.267 --> 00:05:37.177
+You can also choose functions by name.
+
+111
+00:05:37.987 --> 00:05:42.697
+include-pattern takes a regular expression, and this one selects average alone.
+
+112
+00:05:43.507 --> 00:05:46.617
+The other three are skipped: did not match provided filters.
+
+113
+00:05:47.507 --> 00:05:49.817
+The pattern is matched against the function's path,
+
+114
+00:05:50.147 --> 00:05:52.057
+with the crate name in front: sizes,
+
+115
+00:05:52.787 --> 00:05:54.017
+colon colon, average.
+
+116
+00:05:54.707 --> 00:05:58.057
+There's an exclude-pattern too, and when a function matches both,
+
+117
+00:05:58.547 --> 00:05:59.577
+exclude wins.
+
+118
+00:06:00.147 --> 00:06:02.057
+And to see what would run without running anything,
+
+119
+00:06:02.827 --> 00:06:04.137
+add dash dash list.
+
+120
+00:06:04.867 --> 00:06:07.177
+It prints the tables, and the checker never starts.
+
+121
+00:06:08.400 --> 00:06:10.550
+Generic functions need one more choice.
+
+122
+00:06:11.440 --> 00:06:15.590
+not equal takes two values of any type T that implements E-Q,
+
+123
+00:06:16.480 --> 00:06:17.670
+and panics if they're equal.
+
+124
+00:06:18.480 --> 00:06:21.910
+Kani can only check concrete code, so it picks a type for
+
+125
+00:06:21.920 --> 00:06:22.070
+T.
+
+126
+00:06:22.640 --> 00:06:26.630
+It tries i-thirty-two first, then u-thirty-two, u-size,
+
+127
+00:06:27.360 --> 00:06:30.710
+u-eight and other common types, until one fits the bounds.
+
+128
+00:06:31.520 --> 00:06:33.030
+Here i-thirty-two fits.
+
+129
+00:06:33.760 --> 00:06:35.750
+The harness checks not equal of i-thirty-two,
+
+130
+00:06:36.960 --> 00:06:40.390
+finds two equal values, and the name in the table says which
+
+131
+00:06:40.480 --> 00:06:41.750
+instantiation was checked.
+
+132
+00:06:42.400 --> 00:06:43.430
+And that's the only one.
+
+133
+00:06:44.000 --> 00:06:46.950
+A pass for i-thirty-two would tell you nothing about u-eight,
+
+134
+00:06:47.520 --> 00:06:49.350
+or String, or a type of your own.
+
+135
+00:06:51.800 --> 00:06:53.550
+So what goes into each harness?
+
+136
+00:06:54.360 --> 00:06:56.990
+For a type that implements Arbitrary, like u-thirty-two,
+
+137
+00:06:58.120 --> 00:07:00.830
+it's kani any: every value at once.
+
+138
+00:07:01.720 --> 00:07:03.710
+For a reference, Kani makes a value,
+
+139
+00:07:04.240 --> 00:07:05.710
+keeps it alive for the whole harness,
+
+140
+00:07:06.360 --> 00:07:07.710
+and passes a reference to it.
+
+141
+00:07:08.360 --> 00:07:10.910
+Structs and enums don't need anything from you.
+
+142
+00:07:11.480 --> 00:07:13.710
+Point has private fields and no derive,
+
+143
+00:07:14.440 --> 00:07:16.910
+and Kani still builds one, field by field,
+
+144
+00:07:17.320 --> 00:07:18.750
+each field from its own cloud.
+
+145
+00:07:19.720 --> 00:07:21.790
+For an enum, it picks a variant too.
+
+146
+00:07:22.520 --> 00:07:24.590
+So manhattan gets checked for every point,
+
+147
+00:07:25.040 --> 00:07:29.070
+and it overflows: two absolute values can add up past the top
+
+148
+00:07:29.160 --> 00:07:29.630
+of an i-thirty-two.
+
+149
+00:07:30.880 --> 00:07:34.510
+And the absolute value of the smallest i-thirty-two overflows as well.
+
+150
+00:07:35.567 --> 00:07:39.077
+Vectors and slices of numbers get no length bound that you set.
+
+151
+00:07:39.807 --> 00:07:41.877
+A vector of u-eight can be any length.
+
+152
+00:07:42.607 --> 00:07:45.957
+Assert that it's shorter than twenty, and Kani finds a longer one:
+
+153
+00:07:46.607 --> 00:07:46.757
+failure.
+
+154
+00:07:47.647 --> 00:07:49.397
+A slice of u-eight behaves differently.
+
+155
+00:07:50.287 --> 00:07:51.397
+The same assert passes.
+
+156
+00:07:52.287 --> 00:07:55.797
+That's because, in this version, a slice of numbers holds at most
+
+157
+00:07:56.127 --> 00:07:58.837
+sixteen elements, and the table doesn't mark it.
+
+158
+00:07:59.247 --> 00:08:00.757
+A vector can be any length.
+
+159
+00:08:01.407 --> 00:08:03.637
+So when length matters, check what you were given.
+
+160
+00:08:04.767 --> 00:08:06.197
+Strings are different again.
+
+161
+00:08:06.847 --> 00:08:09.077
+A function that takes a string slice is skipped,
+
+162
+00:08:09.727 --> 00:08:10.437
+unless you opt in.
+
+163
+00:08:11.167 --> 00:08:14.117
+Pass bounded-arguments, and initial gets a harness.
+
+164
+00:08:14.927 --> 00:08:16.757
+Its row in the table is marked bounded.
+
+165
+00:08:17.647 --> 00:08:18.757
+Bounded means small.
+
+166
+00:08:19.647 --> 00:08:22.997
+Strings get up to four bytes, and slices of other types up
+
+167
+00:08:23.087 --> 00:08:24.157
+to sixteen elements.
+
+168
+00:08:25.247 --> 00:08:28.437
+short name asserts that its name is at most four bytes long,
+
+169
+00:08:28.607 --> 00:08:31.397
+and it passes, because no longer string was ever tried.
+
+170
+00:08:32.127 --> 00:08:33.797
+The note under the table says so:
+
+171
+00:08:34.247 --> 00:08:36.517
+the results only hold up to the bounds.
+
+172
+00:08:37.007 --> 00:08:40.437
+A bounded green means there's no bug in anything this small.
+
+173
+00:08:41.247 --> 00:08:44.917
+Strings are capped low because reasoning about U-T-F eight is expensive.
+
+174
+00:08:47.533 --> 00:08:51.363
+If a function has a contract, its automatic harness checks the contract.
+
+175
+00:08:52.333 --> 00:08:55.283
+Here's ratio plain: n divided by d,
+
+176
+00:08:55.693 --> 00:08:56.323
+with no contract.
+
+177
+00:08:57.213 --> 00:08:59.763
+Its harness tries every d, including zero,
+
+178
+00:09:00.253 --> 00:09:02.803
+and fails: attempt to divide by zero.
+
+179
+00:09:03.933 --> 00:09:06.083
+ratio is the same function with a contract.
+
+180
+00:09:06.893 --> 00:09:08.723
+It requires that d is not zero,
+
+181
+00:09:09.173 --> 00:09:11.283
+and ensures the result is at most n.
+
+182
+00:09:12.093 --> 00:09:14.723
+Now Kani says it's checking ratio's contract.
+
+183
+00:09:15.373 --> 00:09:17.443
+The precondition is assumed on the way in,
+
+184
+00:09:17.773 --> 00:09:19.603
+so zero never reaches the division.
+
+185
+00:09:20.253 --> 00:09:22.163
+The postcondition is checked on the way out,
+
+186
+00:09:22.573 --> 00:09:23.523
+and every check passes.
+
+187
+00:09:24.493 --> 00:09:27.363
+In the table, ratio's harness is a proof for contract.
+
+188
+00:09:28.333 --> 00:09:32.803
+And dash Z autoharness turns on function contracts and loop contracts by
+
+189
+00:09:32.813 --> 00:09:34.643
+itself, so you don't need those flags.
+
+190
+00:09:35.867 --> 00:09:36.417
+There's a catch.
+
+191
+00:09:37.307 --> 00:09:39.297
+Whatever you write in requires is assumed,
+
+192
+00:09:40.107 --> 00:09:40.497
+not checked.
+
+193
+00:09:41.547 --> 00:09:42.377
+Here that's fine.
+
+194
+00:09:42.907 --> 00:09:45.937
+d is not zero is exactly what the division needs.
+
+195
+00:09:46.747 --> 00:09:49.137
+But make the precondition stronger than it needs to be,
+
+196
+00:09:49.467 --> 00:09:52.817
+say d greater than a hundred, and the harness still passes.
+
+197
+00:09:53.787 --> 00:09:56.657
+Every d from one to a hundred is a value a real
+
+198
+00:09:56.827 --> 00:09:59.057
+caller could pass, and none of them was tried.
+
+199
+00:09:59.867 --> 00:10:02.497
+A precondition that's too strong hides inputs.
+
+200
+00:10:03.547 --> 00:10:07.417
+And autoharness doesn't read the safety rules in an unsafe function's doc
+
+201
+00:10:07.467 --> 00:10:07.617
+comments.
+
+202
+00:10:08.427 --> 00:10:11.417
+If callers have obligations, write them as requires.
+
+203
+00:10:13.933 --> 00:10:16.403
+Every automatic harness runs under two limits,
+
+204
+00:10:16.893 --> 00:10:19.363
+so that one slow function can't hold up the rest.
+
+205
+00:10:20.173 --> 00:10:21.603
+A timeout of sixty seconds.
+
+206
+00:10:22.413 --> 00:10:26.003
+And a loop bound of twenty: each loop is unrolled at most
+
+207
+00:10:26.333 --> 00:10:26.803
+twenty times.
+
+208
+00:10:27.693 --> 00:10:31.283
+Unwinding checks stay on, so a loop that needs more turns fails,
+
+209
+00:10:31.933 --> 00:10:33.443
+instead of being quietly cut short.
+
+210
+00:10:34.253 --> 00:10:36.883
+Harnesses you wrote yourself, checked in the same run,
+
+211
+00:10:37.373 --> 00:10:38.683
+keep the limits they'd have anyway.
+
+212
+00:10:39.453 --> 00:10:41.443
+To change the loop bound, pass default-unwind.
+
+213
+00:10:42.973 --> 00:10:47.283
+The timeout option is itself unstable, so changing it needs dash Z
+
+214
+00:10:47.533 --> 00:10:49.043
+unstable-options as well.
+
+215
+00:10:50.100 --> 00:10:50.490
+Your turn.
+
+216
+00:10:51.300 --> 00:10:53.690
+digits counts the decimal digits of a u-thirty-two,
+
+217
+00:10:54.820 --> 00:10:56.770
+dividing by ten each time round.
+
+218
+00:10:57.540 --> 00:10:59.690
+bit count counts the one bits of a u-sixty-four,
+
+219
+00:11:00.860 --> 00:11:02.570
+shifting right by one each time.
+
+220
+00:11:03.460 --> 00:11:05.210
+Each loop is unrolled twenty times.
+
+221
+00:11:06.100 --> 00:11:06.970
+Which function passes?
+
+222
+00:11:11.651 --> 00:11:12.281
+digits passes.
+
+223
+00:11:13.411 --> 00:11:15.721
+A u-thirty-two has at most ten digits,
+
+224
+00:11:16.371 --> 00:11:18.441
+so its loop turns at most nine times.
+
+225
+00:11:19.491 --> 00:11:24.241
+bit count fails its unwinding assertion, because a u-sixty-four can need sixty-four
+
+226
+00:11:24.771 --> 00:11:24.921
+turns.
+
+227
+00:11:26.078 --> 00:11:28.481
+And Kani prints a reminder under the table:
+
+228
+00:11:28.931 --> 00:11:33.561
+automatic harnesses run with a sixty-second timeout and an unwinding bound of
+
+229
+00:11:33.571 --> 00:11:33.721
+twenty.
+
+230
+00:11:34.531 --> 00:11:36.761
+This failure isn't a bug in bit count.
+
+231
+00:11:37.011 --> 00:11:39.201
+It's the bound, and Kani says so.
+
+232
+00:11:40.367 --> 00:11:41.237
+So raise the bound.
+
+233
+00:11:41.727 --> 00:11:47.077
+With default-unwind sixty-five, both functions pass, and the reminder is gone.
+
+234
+00:11:47.887 --> 00:11:48.437
+Why not sixty-four?
+
+235
+00:11:49.567 --> 00:11:53.317
+Sixty-four turns need a sixty-fifth unrolling to see the loop end.
+
+236
+00:11:54.047 --> 00:11:56.277
+With sixty-four, bit count still fails.
+
+237
+00:11:57.167 --> 00:11:59.437
+Kani never quietly stops at the bound.
+
+238
+00:12:00.007 --> 00:12:03.077
+A loop that needs more turns fails its unwinding check,
+
+239
+00:12:03.647 --> 00:12:06.197
+so a green result means every turn was checked.
+
+240
+00:12:08.500 --> 00:12:10.410
+So what does a green row promise?
+
+241
+00:12:11.300 --> 00:12:15.090
+Success means no check failed for any input the harness generated.
+
+242
+00:12:15.860 --> 00:12:17.530
+The word that matters is generated.
+
+243
+00:12:18.660 --> 00:12:20.010
+Some limits you've already met.
+
+244
+00:12:20.660 --> 00:12:23.050
+One instantiation of each generic function.
+
+245
+00:12:23.860 --> 00:12:25.210
+Bounded strings and slices.
+
+246
+00:12:26.100 --> 00:12:28.090
+And slices of numbers capped at sixteen.
+
+247
+00:12:28.980 --> 00:12:29.930
+Others are quieter.
+
+248
+00:12:30.820 --> 00:12:32.530
+Arguments never share storage.
+
+249
+00:12:33.140 --> 00:12:36.330
+Closures are modelled as returning anything and changing nothing.
+
+250
+00:12:37.060 --> 00:12:39.770
+Raw pointers are always aligned and never dangling.
+
+251
+00:12:40.660 --> 00:12:43.690
+Green means none of the inputs Kani made breaks it.
+
+252
+00:12:44.180 --> 00:12:46.970
+The question is always which inputs Kani made.
+
+253
+00:12:48.033 --> 00:12:50.663
+Here's a function that takes two references to cells.
+
+254
+00:12:51.633 --> 00:12:54.503
+It sets a to one, sets b to two,
+
+255
+00:12:54.953 --> 00:12:57.063
+and asserts that a still holds one.
+
+256
+00:12:57.873 --> 00:12:59.543
+Can a caller make this assert fail?
+
+257
+00:13:00.353 --> 00:13:02.223
+And what will autoharness report?
+
+258
+00:13:06.554 --> 00:13:08.304
+Autoharness reports success.
+
+259
+00:13:09.114 --> 00:13:11.664
+Its harness gives a and b a cell each,
+
+260
+00:13:12.234 --> 00:13:14.624
+so writing to b never touches a.
+
+261
+00:13:15.767 --> 00:13:18.077
+But a caller can pass the same cell twice.
+
+262
+00:13:19.047 --> 00:13:21.357
+Then a and b point at one cell.
+
+263
+00:13:22.087 --> 00:13:26.557
+a dot set one writes one, b dot set two overwrites it
+
+264
+00:13:26.567 --> 00:13:28.317
+with two, and the assert fails.
+
+265
+00:13:29.367 --> 00:13:31.597
+So write that caller as a harness of your own:
+
+266
+00:13:32.247 --> 00:13:33.197
+same cell twice.
+
+267
+00:13:34.087 --> 00:13:36.237
+Run the same command, and you get two summaries.
+
+268
+00:13:37.047 --> 00:13:40.237
+Your harness fails, and the automatic one still says success.
+
+269
+00:13:41.207 --> 00:13:43.677
+Autoharness never passes the same thing twice;
+
+270
+00:13:44.487 --> 00:13:45.437
+real callers can.
+
+271
+00:13:46.167 --> 00:13:48.637
+An automatic harness is a fast first pass.
+
+272
+00:13:49.367 --> 00:13:52.997
+The harness you write is where you say what callers really do.
+
+273
+00:13:55.333 --> 00:13:56.283
+Now, measuring.
+
+274
+00:13:57.333 --> 00:13:59.243
+Here's a second version of estimate size.
+
+275
+00:14:00.053 --> 00:14:04.043
+It asserts that x is below four thousand and ninety-six up front,
+
+276
+00:14:04.533 --> 00:14:07.323
+and the corner case now returns four instead of panicking.
+
+277
+00:14:08.293 --> 00:14:11.323
+The harness assumes x is below four thousand and ninety-six,
+
+278
+00:14:12.293 --> 00:14:14.123
+and checks that the result is under ten.
+
+279
+00:14:14.853 --> 00:14:15.443
+It passes.
+
+280
+00:14:16.213 --> 00:14:18.763
+But a pass only covers the code the harness reached.
+
+281
+00:14:19.573 --> 00:14:23.083
+If someone narrows the assumption later, or the function grows a new
+
+282
+00:14:23.173 --> 00:14:26.843
+branch, the harness can stay green while part of the code goes
+
+283
+00:14:27.013 --> 00:14:27.163
+unchecked.
+
+284
+00:14:28.293 --> 00:14:32.523
+So ask Kani for coverage: cargo kani with the coverage option,
+
+285
+00:14:33.253 --> 00:14:36.043
+dash Z source-coverage, and the harness name.
+
+286
+00:14:37.100 --> 00:14:39.890
+Kani verifies the harness, and then prints the coverage.
+
+287
+00:14:40.780 --> 00:14:42.930
+It's a list of regions, grouped by function.
+
+288
+00:14:43.820 --> 00:14:45.650
+Each region names a span of source,
+
+289
+00:14:46.300 --> 00:14:48.290
+from a line and column to a line and column,
+
+290
+00:14:48.980 --> 00:14:51.650
+and it's marked covered when some input reached it.
+
+291
+00:14:52.220 --> 00:14:56.450
+Twenty, twenty to twenty, twenty-one is exactly one character:
+
+292
+00:14:57.380 --> 00:14:58.850
+the nine in return nine.
+
+293
+00:14:59.580 --> 00:15:01.290
+Here, every region was reached.
+
+294
+00:15:01.980 --> 00:15:04.690
+The same results are also saved under the target directory.
+
+295
+00:15:06.000 --> 00:15:07.190
+Now narrow the assumption.
+
+296
+00:15:08.240 --> 00:15:11.790
+x below twenty forty-eight, instead of four thousand and ninety-six.
+
+297
+00:15:12.960 --> 00:15:14.310
+Will verification still pass?
+
+298
+00:15:14.960 --> 00:15:16.470
+And which region won't be reached?
+
+299
+00:15:21.733 --> 00:15:23.083
+Verification still passes.
+
+300
+00:15:23.973 --> 00:15:26.203
+Same green verdict, same summary line.
+
+301
+00:15:26.933 --> 00:15:28.763
+But one line in the report has changed.
+
+302
+00:15:29.893 --> 00:15:33.163
+Twenty, twenty to twenty, twenty-one is now uncovered:
+
+303
+00:15:34.173 --> 00:15:35.723
+the nine in return nine.
+
+304
+00:15:36.613 --> 00:15:38.683
+No input ever got past twenty forty-eight,
+
+305
+00:15:39.573 --> 00:15:41.363
+so nothing in that branch was checked.
+
+306
+00:15:42.053 --> 00:15:44.963
+Coverage is how you catch a harness that has stopped looking.
+
+307
+00:15:47.400 --> 00:15:48.350
+Last, replay.
+
+308
+00:15:49.320 --> 00:15:50.910
+Go back to the harness that failed.
+
+309
+00:15:51.800 --> 00:15:54.830
+Somewhere in that cloud of inputs is one that hits the panic.
+
+310
+00:15:55.720 --> 00:16:00.670
+Add dash Z concrete-playback, and concrete playback equals print.
+
+311
+00:16:01.480 --> 00:16:02.750
+Kani prints a unit test.
+
+312
+00:16:03.400 --> 00:16:06.510
+It has the harness name, a comment saying which check failed,
+
+313
+00:16:07.080 --> 00:16:08.350
+and a list of concrete values.
+
+314
+00:16:09.320 --> 00:16:12.350
+Each kani any gets the bytes of the value that broke the
+
+315
+00:16:12.360 --> 00:16:14.190
+code, in the order the calls happen.
+
+316
+00:16:14.920 --> 00:16:18.190
+Here there's one: two fifty-five, 3, 0,
+
+317
+00:16:18.440 --> 00:16:18.590
+0.
+
+318
+00:16:19.400 --> 00:16:20.830
+Those are the four bytes of a u-thirty-two,
+
+319
+00:16:22.120 --> 00:16:24.830
+lowest first, and together they make ten twenty-three.
+
+320
+00:16:25.880 --> 00:16:27.390
+The one input that hits the panic,
+
+321
+00:16:27.920 --> 00:16:29.030
+as an ordinary test.
+
+322
+00:16:29.967 --> 00:16:33.077
+print is also the quickest way to see what kani any chose.
+
+323
+00:16:33.887 --> 00:16:36.117
+This harness makes a u-eight called a,
+
+324
+00:16:36.767 --> 00:16:40.757
+and a u-sixteen called b, and asserts that both are even.
+
+325
+00:16:41.487 --> 00:16:44.757
+The test holds two values: two fifty-four for a,
+
+326
+00:16:45.287 --> 00:16:48.437
+and sixty-five thousand, five hundred and thirty-five for b.
+
+327
+00:16:49.327 --> 00:16:52.117
+two fifty-four is even, so the left side holds.
+
+328
+00:16:52.927 --> 00:16:56.037
+sixty-five thousand, five hundred and thirty-five is odd.
+
+329
+00:16:56.727 --> 00:16:59.477
+Halve it and double it, and you get sixty-five thousand,
+
+330
+00:16:59.887 --> 00:17:00.677
+five hundred and thirty-four.
+
+331
+00:17:01.647 --> 00:17:02.757
+So the right side fails.
+
+332
+00:17:03.567 --> 00:17:05.637
+The bug is in b, not a.
+
+333
+00:17:06.633 --> 00:17:07.903
+To put the test in your source,
+
+334
+00:17:08.473 --> 00:17:10.383
+use inplace instead of print.
+
+335
+00:17:11.273 --> 00:17:12.783
+Kani adds the test to the file,
+
+336
+00:17:13.273 --> 00:17:13.983
+right under the harness.
+
+337
+00:17:14.793 --> 00:17:16.783
+Commit first, so it's easy to undo.
+
+338
+00:17:17.273 --> 00:17:19.743
+And running it again won't add the same test twice.
+
+339
+00:17:20.553 --> 00:17:22.943
+Then play it back with cargo kani playback,
+
+340
+00:17:23.713 --> 00:17:26.463
+dash Z concrete-playback, and the test's name.
+
+341
+00:17:27.113 --> 00:17:29.263
+The output is the one you know from cargo test:
+
+342
+00:17:29.993 --> 00:17:33.583
+running unit tests, the test fails, panicked at line six.
+
+343
+00:17:34.473 --> 00:17:36.063
+Now it's a test like any other.
+
+344
+00:17:36.713 --> 00:17:41.023
+Run it, set a breakpoint in rust G-D-B or L-L-D-B,
+
+345
+00:17:42.313 --> 00:17:42.943
+and step through.
+
+346
+00:17:44.100 --> 00:17:45.130
+Covers work too.
+
+347
+00:17:45.620 --> 00:17:48.410
+A reachable cover gives you an input that reaches it.
+
+348
+00:17:48.980 --> 00:17:53.010
+Here, the corner case is satisfied, and playback writes a test with
+
+349
+00:17:53.060 --> 00:17:53.450
+ten twenty-three.
+
+350
+00:17:54.660 --> 00:17:55.130
+A few limits.
+
+351
+00:17:55.860 --> 00:17:58.010
+You get one test for each failing check.
+
+352
+00:17:58.740 --> 00:18:00.890
+And play it back with the same Kani version,
+
+353
+00:18:01.100 --> 00:18:01.770
+and the same options.
+
+354
+00:18:02.740 --> 00:18:04.970
+Concrete playback isn't available with autoharness.
+
+355
+00:18:06.020 --> 00:18:09.010
+To replay an automatic failure, write the harness yourself,
+
+356
+00:18:09.620 --> 00:18:10.330
+then play it back.
+
+357
+00:18:12.800 --> 00:18:15.430
+So: write, measure, replay.
+
+358
+00:18:16.720 --> 00:18:16.870
+Write.
+
+359
+00:18:17.680 --> 00:18:21.190
+autoharness makes the obvious harness for every function it can,
+
+360
+00:18:21.520 --> 00:18:22.310
+and runs them all.
+
+361
+00:18:23.040 --> 00:18:26.230
+Read the table, then read what a green row doesn't cover:
+
+362
+00:18:26.800 --> 00:18:30.390
+one instantiation, no shared arguments, bounded sizes,
+
+363
+00:18:30.800 --> 00:18:31.990
+and a loop bound of twenty.
+
+364
+00:18:33.040 --> 00:18:33.190
+Measure.
+
+365
+00:18:34.000 --> 00:18:36.870
+Coverage shows which parts of the code any input reached.
+
+366
+00:18:37.600 --> 00:18:39.430
+A pass says nothing about the rest.
+
+367
+00:18:40.560 --> 00:18:40.710
+Replay.
+
+368
+00:18:41.840 --> 00:18:45.350
+Concrete playback turns a counterexample into a test you can run and
+
+369
+00:18:45.760 --> 00:18:45.910
+debug.
+
+370
+00:18:46.640 --> 00:18:47.350
+One last thing.
+
+371
+00:18:47.760 --> 00:18:51.270
+A contract like ratio's can also stand in for the function it
+
+372
+00:18:51.360 --> 00:18:55.270
+describes, wherever that function is called, so the checker doesn't have to
+
+373
+00:18:55.280 --> 00:18:56.310
+look inside it again.
+
+374
+00:18:57.120 --> 00:18:58.790
+Write, measure, replay.
+

@@ -1,0 +1,1602 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.110
+Here's a function that reverses a vector.
+
+2
+00:00:02.840 --> 00:00:03.470
+It has a bug.
+
+3
+00:00:04.200 --> 00:00:08.710
+After sixteen elements it stops reversing, and pushes the default value instead,
+
+4
+00:00:09.240 --> 00:00:10.670
+which for a bool is false.
+
+5
+00:00:11.480 --> 00:00:12.910
+Here's a Kani harness for it.
+
+6
+00:00:13.400 --> 00:00:16.110
+It asks for any vector of bools up to length sixteen,
+
+7
+00:00:16.920 --> 00:00:20.590
+reverses it twice, and checks that every element comes back where it
+
+8
+00:00:20.600 --> 00:00:20.750
+started.
+
+9
+00:00:21.560 --> 00:00:23.870
+Kani checks every one of those vectors at once:
+
+10
+00:00:24.560 --> 00:00:28.430
+every length from zero to sixteen, every pattern of trues and falses.
+
+11
+00:00:29.320 --> 00:00:31.230
+The verdict: verification successful.
+
+12
+00:00:32.200 --> 00:00:33.230
+Not one of them fails.
+
+13
+00:00:34.467 --> 00:00:37.257
+So the proof is real, and the code is wrong.
+
+14
+00:00:38.147 --> 00:00:41.417
+Now raise the bound by one: vectors up to length seventeen,
+
+15
+00:00:42.267 --> 00:00:43.817
+and the unwind limit up to eighteen.
+
+16
+00:00:44.867 --> 00:00:46.737
+This time Kani finds a counterexample.
+
+17
+00:00:47.827 --> 00:00:50.697
+A vector of seventeen bools, the first one true.
+
+18
+00:00:51.427 --> 00:00:53.177
+Reverse it twice with the broken function,
+
+19
+00:00:53.707 --> 00:00:55.497
+and position zero comes back false.
+
+20
+00:00:56.307 --> 00:00:57.417
+Verification failed.
+
+21
+00:00:58.307 --> 00:00:59.497
+The first proof was true.
+
+22
+00:01:00.067 --> 00:01:02.057
+It just wasn't about what we thought it was about.
+
+23
+00:01:02.867 --> 00:01:05.097
+This video is about what goes into a harness,
+
+24
+00:01:05.747 --> 00:01:08.697
+what goes on top of it, and how far a proof really
+
+25
+00:01:08.907 --> 00:01:09.057
+reaches.
+
+26
+00:01:11.733 --> 00:01:13.123
+Three things to carry in.
+
+27
+00:01:13.653 --> 00:01:15.883
+Here's a tiny function: halve a byte,
+
+28
+00:01:16.373 --> 00:01:17.083
+then double it.
+
+29
+00:01:17.733 --> 00:01:19.003
+And under it, a harness.
+
+30
+00:01:19.973 --> 00:01:22.443
+A harness is like a test with no chosen input.
+
+31
+00:01:23.333 --> 00:01:27.483
+Kani finds every function marked the kani proof attribute and checks it.
+
+32
+00:01:28.053 --> 00:01:29.803
+The input comes from kani any.
+
+33
+00:01:30.533 --> 00:01:31.723
+That's not a random byte.
+
+34
+00:01:32.213 --> 00:01:34.603
+It's all two hundred and fifty-six of them at once.
+
+35
+00:01:35.333 --> 00:01:37.403
+And the result comes back as a list of checks.
+
+36
+00:01:38.213 --> 00:01:41.243
+Each has a name, function dot class dot number,
+
+37
+00:01:41.893 --> 00:01:42.483
+and a status.
+
+38
+00:01:43.173 --> 00:01:47.563
+Check four failed, so the stamp at the bottom says verification failed.
+
+39
+00:01:48.373 --> 00:01:51.403
+Any odd number breaks it: one halves to zero,
+
+40
+00:01:51.853 --> 00:01:53.003
+and doubles back to zero.
+
+41
+00:01:55.467 --> 00:01:57.697
+So where does kani any come from?
+
+42
+00:01:58.427 --> 00:01:59.617
+From a trait, Arbitrary.
+
+43
+00:02:00.587 --> 00:02:02.857
+It has one method that matters, any,
+
+44
+00:02:03.227 --> 00:02:06.257
+and one job: stand for every value of the type.
+
+45
+00:02:06.987 --> 00:02:09.617
+When you write kani any and the type is u-thirty-two,
+
+46
+00:02:10.827 --> 00:02:12.177
+you get this method for u-thirty-two.
+
+47
+00:02:13.387 --> 00:02:17.057
+There's a helper, any array, which builds an array of N independent
+
+48
+00:02:17.627 --> 00:02:18.097
+any values.
+
+49
+00:02:18.907 --> 00:02:22.497
+You rarely need it by name: asking kani any for an array
+
+50
+00:02:22.667 --> 00:02:23.857
+type does the same job.
+
+51
+00:02:24.587 --> 00:02:27.137
+Kani implements Arbitrary for the primitive types,
+
+52
+00:02:27.627 --> 00:02:30.297
+and for some standard library types: arrays,
+
+53
+00:02:30.707 --> 00:02:33.057
+tuples, Option, the non-zero integers.
+
+54
+00:02:34.027 --> 00:02:37.537
+The rule behind the list: a type gets any when Kani can
+
+55
+00:02:37.547 --> 00:02:39.377
+represent every value it could hold.
+
+56
+00:02:40.533 --> 00:02:43.323
+Here's a function with three inputs: a u-thirty-two,
+
+57
+00:02:44.333 --> 00:02:46.523
+a bool, and an array of ten chars.
+
+58
+00:02:47.493 --> 00:02:50.283
+It asserts that the fourth char isn't a capital Q,
+
+59
+00:02:50.893 --> 00:02:53.643
+but only when the bool is true and the number is seven.
+
+60
+00:02:54.453 --> 00:02:56.923
+The harness asks kani any for all three.
+
+61
+00:02:57.733 --> 00:03:02.363
+So x is every u-thirty-two, y is both true and false,
+
+62
+00:03:03.093 --> 00:03:06.043
+and z is ten slots, each one any char,
+
+63
+00:03:06.533 --> 00:03:07.563
+independent of the others.
+
+64
+00:03:08.373 --> 00:03:11.403
+Kani reports a failure: the assertion about the Q.
+
+65
+00:03:12.133 --> 00:03:14.443
+It doesn't try values one at a time and hope.
+
+66
+00:03:15.093 --> 00:03:18.603
+It found the one combination of three inputs that breaks the assert:
+
+67
+00:03:19.253 --> 00:03:22.443
+y true, x seven, and a Q in slot three.
+
+68
+00:03:23.600 --> 00:03:26.150
+Every value means every valid value.
+
+69
+00:03:26.960 --> 00:03:29.110
+A char is stored in thirty-two bits.
+
+70
+00:03:29.840 --> 00:03:31.910
+But most of those bit patterns aren't a char.
+
+71
+00:03:32.640 --> 00:03:34.870
+There's a gap in the middle, the surrogate range,
+
+72
+00:03:35.520 --> 00:03:38.710
+and everything above the highest Unicode code point is out too.
+
+73
+00:03:39.520 --> 00:03:41.190
+Here's a harness that takes any char,
+
+74
+00:03:41.800 --> 00:03:44.870
+turns it into a number, and asserts it's in neither of those
+
+75
+00:03:44.880 --> 00:03:45.030
+places.
+
+76
+00:03:45.920 --> 00:03:48.310
+Can kani any hand back a char in the gap,
+
+77
+00:03:48.720 --> 00:03:49.430
+or above the top?
+
+78
+00:03:53.798 --> 00:03:53.948
+Never.
+
+79
+00:03:55.158 --> 00:03:55.788
+Verification successful.
+
+80
+00:03:56.798 --> 00:03:59.788
+kani any only makes values that are legal for the type,
+
+81
+00:04:00.438 --> 00:04:02.348
+the same values safe Rust can make.
+
+82
+00:04:03.333 --> 00:04:04.923
+One more example of the same idea.
+
+83
+00:04:05.813 --> 00:04:08.923
+A non-zero u-eight is a byte that can't be zero.
+
+84
+00:04:09.573 --> 00:04:10.443
+The type says so.
+
+85
+00:04:11.093 --> 00:04:13.723
+So when Kani checks two hundred divided by n,
+
+86
+00:04:14.213 --> 00:04:15.803
+the divide-by-zero check passes.
+
+87
+00:04:16.773 --> 00:04:18.843
+any never gives zero for this type.
+
+88
+00:04:19.573 --> 00:04:20.603
+And here's where it stops.
+
+89
+00:04:21.493 --> 00:04:23.723
+Ask kani any for a Vec of u-eight,
+
+90
+00:04:24.373 --> 00:04:27.963
+and the harness doesn't even compile: Vec doesn't implement Arbitrary.
+
+91
+00:04:28.853 --> 00:04:30.203
+A vector can be any length.
+
+92
+00:04:30.773 --> 00:04:33.323
+There's no every value that Kani could hold for it.
+
+93
+00:04:33.813 --> 00:04:35.643
+To get one, you have to give it a bound.
+
+94
+00:04:38.333 --> 00:04:40.563
+Sometimes every value is too many.
+
+95
+00:04:41.253 --> 00:04:44.163
+Here's a harness that starts with an ordinary u-thirty-two:
+
+96
+00:04:45.453 --> 00:04:48.003
+every value from zero to about four billion.
+
+97
+00:04:48.893 --> 00:04:50.963
+The first line uses kani any where.
+
+98
+00:04:51.533 --> 00:04:55.283
+It takes a closure, a condition, and keeps only the values that
+
+99
+00:04:55.293 --> 00:04:55.683
+meet it.
+
+100
+00:04:56.093 --> 00:04:57.763
+Here, x less than a thousand.
+
+101
+00:04:58.573 --> 00:04:59.683
+Everything else is gone.
+
+102
+00:05:00.493 --> 00:05:03.763
+Zoom in, and what's left is the numbers from zero to nine
+
+103
+00:05:03.773 --> 00:05:04.363
+hundred and ninety-nine.
+
+104
+00:05:05.533 --> 00:05:08.323
+You can read any where as two steps in one line:
+
+105
+00:05:09.053 --> 00:05:12.483
+make any value, then keep only the ones where the condition holds.
+
+106
+00:05:13.700 --> 00:05:15.290
+The second line narrows it again.
+
+107
+00:05:16.100 --> 00:05:19.210
+kani assume says x modulo two is zero.
+
+108
+00:05:20.100 --> 00:05:21.930
+It does the same job as any where,
+
+109
+00:05:22.260 --> 00:05:25.850
+as its own line: Kani throws away every path where the condition
+
+110
+00:05:26.260 --> 00:05:26.570
+is false.
+
+111
+00:05:27.460 --> 00:05:30.530
+Every odd number is gone, and what's left is a comb:
+
+112
+00:05:31.140 --> 00:05:33.450
+zero, two, four, and so on.
+
+113
+00:05:34.180 --> 00:05:36.730
+The function being checked asserts all three facts:
+
+114
+00:05:37.580 --> 00:05:41.090
+under a thousand, even, and at most nine hundred and ninety-eight.
+
+115
+00:05:42.100 --> 00:05:42.810
+All three hold.
+
+116
+00:05:43.580 --> 00:05:45.210
+And the top end is exactly right:
+
+117
+00:05:45.780 --> 00:05:47.490
+Kani can reach nine hundred and ninety-eight,
+
+118
+00:05:48.180 --> 00:05:49.890
+and never reaches nine hundred and ninety-nine.
+
+119
+00:05:51.220 --> 00:05:51.530
+One warning.
+
+120
+00:05:52.340 --> 00:05:54.410
+A narrower cloud means a weaker claim.
+
+121
+00:05:55.220 --> 00:05:58.050
+You've proved the function only for the values that are left.
+
+122
+00:06:00.400 --> 00:06:03.830
+For your own types, the easiest way in is to derive it.
+
+123
+00:06:04.400 --> 00:06:06.790
+Put derive kani Arbitrary on a struct,
+
+124
+00:06:07.400 --> 00:06:09.110
+and kani any works for it.
+
+125
+00:06:09.600 --> 00:06:11.910
+A Point gets any x and any y,
+
+126
+00:06:12.560 --> 00:06:14.390
+each a full i-thirty-two cloud.
+
+127
+00:06:15.200 --> 00:06:18.630
+This function adds the two fields, and Kani finds that the addition
+
+128
+00:06:18.960 --> 00:06:19.270
+can overflow.
+
+129
+00:06:20.320 --> 00:06:23.350
+For example, the largest i-thirty-two plus one.
+
+130
+00:06:24.080 --> 00:06:28.030
+Deriving Arbitrary gives you every Point, including the ones you didn't think
+
+131
+00:06:28.120 --> 00:06:28.270
+of.
+
+132
+00:06:29.133 --> 00:06:30.483
+Enums work the same way.
+
+133
+00:06:31.133 --> 00:06:33.843
+Here's a Status with three variants: Ready,
+
+134
+00:06:34.333 --> 00:06:38.323
+Processing with a u-thirty-two, and Error with a pair of a char
+
+135
+00:06:38.573 --> 00:06:39.123
+and an i-thirty-two.
+
+136
+00:06:40.333 --> 00:06:42.243
+A derived any can be any variant,
+
+137
+00:06:42.853 --> 00:06:43.443
+with any payload.
+
+138
+00:06:44.333 --> 00:06:47.283
+This harness matches on it and puts a cover in each arm,
+
+139
+00:06:47.653 --> 00:06:50.643
+at the extremes: Processing with the largest u-thirty-two,
+
+140
+00:06:51.693 --> 00:06:54.003
+Error with the highest char and minus one.
+
+141
+00:06:54.733 --> 00:06:56.083
+Kani reaches all three.
+
+142
+00:06:56.893 --> 00:06:57.603
+There's one rule.
+
+143
+00:06:58.333 --> 00:07:01.443
+Derive works when every field already implements Arbitrary.
+
+144
+00:07:02.413 --> 00:07:04.643
+A struct with a Vec field doesn't derive:
+
+145
+00:07:05.213 --> 00:07:06.963
+the Vec has no any of its own.
+
+146
+00:07:08.033 --> 00:07:10.183
+When you want only some values of your type,
+
+147
+00:07:10.793 --> 00:07:11.783
+write the impl yourself.
+
+148
+00:07:12.833 --> 00:07:16.263
+Here's Even, a u-thirty-two that should always be even.
+
+149
+00:07:17.073 --> 00:07:20.663
+The any method makes any u-thirty-two, assumes it's even,
+
+150
+00:07:20.993 --> 00:07:21.863
+and wraps what's left.
+
+151
+00:07:22.433 --> 00:07:24.743
+So the cloud of u-thirty-twos becomes a comb.
+
+152
+00:07:25.633 --> 00:07:28.663
+Kani builds its own non-zero u-eight the same way:
+
+153
+00:07:29.153 --> 00:07:31.143
+take any byte, assume it isn't zero,
+
+154
+00:07:31.833 --> 00:07:32.183
+wrap it.
+
+155
+00:07:32.673 --> 00:07:36.023
+With that, a harness can take any Even and check that halving
+
+156
+00:07:36.313 --> 00:07:37.623
+and doubling gives it back.
+
+157
+00:07:38.113 --> 00:07:38.423
+It verifies.
+
+158
+00:07:39.553 --> 00:07:42.303
+There's also another way to say which values of a type are
+
+159
+00:07:42.273 --> 00:07:45.263
+valid: the Invariant trait, with one method,
+
+160
+00:07:45.553 --> 00:07:45.863
+is safe.
+
+161
+00:07:48.400 --> 00:07:49.910
+Now the second half of a harness:
+
+162
+00:07:50.720 --> 00:07:52.030
+what's written on top of it.
+
+163
+00:07:52.640 --> 00:07:54.670
+Everything Kani needs to know about a harness,
+
+164
+00:07:55.200 --> 00:07:58.030
+apart from its body, goes up there as an attribute.
+
+165
+00:07:58.800 --> 00:08:00.310
+The first one you've already met.
+
+166
+00:08:00.880 --> 00:08:04.310
+the kani proof attribute turns a function into a proof harness:
+
+167
+00:08:05.040 --> 00:08:07.790
+like a test, especially a property-based test,
+
+168
+00:08:08.240 --> 00:08:11.350
+and allowed to use Kani's API, like kani any.
+
+169
+00:08:12.160 --> 00:08:14.590
+Then there are attributes that change how it's checked:
+
+170
+00:08:15.240 --> 00:08:19.910
+should panic, unwind, solver, stub, and the contract attributes.
+
+171
+00:08:20.720 --> 00:08:23.350
+The last two belong to Kani's experimental features.
+
+172
+00:08:24.160 --> 00:08:26.470
+They need a dash Z flag to switch them on.
+
+173
+00:08:27.200 --> 00:08:29.750
+And a harness is the smallest unit Kani verifies.
+
+174
+00:08:30.840 --> 00:08:32.230
+Each one gets its own verdict.
+
+175
+00:08:33.467 --> 00:08:37.057
+Run kani on a file, or cargo kani on a crate,
+
+176
+00:08:37.787 --> 00:08:40.017
+and it collects every function with the proof attribute.
+
+177
+00:08:40.987 --> 00:08:42.617
+Each harness is checked on its own,
+
+178
+00:08:42.907 --> 00:08:44.257
+and each one gets its own verdict.
+
+179
+00:08:45.227 --> 00:08:49.057
+Here's the smallest possible one, asserting one plus one is two.
+
+180
+00:08:49.947 --> 00:08:53.697
+Kani prints checking harness my harness, verification successful,
+
+181
+00:08:54.347 --> 00:08:56.737
+and a final count: one harness verified.
+
+182
+00:08:58.187 --> 00:08:59.777
+Two rules come with the attribute.
+
+183
+00:09:00.187 --> 00:09:02.097
+A harness can't take parameters.
+
+184
+00:09:02.427 --> 00:09:05.057
+Its inputs come from kani any inside the body,
+
+185
+00:09:05.547 --> 00:09:06.417
+never from a caller.
+
+186
+00:09:06.907 --> 00:09:09.217
+And the other Kani attributes only go on a harness.
+
+187
+00:09:10.187 --> 00:09:14.017
+Put unwind on a plain function, and Kani refuses to compile it.
+
+188
+00:09:16.167 --> 00:09:18.717
+Sometimes the right behaviour is a panic.
+
+189
+00:09:19.447 --> 00:09:21.197
+Here's a device with an init method.
+
+190
+00:09:22.007 --> 00:09:25.277
+The first thing init does is assert that the device isn't initialised
+
+191
+00:09:25.847 --> 00:09:25.997
+yet.
+
+192
+00:09:26.567 --> 00:09:30.477
+So calling init twice should panic, and that's what we want to
+
+193
+00:09:30.567 --> 00:09:30.717
+check.
+
+194
+00:09:31.447 --> 00:09:34.157
+The harness creates a device and calls init twice.
+
+195
+00:09:34.967 --> 00:09:36.877
+On top of it, next to the proof attribute,
+
+196
+00:09:37.527 --> 00:09:39.277
+goes the kani should panic attribute.
+
+197
+00:09:40.167 --> 00:09:42.877
+It says: this harness is expected to panic.
+
+198
+00:09:43.767 --> 00:09:48.157
+This is negative verification, the same idea as should panic on an
+
+199
+00:09:48.287 --> 00:09:49.037
+ordinary unit test.
+
+200
+00:09:50.167 --> 00:09:51.997
+Here's what Kani reports for that harness.
+
+201
+00:09:52.967 --> 00:09:57.757
+Check one, in Device init, failed: the assertion that the device isn't
+
+202
+00:09:58.087 --> 00:09:58.237
+initialised.
+
+203
+00:09:59.207 --> 00:10:00.717
+One of thirteen checks failed.
+
+204
+00:10:01.687 --> 00:10:03.597
+So, with should panic on the harness,
+
+205
+00:10:04.327 --> 00:10:04.797
+what's the verdict?
+
+206
+00:10:09.236 --> 00:10:12.666
+Successful: encountered one or more panics, as expected.
+
+207
+00:10:13.663 --> 00:10:16.346
+The check still fails, exactly as before.
+
+208
+00:10:16.756 --> 00:10:19.706
+should panic only changes how the whole harness is judged.
+
+209
+00:10:21.100 --> 00:10:23.810
+There are three ways a should panic harness can come out.
+
+210
+00:10:24.460 --> 00:10:26.690
+If no check fails at all, it's a failure:
+
+211
+00:10:27.500 --> 00:10:30.450
+encountered no panics, but at least one was expected.
+
+212
+00:10:31.180 --> 00:10:33.890
+That's what happens if the harness calls init only once.
+
+213
+00:10:34.780 --> 00:10:37.010
+If the only failures are panics, it's a success,
+
+214
+00:10:37.660 --> 00:10:38.290
+as you just saw.
+
+215
+00:10:38.940 --> 00:10:40.770
+And if something fails that isn't a panic,
+
+216
+00:10:41.340 --> 00:10:42.330
+it's a failure again.
+
+217
+00:10:42.940 --> 00:10:46.770
+Here a null pointer is dereferenced: that's undefined behaviour,
+
+218
+00:10:47.580 --> 00:10:49.570
+reported as a safety check, not a panic.
+
+219
+00:10:50.300 --> 00:10:52.610
+Undefined behaviour is never what you expected.
+
+220
+00:10:54.000 --> 00:10:55.590
+So what counts as a panic?
+
+221
+00:10:56.480 --> 00:10:57.550
+Look at the check's name.
+
+222
+00:10:58.000 --> 00:11:00.710
+It has three parts: the function, the class,
+
+223
+00:11:01.240 --> 00:11:01.590
+and a number.
+
+224
+00:11:02.400 --> 00:11:03.190
+The class decides.
+
+225
+00:11:04.240 --> 00:11:09.510
+assert, panic, unwrap on None, overflow, indexing out of bounds,
+
+226
+00:11:10.080 --> 00:11:14.630
+dividing by zero: in Kani zero point sixty-eight they all land in
+
+227
+00:11:14.560 --> 00:11:17.030
+the assertion class, and they all count as panics.
+
+228
+00:11:18.000 --> 00:11:18.550
+There's a catch.
+
+229
+00:11:19.360 --> 00:11:21.910
+should panic can't tell you which panic it saw.
+
+230
+00:11:22.640 --> 00:11:25.230
+Here's init as written, and the harness passes.
+
+231
+00:11:25.840 --> 00:11:28.710
+Now someone changes init: the assert is gone,
+
+232
+00:11:29.080 --> 00:11:30.830
+and a counter underflows instead.
+
+233
+00:11:31.440 --> 00:11:34.030
+The harness still passes, for a different reason.
+
+234
+00:11:34.560 --> 00:11:38.310
+So use should panic beside positive harnesses that prove what the code
+
+235
+00:11:38.480 --> 00:11:40.470
+does, never instead of them.
+
+236
+00:11:42.767 --> 00:11:43.797
+Next, loops.
+
+237
+00:11:44.767 --> 00:11:46.757
+Kani can't check a loop as a loop.
+
+238
+00:11:47.327 --> 00:11:49.957
+It unwinds it: it copies the body out,
+
+239
+00:11:50.367 --> 00:11:52.957
+once per lap, and puts a check at the end of the
+
+240
+00:11:52.927 --> 00:11:53.077
+copies.
+
+241
+00:11:54.047 --> 00:11:55.717
+Did the loop need more laps than this?
+
+242
+00:11:56.447 --> 00:11:58.357
+That check is the unwinding assertion.
+
+243
+00:11:59.327 --> 00:12:01.077
+If it fails, the proof is incomplete,
+
+244
+00:12:01.767 --> 00:12:02.917
+and verification fails.
+
+245
+00:12:03.887 --> 00:12:07.117
+With no limit, Kani tries to find the number of laps itself.
+
+246
+00:12:08.047 --> 00:12:09.237
+That doesn't always end.
+
+247
+00:12:10.047 --> 00:12:13.317
+Here the loop runs to n, and n is any u-thirty-two.
+
+248
+00:12:14.687 --> 00:12:17.717
+Kani keeps unwinding, past five thousand laps,
+
+249
+00:12:18.287 --> 00:12:19.317
+and never reaches a verdict.
+
+250
+00:12:20.287 --> 00:12:22.517
+The kani unwind attribute sets the limit:
+
+251
+00:12:23.247 --> 00:12:25.557
+unwind every loop up to this many times.
+
+252
+00:12:26.867 --> 00:12:28.457
+Here's a loop that sums a vector,
+
+253
+00:12:29.187 --> 00:12:31.297
+and a harness that sums one, two,
+
+254
+00:12:31.667 --> 00:12:33.497
+three and checks the answer is six.
+
+255
+00:12:34.307 --> 00:12:35.977
+On top: unwind three.
+
+256
+00:12:36.787 --> 00:12:38.617
+Three elements, and a limit of three.
+
+257
+00:12:39.507 --> 00:12:40.377
+What does Kani say?
+
+258
+00:12:44.735 --> 00:12:47.005
+It fails, on the unwinding assertion.
+
+259
+00:12:47.815 --> 00:12:50.645
+The limit counts every arrival at the top of the loop,
+
+260
+00:12:50.842 --> 00:12:52.165
+where it asks for the next element.
+
+261
+00:12:53.095 --> 00:12:56.245
+Three elements need four of those: three that go round,
+
+262
+00:12:56.735 --> 00:12:58.885
+and one that finds nothing left and exits.
+
+263
+00:12:59.962 --> 00:13:02.725
+With three, Kani never gets to see the loop end.
+
+264
+00:13:03.415 --> 00:13:05.125
+So it can't promise anything else either:
+
+265
+00:13:05.748 --> 00:13:07.845
+the other two hundred and one checks are undetermined.
+
+266
+00:13:09.533 --> 00:13:10.163
+Raise it to four.
+
+267
+00:13:10.893 --> 00:13:13.203
+Now the road has its last short segment,
+
+268
+00:13:13.813 --> 00:13:17.283
+the test that exits, and verification is successful.
+
+269
+00:13:18.093 --> 00:13:21.443
+So the unwind value is the most iterations any loop makes,
+
+270
+00:13:21.973 --> 00:13:22.403
+plus one.
+
+271
+00:13:23.133 --> 00:13:27.043
+Without any attribute, Kani works this one out by itself and also
+
+272
+00:13:27.133 --> 00:13:29.683
+succeeds, because the vector has a fixed length.
+
+273
+00:13:30.413 --> 00:13:32.083
+The attribute matters when it can't.
+
+274
+00:13:32.813 --> 00:13:35.363
+That's why the reversing harness said sixteen elements,
+
+275
+00:13:35.933 --> 00:13:37.043
+and unwind seventeen.
+
+276
+00:13:39.833 --> 00:13:44.703
+Inside C-B-M-C there's a sat solver, and you can swap it.
+
+277
+00:13:45.193 --> 00:13:47.583
+The kani solver attribute picks one for a harness.
+
+278
+00:13:48.313 --> 00:13:51.903
+Here, Cadical, which is the default in Kani zero point sixty-eight.
+
+279
+00:13:52.953 --> 00:13:55.503
+This harness sorts three numbers and checks the result.
+
+280
+00:13:56.393 --> 00:14:01.423
+The choices are MiniSat, Cadical, Kissat, three S-M-T solvers,
+
+281
+00:14:02.153 --> 00:14:06.903
+Z-three, bitwuzla and C-V-C-five, which you have to install yourself,
+
+282
+00:14:07.593 --> 00:14:09.103
+and a custom sat solver binary.
+
+283
+00:14:10.153 --> 00:14:11.663
+Same question, different engine.
+
+284
+00:14:12.313 --> 00:14:13.423
+The answer doesn't change.
+
+285
+00:14:14.233 --> 00:14:17.503
+The time it takes can: here about a third of a second
+
+286
+00:14:17.793 --> 00:14:20.463
+for Cadical and MiniSat, half a second for Kissat.
+
+287
+00:14:21.273 --> 00:14:23.023
+The default can change between versions.
+
+288
+00:14:23.833 --> 00:14:26.143
+So if a harness is only fast with one solver,
+
+289
+00:14:26.793 --> 00:14:29.703
+write that solver down, even if it's today's default.
+
+290
+00:14:32.133 --> 00:14:35.003
+The attribute list ends with two experimental groups.
+
+291
+00:14:35.733 --> 00:14:36.603
+First, stubs.
+
+292
+00:14:37.493 --> 00:14:41.643
+Here, scaled calls read sensor, which stands for real hardware.
+
+293
+00:14:42.613 --> 00:14:46.043
+The kani stub attribute on the harness names a function and its
+
+294
+00:14:46.053 --> 00:14:46.203
+replacement.
+
+295
+00:14:47.173 --> 00:14:51.203
+While Kani checks this harness, every call to read sensor goes to
+
+296
+00:14:51.253 --> 00:14:53.883
+mock sensor instead, which returns any byte.
+
+297
+00:14:54.533 --> 00:14:57.243
+So the proof covers every reading the hardware could give,
+
+298
+00:14:57.653 --> 00:14:58.283
+not just forty-two.
+
+299
+00:14:59.253 --> 00:15:02.123
+That's handy for code Kani can't or shouldn't look into.
+
+300
+00:15:03.013 --> 00:15:03.723
+Stubbing is experimental.
+
+301
+00:15:04.933 --> 00:15:06.283
+Without the flag, Kani refuses.
+
+302
+00:15:07.293 --> 00:15:09.403
+With dash Z stubbing, the harness verifies.
+
+303
+00:15:10.867 --> 00:15:12.777
+Second, the contract attributes.
+
+304
+00:15:13.507 --> 00:15:15.977
+They let you state what a function or a loop promises,
+
+305
+00:15:16.707 --> 00:15:17.977
+and check that promise once.
+
+306
+00:15:18.867 --> 00:15:22.617
+proof for contract marks a harness that checks a function against its
+
+307
+00:15:22.627 --> 00:15:22.777
+contract.
+
+308
+00:15:23.747 --> 00:15:27.857
+stub verified uses a contract that's already been checked in place of
+
+309
+00:15:27.827 --> 00:15:28.457
+the function itself.
+
+310
+00:15:29.427 --> 00:15:34.537
+requires, ensures, modifies and recursion write the contract on the function.
+
+311
+00:15:35.347 --> 00:15:40.057
+And loop invariant, loop modifies and loop decreases do the same for
+
+312
+00:15:40.067 --> 00:15:40.217
+loops.
+
+313
+00:15:41.027 --> 00:15:44.617
+All of them are experimental, each with its own dash Z flag.
+
+314
+00:15:47.167 --> 00:15:47.717
+Back to vectors.
+
+315
+00:15:48.687 --> 00:15:50.117
+There's no every vector.
+
+316
+00:15:50.927 --> 00:15:53.557
+But there is every vector up to a length you choose.
+
+317
+00:15:54.447 --> 00:15:56.677
+kani bounded any, with a bound of sixteen,
+
+318
+00:15:57.527 --> 00:15:59.637
+gives every length from zero to sixteen,
+
+319
+00:16:00.407 --> 00:16:02.037
+and every element any value.
+
+320
+00:16:02.847 --> 00:16:05.957
+In Kani zero point sixty-eight it needs no extra flag.
+
+321
+00:16:06.847 --> 00:16:09.157
+It works for more than Vec: a String,
+
+322
+00:16:09.487 --> 00:16:12.997
+or an Option of a Vec, anything that implements the Bounded Arbitrary
+
+323
+00:16:13.487 --> 00:16:13.637
+trait.
+
+324
+00:16:14.367 --> 00:16:17.397
+A proof with a bounded input is true up to the bound.
+
+325
+00:16:18.127 --> 00:16:19.557
+It says nothing past it.
+
+326
+00:16:20.467 --> 00:16:21.657
+Here's what a bound costs.
+
+327
+00:16:22.467 --> 00:16:23.977
+On top, a correct reverse.
+
+328
+00:16:24.867 --> 00:16:27.497
+Underneath, the broken one from the start of this video.
+
+329
+00:16:28.307 --> 00:16:31.577
+Both get the same harness: any vector up to length sixteen,
+
+330
+00:16:32.227 --> 00:16:32.857
+reversed twice.
+
+331
+00:16:33.667 --> 00:16:34.537
+The correct one verifies.
+
+332
+00:16:35.587 --> 00:16:36.617
+So does the broken one.
+
+333
+00:16:37.107 --> 00:16:39.777
+Same checks, same counts, both green.
+
+334
+00:16:40.307 --> 00:16:41.817
+This isn't Kani making a mistake.
+
+335
+00:16:42.467 --> 00:16:44.817
+The proof is exactly as strong as its bound,
+
+336
+00:16:45.187 --> 00:16:47.177
+and the bug only shows up past it.
+
+337
+00:16:48.067 --> 00:16:49.257
+Put the lengths on a line.
+
+338
+00:16:50.067 --> 00:16:51.817
+The proof covered zero to sixteen.
+
+339
+00:16:52.747 --> 00:16:54.537
+The bug lives at seventeen and up,
+
+340
+00:16:54.907 --> 00:16:55.657
+just past the edge.
+
+341
+00:16:56.587 --> 00:17:00.377
+Move the bound to seventeen, and the counterexample drops straight out:
+
+342
+00:17:01.027 --> 00:17:05.977
+seventeen elements, the first one true, and after two reversals position zero
+
+343
+00:17:06.307 --> 00:17:06.697
+is false.
+
+344
+00:17:07.667 --> 00:17:10.417
+A bounded proof says nothing past its bound.
+
+345
+00:17:11.027 --> 00:17:14.697
+It's useful, but it isn't complete, and it's worth trying more than
+
+346
+00:17:14.907 --> 00:17:15.257
+one bound.
+
+347
+00:17:16.147 --> 00:17:19.097
+Bigger bounds cost more time: for the broken version,
+
+348
+00:17:19.787 --> 00:17:21.497
+about nine and a half seconds at sixteen,
+
+349
+00:17:22.267 --> 00:17:23.177
+and twelve at seventeen.
+
+350
+00:17:24.467 --> 00:17:26.777
+Your own types can have bounded values too.
+
+351
+00:17:27.347 --> 00:17:31.657
+Derive kani Bounded Arbitrary, written with the kani path.
+
+352
+00:17:32.387 --> 00:17:35.537
+Then mark the fields that need a bound with the bounded attribute.
+
+353
+00:17:36.147 --> 00:17:40.777
+Everything else is ordinary Arbitrary: here, capacity is any u-size.
+
+354
+00:17:41.827 --> 00:17:43.977
+With a bound of four, this harness verifies,
+
+355
+00:17:44.827 --> 00:17:48.297
+and a cover shows that length four and the largest capacity are
+
+356
+00:17:48.507 --> 00:17:48.937
+reachable together.
+
+357
+00:17:49.827 --> 00:17:50.537
+There's one limit.
+
+358
+00:17:51.147 --> 00:17:52.457
+The bound is per type.
+
+359
+00:17:53.187 --> 00:17:55.737
+Mark two fields, and both share the same bound:
+
+360
+00:17:56.587 --> 00:17:58.537
+three here, for both a and b.
+
+361
+00:18:00.933 --> 00:18:03.323
+Last, a way to see what you've got.
+
+362
+00:18:03.973 --> 00:18:07.083
+cargo kani list, or kani list on a single file,
+
+363
+00:18:07.693 --> 00:18:10.523
+gives an overview of the harnesses and contracts in a project.
+
+364
+00:18:11.413 --> 00:18:16.283
+This crate uses contracts, so it needs the dash Z function-contracts flag.
+
+365
+00:18:17.093 --> 00:18:19.483
+The first table lists every function with a contract,
+
+366
+00:18:20.133 --> 00:18:21.803
+and the harnesses that check each one.
+
+367
+00:18:22.453 --> 00:18:23.243
+bar has one.
+
+368
+00:18:23.813 --> 00:18:27.483
+foo has two, one for u-thirty-two and one for u-sixty-four.
+
+369
+00:18:28.973 --> 00:18:29.643
+func has one.
+
+370
+00:18:30.213 --> 00:18:31.403
+And parse has none.
+
+371
+00:18:32.213 --> 00:18:35.883
+Four functions have contracts, and one of them isn't checked by anything.
+
+372
+00:18:36.533 --> 00:18:37.883
+This table is how you'd notice.
+
+373
+00:18:39.200 --> 00:18:41.670
+The second table lists every ordinary harness,
+
+374
+00:18:42.240 --> 00:18:45.270
+by name: check modify and check new,
+
+375
+00:18:45.840 --> 00:18:46.390
+two in total.
+
+376
+00:18:47.200 --> 00:18:51.270
+Add dash dash format markdown, or dash dash format json,
+
+377
+00:18:52.000 --> 00:18:54.470
+and you get the same overview as a file you can keep,
+
+378
+00:18:54.960 --> 00:18:57.550
+check in C-I, or track over time.
+
+379
+00:18:58.480 --> 00:18:59.350
+One thing to keep straight.
+
+380
+00:19:00.080 --> 00:19:01.590
+list only reads the code.
+
+381
+00:19:02.040 --> 00:19:03.350
+It doesn't verify anything.
+
+382
+00:19:04.000 --> 00:19:06.630
+To check the six harnesses, you run cargo kani,
+
+383
+00:19:07.280 --> 00:19:08.710
+and here all six verify.
+
+384
+00:19:11.400 --> 00:19:12.750
+So: up to sixteen.
+
+385
+00:19:13.720 --> 00:19:16.430
+kani any is every valid value of a type.
+
+386
+00:19:17.160 --> 00:19:19.510
+Arbitrary gives it for primitives and arrays,
+
+387
+00:19:20.000 --> 00:19:22.270
+you can derive it or write it for your own types,
+
+388
+00:19:22.960 --> 00:19:25.550
+and any where and assume narrow it.
+
+389
+00:19:26.040 --> 00:19:28.030
+Attributes say how a harness is checked.
+
+390
+00:19:28.760 --> 00:19:31.950
+proof marks it, should panic flips the verdict for panics,
+
+391
+00:19:32.760 --> 00:19:36.030
+unwind sets the loop limit, and solver picks the engine.
+
+392
+00:19:36.840 --> 00:19:38.430
+Stubs and contracts are experimental.
+
+393
+00:19:39.640 --> 00:19:42.350
+A bounded proof is exactly as strong as its bound.
+
+394
+00:19:43.080 --> 00:19:45.630
+bounded any gives every value up to N,
+
+395
+00:19:45.960 --> 00:19:47.070
+and nothing past it.
+
+396
+00:19:47.480 --> 00:19:49.310
+And kani list shows what you have:
+
+397
+00:19:49.920 --> 00:19:52.830
+harnesses, contracts, and the contracts nothing checks.
+
+398
+00:19:53.480 --> 00:19:56.950
+A contract with no harness is a promise nobody has checked yet.
+
+399
+00:19:57.560 --> 00:20:00.990
+Let every input be possible, know how far your proof reaches,
+
+400
+00:20:01.640 --> 00:20:04.030
+and let Kani show you the one that breaks your code.
+
