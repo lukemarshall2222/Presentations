@@ -319,6 +319,8 @@ CATEGORIES: list[Category] = [
                     [V("write-measure-replay", "Write, Measure, Replay", "Harnesses Kani writes, coverage it measures, and counterexamples replayed as tests", "model-checked-rust/part4")]),
             Chapter("stand-ins", "Part 5", "Stubs, contracts, loop contracts and quantifiers",
                     [V("stand-ins", "Stand-Ins", "Stubs, function contracts and loop invariants, for what unrolling can't reach", "model-checked-rust/part5")]),
+            Chapter("application", "Part 6", "Choosing a tool, starting on real code, slow proofs",
+                    [V("follow-the-tests", "Follow the Tests", "Where to point Kani in a real codebase, and what to do when it won't finish", "model-checked-rust/part6")]),
         ],
     ),
     Category(

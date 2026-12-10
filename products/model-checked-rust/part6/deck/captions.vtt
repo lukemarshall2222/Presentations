@@ -1,0 +1,1122 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.310
+Here is a small parser, of the kind that sits at the
+
+2
+00:00:03.240 --> 00:00:04.750
+edge of a real program.
+
+3
+00:00:05.160 --> 00:00:07.110
+Bytes arrive from outside.
+
+4
+00:00:07.160 --> 00:00:10.990
+It reads a version, some flags and a sixteen-bit length,
+
+5
+00:00:10.960 --> 00:00:13.270
+then hands back the body that follows.
+
+6
+00:00:13.400 --> 00:00:18.830
+Its unit test passes: a well-formed six-byte message parses as version one,
+
+7
+00:00:18.760 --> 00:00:20.350
+with a two-byte body.
+
+8
+00:00:20.867 --> 00:00:22.737
+Now a Kah-nee harness.
+
+9
+00:00:22.787 --> 00:00:24.457
+It makes no claim at all.
+
+10
+00:00:24.547 --> 00:00:27.177
+It builds any buffer of up to eight bytes,
+
+11
+00:00:27.187 --> 00:00:29.097
+calls parse, and stops.
+
+12
+00:00:29.267 --> 00:00:32.457
+Kah-nee checks every one of those buffers at once.
+
+13
+00:00:32.627 --> 00:00:34.137
+Verification failed.
+
+14
+00:00:34.387 --> 00:00:37.257
+Here's the buffer it found: version one,
+
+15
+00:00:37.307 --> 00:00:39.977
+flags two fifty-five, and a length of five.
+
+16
+00:00:40.227 --> 00:00:42.057
+But only four bytes follow.
+
+17
+00:00:42.307 --> 00:00:45.577
+The parser trusted the length, and sliced past the end of its
+
+18
+00:00:45.507 --> 00:00:46.297
+input.
+
+19
+00:00:46.800 --> 00:00:51.150
+So where, in a real codebase, do you write that first harness?
+
+20
+00:00:51.280 --> 00:00:52.990
+What do you do with the answer?
+
+21
+00:00:53.120 --> 00:00:55.430
+And what if Kah-nee never answers?
+
+22
+00:00:55.920 --> 00:00:57.350
+Follow the tests.
+
+23
+00:00:57.833 --> 00:00:59.503
+Four things to carry in.
+
+24
+00:01:00.073 --> 00:01:02.623
+A proof harness looks like a test,
+
+25
+00:01:02.553 --> 00:01:05.663
+but Kah-nee checks it for every input at once.
+
+26
+00:01:05.913 --> 00:01:09.663
+Inputs come from Kah-nee any, or Kah-nee any where,
+
+27
+00:01:09.593 --> 00:01:10.543
+with a condition.
+
+28
+00:01:11.033 --> 00:01:15.343
+Kah-nee assume narrows them, and bounded any gives a collection of every
+
+29
+00:01:15.273 --> 00:01:17.103
+length up to a bound.
+
+30
+00:01:17.353 --> 00:01:20.863
+Loops are unrolled, up to a bound you set with the Kah-nee
+
+31
+00:01:20.833 --> 00:01:22.543
+unwind attribute.
+
+32
+00:01:22.473 --> 00:01:24.543
+If the loop could still go round,
+
+33
+00:01:24.433 --> 00:01:29.903
+the unwinding assertion fails, so Kah-nee never stops early without saying so.
+
+34
+00:01:29.873 --> 00:01:32.383
+And each check comes back as success,
+
+35
+00:01:32.473 --> 00:01:37.183
+failure, unreachable or undetermined, followed by one verdict:
+
+36
+00:01:37.113 --> 00:01:38.943
+successful, or failed.
+
+37
+00:01:39.513 --> 00:01:42.703
+Experimental features need a dash Z flag.
+
+38
+00:01:44.600 --> 00:01:48.830
+Think of assurance as a ladder: unit tests at the bottom,
+
+39
+00:01:48.880 --> 00:01:51.230
+property tests and fuzzing in the middle,
+
+40
+00:01:51.160 --> 00:01:52.590
+and proof at the top.
+
+41
+00:01:53.080 --> 00:01:55.190
+When is the top rung worth it?
+
+42
+00:01:55.320 --> 00:01:58.430
+When the project matters, and it's written in Rust.
+
+43
+00:01:58.520 --> 00:02:01.710
+When the team has already invested heavily in testing.
+
+44
+00:02:01.960 --> 00:02:04.270
+And when it wants to invest further,
+
+45
+00:02:04.200 --> 00:02:06.710
+for a much higher degree of assurance.
+
+46
+00:02:06.920 --> 00:02:08.910
+If you haven't tried the middle rung,
+
+47
+00:02:08.880 --> 00:02:09.790
+try it first.
+
+48
+00:02:10.040 --> 00:02:12.830
+It's cheap to apply, easy to debug,
+
+49
+00:02:12.760 --> 00:02:14.350
+and it finds a lot.
+
+50
+00:02:14.867 --> 00:02:17.337
+Three ways to check a property.
+
+51
+00:02:17.667 --> 00:02:23.097
+Fuzzing feeds in random bytes, unguided, and checks generic properties:
+
+52
+00:02:23.027 --> 00:02:25.977
+no crash, no undefined behaviour.
+
+53
+00:02:26.307 --> 00:02:29.857
+Inputs that reach new branches breed more like them.
+
+54
+00:02:29.987 --> 00:02:34.857
+It's excellent at security boundaries, because it assumes nothing about valid input.
+
+55
+00:02:35.587 --> 00:02:37.737
+Property testing is guided.
+
+56
+00:02:37.827 --> 00:02:42.457
+A strategy picks the random values, often weighted toward edge cases,
+
+57
+00:02:42.347 --> 00:02:45.017
+and the test states a real property:
+
+58
+00:02:44.947 --> 00:02:47.897
+for all inputs of this kind, this holds.
+
+59
+00:02:48.227 --> 00:02:49.817
+But it only samples.
+
+60
+00:02:50.547 --> 00:02:52.857
+Model checking is used the same way,
+
+61
+00:02:52.787 --> 00:02:54.057
+but it isn't random.
+
+62
+00:02:54.307 --> 00:02:57.017
+It covers every input, up to a bound.
+
+63
+00:02:57.827 --> 00:03:00.737
+Fuzzing and property testing find bugs.
+
+64
+00:03:00.867 --> 00:03:04.297
+Kah-nee gives you a proof, or a counterexample.
+
+65
+00:03:04.800 --> 00:03:08.830
+How can it cover every input without trying them one by one?
+
+66
+00:03:08.960 --> 00:03:12.710
+The harness and the code it calls become one logical formula.
+
+67
+00:03:13.040 --> 00:03:16.870
+A sat solver answers it: is there any input that breaks a
+
+68
+00:03:16.800 --> 00:03:17.350
+check?
+
+69
+00:03:17.680 --> 00:03:20.150
+In general, that's N-P-complete.
+
+70
+00:03:20.400 --> 00:03:24.790
+In practice, many real programs are checked in milliseconds to seconds.
+
+71
+00:03:25.120 --> 00:03:28.550
+The notable exception: you can ask a model checker to run a
+
+72
+00:03:28.520 --> 00:03:31.910
+cryptographic hash backwards, but it won't finish.
+
+73
+00:03:31.880 --> 00:03:34.790
+Those hashes are built so that no solver can.
+
+74
+00:03:35.300 --> 00:03:38.890
+That's the promise: a proof in about the time a test suite
+
+75
+00:03:38.820 --> 00:03:39.610
+takes.
+
+76
+00:03:39.700 --> 00:03:44.090
+This harness checks that multiplying two eight-bit numbers gives the same answer
+
+77
+00:03:44.100 --> 00:03:45.370
+either way round.
+
+78
+00:03:45.460 --> 00:03:46.490
+About a second.
+
+79
+00:03:46.820 --> 00:03:49.530
+Change one word: make them sixteen-bit.
+
+80
+00:03:49.700 --> 00:03:50.690
+A minute.
+
+81
+00:03:50.820 --> 00:03:51.530
+Two.
+
+82
+00:03:51.620 --> 00:03:52.810
+Still running.
+
+83
+00:03:52.980 --> 00:03:55.450
+Some questions are too big for the solver.
+
+84
+00:03:55.700 --> 00:03:58.010
+Then the proof has a bug of its own:
+
+85
+00:03:57.940 --> 00:03:59.610
+it asks too much.
+
+86
+00:03:59.700 --> 00:04:02.970
+Finding and fixing that is called debugging the proof,
+
+87
+00:04:02.900 --> 00:04:05.050
+and it's the last part of this video.
+
+88
+00:04:05.567 --> 00:04:08.517
+One kind of code is out of reach altogether.
+
+89
+00:04:08.687 --> 00:04:12.517
+Two threads interleave: either one can go next.
+
+90
+00:04:12.687 --> 00:04:15.437
+Kah-nee doesn't verify concurrent code.
+
+91
+00:04:15.487 --> 00:04:18.277
+It warns you, and then checks the code as if it ran
+
+92
+00:04:18.207 --> 00:04:19.477
+on one thread.
+
+93
+00:04:19.647 --> 00:04:23.797
+For concurrency, look at Loom, which checks every interleaving,
+
+94
+00:04:23.727 --> 00:04:25.877
+so it's sound, like Kah-nee.
+
+95
+00:04:25.807 --> 00:04:28.757
+Or Shuttle, which picks interleavings at random,
+
+96
+00:04:28.687 --> 00:04:31.237
+so it scales, like property testing.
+
+97
+00:04:33.133 --> 00:04:36.323
+Starting proofs on a real project can be daunting.
+
+98
+00:04:36.733 --> 00:04:40.403
+By far the best guide is already in your repository:
+
+99
+00:04:40.333 --> 00:04:41.603
+your tests.
+
+100
+00:04:41.693 --> 00:04:45.763
+Where tests cluster, proof pays, for the same reasons.
+
+101
+00:04:46.013 --> 00:04:49.603
+And changes that make a function easier to test also make it
+
+102
+00:04:49.533 --> 00:04:50.723
+easier to prove.
+
+103
+00:04:51.133 --> 00:04:54.563
+So follow your tests, and look for three things:
+
+104
+00:04:54.493 --> 00:04:56.963
+a place where a proof would be valuable,
+
+105
+00:04:56.893 --> 00:04:58.963
+a place where it won't be too hard,
+
+106
+00:04:58.893 --> 00:05:02.563
+just to start, and a goal worth growing into.
+
+107
+00:05:02.493 --> 00:05:05.843
+A property test is a harness waiting to happen.
+
+108
+00:05:05.773 --> 00:05:09.283
+It already says: for all inputs of this kind.
+
+109
+00:05:09.800 --> 00:05:11.790
+Where does proof pay most?
+
+110
+00:05:11.960 --> 00:05:15.870
+Where complicated things happen to untrusted input:
+
+111
+00:05:15.800 --> 00:05:18.190
+the entry points, like this parser.
+
+112
+00:05:18.280 --> 00:05:20.590
+They're good places to fuzz, too.
+
+113
+00:05:20.760 --> 00:05:23.150
+Where unsafe code is used heavily.
+
+114
+00:05:23.480 --> 00:05:27.590
+Where a complicated implementation solves a much simpler problem.
+
+115
+00:05:27.640 --> 00:05:30.510
+And where ordinary testing feels hopeless.
+
+116
+00:05:31.080 --> 00:05:32.750
+One caveat on the third.
+
+117
+00:05:33.080 --> 00:05:35.790
+The usual property test there runs a long,
+
+118
+00:05:35.720 --> 00:05:38.670
+random list of operations against a simple model.
+
+119
+00:05:39.000 --> 00:05:42.590
+That doesn't carry straight over: Kah-nee wants short,
+
+120
+00:05:42.680 --> 00:05:44.110
+bounded sequences.
+
+121
+00:05:44.600 --> 00:05:46.510
+Where is it easier to start?
+
+122
+00:05:46.840 --> 00:05:51.390
+Code with few dependencies, because dependencies can blow up a proof.
+
+123
+00:05:51.480 --> 00:05:55.870
+Your dependencies themselves, which may matter to more projects than yours.
+
+124
+00:05:55.960 --> 00:05:57.710
+And well-tested code.
+
+125
+00:05:58.120 --> 00:05:59.870
+What should you avoid at first?
+
+126
+00:06:00.120 --> 00:06:02.830
+Lots of loops, especially nested ones.
+
+127
+00:06:03.080 --> 00:06:05.830
+Lists and trees of unbounded size.
+
+128
+00:06:05.880 --> 00:06:09.070
+Input and output, which Kah-nee doesn't model.
+
+129
+00:06:09.160 --> 00:06:10.510
+Deep call graphs.
+
+130
+00:06:10.520 --> 00:06:12.430
+And a lot of global state.
+
+131
+00:06:12.760 --> 00:06:16.790
+Testable code and provable code are mostly the same code.
+
+132
+00:06:16.840 --> 00:06:19.950
+Pull the input and output out, and the pure part can be
+
+133
+00:06:20.040 --> 00:06:20.670
+proved.
+
+134
+00:06:22.567 --> 00:06:23.757
+Back to the parser.
+
+135
+00:06:24.247 --> 00:06:26.397
+A first proof has three parts.
+
+136
+00:06:26.727 --> 00:06:30.637
+Inputs from Kah-nee any, with as few constraints as possible.
+
+137
+00:06:30.727 --> 00:06:32.277
+A call to the function.
+
+138
+00:06:32.327 --> 00:06:34.477
+And no assertions, yet.
+
+139
+00:06:34.807 --> 00:06:36.637
+This harness asserts nothing.
+
+140
+00:06:36.967 --> 00:06:39.837
+Will Kah-nee report anything, and why?
+
+141
+00:06:44.300 --> 00:06:47.250
+Yes: verification failed.
+
+142
+00:06:47.260 --> 00:06:51.410
+Every index, every addition and every slice is a check that Kah-nee
+
+143
+00:06:51.340 --> 00:06:52.850
+makes on its own.
+
+144
+00:06:52.780 --> 00:06:55.010
+There are fifty-three of them in this run,
+
+145
+00:06:54.940 --> 00:06:56.610
+and you wrote none.
+
+146
+00:06:56.540 --> 00:06:59.410
+The harness gave Kah-nee every possible buffer,
+
+147
+00:06:59.340 --> 00:07:01.490
+and one of them lies about its length.
+
+148
+00:07:02.000 --> 00:07:05.030
+Read the counterexample one field at a time.
+
+149
+00:07:05.520 --> 00:07:06.470
+Version one.
+
+150
+00:07:06.800 --> 00:07:08.590
+Flags two fifty-five.
+
+151
+00:07:08.640 --> 00:07:10.110
+A length of five.
+
+152
+00:07:10.160 --> 00:07:12.470
+And then only four body bytes.
+
+153
+00:07:12.800 --> 00:07:16.790
+The fix is three lines: if fewer bytes follow than the length
+
+154
+00:07:16.840 --> 00:07:18.630
+says, return none.
+
+155
+00:07:18.720 --> 00:07:22.750
+The subtraction can't underflow, because the buffer is already known to be
+
+156
+00:07:22.640 --> 00:07:24.470
+at least four bytes long.
+
+157
+00:07:24.640 --> 00:07:28.110
+Run it again: none of the fifty-five checks fails.
+
+158
+00:07:28.160 --> 00:07:31.030
+A couple of minutes' work, and the parser can't be made to
+
+159
+00:07:30.960 --> 00:07:32.550
+read past its buffer.
+
+160
+00:07:33.033 --> 00:07:33.663
+Green.
+
+161
+00:07:33.593 --> 00:07:36.583
+But did the proof see the whole parser?
+
+162
+00:07:36.713 --> 00:07:41.823
+Kah-nee's coverage report answers that: every region of parse is covered.
+
+163
+00:07:42.073 --> 00:07:45.103
+Now suppose someone narrows the input, for now,
+
+164
+00:07:45.033 --> 00:07:47.103
+to version one only.
+
+165
+00:07:47.273 --> 00:07:49.783
+Buffers with any other first byte drop out,
+
+166
+00:07:49.673 --> 00:07:51.743
+and it still verifies.
+
+167
+00:07:51.673 --> 00:07:53.183
+What will coverage show?
+
+168
+00:07:57.633 --> 00:08:01.943
+Five regions are uncovered, all on the version-two path:
+
+169
+00:08:01.833 --> 00:08:04.983
+the test for version two, its early return,
+
+170
+00:08:04.913 --> 00:08:06.623
+and the whole flag check.
+
+171
+00:08:06.753 --> 00:08:10.263
+The proof is green, and silent about half the parser.
+
+172
+00:08:10.593 --> 00:08:13.863
+An assume is a promise the proof never checks.
+
+173
+00:08:13.953 --> 00:08:16.423
+The input type can over-constrain, too.
+
+174
+00:08:16.673 --> 00:08:20.423
+A first draft of this harness used a fixed eight-byte array,
+
+175
+00:08:20.353 --> 00:08:23.943
+and coverage flagged the branch for buffers shorter than four bytes.
+
+176
+00:08:24.273 --> 00:08:26.663
+An eight-byte array never is.
+
+177
+00:08:27.167 --> 00:08:29.477
+Next: can the harness finish?
+
+178
+00:08:29.887 --> 00:08:32.037
+Say the body goes on to a checksum,
+
+179
+00:08:31.927 --> 00:08:33.637
+a loop over its bytes.
+
+180
+00:08:33.727 --> 00:08:36.597
+Set the Kah-nee unwind attribute to one.
+
+181
+00:08:36.767 --> 00:08:39.317
+A red answer, in under a second:
+
+182
+00:08:39.247 --> 00:08:43.237
+the unwinding assertion fails, because the loop could still go round.
+
+183
+00:08:43.647 --> 00:08:45.637
+The body is at most four bytes,
+
+184
+00:08:45.567 --> 00:08:49.157
+so raise it to five: four turns and the exit test.
+
+185
+00:08:49.487 --> 00:08:51.477
+Green, in about half a second.
+
+186
+00:08:51.807 --> 00:08:53.637
+Start at one and work up.
+
+187
+00:08:53.887 --> 00:08:56.837
+A harness that answers quickly, even with failed,
+
+188
+00:08:56.767 --> 00:08:58.597
+is a harness you can build on.
+
+189
+00:08:58.687 --> 00:09:01.397
+One that never answers tells you nothing.
+
+190
+00:09:01.900 --> 00:09:04.810
+Only now, say what should be true.
+
+191
+00:09:04.940 --> 00:09:07.970
+The body is exactly as long as the header says.
+
+192
+00:09:07.980 --> 00:09:09.330
+It fits in the buffer.
+
+193
+00:09:09.580 --> 00:09:12.250
+And only versions one and two get through.
+
+194
+00:09:12.300 --> 00:09:14.690
+For every buffer of up to eight bytes,
+
+195
+00:09:14.660 --> 00:09:15.890
+all three hold.
+
+196
+00:09:16.380 --> 00:09:20.530
+Next step: grow the eight, or put the same sentences inside the
+
+197
+00:09:20.460 --> 00:09:24.770
+parser as debug asserts, so that every harness that calls it checks
+
+198
+00:09:24.700 --> 00:09:25.250
+them.
+
+199
+00:09:27.133 --> 00:09:28.803
+Now, when it's slow.
+
+200
+00:09:29.213 --> 00:09:31.763
+Three causes come up again and again.
+
+201
+00:09:32.173 --> 00:09:36.563
+Wide arithmetic: multiplication, division and remainder.
+
+202
+00:09:36.733 --> 00:09:40.403
+Commutativity proves in about a second for eight-bit numbers,
+
+203
+00:09:40.333 --> 00:09:43.643
+and is still running after three minutes for sixteen-bit.
+
+204
+00:09:43.853 --> 00:09:47.763
+Big inputs: the largest element of a vector takes a third of
+
+205
+00:09:47.653 --> 00:09:50.803
+a second at two elements, and over a minute and a half
+
+206
+00:09:50.733 --> 00:09:51.603
+at a hundred.
+
+207
+00:09:52.013 --> 00:09:55.563
+Strings are costly too, because of their encoding rules.
+
+208
+00:09:55.693 --> 00:09:59.243
+And loops with no bound, which unwind forever.
+
+209
+00:09:59.373 --> 00:10:02.923
+One more byte of input can turn a second into forever.
+
+210
+00:10:03.053 --> 00:10:06.163
+The fixes are mostly about giving that byte back.
+
+211
+00:10:06.667 --> 00:10:09.417
+First fix: bound the loops.
+
+212
+00:10:09.547 --> 00:10:12.737
+It's the cheapest test of whether unwinding is the problem.
+
+213
+00:10:13.067 --> 00:10:16.817
+If a low bound fails, and a high bound is too slow,
+
+214
+00:10:16.747 --> 00:10:19.377
+replace the loop with a loop invariant:
+
+215
+00:10:19.307 --> 00:10:22.257
+one arbitrary turn that stands for all of them.
+
+216
+00:10:22.347 --> 00:10:28.337
+That's Kah-nee's loop contracts feature, experimental, behind its own dash Z flag.
+
+217
+00:10:28.833 --> 00:10:31.863
+Second fix: try another solver.
+
+218
+00:10:32.033 --> 00:10:36.583
+Here's one problem, three ways: sixteen-bit commutativity,
+
+219
+00:10:36.513 --> 00:10:39.663
+with both numbers at most a thousand and twenty-three.
+
+220
+00:10:39.793 --> 00:10:41.943
+Same question, same Kah-nee.
+
+221
+00:10:42.193 --> 00:10:44.503
+Kissat finishes in under three minutes.
+
+222
+00:10:44.673 --> 00:10:48.783
+Cadical, the default, and MiniSat are still running at four.
+
+223
+00:10:48.913 --> 00:10:51.543
+One flag decided whether it finished at all.
+
+224
+00:10:51.873 --> 00:10:56.903
+The S-M-T solvers, Z-three, bitwuzla and C-V-C-five,
+
+225
+00:10:56.833 --> 00:10:58.423
+are installed separately.
+
+226
+00:10:58.933 --> 00:11:01.803
+Third fix: shrink the question.
+
+227
+00:11:01.973 --> 00:11:05.403
+Every pair of sixteen-bit numbers: still running.
+
+228
+00:11:05.493 --> 00:11:08.523
+Both at most a hundred: under a second.
+
+229
+00:11:08.613 --> 00:11:11.323
+Forty-two and a hundred: instant.
+
+230
+00:11:11.493 --> 00:11:14.923
+If concrete values are fast, the problem is the size of the
+
+231
+00:11:14.853 --> 00:11:16.523
+question, not the code.
+
+232
+00:11:16.853 --> 00:11:19.403
+So ask a smaller one: a range,
+
+233
+00:11:19.333 --> 00:11:22.283
+or several ranges, each its own harness.
+
+234
+00:11:22.373 --> 00:11:24.763
+Every piece has to be tractable, though.
+
+235
+00:11:24.933 --> 00:11:26.683
+The same goes for collections.
+
+236
+00:11:26.853 --> 00:11:29.803
+A hundred elements: over a minute and a half.
+
+237
+00:11:29.893 --> 00:11:32.923
+Two: a third of a second, for a smaller claim.
+
+238
+00:11:33.253 --> 00:11:37.003
+Smaller is weaker, so say which bound you proved.
+
+239
+00:11:37.500 --> 00:11:41.330
+Here's a harness that's often given as the slow example:
+
+240
+00:11:41.260 --> 00:11:45.490
+saturating multiplication of any two sixty-four-bit numbers,
+
+241
+00:11:45.420 --> 00:11:48.610
+then assert that the result is at least x,
+
+242
+00:11:48.580 --> 00:11:50.530
+or that x is zero.
+
+243
+00:11:50.700 --> 00:11:52.450
+Is this proof slow?
+
+244
+00:11:56.900 --> 00:11:59.610
+Kah-nee fails it in a fiftieth of a second.
+
+245
+00:12:00.020 --> 00:12:02.810
+x is one, and y is zero.
+
+246
+00:12:02.740 --> 00:12:06.010
+One times zero is zero, which is less than one,
+
+247
+00:12:05.940 --> 00:12:07.770
+so the property is false.
+
+248
+00:12:07.940 --> 00:12:12.810
+Add "y equals zero, or", and it proves for every sixty-four-bit pair
+
+249
+00:12:12.740 --> 00:12:14.410
+in a fifth of a second.
+
+250
+00:12:14.580 --> 00:12:18.090
+Before you debug a slow proof, check that it isn't a wrong
+
+251
+00:12:18.020 --> 00:12:18.650
+one.
+
+252
+00:12:19.167 --> 00:12:20.757
+Two last resorts.
+
+253
+00:12:21.487 --> 00:12:24.437
+If the slow part is a function you've checked elsewhere,
+
+254
+00:12:24.367 --> 00:12:27.957
+or can vouch for, put a stand-in in its place:
+
+255
+00:12:27.847 --> 00:12:28.597
+a stub.
+
+256
+00:12:29.007 --> 00:12:31.397
+Kah-nee trusts it, without checking it.
+
+257
+00:12:31.887 --> 00:12:35.957
+A verified stub, a function contract, is the safer kind.
+
+258
+00:12:36.287 --> 00:12:39.397
+It comes with a receipt: a proof of its own.
+
+259
+00:12:39.900 --> 00:12:42.050
+You can also switch checks off.
+
+260
+00:12:42.380 --> 00:12:45.890
+This function reads through a raw pointer at any index,
+
+261
+00:12:45.860 --> 00:12:49.210
+and by default Kah-nee reports three failures.
+
+262
+00:12:49.340 --> 00:12:53.490
+Prove-safety-only, which needs dash Z unstable options,
+
+263
+00:12:53.500 --> 00:12:57.410
+assumes no panic happens: the index check drops out,
+
+264
+00:12:57.300 --> 00:12:59.090
+and the two memory errors stay.
+
+265
+00:12:59.500 --> 00:13:03.570
+No-memory-safety-checks drops the out-of-bounds read instead.
+
+266
+00:13:03.740 --> 00:13:07.130
+Every check you turn off is a bug Kah-nee promises not to
+
+267
+00:13:07.020 --> 00:13:07.730
+look for.
+
+268
+00:13:08.060 --> 00:13:11.330
+Use it to focus, never to get a green stamp.
+
+269
+00:13:13.233 --> 00:13:18.903
+Which tool: fuzz and property-test first, and reach for Kah-nee for exhaustive,
+
+270
+00:13:18.953 --> 00:13:19.863
+bounded proof.
+
+271
+00:13:20.353 --> 00:13:24.103
+Where: follow your tests, to untrusted input,
+
+272
+00:13:24.193 --> 00:13:27.543
+unsafe code, and simple ideas with complex code.
+
+273
+00:13:27.953 --> 00:13:31.463
+Start with any input, a call and no assertions,
+
+274
+00:13:31.433 --> 00:13:34.263
+check coverage, and start loops at one.
+
+275
+00:13:34.593 --> 00:13:38.503
+When it's slow: bound the loops, try another solver,
+
+276
+00:13:38.433 --> 00:13:42.503
+shrink the question, stub, and check the property first.
+
+277
+00:13:42.433 --> 00:13:45.543
+Kah-nee has been applied this way to code in the Rust standard
+
+278
+00:13:45.793 --> 00:13:49.223
+library, and in the Firecracker virtual machine monitor.
+
+279
+00:13:49.393 --> 00:13:52.983
+Start where your tests already are, let every input in,
+
+280
+00:13:52.913 --> 00:13:56.183
+and when the solver stalls, ask it a smaller question.
+

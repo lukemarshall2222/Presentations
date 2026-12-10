@@ -1,9 +1,9 @@
 # Model-Checked Rust *(working title for the series)*
-### Checking Rust code with Kani: proof harnesses, nondeterministic inputs, reading the results, and the features that make bounded proofs scale, in five standalone videos
+### Checking Rust code with Kani: proof harnesses, nondeterministic inputs, reading the results, and the features that make bounded proofs scale, and applying it to real code, in six standalone videos
 
 *An outline for a five-video series on the Kani book, "The Kani Rust Verifier" (model-checking.github.io/kani, printed 2026-12-05 as `material/Kani-guide.pdf`, 199 pages). It covers the book's first three sections that teach the tool: Getting started (from "Using Kani" on; installation is left out), the Tutorial, and the Reference. The Crates documentation page is skipped. The text was read from the book's Markdown source (model-checking/kani commit 02261a0, 2026-11-30, `docs/src`) with every included example inlined; the per-video bundles are in `source/part1.md` … `source/part5.md`, made by `source/bundle.py`. Code was checked with Kani 0.68.0 (CBMC 6.11.0).*
 
-This is one outline for all five videos. Each part is one video, and each is written so it can be watched on its own: anything it needs from another part comes back as a short refresher on screen, never as "as we saw".
+This is one outline for all six videos. Part 6 was added on 2026-12-10, from the book's fourth section, Application, which the printed PDF does not include. Each part is one video, and each is written so it can be watched on its own: anything it needs from another part comes back as a short refresher on screen, never as "as we saw".
 
 The format matches the earlier explainers, and the series is the sibling of Verified Rust: an animated reveal.js deck with an ElevenLabs voiceover, in the simplified Polylog style.
 - **Standalone.** A video assumes no other video. It never says "the guide", "the book", "the tutorial", "the reference", "this chapter", "this section", "a later section", "see …", a page title used as a pointer, or a page or section number. Tags like *[pp. 12–27]* are production notes only.
@@ -18,7 +18,7 @@ The format matches the earlier explainers, and the series is the sibling of Veri
 
 | | |
 |---|---|
-| **Series** | Five videos, "Model-Checked Rust · video N of 5", one per part below. Each is about 15–22 min (about 25–35 frames), with two or three pause beats (a 4-second countdown) where the viewer predicts what Kani will report. |
+| **Series** | Six videos, one per part below. Videos 1–5 were built as "Model-Checked Rust · video N of 5"; video 6, added later, is labelled "Model-Checked Rust · video 6", so the built five stay unchanged. Each is about 15–22 min (about 25–35 frames), with two or three pause beats (a 4-second countdown) where the viewer predicts what Kani will report. |
 | **Assumed audience** | A Rust programmer: comfortable with ownership, borrowing, `struct`/`enum`, traits, `Vec`, `Option`/`Result`, `cargo test`, and ideally property-based testing. Has never used a model checker, a SAT solver or a formal verification tool. No mathematics beyond "for every input". |
 | **Thesis** | Kani checks a Rust function for every value its inputs could take, not just the ones a test picks. You write a proof harness, much like a test, but its inputs come from `kani::any()`; Kani turns the harness and the code it calls into one big logical question and hands it to a SAT solver through CBMC. The answer is either "no input breaks it", or a concrete counterexample. The proof is bounded: loops are unrolled up to a limit, and Kani tells you when the limit was not enough. |
 | **One-line answer** | Write a harness, let every input be possible, and let Kani show you the one that breaks your code. |
@@ -2256,6 +2256,844 @@ All code for this part was checked in `/private/tmp/claude-502/s/940143441927/sc
 
 ---
 
+## Part 6. Application: choosing a tool, where to start on real code, and debugging slow proofs *[docs `application.md`, `tool-comparison.md`, `tutorial-real-code.md`, `debugging-slow-proofs.md`; not in the printed PDF]*
+
+**Video:** "Follow the Tests" — video 6 · 13:58 · 28 slides · pause beats: 3 (§6.10 a first harness with no assertion at all: will Kani report anything?; §6.11 a harness that assumes version 1: it still verifies, so what does coverage show?; §6.16 the slow-proof example's own property: slow, or wrong?)
+
+**Source.** The book's fourth section, Application, which follows the Reference. Its four pages are short (13, 34, 93 and 107 lines of Markdown) and mostly advice, with code only in the slow-proof page. The printed PDF (`material/Kani-guide.pdf`) holds only the first three sections, so the text was read from `source/docs/` (model-checking/kani commit 02261a0, 2026-11-30): `application.md`, `tool-comparison.md`, `tutorial-real-code.md` and `debugging-slow-proofs.md`. The concurrency note quotes `rust-feature-support.md` § Concurrency, which `tool-comparison.md` links to.
+
+All code for this part was checked in `/private/tmp/claude-502/s/466989949776/scratchpad/kani/check/part6/` with Kani 0.68.0 (CBMC 6.11.0):
+- one crate, `header/`, whose steps are kept as `s01_lib_bug.rs` … `s06_lib_post.rs`, re-run by `run_h.sh`;
+- 40-odd single files in `single/`, each run recorded in its `.out`;
+- `bin/to`, which wraps a run with a wall-clock cap and kills the whole process group, so a timed-out CBMC doesn't linger.
+
+The output details from Part 1 still hold: never show the `register_tool` warning, cut CBMC's progress lines as "…", and use spaces for the tab before `- Status:`. Times are from this machine, a single run each, and vary between runs (the `u8` proof below took 0.46 s once and 1.85 s another time). On screen, give them as rough sizes ("under a second", "about a minute and a half", "still running after four minutes"), never to the millisecond.
+
+**The spine.** The earlier videos teach what Kani does. This one is about where to point it and what to do when it won't finish. It moves in three steps.
+- **Which tool:** Kani is the third of three ways to check a property, after fuzzing and property testing. It is the only one of the three that is exhaustive, and the price is that some problems are too big for the solver.
+- **Where to start:** follow your tests. Pick a self-contained function that untrusted input reaches. Write the smallest possible first proof (any input, call the function, assert nothing) and let it show you what's missing.
+  - The running example is a 4-byte header parser that trusts its length field. It is invented for the video and labelled *for example*.
+  - Its first proof finds a real out-of-bounds slice with no assertion written.
+  - Coverage then catches a harness that assumes too much.
+  - `#[kani::unwind(1)]` shows a loop's bound is needed before anything slow happens.
+  - Only then do real assertions go in.
+- **When it's slow:** three causes and seven fixes, each shown with a measured before and after.
+  - Multiplication that commutes is proved in under a second for `u8`, and is still running after 200 seconds for `u16`.
+  - A loop over a bounded vector takes 0.3 s at 2 elements and 101 s at 100.
+  - On one mid-size problem, the solver choice decides whether it finishes at all.
+
+  The source's own slow-proof example turns out to be a fast *failure*, and the third pause beat is built on that.
+
+**Animation (added 2026-12-10).** This part is written for Remotion, like the later videos, not as a reveal deck. Each section is one to three slides, 28 in all. Each slide's animation sits directly under its beat as *Animation, slide 6-x-y · …*, where x is the section number and y the slide.
+- **One animation per slide,** and each shows what the narration is on. No device is used twice in this video, and none of Parts 1–5's signature devices returns except as a named callback. Restraint follows `REMOTION_GUIDE.md` §11: one moving idea at a time, only while it is being talked about, and nothing moves during a countdown.
+- **Recurring elements** (deliberate, from §11 of this outline):
+  - the role colours and the code panel's gutter bars;
+  - the CBMC machine and its verdict stamps;
+  - the lilac cloud of inputs, and the red value picked out of it;
+  - gold for assumptions and bounds, and the orange padlock for `-Z` features and unchecked ground;
+  - the countdown ring.
+
+  Two are this video's own:
+  - **the header parser's code panel**, the same panel at the same place each time (6-1-1, 6-10-x to 6-13-1);
+  - **the byte strip**, a buffer drawn as a row of byte boxes, with the four header boxes tinted by field (version, flags, length ×2).
+
+  A small **time chip** sits beside every run whose duration matters. It shows a rough phrase ("under a second", "still running after four minutes"), never a figure in milliseconds.
+- **Heavy effects,** each used once in the video and for one meaning, all from the least-used end of the ledger:
+  - `zoomBlur` (6-1-3: the pull-back from one parser to a whole codebase);
+  - `zigzag` (6-6-1: interleaved threads, flattened to one track);
+  - `roughenEdges` (6-9-1: rough ground to avoid at first);
+  - `fisheye` (6-10-3: the counterexample read one field at a time);
+  - `linearProgressivePixelate` (6-11-2: code the proof never saw);
+  - `shrinkwrap` (6-16-1: the input space shrunk to a smaller question);
+  - `invert` (6-16-3: the "slow" proof that was simply false);
+  - `saturation` (6-17-2: checks switched off, drained of colour).
+- Invented material (the header parser, the codebase map) carries the label *for example* on screen.
+
+**Storyboard (2026-12-10).** Built as a Remotion project in `part6/video` (narration in `src/script.mjs`, one scene per slide, S0001–S0501). The stills and narration are in `part6/storyboard/index.html`: 28 scenes in six parts, 148 stills, 15:17 estimated from the script (no audio yet). Where it differs from the animation text above:
+- **6-16-1:** the partition is three range tiles side by side (*≤ 100 · under a second*, *≤ 1023 · about 3 minutes*, *the rest · ?*), not a grid.
+- **6-13-1:** the three `debug_assert!` lines that drift into the parser are labelled *next step (a sketch)*; they were not run.
+- **6-15-2:** the race is time-lapsed so kissat's flag lands on "Kissat finishes", and the other two meet the four-minute wall on "still running at four".
+- The narration's written forms (`u16`, `CBMC`, `-Z`, Kani) go through `src/spoken.mjs` before the voice; Kani is voiced "Kah-nee".
+
+**Video (2026-12-10).** `part6/out/follow-the-tests.mp4`, 13:58, 1920×1080. It was voiced by Clyde on eleven_v4: 11,467 characters and 13:31 of speech. A speech-to-text check against the script found only spelling differences: numbers transcribed as digits, the voice's "Kah-nee" heard as "connie", and the solver names. It plays from `part6/deck/` (chapters, captions, thumbnail) and is in the viewer as Part 6. The storyboard was rebuilt from the voiced timing.
+
+### 6.1 Cold open *(tutorial-real-code.md, "Your first proof"; example invented)*
+
+**What the source covers:**
+- A first proof on real code takes a simple form:
+  - nondeterministically initialize the inputs, with as few constraints as possible;
+  - call the function;
+  - don't assert any postconditions yet.
+- Even with no postcondition, the checks Kani makes along the way are meaningful results.
+
+**Check:**
+- The unit test on screen (`s00_lib_bug_with_test.rs`, `parses_a_well_formed_message`: `[1, 0, 0, 2, 0xAB, 0xCD]` parses to version 1 with body `[0xAB, 0xCD]`) passes under `cargo test` (`s00_cargo_test.out`: `test result: ok. 1 passed`).
+- `s01_lib_bug.rs` (the parser below) with the harness
+  ```rust
+  #[kani::proof]
+  fn parse_any_buffer() {
+      let bytes: [u8; 8] = kani::any();
+      let len: usize = kani::any_where(|n| *n <= 8);
+      let buf = &bytes[..len];
+      let _ = parse(buf);
+  }
+  ```
+  `cargo kani` (`s01_first.out`):
+  ```
+  ** 1 of 53 failed
+  VERIFICATION:- FAILED
+  ```
+  The failed check sits in `core::slice::index::slice_index_fail`. Its description is Kani's placeholder, `"This is a placeholder message; Kani doesn't support message formatted at runtime"`, because the panic message is formatted at runtime.
+- `cargo kani -Z concrete-playback --concrete-playback=print` (`s01_playback.txt`) gives the buffer `[1, 255, 0, 5, 255, 255, 255, 255]`. That is version 1, flags 255, and a declared body of 5 bytes where only 4 follow.
+- The parser (`s01_lib_bug.rs`, lines 7–26):
+  ```rust
+  /// A 4-byte header (version, flags, 16-bit body length), then the body.
+  pub fn parse(buf: &[u8]) -> Option<(Header, &[u8])> {
+      if buf.len() < 4 {
+          return None;
+      }
+      let version = buf[0];
+      if version != 1 && version != 2 {
+          return None;
+      }
+      let flags = buf[1];
+      let body_len = u16::from_be_bytes([buf[2], buf[3]]) as usize;
+      let body = &buf[4..4 + body_len];
+      if version == 2 && flags & 0x80 != 0 && body.is_empty() {
+          return None;
+      }
+      Some((Header { version, flags, body_len }, body))
+  }
+  ```
+
+**What the video says:**
+- Here is a small parser of the kind found at the edge of a real program. Bytes arrive from outside, and the parser reads a version, some flags and a length, then hands back the body. Its unit tests pass: a well-formed 6-byte message parses.
+- The harness makes no claim. It builds any buffer of up to 8 bytes, calls `parse`, and stops. Kani still says FAILED, and the counterexample is a header that claims a 5-byte body with only 4 bytes behind it. The parser trusted its input.
+- So where in a real codebase do you write that first harness, what do you do with the answer, and what if Kani never answers? Title card: **Follow the Tests** · Model-Checked Rust · video 6.
+
+*Animation, slide 6-1-1 · A parser with passing tests*
+- The header parser's code panel sets in at the right, blue gutter, labelled *for example*.
+- A byte strip of six boxes `01 00 00 02 AB CD` slides in from the left edge, *from outside*. Each line of `parse` highlights in turn as it reads, and the bytes it reads lift into four labelled slots under the panel:
+  - `buf[0]` drops into *version*;
+  - `buf[1]` into *flags*;
+  - `buf[2]` and `buf[3]` merge into *length = 2*;
+  - the last two boxes into *body*.
+- A terminal strip at the bottom prints `test result: ok. 1 passed` in green.
+
+*Animation, slide 6-1-2 · No claim, still FAILED*
+- The four harness lines type in, teal, above the parser.
+- A lilac fan of byte strips pours from `kani::any()` into `parse`. The strips have every length from 0 to 8 boxes, so the fan's right edge is ragged. They pass through the CBMC machine, and a red stamp comes out: `** 1 of 53 failed`.
+- One strip is pulled out of the fan in red: `01 FF 00 05 FF FF FF FF`. It lays itself under the slots: version 1, flags 255, length 5.
+- At the slice line `&buf[4..4 + body_len]`, a bracket stretches over the body: four real boxes, then a fifth box drawn dashed in red past the end of the buffer. This is the ghost byte, the one the length promised and the buffer doesn't have.
+
+*Animation, slide 6-1-3 · Title*
+- The camera pulls back fast from the parser, with `zoomBlur` on the move: the video's one rush of speed. The panel shrinks into a single tile in a **codebase map**, a grid of about sixty file tiles grouped into modules by faint outlines (*for example*). The parser's tile keeps a thin red outline.
+- The blur settles, and the title sets over the map: **Follow the Tests** · Model-Checked Rust · video 6. The map stays in place for 6-7-1 and 6-18-1.
+
+**Terms introduced:** first proof (the source's phrase).
+
+---
+
+### 6.2 What to carry in *(refresher; no source pages)*
+
+**What the source covers:** nothing new. This frame restates the Kani basics the video relies on, so it stands alone.
+
+**Check:** every snippet comes from files that ran here: `s01`–`s06`, `single/f02_max_8.rs` (`kani::bounded_any::<_, 8>()` with `#[kani::unwind(9)]`) and `s02_cov.out` (coverage).
+
+**What the video says:** one frame, four tiles:
+1. *A harness:* `#[kani::proof]` looks like a test, but runs for every input at once.
+2. *Every input:*
+   - `kani::any()` and `kani::any_where(…)` give every value;
+   - `kani::assume(…)` narrows them;
+   - `kani::bounded_any::<_, N>()` gives a collection of every length up to N.
+3. *Loops are unrolled:* `#[kani::unwind(N)]` or `--unwind N` caps the unrolling. If the loop could still go round, the *unwinding assertion* fails, so Kani never stops early without saying so.
+4. *The answer:* per check, SUCCESS, FAILURE, UNREACHABLE or UNDETERMINED, then `VERIFICATION:- SUCCESSFUL` or `FAILED`. Experimental features need `-Z …`.
+
+*Animation, slide 6-2-1 · What to carry in*
+- A face-down stack of four cards sits in the corner. Each card is dealt face-up into its place in a 2 × 2 grid as it is named, and each is drawn from this video's own example:
+  1. *A harness:* the `#[kani::proof]` line in teal over a `#[test]` line in grey, which slides out from under it.
+  2. *Every input:* a small lilac cloud flows through a gold `assume` sieve and comes out narrower. A `bounded_any` vector beside it shows boxes 0 to N, with N in gold.
+  3. *Loops are unrolled:* a loop drawn as a row of turns, a gold cut after the third, and an amber flag where a fourth could still go.
+  4. *The answer:* four status chips (green, red, amber, amber) over a small stamp. A tiny orange padlock reads `-Z …`.
+- Once all four cards are down, the stack is gone, and nothing else moves.
+
+**Terms introduced:** none new.
+
+---
+
+### 6.3 When to reach for Kani *(application.md)*
+
+**What the source covers:**
+- Kani is worth applying when three things hold:
+  1. the project is moderately important and written in Rust;
+  2. the team has already invested heavily in testing;
+  3. the team wants to invest further for a much higher degree of assurance.
+- If you haven't already, try property testing and fuzzing first (for example with `bolero`). They are cheap to apply, easy to adopt and debug, and give good results.
+
+**Check:** none (no code).
+
+**What the video says:**
+- The three conditions as a checklist.
+- A ladder of assurance, cheapest rung first: unit tests, then property tests and fuzzing, then proof. Kani is the top rung, not the first one. "If you haven't tried the middle rung, try it first: it's cheap, and it finds a lot."
+
+*Animation, slide 6-3-1 · When to reach for Kani*
+- **The ladder of assurance**, three rungs drawn on the right:
+  - *unit tests* at the bottom, lit;
+  - *property tests and fuzzing* in the middle, lit;
+  - *proof (Kani)* at the top, dim, held shut by three small bolts.
+- **The checklist** on the left, three boxes. As each condition is read, its box ticks and one bolt on the top rung slides out:
+  - *an important Rust project*;
+  - *already well tested*;
+  - *wants much more assurance*.
+- After the third bolt the top rung lights. A gold note then appears on the middle rung: *not tried yet? start here: it's cheap, and it finds a lot.*
+
+**Terms introduced:** none (fuzzing and property testing are defined in §6.4).
+
+---
+
+### 6.4 Fuzzing, property testing, model checking *(tool-comparison.md)*
+
+**What the source covers:**
+- **Fuzzing** (for example `cargo-fuzz`) is *unguided* random testing:
+  - it feeds random bytes and checks generic properties, such as "doesn't crash" or "doesn't commit undefined behaviour";
+  - an evolutionary loop rewards inputs that reach new branches;
+  - it is excellent at security boundaries, because it assumes nothing about valid input.
+- **Property testing** (for example Proptest) is *guided* random testing:
+  - a strategy constrains the random values, to focus on interesting values or to avoid assertions that only hold on a constrained set;
+  - the test states a real property: *for all inputs of some kind, this holds*;
+  - it only samples a few values, often weighted toward edge cases, so it can't prove the property.
+- **Model checking** is used much like those two, but it is non-random and exhaustive, though often only up to a bound on input or problem size. Its properties are effectively proofs.
+- Instead of trying every concrete input, it encodes program traces as symbolic SAT/SMT problems and hands them to a solver.
+  - SAT/SMT solving is NP-complete, yet many practical programs are model-checked in milliseconds to seconds.
+  - The notable exception: you can try to reverse a cryptographic hash with a model checker, but it won't terminate.
+
+**Check:**
+- **The hash remark holds for cryptographic hashes, not for hashes in general.** `single/e03_hash_8.rs` asks Kani for an 8-byte input whose FNV-1a hash is `0xdeadbeef` (`kani::cover!`, `#[kani::unwind(9)]`). The result is `** 1 of 1 cover properties satisfied` in 0.7 s: Kani found a preimage. With 2 and 4 bytes (`e03_hash_2/4.out`) it proved in 0.07 s and 0.4 s that none exists. A non-cryptographic hash is easy prey; a cryptographic one is built not to be. Not shown as code; the line on screen says *cryptographic*.
+
+**What the video says:**
+- A three-column comparison, one row at a time:
+
+  | | Fuzzing | Property testing | Model checking (Kani) |
+  |---|---|---|---|
+  | Inputs | random bytes, unguided | random values from a strategy | every value, symbolically (up to a bound) |
+  | Property | generic: no crash, no UB | stated: for all inputs of this kind… | stated, and checked for all |
+  | Result | bugs found | bugs found, from a sample | a proof, or a counterexample |
+  | Best at | security boundaries | broad, cheap coverage | assurance on a bounded problem |
+- How a model checker avoids trying every input: the harness and the code it calls become one logical formula, and a SAT/SMT solver answers it. That is NP-complete in general, but usually milliseconds to seconds in practice.
+- The exception: a cryptographic hash is built so that no solver can run it backwards.
+
+*Animation, slide 6-4-1 · Three ways to check a property*
+- **Three input squares** head the three columns. Each square is the same space of inputs, drawn as a faint grid:
+  - *fuzzing:* random lilac dots land anywhere. Each dot that reaches a new branch spawns a few neighbours (the evolutionary loop). Gaps remain.
+  - *property testing:* dots land in clusters that a strategy picks, weighted toward the edges and corners. Gaps remain.
+  - *model checking:* the whole square fills with lilac in one sweep, up to a dashed gold line marked *bound*.
+- Then the table's four rows build under the squares, one row at a time: *Inputs, Property, Result, Best at*.
+- The *Result* row ends in a small stamp for Kani's column only: *a proof, or a counterexample*.
+
+*Animation, slide 6-4-2 · Not every input: one formula*
+- The harness and the start of `parse` sit side by side. Their lines slide together and fold into a single long ribbon of clauses joined by `∧`, tinted teal, then blue.
+- The ribbon feeds into the SAT box inside the CBMC machine, which answers: `SAT` or `UNSAT`. Two captions follow: *NP-complete in general*, then, under it, *usually milliseconds to seconds*.
+- **The exception:** a box marked *cryptographic hash* appears with a one-way arrow through it. A forward arrow passes through easily. A backward arrow, *find the input*, runs into the box and stops. The SAT box's spinner keeps turning under the caption *built so that no solver can run it backwards*.
+
+**Terms introduced:** fuzzing, property testing, guided/unguided, SAT/SMT solver (restated).
+
+---
+
+### 6.5 The price: debugging the proof *(tool-comparison.md, end of first part)*
+
+**What the source covers:**
+- Model checking proves non-trivial properties in about the time a test suite takes to run.
+- The downside: many kinds of property quickly become too large to model-check. Writing harnesses then needs the skill to see why the solver isn't terminating, and to restructure the problem so that it does.
+- That process is "debugging the proof".
+
+**Check:** the numbers for this frame are the two runs that open §6.14: `single/d2x_comm_u8.out` (0.46 s, `VERIFICATION:- SUCCESSFUL`) and `single/d2x_comm_u16.out` (no verdict after 200 s, capped).
+
+**What the video says:**
+- Two tiles: *as fast as a test suite* (most harnesses, under a second) and *too big to finish* (one more byte of input, and the same question stops answering).
+- "When that happens, the proof has a bug of its own: it's asking the solver too much. Fixing it is called debugging the proof, and it's the last part of this video."
+
+*Animation, slide 6-5-1 · The price: debugging the proof*
+- Two terminals side by side, each under a copy of the commutativity harness.
+- **The left one** runs. Its time chip reads *under a second*, and it gives a green stamp: *as fast as a test suite*.
+- **The right one:** the type token `u8` in its harness is selected and typed over as `u16`, one word changed, with a gold underline. Its run starts, and its time chip counts up through *a minute*, *two minutes*, *still running*. No stamp comes out.
+- A small tag clips onto the right-hand harness: *the proof has a bug: it asks too much*. The term **debugging the proof** sets under both terminals.
+
+**Terms introduced:** debugging the proof.
+
+---
+
+### 6.6 Concurrent code: other tools *(tool-comparison.md "Looking for concurrency?"; rust-feature-support.md "Concurrency")*
+
+**What the source covers:**
+- Kani does not support verifying concurrent code. It emits a warning when it meets concurrent code and compiles it as if it were sequential.
+- Two tools to look at instead:
+  - **Loom** checks all possible interleavings, so it is sound, like Kani;
+  - **Shuttle** picks interleavings at random, so it scales to larger problems, like property testing.
+
+**Check:**
+- `single/e02d_atomic_only.rs` (an `AtomicU32` with `fetch_add` and `load`) warns
+  ```
+  warning: Kani currently does not support concurrency. The following constructs will be treated as sequential operations:
+               - atomic_load (3)
+               - atomic_xadd (5)
+  ```
+  and then reports `** 0 of 60 failed (1 unreachable)`, `VERIFICATION:- SUCCESSFUL`, checked as if single-threaded, as the docs say.
+- **Harsher than the docs:**
+  - `single/e02b_atomic.rs`, which adds a `std::sync::Mutex`, fails on `call to foreign "C" function \`pthread_mutexattr_init\` is not currently supported by Kani`, with `** 1 of 462 failed (461 undetermined)`.
+  - `single/e02_thread.rs` and `e02c_spawn_noassert.rs`, using `std::thread::spawn`, crash the compiler: `thread 'rustc' … panicked at kani-compiler/src/intrinsics.rs:243:17`, `Kani unexpectedly panicked during compilation.`
+
+  The video says "Kani doesn't verify concurrent code", which all three runs bear out. It shows the atomics warning and doesn't show the crash.
+
+**What the video says:**
+- Two threads drawn as two interleaving tracks, and Kani's view of them as one straight track, under the warning text. "Kani checks concurrent code as if it ran on one thread, and says so."
+- Two cards:
+  - *Loom:* every interleaving, so sound, like Kani;
+  - *Shuttle:* random interleavings, so it scales, like property testing.
+
+*Animation, slide 6-6-1 · Concurrent code*
+- **Two threads** are drawn as two tracks of operations, blue and slate. `zigzag` runs across the pair at full amplitude, so the tracks cross back and forth. That crossing is the interleaving: whichever goes next.
+- The warning types in above them, `Kani currently does not support concurrency…`, with `atomic_load` and `atomic_xadd` listed. As it finishes, the `zigzag` amplitude eases to zero, and the two tracks straighten and merge into one straight track: *checked as if on one thread*.
+- **Two cards** slide up below:
+  - *Loom:* the tracks fanned out into every interleaving, under a small *sound* tag;
+  - *Shuttle:* three interleavings picked at random, under a small *scales* tag.
+
+**Terms introduced:** interleaving, Loom, Shuttle.
+
+---
+
+### 6.7 Where to start: follow your tests *(tutorial-real-code.md, opening)*
+
+**What the source covers:**
+- Starting proofs on a real project can be daunting. You are trying to do three things:
+  1. find a place where a proof would be valuable;
+  2. find a place where proving something won't be too hard, just to start;
+  3. work out a feasible longer-term goal.
+- "By far, the best strategy is to follow your testing."
+  - Proof is valuable where you have written many tests, for the same reasons.
+  - Changes that make a function more unit-testable also make it more provable.
+  - Existing unit tests, and especially property tests, point to a self-contained function to start with.
+
+**Check:** none (no code).
+
+**What the video says:**
+- The three goals as three pins on a map of a codebase: *valuable*, *doable now*, *worth growing into*.
+- "The best guide is already in your repository: your tests." The places where tests cluster are the places proof pays. A property test is a harness waiting to happen: it already says *for all inputs of this kind*.
+
+*Animation, slide 6-7-1 · Follow your tests* (callback: the codebase map from 6-1-3)
+- The map returns, without the title. Test files light up as small green dots on the tiles they exercise. Dots gather densely over some modules and sparsely over others.
+- Three pins drop onto the map, one at a time, each where the dots point:
+  - *valuable*, on the densest cluster;
+  - *doable now*, on a small, self-contained tile with a few tests;
+  - *worth growing into*, on the module around it.
+- One dot, labelled *property test*, gets a teal ring. Its header line, `proptest! { fn …(x in any::<u16>()) … }`, slides out, and `#[kani::proof] fn …() { let x: u16 = kani::any(); … }` slides in. Caption: *it already says "for all inputs"*.
+
+**Terms introduced:** none.
+
+---
+
+### 6.8 Where proof pays *(tutorial-real-code.md, "Where is proof valuable?")*
+
+**What the source covers:** four places where proof is valuable:
+1. Where complicated things happen with untrusted user input. These are the critical entry points, and good places to fuzz as well.
+2. Where `unsafe` is used heavily. Tests have usually concentrated there already.
+3. Where a complicated implementation solves a much simpler abstract problem. This is ideal for property testing. But the usual property test, a long random list of operations compared against an abstract model, doesn't port directly to model checking.
+4. Where normal testing "smells" intractable.
+
+**Check:** none (no code). The cold open's parser is case 1.
+
+**What the video says:**
+- Four tiles, built one at a time:
+  - *untrusted input*, tagged with the parser from §6.1;
+  - *`unsafe` code*;
+  - *a complex implementation of a simple idea*;
+  - *where testing feels hopeless*.
+- Under tile 3, one caveat: "the random-operations-against-a-model style of property test doesn't carry straight over. Kani wants short, bounded sequences."
+
+*Animation, slide 6-8-1 · Where proof pays*
+- Four tiles. Each tile's icon is drawn on as a single stroke while it is named:
+  - *untrusted input:* an arrow crossing a dashed boundary from outside, with a tiny thumbnail of the header parser tagged to it;
+  - *`unsafe` code:* a block wrapped in hazard tape;
+  - *a complex implementation of a simple idea:* a long, tangled path beside a short, straight one, both ending at the same point;
+  - *where testing feels hopeless:* a test tube with ∞ on it.
+- **The caveat under tile 3:** a long tape of random operations (`push, pop, push, insert, …`) unrolls beside a small model. A pair of gold scissors snips it down to three operations. Caption: *Kani wants short, bounded sequences.*
+
+**Terms introduced:** none.
+
+---
+
+### 6.9 Where it's easier to start, and what to avoid *(tutorial-real-code.md, "Where is it easier to start?")*
+
+**What the source covers:**
+- **Easier starts:**
+  1. crates or files with few dependencies, because dependencies can blow up a proof;
+  2. your dependencies themselves, which may be valuable to more projects than yours;
+  3. well-tested code, because changes for unit-testability help provability.
+- **Avoid at first:**
+  1. many loops, especially nested ones, which need bounds;
+  2. inductive data structures of unbounded size (linked lists, trees), which need size bounds too;
+  3. input/output code, because Kani doesn't model I/O; separate the I/O from pure computation;
+  4. deep call graphs;
+  5. significant global state.
+
+**Check:** none (no code).
+
+**What the video says:**
+- Two columns, *start here* (3 items) and *not yet* (5 items), built one line at a time.
+- One link back to §6.8: "Testable code and provable code are mostly the same code. Pull the I/O out, and the pure part can be proved."
+
+*Animation, slide 6-9-1 · Start here, and what to avoid*
+- **Two columns of cards**, built one line at a time:
+  - *start here:* three cards with clean, sharp edges;
+  - *not yet:* five cards (*many loops · unbounded lists and trees · I/O · deep call graphs · global state*). As each one is read, `roughenEdges` frays its border: rough ground for a first proof.
+- **The I/O card** comes back to the middle. It splits along a seam into an orange shell, `read socket · write file`, and a clean blue core, `fn decode(&[u8])`. The core slides across into the *start here* column. Caption: *pull the I/O out, and the pure part can be proved.*
+
+**Terms introduced:** inductive data structure.
+
+---
+
+### 6.10 Your first proof *(tutorial-real-code.md, "Your first proof", steps 1–3; example invented)*
+
+**What the source covers:**
+- A first proof has three parts:
+  1. inputs from `kani::any`, with as few constraints as possible;
+  2. a call to the function;
+  3. no postconditions yet.
+- Running it tells you four things:
+  1. which unexpected constraints the inputs need (`kani::assume`) to avoid "expected" failures;
+  2. whether you've over-constrained (the coverage report, §6.11);
+  3. whether Kani supports all the Rust features involved;
+  4. whether the problem is tractable (§6.12).
+
+**Check:**
+- The harness and run from §6.1: `s01_first.out`, `** 1 of 53 failed`, `VERIFICATION:- FAILED`. It took about 2 s in all and 0.23 s of verification.
+- The harness uses a slice of any length 0 … 8, not a fixed `[u8; 8]`. The reason is in §6.11 (`h02_cov.out`).
+- The fix (`s02_lib_fixed.rs`) adds, before the slice:
+  ```rust
+      if buf.len() - 4 < body_len {
+          return None;
+      }
+  ```
+  `s02_fixed.out`: `** 0 of 55 failed`, `VERIFICATION:- SUCCESSFUL`, `Complete - 1 successfully verified harnesses, 0 failures, 1 total.` The subtraction can't underflow, because the length is already known to be at least 4. The 55 checks include the overflow check on that line, and it holds.
+- **Pause beat 1 answer:** yes, Kani reports FAILED, with no assertion in the harness. Default checks (bounds, overflow, …) are assertions too.
+
+**What the video says:**
+- The three-step recipe, then the harness built in three lines, labelled by step.
+- **Pause beat 1:** "This harness asserts nothing. Will Kani report anything?" 4-second countdown.
+- Answer: FAILED. "Every slice index, every arithmetic step, every `unwrap` is a check Kani makes on its own. The harness gave it every possible buffer. One of them lies about its length."
+  - The counterexample bytes, decoded field by field: version 1, flags 255, length 5, then only 4 body bytes.
+- The fix, three lines, and the green stamp. "Two minutes of work, and the parser can't be made to read past its buffer."
+
+*Animation, slide 6-10-1 · The recipe* (pause beat 1)
+- **Three recipe chips** on the left: *1 · every input*, *2 · call it*, *3 · claim nothing (yet)*.
+- The harness types in on the right, one step at a time. A thin wire runs from each chip to the lines it produced:
+  - chip 1 to the `bytes` and `len` lines;
+  - chip 2 to `let _ = parse(buf);`;
+  - chip 3 to the blank space where an `assert!` would go, a dashed empty line.
+- **Pause:** the question sets in, *This harness asserts nothing. Will Kani report anything?*, and the countdown ring runs for 4 s, top right. Nothing else moves.
+
+*Animation, slide 6-10-2 · Checks you didn't write*
+- The red stamp lands, `VERIFICATION:- FAILED`.
+- The parser panel is the same one as 6-1-1, now with Kani's own checks made visible. Small amber check markers pop into the gutter, one per site:
+  - each `buf[…]` index;
+  - the `4 + body_len` addition;
+  - the slice `&buf[4..4 + body_len]`.
+
+  A counter beside them climbs to *53 checks*.
+- The markers turn green one after another; the slice's marker turns red. Caption: *every index, every sum, every slice: assertions Kani writes for you.*
+
+*Animation, slide 6-10-3 · Read the counterexample, then fix it*
+- The red counterexample strip `01 FF 00 05 FF FF FF FF` lies across the screen. A `fisheye` lens travels along it, swelling one field at a time while its label sets underneath:
+  - `01`, *version 1*;
+  - `FF`, *flags 255*;
+  - `00 05`, *length 5*;
+  - then the four body boxes, *only 4 bytes*, while the lens bulges the empty space after them.
+- **The fix:** three lines, `if buf.len() - 4 < body_len { return None; }`, slide into the parser just above the slice line. A gold tag on `buf.len() - 4` reads *safe: length ≥ 4 checked above*.
+- The red strip is fed in again. It turns back at the new line, into `return None`. Green stamp, `** 0 of 55 failed`, with the time chip at *two minutes of work*.
+
+**Terms introduced:** none new (default checks restated).
+
+---
+
+### 6.11 Coverage: did the proof assume too much? *(tutorial-real-code.md, step 2 of "what running it tells you")*
+
+**What the source covers:** check over-constraint with the coverage report, `--coverage -Z source-coverage`. Ideally coverage is 100 %; when it isn't, it is usually because you assumed too much.
+
+**Check:**
+- `s02_cov.out`, the fixed parser with the slice harness, run with `cargo kani --coverage -Z source-coverage`. Result: `VERIFICATION:- SUCCESSFUL`, and every region of `parse` is `COVERED`, with no `UNCOVERED` line. The output starts
+  ```
+  Source-based code coverage results:
+
+  src/lib.rs (parse)
+   * 8:1 - 9:21 COVERED
+   * 10:16 - 10:20 COVERED
+   …
+  ```
+- `s03_over_cov.out`, the same with `kani::assume(buf.first() == Some(&1));` added ("only version 1, for now"). It still reports `** 0 of 99 failed`, `VERIFICATION:- SUCCESSFUL`, but now
+  ```
+   * 13:24 - 13:36 UNCOVERED
+   * 14:16 - 14:20 UNCOVERED
+   * 22:24 - 22:41 UNCOVERED
+   * 22:45 - 22:58 UNCOVERED
+   * 23:16 - 23:20 UNCOVERED
+  ```
+  These are the `version != 2` test, its `return None`, and the whole version-2 flag check.
+- **The harness shape over-constrains too** (`h02_cov.out`). With `let buf: [u8; 8] = kani::any();` and no assume at all, `* 10:16 - 10:20 UNCOVERED`: the `return None` for buffers shorter than 4. An 8-byte array is never shorter than 4. That is why the harness takes a slice of any length up to 8.
+- **Pause beat 2 answer:** the proof still says SUCCESSFUL. Coverage shows that every version-2 line was never reached, so the proof says nothing about version 2.
+
+**What the video says:**
+- The green stamp from §6.10, and the coverage report under it: every region covered.
+- Someone narrows the input to version 1 only, "for now". **Pause beat 2:** "It still verifies. What will coverage show?"
+- Answer: five UNCOVERED regions, all on the version-2 path. "Green, and silent about half the parser. An `assume` is a promise the proof never checks."
+- One aside, smaller: the first draft of this harness used a fixed 8-byte array, and coverage flagged the short-buffer branch. "The input type can over-constrain too."
+
+*Animation, slide 6-11-1 · Coverage* (pause beat 2)
+- The green stamp from 6-10-3 sits top left. The coverage report prints in a terminal beside the parser, one row at a time. As each `COVERED` row prints, its region of the panel takes a soft green wash, like a highlighter, until the whole of `parse` is washed.
+- A gold line slides into the harness with a sticky note, *for now*: `kani::assume(buf.first() == Some(&1));`. The lilac fan of strips narrows: every strip whose first box isn't `01` falls away.
+- The stamp is still green.
+- **Pause:** the question sets in, *It still verifies. What will coverage show?*, and the countdown ring runs for 4 s, top right. Nothing else moves.
+
+*Animation, slide 6-11-2 · Green, and silent about half the parser*
+- The report reprints. Five rows come up `UNCOVERED`, and each points at its region in the panel. `linearProgressivePixelate` runs across those regions, left to right: the `version != 2` test, its `return None`, and the whole version-2 flag check. Their code coarsens into blocks: *the proof never saw this*.
+- The green stamp stays green, right beside the pixelated code. Caption: *an `assume` is a promise the proof never checks.*
+- **The aside**, a small inset at the bottom: an earlier draft of the harness with `let buf: [u8; 8] = kani::any();`. Its one `UNCOVERED` row, `10:16 - 10:20`, the short-buffer `return None`, pixelates the same way. Caption: *the input type can over-constrain too.*
+
+**Terms introduced:** over-constrained (the source's word).
+
+---
+
+### 6.12 Is it tractable? Start at one *(tutorial-real-code.md, steps 3–4)*
+
+**What the source covers:**
+- The first run also shows whether Kani supports all the Rust features involved, and whether the problem is tractable.
+- Try `#[kani::unwind(1)]` to force early termination, and work up from there.
+
+**Check:**
+- `s04_lib_unwind1.rs`: a harness that parses any buffer and passes the body to `checksum`, a loop over the body:
+  ```rust
+  pub fn checksum(body: &[u8]) -> u8 {
+      let mut sum: u8 = 0;
+      for b in body {
+          sum = sum.wrapping_add(*b);
+      }
+      sum
+  }
+  ```
+  With `#[kani::unwind(1)]` (`s04_unwind1.out`):
+  ```
+  Check …: checksum.unwind.0
+     - Status: FAILURE
+     - Description: "unwinding assertion loop 0"
+     - Location: src/lib.rs:30:5 in function checksum
+  …
+   ** 1 of 119 failed (118 undetermined)
+  VERIFICATION:- FAILED
+  ```
+  It returns in under a second.
+- `s05_lib_unwind5.rs` with `#[kani::unwind(5)]` (`s05_unwind5.out`): `** 0 of 119 failed (1 unreachable)`, `VERIFICATION:- SUCCESSFUL`, in about half a second. The body is at most 4 bytes, because the buffer is at most 8 and the header takes 4. Four turns plus the exit test make 5.
+- Unsupported features: the Kani feature-support list is not covered here beyond §6.6. On screen, one line: "an unsupported feature shows up as a warning when compiling, and a failed check if it's reached."
+
+**What the video says:**
+- "Before you trust a harness, make sure it can finish." `#[kani::unwind(1)]` on the checksum harness gives a fast red answer: the loop needs more. Raise it to 5, which is enough because the body is at most 4 bytes, and the answer is green.
+- "Start at one and work up. A harness that answers quickly, even with FAILED, is a harness you can build on. One that never answers tells you nothing."
+
+*Animation, slide 6-12-1 · Start at one*
+- The `checksum` loop appears beside the parser. Under it lies the body as a byte strip of four boxes, the most a body can be here.
+- `#[kani::unwind(1)]` lights gold in the harness, and a gold bracket drops onto the strip with a width of one turn:
+  - it covers the first box, and the other three boxes overhang it;
+  - at the bracket's edge, a red flag reads `unwinding assertion loop 0` at `src/lib.rs:30:5`: *the loop could still go round*;
+  - red stamp; time chip *under a second*.
+- The number in the attribute becomes 5, and the bracket stretches to match. It covers all four boxes plus a small notch past the end for the exit test (*4 turns + the exit = 5*). The flag drops away.
+  - Green stamp; time chip *about half a second*.
+- Caption: *a fast red answer is a harness you can build on.*
+
+**Terms introduced:** tractable.
+
+---
+
+### 6.13 Then say what should be true *(tutorial-real-code.md, end of "Your first proof")*
+
+**What the source covers:**
+- Once something works, prove more interesting properties than Kani's defaults by adding assertions, in the harness and in the code under test.
+- Even with no postcondition, the assertions met along the way are meaningful results.
+
+**Check:** `s06_lib_post.rs`:
+```rust
+#[kani::proof]
+fn parse_any_buffer() {
+    let bytes: [u8; 8] = kani::any();
+    let len: usize = kani::any_where(|n| *n <= 8);
+    let buf = &bytes[..len];
+    if let Some((h, body)) = parse(buf) {
+        assert!(body.len() == h.body_len);
+        assert!(4 + h.body_len <= buf.len());
+        assert!(h.version == 1 || h.version == 2);
+    }
+}
+```
+`s06_post.out`: `** 0 of 61 failed`, `VERIFICATION:- SUCCESSFUL`, `Complete - 1 successfully verified harnesses, 0 failures, 1 total.`
+
+**What the video says:**
+- Three assertions slide into the harness, each read as an English sentence:
+  - *the body is exactly as long as the header says*;
+  - *it fits in the buffer*;
+  - *only versions 1 and 2 get through*.
+
+  Green.
+- "For every buffer of up to eight bytes, these hold. Next step: grow the eight, or put the same sentences inside the parser as `debug_assert!`s, so every harness that calls it checks them."
+
+*Animation, slide 6-13-1 · Then say what should be true*
+- Three `assert!` lines slide into the harness's `if let` block one at a time. Under each, its English sentence sets in. Matching tokens light in pairs, code and word together:
+  - `body.len() == h.body_len` ↔ *the body is exactly as long as the header says*;
+  - `4 + h.body_len <= buf.len()` ↔ *it fits in the buffer*;
+  - `h.version == 1 || h.version == 2` ↔ *only versions 1 and 2 get through*.
+- Green stamp, `** 0 of 61 failed`.
+- On *next step*, the three sentences lift off and drift into the parser panel. There they land as three faint `debug_assert!` lines at its return, dashed, as a preview: *every harness that calls it checks them.*
+
+**Terms introduced:** postcondition (restated).
+
+---
+
+### 6.14 Why proofs get slow *(debugging-slow-proofs.md, "Common causes")*
+
+**What the source covers:** three common causes of slow or non-terminating proofs:
+1. **complex or large nondeterministic types**: strings (UTF-8 validity rules), or large bounded collections such as a long vector;
+2. **large value operations**: multiplication, division and modulo, especially on wide types such as `u64`;
+3. **unbounded loops**: if Kani can't find a bound, it unwinds forever.
+
+**Check:**
+- Cause 2, measured with `single/d2x_comm_*.rs`:
+  ```rust
+  #[kani::proof]
+  fn multiplication_commutes_u8() {
+      let x: u8 = kani::any();
+      let y: u8 = kani::any();
+      assert!(x.wrapping_mul(y) == y.wrapping_mul(x));
+  }
+  ```
+  - `u8`: `VERIFICATION:- SUCCESSFUL`, 0.46 s in one run and 1.85 s in another.
+  - `u16`: no verdict after 200 s (`d2x_comm_u16.out`, capped by `bin/to`).
+  - The same holds for `(x / y) * y + x % y == x` (`d3x_divmod_u8` 0.26 s; `d3x_divmod_u16` no verdict after 200 s).
+- Cause 1, measured with `single/f02_max_N.rs`. The harness is `let vec: Vec<u8> = kani::bounded_any::<_, N>();`, then `largest(&vec)`, a hand-written loop, then `assert!(m >= vec[i])` for any index `i`, with `#[kani::unwind(N + 1)]`. Every run reports `** 0 of 245 failed (2 unreachable)`, `VERIFICATION:- SUCCESSFUL`:
+
+  | N | Verification time |
+  |---|---|
+  | 2 | 0.27 s |
+  | 8 | 0.58 s |
+  | 32 | 6.6 s |
+  | 100 | 101 s |
+
+  `bounded_any` needed no `-Z` flag here.
+- A standard-library `sort()` in place of `largest` timed out at 240 s even with N = 2. That run is not shown; it is the reason the example is a hand-written loop.
+- Cause 3: the unbounded loop is Part 5's cold open (`x` counted down from any `u64`). On screen it is one line, with no new run.
+
+**What the video says:**
+- Three tiles, each with its measured cliff:
+  - *wide arithmetic:* multiplication that commutes, proved in about a second for 8-bit numbers, still running after three minutes for 16-bit;
+  - *big inputs:* the largest element of a vector, a third of a second at 2 elements and a minute and a half at 100;
+  - *loops with no bound:* unwinds forever.
+- "One more byte of input can turn a second into forever. The fixes are mostly about giving that byte back."
+
+*Animation, slide 6-14-1 · Three cliffs*
+- Three small charts side by side. Each plots time (log scale) against the size of the question, and each is drawn on as a line while it is read:
+  - *wide arithmetic:* two points. 8-bit sits low, *about a second*. The 16-bit point is an arrow off the top of the chart, *still running after three minutes*.
+  - *big inputs:* four points for 2, 8, 32 and 100 elements, climbing from *a third of a second* to *a minute and a half*.
+  - *loops with no bound:* no points at all, only an arrow off the top, *unwinds forever*.
+- The three curves bend up at the same height, so a dashed gold line runs across all three charts there: *the cliff*.
+
+**Terms introduced:** none new.
+
+---
+
+### 6.15 First fixes: bound the loops, try another solver *(debugging-slow-proofs.md, strategies 1–2)*
+
+**What the source covers:**
+- **Limit loop iterations.** First check whether unbounded unwinding is the cause, using `#[kani::unwind]` or `--unwind`. If a low bound fails but a high bound is too slow, write a loop contract instead.
+- **Use different solvers.** They perform differently on different problems. Use `#[kani::solver]` or `--solver`.
+
+**Check:**
+- Loop limit: §6.12's runs (`s04`/`s05`).
+- Solvers: `kani --help` lists `[possible values: bitwuzla, cadical, cvc5, kissat, minisat, z3, bin=<SAT_SOLVER_BINARY>]`, with CaDiCaL as the default. bitwuzla, cvc5 and z3 are not installed on this machine, and Part 5's notes show that a missing solver turns up as a misleading FAILED.
+- `single/d6_comm_u16_1023.rs` is the commutativity harness for `u16` with `any_where(|x| *x <= 1023)` on both inputs, run three ways:
+
+  | Solver | Result |
+  |---|---|
+  | `--solver kissat` | `VERIFICATION:- SUCCESSFUL` in 170 s (`Solving with External SAT solver`) |
+  | `--solver cadical` | no verdict after 240 s |
+  | `--solver minisat` | no verdict after 240 s |
+
+  These are single runs. On the smaller `u8` problem all three finish in 2–3 s (`d5_comm_u8_*.out`).
+
+**What the video says:**
+- Strategy 1, the cheapest test: cap the loops. If a low cap fails and a high cap is slow, a loop invariant replaces the loop with one arbitrary turn. That is Kani's loop-contract feature, experimental, behind `-Z loop-contracts`. One line on screen, no new code.
+- Strategy 2: three solver lanes on the same problem. Kissat finishes in under three minutes. CaDiCaL, the default, and MiniSat are still running at four. "Same question, same Kani: one flag decided whether it finished." Small note: *the SMT solvers (z3, cvc5, bitwuzla) are installed separately.*
+
+*Animation, slide 6-15-1 · Bound the loops* (callback: the gold bracket from 6-12-1)
+- The gold bracket returns over a much longer byte strip, too long to fit on screen:
+  - set short, it gives a red flag at its edge;
+  - set long enough, its time chip runs on with no verdict.
+- **The way out:** the strip's boxes fold together into one box, *any turn*, inside a lilac ring, *the invariant*. An orange padlock reads `-Z loop-contracts`. A small caption calls back to the earlier video: *one turn stands in for all*.
+
+*Animation, slide 6-15-2 · Try another solver*
+- **Three lanes** run left to right, each starting from the same problem card: *`u16` × `u16`, both ≤ 1023*. The lanes are *kissat*, *CaDiCaL (default)* and *MiniSat*. The time axis along the top runs to four minutes, and a gold wall stands at the four-minute mark.
+- The race runs time-lapsed, with a clock chip in rough words:
+  - kissat's marker reaches a green flag at *under three minutes*;
+  - CaDiCaL's and MiniSat's markers are still mid-lane when they meet the wall, *still running at four*.
+- The flag `--solver kissat` lights on the winning lane. Caption: *same question, same Kani: one flag decided whether it finished.*
+- A small grey note at the bottom: *z3, cvc5, bitwuzla: installed separately.*
+
+**Terms introduced:** `--solver`, `#[kani::solver]` (restated).
+
+---
+
+### 6.16 Shrink the question: concrete values, smaller collections, partitions *(debugging-slow-proofs.md, strategies 3–5)*
+
+**What the source covers:**
+- **Remove sources of nondeterminism.** Replace `kani::any()` with concrete values to isolate the problem. If the proof becomes fast, the symbolic inputs are the issue. Then partition the input, or restrict it to a smaller range if that is acceptable.
+- **Reduce collection sizes.** If smaller sizes are acceptable, use `bounded_any::<_, 2>()` rather than `bounded_any::<_, 100>()`.
+- **Partition the input space.** Split one slow proof into several harnesses over bounded ranges. The source's example:
+  ```rust
+  #[kani::proof]
+  fn test_multiplication_slow() {
+      let x: u64 = kani::any();
+      let y: u64 = kani::any();
+
+      // This might be too slow for the solver
+      let result = x.saturating_mul(y);
+      assert!(result >= x || x == 0);
+  }
+  ```
+  and a version with `kani::any_where(|x| *x <= 100)` on both, "insert harnesses for other ranges". (Automatic partitioning is a tracked request; not shown.)
+
+**Check:**
+- **Source error: the example's property is false, so it fails fast instead of running slowly.**
+  - `single/d01_mul_slow.rs` (the source's code, verbatim): `VERIFICATION:- FAILED` in 0.02 s.
+  - `single/d02_mul_small.rs`, the source's ≤ 100 version: also `FAILED`, 0.03 s. Concrete playback gives `x = 1`, `y = 0`: `saturating_mul` returns 0, which is less than 1. The assertion forgets `y == 0`.
+  - With the property corrected to `assert!(y == 0 || result >= x);`, it proves for `u8`, `u16`, `u32` and even `u64` in under 0.2 s (`d1x_mul_ok_*.out`, all `SUCCESSFUL`). `saturating_mul` with this property isn't slow at all.
+  - So the video takes the source's strategies and uses commutativity (§6.14) as the slow example.
+- Concrete values: `single/d4b_comm_u16_concrete.rs` (`x = 42`, `y = 100`) gives `SUCCESSFUL` in 0.02 s, against no verdict after 200 s for every `u16`.
+- Partition: `single/d4_comm_u16_small.rs` (`any_where(|x| *x <= 100)` on both) gives `SUCCESSFUL` in 0.76 s. The ≤ 1023 range takes 170 s with kissat (§6.15), and the full range has no verdict. A partition helps only if every piece is tractable. Say so.
+- Collection size: the `f02_max_N` table from §6.14 (2 → 0.27 s, 100 → 101 s).
+- **Pause beat 3 answer:** neither slow nor fine. It fails at once, with `x = 1` and `y = 0`. Before you debug a slow proof, make sure the property is true.
+
+**What the video says:**
+- The ladder of shrinking, each rung with its time on the commutativity harness:
+  - every `u16`: still running;
+  - both at most 100: under a second;
+  - `x = 42` and `y = 100`: instant.
+
+  "If concrete values are fast, the problem is the size of the question, not the code. Ask a smaller one: a range, or several ranges, each a separate harness."
+- The collection rung: `bounded_any::<_, 100>()` at a minute and a half against `bounded_any::<_, 2>()` at a third of a second, for a smaller claim. "Smaller is weaker: say which bound you proved."
+- **Pause beat 3:** the multiplication harness that is commonly given as the slow example, `assert!(result >= x || x == 0)` after `x.saturating_mul(y)` over every `u64`. "Is this proof slow?"
+- Answer: Kani fails it in a fiftieth of a second. `x = 1`, `y = 0`: one times zero is zero, which is less than one. "Before you debug a slow proof, check it isn't a wrong one." With `y == 0 ||` added, it proves for every `u64` in a fifth of a second.
+
+*Animation, slide 6-16-1 · Shrink the question*
+- The input space of the commutativity harness is drawn as a big lilac square, *every `u16` × every `u16`*, with a time chip reading *still running*.
+- `shrinkwrap` pulls the square in tight around a small corner, *both ≤ 100*. The time chip changes to *under a second*.
+- It shrinks again to a single point, *x = 42, y = 100*, and the time chip changes to *instant*.
+- The square then comes back and is cut into a grid of range tiles, each tile a harness of its own:
+  - the ≤ 100 tile is green;
+  - the ≤ 1023 tile reads *about three minutes*;
+  - the far tiles read *?*.
+
+  Caption: *each piece must be tractable.*
+- **Collection size:** a `bounded_any` vector of 100 boxes shrinks to 2, and its time chip goes from *a minute and a half* to *a third of a second*. A gold label pins to the harness: *proved for up to 2*. Caption: *smaller is weaker: say which bound you proved.*
+
+*Animation, slide 6-16-2 · Is this proof slow?* (pause beat 3)
+- The harness types in, in teal:
+  ```rust
+  #[kani::proof]
+  fn test_multiplication_slow() {
+      let x: u64 = kani::any();
+      let y: u64 = kani::any();
+      let result = x.saturating_mul(y);
+      assert!(result >= x || x == 0);
+  }
+  ```
+  A small grey tag reads *often given as a slow-proof example*.
+- **Pause:** the question sets in, *Is this proof slow?*, and the countdown ring runs for 4 s, top right. Nothing else moves.
+
+*Animation, slide 6-16-3 · Not slow: wrong*
+- The red stamp lands almost at once, with the time chip at *a fiftieth of a second*. As it lands, `invert` flips the whole frame to its negative for a beat and back: the question had it the wrong way round.
+- The counterexample is written out as arithmetic: `x = 1`, `y = 0` → `1 × 0 = 0`, and `0 < 1`. The `assert!` line takes a red underline.
+- `y == 0 ||` slides into the assertion. Green stamp, time chip *a fifth of a second*, captioned *every `u64`*.
+- Caption: *before you debug a slow proof, check it isn't a wrong one.*
+
+**Terms introduced:** partitioning the input space.
+
+---
+
+### 6.17 Last resorts: stubs, and fewer checks *(debugging-slow-proofs.md, strategies 6–7)*
+
+**What the source covers:**
+- **Use stubs.** Replace a complex function body with a stub, or with a verified stub (a contract), as a simpler abstraction.
+- **Disable unnecessary checks.**
+  - If you're after functional correctness rather than safety, you may disable the memory-safety checks (`kani --help` lists the options), at the risk of missing undefined behaviour.
+  - Or use `--prove-safety-only` to assume no panic happens and look only for safety violations. Kani's own checks, such as `kani::assert` and contract postconditions, are still checked.
+
+**Check:**
+- `kani --help` lists `--no-memory-safety-checks`, `--no-overflow-checks`, `--no-undefined-function-checks`, `--no-unwinding-checks`, `--no-default-checks` and `--prove-safety-only`.
+- `single/e01_safety.rs`:
+  ```rust
+  fn read_at(buf: &[u8; 4], i: usize) -> u8 {
+      assert!(i < 8, "index too large");
+      unsafe { *buf.as_ptr().add(i) }
+  }
+  ```
+  with a harness passing any buffer and any `i`.
+  - Plain `kani` (`e01_safety.out`): `** 3 of 15 failed`. The failures are `"index too large"`, `"Offset result and original pointer must point to the same allocation"` and `"dereference failure: pointer outside object bounds"`.
+  - With `--prove-safety-only -Z unstable-options` (`e01_safety_only.out`): `** 2 of 12 failed`. The panic is assumed away; the two memory-safety failures remain.
+  - With `--no-memory-safety-checks` (`e01_--no-memory-safety-checks.out`): `** 2 of 9 failed`. The out-of-bounds dereference check is gone, and the panic and the offset check remain.
+- **Out of date:** `--prove-safety-only` alone is rejected: `Error: The \`--prove-safety-only\` option is unstable and requires \`-Z unstable-options\` to be used.` The screen shows the flag together with `-Z unstable-options`.
+- Stubs: no new run. Part 5 covers stubbing and contracts. Here it is one line: *a stub is trusted, not checked; a verified stub (a contract) is checked separately.*
+
+**What the video says:**
+- Stubs: the expensive function slides out and a small stand-in slides in. "If the slow part is a function you've checked elsewhere, or can vouch for, put a stand-in in its place. A verified stub, a contract, is the safer kind."
+- Fewer checks: `read_at` and its three failures. With `--prove-safety-only` (plus `-Z unstable-options`), the panic drops out and the two memory errors stay. With `--no-memory-safety-checks`, the out-of-bounds read drops out. "Every check you turn off is a bug Kani promises not to look for. Use it to focus, never to get a green stamp."
+
+*Animation, slide 6-17-1 · Use a stand-in*
+- The harness sits at the top of a call tree that fans out below it. One subtree, under `expensive_fn` (*for example*), is large and dense, and a counter beside the tree reads its size in nodes.
+- That subtree collapses up into a single leaf, shown two ways in turn:
+  - an orange, padlocked leaf, *stub: you vouch for it*;
+  - a lilac contract card with a teal tick, *verified stub: checked separately*.
+- The node counter drops each time. Caption: *the safer kind has a receipt.*
+
+*Animation, slide 6-17-2 · Fewer checks*
+- `read_at` and its harness are on screen. Three red failure markers sit on its lines: *index too large*, *offset out of the allocation*, *pointer outside object bounds*. The count reads `** 3 of 15 failed`.
+- `--prove-safety-only -Z unstable-options` types into the command. The panic's marker, and the checks that go with it, drain to grey under `saturation`. They stay on screen as grey ghosts, still visible, no longer looked at. The count reads `2 of 12`.
+- Reset. `--no-memory-safety-checks` types in. This time the out-of-bounds marker drains to grey, and the count reads `2 of 9`.
+- Caption, over the grey ghosts: *every check you turn off is a bug Kani promises not to look for.*
+
+**Terms introduced:** `--prove-safety-only`, `--no-memory-safety-checks` (named).
+
+---
+
+### 6.18 Outro
+
+**What the source covers:** a summary of the section. The source's closing list of worked examples is a list of links (a Rust standard library CVE, part of Firecracker, a `Rectangle` example); it is not shown as links (no pointers to documentation or the blog).
+
+**Check:** none.
+
+**What the video says:**
+- Recap in three lines:
+  - *which tool:* fuzz and property-test first; Kani for exhaustive, bounded proof;
+  - *where:* follow your tests, to untrusted input, `unsafe` and simple ideas with complex code; start with any input, a call and no assertions; check coverage; start loops at one;
+  - *when it's slow:* bound loops, try solvers, shrink the question, stub, and check the property first.
+- One line: Kani has been applied this way to code in the Rust standard library and in the Firecracker virtual machine monitor.
+- One-line answer: **Start where your tests already are, let every input in, and when the solver stalls, ask it a smaller question.**
+- Card: Model-Checked Rust · video 6.
+
+*Animation, slide 6-18-1 · Outro* (callback: the codebase map from 6-1-3 and 6-7-1)
+- The codebase map returns with its three pins. As each recap line is read, a route is drawn on the map:
+  - *which tool:* a small three-rung ladder at the map's edge, top rung lit;
+  - *where:* the route runs from the test-dot cluster to the parser's red-outlined tile, passing three stops: *any input · coverage · unwind 1*;
+  - *when it's slow:* at the route's end, a lilac square shrinks once into a smaller one.
+- One plain line sets below: *used this way on the Rust standard library and the Firecracker virtual machine monitor.*
+- The answer line sets in white over the map, and then the card: Model-Checked Rust · video 6.
+
+**Terms introduced:** none.
+
+---
+
 ## 10. Running order and runtime
 
 | # | Working title | Part | Frames | Runtime | Pause beats |
@@ -2265,7 +3103,8 @@ All code for this part was checked in `/private/tmp/claude-502/s/940143441927/sc
 | 3 | Up to Sixteen | Arbitrary values, harness attributes, bounded values and `kani list` | ≈ 31 | ≈ 20 min | 3 |
 | 4 | Write, Measure, Replay | Experimental: automatic harnesses, coverage, concrete playback | ≈ 30 | ≈ 19 min | 3 |
 | 5 | Stand-Ins | Experimental: stubbing, function contracts, loop contracts, quantifiers | ≈ 30 | ≈ 20 min | 3 |
-| | **Total** | | **≈ 151** | **≈ 1 h 35 min** | **15** |
+| 6 | Follow the Tests | Application: choosing a tool, where to start on real code, debugging slow proofs | 28 | 13:58 | 3 |
+| | **Total** | | **≈ 179** | **≈ 1 h 50 min** | **18** |
 
 Each video stands alone. Watched in order, each one assumes only a one-frame refresher of what came before.
 
@@ -2275,7 +3114,7 @@ Each video stands alone. Watched in order, each one assumes only a one-frame ref
 
 ## 11. Visual language and recurring motifs
 
-These hold across all five videos so that a viewer who watches several sees one system. They match the sibling series Verified Rust wherever the idea is the same.
+These hold across all six videos so that a viewer who watches several sees one system. They match the sibling series Verified Rust wherever the idea is the same.
 
 - **Ground and type:** near-black ground (#16181d), warm paper-white text, Figtree for words, JetBrains Mono (no ligatures) for code.
 - **Roles have colours, everywhere:**
