@@ -1,0 +1,878 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:04.430
+On a map of programming languages, COBOL and M L sit far
+
+2
+00:00:04.360 --> 00:00:04.990
+apart.
+
+3
+00:00:05.320 --> 00:00:08.910
+COBOL's input and output work on particular devices,
+
+4
+00:00:08.840 --> 00:00:11.190
+such as index-sequential files.
+
+5
+00:00:11.320 --> 00:00:14.990
+M L has only streams: sequences of characters,
+
+6
+00:00:14.960 --> 00:00:16.190
+like UNIX streams.
+
+7
+00:00:16.520 --> 00:00:20.270
+It is far more concise, and far better at structuring data and
+
+8
+00:00:20.200 --> 00:00:21.070
+algorithms.
+
+9
+00:00:21.320 --> 00:00:23.310
+M L is closer to Pascal.
+
+10
+00:00:23.640 --> 00:00:27.550
+Both have data types, a type checker that checks programs before they
+
+11
+00:00:27.480 --> 00:00:31.150
+run, and local scope fixed by the program text.
+
+12
+00:00:31.240 --> 00:00:34.750
+But in M L, statements are replaced by expressions.
+
+13
+00:00:34.840 --> 00:00:39.630
+Variables cannot be updated; special values called references can be,
+
+14
+00:00:39.520 --> 00:00:40.750
+and are rarely used.
+
+15
+00:00:41.080 --> 00:00:44.750
+Recursion replaces loops, and functions are values,
+
+16
+00:00:44.800 --> 00:00:46.830
+passed and returned like any other.
+
+17
+00:00:47.000 --> 00:00:51.390
+Lisp is functional too, but M L's types catch many mistakes that
+
+18
+00:00:51.320 --> 00:00:53.390
+pass unnoticed in Lisp.
+
+19
+00:00:53.320 --> 00:00:57.470
+And like Ada, M L has constructs for large programs:
+
+20
+00:00:57.400 --> 00:01:01.710
+a structure is like a package, a signature like a package interface,
+
+21
+00:01:01.640 --> 00:01:04.030
+and a functor like a generic package,
+
+22
+00:01:04.040 --> 00:01:07.550
+except that a functor can take whole structures as parameters.
+
+23
+00:01:08.067 --> 00:01:12.697
+M L is two languages: a core language and a modules language.
+
+24
+00:01:13.107 --> 00:01:16.057
+This video follows one example, a heap,
+
+25
+00:01:16.027 --> 00:01:16.777
+through both.
+
+26
+00:01:17.187 --> 00:01:20.937
+It starts as a few declarations, becomes a structure,
+
+27
+00:01:20.867 --> 00:01:24.897
+is described by a signature, and ends as a functor that builds
+
+28
+00:01:24.787 --> 00:01:26.777
+heaps of any kind of item.
+
+29
+00:01:28.667 --> 00:01:30.897
+An M L session is a dialogue.
+
+30
+00:01:31.227 --> 00:01:34.257
+You type a program, one or more declarations,
+
+31
+00:01:34.227 --> 00:01:38.097
+each ending in a semicolon, and the system either accepts them or
+
+32
+00:01:38.147 --> 00:01:39.377
+reports an error.
+
+33
+00:01:39.547 --> 00:01:43.377
+Our example is a heap: a binary tree of items,
+
+34
+00:01:43.267 --> 00:01:46.897
+in which every item is less than or equal to every item
+
+35
+00:01:46.827 --> 00:01:47.737
+below it.
+
+36
+00:01:47.867 --> 00:01:50.417
+The smallest item is always on top,
+
+37
+00:01:50.347 --> 00:01:53.217
+and items are easy to put in and take out.
+
+38
+00:01:53.387 --> 00:01:57.057
+Heaps began as priority queues for scheduling processes,
+
+39
+00:01:56.987 --> 00:02:02.497
+where p less-or-equal q means p runs no later than q.
+
+40
+00:02:02.427 --> 00:02:06.417
+They also give heap sort: insert the items one by one,
+
+41
+00:02:06.387 --> 00:02:08.177
+then take them out one by one,
+
+42
+00:02:08.107 --> 00:02:09.457
+smallest first.
+
+43
+00:02:09.967 --> 00:02:14.597
+Type item equals int makes item an abbreviation for int.
+
+44
+00:02:14.767 --> 00:02:17.877
+L E Q is less-or-equal on items,
+
+45
+00:02:17.847 --> 00:02:21.637
+and infix L E Q lets us write it between its arguments,
+
+46
+00:02:21.567 --> 00:02:22.917
+as max and min do.
+
+47
+00:02:23.327 --> 00:02:27.317
+A datatype declaration says that every tree is either a leaf holding
+
+48
+00:02:27.247 --> 00:02:31.037
+an item, or a node holding an item and two trees.
+
+49
+00:02:31.167 --> 00:02:33.957
+Datatypes are automatically recursive.
+
+50
+00:02:34.127 --> 00:02:38.037
+L and N are constructors: seven is an item,
+
+51
+00:02:37.967 --> 00:02:40.757
+but L seven, L applied to seven,
+
+52
+00:02:40.687 --> 00:02:41.797
+is a tree.
+
+53
+00:02:41.967 --> 00:02:44.357
+The heap in the picture is bound to t.
+
+54
+00:02:44.767 --> 00:02:48.117
+To define a function on trees, give its value for a leaf
+
+55
+00:02:48.127 --> 00:02:49.237
+and for a node.
+
+56
+00:02:49.727 --> 00:02:52.877
+L i, and N of i and two blanks,
+
+57
+00:02:52.847 --> 00:02:53.957
+are patterns.
+
+58
+00:02:54.047 --> 00:02:58.117
+Applying top to t matches t against the patterns in turn,
+
+59
+00:02:58.047 --> 00:02:59.477
+until one fits.
+
+60
+00:02:59.567 --> 00:03:02.037
+Top t evaluates to seven.
+
+61
+00:03:02.533 --> 00:03:06.603
+Depth is recursive: it is defined in terms of itself.
+
+62
+00:03:07.013 --> 00:03:11.163
+A leaf has depth one, and any other tree has one plus
+
+63
+00:03:11.093 --> 00:03:13.323
+the larger depth of its two subtrees.
+
+64
+00:03:13.653 --> 00:03:15.963
+Depth t evaluates to three.
+
+65
+00:03:16.373 --> 00:03:19.403
+Is heap returns true when its tree is a heap,
+
+66
+00:03:19.373 --> 00:03:21.083
+and for t it does.
+
+67
+00:03:21.173 --> 00:03:24.283
+But for the same tree with five in place of nine,
+
+68
+00:03:24.293 --> 00:03:29.003
+seven is not less-or-equal to five, and is heap returns false.
+
+69
+00:03:29.500 --> 00:03:32.290
+Init heap n builds a heap of depth n,
+
+70
+00:03:32.220 --> 00:03:35.530
+with the initial item, zero, at every node.
+
+71
+00:03:35.740 --> 00:03:39.730
+Init heap three: the recursion reaches the leaves first,
+
+72
+00:03:39.660 --> 00:03:42.170
+and the zeros settle from the bottom up.
+
+73
+00:03:42.300 --> 00:03:46.370
+The let expression evaluates init heap of n minus one,
+
+74
+00:03:46.300 --> 00:03:49.370
+binds it to t, then evaluates the body.
+
+75
+00:03:49.500 --> 00:03:52.050
+The scope of this t is just the body;
+
+76
+00:03:51.980 --> 00:03:54.450
+it has nothing to do with the heap we bound to t
+
+77
+00:03:54.380 --> 00:03:55.210
+earlier.
+
+78
+00:03:55.340 --> 00:03:57.890
+A depth below one makes no sense,
+
+79
+00:03:57.820 --> 00:03:59.970
+so then the function raises an exception.
+
+80
+00:04:00.300 --> 00:04:02.610
+Raise stops the current evaluation.
+
+81
+00:04:02.940 --> 00:04:05.730
+A handle expression can catch the exception;
+
+82
+00:04:05.660 --> 00:04:08.130
+if nothing does, it reaches the top level.
+
+83
+00:04:08.460 --> 00:04:12.610
+Init heap zero raises Init Heap, and nothing catches it.
+
+84
+00:04:13.100 --> 00:04:17.370
+Replace, of i and h, returns the top of h,
+
+85
+00:04:17.420 --> 00:04:19.970
+and a heap with i put in its place.
+
+86
+00:04:20.460 --> 00:04:24.370
+The word and joins two mutually recursive functions;
+
+87
+00:04:24.300 --> 00:04:26.410
+the starred brackets are a comment.
+
+88
+00:04:26.700 --> 00:04:28.610
+Replace ten in t.
+
+89
+00:04:29.100 --> 00:04:33.330
+Seven comes out, as out one, and ten goes in on top.
+
+90
+00:04:33.820 --> 00:04:37.090
+To keep a heap: if the new item is no bigger than
+
+91
+00:04:37.100 --> 00:04:39.490
+both subtrees' tops, it stays there.
+
+92
+00:04:39.740 --> 00:04:42.450
+Otherwise it swaps places with the smaller top,
+
+93
+00:04:42.340 --> 00:04:43.650
+and goes down that side.
+
+94
+00:04:44.220 --> 00:04:49.090
+Nine rises; ten sinks right, and stops above seventeen and fifteen.
+
+95
+00:04:49.340 --> 00:04:50.770
+That is t one.
+
+96
+00:04:51.180 --> 00:04:51.970
+And t?
+
+97
+00:04:52.380 --> 00:04:56.530
+Typing t, semicolon, prints it: still the same tree.
+
+98
+00:04:56.860 --> 00:05:00.850
+Replace made a new value; nothing inside t was changed.
+
+99
+00:05:01.500 --> 00:05:02.210
+Your turn.
+
+100
+00:05:02.540 --> 00:05:06.370
+Replace twenty in t one: what are out two,
+
+101
+00:05:06.300 --> 00:05:07.330
+and t two?
+
+102
+00:05:11.222 --> 00:05:12.892
+Nine comes out.
+
+103
+00:05:12.822 --> 00:05:15.972
+Twenty is bigger than ten, the smaller top,
+
+104
+00:05:15.862 --> 00:05:19.292
+so ten rises and twenty goes right.
+
+105
+00:05:19.382 --> 00:05:23.572
+There, fifteen is smaller than seventeen, so fifteen rises,
+
+106
+00:05:23.462 --> 00:05:25.932
+and twenty settles at the bottom right.
+
+107
+00:05:26.433 --> 00:05:29.223
+When insert goes into the left subtree,
+
+108
+00:05:29.113 --> 00:05:31.663
+the new node's item is top l.
+
+109
+00:05:31.793 --> 00:05:34.503
+Is it really no bigger than everything in r?
+
+110
+00:05:34.993 --> 00:05:37.623
+Top r is the smallest item in r,
+
+111
+00:05:37.633 --> 00:05:39.263
+because r is a heap.
+
+112
+00:05:39.393 --> 00:05:43.223
+And that branch is taken only when top l is less-or-equal to
+
+113
+00:05:43.153 --> 00:05:44.023
+top r.
+
+114
+00:05:44.433 --> 00:05:47.823
+So top l is no bigger than anything in r.
+
+115
+00:05:47.953 --> 00:05:50.263
+It is no bigger than anything left in l,
+
+116
+00:05:50.313 --> 00:05:54.183
+either; nor than i, which went down only because it was bigger
+
+117
+00:05:54.113 --> 00:05:55.543
+than the smaller top.
+
+118
+00:05:57.433 --> 00:06:00.263
+The heap's declarations belong together.
+
+119
+00:06:00.393 --> 00:06:05.103
+A structure packages a sequence of declarations between struct and end,
+
+120
+00:06:05.073 --> 00:06:06.783
+under one name: Heap.
+
+121
+00:06:07.113 --> 00:06:10.943
+Outside it, its parts are reached by long identifiers:
+
+122
+00:06:10.873 --> 00:06:15.103
+Heap dot init heap, read as "the init heap in Heap".
+
+123
+00:06:15.433 --> 00:06:19.183
+In a large program, a long identifier tells the reader where to
+
+124
+00:06:19.153 --> 00:06:20.223
+find the definition.
+
+125
+00:06:20.633 --> 00:06:23.903
+Small heap is Heap dot init heap of one,
+
+126
+00:06:23.913 --> 00:06:25.663
+a single leaf of zero.
+
+127
+00:06:25.993 --> 00:06:29.903
+Heap dot replace of twenty and small heap gives zero,
+
+128
+00:06:29.833 --> 00:06:31.343
+and a leaf of twenty.
+
+129
+00:06:31.833 --> 00:06:34.503
+A structure's type is a signature.
+
+130
+00:06:34.633 --> 00:06:38.863
+A signature can specify a type without saying what the type is,
+
+131
+00:06:38.953 --> 00:06:41.583
+and specify each value by its type,
+
+132
+00:06:41.593 --> 00:06:43.343
+without saying how it is defined.
+
+133
+00:06:43.913 --> 00:06:47.943
+Take away every definition, and keep each name with its type.
+
+134
+00:06:48.073 --> 00:06:51.503
+Type item equals int keeps only type item.
+
+135
+00:06:51.833 --> 00:06:55.863
+What remains is a signature, named Heap in capitals.
+
+136
+00:06:55.993 --> 00:07:01.423
+The structure Heap matches it: every type specified has a corresponding type,
+
+137
+00:07:01.393 --> 00:07:06.623
+every exception a corresponding exception, and every value a corresponding value of
+
+138
+00:07:06.553 --> 00:07:07.983
+the specified type.
+
+139
+00:07:08.500 --> 00:07:11.450
+That signature gives away more than users need.
+
+140
+00:07:11.940 --> 00:07:15.930
+T isn't needed, and with init heap and replace available,
+
+141
+00:07:15.860 --> 00:07:19.130
+there is no reason to hand out the constructors L and N.
+
+142
+00:07:19.540 --> 00:07:22.330
+Pruned, the signature keeps seven lines.
+
+143
+00:07:23.060 --> 00:07:26.810
+In practice, write the signature before the structure:
+
+144
+00:07:26.740 --> 00:07:31.130
+decide which types and operations are needed before thinking about algorithms.
+
+145
+00:07:31.540 --> 00:07:34.410
+Then impose it with a signature constraint:
+
+146
+00:07:34.340 --> 00:07:37.690
+structure Heap, colon, Heap in capitals.
+
+147
+00:07:38.500 --> 00:07:39.290
+Your turn.
+
+148
+00:07:39.620 --> 00:07:43.050
+With the short signature, which of these three are accepted?
+
+149
+00:07:46.926 --> 00:07:48.676
+Only the second.
+
+150
+00:07:48.686 --> 00:07:52.916
+Heap dot t is rejected: t is not in the signature.
+
+151
+00:07:53.086 --> 00:07:57.876
+The constructors are rejected, because tree is specified as a plain type.
+
+152
+00:07:57.806 --> 00:08:00.676
+But the signature never says that item is int,
+
+153
+00:08:00.566 --> 00:08:02.756
+and the system still knows it is,
+
+154
+00:08:02.686 --> 00:08:05.556
+so seven is accepted as an item.
+
+155
+00:08:05.446 --> 00:08:10.116
+A signature constraint hides components, but not what a type is.
+
+156
+00:08:10.046 --> 00:08:14.676
+The one exception: specifying a datatype as a plain type hides its
+
+157
+00:08:14.766 --> 00:08:15.956
+constructors.
+
+158
+00:08:15.886 --> 00:08:19.196
+Today's Standard M L adds a second constraint,
+
+159
+00:08:19.086 --> 00:08:23.196
+colon greater-than, that hides type identities as well.
+
+160
+00:08:23.086 --> 00:08:25.636
+The colon here is the transparent one.
+
+161
+00:08:27.533 --> 00:08:31.363
+Almost everything we wrote works for heaps of any kind of item.
+
+162
+00:08:31.773 --> 00:08:33.843
+All it needs is some type item,
+
+163
+00:08:33.773 --> 00:08:36.323
+a function L E Q on items,
+
+164
+00:08:36.253 --> 00:08:37.883
+and an initial item.
+
+165
+00:08:37.933 --> 00:08:41.363
+That is a signature: Item, in capitals.
+
+166
+00:08:41.533 --> 00:08:45.523
+What we want is a structure parameterised on any structure that matches
+
+167
+00:08:45.453 --> 00:08:46.043
+it.
+
+168
+00:08:46.173 --> 00:08:49.523
+In M L, a parameterised structure is a functor.
+
+169
+00:08:50.013 --> 00:08:51.843
+Only a few tokens change.
+
+170
+00:08:52.173 --> 00:08:57.363
+Int becomes Item dot item; the comparison calls Item dot L E
+
+171
+00:08:57.293 --> 00:09:02.963
+Q; depth uses int max; and both initial items become Item dot
+
+172
+00:09:02.973 --> 00:09:03.963
+initial.
+
+173
+00:09:04.173 --> 00:09:09.203
+Item is the formal parameter, Heap in capitals is the result signature,
+
+174
+00:09:09.133 --> 00:09:12.163
+and everything after the equals sign is the body.
+
+175
+00:09:12.333 --> 00:09:15.403
+Item and L E Q are declared in the body because the
+
+176
+00:09:15.293 --> 00:09:19.043
+result signature specifies them, so they must be provided.
+
+177
+00:09:19.533 --> 00:09:20.403
+Your turn.
+
+178
+00:09:20.813 --> 00:09:24.563
+Inside the functor, why may depth not use max,
+
+179
+00:09:24.493 --> 00:09:26.243
+as the integer version did?
+
+180
+00:09:30.139 --> 00:09:35.449
+Inside the functor, max compares items with Item dot L E Q,
+
+181
+00:09:35.339 --> 00:09:38.489
+so it takes two items and returns an item.
+
+182
+00:09:38.379 --> 00:09:42.956
+But depth returns an int, and nothing says that item is int.
+
+183
+00:09:42.832 --> 00:09:45.089
+The type checker refuses it.
+
+184
+00:09:45.019 --> 00:09:47.849
+With int max, a max on integers,
+
+185
+00:09:47.739 --> 00:09:49.689
+the functor is accepted.
+
+186
+00:09:49.579 --> 00:09:54.369
+Mads Tofte, who wrote this example, reports making exactly this mistake when
+
+187
+00:09:54.299 --> 00:09:56.049
+he first wrote the functor.
+
+188
+00:09:56.533 --> 00:09:59.883
+Apply the functor Heap to different argument structures,
+
+189
+00:09:59.773 --> 00:10:01.723
+and get heaps of different items.
+
+190
+00:10:02.213 --> 00:10:05.163
+Only structures that match Item are accepted,
+
+191
+00:10:05.053 --> 00:10:06.523
+and the compiler checks.
+
+192
+00:10:07.013 --> 00:10:09.803
+String item makes the item type string,
+
+193
+00:10:09.733 --> 00:10:12.763
+and String heap is Heap applied to String item.
+
+194
+00:10:13.413 --> 00:10:17.563
+Replace the string A B E in a one-leaf heap:
+
+195
+00:10:17.493 --> 00:10:20.763
+out one is a single space, the initial item,
+
+196
+00:10:20.693 --> 00:10:23.723
+and t one is a leaf holding A B E.
+
+197
+00:10:24.213 --> 00:10:29.083
+Replace the string man in that: out two is A B E,
+
+198
+00:10:29.013 --> 00:10:31.403
+and t two is a leaf holding man.
+
+199
+00:10:31.973 --> 00:10:35.483
+Strings are compared by the code of their first character:
+
+200
+00:10:35.413 --> 00:10:38.763
+thirty-two for the space, ninety-seven for a,
+
+201
+00:10:38.653 --> 00:10:40.363
+a hundred and nine for m.
+
+202
+00:10:40.867 --> 00:10:46.057
+An integer heap: declare Int item with the original int declarations,
+
+203
+00:10:45.947 --> 00:10:47.577
+and apply the functor to it.
+
+204
+00:10:47.907 --> 00:10:51.497
+A heap whose top is always the largest item needs only an
+
+205
+00:10:51.427 --> 00:10:54.217
+L E Q that is really greater-or-equal.
+
+206
+00:10:54.707 --> 00:10:58.217
+Into a depth-two heap of zeros, replace three,
+
+207
+00:10:58.187 --> 00:11:00.457
+then nine: nine is on top.
+
+208
+00:11:00.787 --> 00:11:04.977
+Every less-or-equal in the picture turns into greater-or-equal.
+
+209
+00:11:05.347 --> 00:11:10.297
+Even heaps of heaps: an item structure whose items are integer heaps,
+
+210
+00:11:10.307 --> 00:11:13.737
+ordered by comparing their tops with Int heap dot top.
+
+211
+00:11:15.633 --> 00:11:20.223
+One example, in five forms: the heap's declarations;
+
+212
+00:11:20.273 --> 00:11:24.423
+the structure Heap; its signature, cut down;
+
+213
+00:11:24.353 --> 00:11:29.103
+the functor Heap of Item; and three heaps from one functor.
+
+214
+00:11:29.473 --> 00:11:31.463
+M L is two languages.
+
+215
+00:11:31.713 --> 00:11:35.143
+The core language has values, functions among them,
+
+216
+00:11:35.073 --> 00:11:38.463
+data types, type abbreviations and exceptions.
+
+217
+00:11:38.593 --> 00:11:42.983
+The modules language has structures, signatures and functors.
+
+218
+00:11:42.913 --> 00:11:45.783
+M L has no construct called a module:
+
+219
+00:11:45.713 --> 00:11:49.783
+M L programmers say module to mean a structure or a functor.
+

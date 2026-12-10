@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"The core language, by heap","t":87.07},{"name":"Structures and signatures","t":355.83},{"name":"Functors","t":505.93},{"name":"Close","t":674.03}];

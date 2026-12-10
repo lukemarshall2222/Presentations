@@ -431,16 +431,26 @@ CATEGORIES: list[Category] = [
                     [V("typed-and-sewn", "Typed and Sewn", "ML lists, append and reverse, winding and unwinding; declaring functions by cases and patterns; map, remove_if, reduce, anonymous functions; type inference and parametric polymorphism; datatypes, trees, symbolic differentiation; exceptions and handlers; Little Quilt implemented in ML (rendered video)", "typed-and-sewn")]),
             Chapter("ch10", "Chapter 10", "Functional programming with lists",
                     [V("car-cdr-cons", "Car, Cdr, Cons", "Scheme: prefix expressions, define and lambda, if and cond, let and let*, quoting; lists as trees, car, cdr, cons, dotted pairs; length, append, flatten, map, association lists; a symbolic differentiator and simplifier; cons cells, eq? vs equal?, free lists, reference counts, mark-sweep and copying collectors (rendered video)", "car-cdr-cons")]),
+            Chapter("ch11", "Chapter 11", "Logic programming",
+                    [V("logic-plus-control", "Logic Plus Control", "Algorithm = logic + control; relations and rules, Horn clauses, append both ways; Prolog facts, queries, unification, lists, arithmetic and negation as failure; binary trees, open lists and difference lists; substitutions, most general unifiers, the occurs check; depth-first search trees, goal and rule order, infinite loops; cuts, green and red, and not built from a cut (rendered video)", "logic-plus-control")]),
         ],
     ),
+    # pl-readings: begin
+    Category(
+        "pl-readings", "Programming Languages: Readings", "",
+        "Classic readings on programming languages: writing correct programs, type classes, Standard ML in the core and in the large, and worked problems on scope, types and search.",
+        [
+            Chapter("tofte", "Paper", "Four lectures on Standard ML (Tofte)",
+                    [V("heaps-of-anything", "Heaps of Anything", "The Standard ML core language by way of a heap: values, datatypes, pattern matching, exceptions; structures and signatures; functors that build a heap of any ordered item (rendered video, part 1 of 4)", "ml-in-the-large/part1")]),
+        ],
+    ),
+    # pl-readings: end
     Category(
         "rust-book", "The Rust Programming Language", "",
         "Rust from the first install to structs: Cargo, a first program, the core language, ownership and borrowing, and methods.",
         [
             Chapter("ch1", "Chapter 1", "Getting started",
                     [V("one-command-away", "One Command Away", "rustup, Hello world with rustc, the anatomy of a program, and Cargo: new, build, run, check, release", "one-command-away/part1")]),
-            Chapter("ch11", "Chapter 11", "Logic programming",
-                    [V("logic-plus-control", "Logic Plus Control", "Algorithm = logic + control; relations and rules, Horn clauses, append both ways; Prolog facts, queries, unification, lists, arithmetic and negation as failure; binary trees, open lists and difference lists; substitutions, most general unifiers, the occurs check; depth-first search trees, goal and rule order, infinite loops; cuts, green and red, and not built from a cut (rendered video)", "logic-plus-control")]),
             Chapter("ch2", "Chapter 2", "A guessing game",
                     [V("a-line-and-a-crate", "A Line and a Crate", "Reading a line, mutable variables, Result and expect, and adding the rand crate", "a-number-to-guess/part1"),
                      V("too-big-too-small", "Too Big, Too Small", "A secret number, match and Ordering, parsing and shadowing, loop, and handling bad input", "a-number-to-guess/part2")]),
