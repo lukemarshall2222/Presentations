@@ -1,0 +1,1154 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.830
+Here's a table of distances between European cities,
+
+2
+00:00:03.400 --> 00:00:03.710
+in kilometres.
+
+3
+00:00:04.840 --> 00:00:06.590
+Lisbon to Madrid, five hundred.
+
+4
+00:00:07.560 --> 00:00:09.630
+London to Paris, three hundred and forty.
+
+5
+00:00:10.360 --> 00:00:14.670
+No latitudes, no longitudes, just how far apart each pair is.
+
+6
+00:00:15.240 --> 00:00:18.990
+From that table alone, one eigenvector calculation draws this:
+
+7
+00:00:19.680 --> 00:00:22.070
+a map, with every city where it belongs.
+
+8
+00:00:22.800 --> 00:00:25.950
+The method is old and simple, and it's built from the same
+
+9
+00:00:26.000 --> 00:00:27.950
+eigenvector machinery as principal components.
+
+10
+00:00:29.120 --> 00:00:31.990
+So is a way to find hidden causes behind your inputs,
+
+11
+00:00:32.480 --> 00:00:34.910
+and a way to split any table into a few factors.
+
+12
+00:00:36.300 --> 00:00:38.370
+Hidden Causes, Faithful Maps.
+
+13
+00:00:39.340 --> 00:00:41.570
+Four ideas, all leaning on eigenvectors.
+
+14
+00:00:42.940 --> 00:00:46.290
+Feature embedding gets coordinates from similarities between examples.
+
+15
+00:00:47.420 --> 00:00:51.410
+Factor analysis reads the inputs as effects of a few hidden causes.
+
+16
+00:00:52.300 --> 00:00:55.170
+The singular value decomposition, and matrix factorisation,
+
+17
+00:00:56.300 --> 00:00:58.530
+split a data table into two thin ones.
+
+18
+00:00:59.180 --> 00:01:02.690
+And multidimensional scaling turns distances into a map.
+
+19
+00:01:05.167 --> 00:01:06.837
+Take the data as a table X,
+
+20
+00:01:07.487 --> 00:01:10.877
+N rows by d columns, with each column's mean subtracted.
+
+21
+00:01:11.807 --> 00:01:14.677
+Principal components come from X transpose X,
+
+22
+00:01:15.207 --> 00:01:17.317
+a d by d matrix: the covariance,
+
+23
+00:01:18.127 --> 00:01:18.597
+up to a constant.
+
+24
+00:01:19.487 --> 00:01:21.317
+But there's another square matrix in sight:
+
+25
+00:01:21.967 --> 00:01:24.597
+X X transpose, which is N by N.
+
+26
+00:01:25.327 --> 00:01:28.757
+Suppose w is an eigenvector of X transpose X,
+
+27
+00:01:29.087 --> 00:01:30.197
+with eigenvalue lambda.
+
+28
+00:01:31.007 --> 00:01:33.237
+Multiply both sides on the left by X,
+
+29
+00:01:33.567 --> 00:01:33.877
+and regroup.
+
+30
+00:01:34.767 --> 00:01:39.477
+X X transpose, times X w, equals lambda times X w.
+
+31
+00:01:40.287 --> 00:01:43.077
+So X w is an eigenvector of the big matrix,
+
+32
+00:01:43.567 --> 00:01:44.437
+with the same eigenvalue.
+
+33
+00:01:45.407 --> 00:01:48.997
+And X w is just the list of every point's projection onto
+
+34
+00:01:49.167 --> 00:01:50.517
+w: its new coordinate.
+
+35
+00:01:51.407 --> 00:01:54.997
+The eigenvectors of X X transpose are the coordinates themselves.
+
+36
+00:01:56.047 --> 00:01:57.397
+That's called feature embedding.
+
+37
+00:01:58.700 --> 00:02:01.730
+Check it on the Iris flowers: a hundred and fifty rows,
+
+38
+00:02:02.340 --> 00:02:03.410
+four columns, centred.
+
+39
+00:02:04.260 --> 00:02:06.930
+The four by four matrix has eigenvalues 630,
+
+40
+00:02:08.100 --> 00:02:11.410
+36.2, 11.7, and 3.6.
+
+41
+00:02:12.740 --> 00:02:16.610
+The hundred-and-fifty by hundred-and-fifty matrix has exactly the same four,
+
+42
+00:02:17.220 --> 00:02:19.250
+and then a hundred and forty-six zeros.
+
+43
+00:02:20.460 --> 00:02:20.850
+One detail.
+
+44
+00:02:21.740 --> 00:02:24.690
+An eigenvector routine returns vectors of length one,
+
+45
+00:02:25.420 --> 00:02:30.050
+but X w is longer: its squared length is w transpose X
+
+46
+00:02:30.460 --> 00:02:32.370
+transpose X w, which is lambda.
+
+47
+00:02:33.260 --> 00:02:37.090
+So the unit eigenvector is X w divided by the square root
+
+48
+00:02:37.140 --> 00:02:37.410
+of lambda.
+
+49
+00:02:38.300 --> 00:02:41.650
+To get the coordinates back, multiply by the square root of lambda.
+
+50
+00:02:42.460 --> 00:02:45.010
+Not by lambda itself: that's an easy slip,
+
+51
+00:02:45.500 --> 00:02:47.410
+and it puts every axis on the wrong scale.
+
+52
+00:02:48.633 --> 00:02:50.383
+When does the big matrix win?
+
+53
+00:02:51.273 --> 00:02:53.343
+When there are more inputs than examples.
+
+54
+00:02:54.313 --> 00:02:58.903
+Picture forty photos of faces, each two hundred and fifty-six pixels square:
+
+55
+00:02:59.513 --> 00:03:01.663
+sixty-five thousand inputs per photo.
+
+56
+00:03:02.473 --> 00:03:06.543
+The covariance matrix would be sixty-five thousand by sixty-five thousand,
+
+57
+00:03:07.273 --> 00:03:08.783
+over four billion entries.
+
+58
+00:03:09.833 --> 00:03:12.263
+X X transpose is forty by forty.
+
+59
+00:03:12.953 --> 00:03:15.023
+And look at what's in it: entry r,
+
+60
+00:03:15.193 --> 00:03:18.543
+s is the dot product of photo r with photo s,
+
+61
+00:03:19.033 --> 00:03:20.663
+a measure of how similar they are.
+
+62
+00:03:21.193 --> 00:03:25.263
+So feature embedding places the examples so that their similarities are kept.
+
+63
+00:03:25.993 --> 00:03:27.983
+The same shape turns up with gene sequences,
+
+64
+00:03:28.713 --> 00:03:31.743
+with documents and their words, and with films and their viewers.
+
+65
+00:03:32.953 --> 00:03:33.503
+There's a catch.
+
+66
+00:03:34.313 --> 00:03:38.863
+Principal components give you projection vectors, so any new example can be
+
+67
+00:03:38.793 --> 00:03:38.943
+projected.
+
+68
+00:03:39.993 --> 00:03:43.583
+Feature embedding gives coordinates only for the examples you had.
+
+69
+00:03:44.113 --> 00:03:47.223
+A new face means adding a row and redoing the calculation.
+
+70
+00:03:48.633 --> 00:03:49.103
+Your turn.
+
+71
+00:03:49.833 --> 00:03:53.183
+Forty face photos, sixty-five thousand pixels each,
+
+72
+00:03:53.753 --> 00:03:55.743
+and the average photo is subtracted first.
+
+73
+00:03:56.553 --> 00:03:59.743
+At most how many eigenvalues can be bigger than zero?
+
+74
+00:04:04.280 --> 00:04:04.430
+Thirty-nine.
+
+75
+00:04:05.600 --> 00:04:08.270
+The rank can't exceed forty, the smaller dimension,
+
+76
+00:04:09.080 --> 00:04:13.070
+but centring costs one more: after subtracting the mean,
+
+77
+00:04:13.320 --> 00:04:15.270
+the forty rows add up to zero,
+
+78
+00:04:15.560 --> 00:04:18.110
+so any one of them is minus the sum of the others.
+
+79
+00:04:18.920 --> 00:04:22.350
+On random data of this shape, the rank is forty before centring
+
+80
+00:04:22.960 --> 00:04:24.030
+and thirty-nine after.
+
+81
+00:04:26.667 --> 00:04:28.937
+Principal components are made from the inputs:
+
+82
+00:04:29.627 --> 00:04:31.937
+each z is a weighted sum of the x's.
+
+83
+00:04:33.067 --> 00:04:35.137
+Factor analysis turns the arrows around.
+
+84
+00:04:36.107 --> 00:04:38.177
+It supposes there are a few hidden factors,
+
+85
+00:04:38.707 --> 00:04:42.577
+which you never observe, and that each input is generated from them:
+
+86
+00:04:43.227 --> 00:04:46.097
+x, minus its mean, is V times z,
+
+87
+00:04:46.587 --> 00:04:47.857
+plus a bit of noise of its own.
+
+88
+00:04:48.827 --> 00:04:51.537
+The factors are taken to be independent unit normals.
+
+89
+00:04:52.547 --> 00:04:56.977
+Each input's own noise, epsilon i, has mean zero and its own
+
+90
+00:04:56.987 --> 00:05:00.497
+variance, psi i, and is unrelated to everything else.
+
+91
+00:05:01.307 --> 00:05:04.657
+The matrix V, d by k, holds the factor loadings:
+
+92
+00:05:05.467 --> 00:05:08.017
+how strongly each input depends on each factor.
+
+93
+00:05:09.233 --> 00:05:11.143
+What does this model say about the data?
+
+94
+00:05:12.033 --> 00:05:14.663
+Its covariance matrix splits into two parts:
+
+95
+00:05:15.553 --> 00:05:17.943
+V V transpose, from the shared factors,
+
+96
+00:05:18.833 --> 00:05:22.103
+plus a diagonal matrix, Psi, of the specific variances.
+
+97
+00:05:23.233 --> 00:05:25.943
+Each input's variance is the sum of its squared loadings,
+
+98
+00:05:26.593 --> 00:05:30.663
+the common part, plus psi i, the part that belongs to that
+
+99
+00:05:30.753 --> 00:05:31.463
+input alone.
+
+100
+00:05:32.113 --> 00:05:34.903
+Two inputs covary only through factors they share.
+
+101
+00:05:35.713 --> 00:05:39.863
+With two factors, the covariance of x one and x two is
+
+102
+00:05:40.033 --> 00:05:42.023
+v one one times v two one,
+
+103
+00:05:42.593 --> 00:05:45.063
+plus v one two times v two two:
+
+104
+00:05:45.873 --> 00:05:48.503
+large only if both load heavily on the same factor.
+
+105
+00:05:49.313 --> 00:05:52.783
+And the covariance between the inputs and the factors is V itself.
+
+106
+00:05:53.713 --> 00:05:58.063
+So the loadings are covariances, and they're correlations when the inputs are
+
+107
+00:05:58.033 --> 00:05:58.183
+standardised.
+
+108
+00:05:59.313 --> 00:06:00.103
+It's also a saving.
+
+109
+00:06:00.913 --> 00:06:04.423
+A full covariance matrix has d times d plus one,
+
+110
+00:06:04.753 --> 00:06:05.943
+over two, free numbers.
+
+111
+00:06:06.753 --> 00:06:10.583
+The model needs d times k loadings plus d specific variances.
+
+112
+00:06:11.633 --> 00:06:13.383
+With a hundred inputs and five factors,
+
+113
+00:06:14.113 --> 00:06:16.783
+that's six hundred instead of five thousand and fifty.
+
+114
+00:06:17.967 --> 00:06:18.837
+A concrete case.
+
+115
+00:06:19.807 --> 00:06:24.037
+Four test scores, standardised, all driven by one general factor,
+
+116
+00:06:24.767 --> 00:06:29.717
+with loadings 0.9, 0.8, 0.7, and 0.6.
+
+117
+00:06:31.127 --> 00:06:34.757
+The model predicts every correlation: just multiply the two loadings.
+
+118
+00:06:35.647 --> 00:06:37.317
+Tests one and two, 0.72.
+
+119
+00:06:39.127 --> 00:06:40.797
+Tests three and four, 0.42.
+
+120
+00:06:42.247 --> 00:06:43.957
+The strong tests correlate most.
+
+121
+00:06:44.767 --> 00:06:47.957
+Now simulate two thousand people and try to recover the loadings.
+
+122
+00:06:48.927 --> 00:06:52.197
+The quick estimate takes the top eigenvector of the correlation matrix,
+
+123
+00:06:53.047 --> 00:06:54.637
+scaled by the square root of its eigenvalue.
+
+124
+00:06:55.727 --> 00:07:01.557
+It gives 0.90, 0.86, 0.80, and 0.74:
+
+125
+00:07:03.167 --> 00:07:06.757
+too large for the weaker tests, because it ignores the specific variance
+
+126
+00:07:07.247 --> 00:07:09.637
+and tries to explain all of each test's variance.
+
+127
+00:07:10.647 --> 00:07:12.677
+Take the specific variances off the diagonal,
+
+128
+00:07:13.407 --> 00:07:16.917
+refit, and repeat until it settles, and you get 0.90,
+
+129
+00:07:18.527 --> 00:07:21.877
+0.81, 0.71, and 0.63.
+
+130
+00:07:23.407 --> 00:07:24.197
+Close to the truth.
+
+131
+00:07:25.333 --> 00:07:25.883
+Your turn.
+
+132
+00:07:26.533 --> 00:07:29.563
+A standardised test score, so its variance is one,
+
+133
+00:07:30.133 --> 00:07:32.523
+loads 0.9 on a single factor.
+
+134
+00:07:33.413 --> 00:07:35.563
+What is its specific variance, psi?
+
+135
+00:07:40.014 --> 00:07:40.164
+0.19.
+
+136
+00:07:42.094 --> 00:07:43.924
+The common part is the loading squared,
+
+137
+00:07:44.654 --> 00:07:48.164
+0.81, and the rest, one minus 0.81,
+
+138
+00:07:49.374 --> 00:07:50.324
+is the test's own.
+
+139
+00:07:51.134 --> 00:07:54.484
+So eighty-one percent of its variance is shared with the other tests,
+
+140
+00:07:55.054 --> 00:07:57.484
+and nineteen percent belongs to it alone.
+
+141
+00:07:58.500 --> 00:08:01.370
+One more property, and it's an awkward one.
+
+142
+00:08:02.100 --> 00:08:06.170
+If V fits, so does V times any rotation matrix T,
+
+143
+00:08:06.900 --> 00:08:11.450
+because V T times its transpose is V T T transpose V
+
+144
+00:08:11.540 --> 00:08:14.810
+transpose, and T T transpose is the identity.
+
+145
+00:08:16.020 --> 00:08:17.210
+The loadings aren't unique.
+
+146
+00:08:18.100 --> 00:08:19.210
+That freedom gets used.
+
+147
+00:08:20.020 --> 00:08:22.970
+Here are four inputs plotted by their loadings on two factors.
+
+148
+00:08:23.860 --> 00:08:27.930
+Turn the axes by thirty-five degrees, and each input lines up with
+
+149
+00:08:28.060 --> 00:08:30.490
+just one factor, which is much easier to name.
+
+150
+00:08:31.300 --> 00:08:33.050
+The factors can be kept at right angles,
+
+151
+00:08:33.580 --> 00:08:34.490
+or allowed to correlate.
+
+152
+00:08:35.300 --> 00:08:37.530
+But which axes are interpretable is a judgement,
+
+153
+00:08:38.180 --> 00:08:41.130
+and it shouldn't be used to force your expectations onto the data.
+
+154
+00:08:42.020 --> 00:08:44.050
+To place each example in factor space,
+
+155
+00:08:44.500 --> 00:08:47.690
+regress the factors on the inputs: Z is X,
+
+156
+00:08:48.180 --> 00:08:50.250
+times the inverse of the covariance S,
+
+157
+00:08:50.660 --> 00:08:51.210
+times V.
+
+158
+00:08:52.020 --> 00:08:53.810
+And if all you want is fewer dimensions,
+
+159
+00:08:54.420 --> 00:08:57.050
+factor analysis gains nothing over principal components.
+
+160
+00:08:58.100 --> 00:09:01.530
+Its value is the explanation: a few shared causes.
+
+161
+00:09:04.300 --> 00:09:07.650
+Both square matrices come together in the singular value decomposition,
+
+162
+00:09:08.700 --> 00:09:10.450
+which works for any rectangular table.
+
+163
+00:09:11.420 --> 00:09:14.450
+X equals V, times A, times W transpose.
+
+164
+00:09:15.580 --> 00:09:18.930
+The columns of V are the eigenvectors of X X transpose.
+
+165
+00:09:19.980 --> 00:09:23.570
+The columns of W are the eigenvectors of X transpose X.
+
+166
+00:09:24.220 --> 00:09:27.010
+And A is diagonal, holding the singular values:
+
+167
+00:09:27.860 --> 00:09:30.970
+the square roots of the eigenvalues the two matrices share.
+
+168
+00:09:31.660 --> 00:09:32.930
+Read it as a sum of layers:
+
+169
+00:09:33.780 --> 00:09:37.050
+each singular value times a column of V times a row of
+
+170
+00:09:37.100 --> 00:09:39.490
+W transpose, a rank-one table.
+
+171
+00:09:40.300 --> 00:09:42.530
+Order them by size, drop the thin layers,
+
+172
+00:09:43.060 --> 00:09:45.250
+and you can still rebuild X with little error.
+
+173
+00:09:46.060 --> 00:09:49.330
+For Iris, the singular values are the square roots of 630,
+
+174
+00:09:50.540 --> 00:09:56.610
+36.2, 11.7, and 3.6: about 25, 6,
+
+175
+00:09:57.140 --> 00:09:58.530
+3.4, and 1.9.
+
+176
+00:10:00.067 --> 00:10:04.297
+Matrix factorisation writes a big table as the product of two thin
+
+177
+00:10:04.387 --> 00:10:04.537
+ones.
+
+178
+00:10:05.427 --> 00:10:08.177
+Say the rows are customers and the columns are products,
+
+179
+00:10:08.707 --> 00:10:11.017
+and each entry is how much that customer bought.
+
+180
+00:10:11.907 --> 00:10:15.897
+People don't shop at random: their purchases follow a few hidden factors,
+
+181
+00:10:16.627 --> 00:10:18.937
+like household size, income or taste.
+
+182
+00:10:19.907 --> 00:10:22.217
+Here there are two, baking and sport.
+
+183
+00:10:23.187 --> 00:10:25.897
+F says how much each customer leans on each factor;
+
+184
+00:10:26.787 --> 00:10:29.577
+G says how much of each product each factor buys.
+
+185
+00:10:30.547 --> 00:10:32.537
+Any entry is a sum over the factors.
+
+186
+00:10:33.507 --> 00:10:36.617
+Dev bakes a lot, two, and plays a little sport,
+
+187
+00:10:37.347 --> 00:10:37.497
+one.
+
+188
+00:10:38.307 --> 00:10:40.817
+Baking buys one water and so does sport,
+
+189
+00:10:41.347 --> 00:10:44.057
+so Dev buys two plus one, three.
+
+190
+00:10:44.627 --> 00:10:46.937
+And the singular values of the table confirm it:
+
+191
+00:10:47.347 --> 00:10:50.857
+8.66, 4.58, and then zeros.
+
+192
+00:10:51.907 --> 00:10:53.497
+Two factors account for everything.
+
+193
+00:10:54.800 --> 00:10:56.390
+The same split turns up everywhere.
+
+194
+00:10:57.360 --> 00:10:59.910
+If the rows are documents and the columns are words,
+
+195
+00:11:00.480 --> 00:11:03.670
+each factor is a topic, a group of words that go together,
+
+196
+00:11:04.400 --> 00:11:06.390
+and each document is a mix of topics.
+
+197
+00:11:07.160 --> 00:11:08.830
+That's latent semantic indexing.
+
+198
+00:11:09.680 --> 00:11:12.030
+If you insist that both thin tables are nonnegative,
+
+199
+00:11:12.960 --> 00:11:15.510
+the factors behave like parts that add up to the whole,
+
+200
+00:11:16.000 --> 00:11:17.190
+with nothing cancelling out.
+
+201
+00:11:18.000 --> 00:11:19.030
+And it can fill gaps.
+
+202
+00:11:19.840 --> 00:11:22.310
+In a real purchase table most entries are unknown,
+
+203
+00:11:23.000 --> 00:11:24.390
+because nobody has tried everything.
+
+204
+00:11:25.040 --> 00:11:27.350
+Fit F and G to the entries you do know,
+
+205
+00:11:27.800 --> 00:11:29.390
+and their product predicts the rest.
+
+206
+00:11:30.040 --> 00:11:33.590
+Cara has never bought shoes, but the factors say she'd buy about
+
+207
+00:11:33.840 --> 00:11:34.230
+one pair.
+
+208
+00:11:36.767 --> 00:11:37.397
+Now the map.
+
+209
+00:11:38.367 --> 00:11:41.317
+Multidimensional scaling starts from nothing but distances,
+
+210
+00:11:42.287 --> 00:11:45.477
+d r s, between every pair of N points.
+
+211
+00:11:46.447 --> 00:11:49.557
+You don't know their coordinates, how many dimensions they live in,
+
+212
+00:11:49.927 --> 00:11:51.397
+or how the distances were measured.
+
+213
+00:11:52.287 --> 00:11:54.877
+The goal: place the points in, say,
+
+214
+00:11:55.167 --> 00:11:59.397
+two dimensions, so that the straight-line distances between them match the given
+
+215
+00:11:59.567 --> 00:12:01.157
+ones as closely as possible.
+
+216
+00:12:02.127 --> 00:12:03.797
+Some freedom can't be removed.
+
+217
+00:12:04.527 --> 00:12:07.397
+Slide the whole picture, rotate it, or flip it over,
+
+218
+00:12:07.807 --> 00:12:09.637
+and not one distance changes.
+
+219
+00:12:10.207 --> 00:12:12.437
+So the solution is centred on the origin,
+
+220
+00:12:12.767 --> 00:12:16.037
+and any rotation or mirror image of it is just as good.
+
+221
+00:12:16.767 --> 00:12:17.397
+Here's the trick.
+
+222
+00:12:18.207 --> 00:12:22.277
+Write the squared distance between points r and s using dot products:
+
+223
+00:12:23.167 --> 00:12:25.877
+b r r, plus b s s,
+
+224
+00:12:26.527 --> 00:12:30.677
+minus two b r s, where b r s is the dot
+
+225
+00:12:30.767 --> 00:12:31.797
+product of the two points.
+
+226
+00:12:32.687 --> 00:12:34.517
+Now put the centre of the points at the origin,
+
+227
+00:12:35.167 --> 00:12:37.957
+and average this equation over r, over s,
+
+228
+00:12:38.287 --> 00:12:38.837
+and over both.
+
+229
+00:12:39.647 --> 00:12:42.437
+Those three averages let you solve for every dot product:
+
+230
+00:12:43.327 --> 00:12:47.437
+b r s is half of: the average squared distance in row
+
+231
+00:12:47.567 --> 00:12:49.797
+r, plus the average in column s,
+
+232
+00:12:50.367 --> 00:12:53.877
+minus the overall average, minus d r s squared.
+
+233
+00:12:54.767 --> 00:12:56.197
+This is called double centring.
+
+234
+00:12:57.167 --> 00:13:00.717
+The table of dot products, B, is X X transpose:
+
+235
+00:13:01.367 --> 00:13:03.957
+exactly the similarity matrix from feature embedding.
+
+236
+00:13:04.687 --> 00:13:08.357
+So take its eigenvectors, multiply each by the square root of its
+
+237
+00:13:08.367 --> 00:13:10.437
+eigenvalue, and those are the coordinates.
+
+238
+00:13:11.833 --> 00:13:13.743
+Here's that calculation on the twelve cities.
+
+239
+00:13:14.713 --> 00:13:17.783
+The first two eigenvalues are fourteen and seven,
+
+240
+00:13:18.153 --> 00:13:21.903
+in millions of square kilometres; the third is almost nothing.
+
+241
+00:13:22.793 --> 00:13:24.703
+So two dimensions hold it all.
+
+242
+00:13:25.753 --> 00:13:26.863
+This is the raw result.
+
+243
+00:13:27.673 --> 00:13:30.303
+It's a map, but tilted by about fourteen degrees:
+
+244
+00:13:31.273 --> 00:13:33.343
+the eigenvectors don't know which way is north.
+
+245
+00:13:34.233 --> 00:13:35.983
+Rotate it, and there's Europe.
+
+246
+00:13:36.793 --> 00:13:40.783
+Every one of the sixty-six distances comes back to within eighteen kilometres,
+
+247
+00:13:41.633 --> 00:13:43.823
+and the small error is the curve of the Earth.
+
+248
+00:13:44.633 --> 00:13:46.583
+If you fed it road distances instead,
+
+249
+00:13:47.033 --> 00:13:47.743
+the map would distort.
+
+250
+00:13:48.753 --> 00:13:50.943
+Where mountains or lakes force long detours,
+
+251
+00:13:51.673 --> 00:13:54.623
+places get pushed apart to make room for the extra kilometres.
+
+252
+00:13:56.000 --> 00:13:56.590
+Your turn.
+
+253
+00:13:57.200 --> 00:13:59.590
+Here's the same map, flipped left to right:
+
+254
+00:14:00.400 --> 00:14:02.710
+Lisbon in the east, Moscow in the west.
+
+255
+00:14:03.680 --> 00:14:05.350
+As an answer to the problem we set,
+
+256
+00:14:05.840 --> 00:14:06.470
+is it any worse?
+
+257
+00:14:10.994 --> 00:14:11.144
+No.
+
+258
+00:14:11.874 --> 00:14:15.544
+Flipping changes no distance at all, so it fits the table exactly
+
+259
+00:14:15.954 --> 00:14:16.744
+as well.
+
+260
+00:14:17.154 --> 00:14:19.784
+The distances can't tell east from west.
+
+261
+00:14:20.327 --> 00:14:23.704
+Only something outside the table, like knowing where Lisbon is,
+
+262
+00:14:24.074 --> 00:14:24.864
+picks one of the two.
+
+263
+00:14:26.033 --> 00:14:30.023
+If your distances are ordinary Euclidean distances between data points,
+
+264
+00:14:30.753 --> 00:14:33.063
+M-D-S gives exactly the principal components.
+
+265
+00:14:34.113 --> 00:14:37.423
+On the Iris data, the two sets of coordinates agree to thirteen
+
+266
+00:14:37.793 --> 00:14:39.383
+decimal places, up to sign.
+
+267
+00:14:40.193 --> 00:14:42.023
+When there are fewer inputs than examples,
+
+268
+00:14:42.673 --> 00:14:44.663
+P-C-A is the cheaper way to get there.
+
+269
+00:14:45.233 --> 00:14:49.463
+And standardising each input before measuring distances is the same as P-C-A
+
+270
+00:14:49.993 --> 00:14:50.983
+on the correlation matrix.
+
+271
+00:14:52.273 --> 00:14:54.663
+M-D-S can also go beyond straight projections.
+
+272
+00:14:55.793 --> 00:14:58.983
+Sammon mapping fits a nonlinear function, g of x,
+
+273
+00:14:59.393 --> 00:15:02.823
+from the inputs to the map, chosen to make the mismatch between
+
+274
+00:15:02.993 --> 00:15:04.663
+old and new distances small.
+
+275
+00:15:05.233 --> 00:15:08.183
+Each squared mismatch is divided by the original distance,
+
+276
+00:15:08.833 --> 00:15:10.743
+so short distances count for more.
+
+277
+00:15:13.033 --> 00:15:15.263
+So, four readings of one idea.
+
+278
+00:15:16.153 --> 00:15:18.863
+Feature embedding gets coordinates from a table of similarities.
+
+279
+00:15:20.153 --> 00:15:24.703
+Factor analysis explains the covariance with a few hidden causes plus each
+
+280
+00:15:24.793 --> 00:15:25.743
+input's own noise.
+
+281
+00:15:26.553 --> 00:15:29.503
+The singular value decomposition, and matrix factorisation,
+
+282
+00:15:30.673 --> 00:15:33.023
+write a table as the product of two thin ones.
+
+283
+00:15:33.673 --> 00:15:37.263
+And multidimensional scaling turns distances into dot products,
+
+284
+00:15:37.913 --> 00:15:39.423
+and dot products into a map.
+
+285
+00:15:40.233 --> 00:15:41.263
+None of them looks at labels.
+
+286
+00:15:42.233 --> 00:15:45.663
+When the examples come with classes, there's a better question to ask:
+
+287
+00:15:46.433 --> 00:15:48.303
+which directions pull the classes apart?
+
+288
+00:15:49.193 --> 00:15:51.183
+Hidden causes, faithful maps.
+

@@ -1,0 +1,926 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.630
+Three inputs come in: one, zero and one.
+
+2
+00:00:04.440 --> 00:00:07.470
+Each has a weight, and there's one more input that is always
+
+3
+00:00:07.800 --> 00:00:09.550
+plus one, with a weight of its own.
+
+4
+00:00:10.360 --> 00:00:12.910
+Multiply each input by its weight, and add:
+
+5
+00:00:13.720 --> 00:00:17.390
+zero point six, minus nothing, plus zero point three,
+
+6
+00:00:18.080 --> 00:00:19.230
+minus zero point five.
+
+7
+00:00:19.920 --> 00:00:21.150
+That's zero point four.
+
+8
+00:00:21.680 --> 00:00:23.950
+It's above zero, so the answer is one.
+
+9
+00:00:24.920 --> 00:00:28.830
+That's the whole machine: multiply, add, compare with zero.
+
+10
+00:00:29.720 --> 00:00:32.030
+The interesting part is where the weights come from.
+
+11
+00:00:33.100 --> 00:00:34.770
+One Neuron, One Line.
+
+12
+00:00:35.580 --> 00:00:37.410
+We'll build the unit, called a perceptron.
+
+13
+00:00:38.540 --> 00:00:41.170
+We'll see how it learns, one example at a time.
+
+14
+00:00:41.980 --> 00:00:44.930
+We'll use it on logic functions like AND and OR.
+
+15
+00:00:45.580 --> 00:00:47.890
+And we'll find the simple problem it can't solve,
+
+16
+00:00:48.540 --> 00:00:50.450
+which is where networks with layers begin.
+
+17
+00:00:53.067 --> 00:00:55.297
+Why would a learning machine look like a neuron?
+
+18
+00:00:56.347 --> 00:00:58.577
+A brain has around ten to the eleven neurons,
+
+19
+00:00:59.347 --> 00:01:01.457
+each connected to about ten thousand others,
+
+20
+00:01:02.027 --> 00:01:02.977
+all working at once.
+
+21
+00:01:03.707 --> 00:01:07.617
+And unlike a computer, it keeps memory and processing in the same
+
+22
+00:01:07.787 --> 00:01:09.217
+place, in the connections.
+
+23
+00:01:10.187 --> 00:01:14.177
+One useful way to think about this splits any information processor into
+
+24
+00:01:14.347 --> 00:01:14.817
+three levels.
+
+25
+00:01:15.707 --> 00:01:18.177
+The computational theory: what is being computed,
+
+26
+00:01:18.907 --> 00:01:19.217
+and why.
+
+27
+00:01:20.027 --> 00:01:22.497
+The representation and algorithm: how.
+
+28
+00:01:23.227 --> 00:01:24.737
+And the hardware that runs it.
+
+29
+00:01:25.387 --> 00:01:28.257
+A sparrow flaps its wings, and an airplane doesn't,
+
+30
+00:01:28.907 --> 00:01:30.337
+but both obey the same aerodynamics.
+
+31
+00:01:31.707 --> 00:01:33.697
+Neural networks work at the middle level:
+
+32
+00:01:34.347 --> 00:01:36.737
+we borrow the representation, not the feathers.
+
+33
+00:01:37.967 --> 00:01:39.637
+There's also an engineering reason.
+
+34
+00:01:40.527 --> 00:01:42.437
+Parallel machines come in two kinds.
+
+35
+00:01:43.327 --> 00:01:46.757
+Either every processor runs the same instruction on different data,
+
+36
+00:01:47.407 --> 00:01:50.197
+which is easy to program but rarely fits the problem.
+
+37
+00:01:51.167 --> 00:01:53.637
+Or every processor runs its own program,
+
+38
+00:01:54.367 --> 00:01:56.117
+which is general but hard to write.
+
+39
+00:01:57.007 --> 00:01:58.837
+A neural network is a third kind:
+
+40
+00:01:59.647 --> 00:02:03.157
+many simple processors, all doing the same small sum,
+
+41
+00:02:03.847 --> 00:02:05.957
+each with a little memory holding its own weights.
+
+42
+00:02:06.847 --> 00:02:08.477
+Nobody has to program the weights.
+
+43
+00:02:08.887 --> 00:02:10.717
+The machine learns them from examples.
+
+44
+00:02:11.687 --> 00:02:15.917
+Today, that's what graphics processors do: the sums of a network are
+
+45
+00:02:16.087 --> 00:02:18.397
+matrix products, and they run in parallel.
+
+46
+00:02:20.900 --> 00:02:21.930
+Here's the general unit.
+
+47
+00:02:22.660 --> 00:02:26.330
+Inputs x one to x d, each with a weight w.
+
+48
+00:02:27.060 --> 00:02:30.410
+The extra input, x zero, is always plus one,
+
+49
+00:02:30.860 --> 00:02:33.050
+and its weight, w zero, is the intercept.
+
+50
+00:02:34.020 --> 00:02:38.010
+The output is the weighted sum, which we write compactly as w
+
+51
+00:02:38.260 --> 00:02:42.010
+transpose x, with both vectors including that extra one.
+
+52
+00:02:42.660 --> 00:02:46.730
+With a single input, y equals w x plus w zero:
+
+53
+00:02:47.460 --> 00:02:50.890
+that's a line, with slope w and intercept w zero.
+
+54
+00:02:51.620 --> 00:02:54.090
+So one perceptron can do a straight-line fit.
+
+55
+00:02:54.820 --> 00:02:56.970
+With more inputs, the line becomes a plane,
+
+56
+00:02:57.540 --> 00:02:59.050
+or a hyperplane in higher dimensions.
+
+57
+00:03:00.020 --> 00:03:03.370
+A perceptron is linear regression, drawn as a network.
+
+58
+00:03:04.667 --> 00:03:07.377
+To classify, put a threshold on the output:
+
+59
+00:03:08.347 --> 00:03:10.897
+s of a is one if a is above zero,
+
+60
+00:03:11.467 --> 00:03:12.257
+and zero otherwise.
+
+61
+00:03:13.227 --> 00:03:16.977
+The equation w transpose x equals zero is a line,
+
+62
+00:03:17.547 --> 00:03:20.817
+or a hyperplane, and it splits the input space in two.
+
+63
+00:03:21.547 --> 00:03:23.777
+On the positive side, choose class one;
+
+64
+00:03:24.307 --> 00:03:25.777
+on the other side, class two.
+
+65
+00:03:26.587 --> 00:03:29.697
+Of course, this only works if a line can separate the classes.
+
+66
+00:03:30.587 --> 00:03:34.497
+That assumption is called linear separability, and we'll come back to it.
+
+67
+00:03:35.333 --> 00:03:38.283
+If we want a probability rather than a yes or no,
+
+68
+00:03:38.933 --> 00:03:40.523
+replace the threshold with a sigmoid.
+
+69
+00:03:41.493 --> 00:03:44.163
+Its output runs smoothly from zero to one,
+
+70
+00:03:44.533 --> 00:03:46.683
+and estimates the probability of class one.
+
+71
+00:03:47.573 --> 00:03:50.963
+For K classes, put K perceptrons side by side,
+
+72
+00:03:51.293 --> 00:03:52.443
+all reading the same inputs.
+
+73
+00:03:53.493 --> 00:03:56.683
+Each has its own weight vector, and together they form a weight
+
+74
+00:03:56.853 --> 00:04:00.443
+matrix W, so the outputs are W times x.
+
+75
+00:04:01.253 --> 00:04:04.283
+To turn those into probabilities, pass them through the softmax:
+
+76
+00:04:05.253 --> 00:04:08.963
+the exponential of each output, divided by the sum over all of
+
+77
+00:04:08.933 --> 00:04:09.083
+them.
+
+78
+00:04:09.733 --> 00:04:11.403
+That needs every output at once.
+
+79
+00:04:12.213 --> 00:04:13.803
+And if K is smaller than d,
+
+80
+00:04:14.373 --> 00:04:17.483
+the same layer is simply a linear map into fewer dimensions.
+
+81
+00:04:20.033 --> 00:04:21.383
+Where do the weights come from?
+
+82
+00:04:21.993 --> 00:04:23.223
+We could solve for them all at once.
+
+83
+00:04:24.113 --> 00:04:27.983
+But networks usually learn online, one example at a time,
+
+84
+00:04:28.513 --> 00:04:29.223
+and there are good reasons.
+
+85
+00:04:30.113 --> 00:04:31.583
+You don't have to store the data.
+
+86
+00:04:32.193 --> 00:04:36.023
+The problem may drift, like a speech recogniser adapting to its user.
+
+87
+00:04:36.753 --> 00:04:38.423
+And a robot's sensors may wear.
+
+88
+00:04:39.313 --> 00:04:42.823
+So examples arrive one after another, and after each one,
+
+89
+00:04:43.233 --> 00:04:46.663
+every weight moves a little, without forgetting what came before.
+
+90
+00:04:47.393 --> 00:04:47.943
+Which way?
+
+91
+00:04:48.513 --> 00:04:50.503
+Downhill on the error for that one example:
+
+92
+00:04:51.313 --> 00:04:53.863
+gradient descent, with a step size eta,
+
+93
+00:04:54.353 --> 00:04:57.783
+the learning factor, which we shrink over time so the weights settle.
+
+94
+00:04:58.513 --> 00:05:02.583
+Visiting the examples in random order is called stochastic gradient descent.
+
+95
+00:05:03.313 --> 00:05:06.103
+And it helps to scale the inputs to a similar range,
+
+96
+00:05:06.553 --> 00:05:08.343
+since one eta serves every weight.
+
+97
+00:05:09.400 --> 00:05:10.510
+Take regression first.
+
+98
+00:05:11.320 --> 00:05:15.710
+On one example, with desired output r and actual output y,
+
+99
+00:05:16.440 --> 00:05:18.830
+the error is one half of r minus y,
+
+100
+00:05:19.200 --> 00:05:19.350
+squared.
+
+101
+00:05:20.200 --> 00:05:23.550
+The slope of that error with respect to weight j is minus
+
+102
+00:05:23.880 --> 00:05:25.950
+r minus y, times x j.
+
+103
+00:05:26.680 --> 00:05:28.990
+Step against the slope, and the update is:
+
+104
+00:05:29.560 --> 00:05:33.390
+delta w j equals eta, times r minus y,
+
+105
+00:05:33.800 --> 00:05:34.510
+times x j.
+
+106
+00:05:35.320 --> 00:05:37.950
+Learning factor, times the error, times the input.
+
+107
+00:05:39.100 --> 00:05:41.970
+For classification, the output and the error change,
+
+108
+00:05:42.620 --> 00:05:43.330
+but watch the update.
+
+109
+00:05:44.140 --> 00:05:46.370
+With two classes, the output is a sigmoid,
+
+110
+00:05:47.020 --> 00:05:50.370
+and the error is the cross-entropy: minus r log y,
+
+111
+00:05:50.940 --> 00:05:53.890
+minus one minus r, log of one minus y.
+
+112
+00:05:54.540 --> 00:05:57.650
+Work out the slope, and the update is exactly the same form:
+
+113
+00:05:58.500 --> 00:06:01.170
+eta, times r minus y, times x j.
+
+114
+00:06:01.900 --> 00:06:04.530
+With K classes, a softmax and its cross-entropy:
+
+115
+00:06:05.500 --> 00:06:08.450
+and again, delta w i j is eta,
+
+116
+00:06:08.940 --> 00:06:11.810
+times r i minus y i, times x j.
+
+117
+00:06:12.540 --> 00:06:14.450
+Three different models, one rule.
+
+118
+00:06:15.500 --> 00:06:16.290
+Let's read the rule.
+
+119
+00:06:17.100 --> 00:06:20.690
+If the output is already right, r minus y is zero,
+
+120
+00:06:21.260 --> 00:06:21.970
+and nothing changes.
+
+121
+00:06:22.860 --> 00:06:26.130
+If the output is too small, r minus y is positive.
+
+122
+00:06:27.020 --> 00:06:29.330
+Then a weight on a positive input goes up,
+
+123
+00:06:29.820 --> 00:06:31.890
+and a weight on a negative input goes down,
+
+124
+00:06:32.540 --> 00:06:34.690
+and both changes push the output up.
+
+125
+00:06:35.420 --> 00:06:37.250
+Too large, and everything reverses.
+
+126
+00:06:38.380 --> 00:06:41.010
+The bigger the input, the bigger the change to its weight:
+
+127
+00:06:41.740 --> 00:06:44.130
+an input near zero barely affects the output,
+
+128
+00:06:44.700 --> 00:06:45.890
+so its weight barely moves.
+
+129
+00:06:46.700 --> 00:06:48.130
+And eta sets the pace.
+
+130
+00:06:48.980 --> 00:06:51.410
+Too big, and the weights chase the latest example,
+
+131
+00:06:52.060 --> 00:06:53.170
+like a very short memory.
+
+132
+00:06:53.940 --> 00:06:56.050
+Too small, and learning takes forever.
+
+133
+00:06:57.267 --> 00:06:57.657
+Your turn.
+
+134
+00:06:58.467 --> 00:07:01.897
+The output is zero point eight, the target is one,
+
+135
+00:07:02.587 --> 00:07:04.537
+the learning factor is zero point five,
+
+136
+00:07:05.187 --> 00:07:07.017
+and input two is minus two.
+
+137
+00:07:07.747 --> 00:07:09.737
+Does w two go up or down,
+
+138
+00:07:10.267 --> 00:07:10.937
+and by how much?
+
+139
+00:07:15.291 --> 00:07:19.281
+Down, by zero point two: zero point five,
+
+140
+00:07:19.771 --> 00:07:22.361
+times zero point two, times minus two.
+
+141
+00:07:23.291 --> 00:07:26.081
+That sounds backwards, since the output was too small.
+
+142
+00:07:27.051 --> 00:07:30.961
+But x two is negative, so making its weight smaller makes the
+
+143
+00:07:30.971 --> 00:07:33.441
+product larger, and the output goes up.
+
+144
+00:07:34.567 --> 00:07:36.877
+Here's the rule at work, on fifty points.
+
+145
+00:07:37.847 --> 00:07:39.517
+The line starts in a poor position.
+
+146
+00:07:40.407 --> 00:07:42.717
+After five updates it has already turned,
+
+147
+00:07:43.127 --> 00:07:45.197
+and after twenty it's roughly in place.
+
+148
+00:07:46.007 --> 00:07:47.437
+After a hundred, it's close.
+
+149
+00:07:48.327 --> 00:07:51.517
+After fifteen hundred, which is thirty passes through the data,
+
+150
+00:07:52.327 --> 00:07:53.917
+every point is on its own side.
+
+151
+00:07:55.127 --> 00:07:56.237
+Nobody solved an equation.
+
+152
+00:07:57.127 --> 00:07:59.437
+Each example just nudged the line a little.
+
+153
+00:08:01.900 --> 00:08:03.890
+Logic functions are a neat test.
+
+154
+00:08:04.460 --> 00:08:07.730
+Their inputs are zeros and ones, and so is the output,
+
+155
+00:08:08.220 --> 00:08:09.890
+so each is a two-class problem.
+
+156
+00:08:10.780 --> 00:08:14.930
+Here's the AND function: one only when both inputs are one.
+
+157
+00:08:15.580 --> 00:08:17.730
+A perceptron with weights one and one,
+
+158
+00:08:18.100 --> 00:08:20.090
+and a bias of minus one point five,
+
+159
+00:08:20.380 --> 00:08:24.450
+does it: y equals s of x one plus x two minus
+
+160
+00:08:24.700 --> 00:08:25.530
+one point five.
+
+161
+00:08:26.260 --> 00:08:28.130
+Only one plus one clears the threshold.
+
+162
+00:08:29.100 --> 00:08:33.410
+Geometrically, the line x one plus x two equals one point five
+
+163
+00:08:33.820 --> 00:08:36.450
+cuts off the corner one, one from the other three.
+
+164
+00:08:37.600 --> 00:08:38.230
+Now you.
+
+165
+00:08:38.960 --> 00:08:41.270
+OR is one when either input is one.
+
+166
+00:08:42.000 --> 00:08:44.390
+Which weights would make a perceptron compute it?
+
+167
+00:08:48.598 --> 00:08:51.628
+Keep both weights at one, and move the threshold down:
+
+168
+00:08:52.518 --> 00:08:56.668
+y equals s of x one plus x two minus zero point
+
+169
+00:08:56.838 --> 00:08:56.988
+five.
+
+170
+00:08:57.878 --> 00:09:00.908
+Now any single one clears it, and only zero,
+
+171
+00:09:01.158 --> 00:09:02.228
+zero stays below.
+
+172
+00:09:02.918 --> 00:09:05.668
+The line has slid down to cut off just that corner.
+
+173
+00:09:06.767 --> 00:09:10.437
+Now exclusive or: one when the inputs differ,
+
+174
+00:09:11.167 --> 00:09:12.117
+zero when they agree.
+
+175
+00:09:13.087 --> 00:09:15.077
+The ones sit on one diagonal of the square,
+
+176
+00:09:15.607 --> 00:09:16.757
+and the zeros on the other.
+
+177
+00:09:17.487 --> 00:09:17.957
+Try a line.
+
+178
+00:09:18.767 --> 00:09:20.917
+This one gets three right and one wrong.
+
+179
+00:09:21.647 --> 00:09:23.477
+So does this one, and this one.
+
+180
+00:09:24.047 --> 00:09:27.237
+However you place it, a straight line can't put the two filled
+
+181
+00:09:27.407 --> 00:09:30.677
+corners on one side and the two empty corners on the other.
+
+182
+00:09:31.667 --> 00:09:35.417
+Before we prove it: can you find any three weights that make
+
+183
+00:09:35.427 --> 00:09:36.857
+a perceptron compute ex-or?
+
+184
+00:09:41.541 --> 00:09:43.131
+You can't, and here's why.
+
+185
+00:09:44.061 --> 00:09:46.011
+Each row of the table demands something.
+
+186
+00:09:46.741 --> 00:09:51.651
+Zero, zero must give zero, so w zero is at most zero.
+
+187
+00:09:52.101 --> 00:09:56.571
+Zero, one must give one, so w two plus w zero is
+
+188
+00:09:57.101 --> 00:09:57.251
+positive.
+
+189
+00:09:57.701 --> 00:10:01.531
+One, zero: w one plus w zero is positive.
+
+190
+00:10:01.941 --> 00:10:06.571
+And one, one: w one plus w two plus w zero is
+
+191
+00:10:06.581 --> 00:10:07.731
+at most zero.
+
+192
+00:10:08.101 --> 00:10:12.411
+Add the two middle conditions: w one plus w two plus two
+
+193
+00:10:12.661 --> 00:10:14.131
+w zero is positive.
+
+194
+00:10:14.701 --> 00:10:18.811
+So w one plus w two plus w zero is bigger than
+
+195
+00:10:18.901 --> 00:10:21.451
+minus w zero, which is at least zero.
+
+196
+00:10:22.221 --> 00:10:24.091
+That contradicts the last condition.
+
+197
+00:10:24.581 --> 00:10:25.291
+No weights exist.
+
+198
+00:10:26.767 --> 00:10:27.797
+There's a general reason.
+
+199
+00:10:28.687 --> 00:10:31.077
+Take any three points that aren't on one line.
+
+200
+00:10:31.807 --> 00:10:34.997
+Whatever way you label them, some line separates the labels:
+
+201
+00:10:35.847 --> 00:10:36.517
+all eight ways.
+
+202
+00:10:37.407 --> 00:10:39.917
+But no set of four points in the plane can be labelled
+
+203
+00:10:40.287 --> 00:10:41.717
+every possible way by a line.
+
+204
+00:10:42.527 --> 00:10:45.637
+In the jargon, a line's V-C dimension is three.
+
+205
+00:10:46.487 --> 00:10:48.677
+With two binary inputs there are four cases,
+
+206
+00:10:49.407 --> 00:10:51.397
+so some labelling must be out of reach,
+
+207
+00:10:51.927 --> 00:10:53.397
+and ex-or is one of them.
+
+208
+00:10:55.767 --> 00:10:57.757
+So how do we get past one line?
+
+209
+00:10:58.647 --> 00:11:00.477
+One way is to invent a new input.
+
+210
+00:11:01.287 --> 00:11:05.037
+Add x one times x two, and ex-or becomes separable:
+
+211
+00:11:05.927 --> 00:11:09.357
+s of x one plus x two minus two x one x
+
+212
+00:11:09.567 --> 00:11:12.397
+two minus a half gets all four rows right.
+
+213
+00:11:13.207 --> 00:11:16.317
+But choosing those extra inputs by hand doesn't scale.
+
+214
+00:11:16.967 --> 00:11:18.957
+Better to put a layer of units in the middle,
+
+215
+00:11:19.287 --> 00:11:19.957
+and learn them.
+
+216
+00:11:20.647 --> 00:11:21.357
+That took a while.
+
+217
+00:11:22.247 --> 00:11:25.197
+The perceptron's learning rule dates from the late nineteen fifties.
+
+218
+00:11:26.087 --> 00:11:29.117
+In nineteen sixty nine, Minsky and Papert showed its limits,
+
+219
+00:11:29.727 --> 00:11:32.717
+ex-or among them, and with no way to train a hidden layer,
+
+220
+00:11:33.287 --> 00:11:34.157
+the field went quiet.
+
+221
+00:11:35.047 --> 00:11:36.477
+It woke up in the nineteen eighties,
+
+222
+00:11:36.967 --> 00:11:37.277
+with backpropagation.
+
+223
+00:11:39.067 --> 00:11:41.777
+So: a perceptron is a weighted sum,
+
+224
+00:11:42.267 --> 00:11:43.057
+which is one hyperplane.
+
+225
+00:11:44.107 --> 00:11:45.897
+It learns one example at a time,
+
+226
+00:11:46.267 --> 00:11:48.897
+by nudging each weight by eta, times the error,
+
+227
+00:11:49.427 --> 00:11:49.937
+times its input.
+
+228
+00:11:50.747 --> 00:11:52.417
+And it can learn AND and OR,
+
+229
+00:11:52.987 --> 00:11:55.057
+but no single line will ever do ex-or.
+
+230
+00:11:56.027 --> 00:11:57.617
+For that, you need a hidden layer,
+
+231
+00:11:58.147 --> 00:11:59.217
+and a way to train it.
+

@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"The parametric idea","t":61.8},{"name":"Three distributions","t":175},{"name":"Judging an estimator","t":410.83},{"name":"Adding a prior","t":585.83},{"name":"Outro","t":830.23}];

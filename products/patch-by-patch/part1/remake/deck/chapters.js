@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"Online k-means","t":49.6},{"name":"Dead units","t":313.07},{"name":"Growing units","t":359.53},{"name":"Maps","t":461.9},{"name":"Outro","t":633.57}];

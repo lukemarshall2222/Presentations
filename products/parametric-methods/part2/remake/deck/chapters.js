@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"Parametric classification","t":49.43},{"name":"Regression","t":280.27},{"name":"Bias against variance","t":448.37},{"name":"Choosing complexity","t":629.77},{"name":"Outro","t":873.6}];

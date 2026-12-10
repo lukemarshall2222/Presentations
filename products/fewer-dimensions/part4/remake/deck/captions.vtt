@@ -1,0 +1,882 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.270
+Here's a curve rolled up into a spiral,
+
+2
+00:00:03.000 --> 00:00:05.790
+with points coloured by how far along the curve they lie:
+
+3
+00:00:06.520 --> 00:00:09.150
+blue at the inner end, gold at the outer end.
+
+4
+00:00:09.880 --> 00:00:11.230
+The data is really one-dimensional.
+
+5
+00:00:12.440 --> 00:00:14.510
+One number, the position along the curve,
+
+6
+00:00:15.120 --> 00:00:15.550
+says everything.
+
+7
+00:00:16.520 --> 00:00:18.590
+But look at these two points on neighbouring turns.
+
+8
+00:00:19.400 --> 00:00:21.870
+In a straight line they're less than three units apart.
+
+9
+00:00:22.600 --> 00:00:24.590
+Along the curve, they're more than fourteen.
+
+10
+00:00:25.720 --> 00:00:28.350
+Ask principal components for the best single number,
+
+11
+00:00:28.920 --> 00:00:30.510
+and it projects straight through the roll.
+
+12
+00:00:31.160 --> 00:00:35.150
+The colours come out scrambled: points from different turns land on top
+
+13
+00:00:35.240 --> 00:00:35.750
+of each other.
+
+14
+00:00:36.280 --> 00:00:39.550
+The straight-line view of the data lies about who's near whom.
+
+15
+00:00:40.700 --> 00:00:41.490
+Follow the Fold.
+
+16
+00:00:42.460 --> 00:00:45.810
+The way out is to stop trusting long straight-line distances,
+
+17
+00:00:46.700 --> 00:00:49.490
+and trust only the short ones, between near neighbours.
+
+18
+00:00:50.540 --> 00:00:52.450
+Four methods do that in different ways.
+
+19
+00:00:53.340 --> 00:00:56.290
+Eye-so-map measures distances along a graph of neighbours.
+
+20
+00:00:57.340 --> 00:01:00.810
+Locally linear embedding rebuilds each point from its neighbours.
+
+21
+00:01:01.660 --> 00:01:04.050
+Laplacian eigenmaps keep neighbours close.
+
+22
+00:01:04.860 --> 00:01:07.970
+And t-snee matches the probabilities of being neighbours.
+
+23
+00:01:10.667 --> 00:01:12.577
+Real data folds like this too.
+
+24
+00:01:13.387 --> 00:01:16.177
+Take a photo of a face, a hundred pixels square:
+
+25
+00:01:16.907 --> 00:01:19.137
+it's one point in ten thousand dimensions.
+
+26
+00:01:20.347 --> 00:01:22.737
+Now film someone slowly turning their head.
+
+27
+00:01:23.547 --> 00:01:26.057
+The photos trace out a curve through that space,
+
+28
+00:01:26.467 --> 00:01:27.697
+and it isn't a straight line.
+
+29
+00:01:28.587 --> 00:01:31.937
+Do the same for many people, and the curves together sweep out
+
+30
+00:01:32.027 --> 00:01:35.297
+a curved surface, which mathematicians call a manifold.
+
+31
+00:01:36.427 --> 00:01:39.217
+Nearly all the variation in the data lies along it.
+
+32
+00:01:39.867 --> 00:01:43.377
+So the right distance between two photos is measured along the surface,
+
+33
+00:01:44.107 --> 00:01:46.897
+the geodesic distance, not straight through the space.
+
+34
+00:01:47.867 --> 00:01:50.657
+Adding up pixel differences gives the straight-line distance,
+
+35
+00:01:51.387 --> 00:01:52.417
+and that's the wrong one.
+
+36
+00:01:53.400 --> 00:01:56.110
+Eye-so-map turns that idea into an algorithm.
+
+37
+00:01:56.920 --> 00:02:01.230
+First, connect every pair of points closer than some small distance epsilon,
+
+38
+00:02:02.040 --> 00:02:04.910
+or connect each point to its n nearest neighbours,
+
+39
+00:02:05.520 --> 00:02:07.630
+and give each edge its straight-line length.
+
+40
+00:02:08.440 --> 00:02:10.550
+Over short hops, straight lines are fine.
+
+41
+00:02:11.640 --> 00:02:15.470
+Second, for every pair of points, find the shortest path through this
+
+42
+00:02:15.800 --> 00:02:15.950
+graph.
+
+43
+00:02:16.440 --> 00:02:19.070
+Its length estimates the distance along the curve.
+
+44
+00:02:19.960 --> 00:02:23.710
+Third, hand that table of distances to multidimensional scaling.
+
+45
+00:02:24.120 --> 00:02:27.150
+On the spiral, the result is one number per point,
+
+46
+00:02:27.320 --> 00:02:29.550
+and the colours come out in perfect order.
+
+47
+00:02:30.040 --> 00:02:31.470
+The roll has been unrolled.
+
+48
+00:02:32.767 --> 00:02:33.237
+Your turn.
+
+49
+00:02:34.047 --> 00:02:36.757
+The turns of this spiral are about two units apart.
+
+50
+00:02:37.647 --> 00:02:41.397
+Suppose epsilon is 2.2, a bit more than that gap.
+
+51
+00:02:42.047 --> 00:02:42.677
+What goes wrong?
+
+52
+00:02:47.134 --> 00:02:47.284
+Shortcuts.
+
+53
+00:02:48.414 --> 00:02:50.964
+Points on neighbouring turns now count as neighbours,
+
+54
+00:02:51.774 --> 00:02:54.164
+so the graph gets edges straight across the gaps,
+
+55
+00:02:54.934 --> 00:02:56.364
+almost five hundred of them.
+
+56
+00:02:56.974 --> 00:03:02.124
+The shortest paths take those shortcuts, the distances are straight-line distances again,
+
+57
+00:03:02.654 --> 00:03:06.564
+and the unrolled order is lost: no better than principal components.
+
+58
+00:03:08.100 --> 00:03:09.930
+Epsilon has to be just right.
+
+59
+00:03:10.580 --> 00:03:12.410
+Too small, and the graph falls apart.
+
+60
+00:03:13.300 --> 00:03:16.090
+At 0.3, the spiral splits into pieces,
+
+61
+00:03:16.740 --> 00:03:19.530
+and points in different pieces have no path between them,
+
+62
+00:03:19.860 --> 00:03:21.130
+so no distance at all.
+
+63
+00:03:21.940 --> 00:03:22.570
+It's also expensive.
+
+64
+00:03:23.780 --> 00:03:26.170
+Shortest paths between all N squared pairs,
+
+65
+00:03:26.900 --> 00:03:29.690
+then an eigenvector problem on an N by N matrix:
+
+66
+00:03:30.660 --> 00:03:33.610
+fine for a few thousand points, slow for millions.
+
+67
+00:03:34.580 --> 00:03:37.930
+A common shortcut is to use only a subset of landmark points.
+
+68
+00:03:38.660 --> 00:03:43.130
+And like feature embedding, Eye-so-map gives coordinates only for the points it
+
+69
+00:03:43.140 --> 00:03:43.450
+was given.
+
+70
+00:03:44.100 --> 00:03:46.250
+For a new point, you either redo the calculation,
+
+71
+00:03:47.220 --> 00:03:50.530
+or train a regression model on the results to map new inputs.
+
+72
+00:03:52.967 --> 00:03:55.837
+Locally linear embedding starts from a different observation.
+
+73
+00:03:56.967 --> 00:03:58.877
+Zoom in far enough on a curved surface,
+
+74
+00:03:59.487 --> 00:04:01.437
+and a small patch of it is nearly flat.
+
+75
+00:04:02.327 --> 00:04:05.357
+So each point can be written as a weighted average of its
+
+76
+00:04:05.367 --> 00:04:05.917
+nearest neighbours.
+
+77
+00:04:06.967 --> 00:04:09.837
+Find the weights that rebuild every point as well as possible,
+
+78
+00:04:10.487 --> 00:04:12.477
+with each point's weights adding up to one,
+
+79
+00:04:13.007 --> 00:04:14.077
+and only neighbours allowed.
+
+80
+00:04:14.967 --> 00:04:16.957
+Those weights describe the shape of the neighbourhood,
+
+81
+00:04:17.647 --> 00:04:19.437
+and they don't change if the patch is rotated,
+
+82
+00:04:20.167 --> 00:04:20.957
+shrunk or moved.
+
+83
+00:04:21.847 --> 00:04:23.597
+That's exactly what we'll keep.
+
+84
+00:04:24.500 --> 00:04:26.890
+Now keep the weights fixed, and look for new,
+
+85
+00:04:27.300 --> 00:04:30.650
+low-dimensional points that the same weights rebuild just as well.
+
+86
+00:04:31.460 --> 00:04:33.050
+That's a quadratic in the new coordinates,
+
+87
+00:04:33.940 --> 00:04:37.930
+z transpose M z, where M is I minus W,
+
+88
+00:04:38.500 --> 00:04:40.730
+transposed, times I minus W.
+
+89
+00:04:41.620 --> 00:04:44.970
+The answer is the eigenvectors of M with the smallest eigenvalues.
+
+90
+00:04:46.180 --> 00:04:49.290
+The very smallest is zero, and its eigenvector is constant,
+
+91
+00:04:50.020 --> 00:04:51.770
+so skip it and take the next ones.
+
+92
+00:04:52.580 --> 00:04:54.570
+On the spiral, with eight neighbours each,
+
+93
+00:04:55.020 --> 00:04:57.130
+the result is in perfect order again.
+
+94
+00:04:57.860 --> 00:04:59.050
+The number of neighbours matters.
+
+95
+00:04:59.860 --> 00:05:01.690
+Too few, and the graph falls apart,
+
+96
+00:05:02.100 --> 00:05:02.410
+as before.
+
+97
+00:05:03.300 --> 00:05:05.610
+Too many, and a neighbourhood is no longer flat,
+
+98
+00:05:06.180 --> 00:05:07.930
+so the weights stop describing it.
+
+99
+00:05:08.500 --> 00:05:10.210
+For a new point, find its neighbours,
+
+100
+00:05:10.940 --> 00:05:13.130
+compute its weights, and apply them to their coordinates.
+
+101
+00:05:16.000 --> 00:05:18.550
+Laplacian eigenmaps are the most direct version.
+
+102
+00:05:19.440 --> 00:05:20.950
+Give each pair of neighbours a similarity:
+
+103
+00:05:21.960 --> 00:05:26.177
+a Gaussian of their distance, one when they coincide and falling towards
+
+104
+00:05:26.320 --> 00:05:27.430
+zero as they move apart.
+
+105
+00:05:28.240 --> 00:05:29.990
+Pairs that aren't neighbours get zero.
+
+106
+00:05:30.880 --> 00:05:32.630
+Then place the points to make this small:
+
+107
+00:05:33.360 --> 00:05:37.430
+the sum, over all pairs, of their similarity times their squared distance
+
+108
+00:05:37.800 --> 00:05:38.470
+in the new space.
+
+109
+00:05:39.360 --> 00:05:41.910
+Similar points placed far apart cost a lot.
+
+110
+00:05:42.480 --> 00:05:45.030
+Dissimilar ones cost nothing, wherever they go.
+
+111
+00:05:45.680 --> 00:05:48.070
+That sum is z transpose L z,
+
+112
+00:05:48.640 --> 00:05:51.990
+where L, the graph Laplacian, is D minus B,
+
+113
+00:05:52.560 --> 00:05:55.750
+and D is the diagonal matrix of each point's total similarity.
+
+114
+00:05:56.880 --> 00:05:59.990
+So once again: the eigenvectors with the smallest eigenvalues.
+
+115
+00:06:01.600 --> 00:06:02.070
+Your turn.
+
+116
+00:06:02.880 --> 00:06:07.190
+The smallest eigenvalue of the spiral's Laplacian is exactly zero.
+
+117
+00:06:08.160 --> 00:06:09.910
+Why do we throw its eigenvector away?
+
+118
+00:06:14.348 --> 00:06:15.778
+Because it's the constant vector.
+
+119
+00:06:16.748 --> 00:06:18.258
+Put every point in the same place,
+
+120
+00:06:18.935 --> 00:06:20.938
+and every pair is at distance zero,
+
+121
+00:06:21.228 --> 00:06:22.178
+so the cost is zero.
+
+122
+00:06:22.988 --> 00:06:25.818
+It's a perfect score, and it tells you nothing.
+
+123
+00:06:26.188 --> 00:06:28.818
+The useful information starts with the next eigenvector.
+
+124
+00:06:30.433 --> 00:06:34.423
+On the spiral, the second eigenvector of the Laplacian puts the points
+
+125
+00:06:34.593 --> 00:06:35.543
+in order once more.
+
+126
+00:06:36.433 --> 00:06:38.823
+On the Iris flowers, compare two maps.
+
+127
+00:06:39.793 --> 00:06:44.103
+Principal components, which here is the same as classical multidimensional scaling,
+
+128
+00:06:44.913 --> 00:06:46.503
+spread the flowers out as they are.
+
+129
+00:06:47.233 --> 00:06:50.103
+The Laplacian eigenmap pays attention only to neighbourhoods,
+
+130
+00:06:50.993 --> 00:06:53.703
+and pulls setosa far away from the other two species.
+
+131
+00:06:54.673 --> 00:06:57.383
+Its second eigenvalue is almost zero too,
+
+132
+00:06:57.953 --> 00:07:01.063
+which says the neighbour graph very nearly falls into two pieces.
+
+133
+00:07:02.113 --> 00:07:06.423
+That's the idea behind spectral clustering: compute these eigenvectors first,
+
+134
+00:07:07.073 --> 00:07:09.423
+and then look for clusters in the space they define.
+
+135
+00:07:11.833 --> 00:07:12.943
+t-snee goes further.
+
+136
+00:07:13.753 --> 00:07:15.503
+It turns distances into probabilities.
+
+137
+00:07:16.873 --> 00:07:19.903
+For each point r, put a Gaussian bump around it,
+
+138
+00:07:20.073 --> 00:07:24.063
+and normalise: p of s given r is the chance that r
+
+139
+00:07:24.273 --> 00:07:25.663
+would pick s as its neighbour.
+
+140
+00:07:26.473 --> 00:07:29.983
+Close points get high probability, far ones almost none.
+
+141
+00:07:30.793 --> 00:07:32.543
+The width of the bump, sigma r,
+
+142
+00:07:33.033 --> 00:07:37.263
+is chosen separately for each point, narrow in dense regions and wide
+
+143
+00:07:37.513 --> 00:07:40.703
+in sparse ones, so that every point has about the same effective
+
+144
+00:07:41.153 --> 00:07:41.663
+number of neighbours.
+
+145
+00:07:42.593 --> 00:07:45.223
+That number is set by a parameter called the perplexity.
+
+146
+00:07:46.393 --> 00:07:50.463
+Then make it symmetric: average p of s given r with p
+
+147
+00:07:50.553 --> 00:07:53.263
+of r given s, and divide by two N,
+
+148
+00:07:53.713 --> 00:07:55.663
+so all the probabilities add up to one.
+
+149
+00:07:56.733 --> 00:08:01.123
+In the low-dimensional map, t-snee measures similarity with a different kernel:
+
+150
+00:08:01.933 --> 00:08:04.163
+one over one plus the squared distance.
+
+151
+00:08:04.973 --> 00:08:09.083
+It's the Student-t distribution, and its tail is much heavier than a
+
+152
+00:08:09.053 --> 00:08:13.683
+Gaussian's: it falls off slowly, so distant points still get some similarity.
+
+153
+00:08:14.973 --> 00:08:15.763
+Why change kernels?
+
+154
+00:08:16.573 --> 00:08:17.203
+Because of crowding.
+
+155
+00:08:18.093 --> 00:08:21.283
+Around a point in many dimensions there's room for lots of neighbours,
+
+156
+00:08:21.933 --> 00:08:23.883
+all at about the same moderate distance.
+
+157
+00:08:24.493 --> 00:08:27.683
+Squeeze them into two dimensions and there isn't enough room for all
+
+158
+00:08:27.653 --> 00:08:27.923
+of them.
+
+159
+00:08:28.493 --> 00:08:32.603
+The heavy tail lets those moderately distant points sit further apart in
+
+160
+00:08:32.533 --> 00:08:35.843
+the map without much penalty, which leaves room for the near neighbours
+
+161
+00:08:36.173 --> 00:08:37.203
+to form clear groups.
+
+162
+00:08:38.500 --> 00:08:41.690
+Now move the points in the map until the q's match the
+
+163
+00:08:41.780 --> 00:08:41.930
+p's.
+
+164
+00:08:42.660 --> 00:08:45.330
+The mismatch is measured by the Kullback–Leibler divergence:
+
+165
+00:08:46.260 --> 00:08:49.050
+the sum of p r s times the log of p r
+
+166
+00:08:49.140 --> 00:08:50.410
+s over q r s.
+
+167
+00:08:51.060 --> 00:08:52.250
+It's lopsided on purpose.
+
+168
+00:08:53.140 --> 00:08:56.570
+Neighbours placed far apart, with p large and q small,
+
+169
+00:08:57.140 --> 00:08:57.690
+cost a lot.
+
+170
+00:08:58.380 --> 00:09:00.570
+Strangers placed close together cost little.
+
+171
+00:09:01.220 --> 00:09:03.770
+So t-snee works hardest to keep neighbours together.
+
+172
+00:09:04.620 --> 00:09:06.650
+It's called a divergence, not a distance,
+
+173
+00:09:07.380 --> 00:09:09.610
+because swapping P and Q changes the answer.
+
+174
+00:09:10.420 --> 00:09:14.170
+The points start at small random positions and are moved by gradient
+
+175
+00:09:14.380 --> 00:09:14.530
+descent.
+
+176
+00:09:15.180 --> 00:09:18.970
+The objective isn't convex, so where you end up depends on where
+
+177
+00:09:18.980 --> 00:09:19.530
+you started.
+
+178
+00:09:20.500 --> 00:09:20.970
+Your turn.
+
+179
+00:09:21.700 --> 00:09:23.690
+Run t-snee twice on the same flowers,
+
+180
+00:09:24.260 --> 00:09:24.890
+with the same settings.
+
+181
+00:09:25.780 --> 00:09:26.570
+Do you get the same picture?
+
+182
+00:09:31.027 --> 00:09:31.457
+Not necessarily.
+
+183
+00:09:32.707 --> 00:09:35.417
+The start is random and the objective isn't convex.
+
+184
+00:09:36.547 --> 00:09:37.257
+Here are two runs.
+
+185
+00:09:38.227 --> 00:09:41.577
+Both separate setosa, and both reach the same final divergence,
+
+186
+00:09:42.547 --> 00:09:42.697
+0.152.
+
+187
+00:09:44.734 --> 00:09:46.217
+But the groups sit in different places,
+
+188
+00:09:46.920 --> 00:09:48.457
+and the details inside them differ.
+
+189
+00:09:49.267 --> 00:09:50.937
+Neither is more correct than the other.
+
+190
+00:09:52.233 --> 00:09:54.383
+So read a t-snee map for what it keeps:
+
+191
+00:09:55.193 --> 00:09:56.063
+who is near whom.
+
+192
+00:09:56.873 --> 00:10:00.063
+Points that sit together really are neighbours in the original space.
+
+193
+00:10:01.033 --> 00:10:01.983
+Be careful with the rest.
+
+194
+00:10:02.713 --> 00:10:05.663
+The sizes of the groups and the gaps between them aren't faithful,
+
+195
+00:10:06.393 --> 00:10:09.103
+because each point's bump was scaled to its own neighbourhood,
+
+196
+00:10:09.833 --> 00:10:11.823
+and the heavy tail stretches what's far.
+
+197
+00:10:12.633 --> 00:10:15.823
+And like the others, it gives coordinates only for the points it
+
+198
+00:10:15.833 --> 00:10:16.143
+was given.
+
+199
+00:10:16.793 --> 00:10:19.423
+The perplexity changes how big a neighbourhood is,
+
+200
+00:10:19.833 --> 00:10:22.823
+so it's worth trying a few values before believing a picture.
+
+201
+00:10:25.167 --> 00:10:27.157
+Line them up and there's a common thread.
+
+202
+00:10:27.967 --> 00:10:30.477
+Every method keeps some statistic of the data.
+
+203
+00:10:31.087 --> 00:10:36.277
+Principal components and multidimensional scaling keep variance and distances over all pairs,
+
+204
+00:10:36.927 --> 00:10:40.077
+near and far, which is why a roll defeats them.
+
+205
+00:10:40.607 --> 00:10:44.197
+Eye-so-map keeps distances, but measured along the neighbour graph.
+
+206
+00:10:44.767 --> 00:10:48.517
+Locally linear embedding keeps each point's reconstruction from its neighbours.
+
+207
+00:10:49.247 --> 00:10:51.877
+Laplacian eigenmaps keep similar points close.
+
+208
+00:10:52.527 --> 00:10:55.317
+And t-snee keeps the probabilities of being neighbours.
+
+209
+00:10:56.127 --> 00:10:58.757
+The nonlinear ones trust only local information.
+
+210
+00:10:59.407 --> 00:11:00.997
+And all four of them return coordinates,
+
+211
+00:11:01.807 --> 00:11:04.197
+not a function: for new data, rerun,
+
+212
+00:11:04.767 --> 00:11:07.237
+or fit a regression model to the coordinates they produced.
+
+213
+00:11:08.533 --> 00:11:10.363
+When data lies on a curved surface,
+
+214
+00:11:11.173 --> 00:11:12.043
+straight lines mislead.
+
+215
+00:11:13.093 --> 00:11:15.803
+Trust the neighbours, stitch the small pieces together,
+
+216
+00:11:16.413 --> 00:11:17.243
+and the shape unrolls.
+
+217
+00:11:18.373 --> 00:11:20.563
+That rounds out the ways to fewer dimensions:
+
+218
+00:11:21.533 --> 00:11:25.243
+select the inputs that matter, project onto the directions that matter,
+
+219
+00:11:25.813 --> 00:11:28.523
+or embed the data so that its neighbourhoods survive.
+
+220
+00:11:29.493 --> 00:11:30.123
+Follow the fold.
+

@@ -1,0 +1,1138 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:04.590
+Seventeen points, in two classes: blue circles and gold squares.
+
+2
+00:00:05.640 --> 00:00:07.950
+Suppose you may only ask yes or no questions,
+
+3
+00:00:08.680 --> 00:00:09.870
+each about a single input.
+
+4
+00:00:10.760 --> 00:00:13.950
+First question: is x one at most 4.2?
+
+5
+00:00:15.240 --> 00:00:17.430
+Every point that answers yes is a circle.
+
+6
+00:00:17.960 --> 00:00:18.630
+Done with those.
+
+7
+00:00:19.240 --> 00:00:23.470
+For the rest, a second question: is x two at most 4.55?
+
+8
+00:00:25.160 --> 00:00:27.390
+Yes gives circles, no gives squares.
+
+9
+00:00:28.320 --> 00:00:31.710
+Two questions, and every point sits in a box holding one class
+
+10
+00:00:31.960 --> 00:00:32.110
+only.
+
+11
+00:00:33.040 --> 00:00:34.350
+That is a decision tree.
+
+12
+00:00:34.840 --> 00:00:35.710
+And it's quick to use.
+
+13
+00:00:36.440 --> 00:00:40.590
+With b leaves and two-way questions, a well balanced tree reaches any
+
+14
+00:00:40.680 --> 00:00:42.910
+leaf in about log two of b questions.
+
+15
+00:00:43.967 --> 00:00:45.477
+Ask, Split, Repeat.
+
+16
+00:00:46.447 --> 00:00:48.357
+How to grow a tree like that from data:
+
+17
+00:00:49.167 --> 00:00:52.597
+how to choose each question, so the pieces get pure fast;
+
+18
+00:00:53.487 --> 00:00:56.197
+how the same idea predicts numbers instead of classes;
+
+19
+00:00:57.167 --> 00:00:59.717
+and how to stop the tree from growing too far,
+
+20
+00:01:00.247 --> 00:01:01.077
+by cutting it back.
+
+21
+00:01:03.533 --> 00:01:04.483
+The parts have names.
+
+22
+00:01:05.373 --> 00:01:07.843
+Each decision node applies a test to the input,
+
+23
+00:01:08.493 --> 00:01:11.923
+written f of x, and each possible outcome is a branch.
+
+24
+00:01:12.813 --> 00:01:15.523
+You start at the root, take the branch your input selects,
+
+25
+00:01:16.253 --> 00:01:17.843
+and keep going until you hit a leaf.
+
+26
+00:01:18.653 --> 00:01:21.043
+The leaf holds the answer: a class,
+
+27
+00:01:21.333 --> 00:01:23.763
+for classification, or a number, for regression.
+
+28
+00:01:24.733 --> 00:01:26.963
+Each leaf is a region of input space:
+
+29
+00:01:27.413 --> 00:01:29.603
+the set of inputs whose answers lead there.
+
+30
+00:01:30.253 --> 00:01:31.923
+And no shape is assumed in advance.
+
+31
+00:01:32.733 --> 00:01:35.203
+The tree grows as many nodes as the problem needs,
+
+32
+00:01:35.773 --> 00:01:39.123
+so, like nearest neighbours, it's a nonparametric method.
+
+33
+00:01:40.200 --> 00:01:43.150
+The simplest trees test one input at each node.
+
+34
+00:01:43.880 --> 00:01:46.910
+If that input is a number, the test compares it with a
+
+35
+00:01:46.920 --> 00:01:50.510
+threshold: is x j greater than w m zero?
+
+36
+00:01:51.320 --> 00:01:55.830
+That's a two-way, or binary, split, a cut straight across one axis.
+
+37
+00:01:56.600 --> 00:01:59.470
+If the input is discrete, say a colour that's red,
+
+38
+00:01:59.920 --> 00:02:02.990
+blue or green, the node simply branches three ways,
+
+39
+00:02:03.480 --> 00:02:04.030
+one per value.
+
+40
+00:02:04.840 --> 00:02:07.190
+Each cut is perpendicular to one axis,
+
+41
+00:02:07.560 --> 00:02:09.630
+and later cuts subdivide earlier ones.
+
+42
+00:02:10.400 --> 00:02:13.990
+So every leaf is a box, with sides parallel to the axes.
+
+43
+00:02:15.100 --> 00:02:19.690
+Given training data, many different trees classify every training point correctly.
+
+44
+00:02:20.460 --> 00:02:23.010
+The smaller the tree, the better: fewer questions,
+
+45
+00:02:23.700 --> 00:02:24.290
+simpler answers.
+
+46
+00:02:25.180 --> 00:02:27.330
+But finding the smallest one is NP-complete:
+
+47
+00:02:28.780 --> 00:02:30.130
+no known method does it efficiently.
+
+48
+00:02:31.180 --> 00:02:32.530
+So trees are grown greedily.
+
+49
+00:02:33.660 --> 00:02:35.170
+At the root, with all the data,
+
+50
+00:02:35.660 --> 00:02:37.090
+find the single best question.
+
+51
+00:02:37.980 --> 00:02:40.890
+Split the data by its answer, and do the same in each
+
+52
+00:02:40.940 --> 00:02:43.890
+branch, recursively, until no more splitting is needed.
+
+53
+00:02:44.620 --> 00:02:48.530
+Each choice is final: the algorithm never goes back to try another.
+
+54
+00:02:51.167 --> 00:02:54.597
+To pick the best question, you need to measure how mixed a
+
+55
+00:02:54.687 --> 00:02:55.117
+node is.
+
+56
+00:02:55.807 --> 00:02:58.117
+Look at the instances that reach a node m:
+
+57
+00:02:58.767 --> 00:02:59.637
+N m of them.
+
+58
+00:03:00.127 --> 00:03:00.917
+Some of each class.
+
+59
+00:03:01.807 --> 00:03:03.797
+The share of them that belong to class i,
+
+60
+00:03:04.327 --> 00:03:08.597
+a count divided by N m, estimates the probability of class i
+
+61
+00:03:08.847 --> 00:03:09.397
+at that node.
+
+62
+00:03:10.047 --> 00:03:10.677
+Call it p.
+
+63
+00:03:11.567 --> 00:03:14.917
+A node is pure when every share is zero or one:
+
+64
+00:03:15.487 --> 00:03:18.037
+all the instances reaching it belong to the same class.
+
+65
+00:03:18.887 --> 00:03:20.117
+Then there's nothing left to ask.
+
+66
+00:03:20.767 --> 00:03:21.637
+Label it a leaf.
+
+67
+00:03:22.867 --> 00:03:24.457
+The classic measure is entropy.
+
+68
+00:03:25.427 --> 00:03:28.537
+For two classes with shares p and one minus p,
+
+69
+00:03:29.107 --> 00:03:33.297
+it's minus p log two p, minus one minus p,
+
+70
+00:03:33.747 --> 00:03:35.497
+log two of one minus p.
+
+71
+00:03:36.227 --> 00:03:39.697
+Think of it as bits: the average number of bits you'd need
+
+72
+00:03:39.747 --> 00:03:42.177
+to send to say which class an instance is.
+
+73
+00:03:42.787 --> 00:03:44.457
+If every instance is the same class,
+
+74
+00:03:45.027 --> 00:03:46.777
+you send nothing: zero bits.
+
+75
+00:03:47.587 --> 00:03:49.577
+At fifty fifty, one bit each.
+
+76
+00:03:50.307 --> 00:03:54.297
+In between, say ninety to ten, a clever code gets by with
+
+77
+00:03:54.387 --> 00:03:55.457
+less than half a bit.
+
+78
+00:03:56.147 --> 00:04:00.537
+With K classes, sum minus p log p over all of them.
+
+79
+00:04:01.107 --> 00:04:03.257
+The most it can be is log two of K,
+
+80
+00:04:03.667 --> 00:04:05.337
+when every class is equally likely.
+
+81
+00:04:06.567 --> 00:04:08.237
+Entropy isn't the only choice.
+
+82
+00:04:09.127 --> 00:04:12.157
+The Gini index, two p times one minus p,
+
+83
+00:04:12.647 --> 00:04:15.917
+and the misclassification error, one minus the larger share,
+
+84
+00:04:16.487 --> 00:04:17.757
+both behave the same way.
+
+85
+00:04:18.567 --> 00:04:21.597
+Any good impurity measure is largest at fifty fifty,
+
+86
+00:04:22.327 --> 00:04:26.077
+zero when the node is pure, and rises then falls in between.
+
+87
+00:04:26.967 --> 00:04:28.157
+These three all qualify.
+
+88
+00:04:29.127 --> 00:04:31.517
+In practice they usually pick much the same splits,
+
+89
+00:04:32.167 --> 00:04:34.397
+though, as you'll see next, not always.
+
+90
+00:04:35.700 --> 00:04:36.610
+Here's where they differ.
+
+91
+00:04:37.380 --> 00:04:39.530
+A node holds four hundred of each class.
+
+92
+00:04:40.420 --> 00:04:43.450
+Split A sends three hundred and one hundred one way,
+
+93
+00:04:44.020 --> 00:04:45.850
+one hundred and three hundred the other.
+
+94
+00:04:46.500 --> 00:04:49.450
+Split B sends two hundred and four hundred one way,
+
+95
+00:04:49.980 --> 00:04:52.330
+and two hundred circles, pure, the other.
+
+96
+00:04:53.060 --> 00:04:56.010
+Count mistakes, and the two tie: a quarter each.
+
+97
+00:04:56.660 --> 00:05:01.210
+But Gini scores B lower, 0.333 against 0.375,
+
+98
+00:05:03.060 --> 00:05:06.770
+and so does entropy, 0.689 against 0.811.
+
+99
+00:05:08.580 --> 00:05:12.090
+B has created a pure branch, which will never need another question.
+
+100
+00:05:12.980 --> 00:05:16.730
+Misclassification error can't see that; the curved measures can.
+
+101
+00:05:17.540 --> 00:05:20.490
+That's why trees are usually grown with entropy or Gini.
+
+102
+00:05:21.633 --> 00:05:24.823
+To score a split, compute the impurity of each branch,
+
+103
+00:05:25.393 --> 00:05:28.503
+using the class shares among the instances that take that branch.
+
+104
+00:05:29.393 --> 00:05:33.543
+Then average them, weighting each branch by the fraction of instances that
+
+105
+00:05:33.553 --> 00:05:36.743
+go down it: N m j over N m.
+
+106
+00:05:37.393 --> 00:05:39.783
+A big branch counts for more than a tiny one.
+
+107
+00:05:40.513 --> 00:05:42.023
+Among all the questions you could ask,
+
+108
+00:05:42.593 --> 00:05:45.303
+pick the one with the smallest impurity after the split.
+
+109
+00:05:46.033 --> 00:05:50.023
+Equivalently, the largest drop in impurity from the node to its branches.
+
+110
+00:05:51.400 --> 00:05:51.790
+Your turn.
+
+111
+00:05:52.320 --> 00:05:54.910
+A node has four circles and four squares.
+
+112
+00:05:55.480 --> 00:05:59.230
+Split A sends four circles and two squares left,
+
+113
+00:05:59.760 --> 00:06:00.990
+and just two squares right.
+
+114
+00:06:01.800 --> 00:06:04.110
+Split B sends three and one left,
+
+115
+00:06:04.680 --> 00:06:05.710
+one and three right.
+
+116
+00:06:06.600 --> 00:06:07.790
+Which leaves less entropy?
+
+117
+00:06:08.840 --> 00:06:10.990
+You'll need the entropy of a two thirds share,
+
+118
+00:06:11.560 --> 00:06:15.110
+0.918, and of a quarter, 0.811.
+
+119
+00:06:20.553 --> 00:06:21.183
+Split A.
+
+120
+00:06:21.993 --> 00:06:27.023
+Its left branch has entropy 0.918 and holds six of the eight,
+
+121
+00:06:27.753 --> 00:06:29.663
+so it contributes six eighths of that:
+
+122
+00:06:30.353 --> 00:06:30.503
+0.689.
+
+123
+00:06:32.513 --> 00:06:34.703
+The right branch is pure: zero.
+
+124
+00:06:35.593 --> 00:06:38.943
+Split B leaves 0.811 on both sides,
+
+125
+00:06:39.673 --> 00:06:41.743
+so 0.811 in all.
+
+126
+00:06:42.473 --> 00:06:44.863
+The lopsided split with a pure branch wins.
+
+127
+00:06:47.567 --> 00:06:50.517
+For a numeric input there are infinitely many thresholds,
+
+128
+00:06:51.407 --> 00:06:52.437
+but only a few matter.
+
+129
+00:06:53.327 --> 00:06:57.557
+Sort the N m values: any threshold between the same two neighbours
+
+130
+00:06:57.927 --> 00:07:01.757
+splits the data the same way, so try one halfway between each
+
+131
+00:07:01.807 --> 00:07:01.957
+pair.
+
+132
+00:07:02.727 --> 00:07:06.677
+That's N m minus one candidates, and the best one always falls
+
+133
+00:07:06.847 --> 00:07:08.357
+between neighbours of different classes.
+
+134
+00:07:09.487 --> 00:07:11.477
+Here is the split entropy for every candidate,
+
+135
+00:07:12.047 --> 00:07:12.877
+on both inputs.
+
+136
+00:07:13.647 --> 00:07:15.957
+Before splitting, the node's entropy is 0.937.
+
+137
+00:07:17.967 --> 00:07:19.957
+The best cut on x one, at 4.2,
+
+138
+00:07:21.007 --> 00:07:21.957
+brings it down to 0.486.
+
+139
+00:07:23.887 --> 00:07:25.797
+The best cut on x two, at 4.55,
+
+140
+00:07:27.247 --> 00:07:27.877
+only to 0.571.
+
+141
+00:07:29.887 --> 00:07:31.797
+So the root asks about x one.
+
+142
+00:07:32.867 --> 00:07:35.017
+So split at x one equals 4.2.
+
+143
+00:07:36.387 --> 00:07:39.137
+The left branch holds eight circles: pure,
+
+144
+00:07:39.587 --> 00:07:40.017
+a leaf.
+
+145
+00:07:40.627 --> 00:07:43.097
+The right branch holds six squares and three circles,
+
+146
+00:07:44.107 --> 00:07:47.857
+entropy 0.918, so the same search runs again,
+
+147
+00:07:48.347 --> 00:07:49.737
+now on just those nine points.
+
+148
+00:07:50.467 --> 00:07:53.337
+The best question there is x two at most 4.55:
+
+149
+00:07:54.987 --> 00:07:57.017
+three circles below, six squares above.
+
+150
+00:07:57.667 --> 00:07:58.217
+Both pure.
+
+151
+00:07:58.947 --> 00:08:01.257
+Every leaf is pure, so growth stops.
+
+152
+00:08:02.067 --> 00:08:04.137
+Two questions, the tree from the start,
+
+153
+00:08:04.707 --> 00:08:07.897
+found by nothing more than trying every cut and keeping the purest.
+
+154
+00:08:09.200 --> 00:08:11.190
+Written out, it's two short procedures.
+
+155
+00:08:12.320 --> 00:08:15.750
+Generate tree: if the data at this node is pure enough,
+
+156
+00:08:16.320 --> 00:08:18.310
+make a leaf labelled with the majority class.
+
+157
+00:08:19.120 --> 00:08:23.430
+Otherwise, find the best split, and call generate tree on each branch's
+
+158
+00:08:23.760 --> 00:08:24.550
+share of the data.
+
+159
+00:08:25.680 --> 00:08:29.910
+Split attribute: for every input, score every possible split,
+
+160
+00:08:30.240 --> 00:08:34.123
+by value for a discrete input, by every candidate threshold for a
+
+161
+00:08:34.480 --> 00:08:36.310
+numeric one, and return the best.
+
+162
+00:08:37.120 --> 00:08:39.110
+This is the core of the classic tree learners:
+
+163
+00:08:40.160 --> 00:08:43.030
+CART, ID3, and its successor C4.5.
+
+164
+00:08:44.733 --> 00:08:45.203
+One trap.
+
+165
+00:08:45.933 --> 00:08:49.043
+Impurity after a split rewards many branches:
+
+166
+00:08:50.053 --> 00:08:52.563
+the more pieces, the purer they tend to be.
+
+167
+00:08:53.213 --> 00:08:55.923
+Take it to the extreme: split on a row number.
+
+168
+00:08:56.733 --> 00:09:00.083
+Every branch gets one instance, every branch is pure,
+
+169
+00:09:00.693 --> 00:09:03.603
+impurity zero: the best possible score.
+
+170
+00:09:04.493 --> 00:09:07.843
+And it's useless, because a new instance has a new row number.
+
+171
+00:09:08.653 --> 00:09:11.523
+Many-way nodes also break the idea of simple questions.
+
+172
+00:09:12.573 --> 00:09:15.203
+So practical learners penalise the number of branches.
+
+173
+00:09:16.173 --> 00:09:21.523
+C4.5's gain ratio, for example, divides the impurity drop by how evenly
+
+174
+00:09:21.813 --> 00:09:23.243
+the split scatters the data.
+
+175
+00:09:24.267 --> 00:09:27.457
+Grow to perfect purity and you'll fit the noise too.
+
+176
+00:09:28.107 --> 00:09:31.617
+One mislabelled square among the circles gets a little box of its
+
+177
+00:09:31.707 --> 00:09:34.497
+own, and new points landing there get the wrong answer.
+
+178
+00:09:35.307 --> 00:09:38.817
+So stop splitting a node once its impurity drops below a threshold,
+
+179
+00:09:39.667 --> 00:09:39.817
+theta.
+
+180
+00:09:40.507 --> 00:09:42.657
+That threshold is the complexity knob.
+
+181
+00:09:43.387 --> 00:09:47.297
+Small, and the tree grows large, following every quirk of the training
+
+182
+00:09:47.547 --> 00:09:49.617
+set: low bias, high variance.
+
+183
+00:09:50.667 --> 00:09:53.937
+Large, and you get a small tree that's steadier but rougher.
+
+184
+00:09:54.827 --> 00:09:57.617
+And when a leaf isn't pure, store the class proportions,
+
+185
+00:09:58.427 --> 00:09:59.457
+not just the winning label.
+
+186
+00:10:00.187 --> 00:10:02.337
+Later steps, like weighing the cost of mistakes,
+
+187
+00:10:02.987 --> 00:10:03.537
+can use them.
+
+188
+00:10:05.833 --> 00:10:07.463
+Now the outputs are numbers.
+
+189
+00:10:08.233 --> 00:10:10.143
+A regression tree grows the same way:
+
+190
+00:10:10.713 --> 00:10:11.903
+only the impurity changes.
+
+191
+00:10:12.873 --> 00:10:16.223
+At a node, predict the average of the outputs that reach it,
+
+192
+00:10:16.553 --> 00:10:17.103
+g m.
+
+193
+00:10:17.753 --> 00:10:21.743
+Its error, E m, is the mean squared difference from that average:
+
+194
+00:10:22.353 --> 00:10:23.943
+the variance of the outputs there.
+
+195
+00:10:24.393 --> 00:10:26.383
+For all twenty points together, 2.03.
+
+196
+00:10:28.073 --> 00:10:31.823
+To split, try every threshold, give each branch its own average,
+
+197
+00:10:32.393 --> 00:10:34.463
+and add up the squared errors on both sides,
+
+198
+00:10:34.953 --> 00:10:36.143
+divided by N m.
+
+199
+00:10:36.633 --> 00:10:38.423
+Keep the cut with the smallest total.
+
+200
+00:10:39.033 --> 00:10:42.383
+Here it's at 2.99, and the error drops to 0.59.
+
+201
+00:10:44.500 --> 00:10:48.210
+Stop splitting a node when its error E m falls below a
+
+202
+00:10:48.180 --> 00:10:49.610
+threshold, theta r.
+
+203
+00:10:50.340 --> 00:10:53.770
+Then each leaf stores its average, and the tree draws a staircase:
+
+204
+00:10:54.820 --> 00:10:57.290
+piecewise constant, with jumps at the leaf boundaries.
+
+205
+00:10:58.340 --> 00:11:01.130
+With theta r at 0.5, four leaves,
+
+206
+00:11:01.660 --> 00:11:02.170
+a rough outline.
+
+207
+00:11:02.980 --> 00:11:06.610
+At 0.2, five: a dip around six appears.
+
+208
+00:11:07.380 --> 00:11:12.410
+At 0.05, eight leaves, chasing small wiggles in individual points.
+
+209
+00:11:13.300 --> 00:11:16.810
+Smaller thresholds give bigger trees and a closer fit to the training
+
+210
+00:11:17.060 --> 00:11:19.210
+data, until they start fitting the noise.
+
+211
+00:11:20.433 --> 00:11:20.823
+Your turn.
+
+212
+00:11:21.073 --> 00:11:24.663
+Four outputs reach a node: one, two,
+
+213
+00:11:25.073 --> 00:11:25.783
+three and six.
+
+214
+00:11:26.673 --> 00:11:29.063
+What does the node predict, and what's its error,
+
+215
+00:11:29.553 --> 00:11:30.023
+E m?
+
+216
+00:11:34.304 --> 00:11:37.014
+It predicts their mean: twelve over four,
+
+217
+00:11:37.424 --> 00:11:37.574
+three.
+
+218
+00:11:38.344 --> 00:11:40.694
+The squared differences from three are four,
+
+219
+00:11:41.184 --> 00:11:43.054
+one, zero and nine.
+
+220
+00:11:43.424 --> 00:11:46.174
+Their average, fourteen over four, is 3.5.
+
+221
+00:11:47.900 --> 00:11:48.930
+Variations are easy.
+
+222
+00:11:49.340 --> 00:11:53.090
+If the outputs are noisy, use the median instead of the mean
+
+223
+00:11:53.300 --> 00:11:56.450
+in each leaf: one wild value can't drag it.
+
+224
+00:11:56.940 --> 00:12:00.290
+Instead of the mean squared error, you can measure the worst error
+
+225
+00:12:00.460 --> 00:12:03.890
+at a node, the largest gap between any output and its leaf's
+
+226
+00:12:04.060 --> 00:12:04.210
+value.
+
+227
+00:12:05.020 --> 00:12:08.530
+Stop when that's small, and you guarantee no training point is off
+
+228
+00:12:08.740 --> 00:12:09.490
+by more than the threshold.
+
+229
+00:12:10.620 --> 00:12:12.610
+Or, instead of a constant in each leaf,
+
+230
+00:12:13.180 --> 00:12:15.530
+fit a straight line to the points that land there.
+
+231
+00:12:16.060 --> 00:12:19.490
+Each leaf then follows the trend, so the tree needs fewer leaves,
+
+232
+00:12:20.140 --> 00:12:22.050
+at the cost of more computing in each one.
+
+233
+00:12:24.433 --> 00:12:27.103
+Thresholds on impurity are one way to stop.
+
+234
+00:12:27.713 --> 00:12:31.623
+Another: don't split a node that holds too few training instances,
+
+235
+00:12:32.433 --> 00:12:34.823
+say fewer than five percent of the training set,
+
+236
+00:12:35.233 --> 00:12:36.423
+however impure it is.
+
+237
+00:12:37.193 --> 00:12:40.663
+Any decision based on so few points mostly reflects chance:
+
+238
+00:12:41.553 --> 00:12:43.783
+it adds variance, and hurts on new data.
+
+239
+00:12:44.673 --> 00:12:47.703
+Stopping the tree before it's full like this is called prepruning.
+
+240
+00:12:49.167 --> 00:12:50.837
+The other way works better in practice:
+
+241
+00:12:51.927 --> 00:12:52.077
+postpruning.
+
+242
+00:12:53.087 --> 00:12:55.797
+Grow the tree all the way, then cut back.
+
+243
+00:12:56.447 --> 00:12:59.717
+First set aside part of the labelled data as a pruning set,
+
+244
+00:13:00.127 --> 00:13:01.077
+never used for growing.
+
+245
+00:13:01.807 --> 00:13:05.957
+Here, the full tree has thirteen leaves and hugs every training point.
+
+246
+00:13:06.527 --> 00:13:08.437
+The hollow circles are the pruning set.
+
+247
+00:13:09.327 --> 00:13:10.437
+Now go bottom up.
+
+248
+00:13:10.927 --> 00:13:13.717
+For each subtree, ask: would a single leaf,
+
+249
+00:13:14.207 --> 00:13:16.037
+the average of the training points it covers,
+
+250
+00:13:16.527 --> 00:13:18.197
+do any worse on the pruning set?
+
+251
+00:13:18.927 --> 00:13:20.917
+This subtree, below the cut at 6.36,
+
+252
+00:13:22.207 --> 00:13:25.717
+has squared error 4.54 on its four pruning points.
+
+253
+00:13:26.447 --> 00:13:27.877
+A single leaf scores 4.20.
+
+254
+00:13:29.447 --> 00:13:31.557
+Not worse, so the subtree goes.
+
+255
+00:13:32.367 --> 00:13:35.797
+After every check, six leaves remain, and the error on the pruning
+
+256
+00:13:36.047 --> 00:13:38.037
+set falls from 7.42 to 6.16.
+
+257
+00:13:40.867 --> 00:13:41.417
+Your turn.
+
+258
+00:13:42.067 --> 00:13:44.857
+On the pruning set, a subtree makes three mistakes.
+
+259
+00:13:45.987 --> 00:13:49.337
+Replaced by a single leaf, the node would also make three.
+
+260
+00:13:50.147 --> 00:13:51.497
+Prune it, or keep it?
+
+261
+00:13:55.705 --> 00:13:56.175
+Prune it.
+
+262
+00:13:56.745 --> 00:13:59.535
+The leaf does no worse on data the tree never saw,
+
+263
+00:14:00.185 --> 00:14:02.335
+so the extra questions buy nothing.
+
+264
+00:14:02.772 --> 00:14:05.455
+When the evidence is even, the simpler tree wins.
+
+265
+00:14:06.767 --> 00:14:10.117
+Prepruning is faster: you never grow what you'll throw away.
+
+266
+00:14:11.007 --> 00:14:13.797
+But it can stop just before a split that would have paid
+
+267
+00:14:13.887 --> 00:14:14.597
+off further down.
+
+268
+00:14:15.807 --> 00:14:18.917
+Postpruning costs more, growing the whole tree first,
+
+269
+00:14:19.487 --> 00:14:21.797
+but it generally gives more accurate trees,
+
+270
+00:14:22.127 --> 00:14:25.237
+because it judges each subtree after seeing what it leads to.
+
+271
+00:14:25.887 --> 00:14:29.557
+One caution: the pruning set is its own slice of data,
+
+272
+00:14:29.967 --> 00:14:33.637
+separate from any validation set you later use to compare models.
+
+273
+00:14:35.767 --> 00:14:36.797
+So that's the recipe.
+
+274
+00:14:37.607 --> 00:14:40.077
+At each node, try every simple question,
+
+275
+00:14:40.927 --> 00:14:42.637
+keep the one that leaves the purest pieces,
+
+276
+00:14:43.367 --> 00:14:46.637
+by entropy or Gini for classes, squared error for numbers,
+
+277
+00:14:47.287 --> 00:14:48.557
+and repeat on each piece.
+
+278
+00:14:49.287 --> 00:14:53.917
+Then stop early, or better, grow fully and prune back against data
+
+279
+00:14:53.967 --> 00:14:54.957
+the tree hasn't seen.
+
+280
+00:14:55.687 --> 00:14:58.637
+And notice that every path from the root to a leaf reads
+
+281
+00:14:58.887 --> 00:15:01.837
+as a sentence: if x one is at most 4.2,
+
+282
+00:15:02.887 --> 00:15:03.437
+then circle.
+
+283
+00:15:04.327 --> 00:15:07.237
+A tree is a set of rules waiting to be written down.
+
+284
+00:15:07.767 --> 00:15:09.597
+Ask, split, repeat.
+

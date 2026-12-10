@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"Why fewer inputs","t":56.57},{"name":"Choosing a subset","t":120.93},{"name":"Directions of spread","t":355.57},{"name":"How many to keep","t":552.83},{"name":"Cautions and reconstruction","t":734.27},{"name":"Outro","t":826.03}];

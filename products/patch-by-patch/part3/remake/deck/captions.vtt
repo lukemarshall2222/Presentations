@@ -1,0 +1,990 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.510
+Here's a function that's a straight line on the left,
+
+2
+00:00:03.120 --> 00:00:04.590
+a different straight line on the right,
+
+3
+00:00:05.160 --> 00:00:06.350
+and a kink where they meet.
+
+4
+00:00:07.160 --> 00:00:10.350
+Suppose a few local units share the job of predicting it,
+
+5
+00:00:10.680 --> 00:00:12.510
+each one responsible for its own patch.
+
+6
+00:00:13.480 --> 00:00:16.350
+Then there's a question to settle: for a given input,
+
+7
+00:00:17.080 --> 00:00:17.470
+who answers?
+
+8
+00:00:18.520 --> 00:00:21.470
+You could average everyone, weighted by how close they are.
+
+9
+00:00:22.120 --> 00:00:25.070
+You could let one unit speak, the one most likely to be
+
+10
+00:00:25.080 --> 00:00:25.230
+right.
+
+11
+00:00:26.040 --> 00:00:28.590
+Or you could let each unit answer with a line of its
+
+12
+00:00:28.680 --> 00:00:30.190
+own, instead of a single number.
+
+13
+00:00:31.080 --> 00:00:32.750
+Each choice gives a different model.
+
+14
+00:00:33.900 --> 00:00:34.690
+Ask the Expert.
+
+15
+00:00:35.740 --> 00:00:38.690
+First, two ways for local units to share responsibility,
+
+16
+00:00:39.900 --> 00:00:43.890
+cooperating or competing, and the training rules that follow from each.
+
+17
+00:00:44.700 --> 00:00:47.250
+Then a version for classes, with labelled prototypes.
+
+18
+00:00:48.460 --> 00:00:50.850
+Then units that fit lines instead of constants:
+
+19
+00:00:51.700 --> 00:00:52.530
+a mixture of experts.
+
+20
+00:00:53.500 --> 00:00:57.530
+And finally, gates stacked on gates, which turns out to be a
+
+21
+00:00:57.660 --> 00:00:59.090
+decision tree with soft splits.
+
+22
+00:01:01.700 --> 00:01:04.570
+There are two stories you can tell about where the data came
+
+23
+00:01:04.740 --> 00:01:04.890
+from.
+
+24
+00:01:05.620 --> 00:01:08.090
+In the cooperative story, all units contribute.
+
+25
+00:01:08.980 --> 00:01:12.570
+Their outputs are blended, weighted by the gate values g h,
+
+26
+00:01:13.060 --> 00:01:14.250
+and then noise is added.
+
+27
+00:01:14.820 --> 00:01:17.210
+Training means making the blend match the target:
+
+28
+00:01:17.940 --> 00:01:20.330
+minimise the squared error of the weighted sum.
+
+29
+00:01:21.220 --> 00:01:23.450
+In the competitive story, for each input,
+
+30
+00:01:24.020 --> 00:01:26.730
+one unit is picked, with probability g h,
+
+31
+00:01:27.220 --> 00:01:29.410
+and that unit alone produces the target.
+
+32
+00:01:30.100 --> 00:01:31.690
+The model of the target is a mixture:
+
+33
+00:01:32.340 --> 00:01:34.090
+a sum over units of g h,
+
+34
+00:01:34.580 --> 00:01:37.050
+times how likely the target is under unit h.
+
+35
+00:01:37.700 --> 00:01:40.170
+Training maximises the likelihood of that mixture.
+
+36
+00:01:41.400 --> 00:01:45.790
+In the competitive story, each unit has two kinds of responsibility for
+
+37
+00:01:45.760 --> 00:01:46.030
+an input.
+
+38
+00:01:46.920 --> 00:01:50.030
+The first, g h, uses only the input.
+
+39
+00:01:51.080 --> 00:01:53.870
+Here are two units, centered at zero and two,
+
+40
+00:01:54.280 --> 00:01:55.550
+predicting one and three.
+
+41
+00:01:56.280 --> 00:01:59.390
+An input arrives at point six, closer to the first unit,
+
+42
+00:01:59.960 --> 00:02:02.830
+so g says about seventy percent unit one,
+
+43
+00:02:03.360 --> 00:02:04.510
+thirty percent unit two.
+
+44
+00:02:05.480 --> 00:02:08.350
+The second, f h, also looks at the target.
+
+45
+00:02:09.240 --> 00:02:10.910
+The target here is two point nine,
+
+46
+00:02:11.400 --> 00:02:13.870
+which is what unit two predicts, not unit one.
+
+47
+00:02:14.680 --> 00:02:19.550
+After seeing it, the responsibility flips: about twenty-seven percent unit one,
+
+48
+00:02:20.080 --> 00:02:21.710
+seventy-three percent unit two.
+
+49
+00:02:22.560 --> 00:02:25.070
+f is the posterior, g is the prior,
+
+50
+00:02:25.680 --> 00:02:26.990
+and the target is the evidence.
+
+51
+00:02:28.300 --> 00:02:32.050
+Maximise the competitive likelihood, and you get two short rules.
+
+52
+00:02:32.940 --> 00:02:35.250
+Each unit's output moves toward the target,
+
+53
+00:02:35.900 --> 00:02:39.810
+weighted by f h, its responsibility after seeing the target.
+
+54
+00:02:40.540 --> 00:02:43.810
+And each center moves by f h minus g h,
+
+55
+00:02:44.220 --> 00:02:45.490
+times the distance to the input.
+
+56
+00:02:46.380 --> 00:02:49.810
+If a unit turned out more responsible than the input alone suggested,
+
+57
+00:02:50.700 --> 00:02:53.570
+f bigger than g, it moves toward the input.
+
+58
+00:02:54.380 --> 00:02:57.010
+If it turned out less responsible, it moves away.
+
+59
+00:02:57.900 --> 00:03:02.210
+So competition sharpens the units: each one claims the inputs it predicts
+
+60
+00:03:02.460 --> 00:03:03.970
+well, and they spread apart.
+
+61
+00:03:04.860 --> 00:03:08.050
+In the cooperative version, units can overlap and share,
+
+62
+00:03:08.660 --> 00:03:10.210
+and their spreads can flatten out.
+
+63
+00:03:11.267 --> 00:03:11.737
+Try one.
+
+64
+00:03:12.387 --> 00:03:15.257
+In that example, the first unit is centered at zero,
+
+65
+00:03:15.867 --> 00:03:19.097
+the second at two, and the input is at point six.
+
+66
+00:03:20.147 --> 00:03:23.017
+g was point six nine and point three one.
+
+67
+00:03:23.907 --> 00:03:26.777
+f was point two seven and point seven three.
+
+68
+00:03:27.507 --> 00:03:29.257
+Which center moves toward the input?
+
+69
+00:03:33.785 --> 00:03:34.575
+The second one.
+
+70
+00:03:35.345 --> 00:03:37.055
+Its f is bigger than its g,
+
+71
+00:03:37.625 --> 00:03:40.175
+so it moves toward x: from two,
+
+72
+00:03:40.425 --> 00:03:42.095
+leftward, toward point six.
+
+73
+00:03:43.012 --> 00:03:45.375
+The first unit's f is smaller than its g,
+
+74
+00:03:45.865 --> 00:03:47.535
+so it's pushed away from x.
+
+75
+00:03:47.998 --> 00:03:50.975
+The input is to its right, so it moves left too,
+
+76
+00:03:51.465 --> 00:03:51.615
+away.
+
+77
+00:03:52.505 --> 00:03:54.575
+Both move left, for opposite reasons.
+
+78
+00:03:56.100 --> 00:03:57.930
+Because the competitive model is a mixture,
+
+79
+00:03:58.660 --> 00:04:01.050
+it can also be trained with expectation maximisation.
+
+80
+00:04:02.420 --> 00:04:05.130
+In the E-step, compute f for every instance,
+
+81
+00:04:05.700 --> 00:04:06.570
+using the current parameters.
+
+82
+00:04:07.700 --> 00:04:11.450
+In the M-step, each unit's output becomes the average of the targets,
+
+83
+00:04:12.220 --> 00:04:13.090
+weighted by its responsibilities.
+
+84
+00:04:14.580 --> 00:04:16.890
+Centers and spreads get similar weighted averages,
+
+85
+00:04:17.620 --> 00:04:21.730
+but with a condition: those closed forms hold when the inputs are
+
+86
+00:04:21.700 --> 00:04:22.890
+modelled as a mixture too.
+
+87
+00:04:23.700 --> 00:04:25.370
+And if each unit has a single spread,
+
+88
+00:04:25.940 --> 00:04:29.970
+its update is a single number, the average squared distance per dimension,
+
+89
+00:04:30.500 --> 00:04:32.250
+not a full covariance matrix.
+
+90
+00:04:33.060 --> 00:04:36.250
+For classification there's no closed-form M-step at all,
+
+91
+00:04:36.740 --> 00:04:38.330
+so the updates are gradient steps.
+
+92
+00:04:40.967 --> 00:04:42.477
+Now the same idea for classes.
+
+93
+00:04:43.527 --> 00:04:46.077
+Each unit is a prototype with a class label,
+
+94
+00:04:46.527 --> 00:04:48.877
+and an input gets the label of its nearest prototype.
+
+95
+00:04:49.927 --> 00:04:54.237
+Learning vector quantization adjusts the prototypes one input at a time.
+
+96
+00:04:55.047 --> 00:04:58.317
+The nearest prototype moves toward the input if their labels agree,
+
+97
+00:04:58.927 --> 00:05:00.237
+and away from it if they don't.
+
+98
+00:05:01.127 --> 00:05:03.437
+Here are two classes, each in two clumps,
+
+99
+00:05:03.927 --> 00:05:06.477
+with two prototypes per class, started badly:
+
+100
+00:05:07.327 --> 00:05:09.917
+both of each class's prototypes sit in the same clump.
+
+101
+00:05:10.727 --> 00:05:14.797
+After twenty passes, the pushing and pulling has sent one prototype to
+
+102
+00:05:14.807 --> 00:05:15.197
+each clump.
+
+103
+00:05:15.927 --> 00:05:19.037
+Accuracy goes from forty-nine percent, a coin flip,
+
+104
+00:05:19.527 --> 00:05:19.837
+to ninety-nine.
+
+105
+00:05:21.300 --> 00:05:21.770
+Try one.
+
+106
+00:05:22.180 --> 00:05:24.730
+A prototype of class A sits at one,
+
+107
+00:05:24.740 --> 00:05:24.890
+one.
+
+108
+00:05:25.140 --> 00:05:28.650
+An input of class B arrives at two,
+
+109
+00:05:28.860 --> 00:05:30.810
+one, and this prototype is the nearest.
+
+110
+00:05:31.780 --> 00:05:33.370
+The learning rate is point two.
+
+111
+00:05:34.100 --> 00:05:35.290
+Where does the prototype go?
+
+112
+00:05:39.742 --> 00:05:40.932
+To point eight, one.
+
+113
+00:05:41.542 --> 00:05:43.972
+The labels disagree, so it moves away.
+
+114
+00:05:44.782 --> 00:05:46.772
+x minus m is one, zero.
+
+115
+00:05:47.622 --> 00:05:51.412
+Point two of that, subtracted, takes it from one to point eight.
+
+116
+00:05:53.867 --> 00:05:56.737
+So far each unit has answered with a single number.
+
+117
+00:05:57.627 --> 00:06:01.457
+Near its center, a smooth function looks like its value plus a
+
+118
+00:06:01.467 --> 00:06:02.577
+slope times the distance.
+
+119
+00:06:03.467 --> 00:06:05.657
+A constant keeps only the first term,
+
+120
+00:06:05.947 --> 00:06:07.937
+so it's only good where the function is flat.
+
+121
+00:06:08.827 --> 00:06:11.297
+Here are two normalised units on the kinked line.
+
+122
+00:06:12.107 --> 00:06:16.177
+With constants, the fit, in rose, can only blend two levels,
+
+123
+00:06:16.667 --> 00:06:19.857
+and misses badly: an error of point seven three.
+
+124
+00:06:20.507 --> 00:06:22.417
+With a line in each unit, in green,
+
+125
+00:06:22.987 --> 00:06:23.937
+it's point one seven.
+
+126
+00:06:24.747 --> 00:06:28.417
+More constant units help, but lines stay ahead at every size:
+
+127
+00:06:29.267 --> 00:06:32.497
+with six units, point one one against point oh seven.
+
+128
+00:06:33.633 --> 00:06:37.023
+Give every unit a linear model, and you have a mixture of
+
+129
+00:06:36.993 --> 00:06:37.143
+experts.
+
+130
+00:06:38.113 --> 00:06:41.543
+Each expert, w h, is a line in the input.
+
+131
+00:06:42.353 --> 00:06:45.303
+A gating network decides how much to trust each one,
+
+132
+00:06:45.713 --> 00:06:47.543
+and the output is the gated sum.
+
+133
+00:06:48.273 --> 00:06:50.743
+The gate can be the normalised bells we've seen,
+
+134
+00:06:51.033 --> 00:06:52.423
+which look at distances to centers.
+
+135
+00:06:53.233 --> 00:06:55.703
+Or it can be a softmax over linear scores:
+
+136
+00:06:56.513 --> 00:06:58.103
+each gate unit has a weight vector,
+
+137
+00:06:58.633 --> 00:07:01.143
+and the input's dot product with it decides the share.
+
+138
+00:07:01.953 --> 00:07:03.743
+Those weight vectors aren't centers.
+
+139
+00:07:04.273 --> 00:07:07.943
+They define hyperplanes that split the input space between the experts.
+
+140
+00:07:08.913 --> 00:07:11.703
+More generally, any classifier can serve as the gate,
+
+141
+00:07:12.233 --> 00:07:13.943
+and the experts don't have to be linear.
+
+142
+00:07:15.167 --> 00:07:17.397
+Train the same two experts both ways.
+
+143
+00:07:18.127 --> 00:07:22.037
+Cooperatively, each expert moves with the error of the blended output,
+
+144
+00:07:22.807 --> 00:07:26.357
+weighted by its gate, and the gate moves to favour experts that
+
+145
+00:07:26.447 --> 00:07:26.917
+beat the blend.
+
+146
+00:07:27.727 --> 00:07:30.837
+Competitively, each expert moves with its own error,
+
+147
+00:07:31.447 --> 00:07:34.677
+weighted by f, and the gate moves by f minus g.
+
+148
+00:07:35.407 --> 00:07:38.917
+Both find the two lines, with errors of about point oh seven.
+
+149
+00:07:39.567 --> 00:07:40.917
+The difference is in the gate.
+
+150
+00:07:41.567 --> 00:07:44.837
+The competitive gate's weights end up more than three times larger,
+
+151
+00:07:45.487 --> 00:07:48.437
+so it hands over from one expert to the other almost like
+
+152
+00:07:48.447 --> 00:07:48.877
+a switch.
+
+153
+00:07:49.567 --> 00:07:52.117
+The cooperative gate blends over a wider region.
+
+154
+00:07:52.927 --> 00:07:55.957
+Cooperation gives smoother outputs, which suits regression.
+
+155
+00:07:56.847 --> 00:08:00.517
+Competition tends to learn faster, and splits the input more decisively.
+
+156
+00:08:01.967 --> 00:08:03.957
+The same machinery works for classes.
+
+157
+00:08:04.687 --> 00:08:08.917
+Now each expert is a classifier: it gives a probability for each
+
+158
+00:08:09.007 --> 00:08:10.117
+class, through a softmax.
+
+159
+00:08:11.167 --> 00:08:13.957
+The network's answer is the gated sum of those probabilities.
+
+160
+00:08:15.327 --> 00:08:18.997
+In the competitive version, f again comes from how well each expert
+
+161
+00:08:19.327 --> 00:08:23.237
+explains the target: here, the probability it gave the true class.
+
+162
+00:08:24.127 --> 00:08:26.597
+Two experts, trusted equally by the gate.
+
+163
+00:08:27.327 --> 00:08:28.997
+One gives the true class point nine,
+
+164
+00:08:29.567 --> 00:08:30.517
+the other point two.
+
+165
+00:08:31.247 --> 00:08:35.557
+After seeing the label, their responsibilities become about point eight two and
+
+166
+00:08:35.767 --> 00:08:36.397
+point one eight.
+
+167
+00:08:36.927 --> 00:08:38.357
+And the updates keep their shape.
+
+168
+00:08:39.087 --> 00:08:41.397
+Each expert moves toward the one-hot target,
+
+169
+00:08:41.967 --> 00:08:45.397
+weighted by f, and the gate moves by f minus g.
+
+170
+00:08:46.467 --> 00:08:50.377
+Taken to the extreme, local learning doesn't train anything in advance.
+
+171
+00:08:51.427 --> 00:08:54.977
+When a query arrives, find its k nearest training points,
+
+172
+00:08:55.427 --> 00:08:57.177
+fit a small model to just those,
+
+173
+00:08:57.827 --> 00:08:59.777
+use it to predict, and throw it away.
+
+174
+00:09:00.747 --> 00:09:03.697
+Here, a line through the fifteen points nearest the query.
+
+175
+00:09:04.387 --> 00:09:08.217
+It can be very accurate, because every model is fitted exactly where
+
+176
+00:09:08.227 --> 00:09:08.737
+it's needed.
+
+177
+00:09:09.427 --> 00:09:11.537
+The cost is that you keep all the data,
+
+178
+00:09:11.867 --> 00:09:14.057
+and fit a new model for every single question.
+
+179
+00:09:16.767 --> 00:09:17.757
+Now stack them.
+
+180
+00:09:18.287 --> 00:09:20.037
+An expert doesn't have to be a line.
+
+181
+00:09:20.687 --> 00:09:22.357
+It can be a mixture of experts itself,
+
+182
+00:09:23.007 --> 00:09:23.717
+with its own gate.
+
+183
+00:09:24.367 --> 00:09:27.677
+Do that at every level, and you get a hierarchical mixture of
+
+184
+00:09:27.727 --> 00:09:31.557
+experts: a gate at the top splits the input between two sub-mixtures,
+
+185
+00:09:32.527 --> 00:09:35.797
+each of which splits again, down to simple experts at the bottom.
+
+186
+00:09:36.527 --> 00:09:38.277
+Read each gate as a decision node,
+
+187
+00:09:38.767 --> 00:09:41.557
+and each expert as a leaf, and it's a decision tree.
+
+188
+00:09:42.207 --> 00:09:45.237
+The difference from an ordinary tree is that the splits are soft:
+
+189
+00:09:45.967 --> 00:09:48.437
+an input goes down every branch, partly.
+
+190
+00:09:49.567 --> 00:09:51.237
+Here's one node of a soft tree.
+
+191
+00:09:51.967 --> 00:09:55.797
+It computes a gate, g, a sigmoid of a weighted sum of
+
+192
+00:09:55.767 --> 00:09:56.037
+the inputs.
+
+193
+00:09:56.927 --> 00:10:00.597
+That's a split on a hyperplane, like a multivariate decision tree,
+
+194
+00:10:01.087 --> 00:10:03.157
+except that the answer isn't left or right.
+
+195
+00:10:03.887 --> 00:10:07.477
+The node's output is g times what the left subtree says,
+
+196
+00:10:07.927 --> 00:10:10.917
+plus one minus g times what the right subtree says.
+
+197
+00:10:11.727 --> 00:10:15.197
+In a deeper tree, every input travels down every path,
+
+198
+00:10:15.647 --> 00:10:18.837
+and each leaf's contribution is weighted by the product of the gates
+
+199
+00:10:19.127 --> 00:10:19.837
+along its path.
+
+200
+00:10:20.487 --> 00:10:23.837
+The leaves here are lines, so the whole tree is a smooth
+
+201
+00:10:23.967 --> 00:10:24.677
+blend of lines.
+
+202
+00:10:25.967 --> 00:10:26.357
+Try one.
+
+203
+00:10:26.807 --> 00:10:29.717
+A soft node has a gate value of point eight.
+
+204
+00:10:30.487 --> 00:10:34.757
+Its left subtree says two, its right subtree says minus one.
+
+205
+00:10:35.487 --> 00:10:36.517
+What does the node output?
+
+206
+00:10:41.118 --> 00:10:41.908
+One point four.
+
+207
+00:10:42.798 --> 00:10:45.188
+Point eight times two is one point six.
+
+208
+00:10:45.918 --> 00:10:49.108
+Point two times minus one is minus point two.
+
+209
+00:10:49.758 --> 00:10:50.148
+Add them.
+
+210
+00:10:51.200 --> 00:10:53.270
+Because every gate is a smooth function,
+
+211
+00:10:54.000 --> 00:10:56.310
+the whole tree can be trained by gradient descent.
+
+212
+00:10:57.360 --> 00:10:59.750
+The error at the root is passed down each path,
+
+213
+00:11:00.480 --> 00:11:02.470
+multiplied by the gate values along the way:
+
+214
+00:11:03.280 --> 00:11:04.310
+backpropagation again.
+
+215
+00:11:05.440 --> 00:11:08.950
+Here's a depth-two soft tree trained on a curve with two bends.
+
+216
+00:11:09.920 --> 00:11:12.510
+Its three splits settle at about minus a half,
+
+217
+00:11:12.880 --> 00:11:16.070
+zero, and plus a half, and it follows the curve closely.
+
+218
+00:11:17.280 --> 00:11:19.990
+Now take the same tree and make every gate hard,
+
+219
+00:11:20.640 --> 00:11:21.590
+zero or one.
+
+220
+00:11:22.320 --> 00:11:25.670
+The bends become corners, there's a big jump at the middle split,
+
+221
+00:11:26.240 --> 00:11:29.750
+and the error doubles, from point oh nine to point one nine.
+
+222
+00:11:30.560 --> 00:11:32.470
+The softness is part of the fit.
+
+223
+00:11:33.367 --> 00:11:35.117
+Local units have a price, though.
+
+224
+00:11:35.767 --> 00:11:39.037
+Each one covers one patch, so you need a unit for every
+
+225
+00:11:39.207 --> 00:11:40.157
+patch the data visits.
+
+226
+00:11:41.047 --> 00:11:42.877
+Cover a line with patches a tenth wide,
+
+227
+00:11:43.327 --> 00:11:43.917
+and you need ten.
+
+228
+00:11:44.647 --> 00:11:46.117
+The unit square needs a hundred.
+
+229
+00:11:46.887 --> 00:11:48.317
+Three dimensions, a thousand.
+
+230
+00:11:49.207 --> 00:11:51.117
+Ten dimensions, ten billion.
+
+231
+00:11:52.087 --> 00:11:54.997
+A distributed code, where many units are partly on,
+
+232
+00:11:55.367 --> 00:11:58.877
+reuses every unit everywhere, and grows far more slowly.
+
+233
+00:11:59.767 --> 00:12:01.637
+That's why the methods here lean on hybrids:
+
+234
+00:12:02.487 --> 00:12:06.077
+a line that carries the rule, experts that fit a slope instead
+
+235
+00:12:06.127 --> 00:12:09.837
+of a constant, trees that split only where the data needs it.
+
+236
+00:12:10.407 --> 00:12:12.317
+And real data rarely fill the whole space.
+
+237
+00:12:13.207 --> 00:12:16.357
+They sit near a few patches, and that's where the units go.
+
+238
+00:12:18.700 --> 00:12:21.090
+So, three ways to answer from a patch.
+
+239
+00:12:21.900 --> 00:12:23.490
+A constant, as with bells.
+
+240
+00:12:24.300 --> 00:12:26.370
+A line, as with a mixture of experts.
+
+241
+00:12:27.340 --> 00:12:31.170
+Or a structure, gates on gates, as in a soft tree.
+
+242
+00:12:32.220 --> 00:12:33.970
+All of them split the input into regions,
+
+243
+00:12:34.580 --> 00:12:36.610
+and let a local unit answer for each.
+
+244
+00:12:37.180 --> 00:12:38.930
+And all of them face the same choice,
+
+245
+00:12:39.660 --> 00:12:41.170
+between cooperating and competing.
+
+246
+00:12:42.300 --> 00:12:45.730
+How much the units share decides how smooth the answer is,
+
+247
+00:12:46.140 --> 00:12:48.130
+and how sharply the input space is divided.
+

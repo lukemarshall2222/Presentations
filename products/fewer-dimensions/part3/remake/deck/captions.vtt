@@ -1,0 +1,790 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:04.350
+Two classes, blue and gold, each a long thin cloud,
+
+2
+00:00:05.000 --> 00:00:06.030
+lying side by side.
+
+3
+00:00:06.920 --> 00:00:09.790
+Principal components would keep the direction of greatest spread:
+
+4
+00:00:10.680 --> 00:00:11.710
+along the length of the clouds.
+
+5
+00:00:12.600 --> 00:00:15.910
+Project onto it, and the two classes land right on top of
+
+6
+00:00:15.880 --> 00:00:16.190
+each other.
+
+7
+00:00:16.840 --> 00:00:19.630
+A threshold on that number does no better than a coin toss.
+
+8
+00:00:20.440 --> 00:00:22.350
+But turn the direction across the clouds,
+
+9
+00:00:23.040 --> 00:00:25.470
+and the projections fall into two clean groups.
+
+10
+00:00:26.440 --> 00:00:29.390
+All the variance in the world is useless if it's the wrong
+
+11
+00:00:29.640 --> 00:00:29.790
+variance.
+
+12
+00:00:30.760 --> 00:00:33.790
+When you know the classes, you can ask for a direction that
+
+13
+00:00:33.800 --> 00:00:34.590
+separates them.
+
+14
+00:00:35.500 --> 00:00:37.010
+Pull Apart, Line Up.
+
+15
+00:00:37.660 --> 00:00:40.450
+Two projections that use more than the inputs alone.
+
+16
+00:00:41.180 --> 00:00:44.050
+Linear discriminant analysis uses the class labels,
+
+17
+00:00:44.620 --> 00:00:46.970
+and looks for directions that pull the classes apart.
+
+18
+00:00:47.820 --> 00:00:51.970
+Canonical correlation analysis uses two different views of the same examples,
+
+19
+00:00:52.860 --> 00:00:55.410
+and looks for directions along which the views line up.
+
+20
+00:00:55.980 --> 00:00:59.090
+Both end, once again, in an eigenvector problem.
+
+21
+00:01:01.467 --> 00:01:03.297
+So what makes a direction good?
+
+22
+00:01:04.107 --> 00:01:08.177
+Project every example onto w, so each becomes a single number,
+
+23
+00:01:08.987 --> 00:01:11.217
+z equals w transpose x.
+
+24
+00:01:12.027 --> 00:01:12.857
+Two things matter.
+
+25
+00:01:13.467 --> 00:01:16.897
+The two class means, after projection, should be far apart.
+
+26
+00:01:17.747 --> 00:01:20.977
+And each class, after projection, should be tightly bunched:
+
+27
+00:01:21.747 --> 00:01:24.977
+its scatter, the sum of squared distances from its own mean,
+
+28
+00:01:25.467 --> 00:01:25.937
+should be small.
+
+29
+00:01:26.827 --> 00:01:30.337
+Put them together as a ratio: the squared distance between the projected
+
+30
+00:01:30.747 --> 00:01:32.657
+means, over the sum of the two scatters.
+
+31
+00:01:33.667 --> 00:01:36.177
+That's Fisher's criterion, J of w.
+
+32
+00:01:36.907 --> 00:01:40.177
+Big when the classes are far apart compared with how spread out
+
+33
+00:01:40.267 --> 00:01:40.617
+they are.
+
+34
+00:01:41.467 --> 00:01:43.137
+Both parts can be written with matrices,
+
+35
+00:01:44.027 --> 00:01:45.217
+using the means before projection.
+
+36
+00:01:46.187 --> 00:01:51.057
+The projected means are w transpose m one and w transpose m
+
+37
+00:01:51.147 --> 00:01:55.697
+two, so their squared difference is w transpose S B w,
+
+38
+00:01:56.347 --> 00:01:59.217
+where S B, the between-class scatter matrix,
+
+39
+00:01:59.707 --> 00:02:02.377
+is the outer product of the difference of the means with itself.
+
+40
+00:02:03.467 --> 00:02:08.417
+Likewise, one class's projected scatter is w transpose S one w,
+
+41
+00:02:09.067 --> 00:02:12.977
+where S one sums the outer products of each example's offset from
+
+42
+00:02:12.987 --> 00:02:13.697
+its class mean.
+
+43
+00:02:14.507 --> 00:02:18.657
+Add the two classes, and the denominator is w transpose S W
+
+44
+00:02:19.227 --> 00:02:22.017
+w, with S W, the within-class scatter,
+
+45
+00:02:22.667 --> 00:02:24.657
+equal to S one plus S two.
+
+46
+00:02:25.507 --> 00:02:29.857
+So Fisher's criterion is a ratio of two quadratic forms in w.
+
+47
+00:02:30.933 --> 00:02:33.483
+Take the derivative of J with respect to w,
+
+48
+00:02:34.133 --> 00:02:36.923
+set it to zero, and a scalar factor drops out.
+
+49
+00:02:37.573 --> 00:02:42.043
+What's left says w points along S W inverse times the difference
+
+50
+00:02:42.333 --> 00:02:42.683
+of the means.
+
+51
+00:02:43.573 --> 00:02:46.363
+Only the direction matters, so that's the answer.
+
+52
+00:02:47.253 --> 00:02:49.083
+On the two thin clouds from the start,
+
+53
+00:02:49.613 --> 00:02:54.083
+the criterion is almost exactly zero along the direction P-C-A chose,
+
+54
+00:02:54.693 --> 00:02:56.283
+and about a quarter along this one.
+
+55
+00:02:56.853 --> 00:02:59.843
+Classification goes from forty-nine percent to a hundred.
+
+56
+00:03:00.693 --> 00:03:03.643
+If both classes are normal with the same covariance matrix,
+
+57
+00:03:04.453 --> 00:03:07.243
+this direction is exactly the optimal linear discriminant.
+
+58
+00:03:08.213 --> 00:03:10.123
+But you don't need that assumption to use it.
+
+59
+00:03:10.533 --> 00:03:12.803
+It's simply a good direction to project onto,
+
+60
+00:03:13.253 --> 00:03:15.803
+and afterwards you can use any classifier you like.
+
+61
+00:03:18.200 --> 00:03:21.843
+With more than two classes, we project to k dimensions with a
+
+62
+00:03:21.800 --> 00:03:22.430
+matrix W.
+
+63
+00:03:23.320 --> 00:03:26.030
+The within-class scatter is the same idea as before:
+
+64
+00:03:26.680 --> 00:03:29.150
+add up each class's scatter around its own mean.
+
+65
+00:03:30.040 --> 00:03:34.070
+The between-class scatter now measures how the class means spread around the
+
+66
+00:03:34.120 --> 00:03:38.110
+overall mean: for each class, the outer product of its mean's offset,
+
+67
+00:03:38.680 --> 00:03:40.830
+weighted by the number of examples in that class.
+
+68
+00:03:41.800 --> 00:03:45.150
+After projection, both scatters become k by k matrices.
+
+69
+00:03:46.280 --> 00:03:47.470
+To measure the spread of a matrix,
+
+70
+00:03:48.040 --> 00:03:50.430
+use its determinant, the product of its eigenvalues,
+
+71
+00:03:51.320 --> 00:03:52.990
+which are the variances along its eigenvectors.
+
+72
+00:03:54.280 --> 00:03:58.030
+So maximise the determinant of the projected between-class scatter,
+
+73
+00:03:58.640 --> 00:04:00.670
+over that of the projected within-class scatter.
+
+74
+00:04:01.560 --> 00:04:06.310
+The solution: the eigenvectors of S W inverse S B with the
+
+75
+00:04:06.360 --> 00:04:06.990
+largest eigenvalues.
+
+76
+00:04:08.600 --> 00:04:09.150
+Your turn.
+
+77
+00:04:09.880 --> 00:04:12.910
+The between-class scatter is a sum of K outer products,
+
+78
+00:04:13.640 --> 00:04:14.190
+one per class.
+
+79
+00:04:15.160 --> 00:04:17.710
+But the class means' offsets from the overall mean,
+
+80
+00:04:18.280 --> 00:04:20.430
+weighted by class size, add up to zero,
+
+81
+00:04:21.080 --> 00:04:21.870
+so they aren't independent.
+
+82
+00:04:23.080 --> 00:04:25.470
+With ten digit classes and sixty-four pixels,
+
+83
+00:04:26.360 --> 00:04:29.310
+at most how many dimensions can L-D-A give you?
+
+84
+00:04:33.599 --> 00:04:33.749
+Nine.
+
+85
+00:04:34.599 --> 00:04:35.429
+K minus one.
+
+86
+00:04:36.079 --> 00:04:38.749
+Any nine of the ten offsets determine the tenth,
+
+87
+00:04:39.439 --> 00:04:42.549
+so the between-class scatter has rank at most nine,
+
+88
+00:04:43.199 --> 00:04:45.509
+and only nine eigenvalues can be nonzero.
+
+89
+00:04:46.639 --> 00:04:48.789
+On the digits, that's exactly what happens:
+
+90
+00:04:49.599 --> 00:04:51.989
+nine positive eigenvalues, then zeros.
+
+91
+00:04:53.300 --> 00:04:55.370
+Here are the handwritten digits in two dimensions.
+
+92
+00:04:56.340 --> 00:04:58.730
+On the left, the first two principal components,
+
+93
+00:04:59.180 --> 00:05:00.170
+which ignore the labels.
+
+94
+00:05:00.820 --> 00:05:03.450
+On the right, the first two L-D-A dimensions.
+
+95
+00:05:04.340 --> 00:05:06.810
+The classes form tighter, more separate groups.
+
+96
+00:05:07.620 --> 00:05:12.250
+A nearest-mean classifier working in just these two dimensions gets sixty-two percent
+
+97
+00:05:12.500 --> 00:05:15.130
+right with P-C-A, and seventy with L-D-A,
+
+98
+00:05:16.100 --> 00:05:18.650
+and there are seven more L-D-A dimensions to use.
+
+99
+00:05:19.780 --> 00:05:20.810
+One practical snag.
+
+100
+00:05:21.700 --> 00:05:24.330
+L-D-A needs the inverse of the within-class scatter,
+
+101
+00:05:24.980 --> 00:05:28.410
+and here it doesn't exist: three pixels on the edge of the
+
+102
+00:05:28.340 --> 00:05:31.530
+grid are blank in every image, so the matrix is singular.
+
+103
+00:05:32.500 --> 00:05:34.410
+The fix is to run P-C-A first,
+
+104
+00:05:34.940 --> 00:05:37.850
+dropping the directions with no variance, then L-D-A.
+
+105
+00:05:38.820 --> 00:05:42.490
+Just don't let P-C-A cut so far that L-D-A has nothing left
+
+106
+00:05:42.540 --> 00:05:43.050
+to work with.
+
+107
+00:05:45.433 --> 00:05:46.543
+Now a different situation.
+
+108
+00:05:47.673 --> 00:05:50.943
+Sometimes each example comes with two kinds of measurement.
+
+109
+00:05:51.673 --> 00:05:54.143
+When someone speaks, you can record the sound,
+
+110
+00:05:54.513 --> 00:05:55.823
+and also film their lips.
+
+111
+00:05:56.593 --> 00:05:58.463
+A picture on the web comes with a caption.
+
+112
+00:05:59.473 --> 00:06:01.943
+Call the first view x, with d numbers,
+
+113
+00:06:02.433 --> 00:06:04.463
+and the second y, with e numbers.
+
+114
+00:06:05.353 --> 00:06:07.703
+Neither is a label: both are inputs,
+
+115
+00:06:08.153 --> 00:06:09.223
+so this is still unsupervised.
+
+116
+00:06:10.473 --> 00:06:15.063
+The covariances come in four blocks: S x x within the first
+
+117
+00:06:15.113 --> 00:06:17.583
+view, S y y within the second,
+
+118
+00:06:18.313 --> 00:06:21.503
+and the cross-covariance S x y between them,
+
+119
+00:06:21.913 --> 00:06:23.743
+with S y x its transpose.
+
+120
+00:06:24.873 --> 00:06:27.903
+The question canonical correlation analysis asks is:
+
+121
+00:06:28.513 --> 00:06:32.623
+which combination of x moves most in step with which combination of
+
+122
+00:06:32.633 --> 00:06:32.783
+y?
+
+123
+00:06:33.933 --> 00:06:38.323
+Project x onto a direction w and y onto a direction v,
+
+124
+00:06:38.973 --> 00:06:41.443
+and make the two projections as correlated as possible.
+
+125
+00:06:42.493 --> 00:06:47.123
+Correlation is the covariance, w transpose S x y v,
+
+126
+00:06:47.693 --> 00:06:49.363
+divided by the two standard deviations.
+
+127
+00:06:50.813 --> 00:06:53.683
+Since stretching w or v doesn't change a correlation,
+
+128
+00:06:54.573 --> 00:06:58.483
+you can fix both projected variances at one and just maximise the
+
+129
+00:06:58.533 --> 00:06:58.683
+covariance.
+
+130
+00:07:00.013 --> 00:07:04.403
+The same Lagrange step as in principal components gives two eigenvector problems:
+
+131
+00:07:05.373 --> 00:07:09.923
+w is an eigenvector of S x x inverse S x y
+
+132
+00:07:10.333 --> 00:07:12.723
+S y y inverse S y x,
+
+133
+00:07:13.373 --> 00:07:15.123
+and v of the mirror-image product.
+
+134
+00:07:16.013 --> 00:07:18.563
+The two matrices have the same nonzero eigenvalues.
+
+135
+00:07:20.013 --> 00:07:21.763
+And here's a point that's easy to get wrong.
+
+136
+00:07:22.573 --> 00:07:26.643
+The eigenvalue is not the correlation; it's the correlation squared.
+
+137
+00:07:27.693 --> 00:07:30.083
+The canonical correlation is its square root.
+
+138
+00:07:31.067 --> 00:07:33.617
+Here's an example with two numbers in each view.
+
+139
+00:07:34.347 --> 00:07:37.777
+Look at the four correlations between an x variable and a y
+
+140
+00:07:37.867 --> 00:07:40.497
+variable: none is stronger than 0.47.
+
+141
+00:07:42.267 --> 00:07:44.417
+You might conclude the two views barely relate.
+
+142
+00:07:45.307 --> 00:07:48.257
+But C-C-A finds a combination of the x's,
+
+143
+00:07:48.827 --> 00:07:52.417
+and a combination of the y's, whose top eigenvalue is 0.52.
+
+144
+00:07:54.267 --> 00:07:55.857
+The second is essentially zero.
+
+145
+00:07:56.867 --> 00:08:00.257
+Plot the first combination of x against the first combination of y,
+
+146
+00:08:00.907 --> 00:08:02.497
+and there's a clear diagonal band.
+
+147
+00:08:03.267 --> 00:08:06.977
+The relationship was there all along, just spread across the variables.
+
+148
+00:08:08.133 --> 00:08:08.603
+Your turn.
+
+149
+00:08:09.333 --> 00:08:11.003
+The top eigenvalue is 0.52.
+
+150
+00:08:12.853 --> 00:08:16.043
+What's the correlation between the two canonical variates in that scatter?
+
+151
+00:08:20.567 --> 00:08:24.077
+About 0.72: the square root of 0.52.
+
+152
+00:08:25.927 --> 00:08:28.797
+Measured directly on the data, the correlation is 0.721.
+
+153
+00:08:30.967 --> 00:08:32.717
+If you'd read the eigenvalue as the correlation,
+
+154
+00:08:33.580 --> 00:08:38.717
+you'd have said 0.52, and underestimated how strongly the two views move
+
+155
+00:08:38.807 --> 00:08:38.957
+together.
+
+156
+00:08:40.267 --> 00:08:41.937
+Keep the top k pairs of directions,
+
+157
+00:08:42.747 --> 00:08:45.057
+and each example becomes a set of pairs of numbers,
+
+158
+00:08:45.707 --> 00:08:47.617
+a sub i and b sub i,
+
+159
+00:08:48.067 --> 00:08:49.137
+called canonical variates.
+
+160
+00:08:50.107 --> 00:08:52.977
+There can be at most as many pairs as the smaller of
+
+161
+00:08:53.067 --> 00:08:53.777
+d and e.
+
+162
+00:08:54.427 --> 00:08:57.737
+They're tidy: different a's are uncorrelated with each other,
+
+163
+00:08:58.107 --> 00:09:01.137
+and each a is correlated only with its own partner b.
+
+164
+00:09:01.867 --> 00:09:06.537
+Here the first pair correlates at 0.72 and the second at just
+
+165
+00:09:06.667 --> 00:09:06.817
+0.01.
+
+166
+00:09:08.587 --> 00:09:09.697
+So how many to keep?
+
+167
+00:09:10.347 --> 00:09:11.937
+The same way as with principal components:
+
+168
+00:09:12.907 --> 00:09:15.377
+look at how much of the total each eigenvalue carries,
+
+169
+00:09:16.027 --> 00:09:17.617
+and keep enough to hold on to the correlation.
+
+170
+00:09:18.587 --> 00:09:19.617
+Here, one pair.
+
+171
+00:09:20.267 --> 00:09:22.577
+The pairs then become the new, smaller representation,
+
+172
+00:09:23.707 --> 00:09:24.977
+ready for whatever comes next.
+
+173
+00:09:26.133 --> 00:09:30.123
+C-C-A only makes sense when the two views really depend on each
+
+174
+00:09:30.253 --> 00:09:30.403
+other.
+
+175
+00:09:30.933 --> 00:09:34.723
+Pictures and captions do: the word sky comes with a lot of
+
+176
+00:09:34.693 --> 00:09:34.843
+blue.
+
+177
+00:09:35.573 --> 00:09:38.843
+But a person's signature and the pattern of their iris have no
+
+178
+00:09:38.853 --> 00:09:39.803
+reason to be related.
+
+179
+00:09:40.373 --> 00:09:42.443
+For those, reduce each view separately.
+
+180
+00:09:43.733 --> 00:09:45.003
+And a neat connection.
+
+181
+00:09:45.493 --> 00:09:47.403
+If the second view is the class label,
+
+182
+00:09:47.733 --> 00:09:52.603
+written as a one-of-K code, C-C-A finds exactly the same directions as
+
+183
+00:09:52.773 --> 00:09:54.283
+linear discriminant analysis.
+
+184
+00:09:54.693 --> 00:09:57.963
+On the Iris flowers, the two methods give the same plane.
+
+185
+00:10:00.200 --> 00:10:02.110
+Three projections, three questions.
+
+186
+00:10:03.160 --> 00:10:06.030
+With no labels, principal components keep the spread.
+
+187
+00:10:06.920 --> 00:10:10.750
+With labels, linear discriminant analysis pulls the classes apart,
+
+188
+00:10:11.480 --> 00:10:13.230
+in at most K minus one dimensions.
+
+189
+00:10:14.400 --> 00:10:18.030
+With two views, canonical correlation analysis lines them up,
+
+190
+00:10:18.520 --> 00:10:20.590
+and its eigenvalues are squared correlations.
+
+191
+00:10:21.800 --> 00:10:26.150
+Each one is an eigenvector problem; what changes is the matrix you
+
+192
+00:10:26.120 --> 00:10:26.510
+ask about.
+
+193
+00:10:27.280 --> 00:10:29.150
+All of them project along straight lines.
+
+194
+00:10:30.040 --> 00:10:31.710
+If the data lies on a curved surface,
+
+195
+00:10:32.440 --> 00:10:35.710
+rolled up or folded, a straight projection squashes it.
+
+196
+00:10:36.280 --> 00:10:37.470
+That calls for something else.
+
+197
+00:10:38.200 --> 00:10:39.870
+Pull apart, line up.
+

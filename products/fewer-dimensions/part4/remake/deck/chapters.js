@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"Isomap","t":69.07},{"name":"Locally linear embedding","t":231.37},{"name":"Laplacian eigenmaps","t":314.4},{"name":"t-SNE","t":430.23},{"name":"Outro","t":623.57}];

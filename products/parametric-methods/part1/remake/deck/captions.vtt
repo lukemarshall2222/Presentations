@@ -1,0 +1,1138 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:01.710
+Here are ten tosses of a coin.
+
+2
+00:00:02.520 --> 00:00:03.470
+Seven came up heads.
+
+3
+00:00:04.280 --> 00:00:07.390
+The coin might not be fair, so call its chance of heads
+
+4
+00:00:07.720 --> 00:00:07.870
+p.
+
+5
+00:00:08.680 --> 00:00:10.190
+What's your best guess for p?
+
+6
+00:00:11.080 --> 00:00:13.710
+One way to decide: for every possible p,
+
+7
+00:00:14.360 --> 00:00:16.830
+ask how probable this exact sequence would be.
+
+8
+00:00:17.480 --> 00:00:20.750
+With seven heads and three tails, that's p to the seventh,
+
+9
+00:00:21.320 --> 00:00:22.830
+times one minus p cubed.
+
+10
+00:00:23.680 --> 00:00:26.110
+Plot it as p slides from zero to one.
+
+11
+00:00:26.840 --> 00:00:28.430
+A fair coin, p of a half,
+
+12
+00:00:29.000 --> 00:00:30.830
+makes this sequence fairly unlikely.
+
+13
+00:00:31.480 --> 00:00:34.030
+The curve peaks at exactly zero point seven.
+
+14
+00:00:34.760 --> 00:00:37.070
+Pick the value that makes what you saw most likely.
+
+15
+00:00:37.960 --> 00:00:39.870
+That idea carries this whole video.
+
+16
+00:00:41.100 --> 00:00:43.810
+This is about estimating a distribution from a sample.
+
+17
+00:00:44.700 --> 00:00:45.170
+Four stops.
+
+18
+00:00:45.980 --> 00:00:48.290
+The likelihood, and why we take its log.
+
+19
+00:00:49.100 --> 00:00:53.330
+Three distributions you'll meet constantly, and what their best guesses turn out
+
+20
+00:00:53.340 --> 00:00:53.650
+to be.
+
+21
+00:00:54.300 --> 00:00:55.330
+How to judge a guess.
+
+22
+00:00:56.060 --> 00:01:00.210
+And finally, what changes when you already have a belief before the
+
+23
+00:01:00.140 --> 00:01:00.690
+data arrive.
+
+24
+00:01:03.400 --> 00:01:05.870
+Here's a sample of numbers, drawn as a histogram.
+
+25
+00:01:07.000 --> 00:01:09.550
+The parametric approach makes one bold assumption:
+
+26
+00:01:10.600 --> 00:01:12.910
+the data come from a known family of shapes.
+
+27
+00:01:13.640 --> 00:01:14.990
+Say, the Gaussian bell.
+
+28
+00:01:15.800 --> 00:01:18.590
+Every bell in the family is pinned down by a couple of
+
+29
+00:01:18.600 --> 00:01:22.350
+numbers, here the centre mu and the spread sigma squared.
+
+30
+00:01:23.160 --> 00:01:23.870
+Call them theta.
+
+31
+00:01:24.760 --> 00:01:26.670
+So instead of learning a whole curve,
+
+32
+00:01:27.400 --> 00:01:29.790
+you only estimate theta, plug it in,
+
+33
+00:01:30.160 --> 00:01:32.350
+and the entire distribution comes with it.
+
+34
+00:01:33.040 --> 00:01:35.550
+Anything you compute from a sample is called a statistic.
+
+35
+00:01:36.600 --> 00:01:39.710
+For the Gaussian, the mean and the variance tell you everything,
+
+36
+00:01:40.280 --> 00:01:41.870
+so they're called sufficient statistics.
+
+37
+00:01:43.333 --> 00:01:45.963
+How well does one setting of theta fit the sample?
+
+38
+00:01:46.933 --> 00:01:50.363
+Take each data point, and read off how high the density is
+
+39
+00:01:50.453 --> 00:01:50.603
+there.
+
+40
+00:01:51.333 --> 00:01:54.443
+Assuming the points were drawn independently, from the same distribution,
+
+41
+00:01:55.533 --> 00:01:58.123
+their joint probability is the product of those heights.
+
+42
+00:01:59.013 --> 00:02:00.923
+That product is the likelihood of theta:
+
+43
+00:02:01.733 --> 00:02:03.163
+l of theta given X.
+
+44
+00:02:04.293 --> 00:02:06.283
+Shift the bell, and the heights change.
+
+45
+00:02:07.093 --> 00:02:08.923
+Here most points end up in the tail,
+
+46
+00:02:09.253 --> 00:02:10.123
+so the product shrinks.
+
+47
+00:02:11.013 --> 00:02:13.483
+So read the likelihood as a function of theta,
+
+48
+00:02:13.733 --> 00:02:15.163
+with the data held fixed.
+
+49
+00:02:16.053 --> 00:02:20.043
+Maximum likelihood estimation means: find the theta where it's largest.
+
+50
+00:02:21.100 --> 00:02:24.570
+In practice we maximise the log of the likelihood instead.
+
+51
+00:02:25.340 --> 00:02:27.890
+Capital L of theta is the log of the product,
+
+52
+00:02:28.620 --> 00:02:30.930
+which is the sum of the logs of the individual densities.
+
+53
+00:02:32.140 --> 00:02:36.570
+Log is an increasing function, so whatever theta makes the likelihood largest
+
+54
+00:02:37.100 --> 00:02:38.450
+also makes its log largest.
+
+55
+00:02:39.260 --> 00:02:40.370
+The peak doesn't move.
+
+56
+00:02:41.180 --> 00:02:42.930
+And the log makes the algebra kinder.
+
+57
+00:02:43.820 --> 00:02:47.570
+The product becomes a sum, which is easy to differentiate term by
+
+58
+00:02:47.660 --> 00:02:47.810
+term.
+
+59
+00:02:48.540 --> 00:02:50.850
+And many densities, the Gaussian among them,
+
+60
+00:02:51.180 --> 00:02:54.170
+have an exponent, which the log brings straight down.
+
+61
+00:02:56.600 --> 00:02:58.030
+First, the simplest case.
+
+62
+00:02:58.920 --> 00:03:01.790
+A Bernoulli variable is a single yes or no:
+
+63
+00:03:02.560 --> 00:03:06.670
+one with probability p, zero with probability one minus p.
+
+64
+00:03:07.400 --> 00:03:10.830
+One compact way to write both cases is p to the x,
+
+65
+00:03:11.160 --> 00:03:13.550
+times one minus p to the one minus x.
+
+66
+00:03:14.280 --> 00:03:16.750
+Plug in x equals one, and you get p;
+
+67
+00:03:17.400 --> 00:03:19.790
+plug in zero, and you get one minus p.
+
+68
+00:03:20.440 --> 00:03:24.590
+Its expected value is just p, and its variance is p times
+
+69
+00:03:24.920 --> 00:03:25.630
+one minus p.
+
+70
+00:03:26.440 --> 00:03:30.110
+Two classes, positive or negative, is exactly this situation.
+
+71
+00:03:31.567 --> 00:03:35.077
+Now take N tosses, each a zero or a one.
+
+72
+00:03:35.807 --> 00:03:38.277
+The log likelihood is the sum of x t,
+
+73
+00:03:38.607 --> 00:03:41.717
+times log p, plus N minus that sum,
+
+74
+00:03:42.207 --> 00:03:43.797
+times log of one minus p.
+
+75
+00:03:44.527 --> 00:03:47.477
+In words: the number of heads times log p,
+
+76
+00:03:47.967 --> 00:03:50.997
+plus the number of tails times log of one minus p.
+
+77
+00:03:51.727 --> 00:03:55.437
+To find the peak, differentiate with respect to p and set it
+
+78
+00:03:55.407 --> 00:03:55.717
+to zero.
+
+79
+00:03:56.527 --> 00:03:59.557
+Solve, and p hat is the sum of the x t,
+
+80
+00:03:59.887 --> 00:04:00.357
+over N.
+
+81
+00:04:00.927 --> 00:04:01.797
+The fraction of heads.
+
+82
+00:04:02.527 --> 00:04:04.277
+For our coin, seven over ten.
+
+83
+00:04:05.007 --> 00:04:08.997
+Maximum likelihood gave back exactly the estimate your common sense would have.
+
+84
+00:04:10.067 --> 00:04:11.977
+But p hat is computed from a sample,
+
+85
+00:04:12.707 --> 00:04:14.377
+so it's a random quantity too.
+
+86
+00:04:15.187 --> 00:04:18.017
+Toss another ten coins and you might get five heads,
+
+87
+00:04:18.387 --> 00:04:18.697
+or nine.
+
+88
+00:04:19.747 --> 00:04:23.177
+Here's how p hat spreads over many repeats when the true p
+
+89
+00:04:23.427 --> 00:04:27.417
+is zero point seven: anywhere from about a half to nine tenths
+
+90
+00:04:27.667 --> 00:04:28.297
+is quite common.
+
+91
+00:04:29.027 --> 00:04:32.857
+With a hundred tosses per sample, it piles up tightly around zero
+
+92
+00:04:33.027 --> 00:04:33.577
+point seven.
+
+93
+00:04:34.187 --> 00:04:37.097
+The spread shrinks like one over the square root of N:
+
+94
+00:04:37.747 --> 00:04:40.057
+about zero point one four for ten tosses,
+
+95
+00:04:40.787 --> 00:04:43.217
+and under zero point zero five for a hundred.
+
+96
+00:04:44.333 --> 00:04:47.043
+With more than two outcomes, say K classes,
+
+97
+00:04:47.733 --> 00:04:49.123
+or the six faces of a die,
+
+98
+00:04:49.733 --> 00:04:51.363
+the Bernoulli grows into the multinomial.
+
+99
+00:04:52.573 --> 00:04:55.923
+Each state has its own probability, and they add up to one.
+
+100
+00:04:56.653 --> 00:05:00.963
+Record each experiment as K indicators: a one for the state that
+
+101
+00:05:00.973 --> 00:05:02.963
+happened, zeros everywhere else.
+
+102
+00:05:03.693 --> 00:05:07.843
+The maximum likelihood estimate for each state's probability is the number of
+
+103
+00:05:07.853 --> 00:05:09.923
+times it came up, divided by N.
+
+104
+00:05:10.573 --> 00:05:12.003
+Again, the obvious answer.
+
+105
+00:05:12.813 --> 00:05:15.643
+You can get it by treating each state as its own Bernoulli,
+
+106
+00:05:16.333 --> 00:05:18.763
+or by maximising the log likelihood directly,
+
+107
+00:05:19.373 --> 00:05:21.843
+with the constraint that the p's sum to one.
+
+108
+00:05:22.733 --> 00:05:24.643
+The third, and the one you'll see most,
+
+109
+00:05:25.293 --> 00:05:27.683
+is the Gaussian, or normal, density.
+
+110
+00:05:28.413 --> 00:05:30.563
+Mean mu, variance sigma squared.
+
+111
+00:05:31.453 --> 00:05:34.803
+Here's its formula: the familiar bell, centred at mu,
+
+112
+00:05:35.213 --> 00:05:36.483
+with a width set by sigma.
+
+113
+00:05:37.293 --> 00:05:40.003
+Take the log of the product over a sample of N points,
+
+114
+00:05:40.533 --> 00:05:41.843
+and the exponent comes down.
+
+115
+00:05:42.573 --> 00:05:46.243
+The log likelihood is minus N over two log two pi,
+
+116
+00:05:46.973 --> 00:05:50.883
+minus N log sigma, minus the sum of squared distances from mu,
+
+117
+00:05:51.373 --> 00:05:52.883
+divided by two sigma squared.
+
+118
+00:05:54.100 --> 00:05:57.770
+Set the partial derivatives with respect to mu and sigma to zero,
+
+119
+00:05:58.420 --> 00:06:00.650
+and out come two estimates you've known for years.
+
+120
+00:06:01.540 --> 00:06:02.890
+m, the sample average.
+
+121
+00:06:03.620 --> 00:06:06.890
+And s squared, the average squared distance from m.
+
+122
+00:06:07.620 --> 00:06:10.170
+On a sample, m sits in the middle of the points,
+
+123
+00:06:10.740 --> 00:06:13.050
+and s measures how far they typically stray.
+
+124
+00:06:14.180 --> 00:06:17.850
+A note on notation: Greek letters, mu and sigma,
+
+125
+00:06:18.020 --> 00:06:20.010
+are the true values of the population.
+
+126
+00:06:20.660 --> 00:06:24.250
+Roman letters, m and s, are what we compute from the sample.
+
+127
+00:06:25.133 --> 00:06:25.603
+Try one.
+
+128
+00:06:26.173 --> 00:06:28.830
+The sample is two, four, four, four,
+
+129
+00:06:29.173 --> 00:06:29.323
+six.
+
+130
+00:06:30.093 --> 00:06:31.603
+What are m and s squared?
+
+131
+00:06:36.209 --> 00:06:39.239
+The sum is twenty, so the sample mean is four.
+
+132
+00:06:40.049 --> 00:06:42.519
+The squared distances from four are four,
+
+133
+00:06:43.009 --> 00:06:45.399
+zero, zero, zero, and four.
+
+134
+00:06:46.129 --> 00:06:49.719
+They add to eight, and dividing by five gives one point six.
+
+135
+00:06:52.433 --> 00:06:54.103
+So how good is an estimator?
+
+136
+00:06:55.153 --> 00:06:59.063
+Call it d of X: some rule that turns a sample into
+
+137
+00:06:59.193 --> 00:07:00.023
+a guess for theta.
+
+138
+00:07:00.833 --> 00:07:02.823
+Since every new sample gives a new guess,
+
+139
+00:07:03.593 --> 00:07:06.183
+picture many guesses, d one, d two,
+
+140
+00:07:06.513 --> 00:07:07.103
+and so on.
+
+141
+00:07:07.633 --> 00:07:08.743
+Two things can go wrong.
+
+142
+00:07:09.473 --> 00:07:11.703
+Their centre, the expected value of d,
+
+143
+00:07:12.193 --> 00:07:13.543
+can sit off the true theta.
+
+144
+00:07:14.273 --> 00:07:15.863
+That offset is the bias.
+
+145
+00:07:16.593 --> 00:07:19.103
+And they can scatter widely around their own centre.
+
+146
+00:07:19.673 --> 00:07:20.183
+That's the variance.
+
+147
+00:07:21.113 --> 00:07:23.463
+You can have either problem, both, or neither.
+
+148
+00:07:24.233 --> 00:07:25.543
+We'd like both to be small.
+
+149
+00:07:26.833 --> 00:07:28.343
+To put a single number on it,
+
+150
+00:07:28.753 --> 00:07:33.223
+use the mean square error: the expected squared distance between the estimate
+
+151
+00:07:33.633 --> 00:07:36.943
+and the truth, averaged over all the samples you might have drawn.
+
+152
+00:07:37.713 --> 00:07:40.903
+Add and subtract the expected value of d inside the square,
+
+153
+00:07:41.553 --> 00:07:43.303
+and it splits cleanly into two pieces.
+
+154
+00:07:44.113 --> 00:07:46.023
+The first is the variance of d.
+
+155
+00:07:46.673 --> 00:07:48.623
+The second is the bias, squared.
+
+156
+00:07:49.473 --> 00:07:53.863
+The cross term disappears, because d minus its own expected value averages
+
+157
+00:07:54.233 --> 00:07:54.583
+to zero.
+
+158
+00:07:55.393 --> 00:07:58.263
+So error equals variance plus bias squared.
+
+159
+00:07:59.500 --> 00:08:00.850
+Let's test the sample mean.
+
+160
+00:08:01.500 --> 00:08:04.450
+Its expected value is the expected value of the average,
+
+161
+00:08:05.100 --> 00:08:06.930
+which is the average of the expected values,
+
+162
+00:08:07.500 --> 00:08:08.050
+which is mu.
+
+163
+00:08:08.780 --> 00:08:12.050
+So m is unbiased: some samples land high,
+
+164
+00:08:12.580 --> 00:08:14.770
+some low, but on average it's right.
+
+165
+00:08:15.340 --> 00:08:17.650
+Its variance is sigma squared over N,
+
+166
+00:08:18.060 --> 00:08:19.730
+which goes to zero as N grows.
+
+167
+00:08:20.620 --> 00:08:24.850
+An unbiased estimate whose spread shrinks to nothing has to close in
+
+168
+00:08:24.900 --> 00:08:25.570
+on the true value.
+
+169
+00:08:26.300 --> 00:08:27.170
+That's called consistent.
+
+170
+00:08:28.700 --> 00:08:29.810
+Now the sample variance.
+
+171
+00:08:30.700 --> 00:08:34.170
+Expand the square, and its expected value is the sum of the
+
+172
+00:08:34.140 --> 00:08:38.210
+expected squares, minus N times the expected square of m,
+
+173
+00:08:38.740 --> 00:08:39.410
+all over N.
+
+174
+00:08:40.380 --> 00:08:44.130
+Two facts from variance equals mean square minus squared mean:
+
+175
+00:08:44.860 --> 00:08:48.770
+each x t squared averages to sigma squared plus mu squared,
+
+176
+00:08:49.580 --> 00:08:53.650
+and m squared averages to sigma squared over N plus mu squared.
+
+177
+00:08:54.620 --> 00:08:56.930
+Plug them in, and the mu squared terms cancel,
+
+178
+00:08:57.540 --> 00:09:00.610
+leaving N minus one, over N, times sigma squared.
+
+179
+00:09:01.660 --> 00:09:02.450
+Not sigma squared.
+
+180
+00:09:03.180 --> 00:09:05.410
+On average s squared is a little too small.
+
+181
+00:09:06.380 --> 00:09:10.050
+Multiply by N over N minus one and the bias is gone.
+
+182
+00:09:10.860 --> 00:09:12.690
+For large N the difference hardly matters:
+
+183
+00:09:13.500 --> 00:09:16.450
+an estimator like this is called asymptotically unbiased.
+
+184
+00:09:18.000 --> 00:09:18.470
+Quick one.
+
+185
+00:09:19.040 --> 00:09:20.950
+If every sample has just two points,
+
+186
+00:09:21.600 --> 00:09:23.630
+what does s squared average to?
+
+187
+00:09:27.874 --> 00:09:32.104
+One half of sigma squared, since N minus one over N is
+
+188
+00:09:32.114 --> 00:09:32.344
+a half.
+
+189
+00:09:33.274 --> 00:09:36.984
+The reason: m always sits exactly between the two points,
+
+190
+00:09:37.634 --> 00:09:40.184
+so they always look closer to it than to the true mean
+
+191
+00:09:40.434 --> 00:09:40.584
+mu.
+
+192
+00:09:41.367 --> 00:09:44.984
+Measuring spread from the sample's own centre underestimates it.
+
+193
+00:09:47.433 --> 00:09:50.223
+Sometimes you know something before you look at a sample.
+
+194
+00:09:51.153 --> 00:09:53.743
+Maybe an expert tells you theta is roughly seven,
+
+195
+00:09:54.233 --> 00:09:57.063
+and they're ninety percent sure it's between five and nine.
+
+196
+00:09:57.673 --> 00:10:00.143
+That doesn't pin theta down, but it's useful,
+
+197
+00:10:00.873 --> 00:10:02.183
+especially when the sample is small.
+
+198
+00:10:02.913 --> 00:10:05.183
+So treat theta itself as a random variable,
+
+199
+00:10:05.833 --> 00:10:08.023
+and write that belief as a prior density.
+
+200
+00:10:08.713 --> 00:10:10.543
+A normal centred at seven fits.
+
+201
+00:10:11.313 --> 00:10:14.623
+Ninety percent of a normal lies within one point six four standard
+
+202
+00:10:14.953 --> 00:10:19.183
+deviations, so one point six four sigma zero equals two,
+
+203
+00:10:19.593 --> 00:10:22.143
+and sigma zero is about one point two two.
+
+204
+00:10:23.200 --> 00:10:25.350
+Bayes' rule now applies to theta itself.
+
+205
+00:10:26.400 --> 00:10:29.670
+The posterior, the density of theta after seeing the sample,
+
+206
+00:10:30.400 --> 00:10:34.470
+is the likelihood times the prior, divided by the probability of the
+
+207
+00:10:34.400 --> 00:10:34.550
+data.
+
+208
+00:10:35.440 --> 00:10:37.510
+Here's the prior again, centred at seven,
+
+209
+00:10:38.160 --> 00:10:39.990
+and here's what the data say on their own:
+
+210
+00:10:40.360 --> 00:10:41.910
+a likelihood peaking at ten.
+
+211
+00:10:42.720 --> 00:10:46.310
+Multiply them, renormalise, and the posterior lands in between,
+
+212
+00:10:47.120 --> 00:10:51.230
+and it's narrower than either, because two sources of information agree on
+
+213
+00:10:51.200 --> 00:10:52.950
+a smaller range than each alone.
+
+214
+00:10:53.933 --> 00:10:57.683
+With a posterior in hand, the fully Bayesian prediction for a new
+
+215
+00:10:57.853 --> 00:11:00.163
+x doesn't pick a single theta at all.
+
+216
+00:11:00.893 --> 00:11:02.963
+It averages the prediction of every theta,
+
+217
+00:11:03.613 --> 00:11:06.123
+weighted by how probable that theta is now.
+
+218
+00:11:06.733 --> 00:11:07.603
+That's this integral.
+
+219
+00:11:08.573 --> 00:11:11.283
+The trouble is that the integral is usually hard to evaluate,
+
+220
+00:11:12.093 --> 00:11:14.243
+unless the posterior has a convenient form.
+
+221
+00:11:15.133 --> 00:11:18.843
+So in practice we often squeeze the whole posterior down to one
+
+222
+00:11:18.893 --> 00:11:19.843
+representative value.
+
+223
+00:11:20.967 --> 00:11:24.077
+Here's a lopsided posterior, to make the choices visible.
+
+224
+00:11:24.967 --> 00:11:28.237
+The first option is its peak: the maximum a posteriori,
+
+225
+00:11:29.247 --> 00:11:30.317
+or MAP, estimate.
+
+226
+00:11:31.207 --> 00:11:33.197
+If you had no reason to prefer any theta,
+
+227
+00:11:33.847 --> 00:11:37.397
+the prior is flat, the posterior has the same shape as the
+
+228
+00:11:37.367 --> 00:11:40.757
+likelihood, and MAP becomes plain maximum likelihood.
+
+229
+00:11:41.607 --> 00:11:43.757
+The third option is the posterior's mean,
+
+230
+00:11:44.247 --> 00:11:45.277
+called the Bayes' estimator.
+
+231
+00:11:46.247 --> 00:11:46.797
+Why the mean?
+
+232
+00:11:47.447 --> 00:11:50.877
+Because if you must guess a random quantity with one constant c,
+
+233
+00:11:51.527 --> 00:11:55.437
+the expected squared error is its variance plus the distance from its
+
+234
+00:11:55.527 --> 00:11:56.157
+mean, squared.
+
+235
+00:11:57.047 --> 00:11:58.957
+That's smallest when c is the mean.
+
+236
+00:11:59.727 --> 00:12:02.237
+For a normal posterior, peak and mean coincide,
+
+237
+00:12:03.207 --> 00:12:04.477
+and MAP and Bayes agree.
+
+238
+00:12:05.700 --> 00:12:08.330
+For one case the posterior has a tidy form.
+
+239
+00:12:09.140 --> 00:12:12.010
+If the data are normal with known variance sigma squared,
+
+240
+00:12:12.740 --> 00:12:14.650
+and the prior on their mean is normal too,
+
+241
+00:12:15.260 --> 00:12:18.810
+the posterior is normal, and its mean is a weighted average of
+
+242
+00:12:18.780 --> 00:12:21.770
+the sample mean m and the prior mean mu zero.
+
+243
+00:12:22.660 --> 00:12:24.330
+Each weight is one over a variance:
+
+244
+00:12:25.300 --> 00:12:27.050
+N over sigma squared for the data,
+
+245
+00:12:27.700 --> 00:12:29.850
+one over sigma zero squared for the prior.
+
+246
+00:12:30.740 --> 00:12:32.730
+With few points, or a confident prior,
+
+247
+00:12:33.380 --> 00:12:35.210
+the estimate stays near mu zero.
+
+248
+00:12:36.020 --> 00:12:39.930
+As N grows, the data's weight takes over and the estimate moves
+
+249
+00:12:40.060 --> 00:12:40.410
+to m.
+
+250
+00:12:41.060 --> 00:12:44.250
+The posterior's variance is one over the sum of the two weights,
+
+251
+00:12:44.980 --> 00:12:46.890
+so it only ever shrinks as data arrive.
+
+252
+00:12:48.200 --> 00:12:48.590
+Your turn.
+
+253
+00:12:48.840 --> 00:12:51.550
+The prior says mu zero is seven,
+
+254
+00:12:52.040 --> 00:12:52.910
+with variance one.
+
+255
+00:12:53.640 --> 00:12:57.710
+The data have noise variance four, and four points average to ten.
+
+256
+00:12:58.520 --> 00:13:00.030
+Where does the Bayes estimate land?
+
+257
+00:13:04.474 --> 00:13:07.024
+The data's weight is N over sigma squared:
+
+258
+00:13:07.834 --> 00:13:09.504
+four over four, which is one.
+
+259
+00:13:10.314 --> 00:13:12.224
+The prior's weight is one over one,
+
+260
+00:13:12.634 --> 00:13:13.184
+also one.
+
+261
+00:13:13.914 --> 00:13:16.224
+Equal weights, so the estimate is halfway:
+
+262
+00:13:16.954 --> 00:13:17.784
+eight point five.
+
+263
+00:13:18.967 --> 00:13:21.517
+Both point estimates throw information away.
+
+264
+00:13:22.247 --> 00:13:25.357
+That's harmless when the posterior is a single narrow peak,
+
+265
+00:13:26.087 --> 00:13:27.837
+but look at this one, with two humps.
+
+266
+00:13:28.647 --> 00:13:31.677
+The MAP estimate picks one hump and ignores the other.
+
+267
+00:13:32.247 --> 00:13:34.357
+The mean lands in the valley between them,
+
+268
+00:13:34.607 --> 00:13:36.717
+at a value the posterior thinks is unlikely.
+
+269
+00:13:37.927 --> 00:13:41.997
+As computing gets cheaper, another option is to draw many samples from
+
+270
+00:13:41.967 --> 00:13:44.477
+the posterior itself, and average over them.
+
+271
+00:13:45.127 --> 00:13:49.597
+These Monte Carlo methods keep the posterior's shape instead of collapsing it.
+
+272
+00:13:51.833 --> 00:13:53.183
+So, the whole route.
+
+273
+00:13:53.913 --> 00:13:58.143
+Assume a family of distributions, and learning means estimating a few parameters.
+
+274
+00:13:59.273 --> 00:14:02.783
+Maximise the log likelihood, and the estimates are things you know:
+
+275
+00:14:03.273 --> 00:14:06.343
+a fraction, an average, an average squared distance.
+
+276
+00:14:07.113 --> 00:14:09.663
+Judge any estimate by its bias and its variance,
+
+277
+00:14:10.433 --> 00:14:12.463
+which together make its mean square error.
+
+278
+00:14:13.193 --> 00:14:15.903
+And when you have prior knowledge, combine it with the likelihood,
+
+279
+00:14:16.553 --> 00:14:18.783
+and take the posterior's peak or its mean.
+
+280
+00:14:19.833 --> 00:14:20.463
+Back to the coin.
+
+281
+00:14:21.273 --> 00:14:23.863
+Seven heads in ten says zero point seven.
+
+282
+00:14:24.353 --> 00:14:26.063
+But if you believe most coins are fair,
+
+283
+00:14:26.633 --> 00:14:29.103
+a prior pulls that estimate back toward a half,
+
+284
+00:14:29.753 --> 00:14:32.303
+and the fewer tosses you have, the harder it pulls.
+

@@ -1,0 +1,954 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.830
+Here are eight noisy points from a smooth curve,
+
+2
+00:00:03.400 --> 00:00:05.190
+and two networks that have learned them.
+
+3
+00:00:05.800 --> 00:00:07.230
+One has two hidden units.
+
+4
+00:00:07.960 --> 00:00:11.070
+Its fit is smooth, and it misses most of the points by
+
+5
+00:00:11.040 --> 00:00:11.310
+a little.
+
+6
+00:00:12.040 --> 00:00:15.990
+The other has eight hidden units, trained for twenty thousand passes.
+
+7
+00:00:16.680 --> 00:00:19.950
+It goes through nearly every point, and swings wildly in between.
+
+8
+00:00:20.920 --> 00:00:21.590
+Which is better?
+
+9
+00:00:22.360 --> 00:00:24.030
+Not the one with the lower training error.
+
+10
+00:00:24.800 --> 00:00:28.430
+On three hundred fresh points, the smooth one's error is zero point
+
+11
+00:00:28.600 --> 00:00:28.990
+two three.
+
+12
+00:00:29.720 --> 00:00:31.590
+The wiggly one's is nearly three.
+
+13
+00:00:32.600 --> 00:00:33.630
+What the Middle Learns.
+
+14
+00:00:34.680 --> 00:00:36.830
+First, how big a network should be,
+
+15
+00:00:37.160 --> 00:00:38.510
+and how long to train it.
+
+16
+00:00:39.160 --> 00:00:41.230
+Then what the hidden layer actually computes,
+
+17
+00:00:42.040 --> 00:00:43.230
+seen in handwritten digits.
+
+18
+00:00:44.200 --> 00:00:48.190
+Then autoencoders, which learn a hidden layer with no labels at all.
+
+19
+00:00:48.840 --> 00:00:52.990
+And finally, word vectors, which learn what words mean from the company
+
+20
+00:00:53.240 --> 00:00:53.550
+they keep.
+
+21
+00:00:56.000 --> 00:00:56.790
+Start with size.
+
+22
+00:00:57.680 --> 00:01:01.190
+With d inputs, H hidden units and K outputs,
+
+23
+00:01:02.080 --> 00:01:05.110
+the first layer has H times d plus one weights,
+
+24
+00:01:05.720 --> 00:01:09.750
+counting the biases, and the second has K times H plus one.
+
+25
+00:01:10.480 --> 00:01:12.950
+Every pass touches each weight once per example,
+
+26
+00:01:13.840 --> 00:01:16.630
+so the time per epoch grows with the number of examples,
+
+27
+00:01:17.200 --> 00:01:19.190
+times H, times d plus K.
+
+28
+00:01:19.920 --> 00:01:21.750
+The task fixes d and K.
+
+29
+00:01:22.480 --> 00:01:25.670
+The number of hidden units, H, is the knob we get to
+
+30
+00:01:25.680 --> 00:01:25.830
+turn.
+
+31
+00:01:26.900 --> 00:01:27.370
+Your turn.
+
+32
+00:01:28.180 --> 00:01:32.010
+Small images of handwritten digits: sixty four pixels in,
+
+33
+00:01:32.500 --> 00:01:34.970
+ten classes out, and just two hidden units.
+
+34
+00:01:35.820 --> 00:01:37.370
+How many weights, counting biases?
+
+35
+00:01:41.973 --> 00:01:42.843
+A hundred and sixty.
+
+36
+00:01:43.733 --> 00:01:46.283
+The hidden layer has two times sixty five,
+
+37
+00:01:46.533 --> 00:01:47.563
+which is a hundred and thirty.
+
+38
+00:01:48.373 --> 00:01:50.443
+The output layer has ten times three,
+
+39
+00:01:50.880 --> 00:01:51.403
+which is thirty.
+
+40
+00:01:52.213 --> 00:01:55.803
+Remember this network: we'll see what its two hidden units learn.
+
+41
+00:01:57.100 --> 00:02:01.490
+More hidden units means more parameters, and the usual trade-off between bias
+
+42
+00:02:01.820 --> 00:02:02.690
+and variance applies.
+
+43
+00:02:03.660 --> 00:02:05.690
+With two units, the model is simple:
+
+44
+00:02:06.220 --> 00:02:08.690
+training error zero point zero six one,
+
+45
+00:02:09.420 --> 00:02:11.330
+validation error zero point two three.
+
+46
+00:02:12.060 --> 00:02:13.810
+It's a little biased, but stable.
+
+47
+00:02:14.540 --> 00:02:18.290
+With eight units, the training error drops to zero point zero zero
+
+48
+00:02:18.620 --> 00:02:21.410
+eight, and the validation error jumps to nearly three.
+
+49
+00:02:22.300 --> 00:02:25.010
+That's variance: the fit follows the noise.
+
+50
+00:02:25.900 --> 00:02:28.850
+So the number of hidden units is chosen like any model complexity:
+
+51
+00:02:29.820 --> 00:02:31.490
+by the error on validation data.
+
+52
+00:02:32.633 --> 00:02:35.023
+Complexity also grows with training time.
+
+53
+00:02:35.833 --> 00:02:38.943
+Here's the eight-unit network's training error every hundred passes.
+
+54
+00:02:39.753 --> 00:02:43.743
+It just keeps falling, from zero point one six to zero point
+
+55
+00:02:43.913 --> 00:02:44.783
+zero zero eight.
+
+56
+00:02:45.673 --> 00:02:46.943
+Now the validation error.
+
+57
+00:02:47.433 --> 00:02:50.303
+It falls too, at first, reaching its lowest,
+
+58
+00:02:50.873 --> 00:02:53.183
+zero point two one, at pass six hundred.
+
+59
+00:02:53.993 --> 00:02:58.063
+After that it climbs, and by twenty thousand passes it's nearly three.
+
+60
+00:02:58.953 --> 00:03:02.103
+The network kept learning, but after six hundred passes,
+
+61
+00:03:02.553 --> 00:03:03.983
+what it learned was the noise.
+
+62
+00:03:05.200 --> 00:03:07.430
+Here's the same network at pass six hundred,
+
+63
+00:03:08.080 --> 00:03:08.950
+and at the end.
+
+64
+00:03:09.840 --> 00:03:11.670
+Why does training longer add complexity?
+
+65
+00:03:12.800 --> 00:03:15.910
+With small weights, a sigmoid works near its linear middle,
+
+66
+00:03:16.560 --> 00:03:18.550
+so the network behaves like a simpler model.
+
+67
+00:03:19.360 --> 00:03:21.430
+As training goes on, the weights grow,
+
+68
+00:03:22.000 --> 00:03:23.470
+and more of them start to matter.
+
+69
+00:03:24.080 --> 00:03:26.830
+The number of effective parameters grows with time.
+
+70
+00:03:27.520 --> 00:03:30.710
+So stop early: keep the weights from the pass where the validation
+
+71
+00:03:31.200 --> 00:03:31.830
+error was lowest.
+
+72
+00:03:32.640 --> 00:03:34.870
+And choose the number of hidden units the same way.
+
+73
+00:03:35.840 --> 00:03:38.870
+Finally, since each random start lands in its own minimum,
+
+74
+00:03:39.520 --> 00:03:43.030
+train several, and average them, or keep the best on validation.
+
+75
+00:03:45.800 --> 00:03:47.790
+Now, what does the hidden layer compute?
+
+76
+00:03:48.680 --> 00:03:51.470
+Write the output as a sum: v h,
+
+77
+00:03:51.880 --> 00:03:53.710
+times phi of x, plus a bias,
+
+78
+00:03:54.440 --> 00:03:57.470
+where phi is a hidden unit with weights w h.
+
+79
+00:03:58.200 --> 00:04:00.430
+That's a linear model on top of basis functions.
+
+80
+00:04:01.400 --> 00:04:04.510
+Many methods use fixed bases, like powers of x,
+
+81
+00:04:05.040 --> 00:04:06.430
+chosen before seeing any data.
+
+82
+00:04:07.240 --> 00:04:08.750
+A network learns its bases.
+
+83
+00:04:09.640 --> 00:04:13.150
+Each hidden unit's position and steepness are tuned to the data,
+
+84
+00:04:13.680 --> 00:04:16.350
+by the same backpropagation that sets the output weights.
+
+85
+00:04:17.500 --> 00:04:20.850
+Every learner assumes that similar inputs have similar outputs.
+
+86
+00:04:21.820 --> 00:04:23.730
+In the raw inputs, that can fail.
+
+87
+00:04:24.620 --> 00:04:27.490
+In exclusive or, zero, zero and one,
+
+88
+00:04:27.820 --> 00:04:29.970
+one are as far apart as they can be,
+
+89
+00:04:30.540 --> 00:04:32.930
+yet they have the same answer, while zero,
+
+90
+00:04:33.180 --> 00:04:36.290
+zero and zero, one are neighbours with different answers.
+
+91
+00:04:37.180 --> 00:04:38.730
+The hidden layer moves them.
+
+92
+00:04:39.260 --> 00:04:41.730
+In hidden space, zero, zero and one,
+
+93
+00:04:42.060 --> 00:04:45.370
+one land on the same spot, and the assumption holds again.
+
+94
+00:04:46.060 --> 00:04:47.970
+That's the general job of a hidden layer:
+
+95
+00:04:48.620 --> 00:04:52.810
+an embedding, a new space where nearby means similar for the task
+
+96
+00:04:52.860 --> 00:04:56.250
+at hand, so that a simple output layer has an easy time.
+
+97
+00:04:57.267 --> 00:05:01.177
+Let's see it on real data: eight-by-eight images of handwritten digits,
+
+98
+00:05:01.907 --> 00:05:04.617
+sixty four inputs, through just two hidden units,
+
+99
+00:05:05.147 --> 00:05:05.897
+to ten outputs.
+
+100
+00:05:06.947 --> 00:05:10.297
+Here's where held-out images land in the two-dimensional hidden space,
+
+101
+00:05:11.067 --> 00:05:12.217
+each drawn as its digit.
+
+102
+00:05:13.107 --> 00:05:15.497
+Digits of the same class gather in their own regions,
+
+103
+00:05:16.227 --> 00:05:18.377
+because that's what makes the output layer's job possible.
+
+104
+00:05:19.187 --> 00:05:22.617
+With only two hidden units, it gets seventy four percent of held-out
+
+105
+00:05:22.947 --> 00:05:23.497
+images right.
+
+106
+00:05:24.147 --> 00:05:26.937
+And random starts matter: over eight of them,
+
+107
+00:05:27.147 --> 00:05:29.897
+the score ranged from fifty seven to seventy four percent.
+
+108
+00:05:30.787 --> 00:05:34.217
+Same data, same network, a different minimum each time.
+
+109
+00:05:35.367 --> 00:05:37.357
+What does one hidden unit look for?
+
+110
+00:05:38.087 --> 00:05:41.517
+Draw its sixty four incoming weights as an eight-by-eight image:
+
+111
+00:05:42.247 --> 00:05:44.157
+gold for positive, blue for negative.
+
+112
+00:05:44.967 --> 00:05:47.917
+The unit computes the dot product of this image with the input.
+
+113
+00:05:48.727 --> 00:05:52.317
+It's largest when the input's bright pixels fall on the gold and
+
+114
+00:05:52.447 --> 00:05:52.957
+avoid the blue.
+
+115
+00:05:53.687 --> 00:05:55.477
+So a hidden unit is a template,
+
+116
+00:05:55.887 --> 00:05:58.637
+and its value says how well the input matches it.
+
+117
+00:05:59.207 --> 00:06:00.397
+Nobody drew these templates.
+
+118
+00:06:01.287 --> 00:06:04.637
+Backpropagation shaped them, because they help separate the classes.
+
+119
+00:06:05.933 --> 00:06:07.843
+Since the hidden layer is a learned representation,
+
+120
+00:06:08.973 --> 00:06:09.603
+it can be reused.
+
+121
+00:06:10.733 --> 00:06:14.483
+In transfer learning, train a network on a big task with plenty
+
+122
+00:06:14.693 --> 00:06:18.483
+of labels, keep its hidden layer, and train only a new output
+
+123
+00:06:18.813 --> 00:06:21.123
+layer for a related task that has few labels.
+
+124
+00:06:22.253 --> 00:06:26.803
+In semisupervised learning, learn the hidden layer from lots of unlabelled data,
+
+125
+00:06:27.493 --> 00:06:30.003
+then use the few labels you have to train the outputs.
+
+126
+00:06:30.973 --> 00:06:34.843
+Which raises the question: how do you train a hidden layer without
+
+127
+00:06:34.973 --> 00:06:35.123
+labels?
+
+128
+00:06:37.833 --> 00:06:41.023
+One answer: make the input its own target.
+
+129
+00:06:41.993 --> 00:06:44.783
+An autoencoder has as many outputs as inputs,
+
+130
+00:06:45.473 --> 00:06:47.583
+and it's trained to reproduce its input.
+
+131
+00:06:48.313 --> 00:06:51.823
+The catch is the middle: fewer hidden units than inputs.
+
+132
+00:06:52.873 --> 00:06:56.823
+The first half, the encoder, has to squeeze each input into a
+
+133
+00:06:56.873 --> 00:06:59.343
+short code, and the second half, the decoder,
+
+134
+00:07:00.233 --> 00:07:02.223
+has to rebuild the input from that code.
+
+135
+00:07:03.113 --> 00:07:07.063
+Training minimises the reconstruction error, and no labels are needed.
+
+136
+00:07:07.673 --> 00:07:09.583
+The code in the middle is the learned representation.
+
+137
+00:07:11.300 --> 00:07:12.090
+What does it learn?
+
+138
+00:07:12.900 --> 00:07:16.890
+Take the simplest case: linear units, sixty four pixels in,
+
+139
+00:07:17.300 --> 00:07:21.530
+two hidden units, sixty four out, trained by gradient descent on the
+
+140
+00:07:21.460 --> 00:07:22.010
+digit images.
+
+141
+00:07:22.740 --> 00:07:26.410
+Its reconstruction error comes out at three point three five nine per
+
+142
+00:07:26.500 --> 00:07:26.650
+image.
+
+143
+00:07:27.300 --> 00:07:32.090
+Principal component analysis, keeping two components, gives three point three five nine
+
+144
+00:07:32.100 --> 00:07:32.490
+as well.
+
+145
+00:07:33.060 --> 00:07:35.690
+And the plane its codes span is the principal plane:
+
+146
+00:07:36.340 --> 00:07:39.290
+the angles between the two planes are a few hundredths of a
+
+147
+00:07:39.220 --> 00:07:40.730
+degree, and under two degrees.
+
+148
+00:07:41.540 --> 00:07:45.370
+A linear autoencoder rediscovers principal component analysis.
+
+149
+00:07:46.500 --> 00:07:46.970
+Your turn.
+
+150
+00:07:47.780 --> 00:07:51.210
+So are its two hidden units the first two principal components?
+
+151
+00:07:55.904 --> 00:07:56.294
+Not necessarily.
+
+152
+00:07:57.424 --> 00:08:00.054
+The autoencoder only cares about the plane,
+
+153
+00:08:00.384 --> 00:08:04.414
+since any two directions that span it reconstruct equally well.
+
+154
+00:08:04.784 --> 00:08:06.854
+Ours came out at right angles to each other,
+
+155
+00:08:07.371 --> 00:08:10.454
+but turned twenty three point six degrees from the principal components,
+
+156
+00:08:11.344 --> 00:08:12.774
+and in no particular order.
+
+157
+00:08:13.557 --> 00:08:14.614
+The plane is the same.
+
+158
+00:08:15.344 --> 00:08:16.454
+The axes are not.
+
+159
+00:08:17.500 --> 00:08:22.530
+With nonlinear units, and more layers, an autoencoder can follow curved structure
+
+160
+00:08:22.940 --> 00:08:23.810
+that a plane can't.
+
+161
+00:08:24.700 --> 00:08:28.930
+A denoising autoencoder gets a noisy input and must output the clean
+
+162
+00:08:29.020 --> 00:08:31.210
+one, so it has to learn what's signal.
+
+163
+00:08:31.900 --> 00:08:34.610
+A sparse autoencoder can have many hidden units,
+
+164
+00:08:35.140 --> 00:08:37.570
+but only a few may be active for any one input.
+
+165
+00:08:38.460 --> 00:08:40.290
+And a network can learn a map directly:
+
+166
+00:08:41.180 --> 00:08:44.530
+train it so that the distances between its outputs match the distances
+
+167
+00:08:45.020 --> 00:08:47.290
+between the inputs, as in Sammon mapping,
+
+168
+00:08:47.740 --> 00:08:49.250
+and the output is the map.
+
+169
+00:08:51.700 --> 00:08:52.170
+Now words.
+
+170
+00:08:53.380 --> 00:08:56.330
+The simplest way to feed a word to a network is a
+
+171
+00:08:56.380 --> 00:08:58.450
+one-hot vector: as long as the vocabulary,
+
+172
+00:08:59.500 --> 00:09:03.770
+maybe tens of thousands of entries, all zero except a one in
+
+173
+00:09:03.740 --> 00:09:04.570
+the word's own position.
+
+174
+00:09:05.540 --> 00:09:09.370
+The trouble is that every two words differ in exactly two places.
+
+175
+00:09:10.340 --> 00:09:13.370
+Cat is exactly as far from dog as from seventeen.
+
+176
+00:09:14.420 --> 00:09:16.250
+The encoding says nothing about meaning.
+
+177
+00:09:16.980 --> 00:09:19.850
+We'd like short vectors where similar words are close.
+
+178
+00:09:20.900 --> 00:09:24.330
+The idea: a word is known by the company it keeps.
+
+179
+00:09:25.220 --> 00:09:29.130
+Take a sentence: protesters in Paris clash with the French police.
+
+180
+00:09:30.180 --> 00:09:34.090
+Focus on one word, Paris, and treat the others as its context.
+
+181
+00:09:35.140 --> 00:09:38.570
+The continuous bag of words model averages the context words,
+
+182
+00:09:39.060 --> 00:09:41.450
+and predicts the centre word: from protesters,
+
+183
+00:09:42.500 --> 00:09:45.290
+in, clash and the rest, predict Paris.
+
+184
+00:09:46.260 --> 00:09:48.090
+The skip-gram model goes the other way:
+
+185
+00:09:48.660 --> 00:09:51.530
+from Paris, predict each context word in turn.
+
+186
+00:09:52.260 --> 00:09:55.930
+Each pair of centre word and context word is one training example.
+
+187
+00:09:57.300 --> 00:09:57.770
+Your turn.
+
+188
+00:09:58.420 --> 00:10:01.690
+Now put police at the centre, and let the window cover the
+
+189
+00:10:01.740 --> 00:10:02.090
+whole sentence.
+
+190
+00:10:03.140 --> 00:10:05.610
+How many skip-gram training pairs does that give?
+
+191
+00:10:09.891 --> 00:10:10.041
+Seven.
+
+192
+00:10:11.131 --> 00:10:13.641
+Police, paired with each of the other seven words:
+
+193
+00:10:14.531 --> 00:10:19.041
+police and protesters, police and in, police and Paris,
+
+194
+00:10:19.571 --> 00:10:22.241
+and so on, down to police and the.
+
+195
+00:10:23.167 --> 00:10:23.797
+Here's the network.
+
+196
+00:10:24.607 --> 00:10:27.317
+The input is a one-hot word, d entries.
+
+197
+00:10:28.287 --> 00:10:30.117
+The hidden layer has a few hundred units,
+
+198
+00:10:30.607 --> 00:10:32.037
+and they're linear: no sigmoid.
+
+199
+00:10:33.087 --> 00:10:35.957
+The output is a softmax over all d words.
+
+200
+00:10:36.847 --> 00:10:40.517
+Since the input is one-hot, the hidden values are just one row
+
+201
+00:10:40.647 --> 00:10:41.637
+of the first-layer weights.
+
+202
+00:10:42.447 --> 00:10:43.957
+That row is the word's vector.
+
+203
+00:10:44.847 --> 00:10:46.077
+A few tricks make it practical.
+
+204
+00:10:47.007 --> 00:10:50.597
+Very frequent words, like the, are skipped some of the time.
+
+205
+00:10:51.327 --> 00:10:54.597
+Nearer context words are sampled more often than distant ones.
+
+206
+00:10:55.247 --> 00:10:57.597
+And instead of a softmax over the entire vocabulary,
+
+207
+00:10:58.687 --> 00:11:01.557
+negative sampling trains a handful of two-class problems:
+
+208
+00:11:02.327 --> 00:11:05.197
+the true context word against a few random words.
+
+209
+00:11:06.233 --> 00:11:08.463
+Why do similar words get similar vectors?
+
+210
+00:11:09.513 --> 00:11:12.903
+Two words that appear in the same contexts have to predict the
+
+211
+00:11:12.953 --> 00:11:16.783
+same neighbours, so training pushes their vectors to the same place.
+
+212
+00:11:17.913 --> 00:11:22.743
+Here's a small experiment: four hundred made-up sentences about five cities and
+
+213
+00:11:22.713 --> 00:11:25.983
+their languages, a skip-gram network with eight hidden units,
+
+214
+00:11:26.633 --> 00:11:28.383
+and the word vectors drawn in two dimensions.
+
+215
+00:11:29.433 --> 00:11:32.583
+The cities form one cluster, and the language words another.
+
+216
+00:11:33.273 --> 00:11:35.663
+A toy this small shows little more than that.
+
+217
+00:11:36.313 --> 00:11:38.223
+Finer structure needs far more text.
+
+218
+00:11:39.367 --> 00:11:41.517
+In networks trained on billions of words,
+
+219
+00:11:42.007 --> 00:11:44.717
+this goes further: directions carry relations.
+
+220
+00:11:45.927 --> 00:11:48.237
+Take the vector for French, subtract Paris,
+
+221
+00:11:48.727 --> 00:11:52.157
+and add London, and the nearest word vector is typically English.
+
+222
+00:11:53.047 --> 00:11:56.197
+The step from a capital to its language is roughly the same
+
+223
+00:11:56.247 --> 00:11:57.197
+arrow every time.
+
+224
+00:11:58.007 --> 00:12:01.117
+Nobody told the network what a capital or a language is.
+
+225
+00:12:01.847 --> 00:12:03.997
+The relation came out of the contexts alone.
+
+226
+00:12:05.200 --> 00:12:07.430
+Notice the trick, shared with the autoencoder.
+
+227
+00:12:08.640 --> 00:12:11.190
+There are no labels, so the method makes some up:
+
+228
+00:12:11.760 --> 00:12:14.710
+reproduce the input, or predict a word's neighbours.
+
+229
+00:12:15.600 --> 00:12:17.030
+Nobody cares about those predictions.
+
+230
+00:12:17.960 --> 00:12:19.670
+What we keep is the hidden layer:
+
+231
+00:12:20.200 --> 00:12:23.510
+the representation the network had to build in order to make them.
+
+232
+00:12:25.900 --> 00:12:29.890
+So: more hidden units and longer training both add complexity,
+
+233
+00:12:30.940 --> 00:12:32.930
+and both are chosen on validation data.
+
+234
+00:12:33.740 --> 00:12:36.370
+The hidden layer is a learned set of basis functions:
+
+235
+00:12:37.140 --> 00:12:39.250
+a new space where the task gets easy.
+
+236
+00:12:40.140 --> 00:12:42.210
+And that space can be learned without labels,
+
+237
+00:12:42.620 --> 00:12:45.810
+by reproducing the input, or by predicting a word's neighbours.
+
+238
+00:12:46.780 --> 00:12:48.770
+What the middle learns is a representation.
+

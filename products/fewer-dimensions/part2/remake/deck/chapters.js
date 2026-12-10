@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"Feature embedding","t":63.57},{"name":"Factor analysis","t":265.07},{"name":"SVD and matrix factorisation","t":542.7},{"name":"Multidimensional scaling","t":695.17},{"name":"Outro","t":911.43}];

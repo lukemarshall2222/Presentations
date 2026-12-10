@@ -1,0 +1,1238 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.390
+Here is a tree that predicts whether customers renew a subscription.
+
+2
+00:00:04.520 --> 00:00:06.750
+The data is made up: two hundred customers,
+
+3
+00:00:07.520 --> 00:00:09.310
+with how many months they've been a customer,
+
+4
+00:00:09.880 --> 00:00:13.030
+how many support calls they've made, and which plan they're on.
+
+5
+00:00:13.760 --> 00:00:16.670
+Each leaf holds the share of customers reaching it who renewed.
+
+6
+00:00:17.720 --> 00:00:19.110
+Now read one path aloud.
+
+7
+00:00:20.040 --> 00:00:22.190
+More than 18.5 months as a customer,
+
+8
+00:00:22.880 --> 00:00:25.950
+and on plan A: seventy-seven percent renew.
+
+9
+00:00:26.840 --> 00:00:26.990
+Another.
+
+10
+00:00:27.800 --> 00:00:31.550
+18.5 months or less, and three or more support calls:
+
+11
+00:00:32.280 --> 00:00:33.390
+only twenty-nine percent.
+
+12
+00:00:34.600 --> 00:00:37.390
+Every path from the root to a leaf is one sentence.
+
+13
+00:00:38.280 --> 00:00:41.070
+Which means the whole tree can be written down as a list
+
+14
+00:00:41.200 --> 00:00:41.470
+of rules.
+
+15
+00:00:42.767 --> 00:00:43.957
+Branches Into Rules.
+
+16
+00:00:45.327 --> 00:00:49.117
+First, turning a tree into rules, and why that's useful.
+
+17
+00:00:49.967 --> 00:00:52.677
+Then a way to learn rules directly from data,
+
+18
+00:00:53.327 --> 00:00:55.957
+one rule at a time, without growing a tree at all.
+
+19
+00:00:56.607 --> 00:01:00.437
+And finally, trees whose questions look at several inputs at once,
+
+20
+00:01:00.927 --> 00:01:02.997
+so the splits can slant and curve.
+
+21
+00:01:05.467 --> 00:01:07.377
+Notice which inputs the tree uses.
+
+22
+00:01:08.427 --> 00:01:11.777
+Suppose the records also held each customer's age and region.
+
+23
+00:01:12.587 --> 00:01:15.457
+The tree never asks about them: growing it,
+
+24
+00:01:15.787 --> 00:01:18.577
+no question on age or region ever beat the others.
+
+25
+00:01:19.387 --> 00:01:22.177
+So a univariate tree does its own feature selection.
+
+26
+00:01:23.227 --> 00:01:24.657
+And position carries meaning.
+
+27
+00:01:25.467 --> 00:01:27.777
+The question at the root applies to every customer;
+
+28
+00:01:28.667 --> 00:01:30.657
+one deep down applies to a few.
+
+29
+00:01:31.387 --> 00:01:33.617
+Inputs tested near the root matter more,
+
+30
+00:01:34.107 --> 00:01:35.297
+across the data as a whole.
+
+31
+00:01:36.027 --> 00:01:38.497
+You can use that directly: grow a tree,
+
+32
+00:01:38.907 --> 00:01:40.657
+keep just the inputs it asked about,
+
+33
+00:01:41.067 --> 00:01:42.977
+and hand those to a different learning method.
+
+34
+00:01:44.033 --> 00:01:48.023
+Each path is a conjunction: all of its tests must hold to
+
+35
+00:01:48.073 --> 00:01:48.583
+reach the leaf.
+
+36
+00:01:49.313 --> 00:01:51.463
+So write each one as an if-then rule.
+
+37
+00:01:52.113 --> 00:01:55.383
+If months is above 18.5 and the plan is A,
+
+38
+00:01:55.953 --> 00:01:56.983
+then y is 0.77.
+
+39
+00:01:58.953 --> 00:02:02.903
+Five leaves, five rules: together they're called a rule base.
+
+40
+00:02:03.633 --> 00:02:05.543
+Anyone who knows the business can read it,
+
+41
+00:02:05.913 --> 00:02:07.303
+check it, and argue with it.
+
+42
+00:02:07.873 --> 00:02:10.583
+The rules show what matters: tenure first;
+
+43
+00:02:11.473 --> 00:02:14.903
+among long-standing customers, the plan; among newer ones,
+
+44
+00:02:15.313 --> 00:02:15.943
+support calls.
+
+45
+00:02:16.833 --> 00:02:19.623
+For each rule you can also count the share of training data
+
+46
+00:02:19.793 --> 00:02:21.183
+it covers, its support.
+
+47
+00:02:21.873 --> 00:02:24.503
+Rule two covers fifty-four of the two hundred customers,
+
+48
+00:02:25.313 --> 00:02:25.463
+0.27.
+
+49
+00:02:27.073 --> 00:02:29.783
+For rules from a tree, the supports add up to one,
+
+50
+00:02:30.273 --> 00:02:32.743
+because every customer follows exactly one path.
+
+51
+00:02:33.900 --> 00:02:37.250
+For classification, several leaves can carry the same class.
+
+52
+00:02:38.460 --> 00:02:40.930
+Here's a two-question tree on seventeen points:
+
+53
+00:02:41.940 --> 00:02:45.490
+is x one at most 4.2, and if not,
+
+54
+00:02:46.100 --> 00:02:47.890
+is x two at most 4.55?
+
+55
+00:02:49.980 --> 00:02:53.970
+Three leaves, so three rules, and two of them say circle.
+
+56
+00:02:54.940 --> 00:02:56.290
+Combine those with an or.
+
+57
+00:02:57.100 --> 00:02:58.690
+If x one is at most 4.2,
+
+58
+00:02:59.820 --> 00:03:03.970
+or x one is above 4.2 and x two is at most
+
+59
+00:03:04.140 --> 00:03:06.450
+4.55, then circle.
+
+60
+00:03:07.500 --> 00:03:10.930
+The circle class is the union of two boxes that touch only
+
+61
+00:03:11.100 --> 00:03:11.490
+at a corner.
+
+62
+00:03:12.380 --> 00:03:14.370
+A class doesn't need one tidy description:
+
+63
+00:03:15.220 --> 00:03:17.730
+it can be several patches, even separate ones.
+
+64
+00:03:18.700 --> 00:03:21.690
+Rules can also be pruned, one at a time.
+
+65
+00:03:22.380 --> 00:03:26.130
+Pruning a subtree removes the same condition from several rules at once.
+
+66
+00:03:26.860 --> 00:03:29.170
+But you can drop a condition from just one rule.
+
+67
+00:03:29.980 --> 00:03:30.690
+Take rule one.
+
+68
+00:03:31.500 --> 00:03:35.410
+Plan A customers renew at seventy-seven percent if they've been around more
+
+69
+00:03:35.420 --> 00:03:39.170
+than 18.5 months, and at sixty-eight percent if they haven't.
+
+70
+00:03:39.980 --> 00:03:41.770
+If that difference isn't worth a test,
+
+71
+00:03:42.220 --> 00:03:44.850
+drop the months condition: if the plan is A,
+
+72
+00:03:45.260 --> 00:03:50.570
+then y is 0.73, the rate over all sixty-four plan A customers.
+
+73
+00:03:51.340 --> 00:03:53.650
+The price: the rules may now overlap.
+
+74
+00:03:54.620 --> 00:03:58.210
+A plan A customer of ten months with four support calls matches
+
+75
+00:03:58.460 --> 00:03:59.970
+this rule and rule four.
+
+76
+00:04:00.700 --> 00:04:03.690
+A pruned rule base can no longer be drawn as a tree.
+
+77
+00:04:06.033 --> 00:04:08.783
+You can also skip the tree and learn rules directly.
+
+78
+00:04:09.553 --> 00:04:12.743
+With two classes, call one positive and one negative.
+
+79
+00:04:13.553 --> 00:04:16.703
+Grow a single rule by adding conditions one at a time:
+
+80
+00:04:17.233 --> 00:04:18.103
+that's the inner loop.
+
+81
+00:04:18.673 --> 00:04:20.503
+Prune it, add it to the rule base,
+
+82
+00:04:20.913 --> 00:04:23.183
+then remove every training example it covers,
+
+83
+00:04:23.553 --> 00:04:25.303
+and start the next rule on what's left.
+
+84
+00:04:25.953 --> 00:04:29.543
+That's the outer loop, and the whole scheme is called sequential covering.
+
+85
+00:04:30.433 --> 00:04:33.383
+Both loops are greedy, so nothing is guaranteed optimal.
+
+86
+00:04:34.193 --> 00:04:36.343
+The difference from a tree is the search order.
+
+87
+00:04:36.913 --> 00:04:39.863
+A tree grows breadth first, all its paths together.
+
+88
+00:04:40.673 --> 00:04:43.303
+Rule learning goes depth first: one path,
+
+89
+00:04:43.873 --> 00:04:45.503
+all the way down, then the next.
+
+90
+00:04:46.033 --> 00:04:48.743
+Any example that no rule covers is called negative.
+
+91
+00:04:49.553 --> 00:04:51.783
+The best-known learner of this kind is Ripper.
+
+92
+00:04:52.933 --> 00:04:54.283
+Here it is on real numbers.
+
+93
+00:04:55.173 --> 00:04:59.483
+Seventy points: twenty positives, in green, and fifty negatives.
+
+94
+00:05:00.453 --> 00:05:04.443
+The first rule grows three conditions: x one at most 4.43,
+
+95
+00:05:05.973 --> 00:05:10.123
+x two above 5.73, and x one above 0.77.
+
+96
+00:05:11.973 --> 00:05:14.283
+It covers fourteen positives and no negatives.
+
+97
+00:05:15.293 --> 00:05:16.563
+Those fourteen are removed.
+
+98
+00:05:17.373 --> 00:05:19.883
+Six positives remain, with all fifty negatives.
+
+99
+00:05:21.013 --> 00:05:24.043
+The second rule needs four conditions to box in the other patch,
+
+100
+00:05:24.480 --> 00:05:25.563
+and covers the last six.
+
+101
+00:05:26.373 --> 00:05:29.003
+No positives left, so the rule base is done:
+
+102
+00:05:29.653 --> 00:05:32.283
+two rules, and anything they don't cover is negative.
+
+103
+00:05:33.253 --> 00:05:36.003
+Each condition was the best one available at its step.
+
+104
+00:05:36.573 --> 00:05:39.083
+The next question is: best by what measure?
+
+105
+00:05:40.233 --> 00:05:43.663
+Ripper scores a candidate condition with the gain from an older learner
+
+106
+00:05:43.913 --> 00:05:44.463
+called Foil.
+
+107
+00:05:45.273 --> 00:05:48.703
+Say the rule covers N examples, N plus of them positive.
+
+108
+00:05:49.673 --> 00:05:53.063
+Minus log two of N plus over N is the number of
+
+109
+00:05:53.033 --> 00:05:55.743
+bits it takes to say that a covered example is positive.
+
+110
+00:05:56.553 --> 00:05:58.943
+Adding a condition changes that to the new counts,
+
+111
+00:05:59.433 --> 00:05:59.743
+with primes.
+
+112
+00:06:00.553 --> 00:06:02.543
+The gain is the bits saved per positive,
+
+113
+00:06:03.273 --> 00:06:06.303
+times s, the number of positives the rule still covers.
+
+114
+00:06:06.953 --> 00:06:10.623
+So it rewards purity, but only if the rule keeps its positives.
+
+115
+00:06:11.673 --> 00:06:13.903
+Rule one started from all seventy points,
+
+116
+00:06:14.473 --> 00:06:15.023
+twenty positive.
+
+117
+00:06:15.673 --> 00:06:18.383
+The best first condition, x one at most 4.43,
+
+118
+00:06:19.673 --> 00:06:23.183
+kept fourteen positives among thirty-two: a gain of 8.61.
+
+119
+00:06:24.553 --> 00:06:28.703
+The next, x two above 5.73, cut the count to seventeen:
+
+120
+00:06:29.593 --> 00:06:30.143
+gain 12.78.
+
+121
+00:06:31.553 --> 00:06:33.583
+The last left fourteen out of fourteen.
+
+122
+00:06:34.393 --> 00:06:36.943
+No negatives covered, so the rule stops growing.
+
+123
+00:06:38.100 --> 00:06:38.570
+Your turn.
+
+124
+00:06:39.380 --> 00:06:42.410
+A rule covers sixteen examples, eight of them positive.
+
+125
+00:06:43.460 --> 00:06:46.730
+Condition A would leave four covered, all four positive.
+
+126
+00:06:47.700 --> 00:06:50.650
+Condition B would leave eight covered, six positive.
+
+127
+00:06:51.620 --> 00:06:52.730
+Which has the higher gain?
+
+128
+00:06:54.020 --> 00:06:56.570
+Log two of three quarters is minus 0.415.
+
+129
+00:07:02.289 --> 00:07:03.079
+Condition A.
+
+130
+00:07:04.089 --> 00:07:07.999
+Before, half are positive, and log two of a half is minus
+
+131
+00:07:08.129 --> 00:07:08.279
+one.
+
+132
+00:07:09.089 --> 00:07:13.279
+After A, all are positive: log two of one is zero.
+
+133
+00:07:13.729 --> 00:07:16.039
+That's one bit gained, times four positives:
+
+134
+00:07:16.889 --> 00:07:17.039
+4.0.
+
+135
+00:07:18.369 --> 00:07:22.359
+B gains 0.585 bits, times six positives:
+
+136
+00:07:23.009 --> 00:07:23.159
+3.51.
+
+137
+00:07:24.689 --> 00:07:28.919
+Here purity wins, narrowly, even though B keeps more positives.
+
+138
+00:07:30.300 --> 00:07:34.290
+Growing until no negatives are covered fits the training data too closely,
+
+139
+00:07:35.140 --> 00:07:36.370
+just as a full tree does.
+
+140
+00:07:37.020 --> 00:07:39.290
+So each rule is pruned straight away,
+
+141
+00:07:39.660 --> 00:07:41.290
+on data it wasn't grown on.
+
+142
+00:07:42.140 --> 00:07:45.490
+Ripper uses two thirds of the data to grow and keeps one
+
+143
+00:07:45.580 --> 00:07:46.290
+third for pruning.
+
+144
+00:07:47.180 --> 00:07:50.610
+Pruning deletes conditions from the end: the last one added,
+
+145
+00:07:50.940 --> 00:07:52.610
+then the last two, and so on.
+
+146
+00:07:53.420 --> 00:07:56.610
+Each shorter version is scored on the pruning set by the rule
+
+147
+00:07:56.780 --> 00:08:00.290
+value metric: p minus n, over p plus n,
+
+148
+00:08:00.860 --> 00:08:03.410
+where p counts the pruning examples it gets right,
+
+149
+00:08:04.020 --> 00:08:06.770
+true positives, and n the ones it gets wrong,
+
+150
+00:08:07.340 --> 00:08:07.810
+false positives.
+
+151
+00:08:08.780 --> 00:08:10.850
+The version with the highest value is kept.
+
+152
+00:08:11.900 --> 00:08:12.450
+Your turn.
+
+153
+00:08:13.100 --> 00:08:17.010
+On the pruning set, a rule gets six examples right and two
+
+154
+00:08:17.100 --> 00:08:17.250
+wrong.
+
+155
+00:08:18.060 --> 00:08:21.970
+Without its last condition it gets ten right and still two wrong.
+
+156
+00:08:22.780 --> 00:08:24.530
+Keep the condition, or drop it?
+
+157
+00:08:28.723 --> 00:08:29.193
+Drop it.
+
+158
+00:08:29.843 --> 00:08:33.433
+With the condition, six minus two over eight is 0.5.
+
+159
+00:08:35.203 --> 00:08:38.193
+Without, ten minus two over twelve is 0.67.
+
+160
+00:08:40.003 --> 00:08:43.513
+The shorter rule catches four more positives at no extra cost.
+
+161
+00:08:44.733 --> 00:08:46.163
+When should the outer loop stop?
+
+162
+00:08:47.053 --> 00:08:50.643
+With noisy data, a late rule may just memorise a few odd
+
+163
+00:08:50.653 --> 00:08:50.803
+examples.
+
+164
+00:08:52.013 --> 00:08:56.003
+Ripper uses description length: the bits needed to write down the rules,
+
+165
+00:08:56.533 --> 00:08:59.243
+plus the bits to list the training examples they get wrong.
+
+166
+00:08:59.933 --> 00:09:01.523
+Early rules shorten that a lot.
+
+167
+00:09:02.253 --> 00:09:04.243
+Later ones add more than they save.
+
+168
+00:09:04.973 --> 00:09:08.723
+Ripper stops once the description is more than sixty-four bits longer than
+
+169
+00:09:08.693 --> 00:09:09.603
+the best so far.
+
+170
+00:09:10.413 --> 00:09:12.003
+Then it walks back through the rules,
+
+171
+00:09:12.653 --> 00:09:16.683
+last first, and deletes any rule whose removal doesn't make the description
+
+172
+00:09:16.893 --> 00:09:17.043
+longer.
+
+173
+00:09:18.413 --> 00:09:21.843
+Finally, each rule gets two challengers: a replacement,
+
+174
+00:09:22.253 --> 00:09:24.723
+grown from scratch and pruned, and a revision,
+
+175
+00:09:25.133 --> 00:09:27.123
+grown further from the rule itself and pruned.
+
+176
+00:09:27.933 --> 00:09:30.723
+Whichever of the three gives the shortest description stays.
+
+177
+00:09:31.693 --> 00:09:33.203
+That pass is usually done twice.
+
+178
+00:09:34.433 --> 00:09:38.103
+With more than two classes, Ripper sorts them by how common they
+
+179
+00:09:38.113 --> 00:09:39.463
+are, rarest first.
+
+180
+00:09:40.193 --> 00:09:42.183
+It learns rules for the rarest class,
+
+181
+00:09:42.513 --> 00:09:46.023
+treating every other class as negative, and removes those examples.
+
+182
+00:09:46.913 --> 00:09:49.943
+Then it learns the next rarest against everything still left.
+
+183
+00:09:50.913 --> 00:09:52.743
+When only the most common class remains,
+
+184
+00:09:53.273 --> 00:09:54.743
+it gets no rules of its own:
+
+185
+00:09:55.313 --> 00:09:58.583
+it becomes the default, the answer whenever no rule fires.
+
+186
+00:09:59.713 --> 00:10:03.063
+The whole procedure costs on the order of N log squared N
+
+187
+00:10:03.233 --> 00:10:07.383
+for N training examples, so it scales to very large training sets.
+
+188
+00:10:08.533 --> 00:10:13.283
+Every rule so far is propositional: it tests values of one example.
+
+189
+00:10:14.053 --> 00:10:16.363
+A richer kind uses variables and predicates,
+
+190
+00:10:17.333 --> 00:10:21.003
+functions that return true or false, so a rule can state relations
+
+191
+00:10:21.373 --> 00:10:21.923
+between things.
+
+192
+00:10:22.533 --> 00:10:25.643
+If Father of x and y, and Female of y,
+
+193
+00:10:26.213 --> 00:10:27.803
+then Daughter of y and x.
+
+194
+00:10:28.533 --> 00:10:32.363
+Read Father of x, y as: x is the father of y.
+
+195
+00:10:33.173 --> 00:10:35.483
+Giving the variables values is called binding.
+
+196
+00:10:36.373 --> 00:10:38.523
+With the facts Tom is the father of Ann,
+
+197
+00:10:39.093 --> 00:10:41.723
+Tom is the father of Bob, and Ann is female,
+
+198
+00:10:42.413 --> 00:10:46.683
+the binding x is Tom, y is Ann satisfies the conditions,
+
+199
+00:10:47.493 --> 00:10:49.083
+so Ann is a daughter of Tom.
+
+200
+00:10:49.813 --> 00:10:53.563
+With y as Bob, Female fails, and the rule says nothing.
+
+201
+00:10:54.453 --> 00:10:57.323
+Such rules are programs in a logic language like Prolog,
+
+202
+00:10:58.053 --> 00:11:00.523
+and learning them is called inductive logic programming.
+
+203
+00:11:01.573 --> 00:11:03.483
+Foil learns them with the same two loops,
+
+204
+00:11:04.173 --> 00:11:07.963
+adding one predicate at a time and counting positive and negative bindings.
+
+205
+00:11:10.733 --> 00:11:13.443
+So far every question has tested one input.
+
+206
+00:11:14.333 --> 00:11:17.523
+A multivariate node tests a weighted sum of all of them:
+
+207
+00:11:18.293 --> 00:11:22.163
+is w transpose x plus w zero greater than zero?
+
+208
+00:11:22.893 --> 00:11:24.563
+That's a hyperplane at any angle.
+
+209
+00:11:25.373 --> 00:11:28.563
+Here are a hundred points whose classes are divided by a diagonal.
+
+210
+00:11:29.533 --> 00:11:32.483
+A univariate tree can only cut parallel to the axes,
+
+211
+00:11:33.293 --> 00:11:35.123
+so it builds a staircase along the diagonal:
+
+212
+00:11:36.133 --> 00:11:39.443
+grown to purity, it needs eight questions and nine leaves,
+
+213
+00:11:40.053 --> 00:11:42.163
+and the steps still only approximate the boundary.
+
+214
+00:11:43.053 --> 00:11:47.363
+A single linear node, is x two minus x one minus 0.3
+
+215
+00:11:48.253 --> 00:11:52.243
+greater than zero, separates them with one question and no errors.
+
+216
+00:11:53.053 --> 00:11:56.723
+The univariate node is just the special case where every weight but
+
+217
+00:11:56.813 --> 00:11:57.603
+one is zero.
+
+218
+00:11:58.733 --> 00:12:01.443
+The flexibility has a price: the search.
+
+219
+00:12:02.413 --> 00:12:04.883
+A univariate node has d possible directions,
+
+220
+00:12:05.813 --> 00:12:10.163
+one per input, and N m minus one useful thresholds on each,
+
+221
+00:12:10.733 --> 00:12:12.243
+so you can simply try them all.
+
+222
+00:12:12.893 --> 00:12:16.163
+A linear node can split N m points in up to two
+
+223
+00:12:16.253 --> 00:12:19.203
+to the d times N m choose d distinct ways.
+
+224
+00:12:20.013 --> 00:12:21.523
+With a hundred points and two inputs,
+
+225
+00:12:22.253 --> 00:12:26.323
+that's 198 univariate candidates against 19,800 hyperplanes.
+
+226
+00:12:28.733 --> 00:12:32.603
+With ten inputs, 990 against about ten to the sixteen.
+
+227
+00:12:33.453 --> 00:12:34.963
+Exhaustive search is out.
+
+228
+00:12:35.933 --> 00:12:37.843
+So linear nodes are found by heuristics.
+
+229
+00:12:38.893 --> 00:12:42.403
+A multivariate version of CART tunes one weight at a time to
+
+230
+00:12:42.533 --> 00:12:45.603
+reduce impurity, after first choosing a subset of inputs.
+
+231
+00:12:46.573 --> 00:12:48.323
+OC1 extends that search.
+
+232
+00:12:49.133 --> 00:12:52.483
+Others split the classes into two groups and fit the line with
+
+233
+00:12:52.573 --> 00:12:57.363
+linear discriminant analysis, or train it directly to minimise classification error.
+
+234
+00:12:58.433 --> 00:12:58.823
+Your turn.
+
+235
+00:12:59.073 --> 00:13:02.743
+A node holds a hundred points with five numeric inputs,
+
+236
+00:13:03.513 --> 00:13:04.343
+all values distinct.
+
+237
+00:13:05.393 --> 00:13:07.943
+How many univariate splits does it need to try?
+
+238
+00:13:12.461 --> 00:13:13.331
+Four hundred ninety-five.
+
+239
+00:13:14.541 --> 00:13:19.851
+Each input gives ninety-nine thresholds, one between each pair of neighbouring values,
+
+240
+00:13:20.221 --> 00:13:21.251
+and there are five inputs.
+
+241
+00:13:22.700 --> 00:13:24.050
+And the test needn't be straight.
+
+242
+00:13:24.780 --> 00:13:27.210
+A quadratic node adds products of inputs:
+
+243
+00:13:27.820 --> 00:13:31.250
+x transpose W x, plus w transpose x,
+
+244
+00:13:31.740 --> 00:13:33.730
+plus w zero, greater than zero.
+
+245
+00:13:34.460 --> 00:13:36.530
+Its boundary can be an ellipse, a parabola,
+
+246
+00:13:37.180 --> 00:13:37.810
+a pair of lines.
+
+247
+00:13:38.620 --> 00:13:42.610
+A sphere node asks whether the input lies within distance alpha of
+
+248
+00:13:42.620 --> 00:13:43.330
+a centre c.
+
+249
+00:13:43.980 --> 00:13:46.050
+Or the node can be a small neural network,
+
+250
+00:13:46.740 --> 00:13:51.090
+a weighted sum of nonlinear functions, whose boundary can bend almost any
+
+251
+00:13:51.340 --> 00:13:51.490
+way.
+
+252
+00:13:52.060 --> 00:13:54.530
+Each step up makes a single node more flexible.
+
+253
+00:13:55.900 --> 00:13:58.930
+So there's a trade-off between how complex each node is,
+
+254
+00:13:59.340 --> 00:14:02.330
+how many branches it has, and how big the tree gets.
+
+255
+00:14:03.020 --> 00:14:06.930
+Simple univariate nodes make large trees, but you can read them.
+
+256
+00:14:07.500 --> 00:14:10.290
+Complex nodes make small trees that are hard to interpret,
+
+257
+00:14:11.100 --> 00:14:13.410
+and they need more data: deep in the tree,
+
+258
+00:14:13.820 --> 00:14:16.170
+where few examples remain, they overfit.
+
+259
+00:14:17.020 --> 00:14:20.450
+Push it to the limit and one very complex root node separates
+
+260
+00:14:20.940 --> 00:14:23.210
+everything, but that's no longer a tree.
+
+261
+00:14:23.980 --> 00:14:28.450
+Many comparisons have found univariate trees accurate enough that the extra complexity
+
+262
+00:14:28.860 --> 00:14:29.410
+rarely pays.
+
+263
+00:14:30.700 --> 00:14:33.010
+An omnivariate tree chooses per node.
+
+264
+00:14:33.740 --> 00:14:37.410
+At each node it trains candidates of each type and compares them
+
+265
+00:14:37.420 --> 00:14:39.730
+on validation data with a statistical test,
+
+266
+00:14:40.380 --> 00:14:44.050
+taking the simpler one unless a more complex one is significantly better.
+
+267
+00:14:44.860 --> 00:14:47.490
+In practice, complex nodes win near the root,
+
+268
+00:14:47.900 --> 00:14:50.090
+where the problem is hardest and the data is plentiful,
+
+269
+00:14:50.940 --> 00:14:52.690
+and simple nodes win near the leaves.
+
+270
+00:14:53.540 --> 00:14:56.530
+Since nodes multiply with depth, most stay univariate.
+
+271
+00:14:59.467 --> 00:15:01.297
+Where do trees sit among other methods?
+
+272
+00:15:02.347 --> 00:15:05.937
+Like nearest neighbours and kernel estimates, a tree is nonparametric:
+
+273
+00:15:07.347 --> 00:15:08.897
+each leaf is a local bin.
+
+274
+00:15:09.627 --> 00:15:10.977
+But the bins can be any size,
+
+275
+00:15:11.507 --> 00:15:15.057
+and they're placed using the labels, by entropy or squared error,
+
+276
+00:15:15.627 --> 00:15:17.297
+not just by distance between inputs.
+
+277
+00:15:18.427 --> 00:15:20.577
+Finding the right bin takes a handful of comparisons,
+
+278
+00:15:21.427 --> 00:15:23.137
+and the model stores only the tree,
+
+279
+00:15:23.627 --> 00:15:24.577
+not the training data.
+
+280
+00:15:25.387 --> 00:15:27.377
+A class can have several separate descriptions.
+
+281
+00:15:28.427 --> 00:15:31.617
+Numeric and discrete inputs mix freely, with no conversion.
+
+282
+00:15:32.587 --> 00:15:35.217
+And a tree models the boundary between classes directly,
+
+283
+00:15:35.947 --> 00:15:38.417
+without first estimating how each class is distributed.
+
+284
+00:15:39.547 --> 00:15:42.137
+Trees are fast, often accurate, and readable,
+
+285
+00:15:42.747 --> 00:15:44.337
+which is why they're worth growing first,
+
+286
+00:15:44.867 --> 00:15:47.937
+as the benchmark any more complicated method has to beat.
+
+287
+00:15:48.833 --> 00:15:50.663
+Two extensions build on all this.
+
+288
+00:15:51.473 --> 00:15:54.743
+In a soft tree, a node doesn't send an input down one
+
+289
+00:15:54.833 --> 00:15:54.983
+branch.
+
+290
+00:15:55.713 --> 00:15:58.583
+It sends it down every branch, each with a probability,
+
+291
+00:15:59.633 --> 00:16:01.623
+and the output averages all the leaves,
+
+292
+00:16:02.193 --> 00:16:04.103
+weighted by the probability of reaching them.
+
+293
+00:16:04.753 --> 00:16:07.303
+Here, seventy percent left to a leaf of 0.2,
+
+294
+00:16:08.673 --> 00:16:12.663
+thirty percent right to 0.9: the output is 0.41.
+
+295
+00:16:14.593 --> 00:16:16.823
+And instead of one tree, you can train many,
+
+296
+00:16:17.473 --> 00:16:20.423
+each on a random subset of the examples or of the inputs,
+
+297
+00:16:21.033 --> 00:16:22.023
+and combine their answers.
+
+298
+00:16:22.993 --> 00:16:27.543
+That's a decision forest, and it's usually noticeably more accurate than any
+
+299
+00:16:27.713 --> 00:16:28.743
+single tree in it.
+
+300
+00:16:30.967 --> 00:16:34.637
+So: every path through a tree is an if-then rule,
+
+301
+00:16:35.287 --> 00:16:37.517
+and a tree is a rule base you can read,
+
+302
+00:16:38.127 --> 00:16:38.797
+measure and prune.
+
+303
+00:16:39.847 --> 00:16:42.637
+Rules can also be grown directly, one at a time,
+
+304
+00:16:43.287 --> 00:16:45.957
+each covering some positives and clearing them away,
+
+305
+00:16:46.567 --> 00:16:50.197
+chosen by information gain and pruned on held-out data.
+
+306
+00:16:50.967 --> 00:16:53.677
+And a node can ask a slanted or curved question,
+
+307
+00:16:54.207 --> 00:16:56.957
+trading readability and data for a smaller tree,
+
+308
+00:16:57.687 --> 00:17:00.837
+a trade an omnivariate tree makes one node at a time.
+
+309
+00:17:01.847 --> 00:17:02.957
+Branches into rules.
+

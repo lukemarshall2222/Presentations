@@ -1,0 +1,1158 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.150
+Here are twenty measurements: some smooth trend,
+
+2
+00:00:03.760 --> 00:00:04.110
+plus noise.
+
+3
+00:00:05.000 --> 00:00:06.830
+You want a curve that predicts new measurements.
+
+4
+00:00:07.720 --> 00:00:11.190
+A straight line is easy, but it clearly misses the wave in
+
+5
+00:00:11.160 --> 00:00:11.390
+the data.
+
+6
+00:00:12.120 --> 00:00:15.310
+A polynomial of order eight chases nearly every point.
+
+7
+00:00:15.920 --> 00:00:20.110
+It looks wonderful on these twenty, and it swings wildly between and
+
+8
+00:00:20.120 --> 00:00:20.710
+beyond them.
+
+9
+00:00:21.240 --> 00:00:22.830
+Which would you trust with a new point?
+
+10
+00:00:23.760 --> 00:00:27.150
+Neither, it turns out, and the reason is the second half of
+
+11
+00:00:27.160 --> 00:00:27.470
+this video.
+
+12
+00:00:28.600 --> 00:00:31.630
+This is about putting estimated distributions to work.
+
+13
+00:00:32.480 --> 00:00:32.830
+Four stops.
+
+14
+00:00:33.640 --> 00:00:36.110
+Classifying, with one bell curve per class.
+
+15
+00:00:36.920 --> 00:00:40.830
+Regression, and why least squares falls out of a probability model.
+
+16
+00:00:41.520 --> 00:00:43.630
+The tug of war between bias and variance.
+
+17
+00:00:44.600 --> 00:00:48.590
+And finally, practical ways to choose how complex a model should be.
+
+18
+00:00:51.033 --> 00:00:51.743
+Start with classification.
+
+19
+00:00:52.553 --> 00:00:57.183
+Given an input x, Bayes' rule gives the probability of each class:
+
+20
+00:00:58.073 --> 00:00:59.983
+how likely x is under that class,
+
+21
+00:01:00.633 --> 00:01:04.143
+times how common the class is, divided by the same sum for
+
+22
+00:01:04.273 --> 00:01:04.623
+every class.
+
+23
+00:01:05.513 --> 00:01:09.383
+Since that denominator is shared, and log never changes which is bigger,
+
+24
+00:01:10.073 --> 00:01:11.823
+we can score each class with a discriminant:
+
+25
+00:01:12.793 --> 00:01:14.303
+the log of its density at x,
+
+26
+00:01:14.793 --> 00:01:16.023
+plus the log of its prior.
+
+27
+00:01:16.713 --> 00:01:18.543
+Choose the class with the largest score.
+
+28
+00:01:19.767 --> 00:01:20.357
+An example.
+
+29
+00:01:21.127 --> 00:01:25.277
+A car company sells three models, and pretend the only thing that
+
+30
+00:01:25.367 --> 00:01:28.237
+predicts which one a customer buys is their yearly income.
+
+31
+00:01:29.207 --> 00:01:32.517
+The prior of each class is the share of customers who buy
+
+32
+00:01:32.607 --> 00:01:32.957
+that car.
+
+33
+00:01:33.567 --> 00:01:36.797
+And within each class, assume income follows a bell curve,
+
+34
+00:01:37.247 --> 00:01:38.557
+with its own mean and variance.
+
+35
+00:01:39.607 --> 00:01:43.117
+Plug the Gaussian into the discriminant, and the score for class i
+
+36
+00:01:43.367 --> 00:01:46.877
+becomes: a constant, minus log sigma i,
+
+37
+00:01:47.447 --> 00:01:51.277
+minus the squared distance from that class's mean scaled by its variance,
+
+38
+00:01:52.087 --> 00:01:53.197
+plus the log prior.
+
+39
+00:01:54.433 --> 00:01:56.423
+In practice we don't know those means,
+
+40
+00:01:57.033 --> 00:01:58.103
+variances, or priors.
+
+41
+00:01:58.993 --> 00:02:02.983
+We have a labelled sample: incomes, each tagged with the car bought.
+
+42
+00:02:03.793 --> 00:02:06.583
+Use an indicator, r, for each class and example:
+
+43
+00:02:07.473 --> 00:02:10.023
+one if example t belongs to class i,
+
+44
+00:02:10.513 --> 00:02:11.383
+and zero otherwise.
+
+45
+00:02:12.433 --> 00:02:15.063
+Then each class gets the estimates we already know.
+
+46
+00:02:15.713 --> 00:02:18.343
+Its mean is the average income over its own examples.
+
+47
+00:02:19.313 --> 00:02:22.423
+Its variance is the average squared distance from that mean,
+
+48
+00:02:23.073 --> 00:02:24.343
+again over its own examples.
+
+49
+00:02:24.993 --> 00:02:28.023
+And its prior is simply the fraction of the sample in that
+
+50
+00:02:28.113 --> 00:02:28.263
+class.
+
+51
+00:02:29.073 --> 00:02:30.343
+Plug these in for the true values,
+
+52
+00:02:30.993 --> 00:02:32.023
+and you have a working classifier.
+
+53
+00:02:33.500 --> 00:02:36.290
+Suppose the priors are equal, and so are the variances.
+
+54
+00:02:37.420 --> 00:02:41.010
+Then the constant, the log sigma, and the log prior are the
+
+55
+00:02:41.180 --> 00:02:43.010
+same for every class, and drop out.
+
+56
+00:02:43.740 --> 00:02:47.410
+What's left is minus the squared distance from each class mean.
+
+57
+00:02:48.140 --> 00:02:51.010
+So you just assign x to the class with the nearest mean.
+
+58
+00:02:51.740 --> 00:02:55.570
+With two classes the decision threshold is the midpoint between the two
+
+59
+00:02:55.660 --> 00:02:58.610
+means, which is exactly where their posteriors cross.
+
+60
+00:02:59.833 --> 00:03:03.823
+Two classes, with mean incomes of thirty thousand and fifty thousand,
+
+61
+00:03:04.713 --> 00:03:06.623
+equal variances, and equal priors.
+
+62
+00:03:07.593 --> 00:03:08.143
+Where's the threshold?
+
+63
+00:03:12.816 --> 00:03:14.286
+Forty thousand, halfway.
+
+64
+00:03:15.456 --> 00:03:18.646
+Now make class one three times as common as class two,
+
+65
+00:03:19.216 --> 00:03:21.086
+with a standard deviation of ten thousand.
+
+66
+00:03:22.176 --> 00:03:25.446
+The threshold slides toward the mean of the rarer class,
+
+67
+00:03:25.856 --> 00:03:28.326
+by sigma squared times the log of the prior ratio,
+
+68
+00:03:29.056 --> 00:03:30.406
+over the gap between the means.
+
+69
+00:03:31.456 --> 00:03:33.286
+Here that's about five and a half thousand,
+
+70
+00:03:34.176 --> 00:03:36.926
+so the switch moves to roughly forty five and a half.
+
+71
+00:03:37.867 --> 00:03:41.217
+If the variances differ, the squared terms no longer cancel.
+
+72
+00:03:42.187 --> 00:03:45.377
+The score is quadratic in x, so there can be two thresholds.
+
+73
+00:03:46.587 --> 00:03:49.377
+Here one class is narrow and the other is wide.
+
+74
+00:03:50.267 --> 00:03:54.177
+Far out on either side, only the wide class could plausibly have
+
+75
+00:03:54.227 --> 00:03:56.657
+produced x, so it wins on both flanks,
+
+76
+00:03:57.267 --> 00:03:59.297
+and the narrow class owns a band in the middle.
+
+77
+00:04:00.107 --> 00:04:03.537
+With these numbers the two crossings are at about minus one point
+
+78
+00:04:03.747 --> 00:04:05.777
+seven and plus one point five.
+
+79
+00:04:06.767 --> 00:04:07.237
+One caution.
+
+80
+00:04:08.207 --> 00:04:10.997
+All of this assumes each class really is bell-shaped.
+
+81
+00:04:12.047 --> 00:04:14.397
+If it isn't, the thresholds come out wrong.
+
+82
+00:04:15.087 --> 00:04:19.157
+With one-dimensional data, the easiest check is to plot a histogram and
+
+83
+00:04:19.167 --> 00:04:21.397
+look: one hump, roughly symmetric.
+
+84
+00:04:22.367 --> 00:04:24.917
+A class with two humps, fitted with a single bell,
+
+85
+00:04:25.527 --> 00:04:26.917
+puts its mass right in the valley.
+
+86
+00:04:27.727 --> 00:04:31.317
+This style is called likelihood-based: estimate each density,
+
+87
+00:04:31.967 --> 00:04:33.077
+then apply Bayes' rule.
+
+88
+00:04:33.727 --> 00:04:39.077
+The alternative, discriminant-based methods, skip the densities and estimate the boundary directly.
+
+89
+00:04:41.867 --> 00:04:42.337
+Now regression.
+
+90
+00:04:43.347 --> 00:04:46.737
+The output r is some unknown function of the input,
+
+91
+00:04:47.307 --> 00:04:48.337
+plus random noise.
+
+92
+00:04:49.067 --> 00:04:52.817
+Assume the noise is Gaussian with mean zero and a constant variance
+
+93
+00:04:53.227 --> 00:04:53.777
+sigma squared.
+
+94
+00:04:54.667 --> 00:04:57.297
+Replace the unknown function by our model g,
+
+95
+00:04:57.707 --> 00:04:58.657
+with parameters theta.
+
+96
+00:04:59.467 --> 00:05:03.217
+Then at every x, the output is drawn from a bell centred
+
+97
+00:05:03.467 --> 00:05:04.457
+on the model's prediction.
+
+98
+00:05:05.227 --> 00:05:08.657
+Picture a small Gaussian standing on the line at each x.
+
+99
+00:05:09.700 --> 00:05:11.850
+Write the log likelihood of the training pairs.
+
+100
+00:05:12.660 --> 00:05:15.370
+The part from the input density doesn't involve our model,
+
+101
+00:05:15.820 --> 00:05:16.570
+so drop it.
+
+102
+00:05:17.060 --> 00:05:20.810
+What remains is minus N log of root two pi sigma,
+
+103
+00:05:21.540 --> 00:05:25.250
+minus one over two sigma squared, times the sum of squared differences
+
+104
+00:05:25.700 --> 00:05:27.290
+between each target and the prediction.
+
+105
+00:05:28.260 --> 00:05:30.090
+The first term doesn't depend on theta,
+
+106
+00:05:30.700 --> 00:05:34.090
+and the factor one over sigma squared doesn't change where the maximum
+
+107
+00:05:34.420 --> 00:05:34.570
+is.
+
+108
+00:05:35.220 --> 00:05:39.210
+So maximising the likelihood is the same as minimising half the sum
+
+109
+00:05:39.260 --> 00:05:40.010
+of squared errors.
+
+110
+00:05:40.740 --> 00:05:41.690
+That's least squares.
+
+111
+00:05:42.660 --> 00:05:44.410
+Whenever a likelihood is built from exponentials,
+
+112
+00:05:45.460 --> 00:05:49.250
+it's common to minimise an error defined as minus its log instead.
+
+113
+00:05:50.267 --> 00:05:52.577
+Take the simplest model, a straight line:
+
+114
+00:05:53.467 --> 00:05:56.017
+w one times x, plus w zero.
+
+115
+00:05:56.747 --> 00:06:00.457
+Differentiate the squared error with respect to each weight and set it
+
+116
+00:06:00.427 --> 00:06:00.737
+to zero.
+
+117
+00:06:01.467 --> 00:06:03.977
+You get two linear equations in two unknowns.
+
+118
+00:06:04.747 --> 00:06:08.657
+Stack them as a matrix A times the weight vector w equals
+
+119
+00:06:08.907 --> 00:06:09.617
+a vector y.
+
+120
+00:06:10.347 --> 00:06:13.257
+A holds N and the sums of x and x squared;
+
+121
+00:06:14.107 --> 00:06:17.137
+y holds the sums of r and of r times x.
+
+122
+00:06:17.867 --> 00:06:20.577
+Then w is A inverse times y.
+
+123
+00:06:21.733 --> 00:06:24.843
+The same trick handles polynomials of any order k.
+
+124
+00:06:25.653 --> 00:06:28.803
+The model is curved in x, but it's still linear in the
+
+125
+00:06:28.773 --> 00:06:33.323
+weights, so the derivatives still give k plus one linear equations in
+
+126
+00:06:33.333 --> 00:06:34.203
+k plus one unknowns.
+
+127
+00:06:35.413 --> 00:06:37.883
+Build a matrix D with one row per example:
+
+128
+00:06:38.853 --> 00:06:42.123
+one, x, x squared, up to x to the k.
+
+129
+00:06:42.853 --> 00:06:44.443
+Put the targets in a column r.
+
+130
+00:06:45.173 --> 00:06:48.203
+Then the matrix of sums is D transpose D,
+
+131
+00:06:48.853 --> 00:06:51.243
+the right-hand side is D transpose r,
+
+132
+00:06:51.773 --> 00:06:55.403
+and the least squares weights are the inverse of D transpose D,
+
+133
+00:06:55.893 --> 00:06:57.163
+times D transpose r.
+
+134
+00:06:58.233 --> 00:07:00.223
+How do you tell whether the fit is any good?
+
+135
+00:07:00.953 --> 00:07:05.103
+Compare it with the laziest predictor: always guess the average r,
+
+136
+00:07:05.553 --> 00:07:06.303
+ignoring x.
+
+137
+00:07:07.113 --> 00:07:10.863
+The relative square error divides the model's squared error by the squared
+
+138
+00:07:11.193 --> 00:07:12.063
+error of that average.
+
+139
+00:07:13.033 --> 00:07:15.503
+Near one, the model is no better than the average.
+
+140
+00:07:16.313 --> 00:07:18.303
+Near zero, x helps a lot.
+
+141
+00:07:19.113 --> 00:07:21.663
+One minus that ratio is the coefficient of determination,
+
+142
+00:07:22.713 --> 00:07:23.023
+R squared.
+
+143
+00:07:23.913 --> 00:07:27.263
+For a regression to be useful, R squared should be close to
+
+144
+00:07:27.353 --> 00:07:27.503
+one.
+
+145
+00:07:29.967 --> 00:07:31.637
+Now the big question from the start:
+
+146
+00:07:32.527 --> 00:07:34.277
+how complex should the model be?
+
+147
+00:07:35.007 --> 00:07:38.677
+Fix an input x, and look at the expected squared error of
+
+148
+00:07:38.647 --> 00:07:39.957
+a prediction g of x.
+
+149
+00:07:40.767 --> 00:07:43.957
+It splits into two parts, by the same argument as for any
+
+150
+00:07:43.967 --> 00:07:44.117
+estimator.
+
+151
+00:07:45.167 --> 00:07:48.277
+The first is the variance of r around its true mean:
+
+152
+00:07:48.887 --> 00:07:50.277
+the noise, sigma squared.
+
+153
+00:07:51.247 --> 00:07:54.677
+No model can remove it; it doesn't depend on g or on
+
+154
+00:07:54.647 --> 00:07:54.917
+the data.
+
+155
+00:07:55.807 --> 00:07:58.677
+The second is how far g of x is from the true
+
+156
+00:07:58.847 --> 00:07:59.557
+regression function.
+
+157
+00:08:00.407 --> 00:08:01.717
+That's the part we can fight.
+
+158
+00:08:02.633 --> 00:08:05.903
+That second part depends on which training set you happened to get.
+
+159
+00:08:06.553 --> 00:08:09.663
+So average it over all training sets of size N.
+
+160
+00:08:10.393 --> 00:08:13.303
+It splits exactly like the error of an estimator did:
+
+161
+00:08:13.833 --> 00:08:17.023
+the bias squared, how far the average model is from the truth,
+
+162
+00:08:17.713 --> 00:08:21.503
+plus the variance, how much individual models wobble around that average.
+
+163
+00:08:22.473 --> 00:08:24.303
+In real life we can't compute these,
+
+164
+00:08:24.673 --> 00:08:25.983
+because we don't know the true function.
+
+165
+00:08:26.793 --> 00:08:30.223
+But in a simulation we can: draw many training sets,
+
+166
+00:08:30.793 --> 00:08:32.623
+say M of them, from a known function,
+
+167
+00:08:33.273 --> 00:08:35.503
+fit a model to each, average the fits,
+
+168
+00:08:35.913 --> 00:08:37.023
+and measure both terms.
+
+169
+00:08:38.100 --> 00:08:38.810
+Here's that simulation.
+
+170
+00:08:39.860 --> 00:08:43.210
+The true function is two sine of one point five x,
+
+171
+00:08:43.700 --> 00:08:47.610
+with Gaussian noise of variance one, and each training set has twenty
+
+172
+00:08:47.860 --> 00:08:48.010
+points.
+
+173
+00:08:48.900 --> 00:08:50.890
+Fit a straight line to five different samples,
+
+174
+00:08:51.500 --> 00:08:54.250
+and the five lines barely differ: low variance.
+
+175
+00:08:55.140 --> 00:08:56.490
+But all of them miss the wave:
+
+176
+00:08:57.300 --> 00:08:57.690
+high bias.
+
+177
+00:08:58.580 --> 00:08:59.130
+Order three.
+
+178
+00:08:59.860 --> 00:09:02.250
+The average fit nearly traces the true curve,
+
+179
+00:09:02.780 --> 00:09:04.810
+and the individual fits stay close to it.
+
+180
+00:09:05.300 --> 00:09:05.850
+Order five.
+
+181
+00:09:06.660 --> 00:09:08.570
+The average is even closer to the truth,
+
+182
+00:09:08.980 --> 00:09:10.970
+but the individual fits now fan out,
+
+183
+00:09:11.460 --> 00:09:13.690
+especially at the edges where data are scarce.
+
+184
+00:09:14.580 --> 00:09:17.650
+Small changes in the sample cause big changes in the fit.
+
+185
+00:09:18.600 --> 00:09:19.070
+Your turn.
+
+186
+00:09:19.800 --> 00:09:24.190
+Among orders one, three and five, which has the smallest bias,
+
+187
+00:09:24.960 --> 00:09:28.590
+which the smallest variance, and which the smallest total error?
+
+188
+00:09:32.967 --> 00:09:36.637
+Here are the numbers, averaged over a hundred samples for each order.
+
+189
+00:09:37.607 --> 00:09:41.837
+Order five has the smallest bias, order one the smallest variance,
+
+190
+00:09:42.674 --> 00:09:46.237
+and order three, the compromise, has the smallest total error.
+
+191
+00:09:47.047 --> 00:09:50.557
+As the order rises, bias falls and variance climbs.
+
+192
+00:09:52.033 --> 00:09:55.703
+That's the bias variance dilemma, and it isn't special to polynomials.
+
+193
+00:09:56.913 --> 00:10:00.183
+A model too rigid to contain the true function has bias:
+
+194
+00:10:00.993 --> 00:10:01.303
+it underfits.
+
+195
+00:10:02.513 --> 00:10:06.103
+A model so flexible that it also learns the noise has variance:
+
+196
+00:10:06.993 --> 00:10:07.383
+it overfits.
+
+197
+00:10:08.593 --> 00:10:10.823
+The best complexity balances the two.
+
+198
+00:10:11.873 --> 00:10:12.663
+Two things help.
+
+199
+00:10:13.233 --> 00:10:16.583
+Choosing the right kind of model, with the right assumptions built in,
+
+200
+00:10:16.833 --> 00:10:17.783
+keeps bias low.
+
+201
+00:10:18.513 --> 00:10:22.823
+And more data constrains the variance, since each fit has more points
+
+202
+00:10:22.913 --> 00:10:23.543
+pinning it down.
+
+203
+00:10:24.513 --> 00:10:28.703
+Averaging many flexible, high-variance models is another way to cut variance.
+
+204
+00:10:31.367 --> 00:10:33.837
+In practice you can't measure bias and variance,
+
+205
+00:10:34.607 --> 00:10:35.997
+because you don't know the true function.
+
+206
+00:10:36.807 --> 00:10:40.237
+But you can measure total error on data the model hasn't seen.
+
+207
+00:10:41.047 --> 00:10:42.157
+Split the data in two.
+
+208
+00:10:42.887 --> 00:10:45.197
+Train models of each complexity on one half,
+
+209
+00:10:45.567 --> 00:10:47.917
+and test them on the other, the validation set.
+
+210
+00:10:48.567 --> 00:10:51.357
+As complexity grows, training error keeps falling.
+
+211
+00:10:52.087 --> 00:10:56.757
+Validation error falls, then stops improving, and with noisy data may even
+
+212
+00:10:56.807 --> 00:10:57.357
+rise again.
+
+213
+00:10:57.927 --> 00:10:59.917
+The elbow is the complexity to pick,
+
+214
+00:11:00.327 --> 00:11:01.277
+here order three.
+
+215
+00:11:02.007 --> 00:11:06.157
+Notice validation error never reaches zero: it still contains the noise.
+
+216
+00:11:07.047 --> 00:11:07.917
+This is cross-validation.
+
+217
+00:11:09.700 --> 00:11:14.690
+A second approach is regularization: add a penalty for complexity to the
+
+218
+00:11:14.660 --> 00:11:16.010
+error, weighted by lambda.
+
+219
+00:11:16.980 --> 00:11:18.290
+Why penalise the weights themselves?
+
+220
+00:11:19.300 --> 00:11:22.010
+Watch the coefficients as the polynomial order rises.
+
+221
+00:11:22.820 --> 00:11:26.090
+To bend through the data, the curve needs large weights of opposite
+
+222
+00:11:26.420 --> 00:11:30.330
+signs, and the largest grows from almost nothing to about six.
+
+223
+00:11:31.060 --> 00:11:34.730
+So charge for them: add lambda times the sum of squared weights.
+
+224
+00:11:35.380 --> 00:11:38.250
+Weights are pulled toward zero, and the fit gets smoother.
+
+225
+00:11:38.980 --> 00:11:41.610
+With no penalty, an order five fit swings.
+
+226
+00:11:42.420 --> 00:11:44.090
+A moderate lambda tames it.
+
+227
+00:11:44.500 --> 00:11:46.770
+A huge lambda flattens it almost completely.
+
+228
+00:11:47.700 --> 00:11:49.810
+Lambda itself is chosen by cross-validation.
+
+229
+00:11:51.467 --> 00:11:53.697
+What happens as lambda grows very large?
+
+230
+00:11:54.667 --> 00:11:56.417
+What does that do to bias and variance?
+
+231
+00:12:01.106 --> 00:12:04.856
+Every weight is forced toward zero, so the fit flattens out,
+
+232
+00:12:05.319 --> 00:12:06.136
+whatever the data say.
+
+233
+00:12:07.026 --> 00:12:11.016
+Variance drops, since every sample gives nearly the same flat fit,
+
+234
+00:12:11.666 --> 00:12:15.256
+but bias shoots up, since a flat line can't follow the wave.
+
+235
+00:12:16.146 --> 00:12:18.856
+Too small a lambda and you get the wiggles back.
+
+236
+00:12:19.186 --> 00:12:21.056
+The right value sits in between.
+
+237
+00:12:22.067 --> 00:12:26.457
+Training error is always too optimistic: the model has seen those points.
+
+238
+00:12:27.587 --> 00:12:31.577
+Another family of methods estimates that optimism and adds it on,
+
+239
+00:12:32.027 --> 00:12:34.457
+to predict test error without a validation set.
+
+240
+00:12:35.187 --> 00:12:38.297
+The Akaike and Bayesian information criteria do this.
+
+241
+00:12:38.947 --> 00:12:41.337
+The optimism grows with the number of parameters,
+
+242
+00:12:42.027 --> 00:12:44.617
+here k plus one, and with the noise variance,
+
+243
+00:12:45.307 --> 00:12:47.337
+and it shrinks as the training set grows.
+
+244
+00:12:48.467 --> 00:12:51.497
+Structural risk minimisation orders models by complexity,
+
+245
+00:12:52.387 --> 00:12:54.377
+and picks the simplest one that fits well.
+
+246
+00:12:55.147 --> 00:12:59.057
+And minimum description length asks for the shortest description of the data:
+
+247
+00:12:59.667 --> 00:13:02.817
+a model that fits well lets you send the model instead of
+
+248
+00:13:02.787 --> 00:13:06.377
+the data, but a complicated model is itself long to describe.
+
+249
+00:13:07.767 --> 00:13:09.597
+The Bayesian view ties these together.
+
+250
+00:13:10.407 --> 00:13:13.757
+Put a prior probability on models, and apply Bayes' rule.
+
+251
+00:13:14.487 --> 00:13:18.117
+In logs, the posterior of a model is the log likelihood of
+
+252
+00:13:18.087 --> 00:13:20.477
+the data, which plays the role of training error,
+
+253
+00:13:21.047 --> 00:13:23.677
+plus the log prior, which plays the role of the penalty.
+
+254
+00:13:24.647 --> 00:13:28.157
+Take a regression with Gaussian noise and a Gaussian prior on the
+
+255
+00:13:28.167 --> 00:13:31.117
+weights, centred at zero with variance one over lambda.
+
+256
+00:13:32.007 --> 00:13:35.357
+Minus the log posterior is the squared error plus lambda,
+
+257
+00:13:35.847 --> 00:13:39.037
+scaled by the noise variance, times the sum of squared weights.
+
+258
+00:13:39.767 --> 00:13:41.597
+That's exactly the penalty from before.
+
+259
+00:13:42.567 --> 00:13:44.397
+So when the prior favours simpler models,
+
+260
+00:13:45.007 --> 00:13:50.877
+the Bayesian approach, regularization, structural risk minimisation and minimum description length all
+
+261
+00:13:51.207 --> 00:13:51.357
+agree.
+
+262
+00:13:52.087 --> 00:13:55.277
+Cross-validation is the odd one out: it assumes nothing,
+
+263
+00:13:55.887 --> 00:13:58.477
+and with enough validation data it's the best choice.
+
+264
+00:13:59.700 --> 00:14:00.170
+One caveat.
+
+265
+00:14:01.140 --> 00:14:05.450
+The tidy split into noise, bias and variance is for squared error,
+
+266
+00:14:05.860 --> 00:14:06.170
+in regression.
+
+267
+00:14:07.060 --> 00:14:09.690
+Classification with zero-one loss works differently.
+
+268
+00:14:10.660 --> 00:14:14.010
+Suppose the true posterior of a class is zero point seven,
+
+269
+00:14:14.580 --> 00:14:16.570
+and your estimate says zero point eight.
+
+270
+00:14:17.300 --> 00:14:19.730
+It's wrong, but you still make the same decision,
+
+271
+00:14:20.180 --> 00:14:21.170
+so it costs nothing.
+
+272
+00:14:21.780 --> 00:14:24.010
+Only an estimate that falls below one half,
+
+273
+00:14:24.620 --> 00:14:25.770
+onto the other side of the boundary,
+
+274
+00:14:26.260 --> 00:14:26.970
+causes an error.
+
+275
+00:14:27.700 --> 00:14:30.770
+So there's no equally clean decomposition for classification,
+
+276
+00:14:31.500 --> 00:14:32.570
+though several have been proposed.
+
+277
+00:14:35.200 --> 00:14:36.230
+Back to the twenty points.
+
+278
+00:14:37.040 --> 00:14:39.670
+The straight line is too rigid: high bias.
+
+279
+00:14:40.640 --> 00:14:42.550
+The order eight curve learns the noise:
+
+280
+00:14:43.280 --> 00:14:43.670
+high variance.
+
+281
+00:14:44.640 --> 00:14:46.950
+A validation set, or a sensible penalty,
+
+282
+00:14:47.520 --> 00:14:51.510
+lands in between, on a curve with just enough flexibility to follow
+
+283
+00:14:51.640 --> 00:14:51.910
+the wave.
+
+284
+00:14:52.880 --> 00:14:55.510
+Along the way, the same estimates did the work throughout:
+
+285
+00:14:56.520 --> 00:14:58.390
+means and variances per class for classification,
+
+286
+00:14:59.520 --> 00:15:03.110
+and least squares, which is maximum likelihood under Gaussian noise,
+
+287
+00:15:03.600 --> 00:15:03.950
+for regression.
+
+288
+00:15:04.880 --> 00:15:06.630
+Fit just enough to capture the function,
+
+289
+00:15:07.280 --> 00:15:07.990
+and not the noise.
+

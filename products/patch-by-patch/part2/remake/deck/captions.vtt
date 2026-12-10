@@ -1,0 +1,970 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.910
+Here are two ways a hidden layer can describe an input.
+
+2
+00:00:03.800 --> 00:00:05.870
+On the left, three sigmoid units.
+
+3
+00:00:06.600 --> 00:00:09.390
+Each one is a soft step: off on one side,
+
+4
+00:00:09.960 --> 00:00:10.750
+on on the other.
+
+5
+00:00:11.560 --> 00:00:12.990
+On the right, three bells.
+
+6
+00:00:13.800 --> 00:00:15.630
+Each one is on near its own center,
+
+7
+00:00:16.120 --> 00:00:17.390
+and off everywhere else.
+
+8
+00:00:18.280 --> 00:00:20.110
+Now drop in an input, here.
+
+9
+00:00:20.680 --> 00:00:23.310
+On the left, two of the three units are well on,
+
+10
+00:00:23.680 --> 00:00:25.190
+and the third is a little on.
+
+11
+00:00:25.720 --> 00:00:28.590
+The input is described by the pattern across all of them.
+
+12
+00:00:29.160 --> 00:00:30.510
+That's a distributed code.
+
+13
+00:00:31.400 --> 00:00:33.710
+On the right, one bell is clearly on,
+
+14
+00:00:34.160 --> 00:00:37.150
+its neighbour a little, and the third is essentially off.
+
+15
+00:00:37.800 --> 00:00:38.910
+That's a local code.
+
+16
+00:00:39.640 --> 00:00:42.870
+Each bell answers only inside a small region of the input,
+
+17
+00:00:43.240 --> 00:00:44.190
+its receptive field.
+
+18
+00:00:44.920 --> 00:00:47.950
+Build a network out of bells, and every patch of the input
+
+19
+00:00:48.280 --> 00:00:49.150
+gets its own unit.
+
+20
+00:00:50.300 --> 00:00:51.730
+A Bell for Every Patch.
+
+21
+00:00:53.020 --> 00:00:55.730
+First the bell itself, and what its numbers mean.
+
+22
+00:00:56.460 --> 00:01:00.130
+Then a network built from bells, and two ways to train it:
+
+23
+00:01:00.540 --> 00:01:03.810
+a fast one in two stages, and a slower one that tunes
+
+24
+00:01:04.060 --> 00:01:04.210
+everything.
+
+25
+00:01:05.340 --> 00:01:07.890
+Then how to write rules straight into such a network.
+
+26
+00:01:08.700 --> 00:01:11.970
+And last, what happens when the bells are made to share the
+
+27
+00:01:12.100 --> 00:01:12.930
+input between them.
+
+28
+00:01:15.300 --> 00:01:18.090
+A bell unit has a center, m sub h,
+
+29
+00:01:18.500 --> 00:01:20.330
+and a spread, s sub h.
+
+30
+00:01:20.980 --> 00:01:24.370
+Its output is e to the minus the squared distance from the
+
+31
+00:01:24.340 --> 00:01:26.810
+center, over two s sub h squared.
+
+32
+00:01:27.700 --> 00:01:29.610
+At the center it's exactly one.
+
+33
+00:01:30.260 --> 00:01:32.410
+One spread away, it's point six one.
+
+34
+00:01:32.980 --> 00:01:34.890
+Two spreads away, point one four.
+
+35
+00:01:35.700 --> 00:01:38.330
+Three spreads away, it's down to about one in a hundred.
+
+36
+00:01:39.300 --> 00:01:40.370
+Two things to keep straight.
+
+37
+00:01:40.900 --> 00:01:44.170
+The peak is one, so this is not a probability density.
+
+38
+00:01:44.980 --> 00:01:47.450
+It doesn't integrate to one, and it doesn't need to.
+
+39
+00:01:48.060 --> 00:01:50.010
+And it is never exactly zero.
+
+40
+00:01:50.820 --> 00:01:54.050
+When people say a bell is active only within three spreads of
+
+41
+00:01:54.020 --> 00:01:56.250
+its center, they mean that outside that,
+
+42
+00:01:56.540 --> 00:01:57.770
+it's small enough to ignore.
+
+43
+00:01:58.500 --> 00:02:00.250
+In more dimensions it's the same picture:
+
+44
+00:02:00.980 --> 00:02:03.610
+a round bump, with the spread setting its width.
+
+45
+00:02:04.667 --> 00:02:05.137
+Try one.
+
+46
+00:02:05.707 --> 00:02:07.377
+A unit with a spread of one half.
+
+47
+00:02:08.187 --> 00:02:10.897
+An input lands at a distance of one from its center.
+
+48
+00:02:11.707 --> 00:02:12.737
+What does the unit output?
+
+49
+00:02:17.258 --> 00:02:18.608
+About point one four.
+
+50
+00:02:19.458 --> 00:02:21.408
+A distance of one is two spreads.
+
+51
+00:02:22.378 --> 00:02:26.688
+Squared, and over two s squared, that's one over a half,
+
+52
+00:02:27.018 --> 00:02:27.928
+which is two.
+
+53
+00:02:28.298 --> 00:02:31.328
+And e to the minus two is point one three five.
+
+54
+00:02:34.100 --> 00:02:34.810
+Now a network.
+
+55
+00:02:35.580 --> 00:02:37.530
+The input goes to H bell units,
+
+56
+00:02:38.300 --> 00:02:39.770
+each with its own center and spread.
+
+57
+00:02:40.660 --> 00:02:43.050
+The output is a weighted sum of what they say,
+
+58
+00:02:43.500 --> 00:02:43.930
+plus a bias.
+
+59
+00:02:44.980 --> 00:02:48.890
+y equals the sum over h of w h times p h,
+
+60
+00:02:49.220 --> 00:02:50.170
+plus w zero.
+
+61
+00:02:51.060 --> 00:02:54.410
+The number of bells, H, is the knob that sets how complex
+
+62
+00:02:54.820 --> 00:02:55.650
+the model can be.
+
+63
+00:02:56.180 --> 00:02:58.650
+More bells, more patches, finer detail.
+
+64
+00:02:59.860 --> 00:03:01.610
+There are two kinds of thing to learn.
+
+65
+00:03:02.020 --> 00:03:05.370
+The centers and spreads, which say where the bells sit and how
+
+66
+00:03:05.540 --> 00:03:06.090
+wide they are.
+
+67
+00:03:06.660 --> 00:03:09.690
+And the weights on top, which say how much each bell contributes.
+
+68
+00:03:10.900 --> 00:03:13.530
+The simplest way to train is to do these one at a
+
+69
+00:03:13.780 --> 00:03:13.930
+time.
+
+70
+00:03:14.767 --> 00:03:17.197
+Stage one ignores the outputs completely.
+
+71
+00:03:18.207 --> 00:03:20.837
+Take just the inputs, and cluster them with k-means,
+
+72
+00:03:21.647 --> 00:03:22.837
+here into eight groups.
+
+73
+00:03:23.647 --> 00:03:25.637
+Each center becomes the center of a bell.
+
+74
+00:03:26.447 --> 00:03:29.717
+Then give each bell a spread from how far its group reaches.
+
+75
+00:03:30.447 --> 00:03:33.637
+Here, the distance from the center to the farthest point it covers.
+
+76
+00:03:34.367 --> 00:03:37.117
+You'll often see half of that distance suggested instead.
+
+77
+00:03:37.727 --> 00:03:39.717
+We'll come back to that choice, because it matters.
+
+78
+00:03:40.607 --> 00:03:43.477
+Nothing in this stage has looked at a single output value.
+
+79
+00:03:44.600 --> 00:03:45.230
+Stage two.
+
+80
+00:03:46.040 --> 00:03:50.030
+With the centers and spreads frozen, each bell's output is just a
+
+81
+00:03:50.120 --> 00:03:51.310
+fixed number for each input.
+
+82
+00:03:52.280 --> 00:03:55.070
+So the network's output is a linear function of the weights,
+
+83
+00:03:55.680 --> 00:03:58.030
+and the best weights come from ordinary least squares,
+
+84
+00:03:58.760 --> 00:04:00.710
+in one solve, with no iterations.
+
+85
+00:04:01.640 --> 00:04:04.430
+Here are the eight bells, each scaled by its weight.
+
+86
+00:04:05.080 --> 00:04:06.590
+Some are positive, some negative.
+
+87
+00:04:07.480 --> 00:04:10.350
+Add them up, plus the bias, and you get the fit in
+
+88
+00:04:10.440 --> 00:04:10.590
+gold.
+
+89
+00:04:11.480 --> 00:04:14.030
+Its error is about point two on the training points,
+
+90
+00:04:14.480 --> 00:04:16.670
+and about the same on fresh points it hasn't seen,
+
+91
+00:04:17.320 --> 00:04:18.910
+not far above the noise in the data.
+
+92
+00:04:20.067 --> 00:04:21.817
+How much does the spread rule matter?
+
+93
+00:04:22.707 --> 00:04:23.977
+Here's the fit we just made.
+
+94
+00:04:24.707 --> 00:04:27.657
+Now take the same eight centers, and halve every spread,
+
+95
+00:04:28.307 --> 00:04:29.657
+which is the half distance rule.
+
+96
+00:04:30.387 --> 00:04:33.697
+Between centers, the narrow bells no longer overlap enough.
+
+97
+00:04:34.387 --> 00:04:36.617
+The output dips toward the bias in the gaps,
+
+98
+00:04:37.067 --> 00:04:39.337
+and spikes where a bell has to make up for it.
+
+99
+00:04:39.827 --> 00:04:43.017
+The error goes up from point two to about point three three,
+
+100
+00:04:43.547 --> 00:04:45.337
+and it's the same story on fresh points.
+
+101
+00:04:46.067 --> 00:04:48.457
+So treat any spread rule as a starting point,
+
+102
+00:04:48.867 --> 00:04:50.217
+and check it on held-out data.
+
+103
+00:04:50.947 --> 00:04:54.217
+It's the overlap between neighbouring bells that makes the curve smooth.
+
+104
+00:04:55.533 --> 00:04:58.003
+What if each unit were simply on or off:
+
+105
+00:04:58.653 --> 00:05:01.443
+one for the nearest center, and zero for all the others,
+
+106
+00:05:01.973 --> 00:05:03.283
+like a winner takes all code?
+
+107
+00:05:04.013 --> 00:05:05.283
+Then the fit is a staircase.
+
+108
+00:05:06.333 --> 00:05:08.963
+One constant per region, with a jump at every boundary.
+
+109
+00:05:09.853 --> 00:05:11.523
+The bells give the same eight regions,
+
+110
+00:05:12.093 --> 00:05:15.843
+but blend between them, so the output slides smoothly from one patch
+
+111
+00:05:16.013 --> 00:05:16.403
+to the next.
+
+112
+00:05:17.213 --> 00:05:19.123
+That's what soft membership buys you.
+
+113
+00:05:20.033 --> 00:05:20.743
+How many bells?
+
+114
+00:05:21.713 --> 00:05:24.383
+Here's the error as H goes from one to thirty-two,
+
+115
+00:05:25.313 --> 00:05:27.223
+each point an average over ten runs.
+
+116
+00:05:28.113 --> 00:05:30.663
+On the training points, more bells always help.
+
+117
+00:05:31.153 --> 00:05:32.423
+The error just keeps falling.
+
+118
+00:05:33.313 --> 00:05:35.903
+On fresh points, it falls until about six bells,
+
+119
+00:05:36.593 --> 00:05:39.783
+then creeps back up, as the extra bells start fitting the noise.
+
+120
+00:05:40.673 --> 00:05:42.583
+So H is chosen the usual way:
+
+121
+00:05:43.073 --> 00:05:45.543
+by checking on data the model wasn't trained on.
+
+122
+00:05:47.833 --> 00:05:50.743
+The other way to train is to treat the bells like any
+
+123
+00:05:50.793 --> 00:05:53.503
+other hidden layer, and backpropagate into everything:
+
+124
+00:05:54.393 --> 00:05:56.383
+the weights, the centers and the spreads.
+
+125
+00:05:57.433 --> 00:05:59.823
+The weight gets the error times the bell's output.
+
+126
+00:06:00.633 --> 00:06:02.863
+The center gets the error, times the weight,
+
+127
+00:06:03.353 --> 00:06:06.383
+times the bell, times how far the input is from the center,
+
+128
+00:06:06.993 --> 00:06:07.663
+over s squared.
+
+129
+00:06:08.633 --> 00:06:11.183
+The spread gets the same, but with the squared distance,
+
+130
+00:06:11.793 --> 00:06:12.463
+over s cubed.
+
+131
+00:06:13.433 --> 00:06:14.223
+Here's why that helps.
+
+132
+00:06:15.033 --> 00:06:18.463
+The target is a curve that changes fast in one small place.
+
+133
+00:06:19.353 --> 00:06:23.103
+K-means on evenly spread inputs puts the centers evenly too,
+
+134
+00:06:23.673 --> 00:06:26.463
+and the fit, in rose, is rough around the jump.
+
+135
+00:06:27.273 --> 00:06:31.223
+After supervised training, four of the six centers have moved in onto
+
+136
+00:06:31.233 --> 00:06:34.463
+the jump, the outer two have widened to cover the flat parts,
+
+137
+00:06:35.113 --> 00:06:38.503
+and the error drops from point one three to under point oh
+
+138
+00:06:38.593 --> 00:06:38.743
+two.
+
+139
+00:06:39.513 --> 00:06:43.183
+The price: it's slower, and you have to watch that spreads don't
+
+140
+00:06:43.273 --> 00:06:46.383
+collapse or blow up, and that centers don't wander off.
+
+141
+00:06:47.367 --> 00:06:48.717
+Bells also train fast.
+
+142
+00:06:49.367 --> 00:06:53.157
+For any one input, only the few bells near it give a
+
+143
+00:06:53.127 --> 00:06:53.597
+real output.
+
+144
+00:06:54.407 --> 00:06:55.597
+The rest are close to zero.
+
+145
+00:06:56.407 --> 00:06:59.037
+And every update is multiplied by the bell's output,
+
+146
+00:06:59.687 --> 00:07:01.357
+so only those few units change.
+
+147
+00:07:02.087 --> 00:07:03.397
+The others are left alone.
+
+148
+00:07:04.247 --> 00:07:08.317
+A sigmoid layer is the opposite: every unit is partly on for
+
+149
+00:07:08.327 --> 00:07:11.597
+every input, so every weight moves a little every time,
+
+150
+00:07:12.167 --> 00:07:14.237
+and learning one region can disturb another.
+
+151
+00:07:16.867 --> 00:07:20.297
+Bells are good at local detail, but bad at the big picture.
+
+152
+00:07:21.187 --> 00:07:24.857
+Far from every center, the output just falls back to the bias.
+
+153
+00:07:25.747 --> 00:07:28.257
+One fix is to replace the bias with a line,
+
+154
+00:07:28.707 --> 00:07:30.457
+a linear model of the whole input.
+
+155
+00:07:31.147 --> 00:07:33.017
+Then the line carries the general rule,
+
+156
+00:07:33.400 --> 00:07:36.057
+and the bells only add local exceptions on top.
+
+157
+00:07:36.867 --> 00:07:39.257
+Here the data is a straight line with one bump.
+
+158
+00:07:39.987 --> 00:07:41.657
+One bell and a line fit it,
+
+159
+00:07:41.907 --> 00:07:44.217
+with a weight of one point one nine for the bell,
+
+160
+00:07:44.627 --> 00:07:47.577
+and a slope and intercept of point five and point four:
+
+161
+00:07:48.187 --> 00:07:50.457
+almost exactly the values the data came from.
+
+162
+00:07:51.433 --> 00:07:55.343
+Because each bell covers one region, a bell network can be read
+
+163
+00:07:55.433 --> 00:07:58.823
+as a set of rules, and rules can be written straight into
+
+164
+00:07:58.873 --> 00:07:59.023
+one.
+
+165
+00:07:59.753 --> 00:08:02.543
+Take this rule: if x one is about a,
+
+166
+00:08:03.033 --> 00:08:06.623
+and x two is about b, or x three is about c,
+
+167
+00:08:07.273 --> 00:08:08.783
+then y is point one.
+
+168
+00:08:09.833 --> 00:08:12.463
+About means a bell: centered at a,
+
+169
+00:08:12.793 --> 00:08:14.703
+with a spread for how loose the match is.
+
+170
+00:08:15.353 --> 00:08:19.023
+And means a product of bells, which is just one bell over
+
+171
+00:08:19.193 --> 00:08:21.343
+both inputs, centered at a, b.
+
+172
+00:08:22.073 --> 00:08:25.183
+Or means two separate units, whose outputs are added,
+
+173
+00:08:25.753 --> 00:08:27.183
+each with a weight of point one.
+
+174
+00:08:28.233 --> 00:08:31.663
+Start the network from these rules, then train it on data with
+
+175
+00:08:31.633 --> 00:08:34.023
+a small learning rate, so the rules get tuned,
+
+176
+00:08:34.553 --> 00:08:35.303
+not wiped out.
+
+177
+00:08:35.993 --> 00:08:39.343
+Afterwards, the centers and spreads can be read back out as rules.
+
+178
+00:08:40.313 --> 00:08:43.823
+Bells used this way are what fuzzy logic calls membership functions.
+
+179
+00:08:45.200 --> 00:08:45.670
+Try one.
+
+180
+00:08:46.400 --> 00:08:48.630
+Now suppose both conditions hold at once:
+
+181
+00:08:49.520 --> 00:08:52.310
+x one and x two are right at a and b,
+
+182
+00:08:52.800 --> 00:08:54.470
+and x three is right at c.
+
+183
+00:08:55.280 --> 00:08:56.550
+What does this network output?
+
+184
+00:09:01.004 --> 00:09:02.674
+Point two, plus the bias.
+
+185
+00:09:03.644 --> 00:09:06.594
+Both units are fully on, and their outputs add.
+
+186
+00:09:07.484 --> 00:09:10.674
+That's not what the rule says: or should give point one,
+
+187
+00:09:11.297 --> 00:09:12.914
+whether one condition holds or both.
+
+188
+00:09:13.724 --> 00:09:16.594
+Built from a plain sum, an or double counts.
+
+189
+00:09:17.324 --> 00:09:19.634
+Keep that in mind: there's a fix in a moment.
+
+190
+00:09:22.333 --> 00:09:22.963
+Here's the fix.
+
+191
+00:09:23.693 --> 00:09:26.723
+Divide each bell's output by the sum of all of them.
+
+192
+00:09:27.293 --> 00:09:30.723
+The new outputs, g h, always add up to one.
+
+193
+00:09:31.533 --> 00:09:34.003
+Below, the same three bells after normalising.
+
+194
+00:09:35.133 --> 00:09:38.523
+Where two bells overlap, they split the input between them.
+
+195
+00:09:38.893 --> 00:09:41.203
+And where only one is near, it takes everything.
+
+196
+00:09:42.013 --> 00:09:44.883
+Even far from every center, someone is responsible.
+
+197
+00:09:46.013 --> 00:09:49.843
+At x equals five, the nearest bell's raw output is less than
+
+198
+00:09:49.933 --> 00:09:50.563
+one in a thousand.
+
+199
+00:09:51.373 --> 00:09:52.723
+Normalised, it's one.
+
+200
+00:09:53.373 --> 00:09:56.083
+The bells become a soft partition of the input space.
+
+201
+00:09:57.300 --> 00:09:57.690
+Try one.
+
+202
+00:09:58.500 --> 00:10:03.290
+With the three normalised bells, put the input exactly halfway between the
+
+203
+00:10:03.300 --> 00:10:04.970
+first two, which have the same spread,
+
+204
+00:10:05.700 --> 00:10:06.730
+and far from the third.
+
+205
+00:10:07.620 --> 00:10:08.810
+What are the three g values?
+
+206
+00:10:13.418 --> 00:10:15.968
+A half, a half, and about zero.
+
+207
+00:10:16.938 --> 00:10:19.088
+The first two bells give the same raw output,
+
+208
+00:10:19.738 --> 00:10:22.688
+point four six each, so they split the total evenly.
+
+209
+00:10:23.578 --> 00:10:25.168
+And this mends the or rule.
+
+210
+00:10:26.005 --> 00:10:30.448
+With normalised units, both conditions holding gives a half times point one,
+
+211
+00:10:30.938 --> 00:10:33.968
+plus a half times point one, which is point one.
+
+212
+00:10:34.885 --> 00:10:38.928
+To output zero when neither holds, add a broad default unit with
+
+213
+00:10:39.018 --> 00:10:39.968
+a weight of zero.
+
+214
+00:10:40.933 --> 00:10:42.603
+What does normalising mean?
+
+215
+00:10:43.413 --> 00:10:45.803
+If each bell is read as the density of a class,
+
+216
+00:10:46.573 --> 00:10:48.443
+then g h has the form of a posterior:
+
+217
+00:10:49.533 --> 00:10:51.883
+the probability of unit h, given x.
+
+218
+00:10:52.773 --> 00:10:54.603
+But that's only exact under two conditions.
+
+219
+00:10:55.653 --> 00:10:59.323
+The classes must be equally likely, and the bells must have equal
+
+220
+00:10:59.413 --> 00:11:02.803
+spreads, because a real density divides by its spread,
+
+221
+00:11:03.133 --> 00:11:03.883
+and the bell doesn't.
+
+222
+00:11:05.013 --> 00:11:08.603
+The output is now just y equals the sum of w h
+
+223
+00:11:08.853 --> 00:11:09.643
+times g h.
+
+224
+00:11:10.373 --> 00:11:13.643
+No bias is needed, since the g's always add to one.
+
+225
+00:11:14.533 --> 00:11:16.043
+Training changes a little too.
+
+226
+00:11:16.773 --> 00:11:20.123
+Every g depends on every center, so the units are coupled.
+
+227
+00:11:21.013 --> 00:11:23.883
+The update for a center has w h minus y,
+
+228
+00:11:24.453 --> 00:11:26.603
+where the plain version had just w h.
+
+229
+00:11:27.413 --> 00:11:29.883
+A unit pushes the output toward its own value,
+
+230
+00:11:30.480 --> 00:11:32.363
+in proportion to how responsible it is.
+
+231
+00:11:34.733 --> 00:11:35.763
+So, bells.
+
+232
+00:11:36.813 --> 00:11:39.603
+Each one answers only in its own patch of the input,
+
+233
+00:11:40.253 --> 00:11:43.203
+which makes them fast to train, since only a few change at
+
+234
+00:11:43.173 --> 00:11:46.643
+a time, and easy to read, since a bell is a rule.
+
+235
+00:11:47.693 --> 00:11:50.323
+Normalised, they share out the input space softly:
+
+236
+00:11:51.213 --> 00:11:53.923
+every input belongs a little to each nearby unit,
+
+237
+00:11:54.413 --> 00:11:55.363
+and fully to someone.
+
+238
+00:11:56.413 --> 00:11:58.643
+So far each patch gets a single number,
+
+239
+00:11:59.453 --> 00:12:00.083
+w h.
+
+240
+00:12:01.053 --> 00:12:03.923
+Next: what if each patch gets its own line,
+
+241
+00:12:04.453 --> 00:12:06.963
+and the network learns which patch, and which expert,
+
+242
+00:12:07.533 --> 00:12:07.843
+should answer?
+
