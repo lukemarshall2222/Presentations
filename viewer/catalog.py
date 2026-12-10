@@ -442,6 +442,7 @@ CATEGORIES: list[Category] = [
             Chapter("harper", "Paper", "Introduction to Standard ML (Harper)",
                     [V("every-phrase-has-a-type", "Every Phrase Has a Type", "Talking to ML: every phrase has a value and a type; basic types; tuples, lists and records; bindings and environments; patterns (rendered video, part 1 of 5)", "standard-issue/part1"),
                      V("functions-are-values", "Functions Are Values", "Applying and defining functions; clauses, lists and the most general type; higher-order functions; three worked problems; polymorphism and overloading (rendered video, part 2 of 5)", "standard-issue/part2"),
+                     V("types-of-your-own", "Types of Your Own", "Naming types and declaring new ones; recursive and parametric datatypes; abstract types; exceptions and backtracking with them; references; streams (rendered video, part 3 of 5)", "standard-issue/part3"),
                      V("a-structure-is-an-environment", "A Structure Is an Environment", "Structures; signatures and matching; types in signatures; dependence and substructures (rendered video, part 4 of 5)", "standard-issue/part4"),
                      V("functors-do-the-linking", "Functors Do the Linking", "Abstractions and opaque signatures; functors; the modules system in practice: sharing and separate building; talking to the world with streams (rendered video, part 5 of 5)", "standard-issue/part5")]),
             Chapter("problems", "Topic", "Worked problems: scope, types, continuations and search", [],

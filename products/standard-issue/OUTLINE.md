@@ -2340,6 +2340,183 @@ There is one wording difference from the outline: unbound names use the engine's
 
 ---
 
+## Storyboard notes, Part 3 · Types of Your Own (2026-12-10)
+
+The storyboard is `part3/storyboard/index.html`: 22 scenes in 9 chapters, with 124 stills, all reviewed. The stills are frames of the video itself, one per narration cue plus each scene's end state.
+
+| Measure | Time |
+|---|---|
+| Script-based estimate (`node tools/timing.mjs`, 14.3 characters a second) | 15:46 with gaps and bumpers (narration 15:18) |
+| Real estimate at eleven_v4's 12.3 characters a second (11,895 characters, plus the three 4 s countdowns, scene gaps and bumpers) | about 17:20 |
+
+The outline asks for about 22 minutes, or about 19 with its own cut list (Appendix D.5). Nothing was cut, including eight queens and both stream beats; the narration simply came out shorter, as Part 1's did (16:40 against 20).
+
+The Remotion project is `part3/video/`, copied from `part1/video`, the series kit. Its node_modules is an APFS clone. No audio has been made.
+
+### Narration
+
+The narration is written as data in `video/src/script/p1.mjs` (chapters 0–3) and `p2.mjs` (chapters 4–8), with `{cue}` marks and a `<gap 4>` at each of the three pauses (S0303, S0403, S0602).
+
+- **Spoken forms** follow Appendix B and are listed at the top of `script.mjs`:
+
+  | Written | Spoken |
+  |---|---|
+  | `'a` | "alpha" |
+  | `->` in types | "to" |
+  | `=>` in a handler | "arrow" |
+  | `!x` | "the contents of x" |
+  | `x := 3` | "x gets three" |
+  | `abstype` | "abs type" |
+  | `τ` | "tau" |
+  | `e'` | "e prime" |
+
+- **Shown rather than read:** the long code (the `abstype` colour mixing, `addqueen`, the stream `abstype`s) and most replies are on screen, not read out.
+- **Three cues added** so key moments get a still:
+  - `{unbound}` in S0303, for the probe that finds no `tp`;
+  - `{like}` in S0404, for the clauses matching the carried value;
+  - `{count}` in S0603, where the factorial's lockers start counting, in step with the spoken numbers.
+
+### Values
+
+Every reply, value and type on screen is computed at render time by Part 3's copy of the series engine, `video/src/sml.ts`. Scenes throw rather than draw a reply that changed; they use `must()` in `src/p3motifs.tsx`.
+
+`check/engine-test.ts` checks every Part 3 phrase. Run it with `sh part3/check/run-engine-test.sh`; it passes 124 of 124. Values come from `../check/core.ml`, types from `../check/types.out` and the Definition.
+
+**Engine additions.** Each is marked "Part 3 addition" in `sml.ts`, nothing restyled; Parts 4–5 may want them:
+1. **`exception A and B of t`** now parses. It is parsed as a `local` with an empty head.
+2. **A transparent type binding prints its equation:** `type intpair = int * int`, `type 'a pair = 'a * 'a`. Before, it printed `type intpair`.
+3. **Parametric datatypes and abstypes print their parameters:** `type 'a tree`, `type 'a stream`. Before, they printed `type tree`. The shared `check/engine-test.ts` still expects `type tree` from Part 1's copy.
+4. **A constructor with a tuple argument prints as the outline writes it:** `node(leaf "a",node(leaf "b",leaf "c"))`, not `node ((leaf "a",node ((…))))`. A bracketed argument such as `ref []` is no longer wrapped twice.
+5. **An abstype's type doesn't admit equality outside its `with`.** Before, `green = black` answered `false`; now it is rejected (`Looking for a: ''a / I have found a: color`). Inside the `with` equality still works.
+
+**Computed rather than drawn:**
+- **S0101:** both spellings of `f`'s type, `intpair -> int` and `int * int -> int`, are checked by ascribing each to `f`.
+- **S0201:** every subtree's leaf count is computed.
+- **S0202:** the leaves' frontier is computed. So are both frontiers in the same-frontier illustration and their first difference.
+- **S0301:** the hidden representations, `blend(0,5,10)` and `blend(5,4,4)`, come from the same declarations run as a plain `datatype`.
+- **S0303:**
+  - the tower's eight plates are the pattern bindings of `mix(2, yellow, 1, blue)`;
+  - `tp = 3` is computed;
+  - *Unbound value identifier: tp* is the engine's rejection of the `and` version.
+- **S0304:** `member : ''a * ''a set -> bool` comes from a set `abstype` run in the engine.
+- **S0401:** the type a nil-returning `head` would get, `'a list list -> 'a list`, is computed.
+- **S0403:** the table's columns come from running `foo n` and `bar n` for each n.
+- **S0404:** which clause takes `oddstring "abc"` is found by trying each clause alone.
+- **S0501:**
+  - the 4×4 search is the program's own: an instrumented copy logs every try, conflict and handled `Conflict`, and the board replays the log, 66 events;
+  - `queens 8` and the count of 92 come from the same search, the count by raising `Conflict` after each solution.
+- **S0603:** the `r` and `i` lockers replay a log of the `while` loop.
+- **S0701:** the ten primes come from a primes stream run in the engine.
+- **S0702:** "times computed" (1, 2 for the plain stream; 1, 1 for the memoised one) is read from a counter in the stream's function.
+- **S0801:** the chips `color`, `exn` and `int ref` are engine types.
+
+### Source or outline errors found
+
+1. **Eight queens doesn't compile in Standard ML.** The source declares `exception conflict` after `fun conflict`. In SML, exception constructors and values share one namespace, so the exception rebinds `conflict`, and `conflict((i,j), place)` becomes a type error. The engine rejects it; the test confirms this. OCaml, which `check/core.ml` used, keeps exceptions apart, so the check passed. The video names the exception `Conflict`. This is the same kind of clash as Appendix A.4.6, which covers only Parts 4–5, and should be added to Appendix A.1.
+2. **The memoised stream's `(f := fn () => res; res)`.** In the Definition's grammar, the right operand of an infix operator can't be a bare `fn`. The listing writes `(f := (fn () => res); res)`. Some compilers accept the original.
+3. **`fun f(x:intpair) = …` replies `int * int -> int` in this engine.** The outline's reply is `intpair -> int`, which is how SML/NJ and the Edinburgh compiler print it. The scene draws its own reply line whose chip shows both spellings, as the animation asks, and each is checked.
+
+### Changes from the per-slide animations
+
+| Scene | Change | Why |
+|---|---|---|
+| S0001 | The tree is on screen from the start. The `1 +` badges light going down; the running sums replace them climbing back up. | |
+| S0101 | The flipping chip is drawn by the scene, with the Exchange's reply hidden. Beside it, the caption *same type, different spelling* stacks both spellings. | |
+| S0102 | Gates appear and light as each `con` line prints. A note under the enclosure reads *no `=`: it equals no earlier type*. The `bool` enclosure carries the caption *as if `datatype bool = true \| false`*. | |
+| S0103 | Each `amount` clause's constructor is underlined as its gate lights. The equality half is a second phase that replaces the declarations and the enclosure. | No room for both. |
+| S0201 | `contourLines` fills nested, rounded regions, one per subtree, masked to their alpha so the lines are denser in deeper rings. The ring outlines are drawn over them. The tree, `node(node(leaf, empty), leaf)`, is tagged *for example*. Nullary constructors are violet leaves. | |
+| S0202 | The leaves fall as separate chips; the originals are hidden, so no edges stretch. The same-frontier trees are `node(leaf 1, node(leaf 2, leaf 3))` and `node(node(leaf 1, leaf 5), leaf 3)`, tagged *illustration*; they differ at the second leaf. | |
+| S0301 | The `tear` acts on a separate *client's view* card (`green = - : color`, `black = - : color`) under the interface panel, not on the panel itself. It is horizontal, with the representation printed behind the seam. It opens at `{peek}`, shows `black` at `{black}`, and closes at the end of the scene. | A narrow vertical tear couldn't show a whole line of text. |
+| S0302 | The client's `blend(r, b, y)` stops red at the glass, with the engine's message *Unbound constructor: blend*. The `=` greys out under the engine's three-line type clash. `mix(2, yellow, 1, blue) → - : color` gets an arrow from `mix`'s clauses through the glass. | |
+| S0303 | The answer replaces the question card with the four `and` lines, then morphs them into `val`s. The probe is a dot running down the plates. | |
+| S0304 | The three displays are cards: a clear dashed box labelled `intpair`; a `btree` parts diagram; a closed steel box whose buttons become the set's five operations. | |
+| S0401 | The `head nil` card types itself inside the `shatter` canvas, then shatters (bricks) as `uncaught exception Head` prints. The opening question shows the two bad defaults. | |
+| S0402, S0404, S0405 | A handler's bracket is an arch over its expression, so a rising flare meets it; its label reads `handle Head => 0`. Uncaught flares rise to a dashed *top level* line. | |
+| S0403 | The table has four columns: *call*, *raised*, *caught by*, *result*. | |
+| S0404 | The carried value is `oddstring "abc"` (*for example*), giving 2. The roster fades when the `Mine`/`Theirs` half begins. The `int -> 'a` caption sits beside `f`'s reply. | |
+| S0405 | The handler's `Exc` is teal and the inner one amber. Three nested frames each mint an `Exc` in a fresh ink. A caption gives the wildcard's computed `0`. | |
+| S0501 | The listing names the exception `Conflict`. Under the board, a status line names each step (*row 2, column 1: threatened*, *Conflict raised back*). The 8×8 board fills row by row, with the 92 beside it. | |
+| S0601 | Four lockers stand for the heap; `x`'s key and `int ref` tag hang on #1. The three operators' types are listed with engine types. | |
+| S0602 | The keys are compared first (`#1 vs #2`), then the contents. | |
+| S0603 | A running table of `i` and `r` under the lockers. The illustration locker is typed `'a list ref`, and `noise` acts on a card reading `1 + hd(!r) = ?`. | |
+| S0701 | Two coils: the `int stream` (0, 1) and the primes (ten cells, then `…`). | |
+| S0702 | A *times computed* counter for each version. `exposure` flashes the memoised cell once. The closing panel lists `next` and `mkstream` with a dashed *inside: … ref* compartment. | |
+| S0801 | The four callbacks are a mini enclosure, a mini interface panel, a flare and a locker. Their chips slide into one row. | |
+
+### Heavy effects as placed
+
+| Effect | Scene | What it shows |
+|---|---|---|
+| `contourLines` | S0201 | Recursion following the tree's nested shape |
+| `tear` | S0301 | The peek behind the abstract type's interface |
+| `shatter` | S0401 | `head nil` reaching the top level uncaught |
+| `noise` | S0603 | What a polymorphic reference would garble (illustration) |
+| `exposure` | S0702 | A stream cell computed once and fixed |
+
+Each is used once, with the outline's meaning.
+
+### Part 3's own pieces
+
+`src/p3motifs.tsx` holds Part 3's own pieces: `Enclosure`, `Flare`, `Bracket`, `Locker`, `IPanel`, `Coil` and `Ink`, plus `runAll`, `valueOf`, `printed`, `tuples` and `must`. `motifs.tsx` is unchanged from Part 1.
+
+### Pitfalls found
+
+- **The engine's types:** see the five additions above. Without them, abstract types silently admitted equality, and parametric type names lost their parameters.
+- **Gate labels positioned with `right:`** inside a zero-width absolute wrapper land off-screen; use `left` and `width` with `textAlign: right`.
+- **Effects.** `contourLines` draws its own terrain, so shaping it needs `maskToSourceAlpha`. Give the source dark, translucent fills; white ones wash the tree out.
+- **The thumbnail.** A component that uses `useS()` with an `at` of 0 is invisible at frame 0, so the thumbnail wraps its enclosure in `FrameCtx.Provider`. The thumbnail is rendered to `storyboard/thumbnail.png`.
+- **Rendering was slow.** About 20 s a still while many renders shared the machine (load average over 100).
+
+## Video notes, Part 3 (2026-12-10)
+
+The video is `part3/out/standard-issue-part3.mp4`, 14:54 long, with narration of 14:27 (866.7 s). Clyde on eleven_v4 voiced 11,916 characters, which works out to **about 13.7 characters a second**, faster than the 12.3 the storyboard estimate assumed. The storyboard was restilled as voiced (`storyboard/index.html`, 124 stills).
+
+The sidecars:
+- `out/chapters.txt`;
+- `out/standard-issue-part3.srt`, with 288 cues;
+- `out/thumbnail.png`.
+
+The deck page is `part3/deck/`: `index.html`, retitled from the Logic Plus Control deck, with `video.mp4` (a hard link), `thumb.jpg`, `chapters.js`, `video.json` and `captions.vtt`.
+
+### Chapters
+
+| Start | Chapter |
+|---|---|
+| 0:00 | Refresher |
+| 0:40 | Naming types, declaring new ones |
+| 2:56 | Recursive and parametric datatypes |
+| 4:26 | Abstract types |
+| 6:49 | Exceptions |
+| 10:13 | Backtracking with exceptions |
+| 11:24 | References |
+| 13:15 | Streams |
+| 14:32 | Close |
+
+### STT check
+
+All 22 scenes were checked against their transcripts and 3 were flagged:
+
+| Scene | Similarity | What the transcript shows |
+|---|---|---|
+| S0301 | 0.947 | digits for spoken numbers, and a natural "and" |
+| S0403 | 0.791 | digits for spoken numbers ("9,999") |
+| S0701 | 0.931 | digits, and "make_stream" for "make stream" |
+
+The narration itself was right in all three, so none needed regenerating.
+
+### After voicing
+
+- Every scene's end state was reviewed in the as-voiced storyboard, and nothing ends early, late or overlapping. No fixes were needed.
+- The MP4 was checked at all three countdowns, which show only the question and the ring, and at every scene's end frame.
+- Mid-effect frames checked: `contourLines`, `tear` (green's representation behind the seam), `shatter`, `noise`, `exposure`, and the 4×4 queens search part-way through.
+
+### Pitfalls
+
+- **zsh reads `$s:end` as the `:e` modifier.** Write `"${s}:end"` when building `when.mjs` arguments.
+- **Under heavy load, `npx remotion still` failed once with only a Node banner.** Rerunning it worked.
+
+---
+
 ## Appendix A: Corrections and machine checks
 
 ### A.1 Source errors, corrected silently on screen
