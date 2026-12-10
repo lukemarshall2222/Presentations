@@ -1,0 +1,1162 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.190
+Here are some handwritten sevens.
+
+2
+00:00:02.520 --> 00:00:04.190
+Some are a plain stroke.
+
+3
+00:00:04.200 --> 00:00:07.790
+Others, written the European way, have a bar through the middle,
+
+4
+00:00:07.720 --> 00:00:10.190
+so they can't be mistaken for a European one.
+
+5
+00:00:10.600 --> 00:00:13.630
+Plot them by slant and by the length of the bar,
+
+6
+00:00:13.520 --> 00:00:15.510
+and they fall into two clumps.
+
+7
+00:00:15.640 --> 00:00:18.510
+It's one class, but it isn't one group.
+
+8
+00:00:18.680 --> 00:00:21.790
+Fit a single bell to it, and the bell's centre lands in
+
+9
+00:00:21.680 --> 00:00:26.670
+the gap between the two styles: an average seven that nobody writes.
+
+10
+00:00:27.167 --> 00:00:31.717
+This video is about finding groups in data that comes without labels.
+
+11
+00:00:32.047 --> 00:00:34.597
+How to model several groups at once.
+
+12
+00:00:34.687 --> 00:00:36.357
+Two ways to find them.
+
+13
+00:00:36.447 --> 00:00:38.357
+What to do with them once found.
+
+14
+00:00:38.687 --> 00:00:41.557
+What to do when the groups aren't round blobs.
+
+15
+00:00:41.807 --> 00:00:44.197
+And how many groups to look for.
+
+16
+00:00:46.100 --> 00:00:50.250
+A single bell per class assumes that each class forms one group
+
+17
+00:00:50.300 --> 00:00:52.170
+around one prototype.
+
+18
+00:00:52.220 --> 00:00:53.770
+Often it doesn't.
+
+19
+00:00:53.700 --> 00:00:55.850
+There are two ways to write a seven,
+
+20
+00:00:55.780 --> 00:00:58.730
+and the same word can be spoken with many accents,
+
+21
+00:00:58.660 --> 00:01:01.370
+at many ages, in many voices.
+
+22
+00:01:01.300 --> 00:01:04.490
+There's no single, universal prototype.
+
+23
+00:01:04.460 --> 00:01:06.890
+So keep a simple model for each group,
+
+24
+00:01:06.780 --> 00:01:08.810
+but allow several groups.
+
+25
+00:01:08.740 --> 00:01:11.690
+That's called semiparametric estimation.
+
+26
+00:01:12.200 --> 00:01:14.830
+A mixture density is a weighted sum.
+
+27
+00:01:15.160 --> 00:01:18.510
+Each component has its own density, and the weights,
+
+28
+00:01:18.480 --> 00:01:21.310
+called the mixture proportions, add up to one.
+
+29
+00:01:21.720 --> 00:01:24.990
+The components are also called groups, or clusters.
+
+30
+00:01:25.320 --> 00:01:28.190
+The number of components is chosen beforehand.
+
+31
+00:01:28.360 --> 00:01:33.150
+Given the data and that number, learning means estimating each component and
+
+32
+00:01:33.120 --> 00:01:34.510
+its proportion.
+
+33
+00:01:34.440 --> 00:01:39.150
+With Gaussian components, that's a proportion, a mean and a covariance for
+
+34
+00:01:39.120 --> 00:01:40.030
+each one.
+
+35
+00:01:40.533 --> 00:01:43.003
+Classification already was a mixture.
+
+36
+00:01:43.333 --> 00:01:48.443
+The classes are the components, the class densities are the component densities,
+
+37
+00:01:48.373 --> 00:01:50.763
+and the class priors are the proportions.
+
+38
+00:01:51.253 --> 00:01:54.923
+There, we're given the labels, so learning is easy:
+
+39
+00:01:54.853 --> 00:01:58.123
+each class's proportion is its share of the examples,
+
+40
+00:01:58.013 --> 00:02:01.163
+and its mean and covariance come from its own examples.
+
+41
+00:02:01.733 --> 00:02:03.803
+Clustering takes the labels away.
+
+42
+00:02:04.053 --> 00:02:05.803
+We see only the inputs.
+
+43
+00:02:06.133 --> 00:02:08.923
+So we have to estimate two things at once:
+
+44
+00:02:08.853 --> 00:02:13.323
+which component each input came from, and what each component looks like.
+
+45
+00:02:13.413 --> 00:02:15.483
+And each depends on the other.
+
+46
+00:02:17.400 --> 00:02:21.070
+An image stored with twenty-four bits a pixel can use up to
+
+47
+00:02:21.000 --> 00:02:23.030
+sixteen million colours.
+
+48
+00:02:23.160 --> 00:02:26.590
+A screen with eight bits a pixel can show only two hundred
+
+49
+00:02:26.520 --> 00:02:28.190
+and fifty-six.
+
+50
+00:02:28.160 --> 00:02:31.310
+Which ones should we use, so that the image looks as close
+
+51
+00:02:31.240 --> 00:02:33.390
+as possible to the original?
+
+52
+00:02:33.400 --> 00:02:35.150
+That's colour quantization.
+
+53
+00:02:35.720 --> 00:02:40.030
+In general, mapping a continuous space onto a few points is called
+
+54
+00:02:40.040 --> 00:02:41.950
+vector quantization.
+
+55
+00:02:41.880 --> 00:02:44.990
+We could spread the palette evenly over all colours,
+
+56
+00:02:44.880 --> 00:02:48.590
+but that wastes entries on colours the image never uses.
+
+57
+00:02:48.520 --> 00:02:51.070
+A seascape needs many shades of blue,
+
+58
+00:02:51.040 --> 00:02:52.990
+and probably no red.
+
+59
+00:02:52.920 --> 00:02:57.550
+The palette should follow the image: many entries where its colours crowd,
+
+60
+00:02:57.560 --> 00:02:59.150
+none where there are none.
+
+61
+00:02:59.667 --> 00:03:01.977
+Each palette entry is a code word.
+
+62
+00:03:02.307 --> 00:03:05.177
+To show a pixel, use the closest code word,
+
+63
+00:03:05.067 --> 00:03:07.737
+and send its index instead of the colour:
+
+64
+00:03:07.667 --> 00:03:08.777
+that's encoding.
+
+65
+00:03:09.107 --> 00:03:12.217
+Turning the index back into the colour is decoding.
+
+66
+00:03:12.547 --> 00:03:15.657
+Each index needs eight bits instead of twenty-four.
+
+67
+00:03:15.987 --> 00:03:19.337
+Even with the palette sent too, a six hundred and forty by
+
+68
+00:03:19.267 --> 00:03:23.777
+four hundred and eighty image becomes two point nine nine times smaller.
+
+69
+00:03:23.907 --> 00:03:28.617
+The price is the reconstruction error: the squared distance between each pixel
+
+70
+00:03:28.547 --> 00:03:30.537
+and the code word that replaces it,
+
+71
+00:03:30.507 --> 00:03:32.537
+added up over all the pixels.
+
+72
+00:03:32.627 --> 00:03:36.217
+The best code words make that total as small as possible.
+
+73
+00:03:36.733 --> 00:03:39.443
+There's no formula for the best code words,
+
+74
+00:03:39.373 --> 00:03:42.963
+because which inputs each one stands for depends on where they all
+
+75
+00:03:42.893 --> 00:03:43.363
+are.
+
+76
+00:03:43.773 --> 00:03:45.043
+So we alternate.
+
+77
+00:03:45.373 --> 00:03:46.923
+Start with some centres.
+
+78
+00:03:46.973 --> 00:03:49.843
+Assign each input to its nearest centre:
+
+79
+00:03:49.773 --> 00:03:52.083
+a hard label, one or zero.
+
+80
+00:03:52.413 --> 00:03:55.603
+Then move each centre to the mean of the inputs assigned to
+
+81
+00:03:55.533 --> 00:03:55.843
+it.
+
+82
+00:03:56.093 --> 00:03:58.763
+Repeat until the centres stop moving.
+
+83
+00:03:58.893 --> 00:04:00.643
+That's k-means clustering.
+
+84
+00:04:00.973 --> 00:04:04.323
+The update is the same as finding a class's mean from labelled
+
+85
+00:04:04.253 --> 00:04:07.763
+data, except that the labels are our own guesses.
+
+86
+00:04:08.267 --> 00:04:09.897
+Try one by hand.
+
+87
+00:04:10.027 --> 00:04:13.537
+Four points on a line: zero, two,
+
+88
+00:04:13.587 --> 00:04:14.817
+ten and twelve.
+
+89
+00:04:15.147 --> 00:04:17.937
+Two centres start at zero and two.
+
+90
+00:04:18.107 --> 00:04:19.577
+Run k-means.
+
+91
+00:04:19.627 --> 00:04:21.297
+Where do the centres end up?
+
+92
+00:04:25.194 --> 00:04:28.704
+First round: zero goes to the first centre,
+
+93
+00:04:28.634 --> 00:04:31.824
+and two, ten and twelve go to the second,
+
+94
+00:04:31.794 --> 00:04:33.584
+which moves to eight.
+
+95
+00:04:33.514 --> 00:04:37.464
+Second round: two is now closer to the first centre,
+
+96
+00:04:37.354 --> 00:04:40.264
+so the centres move to one and eleven.
+
+97
+00:04:40.154 --> 00:04:42.664
+After that, nothing changes.
+
+98
+00:04:42.554 --> 00:04:45.744
+The error fell from fifty-six to four.
+
+99
+00:04:46.233 --> 00:04:50.623
+k-means is a local search: the answer depends on where the centres
+
+100
+00:04:50.713 --> 00:04:51.423
+start.
+
+101
+00:04:51.593 --> 00:04:56.143
+On our four groups, fifty random starts give errors from seventy-two up
+
+102
+00:04:56.113 --> 00:05:00.223
+to two hundred and thirty-seven, more than three times worse.
+
+103
+00:05:00.393 --> 00:05:04.383
+So start where there's data: at randomly chosen inputs,
+
+104
+00:05:04.313 --> 00:05:07.423
+at small random offsets from the overall mean,
+
+105
+00:05:07.353 --> 00:05:11.103
+or by splitting the data into equal slices along its main direction
+
+106
+00:05:10.993 --> 00:05:12.143
+of spread.
+
+107
+00:05:12.473 --> 00:05:15.183
+Centres can also be added as you go.
+
+108
+00:05:15.073 --> 00:05:19.023
+The leader cluster algorithm creates a new centre wherever an input is
+
+109
+00:05:18.953 --> 00:05:21.023
+too far from all the others.
+
+110
+00:05:20.953 --> 00:05:24.463
+A centre that covers too many inputs can be split in two,
+
+111
+00:05:24.393 --> 00:05:27.743
+and one that covers too few can be moved somewhere else.
+
+112
+00:05:29.633 --> 00:05:34.423
+Now a probabilistic view: find the proportions and components that make the
+
+113
+00:05:34.353 --> 00:05:35.703
+data most likely.
+
+114
+00:05:36.193 --> 00:05:38.903
+The mixture's log likelihood is a sum,
+
+115
+00:05:38.833 --> 00:05:42.663
+over the inputs, of the log of a sum over the components,
+
+116
+00:05:42.553 --> 00:05:44.823
+and it has no closed-form maximum.
+
+117
+00:05:45.233 --> 00:05:50.143
+The expectation-maximization algorithm, or E-M, handles this.
+
+118
+00:05:50.353 --> 00:05:53.303
+Imagine a hidden variable for each input:
+
+119
+00:05:53.273 --> 00:05:55.463
+which component it came from.
+
+120
+00:05:55.353 --> 00:05:58.023
+If we knew it, fitting would be easy.
+
+121
+00:05:57.953 --> 00:06:00.263
+We don't, so we alternate.
+
+122
+00:06:00.193 --> 00:06:04.423
+The E-step estimates the hidden variables from the current parameters.
+
+123
+00:06:04.393 --> 00:06:08.343
+The M-step re-estimates the parameters from those estimates.
+
+124
+00:06:08.273 --> 00:06:11.703
+And each round, the likelihood of the data can only go up,
+
+125
+00:06:11.633 --> 00:06:12.983
+or stay the same.
+
+126
+00:06:13.500 --> 00:06:17.410
+The estimate of the hidden variable is the probability that the input
+
+127
+00:06:17.340 --> 00:06:20.850
+came from each component, given what we know so far.
+
+128
+00:06:21.020 --> 00:06:24.050
+So instead of a hard one or zero,
+
+129
+00:06:23.980 --> 00:06:25.970
+each input gets a soft label.
+
+130
+00:06:26.460 --> 00:06:30.530
+With two equal, round components at zero and four,
+
+131
+00:06:30.460 --> 00:06:34.450
+an input at one is ninety-eight percent the first component's.
+
+132
+00:06:34.540 --> 00:06:38.530
+An input at two, exactly halfway, is fifty-fifty.
+
+133
+00:06:38.780 --> 00:06:42.250
+And an input at three is two percent the first's.
+
+134
+00:06:42.380 --> 00:06:46.930
+It's Bayes' rule: each component's proportion times how well it fits the
+
+135
+00:06:46.860 --> 00:06:51.010
+input, divided by the same total over all the components.
+
+136
+00:06:51.500 --> 00:06:55.490
+With soft labels in hand, refit everything as if they were real
+
+137
+00:06:55.580 --> 00:06:58.530
+labels, counting each input with its weight.
+
+138
+00:06:58.700 --> 00:07:02.210
+A component's proportion is the total of its soft labels,
+
+139
+00:07:02.140 --> 00:07:04.450
+divided by the number of inputs.
+
+140
+00:07:04.420 --> 00:07:07.330
+Its mean is the weighted average of the inputs,
+
+141
+00:07:07.260 --> 00:07:11.010
+and its covariance is the weighted spread around that mean.
+
+142
+00:07:10.980 --> 00:07:13.890
+These are exactly the formulas for labelled data,
+
+143
+00:07:13.820 --> 00:07:16.690
+with soft labels in place of the true ones.
+
+144
+00:07:16.620 --> 00:07:19.650
+E-M is often started from k-means.
+
+145
+00:07:19.580 --> 00:07:23.010
+Unlike k-means, it learns each cluster's shape:
+
+146
+00:07:22.940 --> 00:07:26.570
+ellipses of any width, tilt, and share of the data.
+
+147
+00:07:26.700 --> 00:07:30.210
+Given labels, hard guesses, soft guesses.
+
+148
+00:07:30.700 --> 00:07:33.170
+Now simplify E-M's components.
+
+149
+00:07:33.260 --> 00:07:37.090
+Give them one shared variance, the same in every direction,
+
+150
+00:07:37.020 --> 00:07:38.930
+and equal proportions.
+
+151
+00:07:38.940 --> 00:07:43.010
+Then the soft labels depend only on the distance to each centre,
+
+152
+00:07:42.900 --> 00:07:47.570
+and the M-step minimises the same reconstruction error as k-means.
+
+153
+00:07:47.460 --> 00:07:50.370
+Harden those soft labels to one or zero,
+
+154
+00:07:50.300 --> 00:07:53.010
+and E-M becomes k-means.
+
+155
+00:07:52.940 --> 00:07:56.370
+So k-means paves the data with equal circles,
+
+156
+00:07:56.340 --> 00:07:59.090
+while E-M uses ellipses of any shape,
+
+157
+00:07:59.020 --> 00:08:00.690
+tilt and size.
+
+158
+00:08:00.700 --> 00:08:05.170
+Soft labels matter most for inputs near the midpoint between two centres:
+
+159
+00:08:05.100 --> 00:08:08.450
+they help update both clusters, each in proportion.
+
+160
+00:08:10.367 --> 00:08:14.677
+A full covariance for every cluster can overfit when there are many
+
+161
+00:08:14.807 --> 00:08:16.917
+inputs and few examples.
+
+162
+00:08:16.847 --> 00:08:20.917
+A shared covariance assumes every cluster has the same shape,
+
+163
+00:08:20.847 --> 00:08:24.597
+and a diagonal one throws away all the correlations.
+
+164
+00:08:24.487 --> 00:08:28.757
+The alternative is to reduce dimensions inside each cluster:
+
+165
+00:08:28.687 --> 00:08:31.637
+explain its spread with a few hidden factors,
+
+166
+00:08:31.647 --> 00:08:34.357
+plus some independent noise in each input.
+
+167
+00:08:34.527 --> 00:08:37.797
+That keeps the correlations with far fewer numbers.
+
+168
+00:08:37.967 --> 00:08:43.557
+With fifty inputs, a full covariance needs twelve hundred and seventy-five numbers.
+
+169
+00:08:43.487 --> 00:08:46.037
+Two factors need a hundred and fifty.
+
+170
+00:08:45.967 --> 00:08:50.437
+These are mixtures of factor analyzers, and E-M fits the clusters and
+
+171
+00:08:50.407 --> 00:08:51.957
+their factors together.
+
+172
+00:08:53.867 --> 00:08:58.737
+Clustering finds groups of similar examples, and experts can name them and
+
+173
+00:08:58.827 --> 00:09:01.057
+describe each by its typical member.
+
+174
+00:09:01.227 --> 00:09:05.137
+A company might find that its customers fall into a few segments,
+
+175
+00:09:05.107 --> 00:09:07.537
+by who they are and what they buy,
+
+176
+00:09:07.467 --> 00:09:09.577
+and treat each segment differently.
+
+177
+00:09:09.707 --> 00:09:12.337
+That's part of customer relationship management.
+
+178
+00:09:12.827 --> 00:09:16.097
+The customers who fit no large group matter too,
+
+179
+00:09:16.067 --> 00:09:18.257
+such as the ones who are about to leave.
+
+180
+00:09:18.767 --> 00:09:22.597
+Clustering can also prepare the data for a supervised learner.
+
+181
+00:09:22.767 --> 00:09:25.797
+Replace each input by its cluster memberships,
+
+182
+00:09:25.847 --> 00:09:27.397
+hard or soft.
+
+183
+00:09:27.327 --> 00:09:30.757
+That's a new space with one dimension per cluster,
+
+184
+00:09:30.647 --> 00:09:33.957
+and it can have more dimensions than the original inputs.
+
+185
+00:09:33.847 --> 00:09:38.597
+It's a local representation: many dimensions, but only one or a few
+
+186
+00:09:38.527 --> 00:09:40.597
+in use for any input.
+
+187
+00:09:40.527 --> 00:09:45.157
+Projections like principal components give a distributed representation:
+
+188
+00:09:45.087 --> 00:09:47.877
+few dimensions, all of them in use.
+
+189
+00:09:47.767 --> 00:09:51.317
+And the clustering needs no labels, which are costly.
+
+190
+00:09:51.247 --> 00:09:54.357
+So learn the clusters from lots of unlabelled data,
+
+191
+00:09:54.287 --> 00:09:57.637
+and the classifier from a few labelled examples.
+
+192
+00:09:57.567 --> 00:10:01.797
+First learn what normally happens, then learn what it means.
+
+193
+00:10:02.300 --> 00:10:06.210
+For classification, each class can be its own mixture:
+
+194
+00:10:06.140 --> 00:10:09.730
+two components for the seven, and perhaps just one for a digit
+
+195
+00:10:09.660 --> 00:10:11.410
+written only one way.
+
+196
+00:10:11.580 --> 00:10:14.530
+The whole density is then a mixture of mixtures,
+
+197
+00:10:14.460 --> 00:10:18.810
+and each class's components are fitted from that class's own examples.
+
+198
+00:10:18.940 --> 00:10:23.090
+That works better than clustering every class together and labelling the clusters
+
+199
+00:10:23.100 --> 00:10:23.970
+afterwards.
+
+200
+00:10:25.867 --> 00:10:28.977
+Here are two rings, one inside the other.
+
+201
+00:10:29.467 --> 00:10:32.657
+k-means, which paves the data with circles,
+
+202
+00:10:32.587 --> 00:10:35.537
+cuts them down the middle, and gets about half of the points
+
+203
+00:10:35.467 --> 00:10:38.257
+right: no better than a coin toss.
+
+204
+00:10:38.507 --> 00:10:42.257
+Spectral clustering first moves the points into a new space,
+
+205
+00:10:42.227 --> 00:10:44.817
+where similar points sit close together.
+
+206
+00:10:44.867 --> 00:10:47.177
+Connect each point to its nearest neighbours,
+
+207
+00:10:47.067 --> 00:10:50.017
+with a similarity that falls with distance.
+
+208
+00:10:50.027 --> 00:10:52.657
+Points that aren't neighbours get zero.
+
+209
+00:10:52.587 --> 00:10:55.697
+Then place the points so that neighbours stay close,
+
+210
+00:10:55.627 --> 00:10:59.697
+run k-means in that new space, and bring the labels home.
+
+211
+00:10:59.707 --> 00:11:02.577
+Here, it separates the rings perfectly.
+
+212
+00:11:03.067 --> 00:11:06.057
+Similarities are local, but they spread.
+
+213
+00:11:06.187 --> 00:11:09.617
+If a is near b, and b is near c,
+
+214
+00:11:09.587 --> 00:11:13.137
+then a ends up near c, even though a and c aren't
+
+215
+00:11:13.067 --> 00:11:13.977
+neighbours.
+
+216
+00:11:14.107 --> 00:11:17.377
+Two points with a long chain of steps between them end up
+
+217
+00:11:17.307 --> 00:11:18.657
+far apart.
+
+218
+00:11:18.987 --> 00:11:22.017
+The new space comes from the graph Laplacian:
+
+219
+00:11:21.907 --> 00:11:25.337
+the degree matrix minus the similarity matrix.
+
+220
+00:11:25.467 --> 00:11:30.257
+Two normalised versions, one related to random walks and one symmetric,
+
+221
+00:11:30.187 --> 00:11:31.297
+often work better.
+
+222
+00:11:31.627 --> 00:11:34.097
+The result depends on the neighbourhood size,
+
+223
+00:11:33.987 --> 00:11:37.377
+the width of the similarity, and the Laplacian chosen,
+
+224
+00:11:37.307 --> 00:11:39.177
+so try several settings.
+
+225
+00:11:39.227 --> 00:11:42.257
+And it needs only similarities between pairs,
+
+226
+00:11:42.187 --> 00:11:43.537
+not coordinates.
+
+227
+00:11:45.433 --> 00:11:50.183
+Some clustering needs nothing but a distance between every pair of instances.
+
+228
+00:11:50.313 --> 00:11:53.023
+The usual one is the Euclidean distance,
+
+229
+00:11:52.993 --> 00:11:55.583
+which needs all the inputs on the same scale.
+
+230
+00:11:55.993 --> 00:12:00.543
+Another is the city-block distance, the sum of the absolute differences,
+
+231
+00:12:00.473 --> 00:12:02.223
+which is cheaper to compute.
+
+232
+00:12:02.393 --> 00:12:06.303
+Agglomerative clustering starts with every instance on its own,
+
+233
+00:12:06.233 --> 00:12:09.103
+and repeatedly merges the two closest groups,
+
+234
+00:12:09.073 --> 00:12:11.263
+until a single group is left.
+
+235
+00:12:11.233 --> 00:12:13.663
+Divisive clustering goes the other way.
+
+236
+00:12:14.167 --> 00:12:15.837
+How close are two groups?
+
+237
+00:12:15.767 --> 00:12:18.637
+Single-link uses their closest pair.
+
+238
+00:12:18.967 --> 00:12:21.677
+Complete-link uses their farthest pair.
+
+239
+00:12:21.847 --> 00:12:24.477
+Others use the average over all the pairs,
+
+240
+00:12:24.447 --> 00:12:27.117
+or the distance between the groups' means.
+
+241
+00:12:27.287 --> 00:12:29.757
+The history is drawn as a dendrogram:
+
+242
+00:12:29.687 --> 00:12:33.277
+a tree where each join sits at the height of its distance.
+
+243
+00:12:33.447 --> 00:12:36.077
+For two triangles of points three apart,
+
+244
+00:12:36.007 --> 00:12:38.957
+both methods merge each triangle low down,
+
+245
+00:12:38.887 --> 00:12:41.357
+and join the two triangles at the very top.
+
+246
+00:12:41.847 --> 00:12:44.557
+Cut the tree at a height, and you get clusters.
+
+247
+00:12:45.047 --> 00:12:49.037
+Single-link merging traces the minimal spanning tree of the points.
+
+248
+00:12:49.127 --> 00:12:51.437
+Its clusters can be long and thin,
+
+249
+00:12:51.407 --> 00:12:52.597
+because of chaining.
+
+250
+00:12:52.727 --> 00:12:55.437
+Complete-link clusters tend to be compact.
+
+251
+00:12:55.933 --> 00:12:59.763
+Now add one point halfway between the two triangles,
+
+252
+00:12:59.693 --> 00:13:01.523
+one and a half from each.
+
+253
+00:13:01.773 --> 00:13:04.563
+With single-link, what happens to the tree?
+
+254
+00:13:08.446 --> 00:13:11.316
+Everything merges at one and a half.
+
+255
+00:13:11.246 --> 00:13:15.156
+The new point bridges the triangles, and a cut at height two
+
+256
+00:13:15.086 --> 00:13:18.076
+now finds one cluster instead of two.
+
+257
+00:13:17.966 --> 00:13:20.943
+Complete-link keeps the triangles apart.
+
+258
+00:13:20.819 --> 00:13:24.756
+The new point waits on its own until two point five five.
+
+259
+00:13:26.667 --> 00:13:29.697
+Ask for seven clusters, and you'll get seven,
+
+260
+00:13:29.667 --> 00:13:31.617
+whether or not they're real groups.
+
+261
+00:13:31.787 --> 00:13:34.177
+So the number of clusters needs tuning,
+
+262
+00:13:34.147 --> 00:13:35.897
+like any complexity knob.
+
+263
+00:13:36.027 --> 00:13:39.777
+Sometimes the application fixes it, as with a palette of two hundred
+
+264
+00:13:39.707 --> 00:13:41.337
+and fifty-six colours.
+
+265
+00:13:41.467 --> 00:13:44.657
+You can plot the data along its main directions of spread,
+
+266
+00:13:44.587 --> 00:13:45.377
+and look.
+
+267
+00:13:45.467 --> 00:13:48.777
+You can cap the distance from any input to its centre.
+
+268
+00:13:48.907 --> 00:13:52.497
+Or experts can check whether the clusters mean something,
+
+269
+00:13:52.467 --> 00:13:55.697
+or look at the quantized image and judge it by eye.
+
+270
+00:13:56.200 --> 00:14:00.350
+Another way: plot the error against the number of clusters,
+
+271
+00:14:00.280 --> 00:14:03.390
+and look for the elbow, where the curve flattens.
+
+272
+00:14:03.560 --> 00:14:07.470
+Past it, the algorithm is only splitting real groups.
+
+273
+00:14:07.720 --> 00:14:10.990
+Here are the errors for one to seven clusters:
+
+274
+00:14:10.920 --> 00:14:14.590
+seven hundred and fifty-six, three hundred and eighty-one,
+
+275
+00:14:14.480 --> 00:14:19.390
+two hundred and fourteen, seventy-two, fifty-one, forty-three,
+
+276
+00:14:19.360 --> 00:14:20.790
+and thirty-five.
+
+277
+00:14:21.000 --> 00:14:22.670
+How many clusters are there?
+
+278
+00:14:26.554 --> 00:14:27.744
+Four.
+
+279
+00:14:27.674 --> 00:14:30.197
+The error falls steeply up to four,
+
+280
+00:14:30.101 --> 00:14:32.384
+and then it barely moves.
+
+281
+00:14:32.274 --> 00:14:36.384
+In a dendrogram, look for a large gap between levels.
+
+282
+00:14:38.300 --> 00:14:43.250
+Spectral and hierarchical clustering need only distances between pairs,
+
+283
+00:14:43.180 --> 00:14:45.970
+so they work on things that aren't vectors at all:
+
+284
+00:14:45.900 --> 00:14:49.890
+documents, graphs, web pages, or gene sequences,
+
+285
+00:14:49.860 --> 00:14:52.850
+compared by how many edits turn one into the other.
+
+286
+00:14:53.580 --> 00:14:54.970
+Back to the sevens.
+
+287
+00:14:55.100 --> 00:14:58.850
+Two components, found without anyone labelling which is which.
+
+288
+00:14:59.180 --> 00:15:01.970
+Guess the groups, fit them, and repeat.
+
+289
+00:15:02.140 --> 00:15:05.090
+Soften the guesses when points sit between groups.
+
+290
+00:15:05.180 --> 00:15:08.850
+And ask for only as many groups as the data really has.
+
