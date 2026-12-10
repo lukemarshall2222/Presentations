@@ -2228,6 +2228,167 @@ Each is used once.
 
 ---
 
+## Storyboard notes, Part 3 · *Same Name, Same Type* (2026-12-10)
+
+The storyboard is `part3/storyboard/index.html`:
+- **Scenes.** 17 scenes in 9 chapters, one per outline beat.
+- **Stills.** 118 stills, frames of the video itself: one per narration cue, plus each scene's end state.
+- **Running time.** 15:09 by the script estimate, which assumes 14.3 characters per second and runs fast. At the voice's real pace of about 12.3 characters per second, the 11,580 narrated characters take about 15:41, and the whole video about 16:20 with the three 4 s pauses, the chapter cards and the scene gaps. The outline planned ~20 min; nothing was cut (see Narration).
+- **Thumbnail.** `scenes/thumb.tsx`, rendered to `part3/out/thumbnail.png`: the title over two `datatype stack` lines decorated `t1` and `t23`, with ≠.
+- **The project.** It is `part3/video/`, copied from the series kit in `part1/video/`. `kit.tsx`, `chrome.tsx`, `lib.tsx`, `motifs.tsx`, `timeline.mjs` and `tools/` are Part 1's, unchanged. Part 1's `heap.ts` is gone; `script/`, `code.ts` and `scenes/` are this part's own.
+
+### Narration
+- **Where it lives.** Written as data in `video/src/script/p3.mjs`. It has `{cue}` marks and a `<gap 4>` at each of the three pause beats: S0102 (pause 7), S0502 (pause 8) and S0603 (pause 9).
+- **Spoken forms.** Listed in a comment at the top of `src/script.mjs`, from the outline's pronunciation table. Names are read as "n one", "t twenty-three"; `'a` is "alpha"; identifiers are read as words ("Stack User One", "Stack Fct Prime", "Transp Sig", "Odd Str", "Sym Tbl"). Test "Transp", "Odd Str", "Fct" and "Tbl" before the final voice; fall-backs are in the comment. The screen shows the identifiers either way.
+- **Length.** About 11,600 characters. Every point of every beat is kept. The outline's ~20 min assumed more read-out text; here the decorated listings, the realisations, the grid and the equations are shown rather than read. No cut from the outline's cut order was needed. If more length is wanted, the room is in S0101 (only four sentences) and S0703.
+- **Wording.** "This video" is used in S0001–S0002 for the refresher's framing; no source, part or other video is mentioned. The S0.1 refresher is stated in four lines, as the outline asks.
+
+### Every value is computed
+- **The names model.** `video/src/names.ts` ports `check/names.py` to TypeScript and extends it:
+  - a name supply that hands out the labels the video shows (n1, t1, n2, n38, t23, n7, n8, n9…) and refuses any label twice, so every "fresh" claim is checked;
+  - generative `struct`/`datatype`, aliases, nullary functor applications, external names (`MyPervasives`);
+  - `match(structure, signature)`: realisation of the signature's bound names, cutting down (forgotten components, instantiated polymorphism), and the `type`/`datatype` rule;
+  - the constraint's view of `Tree` (`Tree.intTree = int Tree.tree`), `Sym`/`NewSym` under `SymSig`, both `SymDir` versions, and the S0.2 gloss;
+  - `namesOf(listing)`: bound and free names read off a decorated listing.
+- **The check.** `part3/check/names-test.ts` runs the model against the 17 answers `check/names.py` asserts, plus 22 Part 3 claims (realisations, forgotten components, `'a ↦ int`, the 2×2 type/datatype table, `"ad"`, the gloss, the bound/free lists, and that the decorated listings strip to the outline's plain ones). **39/39 pass.** Run it with `node part3/check/run-names-test.mjs`.
+- **What comes from the model.** Every tick and cross, every realisation (`{m1 ↦ n1, s1 ↦ int, s2 ↦ t1}`, `{m1 ↦ n1, s1 ↦ int}`, `{m1 ↦ n1, s1 ↦ t1, s2 ↦ int t1}`), the forgotten list `LEAF, NODE, max`, `depth`'s `'a t1 → int` becoming `int t1 → int`, WrongSig's two pulls (`int`, `bool`), the view of `Tree`, the chips of `Sym.sym` (`t1`) and `NewSym.sym` (`string`), `"ad"`, `Stack1.data : t7 ≠ Stack2.data : t8`, the three external-sharing answers (✗ ✓ ✓), and `Result.dir = string -> int`. Each scene that depends on a claim throws at load if the model disagrees.
+- **Listings.** `video/src/code.ts` holds the listings, copied from the outline. Decorated listings write subscripts as `_{…}`; `plain()` strips them, and the test checks the stripped `Stack`, `StackUser1`, `StackUser2` equal the outline's undecorated listings.
+
+### New pieces in the series kit (Part 3 only, in `src/deco.tsx`)
+- `NameChip`: the series' name chip. Hollow dashed gold for a bound name (`m1`, `s1`), solid blue for a structure name (`n1`), solid teal for a type name (`t1`, `int`, `unit`).
+- `DecoListing`: an SML card whose `_{…}` subscripts are set as chips. It is laid out absolutely, so `decoGeom` gives the centre of every chip and the x of every plain-text column. Overrides: `chip(k, j, name)` relabels or glows a chip, `subO(k)` fades a subscript, `hide` blanks a column range for an overlay, `wide` reserves room for a longer label (a realisation filling in place).
+- Part 4 can reuse both if it decorates anything.
+
+### Changes from the per-slide animations
+- **3·S0-1.**
+  - Each refresher line carries the series' module shape (`ModShape`): structure, signature, functor. The sharing line carries two `n1` chips joined by `=`.
+  - `sharing SymTbl.Sym = Lex.Sym` is set large under the four lines, and its `=` enlarges there.
+- **3·S0-2.**
+  - The two `val` lines of each signature are double-spaced so the gloss sits under them. The gloss is computed by substituting `Identifier.sym ↦ string`, `Data.value ↦ real`.
+  - A caption and ✓ say the gloss lines read the same.
+  - *signature expression* labels the card. An *elaboration* arrow runs from a code line to its gloss, and *signature* labels the gloss.
+  - The fan of faint copies is behind the right-hand signature, whose front copy is labelled *principal*. The last sentence is a two-line caption.
+- **3·S1-1.** Arrows run from the `Stack1`/`Stack2` lines to the `Stack` panel. A caption, *the same spelling twice*, sits under the two highlighted `datatype` lines.
+- **3·S1-2.**
+  - `zigzag` (see Heavy effects) draws the `=` as two bands, the bar colour and the background colour with no gap. At amplitude 0 those are the two strokes of `=`. The amplitude then grows, so the strokes buckle and redden, and a slash turns the `=` into ≠.
+  - The equations dim during the countdown, which shows only the question.
+  - "Names, of two kinds" sets both kinds as chips. "string and Identifier.sym" draws both to one solid `string` chip, tagged *when sym is string*.
+- **3·S2-1.**
+  - The five generative declarations (`n1`, `t1`, `n2`, `n38`, `t23`) each claim a dot, which lights and flies to its subscript. Each claimed cell goes dark in the field.
+  - `elt`'s `int` and `initStack`'s `t1` claim nothing and appear with their declaration.
+  - The aliases `Stack1`/`Stack2` take no dot: a dashed arrow points each to `Stack`'s `n1`.
+  - On "read the equations", the chips glow in pairs: the two `n1`s green, `n2`/`n38` red, `t1`/`t23` red.
+- **3·S3-1.**
+  - The listings are written for today's Standard ML (see Errors):
+    - `TranspSig` has `type stack = Stack.stack`;
+    - `Symbol` has `type value = int`.
+  - The bound and free lists under each card are read off the decorated listing.
+  - The parser's decoration is a small tree: `m` (bound) with `sym s1` and `hash s1 → int`, and `Lex.Sym` and `Tbl.Sym` both pointing to the one `m`.
+- **3·S4-1.**
+  - The grid is a table under the two listings, ruled by `gridlines`. Its columns are *name, elt, stack, new*; its rows are the structure and the signature.
+  - The hollow chips fill column by column, and the realisation sets beneath.
+  - `StackSigB` has no listing in the outline. The lower row is relabelled `StackSigB`: its `stack` chip becomes a solid `t1` and `new` becomes `unit→t1`. A caption says its `stack` shares with `Stack.stack`.
+  - For the failure, the listings and rows switch to `OddStr`/`WrongSig`. The `s1` chip appears between the columns and splits into an `int` half and a red `bool` half, with ✗.
+- **3·S4-2.**
+  - The two steps of matching are a caption before `Tree` arrives.
+  - `TreeSig`'s chips fill in place: `wide` reserves room for `int t1`.
+  - Forgetting polymorphism is a line under `Tree`: `depth : 'a t1 → int`, in which `'a` drops out and `int` drops in.
+  - The type/datatype question is a 2×2 table of three ✓ and one ✗.
+  - `tvSignalOff`: see Pitfalls for how it actually works.
+- **3·S5-1.**
+  - The view of `Tree` is `TreeSig` with the realisation applied, computed, with a *hidden: LEAF, NODE, max* line beneath it.
+  - *← the instance of s2* points at `intTree`'s `int t1`.
+  - `shine` sweeps along a link between `Tree.intTree` and `int Tree.tree`, each carrying its computed `int t1` chip.
+- **3·S5-2.**
+  - `NewSym` has no listing in the outline, so it is a two-line caption.
+  - The chips sit at the right: `Sym.sym` has its own `t1`, and `NewSym.sym` and `string` point to one `string` chip.
+  - The answer is drawn as tiles with chips: the first pair joins into `"ad"` ✓; the second pair won't join, ✗, captioned *different chips: no join*.
+- **3·S6-1.** The cells hold `ref []`, with addresses `#1`/`#2` tagged *illustration*.
+- **3·S6-2.**
+  - The source decorates only `Stack1`ₙ₇ and `Stack2`ₙ₈. Their `stack` types are labelled `t7` and `t8` here: fresh labels that the supply checks.
+  - The name-supply callback is plain dots, without `dotGrid`, which is used once.
+  - *← generative names, right of the =* sits beside the card.
+- **3·S6-3.**
+  - `MyPervasives`' cable runs from its `n1` chip, through the gap between the cards, into the functor's `MyPer` line.
+  - The cables to the results leave from the end of that line, so no cable crosses code.
+  - The results are two boxes, `Stack1'` `n8` and `Stack2'` `n9`, each with `MyPer` `n1`, which glows on "stay the same".
+  - The answer marks set inside the question card.
+- **3·S7-1.**
+  - `Actual` is a blue box that slides in behind the cardboard stand-in. A strip of it, showing `type sym = string`, stays visible beneath.
+  - A ✓ marks the match.
+  - `Result` gets fresh chips `n4` and `t4`: the source doesn't number them, and any unused names do.
+- **3·S7-2.**
+  - The wire runs from the argument's `sym` chip to `dir`'s `s1` chip, routed along the short `struct` line so it crosses no code.
+  - On application the argument's chip becomes `string` and the wire turns teal. The functor's own decoration keeps `s1`; `Result.dir = string -> int` sets at the right.
+- **3·S7-3.**
+  - The outline gives no code for this beat, so it is a **schematic** (tagged): a decorated body (`datatype dir`, `val update`, `val lookup`, `val helper`) with the result signature as a gold window frame over its first three rows. `val helper` fades behind the frame.
+  - On "otherwise rejected", a red frame with a slot the body lacks (`val remove`) gets ✗.
+- **3·S8-1.** As written. The icons are: a struck spelling with a `t1` chip; a gold dot; `m1` filling to `n1`; a `t1` chip beside a dashed cut; a cable into `n1`.
+
+### Heavy effects, as placed
+
+| Effect | Scene | What it shows |
+|---|---|---|
+| `zigzag` | S0102 | the `=` of `Stack.stack = StackUser2.stack` buckling into ≠ |
+| `dotGrid` | S0201 | the name supply, a field of unclaimed dots |
+| `gridlines` | S0401 | the grid aligning structure and signature decorations |
+| `tvSignalOff` | S0402 | the components forgotten by matching |
+| `shine` | S0501 | the sharing that survives a constraint |
+
+Each is used once.
+
+### Errors found in the source or outline
+- **`TranspSig` (outline P3 S3.1) writes `sharing type stack = Stack.stack`.** In 1997 Standard ML a sharing equation may name only types the signature itself specifies, so this is illegal today. It is the same rule the outline's Appendix A.2 applies to `sharing type value = int` and `sharing type code = int`. The video writes `type stack = Stack.stack`, which keeps the meaning: `stack` is `Stack.stack`, decorated with the free `t1`.
+- **`Symbol`.** The outline's prose still shows `sharing type value = int`; per Appendix A.2 the video writes `type value = int`.
+- **`SymSig` names two different signatures.** One is in S5.2 (`sym`, `code`, `hash`, `mksym`, `nameof`), the other in S7.1 (`eqtype sym`). This follows the source, and each scene shows its own.
+
+### Pitfalls found
+- **`tvSignalOff` is not an animation.** It blends the source towards SMPTE colour bars, masked to the source's alpha. The "signal off" collapse is therefore built around it: a translucent backing makes the bars fill the run, a CSS `scaleY` squeezes it to a line, a brightness flash follows, then a fade.
+- **`zigzag` with `maskToSourceAlpha` shows the source through its gaps.** It needs two colours (a single-colour array is rejected) and `gap: 0`, with the background colour as the second band.
+- **Mid-effect frames fall between the cue stills.** Check them with `npx remotion still … Board --props='{"ids":["S0402@f1270"],…}'`, which pins the frame.
+- **Variable-width chips push the code after them.** That's why `DecoListing` is laid out absolutely and exposes `decoGeom`; a relabelled chip needs `wide` so its line doesn't overlap.
+
+## Video notes, Part 3 (2026-12-10)
+
+- **Output.** `part3/out/ml-in-the-large-3-same-name-same-type.mp4`.
+  - Running time: **14:34** (1920×1080, 30 fps, 146 MB).
+  - Rendered with `--concurrency=3`.
+  - Sidecars: `out/chapters.txt`, `out/ml-in-the-large-3-same-name-same-type.srt` (262 cues), `out/thumbnail.png`.
+  - Deck: `part3/deck/`, with `index.html` titled *Same Name, Same Type*, `video.mp4` (a hard link), `thumb.jpg`, `chapters.js`, `video.json` and `captions.vtt`.
+- **Narration.** eleven_v4, voice Clyde. It runs 850.3 s (14:10), including the three 4 s countdowns. The storyboard was regenerated "as voiced"; its page now says 14:35.
+- **Real pace.** 11,580 characters in about 838 s of speech is **≈13.8 characters per second**. That is faster than the 12.3 the brief assumed (Logic Plus Control's rate), so the video came in shorter than the storyboard's real-pace estimate of about 16:20.
+- **Chapters:**
+
+  | Starts | Chapter |
+  |---|---|
+  | 0:00 | Cold open |
+  | 1:44 | Names |
+  | 3:23 | Decorating structures |
+  | 4:33 | Decorating signatures |
+  | 5:40 | Instances and matching |
+  | 8:00 | Signature constraints |
+  | 9:27 | Decorating functors |
+  | 11:50 | Functors with arguments |
+  | 14:06 | Close |
+
+- **STT check.** 8 of 17 scenes were flagged; the lowest similarity was 0.795. Almost every flag was spelling, which I judged by reading the transcripts:
+  - identifiers written by the transcriber as `StackUser1.stack1`, `N1`, `TranspSig`;
+  - normal repeats of "stack".
+  - **Fixed:** "Stack Fct" came out as "Stack-fict" and "Stack fixed prime". It is now "Stack F C T" in S0601 and "Stack F C T Prime" in S0603. Both scenes were regenerated and now transcribe as "Stack FCT".
+  - **Accepted:**
+    - `sym` is spoken "sim";
+    - `dir` is spoken "der";
+    - `OddStr` is spoken "odd str", for Odd Str.
+
+    These are usual ways to say these identifiers, and the screen shows the spelling.
+- **After voicing.** I checked every scene's end state in the regenerated stills. Nothing ended too early or too late, and nothing overlapped, so no fixes were needed.
+- **MP4 check.** I extracted 26 frames from the MP4: every scene's end, the three countdown midpoints, and mid-effect frames (`tvSignalOff` test bars, the buckled `zigzag` ≠, the `shine` glint, `dotGrid` with a dot in flight, `gridlines` filling, the name-supply callback). All were correct. Each countdown shows only the question and the ring, and nothing gives the answer away. No re-render was needed.
+- **Pitfalls.**
+  - `when.mjs` takes the arguments as `ID:end` or `ID:cue:off`. Piped through `xargs`, it failed on an `end` argument, though run directly it works; pass the arguments on the command line.
+  - The countdown midpoint is best taken from `timing.json`'s `gaps[0].at` plus the scene's start plus LEAD, not from the `q` cue, because the question sentence runs about 4 s before the gap.
+
+---
+
 ## Appendix A: Corrections, dates and checks
 
 1. **Source errors, corrected silently on screen.**
