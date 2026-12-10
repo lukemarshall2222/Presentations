@@ -879,6 +879,13 @@ The narration was recorded from `part5/narration/main/FNN.txt`, made from `frame
   - `DeepView` stays as a one-line caption (S7-2), as in the old deck, though the voice does not say it.
 - **Title.** *The Rust You Already Write* (spoken in F02 and F33). Keep.
 - **Effects at risk.** If `corner-pin` or `region-blur` misbehaves on HTML-in-canvas, use CSS 3D for the shelf and a plain CSS `filter: blur()` on the caller's panel instead, keeping the same moments.
+- **Build deviations (Remotion storyboard, 2026-12-09).**
+  - F01's test is shown under its real name, `get_mut_fst_test`, with the real line number (15) in its message.
+  - Compiler messages are drawn with a scene-local `Msg` block (motifs.tsx), not the kit's error block, so that real line numbers show in the gutter.
+  - The `corner-pin` window on F08 lasts about 2 s. After that, the shelf holds the same tilt with an equivalent CSS perspective. On F24, `light-leak` runs as a masked overlay above the content rather than as a filter on the content.
+  - `add_k` (F31) splits its `ensures` onto separate lines so that it fits at 22 px. The tokens are unchanged.
+  - F30: the closure card's `requires` half comes back on {s3}, together with the `requires` line in the code (file `20d`). On "card" (23.8 s), the card stops shaking from the 200 hit and settles.
+  - F32 adds `literal_eq` as a small second code card on {s4}, with `21`'s results line (`6 verified, 0 errors`).
 
 ## Appendix E: Coverage
 

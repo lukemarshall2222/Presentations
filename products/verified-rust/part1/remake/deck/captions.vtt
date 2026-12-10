@@ -1,0 +1,1686 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:01.790
+Here's a small Rust function.
+
+2
+00:00:02.440 --> 00:00:05.630
+octuple takes an i-eight and multiplies it by eight,
+
+3
+00:00:06.040 --> 00:00:07.070
+by doubling three times.
+
+4
+00:00:07.880 --> 00:00:10.830
+Here's a test: octuple of ten should be eighty.
+
+5
+00:00:11.560 --> 00:00:11.870
+It passes.
+
+6
+00:00:12.760 --> 00:00:13.950
+Now call it with twenty.
+
+7
+00:00:14.600 --> 00:00:16.630
+Eight times twenty is a hundred and sixty,
+
+8
+00:00:17.240 --> 00:00:19.350
+but an i-eight stops at a hundred and twenty-seven.
+
+9
+00:00:20.320 --> 00:00:22.510
+A release build wraps round to minus ninety-six;
+
+10
+00:00:23.560 --> 00:00:24.670
+a debug build panics.
+
+11
+00:00:25.560 --> 00:00:28.670
+So this function passes its test, and it has a bug the
+
+12
+00:00:28.680 --> 00:00:29.470
+test never tried.
+
+13
+00:00:30.600 --> 00:00:32.990
+Now put the same code inside a verus block,
+
+14
+00:00:33.400 --> 00:00:34.750
+and ask Verus to check it.
+
+15
+00:00:35.160 --> 00:00:38.190
+Without running anything, and without being shown the bad input,
+
+16
+00:00:38.840 --> 00:00:42.110
+it flags all three additions: each one might overflow.
+
+17
+00:00:43.160 --> 00:00:47.230
+Add one line, a requires clause saying x-one is at least minus
+
+18
+00:00:47.400 --> 00:00:50.910
+sixteen and less than sixteen, and Verus accepts the function.
+
+19
+00:00:51.800 --> 00:00:54.430
+That isn't thirty-two inputs tested one by one.
+
+20
+00:00:55.000 --> 00:00:58.830
+It's a proof that every allowed input lands inside the i-eight range
+
+21
+00:00:59.160 --> 00:01:00.430
+after multiplying by eight.
+
+22
+00:01:01.240 --> 00:01:02.990
+This video is about how that works,
+
+23
+00:01:03.640 --> 00:01:06.110
+and about the three kinds of code that make it work.
+
+24
+00:01:08.500 --> 00:01:09.770
+So what is Verus?
+
+25
+00:01:10.740 --> 00:01:12.610
+It checks Rust code against a specification:
+
+26
+00:01:13.660 --> 00:01:16.090
+a precise statement of what the code must do.
+
+27
+00:01:16.740 --> 00:01:19.610
+It turns your code and its specification into questions,
+
+28
+00:01:20.460 --> 00:01:23.770
+all of one shape: is there any input that breaks this?
+
+29
+00:01:24.340 --> 00:01:27.450
+The questions go to Z-three, an S-M-T solver:
+
+30
+00:01:28.060 --> 00:01:31.450
+a program that decides whether a logical formula can be made true.
+
+31
+00:01:32.100 --> 00:01:34.810
+If no breaking input exists, the code is verified.
+
+32
+00:01:35.620 --> 00:01:37.370
+If one does, you get an error.
+
+33
+00:01:38.020 --> 00:01:40.250
+All of this happens before the program runs.
+
+34
+00:01:40.900 --> 00:01:42.490
+Nothing is added to the running program.
+
+35
+00:01:43.460 --> 00:01:45.690
+Z-three proves simple facts on its own;
+
+36
+00:01:46.260 --> 00:01:49.450
+harder ones need your help, and most of this video is about
+
+37
+00:01:49.700 --> 00:01:50.010
+that help.
+
+38
+00:01:50.740 --> 00:01:53.210
+Verus covers much of Rust, not all of it,
+
+39
+00:01:53.500 --> 00:01:55.370
+and it trusts the solver and the compiler.
+
+40
+00:01:56.767 --> 00:01:59.877
+Here's a whole Verus file, and it's ordinary Rust.
+
+41
+00:02:00.687 --> 00:02:05.797
+It imports Verus's library, V-S-T-D, and wraps the code in a verus
+
+42
+00:02:06.287 --> 00:02:06.437
+macro.
+
+43
+00:02:07.167 --> 00:02:10.437
+Everything inside is checked; anything outside is ignored.
+
+44
+00:02:11.407 --> 00:02:13.157
+Inside are three kinds of line.
+
+45
+00:02:13.887 --> 00:02:17.477
+A spec function, min, defines the smaller of two integers.
+
+46
+00:02:18.367 --> 00:02:19.797
+main is ordinary code.
+
+47
+00:02:20.447 --> 00:02:22.357
+And the asserts are claims to prove.
+
+48
+00:02:23.167 --> 00:02:25.797
+There's no separate language: it's all Rust syntax,
+
+49
+00:02:26.607 --> 00:02:28.037
+checked by Rust's type checker.
+
+50
+00:02:28.767 --> 00:02:31.317
+Run verus on the file: one function verified,
+
+51
+00:02:32.047 --> 00:02:32.437
+no errors.
+
+52
+00:02:33.327 --> 00:02:37.077
+The last three asserts use forall: for every pair of integers,
+
+53
+00:02:37.647 --> 00:02:38.837
+not just the ones written down.
+
+54
+00:02:39.567 --> 00:02:41.317
+Each has been proved for all of them.
+
+55
+00:02:42.300 --> 00:02:46.690
+Add a sixth assert: min of i and j equals min of
+
+56
+00:02:46.700 --> 00:02:47.570
+i and i.
+
+57
+00:02:48.380 --> 00:02:49.010
+That one's false.
+
+58
+00:02:49.740 --> 00:02:52.770
+Verus says assertion failed, under the whole claim.
+
+59
+00:02:53.660 --> 00:02:56.530
+Try i equals two and j equals one:
+
+60
+00:02:57.140 --> 00:02:59.490
+the left side is one, the right side is two.
+
+61
+00:03:00.300 --> 00:03:01.650
+Verus doesn't print that counterexample.
+
+62
+00:03:02.780 --> 00:03:04.850
+It tells you the claim fails for some input,
+
+63
+00:03:05.340 --> 00:03:06.210
+and you work out why.
+
+64
+00:03:07.020 --> 00:03:09.650
+Take the line back out, and add dash dash compile.
+
+65
+00:03:10.700 --> 00:03:14.050
+Verus verifies the file, then builds a program that does nothing:
+
+66
+00:03:14.940 --> 00:03:16.370
+asserts are erased before compiling.
+
+67
+00:03:17.260 --> 00:03:18.370
+They were never meant to run.
+
+68
+00:03:19.260 --> 00:03:21.490
+You can also run Verus in V-S Code,
+
+69
+00:03:21.660 --> 00:03:24.370
+with verus analyzer, or in a browser playground.
+
+70
+00:03:26.900 --> 00:03:27.530
+Back to octuple.
+
+71
+00:03:28.580 --> 00:03:31.450
+A requires clause limits which arguments are allowed.
+
+72
+00:03:32.420 --> 00:03:36.170
+Try a loose bound first: minus sixty-four up to sixty-four.
+
+73
+00:03:37.420 --> 00:03:40.770
+Now the first doubling is safe, but the second and third might
+
+74
+00:03:40.820 --> 00:03:41.530
+still overflow.
+
+75
+00:03:42.340 --> 00:03:45.930
+Each doubling doubles the range, and the second one runs off the
+
+76
+00:03:45.860 --> 00:03:46.970
+end of the i-eight line.
+
+77
+00:03:47.780 --> 00:03:50.650
+Tighten the bound to sixteen, and every step fits:
+
+78
+00:03:51.300 --> 00:03:54.650
+the last one ends between minus a hundred and twenty-eight and a
+
+79
+00:03:54.580 --> 00:03:55.290
+hundred and twenty.
+
+80
+00:03:56.180 --> 00:03:58.490
+A precondition is a promise the caller makes.
+
+81
+00:03:59.140 --> 00:04:01.530
+Inside the function, Verus may assume it.
+
+82
+00:04:02.433 --> 00:04:05.663
+Think of the requires clauses as a label on top of the
+
+83
+00:04:05.633 --> 00:04:06.823
+function: its contract.
+
+84
+00:04:07.873 --> 00:04:10.103
+Now main calls octuple with twenty.
+
+85
+00:04:10.993 --> 00:04:13.783
+Verus checks the argument against every requires clause,
+
+86
+00:04:14.353 --> 00:04:16.103
+and twenty is not less than sixteen.
+
+87
+00:04:17.073 --> 00:04:21.463
+It reports precondition not satisfied, and points at both the clause that
+
+88
+00:04:21.553 --> 00:04:22.663
+failed and the call.
+
+89
+00:04:23.473 --> 00:04:26.183
+Call it with ten instead, and both functions verify.
+
+90
+00:04:27.313 --> 00:04:30.343
+One small convenience: comparisons can be chained.
+
+91
+00:04:31.233 --> 00:04:35.063
+Minus sixteen, less or equal x-one, less than sixteen,
+
+92
+00:04:35.713 --> 00:04:38.743
+means both comparisons at once, joined by and.
+
+93
+00:04:39.900 --> 00:04:43.930
+Here's octuple with its requires, and a main that calls it with
+
+94
+00:04:44.100 --> 00:04:46.290
+ten and then asserts that the result is eighty.
+
+95
+00:04:47.300 --> 00:04:49.330
+Octuple of ten really is eighty.
+
+96
+00:04:50.260 --> 00:04:52.210
+So, does Verus accept the assert?
+
+97
+00:04:56.566 --> 00:04:56.716
+No.
+
+98
+00:04:57.446 --> 00:05:00.396
+Assertion failed, right under n equals eighty.
+
+99
+00:05:01.286 --> 00:05:03.356
+The code is right, and the claim is true,
+
+100
+00:05:04.086 --> 00:05:05.436
+but Verus can't prove it.
+
+101
+00:05:06.500 --> 00:05:07.050
+Here's why.
+
+102
+00:05:07.780 --> 00:05:11.370
+When Verus checks main, it doesn't look inside octuple at all.
+
+103
+00:05:11.940 --> 00:05:12.890
+The body is hidden.
+
+104
+00:05:13.700 --> 00:05:15.130
+All main can see is the contract,
+
+105
+00:05:15.940 --> 00:05:18.170
+and this contract only talks about the argument.
+
+106
+00:05:18.980 --> 00:05:21.050
+It promises nothing about what comes back.
+
+107
+00:05:21.860 --> 00:05:22.810
+So add a postcondition.
+
+108
+00:05:23.860 --> 00:05:25.850
+Give the return value a name, x-eight,
+
+109
+00:05:26.660 --> 00:05:30.810
+and add an ensures clause: x-eight equals eight times x-one.
+
+110
+00:05:31.860 --> 00:05:34.730
+Now the promise is public, and main's assert verifies.
+
+111
+00:05:35.780 --> 00:05:37.730
+Callers never see a function's body.
+
+112
+00:05:38.220 --> 00:05:39.170
+They see its contract.
+
+113
+00:05:40.200 --> 00:05:41.550
+This is modular verification.
+
+114
+00:05:42.840 --> 00:05:47.110
+When Verus checks main, the requires is something main must show at
+
+115
+00:05:47.080 --> 00:05:50.510
+the call, and the ensures is something it may assume afterwards.
+
+116
+00:05:51.560 --> 00:05:53.950
+When it checks octuple, it's the other way round:
+
+117
+00:05:54.640 --> 00:05:58.310
+the requires is assumed, and the ensures must be shown from the
+
+118
+00:05:58.280 --> 00:05:58.430
+body.
+
+119
+00:05:59.160 --> 00:06:01.710
+So each function is checked once, on its own,
+
+120
+00:06:02.160 --> 00:06:03.310
+against contracts only.
+
+121
+00:06:03.960 --> 00:06:06.270
+A big program becomes many small questions.
+
+122
+00:06:07.160 --> 00:06:10.510
+The cost is writing the contracts, and that's where the real effort
+
+123
+00:06:10.720 --> 00:06:10.870
+goes.
+
+124
+00:06:11.720 --> 00:06:14.430
+Requires, ensures and asserts are specifications.
+
+125
+00:06:15.640 --> 00:06:17.950
+They're ghost code: in the source for the checker,
+
+126
+00:06:18.440 --> 00:06:19.790
+and not in the compiled program.
+
+127
+00:06:22.500 --> 00:06:23.930
+Two things look alike here.
+
+128
+00:06:24.660 --> 00:06:28.330
+Inside a verus block, assert, with no exclamation mark,
+
+129
+00:06:28.820 --> 00:06:32.170
+is a request to the solver: prove that this is true at
+
+130
+00:06:32.180 --> 00:06:36.090
+this point, for every possible run, before the program ever starts.
+
+131
+00:06:37.060 --> 00:06:38.490
+Once it's proved, it's erased.
+
+132
+00:06:39.540 --> 00:06:42.410
+Rust's assert macro, with the exclamation mark,
+
+133
+00:06:42.820 --> 00:06:43.730
+is a different thing.
+
+134
+00:06:44.260 --> 00:06:47.690
+It's compiled into the program, and it checks the one value that's
+
+135
+00:06:47.860 --> 00:06:49.130
+there when that line runs.
+
+136
+00:06:49.900 --> 00:06:52.330
+Both are allowed, side by side in the same function.
+
+137
+00:06:53.300 --> 00:06:56.650
+One is a proof obligation; the other is a test that runs
+
+138
+00:06:56.900 --> 00:06:57.370
+every time.
+
+139
+00:06:58.500 --> 00:07:01.050
+assert has an evil twin: assume.
+
+140
+00:07:01.620 --> 00:07:05.290
+Assume false, then assert that two plus two is five.
+
+141
+00:07:06.260 --> 00:07:07.610
+Verus says: verified.
+
+142
+00:07:08.580 --> 00:07:09.810
+assume isn't checked.
+
+143
+00:07:10.340 --> 00:07:12.490
+It tells the solver to take something on faith,
+
+144
+00:07:13.060 --> 00:07:15.290
+and from a false assumption, anything follows.
+
+145
+00:07:16.100 --> 00:07:18.010
+An assert can never make a proof unsound;
+
+146
+00:07:19.020 --> 00:07:20.490
+an assume easily can.
+
+147
+00:07:21.220 --> 00:07:22.010
+So why have it?
+
+148
+00:07:22.580 --> 00:07:25.290
+While you build a proof, a temporary assume asks:
+
+149
+00:07:25.860 --> 00:07:28.090
+if I had this fact, would the rest go through?
+
+150
+00:07:28.820 --> 00:07:30.970
+Then you replace each one with something proved.
+
+151
+00:07:31.780 --> 00:07:35.370
+A finished proof has no assumes, and Verus can be set to
+
+152
+00:07:35.540 --> 00:07:36.010
+reject leftovers.
+
+153
+00:07:37.467 --> 00:07:40.657
+Real programs also do things Verus can't reason about,
+
+154
+00:07:41.147 --> 00:07:41.537
+like printing.
+
+155
+00:07:42.427 --> 00:07:44.817
+For that there's verifier external body.
+
+156
+00:07:45.547 --> 00:07:48.417
+It tells Verus to trust the contract and skip the body.
+
+157
+00:07:49.067 --> 00:07:50.337
+The body is your responsibility.
+
+158
+00:07:51.627 --> 00:07:54.337
+The contract is still enforced: at the call,
+
+159
+00:07:54.827 --> 00:07:57.977
+Verus checks n is between minus ninety-nine and ninety-nine,
+
+160
+00:07:58.747 --> 00:08:00.417
+which octuple's ensures guarantees.
+
+161
+00:08:01.627 --> 00:08:03.057
+That draws a line through the program:
+
+162
+00:08:04.027 --> 00:08:05.617
+code Verus has checked on one side,
+
+163
+00:08:06.107 --> 00:08:08.017
+and code it takes on trust on the other,
+
+164
+00:08:08.787 --> 00:08:10.057
+external bodies and assumes.
+
+165
+00:08:10.987 --> 00:08:12.417
+Keep that second side small.
+
+166
+00:08:13.633 --> 00:08:14.983
+Now compile the whole thing.
+
+167
+00:08:15.313 --> 00:08:19.463
+Add dash dash compile, and Verus checks everything first:
+
+168
+00:08:20.273 --> 00:08:22.263
+two functions verified, no errors.
+
+169
+00:08:23.073 --> 00:08:26.663
+print two digit number isn't counted, because its body was never checked.
+
+170
+00:08:27.473 --> 00:08:30.823
+Then it builds the program, and every piece of ghost code is
+
+171
+00:08:30.833 --> 00:08:30.983
+erased.
+
+172
+00:08:31.793 --> 00:08:34.503
+The requires and ensures clauses, the assert:
+
+173
+00:08:35.153 --> 00:08:36.263
+none of it reaches the compiler.
+
+174
+00:08:37.153 --> 00:08:40.103
+Run the binary, and it prints: the answer is eighty.
+
+175
+00:08:40.913 --> 00:08:43.303
+Everything lilac and teal was there for the checker.
+
+176
+00:08:44.033 --> 00:08:46.983
+What's left, in blue, is the Rust you'd have written anyway,
+
+177
+00:08:47.633 --> 00:08:49.303
+with no run-time cost for the proof.
+
+178
+00:08:51.833 --> 00:08:54.943
+Verus adds two integer types that Rust doesn't have.
+
+179
+00:08:55.673 --> 00:08:58.543
+int is every integer, with no limit at all.
+
+180
+00:08:59.353 --> 00:09:01.583
+nat is the integers from zero up.
+
+181
+00:09:02.313 --> 00:09:04.863
+Rust's own types are short segments on that line.
+
+182
+00:09:05.673 --> 00:09:09.463
+To Verus, a u-eight is just an integer between zero and two
+
+183
+00:09:09.513 --> 00:09:09.663
+fifty-five.
+
+184
+00:09:10.793 --> 00:09:14.943
+So asserting that a u-eight is below two fifty-six verifies with no
+
+185
+00:09:15.033 --> 00:09:15.183
+help.
+
+186
+00:09:16.153 --> 00:09:18.383
+In specs, int is the usual choice;
+
+187
+00:09:19.113 --> 00:09:21.503
+nat is handy when zero is a useful bound,
+
+188
+00:09:21.993 --> 00:09:22.383
+like a length.
+
+189
+00:09:23.193 --> 00:09:25.583
+But an infinite integer doesn't fit in a register.
+
+190
+00:09:26.473 --> 00:09:29.343
+Make an int in ordinary code, and Verus stops you:
+
+191
+00:09:29.833 --> 00:09:32.143
+int and nat are for ghost code only.
+
+192
+00:09:33.300 --> 00:09:35.370
+That split shows up in arithmetic too.
+
+193
+00:09:36.100 --> 00:09:39.210
+In ordinary code, x plus y has type u-eight,
+
+194
+00:09:40.060 --> 00:09:42.570
+and two u-eights can add up to more than two fifty-five.
+
+195
+00:09:43.780 --> 00:09:45.530
+Verus has to prove the sum fits,
+
+196
+00:09:46.100 --> 00:09:48.530
+and here it can't: possible overflow.
+
+197
+00:09:49.380 --> 00:09:53.210
+In ghost code, the same plus never overflows and never wraps.
+
+198
+00:09:54.020 --> 00:09:56.730
+The u-eights are widened, and the sum is an int,
+
+199
+00:09:56.980 --> 00:09:58.010
+which has no upper end.
+
+200
+00:09:58.900 --> 00:10:01.610
+In specifications, arithmetic is just mathematics.
+
+201
+00:10:02.740 --> 00:10:06.890
+That's why octuple's ensures, x-eight equals eight times x-one,
+
+202
+00:10:07.660 --> 00:10:08.170
+can't overflow.
+
+203
+00:10:09.567 --> 00:10:10.037
+Your turn.
+
+204
+00:10:10.847 --> 00:10:14.837
+Here the requires clause says x plus y is less than two
+
+205
+00:10:14.927 --> 00:10:18.677
+fifty-six, and the body computes x plus y as a u-eight.
+
+206
+00:10:19.727 --> 00:10:23.237
+But the x plus y in the requires adds two u-eights as
+
+207
+00:10:23.247 --> 00:10:23.397
+well.
+
+208
+00:10:24.207 --> 00:10:25.157
+Does this function verify?
+
+209
+00:10:29.760 --> 00:10:30.350
+It does.
+
+210
+00:10:30.960 --> 00:10:33.670
+The x plus y in the requires is ghost code,
+
+211
+00:10:34.240 --> 00:10:36.230
+so it's an int, and it can't overflow.
+
+212
+00:10:37.280 --> 00:10:39.350
+That lets it say exactly when the real,
+
+213
+00:10:39.840 --> 00:10:41.350
+u-eight x plus y would.
+
+214
+00:10:42.240 --> 00:10:45.830
+Being able to state that cleanly is what makes overflow easy to
+
+215
+00:10:45.880 --> 00:10:46.230
+rule out.
+
+216
+00:10:47.433 --> 00:10:48.303
+Two quick corners.
+
+217
+00:10:49.193 --> 00:10:52.543
+A cast that doesn't fit gives some value of the target type,
+
+218
+00:10:53.033 --> 00:10:54.143
+and Verus won't say which.
+
+219
+00:10:54.953 --> 00:10:57.263
+Two fifty-seven as a u-eight could be anything,
+
+220
+00:10:57.913 --> 00:11:00.143
+so asserting it's still two fifty-seven fails,
+
+221
+00:11:00.873 --> 00:11:03.023
+with a note that the value may be out of range.
+
+222
+00:11:03.753 --> 00:11:06.663
+Dividing by zero is an error in ordinary code.
+
+223
+00:11:07.193 --> 00:11:10.983
+In ghost code the result is just some integer nobody can name.
+
+224
+00:11:11.513 --> 00:11:16.383
+And ghost division rounds differently: minus seven over two is minus four,
+
+225
+00:11:16.873 --> 00:11:18.303
+remainder one, never negative.
+
+226
+00:11:19.113 --> 00:11:22.303
+In Rust it's minus three, remainder minus one.
+
+227
+00:11:23.300 --> 00:11:27.850
+Specifications get long, so Verus adds a few operators to keep them
+
+228
+00:11:27.900 --> 00:11:28.050
+readable.
+
+229
+00:11:29.220 --> 00:11:32.970
+Comparisons chain: zero, less or equal i,
+
+230
+00:11:33.580 --> 00:11:35.770
+less or equal j, less than len,
+
+231
+00:11:36.340 --> 00:11:38.650
+means all three, joined by and.
+
+232
+00:11:39.860 --> 00:11:43.050
+a implies b, written with a long double arrow,
+
+233
+00:11:43.620 --> 00:11:45.610
+means: if a, then b.
+
+234
+00:11:46.340 --> 00:11:49.290
+It's false only when a is true and b is false.
+
+235
+00:11:50.340 --> 00:11:51.610
+There's a two-way version too.
+
+236
+00:11:52.260 --> 00:11:55.130
+Triple-and writes a conjunction as a bulleted list,
+
+237
+00:11:55.700 --> 00:11:57.010
+each bullet in its own brackets.
+
+238
+00:11:58.100 --> 00:12:00.690
+And for enums, matches tests a pattern:
+
+239
+00:12:01.420 --> 00:12:04.090
+if x is Some, then r is Some too,
+
+240
+00:12:04.580 --> 00:12:05.050
+and no bigger.
+
+241
+00:12:06.200 --> 00:12:06.910
+Last, equality.
+
+242
+00:12:08.440 --> 00:12:13.350
+In ordinary code, x equals equals y calls the E-Q method of
+
+243
+00:12:13.400 --> 00:12:14.030
+Partial E-Q.
+
+244
+00:12:15.000 --> 00:12:18.110
+For a type parameter, E-Q is whatever someone wrote:
+
+245
+00:12:18.800 --> 00:12:21.070
+it could have side effects, or not even be symmetric.
+
+246
+00:12:22.120 --> 00:12:25.950
+So Verus can't conclude y equals x from x equals y,
+
+247
+00:12:26.480 --> 00:12:27.470
+and the assert fails.
+
+248
+00:12:28.520 --> 00:12:31.790
+In ghost code, equals equals is mathematical equality,
+
+249
+00:12:32.800 --> 00:12:35.710
+always: same value, symmetric, transitive.
+
+250
+00:12:36.680 --> 00:12:40.750
+Integers compare by value, structs and enums field by field,
+
+251
+00:12:41.320 --> 00:12:43.950
+and references and boxes by what they point to.
+
+252
+00:12:46.333 --> 00:12:49.203
+Everything so far comes down to three kinds of code.
+
+253
+00:12:50.013 --> 00:12:51.283
+Verus calls them modes.
+
+254
+00:12:52.333 --> 00:12:54.163
+First, split code in two.
+
+255
+00:12:54.973 --> 00:12:58.083
+Exec code is ordinary Rust, compiled and run.
+
+256
+00:12:58.813 --> 00:13:00.803
+Ghost code is checked, then erased.
+
+257
+00:13:01.693 --> 00:13:03.203
+Ghost code comes in two kinds.
+
+258
+00:13:04.013 --> 00:13:05.603
+Spec code says what's true.
+
+259
+00:13:06.333 --> 00:13:08.403
+Proof code shows why it's true.
+
+260
+00:13:08.973 --> 00:13:10.723
+And exec code does the work.
+
+261
+00:13:11.533 --> 00:13:14.323
+Every function has a mode, written in front of F-N:
+
+262
+00:13:15.293 --> 00:13:18.883
+spec F-N, proof F-N, exec F-N.
+
+263
+00:13:19.933 --> 00:13:22.963
+Exec is the default, so a plain F-N is exec,
+
+264
+00:13:23.693 --> 00:13:25.203
+and that's how you'll usually see it.
+
+265
+00:13:26.100 --> 00:13:28.170
+Modes decide who can call whom.
+
+266
+00:13:29.060 --> 00:13:31.370
+Picture a staircase: exec at the top,
+
+267
+00:13:32.020 --> 00:13:34.090
+proof in the middle, spec at the bottom.
+
+268
+00:13:34.980 --> 00:13:38.410
+Calls can go down: exec can use proof and spec,
+
+269
+00:13:38.820 --> 00:13:40.130
+and proof can use spec.
+
+270
+00:13:40.900 --> 00:13:45.050
+One catch: exec calls a proof function only from inside a block
+
+271
+00:13:45.220 --> 00:13:45.850
+of proof code.
+
+272
+00:13:46.660 --> 00:13:49.450
+Calls can also go across, to the same mode.
+
+273
+00:13:50.100 --> 00:13:53.290
+Calls that go up are rejected before any proving starts,
+
+274
+00:13:53.940 --> 00:13:55.370
+with an error that names the mode.
+
+275
+00:13:56.180 --> 00:13:57.850
+So code can call its own mode,
+
+276
+00:13:58.340 --> 00:13:59.530
+or anything more ghostly.
+
+277
+00:14:00.500 --> 00:14:03.050
+Ghost code never calls into the code that runs.
+
+278
+00:14:04.267 --> 00:14:07.937
+A spec function is a definition, so the solver can see inside
+
+279
+00:14:08.107 --> 00:14:08.257
+it.
+
+280
+00:14:08.747 --> 00:14:12.417
+In the same module, min of ten and twenty is ten just
+
+281
+00:14:12.507 --> 00:14:15.337
+verifies: Verus unfolds the body.
+
+282
+00:14:15.867 --> 00:14:18.577
+Compare octuple, where only the contract counts.
+
+283
+00:14:19.387 --> 00:14:20.897
+Across modules, you choose.
+
+284
+00:14:21.707 --> 00:14:24.817
+Mark it pub open, and other modules see the body too.
+
+285
+00:14:25.547 --> 00:14:28.017
+Mark it pub closed, and they see only the name.
+
+286
+00:14:28.827 --> 00:14:32.257
+M-two can still prove that min of ten and twenty equals itself,
+
+287
+00:14:32.987 --> 00:14:34.217
+but not that it's ten.
+
+288
+00:14:34.827 --> 00:14:37.937
+Open makes an abbreviation; closed makes an abstraction.
+
+289
+00:14:38.987 --> 00:14:41.377
+Every public spec function must say which.
+
+290
+00:14:42.533 --> 00:14:44.923
+Spec functions earn their keep inside contracts.
+
+291
+00:14:46.133 --> 00:14:49.803
+min three is pure mathematics: the smallest of three integers,
+
+292
+00:14:50.453 --> 00:14:51.163
+built from min.
+
+293
+00:14:51.893 --> 00:14:55.163
+compute min three is ordinary Rust, with a mutable variable,
+
+294
+00:14:55.813 --> 00:14:58.043
+two ifs, and u-sixty-fours that compile.
+
+295
+00:14:59.013 --> 00:15:04.043
+The ensures clause joins them: the value returned equals min three of
+
+296
+00:15:04.013 --> 00:15:05.803
+the three arguments, viewed as ints.
+
+297
+00:15:06.613 --> 00:15:08.363
+The spec says what the answer is.
+
+298
+00:15:08.773 --> 00:15:10.283
+The code says how to get it.
+
+299
+00:15:10.693 --> 00:15:12.203
+The contract says they agree.
+
+300
+00:15:12.853 --> 00:15:16.683
+And a caller can use that: after compute min three of ten,
+
+301
+00:15:17.013 --> 00:15:20.203
+twenty and thirty, Verus can prove the result is ten,
+
+302
+00:15:20.613 --> 00:15:22.363
+without ever looking at the loop-free body.
+
+303
+00:15:23.500 --> 00:15:25.890
+Proof functions prove facts about specs.
+
+304
+00:15:26.940 --> 00:15:29.810
+Here's a lemma about min: an ensures clause,
+
+305
+00:15:30.260 --> 00:15:31.090
+and an empty body.
+
+306
+00:15:31.900 --> 00:15:34.450
+Inside M-one, where min's body is visible,
+
+307
+00:15:35.140 --> 00:15:37.410
+the solver proves those facts with no help.
+
+308
+00:15:38.140 --> 00:15:42.290
+In M-two, min is closed, but M-two can call the lemma.
+
+309
+00:15:42.940 --> 00:15:46.370
+Calling it with ten and twenty puts three facts about those numbers
+
+310
+00:15:46.540 --> 00:15:50.050
+on the table: enough to prove min of ten and twenty is
+
+311
+00:15:50.140 --> 00:15:50.290
+ten.
+
+312
+00:15:51.100 --> 00:15:53.890
+The same claim for a hundred and two hundred still fails.
+
+313
+00:15:54.780 --> 00:15:56.370
+Call the lemma again with those numbers,
+
+314
+00:15:56.820 --> 00:15:57.810
+and it goes through too.
+
+315
+00:15:58.620 --> 00:16:01.170
+A lemma is a function whose result is a fact.
+
+316
+00:16:01.820 --> 00:16:04.690
+It's ghost code: checked once, never compiled.
+
+317
+00:16:06.067 --> 00:16:09.257
+Exec code can use proofs too, inside a proof block.
+
+318
+00:16:10.067 --> 00:16:12.617
+Here's an ordinary function with a proof block in it.
+
+319
+00:16:13.107 --> 00:16:16.697
+The block calls the lemma twice, and the facts it produces stay
+
+320
+00:16:16.787 --> 00:16:18.137
+known after the block ends.
+
+321
+00:16:18.867 --> 00:16:20.777
+So both asserts below it verify.
+
+322
+00:16:21.907 --> 00:16:24.697
+A proof block can also hold int and nat variables,
+
+323
+00:16:25.587 --> 00:16:28.937
+and like all ghost code, the whole block is erased when you
+
+324
+00:16:28.867 --> 00:16:29.017
+compile.
+
+325
+00:16:30.067 --> 00:16:33.177
+Call a proof function from exec code outside such a block,
+
+326
+00:16:33.347 --> 00:16:37.737
+though, and Verus rejects it: cannot call a function with mode proof.
+
+327
+00:16:38.627 --> 00:16:42.297
+Running code reaches ghost code only by stepping into a proof block
+
+328
+00:16:42.467 --> 00:16:42.617
+first.
+
+329
+00:16:43.833 --> 00:16:47.823
+One more variation: assert, then by, then a block.
+
+330
+00:16:48.713 --> 00:16:51.103
+The block is used only to prove that one assertion.
+
+331
+00:16:52.193 --> 00:16:54.503
+Here it calls the lemma for ten and twenty,
+
+332
+00:16:54.953 --> 00:16:56.303
+and for a hundred and two hundred.
+
+333
+00:16:57.313 --> 00:16:58.623
+Then come two more asserts.
+
+334
+00:16:59.433 --> 00:17:00.063
+Which of them verify?
+
+335
+00:17:04.992 --> 00:17:05.862
+The first one does.
+
+336
+00:17:06.512 --> 00:17:07.462
+The second one fails.
+
+337
+00:17:08.352 --> 00:17:09.622
+The by block is sealed.
+
+338
+00:17:10.432 --> 00:17:13.542
+Whatever its lemma calls taught the solver stays inside,
+
+339
+00:17:14.379 --> 00:17:16.422
+and only the claim you asserted comes out.
+
+340
+00:17:17.072 --> 00:17:20.502
+That keeps helper facts local, so they don't clutter everything after.
+
+341
+00:17:23.200 --> 00:17:25.750
+Spec and proof functions differ in other ways.
+
+342
+00:17:26.560 --> 00:17:28.710
+A spec function is a mathematical function:
+
+343
+00:17:29.600 --> 00:17:31.990
+s of ten is the same number every time,
+
+344
+00:17:32.680 --> 00:17:33.910
+so two calls are equal.
+
+345
+00:17:34.800 --> 00:17:37.270
+A proof function is judged only by its contract.
+
+346
+00:17:38.160 --> 00:17:40.630
+Its result is just some value that meets its ensures,
+
+347
+00:17:41.600 --> 00:17:45.190
+and here there's none, so two calls to p of ten might
+
+348
+00:17:45.387 --> 00:17:45.537
+differ.
+
+349
+00:17:46.560 --> 00:17:49.990
+Spec functions can't have requires, but they can have recommends:
+
+350
+00:17:51.040 --> 00:17:52.550
+a precondition that isn't enforced.
+
+351
+00:17:53.720 --> 00:17:56.230
+Calling f of zero isn't an error on its own.
+
+352
+00:17:56.960 --> 00:18:00.630
+But when something else fails, Verus adds a note saying which recommendation
+
+353
+00:18:01.360 --> 00:18:01.910
+wasn't met.
+
+354
+00:18:02.520 --> 00:18:03.990
+It's a hint, not a rule.
+
+355
+00:18:04.967 --> 00:18:09.277
+Ghost code talks about values; exec code manipulates them.
+
+356
+00:18:09.927 --> 00:18:12.637
+So ghost code can do things running code can't.
+
+357
+00:18:13.287 --> 00:18:14.837
+It can use int and nat.
+
+358
+00:18:15.287 --> 00:18:17.277
+It can talk about x divided by zero:
+
+359
+00:18:18.007 --> 00:18:18.797
+that's just some integer.
+
+360
+00:18:19.527 --> 00:18:21.277
+It can copy a value of any type,
+
+361
+00:18:21.767 --> 00:18:25.277
+even one that isn't Copy, or conjure up a struct whose fields
+
+362
+00:18:25.527 --> 00:18:25.997
+are private.
+
+363
+00:18:26.567 --> 00:18:29.677
+Here, duplicate S returns two copies of an S.
+
+364
+00:18:30.327 --> 00:18:32.837
+But what happens in ghost code stays there.
+
+365
+00:18:33.367 --> 00:18:35.277
+Call duplicate S from an exec function,
+
+366
+00:18:35.767 --> 00:18:39.557
+and Verus refuses: cannot call a function with mode spec.
+
+367
+00:18:40.247 --> 00:18:44.037
+Ghost code can talk about anything, but it never hands anything to
+
+368
+00:18:44.007 --> 00:18:44.717
+the code that runs.
+
+369
+00:18:45.933 --> 00:18:47.363
+Constants have modes too.
+
+370
+00:18:48.093 --> 00:18:50.483
+A const is really a function with no arguments.
+
+371
+00:18:51.373 --> 00:18:55.203
+A spec const is ghost only, so exec code can't even read
+
+372
+00:18:55.293 --> 00:18:55.443
+it.
+
+373
+00:18:55.933 --> 00:18:58.483
+An exec const is an ordinary run-time constant,
+
+374
+00:18:59.093 --> 00:19:00.643
+and it can carry an ensures clause,
+
+375
+00:19:01.213 --> 00:19:03.523
+so its value becomes a fact the solver knows.
+
+376
+00:19:04.413 --> 00:19:06.643
+A const with no mode is both at once.
+
+377
+00:19:07.293 --> 00:19:10.003
+The constant one can appear in add one's ensures,
+
+378
+00:19:10.653 --> 00:19:12.963
+as spec, and in its body, as exec.
+
+379
+00:19:13.773 --> 00:19:16.003
+That means it has to obey both sets of rules:
+
+380
+00:19:16.653 --> 00:19:20.483
+a type that compiles, and no calls to exec functions in its
+
+381
+00:19:20.813 --> 00:19:20.963
+definition.
+
+382
+00:19:21.773 --> 00:19:23.963
+A const is a function with no arguments,
+
+383
+00:19:24.413 --> 00:19:26.763
+and like every other function, it has a mode.
+
+384
+00:19:29.100 --> 00:19:30.690
+Here's everything in one program.
+
+385
+00:19:31.660 --> 00:19:34.210
+The spec function says what a triangle number is:
+
+386
+00:19:34.780 --> 00:19:37.250
+n plus the one before it, so one,
+
+387
+00:19:37.820 --> 00:19:39.090
+three, six, ten.
+
+388
+00:19:39.660 --> 00:19:42.930
+The proof function says a bigger n never gives a smaller answer.
+
+389
+00:19:43.660 --> 00:19:45.890
+And the exec function computes it with a loop.
+
+390
+00:19:46.620 --> 00:19:49.090
+Take out the assert by, and Verus complains:
+
+391
+00:19:50.060 --> 00:19:52.610
+sum plus I-D-X might overflow a u-thirty-two.
+
+392
+00:19:53.820 --> 00:19:54.290
+Put it back.
+
+393
+00:19:55.020 --> 00:19:57.170
+The requires says the final total fits,
+
+394
+00:19:57.700 --> 00:20:00.370
+and the lemma says every partial sum is no bigger,
+
+395
+00:20:00.900 --> 00:20:01.970
+so every step fits.
+
+396
+00:20:02.700 --> 00:20:05.970
+The lemma proves itself by calling itself on j minus one.
+
+397
+00:20:06.620 --> 00:20:08.690
+That recursive call is the induction hypothesis;
+
+398
+00:20:09.620 --> 00:20:10.690
+the solver does the rest.
+
+399
+00:20:11.833 --> 00:20:12.903
+Now compile it.
+
+400
+00:20:13.433 --> 00:20:16.063
+Verus checks all of it first: five verified,
+
+401
+00:20:16.873 --> 00:20:17.263
+no errors.
+
+402
+00:20:18.153 --> 00:20:19.343
+Then the ghost code goes.
+
+403
+00:20:20.073 --> 00:20:22.863
+The spec function and the proof function disappear entirely.
+
+404
+00:20:23.993 --> 00:20:25.983
+In the loop, the requires, the ensures,
+
+405
+00:20:26.593 --> 00:20:30.543
+the invariants, the decreases and the assert by all fade away.
+
+406
+00:20:31.353 --> 00:20:33.503
+What's left is a ten-line Rust loop.
+
+407
+00:20:34.233 --> 00:20:35.183
+This is what ships.
+
+408
+00:20:35.993 --> 00:20:38.703
+Everything else was the argument for why it's right.
+
+409
+00:20:41.067 --> 00:20:42.737
+So, three kinds of code.
+
+410
+00:20:43.467 --> 00:20:48.977
+Contracts: requires is what callers promise, ensures is what the function promises,
+
+411
+00:20:49.867 --> 00:20:51.457
+and callers see only the contract.
+
+412
+00:20:52.427 --> 00:20:57.057
+The solver checks every input: verified means no input breaks it.
+
+413
+00:20:57.547 --> 00:21:01.537
+Spec arithmetic is mathematics: int and nat never overflow,
+
+414
+00:21:02.347 --> 00:21:04.897
+so you can say exactly when real arithmetic won't.
+
+415
+00:21:05.627 --> 00:21:08.337
+And three modes: spec says what's true,
+
+416
+00:21:09.107 --> 00:21:11.777
+proof shows why, exec does the work.
+
+417
+00:21:12.507 --> 00:21:14.257
+Ghost code is checked, then erased.
+
+418
+00:21:15.227 --> 00:21:18.857
+One more thing: a proof by induction in Verus is a recursive
+
+419
+00:21:19.067 --> 00:21:21.297
+function that calls itself on a smaller input.
+
+420
+00:21:22.107 --> 00:21:24.977
+Say what the code must do, show why it does it,
+
+421
+00:21:25.347 --> 00:21:27.297
+and let the solver check it for every input.
+

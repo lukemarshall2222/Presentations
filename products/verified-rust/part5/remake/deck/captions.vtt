@@ -1,0 +1,1586 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.430
+Here's Rust you could write without thinking twice.
+
+2
+00:00:03.480 --> 00:00:06.470
+get mut first takes a mutable reference to a pair,
+
+3
+00:00:06.840 --> 00:00:09.310
+and hands back a mutable reference to its first slot.
+
+4
+00:00:10.280 --> 00:00:11.950
+The test writes a hundred through it,
+
+5
+00:00:12.280 --> 00:00:14.150
+so the pair is now a hundred and twenty.
+
+6
+00:00:14.920 --> 00:00:17.670
+The borrow checker is happy, and any test would pass.
+
+7
+00:00:18.440 --> 00:00:20.030
+But Verus can't prove the assert.
+
+8
+00:00:20.920 --> 00:00:23.910
+It checks a caller against the contract of the function it calls,
+
+9
+00:00:24.320 --> 00:00:26.430
+never its body, and there's no contract.
+
+10
+00:00:27.480 --> 00:00:28.830
+So what could the contract say?
+
+11
+00:00:29.720 --> 00:00:32.910
+When the hundred is written, get mut first has already returned.
+
+12
+00:00:33.960 --> 00:00:36.590
+Call that unknown value the final value of ret,
+
+13
+00:00:37.160 --> 00:00:38.510
+and draw it as a sealed envelope:
+
+14
+00:00:39.400 --> 00:00:41.710
+it exists, but nobody can open it yet.
+
+15
+00:00:42.700 --> 00:00:44.050
+Here's a contract that works.
+
+16
+00:00:44.860 --> 00:00:49.090
+The first ensures line is easy: ret starts out pointing at the
+
+17
+00:00:49.100 --> 00:00:49.890
+old first slot.
+
+18
+00:00:50.700 --> 00:00:52.290
+The second line is the new idea.
+
+19
+00:00:53.100 --> 00:00:55.730
+The pair's final value has, in its first slot,
+
+20
+00:00:56.220 --> 00:00:59.010
+the final value of ret, and in its second slot,
+
+21
+00:00:59.580 --> 00:01:00.770
+whatever was there going in.
+
+22
+00:01:01.420 --> 00:01:02.810
+Neither value is known yet.
+
+23
+00:01:03.260 --> 00:01:04.850
+The line only says how they're connected.
+
+24
+00:01:05.740 --> 00:01:08.290
+And that's enough for Verus to prove the caller's assert.
+
+25
+00:01:08.860 --> 00:01:12.330
+The function can't know the value, but it can promise where it
+
+26
+00:01:12.300 --> 00:01:12.770
+ends up.
+
+27
+00:01:13.580 --> 00:01:15.650
+This video takes the Rust you already write,
+
+28
+00:01:16.260 --> 00:01:20.370
+mutable references, traits, iterators and closures, and asks of each:
+
+29
+00:01:21.020 --> 00:01:22.530
+what does its contract look like?
+
+30
+00:01:24.900 --> 00:01:26.330
+Four things to carry in.
+
+31
+00:01:27.060 --> 00:01:27.210
+Contracts.
+
+32
+00:01:28.260 --> 00:01:33.130
+requires is what callers must promise; ensures is what the function promises
+
+33
+00:01:33.540 --> 00:01:33.690
+back.
+
+34
+00:01:34.420 --> 00:01:36.730
+Callers see this card, never the body.
+
+35
+00:01:37.940 --> 00:01:38.730
+Three modes.
+
+36
+00:01:39.380 --> 00:01:42.730
+Spec code says what's true, proof code says why,
+
+37
+00:01:43.060 --> 00:01:44.730
+and exec code does the work.
+
+38
+00:01:45.620 --> 00:01:48.490
+Spec and proof are ghost: checked, then erased.
+
+39
+00:01:50.100 --> 00:01:50.250
+Views.
+
+40
+00:01:51.060 --> 00:01:53.450
+Specs talk about a mathematical view of the data,
+
+41
+00:01:53.860 --> 00:01:55.050
+written with an at sign.
+
+42
+00:01:55.540 --> 00:01:57.290
+A Vec's view is a sequence.
+
+43
+00:01:57.780 --> 00:01:59.450
+And loops are checked on their own:
+
+44
+00:02:00.260 --> 00:02:03.610
+inside a loop, Verus knows only what the invariant says.
+
+45
+00:02:05.833 --> 00:02:07.303
+First, the borrows themselves.
+
+46
+00:02:08.473 --> 00:02:11.663
+At any moment, a value has any number of shared references,
+
+47
+00:02:12.473 --> 00:02:17.183
+or exactly one mutable one, and that discipline makes borrows easy to
+
+48
+00:02:17.393 --> 00:02:17.543
+verify.
+
+49
+00:02:18.313 --> 00:02:20.463
+Here x and y are different variables,
+
+50
+00:02:21.273 --> 00:02:23.983
+both zero, and the references point to different places.
+
+51
+00:02:24.873 --> 00:02:26.463
+Verus still proves them equal.
+
+52
+00:02:27.273 --> 00:02:30.783
+To Verus, a shared reference is simply the value it points to.
+
+53
+00:02:31.433 --> 00:02:33.543
+Lifetimes are checked by Rust as usual,
+
+54
+00:02:33.953 --> 00:02:35.183
+and the proof ignores them.
+
+55
+00:02:35.833 --> 00:02:38.903
+A mutable reference inside one function is just as easy.
+
+56
+00:02:39.433 --> 00:02:42.223
+Write five through A ref, and A is five.
+
+57
+00:02:42.953 --> 00:02:46.383
+With no loop in the way, Verus follows the borrow without help.
+
+58
+00:02:47.433 --> 00:02:49.423
+Now a mutable reference as a parameter.
+
+59
+00:02:50.473 --> 00:02:52.463
+add one adds one to a u-eight.
+
+60
+00:02:53.513 --> 00:02:57.103
+A mutable reference has two moments, and the contract names both.
+
+61
+00:02:57.993 --> 00:02:59.903
+Old of x is the value going in;
+
+62
+00:03:00.633 --> 00:03:02.543
+final of x is the value at the end.
+
+63
+00:03:03.353 --> 00:03:06.703
+So: the final value is the old value plus one.
+
+64
+00:03:07.353 --> 00:03:09.663
+The caller passes forty-one and gets forty-two.
+
+65
+00:03:10.793 --> 00:03:13.183
+Write plain star x in the ensures clause,
+
+66
+00:03:13.753 --> 00:03:14.583
+and Verus refuses.
+
+67
+00:03:15.513 --> 00:03:18.863
+It would be ambiguous, so you must choose old or final.
+
+68
+00:03:19.673 --> 00:03:22.303
+In requires there's only one moment, the entry,
+
+69
+00:03:22.953 --> 00:03:24.623
+so plain star x is fine.
+
+70
+00:03:25.767 --> 00:03:28.717
+Inside the body, star A is the current value,
+
+71
+00:03:29.407 --> 00:03:31.517
+and old of A stays the entry value.
+
+72
+00:03:32.407 --> 00:03:36.717
+A goes zero, one, two, and old of A is zero throughout.
+
+73
+00:03:37.767 --> 00:03:38.957
+Loops work the same way.
+
+74
+00:03:39.687 --> 00:03:41.917
+decrease drains b from ten to zero,
+
+75
+00:03:42.487 --> 00:03:45.357
+with an invariant tying star b to the counter i.
+
+76
+00:03:46.087 --> 00:03:47.837
+The caller passes d at ten.
+
+77
+00:03:48.567 --> 00:03:50.797
+When the call returns, the borrow is over,
+
+78
+00:03:51.287 --> 00:03:53.437
+the envelope opens, and d is zero.
+
+79
+00:03:54.327 --> 00:03:57.357
+What you can't do is read final of a in the middle
+
+80
+00:03:57.447 --> 00:03:57.837
+of the body.
+
+81
+00:03:58.487 --> 00:04:01.837
+It's a promise about the end, and mid-body it's still sealed.
+
+82
+00:04:04.467 --> 00:04:08.617
+Take get mut first slowly, because it carries the one new idea
+
+83
+00:04:08.947 --> 00:04:09.977
+about mutable borrows.
+
+84
+00:04:11.027 --> 00:04:13.417
+The first ensures line is about the start:
+
+85
+00:04:14.307 --> 00:04:16.217
+star ret is the old first slot,
+
+86
+00:04:16.907 --> 00:04:17.057
+ten.
+
+87
+00:04:17.667 --> 00:04:19.017
+The second is about the end.
+
+88
+00:04:19.747 --> 00:04:23.577
+The pair's final first slot is plugged straight into ret's final value,
+
+89
+00:04:24.227 --> 00:04:25.337
+whatever that turns out to be.
+
+90
+00:04:25.987 --> 00:04:29.497
+The second slot is unchanged, since nothing can reach it through ret.
+
+91
+00:04:30.267 --> 00:04:32.937
+So the contract is a relation between final values.
+
+92
+00:04:33.827 --> 00:04:37.857
+It holds when the function returns, even though neither value exists yet.
+
+93
+00:04:38.733 --> 00:04:39.443
+Now the caller.
+
+94
+00:04:40.333 --> 00:04:43.603
+The call hands back r, and the contract goes on the shelf:
+
+95
+00:04:44.493 --> 00:04:46.963
+p's final value is r's final value,
+
+96
+00:04:47.533 --> 00:04:48.083
+paired with twenty.
+
+97
+00:04:48.973 --> 00:04:52.883
+Then star r becomes a hundred, and nothing writes through r again.
+
+98
+00:04:53.693 --> 00:04:55.563
+So r's final value is a hundred:
+
+99
+00:04:56.293 --> 00:04:59.203
+the envelope opens, and the hundred runs down the wire.
+
+100
+00:05:00.013 --> 00:05:02.803
+When the borrow ends, p takes its final value,
+
+101
+00:05:03.173 --> 00:05:04.243
+and the assert is proved.
+
+102
+00:05:05.053 --> 00:05:07.923
+Delete the second ensures line, and the wire is cut.
+
+103
+00:05:08.653 --> 00:05:10.723
+The caller knows what r started as,
+
+104
+00:05:10.973 --> 00:05:13.363
+but nothing about p, and the assert fails.
+
+105
+00:05:14.667 --> 00:05:18.097
+Every function that hands out a mutable borrow says the same kind
+
+106
+00:05:18.187 --> 00:05:18.577
+of thing.
+
+107
+00:05:19.227 --> 00:05:21.457
+pair split hands out one borrow per slot,
+
+108
+00:05:21.947 --> 00:05:24.177
+and plugs both envelopes into the final pair.
+
+109
+00:05:24.907 --> 00:05:28.177
+Write ten and twenty through them, and the pair is ten and
+
+110
+00:05:28.187 --> 00:05:28.337
+twenty.
+
+111
+00:05:29.627 --> 00:05:32.577
+vec index mut borrows one element of a Vec.
+
+112
+00:05:32.987 --> 00:05:35.137
+The Vec's final view is the old view,
+
+113
+00:05:35.387 --> 00:05:38.497
+with position i updated to the element's final value.
+
+114
+00:05:39.227 --> 00:05:42.577
+Write two hundred at position one, and Verus knows the length is
+
+115
+00:05:42.907 --> 00:05:45.297
+two, and the elements are ten and two hundred.
+
+116
+00:05:46.027 --> 00:05:49.297
+Each contract says where the borrow's final value lands.
+
+117
+00:05:51.433 --> 00:05:55.343
+While a mutable borrow is live, Rust won't let anyone else read
+
+118
+00:05:55.473 --> 00:05:58.303
+the variable, and Verus extends that to proofs.
+
+119
+00:05:59.273 --> 00:06:02.303
+Assert that x is zero while x ref is in use,
+
+120
+00:06:02.793 --> 00:06:05.103
+and you get a borrow error from Rust's own checker.
+
+121
+00:06:05.833 --> 00:06:07.263
+Not even a ghost may look.
+
+122
+00:06:08.073 --> 00:06:10.943
+What you can write is after borrow of x:
+
+123
+00:06:11.673 --> 00:06:14.063
+the value x will have once its borrows end.
+
+124
+00:06:15.193 --> 00:06:16.223
+Another sealed envelope.
+
+125
+00:06:17.113 --> 00:06:19.263
+Before the write, you can't prove it's twenty.
+
+126
+00:06:19.993 --> 00:06:21.383
+After the write, you can.
+
+127
+00:06:22.073 --> 00:06:24.463
+And at any point you can wire it to another envelope:
+
+128
+00:06:25.273 --> 00:06:28.623
+after borrow of x equals the final value of x ref.
+
+129
+00:06:29.767 --> 00:06:30.477
+Time to predict.
+
+130
+00:06:31.447 --> 00:06:35.837
+This function borrows A, then enters a loop that writes thirty through
+
+131
+00:06:35.927 --> 00:06:37.517
+the borrow and returns A.
+
+132
+00:06:38.247 --> 00:06:39.837
+The body runs exactly once.
+
+133
+00:06:40.647 --> 00:06:41.997
+Without the loop, it verifies.
+
+134
+00:06:43.047 --> 00:06:44.477
+With the loop, does it?
+
+135
+00:06:48.601 --> 00:06:48.991
+It doesn't.
+
+136
+00:06:49.961 --> 00:06:52.751
+Postcondition not satisfied, at this exit.
+
+137
+00:06:54.067 --> 00:06:54.217
+Why?
+
+138
+00:06:55.027 --> 00:06:56.377
+A loop is checked on its own,
+
+139
+00:06:56.787 --> 00:06:57.897
+and knows only its invariant.
+
+140
+00:06:59.267 --> 00:07:01.897
+Outside, Verus knows A ref came from A:
+
+141
+00:07:02.667 --> 00:07:05.257
+whatever A ref ends up holding, A ends up holding.
+
+142
+00:07:06.067 --> 00:07:08.577
+But that connection doesn't pass through the loop's wall.
+
+143
+00:07:09.427 --> 00:07:11.897
+Inside, A ref is just some mutable reference,
+
+144
+00:07:12.547 --> 00:07:14.937
+and writing thirty through it says nothing about A.
+
+145
+00:07:15.667 --> 00:07:19.977
+So restate it as an invariant: after borrow of A equals the
+
+146
+00:07:20.067 --> 00:07:21.337
+final value of A ref.
+
+147
+00:07:22.147 --> 00:07:24.457
+Now the wire passes through, and it verifies.
+
+148
+00:07:25.507 --> 00:07:27.177
+A loop forgets what you don't restate,
+
+149
+00:07:27.907 --> 00:07:29.337
+even where a borrow came from.
+
+150
+00:07:30.333 --> 00:07:31.043
+One more name.
+
+151
+00:07:31.933 --> 00:07:35.563
+A mutable reference is resolved at a point after which nothing will
+
+152
+00:07:35.613 --> 00:07:36.803
+ever write through it again.
+
+153
+00:07:37.533 --> 00:07:40.803
+Verus finds those points by checking which writes are still reachable.
+
+154
+00:07:41.773 --> 00:07:44.403
+Before the first write, has resolved fails.
+
+155
+00:07:45.293 --> 00:07:47.043
+Between the writes, it still fails.
+
+156
+00:07:47.853 --> 00:07:49.523
+After the last write, it holds.
+
+157
+00:07:50.413 --> 00:07:54.003
+And once a reference is resolved, its current value is its final
+
+158
+00:07:54.253 --> 00:07:56.083
+value: the envelope opens.
+
+159
+00:07:57.053 --> 00:07:59.123
+That's the chain behind x equals thirty:
+
+160
+00:07:59.933 --> 00:08:02.883
+after borrow of x is x ref's final value,
+
+161
+00:08:03.453 --> 00:08:05.363
+which is its current value, which is thirty.
+
+162
+00:08:06.253 --> 00:08:08.083
+Usually this all happens without you.
+
+163
+00:08:08.573 --> 00:08:12.683
+For a pair or a Vec, has resolved means every borrow inside
+
+164
+00:08:12.893 --> 00:08:13.283
+is done.
+
+165
+00:08:15.733 --> 00:08:18.363
+Things get interesting when a loop moves a borrow.
+
+166
+00:08:19.333 --> 00:08:22.763
+build zero list builds a list of zeros from the root down.
+
+167
+00:08:23.493 --> 00:08:27.243
+It keeps cur, a mutable reference, on the Nil at the tail.
+
+168
+00:08:27.973 --> 00:08:29.803
+Each lap writes a node through cur,
+
+169
+00:08:30.293 --> 00:08:31.403
+then moves cur down.
+
+170
+00:08:32.053 --> 00:08:35.763
+At the start, all that's known about list's final value is that
+
+171
+00:08:35.733 --> 00:08:38.363
+it's whatever cur ends up as: one envelope.
+
+172
+00:08:39.173 --> 00:08:41.403
+After one lap, the first node is fixed:
+
+173
+00:08:42.053 --> 00:08:44.283
+a cons of zero and cur's final value.
+
+174
+00:08:45.013 --> 00:08:47.083
+After two laps, two nodes are fixed,
+
+175
+00:08:47.533 --> 00:08:48.923
+and the tail is still an envelope.
+
+176
+00:08:49.653 --> 00:08:51.883
+Every lap sets one more node in stone.
+
+177
+00:08:53.100 --> 00:08:54.170
+Here's the loop's invariant.
+
+178
+00:08:55.180 --> 00:08:56.610
+Row one bounds i.
+
+179
+00:08:57.340 --> 00:08:59.570
+Row two says cur points at a Nil.
+
+180
+00:09:00.380 --> 00:09:02.610
+Row three is that picture, in code:
+
+181
+00:09:03.340 --> 00:09:07.410
+list's final value is i zeros in front of cur's final value.
+
+182
+00:09:08.220 --> 00:09:10.290
+At the exit, cur's borrow is done,
+
+183
+00:09:10.780 --> 00:09:13.970
+so its envelope opens, and row two says it holds Nil.
+
+184
+00:09:14.700 --> 00:09:15.890
+That's exactly the postcondition.
+
+185
+00:09:17.100 --> 00:09:19.330
+Drop row three, and the postcondition fails.
+
+186
+00:09:20.140 --> 00:09:22.050
+Drop row two, and it fails too:
+
+187
+00:09:22.700 --> 00:09:25.410
+the envelope opens to something, but nothing says what.
+
+188
+00:09:26.220 --> 00:09:30.610
+That's mutable borrows in a proof: describe the final value before you
+
+189
+00:09:30.700 --> 00:09:33.410
+know it, and let it become concrete as the code runs.
+
+190
+00:09:36.033 --> 00:09:38.103
+Traits are where contracts pay off.
+
+191
+00:09:38.913 --> 00:09:43.303
+A trait function's requires and ensures form a contract that every implementation
+
+192
+00:09:44.073 --> 00:09:44.423
+must keep.
+
+193
+00:09:45.233 --> 00:09:48.503
+Compressor promises the output is never bigger than the input.
+
+194
+00:09:49.313 --> 00:09:50.423
+HalfCompressor halves.
+
+195
+00:09:51.233 --> 00:09:53.543
+It inherits that promise and adds its own:
+
+196
+00:09:54.033 --> 00:09:54.903
+exactly half.
+
+197
+00:09:55.633 --> 00:09:56.863
+Verus checks both.
+
+198
+00:09:57.633 --> 00:09:59.223
+Doubler doubles small inputs.
+
+199
+00:10:00.033 --> 00:10:02.343
+It never mentions the trait's ensures clause,
+
+200
+00:10:03.073 --> 00:10:06.103
+but it's bound by it anyway: postcondition not satisfied,
+
+201
+00:10:07.113 --> 00:10:08.503
+pointing at the trait's own line.
+
+202
+00:10:09.633 --> 00:10:12.023
+Can an implementation add a requires clause,
+
+203
+00:10:12.593 --> 00:10:13.943
+say input above zero?
+
+204
+00:10:14.673 --> 00:10:14.823
+No.
+
+205
+00:10:15.553 --> 00:10:18.903
+Verus says requires can only be inherited from the trait.
+
+206
+00:10:19.553 --> 00:10:20.023
+Here's why.
+
+207
+00:10:20.673 --> 00:10:24.903
+A generic caller, written against Compressor, holds only the trait's card.
+
+208
+00:10:25.553 --> 00:10:28.783
+It may call compress with zero, and it has never heard of
+
+209
+00:10:28.753 --> 00:10:29.223
+your requirement.
+
+210
+00:10:30.153 --> 00:10:32.503
+So an implementation may promise more than the trait,
+
+211
+00:10:32.993 --> 00:10:34.223
+but never ask for more.
+
+212
+00:10:34.833 --> 00:10:36.903
+The trait itself can have a requires clause,
+
+213
+00:10:37.433 --> 00:10:42.023
+which every implementation inherits, like clamp requiring lo to be at most
+
+214
+00:10:42.113 --> 00:10:42.263
+hi.
+
+215
+00:10:43.400 --> 00:10:43.950
+Your turn.
+
+216
+00:10:44.680 --> 00:10:48.990
+Two callers assert the same thing: r is x over two.
+
+217
+00:10:49.640 --> 00:10:53.110
+One is generic over any Compressor; one takes a HalfCompressor.
+
+218
+00:10:54.040 --> 00:10:56.750
+And HalfCompressor is the only Compressor in the program.
+
+219
+00:10:57.560 --> 00:10:57.950
+Which verify?
+
+220
+00:11:02.626 --> 00:11:03.816
+Only the concrete one.
+
+221
+00:11:04.506 --> 00:11:06.936
+Through the generic parameter, the assert fails.
+
+222
+00:11:08.233 --> 00:11:08.383
+Why?
+
+223
+00:11:09.113 --> 00:11:12.783
+A generic function is checked once, for every type that could ever
+
+224
+00:11:12.953 --> 00:11:15.783
+implement the trait, including ones not written yet.
+
+225
+00:11:16.393 --> 00:11:20.703
+So inside compress generic, all Verus knows is the trait's promise:
+
+226
+00:11:21.273 --> 00:11:22.623
+r is at most x.
+
+227
+00:11:23.273 --> 00:11:26.143
+That the only caller passes a HalfCompressor doesn't help.
+
+228
+00:11:27.033 --> 00:11:30.663
+compress concrete names the type, so it gets that imple's contract,
+
+229
+00:11:31.033 --> 00:11:31.423
+both rows.
+
+230
+00:11:32.193 --> 00:11:36.023
+A rule worth keeping: a caller sees only the contract it can
+
+231
+00:11:36.193 --> 00:11:36.343
+name.
+
+232
+00:11:38.600 --> 00:11:41.550
+A trait can declare spec and proof functions too.
+
+233
+00:11:42.440 --> 00:11:45.390
+Distance asks each implementation for three things.
+
+234
+00:11:46.200 --> 00:11:49.470
+A spec function, dist, saying what the distance is.
+
+235
+00:11:50.040 --> 00:11:51.950
+An exec function that computes it.
+
+236
+00:11:52.440 --> 00:11:54.750
+And a proof that dist really is a distance:
+
+237
+00:11:55.560 --> 00:12:00.350
+symmetric, zero exactly for equal values, and obeying the triangle inequality.
+
+238
+00:12:01.560 --> 00:12:04.630
+For points on a line, dist is the gap between them,
+
+239
+00:12:04.960 --> 00:12:08.430
+and the proof body is empty: the solver sees all three facts
+
+240
+00:12:08.640 --> 00:12:09.150
+on its own.
+
+241
+00:12:09.800 --> 00:12:13.950
+Make dist lopsided, zero whenever the first point is left of the
+
+242
+00:12:13.880 --> 00:12:16.870
+second, and the symmetry and zero rows fail.
+
+243
+00:12:17.560 --> 00:12:22.030
+A trait can demand a proof, and every implementation must supply one.
+
+244
+00:12:22.767 --> 00:12:24.677
+The trait you'll meet most is View:
+
+245
+00:12:25.407 --> 00:12:28.437
+a type's mathematical view, written with an at sign.
+
+246
+00:12:29.167 --> 00:12:32.357
+This Stack keeps a private Vec, and its view is a sequence.
+
+247
+00:12:33.207 --> 00:12:35.637
+The view is closed: outside its module,
+
+248
+00:12:36.127 --> 00:12:37.597
+nobody sees how it's defined.
+
+249
+00:12:38.487 --> 00:12:40.597
+Instead, the contracts talk about the view.
+
+250
+00:12:41.327 --> 00:12:44.677
+push appends to it; is empty is true when it's empty.
+
+251
+00:12:45.407 --> 00:12:47.877
+That's enough for a client to prove the view is seven,
+
+252
+00:12:48.287 --> 00:12:51.397
+nine, and the stack isn't empty, without looking behind the glass.
+
+253
+00:12:52.287 --> 00:12:55.397
+Standard types come with views: a Vec is a sequence,
+
+254
+00:12:56.047 --> 00:12:58.757
+a hash map a map, a hash set a set.
+
+255
+00:12:59.327 --> 00:13:01.477
+An open view lets callers see through.
+
+256
+00:13:04.100 --> 00:13:06.170
+A trait function can have a default body,
+
+257
+00:13:06.740 --> 00:13:10.010
+and the default may promise more than any override would.
+
+258
+00:13:10.580 --> 00:13:12.330
+That's what default ensures is for.
+
+259
+00:13:13.060 --> 00:13:15.450
+Everyone gets an output at most the input;
+
+260
+00:13:16.220 --> 00:13:19.130
+the default body also promises exactly half.
+
+261
+00:13:20.020 --> 00:13:24.330
+DefaultReducer uses the default; ThirdReducer overrides it,
+
+262
+00:13:24.580 --> 00:13:25.370
+dividing by three.
+
+263
+00:13:26.100 --> 00:13:28.410
+A generic caller gets only the trait's promise.
+
+264
+00:13:29.140 --> 00:13:32.330
+A caller with a DefaultReducer also gets exactly half.
+
+265
+00:13:32.980 --> 00:13:35.530
+A caller with a ThirdReducer gets its own promise,
+
+266
+00:13:36.100 --> 00:13:37.450
+a third, but not half.
+
+267
+00:13:38.180 --> 00:13:41.770
+The default can promise more, but only to callers who know they're
+
+268
+00:13:41.860 --> 00:13:42.330
+getting it.
+
+269
+00:13:44.633 --> 00:13:47.663
+Iterators are a trait whose contract is already written.
+
+270
+00:13:48.473 --> 00:13:51.503
+A custom iterator takes four steps: the struct,
+
+271
+00:13:52.193 --> 00:13:54.543
+the ordinary next method, a spec description,
+
+272
+00:13:55.273 --> 00:13:55.583
+and a constructor.
+
+273
+00:13:56.713 --> 00:13:58.623
+This one walks a Vec with two cursors,
+
+274
+00:13:59.273 --> 00:14:01.823
+i and j, kept in order by a type invariant.
+
+275
+00:14:02.953 --> 00:14:05.743
+next is plain Rust, with no ensures clause.
+
+276
+00:14:06.553 --> 00:14:09.983
+You don't write next's contract: the library already did.
+
+277
+00:14:10.553 --> 00:14:14.223
+Make next return the wrong element, and the postcondition that fails isn't
+
+278
+00:14:14.393 --> 00:14:14.943
+in your file.
+
+279
+00:14:15.593 --> 00:14:17.263
+It's in the library's iterator spec.
+
+280
+00:14:18.153 --> 00:14:22.303
+Standard traits like partial-E-Q and Ord get specs the same way,
+
+281
+00:14:22.713 --> 00:14:23.743
+for types that opt in.
+
+282
+00:14:24.733 --> 00:14:27.363
+Describing the iterator means a few spec functions.
+
+283
+00:14:28.173 --> 00:14:32.003
+The key one is remaining: every item it will still hand out,
+
+284
+00:14:32.493 --> 00:14:34.323
+here everything from i to j.
+
+285
+00:14:34.973 --> 00:14:38.003
+It's prophetic, known up front, like a final value.
+
+286
+00:14:38.813 --> 00:14:42.403
+decrease shrinks on each step, here j minus i,
+
+287
+00:14:42.893 --> 00:14:44.323
+so a for loop knows it ends.
+
+288
+00:14:45.053 --> 00:14:46.043
+peek looks ahead.
+
+289
+00:14:46.653 --> 00:14:48.963
+The constructor tells clients what they start with:
+
+290
+00:14:49.733 --> 00:14:52.403
+remaining is the whole Vec, and decrease is defined.
+
+291
+00:14:53.373 --> 00:14:56.643
+Drop that last row, and a for loop in another module fails
+
+292
+00:14:57.013 --> 00:14:57.523
+before it starts.
+
+293
+00:14:58.253 --> 00:15:00.403
+Put it back, and a loop like all positive,
+
+294
+00:15:01.053 --> 00:15:02.963
+over this custom iterator, verifies.
+
+295
+00:15:04.433 --> 00:15:06.183
+Iterators can also run forever.
+
+296
+00:15:07.153 --> 00:15:11.543
+This counter counts up, and wraps from the largest u-sixty-four to zero.
+
+297
+00:15:12.353 --> 00:15:15.863
+Its remaining sequence is finite, but nobody knows how long:
+
+298
+00:15:16.433 --> 00:15:18.663
+that depends on when the program stops asking.
+
+299
+00:15:19.473 --> 00:15:23.303
+So its length is a prophecy, a ghost value sealed in an
+
+300
+00:15:23.313 --> 00:15:23.463
+envelope.
+
+301
+00:15:24.473 --> 00:15:26.263
+Each next swaps in a fresh envelope,
+
+302
+00:15:26.913 --> 00:15:28.103
+one shorter than the old.
+
+303
+00:15:28.753 --> 00:15:32.143
+With no decreases measure, the loop is marked as allowed to run
+
+304
+00:15:32.193 --> 00:15:35.863
+forever, and the client still proves each x is its index,
+
+305
+00:15:36.353 --> 00:15:36.903
+wrapped around.
+
+306
+00:15:37.633 --> 00:15:41.303
+Whatever length you imagine, nothing the program does contradicts it.
+
+307
+00:15:41.713 --> 00:15:44.743
+And it works both ways, with next back and rev.
+
+308
+00:15:47.300 --> 00:15:48.170
+One more to predict.
+
+309
+00:15:49.220 --> 00:15:52.170
+Rust passes functions as values, through F-N,
+
+310
+00:15:52.820 --> 00:15:54.250
+F-N-mut and F-N-once.
+
+311
+00:15:55.620 --> 00:15:58.490
+double requires its input to be under a hundred and twenty-eight.
+
+312
+00:15:59.460 --> 00:16:01.930
+higher order F-N calls its argument with fifty,
+
+313
+00:16:02.580 --> 00:16:03.930
+and test passes it double.
+
+314
+00:16:04.740 --> 00:16:05.290
+Does this verify?
+
+315
+00:16:09.896 --> 00:16:10.046
+No.
+
+316
+00:16:10.856 --> 00:16:15.406
+The call f of fifty fails: callee dot requires of args.
+
+317
+00:16:16.700 --> 00:16:16.850
+Why?
+
+318
+00:16:17.660 --> 00:16:21.490
+higher order F-N is checked once, for every function it could be
+
+319
+00:16:21.420 --> 00:16:23.490
+handed, and some don't accept fifty.
+
+320
+00:16:24.380 --> 00:16:27.010
+Inside it, f's contract is a blank card.
+
+321
+00:16:27.820 --> 00:16:29.410
+Two spec functions fill it in.
+
+322
+00:16:29.980 --> 00:16:32.930
+call requires says f may be called with these arguments.
+
+323
+00:16:33.820 --> 00:16:37.090
+call ensures says this output is one f might return.
+
+324
+00:16:37.980 --> 00:16:42.050
+Arguments always go in a tuple: fifty followed by a comma is
+
+325
+00:16:42.060 --> 00:16:43.010
+a one-element tuple.
+
+326
+00:16:43.740 --> 00:16:46.850
+So require call requires of f with fifty.
+
+327
+00:16:47.740 --> 00:16:50.850
+Now the call verifies, and the obligation moves to test,
+
+328
+00:16:51.340 --> 00:16:52.530
+which can see double's contract.
+
+329
+00:16:53.340 --> 00:16:56.450
+Ask for two hundred instead, and test fails at the call.
+
+330
+00:16:57.600 --> 00:16:59.990
+call ensures tells you what comes back.
+
+331
+00:17:00.880 --> 00:17:03.830
+Require that every possible output of f is even,
+
+332
+00:17:04.480 --> 00:17:07.350
+and higher order F-N can promise an even result.
+
+333
+00:17:08.240 --> 00:17:08.710
+Now a trap.
+
+334
+00:17:09.520 --> 00:17:12.550
+Require call ensures of f, fifty and a hundred,
+
+335
+00:17:13.160 --> 00:17:15.710
+and promise a hundred back: it fails.
+
+336
+00:17:16.320 --> 00:17:18.710
+That only says a hundred is a possible answer.
+
+337
+00:17:19.280 --> 00:17:20.950
+A function value might not be deterministic.
+
+338
+00:17:22.320 --> 00:17:25.830
+Say instead: whatever f returns on fifty is a hundred.
+
+339
+00:17:26.560 --> 00:17:27.030
+That verifies.
+
+340
+00:17:28.560 --> 00:17:31.750
+Rule of thumb: state call requires as it is,
+
+341
+00:17:32.000 --> 00:17:34.310
+and put call ensures on the left of an implication.
+
+342
+00:17:35.600 --> 00:17:38.390
+Put it together, and you get map over a Vec.
+
+343
+00:17:39.520 --> 00:17:42.310
+vec map requires that f accepts every element.
+
+344
+00:17:43.120 --> 00:17:45.190
+It ensures the result has the same length,
+
+345
+00:17:45.600 --> 00:17:48.470
+and each element is a possible output of f on the matching
+
+346
+00:17:48.720 --> 00:17:48.870
+input.
+
+347
+00:17:49.880 --> 00:17:53.270
+Its loop repeats in the invariant that f accepts every element,
+
+348
+00:17:53.880 --> 00:17:55.590
+because a loop knows only its invariant.
+
+349
+00:17:56.800 --> 00:17:59.390
+Map double over zero, ten and twenty,
+
+350
+00:17:59.800 --> 00:18:01.190
+and the last element is forty.
+
+351
+00:18:02.000 --> 00:18:04.710
+Make the last input two hundred, and the call fails.
+
+352
+00:18:05.760 --> 00:18:08.150
+The function's contract travels into vec map,
+
+353
+00:18:08.480 --> 00:18:09.990
+and comes back out in the result.
+
+354
+00:18:12.467 --> 00:18:15.577
+Closures work the same way, with the contract written inline.
+
+355
+00:18:16.547 --> 00:18:19.017
+Hand this one to vec map, and everything verifies,
+
+356
+00:18:19.827 --> 00:18:20.937
+just as with a named function.
+
+357
+00:18:21.827 --> 00:18:25.097
+Leave out its requires clause, and the closure itself fails:
+
+358
+00:18:25.907 --> 00:18:27.257
+two times x might overflow.
+
+359
+00:18:28.227 --> 00:18:30.937
+Call it directly with two hundred, and the call fails,
+
+360
+00:18:31.507 --> 00:18:32.617
+as for any function value.
+
+361
+00:18:33.347 --> 00:18:36.377
+Inline or named, a function value comes with a card,
+
+362
+00:18:36.987 --> 00:18:38.937
+and every call is checked against it.
+
+363
+00:18:39.767 --> 00:18:41.197
+Closures can capture variables.
+
+364
+00:18:42.327 --> 00:18:45.437
+add k's closure picks up k from the enclosing function,
+
+365
+00:18:45.967 --> 00:18:47.517
+and its contract uses k.
+
+366
+00:18:48.247 --> 00:18:51.037
+A captured value is frozen when the closure is made,
+
+367
+00:18:51.607 --> 00:18:53.437
+so the contract can treat it as a constant.
+
+368
+00:18:54.327 --> 00:18:54.717
+This verifies.
+
+369
+00:18:56.167 --> 00:18:58.797
+Rust's closure traits differ in what they may capture.
+
+370
+00:18:59.687 --> 00:19:03.357
+F-N-once may move, F-N-mut may borrow mutably,
+
+371
+00:19:04.167 --> 00:19:05.517
+and F-N borrows immutably.
+
+372
+00:19:06.727 --> 00:19:09.037
+Verus handles moves and shared borrows.
+
+373
+00:19:09.927 --> 00:19:13.757
+But not mutable ones: a closure that bumps a counter outside itself
+
+374
+00:19:14.167 --> 00:19:14.477
+is rejected.
+
+375
+00:19:17.267 --> 00:19:18.377
+Last, strings.
+
+376
+00:19:19.507 --> 00:19:21.497
+A string's view is a sequence of chars,
+
+377
+00:19:22.227 --> 00:19:23.977
+but a literal is sealed by default.
+
+378
+00:19:24.867 --> 00:19:28.057
+So Verus can't prove hello world has eleven characters.
+
+379
+00:19:28.787 --> 00:19:32.217
+Reveal the literal, and it unseals: the length is eleven.
+
+380
+00:19:33.107 --> 00:19:35.417
+And get char of zero is h.
+
+381
+00:19:36.227 --> 00:19:39.257
+But two equal literals are equal without opening either.
+
+382
+00:19:39.987 --> 00:19:43.257
+Literals stay sealed until a proof needs what's inside.
+
+383
+00:19:45.800 --> 00:19:48.750
+So, the Rust you already write, with contracts.
+
+384
+00:19:49.880 --> 00:19:53.390
+A mutable reference has two moments, old and final,
+
+385
+00:19:54.080 --> 00:19:57.150
+and a function that hands out a borrow promises where its final
+
+386
+00:19:57.400 --> 00:19:57.950
+value lands.
+
+387
+00:19:59.000 --> 00:20:03.630
+Loops forget borrows too: after borrow in an invariant carries the connection.
+
+388
+00:20:04.600 --> 00:20:07.950
+Traits carry contracts: imples may promise more,
+
+389
+00:20:08.360 --> 00:20:11.710
+never demand more, and generic callers see only the trait's.
+
+390
+00:20:12.680 --> 00:20:17.310
+Functions as values carry contracts: call requires for what f accepts,
+
+391
+00:20:18.200 --> 00:20:20.110
+call ensures for what comes back.
+
+392
+00:20:21.000 --> 00:20:23.790
+Some Rust gets past the borrow checker only with unsafe:
+
+393
+00:20:24.800 --> 00:20:26.910
+raw pointers, shared memory, threads.
+
+394
+00:20:27.800 --> 00:20:30.190
+There, the proof must track who owns what.
+
+395
+00:20:30.840 --> 00:20:33.230
+A caller sees only the contract it can name.
+
+396
+00:20:34.040 --> 00:20:34.670
+So name it.
+

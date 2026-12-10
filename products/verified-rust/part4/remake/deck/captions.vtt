@@ -1,0 +1,1590 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:01.070
+Here are three facts.
+
+2
+00:00:01.720 --> 00:00:05.230
+The first is school algebra: multiply out the brackets.
+
+3
+00:00:06.200 --> 00:00:09.630
+The second says a bitwise and gives the same answer either way
+
+4
+00:00:09.840 --> 00:00:12.510
+round: a four-row truth table settles it.
+
+5
+00:00:13.080 --> 00:00:16.110
+The third says two to the eighth is two hundred and fifty-six.
+
+6
+00:00:17.160 --> 00:00:19.430
+All true, and easy to check on paper.
+
+7
+00:00:20.040 --> 00:00:22.950
+Hand them to Verus, and it rejects all three.
+
+8
+00:00:23.967 --> 00:00:25.957
+Now add one small thing to each.
+
+9
+00:00:26.687 --> 00:00:28.677
+The first gets by nonlinear arith.
+
+10
+00:00:29.487 --> 00:00:29.637
+Green.
+
+11
+00:00:30.367 --> 00:00:32.037
+The second, by bit vector.
+
+12
+00:00:32.607 --> 00:00:32.757
+Green.
+
+13
+00:00:33.487 --> 00:00:34.677
+The third, by compute.
+
+14
+00:00:35.567 --> 00:00:35.717
+Green.
+
+15
+00:00:36.607 --> 00:00:38.437
+Each fact was missing something different.
+
+16
+00:00:39.327 --> 00:00:42.037
+So this video is about what to do when a true fact
+
+17
+00:00:42.287 --> 00:00:45.157
+won't go through: find out what the solver is missing,
+
+18
+00:00:45.847 --> 00:00:48.677
+hand it over, and deal with a solver that's just slow.
+
+19
+00:00:49.487 --> 00:00:50.677
+True, but unproved.
+
+20
+00:00:53.533 --> 00:00:55.163
+Here's what the rest relies on.
+
+21
+00:00:55.693 --> 00:00:59.043
+A contract: requires, what callers must promise;
+
+22
+00:00:59.853 --> 00:01:01.843
+ensures, what the function promises.
+
+23
+00:01:02.893 --> 00:01:05.203
+Callers see the contract, never the body.
+
+24
+00:01:06.093 --> 00:01:09.763
+A lemma is a proof function whose ensures is a fact you
+
+25
+00:01:09.773 --> 00:01:10.323
+can call up.
+
+26
+00:01:10.893 --> 00:01:13.363
+An assert asks the solver to prove something.
+
+27
+00:01:14.093 --> 00:01:16.643
+An assume tells it to take something on trust.
+
+28
+00:01:17.213 --> 00:01:18.803
+A finished proof has none.
+
+29
+00:01:19.533 --> 00:01:22.163
+A loop needs an invariant: true on entry,
+
+30
+00:01:22.773 --> 00:01:24.483
+after every lap, and at the exit.
+
+31
+00:01:25.213 --> 00:01:28.803
+And by default a recursive definition is unfolded one level:
+
+32
+00:01:29.493 --> 00:01:32.563
+pow of two and eight becomes two times pow of two and
+
+33
+00:01:32.773 --> 00:01:33.603
+seven, and stops.
+
+34
+00:01:34.413 --> 00:01:37.203
+Spec arithmetic on int and nat never overflows.
+
+35
+00:01:38.253 --> 00:01:41.523
+A u-sixty-four in running code must be proved to fit.
+
+36
+00:01:44.000 --> 00:01:47.030
+When a proof fails, the first suspect is the claim.
+
+37
+00:01:47.920 --> 00:01:50.550
+This lemma says Fibonacci numbers strictly increase.
+
+38
+00:01:51.680 --> 00:01:53.830
+Verus says the postcondition isn't satisfied.
+
+39
+00:01:54.880 --> 00:01:59.030
+Check the claim: the first two Fibonacci numbers after zero are both
+
+40
+00:01:59.280 --> 00:01:59.430
+one.
+
+41
+00:02:00.160 --> 00:02:03.190
+Strictly increasing is false, and Verus is right.
+
+42
+00:02:04.240 --> 00:02:07.910
+When a claim has parts, run Verus with expand errors.
+
+43
+00:02:08.400 --> 00:02:11.910
+This assert calls in order, two comparisons joined together,
+
+44
+00:02:12.640 --> 00:02:14.790
+and the expanded error checks each one:
+
+45
+00:02:15.520 --> 00:02:19.030
+zero at most x, yes; x at most five,
+
+46
+00:02:19.600 --> 00:02:19.750
+no.
+
+47
+00:02:20.567 --> 00:02:23.597
+When a fact won't go through, there's a short list of usual
+
+48
+00:02:23.927 --> 00:02:24.077
+causes.
+
+49
+00:02:25.047 --> 00:02:26.157
+The statement might be wrong.
+
+50
+00:02:26.807 --> 00:02:29.357
+A quantifier is only used when its trigger matches.
+
+51
+00:02:30.247 --> 00:02:32.157
+A definition may be hidden from the solver.
+
+52
+00:02:32.967 --> 00:02:36.557
+Loops and recursive proofs need an induction the solver won't invent.
+
+53
+00:02:37.367 --> 00:02:41.037
+Collections built two ways aren't known to be equal until you ask.
+
+54
+00:02:41.767 --> 00:02:43.597
+Some arithmetic is left out on purpose.
+
+55
+00:02:44.327 --> 00:02:46.317
+And some proofs simply run out of budget.
+
+56
+00:02:47.127 --> 00:02:50.717
+No solver can decide every formula; Z-three is good,
+
+57
+00:02:51.207 --> 00:02:51.597
+not complete.
+
+58
+00:02:52.407 --> 00:02:55.517
+But usually it's just missing one fact you can hand it.
+
+59
+00:02:57.833 --> 00:02:59.023
+Here's a fact about sets.
+
+60
+00:02:59.833 --> 00:03:02.943
+The overlap of s-one and s-two, their intersection,
+
+61
+00:03:03.913 --> 00:03:05.583
+can't have more elements than s-one.
+
+62
+00:03:06.553 --> 00:03:08.943
+The proof is an induction on the size of s-one:
+
+63
+00:03:09.913 --> 00:03:12.143
+if s-one is empty, there's nothing to do;
+
+64
+00:03:12.993 --> 00:03:15.503
+otherwise choose an element a, remove it,
+
+65
+00:03:15.833 --> 00:03:17.503
+and call the lemma on the smaller set.
+
+66
+00:03:18.313 --> 00:03:22.063
+True, and Verus says no: postcondition not satisfied.
+
+67
+00:03:23.193 --> 00:03:23.903
+So what's it missing?
+
+68
+00:03:24.713 --> 00:03:26.303
+Find out the way you'd debug anything:
+
+69
+00:03:27.273 --> 00:03:27.663
+ask questions.
+
+70
+00:03:29.033 --> 00:03:32.303
+First question: is the postcondition the only problem?
+
+71
+00:03:33.113 --> 00:03:34.623
+Assume it, at the very end.
+
+72
+00:03:35.353 --> 00:03:35.903
+Now it verifies.
+
+73
+00:03:36.873 --> 00:03:39.343
+assume asks: if this one fact held,
+
+74
+00:03:39.953 --> 00:03:41.103
+would everything else go through?
+
+75
+00:03:41.913 --> 00:03:42.063
+Yes.
+
+76
+00:03:42.713 --> 00:03:43.823
+So that's the only gap.
+
+77
+00:03:44.473 --> 00:03:46.223
+Copy the assume into each branch.
+
+78
+00:03:47.113 --> 00:03:47.583
+Still green.
+
+79
+00:03:48.313 --> 00:03:51.263
+Turn one copy into an assert, so it must be proved.
+
+80
+00:03:51.993 --> 00:03:54.703
+The empty branch fails: that's where to dig.
+
+81
+00:03:55.273 --> 00:03:58.503
+An assume is a question, not an answer you leave in the
+
+82
+00:03:58.473 --> 00:03:58.623
+code.
+
+83
+00:03:59.767 --> 00:04:01.757
+Walk the assume up the empty branch.
+
+84
+00:04:02.487 --> 00:04:03.597
+The goal is at the bottom.
+
+85
+00:04:04.327 --> 00:04:04.797
+What's known?
+
+86
+00:04:05.527 --> 00:04:07.917
+The length of s-one is zero: yes.
+
+87
+00:04:08.567 --> 00:04:11.517
+The goal would follow if the overlap's length were zero too.
+
+88
+00:04:12.167 --> 00:04:14.237
+Assume that: the goal goes through.
+
+89
+00:04:14.967 --> 00:04:16.837
+Make it an assert and ask again:
+
+90
+00:04:17.367 --> 00:04:18.357
+what would make it true?
+
+91
+00:04:18.887 --> 00:04:20.077
+The overlap being empty.
+
+92
+00:04:20.807 --> 00:04:22.077
+Assume that: green.
+
+93
+00:04:22.887 --> 00:04:26.157
+Each step trades the goal for something simpler that implies it.
+
+94
+00:04:26.647 --> 00:04:29.837
+Now the gap is plain, and tilde-equals proves it,
+
+95
+00:04:30.167 --> 00:04:32.477
+by comparing the two sets element by element.
+
+96
+00:04:33.167 --> 00:04:36.677
+The solver won't compare differently built collections unless you ask.
+
+97
+00:04:37.700 --> 00:04:38.410
+The other branch.
+
+98
+00:04:39.380 --> 00:04:42.410
+Write what the recursive call gives right above what you want,
+
+99
+00:04:42.900 --> 00:04:43.370
+lined up.
+
+100
+00:04:44.100 --> 00:04:47.850
+We know the overlap of s-one without a is no bigger than
+
+101
+00:04:47.940 --> 00:04:49.130
+s-one without a.
+
+102
+00:04:49.780 --> 00:04:51.410
+We want the same for s-one itself.
+
+103
+00:04:52.340 --> 00:04:55.770
+The right-hand sides are easy: removing a takes one away.
+
+104
+00:04:56.500 --> 00:04:57.770
+What's left is the overlap.
+
+105
+00:04:58.740 --> 00:05:02.250
+Intersect, then remove a: the solver can bound that.
+
+106
+00:05:02.900 --> 00:05:05.650
+Remove a, then intersect: it can't.
+
+107
+00:05:06.500 --> 00:05:08.250
+Same set, built in two orders.
+
+108
+00:05:08.940 --> 00:05:11.770
+The solver knows one size, not that the two are equal.
+
+109
+00:05:12.900 --> 00:05:14.010
+That's the missing fact.
+
+110
+00:05:14.740 --> 00:05:17.610
+Put the tilde-equals line in, and the whole lemma verifies,
+
+111
+00:05:18.460 --> 00:05:19.690
+with every assume gone.
+
+112
+00:05:20.420 --> 00:05:24.890
+A finished proof has no assume, and Verus with no-cheating rejects any
+
+113
+00:05:24.980 --> 00:05:25.450
+that remain.
+
+114
+00:05:26.100 --> 00:05:26.970
+Then clean up.
+
+115
+00:05:27.460 --> 00:05:29.210
+Keep enough asserts to explain the proof,
+
+116
+00:05:29.940 --> 00:05:32.250
+wrap each helper fact in an assert-by block,
+
+117
+00:05:32.660 --> 00:05:34.890
+say why in a comment, and delete the rest.
+
+118
+00:05:35.540 --> 00:05:36.170
+It still verifies.
+
+119
+00:05:39.033 --> 00:05:40.863
+Your own types work the same way.
+
+120
+00:05:41.433 --> 00:05:43.503
+This struct holds a sequence and a set;
+
+121
+00:05:44.153 --> 00:05:46.383
+f-one and f-two have the same contents,
+
+122
+00:05:47.033 --> 00:05:47.503
+built differently.
+
+123
+00:05:48.313 --> 00:05:50.143
+Assert they're equal: it fails.
+
+124
+00:05:50.953 --> 00:05:55.263
+Compare each field with tilde-equals, and then plain equality goes through.
+
+125
+00:05:55.913 --> 00:06:00.383
+Or mark the struct ext equal, and one tilde-equals covers every field.
+
+126
+00:06:01.073 --> 00:06:03.263
+Tilde-equals looks only one level down.
+
+127
+00:06:03.953 --> 00:06:06.143
+For a sequence of sets, use the deep version,
+
+128
+00:06:06.753 --> 00:06:06.903
+tilde-tilde-equals.
+
+129
+00:06:08.393 --> 00:06:14.143
+And inside assert, ensures and invariant, double-equals on collections already means tilde-equals.
+
+130
+00:06:17.100 --> 00:06:17.890
+Now a loop.
+
+131
+00:06:18.620 --> 00:06:21.890
+Here's Fibonacci as a spec: zero, one,
+
+132
+00:06:22.460 --> 00:06:24.770
+then each number is the sum of the two before.
+
+133
+00:06:25.500 --> 00:06:27.170
+And a Rust loop that computes it,
+
+134
+00:06:27.420 --> 00:06:29.290
+with prev and cur walking along.
+
+135
+00:06:29.900 --> 00:06:32.850
+Its contract: if fib of n fits in a u-sixty-four,
+
+136
+00:06:34.020 --> 00:06:34.450
+return it.
+
+137
+00:06:34.940 --> 00:06:39.090
+Two errors: the postcondition, and cur plus prev might overflow.
+
+138
+00:06:40.220 --> 00:06:42.850
+With no invariant, a loop is a black box.
+
+139
+00:06:43.660 --> 00:06:47.010
+Afterwards, Verus knows only that the condition is false.
+
+140
+00:06:48.233 --> 00:06:50.983
+So add to the invariant one fact at a time.
+
+141
+00:06:51.593 --> 00:06:54.303
+cur equals fib of i: still red.
+
+142
+00:06:55.033 --> 00:06:57.983
+At the exit Verus knows i is at least n,
+
+143
+00:06:58.473 --> 00:07:01.623
+not equal to n, and it can't keep the invariant over a
+
+144
+00:07:01.593 --> 00:07:02.783
+lap without knowing prev.
+
+145
+00:07:03.673 --> 00:07:06.703
+Add: i is above zero and at most n.
+
+146
+00:07:07.273 --> 00:07:08.303
+The postcondition holds.
+
+147
+00:07:09.113 --> 00:07:11.663
+Add prev equals fib of i minus one,
+
+148
+00:07:12.113 --> 00:07:13.823
+and repeat that fib of n fits:
+
+149
+00:07:14.513 --> 00:07:16.303
+a loop doesn't see the function's requires.
+
+150
+00:07:17.273 --> 00:07:19.023
+Now only the overflow is left.
+
+151
+00:07:19.593 --> 00:07:20.623
+And it's a real gap.
+
+152
+00:07:21.273 --> 00:07:23.263
+We know the last number fits under the ceiling.
+
+153
+00:07:23.913 --> 00:07:25.583
+Nothing says the ones before it do.
+
+154
+00:07:26.073 --> 00:07:28.383
+That's a fact about fib, not about the loop.
+
+155
+00:07:29.433 --> 00:07:30.943
+So state the fact as a lemma:
+
+156
+00:07:31.793 --> 00:07:35.183
+if i is at most j, fib of i is at most
+
+157
+00:07:35.433 --> 00:07:35.983
+fib of j.
+
+158
+00:07:36.793 --> 00:07:39.103
+Give it an empty body, and call it in the loop,
+
+159
+00:07:39.433 --> 00:07:40.383
+for i and n.
+
+160
+00:07:41.193 --> 00:07:42.303
+The lemma has no proof.
+
+161
+00:07:43.193 --> 00:07:45.663
+Run Verus: which function turns red?
+
+162
+00:07:50.017 --> 00:07:50.847
+Only the lemma.
+
+163
+00:07:51.457 --> 00:07:55.287
+The loop function is green, because callers see only the contract.
+
+164
+00:07:55.777 --> 00:07:57.847
+So you can state the lemma you wish you had,
+
+165
+00:07:58.337 --> 00:08:00.247
+check it's enough, and prove it afterwards.
+
+166
+00:08:01.533 --> 00:08:02.323
+Now prove it.
+
+167
+00:08:02.813 --> 00:08:06.323
+Split into cases, and put assume false in the one that looks
+
+168
+00:08:06.413 --> 00:08:06.563
+hard.
+
+169
+00:08:07.373 --> 00:08:10.763
+Verus accepts it, and that tells us the other three cases need
+
+170
+00:08:10.813 --> 00:08:10.963
+nothing.
+
+171
+00:08:11.693 --> 00:08:15.043
+Replace the placeholder with a recursive call for j minus one,
+
+172
+00:08:15.533 --> 00:08:17.603
+and add decreases so the recursion ends.
+
+173
+00:08:18.493 --> 00:08:21.683
+Each Fibonacci number is the one before plus something non-negative.
+
+174
+00:08:22.813 --> 00:08:24.723
+Green, and with it the whole program:
+
+175
+00:08:25.613 --> 00:08:27.523
+no overflow, and the right answer.
+
+176
+00:08:28.733 --> 00:08:30.483
+The same tool answers another question.
+
+177
+00:08:31.453 --> 00:08:35.443
+This function returns true when a running balance never goes below zero.
+
+178
+00:08:36.333 --> 00:08:39.283
+The loop has three invariants, and two errors remain:
+
+179
+00:08:40.173 --> 00:08:43.363
+one at return false, one at the invariant about s.
+
+180
+00:08:44.173 --> 00:08:45.523
+Two problems, or one?
+
+181
+00:08:46.333 --> 00:08:48.083
+Assume the fact the second is about:
+
+182
+00:08:48.893 --> 00:08:52.003
+after the addition, s is the sum of the first i plus
+
+183
+00:08:52.173 --> 00:08:52.323
+one.
+
+184
+00:08:53.053 --> 00:08:53.923
+Both errors vanish.
+
+185
+00:08:54.653 --> 00:08:55.043
+One problem.
+
+186
+00:08:55.773 --> 00:08:58.883
+And it's about sequences: a prefix one longer,
+
+187
+00:08:59.533 --> 00:09:01.603
+minus its last element, is the old prefix.
+
+188
+00:09:02.493 --> 00:09:04.803
+Say that with tilde-equals, and it verifies.
+
+189
+00:09:07.667 --> 00:09:10.537
+Verus checks every piece of arithmetic in running code,
+
+190
+00:09:11.107 --> 00:09:13.457
+so overflow is always something to prove.
+
+191
+00:09:14.147 --> 00:09:17.897
+This plain addition fails: x plus y might not fit.
+
+192
+00:09:18.707 --> 00:09:20.617
+One way out: bound the inputs.
+
+193
+00:09:21.507 --> 00:09:23.417
+Under a million each, the sum fits.
+
+194
+00:09:24.307 --> 00:09:25.897
+Another: check at run time.
+
+195
+00:09:26.627 --> 00:09:30.777
+checked add returns an Option, and the contract says None means exactly
+
+196
+00:09:31.187 --> 00:09:32.617
+that the true sum is too big.
+
+197
+00:09:33.347 --> 00:09:36.617
+Prove it can't overflow, or check and say so in the contract.
+
+198
+00:09:37.933 --> 00:09:42.163
+For a chain of operations, V-S-T-D has checked integers.
+
+199
+00:09:43.133 --> 00:09:45.203
+Here's the Fibonacci loop with checked u-sixty-fours.
+
+200
+00:09:46.653 --> 00:09:50.323
+Each keeps going after an overflow, and carries its true value as
+
+201
+00:09:50.333 --> 00:09:51.563
+ghost state, cur-at.
+
+202
+00:09:52.333 --> 00:09:56.363
+The invariants talk about that value, and the monotonic lemma isn't needed.
+
+203
+00:09:56.973 --> 00:09:57.123
+Green.
+
+204
+00:09:57.933 --> 00:10:00.243
+Drop the requires too, and return an Option:
+
+205
+00:10:00.973 --> 00:10:03.443
+None exactly when fib of n doesn't fit.
+
+206
+00:10:04.093 --> 00:10:07.043
+Compile and run: fib of ninety-three fits;
+
+207
+00:10:07.653 --> 00:10:08.563
+ninety-four doesn't.
+
+208
+00:10:09.293 --> 00:10:12.163
+No precondition, no lemma, for the price of an Option.
+
+209
+00:10:14.800 --> 00:10:15.670
+Arithmetic first.
+
+210
+00:10:16.560 --> 00:10:19.990
+Z-three is excellent at linear arithmetic: adding,
+
+211
+00:10:20.240 --> 00:10:21.990
+comparing, multiplying by constants.
+
+212
+00:10:23.040 --> 00:10:27.430
+Multiplying two variables is nonlinear, and Verus switches that off by default,
+
+213
+00:10:28.040 --> 00:10:29.270
+because it's slow and unpredictable.
+
+214
+00:10:30.400 --> 00:10:35.510
+So associativity fails, distributivity fails, and a simple product bound fails.
+
+215
+00:10:36.560 --> 00:10:41.430
+One surprise: x times y equals y times x does go through.
+
+216
+00:10:42.320 --> 00:10:46.630
+The first fix: V-S-T-D has proved lemmas about multiplication.
+
+217
+00:10:47.760 --> 00:10:49.990
+Call the one you need, and the assert is green.
+
+218
+00:10:51.133 --> 00:10:52.643
+The second fix is a specialist.
+
+219
+00:10:53.693 --> 00:10:55.443
+With x and y at most eight,
+
+220
+00:10:55.893 --> 00:10:57.363
+the plain product bound fails.
+
+221
+00:10:58.253 --> 00:11:00.883
+Add by nonlinear arith, with its own requires.
+
+222
+00:11:02.013 --> 00:11:04.003
+Picture a side room with its own solver,
+
+223
+00:11:04.613 --> 00:11:06.243
+where nonlinear reasoning is on.
+
+224
+00:11:06.813 --> 00:11:08.723
+The normal solver checks the room's requires:
+
+225
+00:11:09.773 --> 00:11:12.083
+x at most eight gives x at most ten.
+
+226
+00:11:12.813 --> 00:11:16.083
+Inside, the specialist proves the product is at most a hundred,
+
+227
+00:11:16.573 --> 00:11:17.283
+from those alone.
+
+228
+00:11:17.853 --> 00:11:20.883
+The fact comes back out, and the next assert goes through.
+
+229
+00:11:21.413 --> 00:11:23.843
+The specialist sees only what you carry in.
+
+230
+00:11:24.733 --> 00:11:25.443
+Now try one.
+
+231
+00:11:26.013 --> 00:11:30.563
+Same function, same requires, but the nonlinear assert has none of its
+
+232
+00:11:30.573 --> 00:11:30.723
+own.
+
+233
+00:11:31.453 --> 00:11:32.723
+Does the first assert verify?
+
+234
+00:11:37.324 --> 00:11:37.474
+No.
+
+235
+00:11:38.204 --> 00:11:40.514
+The function's requires stayed outside the door.
+
+236
+00:11:41.351 --> 00:11:43.954
+All the room knows is that x and y are u-thirty-twos,
+
+237
+00:11:45.164 --> 00:11:48.354
+and two u-thirty-twos can multiply to far more than a hundred.
+
+238
+00:11:49.377 --> 00:11:51.114
+Nothing comes in that you don't bring.
+
+239
+00:11:52.300 --> 00:11:54.250
+You can hand a whole lemma to the specialist:
+
+240
+00:11:55.180 --> 00:11:57.090
+put by nonlinear arith in the signature.
+
+241
+00:11:58.060 --> 00:12:00.930
+This body is empty; the specialist does all the work.
+
+242
+00:12:01.660 --> 00:12:04.610
+Callers stay with the normal solver, and just show the requires:
+
+243
+00:12:05.660 --> 00:12:07.250
+a and b under five is fine.
+
+244
+00:12:07.980 --> 00:12:10.770
+a under fifty isn't: precondition not satisfied.
+
+245
+00:12:12.140 --> 00:12:15.890
+One more mode, integer ring, decides equalities over int,
+
+246
+00:12:16.380 --> 00:12:19.010
+including divisibility, with a separate algebra tool.
+
+247
+00:12:19.500 --> 00:12:22.930
+No less-than, no division, and it needs an extra install.
+
+248
+00:12:25.167 --> 00:12:27.237
+Bitwise operations are the second gap.
+
+249
+00:12:27.967 --> 00:12:29.877
+Here's b as thirty-two bits.
+
+250
+00:12:30.607 --> 00:12:32.597
+b and seven keeps the last three;
+
+251
+00:12:33.327 --> 00:12:36.277
+b mod eight is the remainder: the same three bits.
+
+252
+00:12:37.167 --> 00:12:38.597
+The default solver says no.
+
+253
+00:12:39.247 --> 00:12:41.317
+To it, the ampersand is just a name.
+
+254
+00:12:42.207 --> 00:12:46.357
+Add by bit vector, and every number becomes thirty-two switches the solver
+
+255
+00:12:46.607 --> 00:12:47.277
+checks directly.
+
+256
+00:12:48.207 --> 00:12:48.357
+Green.
+
+257
+00:12:49.327 --> 00:12:53.077
+Same rule as before: this function requires x equals y,
+
+258
+00:12:53.527 --> 00:12:55.717
+and the bit-vector assert never sees it.
+
+259
+00:12:56.207 --> 00:12:58.157
+Carry it in on the assert's own requires,
+
+260
+00:12:58.567 --> 00:12:59.237
+and it goes through.
+
+261
+00:13:00.300 --> 00:13:01.970
+What's bit-vector mode good for?
+
+262
+00:13:02.780 --> 00:13:08.290
+Truncation: a u-sixty-four cast to a u-thirty-two keeps the low thirty-two bits.
+
+263
+00:13:09.180 --> 00:13:12.370
+Overflow tests: if a and b share no bits,
+
+264
+00:13:12.940 --> 00:13:15.010
+a or b equals a plus b,
+
+265
+00:13:15.340 --> 00:13:15.890
+with no carries.
+
+266
+00:13:16.700 --> 00:13:18.450
+Your own spec functions, which are inlined.
+
+267
+00:13:19.420 --> 00:13:21.010
+And this one fails in both modes:
+
+268
+00:13:21.780 --> 00:13:25.490
+one shifted left by y, as a u-thirty-two and as a u-sixty-four.
+
+269
+00:13:26.780 --> 00:13:29.490
+Shift far enough, and the one falls off the shorter row.
+
+270
+00:13:30.060 --> 00:13:33.170
+It's simply false: shifting left depends on the width.
+
+271
+00:13:33.820 --> 00:13:35.650
+A u-size is checked at both widths,
+
+272
+00:13:36.220 --> 00:13:37.290
+unless you fix the platform.
+
+273
+00:13:39.800 --> 00:13:41.150
+The third gap is computation.
+
+274
+00:13:42.360 --> 00:13:45.950
+pow is recursive, and by default it's unfolded one level.
+
+275
+00:13:46.680 --> 00:13:49.710
+So the solver sees two times pow of two and seven,
+
+276
+00:13:50.200 --> 00:13:50.510
+and stops.
+
+277
+00:13:51.400 --> 00:13:51.550
+Red.
+
+278
+00:13:52.280 --> 00:13:54.910
+Add by compute, and Verus runs its own interpreter:
+
+279
+00:13:55.880 --> 00:13:58.430
+eight levels down, back up to two hundred and fifty-six,
+
+280
+00:13:59.200 --> 00:14:00.590
+and the comparison is true.
+
+281
+00:14:01.320 --> 00:14:05.190
+The solver then gets assert true, plus the original fact as an
+
+282
+00:14:05.160 --> 00:14:06.990
+assumption that later steps can use.
+
+283
+00:14:08.067 --> 00:14:08.617
+Your turn.
+
+284
+00:14:09.267 --> 00:14:11.257
+The first assert is proved by computation;
+
+285
+00:14:12.427 --> 00:14:13.817
+the second has no by.
+
+286
+00:14:14.627 --> 00:14:15.577
+Does the second verify?
+
+287
+00:14:20.266 --> 00:14:20.416
+Yes.
+
+288
+00:14:21.346 --> 00:14:25.136
+One ordinary unfolding gives two times pow of two and eight,
+
+289
+00:14:25.706 --> 00:14:27.296
+and the first line fills that in:
+
+290
+00:14:27.866 --> 00:14:28.736
+five hundred and twelve.
+
+291
+00:14:29.626 --> 00:14:31.776
+Delete the first line, and the second fails.
+
+292
+00:14:32.586 --> 00:14:34.696
+The computed fact stays on the shelf.
+
+293
+00:14:35.800 --> 00:14:36.270
+Two limits.
+
+294
+00:14:37.240 --> 00:14:39.630
+By compute only skips the solver entirely:
+
+295
+00:14:40.680 --> 00:14:43.150
+the interpreter must reach true, or it fails.
+
+296
+00:14:44.040 --> 00:14:46.190
+And the interpreter sees only the expression.
+
+297
+00:14:47.080 --> 00:14:50.670
+Set x just before, and to the interpreter x is unknown:
+
+298
+00:14:51.520 --> 00:14:52.510
+it unfolds forever.
+
+299
+00:14:53.480 --> 00:14:55.550
+Move the let inside, and it computes.
+
+300
+00:14:56.600 --> 00:15:00.750
+The naive Fibonacci is another limit: fib of thirty builds a call
+
+301
+00:15:00.840 --> 00:15:03.310
+tree that doubles every level, and times out.
+
+302
+00:15:03.960 --> 00:15:07.230
+Add the memoize attribute, and each value is computed once.
+
+303
+00:15:07.960 --> 00:15:12.110
+Fib of ninety-three is instant: the same number the checked program printed.
+
+304
+00:15:12.840 --> 00:15:14.110
+It can even check a whole range,
+
+305
+00:15:14.600 --> 00:15:15.230
+with all spec.
+
+306
+00:15:17.767 --> 00:15:19.997
+When a proof is slow, measure first.
+
+307
+00:15:20.967 --> 00:15:23.037
+Each query has a budget, the r-limit,
+
+308
+00:15:23.847 --> 00:15:27.997
+counted in solver work, not seconds, so results don't depend on the
+
+309
+00:15:27.927 --> 00:15:28.077
+machine.
+
+310
+00:15:29.047 --> 00:15:32.637
+Dash dash time shows where the time went and how much budget
+
+311
+00:15:32.887 --> 00:15:33.197
+was used.
+
+312
+00:15:34.007 --> 00:15:37.917
+This proof blows its budget: a trigger that keeps matching its own
+
+313
+00:15:37.927 --> 00:15:38.077
+output.
+
+314
+00:15:38.967 --> 00:15:41.117
+Raise the limit, and it just fails differently:
+
+315
+00:15:42.047 --> 00:15:42.717
+assertion failed.
+
+316
+00:15:43.527 --> 00:15:46.717
+More budget helps a big proof, not one going in circles.
+
+317
+00:15:47.607 --> 00:15:50.157
+So find the circle, while it's still one problem.
+
+318
+00:15:51.367 --> 00:15:53.277
+To find the circle, use the profiler.
+
+319
+00:15:54.327 --> 00:15:56.477
+These three quantifiers have gold triggers.
+
+320
+00:15:57.287 --> 00:16:00.637
+The third one's body makes new f terms that match its own
+
+321
+00:16:00.647 --> 00:16:00.797
+trigger.
+
+322
+00:16:01.607 --> 00:16:04.397
+Run with dash dash profile and a small r-limit:
+
+323
+00:16:05.287 --> 00:16:07.517
+forty-four thousand instantiations in all.
+
+324
+00:16:08.087 --> 00:16:11.117
+The third: twenty-two thousand, at the highest cost,
+
+325
+00:16:11.567 --> 00:16:13.037
+because its instances cause more.
+
+326
+00:16:13.687 --> 00:16:15.597
+The second fired as often but cheaply:
+
+327
+00:16:16.287 --> 00:16:19.277
+an innocent bystander, matching every new f term.
+
+328
+00:16:19.767 --> 00:16:21.037
+The first fired once.
+
+329
+00:16:21.847 --> 00:16:23.837
+Look at the tallest, costliest bar.
+
+330
+00:16:24.407 --> 00:16:27.397
+If all bars are short, quantifiers aren't the problem.
+
+331
+00:16:29.833 --> 00:16:32.543
+Sometimes the fix is to show the solver less.
+
+332
+00:16:33.433 --> 00:16:35.743
+An opaque spec function hides its body:
+
+333
+00:16:36.433 --> 00:16:39.423
+the solver knows min exists, not what it does.
+
+334
+00:16:40.313 --> 00:16:42.343
+min equals itself: fine.
+
+335
+00:16:42.953 --> 00:16:44.863
+min of ten and twenty is ten:
+
+336
+00:16:45.593 --> 00:16:45.743
+fails.
+
+337
+00:16:46.713 --> 00:16:49.503
+Reveal min, and from there on the body is visible.
+
+338
+00:16:50.313 --> 00:16:53.983
+Reveal it inside an assert-by block, and it's visible only there.
+
+339
+00:16:54.713 --> 00:16:58.383
+A big definition left open gets unfolded everywhere it's mentioned.
+
+340
+00:16:59.113 --> 00:17:01.223
+Closed hides a body from other modules,
+
+341
+00:17:01.553 --> 00:17:04.383
+for abstraction; opaque hides it from the solver,
+
+342
+00:17:04.993 --> 00:17:05.263
+for performance.
+
+343
+00:17:06.733 --> 00:17:09.203
+Assert-by also keeps helper facts local.
+
+344
+00:17:10.013 --> 00:17:11.843
+Lemma A holds for the whole function;
+
+345
+00:17:12.653 --> 00:17:14.683
+lemma B only inside the block.
+
+346
+00:17:15.373 --> 00:17:17.683
+B helps prove F, then it's dropped,
+
+347
+00:17:18.173 --> 00:17:19.923
+and G is proved with A alone.
+
+348
+00:17:20.573 --> 00:17:23.283
+So an expensive B, say a busy forall,
+
+349
+00:17:24.013 --> 00:17:25.683
+doesn't weigh on everything after it.
+
+350
+00:17:26.253 --> 00:17:27.683
+A separate lemma would need a signature,
+
+351
+00:17:28.653 --> 00:17:32.003
+requires and parameters; assert-by sees the whole context.
+
+352
+00:17:32.973 --> 00:17:35.203
+The cleaned-up set lemma does exactly this:
+
+353
+00:17:35.853 --> 00:17:38.883
+each helper equality proves one step, then it's gone.
+
+354
+00:17:39.933 --> 00:17:41.603
+For a chain of steps, there's calc,
+
+355
+00:17:42.333 --> 00:17:43.283
+imported from V-S-T-D.
+
+356
+00:17:45.373 --> 00:17:48.123
+This proves x times y is at most a hundred,
+
+357
+00:17:48.773 --> 00:17:49.763
+through ten times y.
+
+358
+00:17:50.573 --> 00:17:54.563
+Each step has its own proof: the first calls a multiplication lemma.
+
+359
+00:17:55.293 --> 00:17:57.923
+Only the conclusion, first to last, comes out.
+
+360
+00:17:58.573 --> 00:18:00.163
+Take the lemma out, and it fails,
+
+361
+00:18:00.893 --> 00:18:02.323
+but the error marks the whole block,
+
+362
+00:18:02.893 --> 00:18:04.283
+so check each step yourself.
+
+363
+00:18:05.293 --> 00:18:08.323
+Steps can mix relations, like equals and less-than,
+
+364
+00:18:09.053 --> 00:18:10.323
+if they're consistent with the chain.
+
+365
+00:18:11.053 --> 00:18:13.723
+Greater-than isn't: inconsistent relation.
+
+366
+00:18:14.833 --> 00:18:16.903
+Two more ways to show the solver less.
+
+367
+00:18:18.113 --> 00:18:20.983
+By default a module's functions share one solver,
+
+368
+00:18:21.633 --> 00:18:23.543
+and each sees facts from the whole module.
+
+369
+00:18:24.433 --> 00:18:25.623
+That can make a proof flaky.
+
+370
+00:18:26.753 --> 00:18:30.023
+Mark a function spinoff prover, and it gets a fresh solver.
+
+371
+00:18:30.833 --> 00:18:33.783
+It's steadier, and runs in parallel: in one example,
+
+372
+00:18:34.513 --> 00:18:36.343
+about two seconds became about one.
+
+373
+00:18:37.233 --> 00:18:41.703
+And split big proofs: solver time grows faster than proof size.
+
+374
+00:18:42.673 --> 00:18:46.023
+Lift a piece into a lemma whose requires say what it needs
+
+375
+00:18:46.513 --> 00:18:48.623
+and whose ensures say what it gives.
+
+376
+00:18:49.473 --> 00:18:52.903
+The monotonic lemma in the Fibonacci loop is exactly such a piece.
+
+377
+00:18:55.433 --> 00:18:57.903
+These habits are what a language model needs too:
+
+378
+00:18:58.633 --> 00:19:01.663
+edit, run Verus, read the errors, repeat.
+
+379
+00:19:02.713 --> 00:19:07.023
+Give it a coding agent, the V-S-T-D source so it finds real
+
+380
+00:19:07.193 --> 00:19:09.583
+lemmas, and a Verus binary it can run.
+
+381
+00:19:10.393 --> 00:19:13.183
+It will sometimes cheat: an assume, an admit,
+
+382
+00:19:13.793 --> 00:19:16.783
+an external body, an axiom, or a changed spec.
+
+383
+00:19:17.593 --> 00:19:21.583
+With no-cheating, Verus refuses the shortcuts; changed specs,
+
+384
+00:19:22.233 --> 00:19:22.783
+you check yourself.
+
+385
+00:19:23.673 --> 00:19:28.143
+Expect longer proofs than needed: this lemma verifies with an empty body.
+
+386
+00:19:28.953 --> 00:19:31.583
+You decide what to prove; it helps with how.
+
+387
+00:19:34.133 --> 00:19:36.603
+So, when a true fact won't go through:
+
+388
+00:19:37.253 --> 00:19:39.483
+Check the statement, and read every note.
+
+389
+00:19:40.053 --> 00:19:42.203
+Ask with assert; test with assume.
+
+390
+00:19:43.173 --> 00:19:47.723
+Quantifiers need triggers; multiplication, nonlinear arith or a lemma;
+
+391
+00:19:48.213 --> 00:19:53.883
+bits, bit vector; collections, tilde-equals; recursion, more unfolding or compute.
+
+392
+00:19:54.773 --> 00:19:57.723
+If the r-limit runs out, profile, and split the proof.
+
+393
+00:19:58.453 --> 00:20:01.083
+Raise the limit only for a proof that's really big.
+
+394
+00:20:01.733 --> 00:20:04.683
+If it's flaky, give it its own solver and smaller pieces.
+
+395
+00:20:05.533 --> 00:20:08.283
+And every specialist sees only what you hand it.
+
+396
+00:20:08.693 --> 00:20:13.963
+Mutable references, traits, closures and strings: everyday Rust has contracts too,
+
+397
+00:20:14.333 --> 00:20:15.803
+and the same tools prove them.
+

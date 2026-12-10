@@ -1000,6 +1000,21 @@ A Remotion project in `products/verified-rust/part4/video/`, built on the record
 - **S3-4 uses `mirror` for two orders of operations.** A reflection is not literally the swap of two steps; it is used for "the same pieces in reversed order", the closest picture, for about two seconds.
 - **S11-2's three lines are labelled *schematic*.** The source gives them as a sketch, not real code; they were not run.
 - **Length.** About 19:58 with gaps; nothing can be cut without cutting recorded frames, which this remake does not do.
+- **Build deviations (Remotion scenes, as built).**
+  - Kit: `motifs.tsx` adds its own `Mach` (the kit's `Z3` has no side intake or ledge) and `Code` (the kit's `CodeCard` has no line tints, trusted boxes, strikes, pins or per-line overlays). Effect canvases need integer sizes (`HtmlInCanvas` rejects fractional heights).
+  - F02: the signature is split over two lines (whitespace only); the plan cards sit on the right without the card sliding. F06: the overlap is a separate gold cloud joined to its partners. F07: the tide rises from the orange line. F09: `mirror` reflects the station row for about 1.6 s, then a plain row with the stations swapped. F10: the debug card crossfades to the clean card on "wrap"; the scaffold is a perforated strip that `tear` rips. F11: the drawers start open so "built" can be seen. F13: no slide onto a fib card; a box *a fact about fib, not the loop* instead. F18: the requires slides off as a token. F21: the ruler stops at the frame edge with an arrow, *up to about 1.8 × 10¹⁹*. F22: no main machine is drawn for the callers.
+  - F23: the remainder of `b % 8` rises under the three kept bits; `&` becomes a blank two-input box in the code line itself. F24: the five demonstrations take turns in one band under the code, each with a short label beside its line.
+  - F25: the fold is a pair of nested frames (`2 *` and a grey `pow(2, 7)` with `?`); the dive renders nine nested frames under `zoom-blur` for 0.5 s; the climb back is a ladder `pow(2, k) = 2^k`. The interpreter is a small calculator (*interpreter: illustration*).
+  - F26: no results line is shown (the source's `3 verified` counts a three-assert file that is not on screen); the deleted-line state uses the real `assertion failed` block.
+  - F27: the tape of unfoldings is cut with `… *` after six factors; the fib(30) tree is drawn to seven levels.
+  - F28: the budget is a stack of tiles; the circle is a turning arrow with an `s[i + 1]` token; the rlimit message is shown on two lines (split at the semicolon).
+  - F29: q2's trigger is drawn as `f(x, y)`, the term the narration says it matches; the bars sit right of the profile terminal.
+  - F30: `levels` runs on a copy of the body lines over the card, then a black panel holds; the "five mentions" page uses a placeholder name `big(…)` (*illustration*).
+  - F31: the cleaned lemma shows the one `by` block of the empty-set branch from S3.5 (not two).
+  - F32: taking the lemma out is shown in the code as `x * y; {}`; the red bracket spans the stones and a red band marks the whole `calc!` block.
+  - F33: the "slow" chip carries its own verdict; `turbulent-displace` runs from "flaky." to "spinoff" (2.2 s).
+  - F34: the cheats are shown as orange padlocked fragments (`assume(x * x >= 0);`, `admit();`, `#[verifier::external_body]`, *an axiom*, a changed `ensures`), on a page labelled *illustration*; the spec diff is illustrative.
+  - F35: the four words carry small blank contract cards; the title settles above the row.
 
 ## Appendix E: Coverage
 

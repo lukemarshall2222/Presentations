@@ -956,6 +956,15 @@ The Remotion pipeline of *Sketches Are Cheap*, with the recorded audio instead o
 - **Heavy effects.** Seven, one each: `@remotion/effects/speckle` (S4-1), `film-burn` (S5-2), `radial-wipe` (S7-1), `checkerboard` (S7-4), `color-correction` (S7-3), `barrel-distortion` (S9-2), `chromatic-aberration` (S10-3), each applied through `<HtmlInCanvas width={1920} height={1080} effects={[…]}>` around the part of the slide it changes, and only for its few seconds. **Their parameters are unchecked:** read each effect's `.d.ts` before building, and in particular check that `color-correction` can be confined to the untrusted patch and can shift orange to green (if it only grades globally, wrap only the patch in `<HtmlInCanvas>`), that `radial-wipe` can be run as a single sweep that reveals a second state, and that `checkerboard` can be confined to the terminal's output box.
 - **Then:** stills (one per cue, plus each scene's end) → review against this outline and the audio → render to `out/where-the-proof-stops.mp4` → meta (chapters from the section starts, srt/vtt from the word lists) and a thumbnail → a viewer entry beside the existing Part 8 deck. Don't publish.
 
+**Build deviations (recorded at the storyboard build, 2026-12-09).**
+- *Scene files.* Scenes live in `src/scenes/s0.tsx`–`s12.tsx`, one file per section, not `a.tsx`–`f.tsx`. Timing keys are cues, recorded word times or frames through the shared `useS()`; local helpers (trust map stages, results line, terminal box, orange label, caption band) are in `src/motifs.tsx`. No shared kit file was changed.
+- *Speckle (S4-1).* At its largest the effect only punches holes over about an eighth of the area, too little to read as anything on a dark card. It is used as grain over an opaque striped cover plate that slides over the hatches (fields hidden) for about 2.5 s; after that the plain cover stays. The meaning is unchanged.
+- *Radial-wipe (S7-1).* Run as planned: the orange map is wiped clockwise from twelve o'clock over a red copy underneath, with a drawn radar arm on top. The grey-land labels turn red with the tiles; the S4 flag and S5 caller stay their colours (not on the rejected list).
+- *Color-correction (S7-3).* Confined to the untrusted patch (wrapped alone). Temperature and tint can only cool the orange towards yellow-green, so for the last ~0.8 s of the regrade a plain green copy of the patch fades in over it.
+- *Checkerboard (S7-4)* and *barrel-distortion (S9-2)* confined to the terminal output box; *film-burn (S5-2)* to the third tab; *chromatic-aberration (S10-3)* to the card band, all as planned.
+- *vstd pan (S3-1).* The label names in the pan (`Vec::push`, `Vec::len`, `Vec::pop`, `Option::unwrap`, `Option::is_some`, `u64::checked_add`) were checked against the vendored vstd build 2026-10-04 (`std_specs`).
+- *Small additions.* S7-4 ends with a short caption band (*No results line, no proof.*); S8-3 has no corner map (the map is the lid); made-up drawings carry an *illustration* or *for example* tag.
+
 ## Appendix D: Decisions
 
 - **Title.** *Where the Proof Stops*, as recorded ("So, where does the proof stop?"). Kept.

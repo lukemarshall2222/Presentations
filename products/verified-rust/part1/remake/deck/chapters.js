@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"What Verus is","t":66.9},{"name":"Contracts","t":205.3},{"name":"assert, assume, compile","t":380.9},{"name":"Spec arithmetic","t":530.23},{"name":"Three modes","t":764.73},{"name":"What ghost code can do","t":1041.6},{"name":"Triangle numbers","t":1167.5},{"name":"Outro","t":1239.47}];

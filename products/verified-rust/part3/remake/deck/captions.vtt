@@ -1,0 +1,1842 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.870
+Here's a sequence of integers, s, with at least five elements,
+
+2
+00:00:04.520 --> 00:00:07.710
+and a promise: for every index i in range,
+
+3
+00:00:08.440 --> 00:00:09.630
+s of i is even.
+
+4
+00:00:10.520 --> 00:00:12.190
+So element three is even.
+
+5
+00:00:12.920 --> 00:00:14.430
+Verus agrees: verified.
+
+6
+00:00:15.480 --> 00:00:17.150
+Now say the same thing another way.
+
+7
+00:00:17.880 --> 00:00:21.390
+Is even is defined as x mod 2 equals 0,
+
+8
+00:00:22.120 --> 00:00:25.630
+so s of 3 mod 2 equals 0 is exactly the same
+
+9
+00:00:25.800 --> 00:00:25.950
+fact.
+
+10
+00:00:26.680 --> 00:00:28.590
+Verus says: assertion failed.
+
+11
+00:00:29.400 --> 00:00:29.870
+Same fact.
+
+12
+00:00:30.360 --> 00:00:31.510
+The definition says so.
+
+13
+00:00:32.040 --> 00:00:33.070
+Verus says no.
+
+14
+00:00:33.800 --> 00:00:36.190
+Nothing is broken; this is how the solver works,
+
+15
+00:00:36.840 --> 00:00:39.390
+and once you see why, you can make it work for you.
+
+16
+00:00:40.367 --> 00:00:44.997
+A forall holds infinitely many facts, one for every value of i.
+
+17
+00:00:45.727 --> 00:00:47.157
+The solver can't use them all.
+
+18
+00:00:47.807 --> 00:00:50.757
+So it uses only the ones that something in your proof points
+
+19
+00:00:51.047 --> 00:00:51.197
+at.
+
+20
+00:00:51.807 --> 00:00:54.197
+This video is about how that pointing works:
+
+21
+00:00:54.807 --> 00:00:58.437
+which instances the solver actually sees, and how to make it see
+
+22
+00:00:58.487 --> 00:01:00.317
+the one you need, on purpose.
+
+23
+00:01:02.800 --> 00:01:04.710
+Four things this video leans on.
+
+24
+00:01:05.440 --> 00:01:05.590
+Contracts.
+
+25
+00:01:06.640 --> 00:01:09.670
+A function carries a card: requires on top,
+
+26
+00:01:10.160 --> 00:01:14.790
+what callers must promise; ensures below, what the function promises back.
+
+27
+00:01:15.440 --> 00:01:16.950
+The body may assume the requires.
+
+28
+00:01:18.480 --> 00:01:19.190
+Three modes.
+
+29
+00:01:19.920 --> 00:01:23.190
+Spec code says what's true, proof code says why,
+
+30
+00:01:23.920 --> 00:01:25.270
+exec code does the work.
+
+31
+00:01:26.000 --> 00:01:28.790
+Spec and proof are ghost: checked, then erased.
+
+32
+00:01:29.680 --> 00:01:32.150
+A proof function is a lemma: call it,
+
+33
+00:01:32.320 --> 00:01:34.230
+and its ensures becomes a fact.
+
+34
+00:01:35.120 --> 00:01:35.270
+Sequences.
+
+35
+00:01:36.240 --> 00:01:40.470
+A sequence is a mathematical list: s of i is one element,
+
+36
+00:01:40.880 --> 00:01:42.470
+s dot len its length.
+
+37
+00:01:42.800 --> 00:01:45.910
+In a spec, v of i reads a Vec as a plain
+
+38
+00:01:46.400 --> 00:01:46.550
+sequence.
+
+39
+00:01:47.360 --> 00:01:47.990
+And implies.
+
+40
+00:01:48.960 --> 00:01:52.150
+A implies B means: if A, then b,
+
+41
+00:01:52.480 --> 00:01:54.550
+and it's true whenever A is false.
+
+42
+00:01:54.880 --> 00:01:59.190
+So a statement about indexes in range says nothing about indexes out
+
+43
+00:01:59.120 --> 00:01:59.750
+of range.
+
+44
+00:02:01.967 --> 00:02:04.917
+How would you say that every element of s is even?
+
+45
+00:02:05.807 --> 00:02:08.517
+One way: a requires line per element.
+
+46
+00:02:09.247 --> 00:02:11.477
+That works, but only for exactly five.
+
+47
+00:02:12.367 --> 00:02:14.517
+Another: a recursive spec function.
+
+48
+00:02:15.247 --> 00:02:18.437
+The last element is even, and so is everything before it.
+
+49
+00:02:18.847 --> 00:02:21.237
+Any length, but every proof about it pays,
+
+50
+00:02:21.807 --> 00:02:22.877
+in fuel or induction.
+
+51
+00:02:23.727 --> 00:02:27.397
+Unfolding twice from the end reaches s of 4 and s of
+
+52
+00:02:27.407 --> 00:02:29.637
+3; element zero would need five.
+
+53
+00:02:30.447 --> 00:02:33.797
+The third way is one statement: for every i in range,
+
+54
+00:02:34.367 --> 00:02:35.477
+s of i is even.
+
+55
+00:02:36.167 --> 00:02:37.437
+Any length, no unfolding.
+
+56
+00:02:38.367 --> 00:02:41.237
+That's a forall, and the rest of this video is about how
+
+57
+00:02:41.327 --> 00:02:42.437
+the solver uses one.
+
+58
+00:02:43.433 --> 00:02:46.543
+A forall is really an and that never ends.
+
+59
+00:02:47.353 --> 00:02:50.863
+For all i, f of i means f of minus four,
+
+60
+00:02:51.353 --> 00:02:54.703
+and f of minus three, and on through zero and one,
+
+61
+00:02:55.273 --> 00:02:56.583
+forever in both directions.
+
+62
+00:02:57.513 --> 00:02:59.983
+An exists is an or that never ends:
+
+63
+00:03:00.633 --> 00:03:01.743
+at least one of them holds.
+
+64
+00:03:02.713 --> 00:03:04.863
+The solver can't swallow an infinite list.
+
+65
+00:03:05.673 --> 00:03:08.863
+Worse, once you mix quantifiers, functions and arithmetic,
+
+66
+00:03:09.753 --> 00:03:11.503
+no solver can decide every statement.
+
+67
+00:03:12.233 --> 00:03:13.463
+That's mathematically impossible.
+
+68
+00:03:14.633 --> 00:03:16.383
+So Z-three makes a bet.
+
+69
+00:03:17.033 --> 00:03:19.743
+It only takes the instances that the proof in front of it
+
+70
+00:03:19.833 --> 00:03:20.463
+seems to need.
+
+71
+00:03:21.113 --> 00:03:23.343
+What decides which ones is called a trigger.
+
+72
+00:03:25.967 --> 00:03:27.077
+Here's what a trigger does.
+
+73
+00:03:27.887 --> 00:03:31.717
+The annotation marks is even of s of i as this forall's
+
+74
+00:03:32.247 --> 00:03:32.397
+trigger.
+
+75
+00:03:33.007 --> 00:03:35.237
+Think of it as a rubber stamp with the shape:
+
+76
+00:03:35.767 --> 00:03:37.397
+is even of s of something.
+
+77
+00:03:38.047 --> 00:03:40.757
+The solver sweeps your proof for terms with that shape.
+
+78
+00:03:41.567 --> 00:03:44.437
+The assert contains is even of s of 3.
+
+79
+00:03:45.167 --> 00:03:47.397
+That matches, with i equal to 3.
+
+80
+00:03:48.047 --> 00:03:50.357
+So the stamp comes down and prints one instance:
+
+81
+00:03:51.247 --> 00:03:54.197
+if 3 is in range, is even of s of 3.
+
+82
+00:03:54.927 --> 00:03:57.797
+That fact goes on the shelf, and the assert goes through.
+
+83
+00:03:58.607 --> 00:04:00.757
+Every term with the trigger's shape gets an instance.
+
+84
+00:04:01.567 --> 00:04:02.277
+Nothing else does.
+
+85
+00:04:03.087 --> 00:04:04.597
+Now the cold open makes sense.
+
+86
+00:04:05.407 --> 00:04:08.917
+s of 3 mod 2 equals 0 mentions s of 3,
+
+87
+00:04:09.487 --> 00:04:10.997
+but there's no is even anywhere.
+
+88
+00:04:11.807 --> 00:04:15.037
+Nothing has the stamp's shape, so no instance is printed.
+
+89
+00:04:15.567 --> 00:04:19.037
+Mathematically the same; to the solver, nothing to match.
+
+90
+00:04:19.967 --> 00:04:20.517
+Your turn.
+
+91
+00:04:21.007 --> 00:04:21.397
+Same trigger.
+
+92
+00:04:22.287 --> 00:04:25.237
+This proof asserts is even of s of 3 first,
+
+93
+00:04:26.047 --> 00:04:28.837
+then s of 3 mod 2 equals 0.
+
+94
+00:04:29.727 --> 00:04:31.477
+Does the second assert verify now?
+
+95
+00:04:35.771 --> 00:04:36.321
+It does.
+
+96
+00:04:36.971 --> 00:04:40.521
+The first assert printed the instance for i equal to 3,
+
+97
+00:04:40.811 --> 00:04:43.041
+and it's still on the shelf when the second one runs.
+
+98
+00:04:43.904 --> 00:04:46.481
+With the definition of is even beside it,
+
+99
+00:04:46.811 --> 00:04:50.081
+that gives s of 3 mod 2 equals 0.
+
+100
+00:04:50.491 --> 00:04:52.561
+Once an instance is made, it stays.
+
+101
+00:04:53.451 --> 00:04:55.361
+The first line tells you nothing new,
+
+102
+00:04:55.611 --> 00:04:57.761
+but it hands the solver the term it needed.
+
+103
+00:04:58.667 --> 00:05:01.297
+There's a second fix: a less picky trigger.
+
+104
+00:05:02.107 --> 00:05:05.777
+Move the annotation from is even of s of i to just
+
+105
+00:05:06.187 --> 00:05:06.737
+s of i.
+
+106
+00:05:07.387 --> 00:05:09.857
+The stamp shrinks to the shape: s of something.
+
+107
+00:05:10.747 --> 00:05:14.337
+Now the s of 3 inside s of 3 mod 2 equals
+
+108
+00:05:14.587 --> 00:05:16.097
+0 matches on its own.
+
+109
+00:05:16.747 --> 00:05:19.017
+The instance is printed, and the assert verifies,
+
+110
+00:05:19.787 --> 00:05:20.337
+with no help.
+
+111
+00:05:21.147 --> 00:05:24.177
+Pick the pattern, and you pick which instances the solver makes.
+
+112
+00:05:24.907 --> 00:05:26.977
+A smaller pattern matches more terms.
+
+113
+00:05:27.967 --> 00:05:29.437
+You don't have to pick a trigger yourself.
+
+114
+00:05:30.287 --> 00:05:32.437
+Leave the annotation off, and Verus chooses.
+
+115
+00:05:33.407 --> 00:05:35.477
+When it isn't confident, it tells you:
+
+116
+00:05:35.967 --> 00:05:39.877
+automatically chose triggers for this expression, trigger one of one,
+
+117
+00:05:40.287 --> 00:05:41.077
+and a longer note.
+
+118
+00:05:41.727 --> 00:05:42.677
+The proof still verifies.
+
+119
+00:05:43.647 --> 00:05:47.477
+Here it picked s of i, smaller than is even of s
+
+120
+00:05:47.567 --> 00:05:47.877
+of i.
+
+121
+00:05:48.607 --> 00:05:51.237
+When Verus isn't sure, it tells you what it picked.
+
+122
+00:05:51.727 --> 00:05:52.117
+Read it.
+
+123
+00:05:52.527 --> 00:05:55.717
+If you're happy with it, add the auto attribute after the bars.
+
+124
+00:05:56.447 --> 00:05:58.597
+That accepts the choice, and the note goes away.
+
+125
+00:06:01.133 --> 00:06:02.403
+So what can be a trigger?
+
+126
+00:06:03.293 --> 00:06:03.683
+Two rules.
+
+127
+00:06:04.493 --> 00:06:07.843
+It must mention every variable the forall quantifies over:
+
+128
+00:06:08.573 --> 00:06:11.363
+when the stamp lands, it has to fix a value for each
+
+129
+00:06:11.533 --> 00:06:11.683
+one.
+
+130
+00:06:12.333 --> 00:06:14.963
+And it's built from function calls, field accesses,
+
+131
+00:06:15.773 --> 00:06:16.563
+indexing and arithmetic.
+
+132
+00:06:17.533 --> 00:06:20.723
+No equals, no less-than, no and, no or.
+
+133
+00:06:21.533 --> 00:06:23.923
+Try zero is at most i as a trigger,
+
+134
+00:06:24.453 --> 00:06:26.723
+and Verus stops before the solver even runs:
+
+135
+00:06:27.773 --> 00:06:30.323
+trigger must be a function call, a field access,
+
+136
+00:06:30.573 --> 00:06:31.443
+or arithmetic operator.
+
+137
+00:06:32.413 --> 00:06:34.403
+The same for s of i equals zero.
+
+138
+00:06:35.293 --> 00:06:37.523
+A trigger is a shape to look for in the proof:
+
+139
+00:06:38.093 --> 00:06:39.363
+a term, not a test.
+
+140
+00:06:40.600 --> 00:06:42.830
+A trigger can be legal and still useless.
+
+141
+00:06:43.880 --> 00:06:45.390
+Wrap the test in a spec function,
+
+142
+00:06:46.040 --> 00:06:48.510
+nonnegative of i, and make that the trigger.
+
+143
+00:06:49.240 --> 00:06:50.350
+Verus accepts it.
+
+144
+00:06:50.840 --> 00:06:52.590
+But nothing in the proof mentions nonnegative,
+
+145
+00:06:53.560 --> 00:06:56.190
+so the stamp never comes down, and the assert fails.
+
+146
+00:06:57.160 --> 00:07:00.110
+Assert nonnegative of 3 first, and it works.
+
+147
+00:07:00.920 --> 00:07:04.790
+But this forall is about s, and a good trigger talks about
+
+148
+00:07:04.920 --> 00:07:05.070
+s.
+
+149
+00:07:05.720 --> 00:07:07.630
+Think of a dial from picky to eager.
+
+150
+00:07:08.440 --> 00:07:10.510
+Is even of s of i is picky:
+
+151
+00:07:11.240 --> 00:07:12.510
+it may miss the term you need.
+
+152
+00:07:13.240 --> 00:07:15.790
+s of i fires whenever the proof touches s.
+
+153
+00:07:16.600 --> 00:07:19.870
+Zero is at most i would fire on every number in sight.
+
+154
+00:07:20.600 --> 00:07:23.790
+More matches: more likely the solver finds the fact you need,
+
+155
+00:07:24.360 --> 00:07:27.030
+and more junk to wade through, which slows it down.
+
+156
+00:07:29.367 --> 00:07:32.077
+Now two variables: all elements distinct.
+
+157
+00:07:33.047 --> 00:07:37.197
+For every i before j, s of i is not s of
+
+158
+00:07:37.287 --> 00:07:37.437
+j.
+
+159
+00:07:38.167 --> 00:07:39.837
+The not-equals can't be in a trigger,
+
+160
+00:07:40.487 --> 00:07:41.997
+but a trigger can be several terms.
+
+161
+00:07:42.887 --> 00:07:44.637
+This one is the pair s of i,
+
+162
+00:07:44.967 --> 00:07:47.357
+s of j: a stamp with two faces.
+
+163
+00:07:48.327 --> 00:07:51.117
+The assert mentions s of 4 and s of 2.
+
+164
+00:07:51.847 --> 00:07:55.277
+Each face matches on its own, so the solver tries every combination:
+
+165
+00:07:56.247 --> 00:07:56.637
+four instances.
+
+166
+00:07:57.767 --> 00:08:01.197
+Three have a false left side, since i must be less than
+
+167
+00:08:01.287 --> 00:08:02.477
+j, so they say nothing.
+
+168
+00:08:03.287 --> 00:08:06.877
+The pair two, four gives s of 2 is not s of
+
+169
+00:08:06.887 --> 00:08:08.637
+4, which is what the assert needs.
+
+170
+00:08:09.447 --> 00:08:13.757
+Two terms, two faces, four instances, and one is the one you
+
+171
+00:08:13.847 --> 00:08:13.997
+need.
+
+172
+00:08:14.900 --> 00:08:16.730
+There's more than one way to write that.
+
+173
+00:08:17.380 --> 00:08:19.130
+One spec call over both elements.
+
+174
+00:08:19.940 --> 00:08:21.690
+Or mark both sides of the not-equals:
+
+175
+00:08:22.700 --> 00:08:24.650
+the two marked terms form one trigger.
+
+176
+00:08:25.460 --> 00:08:27.290
+Or list the terms after the bars.
+
+177
+00:08:28.020 --> 00:08:28.810
+All three verify.
+
+178
+00:08:29.940 --> 00:08:32.170
+But drop the first mark, and Verus refuses:
+
+179
+00:08:33.220 --> 00:08:35.210
+trigger does not cover variable i.
+
+180
+00:08:36.020 --> 00:08:39.130
+s of j fixes j, and nothing fixes i.
+
+181
+00:08:39.780 --> 00:08:41.450
+If the pattern doesn't pin down i,
+
+182
+00:08:41.980 --> 00:08:44.330
+the solver has no idea which i to try.
+
+183
+00:08:45.467 --> 00:08:48.417
+Several terms in one trigger, or several triggers:
+
+184
+00:08:49.347 --> 00:08:50.937
+these work in opposite directions.
+
+185
+00:08:51.787 --> 00:08:54.017
+On the left, one trigger with three parts,
+
+186
+00:08:54.627 --> 00:08:56.177
+and all of them must match at once.
+
+187
+00:08:56.987 --> 00:09:00.817
+Nothing mentions is even of anything, so the stamp never comes down,
+
+188
+00:09:01.147 --> 00:09:02.017
+and the assert fails.
+
+189
+00:09:03.067 --> 00:09:06.257
+Mention is even of 2 first, and all three match.
+
+190
+00:09:07.227 --> 00:09:07.377
+Verified.
+
+191
+00:09:08.427 --> 00:09:12.057
+On the right, two separate triggers, and either one may match.
+
+192
+00:09:12.627 --> 00:09:15.537
+The assert mentions A of 2 and c of 4,
+
+193
+00:09:15.867 --> 00:09:17.537
+which fits the second, so it verifies.
+
+194
+00:09:18.507 --> 00:09:20.177
+Keep only the first, and it fails:
+
+195
+00:09:20.907 --> 00:09:21.937
+nothing mentions b.
+
+196
+00:09:23.147 --> 00:09:25.457
+More parts in one trigger: fewer instances.
+
+197
+00:09:26.427 --> 00:09:27.937
+More triggers: more instances.
+
+198
+00:09:28.987 --> 00:09:30.657
+And to see the triggers Verus picked,
+
+199
+00:09:31.067 --> 00:09:32.257
+run it with the triggers flag.
+
+200
+00:09:34.800 --> 00:09:37.270
+Here are two ways to say a sequence is sorted.
+
+201
+00:09:38.000 --> 00:09:41.510
+With two indices: for every i at most j,
+
+202
+00:09:42.160 --> 00:09:44.310
+s of i is at most s of j.
+
+203
+00:09:45.120 --> 00:09:47.110
+Verus picks the pair s of i,
+
+204
+00:09:47.360 --> 00:09:47.830
+s of j.
+
+205
+00:09:48.640 --> 00:09:51.510
+The assert mentions s of 2 and s of 4,
+
+206
+00:09:52.080 --> 00:09:53.350
+and one instance does it.
+
+207
+00:09:54.000 --> 00:09:57.270
+The tempting way: each element is at most the next.
+
+208
+00:09:58.080 --> 00:10:00.710
+s of i is at most s of i plus 1.
+
+209
+00:10:01.520 --> 00:10:05.670
+Verus refuses: it could not automatically infer triggers for this quantifier.
+
+210
+00:10:06.720 --> 00:10:08.310
+Let's force one and see why.
+
+211
+00:10:09.367 --> 00:10:11.277
+Force the trigger to be s of i,
+
+212
+00:10:11.847 --> 00:10:14.397
+and assert s of 2 at most s of 4.
+
+213
+00:10:15.287 --> 00:10:16.957
+The stamp lands on s of 2.
+
+214
+00:10:17.767 --> 00:10:20.797
+The instance says s of 2 is at most s of 3,
+
+215
+00:10:21.447 --> 00:10:22.877
+and that card holds a new term,
+
+216
+00:10:23.367 --> 00:10:25.517
+s of 3, which matches the trigger too.
+
+217
+00:10:26.247 --> 00:10:29.677
+So the stamp lands again: s of 3 is at most s
+
+218
+00:10:29.687 --> 00:10:29.997
+of 4.
+
+219
+00:10:30.807 --> 00:10:33.597
+Now the solver has its chain, and the assert verifies.
+
+220
+00:10:34.647 --> 00:10:35.357
+But it doesn't stop.
+
+221
+00:10:36.087 --> 00:10:38.717
+s of 4 is new, so the stamp lands again,
+
+222
+00:10:39.247 --> 00:10:41.677
+and again: s of 5, s of 6,
+
+223
+00:10:42.127 --> 00:10:42.557
+s of 7.
+
+224
+00:10:43.287 --> 00:10:44.717
+The cards topple like dominoes.
+
+225
+00:10:45.607 --> 00:10:49.037
+Every instance contains a fresh term that matches the trigger again.
+
+226
+00:10:49.607 --> 00:10:50.717
+The trigger feeds itself.
+
+227
+00:10:51.607 --> 00:10:52.877
+That's a matching loop.
+
+228
+00:10:53.867 --> 00:10:54.897
+How far does it go?
+
+229
+00:10:55.627 --> 00:10:58.977
+With a hundred elements, s of 2 at most s of 90
+
+230
+00:10:59.307 --> 00:11:01.937
+still verifies, eighty-eight instances later.
+
+231
+00:11:02.667 --> 00:11:06.137
+With two thousand elements, s of 2 at most s of fifteen
+
+232
+00:11:06.507 --> 00:11:09.137
+hundred, the dominoes run on and on,
+
+233
+00:11:09.587 --> 00:11:10.977
+and the solver's budget drains.
+
+234
+00:11:12.107 --> 00:11:15.937
+Verus stops it: function body check, resource limit exceeded.
+
+235
+00:11:17.067 --> 00:11:20.057
+A matching loop is an infinite loop you wrote in a trigger.
+
+236
+00:11:20.587 --> 00:11:24.177
+The fix is in the definition: quantify over i and j,
+
+237
+00:11:24.747 --> 00:11:26.417
+not i and i plus 1.
+
+238
+00:11:28.867 --> 00:11:31.657
+Exists runs the same machinery the other way.
+
+239
+00:11:32.307 --> 00:11:35.497
+For a forall, the trigger picks which instances to use.
+
+240
+00:11:36.227 --> 00:11:39.017
+For an exists, it picks which candidates to try.
+
+241
+00:11:40.227 --> 00:11:43.177
+To prove there's an even number, the solver needs a witness:
+
+242
+00:11:44.067 --> 00:11:45.497
+one value that makes it true.
+
+243
+00:11:46.307 --> 00:11:48.937
+It looks for terms shaped like is even of something,
+
+244
+00:11:49.547 --> 00:11:52.457
+and finds three: 4 works, 5 doesn't,
+
+245
+00:11:53.107 --> 00:11:53.577
+6 works.
+
+246
+00:11:54.387 --> 00:11:55.097
+One is enough.
+
+247
+00:11:55.827 --> 00:11:55.977
+Verified.
+
+248
+00:11:57.027 --> 00:11:58.937
+Take those lines away and ask again.
+
+249
+00:11:59.827 --> 00:12:03.657
+There are infinitely many even numbers, but the proof mentions none,
+
+250
+00:12:04.147 --> 00:12:05.977
+so the stamp has nothing to land on.
+
+251
+00:12:06.547 --> 00:12:07.417
+Assertion failed.
+
+252
+00:12:08.067 --> 00:12:09.497
+The solver didn't think of one.
+
+253
+00:12:10.467 --> 00:12:10.937
+Your turn.
+
+254
+00:12:11.907 --> 00:12:14.457
+This proof asserts that 5 is not even,
+
+255
+00:12:15.107 --> 00:12:16.697
+then asks for an even number.
+
+256
+00:12:17.507 --> 00:12:19.737
+The proof mentions is even of 5.
+
+257
+00:12:20.627 --> 00:12:21.737
+Does the exists verify?
+
+258
+00:12:26.428 --> 00:12:30.018
+It fails: assertion failed, under the exists.
+
+259
+00:12:30.788 --> 00:12:32.818
+The trigger found a candidate, 5.
+
+260
+00:12:33.628 --> 00:12:37.138
+The candidate is odd, and the solver doesn't go looking for 6.
+
+261
+00:12:37.948 --> 00:12:41.138
+The only candidates it tries are the ones your proof has written
+
+262
+00:12:41.348 --> 00:12:41.498
+down.
+
+263
+00:12:42.533 --> 00:12:44.363
+To use an exists you already know,
+
+264
+00:12:44.933 --> 00:12:45.563
+there's choose.
+
+265
+00:12:46.613 --> 00:12:49.323
+Here f is an uninterpreted spec function:
+
+266
+00:12:50.133 --> 00:12:51.643
+Verus knows only its type.
+
+267
+00:12:52.453 --> 00:12:55.403
+The requires says there's some i with f of i.
+
+268
+00:12:56.053 --> 00:12:58.603
+Think of it as a bag with at least one witness in
+
+269
+00:12:58.613 --> 00:12:58.763
+it.
+
+270
+00:12:59.333 --> 00:13:03.523
+choose, bar i, f of i, reaches in and pulls one out:
+
+271
+00:13:03.973 --> 00:13:04.363
+i witness.
+
+272
+00:13:05.253 --> 00:13:06.923
+This is Hilbert's choice operator.
+
+273
+00:13:07.893 --> 00:13:11.963
+Because the exists is known, that value really does satisfy f,
+
+274
+00:13:12.413 --> 00:13:13.403
+and the assert verifies.
+
+275
+00:13:14.453 --> 00:13:16.843
+choose names a witness, when there is one.
+
+276
+00:13:17.413 --> 00:13:20.363
+And the same choose expression always gives the same value:
+
+277
+00:13:21.173 --> 00:13:23.403
+choose twice, and x equals y.
+
+278
+00:13:24.467 --> 00:13:26.017
+Now take the requires away.
+
+279
+00:13:26.707 --> 00:13:29.497
+choose still returns a value; it always does.
+
+280
+00:13:30.307 --> 00:13:33.417
+But Verus can't prove that any value satisfies f,
+
+281
+00:13:33.907 --> 00:13:36.857
+and says so in a note: recommendation not met,
+
+282
+00:13:37.427 --> 00:13:41.017
+cannot prove that there exist values that satisfy the condition of the
+
+283
+00:13:41.027 --> 00:13:41.497
+choose expression.
+
+284
+00:13:42.547 --> 00:13:43.737
+Then the assert fails.
+
+285
+00:13:44.627 --> 00:13:48.217
+i witness is some integer, so it's negative or it isn't;
+
+286
+00:13:48.867 --> 00:13:50.537
+but f of i witness is unknown.
+
+287
+00:13:51.507 --> 00:13:52.777
+No witness, no promises.
+
+288
+00:13:53.987 --> 00:13:56.217
+choose can also pick several values at once,
+
+289
+00:13:56.627 --> 00:13:57.297
+into a tuple.
+
+290
+00:13:58.067 --> 00:14:02.057
+Here, asserting less than of 3 and 7 puts a witness pair
+
+291
+00:14:02.227 --> 00:14:02.537
+in view.
+
+292
+00:14:03.347 --> 00:14:05.177
+Without that line, the note comes back,
+
+293
+00:14:05.507 --> 00:14:07.017
+and x less than y fails.
+
+294
+00:14:09.633 --> 00:14:14.223
+Four cases: proving or using, a forall or an exists.
+
+295
+00:14:14.833 --> 00:14:18.183
+Using a forall: the solver picks instances,
+
+296
+00:14:18.953 --> 00:14:20.263
+and the trigger decides which.
+
+297
+00:14:21.073 --> 00:14:23.063
+Proving an exists is the mirror image:
+
+298
+00:14:23.753 --> 00:14:26.503
+the solver picks a witness, and again the trigger decides.
+
+299
+00:14:27.473 --> 00:14:28.983
+The other two usually just work.
+
+300
+00:14:30.033 --> 00:14:33.543
+Proving a forall is like proving it for a parameter i you
+
+301
+00:14:33.553 --> 00:14:34.263
+know nothing about.
+
+302
+00:14:35.073 --> 00:14:37.063
+Both of these verify with empty bodies.
+
+303
+00:14:37.873 --> 00:14:39.943
+The trigger is on a function that appears nowhere,
+
+304
+00:14:40.473 --> 00:14:41.223
+and it doesn't matter.
+
+305
+00:14:42.193 --> 00:14:45.063
+Using a known exists is like being handed an i.
+
+306
+00:14:45.633 --> 00:14:47.943
+When the solver picks i, it needs a trigger.
+
+307
+00:14:48.593 --> 00:14:51.023
+When it's handed an arbitrary i, it doesn't.
+
+308
+00:14:52.033 --> 00:14:54.103
+Usually just works; not always.
+
+309
+00:14:55.073 --> 00:14:57.783
+f of i says i times i is even,
+
+310
+00:14:58.353 --> 00:15:01.623
+and this function promises f of i for every even i.
+
+311
+00:15:02.433 --> 00:15:05.303
+With an empty body: postcondition not satisfied.
+
+312
+00:15:06.353 --> 00:15:09.223
+The solver can't see on its own that the square of an
+
+313
+00:15:09.233 --> 00:15:10.423
+even number is even.
+
+314
+00:15:11.233 --> 00:15:13.223
+There's a lemma that proves it for one i.
+
+315
+00:15:13.793 --> 00:15:15.383
+We just need an i to hand it.
+
+316
+00:15:16.033 --> 00:15:19.063
+Call lemma even f of i, and Verus stops:
+
+317
+00:15:20.033 --> 00:15:22.063
+cannot find value i in this scope.
+
+318
+00:15:22.673 --> 00:15:23.903
+There is no i out here.
+
+319
+00:15:24.353 --> 00:15:26.103
+It only exists inside the forall.
+
+320
+00:15:27.400 --> 00:15:29.150
+That's what assert forall is for.
+
+321
+00:15:29.800 --> 00:15:33.790
+Assert forall i, is even of i implies f of i,
+
+322
+00:15:34.280 --> 00:15:35.390
+by, and a block.
+
+323
+00:15:36.200 --> 00:15:37.870
+The block is a door into the forall:
+
+324
+00:15:38.760 --> 00:15:42.710
+inside, i is a local, and is even of i is assumed.
+
+325
+00:15:43.480 --> 00:15:45.310
+The block has to prove f of i,
+
+326
+00:15:45.760 --> 00:15:47.070
+and the lemma call does.
+
+327
+00:15:47.640 --> 00:15:50.990
+When the door closes, the whole forall comes out as a fact,
+
+328
+00:15:51.520 --> 00:15:52.670
+and the postcondition verifies.
+
+329
+00:15:54.200 --> 00:15:57.950
+The mirror case: using an exists when a lemma needs the witness.
+
+330
+00:15:58.840 --> 00:16:02.270
+The requires says there's some j with g of i and j.
+
+331
+00:16:03.000 --> 00:16:05.630
+Passing j fails, since j isn't in scope.
+
+332
+00:16:06.360 --> 00:16:09.950
+So pass choose, bar j, g of i and j.
+
+333
+00:16:10.680 --> 00:16:13.310
+choose takes the witness out and hands it to the lemma.
+
+334
+00:16:13.960 --> 00:16:14.110
+Verified.
+
+335
+00:16:15.240 --> 00:16:17.470
+To prove a forall, step inside it.
+
+336
+00:16:17.880 --> 00:16:20.430
+To use an exists, take its witness out.
+
+337
+00:16:22.900 --> 00:16:26.410
+Now all of it at once, on binary search over a vector
+
+338
+00:16:26.660 --> 00:16:27.050
+of u-sixty-four.
+
+339
+00:16:28.500 --> 00:16:30.890
+The first requires says the vector is sorted,
+
+340
+00:16:31.340 --> 00:16:34.650
+with two indices: for every i at most j,
+
+341
+00:16:35.380 --> 00:16:37.370
+v of i is at most v of j.
+
+342
+00:16:38.180 --> 00:16:40.170
+Its trigger is the pair v of i,
+
+343
+00:16:40.500 --> 00:16:40.970
+v of j.
+
+344
+00:16:41.860 --> 00:16:43.930
+The second says k is in there somewhere:
+
+345
+00:16:44.740 --> 00:16:47.970
+there exists an i in range with v of i equal to
+
+346
+00:16:48.020 --> 00:16:48.170
+k.
+
+347
+00:16:48.900 --> 00:16:50.330
+Its trigger is v of i.
+
+348
+00:16:51.140 --> 00:16:52.970
+Picture the vector as a sorted row.
+
+349
+00:16:53.700 --> 00:16:56.570
+The exists has a witness: wherever k lives.
+
+350
+00:16:57.300 --> 00:17:00.570
+And the function promises to return an index r in range,
+
+351
+00:17:01.140 --> 00:17:02.730
+with v of r equal to k.
+
+352
+00:17:03.800 --> 00:17:07.470
+Here's the loop: two indices, i one and i two,
+
+353
+00:17:08.040 --> 00:17:08.910
+close in on k.
+
+354
+00:17:09.640 --> 00:17:14.510
+The key invariant is an exists: some i between i one and
+
+355
+00:17:14.520 --> 00:17:17.390
+i two still has v of i equal to k.
+
+356
+00:17:18.120 --> 00:17:20.910
+The witness is inside the bracket, and it never leaves.
+
+357
+00:17:21.720 --> 00:17:24.110
+The sortedness forall rides along in the invariant,
+
+358
+00:17:24.880 --> 00:17:26.030
+because the body needs it.
+
+359
+00:17:26.520 --> 00:17:28.590
+Each lap looks at the midpoint, i-x,
+
+360
+00:17:29.720 --> 00:17:31.230
+and moves one end past it.
+
+361
+00:17:31.720 --> 00:17:35.150
+When i one meets i two, the witness has nowhere to hide:
+
+362
+00:17:35.720 --> 00:17:36.350
+it's i one.
+
+363
+00:17:37.000 --> 00:17:40.030
+So the function returns i one, and the ensures verifies.
+
+364
+00:17:41.500 --> 00:17:41.970
+Your turn.
+
+365
+00:17:42.780 --> 00:17:45.410
+This main builds the vector zero, ten,
+
+366
+00:17:45.940 --> 00:17:48.770
+twenty, thirty, forty, and searches for 30.
+
+367
+00:17:49.700 --> 00:17:53.330
+The line asserting v of 3 equals 30 has been taken out.
+
+368
+00:17:53.980 --> 00:17:56.850
+The callee's exists has the trigger v of i.
+
+369
+00:17:57.580 --> 00:17:59.650
+Without the assert, does the call verify?
+
+370
+00:18:04.253 --> 00:18:09.683
+It doesn't: precondition not satisfied, and the failed precondition is the exists.
+
+371
+00:18:10.733 --> 00:18:12.963
+Nothing in main is shaped like v of something;
+
+372
+00:18:13.693 --> 00:18:14.723
+pushing 30 isn't.
+
+373
+00:18:15.453 --> 00:18:15.763
+No candidate.
+
+374
+00:18:16.573 --> 00:18:17.283
+Put the line back.
+
+375
+00:18:18.093 --> 00:18:21.003
+v of 3 lights up, 3 is a candidate,
+
+376
+00:18:21.266 --> 00:18:22.003
+and the call verifies.
+
+377
+00:18:23.093 --> 00:18:25.043
+The line does nothing when the program runs.
+
+378
+00:18:25.746 --> 00:18:27.123
+For the proof, it's the witness.
+
+379
+00:18:28.567 --> 00:18:31.437
+Here's one lap, and it's the heart of the whole idea.
+
+380
+00:18:32.327 --> 00:18:35.597
+Take the case v of i-x less than k,
+
+381
+00:18:36.247 --> 00:18:39.357
+so i one moves to i-x plus 1.
+
+382
+00:18:40.087 --> 00:18:41.117
+What does the solver know?
+
+383
+00:18:41.847 --> 00:18:44.317
+v of i-x is less than k.
+
+384
+00:18:45.127 --> 00:18:47.677
+The old invariant gives a witness, i witness,
+
+385
+00:18:48.327 --> 00:18:52.077
+between i one and i two, with v of i witness equal
+
+386
+00:18:52.247 --> 00:18:52.557
+to k.
+
+387
+00:18:53.287 --> 00:18:54.397
+And the vector is sorted.
+
+388
+00:18:55.287 --> 00:18:57.117
+Two terms are in view, in gold:
+
+389
+00:18:57.927 --> 00:19:00.637
+v of i-x and v of i witness.
+
+390
+00:19:01.607 --> 00:19:04.797
+The new invariant is an exists with trigger v of i,
+
+391
+00:19:05.447 --> 00:19:06.957
+so those two terms are its candidates.
+
+392
+00:19:08.007 --> 00:19:12.637
+i-x is a dead end: it isn't at least i-x plus 1.
+
+393
+00:19:13.367 --> 00:19:15.757
+i witness works, if it's past i-x.
+
+394
+00:19:17.127 --> 00:19:20.637
+For that, the sortedness forall lands on the same two terms,
+
+395
+00:19:21.127 --> 00:19:21.997
+in all four combinations.
+
+396
+00:19:23.207 --> 00:19:26.637
+One instance matters: if i witness is at most i-x,
+
+397
+00:19:27.847 --> 00:19:29.757
+then k is at most v of i-x.
+
+398
+00:19:31.047 --> 00:19:33.437
+But v of i-x is less than k.
+
+399
+00:19:34.007 --> 00:19:37.037
+That clashes, so i witness is past i-x.
+
+400
+00:19:38.407 --> 00:19:40.317
+The witness is still inside the new range,
+
+401
+00:19:40.847 --> 00:19:42.077
+and the invariant holds.
+
+402
+00:19:42.727 --> 00:19:46.477
+Two terms, two stamps, and the solver does every step itself.
+
+403
+00:19:47.447 --> 00:19:51.117
+Your job was choosing statements whose triggers meet the terms the code
+
+404
+00:19:51.207 --> 00:19:51.957
+already has.
+
+405
+00:19:52.967 --> 00:19:55.597
+What if sortedness were written the tempting way,
+
+406
+00:19:56.087 --> 00:19:57.837
+each element at most the next?
+
+407
+00:19:58.727 --> 00:20:00.637
+Swap it into the requires and the invariant,
+
+408
+00:20:01.447 --> 00:20:02.957
+and the loop hits a matching loop:
+
+409
+00:20:03.607 --> 00:20:05.517
+while loop, resource limit exceeded.
+
+410
+00:20:06.567 --> 00:20:08.717
+Even without the loop, it can't do the job.
+
+411
+00:20:09.847 --> 00:20:13.597
+v of i witness and v of i-x may be far apart,
+
+412
+00:20:14.327 --> 00:20:17.277
+and relating them means walking the chain link by link,
+
+413
+00:20:17.527 --> 00:20:17.917
+by induction.
+
+414
+00:20:18.887 --> 00:20:22.157
+The search jumps; this definition only steps.
+
+415
+00:20:22.807 --> 00:20:25.997
+If your car breaks down, it's usually better to fix the car
+
+416
+00:20:26.007 --> 00:20:26.717
+than to push it.
+
+417
+00:20:27.287 --> 00:20:31.277
+When the automation fails, check the definitions before you push the proof
+
+418
+00:20:31.367 --> 00:20:31.917
+by hand.
+
+419
+00:20:34.133 --> 00:20:37.163
+One last tool, built from everything so far.
+
+420
+00:20:37.973 --> 00:20:41.243
+Here's an ordinary lemma: if s contains x,
+
+421
+00:20:41.853 --> 00:20:45.003
+then s with v pushed on the end still contains x.
+
+422
+00:20:45.813 --> 00:20:47.483
+The example function calls it.
+
+423
+00:20:48.053 --> 00:20:51.483
+Its ensures drops onto the shelf as a fact about this s,
+
+424
+00:20:51.893 --> 00:20:55.723
+this v and this x, and the assert that t contains x
+
+425
+00:20:55.893 --> 00:20:56.043
+verifies.
+
+426
+00:20:57.253 --> 00:20:59.083
+Delete the call, and the assert fails.
+
+427
+00:21:00.133 --> 00:21:02.683
+A lemma's fact is there only where you call it.
+
+428
+00:21:03.333 --> 00:21:05.963
+Sometimes you'd rather it were simply always there.
+
+429
+00:21:06.933 --> 00:21:08.523
+That's what broadcast is for.
+
+430
+00:21:09.253 --> 00:21:12.283
+Add the word broadcast, and the lemma becomes a forall:
+
+431
+00:21:13.253 --> 00:21:16.923
+for every s, v and x, if s contains x,
+
+432
+00:21:17.333 --> 00:21:19.243
+then s push v contains x.
+
+433
+00:21:20.133 --> 00:21:23.163
+A forall needs a trigger, and Verus asks for one.
+
+434
+00:21:23.893 --> 00:21:26.763
+Mark s push v contains x as the trigger.
+
+435
+00:21:27.653 --> 00:21:30.683
+Now the lemma is a stamp, waiting for terms of that shape.
+
+436
+00:21:31.493 --> 00:21:35.163
+broadcast use switches it on, for one proof or a whole module.
+
+437
+00:21:36.133 --> 00:21:40.043
+In the example, t contains x, with t equal to s push
+
+438
+00:21:40.213 --> 00:21:43.603
+v, has the trigger's shape, and the stamp fires by itself,
+
+439
+00:21:44.133 --> 00:21:44.683
+with no call.
+
+440
+00:21:45.573 --> 00:21:50.523
+V-S-T-D ships these in groups; one broadcast use of its sequence group
+
+441
+00:21:50.773 --> 00:21:51.643
+proves the same example.
+
+442
+00:21:52.693 --> 00:21:56.763
+Use them with care: each ambient fact matches every term of its
+
+443
+00:21:56.853 --> 00:21:58.843
+shape, and costs the solver a little.
+
+444
+00:22:01.300 --> 00:22:03.370
+So, what does the solver see?
+
+445
+00:22:04.260 --> 00:22:06.810
+A forall is used only where a trigger matches:
+
+446
+00:22:07.940 --> 00:22:10.490
+instances for terms in your proof with the trigger's shape,
+
+447
+00:22:10.980 --> 00:22:11.610
+and no others.
+
+448
+00:22:12.500 --> 00:22:15.610
+Choose triggers on purpose: every variable covered,
+
+449
+00:22:16.180 --> 00:22:17.370
+no equals or less-than.
+
+450
+00:22:18.420 --> 00:22:21.290
+Several parts in one trigger: all must match.
+
+451
+00:22:22.100 --> 00:22:23.770
+Several triggers: any may.
+
+452
+00:22:24.500 --> 00:22:27.930
+Watch for matching loops: quantify over i and j,
+
+453
+00:22:28.420 --> 00:22:30.090
+not i and i plus 1.
+
+454
+00:22:30.820 --> 00:22:34.250
+An exists needs a witness: mention one to prove it,
+
+455
+00:22:34.580 --> 00:22:35.770
+choose one to use it.
+
+456
+00:22:36.260 --> 00:22:37.850
+And to prove a forall with a lemma,
+
+457
+00:22:38.420 --> 00:22:40.170
+step inside it with assert forall.
+
+458
+00:22:41.060 --> 00:22:42.810
+When the solver does run out of budget,
+
+459
+00:22:43.260 --> 00:22:45.850
+there are tools for seeing what it was doing all that time.
+
+460
+00:22:46.460 --> 00:22:48.570
+Write the terms, and the solver sees them.
+

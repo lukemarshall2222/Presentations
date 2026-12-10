@@ -1,0 +1,1762 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.110
+Here's a few lines of ordinary Rust.
+
+2
+00:00:02.920 --> 00:00:05.790
+It puts five on the heap and keeps a raw pointer to
+
+3
+00:00:05.800 --> 00:00:06.430
+it, p.
+
+4
+00:00:07.240 --> 00:00:10.590
+Inside an unsafe block, it writes seventeen through p,
+
+5
+00:00:11.040 --> 00:00:11.710
+and reads it back.
+
+6
+00:00:12.440 --> 00:00:13.630
+Then it frees the memory.
+
+7
+00:00:14.440 --> 00:00:16.390
+But p still holds the old address,
+
+8
+00:00:16.720 --> 00:00:18.350
+and the next line reads through it.
+
+9
+00:00:18.760 --> 00:00:21.150
+It compiles with no warning, and it runs.
+
+10
+00:00:21.960 --> 00:00:24.110
+A release build prints seventeen, zero.
+
+11
+00:00:24.720 --> 00:00:27.070
+A debug build prints seventeen, two.
+
+12
+00:00:27.560 --> 00:00:29.230
+The last read is of freed memory,
+
+13
+00:00:29.760 --> 00:00:31.550
+and what it returns depends on the build.
+
+14
+00:00:32.767 --> 00:00:36.277
+Now the same program in Verus, with a pointer type from Verus's
+
+15
+00:00:36.687 --> 00:00:37.797
+library, V-S-T-D.
+
+16
+00:00:39.727 --> 00:00:41.637
+Making the pointer hands back two things:
+
+17
+00:00:42.407 --> 00:00:44.437
+the pointer p, and a permission token,
+
+18
+00:00:45.127 --> 00:00:47.157
+perm, which says what the memory holds.
+
+19
+00:00:48.047 --> 00:00:50.037
+Every read and write must show it.
+
+20
+00:00:50.687 --> 00:00:54.277
+Freeing the memory, with into-inner, takes the token for good.
+
+21
+00:00:54.927 --> 00:00:57.637
+So the read after the free has no token to show.
+
+22
+00:00:58.287 --> 00:01:00.757
+And it's Rust's own borrow checker that says so:
+
+23
+00:01:01.407 --> 00:01:05.557
+borrow of moved value, perm, on a value that doesn't exist at
+
+24
+00:01:05.567 --> 00:01:05.877
+run time.
+
+25
+00:01:06.607 --> 00:01:08.117
+Delete that line, and it verifies.
+
+26
+00:01:09.167 --> 00:01:11.437
+Compiled, it prints seventeen, seventeen.
+
+27
+00:01:12.367 --> 00:01:15.157
+No run-time checks: the permission was carried separately,
+
+28
+00:01:15.687 --> 00:01:16.037
+and checked.
+
+29
+00:01:17.100 --> 00:01:21.170
+This video is about Rust whose ownership doesn't show in the types.
+
+30
+00:01:21.820 --> 00:01:23.650
+Cells you can write through a shared reference.
+
+31
+00:01:24.460 --> 00:01:24.850
+Raw pointers.
+
+32
+00:01:25.660 --> 00:01:27.250
+And memory shared between threads.
+
+33
+00:01:28.140 --> 00:01:30.490
+Verus makes that ownership visible again.
+
+34
+00:01:32.900 --> 00:01:34.370
+Four things to carry in.
+
+35
+00:01:34.900 --> 00:01:35.770
+A function's contract.
+
+36
+00:01:36.820 --> 00:01:41.530
+Requires is what callers must promise; ensures is what the function promises
+
+37
+00:01:41.940 --> 00:01:42.090
+back.
+
+38
+00:01:42.820 --> 00:01:44.970
+Callers see the card, never the body.
+
+39
+00:01:45.860 --> 00:01:46.330
+Three modes.
+
+40
+00:01:47.220 --> 00:01:49.930
+Spec says what's true, proof says why,
+
+41
+00:01:50.580 --> 00:01:51.770
+and exec does the work.
+
+42
+00:01:52.580 --> 00:01:55.730
+Spec and proof are ghost: checked, then erased.
+
+43
+00:01:56.740 --> 00:01:57.930
+Rust's ownership rules.
+
+44
+00:01:58.820 --> 00:02:01.050
+One owner; a move hands it on,
+
+45
+00:02:01.420 --> 00:02:03.850
+and the old name is dead; and at any moment,
+
+46
+00:02:04.420 --> 00:02:07.050
+many shared references or one mutable one.
+
+47
+00:02:07.700 --> 00:02:09.130
+Verus keeps every rule.
+
+48
+00:02:09.940 --> 00:02:10.490
+And one more.
+
+49
+00:02:11.140 --> 00:02:14.490
+To Verus, a shared reference is just the value it points to.
+
+50
+00:02:15.060 --> 00:02:17.770
+While the borrow lasts, that value can't change.
+
+51
+00:02:20.400 --> 00:02:22.150
+Now the thing that breaks that rule.
+
+52
+00:02:22.960 --> 00:02:25.510
+Rust lets you change a value through a shared reference,
+
+53
+00:02:26.240 --> 00:02:27.190
+if it's inside a cell.
+
+54
+00:02:28.000 --> 00:02:31.190
+Here r-one and r-two borrow the same cell,
+
+55
+00:02:31.680 --> 00:02:33.070
+and r-one sets it to thirteen.
+
+56
+00:02:34.080 --> 00:02:37.190
+That's called interior mutability, and it's good Rust.
+
+57
+00:02:38.000 --> 00:02:41.550
+But Verus assumes what's behind a shared reference never changes.
+
+58
+00:02:42.320 --> 00:02:43.590
+Both can't be true of the contents.
+
+59
+00:02:44.600 --> 00:02:47.510
+So in a proof, the value of a cell is only its
+
+60
+00:02:47.520 --> 00:02:49.270
+identity, like a pointer's address.
+
+61
+00:02:50.080 --> 00:02:51.670
+It says where, not what.
+
+62
+00:02:52.480 --> 00:02:55.510
+Rust's own Cell isn't supported inside Verus code.
+
+63
+00:02:56.240 --> 00:02:59.190
+V-S-T-D provides cells built for proofs.
+
+64
+00:03:00.500 --> 00:03:00.890
+Two consequences.
+
+65
+00:03:02.180 --> 00:03:04.410
+Make two cells, both holding five.
+
+66
+00:03:05.300 --> 00:03:08.330
+In a proof, assert a equals b fails:
+
+67
+00:03:09.220 --> 00:03:10.890
+same contents, different cells.
+
+68
+00:03:11.860 --> 00:03:13.850
+Now write thirteen into the first one.
+
+69
+00:03:14.420 --> 00:03:15.530
+Is it still the same cell?
+
+70
+00:03:16.260 --> 00:03:16.410
+Yes.
+
+71
+00:03:17.060 --> 00:03:19.850
+The cell didn't change; only what's inside did.
+
+72
+00:03:20.580 --> 00:03:22.090
+So how do you talk about what's inside?
+
+73
+00:03:23.140 --> 00:03:23.850
+There are two roads.
+
+74
+00:03:24.660 --> 00:03:26.410
+A rule about what the cell may hold.
+
+75
+00:03:27.140 --> 00:03:29.690
+Or a key that knows exactly what's inside.
+
+76
+00:03:30.740 --> 00:03:31.770
+The rule comes first.
+
+77
+00:03:34.400 --> 00:03:35.910
+First road: a rule.
+
+78
+00:03:37.040 --> 00:03:39.430
+Say you want to compute an expensive value once,
+
+79
+00:03:39.920 --> 00:03:42.390
+and remember it, in a cell that starts as None.
+
+80
+00:03:43.360 --> 00:03:46.390
+V-S-T-D's Inv-Cell takes a rule, called a predicate,
+
+81
+00:03:47.040 --> 00:03:48.390
+about what the cell may hold.
+
+82
+00:03:49.120 --> 00:03:52.070
+Here: None, or Some of the right answer,
+
+83
+00:03:52.560 --> 00:03:53.110
+which is two.
+
+84
+00:03:53.920 --> 00:03:55.350
+The first call finds None.
+
+85
+00:03:56.000 --> 00:03:59.830
+It computes, and stores Some two, and the rule checks it at
+
+86
+00:03:59.800 --> 00:04:00.070
+the door.
+
+87
+00:04:00.880 --> 00:04:03.990
+The second call finds Some two, and returns it.
+
+88
+00:04:04.480 --> 00:04:04.630
+Verified.
+
+89
+00:04:05.840 --> 00:04:08.310
+The proof never predicts which path a call takes.
+
+90
+00:04:09.040 --> 00:04:12.230
+Either way the answer is right, because of what the cell may
+
+91
+00:04:12.320 --> 00:04:12.470
+hold.
+
+92
+00:04:13.600 --> 00:04:17.230
+Here's an Inv-Cell whose rule says it may hold five or thirteen.
+
+93
+00:04:18.160 --> 00:04:18.950
+It starts at five.
+
+94
+00:04:19.840 --> 00:04:22.710
+Take two shared references, r-one and r-two.
+
+95
+00:04:23.680 --> 00:04:25.510
+Through r-one, set it to thirteen.
+
+96
+00:04:26.400 --> 00:04:27.910
+Then read it back through r-two.
+
+97
+00:04:28.800 --> 00:04:29.590
+You just wrote thirteen.
+
+98
+00:04:30.560 --> 00:04:32.710
+Does assert y equals thirteen verify?
+
+99
+00:04:37.319 --> 00:04:37.709
+It doesn't.
+
+100
+00:04:38.719 --> 00:04:39.309
+Assertion failed.
+
+101
+00:04:40.533 --> 00:04:41.083
+Here's why.
+
+102
+00:04:41.893 --> 00:04:45.163
+A read from an Inv-Cell gives you some value that obeys the
+
+103
+00:04:45.093 --> 00:04:45.243
+rule.
+
+104
+00:04:45.893 --> 00:04:46.363
+Nothing more.
+
+105
+00:04:47.013 --> 00:04:49.643
+To the proof, a shared reference can't have changed,
+
+106
+00:04:50.213 --> 00:04:51.643
+so it can't remember your write.
+
+107
+00:04:52.133 --> 00:04:53.803
+Ask only for what the rule promises,
+
+108
+00:04:54.693 --> 00:04:56.603
+five or thirteen, and it verifies.
+
+109
+00:04:57.813 --> 00:05:01.243
+The other side of the deal: every write must obey the rule.
+
+110
+00:05:01.893 --> 00:05:04.283
+Setting the cell to seven fails set's precondition.
+
+111
+00:05:05.333 --> 00:05:06.923
+And the rule has to say enough.
+
+112
+00:05:07.733 --> 00:05:10.043
+Weaken the memo's rule to allow any Some,
+
+113
+00:05:10.613 --> 00:05:13.323
+and memoized computation can't promise the right answer.
+
+114
+00:05:14.133 --> 00:05:17.003
+Every write must obey the rule, and in exchange,
+
+115
+00:05:17.493 --> 00:05:18.483
+every read does.
+
+116
+00:05:18.933 --> 00:05:21.963
+The rule is all you know, so make it say what you
+
+117
+00:05:21.973 --> 00:05:22.123
+need.
+
+118
+00:05:24.600 --> 00:05:26.190
+Second road: a key.
+
+119
+00:05:27.320 --> 00:05:32.270
+V-S-T-D's P-Cell, a permissioned cell, comes apart into two things.
+
+120
+00:05:33.000 --> 00:05:34.590
+A cell, which is just an address,
+
+121
+00:05:35.240 --> 00:05:35.790
+with an I-D.
+
+122
+00:05:36.760 --> 00:05:39.550
+And a ghost token, perm, of type Points-To,
+
+123
+00:05:40.440 --> 00:05:42.670
+which says which cell it opens and what's inside:
+
+124
+00:05:43.640 --> 00:05:43.790
+five.
+
+125
+00:05:44.760 --> 00:05:46.670
+To write, you lend the token mutably.
+
+126
+00:05:47.480 --> 00:05:49.710
+You keep it, but the write updates it.
+
+127
+00:05:50.200 --> 00:05:51.150
+Now it holds thirteen.
+
+128
+00:05:52.200 --> 00:05:54.590
+To read, you show it, with a shared borrow.
+
+129
+00:05:55.240 --> 00:05:58.270
+And now assert y equals thirteen verifies,
+
+130
+00:05:59.120 --> 00:06:01.310
+in the same two-reference program as the pause.
+
+131
+00:06:02.120 --> 00:06:04.630
+With a rule, a read gave you something allowed.
+
+132
+00:06:05.160 --> 00:06:07.630
+With the key, you know exactly what's there.
+
+133
+00:06:08.600 --> 00:06:10.190
+The token has a mode of its own:
+
+134
+00:06:10.840 --> 00:06:10.990
+tracked.
+
+135
+00:06:11.680 --> 00:06:15.550
+Ghost, so it's erased, but owned, like a real value.
+
+136
+00:06:16.440 --> 00:06:18.670
+A ghost copy of the token can describe it:
+
+137
+00:06:19.120 --> 00:06:20.110
+its value is five.
+
+138
+00:06:20.880 --> 00:06:22.190
+But a copy isn't a permission.
+
+139
+00:06:23.120 --> 00:06:24.910
+Pass it to read, and Verus says:
+
+140
+00:06:25.400 --> 00:06:28.510
+expression has mode spec, expected mode proof.
+
+141
+00:06:29.320 --> 00:06:31.310
+A photo of a key doesn't open the door.
+
+142
+00:06:32.120 --> 00:06:34.670
+A tracked token can be moved, never copied.
+
+143
+00:06:35.400 --> 00:06:37.950
+Move perm into t-one, then into t-two:
+
+144
+00:06:38.920 --> 00:06:39.950
+use of moved value.
+
+145
+00:06:40.680 --> 00:06:42.910
+And a key opens only its own cell.
+
+146
+00:06:43.640 --> 00:06:47.150
+Write to a with b's token, and write's precondition fails.
+
+147
+00:06:47.960 --> 00:06:51.390
+Tracked ghost state is checked by the borrow checker you already know,
+
+148
+00:06:51.880 --> 00:06:52.350
+then erased.
+
+149
+00:06:53.667 --> 00:06:55.337
+So what does this cost at run time?
+
+150
+00:06:56.067 --> 00:06:56.217
+Nothing.
+
+151
+00:06:56.947 --> 00:06:58.937
+Compile it, and every token is erased.
+
+152
+00:06:59.747 --> 00:07:01.897
+What's left is a bare Unsafe Cell:
+
+153
+00:07:02.467 --> 00:07:04.457
+no checks, no lock, no counter.
+
+154
+00:07:05.267 --> 00:07:08.937
+Underneath sits a small trusted core: four primitive functions,
+
+155
+00:07:09.667 --> 00:07:10.217
+taken on trust.
+
+156
+00:07:11.107 --> 00:07:14.057
+Read, write and replace are verified on top of them,
+
+157
+00:07:14.467 --> 00:07:16.777
+and Inv-Cell is verified on top of P-Cell.
+
+158
+00:07:17.747 --> 00:07:19.897
+That's also why a P-Cell can cross threads.
+
+159
+00:07:20.707 --> 00:07:23.777
+Moving the bytes doesn't matter, if you can't touch them without the
+
+160
+00:07:23.747 --> 00:07:23.897
+key.
+
+161
+00:07:26.367 --> 00:07:27.717
+Pointers work the same way.
+
+162
+00:07:27.967 --> 00:07:32.597
+V-S-T-D's P-pointer, a permissioned pointer, is just an address,
+
+163
+00:07:33.247 --> 00:07:33.917
+and it's Copy.
+
+164
+00:07:34.607 --> 00:07:37.717
+Its Points-To token says which pointer it belongs to,
+
+165
+00:07:38.047 --> 00:07:41.077
+and what the memory holds: uninitialised, or a value.
+
+166
+00:07:41.967 --> 00:07:45.077
+Borrow the token to read, borrow it mutably to write,
+
+167
+00:07:45.607 --> 00:07:46.597
+and own it to free.
+
+168
+00:07:47.647 --> 00:07:48.917
+Follow one heap cell.
+
+169
+00:07:49.487 --> 00:07:50.517
+Empty: un-init.
+
+170
+00:07:51.327 --> 00:07:52.037
+Write seventeen.
+
+171
+00:07:53.087 --> 00:07:54.357
+Read: still seventeen.
+
+172
+00:07:55.327 --> 00:07:56.837
+Take it out: un-init again.
+
+173
+00:07:57.567 --> 00:07:59.797
+Then free takes the token, and it's gone.
+
+174
+00:08:00.527 --> 00:08:03.477
+Read straight after empty, and read's precondition fails:
+
+175
+00:08:04.167 --> 00:08:05.237
+the token says un-init.
+
+176
+00:08:06.127 --> 00:08:09.797
+Free while it still holds seventeen, and free's precondition fails:
+
+177
+00:08:10.527 --> 00:08:12.757
+take the value out first, or use into-inner.
+
+178
+00:08:14.133 --> 00:08:14.683
+Your turn.
+
+179
+00:08:15.253 --> 00:08:18.043
+A pointer is just an address, and it's Copy.
+
+180
+00:08:18.853 --> 00:08:21.643
+So here p-two is a copy of p:
+
+181
+00:08:22.293 --> 00:08:24.683
+two arrows, one cell, one token.
+
+182
+00:08:25.493 --> 00:08:27.563
+The program frees the memory through p,
+
+183
+00:08:28.133 --> 00:08:29.163
+then reads through p-two.
+
+184
+00:08:30.293 --> 00:08:32.523
+p-two is a perfectly good copy of the address.
+
+185
+00:08:33.413 --> 00:08:34.523
+Does Verus accept it?
+
+186
+00:08:38.740 --> 00:08:38.890
+No.
+
+187
+00:08:39.780 --> 00:08:41.770
+Borrow of moved value, perm.
+
+188
+00:08:42.687 --> 00:08:46.970
+The token moved into into-inner, and the read through p-two has no
+
+189
+00:08:47.060 --> 00:08:48.010
+token to show.
+
+190
+00:08:48.900 --> 00:08:51.090
+Copying the pointer copies the address.
+
+191
+00:08:51.700 --> 00:08:54.570
+It doesn't copy the key, and there's only ever one.
+
+192
+00:08:55.220 --> 00:08:58.330
+So the classic pointer bugs become errors you already know.
+
+193
+00:08:59.540 --> 00:09:02.330
+Use after free is a borrow of a moved value.
+
+194
+00:09:03.140 --> 00:09:05.210
+Double free is a use of a moved value:
+
+195
+00:09:05.860 --> 00:09:07.130
+the first free took the token.
+
+196
+00:09:07.860 --> 00:09:11.450
+And reading one pointer with another's token fails read's precondition.
+
+197
+00:09:12.900 --> 00:09:18.490
+For general raw pointers, V-S-T-D's raw pointer module uses the same idea,
+
+198
+00:09:19.220 --> 00:09:21.450
+with more detail about how real pointers work.
+
+199
+00:09:23.900 --> 00:09:25.970
+To share a key, lock it in a box.
+
+200
+00:09:27.020 --> 00:09:29.810
+An invariant is a tracked object that owns a value,
+
+201
+00:09:30.540 --> 00:09:33.010
+here a cell's token, together with a rule:
+
+202
+00:09:33.620 --> 00:09:35.170
+the cell holds an even number.
+
+203
+00:09:36.060 --> 00:09:38.370
+add-two opens it with open local invariant,
+
+204
+00:09:39.100 --> 00:09:40.210
+and for the length of the block,
+
+205
+00:09:40.620 --> 00:09:41.330
+it holds the token.
+
+206
+00:09:42.140 --> 00:09:44.370
+It takes the four out, and puts six back.
+
+207
+00:09:45.180 --> 00:09:47.250
+When the block ends, the token goes back,
+
+208
+00:09:47.620 --> 00:09:49.010
+and Verus checks the rule again.
+
+209
+00:09:49.820 --> 00:09:51.490
+Anyone may borrow the key for a moment,
+
+210
+00:09:51.900 --> 00:09:54.050
+as long as the rule holds when they give it back.
+
+211
+00:09:54.700 --> 00:09:58.610
+And that's all an Inv-Cell is: a P-Cell whose key is locked
+
+212
+00:09:58.740 --> 00:10:01.490
+in an invariant, written and verified in V-S-T-D.
+
+213
+00:10:03.100 --> 00:10:04.050
+Now two threads.
+
+214
+00:10:04.940 --> 00:10:08.210
+Shared holds an atomic integer, a P-Atomic U-sixty-four,
+
+215
+00:10:09.500 --> 00:10:12.090
+and an atomic invariant that owns its token,
+
+216
+00:10:12.500 --> 00:10:16.370
+a Permission U-sixty-four, with the rule: the value is even.
+
+217
+00:10:17.260 --> 00:10:19.010
+Both threads hold an Arc to it.
+
+218
+00:10:19.500 --> 00:10:22.770
+Each thread opens the invariant around one fetch-add of two,
+
+219
+00:10:23.180 --> 00:10:23.970
+and closes it.
+
+220
+00:10:24.540 --> 00:10:24.690
+Verified.
+
+221
+00:10:25.740 --> 00:10:28.570
+Make it a local invariant, and Rust itself refuses:
+
+222
+00:10:29.580 --> 00:10:31.450
+cannot be shared between threads safely.
+
+223
+00:10:32.260 --> 00:10:34.450
+A local invariant belongs to one thread.
+
+224
+00:10:35.140 --> 00:10:38.050
+An atomic one can be shared, and that costs something.
+
+225
+00:10:39.267 --> 00:10:40.537
+What does sharing cost?
+
+226
+00:10:41.507 --> 00:10:44.617
+Put two stores inside one atomic invariant block:
+
+227
+00:10:45.427 --> 00:10:46.537
+two, then four.
+
+228
+00:10:47.427 --> 00:10:52.057
+Both are even, but Verus refuses: no more than one atomic operation.
+
+229
+00:10:52.947 --> 00:10:55.017
+Another thread could look between the two steps,
+
+230
+00:10:55.507 --> 00:10:57.497
+and find the case open and the key gone.
+
+231
+00:10:58.387 --> 00:11:02.337
+So an atomic invariant may be opened only around a single atomic
+
+232
+00:11:02.467 --> 00:11:02.617
+step.
+
+233
+00:11:03.427 --> 00:11:05.204
+And the rule must hold when it closes.
+
+234
+00:11:06.067 --> 00:11:09.817
+Store three, and Verus cannot show the invariant holds at the end
+
+235
+00:11:09.867 --> 00:11:10.217
+of the block.
+
+236
+00:11:11.107 --> 00:11:14.857
+One atomic step means a function marked with the verifier atomic attribute.
+
+237
+00:11:15.907 --> 00:11:21.097
+Every P-Atomic U-sixty-four operation is one, and each takes the Permission U-sixty-four
+
+238
+00:11:21.827 --> 00:11:21.977
+token.
+
+239
+00:11:24.533 --> 00:11:28.883
+Here's plain Rust: two threads each add one to a shared atomic,
+
+240
+00:11:29.413 --> 00:11:31.083
+then main asserts it's two.
+
+241
+00:11:31.733 --> 00:11:32.843
+It runs, and passes.
+
+242
+00:11:33.733 --> 00:11:35.323
+But that's a test, not a proof.
+
+243
+00:11:36.213 --> 00:11:39.403
+With Verus Sync, you write the protocol down as a little state
+
+244
+00:11:39.573 --> 00:11:39.723
+machine.
+
+245
+00:11:40.533 --> 00:11:43.643
+The shared state: a counter, and a flag per thread.
+
+246
+00:11:44.373 --> 00:11:48.163
+The rule every step must keep: the counter equals the number of
+
+247
+00:11:48.133 --> 00:11:49.003
+flags that are set.
+
+248
+00:11:49.653 --> 00:11:53.483
+And the allowed steps: thread A's step requires its flag unset,
+
+249
+00:11:54.293 --> 00:11:55.723
+adds one, and sets the flag.
+
+250
+00:11:56.533 --> 00:11:58.683
+Verus checks every step keeps the rule.
+
+251
+00:11:59.253 --> 00:12:02.363
+Remove the guard, and the invariant fails on the post state.
+
+252
+00:12:03.013 --> 00:12:05.083
+Without it, one thread could count twice.
+
+253
+00:12:06.300 --> 00:12:10.290
+The state machine is tokenized: each field becomes a token of its
+
+254
+00:12:10.300 --> 00:12:10.450
+own.
+
+255
+00:12:11.100 --> 00:12:12.690
+Initialize hands out three.
+
+256
+00:12:13.420 --> 00:12:15.570
+The counter token goes into the atomic's invariant,
+
+257
+00:12:16.300 --> 00:12:17.890
+and each thread gets its own flag.
+
+258
+00:12:18.700 --> 00:12:22.210
+In each thread, one atomic with ghost step does the real fetch-add
+
+259
+00:12:22.940 --> 00:12:25.330
+and, in the same step, the ghost transition:
+
+260
+00:12:25.980 --> 00:12:29.010
+the flag flips to true, and the counter goes up by one.
+
+261
+00:12:29.660 --> 00:12:32.130
+When the threads are joined, they hand their tokens back.
+
+262
+00:12:32.860 --> 00:12:35.410
+finalize takes all three, and gives you the total:
+
+263
+00:12:36.060 --> 00:12:36.930
+x is two.
+
+264
+00:12:37.580 --> 00:12:39.730
+Leave out finalize, and the assert fails.
+
+265
+00:12:40.700 --> 00:12:42.050
+The tokens carry the fact.
+
+266
+00:12:42.780 --> 00:12:45.490
+Each thread holds the key to its own part of the protocol.
+
+267
+00:12:48.267 --> 00:12:49.217
+One gap is left.
+
+268
+00:12:50.027 --> 00:12:52.737
+Here's a classic lock-free increment in plain Rust.
+
+269
+00:12:53.547 --> 00:12:57.697
+Load the value, then try a compare-exchange from old to old plus
+
+270
+00:12:57.947 --> 00:13:00.297
+one, again and again until it succeeds,
+
+271
+00:13:01.027 --> 00:13:02.097
+and return the old value.
+
+272
+00:13:02.907 --> 00:13:04.737
+And reset, which stores zero.
+
+273
+00:13:05.707 --> 00:13:08.017
+One call of increment is several atomic steps,
+
+274
+00:13:08.587 --> 00:13:10.097
+with other threads acting in between.
+
+275
+00:13:10.747 --> 00:13:13.857
+Yet from outside it behaves like one atomic plus one.
+
+276
+00:13:14.587 --> 00:13:17.937
+Verified the ordinary way, holding the counter's token the whole time,
+
+277
+00:13:18.427 --> 00:13:18.937
+it's fine.
+
+278
+00:13:19.547 --> 00:13:21.857
+But if that token is shared in an atomic invariant,
+
+279
+00:13:22.667 --> 00:13:24.257
+you can't call it inside the block:
+
+280
+00:13:24.987 --> 00:13:25.977
+non-atomic here.
+
+281
+00:13:26.587 --> 00:13:29.697
+We need increment to promise that only one of its steps matters.
+
+282
+00:13:30.507 --> 00:13:31.617
+That's logical atomicity.
+
+283
+00:13:32.667 --> 00:13:33.537
+It's marked experimental.
+
+284
+00:13:35.167 --> 00:13:38.597
+Step one of the proof: find the moment the change happens.
+
+285
+00:13:39.487 --> 00:13:42.277
+For increment, it's the compare-exchange that succeeds:
+
+286
+00:13:43.207 --> 00:13:44.357
+the linearization point.
+
+287
+00:13:45.167 --> 00:13:47.077
+Every step before it only looked.
+
+288
+00:13:47.967 --> 00:13:49.077
+Now there are four moments.
+
+289
+00:13:49.967 --> 00:13:51.877
+The function's precondition, at entry.
+
+290
+00:13:52.607 --> 00:13:55.877
+The atomic precondition, just before the linearization point.
+
+291
+00:13:56.447 --> 00:13:58.517
+The atomic postcondition, just after.
+
+292
+00:13:59.087 --> 00:14:01.517
+And the function's postcondition, at return.
+
+293
+00:14:02.287 --> 00:14:04.957
+The ordinary contract talks about entry and return.
+
+294
+00:14:05.607 --> 00:14:08.677
+The atomic contract talks about the instant the change happens.
+
+295
+00:14:09.727 --> 00:14:12.837
+reset has only one step, so it's atomic for real.
+
+296
+00:14:13.567 --> 00:14:15.637
+Just mark it with the verifier atomic attribute.
+
+297
+00:14:16.867 --> 00:14:18.617
+How does a function make that promise?
+
+298
+00:14:19.427 --> 00:14:22.297
+With a tracked ghost object called an atomic update.
+
+299
+00:14:23.187 --> 00:14:24.537
+Think of it as a sealed envelope.
+
+300
+00:14:25.427 --> 00:14:27.497
+The caller builds it and passes it in.
+
+301
+00:14:28.067 --> 00:14:30.137
+Inside is the key to the shared state,
+
+302
+00:14:30.907 --> 00:14:31.977
+here the Permission U-sixty-four.
+
+303
+00:14:33.267 --> 00:14:36.297
+The function may open it only around one atomic step.
+
+304
+00:14:37.027 --> 00:14:39.457
+At the first load, and at each failed compare-exchange,
+
+305
+00:14:40.547 --> 00:14:42.457
+it opens the envelope, looks at the key,
+
+306
+00:14:42.827 --> 00:14:44.337
+and seals it again, unchanged.
+
+307
+00:14:45.187 --> 00:14:47.577
+That's an abort, and the envelope comes back.
+
+308
+00:14:48.227 --> 00:14:51.817
+At the linearization point, it uses the key for its one real
+
+309
+00:14:51.987 --> 00:14:53.817
+step, and seals the result in.
+
+310
+00:14:54.387 --> 00:14:56.617
+That's a commit, and the envelope is gone.
+
+311
+00:14:57.307 --> 00:15:00.217
+An envelope can even go to another thread through an atomic invariant,
+
+312
+00:15:00.987 --> 00:15:02.377
+to be committed there on your behalf.
+
+313
+00:15:03.187 --> 00:15:04.057
+That's called helping.
+
+314
+00:15:06.667 --> 00:15:09.297
+Here's reset, written with logical atomicity.
+
+315
+00:15:10.827 --> 00:15:13.297
+Beside its signature sits an atomically block:
+
+316
+00:15:14.027 --> 00:15:14.737
+a second contract.
+
+317
+00:15:15.787 --> 00:15:20.657
+Its input, perm, and output, commit, are the key going in and
+
+318
+00:15:20.667 --> 00:15:21.217
+coming out.
+
+319
+00:15:21.867 --> 00:15:24.977
+The atomic ensures says the key comes out holding zero.
+
+320
+00:15:25.867 --> 00:15:29.617
+The body opens the atomic update with try open atomic update:
+
+321
+00:15:30.427 --> 00:15:32.457
+the key comes out, it stores zero,
+
+322
+00:15:32.867 --> 00:15:35.177
+and the key goes back in, wrapped in Commit.
+
+323
+00:15:35.867 --> 00:15:36.017
+Verified.
+
+324
+00:15:37.147 --> 00:15:40.257
+The masks, any and none, are the most general choice.
+
+325
+00:15:41.307 --> 00:15:42.497
+Three ways to get it wrong.
+
+326
+00:15:43.387 --> 00:15:45.937
+Never open it, and the atomic update doesn't resolve:
+
+327
+00:15:46.707 --> 00:15:50.177
+the function must reach its linearization point before it returns.
+
+328
+00:15:51.067 --> 00:15:54.737
+Store one instead of zero, and the atomic postcondition fails.
+
+329
+00:15:55.707 --> 00:15:58.097
+Open it twice, and it's use of moved value.
+
+330
+00:15:58.987 --> 00:16:00.737
+The atomic update is tracked too.
+
+331
+00:16:01.387 --> 00:16:02.977
+Once committed, it's gone.
+
+332
+00:16:03.967 --> 00:16:07.117
+increment's promise is richer, because it can abort.
+
+333
+00:16:07.727 --> 00:16:08.997
+Its output is a Result.
+
+334
+00:16:10.047 --> 00:16:13.797
+Error is an abort: the key comes back exactly as it went
+
+335
+00:16:13.887 --> 00:16:14.037
+in.
+
+336
+00:16:14.607 --> 00:16:15.917
+Looked, didn't touch.
+
+337
+00:16:16.607 --> 00:16:20.197
+Okay is a commit: the key comes back with the value one
+
+338
+00:16:20.287 --> 00:16:21.797
+higher, wrapping at the top.
+
+339
+00:16:22.447 --> 00:16:25.157
+And the ordinary ensures says what it returns:
+
+340
+00:16:25.807 --> 00:16:27.877
+the value the key held at the moment it committed.
+
+341
+00:16:28.887 --> 00:16:31.397
+Error also carries an Open Invariant Credit,
+
+342
+00:16:31.967 --> 00:16:34.037
+handed back to the caller on every abort.
+
+343
+00:16:35.000 --> 00:16:35.630
+Here's the proof.
+
+344
+00:16:36.520 --> 00:16:39.550
+The body first opens the atomic update for the initial load.
+
+345
+00:16:40.200 --> 00:16:42.350
+It reads the value, and returns Error:
+
+346
+00:16:42.880 --> 00:16:45.230
+an abort, handing back the key and a credit.
+
+347
+00:16:45.960 --> 00:16:48.110
+tracked unwrap error recovers the envelope.
+
+348
+00:16:49.080 --> 00:16:49.710
+Then the loop.
+
+349
+00:16:50.360 --> 00:16:53.390
+Each lap opens the update around exactly one compare-exchange.
+
+350
+00:16:54.760 --> 00:16:57.590
+If it succeeded, return Okay: commit.
+
+351
+00:16:58.040 --> 00:17:02.110
+If it failed, return Error: abort, take the envelope back,
+
+352
+00:17:02.320 --> 00:17:03.710
+and try again with the new value.
+
+353
+00:17:04.440 --> 00:17:07.550
+So a call runs abort, abort, perhaps more,
+
+354
+00:17:07.960 --> 00:17:09.310
+and finally one commit.
+
+355
+00:17:10.040 --> 00:17:10.190
+Verified.
+
+356
+00:17:11.320 --> 00:17:15.030
+The loop needs two attributes: one allows it to run without a
+
+357
+00:17:15.080 --> 00:17:17.470
+decreases clause, since it may retry forever,
+
+358
+00:17:18.200 --> 00:17:19.710
+and one turns off loop isolation.
+
+359
+00:17:21.267 --> 00:17:21.737
+Your turn.
+
+360
+00:17:22.467 --> 00:17:24.217
+Here's an increment that skips the loop.
+
+361
+00:17:24.867 --> 00:17:26.457
+It does the initial load and aborts,
+
+362
+00:17:27.027 --> 00:17:27.337
+as before.
+
+363
+00:17:28.227 --> 00:17:31.097
+Then it tries the compare-exchange once, and commits,
+
+364
+00:17:31.827 --> 00:17:32.217
+whatever happened.
+
+365
+00:17:33.027 --> 00:17:33.497
+Does it verify?
+
+366
+00:17:38.090 --> 00:17:38.240
+No.
+
+367
+00:17:38.970 --> 00:17:39.440
+Two errors.
+
+368
+00:17:40.210 --> 00:17:43.800
+The atomic postcondition fails at the end of the second block.
+
+369
+00:17:44.143 --> 00:17:47.200
+And the function's own postcondition, out equals the value,
+
+370
+00:17:47.770 --> 00:17:48.400
+fails too.
+
+371
+00:17:49.700 --> 00:17:51.290
+Split the one try in two.
+
+372
+00:17:52.100 --> 00:17:56.170
+If the compare-exchange succeeds, the value goes from three to four,
+
+373
+00:17:56.540 --> 00:17:58.730
+and the commit's promise, one higher, holds.
+
+374
+00:17:59.780 --> 00:18:01.610
+But suppose another thread got in first.
+
+375
+00:18:02.420 --> 00:18:05.050
+We loaded six, the other thread made it seven,
+
+376
+00:18:05.620 --> 00:18:08.890
+so our compare-exchange fails, and the value stays seven.
+
+377
+00:18:09.620 --> 00:18:11.210
+Committing claims it's now eight.
+
+378
+00:18:11.860 --> 00:18:12.170
+It isn't.
+
+379
+00:18:12.900 --> 00:18:15.130
+Committing is a claim that this was the step.
+
+380
+00:18:15.700 --> 00:18:18.170
+When it wasn't, you have to abort and try again,
+
+381
+00:18:18.980 --> 00:18:19.770
+and that's the loop.
+
+382
+00:18:20.420 --> 00:18:22.490
+Commit on success and abort on failure,
+
+383
+00:18:23.220 --> 00:18:25.810
+but with no loop, and the atomic update never resolves.
+
+384
+00:18:26.660 --> 00:18:28.490
+Abort, and you still owe a commit.
+
+385
+00:18:31.100 --> 00:18:34.610
+Now the caller's side, with a caller that owns the key outright.
+
+386
+00:18:35.500 --> 00:18:38.210
+To call reset, you write reset of var,
+
+387
+00:18:38.700 --> 00:18:41.250
+atomically, and a block with an update function.
+
+388
+00:18:41.980 --> 00:18:45.650
+The block builds the atomic update, and update stands for the moment
+
+389
+00:18:45.860 --> 00:18:47.010
+the library opens it.
+
+390
+00:18:47.500 --> 00:18:50.450
+The key goes in, and Commit's get hands it back,
+
+391
+00:18:50.860 --> 00:18:51.250
+holding zero.
+
+392
+00:18:51.980 --> 00:18:55.250
+increment can abort, so its call is an atomically loop.
+
+393
+00:18:55.820 --> 00:18:57.650
+Each abort hands the key back unchanged,
+
+394
+00:18:58.540 --> 00:19:00.290
+which is what the loop invariant says.
+
+395
+00:19:00.780 --> 00:19:02.690
+The commit hands it back holding four,
+
+396
+00:19:03.140 --> 00:19:04.290
+and the caller breaks out.
+
+397
+00:19:04.860 --> 00:19:08.210
+Drop the loop, and Verus cannot show the atomic update was committed.
+
+398
+00:19:08.940 --> 00:19:11.650
+As its help line says: if the update can abort,
+
+399
+00:19:12.300 --> 00:19:13.490
+use atomically loop.
+
+400
+00:19:14.467 --> 00:19:15.657
+Now the key is shared.
+
+401
+00:19:16.467 --> 00:19:18.777
+The counter's token lives in an atomic invariant,
+
+402
+00:19:19.707 --> 00:19:22.377
+whose rule only says it's the token for this variable.
+
+403
+00:19:23.347 --> 00:19:28.137
+Inside the atomically loop, the caller opens the invariant around exactly one
+
+404
+00:19:28.307 --> 00:19:30.857
+thing: update, the library's step.
+
+405
+00:19:31.587 --> 00:19:33.977
+On an abort, it keeps the credit handed back,
+
+406
+00:19:34.267 --> 00:19:36.097
+for the next lap; on a commit,
+
+407
+00:19:36.547 --> 00:19:38.377
+there's no spare, and the loop breaks.
+
+408
+00:19:39.267 --> 00:19:39.417
+Verified.
+
+409
+00:19:40.547 --> 00:19:43.337
+Before, the case couldn't stay open across four steps.
+
+410
+00:19:44.147 --> 00:19:46.057
+Now it opens for one step at a time,
+
+411
+00:19:46.627 --> 00:19:49.177
+and only the step that commits changes anything.
+
+412
+00:19:50.167 --> 00:19:50.957
+One last detail.
+
+413
+00:19:51.927 --> 00:19:55.917
+The atomically block is proof code, and opening an invariant in proof
+
+414
+00:19:56.167 --> 00:19:57.037
+code costs a credit.
+
+415
+00:19:57.927 --> 00:19:58.957
+Think of it as a coin.
+
+416
+00:19:59.847 --> 00:20:02.797
+For reset, the caller buys one coin before the call,
+
+417
+00:20:03.207 --> 00:20:03.997
+and spends it once.
+
+418
+00:20:04.887 --> 00:20:08.557
+increment's loop might go round forever, so you can't mint coins inside
+
+419
+00:20:08.887 --> 00:20:13.117
+it: creating an invariant credit in potentially unbounded ghost code.
+
+420
+00:20:13.927 --> 00:20:16.477
+Instead, every abort pays a coin back,
+
+421
+00:20:17.047 --> 00:20:20.677
+the second half of increment's Error, and that coin funds the next
+
+422
+00:20:20.727 --> 00:20:20.877
+lap.
+
+423
+00:20:21.807 --> 00:20:24.357
+Ignore it, and the next lap has nothing to pay with:
+
+424
+00:20:24.807 --> 00:20:26.637
+use of moved value, credit.
+
+425
+00:20:27.607 --> 00:20:29.277
+That's what the credit in Error was for:
+
+426
+00:20:29.887 --> 00:20:30.157
+a refund.
+
+427
+00:20:32.867 --> 00:20:33.417
+To sum up.
+
+428
+00:20:33.907 --> 00:20:35.257
+A cell is its identity.
+
+429
+00:20:35.887 --> 00:20:40.446
+Through a shared reference, its contents may be anything its invariant allows.
+
+430
+00:20:40.934 --> 00:20:43.897
+The data and the right to touch it travel separately.
+
+431
+00:20:44.419 --> 00:20:47.417
+A P-Cell or P-pointer is an address;
+
+432
+00:20:47.907 --> 00:20:51.817
+a tracked Points-To token holds the permission and the contents.
+
+433
+00:20:52.227 --> 00:20:54.817
+Share a key by locking it in an invariant:
+
+434
+00:20:55.370 --> 00:20:58.137
+local for one thread, atomic for many,
+
+435
+00:20:58.267 --> 00:21:00.177
+opened for one atomic step.
+
+436
+00:21:00.467 --> 00:21:04.057
+Verus Sync splits a whole protocol into keys.
+
+437
+00:21:04.867 --> 00:21:09.337
+And with logical atomicity, many steps promise one linearization point,
+
+438
+00:21:09.827 --> 00:21:11.977
+through an atomic update that commits once.
+
+439
+00:21:12.787 --> 00:21:16.137
+An invariant on what a data structure may hold is the heart
+
+440
+00:21:16.307 --> 00:21:19.977
+of verifying one, whether it's a cell or a whole search tree.
+

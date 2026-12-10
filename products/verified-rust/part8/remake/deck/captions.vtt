@@ -1,0 +1,1698 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:01.630
+Here's a small Verus file.
+
+2
+00:00:02.440 --> 00:00:04.990
+fib impl computes Fibonacci numbers with a loop,
+
+3
+00:00:05.520 --> 00:00:09.230
+and its contract says the result equals the spec function fib of
+
+4
+00:00:09.320 --> 00:00:09.470
+n.
+
+5
+00:00:10.280 --> 00:00:12.830
+main asserts that fib impl of ten is fifty-five.
+
+6
+00:00:13.960 --> 00:00:16.910
+Verus checks it: two verified, zero errors.
+
+7
+00:00:17.720 --> 00:00:19.230
+Now compile it and run it.
+
+8
+00:00:19.720 --> 00:00:20.430
+It prints eighty-nine.
+
+9
+00:00:21.400 --> 00:00:21.550
+Verified.
+
+10
+00:00:22.520 --> 00:00:23.070
+And wrong.
+
+11
+00:00:23.880 --> 00:00:27.790
+The bug: less than or equal, so the loop runs one step
+
+12
+00:00:27.960 --> 00:00:28.350
+too far.
+
+13
+00:00:29.160 --> 00:00:32.510
+Verus never read this loop: fib impl is external body,
+
+14
+00:00:32.920 --> 00:00:34.510
+so its contract was taken on trust.
+
+15
+00:00:35.240 --> 00:00:36.270
+The contract was right.
+
+16
+00:00:36.920 --> 00:00:37.710
+The body isn't.
+
+17
+00:00:38.867 --> 00:00:41.417
+Verus will tell you exactly where it took your word.
+
+18
+00:00:42.067 --> 00:00:42.937
+You only have to ask.
+
+19
+00:00:43.667 --> 00:00:47.257
+Run the same file with no-cheating, and it refuses two functions,
+
+20
+00:00:48.067 --> 00:00:51.577
+fib impl and the printer, both marked external body.
+
+21
+00:00:52.467 --> 00:00:53.817
+Picture the crate as a map.
+
+22
+00:00:54.547 --> 00:00:56.697
+Inside the green wall is the verus macro:
+
+23
+00:00:57.427 --> 00:00:58.137
+what Verus checks.
+
+24
+00:00:58.947 --> 00:01:01.257
+Outside is ordinary Rust it never reads.
+
+25
+00:01:02.067 --> 00:01:05.657
+Along the wall sit orange tiles, where Verus takes your word.
+
+26
+00:01:06.467 --> 00:01:09.657
+This video is about that wall: what crosses it,
+
+27
+00:01:09.987 --> 00:01:13.537
+what Verus takes on trust, and how a real project keeps the
+
+28
+00:01:13.507 --> 00:01:15.817
+trusted part small enough to check by hand.
+
+29
+00:01:18.367 --> 00:01:19.717
+Four things to carry in.
+
+30
+00:01:19.887 --> 00:01:21.317
+First, a contract.
+
+31
+00:01:22.447 --> 00:01:24.517
+requires is what a caller must show,
+
+32
+00:01:24.967 --> 00:01:26.077
+and the body may assume.
+
+33
+00:01:26.927 --> 00:01:29.077
+ensures is what the body must show,
+
+34
+00:01:29.527 --> 00:01:30.357
+and the caller gets.
+
+35
+00:01:31.487 --> 00:01:32.837
+Second, three modes.
+
+36
+00:01:33.807 --> 00:01:36.597
+Spec says what's true, proof says why,
+
+37
+00:01:37.167 --> 00:01:38.357
+and exec does the work.
+
+38
+00:01:39.167 --> 00:01:41.557
+Spec and proof are ghost code: checked,
+
+39
+00:01:42.047 --> 00:01:42.357
+then erased.
+
+40
+00:01:43.487 --> 00:01:45.637
+Third, assume isn't checked.
+
+41
+00:01:46.287 --> 00:01:49.797
+Assume false, and even two plus two equals five goes through.
+
+42
+00:01:50.767 --> 00:01:53.397
+Fourth, arithmetic in a spec is mathematics.
+
+43
+00:01:54.447 --> 00:01:56.277
+If a is three and b is five,
+
+44
+00:01:56.927 --> 00:02:01.157
+a minus b is minus two, even when both are u-sixty-four values.
+
+45
+00:02:03.867 --> 00:02:05.297
+Here's that map, larger.
+
+46
+00:02:06.187 --> 00:02:08.497
+The garden is code inside the verus macro.
+
+47
+00:02:09.387 --> 00:02:11.537
+Verus checks this, and only this.
+
+48
+00:02:12.267 --> 00:02:14.017
+The grey land is everything else.
+
+49
+00:02:14.747 --> 00:02:17.777
+Verus never reads it, and promises nothing about it.
+
+50
+00:02:18.267 --> 00:02:21.937
+The orange tiles along the wall are where verified code meets code
+
+51
+00:02:22.187 --> 00:02:23.137
+Verus can't see.
+
+52
+00:02:23.867 --> 00:02:25.857
+Verus has to be told that code exists,
+
+53
+00:02:26.267 --> 00:02:28.337
+and what to assume about it, without proof.
+
+54
+00:02:29.147 --> 00:02:31.297
+Verus checks only code that opts in.
+
+55
+00:02:32.367 --> 00:02:34.597
+Here's fib impl again, with the bug fixed.
+
+56
+00:02:35.407 --> 00:02:38.677
+This loop is correct, but it still carries external body.
+
+57
+00:02:39.527 --> 00:02:42.277
+Take that attribute off, and Verus reads the body.
+
+58
+00:02:42.927 --> 00:02:45.717
+Loops need a decreases clause, so add one.
+
+59
+00:02:46.527 --> 00:02:49.157
+Now two errors: Verus can't prove the postcondition,
+
+60
+00:02:50.087 --> 00:02:51.597
+and it can't rule out overflow.
+
+61
+00:02:52.367 --> 00:02:54.037
+Proving this loop needs loop invariants.
+
+62
+00:02:55.247 --> 00:02:58.917
+External body says: not today, take the contract on trust.
+
+63
+00:02:59.727 --> 00:03:02.757
+Put it back, and it's green, and the program prints fifty-five.
+
+64
+00:03:03.887 --> 00:03:05.557
+Every call is checked against the contract;
+
+65
+00:03:06.287 --> 00:03:07.637
+the body is never read.
+
+66
+00:03:08.533 --> 00:03:11.243
+A second attribute, external, is different.
+
+67
+00:03:12.133 --> 00:03:13.883
+It hides a function from Verus completely,
+
+68
+00:03:14.773 --> 00:03:16.443
+and on its own it adds no assumption.
+
+69
+00:03:17.413 --> 00:03:19.163
+So when main calls log line directly,
+
+70
+00:03:19.893 --> 00:03:22.923
+Verus refuses: it can't use an ignored function.
+
+71
+00:03:23.853 --> 00:03:26.523
+The help line suggests a contract you could vouch for.
+
+72
+00:03:27.013 --> 00:03:28.923
+The usual pattern is a door in the wall.
+
+73
+00:03:29.653 --> 00:03:33.323
+log hello is external body, with a contract you vouch for,
+
+74
+00:03:33.813 --> 00:03:35.723
+and inside, it calls log line.
+
+75
+00:03:36.453 --> 00:03:37.243
+Now main verifies.
+
+76
+00:03:38.373 --> 00:03:41.483
+That's the orange family: assume, external body,
+
+77
+00:03:42.173 --> 00:03:43.883
+assume specification, and axioms.
+
+78
+00:03:46.600 --> 00:03:51.550
+Now the inward direction: verified code calling code you didn't write.
+
+79
+00:03:52.280 --> 00:03:53.310
+One way is a wrapper.
+
+80
+00:03:54.120 --> 00:03:57.710
+wrapper swap is external body, calls standard mem swap,
+
+81
+00:03:58.120 --> 00:03:59.070
+and promises the swap.
+
+82
+00:03:59.720 --> 00:04:02.830
+The catch: every caller has to use the wrapper's name.
+
+83
+00:04:03.560 --> 00:04:07.910
+assume specification attaches the same contract to standard mem swap itself.
+
+84
+00:04:08.680 --> 00:04:10.030
+No body, just the contract.
+
+85
+00:04:10.920 --> 00:04:13.390
+Now the name everyone already uses just works.
+
+86
+00:04:14.200 --> 00:04:16.190
+Type this in, though, and Verus says:
+
+87
+00:04:16.680 --> 00:04:17.430
+duplicate specification.
+
+88
+00:04:18.680 --> 00:04:20.830
+V-S-T-D already has this one.
+
+89
+00:04:21.480 --> 00:04:24.830
+V-S-T-D ships hundreds of these labels for the standard library,
+
+90
+00:04:25.480 --> 00:04:26.830
+and every one is orange.
+
+91
+00:04:28.067 --> 00:04:29.097
+What if there's no label?
+
+92
+00:04:29.907 --> 00:04:31.497
+Call abs diff on a u-sixty-four.
+
+93
+00:04:32.787 --> 00:04:34.777
+V-S-T-D has no spec for it.
+
+94
+00:04:35.267 --> 00:04:38.897
+Verus says it's not supported, and tells you exactly what to add:
+
+95
+00:04:39.387 --> 00:04:43.497
+an assume specification, with the signature filled in and the contract left
+
+96
+00:04:43.587 --> 00:04:43.737
+empty.
+
+97
+00:04:44.547 --> 00:04:47.977
+So fill it in: a minus b if a is at least
+
+98
+00:04:48.147 --> 00:04:50.137
+b, and b minus a otherwise.
+
+99
+00:04:51.107 --> 00:04:53.177
+Now asserting that d is two verifies.
+
+100
+00:04:54.227 --> 00:04:56.297
+What goes into the ensures is up to you,
+
+101
+00:04:56.707 --> 00:04:58.297
+and Verus will never check it.
+
+102
+00:04:59.200 --> 00:04:59.990
+Here's one to try.
+
+103
+00:05:00.800 --> 00:05:02.950
+Someone wrote the abs diff label in a hurry:
+
+104
+00:05:03.760 --> 00:05:05.670
+r equals a minus b.
+
+105
+00:05:06.240 --> 00:05:08.470
+That's right when a is at least b.
+
+106
+00:05:09.120 --> 00:05:10.070
+It forgot the other case.
+
+107
+00:05:10.960 --> 00:05:13.110
+Then main calls three abs diff five,
+
+108
+00:05:13.600 --> 00:05:14.390
+and asserts false.
+
+109
+00:05:15.280 --> 00:05:16.630
+Does assert false verify?
+
+110
+00:05:21.247 --> 00:05:21.557
+It does.
+
+111
+00:05:22.447 --> 00:05:24.277
+One verified, zero errors.
+
+112
+00:05:25.087 --> 00:05:26.117
+Verus proved false.
+
+113
+00:05:27.567 --> 00:05:27.717
+Why?
+
+114
+00:05:28.527 --> 00:05:29.557
+Put the numbers on a line.
+
+115
+00:05:30.287 --> 00:05:32.517
+In a spec, a minus b is mathematics:
+
+116
+00:05:33.607 --> 00:05:35.397
+three minus five is minus two.
+
+117
+00:05:36.047 --> 00:05:38.277
+So the label says r is minus two.
+
+118
+00:05:39.007 --> 00:05:43.237
+But r is a u-sixty-four, and no u-sixty-four is minus two.
+
+119
+00:05:44.047 --> 00:05:47.797
+Verus has been told something impossible, and from an impossible fact,
+
+120
+00:05:48.287 --> 00:05:48.917
+anything follows.
+
+121
+00:05:49.647 --> 00:05:50.277
+False included.
+
+122
+00:05:51.327 --> 00:05:52.197
+And it hides.
+
+123
+00:05:53.247 --> 00:05:55.837
+Five abs diff three is two, verified,
+
+124
+00:05:56.207 --> 00:05:57.157
+just as you'd test it.
+
+125
+00:05:57.647 --> 00:05:59.877
+Three abs diff five equals a thousand?
+
+126
+00:06:00.607 --> 00:06:01.157
+Also verified.
+
+127
+00:06:01.967 --> 00:06:03.237
+Run it, and it prints two.
+
+128
+00:06:04.047 --> 00:06:06.517
+A wrong trusted spec doesn't fail loudly.
+
+129
+00:06:07.247 --> 00:06:08.837
+It makes wrong things provable.
+
+130
+00:06:11.633 --> 00:06:12.983
+Types cross the wall too.
+
+131
+00:06:13.793 --> 00:06:17.383
+Point is an ordinary struct, declared outside the verus macro,
+
+132
+00:06:18.113 --> 00:06:20.063
+and get x reads its x field.
+
+133
+00:06:20.753 --> 00:06:24.663
+Verus refuses: it can't use Point, because it's declared outside.
+
+134
+00:06:25.793 --> 00:06:28.103
+Two lines: an external type specification.
+
+135
+00:06:29.313 --> 00:06:33.023
+The name, Ex Point, is arbitrary and never used again.
+
+136
+00:06:33.633 --> 00:06:35.943
+It makes Verus aware of Point and its fields.
+
+137
+00:06:36.833 --> 00:06:37.543
+Now it verifies.
+
+138
+00:06:38.593 --> 00:06:41.223
+Add external body to it, and Point becomes opaque:
+
+139
+00:06:41.953 --> 00:06:44.823
+its fields are hidden, and p dot x is an error.
+
+140
+00:06:45.473 --> 00:06:48.423
+And Verus assumes every type's destructor can't panic.
+
+141
+00:06:49.073 --> 00:06:51.063
+With an outside type, that's on you.
+
+142
+00:06:52.133 --> 00:06:53.403
+Traits are the same story.
+
+143
+00:06:54.373 --> 00:06:57.723
+Shape is an outside trait, and at least three is a generic
+
+144
+00:06:58.053 --> 00:06:59.163
+function that calls sides.
+
+145
+00:07:00.213 --> 00:07:03.603
+Verus knows nothing about sides, so the call isn't supported.
+
+146
+00:07:04.373 --> 00:07:07.563
+An external trait specification names the trait it's for,
+
+147
+00:07:07.813 --> 00:07:11.003
+and gives sides a contract: n is at least three.
+
+148
+00:07:11.813 --> 00:07:12.843
+Now the assert verifies.
+
+149
+00:07:13.973 --> 00:07:15.483
+But look at what that promise covers.
+
+150
+00:07:16.373 --> 00:07:20.843
+It binds every implementation of Shape, including ones Verus will never see.
+
+151
+00:07:21.613 --> 00:07:23.563
+That comes back from the other side of the wall.
+
+152
+00:07:26.100 --> 00:07:30.330
+Now the other direction: unverified code calling verified code.
+
+153
+00:07:31.140 --> 00:07:32.490
+First, memory safety.
+
+154
+00:07:33.380 --> 00:07:37.050
+In Rust, indexing past the end of a vector can't read garbage.
+
+155
+00:07:37.940 --> 00:07:40.170
+The index checks every time, and panics.
+
+156
+00:07:41.060 --> 00:07:43.530
+A safe API has to survive any caller.
+
+157
+00:07:44.500 --> 00:07:45.490
+Verus works differently.
+
+158
+00:07:46.420 --> 00:07:49.930
+Here's get, with a contract: i must be less than the length.
+
+159
+00:07:50.660 --> 00:07:53.850
+Inside is an unchecked read, with no run-time check.
+
+160
+00:07:54.420 --> 00:07:58.050
+A verified caller that asks for index five doesn't get past the
+
+161
+00:07:58.020 --> 00:08:00.250
+contract: precondition not satisfied.
+
+162
+00:08:01.700 --> 00:08:06.090
+Now move main outside the wall, into ordinary Rust that Verus never
+
+163
+00:08:06.260 --> 00:08:06.410
+reads.
+
+164
+00:08:07.460 --> 00:08:10.410
+Verus says zero verified, zero errors.
+
+165
+00:08:11.220 --> 00:08:13.850
+get is trusted, and main was never read,
+
+166
+00:08:14.260 --> 00:08:15.130
+so nothing was checked.
+
+167
+00:08:15.860 --> 00:08:16.250
+Run it.
+
+168
+00:08:16.820 --> 00:08:18.090
+The first call prints twenty.
+
+169
+00:08:18.820 --> 00:08:20.250
+The second depends on the build.
+
+170
+00:08:20.980 --> 00:08:24.170
+A default build trips an optional undefined-behaviour check,
+
+171
+00:08:24.460 --> 00:08:24.730
+and aborts.
+
+172
+00:08:25.620 --> 00:08:30.010
+With debug assertions off, it prints a fourteen-digit number from beyond the
+
+173
+00:08:29.940 --> 00:08:30.090
+vector.
+
+174
+00:08:30.900 --> 00:08:33.570
+Optimized, it dies with no message at all.
+
+175
+00:08:34.180 --> 00:08:37.290
+The contract was never checked, because the caller was never verified.
+
+176
+00:08:38.420 --> 00:08:42.570
+Memory safety comes from verification, on both sides of every call.
+
+177
+00:08:43.700 --> 00:08:45.930
+And here's that trait promise, coming back.
+
+178
+00:08:46.660 --> 00:08:50.730
+Digit is a verified trait: digit promises a value under ten,
+
+179
+00:08:51.380 --> 00:08:54.170
+and spread divides a hundred by ten minus d.
+
+180
+00:08:54.900 --> 00:08:58.010
+Verus proves it: ten minus d is never zero.
+
+181
+00:08:58.900 --> 00:09:01.850
+Out in the grey land, an impl of Digit for Ten returns
+
+182
+00:09:02.260 --> 00:09:02.410
+ten.
+
+183
+00:09:03.140 --> 00:09:04.490
+Verus never sees it.
+
+184
+00:09:05.060 --> 00:09:07.050
+Run it: attempt to divide by zero,
+
+185
+00:09:07.540 --> 00:09:08.970
+at a line Verus proved safe.
+
+186
+00:09:09.700 --> 00:09:11.850
+Inside the wall, Verus would have caught it:
+
+187
+00:09:12.260 --> 00:09:13.450
+postcondition not satisfied.
+
+188
+00:09:14.580 --> 00:09:16.890
+So an unverified caller owes you two things:
+
+189
+00:09:17.700 --> 00:09:21.930
+every requires on what it calls, and every ensures on every trait
+
+190
+00:09:22.100 --> 00:09:23.050
+it implements for you.
+
+191
+00:09:25.367 --> 00:09:29.437
+Here's average, with a precondition: count must not be zero.
+
+192
+00:09:30.247 --> 00:09:30.557
+It verifies.
+
+193
+00:09:31.687 --> 00:09:36.637
+An experimental flag, check API safety, asks exactly this question,
+
+194
+00:09:37.167 --> 00:09:40.157
+and reports a safe API violation: safe,
+
+195
+00:09:40.807 --> 00:09:44.077
+unverified code could call average without meeting the precondition.
+
+196
+00:09:45.287 --> 00:09:47.917
+The fix is to move the precondition into the promise.
+
+197
+00:09:48.807 --> 00:09:52.477
+Return an Option: Some of the average if count isn't zero,
+
+198
+00:09:53.127 --> 00:09:54.157
+None if it is.
+
+199
+00:09:54.727 --> 00:09:56.957
+It verifies, and the API check passes.
+
+200
+00:09:58.087 --> 00:10:01.597
+A precondition is a gate you can't guard from outside the wall.
+
+201
+00:10:02.247 --> 00:10:04.317
+An implication is a promise you keep,
+
+202
+00:10:04.807 --> 00:10:05.757
+whatever comes in.
+
+203
+00:10:06.733 --> 00:10:08.723
+A second move gives you a fast path.
+
+204
+00:10:09.453 --> 00:10:11.283
+Keep the precondition on an inner function,
+
+205
+00:10:11.773 --> 00:10:12.563
+and mark it unsafe.
+
+206
+00:10:13.573 --> 00:10:17.683
+The safe average checks count first, then calls it inside an unsafe
+
+207
+00:10:18.013 --> 00:10:18.163
+block.
+
+208
+00:10:18.893 --> 00:10:21.283
+Both verify, and the API check passes:
+
+209
+00:10:22.173 --> 00:10:24.403
+the public, safe function has no precondition.
+
+210
+00:10:25.533 --> 00:10:27.603
+Delete the check, and Verus catches it:
+
+211
+00:10:28.053 --> 00:10:29.283
+precondition not satisfied.
+
+212
+00:10:30.333 --> 00:10:33.923
+Verus checks the unsafe function's promise for every verified caller,
+
+213
+00:10:34.493 --> 00:10:36.523
+and the keyword warns everyone else.
+
+214
+00:10:37.213 --> 00:10:38.563
+Trait promises count too.
+
+215
+00:10:39.293 --> 00:10:42.883
+On the Digit trait, the check reports that safe code could implement
+
+216
+00:10:43.053 --> 00:10:44.563
+digit without meeting its ensures.
+
+217
+00:10:45.933 --> 00:10:48.083
+Drop crosses the wall without being called:
+
+218
+00:10:48.893 --> 00:10:50.883
+it runs wherever a value leaves scope.
+
+219
+00:10:51.773 --> 00:10:55.763
+So Verus treats every drop as opening no invariants and never unwinding,
+
+220
+00:10:56.733 --> 00:10:58.723
+and a verified Drop must say both.
+
+221
+00:10:59.613 --> 00:11:03.763
+A plain drop is rejected: it must be marked opens invariants none.
+
+222
+00:11:04.653 --> 00:11:07.523
+Add that, and it must be marked no unwind too.
+
+223
+00:11:08.333 --> 00:11:11.523
+Add both and call a helper, and the helper is the problem:
+
+224
+00:11:12.253 --> 00:11:14.083
+it might unwind, or open invariants.
+
+225
+00:11:15.133 --> 00:11:16.883
+Mark the helper too, and it verifies.
+
+226
+00:11:18.013 --> 00:11:20.403
+An unverified Drop must keep the same promise,
+
+227
+00:11:21.213 --> 00:11:21.363
+unchecked.
+
+228
+00:11:22.093 --> 00:11:25.203
+So don't fill a generic with a type whose destructor might panic.
+
+229
+00:11:27.833 --> 00:11:28.463
+Back to the map.
+
+230
+00:11:29.113 --> 00:11:32.063
+With no-cheating, every orange tile is an error,
+
+231
+00:11:32.553 --> 00:11:34.303
+unless it's in code marked as trusted.
+
+232
+00:11:35.113 --> 00:11:37.023
+It rejects assume and admit.
+
+233
+00:11:37.913 --> 00:11:41.143
+External body on any function, axioms included.
+
+234
+00:11:41.753 --> 00:11:44.703
+Assume specification and external fn specification.
+
+235
+00:11:46.073 --> 00:11:47.263
+And three rarer attributes.
+
+236
+00:11:48.313 --> 00:11:49.983
+Plain external isn't on the list.
+
+237
+00:11:50.633 --> 00:11:54.863
+On its own it assumes nothing: verified code just can't call it.
+
+238
+00:11:55.353 --> 00:11:57.583
+No-cheating doesn't make assumptions go away.
+
+239
+00:11:58.313 --> 00:11:59.743
+It makes you say where they live.
+
+240
+00:12:00.900 --> 00:12:01.690
+Here's one to try.
+
+241
+00:12:02.500 --> 00:12:05.570
+Five numbered things: an assume in a lemma,
+
+242
+00:12:06.060 --> 00:12:08.730
+an external body printer, an external logger,
+
+243
+00:12:09.460 --> 00:12:11.490
+a requires, and an assert.
+
+244
+00:12:12.260 --> 00:12:13.690
+Without the flag, it verifies.
+
+245
+00:12:14.740 --> 00:12:17.450
+With no-cheating, which of the five are rejected?
+
+246
+00:12:21.902 --> 00:12:25.412
+Just one and two: the assume, and the external body.
+
+247
+00:12:26.462 --> 00:12:29.212
+Requires and assert are checked, so they're never cheating.
+
+248
+00:12:29.902 --> 00:12:33.572
+And external assumes nothing, until something trusted calls it.
+
+249
+00:12:34.467 --> 00:12:36.217
+So where do assumptions go?
+
+250
+00:12:36.867 --> 00:12:40.537
+Into a module marked verus trusted: a fenced yard.
+
+251
+00:12:41.187 --> 00:12:42.617
+Now no-cheating passes.
+
+252
+00:12:43.427 --> 00:12:47.977
+Code is untrusted by default; a trusted module's contents inherit it.
+
+253
+00:12:48.467 --> 00:12:49.817
+But the yard has one rule.
+
+254
+00:12:50.467 --> 00:12:54.217
+Here, a trusted read input promises r is under limit,
+
+255
+00:12:54.707 --> 00:12:56.457
+and limit lives out in the open garden.
+
+256
+00:12:57.187 --> 00:13:01.657
+No-cheating says: trusted code may not reference an untrusted item in the
+
+257
+00:13:01.667 --> 00:13:02.137
+same crate.
+
+258
+00:13:02.827 --> 00:13:04.937
+Move limit into the yard, and it passes.
+
+259
+00:13:05.547 --> 00:13:08.217
+And a module marked untrusted, inside the yard,
+
+260
+00:13:08.627 --> 00:13:10.937
+is checked again, assume false and all.
+
+261
+00:13:11.507 --> 00:13:15.297
+An auditor reads only the yard, so everything it depends on has
+
+262
+00:13:15.347 --> 00:13:15.977
+to be in it.
+
+263
+00:13:16.800 --> 00:13:18.710
+The command you ran is trusted too.
+
+264
+00:13:19.440 --> 00:13:23.190
+Flags that switch checks off during development are refused under no-cheating:
+
+265
+00:13:24.240 --> 00:13:26.070
+verify root is not allowed.
+
+266
+00:13:26.800 --> 00:13:30.310
+Without no-cheating, the same flags verify just one function,
+
+267
+00:13:30.920 --> 00:13:33.510
+and the results line says so: partial verification.
+
+268
+00:13:34.720 --> 00:13:36.150
+But not every flag is refused.
+
+269
+00:13:36.960 --> 00:13:40.910
+With no verify, the run exits cleanly and prints nothing at all.
+
+270
+00:13:41.440 --> 00:13:44.070
+So the one line to look for is verification results.
+
+271
+00:13:44.880 --> 00:13:46.230
+No line, no proof.
+
+272
+00:13:48.767 --> 00:13:50.597
+So what does verified promise?
+
+273
+00:13:51.567 --> 00:13:53.157
+For code that opted in and verifies,
+
+274
+00:13:54.047 --> 00:13:54.437
+three things.
+
+275
+00:13:55.247 --> 00:13:58.717
+Memory safe, no panics, and it meets its specification.
+
+276
+00:13:59.887 --> 00:14:02.117
+The last is only as strong as the spec.
+
+277
+00:14:02.767 --> 00:14:05.397
+find promises that if it returns Some of i,
+
+278
+00:14:05.807 --> 00:14:07.317
+then v at i is x.
+
+279
+00:14:07.967 --> 00:14:09.637
+The body just returns None.
+
+280
+00:14:10.367 --> 00:14:10.517
+Verified.
+
+281
+00:14:11.407 --> 00:14:14.357
+It never finds anything, and it meets its spec.
+
+282
+00:14:14.927 --> 00:14:18.197
+Add what None should mean: x isn't in v.
+
+283
+00:14:18.847 --> 00:14:20.277
+Now the lazy body fails.
+
+284
+00:14:21.167 --> 00:14:22.757
+Write the real loop, with an invariant,
+
+285
+00:14:23.367 --> 00:14:23.797
+and it verifies.
+
+286
+00:14:24.767 --> 00:14:27.877
+The third promise is exactly as strong as what you wrote down.
+
+287
+00:14:28.867 --> 00:14:30.617
+And four things it doesn't promise.
+
+288
+00:14:31.507 --> 00:14:31.657
+Speed.
+
+289
+00:14:32.467 --> 00:14:33.977
+Running out of memory or stack.
+
+290
+00:14:34.707 --> 00:14:36.057
+Code Verus never saw.
+
+291
+00:14:36.627 --> 00:14:38.297
+And that a function returns at all.
+
+292
+00:14:39.027 --> 00:14:41.497
+Verus does check that loops and recursion end.
+
+293
+00:14:42.067 --> 00:14:44.537
+A loop with no decreases clause is an error.
+
+294
+00:14:45.187 --> 00:14:47.417
+But you can switch that check off for a function.
+
+295
+00:14:47.987 --> 00:14:52.457
+Then spin, which loops forever, verifies with the promise that it returns
+
+296
+00:14:52.747 --> 00:14:54.537
+seven, and so does main's assert.
+
+297
+00:14:55.107 --> 00:14:59.097
+And no-cheating accepts it: switching off termination checks isn't cheating.
+
+298
+00:14:59.827 --> 00:15:02.057
+A verified result says what a function returns,
+
+299
+00:15:02.867 --> 00:15:03.577
+if it returns.
+
+300
+00:15:04.633 --> 00:15:07.023
+All three promises rest on layers underneath.
+
+301
+00:15:07.993 --> 00:15:11.343
+At the bottom: Verus itself, the Z-three solver,
+
+302
+00:15:11.993 --> 00:15:13.503
+and Rust's compiler and cargo.
+
+303
+00:15:14.393 --> 00:15:15.743
+Above that, two cracks.
+
+304
+00:15:16.633 --> 00:15:19.743
+Proc macros can change code before Verus sees it.
+
+305
+00:15:20.153 --> 00:15:23.263
+And unstable Rust features, which Verus tries to reject,
+
+306
+00:15:23.833 --> 00:15:24.383
+but may miss.
+
+307
+00:15:25.113 --> 00:15:28.703
+Then V-S-T-D's specifications for the standard library,
+
+308
+00:15:29.513 --> 00:15:31.183
+written for one pinned Rust toolchain.
+
+309
+00:15:32.153 --> 00:15:34.463
+Then the orange ring: your own assumptions,
+
+310
+00:15:35.193 --> 00:15:37.023
+and what unverified callers owe.
+
+311
+00:15:37.673 --> 00:15:39.663
+And on top, the command you ran.
+
+312
+00:15:40.153 --> 00:15:42.063
+The orange ring is the part you write:
+
+313
+00:15:42.713 --> 00:15:45.263
+keep it small, and where an auditor can find it.
+
+314
+00:15:47.567 --> 00:15:48.597
+Now a real project.
+
+315
+00:15:49.567 --> 00:15:53.757
+cargo verus new, with a name, creates one that's ready to verify:
+
+316
+00:15:54.447 --> 00:15:56.677
+a Cargo toml, a main dot R-S,
+
+317
+00:15:57.207 --> 00:15:58.037
+and a git ignore.
+
+318
+00:15:58.687 --> 00:16:00.917
+The Cargo toml has three parts that matter.
+
+319
+00:16:01.647 --> 00:16:03.717
+V-S-T-D as a dependency.
+
+320
+00:16:04.767 --> 00:16:08.197
+A package metadata verus section with verify equals true:
+
+321
+00:16:08.767 --> 00:16:09.317
+that's the opt-in.
+
+322
+00:16:10.047 --> 00:16:13.077
+And a lint entry for a config flag called verus only.
+
+323
+00:16:13.887 --> 00:16:14.997
+main holds one assertion.
+
+324
+00:16:15.967 --> 00:16:19.957
+Run cargo verus verify, and each crate that opted in prints its
+
+325
+00:16:20.047 --> 00:16:20.837
+own results line.
+
+326
+00:16:21.487 --> 00:16:23.797
+Break the assert, and you get the familiar message,
+
+327
+00:16:24.207 --> 00:16:26.677
+inside cargo's output, and the build fails.
+
+328
+00:16:27.900 --> 00:16:29.730
+An existing crate takes three steps.
+
+329
+00:16:30.540 --> 00:16:33.170
+Add V-S-T-D as a dependency.
+
+330
+00:16:34.140 --> 00:16:36.050
+Import its prelude in each root module.
+
+331
+00:16:36.780 --> 00:16:39.250
+And opt in, with verify equals true.
+
+332
+00:16:40.060 --> 00:16:40.930
+Skip the third step.
+
+333
+00:16:41.580 --> 00:16:45.530
+The assert is wrong, but cargo verus warns that nothing opted in,
+
+334
+00:16:45.940 --> 00:16:47.170
+then compiles the crate anyway.
+
+335
+00:16:47.980 --> 00:16:49.730
+No error, and no results line.
+
+336
+00:16:50.460 --> 00:16:53.330
+One more catch: opt in a crate that was already built,
+
+337
+00:16:53.820 --> 00:16:55.730
+and cargo may reuse the old build,
+
+338
+00:16:56.220 --> 00:16:57.570
+still with no results line.
+
+339
+00:16:58.220 --> 00:17:01.250
+Change a file, or clean it, before you trust the result.
+
+340
+00:17:02.233 --> 00:17:03.583
+Bigger projects are workspaces.
+
+341
+00:17:04.713 --> 00:17:08.943
+Here, a library crate, digits, with a verified last digit function,
+
+342
+00:17:09.593 --> 00:17:12.063
+and a binary crate, app, that uses it.
+
+343
+00:17:12.553 --> 00:17:15.903
+cargo verus verify checks every crate that opted in,
+
+344
+00:17:16.553 --> 00:17:18.703
+dependencies included, and builds no binary.
+
+345
+00:17:19.593 --> 00:17:22.943
+cargo verus focus, for app, still builds digits,
+
+346
+00:17:23.313 --> 00:17:24.623
+but doesn't verify it again.
+
+347
+00:17:25.113 --> 00:17:26.783
+It's fast while you work on one crate;
+
+348
+00:17:27.433 --> 00:17:29.463
+run a full verify before you commit.
+
+349
+00:17:30.113 --> 00:17:33.023
+And cargo verus build verifies, then compiles,
+
+350
+00:17:33.873 --> 00:17:34.743
+release mode included.
+
+351
+00:17:35.353 --> 00:17:36.543
+The binary prints four.
+
+352
+00:17:37.273 --> 00:17:39.263
+Plain cargo build still just compiles.
+
+353
+00:17:40.567 --> 00:17:42.077
+Arguments come in two groups.
+
+354
+00:17:42.887 --> 00:17:44.797
+Before the double dash, they go to cargo:
+
+355
+00:17:45.607 --> 00:17:47.037
+which crate, release mode.
+
+356
+00:17:47.687 --> 00:17:50.077
+After it, they go to every Verus run:
+
+357
+00:17:50.527 --> 00:17:53.037
+A flag meant for your crate may not suit your dependencies.
+
+358
+00:17:54.327 --> 00:17:57.437
+The forward verus args to option chooses who gets them:
+
+359
+00:17:58.047 --> 00:18:00.717
+all verified crates, just the roots you asked for,
+
+360
+00:18:01.127 --> 00:18:02.317
+or just their dependencies.
+
+361
+00:18:03.127 --> 00:18:07.677
+Pass no-cheating to everything, and V-S-T-D itself is refused.
+
+362
+00:18:08.647 --> 00:18:11.357
+Send it only to the roots, and both of your crates pass.
+
+363
+00:18:12.167 --> 00:18:14.797
+Take verus trusted off app's I-O module,
+
+364
+00:18:15.447 --> 00:18:17.837
+and no-cheating finds the external body at once.
+
+365
+00:18:18.567 --> 00:18:22.357
+That's no-cheating as a habit: one flag in the command you run
+
+366
+00:18:22.527 --> 00:18:23.277
+before every commit.
+
+367
+00:18:25.833 --> 00:18:27.583
+Ghost code is erased when you compile:
+
+368
+00:18:28.673 --> 00:18:31.023
+spec and proof functions don't exist in the executable.
+
+369
+00:18:32.153 --> 00:18:34.543
+Here, test mod imports a spec function,
+
+370
+00:18:35.113 --> 00:18:35.663
+ghost fn.
+
+371
+00:18:36.473 --> 00:18:38.503
+cargo verus verify is happy.
+
+372
+00:18:39.113 --> 00:18:41.823
+But a plain cargo build erases the spec function,
+
+373
+00:18:42.393 --> 00:18:43.743
+and the use line points at nothing:
+
+374
+00:18:44.473 --> 00:18:45.343
+unresolved import.
+
+375
+00:18:46.313 --> 00:18:49.343
+The fix is that config flag, verus only.
+
+376
+00:18:50.073 --> 00:18:53.263
+It's on while Verus runs, and off in a plain build.
+
+377
+00:18:54.033 --> 00:18:57.223
+Guard the use line with it, and the import disappears along with
+
+378
+00:18:57.193 --> 00:18:57.743
+the ghost code.
+
+379
+00:18:58.393 --> 00:19:00.383
+Now plain cargo build works too.
+
+380
+00:19:01.433 --> 00:19:02.223
+Here's one to try.
+
+381
+00:19:03.113 --> 00:19:05.183
+f promises a non-zero result.
+
+382
+00:19:06.153 --> 00:19:08.383
+Under verus only, it returns forty-two.
+
+383
+00:19:09.433 --> 00:19:10.943
+Otherwise, it returns zero.
+
+384
+00:19:11.913 --> 00:19:14.863
+main asserts that u isn't zero, and prints it.
+
+385
+00:19:15.353 --> 00:19:16.543
+Verus verifies it.
+
+386
+00:19:17.113 --> 00:19:18.943
+Now build it with plain cargo build,
+
+387
+00:19:19.353 --> 00:19:19.903
+and run it.
+
+388
+00:19:20.393 --> 00:19:21.023
+What does it print?
+
+389
+00:19:25.387 --> 00:19:25.537
+Zero.
+
+390
+00:19:26.547 --> 00:19:30.097
+Verus proved u isn't zero, and the program prints zero.
+
+391
+00:19:31.333 --> 00:19:31.483
+Why?
+
+392
+00:19:32.373 --> 00:19:36.043
+Verus checks with verus only on, so it sees return forty-two,
+
+393
+00:19:36.973 --> 00:19:38.523
+and the proof is right about that program.
+
+394
+00:19:39.413 --> 00:19:41.483
+A plain cargo build switches it off,
+
+395
+00:19:41.693 --> 00:19:43.083
+and compiles return zero.
+
+396
+00:19:43.893 --> 00:19:46.683
+Built through cargo verus, the binary prints forty-two.
+
+397
+00:19:47.653 --> 00:19:49.403
+Built plainly, it prints zero.
+
+398
+00:19:50.213 --> 00:19:53.243
+For the first time, the wall runs through the middle of a
+
+399
+00:19:53.173 --> 00:19:53.323
+function.
+
+400
+00:19:54.213 --> 00:19:57.883
+So verus only lets the code Verus checks differ from the code
+
+401
+00:19:58.053 --> 00:19:58.363
+that ships.
+
+402
+00:19:59.173 --> 00:20:00.763
+Use it on use lines and attributes.
+
+403
+00:20:01.653 --> 00:20:02.443
+Never on code.
+
+404
+00:20:05.000 --> 00:20:06.870
+Three tools around the edges, quickly.
+
+405
+00:20:07.640 --> 00:20:12.310
+Editors: verus analyzer for V-S Code, and verus mode for Emacs,
+
+406
+00:20:12.840 --> 00:20:14.670
+show Verus errors where you're typing.
+
+407
+00:20:15.400 --> 00:20:17.870
+The integer ring proof mode needs an extra solver,
+
+408
+00:20:18.440 --> 00:20:20.830
+Singular, version four point three point two,
+
+409
+00:20:21.320 --> 00:20:23.150
+and a Verus built with the singular feature.
+
+410
+00:20:23.800 --> 00:20:25.310
+Without it, you get this error.
+
+411
+00:20:25.960 --> 00:20:29.070
+And Verus doc post-processes rust doc output,
+
+412
+00:20:29.480 --> 00:20:32.630
+so requires and ensures show up in your documentation.
+
+413
+00:20:35.300 --> 00:20:37.210
+So, where does the proof stop?
+
+414
+00:20:38.180 --> 00:20:43.770
+Inward: external body and assume specification are contracts Verus checks every call
+
+415
+00:20:43.860 --> 00:20:45.210
+against, and never proves.
+
+416
+00:20:46.180 --> 00:20:51.130
+Outward: an unverified caller owes every requires and every trait ensures.
+
+417
+00:20:52.100 --> 00:20:57.370
+So public APIs shouldn't have preconditions, and check API safety checks that.
+
+418
+00:20:58.100 --> 00:21:01.930
+Audit: no-cheating confines every assumption to trusted code,
+
+419
+00:21:02.620 --> 00:21:04.010
+closed under its own references.
+
+420
+00:21:04.660 --> 00:21:05.850
+And look for the results line.
+
+421
+00:21:06.660 --> 00:21:10.170
+Build: cargo verus verifies the crates that opt in,
+
+422
+00:21:10.580 --> 00:21:12.970
+and verus only is for use lines and attributes.
+
+423
+00:21:14.100 --> 00:21:17.690
+Every attribute, flag and keyword here has a precise meaning.
+
+424
+00:21:18.420 --> 00:21:21.450
+Knowing exactly what each one promises is the last piece.
+

@@ -977,6 +977,16 @@ The voiceover is final; this table records the spoken forms the recording used (
 - **Heavy effects.** `cylinder`, `light-trail`, `iris-wipe`, `gridlines`, `exposure`, `saturation` and `dot-grid`, each imported from `@remotion/effects/<name>` and applied through `<HtmlInCanvas width={1920} height={1080} effects={[…]}>`. **Their parameters are unchecked:** read each `.d.ts` first. Known from earlier videos: `iris-wipe` hides what is inside its radius, so a growing radius closes it (*Days Are Not Integers*); `cylinder` striped digits when used on a number drum (*One Way In*), so check that the −96 label in S0-1 stays legible, and if not, wrap the line round a CSS 3D cylinder instead and record it here.
 - **Order of work.** `import-narr.mjs` → scenes (one file per section, `src/scenes/s0.tsx` … `s8.tsx`) → stills (one per cue plus each scene's end, `tools/stills.mjs`) → review against this outline (every quoted word lands where it says) → render (`out/three-kinds-of-code.mp4`, 1920×1080) → `meta.mjs` for chapters (one per section), srt/vtt from `vo` and a thumbnail.
 - Nothing is published or uploaded, and the reveal.js deck in `part1/deck` stays as it is.
+- **Build deviations (scenes as built).**
+  - *Heavy effects are gated:* each runs only for its few seconds; outside that window the same picture is drawn in plain SVG/CSS (gridlines in S2-5, saturation in S5-1 as three ~1 s ramps after a CSS greyscale, dot-grid in S7-1 from "plus" to "ten.").
+  - *iris-wipe (S2-4)* is applied to a dark overlay, so it cuts a hole; a CSS `scaleY` makes the hole an ellipse, and once it has closed a CSS radial mask holds the shape.
+  - *exposure (S3-2)* washes the region below the assume to a pale blue-grey, not pure white; transparent areas stay transparent, so the region has a panel fill.
+  - *cylinder (S0-1)* wraps the integer line as planned; the −96 label stays legible, so no CSS fallback was needed.
+  - *S5-3:* the two identical calls are highlighted in amber rather than sliding together (sliding garbled the text); the fog bank is a solid slab with a soft edge.
+  - *S5-1:* the mosaic tiles are code fragments (first lines), so they fit at 22 px.
+  - *S7-1:* the lemma's smaller copies are drawn as shrinking outlined cards with `j − 1`, `j − 2`, …, `0` labels, not as scaled code, so no code drops below 22 px.
+  - *S0-2 and S4-2:* the outgoing picture holds until about a second before the next step ("three" at 33.6 s; the caption at 28.2 s), instead of fading at the cue and leaving the screen empty for ~3 s.
+  - *S2-5:* the outline's grid ends above y 1010 (cells of 190 px).
 
 ## Appendix D: Decisions
 
