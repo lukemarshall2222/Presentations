@@ -1,0 +1,1030 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:00.750
+Here's a sort.
+
+2
+00:00:01.160 --> 00:00:04.350
+Three, one, two goes in, and one,
+
+3
+00:00:04.520 --> 00:00:05.630
+two, three comes out.
+
+4
+00:00:06.200 --> 00:00:06.750
+Clearly right.
+
+5
+00:00:07.400 --> 00:00:07.790
+Here's another.
+
+6
+00:00:08.520 --> 00:00:10.990
+Three, one, two goes in, and zero,
+
+7
+00:00:11.360 --> 00:00:12.590
+zero, zero comes out.
+
+8
+00:00:13.160 --> 00:00:14.030
+That's in order too.
+
+9
+00:00:14.760 --> 00:00:16.990
+Every element is at most the next one.
+
+10
+00:00:17.560 --> 00:00:20.590
+But it's obviously wrong: it threw the input away.
+
+11
+00:00:21.240 --> 00:00:23.070
+So a correct sort makes two promises,
+
+12
+00:00:23.720 --> 00:00:24.110
+not one.
+
+13
+00:00:24.760 --> 00:00:28.430
+The output is in order, and nothing was lost or made up
+
+14
+00:00:28.560 --> 00:00:28.990
+along the way.
+
+15
+00:00:29.720 --> 00:00:32.590
+To prove a sort correct, you have to write down both.
+
+16
+00:00:33.667 --> 00:00:36.297
+In this video we'll prove a sorting function correct,
+
+17
+00:00:37.027 --> 00:00:39.097
+with Creu-zoh, a verifier for Rust.
+
+18
+00:00:39.987 --> 00:00:42.217
+First the algorithm, a tiny one.
+
+19
+00:00:42.787 --> 00:00:44.777
+Then the promise, written as a contract.
+
+20
+00:00:45.667 --> 00:00:48.777
+Then the loop, which needs some help before the proof goes through.
+
+21
+00:00:49.347 --> 00:00:51.977
+And last, how to make it sort any ordered type,
+
+22
+00:00:52.467 --> 00:00:53.017
+not just numbers.
+
+23
+00:00:55.733 --> 00:00:57.483
+The algorithm is gnome sort.
+
+24
+00:00:57.813 --> 00:01:01.323
+Picture a garden gnome walking along a row of flower pots,
+
+25
+00:01:01.813 --> 00:01:04.043
+with an index, n, for where it stands.
+
+26
+00:01:05.093 --> 00:01:07.883
+It's one while loop over a mutable slice of u-sizes.
+
+27
+00:01:09.253 --> 00:01:10.363
+If the gnome is at the start,
+
+28
+00:01:10.933 --> 00:01:13.123
+or the pot behind it is no bigger than the one in
+
+29
+00:01:13.173 --> 00:01:15.403
+front, everything so far is in order,
+
+30
+00:01:15.853 --> 00:01:16.603
+and it steps forward.
+
+31
+00:01:17.573 --> 00:01:19.243
+Otherwise the two are out of order.
+
+32
+00:01:19.893 --> 00:01:23.483
+It swaps them, and steps back, to check the swapped pot against
+
+33
+00:01:23.533 --> 00:01:24.363
+the one before it.
+
+34
+00:01:25.333 --> 00:01:27.963
+Let's run it on three, one, two.
+
+35
+00:01:28.693 --> 00:01:31.883
+At the start, n is zero, so it steps forward.
+
+36
+00:01:32.853 --> 00:01:34.523
+Now it compares three with one.
+
+37
+00:01:35.253 --> 00:01:38.283
+They're out of order, so it swaps them and steps back to
+
+38
+00:01:38.293 --> 00:01:38.443
+zero.
+
+39
+00:01:39.333 --> 00:01:42.603
+From there it steps forward again, and this time one and three
+
+40
+00:01:42.853 --> 00:01:44.563
+are in order, so it moves on.
+
+41
+00:01:45.253 --> 00:01:46.763
+Three and two are out of order:
+
+42
+00:01:47.333 --> 00:01:48.603
+swap, step back.
+
+43
+00:01:49.253 --> 00:01:51.003
+One and two are fine, step forward.
+
+44
+00:01:51.813 --> 00:01:53.643
+Two and three are fine, step forward.
+
+45
+00:01:54.453 --> 00:01:55.963
+Now n equals the length.
+
+46
+00:01:56.613 --> 00:01:58.763
+The loop condition fails, the loop ends,
+
+47
+00:01:59.253 --> 00:02:00.323
+and the slice is sorted.
+
+48
+00:02:02.733 --> 00:02:06.163
+First, the language of contracts, in one breath each.
+
+49
+00:02:06.973 --> 00:02:10.723
+In Creu-zoh, a contract is a set of attributes above the function.
+
+50
+00:02:11.693 --> 00:02:15.363
+Requires is a precondition: what every caller must promise.
+
+51
+00:02:16.173 --> 00:02:19.003
+Gnome sort doesn't need one: any slice will do.
+
+52
+00:02:19.533 --> 00:02:23.283
+Ensures is a postcondition: what the function promises back.
+
+53
+00:02:23.853 --> 00:02:25.603
+That's where both of our promises go.
+
+54
+00:02:26.253 --> 00:02:27.923
+And the at sign is the view.
+
+55
+00:02:28.573 --> 00:02:31.123
+It turns a Rust value into a mathematical one.
+
+56
+00:02:31.773 --> 00:02:35.123
+For a slice, v at is the sequence of its elements,
+
+57
+00:02:35.453 --> 00:02:37.683
+with no machine limits, and v at,
+
+58
+00:02:38.133 --> 00:02:39.923
+index i, is element i.
+
+59
+00:02:41.000 --> 00:02:42.990
+Gnome sort doesn't return anything.
+
+60
+00:02:43.560 --> 00:02:45.150
+It changes the slice it borrows.
+
+61
+00:02:45.960 --> 00:02:48.510
+So the promise is about two versions of that slice.
+
+62
+00:02:49.400 --> 00:02:52.990
+In a contract, v at means the slice as it is when
+
+63
+00:02:52.960 --> 00:02:53.790
+the function is called.
+
+64
+00:02:54.600 --> 00:02:56.310
+Here, three, one, two.
+
+65
+00:02:56.840 --> 00:02:58.590
+And hat v, written with a caret,
+
+66
+00:02:59.160 --> 00:03:02.750
+means its final value: the slice as the caller gets it back,
+
+67
+00:03:03.240 --> 00:03:04.030
+when the borrow ends.
+
+68
+00:03:05.000 --> 00:03:07.470
+Creu-zoh models every mutable borrow this way,
+
+69
+00:03:07.960 --> 00:03:10.110
+as a current value plus a final one.
+
+70
+00:03:10.760 --> 00:03:12.910
+Both of our promises are about hat v.
+
+71
+00:03:13.967 --> 00:03:14.917
+Here's the first promise.
+
+72
+00:03:15.727 --> 00:03:16.677
+Read it left to right.
+
+73
+00:03:17.487 --> 00:03:20.677
+For all i and j, where i is at least zero,
+
+74
+00:03:21.487 --> 00:03:24.917
+i comes before j, and j is inside the slice.
+
+75
+00:03:25.807 --> 00:03:27.237
+The double arrow means implies.
+
+76
+00:03:28.527 --> 00:03:32.037
+Then the element of the final slice at position i is at
+
+77
+00:03:32.127 --> 00:03:33.877
+most the element at position j.
+
+78
+00:03:34.767 --> 00:03:38.197
+Any two positions you pick, the earlier element is no bigger.
+
+79
+00:03:38.927 --> 00:03:41.077
+That's exactly what in order means.
+
+80
+00:03:42.300 --> 00:03:43.090
+A quick question.
+
+81
+00:03:43.740 --> 00:03:45.490
+Is that promise enough on its own?
+
+82
+00:03:46.220 --> 00:03:48.610
+Can you think of a wrong function that keeps it?
+
+83
+00:03:52.827 --> 00:03:52.977
+Easily.
+
+84
+00:03:53.827 --> 00:03:57.617
+A function that writes zero into every position leaves the slice in
+
+85
+00:03:57.627 --> 00:03:57.777
+order.
+
+86
+00:03:58.427 --> 00:04:00.737
+So does one that copies the first element everywhere.
+
+87
+00:04:01.547 --> 00:04:02.817
+Neither one sorts anything.
+
+88
+00:04:03.547 --> 00:04:06.497
+The first promise says nothing about which elements are there.
+
+89
+00:04:07.733 --> 00:04:12.243
+So here's the second promise: the final slice is a permutation of
+
+90
+00:04:12.213 --> 00:04:13.003
+the original one.
+
+91
+00:04:13.813 --> 00:04:16.283
+Permutation of has a precise meaning.
+
+92
+00:04:17.093 --> 00:04:20.803
+Two sequences are permutations of each other when they have the same
+
+93
+00:04:20.853 --> 00:04:24.563
+length and every value appears the same number of times in both.
+
+94
+00:04:25.253 --> 00:04:27.723
+Three, one, two and one, two, three:
+
+95
+00:04:28.373 --> 00:04:28.923
+one of each.
+
+96
+00:04:29.493 --> 00:04:31.003
+The cheating sort fails it.
+
+97
+00:04:31.573 --> 00:04:33.763
+Zero appears three times in its output,
+
+98
+00:04:34.133 --> 00:04:35.483
+and not at all in the input.
+
+99
+00:04:36.533 --> 00:04:39.643
+With both promises written, the contract is complete.
+
+100
+00:04:40.400 --> 00:04:42.630
+With the contract written, the project compiles:
+
+101
+00:04:43.760 --> 00:04:48.470
+dash dash only equals coma checks the contract without trying to prove
+
+102
+00:04:48.640 --> 00:04:48.790
+it.
+
+103
+00:04:49.360 --> 00:04:51.510
+But a full cargo creu-zoh run fails.
+
+104
+00:04:52.320 --> 00:04:54.070
+The postconditions aren't proved.
+
+105
+00:04:54.800 --> 00:04:56.070
+The reason is the loop.
+
+106
+00:04:56.800 --> 00:04:59.430
+The provers don't simulate a loop pass by pass.
+
+107
+00:05:00.160 --> 00:05:03.150
+As far as they're concerned, a loop could do anything to the
+
+108
+00:05:03.120 --> 00:05:06.230
+slice it changes, unless you tell them what stays true.
+
+109
+00:05:06.960 --> 00:05:08.550
+That's the job of a loop invariant.
+
+110
+00:05:11.400 --> 00:05:15.470
+An invariant is a statement about the loop's variables that's true every
+
+111
+00:05:15.720 --> 00:05:17.550
+time the loop is about to test its condition.
+
+112
+00:05:18.520 --> 00:05:19.870
+Creu-zoh checks two things.
+
+113
+00:05:20.680 --> 00:05:23.070
+First, that it holds when the loop is entered.
+
+114
+00:05:23.880 --> 00:05:25.870
+Second, that one pass of the body,
+
+115
+00:05:26.560 --> 00:05:29.710
+starting from any state where the invariant holds and the condition is
+
+116
+00:05:29.720 --> 00:05:32.190
+true, ends in a state where it holds again.
+
+117
+00:05:33.160 --> 00:05:36.510
+In return, after the loop, you get to assume the invariant,
+
+118
+00:05:37.280 --> 00:05:39.150
+plus the fact that the condition is now false.
+
+119
+00:05:40.040 --> 00:05:41.950
+That's all the provers know about the loop,
+
+120
+00:05:42.440 --> 00:05:44.110
+so the invariant has to say enough.
+
+121
+00:05:45.333 --> 00:05:49.003
+The invariant has two clauses, and each mirrors one of the promises.
+
+122
+00:05:50.053 --> 00:05:52.763
+The first is in order, but only so far.
+
+123
+00:05:53.493 --> 00:05:56.443
+It's the same formula as before, about the current slice,
+
+124
+00:05:57.013 --> 00:06:00.843
+v at, with one change: j stops at n,
+
+125
+00:06:01.413 --> 00:06:02.043
+not at the end.
+
+126
+00:06:02.773 --> 00:06:05.203
+So it says the first n elements are in order.
+
+127
+00:06:05.813 --> 00:06:07.643
+That's exactly what the gnome keeps true.
+
+128
+00:06:08.373 --> 00:06:12.523
+Everything behind it is sorted, and everything from n onwards hasn't been
+
+129
+00:06:12.693 --> 00:06:13.083
+sorted yet.
+
+130
+00:06:14.067 --> 00:06:17.017
+The second clause says nothing was lost so far.
+
+131
+00:06:17.827 --> 00:06:19.257
+But lost compared to what?
+
+132
+00:06:20.067 --> 00:06:22.377
+Inside the loop, v has already changed.
+
+133
+00:06:23.267 --> 00:06:25.817
+We need a name for the slice as it was before the
+
+134
+00:06:25.907 --> 00:06:26.057
+loop.
+
+135
+00:06:26.547 --> 00:06:28.617
+So before the loop, take a snapshot.
+
+136
+00:06:29.587 --> 00:06:31.177
+A snapshot is purely logical.
+
+137
+00:06:31.907 --> 00:06:33.577
+It can be read in contracts and invariants,
+
+138
+00:06:34.387 --> 00:06:35.257
+but not by the program.
+
+139
+00:06:36.147 --> 00:06:37.937
+At run time it's nothing at all:
+
+140
+00:06:38.267 --> 00:06:40.217
+it takes no space and does no work.
+
+141
+00:06:40.947 --> 00:06:43.817
+Here old v is a snapshot of a mutable borrow.
+
+142
+00:06:44.627 --> 00:06:48.697
+Star old v opens the snapshot, a second star follows the borrow,
+
+143
+00:06:49.267 --> 00:06:50.697
+and the at sign gives the sequence.
+
+144
+00:06:51.587 --> 00:06:54.137
+The shorter old v at is accepted too.
+
+145
+00:06:55.133 --> 00:06:59.123
+Now the second clause reads naturally: the current slice is a permutation
+
+146
+00:06:59.733 --> 00:07:00.403
+of the old one.
+
+147
+00:07:01.053 --> 00:07:02.003
+Why does it stay true?
+
+148
+00:07:02.813 --> 00:07:05.203
+The only line that changes the slice is the swap,
+
+149
+00:07:05.853 --> 00:07:08.323
+and Creu-zoh's standard library gives swap a contract:
+
+150
+00:07:09.333 --> 00:07:12.803
+both indices must be in bounds, and the final slice is the
+
+151
+00:07:12.813 --> 00:07:14.683
+old one with those two elements exchanged.
+
+152
+00:07:15.693 --> 00:07:19.043
+Creu-zoh's library also proves that any exchange is a permutation,
+
+153
+00:07:20.013 --> 00:07:21.283
+and permutations chain.
+
+154
+00:07:22.093 --> 00:07:25.283
+So after any number of swaps, the slice is still a permutation
+
+155
+00:07:25.733 --> 00:07:26.323
+of the input.
+
+156
+00:07:27.300 --> 00:07:30.570
+Here's everything together: two promises above the function,
+
+157
+00:07:31.220 --> 00:07:35.290
+a snapshot, and the two invariant clauses written just above the while.
+
+158
+00:07:36.180 --> 00:07:39.290
+When the gnome steps forward, the prefix grows by one.
+
+159
+00:07:40.100 --> 00:07:43.050
+The prefix was in order, and the new pot is at least
+
+160
+00:07:43.180 --> 00:07:46.650
+the one before it, so the longer prefix is in order too.
+
+161
+00:07:47.300 --> 00:07:51.290
+That last step uses transitivity, which the provers know about numbers.
+
+162
+00:07:52.180 --> 00:07:53.690
+The proof also covers the bounds.
+
+163
+00:07:54.660 --> 00:07:58.170
+Every index must be in range and n must never go below
+
+164
+00:07:58.420 --> 00:07:58.570
+zero.
+
+165
+00:07:59.380 --> 00:08:02.090
+That works because n equals zero is tested first:
+
+166
+00:08:02.820 --> 00:08:05.210
+when it's true, the right side isn't evaluated,
+
+167
+00:08:06.020 --> 00:08:09.130
+so n minus one is only computed when n is positive.
+
+168
+00:08:10.433 --> 00:08:10.903
+Your turn.
+
+169
+00:08:11.633 --> 00:08:14.183
+After a swap, n goes down by one.
+
+170
+00:08:14.993 --> 00:08:17.463
+Why are the first n elements still in order?
+
+171
+00:08:21.744 --> 00:08:23.494
+Because the swap didn't touch them.
+
+172
+00:08:24.037 --> 00:08:27.494
+It only exchanged the elements at n minus one and n.
+
+173
+00:08:28.064 --> 00:08:32.054
+After the step back, the prefix stops just before those two,
+
+174
+00:08:32.304 --> 00:08:34.614
+so it's exactly the part that was already sorted,
+
+175
+00:08:35.184 --> 00:08:35.334
+unchanged.
+
+176
+00:08:36.967 --> 00:08:39.197
+After the loop, the provers know the invariant,
+
+177
+00:08:39.927 --> 00:08:43.317
+and that the condition is false, so n is at least the
+
+178
+00:08:43.287 --> 00:08:43.437
+length.
+
+179
+00:08:44.327 --> 00:08:46.877
+Sorted up to n, with n at least the length,
+
+180
+00:08:47.487 --> 00:08:49.037
+means the whole slice is sorted.
+
+181
+00:08:49.527 --> 00:08:52.877
+And a permutation of the input is the second promise word for
+
+182
+00:08:52.887 --> 00:08:53.037
+word.
+
+183
+00:08:53.687 --> 00:08:54.637
+Those are the two postconditions.
+
+184
+00:08:56.007 --> 00:08:59.117
+Run cargo creu-zoh again, and every goal is proved:
+
+185
+00:08:59.807 --> 00:09:02.877
+the two promises, the invariant on entry and on each pass,
+
+186
+00:09:03.647 --> 00:09:05.317
+every index, and every subtraction.
+
+187
+00:09:08.067 --> 00:09:09.977
+So far it only sorts u-sizes.
+
+188
+00:09:11.267 --> 00:09:13.417
+Let's make it sort any type that can be compared.
+
+189
+00:09:14.387 --> 00:09:17.337
+In Rust, totally ordered types implement Ord.
+
+190
+00:09:18.147 --> 00:09:20.297
+That's what makes the comparison in the code work.
+
+191
+00:09:21.027 --> 00:09:22.777
+Creu-zoh asks for two more things.
+
+192
+00:09:23.587 --> 00:09:25.017
+The type must have a deep model,
+
+193
+00:09:25.587 --> 00:09:28.377
+and that model's type must implement Ord Logic.
+
+194
+00:09:29.027 --> 00:09:30.777
+Ord is about what the program runs.
+
+195
+00:09:31.507 --> 00:09:35.017
+Ord Logic is about what less-or-equal means inside a contract.
+
+196
+00:09:36.333 --> 00:09:36.803
+Why two?
+
+197
+00:09:37.533 --> 00:09:39.123
+Because there are really two less-or-equals.
+
+198
+00:09:40.413 --> 00:09:44.083
+In the code, a less-or-equal b calls the type's Ord implementation,
+
+199
+00:09:45.133 --> 00:09:46.563
+which is ordinary code someone wrote.
+
+200
+00:09:47.253 --> 00:09:51.283
+In a contract, less-or-equal has to be a genuine mathematical order,
+
+201
+00:09:51.853 --> 00:09:54.163
+with laws the provers can use, like transitivity,
+
+202
+00:09:55.133 --> 00:09:56.243
+which the forward step needed.
+
+203
+00:09:57.013 --> 00:09:57.923
+That's Ord Logic.
+
+204
+00:09:58.813 --> 00:10:00.403
+The deep model connects the two.
+
+205
+00:10:01.053 --> 00:10:03.043
+It maps each value to a logical model,
+
+206
+00:10:03.693 --> 00:10:07.043
+and Creu-zoh's standard library specifies the comparison in code:
+
+207
+00:10:07.893 --> 00:10:10.563
+its answer is the comparison of the two deep models.
+
+208
+00:10:11.533 --> 00:10:13.843
+For integers, the deep model is just the number,
+
+209
+00:10:14.493 --> 00:10:16.883
+which is why the u-size version never mentioned it.
+
+210
+00:10:17.700 --> 00:10:21.530
+In the contract and the invariant, the comparisons change to match.
+
+211
+00:10:22.340 --> 00:10:25.610
+Instead of comparing two elements, compare their deep models.
+
+212
+00:10:26.420 --> 00:10:29.130
+Nothing else changes, and the proof goes through as before.
+
+213
+00:10:30.020 --> 00:10:32.330
+You can also take the deep model of the whole slice,
+
+214
+00:10:32.900 --> 00:10:34.650
+which is the sequence of its elements' models,
+
+215
+00:10:35.140 --> 00:10:37.530
+and state sortedness about that in one go.
+
+216
+00:10:38.260 --> 00:10:41.450
+And for your own structs, Creu-zoh can derive a deep model,
+
+217
+00:10:41.700 --> 00:10:44.810
+and derive Ord Logic for it, so your types can be sorted
+
+218
+00:10:45.060 --> 00:10:45.770
+and proved too.
+
+219
+00:10:48.233 --> 00:10:50.303
+So what exactly did the tick prove?
+
+220
+00:10:51.273 --> 00:10:54.703
+That if gnome sort returns, the slice is in order and nothing
+
+221
+00:10:54.953 --> 00:10:55.263
+was lost.
+
+222
+00:10:56.153 --> 00:10:57.183
+Notice the if.
+
+223
+00:10:58.073 --> 00:11:01.263
+By default, Creu-zoh proves this kind of conditional promise,
+
+224
+00:11:01.873 --> 00:11:02.863
+called partial correctness.
+
+225
+00:11:03.913 --> 00:11:06.143
+It doesn't promise that the function returns at all.
+
+226
+00:11:06.713 --> 00:11:09.023
+A loop that ran forever would satisfy the contract.
+
+227
+00:11:10.393 --> 00:11:11.263
+You can ask for more.
+
+228
+00:11:12.073 --> 00:11:15.903
+Add check terminates to the function, and Creu-zoh also has to prove
+
+229
+00:11:16.073 --> 00:11:16.223
+termination.
+
+230
+00:11:17.353 --> 00:11:18.943
+For a loop, that means a variant:
+
+231
+00:11:19.753 --> 00:11:22.543
+a quantity that strictly decreases on every pass,
+
+232
+00:11:22.953 --> 00:11:24.063
+and can't decrease forever.
+
+233
+00:11:25.300 --> 00:11:26.010
+One last question.
+
+234
+00:11:26.900 --> 00:11:28.330
+Why can't n be the variant?
+
+235
+00:11:29.180 --> 00:11:30.410
+Or the length minus n?
+
+236
+00:11:34.704 --> 00:11:36.694
+Because neither one moves in one direction.
+
+237
+00:11:37.664 --> 00:11:41.174
+N goes up when the gnome steps forward and down when it
+
+238
+00:11:41.184 --> 00:11:43.814
+swaps, and the length minus n does the opposite.
+
+239
+00:11:44.704 --> 00:11:47.694
+A variant has to shrink on every single pass.
+
+240
+00:11:48.064 --> 00:11:50.254
+Finding one that does is a nice challenge,
+
+241
+00:11:50.597 --> 00:11:52.534
+and it's where termination proofs get interesting.
+
+242
+00:11:55.233 --> 00:11:55.823
+Let's recap.
+
+243
+00:11:56.593 --> 00:11:58.943
+To prove a sort, you need three ingredients.
+
+244
+00:11:59.633 --> 00:12:01.863
+A two-part contract about the final value:
+
+245
+00:12:02.593 --> 00:12:05.143
+in order, and a permutation of the input.
+
+246
+00:12:05.953 --> 00:12:08.343
+A loop invariant that mirrors it, so far:
+
+247
+00:12:08.953 --> 00:12:12.983
+a sorted prefix, and a permutation of a snapshot taken before the
+
+248
+00:12:12.913 --> 00:12:13.063
+loop.
+
+249
+00:12:13.713 --> 00:12:16.183
+And to sort any type, a logical order:
+
+250
+00:12:16.833 --> 00:12:19.303
+a deep model whose type implements Ord Logic,
+
+251
+00:12:19.873 --> 00:12:22.183
+linked to the comparison your code actually runs.
+
+252
+00:12:23.400 --> 00:12:26.350
+Eleven lines of Rust, a handful of lines of specification,
+
+253
+00:12:27.480 --> 00:12:30.350
+and a proof that holds for every slice you could ever pass
+
+254
+00:12:30.640 --> 00:12:32.750
+in, not just the ones you'd think to test.
+
+255
+00:12:33.720 --> 00:12:35.870
+If it returns, the slice is sorted,
+
+256
+00:12:36.320 --> 00:12:38.670
+and every element that went in came back out.
+
+257
+00:12:39.160 --> 00:12:40.830
+In order, and nothing lost.
+

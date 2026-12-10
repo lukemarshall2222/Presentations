@@ -275,6 +275,7 @@ CATEGORIES: list[Category] = [
                     [V("every-time-round", "Every Time Round", "Part 1: sum_up_to, four ways to handle overflow, loop invariants, the Why3 IDE, and the for loop's produced", "every-time-round"),
                      V("every-time-round-video", "Every Time Round", "Part 1: sum_up_to, four ways to handle overflow, loop invariants, the Why3 IDE, and the for loop's produced (rendered video)", "every-time-round/remake"),
                      V("in-order-nothing-lost", "In Order, Nothing Lost", "Part 2: gnome sort, sorted and a permutation, the two invariants, and the generic version with deep models", "in-order-nothing-lost"),
+                     V("in-order-nothing-lost-video", "In Order, Nothing Lost", "Part 2: gnome sort, sorted and a permutation, the two invariants, and the generic version with deep models (rendered video)", "in-order-nothing-lost/remake"),
                      V("pointers-with-permits", "Pointers With Permits", "Part 3: a raw-pointer linked list with ghost permissions, a type invariant, a Seq view, push_back, pop_front and push_front", "pointers-with-permits")]),
             Chapter("basic-concepts", "Basic Concepts", "Contracts, invariants, variants and proof_assert",
                     [V("before-after-throughout", "Before, After, Throughout", "Erasure and cfg(creusot), requires and ensures, loop invariants, variants and termination, proof_assert!", "before-after-throughout")]),
