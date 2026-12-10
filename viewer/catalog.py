@@ -436,6 +436,8 @@ CATEGORIES: list[Category] = [
         [
             Chapter("ch1", "Chapter 1", "Getting started",
                     [V("one-command-away", "One Command Away", "rustup, Hello world with rustc, the anatomy of a program, and Cargo: new, build, run, check, release", "one-command-away/part1")]),
+            Chapter("ch11", "Chapter 11", "Logic programming",
+                    [V("logic-plus-control", "Logic Plus Control", "Algorithm = logic + control; relations and rules, Horn clauses, append both ways; Prolog facts, queries, unification, lists, arithmetic and negation as failure; binary trees, open lists and difference lists; substitutions, most general unifiers, the occurs check; depth-first search trees, goal and rule order, infinite loops; cuts, green and red, and not built from a cut (rendered video)", "logic-plus-control")]),
             Chapter("ch2", "Chapter 2", "A guessing game",
                     [V("a-line-and-a-crate", "A Line and a Crate", "Reading a line, mutable variables, Result and expect, and adding the rand crate", "a-number-to-guess/part1"),
                      V("too-big-too-small", "Too Big, Too Small", "A secret number, match and Ordering, parsing and shadowing, loop, and handling bad input", "a-number-to-guess/part2")]),

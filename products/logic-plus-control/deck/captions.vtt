@@ -1,0 +1,1686 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:05.390
+Looking back in nineteen ninety-three, Alain Colmerauer and Philippe Roussel wrote that
+
+2
+00:00:05.320 --> 00:00:09.150
+Prolog was born of a project aimed not at producing a programming
+
+3
+00:00:09.240 --> 00:00:13.470
+language, but at processing natural languages; in this case,
+
+4
+00:00:13.400 --> 00:00:14.270
+French.
+
+5
+00:00:14.440 --> 00:00:18.510
+It was the offspring of a marriage between natural language processing and
+
+6
+00:00:18.440 --> 00:00:20.470
+automated theorem proving.
+
+7
+00:00:20.680 --> 00:00:24.830
+A sentence like "every cat is an animal" becomes a rule a
+
+8
+00:00:24.760 --> 00:00:28.910
+prover can use: X is an animal if X is a cat.
+
+9
+00:00:29.560 --> 00:00:34.110
+Since nineteen seventy-two, Prolog has been used to specify algorithms,
+
+10
+00:00:34.080 --> 00:00:38.190
+search databases, write compilers and build expert systems.
+
+11
+00:00:38.600 --> 00:00:40.990
+It is especially good at pattern matching,
+
+12
+00:00:40.960 --> 00:00:44.030
+backtracking search, and incomplete information.
+
+13
+00:00:44.533 --> 00:00:49.163
+In nineteen seventy-nine, Robert Kowalski put it as an equation:
+
+14
+00:00:49.093 --> 00:00:51.963
+algorithm equals logic plus control.
+
+15
+00:00:52.453 --> 00:00:55.803
+The logic is the facts and rules that say what the algorithm
+
+16
+00:00:55.813 --> 00:00:56.603
+does.
+
+17
+00:00:56.693 --> 00:01:01.163
+The control is how: the order in which the rules are applied.
+
+18
+00:01:01.333 --> 00:01:02.763
+We supply the logic.
+
+19
+00:01:02.933 --> 00:01:05.003
+The language supplies the control.
+
+20
+00:01:05.573 --> 00:01:09.003
+In Edinburgh Prolog, the classic dialect used here,
+
+21
+00:01:08.933 --> 00:01:12.523
+control runs left to right: to deduce P,
+
+22
+00:01:12.493 --> 00:01:15.163
+deduce its first condition, then the second,
+
+23
+00:01:15.093 --> 00:01:16.083
+and so on.
+
+24
+00:01:16.213 --> 00:01:18.843
+Other dialects play the same logic differently.
+
+25
+00:01:19.173 --> 00:01:23.403
+The strategy is surprisingly versatile, but it can loop forever,
+
+26
+00:01:23.293 --> 00:01:25.803
+and it gives odd results with negation.
+
+27
+00:01:25.973 --> 00:01:29.243
+So keep two things apart: logic programming,
+
+28
+00:01:29.133 --> 00:01:33.483
+the idea, and Prolog, the practical tool that approximates it.
+
+29
+00:01:35.400 --> 00:01:39.390
+Logic programming works with relations rather than functions.
+
+30
+00:01:39.560 --> 00:01:42.830
+A relation treats arguments and results alike:
+
+31
+00:01:42.720 --> 00:01:46.590
+it has no sense of direction, no prejudice about who is computed
+
+32
+00:01:46.560 --> 00:01:47.790
+from whom.
+
+33
+00:01:47.680 --> 00:01:50.990
+A relation is a table with a fixed number of columns and
+
+34
+00:01:50.920 --> 00:01:53.550
+possibly infinitely many rows.
+
+35
+00:01:53.680 --> 00:01:58.350
+Append holds the triples X, Y, Z where Z is X's elements
+
+36
+00:01:58.280 --> 00:02:02.390
+followed by Y's: empty, empty, empty; a,
+
+37
+00:02:02.360 --> 00:02:06.750
+empty, a; a b, c d, a b c d;
+
+38
+00:02:07.000 --> 00:02:08.830
+and on, without end.
+
+39
+00:02:09.000 --> 00:02:13.950
+Relations are also called predicates, because a relation's name is a test:
+
+40
+00:02:13.880 --> 00:02:15.470
+is this tuple in it?
+
+41
+00:02:15.640 --> 00:02:17.870
+A, b, a b is.
+
+42
+00:02:18.200 --> 00:02:20.430
+A, b, empty is not.
+
+43
+00:02:20.933 --> 00:02:23.323
+Lists are written in square brackets.
+
+44
+00:02:23.733 --> 00:02:27.003
+A bar splits a list into head and tail:
+
+45
+00:02:26.933 --> 00:02:30.123
+a b c is a, bar, b c.
+
+46
+00:02:30.693 --> 00:02:35.563
+Relations are specified by rules, P if Q one and Q two
+
+47
+00:02:35.493 --> 00:02:39.083
+and so on, called Horn clauses after Alfred Horn.
+
+48
+00:02:39.413 --> 00:02:41.563
+They lead to efficient implementations.
+
+49
+00:02:42.133 --> 00:02:45.243
+A fact is a rule with no conditions.
+
+50
+00:02:45.413 --> 00:02:49.483
+Append's rule says: append H bar X and Y to get H
+
+51
+00:02:49.493 --> 00:02:53.643
+bar Z, if append X and Y to get Z.
+
+52
+00:02:53.733 --> 00:02:57.643
+So a b and c d give a b c d if
+
+53
+00:02:57.653 --> 00:03:00.043
+b and c d give b c d,
+
+54
+00:03:00.053 --> 00:03:03.643
+which holds if empty and c d give c d.
+
+55
+00:03:03.653 --> 00:03:08.283
+And that is the fact: append empty and Y to get Y.
+
+56
+00:03:08.373 --> 00:03:12.123
+Coming back up, b and then a go back on the front.
+
+57
+00:03:12.633 --> 00:03:16.503
+The simplest query asks whether a tuple is in a relation.
+
+58
+00:03:16.633 --> 00:03:20.143
+Append a b and c d to get a b c d?
+
+59
+00:03:20.473 --> 00:03:21.303
+Yes.
+
+60
+00:03:21.433 --> 00:03:23.263
+Variables make it interesting.
+
+61
+00:03:23.593 --> 00:03:26.943
+Is there a Z such that a b and c d give
+
+62
+00:03:26.873 --> 00:03:27.423
+Z?
+
+63
+00:03:27.833 --> 00:03:29.743
+Z is a b c d.
+
+64
+00:03:29.993 --> 00:03:32.863
+Any one argument can be computed from the other two.
+
+65
+00:03:33.273 --> 00:03:36.783
+An X such that X and c d give a b c
+
+66
+00:03:36.713 --> 00:03:37.103
+d?
+
+67
+00:03:37.513 --> 00:03:39.103
+X is a b.
+
+68
+00:03:39.193 --> 00:03:42.623
+A Y such that a b and Y give a b c
+
+69
+00:03:42.553 --> 00:03:43.223
+d?
+
+70
+00:03:43.353 --> 00:03:45.023
+Y is c d.
+
+71
+00:03:45.193 --> 00:03:49.823
+Horn clauses can't state negative facts, so answers are really yes,
+
+72
+00:03:49.753 --> 00:03:52.823
+or fail: no yes could be deduced.
+
+73
+00:03:52.953 --> 00:03:55.823
+Ask for an X that, followed by d c,
+
+74
+00:03:55.713 --> 00:03:58.463
+gives a b c d: no.
+
+75
+00:03:58.967 --> 00:04:01.877
+New relations can be defined from old.
+
+76
+00:04:02.087 --> 00:04:04.477
+X is a prefix of Z if,
+
+77
+00:04:04.407 --> 00:04:07.677
+for some Y, X and Y append to Z.
+
+78
+00:04:08.167 --> 00:04:10.397
+Y is a suffix of Z if,
+
+79
+00:04:10.327 --> 00:04:13.717
+for some X, X and Y append to Z.
+
+80
+00:04:13.847 --> 00:04:17.277
+And S is a sublist of Z if it is a suffix
+
+81
+00:04:17.207 --> 00:04:19.077
+of some prefix of Z.
+
+82
+00:04:19.287 --> 00:04:23.597
+So b c is a sublist of a b c d:
+
+83
+00:04:23.527 --> 00:04:26.317
+a suffix of the prefix a b c.
+
+84
+00:04:28.200 --> 00:04:32.310
+Prolog builds facts, rules and queries from terms.
+
+85
+00:04:32.440 --> 00:04:35.230
+A simple term is a number, an atom,
+
+86
+00:04:35.120 --> 00:04:36.350
+or a variable.
+
+87
+00:04:36.520 --> 00:04:40.510
+Atoms start with a lower-case letter and stand for themselves:
+
+88
+00:04:40.400 --> 00:04:42.830
+lisp, algol sixty.
+
+89
+00:04:42.760 --> 00:04:46.750
+Variables start with a capital: X, Source.
+
+90
+00:04:46.920 --> 00:04:48.630
+Numbers are numbers.
+
+91
+00:04:48.760 --> 00:04:51.790
+A compound term is an atom, the functor,
+
+92
+00:04:51.720 --> 00:04:53.310
+applied to arguments.
+
+93
+00:04:53.400 --> 00:04:56.030
+In link of B C P L and C,
+
+94
+00:04:55.920 --> 00:04:57.390
+the functor is link.
+
+95
+00:04:57.800 --> 00:05:01.870
+Some operators go between their arguments: X equals Y.
+
+96
+00:05:02.280 --> 00:05:07.470
+The underscore is the anonymous variable, a placeholder nobody needs to name;
+
+97
+00:05:07.480 --> 00:05:09.790
+every underscore is independent.
+
+98
+00:05:09.960 --> 00:05:12.430
+The grammar fits in a few lines:
+
+99
+00:05:12.360 --> 00:05:15.230
+a fact is a term and a full stop;
+
+100
+00:05:15.160 --> 00:05:17.710
+a rule is a term, the if sign,
+
+101
+00:05:17.640 --> 00:05:20.910
+and more terms; a query is terms.
+
+102
+00:05:21.400 --> 00:05:24.510
+Prolog keeps a database of facts and rules,
+
+103
+00:05:24.440 --> 00:05:26.510
+and consult reads a file into it.
+
+104
+00:05:27.000 --> 00:05:31.630
+This file links programming languages: Fortran to Algol sixty,
+
+105
+00:05:31.560 --> 00:05:34.750
+on through C P L and B C P L to C
+
+106
+00:05:34.680 --> 00:05:39.150
+and C plus plus, and Algol sixty to Simula sixty-seven,
+
+107
+00:05:39.080 --> 00:05:42.430
+then C plus plus and Smalltalk eighty.
+
+108
+00:05:42.360 --> 00:05:43.550
+Eight facts.
+
+109
+00:05:43.720 --> 00:05:47.710
+A query, or goal, is terms joined by and.
+
+110
+00:05:47.880 --> 00:05:50.110
+Does C P L link to B C P L,
+
+111
+00:05:50.120 --> 00:05:51.950
+and B C P L to C?
+
+112
+00:05:52.120 --> 00:05:52.670
+Yes.
+
+113
+00:05:53.240 --> 00:05:55.870
+A variable asks whether something exists.
+
+114
+00:05:56.200 --> 00:06:00.030
+Are there L and M, with Algol sixty linking to L,
+
+115
+00:06:00.040 --> 00:06:01.150
+and L to M?
+
+116
+00:06:01.640 --> 00:06:05.630
+A solution binds the variables: L is C P L,
+
+117
+00:06:05.880 --> 00:06:07.550
+M is B C P L.
+
+118
+00:06:07.880 --> 00:06:13.070
+Type a semicolon for another: Simula sixty-seven and C plus plus;
+
+119
+00:06:13.000 --> 00:06:17.550
+Simula sixty-seven and Smalltalk eighty; then no.
+
+120
+00:06:18.040 --> 00:06:21.670
+Variables can go anywhere: what links to B C P L,
+
+121
+00:06:21.640 --> 00:06:23.070
+and what does it link to?
+
+122
+00:06:23.567 --> 00:06:26.357
+A rule is a head, the if sign,
+
+123
+00:06:26.327 --> 00:06:29.717
+and conditions; a fact is a head alone.
+
+124
+00:06:30.287 --> 00:06:31.717
+Here is path.
+
+125
+00:06:31.807 --> 00:06:35.477
+A path of zero links goes from anything to itself.
+
+126
+00:06:35.567 --> 00:06:38.597
+And there is a path from L to M if L links
+
+127
+00:06:38.527 --> 00:06:41.397
+to some X, with a path from X to M.
+
+128
+00:06:41.887 --> 00:06:44.517
+Every M with a path from Fortran:
+
+129
+00:06:44.447 --> 00:06:45.477
+nine answers.
+
+130
+00:06:45.887 --> 00:06:49.157
+C plus plus comes up twice, once for each route.
+
+131
+00:06:49.727 --> 00:06:52.917
+Variables in a rule are read "for all":
+
+132
+00:06:52.847 --> 00:06:55.557
+for all L, a path from L to L.
+
+133
+00:06:55.967 --> 00:06:58.997
+A variable only in the conditions, like X,
+
+134
+00:06:58.927 --> 00:07:03.077
+is read "there exists": a path from L to M if there
+
+135
+00:07:03.007 --> 00:07:05.157
+exists an X along the way.
+
+136
+00:07:05.667 --> 00:07:08.137
+Is there a link from Lisp to Scheme?
+
+137
+00:07:08.627 --> 00:07:09.097
+No.
+
+138
+00:07:09.427 --> 00:07:13.897
+The database says nothing about Lisp, and Prolog's no means:
+
+139
+00:07:13.787 --> 00:07:14.857
+I couldn't prove it.
+
+140
+00:07:15.187 --> 00:07:18.937
+That is negation as failure: if I can't prove it,
+
+141
+00:07:18.867 --> 00:07:19.977
+it must be false.
+
+142
+00:07:20.307 --> 00:07:22.937
+The not operator works the same way:
+
+143
+00:07:22.867 --> 00:07:25.977
+not P succeeds when P can't be proved.
+
+144
+00:07:26.627 --> 00:07:29.337
+Are there two languages, L and M,
+
+145
+00:07:29.267 --> 00:07:30.857
+linking to the same N?
+
+146
+00:07:31.267 --> 00:07:35.177
+First answer: Fortran and Fortran, the same language.
+
+147
+00:07:35.507 --> 00:07:39.977
+Add not L equals M, and the answers are C and Simula
+
+148
+00:07:39.947 --> 00:07:43.977
+sixty-seven, both into C plus plus, then the other way round,
+
+149
+00:07:43.947 --> 00:07:44.937
+then no.
+
+150
+00:07:45.107 --> 00:07:47.897
+Now put not L equals M first.
+
+151
+00:07:48.227 --> 00:07:49.657
+What does Prolog answer?
+
+152
+00:07:53.549 --> 00:07:54.659
+No.
+
+153
+00:07:54.589 --> 00:07:57.912
+At the start, L and M are unknown,
+
+154
+00:07:57.816 --> 00:08:00.699
+and unknowns can always be made equal.
+
+155
+00:08:00.589 --> 00:08:04.939
+So L equals M succeeds, and not fails.
+
+156
+00:08:04.829 --> 00:08:08.019
+Use not on values that are already known.
+
+157
+00:08:08.533 --> 00:08:12.523
+How does Prolog solve f of X and b equals f of
+
+158
+00:08:12.533 --> 00:08:13.923
+a and Y?
+
+159
+00:08:14.133 --> 00:08:16.963
+X is a, Y is b.
+
+160
+00:08:17.253 --> 00:08:20.763
+An instance of a term substitutes for its variables,
+
+161
+00:08:20.693 --> 00:08:22.763
+the same term for every occurrence.
+
+162
+00:08:23.253 --> 00:08:26.603
+Two terms unify if they have a common instance,
+
+163
+00:08:26.613 --> 00:08:28.883
+here f of a and b.
+
+164
+00:08:29.093 --> 00:08:32.043
+Deduction in Prolog rests on unification.
+
+165
+00:08:32.533 --> 00:08:35.963
+G of a and a is an instance of g of X
+
+166
+00:08:35.893 --> 00:08:39.563
+and X; g of a and b is not:
+
+167
+00:08:39.573 --> 00:08:40.923
+X can't be both.
+
+168
+00:08:41.413 --> 00:08:44.443
+Unification happens whenever a rule is applied.
+
+169
+00:08:44.933 --> 00:08:47.883
+Given the fact identity of Z and Z,
+
+170
+00:08:47.813 --> 00:08:51.003
+the query identity of f of X and b,
+
+171
+00:08:50.973 --> 00:08:54.923
+and f of a and Y, unifies Z with both,
+
+172
+00:08:54.853 --> 00:08:58.043
+so X is a and Y is b.
+
+173
+00:08:58.533 --> 00:09:02.283
+The equals sign means unify, not compute.
+
+174
+00:09:02.453 --> 00:09:06.443
+X equals two plus three binds X to the term two plus
+
+175
+00:09:06.373 --> 00:09:07.163
+three.
+
+176
+00:09:07.333 --> 00:09:13.083
+To evaluate, use is: X is two plus three gives five.
+
+177
+00:09:13.253 --> 00:09:17.883
+So X is two plus three, then X equals two plus three,
+
+178
+00:09:17.893 --> 00:09:22.363
+gets no: five and the term two plus three don't unify.
+
+179
+00:09:24.267 --> 00:09:27.937
+The list a b c can also be written a b c
+
+180
+00:09:27.867 --> 00:09:32.497
+bar empty, a b bar c, or a bar b c.
+
+181
+00:09:32.827 --> 00:09:36.977
+It's all sugar: underneath, a list is a term built with a
+
+182
+00:09:36.907 --> 00:09:39.537
+dot functor, like cons in Lisp.
+
+183
+00:09:39.627 --> 00:09:42.017
+No head and tail operators are needed;
+
+184
+00:09:41.947 --> 00:09:44.377
+unification takes lists apart.
+
+185
+00:09:44.507 --> 00:09:48.737
+H bar T equals a b c gives H is a and
+
+186
+00:09:48.667 --> 00:09:50.097
+T is b c.
+
+187
+00:09:50.507 --> 00:09:54.977
+Partly known lists meet halfway: a bar T equals H,
+
+188
+00:09:54.907 --> 00:09:55.777
+b, c.
+
+189
+00:09:56.187 --> 00:09:59.537
+In Prolog, append is the fact and the rule,
+
+190
+00:09:59.467 --> 00:10:01.937
+and it computes any argument from the other two,
+
+191
+00:10:01.867 --> 00:10:02.857
+as before.
+
+192
+00:10:02.987 --> 00:10:07.137
+And dot of H and T equals a b c binds H
+
+193
+00:10:07.067 --> 00:10:09.297
+to a and T to b c.
+
+194
+00:10:09.800 --> 00:10:12.190
+Every tree can be written as a term,
+
+195
+00:10:12.360 --> 00:10:14.750
+and every term drawn as a tree.
+
+196
+00:10:14.920 --> 00:10:19.150
+A binary search tree is empty, or a node with a key,
+
+197
+00:10:19.040 --> 00:10:22.750
+a left subtree of smaller keys and a right subtree of larger
+
+198
+00:10:22.680 --> 00:10:23.550
+ones.
+
+199
+00:10:23.720 --> 00:10:27.470
+Member is three rules: the key is at the root;
+
+200
+00:10:27.400 --> 00:10:31.310
+or it's smaller, so look left; or larger,
+
+201
+00:10:31.240 --> 00:10:32.630
+so look right.
+
+202
+00:10:33.000 --> 00:10:36.150
+Nine: left at fifteen, right at two,
+
+203
+00:10:36.120 --> 00:10:38.510
+left at ten: found.
+
+204
+00:10:38.520 --> 00:10:43.550
+Eleven: left, right, right, left, and into an empty tree.
+
+205
+00:10:43.720 --> 00:10:44.510
+No.
+
+206
+00:10:44.440 --> 00:10:46.910
+The same keys can make other trees;
+
+207
+00:10:47.000 --> 00:10:49.630
+read in order, each gives them sorted.
+
+208
+00:10:49.880 --> 00:10:53.070
+Empty and node act like a datatype's constructors,
+
+209
+00:10:53.000 --> 00:10:55.390
+and because a variable can appear twice,
+
+210
+00:10:55.560 --> 00:10:58.430
+node K S S shares one subtree.
+
+211
+00:11:00.333 --> 00:11:05.443
+Prolog's techniques use its two strengths: backtracking finds a solution if there
+
+212
+00:11:05.373 --> 00:11:10.003
+is one, and unification lets a variable hold a place for later.
+
+213
+00:11:10.333 --> 00:11:15.843
+First, guess and verify: generate guesses until one passes the check.
+
+214
+00:11:16.333 --> 00:11:20.323
+Two lists overlap if some M is a member of both.
+
+215
+00:11:20.493 --> 00:11:23.603
+For a b c d and one two c d,
+
+216
+00:11:23.493 --> 00:11:26.883
+the guess offers a, then b, which fail,
+
+217
+00:11:26.813 --> 00:11:28.883
+then c: yes.
+
+218
+00:11:29.213 --> 00:11:31.803
+Ask for every M in both lists.
+
+219
+00:11:31.853 --> 00:11:33.763
+What are the answers, in order?
+
+220
+00:11:37.636 --> 00:11:42.066
+M is c; M is d; then no.
+
+221
+00:11:42.356 --> 00:11:47.426
+Order matters: guess with the subgoal that has fewer solutions.
+
+222
+00:11:47.396 --> 00:11:51.746
+X equals one two three, then member a of X:
+
+223
+00:11:51.636 --> 00:11:53.546
+rejected at once.
+
+224
+00:11:53.556 --> 00:11:56.946
+Swap them, and member a of X guesses forever:
+
+225
+00:11:56.836 --> 00:12:01.866
+a first, a second, a third, and none is one two three.
+
+226
+00:12:02.367 --> 00:12:05.237
+Variables can also sit inside data.
+
+227
+00:12:05.407 --> 00:12:10.037
+Leaf is completely specified, but a b bar X is only partly
+
+228
+00:12:09.967 --> 00:12:12.757
+specified: X stands for the rest.
+
+229
+00:12:13.087 --> 00:12:15.717
+Unify X with empty, and it's a b.
+
+230
+00:12:16.047 --> 00:12:18.677
+Unify it with c, and it's a b c.
+
+231
+00:12:19.167 --> 00:12:22.197
+A list ending in a variable is an open list,
+
+232
+00:12:22.087 --> 00:12:24.117
+and the variable is its end marker.
+
+233
+00:12:24.447 --> 00:12:27.637
+Prolog names its own variables underscore one,
+
+234
+00:12:27.727 --> 00:12:28.597
+underscore two.
+
+235
+00:12:29.167 --> 00:12:33.317
+X equals c bar Y extends the list to a b c,
+
+236
+00:12:33.247 --> 00:12:34.597
+with a new end marker.
+
+237
+00:12:34.927 --> 00:12:37.877
+Unifying an end marker is like assigning to it,
+
+238
+00:12:37.767 --> 00:12:40.757
+and it reaches the end of the list in constant time.
+
+239
+00:12:41.267 --> 00:12:43.577
+Open lists make good queues.
+
+240
+00:12:43.907 --> 00:12:46.937
+A queue is q of L and E:
+
+241
+00:12:46.867 --> 00:12:49.417
+an open list and its end marker;
+
+242
+00:12:49.347 --> 00:12:51.697
+it holds what comes before E.
+
+243
+00:12:51.907 --> 00:12:53.817
+Setup makes both the same.
+
+244
+00:12:54.147 --> 00:12:57.657
+To enter, bind the end marker to the element and a fresh
+
+245
+00:12:57.587 --> 00:13:00.617
+end marker: enter a, then b.
+
+246
+00:13:00.707 --> 00:13:03.257
+To leave, take the head off the front:
+
+247
+00:13:03.187 --> 00:13:04.697
+a, then b.
+
+248
+00:13:04.867 --> 00:13:08.697
+Wrapup checks the queue is empty by closing the end with empty.
+
+249
+00:13:09.027 --> 00:13:11.977
+And an element can leave before it enters.
+
+250
+00:13:11.907 --> 00:13:14.857
+Let X leave a new queue, unknown;
+
+251
+00:13:14.867 --> 00:13:18.297
+then enter a, and X turns out to be a.
+
+252
+00:13:18.800 --> 00:13:21.950
+Difference lists tame open lists.
+
+253
+00:13:22.240 --> 00:13:25.510
+D L of L and E is a list and a suffix
+
+254
+00:13:25.440 --> 00:13:29.030
+of it, and holds the elements of L that aren't in E.
+
+255
+00:13:29.200 --> 00:13:31.550
+All four of these hold a b.
+
+256
+00:13:31.840 --> 00:13:35.190
+So append is one rule, constant time,
+
+257
+00:13:35.120 --> 00:13:39.350
+no recursion: if X runs from L to M and Y from
+
+258
+00:13:39.280 --> 00:13:42.630
+M to N, their append runs from L to N.
+
+259
+00:13:43.360 --> 00:13:45.990
+A b and c give a b c,
+
+260
+00:13:46.080 --> 00:13:47.190
+still open.
+
+261
+00:13:47.200 --> 00:13:51.430
+And contents says: append X and E to get L.
+
+262
+00:13:51.360 --> 00:13:54.990
+A b c without its final c holds a b:
+
+263
+00:13:55.040 --> 00:13:55.430
+yes.
+
+264
+00:13:57.333 --> 00:14:00.323
+Now unification, precisely.
+
+265
+00:14:00.453 --> 00:14:05.323
+A substitution maps variables to terms: V to b c,
+
+266
+00:14:05.253 --> 00:14:09.003
+Y to a b c, and never a variable to a term
+
+267
+00:14:08.933 --> 00:14:09.803
+containing it.
+
+268
+00:14:10.293 --> 00:14:13.483
+T sigma is T with sigma applied:
+
+269
+00:14:13.413 --> 00:14:16.683
+mapped variables are replaced, others left alone,
+
+270
+00:14:16.613 --> 00:14:18.123
+all the way down.
+
+271
+00:14:18.453 --> 00:14:21.723
+Sigma unifies two terms if it makes them identical:
+
+272
+00:14:21.893 --> 00:14:25.643
+here, both become append of empty, a b c,
+
+273
+00:14:25.573 --> 00:14:26.843
+a b c.
+
+274
+00:14:26.773 --> 00:14:30.603
+It is the most general unifier if every other unifier gives an
+
+275
+00:14:30.693 --> 00:14:32.203
+instance of its result.
+
+276
+00:14:32.213 --> 00:14:34.363
+For f of X and f of Y,
+
+277
+00:14:34.533 --> 00:14:37.083
+mapping X to Y gives f of Y;
+
+278
+00:14:37.253 --> 00:14:39.643
+mapping both to a gives f of a,
+
+279
+00:14:39.653 --> 00:14:41.003
+just an instance of it.
+
+280
+00:14:41.500 --> 00:14:45.890
+Control is two decisions: goal order and rule order.
+
+281
+00:14:46.380 --> 00:14:48.130
+Take the leftmost subgoal.
+
+282
+00:14:48.460 --> 00:14:51.570
+If a rule applies, use the first one and form a new
+
+283
+00:14:51.500 --> 00:14:54.450
+goal; if none does, backtrack.
+
+284
+00:14:54.620 --> 00:14:58.050
+A rule applies if its head unifies with the subgoal,
+
+285
+00:14:58.060 --> 00:14:59.890
+after its variables are renamed.
+
+286
+00:15:00.220 --> 00:15:03.090
+The subgoal is replaced by the rule's conditions,
+
+287
+00:15:02.980 --> 00:15:05.930
+and the unifier is applied to the whole goal.
+
+288
+00:15:06.220 --> 00:15:10.690
+Suffix of a and L, then prefix of L and a b
+
+289
+00:15:10.620 --> 00:15:11.090
+c.
+
+290
+00:15:11.660 --> 00:15:15.970
+Suffix becomes an append; the fact binds L to a;
+
+291
+00:15:16.100 --> 00:15:18.930
+prefix becomes an append, then a shorter one,
+
+292
+00:15:18.860 --> 00:15:20.210
+then the fact again.
+
+293
+00:15:20.380 --> 00:15:24.130
+The goal is empty: yes, L is a.
+
+294
+00:15:24.633 --> 00:15:28.303
+The goals form a search tree: a child for each rule that
+
+295
+00:15:28.233 --> 00:15:31.823
+applies, in rule order, explored depth first,
+
+296
+00:15:31.753 --> 00:15:35.423
+left to right, with a yes at every empty goal.
+
+297
+00:15:35.753 --> 00:15:39.183
+Ask for an L with suffix b that is a prefix of
+
+298
+00:15:39.073 --> 00:15:40.263
+a b c.
+
+299
+00:15:40.393 --> 00:15:42.303
+Both append rules apply.
+
+300
+00:15:42.393 --> 00:15:45.743
+The first binds L to b, and leads to an append of
+
+301
+00:15:45.673 --> 00:15:48.383
+b onto something, giving a b c.
+
+302
+00:15:48.553 --> 00:15:51.543
+B isn't a: no rule applies.
+
+303
+00:15:51.673 --> 00:15:55.023
+Backtrack to the nearest goal with an untried rule.
+
+304
+00:15:54.953 --> 00:15:58.623
+The second rule leads to yes: L is a b.
+
+305
+00:15:58.953 --> 00:16:02.703
+As a procedure: visit a goal; if it's empty,
+
+306
+00:16:02.593 --> 00:16:06.703
+succeed; otherwise visit each new goal in rule order,
+
+307
+00:16:06.633 --> 00:16:07.703
+then return.
+
+308
+00:16:07.833 --> 00:16:09.823
+Backtracking is returning.
+
+309
+00:16:10.333 --> 00:16:15.523
+Rules apply to the leftmost subgoal, so subgoal order shapes the tree.
+
+310
+00:16:16.013 --> 00:16:20.643
+Suffix of a and L first finds L is a at once;
+
+311
+00:16:20.573 --> 00:16:23.043
+ask for another, and it never answers.
+
+312
+00:16:23.533 --> 00:16:27.843
+Suffix alone has infinitely many solutions, and only the first is a
+
+313
+00:16:27.773 --> 00:16:29.523
+prefix of a b c.
+
+314
+00:16:29.933 --> 00:16:32.963
+Put prefix first, and the tree is finite:
+
+315
+00:16:32.893 --> 00:16:36.643
+four prefixes, one backtrack, one yes, then no.
+
+316
+00:16:37.053 --> 00:16:41.283
+With a sublist that isn't there: prefix first says no;
+
+317
+00:16:41.213 --> 00:16:43.443
+suffix first never finishes.
+
+318
+00:16:43.933 --> 00:16:47.203
+Rule order decides the order of a node's children,
+
+319
+00:16:47.133 --> 00:16:48.763
+and so of the answers.
+
+320
+00:16:48.893 --> 00:16:52.723
+Append of X, c, and Z goes from one answer to the
+
+321
+00:16:52.653 --> 00:16:56.723
+next: X empty; then one unknown element;
+
+322
+00:16:56.733 --> 00:16:58.003
+then two.
+
+323
+00:16:58.053 --> 00:17:01.123
+Append two has the same rules in the opposite order,
+
+324
+00:17:01.253 --> 00:17:02.883
+recursive rule first.
+
+325
+00:17:02.853 --> 00:17:06.163
+Its tree is the mirror image, and depth first,
+
+326
+00:17:06.093 --> 00:17:08.803
+it sinks down the recursive branch forever,
+
+327
+00:17:08.733 --> 00:17:10.563
+never reaching the fact.
+
+328
+00:17:10.493 --> 00:17:11.923
+No answer at all.
+
+329
+00:17:12.433 --> 00:17:16.343
+To save time, Prolog skips the occurs check:
+
+330
+00:17:16.313 --> 00:17:20.143
+whether a variable occurs inside the term it's being unified with.
+
+331
+00:17:20.273 --> 00:17:24.983
+Append of empty, E, and a b bar E unifies E with
+
+332
+00:17:24.913 --> 00:17:28.263
+a term containing E: a b bar E,
+
+333
+00:17:28.273 --> 00:17:30.663
+then a b a b bar E,
+
+334
+00:17:30.673 --> 00:17:31.863
+without end.
+
+335
+00:17:32.193 --> 00:17:34.943
+Some Prologs build a cyclic term instead,
+
+336
+00:17:34.833 --> 00:17:37.943
+a list whose tail points back to its start.
+
+337
+00:17:37.873 --> 00:17:41.703
+The same thing catches contents, for a difference list whose end is
+
+338
+00:17:41.713 --> 00:17:42.983
+its own variable.
+
+339
+00:17:44.867 --> 00:17:47.817
+A cut, written as an exclamation mark,
+
+340
+00:17:47.747 --> 00:17:50.777
+prunes part of the search tree before it's explored.
+
+341
+00:17:50.867 --> 00:17:54.777
+It saves futile searching, and it gives a kind of negation that
+
+342
+00:17:54.707 --> 00:17:56.337
+Horn clauses can't.
+
+343
+00:17:56.467 --> 00:18:00.910
+But it's impure: with cuts, a program must be read as a
+
+344
+00:18:00.787 --> 00:18:01.857
+procedure.
+
+345
+00:18:01.987 --> 00:18:05.977
+When backtracking reaches a cut, it goes straight back past the conditions
+
+346
+00:18:05.907 --> 00:18:08.377
+before it and past the rule's head,
+
+347
+00:18:08.427 --> 00:18:10.377
+trying no other rules for any of them.
+
+348
+00:18:11.107 --> 00:18:14.777
+Three rules for b: if c, if d,
+
+349
+00:18:14.747 --> 00:18:15.417
+if e.
+
+350
+00:18:15.907 --> 00:18:18.777
+Make the second b if cut, d,
+
+351
+00:18:18.707 --> 00:18:21.497
+and b if e is never tried.
+
+352
+00:18:21.667 --> 00:18:24.857
+Here a of X answers one and two;
+
+353
+00:18:24.867 --> 00:18:27.417
+c has no rules, so it fails.
+
+354
+00:18:27.587 --> 00:18:30.777
+Change b if c to b if cut,
+
+355
+00:18:30.707 --> 00:18:34.777
+c: c fails, b if d is cut off,
+
+356
+00:18:34.707 --> 00:18:36.297
+and only two is left.
+
+357
+00:18:36.800 --> 00:18:41.510
+A cut between guess and verify keeps only the first guess.
+
+358
+00:18:41.440 --> 00:18:44.710
+These rules give a of Z five answers:
+
+359
+00:18:44.640 --> 00:18:49.350
+one, two and three from g, four from b's second rule,
+
+360
+00:18:49.280 --> 00:18:51.270
+five from a's second rule.
+
+361
+00:18:52.080 --> 00:18:54.470
+Now put a cut in b's first rule,
+
+362
+00:18:54.480 --> 00:18:55.830
+between g and v.
+
+363
+00:18:56.240 --> 00:18:57.830
+Which answers survive?
+
+364
+00:19:01.721 --> 00:19:03.631
+One and five.
+
+365
+00:19:03.561 --> 00:19:08.071
+The cut keeps g's first value and drops b's second rule;
+
+366
+00:19:07.961 --> 00:19:10.751
+a's second rule is out of its reach.
+
+367
+00:19:10.681 --> 00:19:14.711
+Yet a of two, three and four each answer yes.
+
+368
+00:19:14.601 --> 00:19:18.071
+With Z known, g succeeds at the first try,
+
+369
+00:19:17.961 --> 00:19:21.391
+and g of four fails before the cut is reached.
+
+370
+00:19:21.900 --> 00:19:25.570
+A green cut prunes only branches that can't succeed:
+
+371
+00:19:25.500 --> 00:19:27.450
+faster, same answers.
+
+372
+00:19:27.580 --> 00:19:30.050
+In the search tree rules, less than,
+
+373
+00:19:29.980 --> 00:19:34.210
+equal and greater can't hold together, so a cut after K less
+
+374
+00:19:34.140 --> 00:19:36.050
+than N is green.
+
+375
+00:19:36.100 --> 00:19:39.570
+Without it, a failed search tests K greater than N,
+
+376
+00:19:39.500 --> 00:19:41.650
+uselessly, at every level.
+
+377
+00:19:41.580 --> 00:19:44.930
+A cut that changes the answers, like the one between guess and
+
+378
+00:19:44.860 --> 00:19:46.610
+verify, is red.
+
+379
+00:19:46.780 --> 00:19:51.650
+Cuts also save memory: every rule application must otherwise be kept,
+
+380
+00:19:51.660 --> 00:19:54.290
+until the search succeeds or backtracks.
+
+381
+00:19:54.800 --> 00:19:59.430
+Compilers in Prolog have kept their tables with relations like lookup,
+
+382
+00:19:59.480 --> 00:20:02.870
+here over key and value pairs in an open list.
+
+383
+00:20:02.960 --> 00:20:04.830
+If the first pair has the key:
+
+384
+00:20:04.800 --> 00:20:07.230
+cut, and the value must match.
+
+385
+00:20:07.280 --> 00:20:09.150
+Otherwise, look further.
+
+386
+00:20:09.280 --> 00:20:11.910
+Install is the same, without the cut.
+
+387
+00:20:12.000 --> 00:20:15.350
+Look up p with seventy-two, and the pair is added at the
+
+388
+00:20:15.280 --> 00:20:15.990
+open end.
+
+389
+00:20:16.240 --> 00:20:18.790
+Then p with seventy-three: no.
+
+390
+00:20:19.040 --> 00:20:23.670
+The cut commits to p's pair, and seventy-three isn't seventy-two.
+
+391
+00:20:23.600 --> 00:20:27.110
+Enter one with fifty-eight, p with seventy-two,
+
+392
+00:20:27.040 --> 00:20:30.150
+then ask for p's value: seventy-two.
+
+393
+00:20:30.080 --> 00:20:33.110
+Without the cut, install puts the pair first,
+
+394
+00:20:33.160 --> 00:20:37.270
+second, third, forever, and lets a key have two values.
+
+395
+00:20:37.767 --> 00:20:40.077
+Not is two rules built on a cut:
+
+396
+00:20:40.327 --> 00:20:44.317
+try X, then cut, then fail; or else succeed.
+
+397
+00:20:44.807 --> 00:20:48.557
+X equals two, then not X equals one:
+
+398
+00:20:48.487 --> 00:20:51.117
+two equals one fails before the cut,
+
+399
+00:20:51.007 --> 00:20:54.237
+the second rule succeeds, and X is two.
+
+400
+00:20:54.647 --> 00:20:57.997
+Not X equals one, then X equals two:
+
+401
+00:20:58.007 --> 00:21:01.757
+X equals one succeeds, so the cut and fail make the query
+
+402
+00:21:01.927 --> 00:21:02.557
+fail.
+
+403
+00:21:02.647 --> 00:21:03.517
+No.
+
+404
+00:21:03.527 --> 00:21:06.717
+So not is safe on terms with no variables,
+
+405
+00:21:06.647 --> 00:21:09.117
+where unification has nothing to change.
+
+406
+00:21:11.000 --> 00:21:16.830
+Prolog, programmation en logique, was created by Alain Colmerauer and Philippe Roussel
+
+407
+00:21:16.760 --> 00:21:18.670
+in nineteen seventy-two.
+
+408
+00:21:18.600 --> 00:21:23.870
+It drew on van Wijngaarden's W-grammars, which described Algol sixty-eight,
+
+409
+00:21:23.840 --> 00:21:28.030
+and on Robinson's resolution principle of nineteen sixty-five.
+
+410
+00:21:27.920 --> 00:21:33.470
+Kowalski most valued the discovery that computation could be subsumed by deduction;
+
+411
+00:21:33.360 --> 00:21:36.590
+for Colmerauer, appending lists was the example.
+
+412
+00:21:37.000 --> 00:21:41.830
+Prolog spread slowly, until David Warren's interpreters and compilers.
+
+413
+00:21:41.960 --> 00:21:47.470
+Difference lists were Colmerauer's contribution, and cuts were introduced to save memory.
+
+414
+00:21:47.967 --> 00:21:53.157
+So: relations instead of functions; facts and rules;
+
+415
+00:21:53.087 --> 00:21:57.157
+queries answered by unification and depth-first search;
+
+416
+00:21:57.087 --> 00:22:01.237
+terms as data, with variables as holes to fill later.
+
+417
+00:22:01.407 --> 00:22:06.197
+The price of fixed control: goal order and rule order decide whether
+
+418
+00:22:06.127 --> 00:22:09.877
+an answer comes at all, and cuts and not must be read
+
+419
+00:22:09.807 --> 00:22:10.837
+as procedures.
+
+420
+00:22:11.167 --> 00:22:13.957
+Algorithm equals logic plus control.
+
+421
+00:22:14.287 --> 00:22:18.197
+Prolog supplies the control; it pays to know what it is.
+

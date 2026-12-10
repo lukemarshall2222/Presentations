@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"Computing with relations","t":93.8},{"name":"Introduction to Prolog","t":266.6},{"name":"Data structures","t":562.67},{"name":"Programming techniques","t":658.73},{"name":"Control in Prolog","t":835.73},{"name":"Cuts","t":1063.27},{"name":"Close","t":1269.4}];
