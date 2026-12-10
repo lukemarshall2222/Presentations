@@ -1769,6 +1769,202 @@ To support the kickers, `script.mjs` exports TITLE, SLUG, CHAPTERS and KICKERS. 
 
 ---
 
+## Storyboard notes, Part 2: *What Types Promise* (2026-12-10)
+
+The storyboard is `part2/storyboard/index.html`: 38 scenes in 7 chapters, 209 stills, each a frame of the video itself (one per narration cue, plus each scene's end state).
+
+**Running time**
+
+| Estimate | Time | How it's computed |
+|---|---|---|
+| Script-based | 14:53 | The estimator's 14.3 characters a second, so it runs fast. |
+| Real | about 15:35 | eleven_v4's measured 12.3 characters a second, applied to 10,238 characters of narration. Plus 17 pauses of 4 s, about 0.65 s per scene, and 6 bumpers. |
+
+**The project.** The Remotion project is `part2/video/`, copied from the Part 1 series kit. `node_modules` is an APFS clone.
+- **Unchanged from Part 1:** `series.tsx`, `kit.tsx`, `lib.tsx`, `chrome.tsx`, `timeline.mjs` and `tools/`.
+- **New for this part:** `model.ts`, `script/p2.mjs` and `scenes/a–e.tsx`.
+- **Edited for this part:** `script.mjs` (title, slug, chapters and kickers) and `scenes/thumb.tsx` (`SUB` and `CARD`).
+
+### Chapters
+
+| Chapter | Kicker | Content |
+|---|---|---|
+| 0 | | Intro |
+| 1 | *Problem 1 of 5* | Toolkit D, then Problem 1, Type safety (4 cards) |
+| 2 | *Problem 2 of 5* | When are two types the same? (3 cards) |
+| 3 | *Problem 3 of 5* | Toolkit E, then Problem 3, Principal types (2 cards) |
+| 4 | *Problem 4 of 5* | The type of `accumulate` (4 cards) |
+| 5 | *Problem 5 of 5* | A list that holds anything (4 cards) |
+| 6 | *Recap* | Recap |
+
+### Narration
+- **Where it lives.** The narration is in `video/src/script/p2.mjs`, with `{cue}` marks. Every question scene ends with `{try} … <gap 4>`.
+  - "Pause the video and try it." is said on the first question only. The others use "Your turn." or "Try it."
+- **Tightened by 5%.** The outline's drafted voiceover ran 10,831 characters, which is about 16.5 minutes with pauses at the real rate. It is now 10,238. No point was dropped; restatements were cut and shown on screen instead:
+  - the function-application rule (S0103);
+  - "by substituting for its type variables" (S0303);
+  - the `typedef` sentence, shortened (S0206).
+- **Takeaway banners (R5)** are shown, not read, as in Part 1. Each lands about 1–2 s after the scene's last cue.
+- **Part numbers match the cards.** The outline's Problem 4 voiceover said "Parts two and three" and then "Part four", but the problem has four cards, so the card tags would read *part 2 of 4* and *part 3 of 4*. The voiceover now says "Part two" (S0403) and "Part three" (S0405).
+- **S0506.** The narration gained "on a longer list, forty-two". The outline's second `sumints` run has its animation after the last narrated word, which the animation rules don't allow.
+- **Lexicon.** It is in the comment at the top of `script.mjs`: `'a` is "tick a", `IBRSList` is "I B R S list", `1.0f` is "one point oh".
+
+### Every value is computed
+- **`video/src/model.ts`** is a small Standard ML front end, run on the same code strings that appear on screen (`SRC`):
+  - **A parser** for the subset the code uses: `fun` with clauses, `fn`, `if`, `let`, tuples, lists, `::`, `@`, `^`, constructors, `datatype`, `type` and `val … : ty`.
+  - **Hindley–Milner inference** with let-polymorphism, datatypes, an occurs check, and SML's rule that `+`, `-` and `>` default to `int`.
+  - **An evaluator** for the same code.
+  - **What it produces:**
+    - every inferred type, the rejections and their reasons, and the syntax-tree node types (S0103);
+    - the five declaration answers, including the occurs-check failure of (c);
+    - `foo inc`, `bar` and its run;
+    - `accumulate`'s type and its value laps 0, 2, 5;
+    - the `reverse` trace;
+    - the `reduce` build `v → f(a3, v) → … → f(a1, f(a2, f(a3, v)))`, evaluated with string-building `f`;
+    - the subtraction check 2 / 2, and `sumints` giving 1 and 42;
+    - the tuple type `string * int * bool`.
+  - **`ledger()`** solves Problem 4's step equations with the unifier. It gives `(V -> E -> V) -> V -> E list -> V`, and after renaming the inferred type.
+- **`video/check/model-test.ts`** checks the models against the expected types in `check/run_all.py` and the behaviour checks in `check/ml/answers.ml`, and checks that the recap's `datatype lesson` type-checks: 37/37 pass. Run it with `npx esbuild check/model-test.ts --bundle --platform=node | node`.
+- **The C facts come from clang runs on 2026-12-10:**
+  - `union.c` prints `1065353216`; its bits are computed by `floatBits`.
+  - `equiv.c -DMIX` gives `error: assigning to 'struct point' from incompatible type 'struct complex'`.
+  - `ibrs.c` with the tag test deleted compiles with no warning at default settings. One run printed `1444924297`; other runs gave other values, because the pointer's bits vary. It is labelled *one run on one machine; it varies with the addresses*.
+
+### Heavy effects as placed (each once, with one meaning)
+
+| Effect | Scene | Meaning |
+|---|---|---|
+| `pixelate` | S0105 | The glyph `1.0f` breaks into blocks. 32 squares then settle as the bits inside the union cell, and count up to `1065353216`. |
+| `outline` | S0204 | Both type expressions, `a`'s expanded one and `b`'s, are stripped to hollow outlines: only the shape counts. |
+| `contrast` | S0206 | Lifts the two parts lists apart once each gets its own hatched header. |
+| `lensBlur` | S0303 | The three instances go soft, and `'a -> 'a` sharpens in the middle. |
+| `emboss` | S0504 | Relief while each constructor is pressed into its token. |
+| `glow` | S0506 | `Int 1` as the second clause catches it. |
+
+`outline` and `lensBlur` each act on two elements of a single scene with a single meaning, as `tear` did in Logic Plus Control.
+
+### Changes from the per-slide animations
+
+**Intro and Problem 1**
+- **S0001.** The chip at the end of the strip reads `: strip` and lands on "work through it". Nothing moves after it.
+- **S0101.** The device's slots are labelled *needs int*. The tokens' own types (`int ✓`, `string ✗`) print under the slots once the tokens land.
+- **S0103.**
+  - The four bullets are on the left and the tree on the right.
+  - `>`'s rule `int * int -> bool` shows for about a second before its type `bool ✓`.
+  - At the `if` node the reason prints as `int ≠ string`.
+- **S0105.** The 32 bits settle *inside* the union cell, which is the point: one cell, two readings. The sign, exponent and fraction labels go beneath it.
+- **S0107.** An R4 answer box was added: *Yes. Strong is about whether a type error can go undetected, not when it is caught.* The Scheme pane notes *the exact message varies by system*.
+- **S0109.**
+  - The rejection lines are written from the checker's own reasons: *the branches have types int and string*, *f is applied to an int and to a bool*.
+  - `f`'s single type slot holds `int -> ?` and `bool -> ?` stacked, both red.
+
+**Problem 2**
+- **S0202.**
+  - The four-place code line is language-neutral: `x := e; p(y); if u = v then …; return w`.
+  - Each `=?` badge has a caption: *assign, call, compare, return*.
+  - The third spelling is shown with its declaration, `type vector = array [0..9] of integer`.
+- **S0204.** The two parts lists are titled `a` and `b` and sit beside the code. The ticks land on "a and b are equivalent".
+- **S0206.**
+  - The unrolling chain prints the source declaration above it, tagged *illustration: a naive checker*. On "the comparison stops at the struct's name" it collapses to `link ⇒ ↑ struct cell ✓ stops at the name`.
+  - The parts lists are captioned *parts lists, as before*.
+  - The hatching and `contrast` come on "C's fix". The two-way arrow breaks on "Every struct declaration", and its label changes to *not the same type*.
+  - The clang message prints under the C listing.
+
+**Problem 3**
+- **S0301.**
+  - The ledger is a small ruled paper card tagged *illustration*. A crossed-out unknown gets its solution written above it in red.
+  - Row 5's build from the right is computed by the evaluator. It runs on "from the right", one step every 11 frames.
+- **S0303.** Instances are checked: the model confirms `val f : T -> T = id` is accepted for each instance and that `int -> bool` is not. Each substitution label is drawn at 40% of the way from the principal type to its instance.
+- **S0305.**
+  - The answers print in a column beside the five declarations.
+  - The equation ledger for (a) and (b) is *the equation ledger, as before*, with unknowns `t1`–`t3` crossed out.
+  - (c)'s rail shows `t : 'a list` and `h : 'a`. The model names the variable `'a`; the outline wrote `'b`.
+  - The run's reply is `val it = [[2,3],[],[4]] : int list list`, with the type computed.
+
+**Problem 4**
+- **S0402.**
+  - The ledger carries the four unknowns on its first line.
+  - The model's `ledger()` solution in V and E prints under it, then retypes to `'a` and `'b` on "Rename".
+  - The full type lands in the answer box.
+- **S0404.**
+  - Teal brackets under the big type label `f`, `v`, `k` and *the whole* on their phrases.
+  - The value laps show the current string, `"ab"` then `"cde"`, above `'b` while the token's value goes 0 → 2 → 5.
+  - The run and its reply `val it = 5 : int` are in a pane.
+- **S0406.** The list and the accumulator sit side by side. The trace `[] → [1] → [2,1] → [3,2,1]` builds under them.
+- **S0407.** The Toolkit strip at the card's foot is static and labelled *Toolkit*.
+- **S0408.**
+  - On "start from v" the build shows `v`. The three wraps come on "Through a three, a two, a one", one every 20 frames, and each element leaves the U-turn track as it is used.
+  - The little function line is shown with `h` and `r` crossing on "swap them".
+  - The subtraction check is an ML pane plus the line *1 - (2 - (3 - 0)) = 2; the original reduce also gives 2*.
+
+**Problem 5 and the recap**
+- **S0502.**
+  - The variant `(node 5 (leaf 1) (leaf 2))` is shown on "A tree node", beside the record.
+  - The run-time failure is a Scheme pane noting *only when it runs; the exact message varies by system*.
+  - The ML tuple's type chip `string * int * bool` is computed. `datatype tree = …` prints small under it.
+- **S0504.**
+  - `emboss` acts on each token for about 1.3 s while its constructor is pressed in. The raised lettering then stays as a CSS relief.
+  - The recalled tokens in S0506 and S0508 use that same CSS look, with no effect.
+  - The docked chip reads `item list`, which is the computed type of `example`. No SML reply line is shown, because an SML system may print the annotation's name `IBRSList` instead.
+- **S0506.**
+  - The example list slides through a dashed window under the clauses: clause 2 lights for `Int 1`, clause 3 for each of the others, and the token in the window dims.
+  - The longer list (7 items, smaller) runs through on "forty-two" while the counter counts up to 42.
+- **S0508.**
+  - The link between `if (p->tag == INT)` and `u.i` is drawn *under* line 10, so it doesn't cross line 9.
+  - On "delete the test" the link snaps red and the test is struck through. A badge reads *compiled · 0 warnings*, and the red sum shows the clang run's value.
+  - The ML token `Int n` is captioned *the embossed token, as before*, with the computed `n : int`.
+  - The answer box is short: *Yes, ML's is safer: the constructor is the tag, and the only way to the int is to match `Int`.*
+- **S0601.** The reply after the declaration is written `datatype lesson = …` with a blue chip `lesson`, as the outline has it. A real SML system's reply line isn't shown, since systems differ in how they list the constructors.
+
+### Corrections to the outline
+- **Part numbers in Problem 4's voiceover** (see Narration).
+- **S0305 (c)'s type variable.** The model names it `'a`, not the outline's `'b`.
+- **No errors in the problem set itself** were found in Part 2.
+
+### Pitfalls found
+- **Running the model test while stills render.** It took more than 2 minutes, just from CPU contention; it is not a hang.
+- **`emboss` is a relief texture of dashes, not lettering.** It reads as a pressed surface only while it fades. Keep it brief, and use CSS text-shadow for the lasting raised look.
+- **`outline({outlineOnly: true})` on 36 px mono text** comes out bold and blobby at `width: 3`. `width: 2` is the most that stays legible.
+- **`codeY`/`codeX`** are the reliable way to aim arrows at tokens in a `Listing`. Arcs drawn above a line cross the line before it; drawing below is safer when the next line is short.
+
+## Video notes, Part 2 (2026-12-10)
+
+- **The video.** `part2/out/pause-and-trace-2.mp4`, 14:35.88 long: 1920×1080 at 30 fps, H.264 with AAC audio, 163 MB.
+  - Sidecars: `out/pause-and-trace-2.srt` (271 cues), `out/chapters.txt` and `out/thumbnail.png`.
+  - Deck: `part2/deck/` holds `index.html` (title *Pause and Trace: What Types Promise*), `chapters.js`, `video.json`, `captions.vtt`, `thumb.jpg`, and `video.mp4` as a hard link to the MP4.
+- **Narration.** eleven_v4 with the Clyde voice, all 38 scenes. It is 840.7 s (14:01) including the 17 four-second pauses, so 772.7 s of speech. That puts the real rate at **13.25 characters a second** (10,238 characters), faster than Part 1's planning figure of 12.3. The storyboard's 15:35 estimate was therefore about 1 minute long.
+- **Chapters.**
+
+  | Start | Chapter |
+  |---|---|
+  | 0:00 | Intro |
+  | 0:20 | Type safety |
+  | 3:56 | When are two types the same? |
+  | 6:02 | Principal types, five declarations |
+  | 8:26 | The type of accumulate |
+  | 11:07 | A list that holds anything |
+  | 14:15 | Five problems, five lessons |
+
+- **STT check.** It used `stt-cache-pause-and-trace-p2.json`: 38 scenes checked, 2 flagged, both false alarms, so no fixes were needed.
+  - S0408's repeated "a a" is just "a three, a two".
+  - S0504 scored 0.887 only because the transcript normalises spelling: "data type", "str", "1", "3.14".
+- **After voicing.** No fixes were needed. I restilled the storyboard with the real timing and checked every scene's end state.
+  - The tightest scenes still finish inside their narration:
+    - S0406's reverse hops are about 0.9 s apart, each hop taking 0.53 s.
+    - S0506's longer list counts to 42 by 12.3 s of a 12.7 s scene.
+    - S0601's reply lands at 14.3 s of 16.2 s.
+- **MP4 check.** I grabbed frames with `npx remotion ffmpeg` at the times `when.mjs` gives and montaged them:
+  - all 17 countdowns, 2 s into each pause: only the card and the ring, showing 3 or 4;
+  - all 38 end frames;
+  - mid-effect frames for `pixelate`, `outline`, `contrast`, `lensBlur`, `emboss` and `glow`.
+
+  All were correct.
+- **Pitfalls.**
+  - In zsh, `$q:try` applies the `:t` (tail) modifier and produces `S0507ry`. Write `${q}:try` when building `when.mjs` specs.
+  - `npx remotion ffmpeg -i file` with no output reads the whole file, which takes more than 2 minutes on a loaded machine. `-ss` before `-i` makes the frame grabs fast.
+
+---
+
 ## Appendix A: Checks, and corrections
 
 ### A.1 Machine checks (`check/run_all.py`: 133/133 pass)

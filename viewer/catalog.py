@@ -441,7 +441,8 @@ CATEGORIES: list[Category] = [
                      V("a-structure-is-an-environment", "A Structure Is an Environment", "Structures; signatures and matching; types in signatures; dependence and substructures (rendered video, part 4 of 5)", "standard-issue/part4"),
                      V("functors-do-the-linking", "Functors Do the Linking", "Abstractions and opaque signatures; functors; the modules system in practice: sharing and separate building; talking to the world with streams (rendered video, part 5 of 5)", "standard-issue/part5")]),
             Chapter("problems", "Topic", "Worked problems: scope, types, continuations and search", [],
-                    [V("names-cells-and-frames", "Names, Cells and Frames", "Worked problems: parameter passing, static and dynamic scope, frames that outlive their calls, what pointers break, aliases (rendered video, part 1 of 3)", "pause-and-trace/part1")]),
+                    [V("names-cells-and-frames", "Names, Cells and Frames", "Worked problems: parameter passing, static and dynamic scope, frames that outlive their calls, what pointers break, aliases (rendered video, part 1 of 3)", "pause-and-trace/part1"),
+                     V("what-types-promise", "What Types Promise", "Worked problems: type safety, when two types are the same, principal types, the type of accumulate, a list that holds anything (rendered video, part 2 of 3)", "pause-and-trace/part2")]),
         ],
     ),
     # pl-readings: end
