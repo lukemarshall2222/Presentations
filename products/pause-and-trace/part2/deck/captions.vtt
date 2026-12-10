@@ -1,0 +1,1086 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.390
+Pause and Trace: what types promise.
+
+2
+00:00:03.880 --> 00:00:08.190
+Five problems about types: what a checker guarantees,
+
+3
+00:00:08.160 --> 00:00:12.510
+when two types are the same, and how ML infers types nobody
+
+4
+00:00:12.440 --> 00:00:12.990
+wrote.
+
+5
+00:00:13.720 --> 00:00:16.590
+Each question gets four seconds of quiet:
+
+6
+00:00:16.560 --> 00:00:18.350
+pause the video and try it.
+
+7
+00:00:18.440 --> 00:00:19.950
+Then we'll work through it.
+
+8
+00:00:21.867 --> 00:00:23.617
+The first toolkit.
+
+9
+00:00:23.787 --> 00:00:27.857
+A type error applies an operation to the wrong kind of value.
+
+10
+00:00:28.027 --> 00:00:31.537
+A program is type safe if no run ever has one.
+
+11
+00:00:32.027 --> 00:00:36.097
+Checking happens before the run, statically, or during it,
+
+12
+00:00:35.987 --> 00:00:37.137
+dynamically.
+
+13
+00:00:37.307 --> 00:00:41.697
+A language is strongly typed if no type error goes undetected;
+
+14
+00:00:41.627 --> 00:00:43.657
+that's not the same as static.
+
+15
+00:00:43.787 --> 00:00:47.537
+And two types can be equal because they're built the same way,
+
+16
+00:00:47.467 --> 00:00:50.897
+structurally, or only if they have the same name.
+
+17
+00:00:51.400 --> 00:00:53.910
+Problem one has four parts.
+
+18
+00:00:54.040 --> 00:00:58.670
+First: what is type safety, what process guarantees it,
+
+19
+00:00:58.600 --> 00:01:00.670
+and how does that process work?
+
+20
+00:01:00.840 --> 00:01:02.910
+Pause the video and try it.
+
+21
+00:01:07.367 --> 00:01:11.757
+Type safety: in no run does an operation get operands of the
+
+22
+00:01:11.687 --> 00:01:12.557
+wrong type.
+
+23
+00:01:12.887 --> 00:01:14.877
+Type checking guarantees it.
+
+24
+00:01:15.047 --> 00:01:19.277
+Each operation has a rule: plus takes two ints and gives an
+
+25
+00:01:19.207 --> 00:01:21.917
+int; a function from A to B,
+
+26
+00:01:21.847 --> 00:01:24.397
+applied to an A, gives a B;
+
+27
+00:01:24.327 --> 00:01:27.117
+both branches of an if must agree.
+
+28
+00:01:27.287 --> 00:01:30.877
+The checker types the leaves, then works up the syntax tree,
+
+29
+00:01:30.807 --> 00:01:33.037
+applying each rule to the types below.
+
+30
+00:01:33.447 --> 00:01:35.677
+x greater than zero is a bool,
+
+31
+00:01:35.727 --> 00:01:38.957
+fine, but the branches are an int and a string,
+
+32
+00:01:38.887 --> 00:01:41.637
+so the program is rejected before it runs.
+
+33
+00:01:41.767 --> 00:01:44.557
+A dynamic checker does the same at run time,
+
+34
+00:01:44.487 --> 00:01:46.477
+on tags the values carry.
+
+35
+00:01:46.967 --> 00:01:47.917
+Part two.
+
+36
+00:01:48.327 --> 00:01:50.237
+Is C type safe?
+
+37
+00:01:50.287 --> 00:01:52.157
+Why, or why not?
+
+38
+00:01:52.087 --> 00:01:53.037
+Your turn.
+
+39
+00:01:57.500 --> 00:01:58.130
+No.
+
+40
+00:01:58.460 --> 00:02:01.810
+C accepts programs that read memory as the wrong type.
+
+41
+00:02:02.140 --> 00:02:04.690
+Store the float one point oh in a union,
+
+42
+00:02:04.620 --> 00:02:07.490
+read it back as an int, and you get one billion,
+
+43
+00:02:07.460 --> 00:02:10.570
+sixty-five million and change: the float's bits,
+
+44
+00:02:10.540 --> 00:02:12.010
+read as an integer.
+
+45
+00:02:12.140 --> 00:02:17.490
+Casts, pointer arithmetic, unchecked indices and dangling pointers do the same,
+
+46
+00:02:17.420 --> 00:02:20.850
+and nothing catches them, before the run or during it.
+
+47
+00:02:21.333 --> 00:02:22.283
+Part three.
+
+48
+00:02:22.693 --> 00:02:26.443
+What's the difference between static and dynamic checking?
+
+49
+00:02:26.413 --> 00:02:29.643
+And can a language check types only dynamically,
+
+50
+00:02:29.573 --> 00:02:31.643
+and still be strongly typed?
+
+51
+00:02:31.613 --> 00:02:32.363
+Try it.
+
+52
+00:02:36.833 --> 00:02:40.183
+Static checking reads the text once, before the run.
+
+53
+00:02:40.593 --> 00:02:43.543
+Dynamic checking tests values during the run,
+
+54
+00:02:43.433 --> 00:02:47.303
+at a cost on every operation, and an error in rarely used
+
+55
+00:02:47.233 --> 00:02:49.623
+code can lie there for years.
+
+56
+00:02:49.793 --> 00:02:51.783
+Can dynamic checking be strong?
+
+57
+00:02:52.113 --> 00:02:52.943
+Yes.
+
+58
+00:02:53.073 --> 00:02:55.943
+Strong means no type error slips through,
+
+59
+00:02:55.873 --> 00:02:57.543
+not that it's caught early.
+
+60
+00:02:57.713 --> 00:03:00.263
+Ask Scheme to add one and a string,
+
+61
+00:03:00.193 --> 00:03:03.983
+and it stops with an error; it never adds the string's bits.
+
+62
+00:03:04.113 --> 00:03:07.623
+Scheme is dynamically checked and strongly typed.
+
+63
+00:03:07.553 --> 00:03:10.183
+C is statically checked, and weak.
+
+64
+00:03:10.700 --> 00:03:11.650
+Last part.
+
+65
+00:03:12.060 --> 00:03:15.570
+Write an ML program that the type checker rejects,
+
+66
+00:03:15.500 --> 00:03:18.130
+even though it would run without a type error.
+
+67
+00:03:18.300 --> 00:03:19.250
+Your turn.
+
+68
+00:03:23.700 --> 00:03:27.490
+If true then one, else the string one.
+
+69
+00:03:27.620 --> 00:03:30.770
+Rejected: the branches have different types.
+
+70
+00:03:30.820 --> 00:03:33.890
+But run, it would always return one.
+
+71
+00:03:34.020 --> 00:03:38.650
+The checker doesn't run programs; it insists that both branches agree.
+
+72
+00:03:39.060 --> 00:03:43.210
+A subtler one: a function that applies its argument to one and
+
+73
+00:03:43.140 --> 00:03:45.050
+to true, given the identity.
+
+74
+00:03:45.300 --> 00:03:49.370
+It would return one and true, but ML rejects it,
+
+75
+00:03:49.340 --> 00:03:52.490
+because a parameter gets a single type inside the body.
+
+76
+00:03:52.580 --> 00:03:56.170
+Bind the identity with let instead, and it's accepted.
+
+77
+00:03:58.067 --> 00:03:59.177
+Problem two.
+
+78
+00:03:59.747 --> 00:04:03.097
+Why does a language need a notion of type equivalence at all?
+
+79
+00:04:03.587 --> 00:04:04.617
+Your turn.
+
+80
+00:04:09.067 --> 00:04:14.977
+Every assignment, every call, every comparison asks the checker one question:
+
+81
+00:04:14.907 --> 00:04:17.177
+is this the type that's needed here?
+
+82
+00:04:17.467 --> 00:04:20.977
+But types are written as expressions and given names,
+
+83
+00:04:20.987 --> 00:04:25.137
+so one type has several spellings: the same array type written out
+
+84
+00:04:25.067 --> 00:04:27.697
+twice, or a name declared for it.
+
+85
+00:04:27.627 --> 00:04:30.737
+The language must say which of those count as equal.
+
+86
+00:04:31.233 --> 00:04:32.183
+Part two.
+
+87
+00:04:32.593 --> 00:04:34.663
+Explain structural equivalence.
+
+88
+00:04:34.993 --> 00:04:35.863
+Try it.
+
+89
+00:04:40.333 --> 00:04:44.483
+Under structural equivalence, two types are the same if they're the same
+
+90
+00:04:44.493 --> 00:04:49.123
+basic type, or built by the same constructor from equivalent types.
+
+91
+00:04:49.293 --> 00:04:51.683
+Names are expanded first.
+
+92
+00:04:51.653 --> 00:04:55.683
+So vector becomes an array from zero to nine of integers,
+
+93
+00:04:55.613 --> 00:04:59.763
+exactly like b's type, and a and b are equivalent.
+
+94
+00:05:00.267 --> 00:05:01.217
+Part three.
+
+95
+00:05:01.707 --> 00:05:06.257
+What goes wrong with structural equivalence, and how can it be fixed?
+
+96
+00:05:06.427 --> 00:05:09.457
+Describe a stricter, still reasonable notion.
+
+97
+00:05:09.947 --> 00:05:11.777
+C is a good model.
+
+98
+00:05:11.947 --> 00:05:12.897
+Your turn.
+
+99
+00:05:17.333 --> 00:05:18.723
+Three problems.
+
+100
+00:05:18.853 --> 00:05:22.123
+Recursive types: a link points to a cell,
+
+101
+00:05:22.053 --> 00:05:26.283
+and a cell contains a link, so expanding names never ends,
+
+102
+00:05:26.173 --> 00:05:27.883
+and a naive checker loops.
+
+103
+00:05:28.373 --> 00:05:32.123
+Accidental matches: a point and a complex number,
+
+104
+00:05:32.133 --> 00:05:34.603
+both two doubles, become interchangeable.
+
+105
+00:05:34.933 --> 00:05:39.003
+And details nobody agrees on, like whether field names count.
+
+106
+00:05:39.733 --> 00:05:44.523
+C's fix: compare structurally, except structs and unions.
+
+107
+00:05:44.613 --> 00:05:47.003
+Every struct declaration is a new type,
+
+108
+00:05:47.173 --> 00:05:51.723
+equal only to itself; typedef just names an existing type.
+
+109
+00:05:51.893 --> 00:05:54.843
+Assigning a complex to a point is now an error.
+
+110
+00:05:54.853 --> 00:05:57.843
+And since a C type can refer to itself only through a
+
+111
+00:05:57.893 --> 00:06:00.923
+struct, the comparison stops at the struct's name,
+
+112
+00:06:00.853 --> 00:06:02.123
+and never loops.
+
+113
+00:06:04.033 --> 00:06:05.463
+The second toolkit.
+
+114
+00:06:05.953 --> 00:06:10.263
+Type variables, written tick a, stand for any type.
+
+115
+00:06:10.673 --> 00:06:14.743
+ML infers types by giving every name an unknown type,
+
+116
+00:06:14.793 --> 00:06:18.743
+writing one equation per use, and solving them by unification.
+
+117
+00:06:18.913 --> 00:06:21.623
+Plus and greater-than default to int.
+
+118
+00:06:21.953 --> 00:06:27.143
+A datatype lists constructors, like A of int or B of bool,
+
+119
+00:06:27.073 --> 00:06:29.423
+and patterns take its values apart.
+
+120
+00:06:29.553 --> 00:06:32.583
+And reduce combines a list from the right:
+
+121
+00:06:32.513 --> 00:06:35.303
+f of a one, with f of a two,
+
+122
+00:06:35.233 --> 00:06:37.543
+with f of a three and v.
+
+123
+00:06:38.033 --> 00:06:39.463
+Problem three.
+
+124
+00:06:39.633 --> 00:06:43.223
+What is a principal type scheme, and why does it matter for
+
+125
+00:06:43.153 --> 00:06:44.983
+ML's type inference?
+
+126
+00:06:45.153 --> 00:06:46.023
+Your turn.
+
+127
+00:06:50.567 --> 00:06:53.677
+A principal type is a most general one:
+
+128
+00:06:53.687 --> 00:06:56.797
+every type the expression could have is an instance of it,
+
+129
+00:06:56.767 --> 00:06:59.517
+by substituting for its type variables.
+
+130
+00:06:59.407 --> 00:07:01.917
+The identity can be int to int,
+
+131
+00:07:01.847 --> 00:07:06.157
+bool to bool, and so on; its principal type is tick a
+
+132
+00:07:06.167 --> 00:07:07.117
+to tick a.
+
+133
+00:07:07.927 --> 00:07:13.117
+Why it matters: ML solves its equations with a most general unifier,
+
+134
+00:07:13.047 --> 00:07:15.837
+so whenever a declaration has any type,
+
+135
+00:07:15.767 --> 00:07:18.117
+ML finds its principal type.
+
+136
+00:07:18.247 --> 00:07:21.757
+You never write types, and you get the most useful one.
+
+137
+00:07:22.267 --> 00:07:25.057
+Part two: five declarations.
+
+138
+00:07:25.467 --> 00:07:27.217
+Does each one type-check?
+
+139
+00:07:27.547 --> 00:07:30.337
+If so, what type does ML infer?
+
+140
+00:07:30.747 --> 00:07:32.577
+If not, what's the problem?
+
+141
+00:07:32.907 --> 00:07:33.777
+Try them.
+
+142
+00:07:38.233 --> 00:07:42.463
+a: one is an int, so n is an int,
+
+143
+00:07:42.393 --> 00:07:45.223
+and inc goes from int to int.
+
+144
+00:07:45.513 --> 00:07:49.103
+b: a plus one makes a an int;
+
+145
+00:07:49.033 --> 00:07:52.143
+b is applied to an int and can return anything:
+
+146
+00:07:52.073 --> 00:07:54.783
+int, to int-to-tick-a, to tick a.
+
+147
+00:07:55.513 --> 00:07:59.263
+c: a greater than three makes a an int;
+
+148
+00:07:59.193 --> 00:08:02.623
+the pattern makes h some type, and t a list of that
+
+149
+00:08:02.633 --> 00:08:03.423
+type.
+
+150
+00:08:03.313 --> 00:08:05.903
+But the branches return t and h,
+
+151
+00:08:05.833 --> 00:08:08.783
+so a type would have to equal a list of itself.
+
+152
+00:08:08.713 --> 00:08:10.543
+It doesn't type-check.
+
+153
+00:08:10.593 --> 00:08:14.383
+d is map: a function from tick a to tick b,
+
+154
+00:08:14.353 --> 00:08:17.543
+then a list of tick a, gives a list of tick b.
+
+155
+00:08:17.753 --> 00:08:21.583
+And e: foo of inc adds one to every element of an
+
+156
+00:08:21.553 --> 00:08:25.743
+int list, so foo of that works on lists of int lists.
+
+157
+00:08:27.633 --> 00:08:31.223
+Problem four is about this function, accumulate.
+
+158
+00:08:31.633 --> 00:08:34.903
+First: what type does ML infer for it?
+
+159
+00:08:35.153 --> 00:08:36.463
+Show the steps.
+
+160
+00:08:36.593 --> 00:08:37.543
+Your turn.
+
+161
+00:08:42.000 --> 00:08:45.350
+Start with four unknowns: the types of f,
+
+162
+00:08:45.360 --> 00:08:47.750
+v, the list, and the result.
+
+163
+00:08:48.240 --> 00:08:50.790
+The first clause matches the empty list,
+
+164
+00:08:50.720 --> 00:08:53.910
+so the third argument is a list of some E;
+
+165
+00:08:53.840 --> 00:08:57.510
+it returns v, so the result type is v's type.
+
+166
+00:08:58.000 --> 00:09:00.710
+In the second clause, h is an E,
+
+167
+00:09:00.640 --> 00:09:02.310
+and t a list of E.
+
+168
+00:09:02.720 --> 00:09:05.110
+f is applied to v and h,
+
+169
+00:09:05.080 --> 00:09:07.670
+so f takes a V, then an E,
+
+170
+00:09:07.560 --> 00:09:10.150
+and returns something; call it S.
+
+171
+00:09:10.320 --> 00:09:14.390
+But f v h goes back in as accumulate's second argument,
+
+172
+00:09:14.320 --> 00:09:15.990
+so S must be V.
+
+173
+00:09:16.480 --> 00:09:20.230
+Rename V to tick a, and E to tick b.
+
+174
+00:09:20.733 --> 00:09:22.003
+Part two.
+
+175
+00:09:22.173 --> 00:09:27.123
+In accumulate f v k, what does this type demand of f,
+
+176
+00:09:27.133 --> 00:09:28.563
+v and k?
+
+177
+00:09:28.493 --> 00:09:30.763
+And what's the type of the whole expression?
+
+178
+00:09:30.893 --> 00:09:31.683
+Try it.
+
+179
+00:09:36.133 --> 00:09:39.323
+k has to be a list, of any element type,
+
+180
+00:09:39.253 --> 00:09:40.123
+tick b.
+
+181
+00:09:40.533 --> 00:09:42.923
+v can be anything, tick a.
+
+182
+00:09:43.173 --> 00:09:47.243
+And f ties them together: it takes something of v's type,
+
+183
+00:09:47.213 --> 00:09:50.683
+then one element of the list, and gives back v's type again.
+
+184
+00:09:51.013 --> 00:09:53.443
+The whole expression has v's type.
+
+185
+00:09:53.573 --> 00:09:57.883
+For example, start from zero and add the size of each string:
+
+186
+00:09:57.813 --> 00:10:00.283
+the result is an int, five.
+
+187
+00:10:00.800 --> 00:10:02.070
+Part three.
+
+188
+00:10:02.240 --> 00:10:06.070
+Fill in the blanks to define reverse using accumulate.
+
+189
+00:10:06.480 --> 00:10:07.430
+Your turn.
+
+190
+00:10:11.867 --> 00:10:14.417
+Start the accumulator at the empty list,
+
+191
+00:10:14.307 --> 00:10:16.897
+and let f put each element on the front.
+
+192
+00:10:17.227 --> 00:10:21.697
+Going through one, two, three: empty, then one,
+
+193
+00:10:21.667 --> 00:10:24.337
+then two one, then three two one.
+
+194
+00:10:24.833 --> 00:10:25.983
+Last part.
+
+195
+00:10:26.113 --> 00:10:29.383
+Define reduce, the one on the toolkit card,
+
+196
+00:10:29.433 --> 00:10:30.663
+using accumulate.
+
+197
+00:10:30.993 --> 00:10:32.663
+You may use reverse.
+
+198
+00:10:32.753 --> 00:10:33.623
+Try it.
+
+199
+00:10:38.067 --> 00:10:40.857
+Reduce works from the right end of the list;
+
+200
+00:10:41.067 --> 00:10:42.377
+accumulate, from the left.
+
+201
+00:10:42.787 --> 00:10:45.817
+So reverse the list first, and start from v.
+
+202
+00:10:46.227 --> 00:10:49.977
+Reduce's f takes the element first, as a pair;
+
+203
+00:10:50.147 --> 00:10:54.537
+accumulate's takes the accumulator first; so swap them in the little function.
+
+204
+00:10:54.947 --> 00:10:57.577
+Through a three, a two, a one,
+
+205
+00:10:57.507 --> 00:10:59.897
+you build exactly f of a one,
+
+206
+00:10:59.827 --> 00:11:02.857
+f of a two, f of a three and v.
+
+207
+00:11:03.027 --> 00:11:07.097
+Subtraction, where order matters, gives two both ways.
+
+208
+00:11:09.000 --> 00:11:10.470
+Problem five.
+
+209
+00:11:10.600 --> 00:11:14.270
+Scheme's lists can mix types, and that's often praised.
+
+210
+00:11:14.680 --> 00:11:19.070
+The claim: it's really a necessity, because Scheme has no other way
+
+211
+00:11:19.000 --> 00:11:20.110
+to structure data.
+
+212
+00:11:20.520 --> 00:11:22.510
+Discuss, with an example.
+
+213
+00:11:22.920 --> 00:11:23.870
+Your turn.
+
+214
+00:11:28.333 --> 00:11:32.323
+In Scheme, the only way to build data is the list:
+
+215
+00:11:32.253 --> 00:11:34.803
+no records, no tagged variants.
+
+216
+00:11:34.973 --> 00:11:38.563
+So an employee, with a name, an age and a flag,
+
+217
+00:11:38.493 --> 00:11:41.523
+is a list of a string, a number and a boolean.
+
+218
+00:11:42.013 --> 00:11:45.203
+A tree node is a list whose first symbol says which kind
+
+219
+00:11:45.093 --> 00:11:45.963
+it is.
+
+220
+00:11:46.173 --> 00:11:50.483
+Mixed lists aren't a bonus; they're how every structure gets built,
+
+221
+00:11:50.373 --> 00:11:54.643
+and the structure lives in conventions: the age is second because we
+
+222
+00:11:54.613 --> 00:11:57.123
+say so, and nothing checks it.
+
+223
+00:11:57.053 --> 00:12:01.203
+ML gives tuples, records and datatypes their own types,
+
+224
+00:12:01.133 --> 00:12:03.363
+so its lists can hold just one,
+
+225
+00:12:03.333 --> 00:12:04.723
+and nothing is lost.
+
+226
+00:12:05.233 --> 00:12:06.103
+Part two.
+
+227
+00:12:06.913 --> 00:12:09.783
+People say ML's types get in the way,
+
+228
+00:12:09.753 --> 00:12:11.783
+because a list can't mix types.
+
+229
+00:12:12.273 --> 00:12:15.623
+Show that's not quite right: declare a type,
+
+230
+00:12:15.553 --> 00:12:19.143
+I B R S list, for lists mixing integers,
+
+231
+00:12:19.033 --> 00:12:21.303
+booleans, reals and strings.
+
+232
+00:12:21.393 --> 00:12:26.183
+Then encode one, true, foo, and three point one four.
+
+233
+00:12:26.113 --> 00:12:26.903
+Try it.
+
+234
+00:12:31.367 --> 00:12:35.757
+Declare a datatype item, one constructor per kind:
+
+235
+00:12:35.767 --> 00:12:39.917
+Int of int, Bool of bool, Real of real,
+
+236
+00:12:39.847 --> 00:12:41.517
+Str of string.
+
+237
+00:12:41.687 --> 00:12:44.637
+An I B R S list is a list of items.
+
+238
+00:12:44.887 --> 00:12:48.397
+The example is Int one, Bool true,
+
+239
+00:12:48.327 --> 00:12:51.357
+Str foo, Real three point one four.
+
+240
+00:12:51.767 --> 00:12:55.037
+Every element carries a tag saying what it is,
+
+241
+00:12:54.967 --> 00:12:57.917
+and the list holds one type: item.
+
+242
+00:12:58.400 --> 00:12:59.630
+Part three.
+
+243
+00:12:59.760 --> 00:13:04.190
+Write sumints, which adds up all the integers in such a list.
+
+244
+00:13:04.320 --> 00:13:05.270
+Your turn.
+
+245
+00:13:09.733 --> 00:13:11.963
+Empty list, zero.
+
+246
+00:13:12.133 --> 00:13:15.443
+An Int item adds its number to the sum of the rest.
+
+247
+00:13:15.493 --> 00:13:17.243
+Any other item is skipped.
+
+248
+00:13:17.653 --> 00:13:20.363
+On the example, the answer is one;
+
+249
+00:13:20.293 --> 00:13:22.603
+on a longer list, forty-two.
+
+250
+00:13:23.100 --> 00:13:23.970
+Last part.
+
+251
+00:13:23.900 --> 00:13:27.570
+How would you define this list type in C?
+
+252
+00:13:27.740 --> 00:13:31.410
+Compare it with ML's, from the point of view of type checking.
+
+253
+00:13:31.820 --> 00:13:35.050
+Is ML's sumints safer than a C one?
+
+254
+00:13:35.180 --> 00:13:35.970
+Try it.
+
+255
+00:13:40.400 --> 00:13:43.670
+In C you'd use a struct with a tag field and a
+
+256
+00:13:43.680 --> 00:13:47.990
+union of the four kinds, or a void pointer plus a tag.
+
+257
+00:13:48.160 --> 00:13:51.910
+Summing means testing the tag, then reading the int member.
+
+258
+00:13:52.000 --> 00:13:54.470
+But nothing checks that the two agree:
+
+259
+00:13:54.480 --> 00:13:57.350
+delete the test, and it still compiles cleanly,
+
+260
+00:13:57.240 --> 00:14:00.270
+and adds up the raw bits of doubles and pointers.
+
+261
+00:14:00.480 --> 00:14:03.190
+In ML the constructor is the tag.
+
+262
+00:14:03.280 --> 00:14:06.070
+The only way to reach the number in Int n is to
+
+263
+00:14:06.000 --> 00:14:09.470
+match Int, so the checker knows n is an int.
+
+264
+00:14:09.600 --> 00:14:13.070
+ML's version is safe by construction; C's,
+
+265
+00:14:13.120 --> 00:14:15.270
+only if the programmer is careful.
+
+266
+00:14:17.167 --> 00:14:18.197
+That's five.
+
+267
+00:14:18.607 --> 00:14:21.477
+Type checking applies a rule at every node.
+
+268
+00:14:21.567 --> 00:14:24.357
+Strong and static are different questions.
+
+269
+00:14:24.447 --> 00:14:27.317
+Structural equivalence needs a stop at records.
+
+270
+00:14:27.647 --> 00:14:30.357
+ML always finds the most general type.
+
+271
+00:14:30.607 --> 00:14:33.557
+And a datatype makes a mixed list safe.
+

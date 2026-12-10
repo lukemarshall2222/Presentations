@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Intro","t":0},{"name":"Type safety","t":20.27},{"name":"When are two types the same?","t":236.47},{"name":"Principal types, five declarations","t":362.43},{"name":"The type of accumulate","t":506.03},{"name":"A list that holds anything","t":667.4},{"name":"Five problems, five lessons","t":855.57}];

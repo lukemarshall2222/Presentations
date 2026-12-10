@@ -2043,6 +2043,191 @@ Part 1's module shapes (`ModShape`), listing (`SmlListing`) and `Question` card 
 
 ---
 
+## Storyboard notes, Part 4 · *A Small ML in ML* (2026-12-10)
+
+The storyboard is `part4/storyboard/index.html`:
+- **Scenes.** 17 scenes in 7 chapters, one per outline beat.
+- **Stills.** 116 stills, frames of the video itself: one per narration cue, plus each scene's end state.
+- **Running time.** 14:58 by the script estimate, which assumes 14.3 characters per second and runs fast. At the voice's real pace of about 12.3 characters per second, the 11,463 narrated characters take about 15:32, and the whole video about 16:20 with the three 4 s pauses, chapter cards and scene gaps. That is under the outline's 19 minutes: no point was dropped, and nothing was padded.
+- **The project.** It is `part4/video/`, copied from the series kit in `part1/video`. Kept unchanged: `kit.tsx`, `chrome.tsx`, `lib.tsx`, `motifs.tsx`, `timeline.mjs` and `tools/`. `heap.ts` stays only because `motifs.tsx` imports its `Tree` type. `node_modules` is an APFS clone of Part 1's.
+
+### Narration
+- **Where it lives.** Written as data in `video/src/script/p4.mjs`. It has `{cue}` marks and a `<gap 4>` at each of the three pause beats: S0203, S0302 and S0502.
+- **Spoken forms.** Listed in a comment at the top of `src/script.mjs`. Examples:
+  - `'a1` is "alpha one", `↦` is "maps to", `tc` is "T C";
+  - `TYPE` is "Type, in capitals";
+  - `[]` is "the empty list", `::` is "cons";
+  - `"[1,2]"` is "the list one, two".
+- **Shown rather than read.**
+  - The grammar, the `EXPRESSION` datatype and the five-parameter `Interpreter` functor.
+  - The build's seven declarations.
+  - The `CONSexpr` code and both `Type` functors, read only by what they do.
+  - The `instance`/`close` code.
+- **Order changes.**
+  - S0602 names the versions in their own order, V1 to V4. The outline puts the imperative swap after let-polymorphism.
+  - S0601 opens with one sentence of its own ("That is as far as the type checker goes here"), so the map is on screen before "if … then … else".
+
+### Every value is computed
+- **The engine.** `video/src/minml.ts` is a TypeScript port of `check/minml.py`. It has:
+  - Version 1's `tc1`;
+  - Version 2/4's `tc` with trace, the unifier and `close`/`instance`;
+  - `interpret`, with the source's handler order and message strings;
+  - Version 1's evaluator;
+  - a small parser for the strings on screen. The source's parser isn't printed; this one handles only the forms used.
+- **The check.** `part4/check/minml-test.ts`, run with `node part4/check/run-minml-test.mjs`, runs all 19 claims of `minml.py` against the port, plus 7 more: `[ [4], [[5]] ]`'s reply, the S1–S4 order, the scheme, the `TE` cases, the parse of `"1+2"` and the unifier. **26/26 pass**, and `minml.py` itself still passes 19/19.
+- **What comes from the engine:**
+  - every `interpret` reply: the four Version 1 replies, `[1,2]` with `tc` on and off, `[ [4], [[5]] ]`, and the two Version 4 errors;
+  - the tree for `"1+2"` and its printed form `SUMexpr(NUMBERexpr 1, NUMBERexpr 2)`;
+  - `'a ↦ int` for `[] = [9]`;
+  - the names `'a1`–`'a4` (the four `[]`s in the order the checker meets them), their bindings, and the order the bindings become known, which gives S1–S4;
+  - `int list ≠ int list list` in the bad list;
+  - `x + y : int`, and the `bool` type error;
+  - both `let` examples, with their instances and bindings;
+  - the scheme, `close`, and `instance` numbering;
+  - the three instances rolled out of the scheme (`int list`, `bool list`, `int list list`);
+  - the thumbnail's `int list list list`.
+- **Small ports in the scene files:**
+  - Version 1's `unTypeInt` (S0201: on a `BOOL` it raises `Type`);
+  - Version 2's `mkSubst(2, INT)` arrows (S0303);
+  - `ImpType`'s `mkSubst` and `prType` (S0401: `"a?"` before, `"int"` after).
+- **Listings.** `video/src/code.ts` was generated from the outline's Part 4 code blocks, character for character.
+
+### Changes from the per-slide animations
+- **4·S0-1.** The four refresher lines each get a small module shape:
+  - structure solid, signature dashed and functor notched, as in the series kit's `ModShape`;
+  - sharing as two boxes joined by `=`.
+
+  The Mini ML features tick on their spoken words. *Declaring types or datatypes* greys and is struck on "cannot".
+- **4·S0-2.**
+  - Two captions, *both start tiny, and grow in steps* and *developed independently: signatures fixed*, set on their sentences.
+  - The toggles flick off together, a few frames apart, and back on.
+- **4·S1-1.**
+  - `INTERPRETER` and the grammar give way to the `EXPRESSION` listing on "one datatype". The characters of `"1+2"` lift into the computed tree about a second later, on the next sentence.
+  - The `SUMexpr` and `NUMBERexpr` lines are marked.
+  - On "let", the `DECLexpr` line lights, with the caption *a let: the name, the bound expression, the body*.
+- **4·S1-2.**
+  - Each parameter box carries chips for its components. On "agree", the three expression chips take one colour (gold). Then, beyond the outline, `TyCh.Type`/`Ty.Type` take teal and `Evaluator.Val`/`Value.Value` take violet, because the narration also names the second sharing.
+  - The `handle` rows: three have computed example inputs and replies (`[1,2]` with `tc` off, `[1,2]`, and `[ [4], [[5]] ]` tagged *once lists exist*). Version 1 can't produce a `TypeError`.
+  - `Value.Value`, `Syntax` and `Lexical` show only their rule. Their messages depend on the parser and evaluator, which the source doesn't print.
+- **4·S2-1.** The sealed box is hatched gold with four hatches.
+  - An `int` enters by `mkTypeInt` and becomes a sealed `Type` capsule.
+  - A capsule showing a faint `BOOL` stops at `unTypeInt`'s shut, red-lit hatch, and `raise Type` sets beneath the box.
+  - On "depends", a notched `TypeChecker` shape with its two parameters appears.
+- **4·S2-2.**
+  - The checker listing highlights the `NUMBERexpr`, `SUMexpr` and `checkIntBin`, and the not-implemented lines, in turn. `Version 1's types` sets beside it.
+  - The build board is drawn by this part (`scenes/common.tsx` `BuildBoard`), because Part 2 was being built in parallel. **When both exist, match Part 4's board to Part 2's board style** so the callback reads.
+  - On the replies, the board shrinks to the top right and stays.
+  - The replies are shown as `> val it = "…" : string`. `tc := false;` is typed with no reply, and a small `tc` toggle beside it flicks off.
+- **4·S2-3.**
+  - The answer replaces the question with the wire.
+  - When `tc` flicks off, the `"[1,2]"` token restarts from the syntax tree down the evaluator branch, rather than travelling back.
+  - The caption *the type is worked out before the value* sets with the first reply.
+- **4·S3-1.**
+  - Two small examples precede the expression: `true : bool` *from the expression* and `1+2 : int` *from its parts*, both computed.
+  - The `'a` tile sits under `[]`, slides over `[9]`'s `int`, fills and returns.
+  - `unification` and its Prolog caption set on their own cue.
+- **4·S3-2.**
+  - The question card holds the expression.
+  - Each `[]` in the cons rewrite gets its `'aN` pin as the narration reaches it.
+  - Each S strip sets on the spoken "S".
+  - The bad case runs at the right, with the remaining content dimmed. The S4 strip is red and crossed, and the computed reply follows.
+- **4·S3-3.**
+  - The new `TYPE` lines type in on a green bar: the variables first, the substitutions on "substitutions".
+  - The `UNIFY` panel is hatched and closed, captioned *used, never opened*. On "parameter", `structure Unify: UNIFY` and `sharing Unify.Type = Ty` set beneath it.
+  - Then the `CONSexpr` case (three highlight steps), then the `Type` functor.
+  - The substitution arrows are straight, from `TYVAR 2`, `INT` and `LIST (TYVAR 2)` to their computed images, tagged *illustration*.
+- **4·S4-1.**
+  - The `TYPE` slot is a dashed gold frame; the old `Type` functor fills it.
+  - `cornerPin` warps a full-width canvas, holding the `ImpType` panel at the slot's place, from a small turned quad near the top right to the identity. Four gold pins flash at the slot's corners on landing. After landing, a plain listing with the same geometry takes over, so it can highlight lines.
+  - The type checker and unification shapes are wired to the slot (*sees only TYPE*) and never move. On "Neither…", they get ✓ marks and *unchanged: both systems build side by side*.
+  - The `ref NONE` → `ref (SOME int)` cell also shows `prType` and `on(S, t) = t`.
+- **4·S4-2.**
+  - `halftone` (solid, ink dots) prints the page's text and shading over a paper panel. The source-colour mode turned the page dark and unreadable.
+  - The page's wording is a paraphrase, not a quotation, and is tagged *illustration* and *reported, 1989; not re-run*.
+  - The lesson is a caption.
+  - The callback slot is a static, scaled copy of S0401's end state, with two captions naming why switching was cheap.
+- **4·S5-1.**
+  - The lens is a 300 px circle: an `HtmlInCanvas` under `barrelDistortion` (0.55) inside a round clip. It shows a second layer of `x + y` with the types under the variables.
+  - The `TE` table at the right changes `y` to `bool`; the `+` turns red; the computed error sets.
+  - The three steps then set as a numbered list.
+- **4·S5-2.**
+  - The answer draws curves from the scheme to both `x`s. Their instance labels sit on two staggered rows, because the `x`s are four characters apart.
+  - The asked-about pin, `'a3 ↦ int list`, sets first; `'a2 ↦ int` on "first"; the type on "whole".
+  - `waves` (masked to the text's alpha, offset scrolling) colours the three instances as they roll out of the scheme into a row.
+  - The general form `∀α₁ … αₙ. τ` sets as a caption.
+- **4·S5-3.**
+  - `close` is shown as `∀ ____ . 'a1 list`, with `'a1` arcing into the blank.
+  - `instance` shows `→ 'a2 list`, then `→ 'a3 list` with *next lookup, next number*. Both are computed by `instance(scheme, n)`.
+  - The two error exchanges replace these at the bottom.
+- **4·S6-1.**
+  - The map holds the eight built pieces and the green `if … then … else`.
+  - The five needed pieces appear on their spoken words at the rim, under `radialProgressivePixelate`. The end block size was lowered to 16, so the pieces stay recognisable as words while still blurred.
+  - A caption *still to build: functions, fn and application* sets on "functions". The credit is a caption.
+- **4·S6-2.**
+  - The header is two dashed signature shapes and *never changed*.
+  - The four version cards slide so that the one being spoken of sits in the middle.
+
+### Heavy effects, as placed
+
+| Effect | Scene | What it shows |
+|---|---|---|
+| `cornerPin` | S0401 | `ImpType` pinned onto the old `Type` functor's corners |
+| `halftone` | S0402 | the reported 1989 measurement, printed |
+| `barrelDistortion` | S0501 | the type environment as a lens |
+| `waves` | S0502 | one scheme rolling out many types |
+| `radialProgressivePixelate` | S0601 | the pieces not yet built |
+
+Each is used once.
+
+### Series elements reused
+- **From the kit's `motifs.tsx`:** `SmlListing`, `Sml1`, `Exchange`, `ModShape`, `Mark`, `Fx`, `Illus`, `Lab`, `Mono`, `paintSml`.
+- **New in `part4/video/src/scenes/common.tsx`:**
+  - `Wire` (the interpreter's wire) and `Toggle`, the recurring `tc`/`eval` element: S0002, S0203, and the small toggle in S0202;
+  - `AstTree`/`astPos`;
+  - `BuildBoard`;
+  - `Reply`, `Strike`;
+  - Part 1's `wordF` and `Question`.
+
+### Pitfalls found
+- **Words, not the spoken spelling.**
+  - Spelled-out names are separate words in the timing: `tc`, spoken "T C", is the words `T` and `C`. Look up `wordF(id, 't')`, not `'tc'`.
+  - Check `nth` for common words: "two" first occurs in "two constructors", before "two times three".
+- **`halftone` with `colorMode: 'source'`** draws its dots over black, so a light page goes dark. For a printed look, put the paper outside the canvas and use `solid` ink dots.
+- **A flex row with mixed text and spans** spaces every fragment by `gap`. Wrap the text in one span.
+- **Checked by frame:** all three countdowns (S0203, S0302, S0502) show only the question and the ring. The thumbnail (`scenes/thumb.tsx`) renders.
+
+## Video notes, Part 4 (2026-12-10)
+
+- **The video.** `part4/out/ml-in-the-large-4-a-small-ml-in-ml.mp4`, **14:06**. Narration is 13:45 (824.8 s), eleven_v4 with Clyde. Deck: `part4/deck/` (`index.html`, `video.mp4` hard link, `thumb.jpg`, `chapters.js`, `video.json`, `captions.vtt`). Also written: `out/chapters.txt`, `out/ml-in-the-large-4-a-small-ml-in-ml.srt` (258 cues) and `out/thumbnail.png`.
+- **Chapters.**
+
+  | Start | Chapter |
+  |---|---|
+  | 0:00 | Cold open |
+  | 1:22 | The pieces |
+  | 2:52 | Version 1: the bare type checker |
+  | 5:01 | Version 2: lists and unification |
+  | 8:23 | Version 3: same signatures, different types |
+  | 9:56 | Version 4: variables and let |
+  | 13:01 | Where it goes next |
+
+- **Real pace.** 11,463 characters in 824.8 s: **13.9 characters a second**. That is faster than the 12.3 the storyboard planned with, so the video is shorter than the storyboard's 16-minute estimate.
+- **STT check.** 17 scenes; lowest similarity 0.931, from digits spelled as words. One flag: S0501 for "alpha" repeating. It is a false positive, from "alpha one, alpha one list". No narration changes.
+- **Fixes after voicing.**
+  - **S0102 handler rows.** The six rows lit 34 frames apart, so in the voiced scene the last row (`TyCh.TypeError`) never appeared. Their spacing now fits the scene's real length.
+  - **S0202 build board.** Part 2's storyboard was finished by then, so S0202 now uses Part 2's `BuildBoard`, copied into `scenes/common.tsx` (Part 2 untouched):
+    - rows from top to bottom, with wires from an argument's bottom edge to its user's top edge;
+    - per-structure colours and the *THE BUILD BOARD* label;
+    - `Interpreter` tinted gold on `open`.
+- **Checked in the MP4:**
+  - every scene's end frame;
+  - all three countdowns: only the question and the ring;
+  - S0203's first reply;
+  - mid-effect frames for `cornerPin` (in flight), `halftone`, `barrelDistortion`, `waves` and `radialProgressivePixelate`.
+- **Pitfall.** Animations that step through a list on a fixed beat (here every 34 frames) can run past a voiced scene's end. Space the steps by the scene's real length.
+
+---
+
 ## Appendix A: Corrections, dates and checks
 
 1. **Source errors, corrected silently on screen.**

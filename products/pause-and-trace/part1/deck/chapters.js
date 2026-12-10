@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Intro","t":0},{"name":"One fragment, three answers","t":20.8},{"name":"Static or dynamic scope","t":124.73},{"name":"When a frame must outlive its call","t":318.47},{"name":"What pointers break","t":397.9},{"name":"Two names for one cell","t":549.23},{"name":"Five problems, five lessons","t":686.77}];

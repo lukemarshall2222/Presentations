@@ -1,0 +1,870 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:04.190
+Pause and Trace: names, cells and frames.
+
+2
+00:00:04.760 --> 00:00:08.510
+Five problems about where values live: in cells,
+
+3
+00:00:08.400 --> 00:00:12.510
+in frames, behind pointers, and under more than one name.
+
+4
+00:00:13.000 --> 00:00:15.870
+Each question gets four seconds of quiet:
+
+5
+00:00:15.800 --> 00:00:18.750
+your cue to pause the video and work it out.
+
+6
+00:00:18.800 --> 00:00:20.510
+Then we'll trace it together.
+
+7
+00:00:22.400 --> 00:00:24.390
+The first toolkit.
+
+8
+00:00:24.720 --> 00:00:28.390
+In a call, the actual parameter is handed to the formal.
+
+9
+00:00:28.800 --> 00:00:32.670
+By value, its value is copied into a fresh cell.
+
+10
+00:00:32.880 --> 00:00:36.870
+By reference, the formal names the actual's own cell,
+
+11
+00:00:36.760 --> 00:00:38.750
+the one it denotes at the call.
+
+12
+00:00:38.960 --> 00:00:42.710
+By name, the formal stands for the actual's text,
+
+13
+00:00:42.720 --> 00:00:47.270
+evaluated again in the caller's environment every time the formal is used.
+
+14
+00:00:47.767 --> 00:00:49.117
+Problem one.
+
+15
+00:00:49.287 --> 00:00:53.917
+Write one short program fragment that gives three different results:
+
+16
+00:00:53.847 --> 00:00:59.677
+one under call-by-value, one under call-by-reference, and one under call-by-name.
+
+17
+00:01:00.087 --> 00:01:04.637
+Explain how it tells them apart, and think about what's essential first.
+
+18
+00:01:04.807 --> 00:01:06.797
+Pause the video and try it.
+
+19
+00:01:11.233 --> 00:01:12.823
+Here's a fragment that does it.
+
+20
+00:01:13.233 --> 00:01:14.263
+Why does it work?
+
+21
+00:01:14.673 --> 00:01:17.863
+First, the procedure assigns to its formal;
+
+22
+00:01:17.993 --> 00:01:20.503
+otherwise value and reference would look the same.
+
+23
+00:01:20.913 --> 00:01:23.983
+Second, the actual is a of i,
+
+24
+00:01:23.953 --> 00:01:28.583
+whose location depends on i, and p changes i before it touches
+
+25
+00:01:28.593 --> 00:01:29.143
+x.
+
+26
+00:01:29.473 --> 00:01:32.823
+So reference, which fixes the location at the call,
+
+27
+00:01:32.753 --> 00:01:35.543
+and name, which finds it again at each use,
+
+28
+00:01:35.473 --> 00:01:36.503
+come apart.
+
+29
+00:01:37.000 --> 00:01:40.830
+By value, x is a fresh cell holding ten;
+
+30
+00:01:40.760 --> 00:01:44.590
+zeroing it changes nothing outside: ten, twenty.
+
+31
+00:01:44.920 --> 00:01:48.590
+By reference, x was bound to a of one at the call,
+
+32
+00:01:48.520 --> 00:01:51.950
+when i was one, so a of one becomes zero.
+
+33
+00:01:52.280 --> 00:01:55.550
+By name, x means the text a of i,
+
+34
+00:01:55.560 --> 00:01:57.110
+evaluated at the use.
+
+35
+00:01:57.160 --> 00:02:01.550
+By then i is two, so a of two becomes zero.
+
+36
+00:02:01.520 --> 00:02:04.430
+Three mechanisms, three different arrays.
+
+37
+00:02:06.333 --> 00:02:07.763
+The second toolkit.
+
+38
+00:02:08.253 --> 00:02:12.643
+Under static scope, a free name refers to the declaration that surrounds
+
+39
+00:02:12.573 --> 00:02:13.603
+it in the text.
+
+40
+00:02:14.013 --> 00:02:18.083
+Under dynamic scope, to the most recent binding still active.
+
+41
+00:02:18.653 --> 00:02:21.923
+Each call gets an activation record, or frame,
+
+42
+00:02:21.813 --> 00:02:26.323
+for its parameters and locals; frames come and go last-in,
+
+43
+00:02:26.333 --> 00:02:27.843
+first-out, on a stack.
+
+44
+00:02:28.253 --> 00:02:31.283
+A frame holds a control link back to its caller,
+
+45
+00:02:31.213 --> 00:02:34.403
+and an access link to the frame of the procedure that encloses
+
+46
+00:02:34.333 --> 00:02:35.603
+it in the text.
+
+47
+00:02:36.100 --> 00:02:38.610
+Problem two has four parts.
+
+48
+00:02:38.740 --> 00:02:43.450
+First: explain the difference between static and dynamic scoping,
+
+49
+00:02:43.380 --> 00:02:44.330
+with an example.
+
+50
+00:02:44.740 --> 00:02:45.770
+Your turn.
+
+51
+00:02:50.233 --> 00:02:53.503
+Show prints x, but has no x of its own.
+
+52
+00:02:53.913 --> 00:02:57.023
+P declares a local x, sets it to two,
+
+53
+00:02:56.953 --> 00:02:58.063
+and calls show.
+
+54
+00:02:58.473 --> 00:03:02.223
+Under static scope, show's x is the one around show in the
+
+55
+00:03:02.153 --> 00:03:05.183
+text, the outer x: it prints one.
+
+56
+00:03:05.593 --> 00:03:09.663
+Under dynamic scope, it's the most recent x still alive when show
+
+57
+00:03:09.593 --> 00:03:12.943
+runs, p's local: it prints two.
+
+58
+00:03:13.433 --> 00:03:14.383
+Part two.
+
+59
+00:03:14.873 --> 00:03:18.343
+Static scoping is usually considered the better design.
+
+60
+00:03:18.473 --> 00:03:19.503
+Why?
+
+61
+00:03:19.433 --> 00:03:20.303
+Try it.
+
+62
+00:03:24.767 --> 00:03:26.197
+Three reasons.
+
+63
+00:03:26.367 --> 00:03:28.917
+You can read a procedure on its own:
+
+64
+00:03:28.847 --> 00:03:31.877
+its names mean what the surrounding text says,
+
+65
+00:03:31.807 --> 00:03:32.837
+whoever calls it.
+
+66
+00:03:33.247 --> 00:03:37.557
+Renaming a local is always safe; under dynamic scope,
+
+67
+00:03:37.487 --> 00:03:41.677
+renaming p's x to y changes what show prints.
+
+68
+00:03:41.807 --> 00:03:45.317
+And the compiler can settle every name before the run,
+
+69
+00:03:45.247 --> 00:03:48.437
+so it can type-check each use and reach it directly,
+
+70
+00:03:48.367 --> 00:03:50.197
+with no search at run time.
+
+71
+00:03:50.700 --> 00:03:51.570
+Part three.
+
+72
+00:03:52.060 --> 00:03:55.210
+Does ML use static or dynamic scope?
+
+73
+00:03:55.340 --> 00:03:58.370
+Back it up with a program that would answer differently under the
+
+74
+00:03:58.300 --> 00:03:58.770
+two.
+
+75
+00:03:59.260 --> 00:04:00.210
+Your turn.
+
+76
+00:04:04.667 --> 00:04:06.817
+The same idea in M L.
+
+77
+00:04:07.307 --> 00:04:09.697
+First, x is one.
+
+78
+00:04:09.867 --> 00:04:11.937
+f adds x to its argument.
+
+79
+00:04:12.347 --> 00:04:15.937
+g has a parameter called x, and calls f of zero.
+
+80
+00:04:16.267 --> 00:04:20.177
+Under dynamic scope, f's x would be g's x,
+
+81
+00:04:20.107 --> 00:04:22.177
+so g of two would be two.
+
+82
+00:04:22.667 --> 00:04:26.737
+M L says one: f's x is the one around f in
+
+83
+00:04:26.627 --> 00:04:27.617
+the text.
+
+84
+00:04:27.707 --> 00:04:29.777
+M L is statically scoped.
+
+85
+00:04:30.267 --> 00:04:31.217
+Last part.
+
+86
+00:04:31.707 --> 00:04:36.657
+With nested procedures and static scope, each frame stores an access link
+
+87
+00:04:36.587 --> 00:04:38.337
+and a control link.
+
+88
+00:04:38.267 --> 00:04:41.377
+What is each one, and why do we need both?
+
+89
+00:04:41.347 --> 00:04:42.097
+Try it.
+
+90
+00:04:46.567 --> 00:04:50.397
+Main has a variable x and two nested procedures,
+
+91
+00:04:50.407 --> 00:04:51.437
+p and q.
+
+92
+00:04:51.847 --> 00:04:54.917
+Main calls q, and q calls p.
+
+93
+00:04:55.047 --> 00:04:57.997
+P's control link points to q's frame:
+
+94
+00:04:57.927 --> 00:05:00.157
+where to go back to when p returns.
+
+95
+00:05:00.567 --> 00:05:03.357
+P's access link points to main's frame,
+
+96
+00:05:03.287 --> 00:05:06.797
+because p is written inside main, where p's x lives.
+
+97
+00:05:07.127 --> 00:05:10.637
+Different frames, so neither link can stand in for the other.
+
+98
+00:05:10.967 --> 00:05:14.877
+If p called itself, each p frame would link to the previous
+
+99
+00:05:14.807 --> 00:05:18.157
+p for control, and straight to main for access.
+
+100
+00:05:20.067 --> 00:05:21.177
+Problem three.
+
+101
+00:05:21.587 --> 00:05:23.937
+Frames usually live on a stack.
+
+102
+00:05:24.067 --> 00:05:27.337
+What must be true of procedure calls for that to work?
+
+103
+00:05:27.827 --> 00:05:28.777
+Your turn.
+
+104
+00:05:33.233 --> 00:05:34.103
+Two things.
+
+105
+00:05:34.593 --> 00:05:38.503
+Lifetimes must nest: when P calls Q,
+
+106
+00:05:38.433 --> 00:05:42.663
+Q finishes before P, so the last frame pushed is the first
+
+107
+00:05:42.593 --> 00:05:43.943
+one popped.
+
+108
+00:05:43.833 --> 00:05:47.863
+And when a call returns, nothing may still need its frame:
+
+109
+00:05:47.793 --> 00:05:51.143
+no pointer into it, and no procedure value that will use its
+
+110
+00:05:51.073 --> 00:05:52.503
+locals later.
+
+111
+00:05:52.433 --> 00:05:54.263
+Then popping is safe.
+
+112
+00:05:54.767 --> 00:05:55.637
+Part two.
+
+113
+00:05:55.807 --> 00:05:59.077
+In ML, those assumptions fail.
+
+114
+00:05:59.247 --> 00:06:01.317
+Show it with a fragment of ML,
+
+115
+00:06:01.247 --> 00:06:03.957
+and say exactly which assumption breaks.
+
+116
+00:06:04.047 --> 00:06:04.837
+Try it.
+
+117
+00:06:09.300 --> 00:06:12.970
+Adder takes n and returns a function that adds n.
+
+118
+00:06:13.380 --> 00:06:17.210
+Adder of five returns, so on a stack its frame,
+
+119
+00:06:17.140 --> 00:06:19.610
+with n equal to five, would be popped.
+
+120
+00:06:19.940 --> 00:06:23.690
+But add five is called afterwards, and it still needs n.
+
+121
+00:06:24.100 --> 00:06:28.250
+The frame must outlive the call: the second assumption breaks,
+
+122
+00:06:28.180 --> 00:06:30.490
+and last-in, first-out goes with it.
+
+123
+00:06:30.980 --> 00:06:34.410
+So ML keeps n in a closure on the heap:
+
+124
+00:06:34.300 --> 00:06:37.610
+the function's code, together with the bindings it uses.
+
+125
+00:06:39.500 --> 00:06:40.930
+The last toolkit.
+
+126
+00:06:41.100 --> 00:06:44.250
+A pointer holds the location of a cell.
+
+127
+00:06:44.380 --> 00:06:49.570
+New or malloc makes a cell; dispose or free gives it back.
+
+128
+00:06:49.980 --> 00:06:53.650
+A dangling pointer points to a cell that's been given back.
+
+129
+00:06:53.820 --> 00:06:56.930
+Garbage is a cell nothing points to any more.
+
+130
+00:06:57.020 --> 00:07:00.530
+And an alias is a second name for the same cell.
+
+131
+00:07:01.033 --> 00:07:02.463
+Problem four.
+
+132
+00:07:02.633 --> 00:07:06.863
+What problems usually come with pointers in Pascal and C?
+
+133
+00:07:07.033 --> 00:07:07.983
+Your turn.
+
+134
+00:07:12.433 --> 00:07:13.063
+Five.
+
+135
+00:07:12.993 --> 00:07:18.783
+Dangling pointers: a cell is freed while something still points to it.
+
+136
+00:07:18.993 --> 00:07:23.303
+Garbage: cells no one can reach, so they can never be freed.
+
+137
+00:07:23.633 --> 00:07:25.783
+Pointers followed before they're set.
+
+138
+00:07:26.193 --> 00:07:31.063
+Aliasing: two pointers to one cell, so a change through one shows
+
+139
+00:07:30.993 --> 00:07:31.783
+through the other.
+
+140
+00:07:32.113 --> 00:07:36.183
+And in C, arithmetic and casts let a pointer wander off the
+
+141
+00:07:36.113 --> 00:07:39.703
+end of an array, or read memory as the wrong type.
+
+142
+00:07:40.200 --> 00:07:41.150
+Part two.
+
+143
+00:07:41.640 --> 00:07:44.750
+In C, you can end up with a pointer into a frame
+
+144
+00:07:44.680 --> 00:07:46.590
+that's already been popped.
+
+145
+00:07:46.520 --> 00:07:48.270
+Show a simple example.
+
+146
+00:07:48.200 --> 00:07:48.990
+Try it.
+
+147
+00:07:53.433 --> 00:07:56.583
+f returns the address of its own local x.
+
+148
+00:07:56.713 --> 00:07:59.503
+When f returns, its frame is popped,
+
+149
+00:07:59.473 --> 00:08:01.743
+but p still points into it.
+
+150
+00:08:01.713 --> 00:08:05.663
+Then g is called, and its frame lands in the same place.
+
+151
+00:08:05.713 --> 00:08:09.183
+Reading star p is undefined; when we ran it,
+
+152
+00:08:09.113 --> 00:08:12.943
+it printed seven, g's y, not forty-two.
+
+153
+00:08:12.833 --> 00:08:15.903
+The compiler warned, and compiled it anyway.
+
+154
+00:08:16.400 --> 00:08:17.790
+Part three.
+
+155
+00:08:18.080 --> 00:08:20.870
+Some of these problems don't happen in Java,
+
+156
+00:08:20.800 --> 00:08:22.710
+ML or Prolog.
+
+157
+00:08:22.680 --> 00:08:24.790
+Which ones, and why?
+
+158
+00:08:24.760 --> 00:08:27.430
+Give reasons, not just words.
+
+159
+00:08:27.360 --> 00:08:28.310
+Your turn.
+
+160
+00:08:32.767 --> 00:08:36.117
+Dangling pointers and lost garbage go away,
+
+161
+00:08:36.127 --> 00:08:41.077
+because no program frees storage itself: a garbage collector reclaims a cell
+
+162
+00:08:41.087 --> 00:08:43.117
+only when nothing can reach it.
+
+163
+00:08:43.247 --> 00:08:47.077
+There's no address of a local and no pointer arithmetic:
+
+164
+00:08:47.007 --> 00:08:50.157
+a reference comes only from allocating an object.
+
+165
+00:08:50.287 --> 00:08:55.317
+References are typed and initialised: an ML ref starts with a value,
+
+166
+00:08:55.247 --> 00:08:58.197
+and a null Java reference is caught when it's used.
+
+167
+00:08:58.527 --> 00:09:02.437
+Prolog has no pointers at all: data are terms,
+
+168
+00:09:02.367 --> 00:09:04.197
+bound by unification.
+
+169
+00:09:04.287 --> 00:09:08.917
+What's left is aliasing, and leaks of storage that's still reachable.
+
+170
+00:09:10.833 --> 00:09:12.023
+Problem five.
+
+171
+00:09:12.433 --> 00:09:16.263
+Aliasing: one cell, more than one name.
+
+172
+00:09:16.433 --> 00:09:19.223
+How does it happen in Pascal or C?
+
+173
+00:09:19.393 --> 00:09:20.343
+Your turn.
+
+174
+00:09:24.800 --> 00:09:29.030
+Through reference parameters: the same variable passed twice,
+
+175
+00:09:29.000 --> 00:09:32.230
+or a global passed in and also used directly.
+
+176
+00:09:32.720 --> 00:09:37.670
+Through pointers: after p gets q, or the address of x,
+
+177
+00:09:37.600 --> 00:09:39.430
+two names reach one cell.
+
+178
+00:09:39.840 --> 00:09:43.750
+Through array elements: a of i and a of j,
+
+179
+00:09:43.720 --> 00:09:45.190
+when i equals j.
+
+180
+00:09:45.520 --> 00:09:48.470
+And in C, through the members of a union.
+
+181
+00:09:48.967 --> 00:09:49.917
+Part two.
+
+182
+00:09:50.487 --> 00:09:54.477
+Why does aliasing make imperative programs hard to reason about?
+
+183
+00:09:54.807 --> 00:09:55.837
+Use an example.
+
+184
+00:09:56.167 --> 00:09:56.957
+Try it.
+
+185
+00:10:01.500 --> 00:10:03.570
+A swap with no temporary.
+
+186
+00:10:03.900 --> 00:10:07.570
+The proof goes line by line: after line one,
+
+187
+00:10:07.500 --> 00:10:10.610
+x holds the sum; after line two,
+
+188
+00:10:10.540 --> 00:10:14.130
+y holds the old x; after line three,
+
+189
+00:10:14.060 --> 00:10:16.050
+x holds the old y.
+
+190
+00:10:16.220 --> 00:10:20.730
+Each step assumes that assigning to x changes x and nothing else.
+
+191
+00:10:20.860 --> 00:10:23.410
+Swap a and b, three and five,
+
+192
+00:10:23.340 --> 00:10:24.850
+and you get five and three.
+
+193
+00:10:25.340 --> 00:10:28.890
+Now swap a with itself, a equal to three.
+
+194
+00:10:29.100 --> 00:10:32.930
+x and y are one cell: line one makes it six,
+
+195
+00:10:32.900 --> 00:10:35.570
+line two zero, and it stays zero.
+
+196
+00:10:35.900 --> 00:10:39.010
+The reasoning holds for every call without aliases,
+
+197
+00:10:38.980 --> 00:10:40.530
+and fails for this one.
+
+198
+00:10:41.033 --> 00:10:41.903
+Last part.
+
+199
+00:10:42.393 --> 00:10:45.903
+Features that create aliases are too useful to give up.
+
+200
+00:10:46.313 --> 00:10:49.423
+Pick one: how does it create aliases,
+
+201
+00:10:49.393 --> 00:10:51.503
+and what would you lose without it?
+
+202
+00:10:51.673 --> 00:10:52.703
+Your turn.
+
+203
+00:10:57.133 --> 00:11:00.723
+Take pointers: two of them can hold one location.
+
+204
+00:11:00.973 --> 00:11:04.443
+Without them, you lose linked structures with sharing.
+
+205
+00:11:04.653 --> 00:11:08.723
+In a doubly linked list, each inner node is reached twice:
+
+206
+00:11:08.773 --> 00:11:12.083
+forward from the node before, backward from the node after.
+
+207
+00:11:12.573 --> 00:11:15.123
+Graphs and shared subtrees need the same.
+
+208
+00:11:15.453 --> 00:11:19.603
+Simulate them with arrays and indices, and a of i and a
+
+209
+00:11:19.533 --> 00:11:21.643
+of j alias instead.
+
+210
+00:11:21.773 --> 00:11:26.483
+Or take reference parameters: without them, swap can't be written at all.
+
+211
+00:11:28.367 --> 00:11:29.677
+That's five.
+
+212
+00:11:29.807 --> 00:11:32.917
+One fragment told three parameter mechanisms apart.
+
+213
+00:11:33.247 --> 00:11:36.517
+Static scope reads the text; dynamic scope,
+
+214
+00:11:36.407 --> 00:11:37.317
+the call chain.
+
+215
+00:11:37.567 --> 00:11:40.597
+A function value can need its frame after the call.
+
+216
+00:11:40.847 --> 00:11:44.237
+Garbage collection removes a whole class of pointer bugs.
+
+217
+00:11:44.287 --> 00:11:47.157
+And aliasing is the price of sharing.
+

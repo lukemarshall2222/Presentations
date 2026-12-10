@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Refresher","t":0},{"name":"Naming types, declaring new ones","t":40.57},{"name":"Recursive and parametric datatypes","t":176.03},{"name":"Abstract types","t":266.03},{"name":"Exceptions","t":409.37},{"name":"Backtracking with exceptions","t":613.23},{"name":"References","t":684},{"name":"Streams","t":795.7},{"name":"Close","t":872.8}];

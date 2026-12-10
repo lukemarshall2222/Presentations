@@ -1,0 +1,1050 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.190
+In one minute, what this video needs.
+
+2
+00:00:03.320 --> 00:00:05.710
+A structure packages declarations.
+
+3
+00:00:05.960 --> 00:00:09.870
+A signature specifies them: it is a structure's type.
+
+4
+00:00:09.960 --> 00:00:12.750
+A functor maps structures to structures.
+
+5
+00:00:13.000 --> 00:00:16.910
+And a sharing specification, written among a functor's parameters,
+
+6
+00:00:16.840 --> 00:00:21.630
+such as sharing Sym Tbl dot Sym equals Lex dot Sym,
+
+7
+00:00:21.560 --> 00:00:24.590
+demands that two structures, or two types,
+
+8
+00:00:24.520 --> 00:00:25.390
+be the same.
+
+9
+00:00:25.800 --> 00:00:28.750
+This video is about what "the same" means.
+
+10
+00:00:29.000 --> 00:00:32.670
+It explains two crucial notions in M L's modules:
+
+11
+00:00:32.600 --> 00:00:34.990
+signature matching, and sharing.
+
+12
+00:00:35.500 --> 00:00:38.250
+These two signatures look very different.
+
+13
+00:00:38.380 --> 00:00:43.090
+The first depends on free structures, Data and Identifier;
+
+14
+00:00:42.980 --> 00:00:45.610
+the second only on built-in types.
+
+15
+00:00:45.820 --> 00:00:48.690
+But if Identifier dot sym is string,
+
+16
+00:00:48.620 --> 00:00:52.290
+and Data dot value is real, they are two ways of writing
+
+17
+00:00:52.180 --> 00:00:55.610
+the same thing, and in that sense they are equal.
+
+18
+00:00:55.900 --> 00:00:59.410
+To keep this straight, distinguish a signature expression,
+
+19
+00:00:59.300 --> 00:01:02.210
+the text, from a signature, its meaning.
+
+20
+00:01:02.700 --> 00:01:05.730
+Going from one to the other is called elaboration.
+
+21
+00:01:06.060 --> 00:01:09.810
+It is not evaluation: all of it can be done statically,
+
+22
+00:01:09.700 --> 00:01:10.690
+by the compiler.
+
+23
+00:01:11.340 --> 00:01:15.570
+The result depends on what the expression's free identifiers mean,
+
+24
+00:01:15.500 --> 00:01:19.730
+so a signature expression elaborates to infinitely many signatures,
+
+25
+00:01:19.660 --> 00:01:20.370
+if to any.
+
+26
+00:01:20.940 --> 00:01:25.170
+But some are principal: all the others are instances of them,
+
+27
+00:01:25.100 --> 00:01:28.050
+and a principal one is always taken as the meaning of a
+
+28
+00:01:27.980 --> 00:01:29.490
+signature at top level.
+
+29
+00:01:30.060 --> 00:01:34.130
+Elaboration also turns structure expressions into structures,
+
+30
+00:01:34.060 --> 00:01:36.930
+and functor declarations into functor signatures.
+
+31
+00:01:37.500 --> 00:01:41.650
+In essence, the modules language is a language for computing these,
+
+32
+00:01:41.580 --> 00:01:44.610
+and this video is about the principles that govern it.
+
+33
+00:01:46.500 --> 00:01:48.370
+Here are three structures.
+
+34
+00:01:48.500 --> 00:01:51.850
+Stack declares a type elt, equal to int,
+
+35
+00:01:51.740 --> 00:01:55.370
+a datatype stack, and an empty initial stack.
+
+36
+00:01:55.540 --> 00:01:59.010
+Stack User One binds Stack One to Stack.
+
+37
+00:01:59.140 --> 00:02:02.330
+Stack User Two binds Stack Two to Stack,
+
+38
+00:02:02.260 --> 00:02:04.730
+and then declares its own datatype stack,
+
+39
+00:02:04.660 --> 00:02:06.810
+spelled exactly like Stack's.
+
+40
+00:02:07.300 --> 00:02:09.570
+Some sharing equations hold.
+
+41
+00:02:09.700 --> 00:02:14.650
+Stack User One dot Stack One equals Stack User Two dot Stack
+
+42
+00:02:14.580 --> 00:02:16.930
+Two: both are Stack.
+
+43
+00:02:17.060 --> 00:02:18.650
+elt equals int.
+
+44
+00:02:18.980 --> 00:02:23.930
+And Stack dot stack equals Stack User One dot Stack One dot
+
+45
+00:02:23.860 --> 00:02:24.810
+stack.
+
+46
+00:02:24.980 --> 00:02:25.930
+Your turn.
+
+47
+00:02:26.020 --> 00:02:29.770
+Is Stack dot stack the same type as Stack User Two dot
+
+48
+00:02:29.700 --> 00:02:30.410
+stack?
+
+49
+00:02:34.284 --> 00:02:35.314
+No.
+
+50
+00:02:35.244 --> 00:02:38.234
+Every datatype declaration makes a new type,
+
+51
+00:02:38.124 --> 00:02:39.994
+however it is spelled.
+
+52
+00:02:39.884 --> 00:02:44.301
+Nor is Stack User One the same structure as Stack User Two.
+
+53
+00:02:44.177 --> 00:02:48.394
+The compiler decides sharing by decorating the program with names,
+
+54
+00:02:48.284 --> 00:02:49.914
+of two kinds.
+
+55
+00:02:49.804 --> 00:02:53.674
+Structure names: n one, n two, and so on,
+
+56
+00:02:53.564 --> 00:02:55.834
+and m one, m two.
+
+57
+00:02:55.724 --> 00:02:58.954
+And type names: t one, t two,
+
+58
+00:02:58.844 --> 00:03:02.274
+s one, s two, plus unit, int,
+
+59
+00:03:02.204 --> 00:03:04.327
+bool, and the arrow.
+
+60
+00:03:04.231 --> 00:03:08.394
+Two structures share if they are decorated with the same structure name,
+
+61
+00:03:08.284 --> 00:03:11.714
+and two types share if they are decorated with the same type
+
+62
+00:03:11.644 --> 00:03:12.714
+name.
+
+63
+00:03:12.604 --> 00:03:17.034
+Names are semantic objects, quite distinct from identifiers:
+
+64
+00:03:16.924 --> 00:03:22.114
+string and Identifier dot sym are different identifiers that can elaborate to
+
+65
+00:03:22.044 --> 00:03:23.554
+the same type name.
+
+66
+00:03:25.467 --> 00:03:30.977
+Each time struct, end, is elaborated, it yields a fresh structure,
+
+67
+00:03:30.987 --> 00:03:32.777
+decorated with a new name.
+
+68
+00:03:32.907 --> 00:03:35.857
+So it is called a generative structure expression.
+
+69
+00:03:36.187 --> 00:03:40.417
+And each elaboration of a datatype declaration yields a fresh type.
+
+70
+00:03:40.907 --> 00:03:45.057
+Stack is decorated n one, and its datatype stack,
+
+71
+00:03:45.027 --> 00:03:45.937
+t one.
+
+72
+00:03:46.107 --> 00:03:48.817
+Stack User One's struct takes a new name,
+
+73
+00:03:48.747 --> 00:03:52.497
+n two; its Stack One is just Stack again,
+
+74
+00:03:52.427 --> 00:03:53.137
+n one.
+
+75
+00:03:53.627 --> 00:03:58.497
+Stack User Two is n thirty-eight, its Stack Two is n one,
+
+76
+00:03:58.427 --> 00:04:01.057
+and its own datatype is t twenty-three.
+
+77
+00:04:01.627 --> 00:04:04.097
+Now read the equations off the names.
+
+78
+00:04:04.267 --> 00:04:07.657
+Stack One and Stack Two are both n one.
+
+79
+00:04:07.787 --> 00:04:12.097
+Stack User One is n two, but Stack User Two is n
+
+80
+00:04:12.027 --> 00:04:13.097
+thirty-eight.
+
+81
+00:04:13.227 --> 00:04:17.537
+Stack dot stack is t one, but Stack User Two dot stack
+
+82
+00:04:17.547 --> 00:04:19.257
+is t twenty-three.
+
+83
+00:04:19.467 --> 00:04:23.537
+A complete decoration would name every component and subcomponent,
+
+84
+00:04:23.467 --> 00:04:27.137
+and a structure expression that is a functor application doesn't show the
+
+85
+00:04:27.067 --> 00:04:28.577
+components of its result.
+
+86
+00:04:28.987 --> 00:04:33.217
+To keep decorations small, usually only the top names are shown.
+
+87
+00:04:35.133 --> 00:04:37.043
+Signatures are decorated too.
+
+88
+00:04:37.453 --> 00:04:41.123
+A signature's bound names are collected at its identifier,
+
+89
+00:04:41.053 --> 00:04:45.003
+in parentheses, as a reminder that they are mere placeholders.
+
+90
+00:04:45.133 --> 00:04:48.083
+Stack Sig has bound names m one,
+
+91
+00:04:48.053 --> 00:04:52.683
+s one and s two, and free names unit and the arrow.
+
+92
+00:04:52.813 --> 00:04:56.163
+Transp Sig binds only m one and s one.
+
+93
+00:04:56.253 --> 00:05:00.883
+Its stack is Stack dot stack, so it is decorated t one,
+
+94
+00:05:00.813 --> 00:05:04.163
+and t one is free, along with unit and the arrow.
+
+95
+00:05:04.653 --> 00:05:09.283
+A small one, worked: the signature Symbol has a type symbol,
+
+96
+00:05:09.173 --> 00:05:11.283
+and a type value equal to int.
+
+97
+00:05:11.533 --> 00:05:14.963
+It has two bound names, m one and s one,
+
+98
+00:05:14.893 --> 00:05:16.803
+and one free name: int.
+
+99
+00:05:17.373 --> 00:05:19.363
+One principle matters most.
+
+100
+00:05:19.453 --> 00:05:22.883
+If static analysis finds that two structures share,
+
+101
+00:05:22.813 --> 00:05:25.763
+they really are the same structure at run time.
+
+102
+00:05:25.693 --> 00:05:30.643
+So when two structures share, everything visible in both must share too.
+
+103
+00:05:30.533 --> 00:05:34.643
+In a parser's signature where Lex dot Sym and Tbl dot Sym
+
+104
+00:05:34.653 --> 00:05:38.963
+share, they are one name, m, and so are their sym types
+
+105
+00:05:38.893 --> 00:05:40.483
+and their hash functions.
+
+106
+00:05:42.400 --> 00:05:45.670
+Here is Stack again, now with a function new,
+
+107
+00:05:45.680 --> 00:05:48.150
+above the signature Stack Sig A.
+
+108
+00:05:48.640 --> 00:05:52.630
+Substitute n one for m one, int for s one,
+
+109
+00:05:52.520 --> 00:05:55.910
+and t one for s two in the signature's decoration,
+
+110
+00:05:55.840 --> 00:05:57.670
+and you get Stack's.
+
+111
+00:05:57.640 --> 00:06:00.990
+So Stack is an instance of Stack Sig A.
+
+112
+00:06:01.200 --> 00:06:04.790
+A structure is an instance of a signature if its decoration can
+
+113
+00:06:04.720 --> 00:06:09.190
+be obtained from the signature's by substituting names for the signature's bound
+
+114
+00:06:09.120 --> 00:06:09.910
+names.
+
+115
+00:06:10.000 --> 00:06:12.310
+The free names must be left alone.
+
+116
+00:06:12.480 --> 00:06:15.670
+Such a substitution is called a realisation.
+
+117
+00:06:15.840 --> 00:06:20.070
+With Stack Sig B, whose stack shares with Stack dot stack,
+
+118
+00:06:20.000 --> 00:06:23.990
+t one is free already, and Stack is an instance by m
+
+119
+00:06:23.920 --> 00:06:26.550
+one to n one, and s one to int.
+
+120
+00:06:27.040 --> 00:06:28.230
+Now a failure.
+
+121
+00:06:28.560 --> 00:06:31.830
+Odd Str has a type elt equal to int,
+
+122
+00:06:31.720 --> 00:06:33.750
+and a value test, which is false.
+
+123
+00:06:34.160 --> 00:06:37.990
+Wrong Sig specifies a type elt, and a value test of type
+
+124
+00:06:37.920 --> 00:06:38.670
+elt.
+
+125
+00:06:38.800 --> 00:06:41.910
+Because of elt, s one would have to become int.
+
+126
+00:06:42.240 --> 00:06:45.350
+But then test is decorated int in the signature,
+
+127
+00:06:45.280 --> 00:06:46.790
+and bool in the structure.
+
+128
+00:06:47.120 --> 00:06:50.870
+So Odd Str is not an instance of Wrong Sig.
+
+129
+00:06:51.367 --> 00:06:55.037
+Matching a structure against a signature combines two steps.
+
+130
+00:06:55.367 --> 00:07:00.317
+Instantiation maps the signature's bound names to the structure's real names,
+
+131
+00:07:00.247 --> 00:07:03.837
+and a second step ignores what the signature doesn't need.
+
+132
+00:07:04.007 --> 00:07:07.277
+A structure matches a signature if it can be cut down to
+
+133
+00:07:07.207 --> 00:07:09.917
+an instance of it, by forgetting components,
+
+134
+00:07:09.807 --> 00:07:12.397
+and by forgetting the polymorphism of values.
+
+135
+00:07:12.887 --> 00:07:16.717
+Take Tree: a datatype of trees of any item,
+
+136
+00:07:16.607 --> 00:07:20.557
+an abbreviation, int tree, a function max,
+
+137
+00:07:20.487 --> 00:07:22.637
+and depth, which works on any tree.
+
+138
+00:07:23.127 --> 00:07:25.117
+Tree matches Tree Sig.
+
+139
+00:07:25.527 --> 00:07:29.837
+Realise m one as n one, s one as t one,
+
+140
+00:07:29.727 --> 00:07:32.117
+and s two as int t one.
+
+141
+00:07:32.247 --> 00:07:33.837
+Then cut Tree down.
+
+142
+00:07:34.167 --> 00:07:38.717
+Forget LEAF, NODE and max, and instantiate depth's type,
+
+143
+00:07:38.647 --> 00:07:42.477
+from alpha t one, to int, down to int t one,
+
+144
+00:07:42.367 --> 00:07:43.437
+to int.
+
+145
+00:07:43.767 --> 00:07:44.797
+One more detail.
+
+146
+00:07:45.207 --> 00:07:49.997
+A type declared as a datatype matches both a datatype specification and
+
+147
+00:07:49.927 --> 00:07:51.677
+a plain type specification.
+
+148
+00:07:52.007 --> 00:07:56.077
+A type declared as an abbreviation matches a type specification,
+
+149
+00:07:56.007 --> 00:08:00.237
+but not a datatype specification: it has no constructors.
+
+150
+00:08:02.133 --> 00:08:06.683
+Now constrain Tree: structure Tree, colon, Tree Sig.
+
+151
+00:08:07.013 --> 00:08:11.323
+The resulting view of Tree is exactly the instantiated signature,
+
+152
+00:08:11.253 --> 00:08:14.283
+so NODE, LEAF and max are hidden.
+
+153
+00:08:14.373 --> 00:08:18.163
+But int tree is decorated by the instance of s two,
+
+154
+00:08:18.133 --> 00:08:21.963
+which is int t one: the decoration of int tree.
+
+155
+00:08:22.293 --> 00:08:26.523
+So Tree dot int tree and int Tree dot tree now mean
+
+156
+00:08:26.413 --> 00:08:27.403
+the same thing.
+
+157
+00:08:27.653 --> 00:08:31.723
+That sharing came through the realisation; it was never written in Tree
+
+158
+00:08:31.653 --> 00:08:32.123
+Sig.
+
+159
+00:08:32.373 --> 00:08:36.683
+Explicit signature constraints can remove components and polymorphism,
+
+160
+00:08:36.613 --> 00:08:39.163
+but never sharing that is already there.
+
+161
+00:08:39.667 --> 00:08:43.177
+Here is a signature for symbols: a type sym,
+
+162
+00:08:43.067 --> 00:08:46.377
+a type code equal to int, and three functions.
+
+163
+00:08:46.707 --> 00:08:49.417
+The structure Sym is constrained by it,
+
+164
+00:08:49.307 --> 00:08:53.217
+and makes sym a datatype: a string paired with an int.
+
+165
+00:08:53.347 --> 00:08:57.897
+Another structure, New Sym, is also constrained by Sym Sig,
+
+166
+00:08:57.827 --> 00:09:00.057
+but implements sym as string itself.
+
+167
+00:09:00.387 --> 00:09:03.177
+So Sym's sym has a name of its own,
+
+168
+00:09:03.147 --> 00:09:06.577
+while New Sym's sym has the same name as string.
+
+169
+00:09:06.867 --> 00:09:07.577
+Your turn.
+
+170
+00:09:07.907 --> 00:09:09.657
+Which of these two is valid?
+
+171
+00:09:13.548 --> 00:09:17.458
+Only the first, which gives the string A D.
+
+172
+00:09:17.348 --> 00:09:21.218
+The constraint leaves New Sym's sym shared with string.
+
+173
+00:09:21.148 --> 00:09:24.658
+Sym's sym is a datatype, a type of its own,
+
+174
+00:09:24.588 --> 00:09:26.818
+so it can't be joined to a string.
+
+175
+00:09:28.733 --> 00:09:30.723
+Functors raise a new question.
+
+176
+00:09:31.133 --> 00:09:34.003
+Stack F C T takes no argument.
+
+177
+00:09:34.093 --> 00:09:38.163
+Its body declares a datatype stack and a value data,
+
+178
+00:09:38.053 --> 00:09:42.003
+a new empty stack, and Stack One and Stack Two are both
+
+179
+00:09:41.933 --> 00:09:43.523
+made by applying it.
+
+180
+00:09:43.693 --> 00:09:47.763
+At run time, a functor's body is evaluated once per application.
+
+181
+00:09:48.013 --> 00:09:51.363
+The two applications create two distinct references,
+
+182
+00:09:51.293 --> 00:09:54.083
+so Stack One and Stack Two are different,
+
+183
+00:09:54.013 --> 00:09:56.003
+and must not be seen to share.
+
+184
+00:09:56.500 --> 00:10:00.250
+So decorate the body as usual, but each time a fresh name
+
+185
+00:10:00.180 --> 00:10:04.090
+is needed, record it at the equals sign in the first line.
+
+186
+00:10:04.260 --> 00:10:08.970
+These are the functor's generative names, here m one and s one.
+
+187
+00:10:09.380 --> 00:10:13.530
+They are bound: placeholders for fresh names chosen when the functor is
+
+188
+00:10:13.460 --> 00:10:14.490
+applied.
+
+189
+00:10:14.660 --> 00:10:18.010
+Unlike a signature's bound names, they go on the right of the
+
+190
+00:10:17.940 --> 00:10:21.530
+equals sign, because they concern the right side only.
+
+191
+00:10:21.460 --> 00:10:24.410
+Each application fills them with fresh names.
+
+192
+00:10:24.580 --> 00:10:28.330
+Stack One is n seven, with its own stack type;
+
+193
+00:10:28.260 --> 00:10:31.050
+Stack Two is n eight, with another.
+
+194
+00:10:31.220 --> 00:10:34.170
+So Stack One and Stack Two don't share,
+
+195
+00:10:34.100 --> 00:10:35.930
+and nor do their stack types.
+
+196
+00:10:36.100 --> 00:10:40.570
+Stack One dot data and Stack Two dot data have different types,
+
+197
+00:10:40.500 --> 00:10:43.770
+and the type checker stops one being mistaken for the other.
+
+198
+00:10:44.267 --> 00:10:48.657
+A functor's body may use identifiers declared outside the functor,
+
+199
+00:10:48.587 --> 00:10:50.257
+which occur free in it.
+
+200
+00:10:50.427 --> 00:10:53.857
+Their names come from outside, giving external sharing.
+
+201
+00:10:54.347 --> 00:10:58.017
+My Pervasives is declared once, as n one,
+
+202
+00:10:57.947 --> 00:11:00.257
+with a datatype num, t one.
+
+203
+00:11:00.747 --> 00:11:04.097
+Stack F C T Prime binds My Per to it,
+
+204
+00:11:03.987 --> 00:11:07.937
+and makes stack an abbreviation for My Per dot num list ref.
+
+205
+00:11:08.347 --> 00:11:10.977
+Its only generative name is m two.
+
+206
+00:11:11.467 --> 00:11:15.297
+Apply it twice: Stack One Prime is n eight,
+
+207
+00:11:15.307 --> 00:11:17.617
+and Stack Two Prime is n nine.
+
+208
+00:11:18.187 --> 00:11:22.657
+External names are not generative: they stay the same at every application.
+
+209
+00:11:23.307 --> 00:11:24.017
+Your turn.
+
+210
+00:11:24.347 --> 00:11:26.657
+Which of these three equations hold?
+
+211
+00:11:30.530 --> 00:11:34.920
+The first doesn't: each application gets a fresh structure name.
+
+212
+00:11:35.490 --> 00:11:40.280
+The second holds: My Pervasives was declared outside the functor,
+
+213
+00:11:40.210 --> 00:11:43.720
+so its name is external, and the same both times.
+
+214
+00:11:43.890 --> 00:11:48.920
+And the third holds: stack abbreviates My Per dot num list ref
+
+215
+00:11:48.850 --> 00:11:49.800
+in both.
+
+216
+00:11:51.700 --> 00:11:53.930
+Now give the functor an argument.
+
+217
+00:11:54.100 --> 00:11:58.650
+Sym Dir takes a structure Sym, matching a signature that specifies one
+
+218
+00:11:58.580 --> 00:12:00.330
+equality type, sym.
+
+219
+00:12:00.740 --> 00:12:04.730
+To decorate the body, assume a structure that matches the parameter signature
+
+220
+00:12:04.660 --> 00:12:08.330
+precisely: no more components, and no more sharing,
+
+221
+00:12:08.260 --> 00:12:09.450
+than it specifies.
+
+222
+00:12:09.780 --> 00:12:13.370
+The functor must apply to every actual argument that matches.
+
+223
+00:12:13.780 --> 00:12:16.250
+So take Sym's name to be m one,
+
+224
+00:12:16.220 --> 00:12:18.730
+and Sym dot sym's to be s one,
+
+225
+00:12:18.620 --> 00:12:22.530
+and generate fresh names from m two and s two on.
+
+226
+00:12:22.740 --> 00:12:26.410
+Now let Actual be a structure whose sym is string,
+
+227
+00:12:26.340 --> 00:12:29.770
+and let Result be Sym Dir applied to Actual.
+
+228
+00:12:29.940 --> 00:12:34.250
+Actual matches Sym Sig, and Result gets a fresh structure name,
+
+229
+00:12:34.180 --> 00:12:36.970
+and Result dot dir a fresh type name.
+
+230
+00:12:37.467 --> 00:12:40.577
+Now let the result mention the argument's type:
+
+231
+00:12:40.507 --> 00:12:44.257
+dir abbreviates Sym dot sym, to int.
+
+232
+00:12:44.587 --> 00:12:48.417
+Then s one is shared between the argument and the body.
+
+233
+00:12:48.667 --> 00:12:52.897
+When the functor is applied, that becomes sharing between the actual argument
+
+234
+00:12:52.827 --> 00:12:57.377
+and the actual result: Result dot dir is string to int.
+
+235
+00:12:57.787 --> 00:13:01.457
+So a function that takes d, a Result dot dir,
+
+236
+00:13:01.387 --> 00:13:03.857
+and applies it to the string A B C,
+
+237
+00:13:03.787 --> 00:13:05.457
+is legal with this definition.
+
+238
+00:13:05.707 --> 00:13:08.657
+With the earlier datatype, it is illegal:
+
+239
+00:13:08.587 --> 00:13:10.977
+there a dir is not a function,
+
+240
+00:13:10.907 --> 00:13:12.697
+but DIR wrapping one.
+
+241
+00:13:12.987 --> 00:13:16.617
+Here is the recipe for the full decoration of an application.
+
+242
+00:13:16.827 --> 00:13:21.457
+One: match the actual argument against the formal parameter signature,
+
+243
+00:13:21.347 --> 00:13:24.977
+giving a realisation from its bound names to names in the actual
+
+244
+00:13:24.907 --> 00:13:25.617
+argument.
+
+245
+00:13:26.107 --> 00:13:30.897
+Two: apply that realisation to the decoration of the functor body.
+
+246
+00:13:30.947 --> 00:13:35.137
+Three: substitute fresh names for the body's generative names.
+
+247
+00:13:35.633 --> 00:13:39.063
+A functor declaration may also give a result signature.
+
+248
+00:13:39.393 --> 00:13:42.103
+Then the functor is first decorated without it.
+
+249
+00:13:42.433 --> 00:13:44.983
+Next the result signature is decorated.
+
+250
+00:13:45.233 --> 00:13:48.663
+If an instance of it can be obtained by removing components and
+
+251
+00:13:48.593 --> 00:13:53.223
+polymorphism from the decorated body, that instance is used as the formal
+
+252
+00:13:53.153 --> 00:13:54.023
+result.
+
+253
+00:13:54.113 --> 00:13:56.783
+Otherwise the declaration is rejected.
+
+254
+00:13:56.913 --> 00:14:00.823
+Then, on application, sharing propagates as before,
+
+255
+00:14:00.753 --> 00:14:04.903
+but only the result signature's components and polymorphism are visible in the
+
+256
+00:14:04.833 --> 00:14:06.103
+actual result.
+
+257
+00:14:08.000 --> 00:14:11.430
+Names, not spellings, decide sharing.
+
+258
+00:14:11.600 --> 00:14:16.830
+Struct and datatype are generative: each elaboration takes a fresh name.
+
+259
+00:14:16.960 --> 00:14:21.150
+A signature binds names, and a structure instantiates them.
+
+260
+00:14:21.280 --> 00:14:25.750
+Matching may forget components and polymorphism, but never sharing.
+
+261
+00:14:25.840 --> 00:14:29.910
+And a functor's generative names are renewed at every application,
+
+262
+00:14:29.840 --> 00:14:32.310
+while its external names stay the same.
+

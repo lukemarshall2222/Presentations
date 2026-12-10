@@ -1,0 +1,1154 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.350
+First, what this rests on.
+
+2
+00:00:02.760 --> 00:00:07.070
+Every phrase has a type, worked out before anything runs.
+
+3
+00:00:07.160 --> 00:00:11.390
+Values are built by constructors and taken apart by patterns.
+
+4
+00:00:11.360 --> 00:00:15.190
+So a function on lists has one clause per constructor.
+
+5
+00:00:15.320 --> 00:00:19.630
+Length of nil is zero, and length of anything cons t is
+
+6
+00:00:19.560 --> 00:00:21.630
+one plus the length of t.
+
+7
+00:00:21.600 --> 00:00:23.950
+Its type is alpha list to int,
+
+8
+00:00:23.880 --> 00:00:25.550
+known before it runs.
+
+9
+00:00:25.640 --> 00:00:29.870
+Run it on one, two, three: each cons adds one,
+
+10
+00:00:29.800 --> 00:00:33.670
+nil adds zero, and the sum climbs back up to three.
+
+11
+00:00:33.800 --> 00:00:36.830
+Types can be polymorphic, like alpha list,
+
+12
+00:00:36.720 --> 00:00:40.270
+and equality works on any type with no functions in it.
+
+13
+00:00:42.167 --> 00:00:44.717
+The first new thing is naming a type.
+
+14
+00:00:45.047 --> 00:00:48.357
+Type intpair equals int star int.
+
+15
+00:00:48.487 --> 00:00:50.797
+This is a transparent type binding.
+
+16
+00:00:50.807 --> 00:00:55.237
+It means nothing new: the name and its definition are interchangeable.
+
+17
+00:00:55.367 --> 00:00:58.957
+Here f's argument is constrained to be an intpair.
+
+18
+00:00:59.047 --> 00:01:01.677
+Its type can be written intpair to int,
+
+19
+00:01:01.607 --> 00:01:03.917
+or int star int to int.
+
+20
+00:01:04.007 --> 00:01:06.717
+So f of three, two gives three,
+
+21
+00:01:06.687 --> 00:01:09.357
+though nobody called three, two an intpair.
+
+22
+00:01:09.247 --> 00:01:12.317
+The constraint only changes how the type prints.
+
+23
+00:01:12.487 --> 00:01:15.077
+Abbreviations can take parameters too.
+
+24
+00:01:15.207 --> 00:01:19.757
+Alpha pair is alpha star alpha, and bool pair is a pair
+
+25
+00:01:19.687 --> 00:01:20.717
+of bools.
+
+26
+00:01:21.233 --> 00:01:25.543
+A datatype declares a new type together with its value constructors,
+
+27
+00:01:25.513 --> 00:01:27.703
+much like an enumeration in Pascal.
+
+28
+00:01:28.033 --> 00:01:31.703
+Datatype color equals Red, or Blue, or Yellow.
+
+29
+00:01:32.033 --> 00:01:35.303
+The reply is type color, with no equation,
+
+30
+00:01:35.233 --> 00:01:37.303
+because it equals no earlier type.
+
+31
+00:01:37.633 --> 00:01:41.863
+Each constructor prints as con, because it can be used in patterns.
+
+32
+00:01:42.193 --> 00:01:44.823
+Even bool can be thought of as a datatype,
+
+33
+00:01:44.753 --> 00:01:47.383
+with two constructors, true and false.
+
+34
+00:01:47.713 --> 00:01:50.983
+A function on colours has one clause per constructor.
+
+35
+00:01:51.313 --> 00:01:54.743
+Favorite of Red is true, and of Blue and Yellow,
+
+36
+00:01:54.673 --> 00:01:55.303
+false.
+
+37
+00:01:55.633 --> 00:01:59.703
+Val color equals Red, and favorite of color is true.
+
+38
+00:01:59.793 --> 00:02:03.143
+The same name serves as a type and as a variable,
+
+39
+00:02:03.033 --> 00:02:06.023
+harmlessly, because the context tells them apart.
+
+40
+00:02:06.533 --> 00:02:08.603
+Constructors can take arguments.
+
+41
+00:02:08.933 --> 00:02:13.003
+Here's money: no money, a coin of so many pence,
+
+42
+00:02:12.893 --> 00:02:15.723
+a note of so many pounds, or a check,
+
+43
+00:02:15.613 --> 00:02:17.643
+on a bank, for so many pence.
+
+44
+00:02:18.053 --> 00:02:21.483
+Coin has type int to money: give it an int,
+
+45
+00:02:21.373 --> 00:02:22.723
+and it builds money.
+
+46
+00:02:22.853 --> 00:02:26.923
+Amount has one clause per constructor, and each pattern pulls out the
+
+47
+00:02:26.853 --> 00:02:27.483
+parts.
+
+48
+00:02:27.893 --> 00:02:31.163
+Two values of a datatype are equal if they're built the same
+
+49
+00:02:31.093 --> 00:02:35.403
+way: the same constructor outside, and equal parts inside.
+
+50
+00:02:35.733 --> 00:02:38.843
+Coin of five equals coin of three plus two.
+
+51
+00:02:39.093 --> 00:02:42.763
+The constructors match, and three plus two is five.
+
+52
+00:02:42.693 --> 00:02:45.723
+Two checks for five hundred pence, on different banks,
+
+53
+00:02:45.653 --> 00:02:48.003
+are not equal: the banks differ.
+
+54
+00:02:48.133 --> 00:02:52.923
+So a datatype admits equality if every constructor's argument type does.
+
+55
+00:02:53.013 --> 00:02:55.723
+Money does, because int and string do.
+
+56
+00:02:57.633 --> 00:02:59.863
+A datatype can mention itself.
+
+57
+00:03:00.193 --> 00:03:03.143
+A binary tree is empty, or a leaf,
+
+58
+00:03:03.073 --> 00:03:05.543
+or a node with two trees as children.
+
+59
+00:03:05.633 --> 00:03:08.743
+To count the leaves: empty has none,
+
+60
+00:03:08.673 --> 00:03:12.023
+a leaf has one, and a node has the leaves of both
+
+61
+00:03:11.993 --> 00:03:12.743
+its children.
+
+62
+00:03:13.153 --> 00:03:17.703
+Functions on recursive data are recursive, and the definition follows the shape
+
+63
+00:03:17.593 --> 00:03:18.743
+of the type.
+
+64
+00:03:18.753 --> 00:03:21.783
+Counting this tree descends ring by ring.
+
+65
+00:03:21.713 --> 00:03:25.543
+The counts come back out: one and zero make one,
+
+66
+00:03:25.433 --> 00:03:28.423
+and with the last leaf's one, that's two.
+
+67
+00:03:28.353 --> 00:03:31.703
+The built-in list is the same idea with a parameter.
+
+68
+00:03:31.633 --> 00:03:36.423
+An alpha list is nil, or an alpha cons an alpha list.
+
+69
+00:03:36.353 --> 00:03:40.663
+So list is a type constructor: it builds types from types,
+
+70
+00:03:40.593 --> 00:03:43.783
+as value constructors build values from values.
+
+71
+00:03:44.300 --> 00:03:48.210
+Put something in the leaves, and the tree type takes a parameter:
+
+72
+00:03:48.140 --> 00:03:49.290
+alpha tree.
+
+73
+00:03:49.420 --> 00:03:51.570
+A leaf of x holds an alpha.
+
+74
+00:03:51.900 --> 00:03:54.290
+The frontier of a tree is its leaves,
+
+75
+00:03:54.220 --> 00:03:55.530
+from left to right.
+
+76
+00:03:55.660 --> 00:03:58.770
+Empty has none, a leaf has one,
+
+77
+00:03:58.700 --> 00:04:01.690
+and a node appends its children's frontiers.
+
+78
+00:04:01.900 --> 00:04:03.530
+Here's a tree of strings.
+
+79
+00:04:03.580 --> 00:04:07.410
+Its frontier is a, b, c, a string list.
+
+80
+00:04:07.580 --> 00:04:11.690
+A harder question: do two trees have the same frontier,
+
+81
+00:04:11.740 --> 00:04:13.170
+whatever their shapes?
+
+82
+00:04:13.340 --> 00:04:17.490
+Comparing the two frontiers is correct, but it flattens both trees in
+
+83
+00:04:17.660 --> 00:04:20.450
+full, even when they differ at the first leaf.
+
+84
+00:04:20.460 --> 00:04:23.730
+A good answer walks both trees a leaf at a time,
+
+85
+00:04:23.660 --> 00:04:25.730
+and stops at the first difference.
+
+86
+00:04:27.633 --> 00:04:31.623
+An abstract type is a datatype together with functions on it,
+
+87
+00:04:31.593 --> 00:04:35.543
+where only the functions, the interface, are visible to the code that
+
+88
+00:04:35.473 --> 00:04:37.063
+uses it, the client.
+
+89
+00:04:37.553 --> 00:04:41.623
+The implementation type is hidden, so it can change without touching any
+
+90
+00:04:41.553 --> 00:04:42.663
+client.
+
+91
+00:04:42.993 --> 00:04:45.783
+Here are paint colours, as amounts of red,
+
+92
+00:04:45.793 --> 00:04:47.063
+blue and yellow.
+
+93
+00:04:47.233 --> 00:04:50.183
+Abs type color is a blend of three ints,
+
+94
+00:04:50.113 --> 00:04:53.543
+with white, red, blue, yellow, and mix,
+
+95
+00:04:53.473 --> 00:04:56.663
+which mixes so many parts of one colour with so many parts
+
+96
+00:04:56.553 --> 00:04:57.543
+of another.
+
+97
+00:04:57.713 --> 00:05:01.543
+The reply shows only the interface, and every colour prints as a
+
+98
+00:05:01.473 --> 00:05:02.343
+dash.
+
+99
+00:05:02.513 --> 00:05:06.263
+Two parts yellow mixed with one part blue gives green:
+
+100
+00:05:06.193 --> 00:05:08.303
+a dash, of type color.
+
+101
+00:05:08.593 --> 00:05:12.263
+Now a peek behind the curtain, which no client gets.
+
+102
+00:05:12.433 --> 00:05:15.703
+Green is a blend of zero, five and ten,
+
+103
+00:05:15.633 --> 00:05:18.663
+and black, mixed from red, blue and yellow,
+
+104
+00:05:18.593 --> 00:05:21.223
+is a blend of five, four and four.
+
+105
+00:05:21.733 --> 00:05:26.123
+No constructors are exported, so a client can't build a color except
+
+106
+00:05:26.093 --> 00:05:29.523
+through white, red, blue, yellow and mix.
+
+107
+00:05:29.653 --> 00:05:33.803
+It can't pattern-match on one, and abstract types don't admit equality.
+
+108
+00:05:34.133 --> 00:05:38.403
+If clients need it, the implementor must supply an equality function.
+
+109
+00:05:38.533 --> 00:05:41.803
+But the functions inside the with do see blend,
+
+110
+00:05:41.733 --> 00:05:43.563
+or the type would be useless.
+
+111
+00:05:44.067 --> 00:05:45.137
+Your turn.
+
+112
+00:05:45.267 --> 00:05:49.257
+Written with and, like this, mix is rejected.
+
+113
+00:05:49.347 --> 00:05:50.057
+Why?
+
+114
+00:05:53.941 --> 00:05:57.411
+Bindings joined by and are made at once.
+
+115
+00:05:57.301 --> 00:06:02.144
+Every right-hand side is evaluated first, in the environment outside,
+
+116
+00:06:02.048 --> 00:06:04.931
+and there, tp isn't bound.
+
+117
+00:06:04.821 --> 00:06:07.091
+Separate vals are sequential.
+
+118
+00:06:06.981 --> 00:06:10.531
+Tp is bound first, and the next line finds it.
+
+119
+00:06:10.421 --> 00:06:12.971
+That's why the working version uses them.
+
+120
+00:06:13.467 --> 00:06:15.857
+So there are three ways to make a type.
+
+121
+00:06:16.187 --> 00:06:19.537
+A transparent binding abbreviates, for readability.
+
+122
+00:06:19.867 --> 00:06:23.617
+A datatype extends the type system with structural data,
+
+123
+00:06:23.587 --> 00:06:26.457
+like trees, whose shape the client should see.
+
+124
+00:06:26.587 --> 00:06:30.257
+An abstract type suits data defined by its behaviour,
+
+125
+00:06:30.187 --> 00:06:32.497
+like a stack or a priority queue,
+
+126
+00:06:32.467 --> 00:06:34.457
+where only the operations matter.
+
+127
+00:06:34.587 --> 00:06:37.217
+For example, a set over a list,
+
+128
+00:06:37.187 --> 00:06:41.777
+with empty set, singleton, union, member and intersection.
+
+129
+00:06:41.947 --> 00:06:45.817
+Member compares elements with equals, so the type comes out with an
+
+130
+00:06:45.707 --> 00:06:49.057
+equality variable: equality alpha set.
+
+131
+00:06:50.967 --> 00:06:52.557
+What is the head of nil?
+
+132
+00:06:52.487 --> 00:06:55.597
+Returning some default is no good.
+
+133
+00:06:55.527 --> 00:06:57.837
+It's not clear which value it should be,
+
+134
+00:06:57.767 --> 00:07:00.077
+and if head of nil were nil,
+
+135
+00:07:00.047 --> 00:07:02.797
+head would work only on lists of lists.
+
+136
+00:07:03.127 --> 00:07:05.277
+M L lets a function give up,
+
+137
+00:07:05.207 --> 00:07:08.877
+gracefully and type-safely, by raising an exception.
+
+138
+00:07:09.047 --> 00:07:12.077
+Declare exception Head, and raise it for nil.
+
+139
+00:07:12.567 --> 00:07:15.157
+Head of one, two, three is one.
+
+140
+00:07:15.287 --> 00:07:17.757
+But head of nil raises Head.
+
+141
+00:07:17.687 --> 00:07:20.717
+Nothing catches it, and it reaches the top level:
+
+142
+00:07:20.647 --> 00:07:22.837
+uncaught exception Head.
+
+143
+00:07:23.127 --> 00:07:26.477
+Dividing by zero raises Div in the same way.
+
+144
+00:07:26.967 --> 00:07:31.757
+To catch one, write e, handle, the exception's name,
+
+145
+00:07:31.807 --> 00:07:33.197
+arrow, e prime.
+
+146
+00:07:33.527 --> 00:07:36.237
+If e gives a value, that's the answer.
+
+147
+00:07:36.327 --> 00:07:39.677
+If it raises that exception, the answer is e prime.
+
+148
+00:07:40.007 --> 00:07:41.997
+Any other exception passes on.
+
+149
+00:07:42.327 --> 00:07:44.637
+Both sides must have the same type,
+
+150
+00:07:44.567 --> 00:07:47.517
+which is why head two is int list to int.
+
+151
+00:07:48.007 --> 00:07:51.597
+Head two of nil: Head is raised inside,
+
+152
+00:07:51.487 --> 00:07:54.157
+the handler catches it, and the answer is zero.
+
+153
+00:07:54.647 --> 00:07:57.237
+One handler can take several exceptions.
+
+154
+00:07:57.367 --> 00:07:59.757
+Foo raises Odd for an odd number,
+
+155
+00:07:59.687 --> 00:08:02.397
+and otherwise divides seventeen by it.
+
+156
+00:08:02.327 --> 00:08:06.557
+Bar catches Odd with zero, and Div with nine thousand nine hundred
+
+157
+00:08:06.487 --> 00:08:07.917
+and ninety-nine.
+
+158
+00:08:07.847 --> 00:08:10.797
+On their own, foo of zero raises Div,
+
+159
+00:08:10.687 --> 00:08:14.157
+and foo of three raises Odd, with nothing round them to catch
+
+160
+00:08:14.087 --> 00:08:14.877
+either.
+
+161
+00:08:15.367 --> 00:08:16.477
+Your turn.
+
+162
+00:08:16.647 --> 00:08:19.997
+What are bar of zero, bar of three,
+
+163
+00:08:19.927 --> 00:08:21.277
+and bar of twenty?
+
+164
+00:08:25.163 --> 00:08:28.513
+Bar of zero: foo divides by zero,
+
+165
+00:08:28.443 --> 00:08:32.113
+Div is caught, and the answer is nine thousand nine hundred and
+
+166
+00:08:32.043 --> 00:08:33.513
+ninety-nine.
+
+167
+00:08:33.403 --> 00:08:37.353
+Bar of three: three is odd, so zero.
+
+168
+00:08:37.243 --> 00:08:42.513
+Bar of twenty: nothing is raised, and seventeen div twenty is zero.
+
+169
+00:08:43.000 --> 00:08:46.990
+A handler is like an anonymous function on the type exn,
+
+170
+00:08:46.880 --> 00:08:51.390
+and exceptions are constructors of exn, just as nil and cons are
+
+171
+00:08:51.480 --> 00:08:52.910
+constructors of lists.
+
+172
+00:08:53.000 --> 00:08:55.310
+The list of them is never closed:
+
+173
+00:08:55.280 --> 00:08:57.390
+each declaration adds one.
+
+174
+00:08:57.480 --> 00:09:01.870
+So exceptions can carry values: oddlist carries an int list,
+
+175
+00:09:01.800 --> 00:09:03.550
+and oddstring a string.
+
+176
+00:09:03.880 --> 00:09:06.430
+Handlers match on them clause by clause,
+
+177
+00:09:06.360 --> 00:09:08.190
+like any function on a datatype.
+
+178
+00:09:08.440 --> 00:09:11.790
+If no clause matches, the exception is re-raised,
+
+179
+00:09:11.680 --> 00:09:13.950
+in the hope that an outer handler catches it.
+
+180
+00:09:14.280 --> 00:09:18.510
+F of zero raises Mine, and f of one raises Theirs.
+
+181
+00:09:18.760 --> 00:09:22.750
+So f of one, handle Mine, lets Theirs pass,
+
+182
+00:09:22.640 --> 00:09:25.390
+and an outer handler for Theirs gives eight.
+
+183
+00:09:25.560 --> 00:09:29.870
+Since exceptions are values, raise takes any exn expression,
+
+184
+00:09:29.800 --> 00:09:32.350
+and handle underscore catches everything.
+
+185
+00:09:32.440 --> 00:09:34.910
+And f has type int to alpha.
+
+186
+00:09:35.240 --> 00:09:38.350
+A function that always raises never returns,
+
+187
+00:09:38.280 --> 00:09:40.750
+so its result type commits to nothing.
+
+188
+00:09:41.267 --> 00:09:44.697
+Each exception declaration makes a distinct exception.
+
+189
+00:09:45.027 --> 00:09:48.857
+Declare Exc outside, then, inside a let,
+
+190
+00:09:48.907 --> 00:09:51.177
+declare another Exc and raise it.
+
+191
+00:09:51.267 --> 00:09:53.537
+The handler names the outer Exc.
+
+192
+00:09:53.587 --> 00:09:55.497
+The inner one is spelled the same,
+
+193
+00:09:55.387 --> 00:09:58.617
+but it's a different exception, so it passes by:
+
+194
+00:09:58.547 --> 00:10:00.537
+uncaught exception Exc.
+
+195
+00:10:00.627 --> 00:10:04.217
+Outside its scope, only a wildcard can catch it.
+
+196
+00:10:04.147 --> 00:10:08.297
+The same goes for an exception declared inside a recursive function.
+
+197
+00:10:08.227 --> 00:10:11.737
+Each call makes a new one, so an outer call can't catch
+
+198
+00:10:11.667 --> 00:10:12.937
+an inner call's.
+
+199
+00:10:14.833 --> 00:10:17.623
+Exceptions make a neat tool for backtracking.
+
+200
+00:10:17.953 --> 00:10:21.543
+Place n queens on an n by n board so that none
+
+201
+00:10:21.473 --> 00:10:22.703
+threatens another.
+
+202
+00:10:22.833 --> 00:10:25.863
+Work row by row, trying column one,
+
+203
+00:10:25.793 --> 00:10:28.983
+then two, and so on, and if a placement leads to a
+
+204
+00:10:28.913 --> 00:10:32.103
+conflict later, raise it back to the last choice,
+
+205
+00:10:32.033 --> 00:10:34.023
+and try the next column there.
+
+206
+00:10:34.353 --> 00:10:37.303
+Threat says whether two squares share a row,
+
+207
+00:10:37.193 --> 00:10:41.783
+a column or a diagonal, and conflict checks one square against every
+
+208
+00:10:41.713 --> 00:10:43.503
+queen placed so far.
+
+209
+00:10:43.713 --> 00:10:47.223
+Try queen places a queen and goes on to the next row.
+
+210
+00:10:47.553 --> 00:10:51.063
+Its handler catches Conflict and tries the next column,
+
+211
+00:10:51.033 --> 00:10:54.423
+or, out of columns, raises Conflict again.
+
+212
+00:10:54.753 --> 00:10:57.783
+On a four by four board, the search runs like this.
+
+213
+00:10:58.193 --> 00:11:00.743
+Whenever a row has no safe square,
+
+214
+00:11:00.673 --> 00:11:03.383
+the queen above steps on to its next column.
+
+215
+00:11:03.473 --> 00:11:07.303
+It settles on columns two, four, one and three,
+
+216
+00:11:07.193 --> 00:11:08.583
+in rows one to four.
+
+217
+00:11:09.073 --> 00:11:12.823
+With eight queens, the first solution puts the first queen in column
+
+218
+00:11:12.753 --> 00:11:15.703
+one, and the rest in five, eight,
+
+219
+00:11:15.633 --> 00:11:19.263
+six, three, seven, two and four.
+
+220
+00:11:19.473 --> 00:11:23.703
+Asked for every solution, the same search finds ninety-two.
+
+221
+00:11:25.600 --> 00:11:30.310
+M L also has references: a type-safe form of pointer into the
+
+222
+00:11:30.240 --> 00:11:30.950
+heap.
+
+223
+00:11:31.040 --> 00:11:35.110
+For any type tau, tau ref is the type of references to
+
+224
+00:11:35.040 --> 00:11:36.350
+tau values.
+
+225
+00:11:36.480 --> 00:11:38.150
+Ref allocates a cell.
+
+226
+00:11:38.480 --> 00:11:42.310
+Val x equals ref zero makes x an int ref.
+
+227
+00:11:42.560 --> 00:11:44.550
+The contents of x is zero.
+
+228
+00:11:44.960 --> 00:11:48.110
+X gets three changes what the cell holds.
+
+229
+00:11:48.160 --> 00:11:51.510
+Its reply is the empty value, of type unit,
+
+230
+00:11:51.440 --> 00:11:53.910
+and now the contents of x is three.
+
+231
+00:11:54.400 --> 00:11:55.510
+Your turn.
+
+232
+00:11:55.680 --> 00:11:58.710
+X and y are each made with ref zero.
+
+233
+00:11:59.120 --> 00:12:00.910
+Does x equal y?
+
+234
+00:12:00.960 --> 00:12:02.950
+And do their contents agree?
+
+235
+00:12:06.834 --> 00:12:09.544
+X equals y is false.
+
+236
+00:12:09.474 --> 00:12:13.344
+Two references are equal only if they are the same cell.
+
+237
+00:12:13.234 --> 00:12:16.784
+But the contents are equal, zero and zero.
+
+238
+00:12:16.674 --> 00:12:20.704
+Equal cells have equal contents, but not the other way round,
+
+239
+00:12:20.594 --> 00:12:23.784
+like Lisp's eq, rather than equal.
+
+240
+00:12:24.300 --> 00:12:27.250
+The usual imperative constructs come along too.
+
+241
+00:12:27.580 --> 00:12:30.370
+A statement is an expression of type unit,
+
+242
+00:12:30.300 --> 00:12:32.370
+valued for what it does to the store.
+
+243
+00:12:32.700 --> 00:12:36.530
+A semicolon sequences them, and while, do,
+
+244
+00:12:36.460 --> 00:12:37.450
+repeats.
+
+245
+00:12:37.580 --> 00:12:39.970
+Here's factorial with two references.
+
+246
+00:12:40.220 --> 00:12:44.850
+For fact of five, i counts down while r multiplies up:
+
+247
+00:12:44.780 --> 00:12:49.250
+one, five, twenty, sixty, a hundred and twenty.
+
+248
+00:12:49.180 --> 00:12:51.890
+One restriction keeps references type-safe.
+
+249
+00:12:52.140 --> 00:12:55.370
+A reference to a polymorphic value, ref nil,
+
+250
+00:12:55.420 --> 00:12:58.450
+would let one part of a program store a string list,
+
+251
+00:12:58.340 --> 00:13:01.010
+and another read it back as an int list.
+
+252
+00:13:00.980 --> 00:13:05.610
+So val r equals ref nil doesn't get a polymorphic type.
+
+253
+00:13:05.820 --> 00:13:09.650
+Since nineteen ninety-seven this has been the value restriction:
+
+254
+00:13:09.580 --> 00:13:12.850
+only a declaration whose right-hand side is a value,
+
+255
+00:13:12.780 --> 00:13:15.410
+such as an fn, is generalised.
+
+256
+00:13:17.300 --> 00:13:20.170
+A list is built in full before it's used,
+
+257
+00:13:20.100 --> 00:13:21.770
+so it can't be infinite.
+
+258
+00:13:21.860 --> 00:13:23.370
+A stream can be.
+
+259
+00:13:23.700 --> 00:13:26.170
+It holds a function that, when called,
+
+260
+00:13:26.140 --> 00:13:28.970
+produces the first value and the rest of the stream.
+
+261
+00:13:29.380 --> 00:13:31.450
+Here it is as an abstract type,
+
+262
+00:13:31.380 --> 00:13:33.210
+with next and make stream.
+
+263
+00:13:33.620 --> 00:13:36.730
+Natural of n is the stream of numbers from n.
+
+264
+00:13:37.060 --> 00:13:40.450
+S is natural of zero, which prints as a dash.
+
+265
+00:13:40.580 --> 00:13:43.130
+Next of s draws out the first value,
+
+266
+00:13:43.060 --> 00:13:45.530
+zero, and the rest, still a stream.
+
+267
+00:13:45.860 --> 00:13:47.850
+Next of the rest gives one.
+
+268
+00:13:48.260 --> 00:13:52.330
+The primes make a stream too: test each candidate against the primes
+
+269
+00:13:52.260 --> 00:13:53.530
+found so far.
+
+270
+00:13:53.620 --> 00:13:57.770
+Draw out ten: two, three, five, seven,
+
+271
+00:13:57.740 --> 00:14:02.970
+eleven, thirteen, seventeen, nineteen, twenty-three and twenty-nine.
+
+272
+00:14:02.860 --> 00:14:04.730
+And there is always another.
+
+273
+00:14:05.233 --> 00:14:09.143
+But next recomputes an element every time it's asked for,
+
+274
+00:14:09.073 --> 00:14:11.463
+which is wasteful when the answer can't change.
+
+275
+00:14:11.873 --> 00:14:13.943
+So keep the function in a reference.
+
+276
+00:14:14.273 --> 00:14:18.663
+The first next computes the pair, then overwrites the reference with a
+
+277
+00:14:18.593 --> 00:14:20.183
+function that just returns it.
+
+278
+00:14:20.513 --> 00:14:22.583
+From then on the value is fixed,
+
+279
+00:14:22.513 --> 00:14:24.503
+and asking again does no work.
+
+280
+00:14:24.913 --> 00:14:27.703
+It's a small case of a large idea:
+
+281
+00:14:27.633 --> 00:14:30.583
+a reference hidden inside an abstract type,
+
+282
+00:14:30.753 --> 00:14:32.503
+invisible to every client.
+
+283
+00:14:34.400 --> 00:14:37.910
+Datatype makes types whose shape the client sees,
+
+284
+00:14:37.880 --> 00:14:40.990
+and abs type makes types whose shape it doesn't.
+
+285
+00:14:41.120 --> 00:14:44.630
+Exceptions are values of one type, exn,
+
+286
+00:14:44.720 --> 00:14:45.910
+raised and handled.
+
+287
+00:14:46.240 --> 00:14:48.710
+References are cells with types.
+
+288
+00:14:48.800 --> 00:14:51.910
+And all of it is checked before anything runs.
+

@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"Names","t":104.9},{"name":"Decorating structures","t":203.87},{"name":"Decorating signatures","t":273.53},{"name":"Instances and matching","t":340.8},{"name":"Signature constraints","t":480.53},{"name":"Decorating functors","t":567.13},{"name":"Functors with arguments","t":710.1},{"name":"Close","t":846.4}];

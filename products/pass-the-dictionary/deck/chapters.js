@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"What goes wrong without classes","t":93.63},{"name":"A class of types","t":317.07},{"name":"Translation: pass the dictionary","t":414.37},{"name":"Equality, defined once","t":536.7},{"name":"Subclasses","t":780.5},{"name":"Open ends","t":850.33},{"name":"Making it precise","t":970.73},{"name":"Close","t":1141.6}];

@@ -1,0 +1,1034 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:04.390
+This video needs four ideas from Standard M L's modules.
+
+2
+00:00:04.600 --> 00:00:08.750
+A structure packages a sequence of declarations under one name.
+
+3
+00:00:09.160 --> 00:00:13.150
+A signature is a structure's type, and it can specify a type
+
+4
+00:00:13.080 --> 00:00:17.150
+without saying what that type is, keeping it abstract.
+
+5
+00:00:17.080 --> 00:00:20.590
+A functor builds a structure from other structures.
+
+6
+00:00:20.520 --> 00:00:24.030
+And a sharing specification, in a functor's parameters,
+
+7
+00:00:23.960 --> 00:00:26.910
+demands that two structures, or two types,
+
+8
+00:00:26.840 --> 00:00:28.270
+be the same.
+
+9
+00:00:28.200 --> 00:00:30.750
+The worked example is a small M L,
+
+10
+00:00:30.680 --> 00:00:34.350
+Mini M L, written in M L with modules.
+
+11
+00:00:34.320 --> 00:00:37.790
+Its users cannot declare types or datatypes.
+
+12
+00:00:37.680 --> 00:00:40.510
+But it has arithmetic on the built-in integers,
+
+13
+00:00:40.440 --> 00:00:44.910
+if then else, lists, higher-order functions and recursion,
+
+14
+00:00:44.840 --> 00:00:46.590
+so it is far from trivial.
+
+15
+00:00:47.100 --> 00:00:50.370
+Mini M L is an interpreter, not a compiler.
+
+16
+00:00:50.700 --> 00:00:52.610
+But it still has a type checker,
+
+17
+00:00:52.500 --> 00:00:56.370
+and the type checker will implement a restricted form of polymorphism.
+
+18
+00:00:56.860 --> 00:01:01.810
+A parser, given ready-made, turns a string into an abstract syntax tree.
+
+19
+00:01:02.140 --> 00:01:06.290
+A type checker checks the tree, and an evaluator evaluates it.
+
+20
+00:01:06.700 --> 00:01:10.290
+Both start by handling only a tiny part of Mini M L,
+
+21
+00:01:10.180 --> 00:01:12.090
+and are extended in steps.
+
+22
+00:01:12.220 --> 00:01:16.610
+They can be developed independently, as long as their signatures stay fixed.
+
+23
+00:01:16.580 --> 00:01:20.290
+And either can be switched off, by assigning false to the variables
+
+24
+00:01:20.300 --> 00:01:22.210
+T C and eval.
+
+25
+00:01:24.100 --> 00:01:26.890
+The whole system has a small interface,
+
+26
+00:01:26.780 --> 00:01:30.890
+the signature Interpreter, in capitals: a function,
+
+27
+00:01:31.060 --> 00:01:35.530
+interpret, from strings to strings, and two boolean references,
+
+28
+00:01:35.660 --> 00:01:37.130
+eval and T C.
+
+29
+00:01:37.620 --> 00:01:40.730
+The grammar has arithmetic, true and false,
+
+30
+00:01:40.900 --> 00:01:44.810
+equality, if then else, cons and list brackets,
+
+31
+00:01:44.740 --> 00:01:49.530
+let and let rec, identifiers, functions written with fn,
+
+32
+00:01:49.700 --> 00:01:52.570
+application, numbers and parentheses.
+
+33
+00:01:53.060 --> 00:01:57.690
+The abstract syntax is one datatype, with a constructor for each form.
+
+34
+00:01:57.780 --> 00:02:01.770
+The string one plus two becomes a sum expression of two number
+
+35
+00:02:01.700 --> 00:02:02.570
+expressions.
+
+36
+00:02:02.820 --> 00:02:06.330
+A let is a declaration expression: a name,
+
+37
+00:02:06.260 --> 00:02:08.490
+the bound expression, and the body.
+
+38
+00:02:09.000 --> 00:02:12.190
+The program is all signatures and functors,
+
+39
+00:02:12.120 --> 00:02:15.150
+and this is the first functor: Interpreter.
+
+40
+00:02:15.560 --> 00:02:19.950
+It takes five structures: types, values, a parser,
+
+41
+00:02:19.840 --> 00:02:22.030
+a type checker and an evaluator.
+
+42
+00:02:22.440 --> 00:02:26.190
+The sharing says that the parser, the type checker and the evaluator
+
+43
+00:02:26.200 --> 00:02:30.190
+agree on one Expression type, and that the checker and the interpreter
+
+44
+00:02:30.120 --> 00:02:31.630
+agree on the types.
+
+45
+00:02:31.800 --> 00:02:33.790
+Interpret parses the string.
+
+46
+00:02:34.120 --> 00:02:37.630
+If T C is true, it checks the tree and prints its
+
+47
+00:02:37.560 --> 00:02:41.630
+type, with print type, which turns a type into a string such
+
+48
+00:02:41.560 --> 00:02:42.510
+as int.
+
+49
+00:02:42.680 --> 00:02:47.150
+If eval is true, it evaluates the tree and prints the value.
+
+50
+00:02:47.200 --> 00:02:50.110
+Anything not yet implemented raises an exception,
+
+51
+00:02:50.080 --> 00:02:52.270
+caught here and turned into a message.
+
+52
+00:02:54.167 --> 00:02:55.637
+Version one.
+
+53
+00:02:55.927 --> 00:02:58.557
+The type checker needs a structure of types,
+
+54
+00:02:58.527 --> 00:03:01.557
+whose signature is Type, in capitals.
+
+55
+00:03:01.687 --> 00:03:04.157
+The type Type is abstract.
+
+56
+00:03:04.327 --> 00:03:07.277
+But there are functions to build the basic types and to take
+
+57
+00:03:07.167 --> 00:03:08.237
+them apart.
+
+58
+00:03:08.407 --> 00:03:10.717
+Make type int builds int.
+
+59
+00:03:11.127 --> 00:03:16.077
+Un type int raises the exception Type on any type but int,
+
+60
+00:03:16.127 --> 00:03:17.597
+however int is represented.
+
+61
+00:03:18.007 --> 00:03:21.037
+This is a common way of hiding implementation details.
+
+62
+00:03:21.527 --> 00:03:25.197
+The type checker depends on the abstract syntax and on a Type
+
+63
+00:03:25.127 --> 00:03:26.037
+structure.
+
+64
+00:03:26.167 --> 00:03:29.677
+But all it knows about types is what this signature says,
+
+65
+00:03:29.607 --> 00:03:33.517
+so the representation can change later without changing the checker.
+
+66
+00:03:34.033 --> 00:03:37.503
+The type checker is a functor of the abstract syntax and a
+
+67
+00:03:37.393 --> 00:03:38.623
+Type structure.
+
+68
+00:03:38.753 --> 00:03:40.783
+A number has type int.
+
+69
+00:03:40.913 --> 00:03:43.383
+For a sum, it checks both sides,
+
+70
+00:03:43.353 --> 00:03:46.823
+and un type int checks that each one is an int;
+
+71
+00:03:46.753 --> 00:03:49.783
+if not, the exception becomes a type error:
+
+72
+00:03:49.953 --> 00:03:51.383
+expected int.
+
+73
+00:03:51.393 --> 00:03:55.383
+Every other form raises not implemented, with its name.
+
+74
+00:03:55.313 --> 00:03:59.223
+The first Type functor is just a datatype with two constructors,
+
+75
+00:03:59.313 --> 00:04:00.903
+int and bool.
+
+76
+00:04:00.953 --> 00:04:02.343
+Then the build.
+
+77
+00:04:02.273 --> 00:04:06.183
+Each structure declaration applies a functor to the structures it needs,
+
+78
+00:04:06.153 --> 00:04:09.543
+and opening Interpreter puts interpret at the top level.
+
+79
+00:04:09.873 --> 00:04:13.223
+Interpret one plus two gives three, colon,
+
+80
+00:04:13.233 --> 00:04:13.823
+int.
+
+81
+00:04:13.953 --> 00:04:17.943
+True, and two times three, are not implemented in the type checker
+
+82
+00:04:17.913 --> 00:04:18.263
+yet.
+
+83
+00:04:18.593 --> 00:04:22.983
+With T C set to false, two times three evaluates anyway:
+
+84
+00:04:22.913 --> 00:04:25.223
+six, colon, disabled.
+
+85
+00:04:25.393 --> 00:04:30.023
+The first extension is easy: true, false and multiplication.
+
+86
+00:04:30.533 --> 00:04:31.643
+Your turn.
+
+87
+00:04:31.813 --> 00:04:35.643
+In this bare system, what does interpret reply,
+
+88
+00:04:35.613 --> 00:04:37.403
+given the list one, two?
+
+89
+00:04:41.295 --> 00:04:45.125
+Typechecker not fully implemented, lists.
+
+90
+00:04:45.055 --> 00:04:47.645
+The type is worked out before the value,
+
+91
+00:04:47.535 --> 00:04:51.765
+so the checker's exception arrives first, and interpret turns it into that
+
+92
+00:04:52.175 --> 00:04:52.925
+message.
+
+93
+00:04:52.815 --> 00:04:56.525
+With T C switched off, the evaluator gets its turn,
+
+94
+00:04:56.415 --> 00:05:00.725
+and the reply becomes: evaluator not fully implemented.
+
+95
+00:05:02.633 --> 00:05:05.023
+Version two adds lists.
+
+96
+00:05:05.193 --> 00:05:08.303
+So far, a type came straight from the expression,
+
+97
+00:05:08.233 --> 00:05:10.943
+as for true, or from its parts,
+
+98
+00:05:10.873 --> 00:05:11.983
+as for plus.
+
+99
+00:05:12.473 --> 00:05:14.143
+Lists break that.
+
+100
+00:05:14.313 --> 00:05:17.583
+In if the empty list equals the list nine,
+
+101
+00:05:17.553 --> 00:05:22.063
+then five, else seven, checking the empty list on its own cannot
+
+102
+00:05:22.033 --> 00:05:24.543
+tell that it is meant to be a list of integers.
+
+103
+00:05:24.633 --> 00:05:27.503
+So the checker gives it the type alpha list,
+
+104
+00:05:27.473 --> 00:05:29.503
+where alpha is a type variable.
+
+105
+00:05:29.913 --> 00:05:32.263
+The list nine is an int list.
+
+106
+00:05:32.393 --> 00:05:36.223
+Comparing alpha list with int list, the checker finds they can be
+
+107
+00:05:36.153 --> 00:05:40.023
+made the same by the substitution that maps alpha to int.
+
+108
+00:05:40.153 --> 00:05:43.663
+So the type of the empty list depends on its context,
+
+109
+00:05:43.593 --> 00:05:45.823
+which can force it to be more specific.
+
+110
+00:05:45.993 --> 00:05:51.983
+That comparison is unification, an operation of great importance in symbolic computing:
+
+111
+00:05:51.953 --> 00:05:55.823
+whole languages, Prolog for one, have grown around it.
+
+112
+00:05:56.333 --> 00:05:58.723
+Here is a list of two elements:
+
+113
+00:05:58.653 --> 00:06:02.083
+the empty list, and the list containing the list five.
+
+114
+00:06:02.493 --> 00:06:05.523
+It is well typed, because the empty list can be a list
+
+115
+00:06:05.413 --> 00:06:06.883
+of lists of integers.
+
+116
+00:06:07.373 --> 00:06:08.243
+Your turn.
+
+117
+00:06:08.333 --> 00:06:09.763
+What type does it get?
+
+118
+00:06:13.652 --> 00:06:16.202
+Int list list list.
+
+119
+00:06:16.532 --> 00:06:20.922
+To get there, the checker first rewrites the list with conses.
+
+120
+00:06:20.852 --> 00:06:24.202
+The first empty list gets alpha one list.
+
+121
+00:06:24.292 --> 00:06:27.802
+Five is an int, and the empty list after it gets alpha
+
+122
+00:06:27.732 --> 00:06:29.082
+two list.
+
+123
+00:06:29.012 --> 00:06:33.042
+Unifying int list with alpha two list gives S one:
+
+124
+00:06:32.932 --> 00:06:35.402
+alpha two maps to int.
+
+125
+00:06:35.332 --> 00:06:38.122
+The next empty list gets alpha three list,
+
+126
+00:06:38.052 --> 00:06:42.002
+and unifying it with int list list gives S two:
+
+127
+00:06:41.892 --> 00:06:44.602
+alpha three maps to int list.
+
+128
+00:06:44.532 --> 00:06:49.002
+The next gets alpha four list, and S three maps alpha four
+
+129
+00:06:48.932 --> 00:06:50.762
+to int list list.
+
+130
+00:06:50.692 --> 00:06:54.122
+Finally, the first empty list is an element of that list of
+
+131
+00:06:54.092 --> 00:06:58.762
+int list lists, so alpha one list must be int list list:
+
+132
+00:06:58.772 --> 00:07:02.082
+S four maps alpha one to int list.
+
+133
+00:07:01.972 --> 00:07:04.402
+Make the first element the list four,
+
+134
+00:07:04.292 --> 00:07:06.522
+and the list is not well typed:
+
+135
+00:07:06.452 --> 00:07:09.802
+S four would need int list and int list list to be
+
+136
+00:07:09.732 --> 00:07:10.722
+equal.
+
+137
+00:07:10.612 --> 00:07:15.242
+The reply is a type error: element and list have different types.
+
+138
+00:07:15.733 --> 00:07:19.083
+To support this, the signature Type grows:
+
+139
+00:07:18.973 --> 00:07:23.243
+an equality type of type variables, with a fresh type variable each
+
+140
+00:07:23.173 --> 00:07:27.723
+time it is asked, and constructors for type variables and list types.
+
+141
+00:07:27.893 --> 00:07:31.083
+It also gets an abstract type of substitutions,
+
+142
+00:07:31.013 --> 00:07:35.083
+with the identity, a singleton substitution, and on,
+
+143
+00:07:35.013 --> 00:07:37.243
+which applies a substitution to a type.
+
+144
+00:07:37.733 --> 00:07:40.443
+Unification gets a signature of its own,
+
+145
+00:07:40.373 --> 00:07:45.963
+Unify, in capitals: a function from pairs of types to substitutions.
+
+146
+00:07:45.893 --> 00:07:49.963
+The type checker can be extended without knowing anything about how unification
+
+147
+00:07:49.893 --> 00:07:50.923
+works.
+
+148
+00:07:50.853 --> 00:07:54.603
+It just takes one more parameter, of signature Unify,
+
+149
+00:07:54.533 --> 00:07:57.083
+sharing its Type structure with Ty.
+
+150
+00:07:57.013 --> 00:07:59.803
+For a cons, it checks both sides,
+
+151
+00:07:59.733 --> 00:08:02.843
+unifies the right side's type with a list of a fresh type
+
+152
+00:08:02.933 --> 00:08:06.923
+variable, then unifies that variable with the left side's type.
+
+153
+00:08:07.093 --> 00:08:10.123
+And the Type functor grows in the simplest way:
+
+154
+00:08:10.053 --> 00:08:13.243
+a substitution is a function from types to types.
+
+155
+00:08:13.733 --> 00:08:17.243
+Make subst, of type variable two and int,
+
+156
+00:08:17.333 --> 00:08:20.683
+maps that variable to int, leaves int alone,
+
+157
+00:08:20.613 --> 00:08:23.083
+and maps a list of it to int list.
+
+158
+00:08:25.000 --> 00:08:28.230
+Version three replaces only the Type functor.
+
+159
+00:08:28.360 --> 00:08:33.070
+Instead of substitutions as functions, type variables are references,
+
+160
+00:08:33.000 --> 00:08:35.390
+and substituting is assignment.
+
+161
+00:08:35.560 --> 00:08:40.590
+With type declares a type abbreviation inside a datatype declaration:
+
+162
+00:08:40.600 --> 00:08:44.510
+here, a type variable is a reference to a type option.
+
+163
+00:08:44.440 --> 00:08:47.910
+A fresh type variable is a new reference holding none.
+
+164
+00:08:48.040 --> 00:08:50.990
+Make subst fills it in, with some int.
+
+165
+00:08:51.320 --> 00:08:54.990
+And on, applying a substitution, does nothing at all:
+
+166
+00:08:54.920 --> 00:08:57.190
+the bindings are already in place.
+
+167
+00:08:57.400 --> 00:09:01.550
+Neither the type checker functor nor the unification functor changes.
+
+168
+00:09:01.640 --> 00:09:05.710
+Just add structure declarations, and both systems can be built side by
+
+169
+00:09:05.760 --> 00:09:06.270
+side.
+
+170
+00:09:06.767 --> 00:09:09.357
+Mads Tofte reported a surprise.
+
+171
+00:09:09.487 --> 00:09:14.517
+In his 1989 measurements, the functional version was sometimes twice as fast
+
+172
+00:09:14.407 --> 00:09:17.397
+as the imperative one, and never slower,
+
+173
+00:09:17.327 --> 00:09:20.837
+though the relative speed varied a lot from expression to expression.
+
+174
+00:09:21.407 --> 00:09:24.677
+M L implementors normally choose the imperative version.
+
+175
+00:09:25.007 --> 00:09:29.477
+In fairness, composing substitutions is much easier imperatively,
+
+176
+00:09:29.407 --> 00:09:31.957
+and this fragment hasn't needed to compose any yet.
+
+177
+00:09:32.447 --> 00:09:36.077
+The lesson: don't worry about performance too early.
+
+178
+00:09:36.127 --> 00:09:39.357
+It is surprisingly hard to predict where it matters.
+
+179
+00:09:39.567 --> 00:09:41.477
+What mattered was the structure.
+
+180
+00:09:41.807 --> 00:09:44.677
+Keeping Type's constructors out of its signature,
+
+181
+00:09:44.567 --> 00:09:47.957
+and writing unification without using Type's insides,
+
+182
+00:09:47.887 --> 00:09:49.157
+made switching cheap.
+
+183
+00:09:49.407 --> 00:09:53.797
+Without that, the imperative version would probably have been chosen on faith,
+
+184
+00:09:53.727 --> 00:09:56.437
+and the obvious applicative one never tried.
+
+185
+00:09:58.333 --> 00:10:01.283
+Version four adds variables and let.
+
+186
+00:10:01.693 --> 00:10:05.363
+T C now takes two arguments: a type environment,
+
+187
+00:10:05.333 --> 00:10:07.283
+T E, and an expression.
+
+188
+00:10:07.693 --> 00:10:11.603
+T E maps the variables free in the expression to type schemes.
+
+189
+00:10:11.933 --> 00:10:14.643
+If T E maps x and y to int,
+
+190
+00:10:14.653 --> 00:10:16.603
+x plus y is an int.
+
+191
+00:10:16.733 --> 00:10:20.163
+If it maps y to bool, that is a type error.
+
+192
+00:10:20.333 --> 00:10:24.563
+Variables can be bound to expressions whose types contain type variables.
+
+193
+00:10:24.973 --> 00:10:29.443
+To check let x equal the empty list in four cons x:
+
+194
+00:10:29.373 --> 00:10:32.563
+check the empty list, and get alpha one list.
+
+195
+00:10:32.733 --> 00:10:36.003
+Bind x to the type scheme for all alpha one,
+
+196
+00:10:36.013 --> 00:10:37.243
+alpha one list.
+
+197
+00:10:37.373 --> 00:10:41.763
+Then, at each lookup of x, instantiate the bound variables with fresh
+
+198
+00:10:41.693 --> 00:10:42.483
+ones.
+
+199
+00:10:42.653 --> 00:10:46.323
+Four cons x gives x the type alpha two list,
+
+200
+00:10:46.253 --> 00:10:50.403
+and unifying int list with alpha two list binds alpha two to
+
+201
+00:10:50.413 --> 00:10:51.003
+int.
+
+202
+00:10:51.133 --> 00:10:52.803
+The type is int list.
+
+203
+00:10:53.213 --> 00:10:56.643
+A fresh instance at every lookup lets x be an int list
+
+204
+00:10:56.573 --> 00:10:59.923
+in one place, and an int list list in another.
+
+205
+00:11:00.433 --> 00:11:01.503
+Your turn.
+
+206
+00:11:01.633 --> 00:11:06.023
+In let x equal the empty list in four cons x,
+
+207
+00:11:05.953 --> 00:11:11.023
+cons x, the last x gets the fresh instance alpha three list.
+
+208
+00:11:11.233 --> 00:11:14.103
+What does unification bind alpha three to?
+
+209
+00:11:17.987 --> 00:11:20.697
+Alpha three maps to int list.
+
+210
+00:11:20.627 --> 00:11:24.297
+The element, four cons x, is an int list,
+
+211
+00:11:24.227 --> 00:11:27.257
+so the list it goes onto, alpha three list,
+
+212
+00:11:27.187 --> 00:11:29.577
+must be an int list list.
+
+213
+00:11:29.507 --> 00:11:32.377
+The first x's instance is bound to int,
+
+214
+00:11:32.307 --> 00:11:35.897
+the second's to int list, and the whole expression is an int
+
+215
+00:11:35.827 --> 00:11:37.417
+list list.
+
+216
+00:11:37.347 --> 00:11:39.777
+That is polymorphism.
+
+217
+00:11:39.667 --> 00:11:44.417
+Once x is declared, its occurrences can have infinitely many types,
+
+218
+00:11:44.307 --> 00:11:48.097
+int list, bool list, int list list and so on,
+
+219
+00:11:47.987 --> 00:11:50.577
+all captured by one scheme.
+
+220
+00:11:50.467 --> 00:11:54.337
+In M L a type scheme always has this form:
+
+221
+00:11:54.227 --> 00:11:56.697
+for all alpha one to alpha n,
+
+222
+00:11:56.627 --> 00:11:59.617
+tau, with n zero or more.
+
+223
+00:11:59.507 --> 00:12:03.817
+So far, every type variable in tau is among the alphas.
+
+224
+00:12:03.747 --> 00:12:06.937
+Once functions arrive, that is no longer so.
+
+225
+00:12:07.433 --> 00:12:11.663
+The signature Type gains type schemes, with two operations:
+
+226
+00:12:11.593 --> 00:12:13.263
+instance and close.
+
+227
+00:12:13.753 --> 00:12:17.663
+To check a declaration expression, check the bound expression,
+
+228
+00:12:17.593 --> 00:12:20.703
+close its type into a scheme, and check the body in the
+
+229
+00:12:20.873 --> 00:12:23.103
+environment extended with that scheme.
+
+230
+00:12:23.273 --> 00:12:27.103
+For an identifier, retrieve its scheme and take an instance.
+
+231
+00:12:27.193 --> 00:12:29.823
+If it isn't there, that is a type error.
+
+232
+00:12:30.793 --> 00:12:34.143
+Close quantifies every type variable in a type.
+
+233
+00:12:34.553 --> 00:12:38.023
+Instance replaces each bound variable by a fresh one.
+
+234
+00:12:37.913 --> 00:12:41.983
+The checker gets one new parameter, a structure T E,
+
+235
+00:12:41.993 --> 00:12:45.503
+whose signature was already there for the evaluator's use.
+
+236
+00:12:45.593 --> 00:12:50.543
+Quantifying every type variable is right only while there are no functions.
+
+237
+00:12:50.473 --> 00:12:55.743
+An undeclared identifier gives: identifier y not declared.
+
+238
+00:12:55.833 --> 00:13:00.223
+And let x equal the empty list in x plus one gives:
+
+239
+00:13:00.713 --> 00:13:01.503
+expected int.
+
+240
+00:13:03.400 --> 00:13:06.150
+That is as far as the type checker goes here.
+
+241
+00:13:06.280 --> 00:13:09.070
+If then else is the easy next extension.
+
+242
+00:13:09.480 --> 00:13:13.150
+Functions, fn and application, are the hard one.
+
+243
+00:13:13.480 --> 00:13:16.990
+They need arrow types, with constructors and destructors.
+
+244
+00:13:17.320 --> 00:13:19.950
+Close must take the type environment too,
+
+245
+00:13:19.880 --> 00:13:23.350
+and quantify only the type variables not free in it.
+
+246
+00:13:23.480 --> 00:13:26.830
+A function's parameter is bound to a trivial scheme,
+
+247
+00:13:26.720 --> 00:13:29.630
+a fresh type variable with nothing quantified,
+
+248
+00:13:29.560 --> 00:13:32.510
+so the environment now holds free type variables.
+
+249
+00:13:32.920 --> 00:13:36.270
+T C must return a substitution as well as a type,
+
+250
+00:13:36.200 --> 00:13:38.590
+composing them as it checks subexpressions.
+
+251
+00:13:38.920 --> 00:13:41.790
+And unification must handle arrows.
+
+252
+00:13:42.040 --> 00:13:46.670
+The parser, the evaluator and their signatures were written by Nick Rothwell.
+
+253
+00:13:47.167 --> 00:13:50.797
+Four versions, and the signatures never changed.
+
+254
+00:13:50.927 --> 00:13:53.477
+The interpreter functor was written once.
+
+255
+00:13:53.567 --> 00:13:55.597
+The type checker gained lists.
+
+256
+00:13:55.647 --> 00:13:58.677
+The types were swapped for an imperative implementation,
+
+257
+00:13:58.647 --> 00:14:00.997
+and back, without the checker noticing.
+
+258
+00:14:01.247 --> 00:14:04.037
+And the checker gained let polymorphism.
+
