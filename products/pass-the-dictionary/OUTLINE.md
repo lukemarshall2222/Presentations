@@ -550,6 +550,63 @@ The storyboard is `storyboard/index.html`.
 
 ---
 
+## Video notes (2026-12-10)
+
+**The video.**
+- `out/pass-the-dictionary.mp4`: 19:46 (1185.7 s), 1080p30.
+- Voice: Clyde, on eleven_v4.
+- In the same folder: `chapters.txt` and `pass-the-dictionary.srt`.
+- The local player is `deck/`: index.html, chapters.js, video.json, captions.vtt, thumb.jpg, and `video.mp4` as a hard link.
+- The storyboard was regenerated "as voiced" (19:46).
+
+**Narration.**
+- All 28 scenes have real timing: 1154.3 s, which includes the three 4 s countdowns (S0102, S0303, S0403).
+- The script is 15,684 characters, so the real rate is about **13.7 characters a second**, faster than the 12.3 assumed. The video is therefore shorter than the storyboard's real-pace estimate of 21:56.
+
+**Chapters.**
+
+| Starts | Chapter |
+|---|---|
+| 0:00 | Cold open |
+| 1:33 | What goes wrong without classes |
+| 5:17 | A class of types |
+| 6:54 | Translation: pass the dictionary |
+| 8:56 | Equality, defined once |
+| 13:00 | Subclasses |
+| 14:10 | Open ends |
+| 16:10 | Making it precise |
+| 19:01 | Close |
+
+**STT check.**
+- The check flagged 6 of 28 scenes: S0101, S0203, S0302, S0303, S0401 and S0404. The lowest similarity was 0.715, in S0302.
+- One real fix:
+  - In S0401, "Standard ML's eqtype type" came out as "EQ type type".
+  - The line now reads "Standard ML's type for member, with its eqtype variable", and the scene was regenerated.
+- The other flags are only the transcriber's spelling: digits for spelled-out numbers ("3.14", "9.8596"), and joined words ("mulNumDInt" for "mul num D Int").
+
+**Fixes after voicing.**
+- S0601: the OBJ label was moved.
+- S0702: "overlap: invalid" wrapped onto two lines, and its second line ran into the progress bar.
+  - It is now one line (`white-space: nowrap`), set left of the two overlapping instance boxes.
+  - The scene was restilled and the MP4 re-rendered.
+
+**MP4 check.**
+- 37 frames were taken from the rendered file and reviewed in three montages:
+  - the 3 countdowns, which show only the question, empty slots and the ring;
+  - the 28 scene ends;
+  - 6 mid-effect frames: duotone S0001, liquidContours S0104, hue S0202, uvTranslate S0301, sphere S0703 and lut S0801.
+- Apart from S0702, all were correct.
+- Small things left as they are:
+  - S0102's three `type?` tags remain as empty pills at the end.
+  - S0105's ghosted `''a` sits partly behind the memory row.
+  Both are by design: they fade back, they don't vanish.
+
+**Pitfalls.**
+- Under heavy load (14 parallel renders), single-frame extraction with `npx remotion ffmpeg` took about 30 s a frame.
+- The stills tool retries "no cached paint record" up to 4 times.
+
+---
+
 ## Appendix A: Facts to confirm or decide before building
 
 1. **`bool` for `Bool`** (Fig. 3). The class declaration reads `(==) :: a -> a -> bool`; everywhere else the type is `Bool`. The video writes `Bool`.

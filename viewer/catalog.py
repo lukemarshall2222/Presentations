@@ -428,6 +428,8 @@ CATEGORIES: list[Category] = [
         [
             Chapter("bentley", "Paper", "Writing correct programs (Bentley)",
                     [V("ten-percent-right", "Ten Percent Right", "Binary search, which most professional programmers get wrong; writing it from an invariant, the L/U range, termination; proof by assertions, testing, principles and the role of verification; the coffee can and the overflow found decades later (rendered video)", "ten-percent-right")]),
+            Chapter("type-classes", "Paper", "Making ad hoc polymorphism less ad hoc (Wadler and Blott)",
+                    [V("pass-the-dictionary", "Pass the Dictionary", "Ad hoc versus parametric polymorphism; type classes and instances; translating them by passing dictionaries; equality defined once; subclasses; open ends; the inference rules made precise (rendered video)", "pass-the-dictionary")]),
             Chapter("tofte", "Paper", "Four lectures on Standard ML (Tofte)",
                     [V("heaps-of-anything", "Heaps of Anything", "The Standard ML core language by way of a heap: values, datatypes, pattern matching, exceptions; structures and signatures; functors that build a heap of any ordered item (rendered video, part 1 of 4)", "ml-in-the-large/part1"),
                      V("signatures-first", "Signatures First", "Sketching a system with signatures; one structure, different views; functors closing the gaps; substructures; sharing; building the system; style (rendered video, part 2 of 4)", "ml-in-the-large/part2"),
