@@ -393,6 +393,8 @@ CATEGORIES: list[Category] = [
                     [V("days-not-integers", "Days Are Not Integers", "Basic types, array layout and address arithmetic, records and variants, sets as bits, pointers and garbage, string tables in Pascal and C, type checking (rendered video)", "days-not-integers")]),
             Chapter("ch5", "Chapter 5", "Procedure activations",
                     [V("a-frame-for-every-call", "A Frame for Every Call", "Procedures, parameter passing (value, reference, value-result, name), lexical and dynamic scope, macros, nested scopes, activation records, the stack, C frames, tail calls, Pascal access links and displays (rendered video)", "a-frame-for-every-call")]),
+            Chapter("ch6", "Chapter 6", "Groupings of data and operations",
+                    [V("hide-what-will-change", "Hide What Will Change", "Procedures, modules and classes; interfaces and information hiding; data invariants; Pascal units and Modula-2 opaque types; C++ classes, constructors and destructors, access control, objects on the heap, templates, and how objects are implemented (rendered video)", "hide-what-will-change")]),
         ],
     ),
     Category(

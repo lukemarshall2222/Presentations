@@ -1,0 +1,1782 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:04.590
+In the early nineteen-sixties, one idea turned up in several places at
+
+2
+00:00:04.520 --> 00:00:07.790
+once: data, and the operations on it,
+
+3
+00:00:07.760 --> 00:00:09.230
+belong together.
+
+4
+00:00:09.480 --> 00:00:14.510
+In the Simula project, Nygaard and Dahl recalled finding many applications where
+
+5
+00:00:14.400 --> 00:00:19.710
+a collection of variables and procedures formed a natural unit of programming.
+
+6
+00:00:19.640 --> 00:00:24.430
+With procedures alone, though, those units exist only in the programmer's mind.
+
+7
+00:00:24.933 --> 00:00:30.043
+In nineteen seventy-two, David Parnas proposed a way to choose modules.
+
+8
+00:00:30.213 --> 00:00:33.163
+Start with a list of difficult design decisions,
+
+9
+00:00:33.133 --> 00:00:35.803
+or decisions that are likely to change.
+
+10
+00:00:35.813 --> 00:00:39.563
+Then design each module to hide one of those decisions from the
+
+11
+00:00:39.613 --> 00:00:40.523
+others.
+
+12
+00:00:40.453 --> 00:00:43.723
+So a module doesn't have to match a step of the processing.
+
+13
+00:00:43.653 --> 00:00:45.803
+It matches a decision.
+
+14
+00:00:45.773 --> 00:00:48.843
+This video follows that idea from procedures,
+
+15
+00:00:48.733 --> 00:00:50.843
+to modules, to classes.
+
+16
+00:00:52.733 --> 00:00:56.563
+Start with any construct: a procedure, a module,
+
+17
+00:00:56.453 --> 00:00:57.523
+a class.
+
+18
+00:00:57.693 --> 00:01:01.123
+Its behavior is what you can observe from outside:
+
+19
+00:01:01.053 --> 00:01:04.323
+the parameters it takes and the results it returns,
+
+20
+00:01:04.293 --> 00:01:07.963
+its input and output, and the variables it changes.
+
+21
+00:01:08.173 --> 00:01:12.803
+Its implementation is everything else: the part you can reach only from
+
+22
+00:01:12.733 --> 00:01:13.843
+inside.
+
+23
+00:01:14.333 --> 00:01:17.163
+Three constructs group things together.
+
+24
+00:01:17.293 --> 00:01:21.763
+Procedures extend the operators and actions a language has built in.
+
+25
+00:01:21.933 --> 00:01:25.203
+Modules group declarations in the text of a program.
+
+26
+00:01:25.533 --> 00:01:30.163
+Classes define new types, whose objects are created and destroyed while the
+
+27
+00:01:30.093 --> 00:01:31.523
+program runs.
+
+28
+00:01:31.693 --> 00:01:36.083
+They work together: procedures implement the operations of a module or a
+
+29
+00:01:36.013 --> 00:01:40.403
+class, and modules can partition a program that uses classes.
+
+30
+00:01:40.573 --> 00:01:44.643
+The examples here are in Pascal, extended with a form of modules
+
+31
+00:01:44.573 --> 00:01:47.843
+called units, and in C plus plus:
+
+32
+00:01:47.773 --> 00:01:51.923
+C, with the class construct of Simula sixty-seven grafted on.
+
+33
+00:01:53.833 --> 00:01:57.183
+Designing with procedures starts from behavior.
+
+34
+00:01:57.353 --> 00:02:00.223
+Define a procedure for what an algorithm does,
+
+35
+00:02:00.153 --> 00:02:03.023
+and if an operation splits into simpler ones,
+
+36
+00:02:02.953 --> 00:02:04.383
+those are candidates too.
+
+37
+00:02:04.793 --> 00:02:06.703
+So is code that's duplicated.
+
+38
+00:02:07.193 --> 00:02:11.743
+Then the implementation: the details go into the procedure's body,
+
+39
+00:02:11.673 --> 00:02:12.743
+out of the way.
+
+40
+00:02:12.873 --> 00:02:16.703
+Because they're hidden there, the body can change without affecting the rest
+
+41
+00:02:16.633 --> 00:02:17.743
+of the program.
+
+42
+00:02:18.233 --> 00:02:22.943
+Here's a running example: a program that evaluates expressions like this one.
+
+43
+00:02:23.353 --> 00:02:25.023
+The job splits in two.
+
+44
+00:02:25.513 --> 00:02:29.583
+Scanning groups characters into tokens: a left parenthesis,
+
+45
+00:02:29.513 --> 00:02:33.663
+a number, minus, a number, a right parenthesis,
+
+46
+00:02:33.793 --> 00:02:36.543
+times, a number, and a semicolon.
+
+47
+00:02:36.713 --> 00:02:40.223
+Parsing uses the structure of the tokens to compute the value.
+
+48
+00:02:40.553 --> 00:02:44.703
+Five hundred twelve minus four hundred eighty-seven is twenty-five,
+
+49
+00:02:44.633 --> 00:02:47.583
+and twenty-five times two is fifty.
+
+50
+00:02:47.513 --> 00:02:50.383
+So the design starts with two procedures:
+
+51
+00:02:50.313 --> 00:02:53.903
+scan, which forms the next token, and expr,
+
+52
+00:02:53.873 --> 00:02:56.143
+which parses and evaluates an expression.
+
+53
+00:02:56.393 --> 00:02:57.183
+That helps.
+
+54
+00:02:57.593 --> 00:03:00.703
+But scan and expr also work on data,
+
+55
+00:03:00.593 --> 00:03:04.063
+the characters and the tokens, and the data is still out in
+
+56
+00:03:03.953 --> 00:03:04.863
+the open.
+
+57
+00:03:06.767 --> 00:03:09.797
+A module is a collection of declarations:
+
+58
+00:03:09.847 --> 00:03:13.037
+usually variables, and the procedures that use them.
+
+59
+00:03:13.167 --> 00:03:17.317
+It has an interface, the declarations that are visible from outside.
+
+60
+00:03:17.567 --> 00:03:19.317
+That's its public view.
+
+61
+00:03:19.407 --> 00:03:22.917
+Everything else is its implementation, the private view.
+
+62
+00:03:23.247 --> 00:03:26.037
+And a module belongs to the text of the program.
+
+63
+00:03:26.207 --> 00:03:29.557
+It's fixed there: no copies of it are made while the program
+
+64
+00:03:29.487 --> 00:03:30.437
+runs.
+
+65
+00:03:30.933 --> 00:03:34.283
+In the evaluator, the scanner becomes a module.
+
+66
+00:03:34.373 --> 00:03:38.043
+Its interface has the procedure scan, the type token,
+
+67
+00:03:37.973 --> 00:03:41.243
+and two variables, look-ahead and look-value.
+
+68
+00:03:41.573 --> 00:03:45.563
+It keeps four names private: C-H, tok,
+
+69
+00:03:45.493 --> 00:03:47.403
+get-char and get-num.
+
+70
+00:03:47.733 --> 00:03:50.923
+So code in the parser can use scan and look-ahead,
+
+71
+00:03:50.853 --> 00:03:52.403
+but not get-char.
+
+72
+00:03:52.533 --> 00:03:54.363
+The parser is a module too.
+
+73
+00:03:54.613 --> 00:03:59.003
+It makes expr public, and keeps term and factor to itself.
+
+74
+00:03:59.500 --> 00:04:02.370
+Designing with modules takes three steps.
+
+75
+00:04:02.460 --> 00:04:06.530
+First, the role: organize modules around data.
+
+76
+00:04:06.940 --> 00:04:10.810
+If an operation affects some data, the two may belong together.
+
+77
+00:04:10.940 --> 00:04:13.810
+Describe each role in general terms.
+
+78
+00:04:13.980 --> 00:04:17.970
+Next, once the roles are clear, design the interfaces.
+
+79
+00:04:18.060 --> 00:04:21.650
+They fix what each module does, as seen from outside.
+
+80
+00:04:22.060 --> 00:04:27.010
+Last, the implementation: the design decisions go into the private part,
+
+81
+00:04:26.940 --> 00:04:28.290
+where they can be hidden.
+
+82
+00:04:28.800 --> 00:04:31.110
+What if a program needs many stacks?
+
+83
+00:04:31.440 --> 00:04:33.510
+A module can imitate a type.
+
+84
+00:04:33.920 --> 00:04:37.030
+A module called StackManager exports a type,
+
+85
+00:04:36.960 --> 00:04:42.030
+stack, and three operations: new-stack, push and pop.
+
+86
+00:04:42.320 --> 00:04:46.470
+s gets new-stack: the call makes a stack and hands it back.
+
+87
+00:04:46.880 --> 00:04:50.190
+t gets new-stack too, and that's a second one.
+
+88
+00:04:50.320 --> 00:04:52.390
+Then push ten onto s.
+
+89
+00:04:52.880 --> 00:04:56.390
+Every operation takes the stack as an explicit argument,
+
+90
+00:04:56.320 --> 00:04:59.830
+and every stack has to be created by an explicit call.
+
+91
+00:05:01.733 --> 00:05:04.243
+A class goes one step further.
+
+92
+00:05:04.373 --> 00:05:06.923
+The name is short for a class of objects,
+
+93
+00:05:06.893 --> 00:05:11.803
+like stacks, trees or circles, and a class defines a type.
+
+94
+00:05:11.973 --> 00:05:15.643
+Class Stack has public operations push and pop,
+
+95
+00:05:15.573 --> 00:05:19.003
+private data, and a constructor, also named Stack.
+
+96
+00:05:19.333 --> 00:05:23.083
+The constructor runs automatically whenever an object is created.
+
+97
+00:05:23.413 --> 00:05:26.283
+So declaring two stacks, s and t,
+
+98
+00:05:26.453 --> 00:05:28.803
+gives you two stacks ready to use.
+
+99
+00:05:28.933 --> 00:05:32.483
+s dot push seven; t dot push eight.
+
+100
+00:05:32.613 --> 00:05:33.883
+No creation call.
+
+101
+00:05:34.213 --> 00:05:38.363
+A destructor, if there were one, would run just before each object
+
+102
+00:05:38.293 --> 00:05:39.163
+disappears.
+
+103
+00:05:39.573 --> 00:05:42.603
+What these types can't do is be customized.
+
+104
+00:05:42.693 --> 00:05:46.603
+Customizing them is what object-oriented programming adds.
+
+105
+00:05:47.100 --> 00:05:50.690
+Here's a small problem to compare the three approaches:
+
+106
+00:05:50.700 --> 00:05:53.330
+copy a list of entries that ends in zero,
+
+107
+00:05:53.260 --> 00:05:55.330
+dropping adjacent duplicates.
+
+108
+00:05:55.500 --> 00:05:56.730
+Read an entry.
+
+109
+00:05:56.860 --> 00:06:00.850
+While it isn't zero, write it, read on until the next entry
+
+110
+00:06:00.820 --> 00:06:03.090
+differs, and carry on from there.
+
+111
+00:06:03.260 --> 00:06:06.130
+On one, one, two, three, three, three,
+
+112
+00:06:06.140 --> 00:06:09.250
+one, zero, it writes one, two, three,
+
+113
+00:06:09.260 --> 00:06:10.010
+one.
+
+114
+00:06:10.300 --> 00:06:14.930
+If entries aren't a built-in type, their representation and their operations have
+
+115
+00:06:14.820 --> 00:06:16.450
+to be programmed.
+
+116
+00:06:16.460 --> 00:06:19.970
+Written with procedures, with modules, or with a class,
+
+117
+00:06:19.900 --> 00:06:22.210
+the amount of code is about the same.
+
+118
+00:06:22.700 --> 00:06:26.410
+What changes is where the representation is known.
+
+119
+00:06:26.540 --> 00:06:30.450
+With procedures, read-entry, write-entry and the rest,
+
+120
+00:06:30.340 --> 00:06:33.650
+the representation, say a pointer to a record,
+
+121
+00:06:33.580 --> 00:06:35.410
+is known throughout the program.
+
+122
+00:06:35.820 --> 00:06:38.610
+With a module, an entry manager hides it,
+
+123
+00:06:38.540 --> 00:06:39.890
+and access is checked.
+
+124
+00:06:40.300 --> 00:06:43.810
+Entries start to feel like objects, not pointers.
+
+125
+00:06:43.980 --> 00:06:46.610
+With a class, Entry hides it too,
+
+126
+00:06:46.500 --> 00:06:49.450
+and initializes each entry as it's created.
+
+127
+00:06:49.580 --> 00:06:52.850
+And the suffix disappears: e dot read,
+
+128
+00:06:52.780 --> 00:06:56.290
+e dot write, e dot equal, e dot copy.
+
+129
+00:06:56.460 --> 00:06:58.610
+The difference isn't in the code.
+
+130
+00:06:58.500 --> 00:07:01.330
+It's in how well the organization is supported,
+
+131
+00:07:01.260 --> 00:07:03.650
+and how plainly a reader can see it.
+
+132
+00:07:05.567 --> 00:07:08.637
+An object can be described in two ways.
+
+133
+00:07:08.767 --> 00:07:11.997
+An abstract specification says what it does.
+
+134
+00:07:12.127 --> 00:07:16.597
+A concrete representation says how: the layout of its data,
+
+135
+00:07:16.487 --> 00:07:17.877
+and the operations on it.
+
+136
+00:07:18.367 --> 00:07:22.637
+The primes from seven to forty-seven are one abstract sequence.
+
+137
+00:07:22.767 --> 00:07:25.477
+Laid out in memory, they could be an array,
+
+138
+00:07:25.407 --> 00:07:27.477
+or a chain of linked cells.
+
+139
+00:07:27.647 --> 00:07:32.077
+Fully abstract specifications are an ideal that's rarely reached.
+
+140
+00:07:32.207 --> 00:07:37.317
+The working principle is implementation hiding: design a program so that an
+
+141
+00:07:37.367 --> 00:07:41.277
+object's implementation can change without affecting the rest.
+
+142
+00:07:41.407 --> 00:07:43.717
+The main tool is the scope rules,
+
+143
+00:07:43.647 --> 00:07:46.517
+which decide which names are visible outside.
+
+144
+00:07:47.033 --> 00:07:51.583
+Here's an object with a simple outside and a trickier inside:
+
+145
+00:07:51.473 --> 00:07:52.783
+a bounded buffer.
+
+146
+00:07:53.193 --> 00:07:55.903
+It limits how many messages are in transit,
+
+147
+00:07:55.873 --> 00:07:57.743
+and it behaves as a queue.
+
+148
+00:07:57.913 --> 00:07:59.783
+Put enters an element.
+
+149
+00:07:59.913 --> 00:08:04.223
+After put a, put b, the buffer holds a,
+
+150
+00:08:04.153 --> 00:08:05.023
+then b.
+
+151
+00:08:05.513 --> 00:08:08.863
+Get removes the element that has been waiting longest:
+
+152
+00:08:08.793 --> 00:08:09.263
+a.
+
+153
+00:08:09.753 --> 00:08:13.423
+Privately, the buffer is a small array of three cells,
+
+154
+00:08:13.353 --> 00:08:17.263
+with marks for front and rear, and its contents wrap around from
+
+155
+00:08:17.153 --> 00:08:18.943
+the right end to the left.
+
+156
+00:08:19.433 --> 00:08:23.343
+The inside stays correct by keeping a data invariant:
+
+157
+00:08:23.273 --> 00:08:27.263
+a property that holds whenever control is outside the object.
+
+158
+00:08:27.433 --> 00:08:31.343
+For the buffer: it's empty when front equals rear;
+
+159
+00:08:31.273 --> 00:08:34.543
+it's full when the cell after rear is front;
+
+160
+00:08:34.433 --> 00:08:37.903
+and the elements between them are in the order they arrived.
+
+161
+00:08:38.153 --> 00:08:42.463
+The principle: design an object around a data invariant.
+
+162
+00:08:42.633 --> 00:08:43.663
+Now try it.
+
+163
+00:08:43.753 --> 00:08:44.943
+Three cells.
+
+164
+00:08:45.033 --> 00:08:48.543
+Put a, put b, get, put c.
+
+165
+00:08:48.953 --> 00:08:50.863
+Can the buffer take another element?
+
+166
+00:08:54.751 --> 00:08:55.781
+No.
+
+167
+00:08:55.711 --> 00:08:59.381
+It holds b and c, and rear has wrapped round to the
+
+168
+00:08:59.311 --> 00:09:00.928
+leftmost cell.
+
+169
+00:09:00.804 --> 00:09:04.701
+The cell after rear is front, so the buffer is full.
+
+170
+00:09:04.591 --> 00:09:07.621
+Three cells hold at most two elements.
+
+171
+00:09:08.133 --> 00:09:11.163
+Private data can't be set up from outside,
+
+172
+00:09:11.133 --> 00:09:14.363
+so initialization belongs inside the object.
+
+173
+00:09:14.453 --> 00:09:18.443
+It's best done automatically, or the private data may be used before
+
+174
+00:09:18.373 --> 00:09:20.243
+its invariant holds.
+
+175
+00:09:20.533 --> 00:09:22.923
+Public variables are a risk too.
+
+176
+00:09:23.093 --> 00:09:25.643
+Look-ahead is meant to be the next token.
+
+177
+00:09:25.733 --> 00:09:28.523
+But it's public, so the parser could change it,
+
+178
+00:09:28.453 --> 00:09:29.763
+and then it isn't.
+
+179
+00:09:30.053 --> 00:09:32.283
+The alternative is to keep a variable,
+
+180
+00:09:32.213 --> 00:09:36.523
+v, private, and export two operations: get-v,
+
+181
+00:09:36.493 --> 00:09:40.043
+which reads it, and set-v, which changes it.
+
+182
+00:09:40.133 --> 00:09:43.563
+Export get-v alone, and the access is read-only.
+
+183
+00:09:44.067 --> 00:09:46.217
+Hiding preserves a design.
+
+184
+00:09:46.227 --> 00:09:47.577
+It doesn't replace one.
+
+185
+00:09:47.987 --> 00:09:51.417
+If the structure is wrong, hiding just gets in the way.
+
+186
+00:09:51.587 --> 00:09:54.537
+Finding the right modules is the hardest part,
+
+187
+00:09:54.427 --> 00:09:57.657
+and the structure gets adjusted as a program develops.
+
+188
+00:09:57.827 --> 00:10:00.617
+Structure is often compromised for speed.
+
+189
+00:10:00.707 --> 00:10:05.577
+Hence Jackson's two rules of optimization, from nineteen seventy-five.
+
+190
+00:10:05.547 --> 00:10:07.737
+Rule one: don't do it.
+
+191
+00:10:07.907 --> 00:10:10.297
+Rule two: don't do it yet.
+
+192
+00:10:12.200 --> 00:10:15.470
+What do modules do to a program's text?
+
+193
+00:10:15.360 --> 00:10:19.710
+An informal equation sums it up: modules are visibility,
+
+194
+00:10:19.720 --> 00:10:21.710
+plus initialization.
+
+195
+00:10:21.720 --> 00:10:26.350
+Without initialization, modules only control which names are visible.
+
+196
+00:10:26.280 --> 00:10:28.990
+They change nothing when the program runs.
+
+197
+00:10:29.320 --> 00:10:31.150
+Back to the evaluator.
+
+198
+00:10:31.080 --> 00:10:34.270
+It handles two representations of an expression:
+
+199
+00:10:34.440 --> 00:10:37.630
+characters, owned by the scanner, and tokens,
+
+200
+00:10:37.600 --> 00:10:38.990
+owned by the parser.
+
+201
+00:10:39.500 --> 00:10:42.770
+The scanner's interface starts with the type token:
+
+202
+00:10:42.820 --> 00:10:47.570
+plus, minus, times, divide, number, left paren,
+
+203
+00:10:47.540 --> 00:10:49.450
+right paren, and semi.
+
+204
+00:10:49.740 --> 00:10:52.210
+How does a token reach the parser?
+
+205
+00:10:52.220 --> 00:10:55.330
+As in compilers, through two variables.
+
+206
+00:10:55.340 --> 00:10:59.610
+Look-ahead holds the token, and look-value holds its value.
+
+207
+00:10:59.500 --> 00:11:02.290
+The scanner sets them, so they're in its interface,
+
+208
+00:11:02.380 --> 00:11:03.730
+along with scan.
+
+209
+00:11:03.740 --> 00:11:07.330
+Privately, it has C-H, the current character;
+
+210
+00:11:07.340 --> 00:11:10.090
+tok, which maps a character to its token;
+
+211
+00:11:09.980 --> 00:11:13.730
+and the procedures get-char, get-num and scan-init.
+
+212
+00:11:14.233 --> 00:11:18.943
+The parser's three procedures, expr, term and factor,
+
+213
+00:11:18.873 --> 00:11:20.623
+mirror three grammar rules.
+
+214
+00:11:21.113 --> 00:11:25.343
+An expression is a term, followed by any number of plus-terms.
+
+215
+00:11:25.753 --> 00:11:30.063
+A term is a factor, followed by any number of times-factors.
+
+216
+00:11:30.473 --> 00:11:34.223
+A factor is a number, or an expression in parentheses.
+
+217
+00:11:34.633 --> 00:11:37.743
+Braces mean repeat zero or more times,
+
+218
+00:11:37.633 --> 00:11:38.863
+and they become a loop.
+
+219
+00:11:39.193 --> 00:11:42.383
+The bar means or, and it becomes a choice.
+
+220
+00:11:42.793 --> 00:11:45.743
+Of the three, only expr is public.
+
+221
+00:11:46.233 --> 00:11:49.343
+The same procedures can be organized in three ways.
+
+222
+00:11:49.673 --> 00:11:51.863
+First, all at one level.
+
+223
+00:11:51.993 --> 00:11:56.463
+The nonlocal variables are declared together, and any procedure can call any
+
+224
+00:11:56.393 --> 00:11:56.863
+other.
+
+225
+00:11:57.193 --> 00:12:01.903
+The split between scanner and parser exists only in the designer's mind.
+
+226
+00:12:02.073 --> 00:12:06.223
+C-H and tok are visible everywhere, and a later change can break
+
+227
+00:12:06.113 --> 00:12:07.663
+the split with no warning.
+
+228
+00:12:08.313 --> 00:12:14.063
+Second, nested procedures: get-char and get-num inside scan,
+
+229
+00:12:14.153 --> 00:12:17.663
+term inside expr, and factor inside term.
+
+230
+00:12:18.073 --> 00:12:19.943
+Now the procedures are hidden.
+
+231
+00:12:20.073 --> 00:12:24.863
+But in Pascal, a body's statements come after all its nested declarations,
+
+232
+00:12:24.913 --> 00:12:26.503
+pages away from its name.
+
+233
+00:12:26.553 --> 00:12:30.463
+And reaching variables across nesting levels costs a little at run time.
+
+234
+00:12:31.193 --> 00:12:35.663
+Third, units: one for the scanner, one for the parser,
+
+235
+00:12:35.553 --> 00:12:38.103
+and a controller program that uses both.
+
+236
+00:12:38.233 --> 00:12:40.223
+The split is now in the text,
+
+237
+00:12:40.153 --> 00:12:44.143
+and the compiler checks that the units meet only through their interfaces.
+
+238
+00:12:44.633 --> 00:12:49.503
+Uses Scanner, in the parser's interface, lets the parser call scan,
+
+239
+00:12:49.433 --> 00:12:51.823
+but not get-char or get-num.
+
+240
+00:12:52.313 --> 00:12:56.383
+Private variables like C-H and tok can be reached only from the
+
+241
+00:12:56.313 --> 00:12:58.303
+scanner's own procedures.
+
+242
+00:12:58.553 --> 00:13:02.943
+Units have no initialization, so scan-init has to be public,
+
+243
+00:13:02.873 --> 00:13:05.063
+and the controller calls it first.
+
+244
+00:13:05.273 --> 00:13:09.823
+Modules in Modula two can run hidden initialization code automatically,
+
+245
+00:13:09.753 --> 00:13:11.463
+when execution begins.
+
+246
+00:13:11.593 --> 00:13:16.463
+And at run time, all three organizations execute the same procedures.
+
+247
+00:13:16.393 --> 00:13:18.223
+Only the text is different.
+
+248
+00:13:20.133 --> 00:13:23.043
+Two terms describe how modules connect.
+
+249
+00:13:23.173 --> 00:13:27.363
+An exported name may be used outside the construct that declares it.
+
+250
+00:13:27.493 --> 00:13:30.763
+An imported name is treated as if it were declared at the
+
+251
+00:13:30.693 --> 00:13:31.803
+point of import.
+
+252
+00:13:32.293 --> 00:13:36.363
+Uses Scanner imports everything the scanner exports.
+
+253
+00:13:36.693 --> 00:13:41.003
+Modula two can also import selectively: from In-Out,
+
+254
+00:13:41.093 --> 00:13:44.523
+import Read-Int and Write-Int, and nothing else.
+
+255
+00:13:45.033 --> 00:13:48.383
+Modula two can export a type by name only.
+
+256
+00:13:48.713 --> 00:13:52.623
+Type stack, in an interface, says nothing about its structure.
+
+257
+00:13:52.953 --> 00:13:56.943
+Importers know only the name, though behind it is a pointer.
+
+258
+00:13:57.273 --> 00:14:01.663
+An importer can declare variables s and t of type stack,
+
+259
+00:14:01.713 --> 00:14:03.263
+assign them, and compare them.
+
+260
+00:14:03.673 --> 00:14:07.663
+Every other operation has to be exported along with the type:
+
+261
+00:14:07.593 --> 00:14:10.063
+new-stack, push and pop.
+
+262
+00:14:10.567 --> 00:14:14.237
+Privately, a stack is a pointer to a record,
+
+263
+00:14:14.167 --> 00:14:18.157
+rep: an array of integers, numbered zero to a hundred,
+
+264
+00:14:18.087 --> 00:14:20.157
+and an integer, top.
+
+265
+00:14:20.327 --> 00:14:24.077
+New-stack allocates a record, sets its top to zero,
+
+266
+00:14:23.967 --> 00:14:25.517
+and returns the pointer.
+
+267
+00:14:26.033 --> 00:14:28.983
+The imitation leaks in two places.
+
+268
+00:14:28.913 --> 00:14:32.103
+First, initialization is explicit.
+
+269
+00:14:32.113 --> 00:14:36.983
+Until new-stack is called, s and t are dangling references.
+
+270
+00:14:37.033 --> 00:14:41.303
+Second, equality and assignment follow the rules for pointers.
+
+271
+00:14:41.273 --> 00:14:42.183
+Try it.
+
+272
+00:14:42.153 --> 00:14:47.383
+s gets new-stack, t gets new-stack, and ten is pushed onto each.
+
+273
+00:14:47.353 --> 00:14:49.303
+Is s equal to t?
+
+274
+00:14:49.233 --> 00:14:51.303
+And after s is assigned t?
+
+275
+00:14:55.186 --> 00:14:57.496
+False, then true.
+
+276
+00:14:57.426 --> 00:15:02.936
+Equals compares pointers, not contents, and these are two different records.
+
+277
+00:15:02.946 --> 00:15:06.376
+After the assignment, both names point to t's stack,
+
+278
+00:15:06.306 --> 00:15:09.216
+and s's old stack can't be reached any more.
+
+279
+00:15:09.106 --> 00:15:10.536
+It's garbage.
+
+280
+00:15:10.626 --> 00:15:13.416
+Classes are designed to remove both limits.
+
+281
+00:15:15.300 --> 00:15:19.690
+In C plus plus, a class generalizes a C structure:
+
+282
+00:15:19.620 --> 00:15:22.450
+its members can be functions as well as data.
+
+283
+00:15:22.580 --> 00:15:26.410
+This stack has two data members, top and an array of a
+
+284
+00:15:26.300 --> 00:15:29.850
+hundred and one characters, and three function members:
+
+285
+00:15:29.860 --> 00:15:32.090
+pop, push, and the constructor.
+
+286
+00:15:32.420 --> 00:15:36.810
+A complete program declares the stack, defines pop and push,
+
+287
+00:15:36.740 --> 00:15:40.890
+and in main declares a stack s and pushes three characters onto
+
+288
+00:15:40.820 --> 00:15:44.010
+it, then pops them back off, last in,
+
+289
+00:15:43.940 --> 00:15:44.890
+first out.
+
+290
+00:15:45.400 --> 00:15:47.630
+The constructor has the class's name.
+
+291
+00:15:47.960 --> 00:15:52.510
+Its body, top equals zero, is short enough to write inside the
+
+292
+00:15:52.560 --> 00:15:55.950
+class, and it runs when an object is created.
+
+293
+00:15:55.880 --> 00:16:01.550
+The destructor, tilde Stack, runs just before an object's lifetime ends.
+
+294
+00:16:01.720 --> 00:16:05.870
+A member body written outside the class uses the full name:
+
+295
+00:16:06.120 --> 00:16:08.350
+Stack colon colon pop.
+
+296
+00:16:08.360 --> 00:16:11.390
+Colon colon is the name-resolution operator.
+
+297
+00:16:11.320 --> 00:16:14.030
+It says which class this pop belongs to.
+
+298
+00:16:14.533 --> 00:16:17.003
+A class name is a type name.
+
+299
+00:16:17.173 --> 00:16:21.883
+Stack s declares an object whose lifetime follows the scope rules:
+
+300
+00:16:21.813 --> 00:16:25.803
+a local object lives as long as the activation it belongs to.
+
+301
+00:16:26.133 --> 00:16:30.603
+Members are selected with a dot: c gets s dot pop.
+
+302
+00:16:30.613 --> 00:16:34.123
+In C, a structure type is written with its keyword:
+
+303
+00:16:34.373 --> 00:16:36.283
+struct Complex x.
+
+304
+00:16:36.213 --> 00:16:39.323
+In C plus plus, the class name alone will do.
+
+305
+00:16:39.833 --> 00:16:42.143
+Constructors can take parameters.
+
+306
+00:16:42.313 --> 00:16:45.583
+Complex, with a float r and a float i,
+
+307
+00:16:45.513 --> 00:16:48.223
+sets the real and imaginary parts.
+
+308
+00:16:48.153 --> 00:16:53.503
+Complex x, of one comma two, creates x and calls that constructor,
+
+309
+00:16:53.433 --> 00:16:55.983
+with the integers converted to floats.
+
+310
+00:16:56.073 --> 00:17:00.503
+Constructors can also be overloaded, told apart by their parameters.
+
+311
+00:17:00.633 --> 00:17:05.423
+A second Complex, with one float, sets the imaginary part to zero,
+
+312
+00:17:05.313 --> 00:17:07.743
+and it's the one chosen for Complex y,
+
+313
+00:17:07.673 --> 00:17:08.543
+of one.
+
+314
+00:17:09.033 --> 00:17:12.223
+Access control in C plus plus is by class.
+
+315
+00:17:12.633 --> 00:17:17.023
+Keywords in the class declaration restrict code outside the class.
+
+316
+00:17:17.193 --> 00:17:19.343
+Public members are open to everyone.
+
+317
+00:17:19.673 --> 00:17:22.143
+Protected members are open to the class,
+
+318
+00:17:22.073 --> 00:17:23.823
+and to classes derived from it.
+
+319
+00:17:24.233 --> 00:17:28.303
+Private members are open only to the class's own member functions,
+
+320
+00:17:28.193 --> 00:17:31.303
+and a member function can see the data of every object of
+
+321
+00:17:31.193 --> 00:17:33.623
+its class, not just its own.
+
+322
+00:17:33.913 --> 00:17:35.143
+One more detail.
+
+323
+00:17:35.273 --> 00:17:40.703
+Struct means class with everything public, and class means struct with everything
+
+324
+00:17:40.633 --> 00:17:41.743
+private.
+
+325
+00:17:41.673 --> 00:17:44.463
+So this stack, with its data under private,
+
+326
+00:17:44.393 --> 00:17:45.743
+hides its data.
+
+327
+00:17:47.633 --> 00:17:50.103
+An object can come from three places.
+
+328
+00:17:50.433 --> 00:17:54.703
+A variable declaration makes one that lives as long as its activation.
+
+329
+00:17:54.833 --> 00:17:58.423
+New makes one on the heap, and returns a pointer to it;
+
+330
+00:17:58.353 --> 00:18:00.023
+it lives until it's deleted.
+
+331
+00:18:00.353 --> 00:18:03.783
+And a static object lasts the whole program.
+
+332
+00:18:04.113 --> 00:18:05.143
+Some notation.
+
+333
+00:18:05.473 --> 00:18:09.783
+p arrow info means star p, dot info:
+
+334
+00:18:09.713 --> 00:18:12.663
+the info member of the object p points to.
+
+335
+00:18:12.753 --> 00:18:14.903
+A null pointer is written zero.
+
+336
+00:18:15.233 --> 00:18:18.903
+And inside a member function, this points to the object the function
+
+337
+00:18:18.833 --> 00:18:19.943
+was called on.
+
+338
+00:18:20.433 --> 00:18:24.343
+Now a stack whose size is chosen when it's created.
+
+339
+00:18:24.233 --> 00:18:27.143
+The constructor takes an int, n.
+
+340
+00:18:27.073 --> 00:18:30.823
+It stores the size, allocates an array of that many characters on
+
+341
+00:18:30.753 --> 00:18:33.423
+the heap, and sets top to zero.
+
+342
+00:18:33.553 --> 00:18:36.423
+The object itself stays the same size;
+
+343
+00:18:36.313 --> 00:18:38.663
+the array is as big as n says.
+
+344
+00:18:38.993 --> 00:18:43.063
+Heap storage has to be freed, so the destructor deletes the array.
+
+345
+00:18:43.473 --> 00:18:48.183
+Keeping allocation in the constructor, and deallocation in the destructor,
+
+346
+00:18:48.113 --> 00:18:51.383
+insulates the rest of the program from storage management.
+
+347
+00:18:51.900 --> 00:18:55.250
+The next example is a list, built from cells.
+
+348
+00:18:55.740 --> 00:18:59.410
+Class Cell has an info field, a next pointer,
+
+349
+00:18:59.340 --> 00:19:02.210
+two constructors, and no public members at all.
+
+350
+00:19:02.620 --> 00:19:06.450
+The first constructor makes a cell whose next pointer points back to
+
+351
+00:19:06.380 --> 00:19:07.090
+itself.
+
+352
+00:19:07.420 --> 00:19:10.810
+The second links a new cell in front of a given one.
+
+353
+00:19:10.940 --> 00:19:12.370
+So who can call them?
+
+354
+00:19:12.780 --> 00:19:15.330
+Cell declares List a friend.
+
+355
+00:19:15.260 --> 00:19:18.690
+Friend class List gives List, and only List,
+
+356
+00:19:18.740 --> 00:19:21.010
+access to Cell's private members.
+
+357
+00:19:21.500 --> 00:19:24.050
+A List keeps one pointer, rear.
+
+358
+00:19:24.380 --> 00:19:28.130
+Its constructor makes a single cell that points to itself,
+
+359
+00:19:28.060 --> 00:19:32.050
+so the list is empty exactly when rear's next is rear.
+
+360
+00:19:32.220 --> 00:19:35.650
+Push x links a new cell just after rear:
+
+361
+00:19:35.580 --> 00:19:36.650
+at the front.
+
+362
+00:19:36.780 --> 00:19:39.650
+Put x stores x in the rear cell,
+
+363
+00:19:39.620 --> 00:19:41.810
+adds a fresh empty cell after it,
+
+364
+00:19:41.740 --> 00:19:43.410
+and makes that the new rear.
+
+365
+00:19:43.660 --> 00:19:45.730
+So the list also works as a queue.
+
+366
+00:19:46.140 --> 00:19:49.410
+Pop reroutes rear's next around the front cell,
+
+367
+00:19:49.340 --> 00:19:52.930
+saves its info, deletes the cell, and returns the value.
+
+368
+00:19:53.180 --> 00:19:56.210
+On an empty list, pop just returns zero,
+
+369
+00:19:56.220 --> 00:19:58.130
+which isn't very satisfying.
+
+370
+00:19:58.633 --> 00:19:59.543
+Try it.
+
+371
+00:19:59.593 --> 00:20:01.863
+An empty list, s.
+
+372
+00:20:01.993 --> 00:20:05.223
+Push one, push two, put three.
+
+373
+00:20:05.353 --> 00:20:07.583
+Then pop, four times.
+
+374
+00:20:07.673 --> 00:20:08.783
+What comes back?
+
+375
+00:20:12.661 --> 00:20:16.491
+Two, one, three, and then zero.
+
+376
+00:20:16.421 --> 00:20:20.411
+Push adds at the front, so two is ahead of one.
+
+377
+00:20:20.341 --> 00:20:23.371
+Put adds at the back, after both.
+
+378
+00:20:23.301 --> 00:20:25.878
+And the fourth pop finds the list empty,
+
+379
+00:20:25.754 --> 00:20:27.611
+and returns zero.
+
+380
+00:20:27.541 --> 00:20:31.011
+The list's destructor pops until the list is empty,
+
+381
+00:20:30.901 --> 00:20:33.451
+so a list frees its own cells.
+
+382
+00:20:35.367 --> 00:20:39.877
+A stack is a container: a data structure that holds objects.
+
+383
+00:20:40.007 --> 00:20:43.117
+Push and pop never look inside what they hold,
+
+384
+00:20:43.047 --> 00:20:45.517
+so they make sense for any type of element.
+
+385
+00:20:45.687 --> 00:20:49.597
+So C plus plus lets the element type be a parameter.
+
+386
+00:20:49.767 --> 00:20:53.997
+Template, class T, goes before the class declaration,
+
+387
+00:20:53.967 --> 00:20:57.037
+and T is used wherever the element type was:
+
+388
+00:20:56.927 --> 00:21:00.717
+the array of elements, push's parameter, and pop's result.
+
+389
+00:21:01.200 --> 00:21:04.110
+The type is supplied when a stack is declared.
+
+390
+00:21:04.240 --> 00:21:08.870
+Stack of int, s, ninety-nine, makes a stack of integers,
+
+391
+00:21:08.800 --> 00:21:10.710
+with an array of ninety-nine.
+
+392
+00:21:10.800 --> 00:21:15.190
+Stack of char, t, eighty, makes a stack of characters,
+
+393
+00:21:15.120 --> 00:21:16.470
+with an array of eighty.
+
+394
+00:21:16.960 --> 00:21:21.910
+A member body written outside the class introduces the parameter afresh:
+
+395
+00:21:22.000 --> 00:21:25.350
+template, class X, then Stack of X,
+
+396
+00:21:25.280 --> 00:21:26.910
+colon colon push.
+
+397
+00:21:27.040 --> 00:21:30.870
+The parameter is a bound name, so X works just as well
+
+398
+00:21:30.760 --> 00:21:31.670
+as T.
+
+399
+00:21:33.567 --> 00:21:35.477
+How are objects implemented?
+
+400
+00:21:35.967 --> 00:21:39.317
+An object is laid out like a record of its data members.
+
+401
+00:21:39.647 --> 00:21:43.157
+For the stack, that's a structure holding top and the array.
+
+402
+00:21:43.647 --> 00:21:47.797
+Each member function becomes an ordinary C function that takes a pointer
+
+403
+00:21:47.687 --> 00:21:48.837
+to that record.
+
+404
+00:21:48.927 --> 00:21:51.717
+Inside it, p does the job of this,
+
+405
+00:21:51.647 --> 00:21:54.437
+so top becomes p arrow top.
+
+406
+00:21:54.767 --> 00:21:57.637
+A call, s dot push of a character,
+
+407
+00:21:57.647 --> 00:22:00.517
+becomes Stack-push, of the address of s,
+
+408
+00:22:00.447 --> 00:22:01.397
+and the character.
+
+409
+00:22:01.727 --> 00:22:06.037
+It's the StackManager idea again, with the stack passed explicitly.
+
+410
+00:22:06.533 --> 00:22:11.083
+Hiding produces lots of small functions, so calls had better be cheap.
+
+411
+00:22:11.573 --> 00:22:16.043
+C plus plus uses in-line expansion: a call is replaced by the
+
+412
+00:22:15.973 --> 00:22:18.643
+function's body, keeping the call's meaning.
+
+413
+00:22:18.773 --> 00:22:22.443
+If s dot is-empty runs as if it were written s dot
+
+414
+00:22:22.453 --> 00:22:24.283
+top equals equals zero.
+
+415
+00:22:24.613 --> 00:22:28.203
+So small functions, and private data reached through them,
+
+416
+00:22:28.213 --> 00:22:29.723
+cost nothing at run time.
+
+417
+00:22:30.133 --> 00:22:34.083
+Functions defined inside a class may be expanded in line.
+
+418
+00:22:34.133 --> 00:22:38.283
+For a function defined outside, the keyword inline is a hint.
+
+419
+00:22:38.800 --> 00:22:40.630
+One thing looks odd.
+
+420
+00:22:40.800 --> 00:22:44.070
+The private members appear in the class declaration,
+
+421
+00:22:44.000 --> 00:22:46.470
+so a reader can see the representation,
+
+422
+00:22:46.440 --> 00:22:49.270
+even though code outside can't touch it.
+
+423
+00:22:49.200 --> 00:22:51.990
+The reason is separate compilation.
+
+424
+00:22:51.920 --> 00:22:55.350
+A file that declares a stack s has to know the object's
+
+425
+00:22:55.280 --> 00:22:59.990
+size and layout, and whether is-empty can be expanded in line,
+
+426
+00:22:59.920 --> 00:23:03.110
+even when the member bodies are compiled in another file.
+
+427
+00:23:05.000 --> 00:23:07.590
+These ideas were found independently.
+
+428
+00:23:07.720 --> 00:23:11.230
+Operations grouped with data in the A-E-D project,
+
+429
+00:23:11.160 --> 00:23:14.430
+by Ross and Rodriguez, in nineteen sixty-three.
+
+430
+00:23:14.520 --> 00:23:17.070
+Classes in Simula sixty-seven.
+
+431
+00:23:16.960 --> 00:23:20.750
+Parnas's criteria for modules, in nineteen seventy-two.
+
+432
+00:23:20.680 --> 00:23:24.270
+And modules in Mesa, CLU and Modula two,
+
+433
+00:23:24.200 --> 00:23:25.990
+through the nineteen-seventies.
+
+434
+00:23:26.280 --> 00:23:31.070
+Niklaus Wirth, in nineteen seventy-nine: a module is a bracket around a
+
+435
+00:23:31.080 --> 00:23:35.070
+group of declarations, establishing a scope of identifiers.
+
+436
+00:23:35.080 --> 00:23:40.030
+And Bjarne Stroustrup, in nineteen ninety-one: C plus plus kept C as
+
+437
+00:23:39.960 --> 00:23:44.110
+a subset, and borrowed the class concept from Simula sixty-seven.
+
+438
+00:23:44.600 --> 00:23:46.110
+So, the thread.
+
+439
+00:23:46.040 --> 00:23:48.750
+Procedures name actions.
+
+440
+00:23:48.840 --> 00:23:52.630
+Modules group data with its actions, behind an interface.
+
+441
+00:23:52.760 --> 00:23:56.750
+Classes make that grouping a type, whose objects are created,
+
+442
+00:23:56.960 --> 00:24:01.550
+initialized and cleaned up automatically, and compiled to records and plain function
+
+443
+00:24:01.480 --> 00:24:02.110
+calls.
+
+444
+00:24:02.520 --> 00:24:04.990
+Each step lets you hide a decision,
+
+445
+00:24:04.920 --> 00:24:06.430
+so that it can change.
+
