@@ -1,0 +1,1570 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:04.750
+In nineteen sixty, John McCarthy introduced Lisp like this:
+
+2
+00:00:04.920 --> 00:00:08.910
+we shall first define a class of symbolic expressions in terms of
+
+3
+00:00:08.840 --> 00:00:11.150
+ordered pairs and lists.
+
+4
+00:00:11.160 --> 00:00:14.910
+Then we shall define five elementary functions and predicates,
+
+5
+00:00:14.840 --> 00:00:18.270
+and build from them an extensive class of functions.
+
+6
+00:00:18.600 --> 00:00:22.910
+The five were atom, eek, car, could-er,
+
+7
+00:00:22.840 --> 00:00:24.190
+and cons.
+
+8
+00:00:24.520 --> 00:00:28.590
+McCarthy designed Lisp in nineteen fifty-eight, which makes it one of the
+
+9
+00:00:28.520 --> 00:00:31.350
+oldest major languages, after Fortran.
+
+10
+00:00:31.560 --> 00:00:35.150
+It pioneered recursion in practice, garbage collection,
+
+11
+00:00:35.080 --> 00:00:38.870
+and a definition of the language written in the language itself.
+
+12
+00:00:39.160 --> 00:00:42.190
+Early Lisps were famously slow with numbers,
+
+13
+00:00:42.120 --> 00:00:44.190
+and good implementations came later.
+
+14
+00:00:44.680 --> 00:00:48.110
+The first Lisp interpreter arose almost by accident,
+
+15
+00:00:48.040 --> 00:00:50.430
+when Lisp was used to define itself.
+
+16
+00:00:50.933 --> 00:00:53.643
+Scheme is a small dialect of Lisp,
+
+17
+00:00:53.613 --> 00:00:56.283
+with two things the early Lisps lacked:
+
+18
+00:00:56.213 --> 00:00:59.323
+true first-class functions, and lexical scope.
+
+19
+00:00:59.893 --> 00:01:03.803
+Early Lisps used dynamic scope, where a free name is looked up
+
+20
+00:01:03.733 --> 00:01:05.403
+in whoever made the call.
+
+21
+00:01:05.573 --> 00:01:09.483
+Here, f returns x, and g calls f,
+
+22
+00:01:09.413 --> 00:01:11.963
+with a parameter of its own named x.
+
+23
+00:01:12.133 --> 00:01:15.803
+Under dynamic scope, g of two returns two:
+
+24
+00:01:15.733 --> 00:01:17.803
+f finds g's x.
+
+25
+00:01:17.973 --> 00:01:22.803
+Under lexical scope, it returns one: the x where f was written.
+
+26
+00:01:23.013 --> 00:01:25.603
+Now rename g's parameter to n.
+
+27
+00:01:25.733 --> 00:01:30.243
+The dynamic answer changes to one; the lexical answer doesn't move.
+
+28
+00:01:30.373 --> 00:01:34.203
+Under dynamic scope, the choice of a local name changes what the
+
+29
+00:01:34.133 --> 00:01:35.163
+program does.
+
+30
+00:01:35.813 --> 00:01:39.563
+Compared with a typed functional language such as Standard M L,
+
+31
+00:01:39.493 --> 00:01:41.563
+Scheme is untyped.
+
+32
+00:01:41.653 --> 00:01:44.363
+Otherwise they share a lot: lexical scope,
+
+33
+00:01:44.453 --> 00:01:48.043
+functions as values, and automatic storage management.
+
+34
+00:01:48.013 --> 00:01:50.843
+What follows is a functional subset of Scheme,
+
+35
+00:01:50.773 --> 00:01:52.123
+with no assignment.
+
+36
+00:01:54.033 --> 00:01:57.303
+You talk to a Scheme interpreter in two ways:
+
+37
+00:01:57.233 --> 00:02:00.863
+give it an expression to evaluate, or bind a name to a
+
+38
+00:02:00.753 --> 00:02:01.703
+value.
+
+39
+00:02:01.873 --> 00:02:05.863
+Define pi, three point one four one five nine,
+
+40
+00:02:05.873 --> 00:02:07.303
+binds the name pi.
+
+41
+00:02:07.713 --> 00:02:11.703
+From then on, pi evaluates to three point one four one five
+
+42
+00:02:11.633 --> 00:02:12.663
+nine.
+
+43
+00:02:12.553 --> 00:02:16.663
+A number needs no name: it evaluates to itself.
+
+44
+00:02:17.073 --> 00:02:19.223
+Comments begin with a semicolon.
+
+45
+00:02:19.393 --> 00:02:23.383
+Names can contain special characters, like dashes and colons,
+
+46
+00:02:23.313 --> 00:02:24.823
+but not parentheses.
+
+47
+00:02:25.333 --> 00:02:30.523
+An expression is a list: parentheses around an operator and its operands,
+
+48
+00:02:30.453 --> 00:02:31.883
+with the operator first.
+
+49
+00:02:32.373 --> 00:02:35.723
+Five times seven is written star, five,
+
+50
+00:02:35.733 --> 00:02:36.523
+seven.
+
+51
+00:02:36.453 --> 00:02:39.723
+Four plus five times seven follows its structure:
+
+52
+00:02:39.773 --> 00:02:42.043
+plus, four, and the inner product.
+
+53
+00:02:42.293 --> 00:02:45.963
+The inner expression is evaluated first, to thirty-five,
+
+54
+00:02:45.893 --> 00:02:47.883
+and then the sum, to thirty-nine.
+
+55
+00:02:48.293 --> 00:02:51.603
+In general, the value of the first expression is applied to the
+
+56
+00:02:51.493 --> 00:02:52.923
+values of the rest.
+
+57
+00:02:53.013 --> 00:02:56.123
+The order in which they're evaluated is unspecified,
+
+58
+00:02:56.053 --> 00:02:59.483
+but all of them are evaluated before the operator is applied.
+
+59
+00:02:59.813 --> 00:03:01.803
+This is call-by-value.
+
+60
+00:03:02.213 --> 00:03:06.603
+The old joke is that LISP stands for Lots of Silly Parentheses.
+
+61
+00:03:06.693 --> 00:03:09.723
+But the uniform syntax has a silver lining:
+
+62
+00:03:09.853 --> 00:03:12.123
+programs are easy to treat as data.
+
+63
+00:03:12.633 --> 00:03:16.063
+Define square of x, as x times x,
+
+64
+00:03:16.073 --> 00:03:20.383
+defines a function, and square of five is twenty-five.
+
+65
+00:03:20.433 --> 00:03:24.623
+Lambda of x, x times x, is the same function without a
+
+66
+00:03:24.553 --> 00:03:28.463
+name, a notation that goes back to Church's lambda calculus.
+
+67
+00:03:28.873 --> 00:03:32.623
+An unnamed function can stand right where the operator goes:
+
+68
+00:03:32.553 --> 00:03:35.343
+applied to five, it gives twenty-five.
+
+69
+00:03:35.273 --> 00:03:38.783
+And square can be defined by giving that lambda a name.
+
+70
+00:03:38.953 --> 00:03:43.023
+The benefit: a function value can appear anywhere in an expression.
+
+71
+00:03:43.353 --> 00:03:47.903
+The cost: with no name, a function cannot call itself directly.
+
+72
+00:03:48.400 --> 00:03:52.350
+True and false are written hash t and hash f.
+
+73
+00:03:52.480 --> 00:03:56.110
+In a conditional, only hash f counts as false.
+
+74
+00:03:56.240 --> 00:03:59.350
+Zero counts as true, and so does any symbol.
+
+75
+00:03:59.760 --> 00:04:04.510
+Predicates return true or false, and by convention their names end in
+
+76
+00:04:04.400 --> 00:04:08.270
+a question mark: number, symbol, and equal.
+
+77
+00:04:08.480 --> 00:04:13.510
+Conditionals come in two forms: if, with a test and two branches,
+
+78
+00:04:13.440 --> 00:04:17.190
+and cond, a sequence of tests ending in else.
+
+79
+00:04:17.280 --> 00:04:19.190
+Recursion needs them.
+
+80
+00:04:19.080 --> 00:04:22.550
+The factorial of n is one if n is zero,
+
+81
+00:04:22.480 --> 00:04:26.470
+and otherwise n times the factorial of n minus one.
+
+82
+00:04:26.520 --> 00:04:29.350
+Factorial of five is one hundred and twenty.
+
+83
+00:04:29.867 --> 00:04:32.897
+Let binds names to values for one expression.
+
+84
+00:04:33.307 --> 00:04:37.457
+It evaluates all the expressions first, and then binds each name to
+
+85
+00:04:37.387 --> 00:04:38.417
+its value.
+
+86
+00:04:38.587 --> 00:04:42.897
+Naming three squared and four squared, their sum is twenty-five.
+
+87
+00:04:43.227 --> 00:04:47.297
+And naming a common subexpression saves computing it twice:
+
+88
+00:04:47.227 --> 00:04:50.417
+three squared, plus itself, is eighteen.
+
+89
+00:04:50.747 --> 00:04:55.257
+Let star is the sequential variant: each name is bound before the
+
+90
+00:04:55.147 --> 00:04:56.897
+next expression is evaluated.
+
+91
+00:04:57.227 --> 00:04:58.097
+Try it.
+
+92
+00:04:58.267 --> 00:05:00.017
+X is defined as zero.
+
+93
+00:05:00.427 --> 00:05:03.617
+What is let x be two, and y be x,
+
+94
+00:05:03.547 --> 00:05:04.337
+in y?
+
+95
+00:05:08.215 --> 00:05:09.485
+Zero.
+
+96
+00:05:09.495 --> 00:05:13.245
+Let evaluates both expressions before it binds anything,
+
+97
+00:05:13.175 --> 00:05:16.525
+so y gets the outer x, which is zero.
+
+98
+00:05:16.455 --> 00:05:19.938
+With let star, x is bound to two first,
+
+99
+00:05:19.842 --> 00:05:22.605
+and y sees the new x: two.
+
+100
+00:05:23.100 --> 00:05:25.810
+A symbol is an object with a spelling,
+
+101
+00:05:25.740 --> 00:05:29.490
+and quoting decides whether a spelling is a symbol or a name.
+
+102
+00:05:29.820 --> 00:05:33.650
+Unquoted, pi is a name, and evaluates to its value.
+
+103
+00:05:33.980 --> 00:05:37.730
+Quoted, pi stands for itself: the symbol pi.
+
+104
+00:05:38.220 --> 00:05:42.370
+Define f as star makes f the multiplication function,
+
+105
+00:05:42.300 --> 00:05:45.290
+so f of two and three is six.
+
+106
+00:05:45.420 --> 00:05:49.450
+Define f as quote star makes f the symbol star.
+
+107
+00:05:49.580 --> 00:05:52.450
+Now f of two and three is an error:
+
+108
+00:05:52.380 --> 00:05:55.650
+a symbol is not a procedure, which is Scheme's word for a
+
+109
+00:05:55.580 --> 00:05:56.450
+function.
+
+110
+00:05:58.367 --> 00:06:01.797
+A list is a sequence of zero or more values,
+
+111
+00:06:01.727 --> 00:06:03.037
+in parentheses.
+
+112
+00:06:03.167 --> 00:06:06.357
+It seems that you like me, has six elements.
+
+113
+00:06:06.447 --> 00:06:09.637
+In the tree, each element hangs down to the left,
+
+114
+00:06:09.567 --> 00:06:12.277
+and the rest of the list continues down to the right,
+
+115
+00:06:12.327 --> 00:06:13.997
+ending in the empty list.
+
+116
+00:06:14.127 --> 00:06:17.517
+Any value can be an element, including another list.
+
+117
+00:06:17.647 --> 00:06:21.317
+This one has four elements, and the first and third are lists
+
+118
+00:06:21.207 --> 00:06:22.117
+themselves.
+
+119
+00:06:22.527 --> 00:06:23.957
+Parentheses matter.
+
+120
+00:06:24.367 --> 00:06:28.357
+Like is a symbol, but like in parentheses is a list of
+
+121
+00:06:28.287 --> 00:06:29.397
+one element.
+
+122
+00:06:29.487 --> 00:06:33.397
+And a list holding a and the empty list has two elements,
+
+123
+00:06:33.327 --> 00:06:36.197
+while a, in parentheses, has one.
+
+124
+00:06:36.700 --> 00:06:40.050
+Is plus two three an expression, or a list?
+
+125
+00:06:40.380 --> 00:06:41.450
+It's both.
+
+126
+00:06:41.580 --> 00:06:44.050
+The interpreter treats it as an expression,
+
+127
+00:06:43.980 --> 00:06:45.170
+and answers five.
+
+128
+00:06:45.580 --> 00:06:48.930
+Quote it, and it's treated as a list of three elements:
+
+129
+00:06:48.980 --> 00:06:50.610
+plus, two and three.
+
+130
+00:06:51.020 --> 00:06:55.490
+A single leading quote covers everything up to its matching close parenthesis,
+
+131
+00:06:55.420 --> 00:06:57.170
+nested levels included.
+
+132
+00:06:57.667 --> 00:06:59.457
+Four operations.
+
+133
+00:06:59.587 --> 00:07:01.737
+Null tests for the empty list.
+
+134
+00:07:01.827 --> 00:07:03.697
+Car gives the first element.
+
+135
+00:07:03.747 --> 00:07:05.177
+Could-er gives the rest.
+
+136
+00:07:05.427 --> 00:07:08.777
+And cons builds a value from a car and a could-er,
+
+137
+00:07:08.707 --> 00:07:11.737
+so the car of cons a x is a,
+
+138
+00:07:11.627 --> 00:07:13.737
+and its could-er is x.
+
+139
+00:07:14.067 --> 00:07:16.217
+Take this list x apart.
+
+140
+00:07:16.307 --> 00:07:18.617
+Its car is the list it seems that.
+
+141
+00:07:18.867 --> 00:07:22.457
+The car of that is it, and its could-er is seems that.
+
+142
+00:07:22.787 --> 00:07:25.337
+The could-er of x is you, like,
+
+143
+00:07:25.267 --> 00:07:25.737
+me.
+
+144
+00:07:26.067 --> 00:07:29.977
+There's a shorthand: a c, the a's and d's in order,
+
+145
+00:07:29.907 --> 00:07:30.777
+then an r.
+
+146
+00:07:31.107 --> 00:07:34.217
+The car of the could-er of x is cad-er of x,
+
+147
+00:07:34.227 --> 00:07:36.937
+read from right to left: first the could-er,
+
+148
+00:07:36.867 --> 00:07:37.657
+then the car.
+
+149
+00:07:37.987 --> 00:07:39.257
+It lands on you.
+
+150
+00:07:39.907 --> 00:07:43.657
+Following could-ers to the end of a list reaches the empty list,
+
+151
+00:07:43.667 --> 00:07:45.497
+written as empty parentheses.
+
+152
+00:07:45.827 --> 00:07:49.177
+In Scheme, nil is not the empty list.
+
+153
+00:07:49.667 --> 00:07:53.097
+Cons builds a pair, which can also be written with a dot
+
+154
+00:07:53.027 --> 00:07:55.497
+between its car and its could-er.
+
+155
+00:07:55.427 --> 00:07:58.217
+The dots in the tree of it seems that are its cons
+
+156
+00:07:58.427 --> 00:08:02.777
+operations: written out with every dot, the list still prints as it
+
+157
+00:08:02.707 --> 00:08:03.977
+seems that.
+
+158
+00:08:03.867 --> 00:08:07.417
+A list is a chain of pairs ending in the empty list:
+
+159
+00:08:07.387 --> 00:08:09.897
+take enough could-ers, and you reach it.
+
+160
+00:08:09.787 --> 00:08:13.097
+The list function builds the same chain from its arguments,
+
+161
+00:08:13.027 --> 00:08:15.737
+exactly as three nested conses do.
+
+162
+00:08:17.633 --> 00:08:21.143
+A handful of short functions on lists are part of the lore.
+
+163
+00:08:21.553 --> 00:08:25.743
+Each is three lines long, and each comes straight from equations.
+
+164
+00:08:25.873 --> 00:08:28.583
+The length of the empty list is zero;
+
+165
+00:08:28.513 --> 00:08:31.543
+the length of cons a y is one more than the length
+
+166
+00:08:31.473 --> 00:08:32.183
+of y.
+
+167
+00:08:32.593 --> 00:08:35.703
+Write the test with null and the tail with could-er,
+
+168
+00:08:35.593 --> 00:08:37.863
+and the equations become the code.
+
+169
+00:08:38.033 --> 00:08:39.783
+Append works the same way.
+
+170
+00:08:40.113 --> 00:08:43.383
+Appending the empty list to z gives z;
+
+171
+00:08:43.313 --> 00:08:46.503
+appending cons a y to z gives cons a,
+
+172
+00:08:46.513 --> 00:08:48.863
+onto the append of y and z.
+
+173
+00:08:49.073 --> 00:08:52.103
+So appending a b c and d:
+
+174
+00:08:52.033 --> 00:08:55.143
+a waits while b c is appended to d,
+
+175
+00:08:55.073 --> 00:08:58.823
+and on the way back each element is consed onto the front.
+
+176
+00:08:58.713 --> 00:09:01.303
+The result is a b c d.
+
+177
+00:09:01.800 --> 00:09:06.350
+The flattened form of a list ignores every parenthesis except the outermost
+
+178
+00:09:06.280 --> 00:09:07.110
+pair.
+
+179
+00:09:07.240 --> 00:09:10.750
+Equivalently, it reads off the leaves of the tree.
+
+180
+00:09:11.000 --> 00:09:13.590
+Flatten keeps the empty list as it is,
+
+181
+00:09:13.640 --> 00:09:16.830
+turns anything that isn't a pair into a list of one,
+
+182
+00:09:16.920 --> 00:09:19.790
+and otherwise flattens the car and the could-er,
+
+183
+00:09:19.800 --> 00:09:21.390
+and appends the results.
+
+184
+00:09:21.560 --> 00:09:22.430
+Try it.
+
+185
+00:09:22.600 --> 00:09:28.150
+Flatten this list: a in parentheses, b b in two pairs,
+
+186
+00:09:28.200 --> 00:09:30.430
+and c c in three.
+
+187
+00:09:34.322 --> 00:09:37.432
+A, b, b, c, c.
+
+188
+00:09:38.002 --> 00:09:40.232
+Every inner parenthesis is gone.
+
+189
+00:09:40.482 --> 00:09:43.672
+And the same five symbols are the leaves of the tree,
+
+190
+00:09:43.602 --> 00:09:45.272
+read from left to right.
+
+191
+00:09:45.767 --> 00:09:49.757
+Map extends a function on elements to a function on lists.
+
+192
+00:09:49.927 --> 00:09:53.357
+Map square over one to five gives one,
+
+193
+00:09:53.367 --> 00:09:56.477
+four, nine, sixteen, twenty-five.
+
+194
+00:09:56.647 --> 00:09:59.837
+Map over the empty list gives the empty list,
+
+195
+00:09:59.807 --> 00:10:02.957
+and map over cons a y gives cons,
+
+196
+00:10:02.887 --> 00:10:05.197
+f of a, onto the map over y.
+
+197
+00:10:05.687 --> 00:10:08.317
+The code follows the equations line for line.
+
+198
+00:10:09.047 --> 00:10:12.557
+Map car over a list of pairs takes the first element of
+
+199
+00:10:12.567 --> 00:10:15.197
+each: a, b, c, d.
+
+200
+00:10:15.367 --> 00:10:19.597
+Scheme's map also takes several lists, and applies the function to corresponding
+
+201
+00:10:19.927 --> 00:10:20.717
+elements.
+
+202
+00:10:20.807 --> 00:10:24.317
+Map list over a b c, and one two three,
+
+203
+00:10:24.247 --> 00:10:26.877
+gives the pairs a one, b two,
+
+204
+00:10:26.967 --> 00:10:27.757
+c three.
+
+205
+00:10:28.267 --> 00:10:32.737
+An association list, or A-list, is a list of pairs,
+
+206
+00:10:32.747 --> 00:10:34.897
+each a key and its value.
+
+207
+00:10:35.067 --> 00:10:38.857
+It's the traditional way to implement dictionaries and environments.
+
+208
+00:10:39.147 --> 00:10:42.497
+Bind conses one new binding onto the front.
+
+209
+00:10:42.667 --> 00:10:46.337
+Bind-all pairs up a list of keys with a list of values,
+
+210
+00:10:46.267 --> 00:10:48.817
+using map list, and appends them in front.
+
+211
+00:10:49.387 --> 00:10:52.257
+Assoc returns the first binding for a key,
+
+212
+00:10:52.187 --> 00:10:53.937
+so the most recent one wins.
+
+213
+00:10:54.427 --> 00:10:57.697
+Looking up a, in a one, b two,
+
+214
+00:10:57.667 --> 00:11:01.377
+a three, gives a one, and the older a three is never
+
+215
+00:11:01.307 --> 00:11:02.177
+reached.
+
+216
+00:11:02.347 --> 00:11:05.777
+With no binding at all, assoc returns false.
+
+217
+00:11:06.267 --> 00:11:09.697
+Plus and times take any number of arguments:
+
+218
+00:11:09.627 --> 00:11:12.337
+plus two three five is ten.
+
+219
+00:11:12.507 --> 00:11:15.657
+With one argument, the result is that argument.
+
+220
+00:11:15.707 --> 00:11:20.257
+With none, it's the identity: plus of nothing is zero,
+
+221
+00:11:20.227 --> 00:11:22.697
+and times of nothing is one.
+
+222
+00:11:22.987 --> 00:11:28.497
+McCarthy recalled that map was obviously wanted for differentiating sums of arbitrarily
+
+223
+00:11:28.427 --> 00:11:29.697
+many subterms.
+
+224
+00:11:30.027 --> 00:11:32.417
+So building a sum takes some care.
+
+225
+00:11:32.747 --> 00:11:37.617
+Proper-sum returns zero for no terms, the term itself for one,
+
+226
+00:11:37.547 --> 00:11:40.457
+and otherwise conses a plus onto the list.
+
+227
+00:11:40.587 --> 00:11:44.097
+A similar function for products hints at a parameter:
+
+228
+00:11:44.187 --> 00:11:46.817
+proper takes a maker and an identity,
+
+229
+00:11:46.747 --> 00:11:50.657
+make-sum and zero, or make-product and one.
+
+230
+00:11:52.567 --> 00:11:56.557
+Several of Lisp's features were motivated by one problem:
+
+231
+00:11:56.487 --> 00:12:00.397
+differentiating expressions like x times the sum of x,
+
+232
+00:12:00.327 --> 00:12:01.357
+y and z.
+
+233
+00:12:01.847 --> 00:12:05.037
+A differentiator shows three things at once:
+
+234
+00:12:04.967 --> 00:12:10.477
+syntax-directed translation, expressions as data, and higher-order functions.
+
+235
+00:12:10.647 --> 00:12:15.117
+The plan: d of x and E asks what kind of expression
+
+236
+00:12:15.127 --> 00:12:19.277
+E is, a constant, a variable, a sum or a product,
+
+237
+00:12:19.207 --> 00:12:21.197
+and does the right thing for each.
+
+238
+00:12:21.367 --> 00:12:24.437
+In Scheme, it's a cond with four clauses.
+
+239
+00:12:24.567 --> 00:12:26.877
+Each kind has a pair of functions,
+
+240
+00:12:26.807 --> 00:12:29.837
+one to check the syntax and one to do the work,
+
+241
+00:12:29.767 --> 00:12:33.237
+so d never depends on how expressions are represented.
+
+242
+00:12:33.367 --> 00:12:37.037
+Anything else, a subtraction, say, can't be parsed,
+
+243
+00:12:36.967 --> 00:12:38.717
+and d reports an error.
+
+244
+00:12:39.233 --> 00:12:42.663
+Constants are numbers, and their derivative is zero.
+
+245
+00:12:43.153 --> 00:12:48.263
+Variables are symbols: the derivative is one if E is x itself,
+
+246
+00:12:48.193 --> 00:12:50.183
+and zero otherwise.
+
+247
+00:12:50.113 --> 00:12:52.743
+A sum is a list with plus first,
+
+248
+00:12:52.673 --> 00:12:55.863
+and its derivative is the sum of the derivatives.
+
+249
+00:12:55.793 --> 00:12:58.903
+Diff-sum maps a lambda over the subexpressions,
+
+250
+00:12:58.873 --> 00:13:01.383
+and make-sum puts the plus back.
+
+251
+00:13:01.313 --> 00:13:03.943
+The x inside that lambda is free.
+
+252
+00:13:03.913 --> 00:13:08.743
+Under lexical scope it's diff-sum's x, wherever the lambda is applied.
+
+253
+00:13:08.713 --> 00:13:11.703
+With s the sum of u, v and w,
+
+254
+00:13:11.593 --> 00:13:16.103
+the derivative with respect to v is plus zero one zero.
+
+255
+00:13:15.993 --> 00:13:18.423
+The test for a sum is an and:
+
+256
+00:13:18.353 --> 00:13:21.863
+is E a pair, and is its car a plus?
+
+257
+00:13:21.793 --> 00:13:25.543
+The and is short-circuit, so car is only ever applied to a
+
+258
+00:13:25.473 --> 00:13:26.263
+pair.
+
+259
+00:13:26.767 --> 00:13:28.837
+The test for a product is the same,
+
+260
+00:13:29.087 --> 00:13:29.957
+with a star.
+
+261
+00:13:30.287 --> 00:13:34.357
+Diff-product handles products of zero and one terms directly,
+
+262
+00:13:34.287 --> 00:13:36.757
+and calls diff-product-args for the rest.
+
+263
+00:13:37.007 --> 00:13:40.837
+It needs let star, because the number of arguments is computed from
+
+264
+00:13:40.727 --> 00:13:42.157
+the argument list.
+
+265
+00:13:42.367 --> 00:13:46.437
+The rule: the derivative of E one times E prime is the
+
+266
+00:13:46.367 --> 00:13:49.237
+derivative of E one, times E prime,
+
+267
+00:13:49.167 --> 00:13:52.437
+plus E one times the derivative of E prime,
+
+268
+00:13:52.367 --> 00:13:55.237
+where E prime is the product of the rest.
+
+269
+00:13:55.167 --> 00:13:57.717
+The code names six values in order:
+
+270
+00:13:57.647 --> 00:14:00.677
+E one, E P, their two derivatives,
+
+271
+00:14:00.567 --> 00:14:02.197
+and the two terms.
+
+272
+00:14:02.127 --> 00:14:04.117
+For v times the sum of u,
+
+273
+00:14:04.047 --> 00:14:06.837
+v and w, the result is correct,
+
+274
+00:14:06.767 --> 00:14:08.597
+and very hard to read.
+
+275
+00:14:10.500 --> 00:14:15.930
+Simplification makes such results readable: remove zeros from sums and ones from
+
+276
+00:14:15.860 --> 00:14:19.050
+products, and flatten nested sums and products.
+
+277
+00:14:19.380 --> 00:14:24.010
+Plus a, plus b c, d becomes plus a b c d.
+
+278
+00:14:24.500 --> 00:14:27.610
+The list representation adds two more rules:
+
+279
+00:14:27.540 --> 00:14:31.530
+plus of nothing is zero, and times of nothing is one.
+
+280
+00:14:32.100 --> 00:14:35.450
+In general, simplification is a hard problem,
+
+281
+00:14:35.380 --> 00:14:37.450
+and this is a small simplifier.
+
+282
+00:14:37.860 --> 00:14:41.370
+Simplify hands sums and products to their own routines,
+
+283
+00:14:41.260 --> 00:14:43.090
+and leaves everything else alone.
+
+284
+00:14:43.220 --> 00:14:47.370
+The rules are symmetric: zero is to sums what one is to
+
+285
+00:14:47.300 --> 00:14:48.010
+products.
+
+286
+00:14:48.340 --> 00:14:51.690
+So both routines call one function, simple,
+
+287
+00:14:51.620 --> 00:14:55.130
+with the right test, the right maker and the right identity.
+
+288
+00:14:55.633 --> 00:14:56.503
+Try it.
+
+289
+00:14:56.593 --> 00:15:00.103
+Remove zeros from sums and ones from products,
+
+290
+00:15:00.033 --> 00:15:00.823
+and flatten.
+
+291
+00:15:01.233 --> 00:15:05.463
+What is times one, times a, plus zero b zero?
+
+292
+00:15:09.347 --> 00:15:10.857
+Times a b.
+
+293
+00:15:11.027 --> 00:15:14.377
+Simple gets there in five named steps.
+
+294
+00:15:14.307 --> 00:15:16.697
+U is the list of arguments.
+
+295
+00:15:16.627 --> 00:15:21.017
+V simplifies each of them, so the inner product becomes times a
+
+296
+00:15:20.947 --> 00:15:21.897
+b.
+
+297
+00:15:21.827 --> 00:15:25.337
+W flattens that nested product into the list:
+
+298
+00:15:25.267 --> 00:15:27.177
+one, a, b.
+
+299
+00:15:27.187 --> 00:15:30.137
+X removes the identity, one.
+
+300
+00:15:30.067 --> 00:15:33.297
+And y turns what's left into a proper product:
+
+301
+00:15:33.187 --> 00:15:34.817
+times a b.
+
+302
+00:15:34.707 --> 00:15:37.217
+The recursion is in the second step:
+
+303
+00:15:37.107 --> 00:15:41.017
+each argument is simplified first, by the same function.
+
+304
+00:15:41.533 --> 00:15:42.923
+Three helpers.
+
+305
+00:15:43.053 --> 00:15:46.163
+Flat splices nested sums into a sum,
+
+306
+00:15:46.133 --> 00:15:50.003
+or products into a product, and copies everything else.
+
+307
+00:15:50.173 --> 00:15:53.603
+Flattening the sums in two, plus three four,
+
+308
+00:15:53.653 --> 00:15:58.083
+five, and times six seven, gives two three four five,
+
+309
+00:15:57.973 --> 00:15:59.523
+with the product untouched.
+
+310
+00:15:59.933 --> 00:16:03.363
+Remove-if copies elements unless a test holds.
+
+311
+00:16:03.693 --> 00:16:06.563
+And proper is the function from before.
+
+312
+00:16:06.813 --> 00:16:10.963
+Now the differentiator's output: the ones and zeros are removed,
+
+313
+00:16:10.893 --> 00:16:14.083
+and sums and products of one term are unwrapped,
+
+314
+00:16:14.013 --> 00:16:16.723
+leaving plus u v w v.
+
+315
+00:16:17.133 --> 00:16:20.963
+A differentiator and a simplifier, in a couple of pages of short
+
+316
+00:16:20.893 --> 00:16:24.403
+definitions, because the expressions are lists.
+
+317
+00:16:26.300 --> 00:16:30.610
+A functional program can be understood without thinking about storage,
+
+318
+00:16:30.540 --> 00:16:32.770
+but it helps to know the costs.
+
+319
+00:16:32.700 --> 00:16:36.610
+Lists are built from cells, each holding two pointers:
+
+320
+00:16:36.540 --> 00:16:39.090
+one to the head, one to the tail.
+
+321
+00:16:39.020 --> 00:16:41.970
+The names come from the I B M seven oh four,
+
+322
+00:16:41.940 --> 00:16:45.250
+whose words had an address part and a decrement part.
+
+323
+00:16:45.420 --> 00:16:48.770
+Car is contents of the address part of register,
+
+324
+00:16:48.740 --> 00:16:52.050
+and could-er is contents of the decrement part.
+
+325
+00:16:51.980 --> 00:16:54.610
+The seven oh four is a machine long gone.
+
+326
+00:16:55.180 --> 00:16:58.770
+Each cons returns a pointer to a newly allocated cell.
+
+327
+00:16:59.100 --> 00:17:01.730
+Building it seems that takes three conses,
+
+328
+00:17:01.660 --> 00:17:03.050
+and three cells.
+
+329
+00:17:03.180 --> 00:17:05.410
+The empty list is a special pointer,
+
+330
+00:17:05.340 --> 00:17:06.770
+used for nothing else.
+
+331
+00:17:06.860 --> 00:17:09.410
+And passing a list to a function is cheap:
+
+332
+00:17:09.340 --> 00:17:11.010
+only a pointer is passed.
+
+333
+00:17:11.500 --> 00:17:14.210
+Here x is it seems that.
+
+334
+00:17:14.340 --> 00:17:18.450
+Define y as cons of the car of x and the could-er
+
+335
+00:17:18.380 --> 00:17:19.090
+of x.
+
+336
+00:17:19.580 --> 00:17:23.890
+That allocates one new cell, whose pointers lead to x's head and
+
+337
+00:17:23.820 --> 00:17:25.170
+to x's tail.
+
+338
+00:17:25.340 --> 00:17:30.530
+Equal compares contents, recursively: x and y have the same elements,
+
+339
+00:17:30.460 --> 00:17:32.050
+so equal says true.
+
+340
+00:17:32.460 --> 00:17:35.090
+Eek compares the pointers themselves.
+
+341
+00:17:35.180 --> 00:17:37.410
+X and y point to different cells,
+
+342
+00:17:37.340 --> 00:17:39.050
+so eek says false.
+
+343
+00:17:39.180 --> 00:17:41.890
+But the car of x and the car of y are the
+
+344
+00:17:41.860 --> 00:17:43.370
+very same pointer.
+
+345
+00:17:43.500 --> 00:17:47.730
+Two separate quoted lists, hello world, can be four cells in two
+
+346
+00:17:47.740 --> 00:17:50.530
+chains: equal, but not eek.
+
+347
+00:17:51.033 --> 00:17:54.223
+Cells that are no longer in use must be recovered,
+
+348
+00:17:54.153 --> 00:17:57.663
+or memory runs out, and a cell is no longer in use
+
+349
+00:17:57.593 --> 00:17:59.383
+when nothing points to it.
+
+350
+00:17:59.593 --> 00:18:01.903
+Free cells are kept on a free list,
+
+351
+00:18:01.833 --> 00:18:05.023
+used as a stack: pop a cell to allocate it,
+
+352
+00:18:04.953 --> 00:18:06.303
+push it back to free it.
+
+353
+00:18:06.713 --> 00:18:10.303
+Garbage collection returns cells to the free list automatically.
+
+354
+00:18:10.713 --> 00:18:15.263
+Cons short-lived onto the empty list: once the reply is printed,
+
+355
+00:18:15.193 --> 00:18:16.783
+nothing points to that cell.
+
+356
+00:18:17.193 --> 00:18:20.703
+Define x as cons saved onto the empty list,
+
+357
+00:18:20.593 --> 00:18:23.383
+and the cell stays reachable through x.
+
+358
+00:18:23.673 --> 00:18:25.663
+When should cells be collected?
+
+359
+00:18:25.833 --> 00:18:29.023
+The eager way frees each cell as soon as it's no longer
+
+360
+00:18:28.953 --> 00:18:32.863
+needed, typically by keeping a reference count in each cell.
+
+361
+00:18:32.753 --> 00:18:36.143
+When the count drops to zero, the cell goes back.
+
+362
+00:18:36.033 --> 00:18:38.783
+The lazy way waits until memory runs out,
+
+363
+00:18:38.713 --> 00:18:42.543
+and only then collects, halting all other work while it runs.
+
+364
+00:18:43.033 --> 00:18:45.783
+The simplest collector is mark-sweep.
+
+365
+00:18:45.913 --> 00:18:49.823
+The mark phase is like pouring coloured ink into the pointers:
+
+366
+00:18:49.753 --> 00:18:53.183
+it runs from cell to cell, colouring every cell that can be
+
+367
+00:18:53.113 --> 00:18:54.223
+reached.
+
+368
+00:18:54.113 --> 00:18:56.863
+The sweep phase walks through all of memory,
+
+369
+00:18:56.833 --> 00:19:00.463
+from one end to the other, and returns every unmarked cell to
+
+370
+00:19:00.353 --> 00:19:01.823
+the free list.
+
+371
+00:19:01.753 --> 00:19:05.343
+A copying collector avoids looking at every cell.
+
+372
+00:19:05.393 --> 00:19:08.943
+Memory is split into a working half and a free half.
+
+373
+00:19:08.873 --> 00:19:12.463
+When the working half fills up, the reachable cells are copied,
+
+374
+00:19:12.393 --> 00:19:14.863
+side by side, into the free half,
+
+375
+00:19:14.753 --> 00:19:17.103
+and the two halves swap roles.
+
+376
+00:19:17.033 --> 00:19:21.343
+It touches only the reachable cells, and works especially well with virtual
+
+377
+00:19:21.273 --> 00:19:22.063
+memory.
+
+378
+00:19:23.967 --> 00:19:28.437
+Scheme was created by Steele and Sussman in nineteen seventy-five:
+
+379
+00:19:28.327 --> 00:19:31.797
+a lexically scoped Lisp with first-class functions.
+
+380
+00:19:31.967 --> 00:19:36.837
+Dialects spread, until a single standard was defined in nineteen eighty-six,
+
+381
+00:19:36.727 --> 00:19:40.837
+the Revised Report, with a fourth revision in nineteen ninety-one,
+
+382
+00:19:40.767 --> 00:19:42.117
+and more since.
+
+383
+00:19:42.287 --> 00:19:45.957
+Abelson and Sussman, and Friedman, Wand and Haynes,
+
+384
+00:19:45.887 --> 00:19:48.437
+teach programming concepts with Scheme.
+
+385
+00:19:48.933 --> 00:19:52.283
+So: in Lisp, everything is a list,
+
+386
+00:19:52.213 --> 00:19:54.283
+and once it's quoted, it's data.
+
+387
+00:19:54.693 --> 00:19:58.843
+Car and could-er take lists apart, cons builds them,
+
+388
+00:19:58.773 --> 00:20:01.163
+and map and its friends do the rest.
+
+389
+00:20:01.093 --> 00:20:04.683
+The differentiator is a function from lists to lists,
+
+390
+00:20:04.613 --> 00:20:06.923
+and its own code is a list too.
+
+391
+00:20:06.933 --> 00:20:10.763
+Underneath, each cons is a cell, and the collector takes back the
+
+392
+00:20:10.693 --> 00:20:12.603
+cells that nothing points to.
+

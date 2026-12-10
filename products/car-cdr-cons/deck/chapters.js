@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"Talking to Scheme","t":112.43},{"name":"The structure of lists","t":356.77},{"name":"List manipulation","t":496.03},{"name":"Differentiation","t":710.97},{"name":"Simplification","t":848.9},{"name":"Lists in memory","t":984.7},{"name":"Close","t":1162.37}];

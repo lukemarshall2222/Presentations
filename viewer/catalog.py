@@ -409,6 +409,8 @@ CATEGORIES: list[Category] = [
                     [V("turn-and-sew", "Turn and Sew", "Little Quilt (values, turn and sew, expressions, functions, let and val); types as values and operations, products, lists and functions; ML types and datatypes; recursion; innermost vs outermost evaluation and short circuits; lexical scope; type inference, structural equivalence, overloading, coercion, polymorphism (rendered video)", "turn-and-sew")]),
             Chapter("ch9", "Chapter 9", "Functional programming in a typed language",
                     [V("typed-and-sewn", "Typed and Sewn", "ML lists, append and reverse, winding and unwinding; declaring functions by cases and patterns; map, remove_if, reduce, anonymous functions; type inference and parametric polymorphism; datatypes, trees, symbolic differentiation; exceptions and handlers; Little Quilt implemented in ML (rendered video)", "typed-and-sewn")]),
+            Chapter("ch10", "Chapter 10", "Functional programming with lists",
+                    [V("car-cdr-cons", "Car, Cdr, Cons", "Scheme: prefix expressions, define and lambda, if and cond, let and let*, quoting; lists as trees, car, cdr, cons, dotted pairs; length, append, flatten, map, association lists; a symbolic differentiator and simplifier; cons cells, eq? vs equal?, free lists, reference counts, mark-sweep and copying collectors (rendered video)", "car-cdr-cons")]),
         ],
     ),
     Category(
