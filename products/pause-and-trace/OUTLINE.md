@@ -1965,6 +1965,211 @@ The storyboard is `part2/storyboard/index.html`: 38 scenes in 7 chapters, 209 st
 
 ---
 
+## Storyboard notes, Part 3: *Loops, Continuations and Search* (2026-12-10)
+
+The storyboard is `part3/storyboard/index.html`: 38 scenes in 11 chapters, with 235 stills. Each still is a frame of the video itself: one per narration cue, plus each scene's end state.
+
+| Estimate | Running time |
+|---|---|
+| Script-based, at 14.3 characters a second (runs fast) | 16:55 |
+| Real, at eleven_v4's measured 12.3 characters a second | about 17:50 |
+
+The real estimate is made up of:
+- 11,971 characters of narration, about 16:13;
+- 14 pauses of 4 s;
+- about 0.65 s per scene;
+- 10 bumpers.
+
+The Remotion project is `part3/video/`, copied from the Part 1 series kit. Its `node_modules` is an APFS clone. `src/series.tsx` is unchanged from Part 1.
+
+### Chapters
+The bumpers and the pill show *Problem k of 9*, then ✓ *Recap*.
+
+| Chapter | Contents |
+|---|---|
+| 0 | Intro |
+| 1 | Toolkit F, Problem 1 |
+| 2 | Toolkit G, Problem 2 |
+| 3 | Problem 3 |
+| 4 | Problem 4 |
+| 5 | Toolkit H, Problem 5 |
+| 6 | Problem 6 |
+| 7 | Toolkit I, Problem 7 |
+| 8 | Problem 8 |
+| 9 | Problem 9 |
+| 10 | Recap |
+
+Each Toolkit card opens the chapter of the first problem that needs it, as in Part 1.
+
+### Narration
+- **Where it lives.** `video/src/script/p3a.mjs` and `p3b.mjs`, with `{cue}` marks. Each of the 14 question scenes ends `{try} … <gap 4>`.
+  - "Pause the video and try it" is said only on the first question. The other cues are "Your turn." or "Try it.".
+- **Takeaway banners (R5) are shown, not read**, as in Part 1.
+- **Length.** The outline's narration, as drafted, was 12,313 characters, about 18:30 at the real rate with pauses and gaps. It was tightened to 11,971. No point was dropped. The cuts were:
+  - Toolkit G's wording;
+  - Problem 1's question;
+  - S0105's opening sentence;
+  - S0206's "that's quadratic";
+  - S0402's last two sentences;
+  - the restatement in S0602;
+  - S0802's test sentence;
+  - wording in S0902 and S0903.
+  
+  At about 17:50 the part is near the outline's ~17 min and well under the 22-minute split threshold in Appendix D.1.
+- **Lexicon.** The comment at the top of `script.mjs` lists the spoken forms: "the CPS append", "sumtree C P S", "s l / s r", "is-even-length", "adds-to", "N P complete". "fn" is never spoken.
+
+### Every value is computed
+- **`video/src/prolog.ts`** is the Logic Plus Control engine (`ask`, `trace`), with Part 3's programs taken from `check/prolog_check.py` character for character: `LIB`, `EVEN`, `ADDSTO`, `CLIQUE`, `COLOR1`, `COLOR2` and `G`. Every Prolog answer, candidate and `false.` on screen comes from it:
+  - the XV.1 pattern unifications;
+  - `isEvenLength` on its five arguments;
+  - `addsto`'s four answers, then `false.`;
+  - the six size-2 candidates from `sublist` and which pass `connected`;
+  - `clique` for K = 2, 3, 4, `[1,2,3]` and `[2,1,3]`;
+  - all 81 colourings from `assign` in generation order, and which pass `good`;
+  - both colouring programs on 3 and 2 colours;
+  - the forward-order variant (it starts `(1,red),(2,blue)`);
+  - Toolkit I's `p(X), X > 1`;
+  - the recap's `lesson(L)`.
+  
+  The Problem 8 and 9 question cards print their example replies from the engine too.
+- **`video/src/model.ts`:**
+
+  | Model | What it gives |
+  |---|---|
+  | `loopTrace` | Problem 1's loop, with the invariant and variant asserted on every pass. The `f(3,5)` trace is `(3,5,1,0) (2,4,1,3) (2,2,2,3) (2,1,4,3) (1,0,4,11)`. |
+  | `cpsCosts` | Instrumented CPS reverse and `rev`. For n = 10: 55 cons cells and 55 closures, against 10 and 0. |
+  | `appendBrigade` | `append [1,2] [3]` in CPS. The values handed along are `[3]`, `[2,3]`, `[1,2,3]`. |
+  | `fibc` | The corrected definition: `fib 10 = 89`. It agrees with plain fib on 0–15; JavaScript's stack limits the range. |
+  | `sumtreeCps` | Records the to-do list (continuations made and called) on the example tree. Both versions give 10. |
+  | `eagerFactCalls` | `fact 2` with an eager `cond`: calls 2, 1, 0, −1, −2, … until the stack runs out. The thunk fix gives `fact 2 = 2`. |
+  | `unify` | A port of `check/mgu.py`, with the occurs check. It logs its steps; Problem 6's column 1 prints that log. Results: XVI.1's mgu and instances; XVI.2 a clash of `g(a)` with `h(a)`; XVI.3 and XV.2 fail the occurs check. |
+  | `PRUNE` | For each of the 81 cells, the depth at which the pruned generator rejects it. The survivors are checked to be exactly COLOR2's six answers, in order. |
+
+- **`video/check/model-test.ts`** checks all of these against the results `check/semantics_check.py`, `mgu.py`, `prolog_check.py` and `ml/answers.ml` assert: 40/40. Run it with `npx esbuild check/model-test.ts --bundle --platform=node | node`.
+- **Code listings** are the outline's checked code character for character: the loop program, appendc/reversec, fibc, rev, sumtree, sumtree_cps, cond/fact, and the four Prolog programs.
+
+### Heavy effects, as placed (each once, one meaning)
+
+| Effect | Scene | Meaning |
+|---|---|---|
+| `longShadows` | S0206 | The 55 closure blocks cast long shadows: the hidden cost the heap carries. `rev`'s row casts none. |
+| `roughenEdges` | S0402 | The far end of the chain of `cond` boxes frays, ending in *stack exhausted*. |
+| `blur` | S0503 | The three `_` slots of `[_,_,_]`: anything goes. |
+| `linearProgressiveBlur` | S0505 | `f(f(f(…` trails off: a term that never ends. |
+| `lines` | S0802 | The ruled sheet of sublist's candidates. |
+| `venetianBlinds` | S0903 | Pruned bands of the 81-cell grid shut: a whole row, then bands of three, then single cells, by the depth at which the partial colouring fails. |
+
+- **`longShadows`.** A dark shadow on the navy background barely shows, so the blocks sit on a mid-tone heap panel that is outside the effect, and the shadow falls on it.
+- **`lines`.** The pattern is masked to a cream sheet: 2 px rules every 52 px.
+
+### Changes from the per-slide animations
+
+**Chapters 0–1**
+- **S0001.** The two halves are labelled *by hand* and *left to Prolog*. The four-step strip is four pills joined by `;`, as statements in sequence; Part 1 used memory cells.
+- **S0101.** The rule bar's conclusion assembles in three pieces: `{ P }` (its P travels down from the premise), ` while E do S `, and `{ P and not E }`.
+- **S0103.** The start and the exit are two copies of the invariant, one above the other.
+  - On the start copy, `1` and `0` drop from the assignment line into x and y.
+  - On the exit copy, `f(v, w)` greys, becomes `0`, and the left side collapses onto `y`.
+- **S0104.** The derivation line `f(v, w) = f(v, w/2) · v` (and the odd one) is written under each column's rewrite. The ghost of the old `v` is a dashed box with an *old v* tag over `y := y + v * x`.
+- **S0105.**
+  - The trace table labels each pass with the `w` it tested (*5 odd*, *4 even*, …).
+  - The listing lights the branch each pass takes.
+  - The assertions are grey italics drawn over the listing, because `paintCode` doesn't dim Pascal braces and `series.tsx` stays unchanged.
+
+**Chapter 2**
+- **S0201.** The demo's folded form is shown as `appendc l1 l2 (fn r => k (x :: r))`. The identity slides into a dashed `k` slot in `append l1 l2 = appendc l1 l2 _`.
+- **S0203.** The append narration is reordered: the continuation first, then "when the list runs out, call k on l". The figures join before the value is handed down them, as the animation needs.
+  - The figures carry `2 :: _` and `1 :: _`. A figure steps aside once it has passed its value on.
+  - *k called last* and *tail call ✓* tags mark the listing on "Now every call is a tail call".
+- **S0204.** Added the spoken "Fib of ten comes out eighty-nine" for the R4 box.
+- **S0206.** The R4 box says only *rev is more efficient*; the narration gives the reason.
+
+**Chapters 3–4**
+- **S0302.** The column of unfinished sums comes from a walk of the plain recursion on the example tree. It shows four snapshots, up to node 4's `4 + □ + sumtree r` under `2 + 0 + □`. The hole is drawn as a box, not the `□` glyph.
+- **S0304.**
+  - The two kinds of entry are listed under the code as the narration names them.
+  - The run over the tree (16 events: entries added, then ticked with their values) plays from "Left first, then right" to the end of the scene.
+  - The node being worked on lights gold; finished nodes turn green.
+- **S0306.** The returning to-do entry first reads *the first continuation: ?*. It changes to *nothing left: return it*, then turns into `fn x => x`.
+- **S0402.** The chain is computed from `eagerFactCalls`. The `if` panel shows `if 0 = 0`, with its *then 1* open and its *else 0 * fact ~1* hatched shut. The fix is a listing titled *the fix: delay the branches*, with `fact 2 = 2` from the model.
+
+**Chapters 5–6**
+- **S0501.** The two trees, `f(X, b)` and `f(a, Y)`, use the mgu the model computes.
+- **S0503.**
+  - Every example's ✓ or ✗ comes from the engine.
+  - (a) also shows `[]` ✓ and `[a]` ✗.
+  - The tail slot of (c) is drawn soft with a dashed border, not with a second effect.
+  - `Z = c` is printed from the engine's answer.
+- **S0507.** The two clause heads are shapes at the end of three lanes. Lane 1's `[]` slides into the `[]` head. A results pane runs all five arguments, including `[a,b,c,d]` (true), from the engine.
+- **S0602.** Column 1's equation is set on two lines. The cycle's thumbnail is a static row of `g(` (Y = g(g(Y))), labelled *as with f(X) = X: a term that never ends*. The effect isn't re-run.
+
+**Chapters 7–8**
+- **S0701.** The demo program is `p(1). p(2). p(3).` with `?- p(X), X > 1.` On "backs up", the pin moves from `p(1)` (X = 1 fails) to `p(2)`.
+- **S0703.** Before the answers, one take of tile 1 demonstrates the choice. For each answer, the take/skip path replays from its cue.
+- **S0801, S0802.** The out-of-order example uses K = 3, as Appendix A.2.5 requires. S0802's answers pane is small (18 px), to fit above the banner.
+
+**Chapters 9–10**
+- **S0902.** Each of the 81 cells shows four dots in node order (1 top left … 4 bottom right, the same places as in the small graph). The six answers print on "That gives this exact order", not on "good checks every node"; the test's lighting happens on "good".
+- **S1001.** The lessons come from a `lesson/1` program run on the engine, ending with `false.`
+
+### Source and outline errors
+These are handled as the outline says:
+- **`fib`:** pointed out openly, then fixed.
+- **XVII's missing `[3,2]`:** the card shows three answers and `…`; the work shows four, then `false.`, with the note.
+- **XVIII's query:** uses K = 3.
+- **XIX's answer order:** matches the generate-and-test program as checked.
+- **`isEvenLength`:** used throughout.
+- **"palate":** said as *colours*.
+
+I found no new errors.
+
+### Pitfalls found
+- **`Listing` strips a leading or trailing line that is blank.** A blank placeholder line at the start or end shifts every line. Use `'​'`, which `\s` doesn't match, as a placeholder.
+- **JavaScript has no tail calls,** so CPS fib overflows Node's stack around n = 20. The model checks 0–15.
+- **`longShadows` needs a lighter surface** under the shapes to show on this palette.
+- **`venetianBlinds` on many scattered bands** is cheapest as one `Fx` per depth, holding only the shutter rectangles.
+
+## Video notes, Part 3 (2026-12-10)
+
+The final video is `part3/out/pause-and-trace-3.mp4`: 16:45, 1920×1080, 30 fps, with AAC audio.
+- **Narration:** eleven_v4 with the Clyde voice, 16:04 across 38 scenes. The voice ran at about 12.4 characters a second (11,971 characters in 964 s), close to the 12.3 assumed.
+- **Sidecars:**
+  - `out/chapters.txt`;
+  - `out/pause-and-trace-3.srt` (310 cues);
+  - `out/thumbnail.png`;
+  - `deck/`: index.html titled *Pause and Trace: Loops, Continuations and Search*, chapters.js, video.json, captions.vtt, thumb.jpg, and video.mp4 as a hard link.
+
+| Starts | Chapter |
+|---|---|
+| 0:00 | Intro |
+| 0:32 | A loop from an invariant |
+| 3:11 | Tail calls by continuations |
+| 6:04 | Summing a tree with a continuation |
+| 7:51 | A conditional that isn't one |
+| 8:52 | What a pattern demands |
+| 11:18 | Three unification problems |
+| 12:22 | Subsets that add up |
+| 13:42 | Cliques by generate and test |
+| 14:42 | Colouring a graph |
+| 16:11 | Nine problems, nine lessons |
+
+### Checks
+- **STT check.** It flagged 3 of 38 scenes, at similarity 0.84–0.89; all three are false alarms, so no fixes were needed:
+  - S0105: the transcriber wrote the numbers as digits;
+  - S0303: it wrote "sumtree C P S" as `sum_tree_cps`;
+  - S0901: US spellings of colour.
+- **After voicing.** The storyboard was restilled with the real timing; it now reads "16:45 as voiced". Every scene's end state is still right, so no post-voicing fixes were needed.
+- **The MP4.** I checked frames from the render itself:
+  - all 14 countdowns: the ring is the only thing moving, and nothing shows the answer;
+  - all 38 end frames;
+  - mid-effect frames for longShadows, roughenEdges, blur, linearProgressiveBlur, lines and venetianBlinds.
+
+### Pitfalls
+- One stills run failed partway: the bundle's temp folder disappeared (a 404 on index.html), presumably while other renders were running. Rerunning the missing scenes fixed it.
+- Rendered with `--concurrency=3` on a busy machine; it finished on the first try.
+
+---
+
 ## Appendix A: Checks, and corrections
 
 ### A.1 Machine checks (`check/run_all.py`: 133/133 pass)

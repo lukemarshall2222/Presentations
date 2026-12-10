@@ -442,7 +442,8 @@ CATEGORIES: list[Category] = [
                      V("functors-do-the-linking", "Functors Do the Linking", "Abstractions and opaque signatures; functors; the modules system in practice: sharing and separate building; talking to the world with streams (rendered video, part 5 of 5)", "standard-issue/part5")]),
             Chapter("problems", "Topic", "Worked problems: scope, types, continuations and search", [],
                     [V("names-cells-and-frames", "Names, Cells and Frames", "Worked problems: parameter passing, static and dynamic scope, frames that outlive their calls, what pointers break, aliases (rendered video, part 1 of 3)", "pause-and-trace/part1"),
-                     V("what-types-promise", "What Types Promise", "Worked problems: type safety, when two types are the same, principal types, the type of accumulate, a list that holds anything (rendered video, part 2 of 3)", "pause-and-trace/part2")]),
+                     V("what-types-promise", "What Types Promise", "Worked problems: type safety, when two types are the same, principal types, the type of accumulate, a list that holds anything (rendered video, part 2 of 3)", "pause-and-trace/part2"),
+                     V("loops-continuations-and-search", "Loops, Continuations and Search", "Worked problems: a loop from an invariant, tail calls by continuations, summing a tree with a continuation, Prolog patterns, lists and search (rendered video, part 3 of 3)", "pause-and-trace/part3")]),
         ],
     ),
     # pl-readings: end
