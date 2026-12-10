@@ -1,0 +1,1117 @@
+WEBVTT
+
+1
+00:00:00.080 --> 00:00:03.590
+Twelve problems on functions of several variables:
+
+2
+00:00:03.440 --> 00:00:06.310
+matrices, level sets, and maps.
+
+3
+00:00:06.160 --> 00:00:08.657
+For each one, I'll read the question,
+
+4
+00:00:08.507 --> 00:00:10.790
+then give you four seconds of quiet.
+
+5
+00:00:10.640 --> 00:00:13.670
+That's your cue to pause the video and work it out.
+
+6
+00:00:13.520 --> 00:00:15.270
+Then we'll go through it together.
+
+7
+00:00:15.699 --> 00:00:17.689
+Here's the first toolkit.
+
+8
+00:00:17.539 --> 00:00:21.049
+A linear function respects scaling and adding.
+
+9
+00:00:20.899 --> 00:00:24.289
+One with a single output is a dot product with a fixed
+
+10
+00:00:24.139 --> 00:00:25.609
+vector C.
+
+11
+00:00:25.459 --> 00:00:29.049
+One with m outputs is a matrix times X,
+
+12
+00:00:28.899 --> 00:00:33.289
+and row k of the matrix holds the coefficients of output k.
+
+13
+00:00:33.139 --> 00:00:36.089
+And every X is built from the standard vectors,
+
+14
+00:00:35.939 --> 00:00:37.849
+E one to E n.
+
+15
+00:00:37.699 --> 00:00:39.369
+We'll keep these in the corner.
+
+16
+00:00:39.799 --> 00:00:41.469
+Problem one.
+
+17
+00:00:41.319 --> 00:00:43.949
+Here are seven linear functions.
+
+18
+00:00:43.799 --> 00:00:47.389
+Write each one as a dot product with a vector C,
+
+19
+00:00:47.239 --> 00:00:50.589
+or as a matrix C times X.
+
+20
+00:00:50.439 --> 00:00:53.309
+Watch how many inputs each one takes.
+
+21
+00:00:53.159 --> 00:00:55.949
+Pause the video and try it.
+
+22
+00:00:59.533 --> 00:01:01.443
+Read off the coefficients.
+
+23
+00:01:01.453 --> 00:01:04.483
+In a, C is one, two.
+
+24
+00:01:04.333 --> 00:01:07.683
+In b, there's a third input that never appears,
+
+25
+00:01:07.533 --> 00:01:11.283
+so its coefficient is zero: C is one,
+
+26
+00:01:11.133 --> 00:01:12.643
+two, zero.
+
+27
+00:01:12.493 --> 00:01:15.523
+In c, each output gives a row:
+
+28
+00:01:15.373 --> 00:01:18.163
+one, zero, then one, two.
+
+29
+00:01:18.013 --> 00:01:21.123
+And d is the same, with a column of zeros for x
+
+30
+00:01:20.973 --> 00:01:21.763
+three.
+
+31
+00:01:22.198 --> 00:01:26.908
+For e, put each output's coefficients in input order.
+
+32
+00:01:26.758 --> 00:01:30.268
+The third output, x two plus five x one,
+
+33
+00:01:30.118 --> 00:01:33.148
+becomes five, one, zero, zero.
+
+34
+00:01:32.998 --> 00:01:35.868
+f has five outputs and two inputs,
+
+35
+00:01:35.718 --> 00:01:38.428
+so its matrix is five by two.
+
+36
+00:01:38.278 --> 00:01:41.868
+And g takes five inputs but uses only two,
+
+37
+00:01:41.718 --> 00:01:45.228
+so it's the same matrix with three columns of zeros.
+
+38
+00:01:45.078 --> 00:01:48.108
+One row per output, one column per input.
+
+39
+00:01:48.531 --> 00:01:50.201
+Problem two.
+
+40
+00:01:50.051 --> 00:01:54.361
+The plane z equals two x plus three y is the zero
+
+41
+00:01:54.211 --> 00:01:58.281
+level set of some linear function from R three to R.
+
+42
+00:01:58.131 --> 00:01:59.641
+Find one.
+
+43
+00:01:59.491 --> 00:02:01.001
+Your turn.
+
+44
+00:02:04.831 --> 00:02:10.821
+Bring z across: two x plus three y minus z equals zero.
+
+45
+00:02:10.671 --> 00:02:14.981
+So ell is two x plus three y minus z,
+
+46
+00:02:14.831 --> 00:02:18.501
+a dot product with two, three, minus one.
+
+47
+00:02:18.351 --> 00:02:20.981
+Any nonzero multiple works as well.
+
+48
+00:02:20.831 --> 00:02:24.181
+And that vector C sticks straight out of the plane.
+
+49
+00:02:24.031 --> 00:02:27.861
+A plane through the origin is where some dot product is zero.
+
+50
+00:02:28.297 --> 00:02:30.047
+Problem three.
+
+51
+00:02:29.897 --> 00:02:33.807
+Show that a linear function's output is a combination of the columns
+
+52
+00:02:33.657 --> 00:02:37.887
+of its matrix, with the entries of X as the coefficients.
+
+53
+00:02:37.817 --> 00:02:39.407
+Try it.
+
+54
+00:02:42.997 --> 00:02:47.067
+Write X with the standard vectors, and use linearity:
+
+55
+00:02:46.997 --> 00:02:50.627
+L of X is x one times L of E one,
+
+56
+00:02:50.477 --> 00:02:54.027
+plus and so on, up to x n times L of E
+
+57
+00:02:53.877 --> 00:02:54.747
+n.
+
+58
+00:02:54.597 --> 00:02:58.427
+And the matrix times E j is just column j.
+
+59
+00:02:58.277 --> 00:03:02.507
+So the output is the columns, weighted by the entries of X.
+
+60
+00:03:02.357 --> 00:03:06.107
+A quick example: four of the first column plus five of the
+
+61
+00:03:05.957 --> 00:03:11.387
+second gives fourteen, five, twelve, the same as working row by row.
+
+62
+00:03:11.237 --> 00:03:14.107
+A matrix times X is its columns,
+
+63
+00:03:13.957 --> 00:03:16.107
+mixed in the amounts X gives.
+
+64
+00:03:16.527 --> 00:03:18.437
+The second toolkit.
+
+65
+00:03:18.447 --> 00:03:22.437
+The c level set of f is every point where f equals
+
+66
+00:03:22.287 --> 00:03:24.997
+c, and it can be empty.
+
+67
+00:03:24.847 --> 00:03:29.237
+If no domain is given, it's wherever the formula makes sense.
+
+68
+00:03:29.087 --> 00:03:32.517
+Points at a fixed distance from the origin make two points on
+
+69
+00:03:32.367 --> 00:03:34.757
+a line, a circle in the plane,
+
+70
+00:03:34.607 --> 00:03:36.597
+and a sphere in space.
+
+71
+00:03:36.447 --> 00:03:38.717
+And level sets drawn on the floor,
+
+72
+00:03:38.567 --> 00:03:41.917
+then lifted to height c, sketch the graph.
+
+73
+00:03:41.767 --> 00:03:43.397
+Into the corner they go.
+
+74
+00:03:43.827 --> 00:03:44.937
+Problem four.
+
+75
+00:03:44.787 --> 00:03:49.417
+f is the length of X squared inside the unit ball,
+
+76
+00:03:49.267 --> 00:03:51.417
+and zero outside it.
+
+77
+00:03:51.267 --> 00:03:54.337
+Describe its level sets when X is a number,
+
+78
+00:03:54.187 --> 00:03:58.057
+a point in R three, and a point in R five.
+
+79
+00:03:57.907 --> 00:03:59.497
+Your turn.
+
+80
+00:04:03.260 --> 00:04:08.050
+Inside the ball, f runs from zero up to just below one.
+
+81
+00:04:07.900 --> 00:04:10.330
+The zero level set is the origin,
+
+82
+00:04:10.180 --> 00:04:13.090
+plus everything at distance one or more.
+
+83
+00:04:12.940 --> 00:04:17.010
+For c between zero and one, the level set is all X
+
+84
+00:04:16.860 --> 00:04:20.210
+at distance root c: two points on the line,
+
+85
+00:04:20.060 --> 00:04:23.970
+a sphere in R three, and a sphere in R five.
+
+86
+00:04:23.820 --> 00:04:26.730
+Every other c, even c equals one,
+
+87
+00:04:26.580 --> 00:04:28.290
+gives the empty set.
+
+88
+00:04:28.140 --> 00:04:31.130
+The same formula gives points or spheres;
+
+89
+00:04:30.980 --> 00:04:32.770
+only the dimension changes.
+
+90
+00:04:33.193 --> 00:04:34.943
+Problem five.
+
+91
+00:04:34.793 --> 00:04:38.303
+Three functions on the plane, and the level sets zero,
+
+92
+00:04:38.153 --> 00:04:40.303
+one and two of each.
+
+93
+00:04:40.153 --> 00:04:41.903
+One of them is empty.
+
+94
+00:04:41.753 --> 00:04:42.783
+Which?
+
+95
+00:04:42.633 --> 00:04:44.223
+Try it.
+
+96
+00:04:47.792 --> 00:04:52.062
+For x squared plus y squared, the level sets are the origin,
+
+97
+00:04:51.912 --> 00:04:55.702
+the unit circle, and the circle of radius root two.
+
+98
+00:04:55.552 --> 00:04:58.902
+For the square root, the radii are just c:
+
+99
+00:04:58.752 --> 00:05:02.022
+the origin, then one, then two.
+
+100
+00:05:01.872 --> 00:05:04.582
+For one over x squared plus y squared,
+
+101
+00:05:04.432 --> 00:05:08.102
+c equals zero is empty, because a fraction with a one on
+
+102
+00:05:07.952 --> 00:05:09.942
+top is never zero.
+
+103
+00:05:09.792 --> 00:05:13.302
+Then the unit circle, and the circle of radius one over root
+
+104
+00:05:13.152 --> 00:05:14.262
+two.
+
+105
+00:05:14.112 --> 00:05:18.742
+All circles about the origin; the formula decides which radius goes with
+
+106
+00:05:18.592 --> 00:05:19.622
+which c.
+
+107
+00:05:20.059 --> 00:05:21.809
+Problem six.
+
+108
+00:05:21.659 --> 00:05:25.329
+Now in space: the level sets one half,
+
+109
+00:05:25.179 --> 00:05:28.129
+one and two of four functions.
+
+110
+00:05:27.979 --> 00:05:32.369
+The last is U dot X, for a unit vector U.
+
+111
+00:05:32.219 --> 00:05:36.689
+Hint: split X into a piece along U and a piece perpendicular
+
+112
+00:05:36.539 --> 00:05:37.569
+to it.
+
+113
+00:05:37.419 --> 00:05:39.009
+Your turn.
+
+114
+00:05:42.859 --> 00:05:46.129
+The first three are spheres about the origin.
+
+115
+00:05:45.979 --> 00:05:49.969
+Length squared equals c gives radius root c.
+
+116
+00:05:49.819 --> 00:05:52.849
+Length equals c gives radius c.
+
+117
+00:05:52.699 --> 00:05:57.009
+And one over length squared equals c gives radius one over root
+
+118
+00:05:56.859 --> 00:06:00.449
+c, so the spheres shrink as c grows.
+
+119
+00:06:00.892 --> 00:06:03.882
+Now split X into a times U,
+
+120
+00:06:03.732 --> 00:06:05.922
+plus a perpendicular V.
+
+121
+00:06:05.772 --> 00:06:08.882
+Then U dot X is just a.
+
+122
+00:06:08.732 --> 00:06:12.122
+So the level set c is every point c U,
+
+123
+00:06:11.972 --> 00:06:14.482
+plus something perpendicular to U.
+
+124
+00:06:14.332 --> 00:06:18.242
+That's the plane through c U, at right angles to U.
+
+125
+00:06:18.092 --> 00:06:22.402
+For one half, one and two, three parallel planes.
+
+126
+00:06:22.252 --> 00:06:27.522
+Functions of distance give spheres; a dot product gives parallel planes.
+
+127
+00:06:27.958 --> 00:06:29.708
+Problem seven.
+
+128
+00:06:29.558 --> 00:06:32.588
+F of X is X over its length,
+
+129
+00:06:32.438 --> 00:06:36.388
+and G is minus X over its length cubed.
+
+130
+00:06:36.238 --> 00:06:38.748
+Let f and g be their lengths.
+
+131
+00:06:38.598 --> 00:06:41.388
+Describe the level sets f equals one,
+
+132
+00:06:41.238 --> 00:06:44.668
+and g equals one, two and four.
+
+133
+00:06:44.518 --> 00:06:46.668
+Is f ever two?
+
+134
+00:06:46.518 --> 00:06:48.108
+Try it.
+
+135
+00:06:51.691 --> 00:06:54.641
+F is X divided by its own length,
+
+136
+00:06:54.491 --> 00:06:58.801
+so it always has length one: the level set f equals one
+
+137
+00:06:58.651 --> 00:07:03.281
+is everything but the origin, and f is never two.
+
+138
+00:07:03.211 --> 00:07:06.721
+G has length one over the length of X squared.
+
+139
+00:07:06.571 --> 00:07:11.121
+So g equals one, two and four are spheres of radius one,
+
+140
+00:07:10.971 --> 00:07:13.921
+one over root two, and one half.
+
+141
+00:07:13.771 --> 00:07:18.481
+F only points; G points, and weakens with the square of the
+
+142
+00:07:18.331 --> 00:07:18.801
+distance.
+
+143
+00:07:19.224 --> 00:07:20.894
+Problem eight.
+
+144
+00:07:20.744 --> 00:07:23.894
+f is x squared minus y squared,
+
+145
+00:07:23.744 --> 00:07:26.494
+over x squared plus y squared.
+
+146
+00:07:26.344 --> 00:07:31.294
+Find its level sets, looking only at points where y isn't zero.
+
+147
+00:07:31.144 --> 00:07:34.894
+Hint: divide top and bottom by y squared.
+
+148
+00:07:34.744 --> 00:07:36.334
+Your turn.
+
+149
+00:07:40.091 --> 00:07:43.121
+Write m for x over y.
+
+150
+00:07:42.971 --> 00:07:47.201
+Then m squared minus one, over m squared plus one,
+
+151
+00:07:47.051 --> 00:07:48.321
+is c.
+
+152
+00:07:48.171 --> 00:07:51.001
+So m squared is one plus c,
+
+153
+00:07:50.851 --> 00:07:54.161
+over one minus c, and that can't be negative,
+
+154
+00:07:54.011 --> 00:07:57.841
+so c is at least minus one and less than one.
+
+155
+00:07:57.691 --> 00:08:01.201
+So each level set is a pair of lines through the origin,
+
+156
+00:08:01.051 --> 00:08:03.121
+with the origin taken out.
+
+157
+00:08:02.971 --> 00:08:07.121
+c equals zero gives x equals plus or minus y,
+
+158
+00:08:06.971 --> 00:08:10.481
+and c equals minus one gives the y axis.
+
+159
+00:08:10.331 --> 00:08:12.881
+c equals one would be the x axis,
+
+160
+00:08:12.731 --> 00:08:16.641
+which we left out, and anything beyond one is empty.
+
+161
+00:08:16.491 --> 00:08:20.001
+Every value from minus one up to one is taken,
+
+162
+00:08:19.851 --> 00:08:22.401
+on lines that run right up to the origin.
+
+163
+00:08:22.824 --> 00:08:24.974
+The last toolkit.
+
+164
+00:08:25.064 --> 00:08:27.774
+A function sends a set to its image,
+
+165
+00:08:27.624 --> 00:08:31.134
+and composites apply one function after another.
+
+166
+00:08:30.984 --> 00:08:35.054
+The point at angle theta on the unit circle is cos theta,
+
+167
+00:08:34.904 --> 00:08:36.374
+sin theta.
+
+168
+00:08:36.224 --> 00:08:40.334
+The length of a sum, squared, expands like a square.
+
+169
+00:08:40.184 --> 00:08:44.214
+And Taylor's theorem in one variable stops at the first or second
+
+170
+00:08:44.064 --> 00:08:48.414
+derivative, evaluated somewhere between zero and u.
+
+171
+00:08:48.264 --> 00:08:49.614
+Into the corner.
+
+172
+00:08:50.057 --> 00:08:51.727
+Problem nine.
+
+173
+00:08:51.577 --> 00:08:56.127
+For each fixed theta, as t runs from zero to one,
+
+174
+00:08:55.977 --> 00:08:59.647
+F of t and theta runs out along the radius from the
+
+175
+00:08:59.497 --> 00:09:03.807
+origin to the point at angle theta on the unit circle.
+
+176
+00:09:03.657 --> 00:09:07.327
+Write a rule for F, and find the image of the rectangle
+
+177
+00:09:07.177 --> 00:09:11.727
+t from zero to one, theta from minus one to one.
+
+178
+00:09:11.577 --> 00:09:13.247
+Try it.
+
+179
+00:09:16.857 --> 00:09:19.887
+Go a fraction t of the way to cos theta,
+
+180
+00:09:19.737 --> 00:09:23.127
+sin theta: F is t cos theta,
+
+181
+00:09:22.977 --> 00:09:24.687
+t sin theta.
+
+182
+00:09:24.537 --> 00:09:29.167
+Theta from minus one to one sweeps the radii between those angles,
+
+183
+00:09:29.017 --> 00:09:31.887
+so the image is a slice of the unit disk,
+
+184
+00:09:31.737 --> 00:09:33.567
+two radians wide.
+
+185
+00:09:33.417 --> 00:09:36.487
+Each line of fixed theta becomes a radius,
+
+186
+00:09:36.337 --> 00:09:38.847
+each line of fixed t an arc,
+
+187
+00:09:38.697 --> 00:09:42.927
+and the whole edge t equals zero collapses to the origin.
+
+188
+00:09:42.777 --> 00:09:46.607
+This is the polar map: t is the distance out,
+
+189
+00:09:46.457 --> 00:09:48.207
+and theta is the angle.
+
+190
+00:09:48.623 --> 00:09:50.373
+Problem ten.
+
+191
+00:09:50.223 --> 00:09:54.853
+Stereographic projection S wraps the plane onto the unit sphere,
+
+192
+00:09:54.703 --> 00:09:59.493
+everything except the north pole, and S inverse unwraps it.
+
+193
+00:09:59.343 --> 00:10:02.133
+L sends x, y, z to x,
+
+194
+00:10:01.983 --> 00:10:03.813
+z, minus y.
+
+195
+00:10:03.663 --> 00:10:06.453
+Show that L keeps the sphere on itself,
+
+196
+00:10:06.303 --> 00:10:09.933
+so that S inverse after L after S is a map of
+
+197
+00:10:09.783 --> 00:10:11.093
+the plane.
+
+198
+00:10:10.943 --> 00:10:14.293
+Then: where does the right half-plane go?
+
+199
+00:10:14.143 --> 00:10:15.733
+Your turn.
+
+200
+00:10:19.489 --> 00:10:22.199
+The length of L of X, squared,
+
+201
+00:10:22.049 --> 00:10:25.719
+is x squared plus z squared plus y squared,
+
+202
+00:10:25.569 --> 00:10:27.239
+the same as before.
+
+203
+00:10:27.089 --> 00:10:29.919
+So L turns the sphere onto itself,
+
+204
+00:10:29.769 --> 00:10:32.439
+a quarter turn about the x axis.
+
+205
+00:10:32.289 --> 00:10:34.919
+Wrap a point onto the sphere, turn it,
+
+206
+00:10:34.769 --> 00:10:37.319
+and unwrap it, and you're back in the plane.
+
+207
+00:10:37.788 --> 00:10:40.338
+Follow just the first coordinate.
+
+208
+00:10:40.188 --> 00:10:43.218
+S makes it two x over something positive,
+
+209
+00:10:43.068 --> 00:10:45.378
+so it has the sign of x.
+
+210
+00:10:45.228 --> 00:10:47.138
+L leaves it alone.
+
+211
+00:10:46.988 --> 00:10:50.658
+And S inverse divides by one minus s three,
+
+212
+00:10:50.508 --> 00:10:51.938
+which is positive.
+
+213
+00:10:51.788 --> 00:10:55.218
+So the sign of x survives all three steps:
+
+214
+00:10:55.068 --> 00:10:58.098
+the right half-plane goes onto itself.
+
+215
+00:10:57.948 --> 00:11:00.578
+Not every region stays put, though.
+
+216
+00:11:00.428 --> 00:11:03.938
+Work out the whole formula, and the upper half-plane lands on the
+
+217
+00:11:03.788 --> 00:11:05.218
+unit disk.
+
+218
+00:11:05.068 --> 00:11:08.098
+Turning the sphere moves the plane in ways that are hard to
+
+219
+00:11:07.948 --> 00:11:09.698
+guess from the plane alone.
+
+220
+00:11:10.121 --> 00:11:11.951
+Problem eleven.
+
+221
+00:11:11.881 --> 00:11:14.351
+f is the length of X squared,
+
+222
+00:11:14.201 --> 00:11:15.951
+in R four.
+
+223
+00:11:15.881 --> 00:11:18.231
+g is the length of A squared,
+
+224
+00:11:18.081 --> 00:11:21.471
+plus two A dot X minus A.
+
+225
+00:11:21.321 --> 00:11:25.711
+Show that f minus g is exactly the length of U squared,
+
+226
+00:11:25.561 --> 00:11:29.671
+where U is X minus A, and that it's below ten to
+
+227
+00:11:29.521 --> 00:11:33.631
+the minus four when X is within a hundredth of A.
+
+228
+00:11:33.481 --> 00:11:35.151
+Try it.
+
+229
+00:11:38.721 --> 00:11:42.951
+X is A plus U, so f of X expands as the
+
+230
+00:11:42.801 --> 00:11:46.191
+length of A squared, plus two A dot U,
+
+231
+00:11:46.041 --> 00:11:48.151
+plus the length of U squared.
+
+232
+00:11:48.001 --> 00:11:50.871
+The first two terms are exactly g.
+
+233
+00:11:50.721 --> 00:11:53.671
+So the difference is the length of U squared.
+
+234
+00:11:53.521 --> 00:11:55.751
+If U is shorter than a hundredth,
+
+235
+00:11:55.601 --> 00:11:58.471
+its square is under ten to the minus four.
+
+236
+00:11:58.321 --> 00:12:02.151
+In one variable, that's a parabola and its tangent line:
+
+237
+00:12:02.001 --> 00:12:04.551
+the gap is the step squared.
+
+238
+00:12:04.401 --> 00:12:08.631
+g is the linear approximation, and its error shrinks like the square
+
+239
+00:12:08.481 --> 00:12:09.431
+of the step.
+
+240
+00:12:09.853 --> 00:12:12.883
+Problem twelve, the longest.
+
+241
+00:12:12.893 --> 00:12:17.763
+Gravity points along G of X, X over its length cubed.
+
+242
+00:12:17.613 --> 00:12:21.203
+Near a point A there are two linear approximations,
+
+243
+00:12:21.213 --> 00:12:23.603
+L one and L two.
+
+244
+00:12:23.453 --> 00:12:26.483
+Use Taylor's theorem on a squared plus u,
+
+245
+00:12:26.333 --> 00:12:28.403
+to the minus three halves.
+
+246
+00:12:28.253 --> 00:12:32.163
+Then turn that into two formulas for G of A plus U,
+
+247
+00:12:32.013 --> 00:12:35.043
+and sort the terms to see why L two is the better
+
+248
+00:12:34.893 --> 00:12:35.923
+one.
+
+249
+00:12:35.773 --> 00:12:37.363
+Your turn.
+
+250
+00:12:41.119 --> 00:12:43.749
+Call the function h of u.
+
+251
+00:12:43.599 --> 00:12:46.789
+At zero it's a to the minus three.
+
+252
+00:12:46.639 --> 00:12:49.909
+Its derivative brings down minus three halves,
+
+253
+00:12:49.759 --> 00:12:52.869
+and the second derivative fifteen quarters.
+
+254
+00:12:52.719 --> 00:12:57.109
+Taylor with the first derivative at theta one gives the first form.
+
+255
+00:12:56.959 --> 00:13:01.029
+Taylor with the second derivative at theta two gives the second,
+
+256
+00:13:00.879 --> 00:13:04.229
+and half of fifteen quarters is fifteen eighths.
+
+257
+00:13:04.652 --> 00:13:07.522
+The length of A plus U, squared,
+
+258
+00:13:07.372 --> 00:13:11.522
+is a squared plus u, if a is the length of A
+
+259
+00:13:11.372 --> 00:13:14.882
+and u is two A dot U plus the length of U
+
+260
+00:13:14.732 --> 00:13:15.962
+squared.
+
+261
+00:13:15.812 --> 00:13:19.242
+So G of A plus U is A plus U,
+
+262
+00:13:19.092 --> 00:13:20.722
+times h of u.
+
+263
+00:13:20.572 --> 00:13:23.922
+Put in the two Taylor forms, and you get two formulas.
+
+264
+00:13:24.351 --> 00:13:28.661
+In the first formula, a to the minus three times A plus
+
+265
+00:13:28.511 --> 00:13:31.821
+U is G of A plus L one,
+
+266
+00:13:31.671 --> 00:13:34.181
+and everything else carries a factor u,
+
+267
+00:13:34.031 --> 00:13:36.261
+which is about as big as U.
+
+268
+00:13:36.111 --> 00:13:39.381
+In the second, the term with two A dot U,
+
+269
+00:13:39.231 --> 00:13:43.381
+times A, is exactly the missing piece of L two,
+
+270
+00:13:43.231 --> 00:13:46.581
+and every term left over has U in it twice.
+
+271
+00:13:46.431 --> 00:13:49.221
+So L one's error is like the step,
+
+272
+00:13:49.071 --> 00:13:52.181
+and L two's is like the step squared.
+
+273
+00:13:52.031 --> 00:13:56.021
+Shrink the step ten times, and L two's error drops a hundred
+
+274
+00:13:55.871 --> 00:13:57.061
+times.
+
+275
+00:13:56.911 --> 00:14:00.381
+Keep one more Taylor term, and the error falls from the size
+
+276
+00:14:00.231 --> 00:14:02.181
+of the step to its square.
+
+277
+00:14:02.777 --> 00:14:04.367
+That's all twelve.
+
+278
+00:14:04.217 --> 00:14:07.367
+If one tripped you up, go back to its four seconds and
+
+279
+00:14:07.217 --> 00:14:09.647
+try it again before you watch the answer.

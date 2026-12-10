@@ -1,0 +1,1309 @@
+WEBVTT
+
+1
+00:00:00.080 --> 00:00:03.270
+Eighteen problems on functions of two vectors,
+
+2
+00:00:03.120 --> 00:00:06.070
+and on vectors with any number of entries.
+
+3
+00:00:05.920 --> 00:00:08.310
+For each one, I'll read the question,
+
+4
+00:00:08.160 --> 00:00:10.670
+then give you four seconds of quiet.
+
+5
+00:00:10.520 --> 00:00:13.710
+That's your cue to pause the video and work it out.
+
+6
+00:00:13.560 --> 00:00:15.350
+Then we'll go through it together.
+
+7
+00:00:15.800 --> 00:00:18.510
+The first set needs one idea.
+
+8
+00:00:18.360 --> 00:00:22.430
+A function of two vectors is bilinear when it's linear in each
+
+9
+00:00:22.280 --> 00:00:25.310
+one, while the other is held still.
+
+10
+00:00:25.160 --> 00:00:28.750
+On the plane, every such function is a combination of the four
+
+11
+00:00:28.600 --> 00:00:31.950
+products, u j times v k.
+
+12
+00:00:31.800 --> 00:00:35.950
+And a combination of bilinear functions is bilinear too.
+
+13
+00:00:35.800 --> 00:00:38.430
+This card stays in the corner while we work.
+
+14
+00:00:38.866 --> 00:00:40.536
+Problem one.
+
+15
+00:00:40.386 --> 00:00:44.456
+Show that u one times v one is linear in U,
+
+16
+00:00:44.306 --> 00:00:46.376
+if you hold V still.
+
+17
+00:00:46.226 --> 00:00:49.016
+Pause the video and try it.
+
+18
+00:00:52.599 --> 00:00:56.669
+With V held still, v one is just a number.
+
+19
+00:00:56.519 --> 00:00:59.949
+Add two inputs, and u one plus w one,
+
+20
+00:00:59.799 --> 00:01:03.229
+times v one, splits into two outputs.
+
+21
+00:01:03.079 --> 00:01:07.109
+Scale the input by c, and c comes straight out.
+
+22
+00:01:06.959 --> 00:01:10.509
+Both tests pass, so it's linear in U.
+
+23
+00:01:10.359 --> 00:01:14.469
+Hold V still, and u one v one is u one times
+
+24
+00:01:14.319 --> 00:01:16.269
+a constant, which is linear.
+
+25
+00:01:16.699 --> 00:01:17.809
+Problem two.
+
+26
+00:01:17.659 --> 00:01:21.809
+Here's a function of four numbers: q r,
+
+27
+00:01:21.659 --> 00:01:25.409
+plus three r p, minus s p.
+
+28
+00:01:25.259 --> 00:01:28.289
+Split the four letters into two vectors of two,
+
+29
+00:01:28.139 --> 00:01:30.609
+so the function becomes bilinear.
+
+30
+00:01:30.539 --> 00:01:32.209
+Your turn.
+
+31
+00:01:35.866 --> 00:01:40.256
+In a bilinear function, each term is one entry of U times
+
+32
+00:01:40.106 --> 00:01:41.856
+one entry of V.
+
+33
+00:01:41.706 --> 00:01:44.456
+So draw one edge for each term:
+
+34
+00:01:44.306 --> 00:01:48.016
+q to r, r to p, and s to p.
+
+35
+00:01:47.866 --> 00:01:51.696
+The two ends of every edge have to go to different vectors.
+
+36
+00:01:51.546 --> 00:01:55.216
+Colour the letters with two colours, so no edge joins two of
+
+37
+00:01:55.066 --> 00:01:56.616
+the same colour.
+
+38
+00:01:56.466 --> 00:02:00.496
+That forces q and p together, and r and s together.
+
+39
+00:02:00.346 --> 00:02:03.536
+With U as q, p, and V as r,
+
+40
+00:02:03.386 --> 00:02:06.736
+s, the function is u one v one,
+
+41
+00:02:06.586 --> 00:02:11.296
+plus three u two v one, minus u two v two.
+
+42
+00:02:11.146 --> 00:02:13.616
+Swapping the two vectors works too.
+
+43
+00:02:13.466 --> 00:02:16.576
+Each product needs one factor from each vector,
+
+44
+00:02:16.426 --> 00:02:18.256
+and that decides the sorting.
+
+45
+00:02:18.699 --> 00:02:21.089
+Now vectors get longer.
+
+46
+00:02:20.939 --> 00:02:24.329
+A vector in R n is a list of n numbers,
+
+47
+00:02:24.179 --> 00:02:26.849
+added and scaled entry by entry.
+
+48
+00:02:26.699 --> 00:02:30.369
+Combinations and independence mean the same as before.
+
+49
+00:02:30.219 --> 00:02:34.329
+More than n vectors in n dimensions are always dependent,
+
+50
+00:02:34.179 --> 00:02:37.129
+and n independent ones reach every vector,
+
+51
+00:02:36.979 --> 00:02:39.089
+in exactly one way.
+
+52
+00:02:38.939 --> 00:02:42.209
+Linear functions are the combinations of the entries.
+
+53
+00:02:42.059 --> 00:02:46.369
+Bilinear ones are combinations of products, and they can be symmetric,
+
+54
+00:02:46.219 --> 00:02:49.009
+or flip sign when you swap the inputs.
+
+55
+00:02:48.859 --> 00:02:50.609
+Into the corner it goes.
+
+56
+00:02:51.032 --> 00:02:52.782
+Problem three.
+
+57
+00:02:52.632 --> 00:02:56.942
+Show that four familiar rules for adding and scaling hold for vectors
+
+58
+00:02:56.792 --> 00:02:58.782
+with n entries.
+
+59
+00:02:58.632 --> 00:03:00.222
+Try it.
+
+60
+00:03:03.898 --> 00:03:07.648
+Look at any single entry: the k-th one.
+
+61
+00:03:07.498 --> 00:03:11.968
+There, rules a and b are just rules about adding numbers.
+
+62
+00:03:11.818 --> 00:03:15.488
+And c and d are rules about multiplying numbers.
+
+63
+00:03:15.338 --> 00:03:18.048
+Since each rule holds in every entry,
+
+64
+00:03:17.898 --> 00:03:20.208
+it holds for the whole vectors.
+
+65
+00:03:20.058 --> 00:03:24.048
+Vector rules are number rules, applied in every entry.
+
+66
+00:03:24.465 --> 00:03:26.215
+Problem four.
+
+67
+00:03:26.065 --> 00:03:29.895
+Show that every vector in three dimensions can be built from these
+
+68
+00:03:29.745 --> 00:03:34.255
+three: one, zero, zero; one, one, zero;
+
+69
+00:03:34.105 --> 00:03:36.215
+and one, one, one.
+
+70
+00:03:36.065 --> 00:03:37.655
+Your turn.
+
+71
+00:03:41.398 --> 00:03:44.508
+Write out the combination entry by entry,
+
+72
+00:03:44.358 --> 00:03:46.428
+and set it equal to x one,
+
+73
+00:03:46.278 --> 00:03:48.348
+x two, x three.
+
+74
+00:03:48.198 --> 00:03:50.588
+The equations make a staircase.
+
+75
+00:03:50.518 --> 00:03:53.188
+The last entry is just c three,
+
+76
+00:03:53.038 --> 00:03:55.548
+so c three is x three.
+
+77
+00:03:55.398 --> 00:03:58.188
+The middle entry then gives c two:
+
+78
+00:03:58.038 --> 00:04:00.428
+x two minus x three.
+
+79
+00:04:00.278 --> 00:04:02.828
+And the top entry gives c one:
+
+80
+00:04:02.678 --> 00:04:05.068
+x one minus x two.
+
+81
+00:04:04.918 --> 00:04:08.668
+That works for any x, so every vector is reached.
+
+82
+00:04:08.518 --> 00:04:13.468
+For example, one, three, five is minus two U one,
+
+83
+00:04:13.318 --> 00:04:16.988
+minus two U two, plus five U three.
+
+84
+00:04:16.838 --> 00:04:20.508
+A staircase of equations is solved one step at a time,
+
+85
+00:04:20.358 --> 00:04:21.628
+from the bottom up.
+
+86
+00:04:22.065 --> 00:04:23.895
+Problem five.
+
+87
+00:04:23.745 --> 00:04:28.295
+Show that these four vectors in four dimensions are independent.
+
+88
+00:04:28.425 --> 00:04:29.975
+Try it.
+
+89
+00:04:33.565 --> 00:04:37.155
+Take a combination, write it out entry by entry,
+
+90
+00:04:37.005 --> 00:04:38.835
+and set it to zero.
+
+91
+00:04:38.685 --> 00:04:41.435
+The first entry is just c one,
+
+92
+00:04:41.285 --> 00:04:43.715
+so c one is zero.
+
+93
+00:04:43.565 --> 00:04:46.915
+Then the second entry says c two is zero,
+
+94
+00:04:46.765 --> 00:04:49.235
+the third says c three is zero,
+
+95
+00:04:49.085 --> 00:04:51.235
+and the fourth, c four.
+
+96
+00:04:51.085 --> 00:04:54.515
+The only combination giving zero is the trivial one,
+
+97
+00:04:54.365 --> 00:04:56.315
+so they're independent.
+
+98
+00:04:56.285 --> 00:04:59.155
+The same staircase, read from the top:
+
+99
+00:04:59.005 --> 00:05:02.035
+each equation fixes one more coefficient.
+
+100
+00:05:02.464 --> 00:05:04.294
+Problem six.
+
+101
+00:05:04.144 --> 00:05:07.414
+U and V have five entries each.
+
+102
+00:05:07.264 --> 00:05:11.334
+Show that this vector with five entries is a combination of U
+
+103
+00:05:11.184 --> 00:05:12.534
+and V.
+
+104
+00:05:12.384 --> 00:05:13.974
+Your turn.
+
+105
+00:05:17.729 --> 00:05:21.479
+Write a U plus b V entry by entry:
+
+106
+00:05:21.329 --> 00:05:23.359
+that's five equations.
+
+107
+00:05:23.249 --> 00:05:25.559
+The third entry of V is zero,
+
+108
+00:05:25.409 --> 00:05:28.039
+so that equation gives a straight away:
+
+109
+00:05:27.889 --> 00:05:31.639
+six a is three, so a is a half.
+
+110
+00:05:31.489 --> 00:05:36.279
+The last entry then gives b: two minus five b is seven,
+
+111
+00:05:36.129 --> 00:05:38.519
+so b is minus one.
+
+112
+00:05:38.369 --> 00:05:42.119
+That's five equations for two unknowns, so the other three have to
+
+113
+00:05:41.969 --> 00:05:43.159
+be checked.
+
+114
+00:05:43.009 --> 00:05:44.359
+They all work.
+
+115
+00:05:44.209 --> 00:05:47.479
+The vector is half of U, minus V.
+
+116
+00:05:47.329 --> 00:05:49.919
+Find the coefficients from the easy entries,
+
+117
+00:05:49.769 --> 00:05:51.479
+then check the rest.
+
+118
+00:05:51.329 --> 00:05:55.159
+With more equations than unknowns, the check is the real test.
+
+119
+00:05:55.595 --> 00:05:57.425
+Problem seven.
+
+120
+00:05:57.275 --> 00:05:59.985
+Show that a fixed combination of the entries,
+
+121
+00:05:59.835 --> 00:06:03.265
+c one u one, up to c n u n,
+
+122
+00:06:03.115 --> 00:06:05.025
+is a linear function.
+
+123
+00:06:04.875 --> 00:06:06.545
+Try it.
+
+124
+00:06:10.128 --> 00:06:12.118
+Here are the two tests.
+
+125
+00:06:11.968 --> 00:06:16.678
+Scale the input by t, and t factors out of every term.
+
+126
+00:06:16.528 --> 00:06:19.638
+Add two inputs, split each term in two,
+
+127
+00:06:19.488 --> 00:06:20.838
+and regroup.
+
+128
+00:06:20.688 --> 00:06:24.838
+Both pass, so every combination of the entries is linear.
+
+129
+00:06:24.688 --> 00:06:28.598
+So the linear functions on R n are exactly the combinations of
+
+130
+00:06:28.448 --> 00:06:29.558
+the entries.
+
+131
+00:06:29.995 --> 00:06:31.665
+Problem eight.
+
+132
+00:06:31.515 --> 00:06:34.065
+Show that one, one, one; one, two,
+
+133
+00:06:33.915 --> 00:06:37.585
+three; and three, two, one are dependent.
+
+134
+00:06:37.515 --> 00:06:39.105
+Your turn.
+
+135
+00:06:42.862 --> 00:06:44.852
+Here are the three vectors.
+
+136
+00:06:44.702 --> 00:06:47.572
+Add the second and the third: four,
+
+137
+00:06:47.422 --> 00:06:48.772
+four, four.
+
+138
+00:06:48.622 --> 00:06:50.852
+That's four times the first.
+
+139
+00:06:50.702 --> 00:06:53.812
+So four times the first, minus the other two,
+
+140
+00:06:53.662 --> 00:06:57.492
+is zero: a combination that isn't all zeros.
+
+141
+00:06:57.342 --> 00:06:58.852
+They're dependent.
+
+142
+00:06:58.702 --> 00:07:02.612
+In a picture, the three arrows all lie in one plane.
+
+143
+00:07:02.462 --> 00:07:07.452
+To show dependence, one nontrivial combination equal to zero is all it
+
+144
+00:07:07.302 --> 00:07:07.972
+takes.
+
+145
+00:07:08.395 --> 00:07:10.145
+Problem nine.
+
+146
+00:07:09.995 --> 00:07:12.625
+Here are four functions of two vectors,
+
+147
+00:07:12.475 --> 00:07:15.825
+X and Y, with at least two entries.
+
+148
+00:07:15.675 --> 00:07:17.505
+Which are bilinear?
+
+149
+00:07:17.355 --> 00:07:21.265
+And of those, which stay the same when you swap the inputs,
+
+150
+00:07:21.115 --> 00:07:23.025
+and which flip sign?
+
+151
+00:07:22.875 --> 00:07:24.545
+Try it.
+
+152
+00:07:28.062 --> 00:07:31.412
+Fill in a table, one row per function.
+
+153
+00:07:31.262 --> 00:07:35.012
+a, b and d are built from products of one x and
+
+154
+00:07:34.862 --> 00:07:37.612
+one y, so they're bilinear.
+
+155
+00:07:37.502 --> 00:07:40.412
+c isn't: flip the sign of X,
+
+156
+00:07:40.262 --> 00:07:42.932
+and the product of the lengths doesn't change.
+
+157
+00:07:42.782 --> 00:07:45.732
+A linear function would flip sign too.
+
+158
+00:07:45.582 --> 00:07:47.732
+Now swap X and Y.
+
+159
+00:07:47.582 --> 00:07:51.092
+a turns into a different function, so it's neither.
+
+160
+00:07:50.942 --> 00:07:54.612
+b turns into its own negative: antisymmetric.
+
+161
+00:07:54.462 --> 00:07:57.972
+And d, the dot product, doesn't change at all:
+
+162
+00:07:57.822 --> 00:07:59.092
+symmetric.
+
+163
+00:07:58.942 --> 00:08:01.732
+So a, b and d are bilinear,
+
+164
+00:08:01.582 --> 00:08:04.932
+d is symmetric, and b is antisymmetric.
+
+165
+00:08:05.022 --> 00:08:08.692
+To test symmetry, swap X and Y and compare.
+
+166
+00:08:09.128 --> 00:08:10.238
+Problem ten.
+
+167
+00:08:10.088 --> 00:08:15.758
+Here are four bilinear functions of U and V in three dimensions.
+
+168
+00:08:15.768 --> 00:08:17.918
+Which of them are symmetric?
+
+169
+00:08:17.928 --> 00:08:19.518
+Your turn.
+
+170
+00:08:23.261 --> 00:08:26.371
+Lay out each function's coefficients in a grid,
+
+171
+00:08:26.221 --> 00:08:30.211
+with the coefficient of u j v k in row j,
+
+172
+00:08:30.061 --> 00:08:31.411
+column k.
+
+173
+00:08:31.261 --> 00:08:34.931
+Swapping U and V flips the grid across its diagonal,
+
+174
+00:08:34.781 --> 00:08:38.611
+so symmetric means the grid is its own mirror image.
+
+175
+00:08:38.461 --> 00:08:41.331
+a is a single ten on the diagonal:
+
+176
+00:08:41.181 --> 00:08:42.531
+it mirrors.
+
+177
+00:08:42.381 --> 00:08:46.131
+b has plus one and minus one in mirror spots:
+
+178
+00:08:45.981 --> 00:08:48.771
+that's antisymmetric, not symmetric.
+
+179
+00:08:48.621 --> 00:08:51.891
+In c, the one and the ten don't match.
+
+180
+00:08:51.741 --> 00:08:54.571
+But in d, the two ones mirror each other,
+
+181
+00:08:54.421 --> 00:08:56.811
+and the ten sits on the diagonal.
+
+182
+00:08:56.661 --> 00:08:59.411
+So a and d are symmetric.
+
+183
+00:08:59.261 --> 00:09:04.131
+Symmetric means the coefficient of u j v k equals the coefficient
+
+184
+00:09:03.981 --> 00:09:05.891
+of u k v j.
+
+185
+00:09:06.327 --> 00:09:09.357
+The last set measures in n dimensions.
+
+186
+00:09:09.287 --> 00:09:12.157
+Length and dot product are the same formulas,
+
+187
+00:09:12.007 --> 00:09:13.517
+with more terms.
+
+188
+00:09:13.367 --> 00:09:18.317
+Orthogonal still means dot product zero, and an orthonormal set is unit
+
+189
+00:09:18.167 --> 00:09:20.797
+vectors, each pair orthogonal.
+
+190
+00:09:20.647 --> 00:09:24.237
+Cauchy–Schwarz bounds the dot product by the lengths.
+
+191
+00:09:24.087 --> 00:09:27.837
+The triangle inequality says a detour is never shorter,
+
+192
+00:09:27.687 --> 00:09:30.237
+for vectors and for plain numbers.
+
+193
+00:09:30.087 --> 00:09:32.957
+And the dot product defines the angle.
+
+194
+00:09:32.807 --> 00:09:34.717
+One more card for the corner.
+
+195
+00:09:35.160 --> 00:09:36.990
+Problem eleven.
+
+196
+00:09:36.840 --> 00:09:41.950
+Show that the dot product in n dimensions is bilinear and symmetric.
+
+197
+00:09:41.920 --> 00:09:43.470
+Try it.
+
+198
+00:09:47.060 --> 00:09:50.810
+Write the dot product as a sum of entry products.
+
+199
+00:09:50.660 --> 00:09:53.290
+The sum splits over an added vector,
+
+200
+00:09:53.140 --> 00:09:55.690
+and a scale factor comes straight out.
+
+201
+00:09:55.540 --> 00:09:57.930
+So it's linear in V.
+
+202
+00:09:57.780 --> 00:10:00.210
+Each product of numbers can be swapped,
+
+203
+00:10:00.060 --> 00:10:03.770
+so swapping the inputs changes nothing: it's symmetric.
+
+204
+00:10:03.620 --> 00:10:06.810
+And that means it's linear in U too.
+
+205
+00:10:06.660 --> 00:10:10.650
+The dot product is the standard symmetric bilinear function.
+
+206
+00:10:11.094 --> 00:10:12.924
+Problem twelve.
+
+207
+00:10:12.774 --> 00:10:17.244
+Find a vector in five dimensions that's perpendicular to all three of
+
+208
+00:10:17.094 --> 00:10:18.204
+these.
+
+209
+00:10:18.054 --> 00:10:19.724
+Your turn.
+
+210
+00:10:23.393 --> 00:10:28.503
+Before solving anything, stack the three vectors and look at the columns.
+
+211
+00:10:28.353 --> 00:10:31.463
+All three have a zero in the fourth place.
+
+212
+00:10:31.313 --> 00:10:34.743
+So the fourth unit vector dots to zero with every one of
+
+213
+00:10:34.593 --> 00:10:35.543
+them.
+
+214
+00:10:35.393 --> 00:10:39.743
+W is zero, zero, zero, one, zero.
+
+215
+00:10:39.593 --> 00:10:43.543
+Other answers exist, but this one needs no algebra.
+
+216
+00:10:43.393 --> 00:10:48.023
+Before solving a system, look for an entry every vector ignores.
+
+217
+00:10:48.459 --> 00:10:50.369
+Problem thirteen.
+
+218
+00:10:50.299 --> 00:10:53.329
+Which of these three pairs are perpendicular?
+
+219
+00:10:53.339 --> 00:10:55.009
+Try it.
+
+220
+00:10:58.593 --> 00:11:00.743
+Take the three dot products.
+
+221
+00:11:00.593 --> 00:11:03.063
+The first is minus five.
+
+222
+00:11:02.913 --> 00:11:07.063
+Those two point in opposite directions, which is as far from perpendicular
+
+223
+00:11:06.913 --> 00:11:08.423
+as you can get.
+
+224
+00:11:08.273 --> 00:11:12.223
+The second: minus one, minus one, minus one,
+
+225
+00:11:12.073 --> 00:11:13.383
+plus three.
+
+226
+00:11:13.233 --> 00:11:14.423
+Zero.
+
+227
+00:11:14.273 --> 00:11:18.343
+The third: minus one plus two minus one.
+
+228
+00:11:18.193 --> 00:11:19.623
+Zero too.
+
+229
+00:11:19.473 --> 00:11:22.343
+So b and c are orthogonal.
+
+230
+00:11:22.193 --> 00:11:24.943
+Orthogonal means a dot product of zero,
+
+231
+00:11:24.793 --> 00:11:27.943
+and opposite vectors are as far from that as possible.
+
+232
+00:11:28.358 --> 00:11:30.268
+Problem fourteen.
+
+233
+00:11:30.278 --> 00:11:33.708
+Use the number identity for the square of a difference,
+
+234
+00:11:33.558 --> 00:11:37.628
+n times, to prove the same identity for vectors.
+
+235
+00:11:37.598 --> 00:11:39.228
+Your turn.
+
+236
+00:11:42.891 --> 00:11:46.081
+Write the number identity for the first entries.
+
+237
+00:11:45.931 --> 00:11:49.441
+Then once more for each entry, all the way down to the
+
+238
+00:11:49.291 --> 00:11:50.321
+n-th.
+
+239
+00:11:50.171 --> 00:11:52.081
+Add down the columns.
+
+240
+00:11:51.931 --> 00:11:55.281
+The left side adds up to the length of U minus V,
+
+241
+00:11:55.131 --> 00:11:56.241
+squared.
+
+242
+00:11:56.091 --> 00:11:59.041
+On the right, the columns add up to the length of U
+
+243
+00:11:58.891 --> 00:12:04.001
+squared, minus twice the dot product, plus the length of V squared.
+
+244
+00:12:03.851 --> 00:12:07.121
+An identity for numbers, added up n times,
+
+245
+00:12:06.971 --> 00:12:09.201
+becomes an identity for vectors.
+
+246
+00:12:09.625 --> 00:12:11.535
+Problem fifteen.
+
+247
+00:12:11.465 --> 00:12:15.375
+Take a cube in n dimensions with edge c.
+
+248
+00:12:15.225 --> 00:12:18.175
+Which point is farthest from the origin?
+
+249
+00:12:18.025 --> 00:12:21.255
+How big can c be if that point is on the unit
+
+250
+00:12:21.105 --> 00:12:22.095
+sphere?
+
+251
+00:12:21.945 --> 00:12:25.615
+And what happens to c as the dimension grows?
+
+252
+00:12:25.465 --> 00:12:27.055
+Try it.
+
+253
+00:12:30.625 --> 00:12:33.815
+The norm squared is a sum of squares.
+
+254
+00:12:33.665 --> 00:12:37.415
+Each one is biggest at c, so the far corner is c
+
+255
+00:12:37.265 --> 00:12:40.935
+in every entry, at distance c root n.
+
+256
+00:12:40.785 --> 00:12:44.855
+For that to be one, c is one over root n.
+
+257
+00:12:44.705 --> 00:12:47.615
+In two dimensions that's about point seven.
+
+258
+00:12:47.465 --> 00:12:49.655
+In three, point five eight.
+
+259
+00:12:49.505 --> 00:12:53.655
+And in a hundred dimensions, a cube with edge one tenth.
+
+260
+00:12:53.505 --> 00:12:56.775
+As n grows, c shrinks to zero.
+
+261
+00:12:56.625 --> 00:12:58.375
+You can draw the first two.
+
+262
+00:12:58.225 --> 00:13:01.575
+After that, only the list of numbers is left.
+
+263
+00:13:01.425 --> 00:13:05.015
+In high dimensions, a cube that fits in the unit ball is
+
+264
+00:13:04.865 --> 00:13:08.855
+tiny, because its far corner is root n edges away.
+
+265
+00:13:09.290 --> 00:13:11.200
+Problem sixteen.
+
+266
+00:13:11.370 --> 00:13:15.200
+W one is one, one, one, zero,
+
+267
+00:13:15.050 --> 00:13:17.920
+and W two is zero, one, one,
+
+268
+00:13:17.770 --> 00:13:19.040
+one.
+
+269
+00:13:18.890 --> 00:13:23.360
+Find two independent vectors that are perpendicular to both.
+
+270
+00:13:23.210 --> 00:13:24.800
+Your turn.
+
+271
+00:13:28.623 --> 00:13:32.213
+Perpendicular to both means two equations.
+
+272
+00:13:32.063 --> 00:13:35.493
+They give v one and v four in terms of v two
+
+273
+00:13:35.343 --> 00:13:37.893
+and v three, which are free.
+
+274
+00:13:37.743 --> 00:13:41.653
+Choose one, zero, and then zero, one.
+
+275
+00:13:41.503 --> 00:13:44.653
+That gives two answers: minus one, one,
+
+276
+00:13:44.503 --> 00:13:48.053
+zero, minus one, and minus one, zero,
+
+277
+00:13:47.903 --> 00:13:49.733
+one, minus one.
+
+278
+00:13:49.583 --> 00:13:53.773
+Their middle entries show they're independent, and the dot products all check
+
+279
+00:13:53.623 --> 00:13:54.533
+out.
+
+280
+00:13:54.383 --> 00:13:58.293
+Two equations in four unknowns leave two free choices,
+
+281
+00:13:58.143 --> 00:14:00.533
+and each gives an independent answer.
+
+282
+00:14:00.956 --> 00:14:02.866
+Problem seventeen.
+
+283
+00:14:03.036 --> 00:14:07.986
+A regular icosahedron fits snugly in a cube of side two.
+
+284
+00:14:07.836 --> 00:14:10.306
+Two of its corners, A and B,
+
+285
+00:14:10.156 --> 00:14:13.666
+are on the front face, a distance h either side of the
+
+286
+00:14:13.516 --> 00:14:14.786
+centre.
+
+287
+00:14:14.636 --> 00:14:17.906
+Find the corners C and D on the top face,
+
+288
+00:14:17.756 --> 00:14:20.626
+the distances A B and A D,
+
+289
+00:14:20.476 --> 00:14:22.146
+and then h.
+
+290
+00:14:21.996 --> 00:14:23.586
+Try it.
+
+291
+00:14:27.156 --> 00:14:30.826
+Here's the cube, with the icosahedron inside.
+
+292
+00:14:30.676 --> 00:14:34.346
+Each face of the cube holds one edge of the icosahedron,
+
+293
+00:14:34.196 --> 00:14:36.106
+centred on that face.
+
+294
+00:14:35.956 --> 00:14:38.546
+On the front it runs side to side,
+
+295
+00:14:38.396 --> 00:14:41.306
+and on the top it runs front to back.
+
+296
+00:14:41.156 --> 00:14:45.386
+So C and D are one minus h and one plus h
+
+297
+00:14:45.236 --> 00:14:47.786
+along x, at height two.
+
+298
+00:14:47.636 --> 00:14:50.266
+A B is just two h.
+
+299
+00:14:50.116 --> 00:14:54.266
+For A D, subtract the points, and use the length formula:
+
+300
+00:14:54.116 --> 00:14:57.386
+two h squared, minus two h, plus two.
+
+301
+00:14:57.822 --> 00:15:01.572
+A B and A D are both edges of the solid.
+
+302
+00:15:01.422 --> 00:15:06.132
+All twenty faces are equilateral, so every edge has the same length,
+
+303
+00:15:05.982 --> 00:15:09.492
+and A D squared equals A B squared.
+
+304
+00:15:09.342 --> 00:15:13.652
+That gives h squared plus h minus one equals zero.
+
+305
+00:15:13.502 --> 00:15:16.612
+Solve the quadratic, and take the positive root.
+
+306
+00:15:16.462 --> 00:15:19.572
+h is root five minus one, over two:
+
+307
+00:15:19.422 --> 00:15:21.412
+about point six one eight.
+
+308
+00:15:21.262 --> 00:15:24.372
+Its reciprocal is the golden ratio.
+
+309
+00:15:24.222 --> 00:15:29.012
+Symmetry placed the corners, and one equal-edges equation found the shape.
+
+310
+00:15:29.455 --> 00:15:32.325
+Last one, problem eighteen.
+
+311
+00:15:32.175 --> 00:15:35.885
+Use the triangle inequality to prove these four:
+
+312
+00:15:35.735 --> 00:15:39.125
+three about numbers, and one about vectors.
+
+313
+00:15:38.975 --> 00:15:40.565
+Your turn.
+
+314
+00:15:44.288 --> 00:15:48.438
+Write a as a minus b, plus b.
+
+315
+00:15:48.288 --> 00:15:51.398
+The triangle inequality gives part a.
+
+316
+00:15:51.248 --> 00:15:55.398
+Subtract the absolute value of b, and that's part b.
+
+317
+00:15:55.248 --> 00:15:57.878
+Swap a and b to get the other sign,
+
+318
+00:15:57.728 --> 00:16:00.758
+and together they bound the absolute value:
+
+319
+00:16:00.608 --> 00:16:02.358
+part c.
+
+320
+00:16:02.288 --> 00:16:06.038
+For vectors, the same three steps work word for word.
+
+321
+00:16:05.888 --> 00:16:09.798
+In the triangle, it says two sides can't differ by more than
+
+322
+00:16:09.648 --> 00:16:11.078
+the third.
+
+323
+00:16:10.928 --> 00:16:14.518
+Two sides of a triangle can't differ by more than the third
+
+324
+00:16:14.368 --> 00:16:14.838
+side.
+
+325
+00:16:15.415 --> 00:16:17.085
+That's all eighteen.
+
+326
+00:16:16.935 --> 00:16:20.285
+If one tripped you up, go back to its four seconds,
+
+327
+00:16:20.135 --> 00:16:22.765
+and try it again before you watch the answer.

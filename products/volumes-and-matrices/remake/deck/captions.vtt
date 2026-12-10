@@ -1,0 +1,1197 @@
+WEBVTT
+
+1
+00:00:00.080 --> 00:00:04.230
+Here's a tetrahedron, with one corner at the origin and the other
+
+2
+00:00:04.080 --> 00:00:05.990
+three at these points.
+
+3
+00:00:05.840 --> 00:00:07.510
+What's its volume?
+
+4
+00:00:07.360 --> 00:00:09.750
+Write the three corners side by side,
+
+5
+00:00:09.600 --> 00:00:10.990
+as columns.
+
+6
+00:00:10.840 --> 00:00:15.310
+Feed them to one formula, and out comes minus forty-one sixths.
+
+7
+00:00:15.160 --> 00:00:17.190
+A negative volume.
+
+8
+00:00:17.040 --> 00:00:19.470
+That minus sign means something.
+
+9
+00:00:19.320 --> 00:00:22.190
+By the end, you'll know where the formula comes from,
+
+10
+00:00:22.040 --> 00:00:23.910
+and what the sign is telling you.
+
+11
+00:00:24.333 --> 00:00:28.163
+First, the few facts about vectors we'll lean on.
+
+12
+00:00:28.013 --> 00:00:31.603
+A vector in R n is a list of n numbers,
+
+13
+00:00:31.453 --> 00:00:34.803
+and we add and scale them entry by entry.
+
+14
+00:00:34.653 --> 00:00:38.563
+A linear combination adds up multiples of some vectors,
+
+15
+00:00:38.413 --> 00:00:42.723
+and vectors are independent if the only combination that gives zero is
+
+16
+00:00:42.573 --> 00:00:44.163
+the trivial one.
+
+17
+00:00:44.013 --> 00:00:48.323
+In R n, any n plus one vectors are dependent,
+
+18
+00:00:48.173 --> 00:00:51.403
+and n independent vectors reach every vector,
+
+19
+00:00:51.253 --> 00:00:53.283
+in exactly one way.
+
+20
+00:00:53.133 --> 00:00:56.883
+And every vector is a combination of the unit vectors:
+
+21
+00:00:56.733 --> 00:00:59.923
+v one times E one, plus and so on,
+
+22
+00:00:59.773 --> 00:01:02.163
+up to v n times E n.
+
+23
+00:01:02.598 --> 00:01:07.228
+A function from vectors to numbers is linear if it respects scaling
+
+24
+00:01:07.078 --> 00:01:08.428
+and adding.
+
+25
+00:01:08.278 --> 00:01:11.628
+Feed it the unit vectors, and you know it everywhere:
+
+26
+00:01:11.478 --> 00:01:14.668
+it's c one u one, plus and so on,
+
+27
+00:01:14.518 --> 00:01:17.788
+which is a dot product with a fixed vector C.
+
+28
+00:01:17.638 --> 00:01:21.548
+The dot product multiplies matching entries and adds.
+
+29
+00:01:21.398 --> 00:01:24.908
+A vector dotted with itself is its length squared,
+
+30
+00:01:24.758 --> 00:01:28.268
+and two vectors are orthogonal, or perpendicular,
+
+31
+00:01:28.118 --> 00:01:30.748
+when their dot product is zero.
+
+32
+00:01:30.678 --> 00:01:35.068
+One last fact: fewer than n vectors in R n always have
+
+33
+00:01:34.918 --> 00:01:37.788
+a unit vector perpendicular to all of them.
+
+34
+00:01:38.230 --> 00:01:41.460
+Before any formula, here's what we want:
+
+35
+00:01:41.310 --> 00:01:44.060
+a number from n vectors in R n,
+
+36
+00:01:43.910 --> 00:01:46.020
+which we'll call the determinant.
+
+37
+00:01:45.910 --> 00:01:48.220
+It should be linear in each vector,
+
+38
+00:01:48.070 --> 00:01:50.140
+when the others are held fixed.
+
+39
+00:01:49.990 --> 00:01:53.420
+It should be zero when two of the vectors are the same.
+
+40
+00:01:53.270 --> 00:01:56.340
+And it should be one on the unit vectors.
+
+41
+00:01:56.190 --> 00:01:57.500
+Three rules.
+
+42
+00:01:57.350 --> 00:01:58.860
+Let's see what they force.
+
+43
+00:01:59.297 --> 00:02:01.047
+First consequence.
+
+44
+00:02:00.977 --> 00:02:04.087
+Put U plus V in two slots.
+
+45
+00:02:03.937 --> 00:02:07.767
+Two equal vectors, so the determinant is zero.
+
+46
+00:02:07.617 --> 00:02:11.447
+Now expand by linearity: four terms.
+
+47
+00:02:11.297 --> 00:02:13.447
+Two of them have a repeated vector,
+
+48
+00:02:13.297 --> 00:02:14.887
+so they're zero.
+
+49
+00:02:14.737 --> 00:02:17.367
+What's left says that the determinant of U,
+
+50
+00:02:17.217 --> 00:02:20.007
+V is minus the determinant of V,
+
+51
+00:02:19.857 --> 00:02:20.887
+U.
+
+52
+00:02:20.737 --> 00:02:23.367
+Swapping two vectors flips the sign.
+
+53
+00:02:23.796 --> 00:02:28.746
+Second: if the vectors are dependent, the determinant is zero.
+
+54
+00:02:28.596 --> 00:02:31.186
+Write one of them as a combination of the others,
+
+55
+00:02:31.036 --> 00:02:32.506
+and expand.
+
+56
+00:02:32.356 --> 00:02:37.066
+Every term has a repeated vector, so every term is zero.
+
+57
+00:02:36.916 --> 00:02:39.066
+Third, the converse.
+
+58
+00:02:38.916 --> 00:02:43.306
+If they're independent, every unit vector is a combination of them.
+
+59
+00:02:43.156 --> 00:02:45.866
+Expand the determinant of the unit vectors,
+
+60
+00:02:45.716 --> 00:02:48.626
+which is one, and it comes out as a multiple of the
+
+61
+00:02:48.476 --> 00:02:50.586
+determinant of our vectors.
+
+62
+00:02:50.436 --> 00:02:52.346
+So that can't be zero.
+
+63
+00:02:52.196 --> 00:02:56.106
+The determinant is zero exactly when the vectors are dependent.
+
+64
+00:02:56.529 --> 00:02:59.079
+Now the rules force a formula.
+
+65
+00:02:58.929 --> 00:03:01.919
+Write each vector in terms of the unit vectors,
+
+66
+00:03:01.769 --> 00:03:05.879
+and expand by linearity, one vector at a time.
+
+67
+00:03:05.729 --> 00:03:08.999
+The first vector splits the determinant in two.
+
+68
+00:03:08.849 --> 00:03:12.759
+The second splits each branch again: four leaves.
+
+69
+00:03:12.609 --> 00:03:16.359
+Any leaf that uses the same unit vector twice dies,
+
+70
+00:03:16.209 --> 00:03:17.719
+by rule two.
+
+71
+00:03:17.569 --> 00:03:20.439
+What survives uses each unit vector once,
+
+72
+00:03:20.289 --> 00:03:23.399
+in some order, and that's plus or minus one,
+
+73
+00:03:23.249 --> 00:03:25.519
+by swaps and rule three.
+
+74
+00:03:25.369 --> 00:03:30.119
+For two vectors, that leaves v one one times v two two,
+
+75
+00:03:29.969 --> 00:03:33.399
+minus v two one times v one two.
+
+76
+00:03:33.249 --> 00:03:37.639
+In general, one leaf survives for every ordering of the unit vectors.
+
+77
+00:03:38.063 --> 00:03:42.213
+The sign of each surviving term is the signature of its ordering,
+
+78
+00:03:42.063 --> 00:03:43.653
+or permutation.
+
+79
+00:03:43.743 --> 00:03:48.213
+Compare the product of all the differences x i minus x j
+
+80
+00:03:48.063 --> 00:03:51.333
+with the same product after shuffling the indices.
+
+81
+00:03:51.183 --> 00:03:55.573
+They're equal or opposite, and that sign is the signature.
+
+82
+00:03:55.423 --> 00:03:59.013
+A single swap always flips an odd number of factors,
+
+83
+00:03:58.863 --> 00:04:01.493
+so it has signature minus one.
+
+84
+00:04:01.343 --> 00:04:05.653
+In general, the signature is minus one to the number of swaps.
+
+85
+00:04:05.503 --> 00:04:08.693
+Three, one, two takes two swaps to sort,
+
+86
+00:04:08.543 --> 00:04:10.333
+so plus one.
+
+87
+00:04:10.183 --> 00:04:13.413
+One, five, three, four, two takes one swap,
+
+88
+00:04:13.263 --> 00:04:14.933
+so minus one.
+
+89
+00:04:14.783 --> 00:04:18.293
+And so the determinant is a sum over permutations,
+
+90
+00:04:18.343 --> 00:04:21.173
+each product of entries carrying its signature.
+
+91
+00:04:21.596 --> 00:04:24.466
+Write the vectors side by side as columns,
+
+92
+00:04:24.316 --> 00:04:26.066
+and you have a matrix.
+
+93
+00:04:25.916 --> 00:04:29.426
+Its determinant is the determinant of its columns.
+
+94
+00:04:29.276 --> 00:04:32.946
+For two by two, it's the product down one diagonal,
+
+95
+00:04:32.796 --> 00:04:35.186
+minus the product up the other.
+
+96
+00:04:35.036 --> 00:04:40.226
+Columns two, minus two and five, one give two plus ten:
+
+97
+00:04:40.076 --> 00:04:41.346
+twelve.
+
+98
+00:04:41.196 --> 00:04:44.866
+Three by three has six terms, and they group neatly along the
+
+99
+00:04:44.716 --> 00:04:49.426
+first row: each entry times the two-by-two determinant left when you cross
+
+100
+00:04:49.276 --> 00:04:52.626
+out its row and column, with alternating signs.
+
+101
+00:04:52.476 --> 00:04:55.866
+For this one, that's zero, minus seventeen,
+
+102
+00:04:55.716 --> 00:04:58.306
+plus forty-two: twenty-five.
+
+103
+00:04:58.729 --> 00:05:02.479
+For independent vectors, the determinant isn't zero,
+
+104
+00:05:02.329 --> 00:05:05.599
+so it has a sign, and the sign gives the ordered list
+
+105
+00:05:05.449 --> 00:05:08.959
+an orientation: positive or negative.
+
+106
+00:05:08.809 --> 00:05:11.959
+E one, then E two, is positive:
+
+107
+00:05:11.809 --> 00:05:13.439
+determinant one.
+
+108
+00:05:13.289 --> 00:05:17.279
+List them the other way round, and the determinant is minus one:
+
+109
+00:05:17.129 --> 00:05:18.079
+negative.
+
+110
+00:05:17.929 --> 00:05:21.759
+In any dimension, the unit vectors in order are positive,
+
+111
+00:05:21.609 --> 00:05:24.479
+and flipping the last one makes the list negative.
+
+112
+00:05:24.894 --> 00:05:30.564
+Now let the vectors move, smoothly, staying independent the whole time.
+
+113
+00:05:30.414 --> 00:05:34.884
+The determinant changes continuously, but it's never zero.
+
+114
+00:05:34.734 --> 00:05:38.164
+To get from positive to negative, it would have to pass through
+
+115
+00:05:38.014 --> 00:05:42.244
+zero, and that would mean flattening the vectors onto each other.
+
+116
+00:05:42.094 --> 00:05:46.964
+So, by the Intermediate Value Theorem, the sign never changes.
+
+117
+00:05:46.814 --> 00:05:48.964
+And it goes the other way too:
+
+118
+00:05:48.814 --> 00:05:53.164
+every positive list can be smoothly deformed into the unit vectors,
+
+119
+00:05:53.014 --> 00:05:56.524
+and every negative list into the unit vectors with the last one
+
+120
+00:05:56.374 --> 00:05:57.524
+flipped.
+
+121
+00:05:57.374 --> 00:06:00.444
+There are exactly two kinds of ordered frames,
+
+122
+00:06:00.294 --> 00:06:03.444
+and you can't slide one into the other without flattening it on
+
+123
+00:06:03.294 --> 00:06:04.564
+the way.
+
+124
+00:06:04.414 --> 00:06:06.164
+That's what the sign records.
+
+125
+00:06:06.594 --> 00:06:09.784
+A simplex is what you get from a corner at the origin
+
+126
+00:06:09.634 --> 00:06:14.584
+and a few vectors: all their combinations with nonnegative coefficients adding up
+
+127
+00:06:14.434 --> 00:06:16.184
+to at most one.
+
+128
+00:06:16.034 --> 00:06:20.744
+A triangle, a tetrahedron, or a triangle standing up in space.
+
+129
+00:06:20.594 --> 00:06:23.544
+Drop one vertex, and you get a face.
+
+130
+00:06:23.394 --> 00:06:25.784
+The volume is the volume of a face,
+
+131
+00:06:25.634 --> 00:06:27.864
+times the distance to the opposite vertex,
+
+132
+00:06:27.714 --> 00:06:31.864
+divided by n: that's half base times height for a triangle,
+
+133
+00:06:31.714 --> 00:06:34.744
+and a third of base times height for a tetrahedron.
+
+134
+00:06:34.594 --> 00:06:36.904
+And the signed volume is that volume,
+
+135
+00:06:36.754 --> 00:06:39.944
+with a minus sign when the list is negatively oriented.
+
+136
+00:06:40.361 --> 00:06:43.951
+Now check signed volume against our three rules.
+
+137
+00:06:43.801 --> 00:06:46.831
+The height is a signed distance from a hyperplane,
+
+138
+00:06:46.681 --> 00:06:51.151
+which is linear, so signed volume is linear in each vector.
+
+139
+00:06:51.001 --> 00:06:55.551
+Two equal edges flatten the simplex, so its volume is zero.
+
+140
+00:06:55.401 --> 00:06:58.911
+And the simplex on the unit vectors has volume one over n
+
+141
+00:06:58.761 --> 00:07:00.111
+factorial.
+
+142
+00:06:59.961 --> 00:07:04.831
+So n factorial times signed volume obeys all three rules,
+
+143
+00:07:04.681 --> 00:07:06.911
+and only one function does.
+
+144
+00:07:06.761 --> 00:07:10.911
+Signed volume is the determinant, divided by n factorial.
+
+145
+00:07:11.327 --> 00:07:15.797
+Back to our tetrahedron, with its three edge vectors as columns.
+
+146
+00:07:15.647 --> 00:07:20.877
+The determinant is one times six, minus two times minus four,
+
+147
+00:07:20.727 --> 00:07:24.997
+plus five times minus eleven: minus forty-one.
+
+148
+00:07:24.847 --> 00:07:30.357
+Divide by three factorial, and the signed volume is minus forty-one sixths.
+
+149
+00:07:30.207 --> 00:07:34.917
+The volume is forty-one sixths; the minus sign says these corners,
+
+150
+00:07:34.767 --> 00:07:37.717
+in this order, are negatively oriented.
+
+151
+00:07:37.567 --> 00:07:39.597
+The box on the same three edges,
+
+152
+00:07:39.447 --> 00:07:43.717
+a parallelepiped, has signed volume minus forty-one.
+
+153
+00:07:43.567 --> 00:07:46.677
+And in the plane, the same idea gives the area of a
+
+154
+00:07:46.527 --> 00:07:51.317
+triangle: half the absolute value of u one v two minus u
+
+155
+00:07:51.167 --> 00:07:52.437
+two v one.
+
+156
+00:07:52.860 --> 00:07:56.450
+What's the area of the parallelogram with corners zero,
+
+157
+00:07:56.300 --> 00:08:00.050
+zero; one, three; two, one; and three,
+
+158
+00:07:59.900 --> 00:08:00.930
+four?
+
+159
+00:08:00.780 --> 00:08:02.290
+Your turn.
+
+160
+00:08:05.529 --> 00:08:08.239
+Its edges from the origin are one,
+
+161
+00:08:08.089 --> 00:08:10.479
+three and two, one.
+
+162
+00:08:10.329 --> 00:08:14.799
+Their determinant is one times one, minus three times two:
+
+163
+00:08:14.649 --> 00:08:16.239
+minus five.
+
+164
+00:08:16.089 --> 00:08:18.079
+So the area is five.
+
+165
+00:08:18.527 --> 00:08:22.917
+Now let a linear function output vectors instead of numbers.
+
+166
+00:08:22.767 --> 00:08:25.957
+Same trick: feed it the unit vectors.
+
+167
+00:08:25.807 --> 00:08:27.957
+E one comes out as some column,
+
+168
+00:08:27.807 --> 00:08:28.917
+M one.
+
+169
+00:08:28.767 --> 00:08:30.917
+E two comes out as M two,
+
+170
+00:08:30.767 --> 00:08:32.117
+and so on.
+
+171
+00:08:31.967 --> 00:08:35.477
+Stand those columns side by side, and you have a rectangle of
+
+172
+00:08:35.327 --> 00:08:39.957
+numbers: a matrix, with k rows and n columns.
+
+173
+00:08:39.807 --> 00:08:43.757
+Then F of any V is v one M one,
+
+174
+00:08:43.607 --> 00:08:45.317
+plus and so on.
+
+175
+00:08:45.167 --> 00:08:47.437
+Write down where the unit vectors go,
+
+176
+00:08:47.287 --> 00:08:49.557
+and you've written down the whole function.
+
+177
+00:08:49.993 --> 00:08:54.303
+In practice, you compute M times V row by row:
+
+178
+00:08:54.153 --> 00:08:56.903
+the i-th entry is the i-th row of M,
+
+179
+00:08:56.753 --> 00:08:58.303
+dotted with V.
+
+180
+00:08:58.153 --> 00:09:02.623
+One, two dotted with minus one, one is one.
+
+181
+00:09:02.473 --> 00:09:05.503
+Three, four dotted with it is also one.
+
+182
+00:09:05.353 --> 00:09:07.503
+The same goes for any size.
+
+183
+00:09:07.353 --> 00:09:11.743
+And so every linear function is just multiplication by a matrix.
+
+184
+00:09:12.160 --> 00:09:16.350
+Linear functions can be scaled, added and chained together,
+
+185
+00:09:16.200 --> 00:09:18.710
+and the results are still linear.
+
+186
+00:09:18.560 --> 00:09:22.710
+Scaling and adding work entry by entry on the matrices.
+
+187
+00:09:22.720 --> 00:09:26.670
+Chaining is more interesting: do F, then G,
+
+188
+00:09:26.520 --> 00:09:30.310
+and the matrix of the combination is the product N M,
+
+189
+00:09:30.160 --> 00:09:33.430
+where each entry is a row of N dotted with a column
+
+190
+00:09:33.280 --> 00:09:34.630
+of M.
+
+191
+00:09:34.480 --> 00:09:37.750
+Row one, three, dotted with column two,
+
+192
+00:09:37.600 --> 00:09:40.310
+minus one, gives minus one.
+
+193
+00:09:40.726 --> 00:09:44.236
+One warning: the order matters.
+
+194
+00:09:44.086 --> 00:09:49.116
+K times L is this, but L times K is something else,
+
+195
+00:09:48.966 --> 00:09:52.436
+because doing one function and then the other isn't the same as
+
+196
+00:09:52.286 --> 00:09:54.316
+doing them the other way round.
+
+197
+00:09:54.166 --> 00:09:57.676
+And the identity matrix, with ones down the diagonal,
+
+198
+00:09:57.526 --> 00:09:59.676
+is the function that does nothing.
+
+199
+00:10:00.093 --> 00:10:04.483
+For square matrices, two questions turn out to be the same.
+
+200
+00:10:04.333 --> 00:10:06.963
+Does only zero go to zero?
+
+201
+00:10:06.813 --> 00:10:10.083
+And does every vector come out of something?
+
+202
+00:10:09.933 --> 00:10:12.643
+If one is true, so is the other.
+
+203
+00:10:12.493 --> 00:10:13.923
+Here's why.
+
+204
+00:10:13.773 --> 00:10:18.563
+If only zero goes to zero, the columns of M are independent,
+
+205
+00:10:18.413 --> 00:10:22.323
+because any relation among them would be M of a nonzero vector
+
+206
+00:10:22.173 --> 00:10:23.603
+giving zero.
+
+207
+00:10:23.453 --> 00:10:27.203
+And n independent vectors reach every vector.
+
+208
+00:10:27.053 --> 00:10:29.283
+The argument runs the other way too.
+
+209
+00:10:29.725 --> 00:10:32.995
+When that happens, M can be undone.
+
+210
+00:10:32.845 --> 00:10:36.035
+It has an inverse function, which is linear too,
+
+211
+00:10:35.885 --> 00:10:39.075
+so it has a matrix: M inverse.
+
+212
+00:10:39.005 --> 00:10:43.475
+Two facts about determinants come along: the determinant of a product is
+
+213
+00:10:43.325 --> 00:10:47.635
+the product of the determinants, and the determinant of the inverse is
+
+214
+00:10:47.485 --> 00:10:49.635
+one over the determinant.
+
+215
+00:10:49.645 --> 00:10:53.875
+So for a square matrix, three questions have the same answer.
+
+216
+00:10:53.725 --> 00:10:55.235
+Can you undo it?
+
+217
+00:10:55.085 --> 00:10:57.315
+Are its columns independent?
+
+218
+00:10:57.165 --> 00:10:59.555
+Is its determinant nonzero?
+
+219
+00:10:59.991 --> 00:11:03.421
+Lines and planes come straight from combinations.
+
+220
+00:11:03.511 --> 00:11:05.501
+Start at a point U.
+
+221
+00:11:05.351 --> 00:11:08.061
+Add any multiple of a direction V,
+
+222
+00:11:07.911 --> 00:11:09.421
+and that's a line.
+
+223
+00:11:09.271 --> 00:11:13.581
+Add combinations of two independent directions, and that's a plane.
+
+224
+00:11:13.431 --> 00:11:16.541
+And these formulas work in any number of dimensions.
+
+225
+00:11:16.990 --> 00:11:21.060
+In three dimensions, a plane can also be given by one point
+
+226
+00:11:20.910 --> 00:11:24.020
+and a normal vector, perpendicular to it.
+
+227
+00:11:23.870 --> 00:11:27.700
+The plane is every X for which N dot X minus U
+
+228
+00:11:27.550 --> 00:11:28.900
+is zero.
+
+229
+00:11:28.750 --> 00:11:31.700
+With U equal to one, two, three,
+
+230
+00:11:31.550 --> 00:11:35.020
+and N equal to two, six, minus three,
+
+231
+00:11:34.870 --> 00:11:39.780
+that's two times x minus one, plus six times y minus two,
+
+232
+00:11:39.630 --> 00:11:43.220
+minus three times z minus three, equals zero.
+
+233
+00:11:43.070 --> 00:11:46.100
+Solved for z, it's minus five thirds,
+
+234
+00:11:45.950 --> 00:11:48.980
+plus two thirds x, plus two y.
+
+235
+00:11:48.830 --> 00:11:52.580
+And in R n, the same equation describes a hyperplane.
+
+236
+00:11:53.023 --> 00:11:55.573
+And the normal gives distances.
+
+237
+00:11:55.503 --> 00:11:59.253
+The distance from a point V to the hyperplane is how far
+
+238
+00:11:59.103 --> 00:12:02.133
+V minus U reaches along the normal.
+
+239
+00:12:01.983 --> 00:12:04.133
+That's the length of V minus U,
+
+240
+00:12:03.983 --> 00:12:08.613
+times cosine theta, and for a unit normal it's just N dot
+
+241
+00:12:08.463 --> 00:12:09.733
+V minus U.
+
+242
+00:12:10.156 --> 00:12:14.306
+Now the cross product, which comes straight out of the determinant.
+
+243
+00:12:14.236 --> 00:12:17.666
+Fix two vectors in space, V and W,
+
+244
+00:12:17.516 --> 00:12:21.186
+and feed a third, U, into the determinant of U,
+
+245
+00:12:21.036 --> 00:12:22.546
+V, W.
+
+246
+00:12:22.396 --> 00:12:26.386
+That's linear in U, so, like every linear function,
+
+247
+00:12:26.236 --> 00:12:29.266
+it's a dot product with some fixed vector.
+
+248
+00:12:29.116 --> 00:12:32.386
+We call that vector V cross W.
+
+249
+00:12:32.236 --> 00:12:36.866
+So the determinant of U, V, W is U dot V cross
+
+250
+00:12:36.716 --> 00:12:37.906
+W.
+
+251
+00:12:37.756 --> 00:12:40.306
+Working it out gives this formula.
+
+252
+00:12:40.156 --> 00:12:43.986
+And for the unit vectors, i cross j is k,
+
+253
+00:12:43.836 --> 00:12:47.986
+j cross k is i, and k cross i is j.
+
+254
+00:12:48.423 --> 00:12:50.813
+Its properties come for free.
+
+255
+00:12:50.663 --> 00:12:55.213
+V cross W is perpendicular to both V and W:
+
+256
+00:12:55.063 --> 00:12:58.333
+dot it with V, and you get a determinant with two equal
+
+257
+00:12:58.183 --> 00:13:00.333
+columns, which is zero.
+
+258
+00:13:00.183 --> 00:13:03.933
+Swap V and W, and the determinant changes sign,
+
+259
+00:13:03.783 --> 00:13:07.613
+so W cross V is minus V cross W.
+
+260
+00:13:07.463 --> 00:13:11.293
+And one sixth of U dot V cross W is the signed
+
+261
+00:13:11.143 --> 00:13:14.813
+volume of the tetrahedron on U, V and W.
+
+262
+00:13:15.256 --> 00:13:18.046
+That one product measures a lot.
+
+263
+00:13:17.896 --> 00:13:19.966
+The volume of the box on U,
+
+264
+00:13:19.816 --> 00:13:24.286
+V and W is the absolute value of U dot V cross
+
+265
+00:13:24.136 --> 00:13:25.166
+W.
+
+266
+00:13:25.016 --> 00:13:28.926
+The area of the parallelogram on V and W is the length
+
+267
+00:13:28.776 --> 00:13:32.526
+of V cross W: stand a box of height one on it,
+
+268
+00:13:32.376 --> 00:13:34.726
+and its volume is that area.
+
+269
+00:13:34.576 --> 00:13:37.406
+Half of that is the area of the triangle.
+
+270
+00:13:37.256 --> 00:13:39.726
+And there's one more: a flux.
+
+271
+00:13:40.155 --> 00:13:43.425
+Picture a fluid flowing with velocity one,
+
+272
+00:13:43.275 --> 00:13:45.105
+one, minus two.
+
+273
+00:13:44.955 --> 00:13:49.585
+The volume crossing the parallelogram on V and W each second is
+
+274
+00:13:49.435 --> 00:13:54.465
+U dot V cross W, so half of that crosses the triangle.
+
+275
+00:13:54.315 --> 00:13:58.625
+If V is two U, the flow runs along the triangle.
+
+276
+00:13:58.475 --> 00:14:02.465
+The determinant has a repeated direction, and nothing crosses:
+
+277
+00:14:02.315 --> 00:14:03.505
+zero.
+
+278
+00:14:03.355 --> 00:14:07.385
+If V is one, zero, zero and W is three,
+
+279
+00:14:07.235 --> 00:14:10.705
+two, one, then V cross W is zero,
+
+280
+00:14:10.555 --> 00:14:12.465
+minus one, two.
+
+281
+00:14:12.315 --> 00:14:16.785
+Dotting with U gives minus five, so the flux is minus five
+
+282
+00:14:16.635 --> 00:14:17.825
+halves.
+
+283
+00:14:17.675 --> 00:14:22.065
+The minus sign says the flow crosses against the triangle's orientation.
+
+284
+00:14:22.487 --> 00:14:26.557
+One last use: the plane through three points.
+
+285
+00:14:26.407 --> 00:14:29.997
+The cross product of two edges is a normal vector:
+
+286
+00:14:29.847 --> 00:14:32.397
+here, one, one, one.
+
+287
+00:14:32.247 --> 00:14:35.197
+And a point and a normal give the plane.
+
+288
+00:14:35.047 --> 00:14:39.437
+Through the three unit points, it's x plus y plus z equals
+
+289
+00:14:39.287 --> 00:14:39.997
+one.
+
+290
+00:14:40.420 --> 00:14:43.090
+Over and over, it was the same move.
+
+291
+00:14:42.940 --> 00:14:46.410
+A linear function is a dot product.
+
+292
+00:14:46.260 --> 00:14:48.650
+A linear map is a matrix.
+
+293
+00:14:48.500 --> 00:14:50.810
+Three rules give the determinant.
+
+294
+00:14:50.660 --> 00:14:53.450
+And the determinant gives the cross product.
+
+295
+00:14:53.300 --> 00:14:55.690
+Decide what happens to the unit vectors,
+
+296
+00:14:55.540 --> 00:14:57.610
+and linearity does the rest.
+
+297
+00:14:58.053 --> 00:15:00.843
+Three rules forced one function.
+
+298
+00:15:00.693 --> 00:15:04.523
+It measures volume, it knows which way a frame is turned,
+
+299
+00:15:04.373 --> 00:15:07.403
+and it hands us the cross product for free.

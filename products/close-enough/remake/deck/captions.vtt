@@ -1,0 +1,1509 @@
+WEBVTT
+
+1
+00:00:00.080 --> 00:00:03.310
+Here's a surface with a hole at its centre.
+
+2
+00:00:03.160 --> 00:00:05.710
+Walk toward the centre along the x-axis,
+
+3
+00:00:05.560 --> 00:00:08.310
+and its height is always one: one,
+
+4
+00:00:08.160 --> 00:00:09.670
+one, one.
+
+5
+00:00:09.520 --> 00:00:13.910
+Come in along the y-axis instead, and it's always minus one.
+
+6
+00:00:13.760 --> 00:00:16.390
+Along the diagonal, always zero.
+
+7
+00:00:16.833 --> 00:00:19.703
+So what height belongs at the centre?
+
+8
+00:00:19.553 --> 00:00:20.503
+One?
+
+9
+00:00:20.353 --> 00:00:21.303
+Zero?
+
+10
+00:00:21.153 --> 00:00:22.423
+Minus one?
+
+11
+00:00:22.273 --> 00:00:23.943
+None of them fits.
+
+12
+00:00:23.793 --> 00:00:28.263
+With one variable, a function only has two directions to come from.
+
+13
+00:00:28.113 --> 00:00:31.343
+With two variables, it has infinitely many,
+
+14
+00:00:31.193 --> 00:00:33.463
+and they don't have to agree.
+
+15
+00:00:33.393 --> 00:00:37.783
+Today: functions with several inputs, how to picture them,
+
+16
+00:00:37.633 --> 00:00:40.583
+and what it really means for them to be continuous.
+
+17
+00:00:40.998 --> 00:00:44.268
+A function can take in a list of n numbers and give
+
+18
+00:00:44.118 --> 00:00:46.508
+back a list of m numbers.
+
+19
+00:00:46.358 --> 00:00:50.068
+Its domain is the set of inputs where the rule makes sense,
+
+20
+00:00:49.918 --> 00:00:53.068
+and its range is everything that comes out.
+
+21
+00:00:52.918 --> 00:00:55.548
+The setting can cut the domain down:
+
+22
+00:00:55.398 --> 00:00:58.588
+the area of a rectangle, x times y,
+
+23
+00:00:58.438 --> 00:01:01.708
+only makes sense when both sides are positive.
+
+24
+00:01:01.558 --> 00:01:05.788
+A function is one to one if different inputs always give different
+
+25
+00:01:05.638 --> 00:01:09.868
+outputs, and it maps onto a set B if every point of
+
+26
+00:01:09.718 --> 00:01:10.908
+B gets hit.
+
+27
+00:01:11.331 --> 00:01:15.641
+Here's a function that takes in X and gives back three numbers.
+
+28
+00:01:15.491 --> 00:01:20.041
+Split the machine open, and it's three ordinary number-valued functions,
+
+29
+00:01:19.891 --> 00:01:23.241
+one per output: its component functions.
+
+30
+00:01:23.091 --> 00:01:26.121
+That simple fact will do a lot of work.
+
+31
+00:01:25.971 --> 00:01:30.121
+The simplest examples are constants, like the function that's always seven,
+
+32
+00:01:29.971 --> 00:01:33.001
+or always eight, three, two.
+
+33
+00:01:32.851 --> 00:01:35.001
+And machines can be chained.
+
+34
+00:01:34.851 --> 00:01:39.201
+Feed G's outputs, x squared and y squared plus z squared,
+
+35
+00:01:39.051 --> 00:01:42.041
+into f, which multiplies its two inputs,
+
+36
+00:01:41.891 --> 00:01:45.481
+and you get x squared times the sum y squared plus z
+
+37
+00:01:45.331 --> 00:01:46.361
+squared.
+
+38
+00:01:46.211 --> 00:01:49.161
+That's f after G: the composite.
+
+39
+00:01:49.597 --> 00:01:52.947
+Four facts about vectors that we'll lean on.
+
+40
+00:01:52.797 --> 00:01:56.787
+The length, or norm, of X is the square root of the
+
+41
+00:01:56.637 --> 00:01:59.187
+sum of the squares of its entries.
+
+42
+00:01:59.037 --> 00:02:03.107
+The dot product multiplies matching entries and adds.
+
+43
+00:02:02.957 --> 00:02:06.907
+Cauchy–Schwarz says a dot product is never bigger than the product of
+
+44
+00:02:06.757 --> 00:02:08.307
+the two lengths.
+
+45
+00:02:08.157 --> 00:02:12.587
+And every linear function from vectors to numbers is a dot product
+
+46
+00:02:12.437 --> 00:02:14.227
+with one fixed vector.
+
+47
+00:02:14.663 --> 00:02:18.533
+A function from R n to R m is linear if it
+
+48
+00:02:18.383 --> 00:02:20.893
+respects scaling and adding.
+
+49
+00:02:20.743 --> 00:02:24.853
+Take L of x, y equals two x minus three y,
+
+50
+00:02:24.703 --> 00:02:27.293
+then x, then five y.
+
+51
+00:02:27.143 --> 00:02:30.533
+Scale the input, and every output scales;
+
+52
+00:02:30.383 --> 00:02:33.213
+add two inputs, and the outputs add.
+
+53
+00:02:33.063 --> 00:02:36.213
+Each component is a linear function to numbers,
+
+54
+00:02:36.063 --> 00:02:39.373
+so each is a dot product with a row of numbers.
+
+55
+00:02:39.223 --> 00:02:42.493
+Stack the rows, and you have a matrix C.
+
+56
+00:02:42.343 --> 00:02:45.373
+L of X is just C times X.
+
+57
+00:02:45.797 --> 00:02:48.107
+How big is a matrix?
+
+58
+00:02:47.957 --> 00:02:50.547
+Square every entry, add them all up,
+
+59
+00:02:50.397 --> 00:02:52.267
+and take the square root.
+
+60
+00:02:52.117 --> 00:02:55.627
+For our matrix, that's the square root of thirty-nine,
+
+61
+00:02:55.477 --> 00:02:57.707
+about six point two four.
+
+62
+00:02:57.557 --> 00:03:01.787
+Here's why that number matters: the length of C X is never
+
+63
+00:03:01.637 --> 00:03:05.147
+more than the norm of C times the length of X.
+
+64
+00:03:04.997 --> 00:03:08.507
+Each entry of C X is a row dotted with X,
+
+65
+00:03:08.357 --> 00:03:12.907
+and Cauchy–Schwarz caps it at the row's length times X's length.
+
+66
+00:03:12.757 --> 00:03:16.347
+Square, add up the rows, and you get exactly the norm of
+
+67
+00:03:16.197 --> 00:03:19.387
+C squared, times X's length squared.
+
+68
+00:03:19.237 --> 00:03:21.907
+Try X equals one, one.
+
+69
+00:03:21.757 --> 00:03:24.667
+C X is minus one, one, five,
+
+70
+00:03:24.517 --> 00:03:29.067
+with length about five point two, well under eight point eight three.
+
+71
+00:03:28.917 --> 00:03:31.467
+A linear function can stretch an input,
+
+72
+00:03:31.317 --> 00:03:34.267
+but never by more than the size of its matrix.
+
+73
+00:03:34.697 --> 00:03:37.647
+Check the bound for this two by two matrix,
+
+74
+00:03:37.497 --> 00:03:40.287
+with X equal to one, two.
+
+75
+00:03:40.137 --> 00:03:41.727
+Your turn.
+
+76
+00:03:44.885 --> 00:03:49.195
+C X is three plus two, and two plus eight:
+
+77
+00:03:49.045 --> 00:03:50.835
+five, ten.
+
+78
+00:03:50.685 --> 00:03:54.155
+Its length is the square root of a hundred and twenty-five,
+
+79
+00:03:54.005 --> 00:03:56.635
+about eleven point one eight.
+
+80
+00:03:56.485 --> 00:03:58.955
+The norm of C is root thirty,
+
+81
+00:03:58.805 --> 00:04:01.275
+the length of X is root five,
+
+82
+00:04:01.125 --> 00:04:03.995
+and their product is root a hundred and fifty,
+
+83
+00:04:03.845 --> 00:04:06.235
+about twelve point two five.
+
+84
+00:04:06.085 --> 00:04:08.555
+It holds, and only just.
+
+85
+00:04:08.997 --> 00:04:12.907
+With one input, the graph of a function is a curve.
+
+86
+00:04:12.757 --> 00:04:15.627
+With two inputs, it's a surface.
+
+87
+00:04:15.477 --> 00:04:18.347
+Take a point x, y on the floor.
+
+88
+00:04:18.197 --> 00:04:20.187
+Lift it to the height f of x,
+
+89
+00:04:20.037 --> 00:04:21.067
+y.
+
+90
+00:04:20.917 --> 00:04:24.667
+Do that for every input, and the lifted points make a surface
+
+91
+00:04:24.517 --> 00:04:26.427
+floating over the floor.
+
+92
+00:04:26.277 --> 00:04:29.307
+The constant function seven is the simplest:
+
+93
+00:04:29.157 --> 00:04:31.387
+a flat sheet at height seven.
+
+94
+00:04:31.830 --> 00:04:36.380
+Take f of x, y equals x squared plus y squared.
+
+95
+00:04:36.230 --> 00:04:39.260
+Where does f equal some value c?
+
+96
+00:04:39.110 --> 00:04:42.780
+On the floor, that's a circle of radius root c.
+
+97
+00:04:42.630 --> 00:04:44.620
+That's a level set.
+
+98
+00:04:44.470 --> 00:04:48.380
+Lift each circle to its height, and you get the contour curves.
+
+99
+00:04:48.230 --> 00:04:51.420
+Stack enough of them, and the surface draws itself,
+
+100
+00:04:51.270 --> 00:04:53.900
+like contour lines on a hiking map.
+
+101
+00:04:53.750 --> 00:04:55.940
+Level sets don't have to be curves,
+
+102
+00:04:55.790 --> 00:04:56.620
+though.
+
+103
+00:04:56.470 --> 00:05:00.700
+On this disk of temperatures, the hottest and coldest values occur at
+
+104
+00:05:00.550 --> 00:05:04.540
+single points, and the value five fills a whole band.
+
+105
+00:05:04.963 --> 00:05:07.513
+Now back to the surface from the start,
+
+106
+00:05:07.363 --> 00:05:09.033
+seen from above.
+
+107
+00:05:08.883 --> 00:05:13.113
+Along any line through the origin, y equals m x,
+
+108
+00:05:12.963 --> 00:05:15.553
+the value is one minus m squared,
+
+109
+00:05:15.403 --> 00:05:19.673
+over one plus m squared, the same all the way along.
+
+110
+00:05:19.523 --> 00:05:23.593
+So every level set is a pair of lines through the origin.
+
+111
+00:05:23.443 --> 00:05:26.073
+The level set one is the x-axis,
+
+112
+00:05:25.923 --> 00:05:28.553
+and minus one is the y-axis.
+
+113
+00:05:28.563 --> 00:05:31.513
+Which lines make up the level set zero?
+
+114
+00:05:31.363 --> 00:05:32.873
+Your turn.
+
+115
+00:05:36.127 --> 00:05:40.437
+Zero means x squared minus y squared is zero:
+
+116
+00:05:40.287 --> 00:05:45.397
+the two diagonals, y equals x and y equals minus x.
+
+117
+00:05:45.247 --> 00:05:49.557
+And minus a half gives y equals plus or minus root three
+
+118
+00:05:49.407 --> 00:05:50.357
+x.
+
+119
+00:05:50.207 --> 00:05:53.557
+Every one of these lines runs straight into the hole.
+
+120
+00:05:53.996 --> 00:05:58.226
+With three inputs, take f of X equals one over the length
+
+121
+00:05:58.076 --> 00:05:59.186
+of X.
+
+122
+00:05:59.036 --> 00:06:01.666
+Its graph would need four dimensions.
+
+123
+00:06:01.516 --> 00:06:03.346
+Its level sets don't.
+
+124
+00:06:03.196 --> 00:06:07.826
+The level set c is the sphere of radius one over c.
+
+125
+00:06:07.916 --> 00:06:11.746
+Nested shells: the bigger c is, the smaller the shell.
+
+126
+00:06:12.163 --> 00:06:15.673
+Now one number in and several out.
+
+127
+00:06:15.523 --> 00:06:19.633
+As t runs along an interval, the output point traces a path
+
+128
+00:06:19.483 --> 00:06:20.873
+through space.
+
+129
+00:06:20.723 --> 00:06:25.433
+Cosine t, sine t, t circles while it climbs:
+
+130
+00:06:25.283 --> 00:06:28.793
+a helix, whose shadow on the floor is a circle.
+
+131
+00:06:28.643 --> 00:06:32.233
+And one, two, zero, plus t times two,
+
+132
+00:06:32.083 --> 00:06:35.193
+three, four, is a straight line, through one,
+
+133
+00:06:35.043 --> 00:06:38.313
+two, zero when t is zero, and through three,
+
+134
+00:06:38.163 --> 00:06:40.233
+five, four when t is one.
+
+135
+00:06:40.696 --> 00:06:43.886
+When a function turns points of the plane into vectors of the
+
+136
+00:06:43.736 --> 00:06:48.606
+plane, draw each output as an arrow standing at its input.
+
+137
+00:06:48.456 --> 00:06:51.646
+Take F of x, y equals minus y,
+
+138
+00:06:51.496 --> 00:06:52.766
+x.
+
+139
+00:06:52.616 --> 00:06:55.486
+One, zero goes to zero, one.
+
+140
+00:06:55.336 --> 00:06:58.606
+Zero, one goes to minus one, zero.
+
+141
+00:06:58.456 --> 00:07:03.086
+Draw arrows everywhere, and the field swirls around the origin.
+
+142
+00:07:02.936 --> 00:07:06.646
+That's because each arrow is perpendicular to its position,
+
+143
+00:07:06.496 --> 00:07:09.966
+since the dot product is zero, and it's exactly as long as
+
+144
+00:07:09.816 --> 00:07:11.246
+the radius.
+
+145
+00:07:11.096 --> 00:07:14.686
+Flows, forces and gravity all look like this.
+
+146
+00:07:15.129 --> 00:07:18.319
+Three more fields, now in space.
+
+147
+00:07:18.169 --> 00:07:22.639
+X over its length: every arrow has length one and points straight
+
+148
+00:07:22.489 --> 00:07:23.439
+out.
+
+149
+00:07:23.289 --> 00:07:26.799
+Minus X over its length cubed points inward,
+
+150
+00:07:26.649 --> 00:07:29.679
+and shrinks like one over the distance squared.
+
+151
+00:07:29.529 --> 00:07:33.359
+That's the inverse square field, the shape of gravity.
+
+152
+00:07:33.209 --> 00:07:37.759
+And the constant field two i plus three j plus four k,
+
+153
+00:07:37.609 --> 00:07:41.039
+where i, j and k are the unit vectors:
+
+154
+00:07:40.889 --> 00:07:42.879
+the same arrow everywhere.
+
+155
+00:07:43.296 --> 00:07:46.326
+We almost never know an input exactly:
+
+156
+00:07:46.176 --> 00:07:47.606
+we round it.
+
+157
+00:07:47.456 --> 00:07:51.526
+So the practical question is whether knowing the input roughly tells us
+
+158
+00:07:51.376 --> 00:07:53.366
+the output roughly.
+
+159
+00:07:53.376 --> 00:07:54.806
+Make it a game.
+
+160
+00:07:54.656 --> 00:07:58.166
+Someone names a tolerance, epsilon, for the output.
+
+161
+00:07:58.016 --> 00:08:01.206
+You answer with a precision, delta, for the input,
+
+162
+00:08:01.056 --> 00:08:05.366
+so that every input within delta of X lands within epsilon of
+
+163
+00:08:05.216 --> 00:08:06.646
+F of X.
+
+164
+00:08:06.496 --> 00:08:10.246
+If you can always answer, however small epsilon is,
+
+165
+00:08:10.096 --> 00:08:12.646
+F is continuous at X.
+
+166
+00:08:12.496 --> 00:08:15.526
+That's the same definition as with one variable.
+
+167
+00:08:15.376 --> 00:08:19.126
+The only change is that closeness is measured by distance,
+
+168
+00:08:18.976 --> 00:08:21.366
+which looks in every direction at once.
+
+169
+00:08:21.796 --> 00:08:24.906
+Linear functions always win this game.
+
+170
+00:08:24.756 --> 00:08:27.866
+The change in the output is C times the change in the
+
+171
+00:08:27.716 --> 00:08:32.026
+input, and a matrix never stretches by more than its norm.
+
+172
+00:08:31.876 --> 00:08:35.826
+So answer with delta equal to epsilon over the norm of C,
+
+173
+00:08:35.676 --> 00:08:38.426
+and the output moves less than epsilon.
+
+174
+00:08:38.276 --> 00:08:41.306
+For our function, with norm root thirty-nine,
+
+175
+00:08:41.156 --> 00:08:46.026
+a tolerance of one hundredth needs a precision of about sixteen ten-thousandths.
+
+176
+00:08:46.116 --> 00:08:50.266
+And notice: the same delta works at every point at once.
+
+177
+00:08:50.696 --> 00:08:53.966
+Here are points spiralling in on X.
+
+178
+00:08:53.816 --> 00:08:58.126
+A sequence converges to X if, for any distance you name,
+
+179
+00:08:57.976 --> 00:09:01.726
+the points eventually all stay that close to X.
+
+180
+00:09:01.576 --> 00:09:06.086
+Continuous functions respect this: if the points converge to X,
+
+181
+00:09:05.936 --> 00:09:08.766
+their outputs converge to F of X.
+
+182
+00:09:08.616 --> 00:09:11.006
+The images spiral in too.
+
+183
+00:09:10.856 --> 00:09:14.926
+The proof is the game again: get the delta for your epsilon,
+
+184
+00:09:14.776 --> 00:09:18.286
+then go far enough along the sequence that every point is within
+
+185
+00:09:18.136 --> 00:09:19.006
+delta.
+
+186
+00:09:19.429 --> 00:09:22.379
+Here's where splitting the machine pays off.
+
+187
+00:09:22.229 --> 00:09:27.339
+A function is continuous exactly when each of its component functions is.
+
+188
+00:09:27.189 --> 00:09:31.179
+One way round: a single entry never changes more than the whole
+
+189
+00:09:31.029 --> 00:09:32.539
+vector does.
+
+190
+00:09:32.389 --> 00:09:36.099
+The other way: if each component has its own delta,
+
+191
+00:09:35.949 --> 00:09:37.579
+take the smallest.
+
+192
+00:09:37.429 --> 00:09:41.259
+Then every entry is within epsilon, and the whole vector is within
+
+193
+00:09:41.109 --> 00:09:44.779
+root m times epsilon, which is as small as you like.
+
+194
+00:09:44.629 --> 00:09:47.819
+So you can check continuity one output at a time.
+
+195
+00:09:48.263 --> 00:09:51.213
+We rarely need to play the game from scratch.
+
+196
+00:09:51.063 --> 00:09:54.973
+Sums and products of continuous functions are continuous;
+
+197
+00:09:54.823 --> 00:09:58.213
+so is one over g, wherever g isn't zero;
+
+198
+00:09:58.063 --> 00:10:00.093
+and so is a composite.
+
+199
+00:09:59.943 --> 00:10:03.373
+For products, the change splits into two pieces,
+
+200
+00:10:03.223 --> 00:10:06.293
+each a fixed number times a small change.
+
+201
+00:10:06.143 --> 00:10:09.733
+That lets us read continuity straight off a formula.
+
+202
+00:10:09.583 --> 00:10:14.413
+This quotient is built from polynomials, so it's continuous everywhere except where
+
+203
+00:10:14.263 --> 00:10:19.453
+its denominator vanishes: on the curve x squared equals y cubed.
+
+204
+00:10:19.303 --> 00:10:22.733
+And this triple, sine, exponential and log,
+
+205
+00:10:22.583 --> 00:10:24.893
+is a composite of simple pieces.
+
+206
+00:10:24.743 --> 00:10:27.933
+It's continuous wherever x z is positive,
+
+207
+00:10:27.783 --> 00:10:29.693
+which is where the log is defined.
+
+208
+00:10:30.129 --> 00:10:32.519
+Now the surface from the start.
+
+209
+00:10:32.369 --> 00:10:37.479
+It's a quotient of continuous functions, so it's continuous everywhere except the
+
+210
+00:10:37.329 --> 00:10:38.519
+origin.
+
+211
+00:10:38.369 --> 00:10:41.239
+Could some value at the origin fix it?
+
+212
+00:10:41.089 --> 00:10:44.759
+Guess any value, and take a tolerance of one half.
+
+213
+00:10:44.609 --> 00:10:48.399
+Every ball around the origin contains points of the x-axis,
+
+214
+00:10:48.249 --> 00:10:51.479
+where the value is one, and points of the y-axis,
+
+215
+00:10:51.329 --> 00:10:53.079
+where it's minus one.
+
+216
+00:10:52.929 --> 00:10:56.599
+Those are two apart, and no single number is within a half
+
+217
+00:10:56.449 --> 00:10:57.479
+of both.
+
+218
+00:10:57.329 --> 00:10:59.399
+However small the ball is.
+
+219
+00:10:59.249 --> 00:11:01.879
+Every level line runs into the origin,
+
+220
+00:11:01.729 --> 00:11:05.959
+so every value between minus one and one is waiting there.
+
+221
+00:11:05.809 --> 00:11:10.279
+There's no fix: this function can't be made continuous at the centre.
+
+222
+00:11:10.696 --> 00:11:13.566
+A few words about the shape of sets.
+
+223
+00:11:13.416 --> 00:11:17.166
+A curve is the path traced by a continuous function of one
+
+224
+00:11:17.016 --> 00:11:19.086
+variable on an interval.
+
+225
+00:11:18.936 --> 00:11:21.246
+Like this elliptical helix.
+
+226
+00:11:21.096 --> 00:11:23.566
+And if a curve ends where it starts,
+
+227
+00:11:23.416 --> 00:11:24.926
+it's a loop.
+
+228
+00:11:24.776 --> 00:11:28.126
+A set is connected if any two of its points can be
+
+229
+00:11:27.976 --> 00:11:31.406
+joined by a curve that stays inside the set.
+
+230
+00:11:31.256 --> 00:11:34.606
+Two lobes joined by a bridge: connected.
+
+231
+00:11:34.456 --> 00:11:37.326
+Two separate islands: not connected.
+
+232
+00:11:37.762 --> 00:11:42.152
+An open ball of radius r about A is every point closer
+
+233
+00:11:42.002 --> 00:11:45.432
+than r to A, not counting the surface.
+
+234
+00:11:45.442 --> 00:11:48.992
+A point of a set is an interior point if some ball
+
+235
+00:11:48.842 --> 00:11:51.912
+around it fits entirely inside the set:
+
+236
+00:11:51.762 --> 00:11:54.552
+there's room to move in every direction.
+
+237
+00:11:54.802 --> 00:11:58.392
+In the open square, every point is interior:
+
+238
+00:11:58.242 --> 00:12:01.592
+use the distance to the nearest edge as the radius.
+
+239
+00:12:01.442 --> 00:12:03.472
+It shrinks as you approach an edge,
+
+240
+00:12:03.322 --> 00:12:05.672
+but it never reaches zero.
+
+241
+00:12:05.682 --> 00:12:09.432
+In the closed disk, any point P closer than one to the
+
+242
+00:12:09.282 --> 00:12:13.592
+centre is interior, with radius one minus its length.
+
+243
+00:12:13.442 --> 00:12:16.872
+The triangle inequality keeps the whole ball inside.
+
+244
+00:12:17.294 --> 00:12:20.884
+Here are two squares: one without its edges,
+
+245
+00:12:20.734 --> 00:12:22.244
+one with them.
+
+246
+00:12:22.094 --> 00:12:25.404
+A set is open if every point is interior,
+
+247
+00:12:25.254 --> 00:12:27.124
+like the open square.
+
+248
+00:12:26.974 --> 00:12:29.884
+A boundary point is one where every ball,
+
+249
+00:12:29.734 --> 00:12:33.804
+however small, holds points of the set and points outside it,
+
+250
+00:12:33.654 --> 00:12:35.604
+like the points on the edge.
+
+251
+00:12:35.454 --> 00:12:39.284
+A set and its complement always share their boundary.
+
+252
+00:12:39.134 --> 00:12:42.884
+A set is closed if it contains all its boundary points,
+
+253
+00:12:42.734 --> 00:12:45.124
+like the square with its edges.
+
+254
+00:12:44.974 --> 00:12:48.404
+Adding the boundary to any set gives its closure.
+
+255
+00:12:48.254 --> 00:12:50.964
+And the two ideas are mirror images:
+
+256
+00:12:50.814 --> 00:12:53.604
+the complement of an open set is closed,
+
+257
+00:12:53.454 --> 00:12:56.244
+and the complement of a closed set is open.
+
+258
+00:12:56.660 --> 00:13:00.330
+A set is bounded if it fits inside some ball about the
+
+259
+00:13:00.180 --> 00:13:01.370
+origin.
+
+260
+00:13:01.220 --> 00:13:03.930
+The open unit disk is bounded.
+
+261
+00:13:03.780 --> 00:13:07.290
+The solid cylinder around the z-axis is open,
+
+262
+00:13:07.140 --> 00:13:09.930
+but it runs off forever, up and down,
+
+263
+00:13:09.780 --> 00:13:11.610
+so it isn't bounded.
+
+264
+00:13:11.460 --> 00:13:15.530
+And here's why closed sets matter: a sequence of points in a
+
+265
+00:13:15.380 --> 00:13:19.330
+closed set can only converge to a point of that set.
+
+266
+00:13:19.180 --> 00:13:22.730
+In the open square, a sequence can march toward a corner that
+
+267
+00:13:22.580 --> 00:13:23.890
+isn't there.
+
+268
+00:13:23.740 --> 00:13:27.370
+In the closed square, the corner is there to land on.
+
+269
+00:13:27.794 --> 00:13:29.544
+Here's the payoff.
+
+270
+00:13:29.394 --> 00:13:33.544
+A continuous function on a set that is closed and bounded reaches
+
+271
+00:13:33.394 --> 00:13:36.664
+a highest value and a lowest value.
+
+272
+00:13:36.514 --> 00:13:38.344
+Both words matter.
+
+273
+00:13:38.194 --> 00:13:40.904
+On the open interval from zero to one,
+
+274
+00:13:40.754 --> 00:13:43.384
+one over x shoots up forever.
+
+275
+00:13:43.234 --> 00:13:48.184
+Even x itself creeps toward zero and one without ever reaching either.
+
+276
+00:13:48.034 --> 00:13:51.624
+And on the whole plane, which is closed but not bounded,
+
+277
+00:13:51.474 --> 00:13:54.424
+the function x just keeps rising.
+
+278
+00:13:54.274 --> 00:13:57.304
+Drop either word, and the theorem fails.
+
+279
+00:13:57.727 --> 00:13:59.557
+Why is it true?
+
+280
+00:13:59.407 --> 00:14:04.037
+Suppose the function were unbounded: there'd be points where its size exceeds
+
+281
+00:14:03.887 --> 00:14:06.917
+one, two, three, and so on.
+
+282
+00:14:06.767 --> 00:14:11.317
+The set is bounded, so finitely many unit squares cover it,
+
+283
+00:14:11.167 --> 00:14:14.997
+and one of them must hold infinitely many of these points.
+
+284
+00:14:14.847 --> 00:14:18.837
+Halve it: one half still holds infinitely many.
+
+285
+00:14:18.687 --> 00:14:20.917
+Halve again, and again.
+
+286
+00:14:20.767 --> 00:14:23.477
+The squares close in on a single point,
+
+287
+00:14:23.327 --> 00:14:24.357
+Y.
+
+288
+00:14:24.207 --> 00:14:28.277
+Pick one point from each square, and they converge to Y.
+
+289
+00:14:28.127 --> 00:14:31.877
+Y is in the set, because the set is closed.
+
+290
+00:14:31.727 --> 00:14:36.517
+Now continuity says the values near Y stay near f of Y.
+
+291
+00:14:36.367 --> 00:14:39.157
+But these values run off to infinity.
+
+292
+00:14:39.007 --> 00:14:42.357
+Contradiction: the function is bounded.
+
+293
+00:14:42.207 --> 00:14:44.837
+Bounded values have a least upper bound,
+
+294
+00:14:44.687 --> 00:14:47.797
+M: a basic fact about real numbers.
+
+295
+00:14:47.647 --> 00:14:51.197
+Trap points whose values creep up to M in the same way,
+
+296
+00:14:51.047 --> 00:14:54.037
+and at their limit, f equals M.
+
+297
+00:14:53.887 --> 00:14:57.637
+Bounded, so finitely many boxes cover the set;
+
+298
+00:14:57.487 --> 00:15:00.677
+closed, so the point we trap is still in it.
+
+299
+00:15:01.126 --> 00:15:02.236
+One bonus.
+
+300
+00:15:02.086 --> 00:15:06.196
+On a connected set, take points A and B,
+
+301
+00:15:06.046 --> 00:15:08.876
+with f of A below some number y,
+
+302
+00:15:08.726 --> 00:15:11.036
+and f of B above it.
+
+303
+00:15:10.886 --> 00:15:14.556
+Join A to B by a curve inside the set.
+
+304
+00:15:14.406 --> 00:15:19.436
+Along the curve, f is an ordinary continuous function of one variable,
+
+305
+00:15:19.286 --> 00:15:21.516
+so it crosses y somewhere.
+
+306
+00:15:21.366 --> 00:15:23.196
+And at that point of the set,
+
+307
+00:15:23.046 --> 00:15:24.636
+f equals y.
+
+308
+00:15:25.060 --> 00:15:29.370
+Ordinary continuity lets the precision depend on the point:
+
+309
+00:15:29.220 --> 00:15:32.090
+steep places need a smaller delta.
+
+310
+00:15:31.940 --> 00:15:36.970
+Uniform continuity asks for one delta that works everywhere at once.
+
+311
+00:15:36.820 --> 00:15:40.170
+A ball that may not shrink as it slides around.
+
+312
+00:15:40.020 --> 00:15:42.570
+The squared length fails this.
+
+313
+00:15:42.420 --> 00:15:45.610
+At a thousand, zero and a thousand and one,
+
+314
+00:15:45.460 --> 00:15:48.770
+zero, the inputs are one unit apart,
+
+315
+00:15:48.620 --> 00:15:51.850
+but the outputs are two thousand and one apart.
+
+316
+00:15:51.700 --> 00:15:55.690
+Far enough out, no fixed delta is small enough.
+
+317
+00:15:55.540 --> 00:15:58.770
+Yet closed and bounded rescues us again:
+
+318
+00:15:58.620 --> 00:16:03.690
+a continuous function on a closed, bounded set is uniformly continuous.
+
+319
+00:16:03.540 --> 00:16:06.890
+Like x times y on the closed unit square.
+
+320
+00:16:06.740 --> 00:16:09.130
+One precision serves the whole set.
+
+321
+00:16:09.560 --> 00:16:12.670
+Some shapes are easier in other coordinates.
+
+322
+00:16:12.600 --> 00:16:16.590
+In polar coordinates, a point is given by its distance r from
+
+323
+00:16:16.440 --> 00:16:21.550
+the origin and its angle theta: x is r cosine theta,
+
+324
+00:16:21.400 --> 00:16:24.190
+and y is r sine theta.
+
+325
+00:16:24.040 --> 00:16:27.230
+Think of that as a function from the r theta plane to
+
+326
+00:16:27.080 --> 00:16:28.910
+the x y plane.
+
+327
+00:16:28.760 --> 00:16:32.270
+It bends a rectangle in r and theta into a sector of
+
+328
+00:16:32.120 --> 00:16:33.310
+a ring.
+
+329
+00:16:33.160 --> 00:16:35.790
+Another rectangle, another sector.
+
+330
+00:16:35.640 --> 00:16:40.110
+Rectangles in r and theta are curved pieces in x and y.
+
+331
+00:16:40.525 --> 00:16:45.475
+In space, cylindrical coordinates use polar coordinates on the floor and keep
+
+332
+00:16:45.325 --> 00:16:46.995
+the height z.
+
+333
+00:16:46.845 --> 00:16:51.315
+The point root two, root two, three is at distance two and
+
+334
+00:16:51.165 --> 00:16:54.595
+angle pi over four, at height three.
+
+335
+00:16:54.445 --> 00:16:57.715
+Now take a box in r, theta and z:
+
+336
+00:16:57.565 --> 00:17:01.315
+r from one to two, theta from zero to pi,
+
+337
+00:17:01.165 --> 00:17:03.155
+z from three to four.
+
+338
+00:17:03.005 --> 00:17:05.395
+It's half of a thick ring.
+
+339
+00:17:05.245 --> 00:17:09.635
+In x, y and z, the same region needs inequalities with squares
+
+340
+00:17:09.485 --> 00:17:10.555
+in them.
+
+341
+00:17:10.405 --> 00:17:12.955
+Let theta run all the way to two pi,
+
+342
+00:17:12.805 --> 00:17:14.715
+and the ring closes.
+
+343
+00:17:14.565 --> 00:17:18.435
+In the right coordinates, a curved region is just a box.
+
+344
+00:17:18.285 --> 00:17:21.075
+That will matter a lot once we start integrating.
+
+345
+00:17:21.491 --> 00:17:26.121
+Spherical coordinates describe a point in space by three numbers.
+
+346
+00:17:25.971 --> 00:17:28.841
+Rho is its distance from the origin.
+
+347
+00:17:28.691 --> 00:17:32.201
+Phi is the angle down from the positive z-axis,
+
+348
+00:17:32.051 --> 00:17:33.801
+from zero to pi.
+
+349
+00:17:33.651 --> 00:17:37.401
+And theta is the same angle as in polar coordinates.
+
+350
+00:17:37.251 --> 00:17:41.321
+Then x is rho sine phi cosine theta,
+
+351
+00:17:41.171 --> 00:17:44.521
+y is rho sine phi sine theta,
+
+352
+00:17:44.371 --> 00:17:47.321
+and z is rho cosine phi.
+
+353
+00:17:47.171 --> 00:17:50.881
+The sphere of radius three, which needs a square root in x,
+
+354
+00:17:50.731 --> 00:17:54.281
+y and z, is simply rho equals three.
+
+355
+00:17:54.724 --> 00:17:58.714
+This cone is z equals the square root of x squared plus
+
+356
+00:17:58.564 --> 00:18:00.074
+y squared.
+
+357
+00:17:59.924 --> 00:18:02.874
+What does it look like in spherical coordinates?
+
+358
+00:18:02.724 --> 00:18:04.314
+Your turn.
+
+359
+00:18:07.472 --> 00:18:10.662
+Slice it with the plane y equals zero,
+
+360
+00:18:10.512 --> 00:18:14.342
+and you get z equals the absolute value of x:
+
+361
+00:18:14.192 --> 00:18:17.742
+two lines at forty-five degrees to the z-axis.
+
+362
+00:18:17.792 --> 00:18:20.982
+Every point on the cone makes that same angle.
+
+363
+00:18:20.832 --> 00:18:24.582
+So the whole cone is just phi equals pi over four,
+
+364
+00:18:24.432 --> 00:18:26.769
+with rho and theta free.
+
+365
+00:18:26.619 --> 00:18:30.262
+And the upper half of a shell between radii one and three
+
+366
+00:18:30.112 --> 00:18:34.262
+is rho between one and three, and phi between zero and pi
+
+367
+00:18:34.112 --> 00:18:35.222
+over two.
+
+368
+00:18:35.657 --> 00:18:39.327
+Lists of numbers in, lists of numbers out.
+
+369
+00:18:39.177 --> 00:18:43.247
+Pictures for each shape of function: graphs and level sets,
+
+370
+00:18:43.097 --> 00:18:45.327
+curves, arrow fields.
+
+371
+00:18:45.177 --> 00:18:50.527
+Continuity, the same promise as ever, now checked from every direction.
+
+372
+00:18:50.377 --> 00:18:54.807
+And on closed, bounded sets, that promise guarantees a highest point,
+
+373
+00:18:54.657 --> 00:18:58.287
+a lowest point, and one delta for everywhere.
+
+374
+00:18:58.137 --> 00:19:00.727
+Except at a crease like this one,
+
+375
+00:19:00.577 --> 00:19:02.207
+where no value fits.
+
+376
+00:19:02.623 --> 00:19:06.053
+Close enough, in every direction at once.
+
+377
+00:19:05.903 --> 00:19:08.853
+That's continuity in several variables.
