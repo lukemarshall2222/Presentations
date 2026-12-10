@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"Ground rules","t":55.07},{"name":"Before and after","t":114},{"name":"Throughout","t":265.63},{"name":"for loops","t":413.3},{"name":"Stable Rust","t":491.13},{"name":"Variants","t":525.73},{"name":"proof_assert!","t":681.3},{"name":"Outro","t":753.3}];
