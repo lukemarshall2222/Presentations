@@ -1,0 +1,862 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:01.070
+Here's a unit test.
+
+2
+00:00:01.720 --> 00:00:05.310
+It calls add one with two, and checks that the answer is
+
+3
+00:00:05.320 --> 00:00:05.470
+three.
+
+4
+00:00:06.200 --> 00:00:06.510
+It passes.
+
+5
+00:00:07.480 --> 00:00:09.550
+But it only tells you about the input two.
+
+6
+00:00:10.280 --> 00:00:12.990
+What about zero, or minus seven, or a million?
+
+7
+00:00:13.880 --> 00:00:17.150
+And what about the very largest number an i-sixty-four can hold?
+
+8
+00:00:18.040 --> 00:00:21.390
+A contract says what the function does for every input at once.
+
+9
+00:00:22.200 --> 00:00:25.790
+For every a below the maximum, the result is a plus one.
+
+10
+00:00:26.600 --> 00:00:29.710
+If a tool can prove that, every allowed input is covered,
+
+11
+00:00:30.360 --> 00:00:32.150
+including the ones you'd never think to test.
+
+12
+00:00:32.840 --> 00:00:36.670
+The edge case isn't forgotten either: the contract fences it off on
+
+13
+00:00:37.000 --> 00:00:37.150
+purpose.
+
+14
+00:00:38.000 --> 00:00:39.870
+That tool, for Rust, is Creu-zoh.
+
+15
+00:00:41.167 --> 00:00:44.837
+In this video we'll take one tiny function all the way to
+
+16
+00:00:44.847 --> 00:00:45.277
+a proof.
+
+17
+00:00:45.887 --> 00:00:49.157
+We'll make a new project, read its contract line by line,
+
+18
+00:00:49.687 --> 00:00:51.397
+run the one command that proves it,
+
+19
+00:00:51.687 --> 00:00:54.757
+and then break it on purpose, to see what a failing proof
+
+20
+00:00:54.927 --> 00:00:56.677
+looks like and how to inspect it.
+
+21
+00:00:58.967 --> 00:01:01.437
+First, what Creu-zoh actually does.
+
+22
+00:01:02.247 --> 00:01:05.757
+It compiles your Rust crate with its own compiler into Coma,
+
+23
+00:01:06.367 --> 00:01:10.157
+a language designed for verification, from a platform called Why3.
+
+24
+00:01:11.447 --> 00:01:14.557
+Why3 turns the Coma code into verification conditions:
+
+25
+00:01:15.527 --> 00:01:19.437
+small logical goals, each saying that one thing in your code is
+
+26
+00:01:19.527 --> 00:01:19.677
+right.
+
+27
+00:01:20.487 --> 00:01:24.397
+A tool called Why3find hands those goals to automatic provers,
+
+28
+00:01:25.207 --> 00:01:30.277
+Alt-Ergo, Z3, CVC5 and others, which try to prove them.
+
+29
+00:01:30.807 --> 00:01:32.557
+You don't run any of these by hand.
+
+30
+00:01:33.327 --> 00:01:36.397
+One command does the whole thing: cargo creu-zoh.
+
+31
+00:01:37.700 --> 00:01:39.530
+To install it, there are three routes.
+
+32
+00:01:40.340 --> 00:01:42.810
+A script in the Creu-zoh repository sets up everything,
+
+33
+00:01:43.620 --> 00:01:44.170
+including the provers.
+
+34
+00:01:45.140 --> 00:01:48.090
+If you use Nix, you can get a shell with Creu-zoh in
+
+35
+00:01:48.100 --> 00:01:49.530
+it, with no checkout at all.
+
+36
+00:01:50.100 --> 00:01:52.090
+Or you can install each piece by hand.
+
+37
+00:01:52.820 --> 00:01:56.410
+Whichever you choose, cargo creu-zoh version tells you what you've got:
+
+38
+00:01:57.020 --> 00:01:59.930
+the Creu-zoh version, the nightly Rust toolchain it uses,
+
+39
+00:02:00.500 --> 00:02:01.610
+and the versions of its tools.
+
+40
+00:02:04.233 --> 00:02:04.943
+Now a project.
+
+41
+00:02:05.913 --> 00:02:08.223
+Run cargo creu-zoh new, with a name.
+
+42
+00:02:09.033 --> 00:02:10.463
+You get a directory with that name,
+
+43
+00:02:10.873 --> 00:02:13.823
+holding an ordinary Rust library, set up for Creu-zoh.
+
+44
+00:02:14.713 --> 00:02:17.343
+Cargo dot toml depends on creu-zoh std,
+
+45
+00:02:18.313 --> 00:02:19.743
+the library that provides contracts.
+
+46
+00:02:20.713 --> 00:02:23.743
+why3find dot json holds settings for the provers:
+
+47
+00:02:24.633 --> 00:02:25.703
+it's best left alone.
+
+48
+00:02:26.153 --> 00:02:27.263
+There's a git ignore file.
+
+49
+00:02:27.913 --> 00:02:31.343
+And source lib dot rs already contains an example function,
+
+50
+00:02:31.873 --> 00:02:32.223
+with a contract.
+
+51
+00:02:33.113 --> 00:02:35.023
+If you want a main file, a test suite,
+
+52
+00:02:35.353 --> 00:02:38.463
+or a no std crate, there are flags for those too.
+
+53
+00:02:40.767 --> 00:02:41.917
+Here's the file you get.
+
+54
+00:02:42.367 --> 00:02:46.517
+The first line imports Creu-zoh's prelude, which brings in the contract attributes.
+
+55
+00:02:47.487 --> 00:02:48.597
+Without it, they won't compile.
+
+56
+00:02:49.567 --> 00:02:52.117
+Then the contract, as two attributes on the function.
+
+57
+00:02:53.007 --> 00:02:57.317
+Requires is the precondition: what every caller must promise before calling.
+
+58
+00:02:58.127 --> 00:03:01.717
+Ensures is the postcondition: what the function promises back.
+
+59
+00:03:02.447 --> 00:03:05.237
+In it, result means the value the function returns.
+
+60
+00:03:06.207 --> 00:03:09.957
+And below that, the function itself, which is completely ordinary Rust:
+
+61
+00:03:10.607 --> 00:03:11.877
+it returns a plus one.
+
+62
+00:03:12.933 --> 00:03:14.363
+Notice the little at signs.
+
+63
+00:03:15.173 --> 00:03:19.003
+An i-sixty-four is a machine integer: sixty-four bits,
+
+64
+00:03:19.493 --> 00:03:21.083
+with a ceiling at about nine quintillion.
+
+65
+00:03:22.293 --> 00:03:24.363
+The at sign is Creu-zoh's view operator.
+
+66
+00:03:25.253 --> 00:03:27.883
+It turns a Rust value into its mathematical meaning.
+
+67
+00:03:28.613 --> 00:03:31.483
+For an i-sixty-four, a at is an Int:
+
+68
+00:03:31.973 --> 00:03:34.363
+an ordinary whole number, with no ceiling at all.
+
+69
+00:03:35.013 --> 00:03:38.443
+On the number line, x is always less than x plus one.
+
+70
+00:03:39.093 --> 00:03:42.123
+For machine integers that isn't true, because at the top,
+
+71
+00:03:42.453 --> 00:03:43.323
+adding one overflows.
+
+72
+00:03:44.533 --> 00:03:46.923
+So contracts do their arithmetic on the number line,
+
+73
+00:03:47.333 --> 00:03:48.523
+where it behaves the way you'd expect,
+
+74
+00:03:49.333 --> 00:03:52.363
+and that's why both sides of the ensures are viewed with at.
+
+75
+00:03:53.333 --> 00:03:55.963
+Put together, the contract reads as one sentence.
+
+76
+00:03:56.933 --> 00:03:59.403
+For every a that's below the maximum i-sixty-four,
+
+77
+00:04:00.813 --> 00:04:03.243
+add one returns a value which, as a number,
+
+78
+00:04:03.813 --> 00:04:04.603
+is a plus one.
+
+79
+00:04:05.413 --> 00:04:08.043
+That's a claim about every possible input at once.
+
+80
+00:04:08.773 --> 00:04:10.523
+And it costs nothing at run time.
+
+81
+00:04:11.173 --> 00:04:14.363
+When you build normally, with cargo build or cargo test,
+
+82
+00:04:15.013 --> 00:04:16.283
+the attributes simply disappear.
+
+83
+00:04:17.173 --> 00:04:19.803
+They only exist when Creu-zoh compiles the crate.
+
+84
+00:04:20.933 --> 00:04:21.563
+A quick question.
+
+85
+00:04:22.373 --> 00:04:25.803
+The precondition says a is strictly less than the maximum.
+
+86
+00:04:26.773 --> 00:04:29.283
+Why less than, and not less than or equal?
+
+87
+00:04:33.602 --> 00:04:37.952
+Because when a equals the maximum, a plus one doesn't fit in
+
+88
+00:04:37.922 --> 00:04:38.232
+an i-sixty-four.
+
+89
+00:04:39.442 --> 00:04:42.632
+It would overflow: a panic in a debug build,
+
+90
+00:04:42.882 --> 00:04:44.392
+a wrap-around in release.
+
+91
+00:04:44.802 --> 00:04:47.512
+Strictly less than keeps a plus one in range,
+
+92
+00:04:48.162 --> 00:04:49.992
+and that's exactly what the proof will need.
+
+93
+00:04:52.600 --> 00:04:55.470
+In the project directory, run cargo creu-zoh.
+
+94
+00:04:56.600 --> 00:04:58.510
+First it compiles the crate to Coma.
+
+95
+00:04:59.320 --> 00:05:01.470
+Then it runs the provers on every goal.
+
+96
+00:05:02.240 --> 00:05:05.710
+If that succeeds, you know that every function in the package meets
+
+97
+00:05:05.800 --> 00:05:09.070
+its contract: for every argument that satisfies the precondition,
+
+98
+00:05:09.960 --> 00:05:11.710
+the result satisfies the postcondition.
+
+99
+00:05:12.840 --> 00:05:13.950
+Not for the inputs you tried.
+
+100
+00:05:14.720 --> 00:05:15.470
+For all of them.
+
+101
+00:05:16.433 --> 00:05:18.103
+What does it actually have to prove,
+
+102
+00:05:18.753 --> 00:05:19.303
+for add one?
+
+103
+00:05:20.033 --> 00:05:20.423
+Two things.
+
+104
+00:05:21.233 --> 00:05:23.543
+First, that a plus one doesn't overflow.
+
+105
+00:05:24.673 --> 00:05:29.063
+Machine arithmetic in Rust can overflow, so every addition becomes a goal.
+
+106
+00:05:29.873 --> 00:05:31.863
+This is where the precondition earns its keep:
+
+107
+00:05:32.433 --> 00:05:34.103
+because a is less than the maximum,
+
+108
+00:05:34.833 --> 00:05:35.863
+a plus one fits.
+
+109
+00:05:36.833 --> 00:05:40.343
+Second, the ensures: that the returned value,
+
+110
+00:05:40.673 --> 00:05:42.583
+viewed as a number, is a plus one.
+
+111
+00:05:43.233 --> 00:05:45.303
+Both go through, and the function is verified.
+
+112
+00:05:46.600 --> 00:05:48.750
+The output lands in a folder called verif.
+
+113
+00:05:49.640 --> 00:05:51.630
+Each function gets its own Coma file,
+
+114
+00:05:52.040 --> 00:05:53.550
+named after the crate and the function.
+
+115
+00:05:54.440 --> 00:05:56.590
+Next to it is a proof dot json file,
+
+116
+00:05:57.040 --> 00:05:58.550
+recording the proofs that were found.
+
+117
+00:05:59.160 --> 00:06:02.710
+The git ignore file that new created leaves out the Coma files,
+
+118
+00:06:03.040 --> 00:06:05.150
+because they're rebuilt from your Rust on every run.
+
+119
+00:06:05.800 --> 00:06:07.630
+But it doesn't leave out proof dot json.
+
+120
+00:06:08.440 --> 00:06:11.150
+The proofs travel with your code, so the next run,
+
+121
+00:06:11.480 --> 00:06:13.750
+yours or a colleague's, can start from them.
+
+122
+00:06:16.000 --> 00:06:17.510
+The two halves can be run separately.
+
+123
+00:06:18.480 --> 00:06:20.310
+Plain cargo creu-zoh does both.
+
+124
+00:06:21.120 --> 00:06:23.590
+With only equals coma, it just compiles.
+
+125
+00:06:24.480 --> 00:06:27.190
+That's quick, and it's a good way to check that your contracts
+
+126
+00:06:27.360 --> 00:06:30.870
+are well-formed, that they typecheck, before you wait for any provers.
+
+127
+00:06:31.840 --> 00:06:35.910
+With only equals prove, it skips compiling and just runs the provers.
+
+128
+00:06:36.800 --> 00:06:40.350
+Be careful there: if you've changed your Rust since the last compile,
+
+129
+00:06:40.880 --> 00:06:42.950
+the provers are working on out-of-date Coma.
+
+130
+00:06:44.100 --> 00:06:45.930
+In a real crate there are many functions,
+
+131
+00:06:46.780 --> 00:06:48.010
+and so many Coma files.
+
+132
+00:06:48.820 --> 00:06:51.250
+Proving all of them every time gets slow.
+
+133
+00:06:51.980 --> 00:06:56.130
+You can name what you want: cargo creu-zoh add one runs the
+
+134
+00:06:56.100 --> 00:06:57.610
+proof search just for that function.
+
+135
+00:06:58.460 --> 00:06:59.930
+The argument can be a plain name,
+
+136
+00:07:00.420 --> 00:07:02.930
+a pattern with a star, like everything in a module,
+
+137
+00:07:03.540 --> 00:07:05.850
+or the full path to a Coma file under verif.
+
+138
+00:07:06.620 --> 00:07:07.770
+You can give several at once.
+
+139
+00:07:10.300 --> 00:07:12.770
+Let's break it, to see what failure looks like.
+
+140
+00:07:13.500 --> 00:07:16.290
+Change the ensures to say the result is a plus two.
+
+141
+00:07:16.940 --> 00:07:20.210
+The code still adds one, so the promise is now false.
+
+142
+00:07:20.780 --> 00:07:23.890
+Run cargo creu-zoh, and this time it fails.
+
+143
+00:07:24.540 --> 00:07:26.050
+Not everything failed, though.
+
+144
+00:07:26.620 --> 00:07:28.770
+Each goal is proved or not on its own,
+
+145
+00:07:29.180 --> 00:07:31.170
+so you can see exactly which one is stuck.
+
+146
+00:07:32.233 --> 00:07:34.863
+So, which of the two goals still goes through?
+
+147
+00:07:39.312 --> 00:07:40.262
+The overflow goal.
+
+148
+00:07:41.072 --> 00:07:42.982
+The body still computes a plus one,
+
+149
+00:07:43.445 --> 00:07:46.262
+and the precondition still says a is below the maximum,
+
+150
+00:07:47.072 --> 00:07:48.342
+so the addition still fits.
+
+151
+00:07:49.232 --> 00:07:51.222
+Only the promise about the result is wrong,
+
+152
+00:07:51.792 --> 00:07:54.022
+so only the ensures goal fails.
+
+153
+00:07:55.467 --> 00:07:57.777
+To see why, add dash i.
+
+154
+00:07:58.587 --> 00:08:03.457
+When a proof fails, this opens the Why3 IDE on that function.
+
+155
+00:08:04.427 --> 00:08:06.097
+On the left is the tree of goals:
+
+156
+00:08:07.067 --> 00:08:10.657
+proved ones get a green tick, unproved ones a question mark.
+
+157
+00:08:11.307 --> 00:08:14.257
+Click the stuck goal, and the top right shows its task:
+
+158
+00:08:15.067 --> 00:08:16.897
+what may be assumed, like the precondition,
+
+159
+00:08:17.867 --> 00:08:18.897
+and what has to be shown.
+
+160
+00:08:19.707 --> 00:08:22.657
+Here that's a plus one equals a plus two,
+
+161
+00:08:23.067 --> 00:08:24.017
+which is plainly false.
+
+162
+00:08:24.827 --> 00:08:26.897
+The bottom right shows messages from the provers.
+
+163
+00:08:27.787 --> 00:08:30.737
+If everything proves, dash i doesn't open anything.
+
+164
+00:08:31.467 --> 00:08:32.497
+It's only there for failures.
+
+165
+00:08:33.867 --> 00:08:34.577
+Two more options.
+
+166
+00:08:35.627 --> 00:08:40.297
+Dash dash ide always opens the IDE even when the proof succeeds,
+
+167
+00:08:41.267 --> 00:08:42.097
+handy for looking around.
+
+168
+00:08:42.987 --> 00:08:45.457
+It needs to pick out exactly one Coma file,
+
+169
+00:08:45.987 --> 00:08:47.057
+so name one function.
+
+170
+00:08:48.027 --> 00:08:50.497
+And when you know a proof will fail and you're working on
+
+171
+00:08:50.507 --> 00:08:53.737
+it, searching from scratch after every change is slow.
+
+172
+00:08:54.587 --> 00:08:56.817
+Dash dash replay skips the search.
+
+173
+00:08:57.467 --> 00:09:00.177
+It just re-checks the proofs saved in proof dot json,
+
+174
+00:09:00.827 --> 00:09:03.457
+without looking for new ones, and without updating the file.
+
+175
+00:09:06.067 --> 00:09:07.417
+You don't have to start from scratch.
+
+176
+00:09:08.227 --> 00:09:11.497
+In a crate you already have, run cargo creu-zoh init.
+
+177
+00:09:12.147 --> 00:09:14.457
+It adds creu-zoh std to your dependencies,
+
+178
+00:09:15.347 --> 00:09:19.377
+and creates why3find dot json and a git ignore file if they're
+
+179
+00:09:19.547 --> 00:09:19.697
+missing.
+
+180
+00:09:20.307 --> 00:09:21.937
+Your source files are left alone.
+
+181
+00:09:22.467 --> 00:09:25.417
+So the one thing to add yourself is the prelude import,
+
+182
+00:09:25.707 --> 00:09:27.977
+at the top of any file where you write contracts.
+
+183
+00:09:28.707 --> 00:09:30.217
+You may also meet an older workflow,
+
+184
+00:09:30.867 --> 00:09:33.097
+in projects that keep why3 session files:
+
+185
+00:09:34.027 --> 00:09:37.017
+cargo creu-zoh why3 ide, with a file.
+
+186
+00:09:37.747 --> 00:09:40.537
+That just opens the IDE on whatever Coma is there,
+
+187
+00:09:41.027 --> 00:09:45.537
+without recompiling, so with current Creu-zoh, dash i is the better choice.
+
+188
+00:09:47.967 --> 00:09:49.157
+Last, the editor.
+
+189
+00:09:50.287 --> 00:09:52.917
+Rust analyzer can check your contracts as you work,
+
+190
+00:09:53.367 --> 00:09:53.877
+with two settings.
+
+191
+00:09:54.847 --> 00:09:58.837
+The first replaces the check that runs on save with Creu-zoh's compiler,
+
+192
+00:09:59.247 --> 00:10:02.677
+in only coma mode, so contracts get typechecked too.
+
+193
+00:10:03.407 --> 00:10:06.637
+The second sets the environment so the editor sees the crate the
+
+194
+00:10:06.647 --> 00:10:11.237
+way Creu-zoh does: Creu-zoh's nightly toolchain, and the creu-zoh config flag.
+
+195
+00:10:12.207 --> 00:10:14.357
+The nightly in the example will differ from yours:
+
+196
+00:10:15.247 --> 00:10:17.157
+cargo creu-zoh version tells you which one.
+
+197
+00:10:18.047 --> 00:10:21.397
+With that in place, a typo in a contract is underlined as
+
+198
+00:10:21.487 --> 00:10:22.117
+soon as you save.
+
+199
+00:10:23.087 --> 00:10:26.117
+Two caveats: the toolchain setting assumes rustup,
+
+200
+00:10:26.727 --> 00:10:29.877
+so it doesn't work under Nix, and you'll want this only in
+
+201
+00:10:30.047 --> 00:10:30.917
+projects that use Creu-zoh.
+
+202
+00:10:33.633 --> 00:10:34.823
+So that's the whole loop.
+
+203
+00:10:35.473 --> 00:10:36.823
+Write a contract above a function.
+
+204
+00:10:37.553 --> 00:10:38.503
+Run cargo creu-zoh.
+
+205
+00:10:39.313 --> 00:10:40.743
+If you get a tick, you're done.
+
+206
+00:10:41.153 --> 00:10:44.503
+If not, add dash i, and look at the goal that's stuck.
+
+207
+00:10:45.153 --> 00:10:47.783
+Then fix whichever is wrong, the code or the contract,
+
+208
+00:10:48.513 --> 00:10:49.343
+and go round again.
+
+209
+00:10:50.367 --> 00:10:51.637
+And when you do get the tick,
+
+210
+00:10:52.207 --> 00:10:53.157
+remember what it means.
+
+211
+00:10:54.047 --> 00:10:56.277
+Not that add one worked on the inputs you tried,
+
+212
+00:10:57.007 --> 00:10:59.237
+but that for every a the precondition allows,
+
+213
+00:10:59.887 --> 00:11:01.317
+it returns a plus one.
+
+214
+00:11:01.967 --> 00:11:03.557
+Every input, not a sample.
+
+215
+00:11:04.367 --> 00:11:05.557
+Plus one, proved.
+

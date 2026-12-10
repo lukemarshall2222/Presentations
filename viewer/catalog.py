@@ -269,7 +269,8 @@ CATEGORIES: list[Category] = [
         "Verifying Rust with contracts: write what a function promises, then let cargo creusot and automatic provers check it.",
         [
             Chapter("quick-start", "Quick Start", "A first proof",
-                    [V("plus-one-proved", "Plus One, Proved", "A new project, requires and ensures with the @ view, cargo creusot and its goals, a failing proof and the IDE, init and the editor", "plus-one-proved")]),
+                    [V("plus-one-proved", "Plus One, Proved", "A new project, requires and ensures with the @ view, cargo creusot and its goals, a failing proof and the IDE, init and the editor", "plus-one-proved"),
+                     V("plus-one-proved-video", "Plus One, Proved", "A new project, requires and ensures with the @ view, cargo creusot and its goals, a failing proof and the IDE, init and the editor (rendered video)", "plus-one-proved/remake")]),
             Chapter("tutorial", "Tutorial", "Three worked proofs: a sum, a sort, a linked list",
                     [V("every-time-round", "Every Time Round", "Part 1: sum_up_to, four ways to handle overflow, loop invariants, the Why3 IDE, and the for loop's produced", "every-time-round"),
                      V("in-order-nothing-lost", "In Order, Nothing Lost", "Part 2: gnome sort, sorted and a permutation, the two invariants, and the generic version with deep models", "in-order-nothing-lost"),
