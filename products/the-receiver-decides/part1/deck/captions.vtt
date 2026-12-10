@@ -1,0 +1,1090 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:04.030
+Nygaard and Dahl, recalling how Simula began,
+
+2
+00:00:03.960 --> 00:00:07.710
+said they needed concepts for describing complex systems,
+
+3
+00:00:07.600 --> 00:00:10.830
+and their frame of reference was the world around them:
+
+4
+00:00:10.760 --> 00:00:14.630
+job shops, airports, epidemics, harbors.
+
+5
+00:00:14.920 --> 00:00:16.190
+Take the airport.
+
+6
+00:00:16.360 --> 00:00:18.670
+Passengers wait in line to check in,
+
+7
+00:00:18.600 --> 00:00:20.950
+and ticket agents check their tickets.
+
+8
+00:00:21.160 --> 00:00:24.030
+How does the queue build up before a flight?
+
+9
+00:00:23.960 --> 00:00:26.030
+How long does a passenger wait?
+
+10
+00:00:25.960 --> 00:00:28.510
+How much does it shrink with one more agent?
+
+11
+00:00:29.000 --> 00:00:32.270
+A program can find out by simulating the scene,
+
+12
+00:00:32.200 --> 00:00:35.710
+with passengers, agents and the queue as objects.
+
+13
+00:00:36.040 --> 00:00:41.350
+An early Simula, in nineteen sixty-three, had active and passive components.
+
+14
+00:00:41.480 --> 00:00:46.590
+Agents could serve passive passengers, or passengers could grab service from passive
+
+15
+00:00:46.520 --> 00:00:47.470
+agents.
+
+16
+00:00:47.640 --> 00:00:51.150
+That distinction was dropped, and objects were introduced.
+
+17
+00:00:51.667 --> 00:00:54.297
+An object can be seen from two sides.
+
+18
+00:00:54.547 --> 00:00:57.817
+From outside, it's any entity in the problem:
+
+19
+00:00:57.747 --> 00:01:00.217
+a passenger, an agent, a queue.
+
+20
+00:01:00.627 --> 00:01:03.897
+Objects interact by sending each other messages,
+
+21
+00:01:03.787 --> 00:01:07.977
+and a computation is described by the messages sent and received:
+
+22
+00:01:07.907 --> 00:01:11.097
+by what objects do, not how they do it.
+
+23
+00:01:11.587 --> 00:01:15.337
+From inside, each object is like a separate computer,
+
+24
+00:01:15.267 --> 00:01:18.337
+with its own code and its own private memory.
+
+25
+00:01:18.467 --> 00:01:21.017
+A message is like a procedure call.
+
+26
+00:01:20.907 --> 00:01:23.097
+The receiver runs some code.
+
+27
+00:01:23.027 --> 00:01:26.777
+It may change its own memory, send messages to other objects,
+
+28
+00:01:26.667 --> 00:01:28.137
+and return a value.
+
+29
+00:01:30.033 --> 00:01:33.823
+Diagrams built out of shapes are a good setting for objects.
+
+30
+00:01:33.873 --> 00:01:37.383
+Here's one: an ellipse with the text source,
+
+31
+00:01:37.313 --> 00:01:40.743
+a line, a box with the text compiler,
+
+32
+00:01:40.753 --> 00:01:44.343
+another line, and an ellipse with the text target.
+
+33
+00:01:44.513 --> 00:01:47.223
+Each piece is a shape: a box,
+
+34
+00:01:47.113 --> 00:01:49.783
+an ellipse, a line, or a text string.
+
+35
+00:01:50.193 --> 00:01:52.663
+Some properties belong to one kind of shape.
+
+36
+00:01:52.913 --> 00:01:56.743
+All ellipses have the same geometry, whatever their width and height.
+
+37
+00:01:56.993 --> 00:02:00.663
+And some belong to every shape: each one has a width and
+
+38
+00:02:00.553 --> 00:02:01.383
+a height.
+
+39
+00:02:01.867 --> 00:02:05.777
+The shapes on a list align themselves one after another:
+
+40
+00:02:05.707 --> 00:02:08.177
+left to right, or up and down,
+
+41
+00:02:08.107 --> 00:02:11.377
+or, in general, at some angle to the previous shape.
+
+42
+00:02:11.787 --> 00:02:15.857
+A diagram draws itself by sending a draw message to each shape
+
+43
+00:02:15.747 --> 00:02:19.217
+on its list, and each shape draws itself.
+
+44
+00:02:19.147 --> 00:02:22.737
+The code for drawing a box is known only to boxes.
+
+45
+00:02:22.667 --> 00:02:26.337
+The code for drawing an ellipse is known only to ellipses.
+
+46
+00:02:26.267 --> 00:02:27.217
+And so on.
+
+47
+00:02:29.100 --> 00:02:32.690
+Object-oriented programming rests on a few ideas,
+
+48
+00:02:32.620 --> 00:02:34.770
+in some unusual words.
+
+49
+00:02:34.940 --> 00:02:38.770
+An object is a collection of data and operations.
+
+50
+00:02:38.700 --> 00:02:42.130
+A class is a description of a set of objects.
+
+51
+00:02:42.060 --> 00:02:44.610
+A subclass is a subset of a class,
+
+52
+00:02:44.540 --> 00:02:46.450
+with extra properties.
+
+53
+00:02:46.380 --> 00:02:50.450
+An instance is the technical term for an object of a class.
+
+54
+00:02:50.380 --> 00:02:54.290
+A method is a procedure body that implements an operation.
+
+55
+00:02:54.220 --> 00:02:56.690
+And a message is a procedure call:
+
+56
+00:02:56.580 --> 00:02:58.690
+a request to run a method.
+
+57
+00:02:58.620 --> 00:03:00.930
+The first four words come from Simula.
+
+58
+00:03:01.260 --> 00:03:06.610
+Message and method came with Smalltalk, to set object-oriented programming apart from
+
+59
+00:03:06.580 --> 00:03:08.210
+procedural programming.
+
+60
+00:03:08.700 --> 00:03:11.650
+Similar objects are grouped into a class:
+
+61
+00:03:11.780 --> 00:03:15.970
+boxes into class Box, ellipses into class Ellipse,
+
+62
+00:03:15.900 --> 00:03:18.090
+then Line and Text.
+
+63
+00:03:18.300 --> 00:03:21.690
+A class can be thought of as the type of its objects.
+
+64
+00:03:21.820 --> 00:03:25.490
+Every box is a shape, but not every shape is a box.
+
+65
+00:03:25.820 --> 00:03:30.210
+So, in the class hierarchy, Box is a subclass of Shape,
+
+66
+00:03:30.140 --> 00:03:32.530
+and Shape is a superclass of Box.
+
+67
+00:03:33.020 --> 00:03:36.690
+Shape has four subclasses, and Ellipse has one,
+
+68
+00:03:36.620 --> 00:03:37.250
+Circle.
+
+69
+00:03:37.740 --> 00:03:42.370
+This is single inheritance: each class has one superclass.
+
+70
+00:03:42.540 --> 00:03:45.610
+With multiple inheritance, a class can have more.
+
+71
+00:03:45.740 --> 00:03:48.530
+A text string, for example, has a position,
+
+72
+00:03:48.500 --> 00:03:51.810
+like any shape, and a font, which it might share with another
+
+73
+00:03:51.740 --> 00:03:53.170
+class of objects.
+
+74
+00:03:53.667 --> 00:03:55.977
+A message can carry parameters.
+
+75
+00:03:56.067 --> 00:03:58.697
+In response, the receiver runs a method,
+
+76
+00:03:58.667 --> 00:04:02.777
+which corresponds to a procedure body, and it may return a result,
+
+77
+00:04:02.707 --> 00:04:04.817
+which is itself an object.
+
+78
+00:04:04.947 --> 00:04:09.097
+A class definition holds the methods its objects run and the variables
+
+79
+00:04:09.027 --> 00:04:09.737
+they keep.
+
+80
+00:04:10.067 --> 00:04:12.857
+When storage is allocated for those variables,
+
+81
+00:04:12.787 --> 00:04:15.177
+an instance of the class is created.
+
+82
+00:04:17.067 --> 00:04:19.697
+Here's a class that stands on its own:
+
+83
+00:04:19.627 --> 00:04:20.497
+Diagram.
+
+84
+00:04:20.827 --> 00:04:26.177
+It has four methods, initialize, add, set-angle and draw,
+
+85
+00:04:26.107 --> 00:04:29.297
+and two variables, shape-list and angle.
+
+86
+00:04:29.467 --> 00:04:33.217
+Each diagram binds those variables to its own locations,
+
+87
+00:04:33.147 --> 00:04:35.457
+so each diagram holds its own list.
+
+88
+00:04:36.267 --> 00:04:39.217
+Set-angle is a single assignment to angle.
+
+89
+00:04:39.787 --> 00:04:42.657
+Initialize sets shape-list to a new empty list,
+
+90
+00:04:42.587 --> 00:04:44.497
+and angle to zero.
+
+91
+00:04:44.507 --> 00:04:47.737
+At zero degrees, a new shape appears to the right of the
+
+92
+00:04:47.787 --> 00:04:51.697
+previous one; at ninety, above it; at a hundred and eighty,
+
+93
+00:04:51.627 --> 00:04:54.417
+to the left; and at two hundred and seventy,
+
+94
+00:04:54.507 --> 00:04:54.977
+below.
+
+95
+00:04:55.467 --> 00:04:58.417
+Add, with a shape s, does two things.
+
+96
+00:04:58.347 --> 00:05:03.137
+It sends s the message set-align, with the diagram's angle,
+
+97
+00:05:03.067 --> 00:05:06.457
+and then it adds s to the end of shape-list.
+
+98
+00:05:06.827 --> 00:05:10.737
+Draw starts a variable, previous, at a new dummy shape.
+
+99
+00:05:10.827 --> 00:05:13.217
+Then, for each shape s on the list,
+
+100
+00:05:13.147 --> 00:05:16.097
+it sets previous to the result of sending draw,
+
+101
+00:05:16.027 --> 00:05:18.097
+with previous, to s.
+
+102
+00:05:18.107 --> 00:05:20.977
+How each shape draws itself is up to the shape.
+
+103
+00:05:22.867 --> 00:05:26.857
+The children in a class hierarchy inherit the methods and variables of
+
+104
+00:05:26.787 --> 00:05:28.137
+their ancestors.
+
+105
+00:05:28.307 --> 00:05:32.857
+Shape has six methods, initialize, draw, offset,
+
+106
+00:05:32.827 --> 00:05:37.337
+set-width, set-height and set-align, and three variables,
+
+107
+00:05:37.267 --> 00:05:39.337
+width, height and align.
+
+108
+00:05:39.747 --> 00:05:43.217
+Its subclass Text adds a variable, string.
+
+109
+00:05:43.267 --> 00:05:45.897
+And it redefines initialize and draw.
+
+110
+00:05:46.227 --> 00:05:50.257
+A method redefined in a subclass overrides the inherited one.
+
+111
+00:05:50.387 --> 00:05:52.617
+So a text object has six methods,
+
+112
+00:05:52.547 --> 00:05:53.897
+and four variables.
+
+113
+00:05:54.707 --> 00:05:58.537
+Subclass and superclass are the Simula and Smalltalk words,
+
+114
+00:05:58.867 --> 00:06:00.457
+natural when you classify.
+
+115
+00:06:00.787 --> 00:06:04.457
+Derived class and base class are the C plus plus words,
+
+116
+00:06:04.547 --> 00:06:09.097
+natural when you think about properties: the derived class extends the base.
+
+117
+00:06:09.600 --> 00:06:12.710
+An object decides how to respond to a message.
+
+118
+00:06:13.040 --> 00:06:16.190
+Every class in the hierarchy has its own draw.
+
+119
+00:06:16.320 --> 00:06:19.670
+A text object centers its string on the previous shape,
+
+120
+00:06:19.560 --> 00:06:21.270
+and returns the previous shape.
+
+121
+00:06:21.600 --> 00:06:25.350
+An ellipse works out its center relative to the previous shape,
+
+122
+00:06:25.280 --> 00:06:29.430
+lays itself out, and returns itself, so it becomes the previous shape
+
+123
+00:06:29.360 --> 00:06:30.550
+for the next one.
+
+124
+00:06:30.720 --> 00:06:34.790
+That keeps design decisions local, and it makes some changes easy.
+
+125
+00:06:35.120 --> 00:06:39.270
+A new subclass, Arc, can be added without touching the code for
+
+126
+00:06:39.200 --> 00:06:40.550
+any other shape.
+
+127
+00:06:40.440 --> 00:06:44.070
+And the old code for drawing diagrams handles arcs too,
+
+128
+00:06:44.000 --> 00:06:47.590
+because a diagram just asks each shape to draw itself.
+
+129
+00:06:48.100 --> 00:06:52.890
+By contrast, a procedural program is structured around operations.
+
+130
+00:06:53.060 --> 00:06:56.570
+Its draw procedure has a case for each kind of shape:
+
+131
+00:06:56.500 --> 00:06:58.690
+box, ellipse, and so on.
+
+132
+00:06:58.900 --> 00:07:02.010
+The code for each shape is spread across procedures,
+
+133
+00:07:01.940 --> 00:07:05.130
+and each procedure must be studied before it can change.
+
+134
+00:07:05.700 --> 00:07:06.570
+Try it.
+
+135
+00:07:06.740 --> 00:07:10.010
+There's a draw procedure and an offset procedure.
+
+136
+00:07:09.940 --> 00:07:12.810
+To add arcs, what has to change?
+
+137
+00:07:12.740 --> 00:07:15.610
+And what changes in the object-oriented version?
+
+138
+00:07:19.499 --> 00:07:24.609
+In the procedural version, every procedure gets a new case for arcs.
+
+139
+00:07:24.539 --> 00:07:28.249
+In the object-oriented version, there's one new class,
+
+140
+00:07:28.139 --> 00:07:30.849
+Arc, and nothing else changes.
+
+141
+00:07:31.333 --> 00:07:34.523
+Information hiding allows two kinds of change.
+
+142
+00:07:34.693 --> 00:07:39.203
+Implementation changes: what's behind an interface can change.
+
+143
+00:07:39.333 --> 00:07:45.163
+And inheritance changes: if every interaction goes through a superclass's interface,
+
+144
+00:07:45.093 --> 00:07:48.523
+the program can grow by adding subclasses.
+
+145
+00:07:48.613 --> 00:07:53.403
+Here an ellipse aligns itself at fifteen degrees to a shaded box.
+
+146
+00:07:53.293 --> 00:07:55.483
+It doesn't look inside the box.
+
+147
+00:07:55.413 --> 00:07:57.883
+It sends the box the message offset,
+
+148
+00:07:57.813 --> 00:08:01.243
+with the angle, and the box returns the point P,
+
+149
+00:08:01.173 --> 00:08:04.043
+where the line from its center leaves its border.
+
+150
+00:08:03.933 --> 00:08:06.443
+The ellipse then works out its own center,
+
+151
+00:08:06.373 --> 00:08:07.763
+E, from P.
+
+152
+00:08:07.893 --> 00:08:10.603
+So the ellipse doesn't even need to know it's talking to a
+
+153
+00:08:10.653 --> 00:08:11.563
+box.
+
+154
+00:08:11.613 --> 00:08:13.803
+Replace the box with a shaded circle,
+
+155
+00:08:13.693 --> 00:08:15.723
+and the same ellipse code works.
+
+156
+00:08:17.633 --> 00:08:22.023
+Now a diagram like this one, with messages hanging below compiler.
+
+157
+00:08:22.353 --> 00:08:25.703
+It's treelike, and it can't be laid out as one straight list
+
+158
+00:08:25.593 --> 00:08:26.903
+of shapes.
+
+159
+00:08:26.833 --> 00:08:29.303
+The fix is a new subclass of Shape,
+
+160
+00:08:29.233 --> 00:08:30.623
+called Brace.
+
+161
+00:08:30.753 --> 00:08:35.463
+A brace has a variable, a-diagram, that holds a whole diagram:
+
+162
+00:08:35.513 --> 00:08:39.863
+here, an up-and-down line, an ellipse, and the text messages.
+
+163
+00:08:39.793 --> 00:08:43.303
+In the main list, a brace is a shape like any other.
+
+164
+00:08:43.233 --> 00:08:47.063
+A brace draws itself by forwarding: it sends draw,
+
+165
+00:08:47.033 --> 00:08:50.983
+with previous, to its diagram, and returns previous.
+
+166
+00:08:51.033 --> 00:08:56.103
+Object-oriented code often looks like this: small methods that pass the buck.
+
+167
+00:08:56.600 --> 00:08:58.070
+One more change.
+
+168
+00:08:58.200 --> 00:09:01.310
+Diagram gets a version of draw with a parameter,
+
+169
+00:09:01.240 --> 00:09:04.590
+init, which starts previous at init.
+
+170
+00:09:04.760 --> 00:09:08.670
+The old draw, with no parameter, now just sends draw,
+
+171
+00:09:08.600 --> 00:09:10.750
+with a new shape, to itself.
+
+172
+00:09:10.920 --> 00:09:16.270
+Draw is now overloaded: two versions, told apart by their parameters.
+
+173
+00:09:16.600 --> 00:09:17.950
+So far, then.
+
+174
+00:09:17.960 --> 00:09:21.030
+An object answers a message by running a method.
+
+175
+00:09:20.920 --> 00:09:22.830
+It has its own state.
+
+176
+00:09:22.760 --> 00:09:26.830
+A class specifies its objects' methods and variables.
+
+177
+00:09:26.760 --> 00:09:29.190
+A subclass extends a class.
+
+178
+00:09:29.080 --> 00:09:31.470
+And where a subclass has its own method,
+
+179
+00:09:31.400 --> 00:09:32.750
+that's the one used.
+
+180
+00:09:34.667 --> 00:09:39.697
+C plus plus gave C programmers a path to object-oriented programming,
+
+181
+00:09:39.587 --> 00:09:43.297
+and it supports several styles, from plain C to objects.
+
+182
+00:09:43.707 --> 00:09:45.457
+Here's a class, Cell.
+
+183
+00:09:45.787 --> 00:09:49.377
+Its members are variables, info and next,
+
+184
+00:09:49.307 --> 00:09:50.457
+and functions.
+
+185
+00:09:50.587 --> 00:09:54.977
+A constructor, Cell, runs when an object's lifetime begins,
+
+186
+00:09:54.907 --> 00:09:58.417
+and a destructor, tilde Cell, just before it ends.
+
+187
+00:09:58.827 --> 00:10:01.617
+Step has its body inside the class;
+
+188
+00:10:01.547 --> 00:10:03.657
+add's body is given separately.
+
+189
+00:10:03.787 --> 00:10:06.697
+Public members are visible to outside code.
+
+190
+00:10:06.747 --> 00:10:08.177
+Private ones are not.
+
+191
+00:10:08.427 --> 00:10:11.777
+Protected ones are visible through inheritance only.
+
+192
+00:10:11.947 --> 00:10:16.177
+C plus plus checks types strictly, at compile time.
+
+193
+00:10:16.347 --> 00:10:20.097
+Smalltalk, by contrast, checks at run time whether the receiver of a
+
+194
+00:10:20.347 --> 00:10:21.777
+message has a method for it.
+
+195
+00:10:22.267 --> 00:10:25.897
+In C plus plus, the extension of a base class is a
+
+196
+00:10:25.787 --> 00:10:27.297
+derived class.
+
+197
+00:10:27.467 --> 00:10:32.337
+Class Box, colon public Shape, inherits every member of Shape,
+
+198
+00:10:32.267 --> 00:10:33.737
+and adds its own.
+
+199
+00:10:34.027 --> 00:10:38.057
+In a more abstract example, B has an integer x and a
+
+200
+00:10:37.947 --> 00:10:39.377
+function f.
+
+201
+00:10:39.547 --> 00:10:44.057
+D, derived from B, adds another x and a function g.
+
+202
+00:10:44.187 --> 00:10:46.977
+So a D object has four members.
+
+203
+00:10:46.907 --> 00:10:50.897
+When a name appears in both, the full names tell them apart:
+
+204
+00:10:50.827 --> 00:10:54.817
+B colon colon x, and D colon colon x.
+
+205
+00:10:55.333 --> 00:11:00.043
+In any object-oriented language, an object of a derived class can appear
+
+206
+00:10:59.973 --> 00:11:02.603
+where an object of the base class is expected.
+
+207
+00:11:03.013 --> 00:11:06.523
+In C plus plus, behavior means members,
+
+208
+00:11:06.453 --> 00:11:10.563
+so a derived object must have every member a base object has.
+
+209
+00:11:10.693 --> 00:11:15.363
+With the keyword public, each inherited member keeps the access it had.
+
+210
+00:11:15.493 --> 00:11:18.523
+And C plus plus relies on one rule:
+
+211
+00:11:18.453 --> 00:11:22.123
+an object of a derived class can appear wherever an object of
+
+212
+00:11:22.013 --> 00:11:24.443
+a public base class is expected.
+
+213
+00:11:26.333 --> 00:11:30.243
+A virtual function lets a derived class supply the body.
+
+214
+00:11:30.413 --> 00:11:35.203
+In class B, functions f and g differ in just one word:
+
+215
+00:11:35.133 --> 00:11:36.763
+f is virtual.
+
+216
+00:11:36.893 --> 00:11:38.963
+Both return the character B.
+
+217
+00:11:39.053 --> 00:11:42.723
+Test-F calls f, and test-G calls g.
+
+218
+00:11:43.213 --> 00:11:48.323
+Class D, derived from B, redefines f and g to return D.
+
+219
+00:11:48.653 --> 00:11:49.483
+Try it.
+
+220
+00:11:49.613 --> 00:11:52.083
+For an object d of class D,
+
+221
+00:11:52.013 --> 00:11:55.923
+what are d dot test-F, and d dot test-G?
+
+222
+00:11:59.796 --> 00:12:01.946
+D, and B.
+
+223
+00:12:01.916 --> 00:12:06.186
+F is virtual, so the call inside test-F runs the body from
+
+224
+00:12:06.516 --> 00:12:07.186
+D.
+
+225
+00:12:07.076 --> 00:12:10.546
+G isn't, so test-G, written in B,
+
+226
+00:12:10.436 --> 00:12:12.666
+always calls B's g.
+
+227
+00:12:13.167 --> 00:12:15.717
+In the C plus plus shape classes,
+
+228
+00:12:15.647 --> 00:12:20.077
+draw is virtual in Shape, Ellipse, Text and Circle.
+
+229
+00:12:20.207 --> 00:12:24.237
+Shape's own draw just returns this, the object itself.
+
+230
+00:12:24.367 --> 00:12:26.757
+Declare s as a pointer to Shape,
+
+231
+00:12:26.687 --> 00:12:28.917
+and point it at a new Ellipse.
+
+232
+00:12:28.847 --> 00:12:32.597
+The call s arrow draw runs Ellipse's draw.
+
+233
+00:12:32.607 --> 00:12:36.197
+Point s at a new Circle, and the same call runs Circle's
+
+234
+00:12:36.127 --> 00:12:37.077
+draw.
+
+235
+00:12:37.007 --> 00:12:40.677
+If Circle had no draw, the closest one up the hierarchy,
+
+236
+00:12:40.727 --> 00:12:42.117
+Ellipse's, would run.
+
+237
+00:12:42.633 --> 00:12:45.263
+These classes come from a real program,
+
+238
+00:12:45.233 --> 00:12:48.223
+which drew this: C plus plus program,
+
+239
+00:12:48.393 --> 00:12:54.223
+Pic source, translator, PostScript target, each shape at minus four degrees to
+
+240
+00:12:54.153 --> 00:12:55.423
+the one before.
+
+241
+00:12:55.593 --> 00:12:59.263
+Its main function builds the list: a new diagram,
+
+242
+00:12:59.313 --> 00:13:02.463
+angle minus four, then add a new box,
+
+243
+00:13:02.393 --> 00:13:04.423
+add a new text, and so on.
+
+244
+00:13:04.553 --> 00:13:06.543
+Then, d arrow draw.
+
+245
+00:13:06.953 --> 00:13:10.223
+Diagram's draw starts prev at a new shape,
+
+246
+00:13:10.153 --> 00:13:14.063
+and for each shape s, sets prev to s arrow draw,
+
+247
+00:13:13.993 --> 00:13:14.943
+with prev.
+
+248
+00:13:15.033 --> 00:13:17.903
+A text draws itself at the center of prev,
+
+249
+00:13:17.833 --> 00:13:19.023
+and returns prev.
+
+250
+00:13:19.273 --> 00:13:21.343
+The other shapes return this.
+
+251
+00:13:23.233 --> 00:13:27.036
+The constructor of a base class runs before the constructor of a
+
+252
+00:13:26.913 --> 00:13:28.103
+derived class.
+
+253
+00:13:28.513 --> 00:13:31.943
+A new Circle, with no arguments, runs Shape,
+
+254
+00:13:31.873 --> 00:13:33.703
+then Ellipse, then Circle.
+
+255
+00:13:34.273 --> 00:13:37.543
+Circle's constructor with a radius has an empty body.
+
+256
+00:13:37.953 --> 00:13:40.343
+The work is done after the colon:
+
+257
+00:13:40.233 --> 00:13:42.983
+it passes rad, rad up to Ellipse,
+
+258
+00:13:42.913 --> 00:13:44.503
+which passes them up to Shape.
+
+259
+00:13:44.753 --> 00:13:45.383
+Try it.
+
+260
+00:13:45.953 --> 00:13:48.623
+New Circle, of zero point five.
+
+261
+00:13:48.753 --> 00:13:51.463
+Which constructors run, and in what order?
+
+262
+00:13:55.337 --> 00:13:59.407
+Shape, with zero point five, zero point five.
+
+263
+00:13:59.337 --> 00:14:01.527
+Then Ellipse, with the same.
+
+264
+00:14:01.657 --> 00:14:04.767
+Then Circle, with zero point five.
+
+265
+00:14:04.657 --> 00:14:08.607
+Destructors run the other way: the derived class's first,
+
+266
+00:14:08.537 --> 00:14:09.807
+then the base's.
+
+267
+00:14:11.700 --> 00:14:17.490
+So: objects send messages, and the receiver decides what each one means.
+
+268
+00:14:17.620 --> 00:14:23.530
+Classes describe objects, and subclasses inherit, add and override.
+
+269
+00:14:23.420 --> 00:14:27.290
+A derived object stands in wherever its base is expected,
+
+270
+00:14:27.220 --> 00:14:30.410
+so a new subclass fits into old code.
+
+271
+00:14:30.340 --> 00:14:34.250
+In C plus plus, a public base class gives the stand-in,
+
+272
+00:14:34.180 --> 00:14:38.010
+and virtual marks the functions a derived class may replace.
+

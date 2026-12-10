@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"In one minute","t":0},{"name":"A sieve of objects","t":35.6},{"name":"Derived classes and information hiding","t":240.33},{"name":"Objects in Smalltalk","t":400.23},{"name":"Smalltalk objects have a self","t":597.5},{"name":"Close","t":705.57}];

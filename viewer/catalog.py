@@ -395,6 +395,9 @@ CATEGORIES: list[Category] = [
                     [V("a-frame-for-every-call", "A Frame for Every Call", "Procedures, parameter passing (value, reference, value-result, name), lexical and dynamic scope, macros, nested scopes, activation records, the stack, C frames, tail calls, Pascal access links and displays (rendered video)", "a-frame-for-every-call")]),
             Chapter("ch6", "Chapter 6", "Groupings of data and operations",
                     [V("hide-what-will-change", "Hide What Will Change", "Procedures, modules and classes; interfaces and information hiding; data invariants; Pascal units and Modula-2 opaque types; C++ classes, constructors and destructors, access control, objects on the heap, templates, and how objects are implemented (rendered video)", "hide-what-will-change")]),
+            Chapter("ch7", "Chapter 7", "Object-oriented programming",
+                    [V("the-receiver-decides", "The Receiver Decides", "Objects and messages, classes and hierarchies, inheritance and overriding, extending by subclassing; C++ derived and public base classes, virtual functions, constructor order (rendered video, part 1 of 2)", "the-receiver-decides/part1"),
+                     V("everything-is-an-object", "Everything Is an Object", "A prime sieve of C++ objects, subtypes; private base classes and the privacy principle; Smalltalk: everything an object, message syntax, blocks, self and super (rendered video, part 2 of 2)", "the-receiver-decides/part2")]),
         ],
     ),
     Category(
