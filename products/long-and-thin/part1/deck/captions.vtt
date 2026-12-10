@@ -1,0 +1,674 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:04.990
+One hidden layer can, in principle, approximate any function,
+
+2
+00:00:04.920 --> 00:00:07.710
+but it may need an enormous number of units.
+
+3
+00:00:08.120 --> 00:00:10.110
+It has long been known that a long,
+
+4
+00:00:10.040 --> 00:00:15.630
+thin network does better: fewer parameters, and better generalization than a short,
+
+5
+00:00:15.600 --> 00:00:16.190
+fat one.
+
+6
+00:00:16.680 --> 00:00:19.230
+Each layer builds on the one below:
+
+7
+00:00:19.160 --> 00:00:23.310
+from pixels to edges, from edges to corners and arcs,
+
+8
+00:00:23.240 --> 00:00:26.430
+from those to parts, and finally to a digit.
+
+9
+00:00:26.840 --> 00:00:31.230
+Features of increasing abstraction, learned rather than designed.
+
+10
+00:00:31.733 --> 00:00:36.043
+This video covers why depth helps, and what it costs,
+
+11
+00:00:35.973 --> 00:00:40.203
+units that keep learning, backpropagation through many layers,
+
+12
+00:00:40.133 --> 00:00:45.003
+faster training, and keeping a big network from memorizing its data.
+
+13
+00:00:46.900 --> 00:00:49.290
+A linear model needs good features.
+
+14
+00:00:49.620 --> 00:00:52.570
+Designing them by hand means knowing what's good.
+
+15
+00:00:52.900 --> 00:00:57.450
+Unsupervised methods, such as principal components, learn features,
+
+16
+00:00:57.380 --> 00:00:59.290
+but without using the labels.
+
+17
+00:00:59.380 --> 00:01:03.210
+A multilayer perceptron learns its features in its hidden layer,
+
+18
+00:01:03.140 --> 00:01:05.890
+together with the output, using the labels.
+
+19
+00:01:06.020 --> 00:01:11.290
+Deep learning stacks many such layers, and learns levels of increasing abstraction,
+
+20
+00:01:11.220 --> 00:01:13.770
+with as little human design as possible.
+
+21
+00:01:14.267 --> 00:01:17.857
+Many tasks split into an encoder and a decoder.
+
+22
+00:01:18.267 --> 00:01:23.937
+In translation, the encoder reads an English sentence into a language-independent code,
+
+23
+00:01:23.867 --> 00:01:26.017
+and the decoder writes French from it.
+
+24
+00:01:26.347 --> 00:01:29.857
+An image can be encoded and then described in words,
+
+25
+00:01:29.787 --> 00:01:33.217
+and a game player can encode the screen and decide its move.
+
+26
+00:01:33.627 --> 00:01:37.697
+A compiler works the same way: a front end to an intermediate
+
+27
+00:01:37.627 --> 00:01:40.377
+form, and a back end to machine code.
+
+28
+00:01:40.507 --> 00:01:43.977
+But here, nobody designs the intermediate form.
+
+29
+00:01:44.107 --> 00:01:48.417
+Given pairs of inputs and outputs, training end to end learns the
+
+30
+00:01:48.427 --> 00:01:51.857
+whole chain, including the representation in the middle.
+
+31
+00:01:52.367 --> 00:01:55.877
+A deep network needs more memory and computation,
+
+32
+00:01:55.807 --> 00:01:58.477
+and graphics processors made that affordable.
+
+33
+00:01:58.607 --> 00:02:00.437
+It's also harder to train.
+
+34
+00:02:00.767 --> 00:02:04.437
+The error surface is more complicated, and sending the error back to
+
+35
+00:02:04.367 --> 00:02:08.517
+the early layers multiplies the slopes of every layer after them,
+
+36
+00:02:08.447 --> 00:02:11.397
+so the gradient can vanish, or explode.
+
+37
+00:02:12.127 --> 00:02:15.557
+Early deep networks were trained one layer at a time,
+
+38
+00:02:15.487 --> 00:02:19.397
+each as an autoencoder that learns to reconstruct its input,
+
+39
+00:02:19.407 --> 00:02:22.997
+often from unlabelled data, and then fine-tuned together.
+
+40
+00:02:23.567 --> 00:02:28.117
+Today, with more data and computing, whole networks are trained end to
+
+41
+00:02:28.047 --> 00:02:32.597
+end, though trained layers can still be transferred from a related task.
+
+42
+00:02:34.500 --> 00:02:39.850
+Sigmoid and hyperbolic tangent units saturate: for large inputs their slope is
+
+43
+00:02:39.940 --> 00:02:42.410
+almost zero, and learning stalls.
+
+44
+00:02:42.900 --> 00:02:48.490
+The rectified linear unit, or ReLU, passes positive sums through unchanged,
+
+45
+00:02:48.420 --> 00:02:50.250
+and outputs zero otherwise.
+
+46
+00:02:50.580 --> 00:02:53.050
+It doesn't saturate on the positive side,
+
+47
+00:02:52.980 --> 00:02:56.650
+and for any input, many units are exactly zero:
+
+48
+00:02:56.580 --> 00:03:00.570
+a sparse representation, faster to train and easier to read.
+
+49
+00:03:00.980 --> 00:03:05.530
+Its weakness: a unit whose sum goes negative gets zero slope,
+
+50
+00:03:05.420 --> 00:03:06.770
+and stops learning.
+
+51
+00:03:06.900 --> 00:03:09.450
+The leaky ReLU keeps a small slope,
+
+52
+00:03:09.380 --> 00:03:12.090
+such as point oh one, below zero.
+
+53
+00:03:12.600 --> 00:03:15.110
+Start where the slopes are alive.
+
+54
+00:03:15.240 --> 00:03:20.510
+For sigmoid and hyperbolic tangent units, keep the weighted sums near zero,
+
+55
+00:03:20.440 --> 00:03:22.830
+well inside minus five to five.
+
+56
+00:03:23.240 --> 00:03:26.270
+Small random weights work for tens of inputs.
+
+57
+00:03:26.360 --> 00:03:28.910
+But with thousands of inputs feeding a unit,
+
+58
+00:03:28.840 --> 00:03:32.910
+the same range gives huge sums, so the range must shrink in
+
+59
+00:03:32.840 --> 00:03:33.910
+proportion.
+
+60
+00:03:34.120 --> 00:03:37.230
+For ReLU units, keep the sums positive,
+
+61
+00:03:37.160 --> 00:03:40.030
+for example with a small positive bias.
+
+62
+00:03:40.533 --> 00:03:44.603
+Going forward, each unit takes a weighted sum over the units that
+
+63
+00:03:44.573 --> 00:03:48.043
+feed it, its fan-in, and applies its activation.
+
+64
+00:03:48.453 --> 00:03:52.363
+Going backward, each unit's error is a weighted sum of the errors
+
+65
+00:03:52.253 --> 00:03:54.923
+of the units it feeds, its fan-out.
+
+66
+00:03:55.253 --> 00:03:57.883
+Each weight then changes by the learning rate,
+
+67
+00:03:57.893 --> 00:04:01.483
+times the error at its unit, times the activation's slope,
+
+68
+00:04:01.493 --> 00:04:03.603
+times the input along that weight.
+
+69
+00:04:03.733 --> 00:04:07.563
+Forward layer by layer, then backward layer by layer,
+
+70
+00:04:07.493 --> 00:04:09.323
+however many layers there are.
+
+71
+00:04:09.833 --> 00:04:10.623
+Try one.
+
+72
+00:04:10.953 --> 00:04:14.023
+A sigmoid's slope is never more than a quarter.
+
+73
+00:04:14.153 --> 00:04:17.343
+An error is sent back through ten sigmoid layers.
+
+74
+00:04:17.433 --> 00:04:20.223
+At most, what fraction of it survives?
+
+75
+00:04:24.096 --> 00:04:27.966
+A quarter to the tenth power: about one millionth.
+
+76
+00:04:27.856 --> 00:04:29.966
+That's the vanishing gradient.
+
+77
+00:04:29.856 --> 00:04:33.166
+A ReLU's slope is one for positive inputs,
+
+78
+00:04:33.056 --> 00:04:35.606
+so the error can pass straight through.
+
+79
+00:04:37.500 --> 00:04:40.930
+Plain gradient descent is simple, but slow,
+
+80
+00:04:40.860 --> 00:04:44.690
+and methods that use second derivatives cost too much for millions of
+
+81
+00:04:44.620 --> 00:04:45.490
+weights.
+
+82
+00:04:45.660 --> 00:04:49.010
+In a narrow valley, it zigzags from wall to wall.
+
+83
+00:04:49.420 --> 00:04:53.250
+With momentum, each weight steps by a running average of its recent
+
+84
+00:04:53.180 --> 00:04:57.490
+gradients, not just the latest one: keep nine tenths of the average,
+
+85
+00:04:57.420 --> 00:04:59.650
+and add one tenth of the new gradient.
+
+86
+00:05:00.060 --> 00:05:03.290
+The zigzags cancel, and the path smooths out.
+
+87
+00:05:03.420 --> 00:05:06.930
+The price is one extra number stored for every weight.
+
+88
+00:05:07.433 --> 00:05:08.223
+Try one.
+
+89
+00:05:08.633 --> 00:05:12.783
+With momentum of point nine, the gradient goes plus one,
+
+90
+00:05:12.793 --> 00:05:15.263
+minus one, plus one, minus one.
+
+91
+00:05:15.753 --> 00:05:19.263
+Roughly how big is the running average after four steps,
+
+92
+00:05:19.233 --> 00:05:22.063
+compared with four steps of a steady plus one?
+
+93
+00:05:25.954 --> 00:05:29.784
+About minus point oh two: almost nothing,
+
+94
+00:05:29.714 --> 00:05:33.064
+against point three four for the steady gradient.
+
+95
+00:05:32.994 --> 00:05:37.224
+The zigzag cancels out, and the consistent direction builds up.
+
+96
+00:05:37.733 --> 00:05:41.243
+An old trick raises the learning rate a little while the error
+
+97
+00:05:41.133 --> 00:05:45.003
+keeps falling, and cuts it sharply when the error rises.
+
+98
+00:05:45.173 --> 00:05:48.443
+Better still, give each weight its own rate:
+
+99
+00:05:48.373 --> 00:05:50.923
+smaller where its gradients have been large,
+
+100
+00:05:50.853 --> 00:05:53.203
+and larger where they've been small.
+
+101
+00:05:53.573 --> 00:05:56.843
+AdaGrad divides by the root of the sum of the past squared
+
+102
+00:05:56.773 --> 00:06:01.003
+gradients, and R M S Prop by a running average of them.
+
+103
+00:06:01.173 --> 00:06:05.403
+Adam combines that with momentum, and corrects both averages for starting at
+
+104
+00:06:05.573 --> 00:06:06.043
+zero.
+
+105
+00:06:06.533 --> 00:06:10.283
+We normalize the inputs to zero mean and unit variance.
+
+106
+00:06:10.613 --> 00:06:14.123
+Batch normalization does the same for every hidden unit.
+
+107
+00:06:14.213 --> 00:06:18.443
+Over each minibatch, it normalizes a unit's weighted sums,
+
+108
+00:06:18.373 --> 00:06:21.403
+then applies a learned scale and a learned shift,
+
+109
+00:06:21.453 --> 00:06:22.683
+before the activation.
+
+110
+00:06:23.013 --> 00:06:25.563
+So the unit's own bias isn't needed;
+
+111
+00:06:25.453 --> 00:06:27.003
+the shift does its job.
+
+112
+00:06:27.413 --> 00:06:31.243
+At test time, the means and deviations from the training data are
+
+113
+00:06:31.173 --> 00:06:31.723
+used.
+
+114
+00:06:32.453 --> 00:06:36.923
+Why it helps: the values use the activation's range well,
+
+115
+00:06:36.853 --> 00:06:40.563
+and a layer stops chasing a distribution that moves every time the
+
+116
+00:06:40.453 --> 00:06:42.363
+layers below it change.
+
+117
+00:06:42.293 --> 00:06:45.643
+That moving target is a kind of covariate shift.
+
+118
+00:06:47.533 --> 00:06:50.563
+A deep network is deliberately too big,
+
+119
+00:06:50.453 --> 00:06:53.283
+in the hope that it uses only what it needs.
+
+120
+00:06:53.453 --> 00:06:57.963
+Big data helps most, but the network still needs reining in.
+
+121
+00:06:58.333 --> 00:07:01.403
+Hints are what we know about the task in advance.
+
+122
+00:07:01.533 --> 00:07:04.723
+A digit is still the same digit when it's shifted,
+
+123
+00:07:04.693 --> 00:07:06.563
+rotated a little, or scaled.
+
+124
+00:07:06.973 --> 00:07:10.243
+So add transformed copies as extra examples.
+
+125
+00:07:10.573 --> 00:07:15.043
+Though not always: turned upside down, a b becomes a q.
+
+126
+00:07:15.853 --> 00:07:18.963
+A hint can also be built into the preprocessing,
+
+127
+00:07:18.933 --> 00:07:22.243
+into the structure of the network, or into the error,
+
+128
+00:07:22.173 --> 00:07:25.923
+as a penalty when the network answers differently for inputs that should
+
+129
+00:07:25.853 --> 00:07:26.723
+match.
+
+130
+00:07:27.233 --> 00:07:31.303
+A weight near zero means its input barely takes part.
+
+131
+00:07:31.473 --> 00:07:36.343
+As training goes on, weights grow, and the model gets more complex:
+
+132
+00:07:36.273 --> 00:07:40.663
+the training error falls, while the validation error turns back up.
+
+133
+00:07:40.593 --> 00:07:43.863
+Weight decay adds a steady pull toward zero,
+
+134
+00:07:43.793 --> 00:07:47.623
+so a weight stays large only if the error really needs it.
+
+135
+00:07:47.593 --> 00:07:51.703
+That's the error plus lambda times the sum of the squared weights:
+
+136
+00:07:51.633 --> 00:07:54.023
+L2 regularization.
+
+137
+00:07:53.953 --> 00:07:59.543
+L1 uses absolute values instead, and sets more weights to exactly zero.
+
+138
+00:07:59.473 --> 00:08:02.983
+In Bayesian terms, it's a Gaussian prior on the weights,
+
+139
+00:08:02.953 --> 00:08:04.023
+centred on zero.
+
+140
+00:08:04.433 --> 00:08:07.943
+Soft weight sharing replaces it with a mixture of Gaussians,
+
+141
+00:08:07.873 --> 00:08:10.103
+so the weights can gather in clusters.
+
+142
+00:08:10.600 --> 00:08:14.110
+If some background pixels happen to match one class in the training
+
+143
+00:08:14.200 --> 00:08:17.630
+images, a network can quickly, and wrongly,
+
+144
+00:08:17.560 --> 00:08:18.910
+learn to rely on them.
+
+145
+00:08:19.320 --> 00:08:24.830
+Adding noise breaks dependencies like that, and dropout goes to the extreme.
+
+146
+00:08:25.160 --> 00:08:29.470
+In each minibatch, every unit is removed with some probability,
+
+147
+00:08:29.400 --> 00:08:32.750
+and backpropagation runs on the smaller network that's left.
+
+148
+00:08:33.160 --> 00:08:36.670
+The surviving activations are scaled up to keep the total about the
+
+149
+00:08:36.600 --> 00:08:37.150
+same.
+
+150
+00:08:37.560 --> 00:08:39.990
+At test time, nothing is dropped.
+
+151
+00:08:40.120 --> 00:08:43.150
+Each step trains a different thinned network,
+
+152
+00:08:43.080 --> 00:08:45.470
+so no unit can lean on a few others,
+
+153
+00:08:45.400 --> 00:08:47.150
+and the weights spread out.
+
+154
+00:08:47.667 --> 00:08:48.657
+Try one.
+
+155
+00:08:48.787 --> 00:08:52.257
+A layer has eight units, each outputting one.
+
+156
+00:08:52.387 --> 00:08:54.377
+Dropout removes a quarter of them.
+
+157
+00:08:54.787 --> 00:08:57.657
+What should the surviving outputs be divided by,
+
+158
+00:08:57.587 --> 00:09:00.697
+so the next layer still sees about the same total?
+
+159
+00:09:04.594 --> 00:09:08.984
+By point seven five, the probability of keeping a unit.
+
+160
+00:09:08.914 --> 00:09:13.384
+Six survive, and six over point seven five is eight.
+
+161
+00:09:15.300 --> 00:09:19.130
+Many narrow layers learn features of increasing abstraction,
+
+162
+00:09:19.060 --> 00:09:20.290
+end to end.
+
+163
+00:09:20.420 --> 00:09:25.450
+To train them, keep the slopes alive with ReLU and careful initialization,
+
+164
+00:09:25.380 --> 00:09:28.010
+smooth and scale the steps with momentum,
+
+165
+00:09:28.060 --> 00:09:32.330
+Adam, and batch normalization, and rein the network in with hints,
+
+166
+00:09:32.300 --> 00:09:34.210
+weight decay, and dropout.
+
+167
+00:09:34.340 --> 00:09:37.290
+Stack narrow layers, keep the slopes alive,
+
+168
+00:09:37.220 --> 00:09:38.970
+and rein the network in.
+

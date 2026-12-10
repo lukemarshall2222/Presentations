@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"Convolutional layers","t":51.57},{"name":"Shortcuts and gates","t":323.83},{"name":"Learning sequences","t":402.13},{"name":"Adversarial networks","t":570.93},{"name":"Close","t":670.4}];

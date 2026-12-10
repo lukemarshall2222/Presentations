@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"Why deep","t":45.3},{"name":"Training many layers","t":152.9},{"name":"Faster convergence","t":275.9},{"name":"Regularization","t":405.93},{"name":"Close","t":553.7}];
