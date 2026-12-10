@@ -1,0 +1,1158 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:01.230
+Two classes.
+
+2
+00:00:01.160 --> 00:00:05.470
+One sits in two separate clumps, and the other curls around them
+
+3
+00:00:05.360 --> 00:00:06.270
+in a crescent.
+
+4
+00:00:06.760 --> 00:00:10.350
+Describing what each class looks like, its density,
+
+5
+00:00:10.280 --> 00:00:11.870
+would take a lot of modelling.
+
+6
+00:00:12.120 --> 00:00:16.110
+But to tell them apart, all you need is one straight line.
+
+7
+00:00:16.280 --> 00:00:19.870
+So why solve a harder problem, estimating the densities,
+
+8
+00:00:19.800 --> 00:00:22.990
+just to solve an easier one, finding the boundary?
+
+9
+00:00:23.160 --> 00:00:25.230
+As long as the boundary is simple,
+
+10
+00:00:25.160 --> 00:00:26.510
+model the boundary.
+
+11
+00:00:27.000 --> 00:00:30.430
+This video covers the geometry of a straight boundary,
+
+12
+00:00:30.360 --> 00:00:35.710
+many classes, and pairs of classes, curved boundaries from straight ones,
+
+13
+00:00:35.680 --> 00:00:40.110
+turning a boundary into a probability, learning the weights one step at
+
+14
+00:00:40.040 --> 00:00:44.030
+a time, many classes and many labels at once,
+
+15
+00:00:43.960 --> 00:00:46.030
+and putting things in order.
+
+16
+00:00:47.933 --> 00:00:50.123
+There are two ways to classify.
+
+17
+00:00:50.253 --> 00:00:55.043
+The likelihood-based way estimates each class's prior and its density,
+
+18
+00:00:55.013 --> 00:00:58.483
+combines them with Bayes' rule, and picks the class with the largest
+
+19
+00:00:58.413 --> 00:00:59.443
+posterior.
+
+20
+00:00:59.533 --> 00:01:02.723
+Whatever form the densities take, they come first.
+
+21
+00:01:03.213 --> 00:01:07.283
+The discriminant-based way assumes a form for the boundary itself,
+
+22
+00:01:07.173 --> 00:01:11.443
+and fits its parameters directly, to separate the training examples as well
+
+23
+00:01:11.333 --> 00:01:12.363
+as possible.
+
+24
+00:01:12.493 --> 00:01:16.243
+Nothing is assumed about the densities: whether they're Gaussian,
+
+25
+00:01:16.173 --> 00:01:18.003
+or whether the inputs are correlated.
+
+26
+00:01:18.253 --> 00:01:22.083
+It's a different inductive bias: an assumption about the shape of the
+
+27
+00:01:22.013 --> 00:01:24.883
+boundary, not the shape of the classes.
+
+28
+00:01:25.400 --> 00:01:29.950
+The simplest discriminant is linear: a weighted sum of the inputs,
+
+29
+00:01:29.920 --> 00:01:31.070
+plus a threshold.
+
+30
+00:01:31.400 --> 00:01:34.670
+Its cost in time and memory grows only with the number of
+
+31
+00:01:34.800 --> 00:01:35.310
+inputs.
+
+32
+00:01:35.480 --> 00:01:36.750
+It's easy to read.
+
+33
+00:01:37.000 --> 00:01:40.590
+A credit score, for example, adds up the effects of an applicant's
+
+34
+00:01:40.760 --> 00:01:41.310
+attributes.
+
+35
+00:01:41.560 --> 00:01:44.190
+Income adds to it, and debts take away.
+
+36
+00:01:44.520 --> 00:01:47.870
+A weight's sign says which way its input pushes,
+
+37
+00:01:47.760 --> 00:01:51.310
+and its size says how hard, as long as the inputs share
+
+38
+00:01:51.200 --> 00:01:53.750
+a scale, and the others are held fixed.
+
+39
+00:01:53.880 --> 00:01:57.790
+It's often accurate, too: when the classes are Gaussian with a shared
+
+40
+00:01:57.720 --> 00:02:01.830
+covariance, the best boundary is exactly a straight line.
+
+41
+00:02:01.960 --> 00:02:06.110
+So try a linear discriminant first, before anything more complicated.
+
+42
+00:02:08.000 --> 00:02:11.510
+With two classes, one discriminant is enough:
+
+43
+00:02:11.440 --> 00:02:13.750
+choose the first class when it's positive,
+
+44
+00:02:13.680 --> 00:02:15.510
+and the second otherwise.
+
+45
+00:02:15.680 --> 00:02:19.350
+Where it's zero is a hyperplane: in two dimensions,
+
+46
+00:02:19.280 --> 00:02:19.990
+a line.
+
+47
+00:02:20.320 --> 00:02:22.630
+The weight vector is perpendicular to it.
+
+48
+00:02:22.960 --> 00:02:26.070
+Divide the discriminant by the length of the weight vector,
+
+49
+00:02:26.000 --> 00:02:29.670
+and you get the signed distance from any point to the line:
+
+50
+00:02:29.720 --> 00:02:32.630
+positive on one side, negative on the other.
+
+51
+00:02:32.800 --> 00:02:36.390
+At the origin, the discriminant is just the threshold,
+
+52
+00:02:36.320 --> 00:02:39.950
+so the origin sits the threshold over that length away.
+
+53
+00:02:40.080 --> 00:02:42.630
+The weight vector sets the line's direction,
+
+54
+00:02:42.520 --> 00:02:44.870
+and the threshold sets its position.
+
+55
+00:02:45.367 --> 00:02:46.077
+Try one.
+
+56
+00:02:46.207 --> 00:02:51.237
+The weight vector is three, four, and the threshold is minus ten.
+
+57
+00:02:51.447 --> 00:02:53.757
+Which side of the line is the origin on,
+
+58
+00:02:53.727 --> 00:02:55.517
+and how far away?
+
+59
+00:02:55.447 --> 00:02:57.357
+And how far is the point four,
+
+60
+00:02:57.367 --> 00:02:57.917
+three?
+
+61
+00:03:01.798 --> 00:03:05.388
+At the origin, the discriminant is minus ten,
+
+62
+00:03:05.318 --> 00:03:07.868
+so the origin is on the negative side,
+
+63
+00:03:07.798 --> 00:03:10.615
+ten over five away, which is two,
+
+64
+00:03:10.571 --> 00:03:13.188
+because the weight vector has length five.
+
+65
+00:03:13.078 --> 00:03:17.988
+At four, three, the discriminant is twelve plus twelve minus ten,
+
+66
+00:03:17.878 --> 00:03:19.108
+fourteen.
+
+67
+00:03:18.998 --> 00:03:22.228
+That's the positive side, fourteen over five,
+
+68
+00:03:22.118 --> 00:03:24.108
+or two point eight away.
+
+69
+00:03:24.600 --> 00:03:28.830
+With more than two classes, use one discriminant per class,
+
+70
+00:03:28.760 --> 00:03:31.710
+each separating its class from all the others.
+
+71
+00:03:31.880 --> 00:03:34.670
+That only works if every class can be cut off from the
+
+72
+00:03:34.600 --> 00:03:36.190
+rest by a line.
+
+73
+00:03:36.360 --> 00:03:40.110
+On new inputs, ideally just one discriminant is positive.
+
+74
+00:03:40.440 --> 00:03:44.110
+But the positive sides can overlap, or none can be positive.
+
+75
+00:03:44.440 --> 00:03:46.510
+Those inputs could be rejected.
+
+76
+00:03:46.680 --> 00:03:50.110
+Usually, the class with the largest discriminant wins.
+
+77
+00:03:50.200 --> 00:03:53.070
+That splits the space into convex regions,
+
+78
+00:03:53.000 --> 00:03:56.030
+one per class: a linear classifier.
+
+79
+00:03:56.533 --> 00:03:59.323
+If a class can't be cut off from all the others by
+
+80
+00:03:59.293 --> 00:04:01.643
+one line, split the problem.
+
+81
+00:04:01.813 --> 00:04:06.523
+Pairwise separation trains one discriminant for every pair of classes,
+
+82
+00:04:06.453 --> 00:04:09.403
+using only those two classes' examples.
+
+83
+00:04:09.373 --> 00:04:13.003
+Choose a class if all its pairwise discriminants are positive,
+
+84
+00:04:12.973 --> 00:04:16.683
+or, failing that, the class with the largest total.
+
+85
+00:04:16.693 --> 00:04:20.363
+Pairs are far more likely to be separable than whole classes,
+
+86
+00:04:20.253 --> 00:04:24.163
+and the result is a bent boundary built from straight pieces.
+
+87
+00:04:24.373 --> 00:04:28.523
+One discriminant for every pair: three for three classes,
+
+88
+00:04:28.493 --> 00:04:30.443
+but forty-five for ten.
+
+89
+00:04:32.333 --> 00:04:37.003
+When a line isn't flexible enough, a quadratic discriminant can curve.
+
+90
+00:04:37.133 --> 00:04:40.323
+But it needs a weight for every square and every product of
+
+91
+00:04:40.253 --> 00:04:43.683
+the inputs, many more parameters, and with them,
+
+92
+00:04:43.613 --> 00:04:44.723
+much more data.
+
+93
+00:04:45.453 --> 00:04:49.403
+Here's the trick: add those products as new inputs.
+
+94
+00:04:49.373 --> 00:04:51.843
+From two inputs, make five.
+
+95
+00:04:51.773 --> 00:04:55.603
+A straight boundary in the new five-dimensional space is a curve in
+
+96
+00:04:55.493 --> 00:04:57.243
+the original two.
+
+97
+00:04:57.213 --> 00:04:59.763
+Any fixed functions of the inputs will do:
+
+98
+00:04:59.693 --> 00:05:02.963
+sines, bumps, logarithms, steps.
+
+99
+00:05:02.893 --> 00:05:06.563
+They're called basis functions, and a linear sum of them can draw
+
+100
+00:05:06.493 --> 00:05:08.323
+a curved boundary.
+
+101
+00:05:08.493 --> 00:05:10.883
+Methods that also learn their basis functions,
+
+102
+00:05:10.973 --> 00:05:14.483
+like multilayer perceptrons, build on the same idea.
+
+103
+00:05:15.000 --> 00:05:15.790
+Try one.
+
+104
+00:05:15.920 --> 00:05:20.510
+On a line, class one is everything between two and four,
+
+105
+00:05:20.400 --> 00:05:23.030
+and class two is everything outside.
+
+106
+00:05:23.160 --> 00:05:25.630
+Can one threshold separate them?
+
+107
+00:05:25.560 --> 00:05:29.310
+And if not, what new input would let a linear discriminant do
+
+108
+00:05:29.240 --> 00:05:29.710
+it?
+
+109
+00:05:33.599 --> 00:05:37.882
+One threshold can't: it splits the line into two pieces,
+
+110
+00:05:37.786 --> 00:05:39.469
+and this needs three.
+
+111
+00:05:39.359 --> 00:05:41.869
+Add x squared as an input.
+
+112
+00:05:41.759 --> 00:05:45.149
+The discriminant minus x squared, plus six x,
+
+113
+00:05:45.039 --> 00:05:49.629
+minus eight, is positive exactly between two and four.
+
+114
+00:05:49.519 --> 00:05:52.416
+It's a straight line in x and x squared,
+
+115
+00:05:52.292 --> 00:05:54.229
+and a curve in x.
+
+116
+00:05:56.133 --> 00:05:59.563
+When the classes are Gaussian, with a shared covariance,
+
+117
+00:05:59.493 --> 00:06:03.803
+the discriminant is linear, and its weights can be computed directly:
+
+118
+00:06:03.733 --> 00:06:06.203
+estimate the means and the shared covariance,
+
+119
+00:06:06.093 --> 00:06:07.003
+and plug them in.
+
+120
+00:06:07.493 --> 00:06:11.483
+With two classes, call the posterior of the first class y.
+
+121
+00:06:11.893 --> 00:06:15.323
+Choosing class one when y is above a half is the same
+
+122
+00:06:15.253 --> 00:06:17.163
+as choosing it when the log odds,
+
+123
+00:06:17.093 --> 00:06:19.643
+the log of y over one minus y,
+
+124
+00:06:19.533 --> 00:06:20.683
+is positive.
+
+125
+00:06:20.853 --> 00:06:23.083
+The log odds is called the logit,
+
+126
+00:06:23.013 --> 00:06:25.723
+and for two Gaussians with a shared covariance,
+
+127
+00:06:25.653 --> 00:06:27.883
+it's exactly linear in the input.
+
+128
+00:06:28.400 --> 00:06:31.190
+The inverse of the logit is the logistic,
+
+129
+00:06:31.120 --> 00:06:35.590
+or sigmoid, function: one over one plus e to the minus the
+
+130
+00:06:35.560 --> 00:06:36.550
+discriminant.
+
+131
+00:06:36.640 --> 00:06:40.950
+It squashes any number into a probability between zero and one,
+
+132
+00:06:40.880 --> 00:06:42.630
+and zero goes to a half.
+
+133
+00:06:43.120 --> 00:06:47.350
+So there are two equivalent tests: is the discriminant positive,
+
+134
+00:06:47.320 --> 00:06:49.710
+or is its sigmoid above a half?
+
+135
+00:06:49.840 --> 00:06:52.230
+The second one also gives the posterior.
+
+136
+00:06:52.560 --> 00:06:55.990
+A log odds of two means odds of about seven point four
+
+137
+00:06:56.000 --> 00:06:59.270
+to one: a posterior of point eight eight.
+
+138
+00:07:01.167 --> 00:07:04.677
+Here, the parameters are chosen to make the error on the training
+
+139
+00:07:04.687 --> 00:07:06.437
+set as small as possible.
+
+140
+00:07:06.927 --> 00:07:09.637
+Usually there's no formula for the best ones,
+
+141
+00:07:09.567 --> 00:07:10.837
+so we search.
+
+142
+00:07:11.327 --> 00:07:16.117
+Gradient descent starts somewhere random, and steps again and again against the
+
+143
+00:07:16.127 --> 00:07:17.437
+slope of the error.
+
+144
+00:07:17.567 --> 00:07:20.677
+The step size sets how far each step goes.
+
+145
+00:07:20.927 --> 00:07:23.237
+It stops where the slope is zero:
+
+146
+00:07:23.127 --> 00:07:26.277
+the nearest minimum, which may only be a local one.
+
+147
+00:07:26.687 --> 00:07:28.357
+The step size matters.
+
+148
+00:07:28.607 --> 00:07:31.317
+On a simple bowl with its bottom at three,
+
+149
+00:07:31.247 --> 00:07:34.357
+a step of point oh five has crawled only to one point
+
+150
+00:07:34.367 --> 00:07:36.357
+seven after eight steps.
+
+151
+00:07:36.447 --> 00:07:38.837
+Point four five gets there in four.
+
+152
+00:07:38.927 --> 00:07:42.677
+And one point oh five overshoots, further and further,
+
+153
+00:07:42.567 --> 00:07:43.917
+and diverges.
+
+154
+00:07:44.127 --> 00:07:47.077
+Faster and more thorough searches exist too,
+
+155
+00:07:47.007 --> 00:07:49.637
+and any of them can minimize the same error.
+
+156
+00:07:51.533 --> 00:07:55.843
+Logistic discrimination assumes only that the log ratio of the two class
+
+157
+00:07:55.773 --> 00:07:57.283
+densities is linear.
+
+158
+00:07:57.613 --> 00:08:00.723
+That holds for Gaussians with a shared covariance,
+
+159
+00:08:00.653 --> 00:08:03.843
+but also much more widely, for discrete inputs,
+
+160
+00:08:03.733 --> 00:08:06.163
+or a mix of discrete and continuous ones.
+
+161
+00:08:06.573 --> 00:08:09.923
+By Bayes' rule, the log odds is then linear too,
+
+162
+00:08:09.853 --> 00:08:12.403
+with the priors folded into the threshold,
+
+163
+00:08:12.333 --> 00:08:15.283
+and the posterior is a sigmoid of the weighted sum.
+
+164
+00:08:15.853 --> 00:08:19.043
+Note what's modelled: the label given the input.
+
+165
+00:08:19.373 --> 00:08:22.083
+Never the densities, and never the priors.
+
+166
+00:08:22.413 --> 00:08:25.283
+Each label is a coin toss with that probability.
+
+167
+00:08:25.773 --> 00:08:30.403
+Maximizing the likelihood of the labels means minimizing the cross-entropy:
+
+168
+00:08:30.333 --> 00:08:33.443
+how surprised the model is by each true label,
+
+169
+00:08:33.453 --> 00:08:34.243
+added up.
+
+170
+00:08:34.733 --> 00:08:38.563
+There's no formula for the minimum, so use gradient descent.
+
+171
+00:08:38.893 --> 00:08:42.483
+The sigmoid's slope cancels neatly, and the update is simple.
+
+172
+00:08:42.813 --> 00:08:45.363
+Each weight changes by the step size,
+
+173
+00:08:45.373 --> 00:08:47.923
+times the sum over the examples of the error,
+
+174
+00:08:47.853 --> 00:08:51.283
+label minus output, times that weight's input.
+
+175
+00:08:51.373 --> 00:08:54.723
+The threshold changes by the step size times the sum of the
+
+176
+00:08:54.653 --> 00:08:55.523
+errors.
+
+177
+00:08:55.693 --> 00:08:59.123
+In pseudocode: start the weights near zero,
+
+178
+00:08:59.053 --> 00:09:03.763
+then repeat: compute every output, add up error times input,
+
+179
+00:09:03.693 --> 00:09:04.563
+and step.
+
+180
+00:09:05.067 --> 00:09:05.857
+Try one.
+
+181
+00:09:05.987 --> 00:09:08.977
+The weight and the threshold start at zero,
+
+182
+00:09:08.907 --> 00:09:11.137
+and the step size is a half.
+
+183
+00:09:11.307 --> 00:09:15.057
+One example of class one sits at x equals two.
+
+184
+00:09:15.227 --> 00:09:18.337
+What's the output, and how much do the weight and the threshold
+
+185
+00:09:18.267 --> 00:09:19.057
+change?
+
+186
+00:09:22.935 --> 00:09:25.645
+The output is the sigmoid of zero,
+
+187
+00:09:25.535 --> 00:09:28.485
+a half, so the error is a half.
+
+188
+00:09:28.695 --> 00:09:31.485
+The weight changes by a half, times a half,
+
+189
+00:09:31.495 --> 00:09:33.445
+times two: a half.
+
+190
+00:09:33.575 --> 00:09:36.765
+The threshold changes by a half times a half:
+
+191
+00:09:36.695 --> 00:09:37.965
+a quarter.
+
+192
+00:09:37.975 --> 00:09:41.885
+After that one step, the output for this example rises to point
+
+193
+00:09:41.815 --> 00:09:42.845
+seven eight.
+
+194
+00:09:43.333 --> 00:09:48.043
+Before training, normalize every input: subtract its mean,
+
+195
+00:09:47.933 --> 00:09:50.123
+and divide by its standard deviation.
+
+196
+00:09:50.533 --> 00:09:53.723
+With age in tens and salary in thousands,
+
+197
+00:09:53.653 --> 00:09:55.883
+salary would swamp the weighted sum.
+
+198
+00:09:56.293 --> 00:09:59.163
+After normalizing, both are on the same scale.
+
+199
+00:09:59.493 --> 00:10:03.243
+Keep the training means and deviations, and use them on new inputs
+
+200
+00:10:03.173 --> 00:10:03.923
+too.
+
+201
+00:10:04.053 --> 00:10:08.123
+And start the weights small, between about minus point oh one and
+
+202
+00:10:08.133 --> 00:10:09.723
+plus point oh one.
+
+203
+00:10:09.653 --> 00:10:13.963
+Large weights make large sums, and the sigmoid saturates:
+
+204
+00:10:13.853 --> 00:10:17.563
+beyond five, its slope is under point oh oh seven,
+
+205
+00:10:17.573 --> 00:10:21.403
+against a quarter at the centre, and learning all but stops.
+
+206
+00:10:21.900 --> 00:10:25.650
+In one dimension, with twelve examples of each class,
+
+207
+00:10:25.580 --> 00:10:30.130
+gradient descent moves the boundary into the gap between the classes.
+
+208
+00:10:30.140 --> 00:10:34.290
+After ten passes, five examples are still on the wrong side.
+
+209
+00:10:34.300 --> 00:10:36.210
+After a hundred, none.
+
+210
+00:10:36.380 --> 00:10:39.650
+Training further doesn't change a single decision,
+
+211
+00:10:39.540 --> 00:10:43.730
+but the cross-entropy keeps falling, because the weight keeps growing and the
+
+212
+00:10:43.660 --> 00:10:46.290
+sigmoid hardens toward a step.
+
+213
+00:10:46.260 --> 00:10:49.250
+On separable data, it would grow without limit.
+
+214
+00:10:49.420 --> 00:10:51.970
+So stop when the mistakes stop falling.
+
+215
+00:10:52.460 --> 00:10:55.970
+Stopping early is itself a kind of regularization:
+
+216
+00:10:55.900 --> 00:10:59.850
+the weights start near zero, and stopping before they grow keeps the
+
+217
+00:10:59.740 --> 00:11:01.010
+model simpler.
+
+218
+00:11:01.500 --> 00:11:05.250
+On data that really is Gaussian with a shared covariance,
+
+219
+00:11:05.180 --> 00:11:06.690
+the two routes agree.
+
+220
+00:11:06.860 --> 00:11:10.930
+With two hundred examples per class, the plug-in line and the logistic
+
+221
+00:11:10.860 --> 00:11:14.050
+line point within a fraction of a degree of each other,
+
+222
+00:11:13.980 --> 00:11:16.650
+and both get about eighty-eight percent right.
+
+223
+00:11:16.940 --> 00:11:21.330
+But logistic discrimination still works when the densities aren't Gaussian,
+
+224
+00:11:21.300 --> 00:11:24.930
+or not even single-peaked, as long as a line can separate the
+
+225
+00:11:24.860 --> 00:11:25.890
+classes.
+
+226
+00:11:27.800 --> 00:11:31.710
+With more than two classes, the same idea gives the softmax.
+
+227
+00:11:32.120 --> 00:11:35.070
+Take e to the weighted sum of each class,
+
+228
+00:11:35.000 --> 00:11:38.270
+which boosts the largest, and divide by their total,
+
+229
+00:11:38.200 --> 00:11:40.590
+so the outputs add up to one.
+
+230
+00:11:40.520 --> 00:11:43.870
+If one sum is well ahead, its output is close to one
+
+231
+00:11:43.880 --> 00:11:46.030
+and the others close to zero.
+
+232
+00:11:45.920 --> 00:11:49.710
+It's like taking the maximum, but smooth enough to learn with.
+
+233
+00:11:49.640 --> 00:11:50.990
+Hence the name.
+
+234
+00:11:50.920 --> 00:11:54.110
+For weighted sums of two, one and zero,
+
+235
+00:11:54.280 --> 00:11:57.470
+softmax gives point six seven, point two four,
+
+236
+00:11:57.400 --> 00:11:59.070
+and point oh nine.
+
+237
+00:11:58.960 --> 00:12:02.830
+And with just two classes, softmax is simply a sigmoid of the
+
+238
+00:12:02.880 --> 00:12:04.750
+difference between the two sums.
+
+239
+00:12:05.267 --> 00:12:08.937
+Training works the same way: cross-entropy again,
+
+240
+00:12:08.907 --> 00:12:11.737
+summed over the classes, and the same update,
+
+241
+00:12:11.667 --> 00:12:14.457
+each class's error times the input.
+
+242
+00:12:14.387 --> 00:12:18.217
+Each class has its own line where its discriminant is zero;
+
+243
+00:12:18.147 --> 00:12:21.097
+the boundary is where the largest one changes.
+
+244
+00:12:21.027 --> 00:12:25.817
+But because of the normalization, every example moves every class's weights:
+
+245
+00:12:25.747 --> 00:12:28.137
+it pulls its own class's sum up,
+
+246
+00:12:28.067 --> 00:12:30.057
+and pushes the others down.
+
+247
+00:12:30.027 --> 00:12:34.057
+On three classes of forty examples, this separates them all.
+
+248
+00:12:34.107 --> 00:12:37.417
+Again, stop once the right class comes out on top.
+
+249
+00:12:37.933 --> 00:12:41.523
+Sometimes an input carries several labels at once,
+
+250
+00:12:41.453 --> 00:12:46.163
+each on or off independently: a photo might be tagged beach,
+
+251
+00:12:46.053 --> 00:12:47.923
+sunset, and people.
+
+252
+00:12:48.093 --> 00:12:51.683
+Then treat each label as its own two-class problem:
+
+253
+00:12:51.613 --> 00:12:55.363
+a separate sigmoid per label, with the cross-entropies added up.
+
+254
+00:12:55.693 --> 00:12:58.963
+The updates are the same, but the models never interact.
+
+255
+00:12:59.213 --> 00:13:03.363
+There's no softmax tying them together, because the labels don't compete.
+
+256
+00:13:05.267 --> 00:13:08.537
+Ranking sits between classification and regression.
+
+257
+00:13:08.947 --> 00:13:12.137
+Instead of a label or a number for each example,
+
+258
+00:13:12.027 --> 00:13:16.697
+we're given pairs in order: this user enjoyed one movie more than
+
+259
+00:13:16.627 --> 00:13:17.657
+another.
+
+260
+00:13:17.987 --> 00:13:20.777
+That's easier for people than a yes or no,
+
+261
+00:13:20.707 --> 00:13:24.377
+which is too coarse for taste, or a score out of ten,
+
+262
+00:13:24.307 --> 00:13:26.617
+which is hard to pin down.
+
+263
+00:13:26.707 --> 00:13:28.617
+Search engines learn from it.
+
+264
+00:13:28.547 --> 00:13:32.217
+If a user skips the first two results and clicks the third,
+
+265
+00:13:32.227 --> 00:13:34.617
+the third should have ranked higher than both.
+
+266
+00:13:35.100 --> 00:13:38.530
+Learn a score, a weighted sum of the inputs,
+
+267
+00:13:38.460 --> 00:13:41.810
+with no threshold, since only the order matters.
+
+268
+00:13:41.980 --> 00:13:44.610
+Whenever a pair comes out in the wrong order,
+
+269
+00:13:44.540 --> 00:13:47.330
+the error grows by how wrong it is.
+
+270
+00:13:47.220 --> 00:13:50.690
+The update is simple: for each wrongly ordered pair,
+
+271
+00:13:50.620 --> 00:13:52.770
+move the weights by the step size,
+
+272
+00:13:52.780 --> 00:13:56.050
+times the first item's features minus the second's.
+
+273
+00:13:55.940 --> 00:13:59.890
+The weight vector becomes a direction, and the items' order along it
+
+274
+00:13:59.820 --> 00:14:01.410
+is the ranking.
+
+275
+00:14:01.540 --> 00:14:04.930
+Here, six movies start with six of the fifteen pairs in the
+
+276
+00:14:04.900 --> 00:14:06.130
+wrong order.
+
+277
+00:14:06.180 --> 00:14:10.450
+After seven passes, none are, and the learned direction lies within two
+
+278
+00:14:10.380 --> 00:14:11.810
+degrees of the hidden one.
+
+279
+00:14:12.380 --> 00:14:15.490
+For confident rankings, ask for a margin:
+
+280
+00:14:15.420 --> 00:14:18.930
+the first item should score at least one more than the second.
+
+281
+00:14:20.833 --> 00:14:25.703
+The linear discriminant is the most widely used classifier in pattern recognition,
+
+282
+00:14:25.673 --> 00:14:26.903
+because it's so simple.
+
+283
+00:14:27.473 --> 00:14:29.623
+Back to the two odd-shaped classes.
+
+284
+00:14:30.033 --> 00:14:32.423
+Their densities would be hard to model,
+
+285
+00:14:32.353 --> 00:14:35.063
+but one line, learned a step at a time,
+
+286
+00:14:34.993 --> 00:14:36.183
+separates them.
+
+287
+00:14:36.353 --> 00:14:38.223
+Don't model the classes.
+
+288
+00:14:38.273 --> 00:14:41.303
+Draw the line between them, weigh the inputs,
+
+289
+00:14:41.233 --> 00:14:44.183
+and nudge the weights by the error times the input.
+

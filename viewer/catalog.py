@@ -371,6 +371,8 @@ CATEGORIES: list[Category] = [
             Chapter("ch9", "Chapter 9", "Decision trees",
                     [V("ask-split-repeat", "Ask, Split, Repeat", "Univariate trees, impurity and the best split, regression trees, and pruning", "split-by-split/part1"),
                      V("branches-into-rules", "Branches Into Rules", "Rules from trees, learning rules by covering, and multivariate trees", "split-by-split/part2")]),
+            Chapter("ch10", "Chapter 10", "Linear discrimination",
+                    [V("draw-the-line", "Draw the Line", "Likelihood- versus discriminant-based classification, the geometry of linear discriminants, one-against-the-rest and pairwise separation, basis functions, logit and sigmoid, gradient descent, logistic discrimination, softmax, multiple labels, learning to rank (rendered video)", "draw-the-line")]),
             Chapter("ch11", "Chapter 11", "Multilayer perceptrons",
                     [V("one-neuron-one-line", "One Neuron, One Line", "The perceptron, training it online, Boolean functions and why XOR needs a hidden layer", "multilayer-perceptrons/part1"),
                      V("errors-flow-backward", "Errors Flow Backward", "Multilayer perceptrons, universal approximation, and backpropagation for regression and classification", "multilayer-perceptrons/part2"),
