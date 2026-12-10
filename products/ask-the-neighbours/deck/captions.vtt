@@ -1,0 +1,1246 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.630
+How would you price a house that has never been sold?
+
+2
+00:00:03.560 --> 00:00:07.150
+You wouldn't fit one formula to every house in the country.
+
+3
+00:00:07.040 --> 00:00:09.390
+You'd find the few houses most like it,
+
+4
+00:00:09.320 --> 00:00:13.390
+nearby and about the same size, and see what they went for.
+
+5
+00:00:13.320 --> 00:00:15.710
+That's the whole idea of this video.
+
+6
+00:00:15.680 --> 00:00:18.350
+Assume nothing about the shape of the answer,
+
+7
+00:00:18.280 --> 00:00:21.630
+only that similar inputs have similar outputs.
+
+8
+00:00:21.560 --> 00:00:24.350
+Keep the examples, and when a question comes,
+
+9
+00:00:24.360 --> 00:00:25.950
+ask the nearest ones.
+
+10
+00:00:26.467 --> 00:00:31.417
+This video covers estimating a density by counting nearby points,
+
+11
+00:00:31.427 --> 00:00:36.377
+classifying by a vote of neighbours, keeping only the examples that matter,
+
+12
+00:00:36.307 --> 00:00:41.577
+choosing the distance, spotting outliers, smoothing a noisy curve,
+
+13
+00:00:41.467 --> 00:00:44.697
+and deciding how far "nearby" should reach.
+
+14
+00:00:46.600 --> 00:00:51.150
+A parametric method assumes one model for the whole input space:
+
+15
+00:00:51.040 --> 00:00:55.150
+a straight line for regression, or one Gaussian per class.
+
+16
+00:00:55.320 --> 00:00:58.310
+Learning is then just estimating a few numbers.
+
+17
+00:00:58.440 --> 00:01:02.350
+But where the assumption is wrong, the error can be large.
+
+18
+00:01:02.680 --> 00:01:07.150
+A nonparametric method assumes only that the world is smooth:
+
+19
+00:01:07.160 --> 00:01:09.750
+similar inputs mean similar things.
+
+20
+00:01:09.640 --> 00:01:12.110
+There's no single global model.
+
+21
+00:01:12.040 --> 00:01:14.510
+A local estimate is built when it's needed,
+
+22
+00:01:14.440 --> 00:01:17.230
+from the nearby training examples alone.
+
+23
+00:01:17.160 --> 00:01:20.430
+So the model's complexity isn't fixed in advance.
+
+24
+00:01:20.360 --> 00:01:22.990
+It grows with the data, or rather,
+
+25
+00:01:22.920 --> 00:01:26.190
+with how complicated the problem in the data really is.
+
+26
+00:01:26.700 --> 00:01:30.850
+A parametric model is eager: it fits its numbers once,
+
+27
+00:01:30.780 --> 00:01:32.930
+and then the training data can go.
+
+28
+00:01:33.100 --> 00:01:35.970
+How many numbers depends on the number of inputs,
+
+29
+00:01:35.900 --> 00:01:38.050
+or its square, for a covariance.
+
+30
+00:01:38.620 --> 00:01:43.170
+Nonparametric methods are called instance-based, or memory-based:
+
+31
+00:01:43.100 --> 00:01:45.810
+they store the training set and interpolate from it.
+
+32
+00:01:46.140 --> 00:01:50.210
+And they're lazy: nothing is computed until a query arrives.
+
+33
+00:01:50.620 --> 00:01:54.370
+The price: memory grows with the number of examples,
+
+34
+00:01:54.300 --> 00:01:56.930
+and so does the time to answer each query,
+
+35
+00:01:56.860 --> 00:01:59.970
+because the similar examples must be found among all of them.
+
+36
+00:02:00.300 --> 00:02:03.810
+And there are usually far more examples than inputs.
+
+37
+00:02:05.700 --> 00:02:09.010
+Start in one dimension, with a sample of numbers.
+
+38
+00:02:09.140 --> 00:02:13.610
+The fraction of examples at or below a value estimates the cumulative
+
+39
+00:02:13.860 --> 00:02:14.730
+distribution.
+
+40
+00:02:14.900 --> 00:02:19.370
+The density is its slope: count the examples in a short interval,
+
+41
+00:02:19.420 --> 00:02:23.210
+divide by the number of examples, and divide by the interval's width.
+
+42
+00:02:23.700 --> 00:02:27.130
+Every method that follows is a variant of that count:
+
+43
+00:02:27.060 --> 00:02:30.330
+different ways to decide which examples are close enough,
+
+44
+00:02:30.260 --> 00:02:32.490
+and how much each one counts.
+
+45
+00:02:33.000 --> 00:02:36.110
+The oldest and most popular is the histogram.
+
+46
+00:02:36.440 --> 00:02:39.390
+Cut the line into equal bins from an origin,
+
+47
+00:02:39.320 --> 00:02:43.470
+and use each bin's count, divided by the number of examples times
+
+48
+00:02:43.400 --> 00:02:44.550
+the bin width.
+
+49
+00:02:44.680 --> 00:02:46.350
+Empty bins give zero.
+
+50
+00:02:46.760 --> 00:02:49.310
+The origin matters near the bin edges,
+
+51
+00:02:49.240 --> 00:02:53.710
+but the width matters most: narrow bins give a spiky estimate,
+
+52
+00:02:53.600 --> 00:02:55.470
+and wide bins a smooth one.
+
+53
+00:02:55.880 --> 00:02:58.830
+One advantage: once the counts are stored,
+
+54
+00:02:58.760 --> 00:03:00.830
+the data can be thrown away.
+
+55
+00:03:01.160 --> 00:03:03.910
+The naive estimator drops the origin.
+
+56
+00:03:04.040 --> 00:03:06.830
+Centre a window on the query itself.
+
+57
+00:03:06.800 --> 00:03:10.670
+Or, equivalently, give every example a box around it,
+
+58
+00:03:10.600 --> 00:03:13.390
+and add up the boxes that cover the query.
+
+59
+00:03:13.320 --> 00:03:17.070
+The boxes have hard edges, so the estimate still jumps,
+
+60
+00:03:17.000 --> 00:03:20.190
+at every example, plus or minus half a width.
+
+61
+00:03:20.700 --> 00:03:21.770
+Try one.
+
+62
+00:03:21.900 --> 00:03:25.810
+Six points: one, two, two and a half,
+
+63
+00:03:25.820 --> 00:03:28.330
+three, six and seven.
+
+64
+00:03:28.540 --> 00:03:31.810
+A window of width two is centred on the query.
+
+65
+00:03:31.980 --> 00:03:34.770
+What's the estimated density at two and a half,
+
+66
+00:03:34.700 --> 00:03:35.810
+and at five?
+
+67
+00:03:39.691 --> 00:03:42.961
+At two and a half, the window holds three of the six
+
+68
+00:03:43.171 --> 00:03:46.841
+points, over a width of two: three over twelve,
+
+69
+00:03:46.731 --> 00:03:48.121
+or a quarter.
+
+70
+00:03:48.011 --> 00:03:51.921
+At five, it holds just one: one over twelve.
+
+71
+00:03:51.931 --> 00:03:53.601
+Three times thinner.
+
+72
+00:03:54.100 --> 00:03:58.410
+For a smooth estimate, replace each box with a smooth bump,
+
+73
+00:03:58.340 --> 00:03:59.530
+usually a Gaussian.
+
+74
+00:03:59.860 --> 00:04:03.930
+That's the kernel estimator, also called Parzen windows:
+
+75
+00:04:03.860 --> 00:04:06.730
+a sum of bumps, instead of a sum of boxes.
+
+76
+00:04:07.140 --> 00:04:11.930
+Every example now affects every point, less and less with distance,
+
+77
+00:04:11.860 --> 00:04:15.810
+and in practice each bump can be cut off beyond three widths.
+
+78
+00:04:15.940 --> 00:04:17.610
+The width sets the trade.
+
+79
+00:04:17.940 --> 00:04:21.210
+Narrow bumps stand alone, and the estimate is spiky.
+
+80
+00:04:21.540 --> 00:04:24.490
+Wide ones overlap into a smooth curve.
+
+81
+00:04:24.580 --> 00:04:26.730
+If the bump is itself a density,
+
+82
+00:04:26.660 --> 00:04:29.810
+so is the estimate, and it's as smooth as the bump.
+
+83
+00:04:30.020 --> 00:04:33.450
+One problem: the width is the same everywhere.
+
+84
+00:04:33.540 --> 00:04:36.330
+Where data is dense, it may be too wide,
+
+85
+00:04:36.260 --> 00:04:38.890
+and where data is sparse, too narrow.
+
+86
+00:04:39.400 --> 00:04:43.510
+The k-nearest-neighbour estimator lets the data set the width.
+
+87
+00:04:43.640 --> 00:04:46.510
+Fix the number of neighbours, say three,
+
+88
+00:04:46.440 --> 00:04:50.390
+and at each query, reach out until you've caught three examples.
+
+89
+00:04:50.520 --> 00:04:54.670
+The estimate is that count, divided by twice the number of examples
+
+90
+00:04:54.680 --> 00:04:56.030
+times the reach.
+
+91
+00:04:56.200 --> 00:04:59.710
+Where data is dense, the reach is short and the estimate is
+
+92
+00:04:59.720 --> 00:05:00.470
+high.
+
+93
+00:05:00.600 --> 00:05:02.990
+Where it's sparse, the reach is long.
+
+94
+00:05:03.480 --> 00:05:07.550
+The estimate is continuous, but it has kinks wherever the third neighbour
+
+95
+00:05:07.480 --> 00:05:08.190
+changes.
+
+96
+00:05:08.520 --> 00:05:11.870
+And it isn't a proper density: far from the data,
+
+97
+00:05:11.800 --> 00:05:14.670
+it falls off only like one over the distance,
+
+98
+00:05:14.600 --> 00:05:17.310
+so the area under it is infinite.
+
+99
+00:05:17.240 --> 00:05:20.990
+A kernel whose width is that reach gives a smoother version.
+
+100
+00:05:22.900 --> 00:05:26.410
+In many dimensions, the kernel estimate is the same sum,
+
+101
+00:05:26.660 --> 00:05:29.130
+with a bump that spreads in every direction.
+
+102
+00:05:29.540 --> 00:05:32.010
+But beware the curse of dimensionality.
+
+103
+00:05:32.420 --> 00:05:35.210
+With eight inputs and ten bins on each,
+
+104
+00:05:35.140 --> 00:05:39.530
+there are a hundred million bins, and unless the data is enormous,
+
+105
+00:05:39.460 --> 00:05:41.370
+nearly all of them are empty.
+
+106
+00:05:41.620 --> 00:05:46.010
+Worse, in many dimensions, "close" itself gets blurry:
+
+107
+00:05:45.900 --> 00:05:49.130
+the nearest and the farthest points end up at almost the same
+
+108
+00:05:49.060 --> 00:05:49.770
+distance.
+
+109
+00:05:50.260 --> 00:05:53.130
+A round bump treats every direction alike,
+
+110
+00:05:53.060 --> 00:05:55.690
+so put the inputs on the same scale first.
+
+111
+00:05:56.020 --> 00:05:58.730
+Better still, shape the bump like the data,
+
+112
+00:05:58.660 --> 00:05:59.930
+with its covariance.
+
+113
+00:06:00.260 --> 00:06:03.450
+That's measuring closeness by the Mahalanobis distance,
+
+114
+00:06:03.500 --> 00:06:05.210
+instead of the Euclidean one.
+
+115
+00:06:07.100 --> 00:06:12.370
+To classify, estimate each class's density from that class's own examples,
+
+116
+00:06:12.300 --> 00:06:15.250
+and multiply it by the class's share of the data.
+
+117
+00:06:15.420 --> 00:06:17.570
+What comes out is simple.
+
+118
+00:06:17.580 --> 00:06:20.530
+Every training example votes for its own class,
+
+119
+00:06:20.500 --> 00:06:24.290
+and only its own class, with a weight set by the kernel:
+
+120
+00:06:24.300 --> 00:06:26.370
+close examples count more.
+
+121
+00:06:26.300 --> 00:06:28.930
+The class with the heaviest vote wins.
+
+122
+00:06:29.433 --> 00:06:34.303
+With the k-nearest-neighbour estimate, draw the smallest circle around the query that
+
+123
+00:06:34.313 --> 00:06:36.623
+holds the chosen number of neighbours.
+
+124
+00:06:36.793 --> 00:06:40.463
+Each class's probability is its share of those neighbours:
+
+125
+00:06:40.433 --> 00:06:41.663
+three of five, here.
+
+126
+00:06:41.993 --> 00:06:46.743
+So the k-nn classifier simply picks the class with the most neighbours.
+
+127
+00:06:46.873 --> 00:06:51.023
+Each neighbour gets one equal vote, and ties are broken at random,
+
+128
+00:06:50.953 --> 00:06:51.903
+or by weighting.
+
+129
+00:06:52.233 --> 00:06:55.903
+With two classes, an odd number of neighbours avoids ties.
+
+130
+00:06:56.313 --> 00:06:59.823
+With a single neighbour, each query takes the class of the nearest
+
+131
+00:06:59.753 --> 00:07:00.743
+example.
+
+132
+00:07:00.873 --> 00:07:05.263
+The space splits into Voronoi cells, one around each example,
+
+133
+00:07:05.153 --> 00:07:07.983
+and the class boundary runs along the cell walls,
+
+134
+00:07:07.913 --> 00:07:09.343
+in straight pieces.
+
+135
+00:07:09.833 --> 00:07:10.543
+Try one.
+
+136
+00:07:10.473 --> 00:07:14.303
+A query's five nearest neighbours, nearest first,
+
+137
+00:07:14.233 --> 00:07:19.183
+are: cross, circle, circle, cross, cross.
+
+138
+00:07:19.433 --> 00:07:22.223
+What does the classifier say with one neighbour,
+
+139
+00:07:22.153 --> 00:07:24.223
+with three, and with five?
+
+140
+00:07:28.119 --> 00:07:30.269
+With one, cross.
+
+141
+00:07:30.239 --> 00:07:33.629
+With three, circle, two votes to one.
+
+142
+00:07:33.559 --> 00:07:36.949
+With five, cross again, three to two.
+
+143
+00:07:36.839 --> 00:07:40.429
+The answer flips twice, so the number of neighbours is a real
+
+144
+00:07:40.359 --> 00:07:41.389
+choice.
+
+145
+00:07:41.900 --> 00:07:43.530
+How good can it be?
+
+146
+00:07:43.660 --> 00:07:48.850
+With unlimited data, the nearest-neighbour classifier's error is never more than twice
+
+147
+00:07:48.740 --> 00:07:52.370
+the Bayes error, the lowest any classifier can reach.
+
+148
+00:07:52.540 --> 00:07:56.770
+In that sense, half the information in an infinite labelled sample is
+
+149
+00:07:56.660 --> 00:07:58.730
+in the single nearest neighbour.
+
+150
+00:07:58.940 --> 00:08:02.290
+With more neighbours, the error approaches the Bayes error,
+
+151
+00:08:02.220 --> 00:08:05.010
+as long as the number of neighbours grows more slowly than the
+
+152
+00:08:04.940 --> 00:08:06.130
+data.
+
+153
+00:08:06.020 --> 00:08:09.330
+And it works with very few labelled examples.
+
+154
+00:08:09.220 --> 00:08:13.090
+In forensics, there may be only one face image per person.
+
+155
+00:08:15.000 --> 00:08:18.110
+Memory and time grow with the training set.
+
+156
+00:08:18.280 --> 00:08:21.310
+Can we store fewer examples, and lose nothing?
+
+157
+00:08:21.880 --> 00:08:25.790
+With a single nearest neighbour, only the examples next to the class
+
+158
+00:08:25.720 --> 00:08:27.190
+boundary define it.
+
+159
+00:08:27.320 --> 00:08:30.990
+An example deep inside its class's region can go:
+
+160
+00:08:30.920 --> 00:08:33.550
+its nearest neighbour has the same class anyway,
+
+161
+00:08:33.480 --> 00:08:37.070
+so removing it causes no error on the training set.
+
+162
+00:08:37.000 --> 00:08:39.870
+A subset like that is called consistent,
+
+163
+00:08:39.800 --> 00:08:41.630
+and we'd like the smallest one.
+
+164
+00:08:42.133 --> 00:08:46.043
+The best-known method, condensed nearest neighbour, is greedy.
+
+165
+00:08:46.533 --> 00:08:48.363
+Start with an empty store.
+
+166
+00:08:48.453 --> 00:08:52.603
+Take the examples in random order, and classify each by its nearest
+
+167
+00:08:52.533 --> 00:08:53.643
+stored example.
+
+168
+00:08:53.973 --> 00:08:55.763
+If it's wrong, store it.
+
+169
+00:08:55.813 --> 00:08:57.403
+If it's right, skip it.
+
+170
+00:08:57.733 --> 00:09:00.283
+Repeat passes until nothing more is added.
+
+171
+00:09:00.533 --> 00:09:04.683
+It's a local search: a different order can give a different subset,
+
+172
+00:09:04.573 --> 00:09:07.203
+and it isn't guaranteed to be the smallest.
+
+173
+00:09:07.493 --> 00:09:10.283
+Finding the smallest is NP-complete.
+
+174
+00:09:10.613 --> 00:09:13.483
+Its goal can be written as an error plus a price on
+
+175
+00:09:13.413 --> 00:09:17.563
+memory: the training error, plus lambda times the number stored.
+
+176
+00:09:17.973 --> 00:09:22.203
+A small lambda favours accuracy, and a large lambda favours a small
+
+177
+00:09:22.213 --> 00:09:23.003
+store.
+
+178
+00:09:23.500 --> 00:09:24.290
+Try one.
+
+179
+00:09:24.380 --> 00:09:27.730
+Class A sits at one, two and three,
+
+180
+00:09:27.660 --> 00:09:30.370
+and class B at five, six and eight.
+
+181
+00:09:30.860 --> 00:09:33.490
+The algorithm sees them in the order three,
+
+182
+00:09:33.500 --> 00:09:36.050
+eight, one, five, two, six.
+
+183
+00:09:36.540 --> 00:09:39.970
+Which points does it store, and is that the smallest set that
+
+184
+00:09:39.900 --> 00:09:40.690
+works?
+
+185
+00:09:44.581 --> 00:09:47.651
+It stores three, eight and five.
+
+186
+00:09:47.541 --> 00:09:49.411
+Three goes in first.
+
+187
+00:09:49.301 --> 00:09:53.251
+Eight is read as A, wrongly, so it goes in.
+
+188
+00:09:53.141 --> 00:09:55.251
+One is read correctly.
+
+189
+00:09:55.141 --> 00:09:58.624
+Five is nearer three than eight, so it's misread,
+
+190
+00:09:58.528 --> 00:09:59.891
+and goes in.
+
+191
+00:09:59.781 --> 00:10:04.131
+Two and six are read correctly, and a second pass adds nothing.
+
+192
+00:10:04.021 --> 00:10:06.211
+But it isn't the smallest.
+
+193
+00:10:06.101 --> 00:10:09.091
+Once five is stored, eight isn't needed:
+
+194
+00:10:08.981 --> 00:10:12.011
+three and five alone get all six right.
+
+195
+00:10:13.900 --> 00:10:18.690
+Neighbour methods rest on one idea: the more similar two examples,
+
+196
+00:10:18.580 --> 00:10:21.090
+the more likely they share a class.
+
+197
+00:10:21.060 --> 00:10:23.650
+Most classifiers can be seen that way.
+
+198
+00:10:23.580 --> 00:10:27.970
+With one Gaussian per class, picking the likeliest class means picking the
+
+199
+00:10:28.020 --> 00:10:32.370
+nearest mean: by plain Euclidean distance if the classes are round and
+
+200
+00:10:32.300 --> 00:10:36.370
+equally spread, and by Mahalanobis distance otherwise.
+
+201
+00:10:36.300 --> 00:10:40.050
+With several clusters per class, pick the class that owns the nearest
+
+202
+00:10:39.980 --> 00:10:41.570
+cluster centre.
+
+203
+00:10:41.460 --> 00:10:45.570
+A nonparametric method can go further, with a different distance in each
+
+204
+00:10:45.500 --> 00:10:47.330
+small region of the space.
+
+205
+00:10:47.833 --> 00:10:51.023
+Here, one class is stretched along a diagonal,
+
+206
+00:10:50.953 --> 00:10:52.783
+and the other lies across it.
+
+207
+00:10:52.953 --> 00:10:57.343
+By the ordinary distance, the query's three nearest neighbours are two circles
+
+208
+00:10:57.273 --> 00:11:00.303
+and a cross, and the vote goes wrong.
+
+209
+00:11:00.633 --> 00:11:04.863
+Distance learning fits the distance itself, from labelled data.
+
+210
+00:11:05.033 --> 00:11:08.743
+The usual form is a Mahalanobis distance with a matrix to be
+
+211
+00:11:08.633 --> 00:11:09.543
+learned.
+
+212
+00:11:09.753 --> 00:11:14.383
+Large margin nearest neighbour, for instance, chooses it so that each example's
+
+213
+00:11:14.313 --> 00:11:17.583
+own-class neighbours are closer than any other class,
+
+214
+00:11:17.513 --> 00:11:18.383
+by a margin.
+
+215
+00:11:18.793 --> 00:11:22.463
+With a stretched distance, all three neighbours are crosses.
+
+216
+00:11:22.633 --> 00:11:26.063
+In many dimensions, the matrix can be kept low-rank.
+
+217
+00:11:26.153 --> 00:11:30.223
+Then the learned distance is just the ordinary distance after a projection
+
+218
+00:11:30.153 --> 00:11:31.663
+to fewer dimensions.
+
+219
+00:11:31.833 --> 00:11:37.183
+So learning a distance, reducing dimensions and extracting features are three views
+
+220
+00:11:37.113 --> 00:11:38.463
+of one task.
+
+221
+00:11:38.967 --> 00:11:43.357
+For discrete attributes, the Hamming distance counts the attributes on which two
+
+222
+00:11:43.287 --> 00:11:44.677
+examples differ.
+
+223
+00:11:44.807 --> 00:11:49.437
+Any application's own similarity works too: matching image parts,
+
+224
+00:11:49.447 --> 00:11:52.477
+aligning gene sequences, comparing documents.
+
+225
+00:11:52.567 --> 00:11:55.357
+None of these needs the examples written as vectors.
+
+226
+00:11:55.607 --> 00:11:59.437
+And with any similarity score, an example can be described by its
+
+227
+00:11:59.487 --> 00:12:01.917
+similarities to every training example.
+
+228
+00:12:02.007 --> 00:12:05.677
+That list is a new vector, and any learner can use it.
+
+229
+00:12:07.567 --> 00:12:12.797
+An outlier, or anomaly, is an example very unlike the rest.
+
+230
+00:12:12.927 --> 00:12:16.037
+It might be fraud among credit-card transactions,
+
+231
+00:12:15.967 --> 00:12:19.797
+a tumour in an image, an intrusion in network traffic,
+
+232
+00:12:19.727 --> 00:12:21.997
+or a change in a patient's readings.
+
+233
+00:12:22.127 --> 00:12:26.197
+Or just a faulty sensor, to be removed before computing anything.
+
+234
+00:12:26.687 --> 00:12:29.877
+Outliers are few, and they don't share a pattern,
+
+235
+00:12:29.807 --> 00:12:32.117
+so this is rarely a two-class problem.
+
+236
+00:12:32.527 --> 00:12:37.477
+Instead, model the typical examples, and flag whatever doesn't fit:
+
+237
+00:12:37.407 --> 00:12:39.477
+that's one-class classification.
+
+238
+00:12:39.887 --> 00:12:43.477
+The model can be one Gaussian, a mixture of clusters,
+
+239
+00:12:43.407 --> 00:12:45.237
+or a nonparametric density.
+
+240
+00:12:45.647 --> 00:12:48.757
+When the training data itself contains outliers,
+
+241
+00:12:48.687 --> 00:12:50.437
+nonparametric is safer.
+
+242
+00:12:51.007 --> 00:12:54.357
+One outlier among thirty points moves the mean,
+
+243
+00:12:54.287 --> 00:12:57.957
+more than triples the spread, and turns a weak correlation of point
+
+244
+00:12:58.047 --> 00:13:01.477
+two eight into a strong one of point nine four.
+
+245
+00:13:01.967 --> 00:13:06.757
+A nonparametric density is high where many examples are nearby.
+
+246
+00:13:06.927 --> 00:13:11.157
+The local outlier factor compares how far an example must reach for
+
+247
+00:13:11.127 --> 00:13:14.917
+its third nearest neighbour with how far its neighbours must reach for
+
+248
+00:13:14.847 --> 00:13:15.837
+theirs.
+
+249
+00:13:16.047 --> 00:13:20.037
+Near one, the example lives as densely as its neighbours:
+
+250
+00:13:20.047 --> 00:13:23.237
+here, a point at the edge of the cluster scores one point
+
+251
+00:13:23.247 --> 00:13:23.637
+two.
+
+252
+00:13:24.127 --> 00:13:26.917
+The larger it gets, the more likely an outlier.
+
+253
+00:13:27.247 --> 00:13:30.437
+A point far above scores three point eight.
+
+254
+00:13:32.333 --> 00:13:36.643
+In regression, each output is an unknown function of the input,
+
+255
+00:13:36.613 --> 00:13:37.723
+plus noise.
+
+256
+00:13:37.853 --> 00:13:40.803
+A parametric method assumes a polynomial.
+
+257
+00:13:40.893 --> 00:13:45.123
+Here, we only assume that close inputs have close outputs:
+
+258
+00:13:45.053 --> 00:13:48.483
+find the inputs near the query, and average their outputs.
+
+259
+00:13:48.733 --> 00:13:50.643
+That's called a smoother.
+
+260
+00:13:50.813 --> 00:13:54.803
+The regressogram is the histogram's twin: fixed bins,
+
+261
+00:13:54.693 --> 00:13:56.403
+and the average output in each.
+
+262
+00:13:56.653 --> 00:14:00.083
+It jumps at the bin edges, and it needs an origin.
+
+263
+00:14:00.253 --> 00:14:03.523
+The running mean smoother centres a window on the query,
+
+264
+00:14:03.453 --> 00:14:04.883
+and averages inside it.
+
+265
+00:14:05.133 --> 00:14:08.883
+It's popular for evenly spaced data, such as time series,
+
+266
+00:14:08.813 --> 00:14:12.403
+and with noisy data, the median can replace the mean.
+
+267
+00:14:12.900 --> 00:14:17.130
+The kernel smoother weights every output by a bump of the distance,
+
+268
+00:14:17.100 --> 00:14:19.330
+so farther points count less.
+
+269
+00:14:19.540 --> 00:14:22.250
+Fix the number of neighbours instead of the width,
+
+270
+00:14:22.140 --> 00:14:25.770
+and the window adapts: narrow where the inputs crowd,
+
+271
+00:14:25.700 --> 00:14:27.210
+wide where they're sparse.
+
+272
+00:14:27.700 --> 00:14:31.370
+Instead of a constant, fit a short line at each query.
+
+273
+00:14:31.460 --> 00:14:33.210
+That's the running line smoother.
+
+274
+00:14:33.540 --> 00:14:37.850
+Its weighted version, called loess, gives farther points less say.
+
+275
+00:14:38.180 --> 00:14:40.570
+Each query gets its own little fit,
+
+276
+00:14:40.460 --> 00:14:42.970
+and there's no single curve to write down.
+
+277
+00:14:44.867 --> 00:14:48.377
+Everything hangs on one setting: the width,
+
+278
+00:14:48.347 --> 00:14:50.057
+or the number of neighbours.
+
+279
+00:14:50.227 --> 00:14:52.537
+The aim is to smooth away the noise,
+
+280
+00:14:52.507 --> 00:14:54.257
+but not the real shape.
+
+281
+00:14:54.387 --> 00:14:58.937
+Too small, and single examples dominate: even the noise survives.
+
+282
+00:14:59.027 --> 00:15:01.937
+That's undersmoothing, with high variance.
+
+283
+00:15:02.067 --> 00:15:04.817
+Too large, and the real bends are flattened.
+
+284
+00:15:04.867 --> 00:15:07.777
+That's oversmoothing, with high bias.
+
+285
+00:15:07.987 --> 00:15:11.497
+Smoothing is a kind of blur, and the wider the window,
+
+286
+00:15:11.427 --> 00:15:13.257
+the heavier the blur.
+
+287
+00:15:13.267 --> 00:15:16.297
+Smoothing splines put the trade into the cost:
+
+288
+00:15:16.227 --> 00:15:20.057
+the squared error of the fit, plus lambda times the total squared
+
+289
+00:15:20.067 --> 00:15:22.937
+curvature, how fast the curve bends.
+
+290
+00:15:22.867 --> 00:15:25.417
+A larger lambda gives a smoother curve.
+
+291
+00:15:25.933 --> 00:15:28.243
+So tune it on data you held back.
+
+292
+00:15:28.573 --> 00:15:30.483
+Set some examples aside.
+
+293
+00:15:30.653 --> 00:15:34.763
+As the window narrows, the training error falls toward zero.
+
+294
+00:15:34.893 --> 00:15:37.923
+But the error on the held-out examples falls,
+
+295
+00:15:37.853 --> 00:15:40.323
+bottoms out at a width of about a half,
+
+296
+00:15:40.253 --> 00:15:42.003
+and rises again.
+
+297
+00:15:41.973 --> 00:15:44.723
+Pick the value with the lowest held-out error,
+
+298
+00:15:44.733 --> 00:15:48.323
+or, for a density, the highest held-out likelihood.
+
+299
+00:15:50.233 --> 00:15:54.703
+In artificial intelligence, this is called case-based reasoning:
+
+300
+00:15:54.633 --> 00:15:57.143
+answer from similar past cases.
+
+301
+00:15:57.273 --> 00:16:01.183
+It explains itself, too: the answer comes with the cases it came
+
+302
+00:16:01.113 --> 00:16:01.583
+from.
+
+303
+00:16:02.153 --> 00:16:06.623
+Nearest neighbours and kernel estimates date from the early nineteen fifties,
+
+304
+00:16:06.553 --> 00:16:10.063
+but were long held back by their memory and computing needs,
+
+305
+00:16:10.073 --> 00:16:14.303
+until memory got cheap, and parallel hardware could compare many examples at
+
+306
+00:16:14.233 --> 00:16:15.183
+once.
+
+307
+00:16:15.513 --> 00:16:16.463
+Back to the house.
+
+308
+00:16:16.793 --> 00:16:20.863
+Its price is its neighbours' average, and those five houses are the
+
+309
+00:16:20.793 --> 00:16:21.743
+explanation.
+
+310
+00:16:22.153 --> 00:16:24.943
+Keep the examples, ask the nearest ones,
+
+311
+00:16:24.873 --> 00:16:28.063
+and choose how many to ask on data you held back.
+

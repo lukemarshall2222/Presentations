@@ -366,6 +366,8 @@ CATEGORIES: list[Category] = [
                      V("follow-the-fold", "Follow the Fold", "Isomap, locally linear embedding, Laplacian eigenmaps and t-SNE", "fewer-dimensions/part4")]),
             Chapter("ch7", "Chapter 7", "Clustering",
                     [V("two-ways-to-write-a-seven", "Two Ways to Write a Seven", "Mixture densities, k-means and vector quantization, expectation-maximization, mixtures of factor analyzers, clusters as features, spectral and hierarchical clustering, choosing k (rendered video)", "two-ways-to-write-a-seven")]),
+            Chapter("ch8", "Chapter 8", "Nonparametric methods",
+                    [V("ask-the-neighbours", "Ask the Neighbours", "Histograms, naive, kernel and k-nn density estimates, the curse of dimensionality, kernel and k-nn classifiers, condensed nearest neighbour, distance learning, outliers and the local outlier factor, smoothers, choosing the smoothing (rendered video)", "ask-the-neighbours")]),
             Chapter("ch9", "Chapter 9", "Decision trees",
                     [V("ask-split-repeat", "Ask, Split, Repeat", "Univariate trees, impurity and the best split, regression trees, and pruning", "split-by-split/part1"),
                      V("branches-into-rules", "Branches Into Rules", "Rules from trees, learning rules by covering, and multivariate trees", "split-by-split/part2")]),
