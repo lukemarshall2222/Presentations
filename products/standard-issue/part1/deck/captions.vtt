@@ -1,0 +1,1182 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.390
+Type three plus two, then a semicolon,
+
+2
+00:00:03.320 --> 00:00:06.670
+and M L answers: five, of type int.
+
+3
+00:00:07.000 --> 00:00:08.750
+The value, and its type.
+
+4
+00:00:09.160 --> 00:00:11.470
+Everything in this language works like that.
+
+5
+00:00:11.560 --> 00:00:13.870
+Every phrase you write has a type,
+
+6
+00:00:13.800 --> 00:00:16.510
+and M L works it out before the phrase runs.
+
+7
+00:00:16.920 --> 00:00:19.870
+In a few words, M L is functional:
+
+8
+00:00:19.800 --> 00:00:23.550
+functions are values, passed, returned and stored.
+
+9
+00:00:23.960 --> 00:00:28.190
+Interactive: each phrase is analysed, compiled, run,
+
+10
+00:00:28.080 --> 00:00:29.710
+and reported with its type.
+
+11
+00:00:30.120 --> 00:00:34.550
+Strongly typed: no program can hit a type error while it runs.
+
+12
+00:00:34.680 --> 00:00:38.510
+Polymorphic: each phrase gets its most general type.
+
+13
+00:00:38.680 --> 00:00:41.710
+And it has abstract types, static scope,
+
+14
+00:00:41.680 --> 00:00:44.030
+type-safe exceptions, and modules.
+
+15
+00:00:44.533 --> 00:00:47.963
+M L began at Edinburgh in the mid nineteen-seventies,
+
+16
+00:00:47.893 --> 00:00:51.403
+with Mike Gordon, Robin Milner and Christopher Wadsworth,
+
+17
+00:00:51.333 --> 00:00:54.483
+as the language of the Edinburgh L C F proof system.
+
+18
+00:00:54.613 --> 00:00:56.363
+Many dialects followed.
+
+19
+00:00:56.533 --> 00:00:59.243
+Standard M L, from the late nineteen-eighties,
+
+20
+00:00:59.173 --> 00:01:03.563
+is a synthesis of them, drawing especially on Luca Cardelli's dialect,
+
+21
+00:01:03.493 --> 00:01:07.403
+and on Hope, by Rod Burstall, David MacQueen and Don Sannella.
+
+22
+00:01:07.813 --> 00:01:11.403
+Its newest part, the modules system, is MacQueen's.
+
+23
+00:01:11.573 --> 00:01:14.523
+The language was defined formally in nineteen ninety,
+
+24
+00:01:14.453 --> 00:01:19.163
+by Milner, Tofte and Harper, and revised in nineteen ninety-seven.
+
+25
+00:01:19.093 --> 00:01:21.723
+That revision is the M L you'll see here.
+
+26
+00:01:23.633 --> 00:01:26.583
+You talk to M L in a loop that Lisp users will
+
+27
+00:01:26.513 --> 00:01:29.463
+know: read, evaluate, print.
+
+28
+00:01:29.953 --> 00:01:31.983
+M L prompts with a dash.
+
+29
+00:01:32.113 --> 00:01:34.823
+You type a phrase, and end it with a semicolon.
+
+30
+00:01:35.233 --> 00:01:38.663
+M L analyses the phrase, and that is when its type is
+
+31
+00:01:38.593 --> 00:01:39.463
+found.
+
+32
+00:01:39.393 --> 00:01:42.023
+Then it compiles it, and runs it.
+
+33
+00:01:41.953 --> 00:01:44.583
+Finally it prints the value and its type,
+
+34
+00:01:44.593 --> 00:01:47.623
+after a greater-than sign, and prompts again.
+
+35
+00:01:47.553 --> 00:01:50.343
+This conversation is called the top level.
+
+36
+00:01:50.833 --> 00:01:55.143
+Three kinds of error can happen, and when they're caught matters.
+
+37
+00:01:55.313 --> 00:01:59.983
+A syntax error: let x equals three in x end.
+
+38
+00:02:00.113 --> 00:02:04.423
+A binding needs the word val, so M L stops at once:
+
+39
+00:02:04.433 --> 00:02:06.743
+parse error, was expecting in.
+
+40
+00:02:07.393 --> 00:02:10.823
+A run-time error: three div zero.
+
+41
+00:02:10.833 --> 00:02:14.743
+That raises an exception, Div, and nothing catches it.
+
+42
+00:02:14.753 --> 00:02:17.703
+And the unusual kind, a type error:
+
+43
+00:02:17.793 --> 00:02:19.383
+three plus true.
+
+44
+00:02:19.313 --> 00:02:23.223
+A value is used improperly, and M L says so before anything
+
+45
+00:02:23.473 --> 00:02:24.023
+runs.
+
+46
+00:02:23.953 --> 00:02:27.143
+It was looking for an int, and found a bool.
+
+47
+00:02:27.153 --> 00:02:31.143
+One error M L can't diagnose is a loop that never ends.
+
+48
+00:02:31.153 --> 00:02:35.543
+Press Control-C, and it raises the exception Interrupt and returns you to
+
+49
+00:02:35.473 --> 00:02:36.903
+the top level.
+
+50
+00:02:36.833 --> 00:02:40.583
+The wording of these messages varies from compiler to compiler.
+
+51
+00:02:40.753 --> 00:02:42.823
+These are in one compiler's style.
+
+52
+00:02:44.733 --> 00:02:47.603
+A type is a collection of values:
+
+53
+00:02:47.493 --> 00:02:50.403
+the integers, the strings, the booleans.
+
+54
+00:02:50.573 --> 00:02:54.643
+Given two types, the pairs of their values form a type too,
+
+55
+00:02:54.573 --> 00:02:57.163
+and so do the functions from one to the other.
+
+56
+00:02:57.373 --> 00:03:01.523
+Expressions denote values, the way numerals denote numbers,
+
+57
+00:03:01.413 --> 00:03:05.843
+and the typing rules guarantee this: if an expression has a value,
+
+58
+00:03:05.733 --> 00:03:08.483
+the value has the expression's type.
+
+59
+00:03:08.453 --> 00:03:11.763
+Three plus two has type int, and its value,
+
+60
+00:03:11.853 --> 00:03:13.363
+five, is an int.
+
+61
+00:03:13.613 --> 00:03:17.443
+The smallest type, unit, has exactly one value,
+
+62
+00:03:17.413 --> 00:03:19.723
+written as a pair of empty parentheses.
+
+63
+00:03:19.853 --> 00:03:23.043
+It's used when an expression has no interesting value,
+
+64
+00:03:22.973 --> 00:03:25.283
+or when a function needs no argument.
+
+65
+00:03:25.800 --> 00:03:29.150
+The booleans are true and false, with not,
+
+66
+00:03:29.080 --> 00:03:31.510
+and also, and or else.
+
+67
+00:03:31.720 --> 00:03:34.910
+If, then, else is a conditional expression,
+
+68
+00:03:34.840 --> 00:03:36.670
+not a command as in Pascal.
+
+69
+00:03:37.080 --> 00:03:40.590
+It always produces a value, from one of its two branches.
+
+70
+00:03:40.920 --> 00:03:42.990
+So else is not optional.
+
+71
+00:03:43.320 --> 00:03:46.710
+With no else, a false test would leave the expression without a
+
+72
+00:03:46.600 --> 00:03:47.470
+value.
+
+73
+00:03:47.640 --> 00:03:50.190
+And both branches must have the same type.
+
+74
+00:03:50.520 --> 00:03:54.110
+If true then true, else empty parentheses,
+
+75
+00:03:54.040 --> 00:03:55.350
+is ill-typed.
+
+76
+00:03:55.480 --> 00:03:58.430
+One branch is a bool, the other is unit,
+
+77
+00:03:58.320 --> 00:04:00.990
+and the whole expression can't have both types.
+
+78
+00:04:01.500 --> 00:04:04.930
+Integers are written as usual, except for negatives,
+
+79
+00:04:04.860 --> 00:04:09.810
+which use a tilde: minus twenty-four is written tilde twenty-four.
+
+80
+00:04:09.980 --> 00:04:14.610
+Arithmetic is plus, minus, times, div and mod,
+
+81
+00:04:14.540 --> 00:04:16.610
+and the comparisons return a bool.
+
+82
+00:04:17.020 --> 00:04:20.930
+So three times two is at least twelve div six:
+
+83
+00:04:20.860 --> 00:04:21.570
+true.
+
+84
+00:04:21.660 --> 00:04:24.050
+And if four times five, mod three,
+
+85
+00:04:23.980 --> 00:04:29.090
+equals one, then seventeen, else fifty-one, gives fifty-one,
+
+86
+00:04:29.060 --> 00:04:31.250
+because twenty mod three is two.
+
+87
+00:04:31.820 --> 00:04:34.690
+Strings are characters between double quotes.
+
+88
+00:04:34.780 --> 00:04:38.410
+A quote inside a string is written with a backslash before it.
+
+89
+00:04:38.540 --> 00:04:43.250
+The caret joins two strings: Rhinoceros, joined to Party,
+
+90
+00:04:43.140 --> 00:04:45.250
+gives Rhinoceros Party.
+
+91
+00:04:45.140 --> 00:04:48.770
+It's an infix function, written between its arguments.
+
+92
+00:04:48.700 --> 00:04:50.770
+And size gives the length.
+
+93
+00:04:50.700 --> 00:04:54.370
+Walrus whistle has fourteen characters, counting the space.
+
+94
+00:04:54.867 --> 00:04:58.217
+Reals need a decimal point or an exponent:
+
+95
+00:04:58.147 --> 00:05:00.617
+three point one four one five nine,
+
+96
+00:05:00.627 --> 00:05:04.777
+or three E two, which is three hundred point zero.
+
+97
+00:05:04.707 --> 00:05:08.297
+The point is what tells a real constant from an integer one.
+
+98
+00:05:08.707 --> 00:05:13.017
+Plus, minus, times and the comparisons work on reals too,
+
+99
+00:05:12.947 --> 00:05:16.777
+but you can't mix: a real is added only to a real.
+
+100
+00:05:17.187 --> 00:05:20.857
+Real division is a slash; there's no div or mod.
+
+101
+00:05:20.787 --> 00:05:22.737
+To cross over, say so.
+
+102
+00:05:22.867 --> 00:05:25.417
+Real turns an int into a real:
+
+103
+00:05:25.467 --> 00:05:27.817
+five becomes five point zero.
+
+104
+00:05:27.747 --> 00:05:31.577
+Floor takes a real down to the greatest integer not above it.
+
+105
+00:05:31.507 --> 00:05:33.897
+Floor of three point two is three,
+
+106
+00:05:33.827 --> 00:05:37.257
+and floor of minus three point two is minus four.
+
+107
+00:05:37.187 --> 00:05:40.937
+M L has no type inclusion, so cos of zero is a
+
+108
+00:05:40.947 --> 00:05:44.937
+type error: cos wants a real, and zero is an int.
+
+109
+00:05:44.947 --> 00:05:47.097
+Every conversion is explicit.
+
+110
+00:05:49.000 --> 00:05:52.510
+Two types give a third: the type of their pairs,
+
+111
+00:05:52.440 --> 00:05:53.870
+written with a star.
+
+112
+00:05:54.040 --> 00:05:58.270
+Parentheses and commas build tuples of any length from two up,
+
+113
+00:05:58.200 --> 00:06:01.150
+and the type follows the parts: one,
+
+114
+00:06:01.080 --> 00:06:05.870
+false, seventeen, Blubber has type int, star bool,
+
+115
+00:06:05.880 --> 00:06:07.950
+star int, star string.
+
+116
+00:06:08.120 --> 00:06:13.070
+A component can be any expression: if three equals five then Yes
+
+117
+00:06:13.080 --> 00:06:16.350
+else No, paired with fourteen mod three,
+
+118
+00:06:16.280 --> 00:06:17.950
+gives No and two.
+
+119
+00:06:18.360 --> 00:06:20.750
+Tuples are equal when their components are.
+
+120
+00:06:21.080 --> 00:06:25.470
+Fourteen mod three, and not false, equals one plus one,
+
+121
+00:06:25.360 --> 00:06:26.110
+and true.
+
+122
+00:06:26.440 --> 00:06:29.710
+But comparing tuples of different types is a type error,
+
+123
+00:06:29.640 --> 00:06:30.510
+not false.
+
+124
+00:06:30.840 --> 00:06:35.150
+It makes no sense to ask whether true and seven equals abc
+
+125
+00:06:35.080 --> 00:06:36.110
+and unit.
+
+126
+00:06:36.600 --> 00:06:37.670
+Your turn.
+
+127
+00:06:37.800 --> 00:06:40.590
+Is this equality true, or false?
+
+128
+00:06:44.463 --> 00:06:45.493
+False.
+
+129
+00:06:45.383 --> 00:06:49.493
+The strings agree: the letter a, joined to b c,
+
+130
+00:06:49.503 --> 00:06:51.253
+is abc.
+
+131
+00:06:51.183 --> 00:06:55.226
+But five times four, div two, is twenty div two,
+
+132
+00:06:55.130 --> 00:06:57.173
+which is ten, not eleven.
+
+133
+00:06:57.667 --> 00:07:01.657
+A list holds a finite sequence of values of one type.
+
+134
+00:07:01.547 --> 00:07:05.257
+A list is either empty, or a value followed by a list,
+
+135
+00:07:05.187 --> 00:07:08.617
+and the notation follows that definition exactly.
+
+136
+00:07:08.547 --> 00:07:11.337
+Nil is the empty list, and e,
+
+137
+00:07:11.427 --> 00:07:16.217
+cons, l, written with two colons, puts e in front of l.
+
+138
+00:07:16.147 --> 00:07:19.337
+The name comes from Lisp's list-forming function.
+
+139
+00:07:19.307 --> 00:07:22.937
+So three cons four cons nil is the list three,
+
+140
+00:07:22.947 --> 00:07:23.697
+four.
+
+141
+00:07:23.987 --> 00:07:27.497
+This is a recursive type definition, with a base case,
+
+142
+00:07:27.427 --> 00:07:30.417
+nil, and a recursion case, cons.
+
+143
+00:07:30.547 --> 00:07:34.377
+Functional programs are organised around the structure of their data,
+
+144
+00:07:34.307 --> 00:07:36.737
+so definitions like this are central.
+
+145
+00:07:36.867 --> 00:07:41.257
+Square brackets are only an abbreviation; nil and cons are the primary
+
+146
+00:07:41.187 --> 00:07:41.737
+form.
+
+147
+00:07:42.067 --> 00:07:46.297
+And a list of lists is a spine whose elements are spines.
+
+148
+00:07:46.800 --> 00:07:48.470
+What is the type of nil?
+
+149
+00:07:48.960 --> 00:07:51.510
+M L says: alpha list.
+
+150
+00:07:51.760 --> 00:07:53.950
+Alpha is a type variable.
+
+151
+00:07:54.080 --> 00:07:57.510
+Nothing about an empty list makes it a list of integers rather
+
+152
+00:07:57.440 --> 00:08:01.510
+than booleans, so M L doesn't invent a separate empty list for
+
+153
+00:08:01.440 --> 00:08:02.230
+each type.
+
+154
+00:08:02.560 --> 00:08:06.470
+Nil is one polymorphic value, used as an int list,
+
+155
+00:08:06.360 --> 00:08:08.870
+a bool list, or an int list list.
+
+156
+00:08:09.120 --> 00:08:10.710
+But only as a list.
+
+157
+00:08:11.200 --> 00:08:14.230
+A type with type variables is a polytype.
+
+158
+00:08:14.320 --> 00:08:19.670
+Replacing its variables gives instances: alpha list has instances int list,
+
+159
+00:08:19.640 --> 00:08:21.950
+and int star beta, list.
+
+160
+00:08:22.080 --> 00:08:24.630
+A type with no variables, like int,
+
+161
+00:08:24.560 --> 00:08:25.670
+is a monotype.
+
+162
+00:08:26.080 --> 00:08:30.550
+Lists are equal element by element, so these two differ:
+
+163
+00:08:30.480 --> 00:08:33.510
+nine div three is three, not four.
+
+164
+00:08:34.000 --> 00:08:36.710
+A record is a set of labelled fields,
+
+165
+00:08:36.640 --> 00:08:38.070
+like a struct in C.
+
+166
+00:08:38.400 --> 00:08:41.110
+Its type lists each label with its type.
+
+167
+00:08:41.520 --> 00:08:44.870
+Order doesn't matter, because fields are found by label,
+
+168
+00:08:44.800 --> 00:08:47.670
+so these two records are equal, field by field.
+
+169
+00:08:48.000 --> 00:08:51.270
+In fact, tuples are records whose labels are one,
+
+170
+00:08:51.200 --> 00:08:52.590
+two, and so on.
+
+171
+00:08:52.720 --> 00:08:56.870
+Three, four, and the record with one equals three and two equals
+
+172
+00:08:56.800 --> 00:08:59.230
+four, mean exactly the same.
+
+173
+00:08:59.520 --> 00:09:01.350
+So here is the principle so far.
+
+174
+00:09:01.680 --> 00:09:03.750
+Atomic types have constants.
+
+175
+00:09:03.840 --> 00:09:06.950
+Compound values are built by value constructors:
+
+176
+00:09:06.880 --> 00:09:10.790
+the pairing parentheses, nil and cons, square brackets,
+
+177
+00:09:10.720 --> 00:09:12.190
+and record braces.
+
+178
+00:09:12.320 --> 00:09:14.230
+Everything else rests on it.
+
+179
+00:09:16.133 --> 00:09:19.003
+Names must be declared before they're used;
+
+180
+00:09:18.933 --> 00:09:22.603
+built-ins like plus and size come declared already.
+
+181
+00:09:23.013 --> 00:09:27.163
+A value binding evaluates its right-hand side and binds a name to
+
+182
+00:09:27.093 --> 00:09:28.083
+the value.
+
+183
+00:09:28.213 --> 00:09:32.603
+Val x equals four times five makes x twenty.
+
+184
+00:09:32.533 --> 00:09:35.883
+S is abc joined to def.
+
+185
+00:09:36.133 --> 00:09:38.603
+And pair is x and s.
+
+186
+00:09:38.773 --> 00:09:42.363
+An expression typed on its own is bound to the name it,
+
+187
+00:09:42.293 --> 00:09:44.163
+so the next phrase can use it.
+
+188
+00:09:44.293 --> 00:09:48.763
+Size s is six, and then it plus one is seven.
+
+189
+00:09:48.693 --> 00:09:51.563
+M L's names are like constants in Pascal,
+
+190
+00:09:51.493 --> 00:09:52.763
+not variables.
+
+191
+00:09:52.933 --> 00:09:54.843
+Binding is not assignment.
+
+192
+00:09:55.093 --> 00:09:58.923
+A binding creates a new name, unrelated to any earlier one with
+
+193
+00:09:58.813 --> 00:10:02.283
+the same spelling, and its value never changes.
+
+194
+00:10:02.800 --> 00:10:06.150
+Bind x to seventeen, then y to x.
+
+195
+00:10:06.560 --> 00:10:08.270
+Y is seventeen.
+
+196
+00:10:08.400 --> 00:10:10.310
+Now bind x to true.
+
+197
+00:10:10.640 --> 00:10:13.430
+That hides the old x, but doesn't change it.
+
+198
+00:10:13.760 --> 00:10:17.270
+A use of a name refers to the closest binding that encloses
+
+199
+00:10:17.200 --> 00:10:20.230
+it in the text, as in any block-structured language.
+
+200
+00:10:20.640 --> 00:10:25.750
+So z, bound now, is true, and y is still seventeen.
+
+201
+00:10:26.080 --> 00:10:29.190
+Bindings joined by and happen at once:
+
+202
+00:10:29.120 --> 00:10:31.830
+all the right-hand sides are evaluated first,
+
+203
+00:10:31.840 --> 00:10:33.510
+then all the names are bound.
+
+204
+00:10:33.840 --> 00:10:37.270
+With x seventeen, val x equals true,
+
+205
+00:10:37.200 --> 00:10:40.710
+and y equals x, gives y the old x:
+
+206
+00:10:40.640 --> 00:10:41.430
+seventeen.
+
+207
+00:10:42.080 --> 00:10:46.790
+A declaration builds an environment, the record of what each name means,
+
+208
+00:10:46.720 --> 00:10:49.510
+and expressions are evaluated in an environment.
+
+209
+00:10:49.840 --> 00:10:54.710
+A semicolon between declarations evaluates the second in the environment the first
+
+210
+00:10:54.640 --> 00:10:55.590
+produced.
+
+211
+00:10:56.100 --> 00:11:00.650
+Local makes one declaration available while another is evaluated,
+
+212
+00:11:00.580 --> 00:11:03.050
+and only the second one's bindings come out.
+
+213
+00:11:03.540 --> 00:11:07.770
+Here x is ten while u and v are computed;
+
+214
+00:11:07.700 --> 00:11:09.050
+then x is gone.
+
+215
+00:11:09.460 --> 00:11:12.410
+U is two hundred, and v is twenty-two.
+
+216
+00:11:13.220 --> 00:11:15.370
+Let does the same for an expression.
+
+217
+00:11:15.780 --> 00:11:19.690
+With x equal to one, a local x equal to two makes
+
+218
+00:11:19.620 --> 00:11:20.650
+y three.
+
+219
+00:11:21.060 --> 00:11:24.010
+Afterwards z sees the outer x again,
+
+220
+00:11:23.940 --> 00:11:25.290
+so z is two.
+
+221
+00:11:26.020 --> 00:11:27.050
+Now try this one.
+
+222
+00:11:27.220 --> 00:11:28.330
+What does it give?
+
+223
+00:11:32.227 --> 00:11:33.417
+Three.
+
+224
+00:11:33.587 --> 00:11:35.817
+Inside, x is two.
+
+225
+00:11:35.747 --> 00:11:39.137
+But y was bound at the same moment as that x,
+
+226
+00:11:39.027 --> 00:11:42.097
+so it sees the outer x, which is one.
+
+227
+00:11:41.987 --> 00:11:44.217
+Two plus one is three.
+
+228
+00:11:46.133 --> 00:11:49.643
+Nothing so far gets the first component out of a pair.
+
+229
+00:11:49.813 --> 00:11:54.043
+Values built by constructors are taken apart by pattern matching,
+
+230
+00:11:53.973 --> 00:11:56.003
+guided by the same structure.
+
+231
+00:11:56.213 --> 00:11:59.883
+A pattern is built from variables and constants by constructors.
+
+232
+00:12:00.213 --> 00:12:03.563
+Its variables aren't references to earlier bindings:
+
+233
+00:12:03.453 --> 00:12:05.203
+they're about to be bound.
+
+234
+00:12:05.413 --> 00:12:08.523
+Matching walks the value and the pattern together.
+
+235
+00:12:08.693 --> 00:12:11.803
+A variable matches anything and is bound to it,
+
+236
+00:12:11.693 --> 00:12:14.123
+and a constant must be identical.
+
+237
+00:12:14.293 --> 00:12:19.163
+So the pattern left, right, matched against seventeen and true,
+
+238
+00:12:19.093 --> 00:12:22.443
+binds left to seventeen, and right to true.
+
+239
+00:12:22.933 --> 00:12:26.443
+Matching an integer against a pair is a type error,
+
+240
+00:12:26.453 --> 00:12:28.363
+found before anything runs.
+
+241
+00:12:28.453 --> 00:12:31.283
+But a match can also fail while running.
+
+242
+00:12:31.493 --> 00:12:33.723
+X is false, seventeen.
+
+243
+00:12:34.053 --> 00:12:38.443
+The pattern false, w matches: the constants agree,
+
+244
+00:12:38.373 --> 00:12:40.323
+and w is seventeen.
+
+245
+00:12:40.453 --> 00:12:42.923
+The pattern true, w doesn't.
+
+246
+00:12:43.253 --> 00:12:47.763
+True isn't false, so the binding raises the exception Bind.
+
+247
+00:12:48.053 --> 00:12:50.283
+For lists, if the length is known,
+
+248
+00:12:50.293 --> 00:12:52.843
+use a fixed pattern, like x one,
+
+249
+00:12:52.933 --> 00:12:54.883
+x two, x three.
+
+250
+00:12:55.013 --> 00:12:57.163
+Otherwise use the shape of the definition:
+
+251
+00:12:57.253 --> 00:13:01.323
+h d, cons, t l, for head and tail.
+
+252
+00:13:01.253 --> 00:13:04.603
+The head is Lo, and the tail is the rest:
+
+253
+00:13:04.613 --> 00:13:06.043
+and, behold.
+
+254
+00:13:05.973 --> 00:13:09.243
+The head is a string and the tail a string list,
+
+255
+00:13:09.253 --> 00:13:12.363
+because cons builds a list from an element and a list.
+
+256
+00:13:12.867 --> 00:13:14.217
+What happens here?
+
+257
+00:13:18.091 --> 00:13:21.201
+The match fails, and raises Bind.
+
+258
+00:13:21.131 --> 00:13:24.641
+Expand the brackets: h d, t l,
+
+259
+00:13:24.571 --> 00:13:29.361
+in brackets, is h d cons t l cons nil,
+
+260
+00:13:29.291 --> 00:13:31.721
+a list of exactly two elements.
+
+261
+00:13:31.611 --> 00:13:33.361
+The list has three.
+
+262
+00:13:33.867 --> 00:13:38.897
+The wildcard, an underscore, matches anything and binds nothing.
+
+263
+00:13:39.387 --> 00:13:42.697
+H d cons wildcard binds just the head.
+
+264
+00:13:42.827 --> 00:13:45.537
+Records match by label, in any order.
+
+265
+00:13:45.947 --> 00:13:50.337
+The record wildcard, three dots, matches the remaining fields,
+
+266
+00:13:50.267 --> 00:13:53.217
+but the whole record type must be known from the context.
+
+267
+00:13:53.627 --> 00:13:57.217
+Hash name, applied to r, selects one field:
+
+268
+00:13:57.147 --> 00:13:57.897
+Foo.
+
+269
+00:13:58.027 --> 00:14:02.097
+Hash name is itself a function: it matches a record and returns
+
+270
+00:14:02.027 --> 00:14:03.617
+its name field.
+
+271
+00:14:03.587 --> 00:14:08.177
+So fn x, arrow, hash name x is rejected:
+
+272
+00:14:08.107 --> 00:14:10.497
+nothing fixes the record type of x.
+
+273
+00:14:10.587 --> 00:14:13.777
+And since tuples are records with numeric labels,
+
+274
+00:14:13.707 --> 00:14:16.977
+hash two of one and a, is a.
+
+275
+00:14:17.467 --> 00:14:19.417
+Patterns needn't be flat.
+
+276
+00:14:19.547 --> 00:14:23.697
+A nested pattern takes foo, true, seventeen apart,
+
+277
+00:14:23.627 --> 00:14:24.657
+two levels deep.
+
+278
+00:14:25.067 --> 00:14:28.097
+A layered pattern also names a part in the middle:
+
+279
+00:14:28.027 --> 00:14:32.977
+l as l l, l r, binds l to the inner pair,
+
+280
+00:14:32.907 --> 00:14:34.097
+and its parts too.
+
+281
+00:14:34.587 --> 00:14:38.457
+A quick round: bind x to the zero in each value.
+
+282
+00:14:38.587 --> 00:14:42.337
+In the record, b equals x, then three dots.
+
+283
+00:14:42.427 --> 00:14:45.297
+In the list of five, wildcard, wildcard,
+
+284
+00:14:45.227 --> 00:14:47.137
+x, wildcard, wildcard.
+
+285
+00:14:47.467 --> 00:14:49.857
+In the list of pairs, a wildcard,
+
+286
+00:14:49.787 --> 00:14:51.617
+then x and a wildcard.
+
+287
+00:14:52.427 --> 00:14:55.057
+One limit: patterns are linear.
+
+288
+00:14:54.987 --> 00:14:58.177
+A variable occurs at most once, so x,
+
+289
+00:14:58.267 --> 00:15:00.817
+x can't mean a pair with equal halves.
+
+290
+00:15:02.733 --> 00:15:05.603
+Constants and constructors build values.
+
+291
+00:15:05.933 --> 00:15:09.203
+Patterns, shaped the same way, take them apart.
+
+292
+00:15:09.613 --> 00:15:13.443
+Bindings name the parts, and an environment remembers them.
+
+293
+00:15:13.853 --> 00:15:16.803
+And every phrase along the way had a type,
+
+294
+00:15:16.733 --> 00:15:19.043
+that M L worked out by itself,
+
+295
+00:15:19.093 --> 00:15:20.643
+before anything ran.
+

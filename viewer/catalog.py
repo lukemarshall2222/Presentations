@@ -443,6 +443,8 @@ CATEGORIES: list[Category] = [
             Chapter("tofte", "Paper", "Four lectures on Standard ML (Tofte)",
                     [V("heaps-of-anything", "Heaps of Anything", "The Standard ML core language by way of a heap: values, datatypes, pattern matching, exceptions; structures and signatures; functors that build a heap of any ordered item (rendered video, part 1 of 4)", "ml-in-the-large/part1"),
                      V("signatures-first", "Signatures First", "Sketching a system with signatures; one structure, different views; functors closing the gaps; substructures; sharing; building the system; style (rendered video, part 2 of 4)", "ml-in-the-large/part2")]),
+            Chapter("harper", "Paper", "Introduction to Standard ML (Harper)",
+                    [V("every-phrase-has-a-type", "Every Phrase Has a Type", "Talking to ML: every phrase has a value and a type; basic types; tuples, lists and records; bindings and environments; patterns (rendered video, part 1 of 5)", "standard-issue/part1")]),
         ],
     ),
     # pl-readings: end

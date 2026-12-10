@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"Talking to ML","t":82.03},{"name":"Basic types","t":163.13},{"name":"Tuples, lists and records","t":347.4},{"name":"Bindings and environments","t":554.53},{"name":"Patterns","t":704.53},{"name":"Close","t":901.13}];
