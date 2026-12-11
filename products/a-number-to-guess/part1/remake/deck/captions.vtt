@@ -1,0 +1,926 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:01.150
+Here's a tiny game.
+
+2
+00:00:01.800 --> 00:00:04.870
+The computer picks a secret number between one and a hundred.
+
+3
+00:00:05.560 --> 00:00:08.350
+You guess, and it tells you too big or too small,
+
+4
+00:00:09.000 --> 00:00:09.710
+until you get it.
+
+5
+00:00:10.200 --> 00:00:12.550
+The whole program is about thirty lines of Rust.
+
+6
+00:00:13.440 --> 00:00:17.470
+Small, but nearly every line introduces something you'll use in every Rust
+
+7
+00:00:17.880 --> 00:00:21.470
+program you ever write: variables, input, errors,
+
+8
+00:00:21.880 --> 00:00:24.270
+other people's code, comparisons and loops.
+
+9
+00:00:25.080 --> 00:00:27.230
+It does four jobs: read a guess,
+
+10
+00:00:27.880 --> 00:00:30.590
+pick a secret, compare the two, and repeat.
+
+11
+00:00:31.360 --> 00:00:33.590
+This video builds the first job, reading,
+
+12
+00:00:34.040 --> 00:00:35.630
+and gathers the ingredients for the second.
+
+13
+00:00:36.867 --> 00:00:37.977
+A Line and a Crate.
+
+14
+00:00:38.947 --> 00:00:42.617
+Four stops: a new project, reading a line from the keyboard,
+
+15
+00:00:43.587 --> 00:00:46.377
+what happens when reading fails, and a crate,
+
+16
+00:00:47.067 --> 00:00:49.897
+a package of someone else's code, for random numbers.
+
+17
+00:00:52.600 --> 00:00:56.030
+Start with Cargo, Rust's build tool and package manager.
+
+18
+00:00:57.000 --> 00:00:59.710
+cargo new guessing game makes a folder for the project,
+
+19
+00:01:00.320 --> 00:01:01.390
+and we step into it.
+
+20
+00:01:01.880 --> 00:01:03.150
+Inside are two files.
+
+21
+00:01:03.960 --> 00:01:07.070
+Cargo dot toml describes the project: its name,
+
+22
+00:01:07.560 --> 00:01:10.350
+its version, and the edition of the language it's written in,
+
+23
+00:01:10.760 --> 00:01:11.230
+twenty twenty-four.
+
+24
+00:01:12.280 --> 00:01:14.470
+The dependencies section is empty for now;
+
+25
+00:01:14.920 --> 00:01:15.910
+it gets a line later.
+
+26
+00:01:16.520 --> 00:01:20.110
+And S-R-C slash main dot R-S holds the code,
+
+27
+00:01:20.760 --> 00:01:23.710
+which Cargo has already filled in with a hello world program.
+
+28
+00:01:24.680 --> 00:01:27.630
+cargo run compiles it and runs it in one step.
+
+29
+00:01:28.360 --> 00:01:28.990
+Hello, world.
+
+30
+00:01:29.800 --> 00:01:32.750
+From here on, every change gets tested the same way.
+
+31
+00:01:35.200 --> 00:01:36.150
+Here's the first version.
+
+32
+00:01:36.880 --> 00:01:39.270
+It asks for a guess, reads what you type,
+
+33
+00:01:39.560 --> 00:01:40.310
+and prints it back.
+
+34
+00:01:41.120 --> 00:01:44.070
+In order: bring in the input and output library.
+
+35
+00:01:44.960 --> 00:01:45.430
+Print a prompt.
+
+36
+00:01:46.240 --> 00:01:48.070
+Make an empty string to hold the answer.
+
+37
+00:01:48.880 --> 00:01:50.790
+Read a line from the keyboard into it.
+
+38
+00:01:51.280 --> 00:01:53.110
+Stop with a message if reading failed.
+
+39
+00:01:53.840 --> 00:01:55.430
+And print what was read.
+
+40
+00:01:56.160 --> 00:01:59.190
+Run it, type six, and it says you guessed six.
+
+41
+00:02:00.080 --> 00:02:01.510
+Now, one line at a time.
+
+42
+00:02:02.733 --> 00:02:06.403
+Every Rust program starts with a small set of names already in
+
+43
+00:02:06.413 --> 00:02:09.443
+scope, called the prelude: things like String,
+
+44
+00:02:10.013 --> 00:02:10.963
+Option and Result.
+
+45
+00:02:11.853 --> 00:02:13.683
+Anything else, you bring in by name.
+
+46
+00:02:14.573 --> 00:02:17.523
+Reading input lives in the standard library's I-O module,
+
+47
+00:02:18.093 --> 00:02:22.003
+so the first line says use S-T-D colon colon I-O.
+
+48
+00:02:23.053 --> 00:02:24.803
+That's a convenience, not a requirement.
+
+49
+00:02:25.533 --> 00:02:27.283
+Without it, you'd write the full path,
+
+50
+00:02:27.933 --> 00:02:31.923
+S-T-D colon colon I-O colon colon standard in,
+
+51
+00:02:32.333 --> 00:02:32.883
+every time.
+
+52
+00:02:33.693 --> 00:02:38.163
+Then F-N main: empty parentheses because it takes no parameters,
+
+53
+00:02:38.973 --> 00:02:40.643
+and a curly bracket to open the body.
+
+54
+00:02:41.453 --> 00:02:43.363
+Main is where every program begins.
+
+55
+00:02:44.667 --> 00:02:45.697
+Next, a variable.
+
+56
+00:02:46.747 --> 00:02:51.937
+let creates one: let apples equal five binds the name apples to
+
+57
+00:02:51.907 --> 00:02:52.657
+the value five.
+
+58
+00:02:53.627 --> 00:02:56.177
+In Rust, variables are immutable by default.
+
+59
+00:02:56.987 --> 00:02:59.057
+Once bound, the value stays put.
+
+60
+00:02:59.707 --> 00:03:01.137
+Try to give apples a new value,
+
+61
+00:03:01.587 --> 00:03:05.697
+and the compiler refuses: cannot assign twice to an immutable variable.
+
+62
+00:03:06.667 --> 00:03:07.937
+It even suggests the fix.
+
+63
+00:03:08.667 --> 00:03:12.417
+Add mut, short for mutable, and bananas can change freely.
+
+64
+00:03:13.307 --> 00:03:17.457
+Our line says let mut guess: a variable that has to change,
+
+65
+00:03:18.027 --> 00:03:20.337
+because we're about to fill it with whatever the player types.
+
+66
+00:03:21.567 --> 00:03:22.917
+On the right of the equals sign:
+
+67
+00:03:23.647 --> 00:03:25.477
+String colon colon new.
+
+68
+00:03:26.367 --> 00:03:28.837
+String is the standard library's text type:
+
+69
+00:03:29.287 --> 00:03:33.757
+growable, and encoded as U-T-F eight, so it can hold text in
+
+70
+00:03:33.807 --> 00:03:34.197
+any language.
+
+71
+00:03:35.247 --> 00:03:38.677
+The double colon says new is an associated function of String:
+
+72
+00:03:39.367 --> 00:03:41.157
+a function that belongs to the type itself,
+
+73
+00:03:41.887 --> 00:03:42.837
+not to any one string.
+
+74
+00:03:43.807 --> 00:03:46.517
+New is the usual name for make an empty one,
+
+75
+00:03:46.847 --> 00:03:48.317
+and you'll meet it on lots of types.
+
+76
+00:03:49.047 --> 00:03:51.157
+So guess starts out as an empty,
+
+77
+00:03:51.767 --> 00:03:52.197
+mutable string.
+
+78
+00:03:53.400 --> 00:03:54.110
+Now the reading.
+
+79
+00:03:55.080 --> 00:03:59.990
+I-O colon colon standard in returns a handle to the terminal's standard
+
+80
+00:04:00.200 --> 00:04:00.350
+input.
+
+81
+00:04:01.240 --> 00:04:03.230
+On that handle we call read line.
+
+82
+00:04:04.120 --> 00:04:07.070
+It takes whatever the player types and appends it to the string
+
+83
+00:04:07.320 --> 00:04:07.990
+we pass in.
+
+84
+00:04:08.520 --> 00:04:09.950
+Appends, not overwrites.
+
+85
+00:04:11.160 --> 00:04:13.710
+We pass ampersand guess: a reference.
+
+86
+00:04:14.680 --> 00:04:18.190
+A reference lets read line reach our string without copying it.
+
+87
+00:04:18.760 --> 00:04:20.750
+References are one of Rust's biggest ideas,
+
+88
+00:04:21.480 --> 00:04:22.750
+with a lot more to them than this.
+
+89
+00:04:23.400 --> 00:04:28.190
+For now, one rule: like variables, references are immutable by default.
+
+90
+00:04:29.160 --> 00:04:30.750
+read line has to change the string,
+
+91
+00:04:31.320 --> 00:04:33.470
+so we write ampersand mut guess.
+
+92
+00:04:34.600 --> 00:04:35.070
+Quick check.
+
+93
+00:04:35.720 --> 00:04:39.150
+Suppose guess already holds h i and a newline.
+
+94
+00:04:40.040 --> 00:04:42.270
+The player types five and presses Enter.
+
+95
+00:04:43.080 --> 00:04:44.350
+What does guess hold afterwards?
+
+96
+00:04:48.967 --> 00:04:51.957
+h i, newline, five, newline.
+
+97
+00:04:52.927 --> 00:04:56.077
+read line appends; it never clears the string first.
+
+98
+00:04:57.020 --> 00:04:59.797
+And the Enter key comes along as a newline character.
+
+99
+00:05:00.247 --> 00:05:01.117
+Hold on to that newline.
+
+100
+00:05:01.927 --> 00:05:03.157
+It causes trouble later.
+
+101
+00:05:05.833 --> 00:05:09.023
+read line does one more thing: it returns a value,
+
+102
+00:05:09.633 --> 00:05:10.703
+of a type called Result.
+
+103
+00:05:11.753 --> 00:05:14.143
+Result is an enum, short for enumeration:
+
+104
+00:05:15.233 --> 00:05:18.543
+a type whose value is exactly one of a fixed set of
+
+105
+00:05:18.753 --> 00:05:18.903
+variants.
+
+106
+00:05:19.593 --> 00:05:20.543
+Result has two.
+
+107
+00:05:21.433 --> 00:05:24.223
+Ok means it worked, and carries the value produced;
+
+108
+00:05:25.113 --> 00:05:27.463
+for read line, that's the number of bytes read.
+
+109
+00:05:28.153 --> 00:05:31.343
+Err means it failed, and carries information about why.
+
+110
+00:05:32.153 --> 00:05:34.943
+For read line, a failure would come from the operating system.
+
+111
+00:05:36.167 --> 00:05:40.797
+Values of type Result have methods, and expect is one of them.
+
+112
+00:05:41.367 --> 00:05:45.037
+If the Result is Ok, expect hands you the value inside.
+
+113
+00:05:45.687 --> 00:05:49.637
+If it's Err, expect crashes the program and prints the message you
+
+114
+00:05:49.607 --> 00:05:49.997
+gave it.
+
+115
+00:05:50.647 --> 00:05:54.610
+Crashing on failure is crude, but for a first program it's honest.
+
+116
+00:05:55.447 --> 00:05:57.917
+By the way, those three lines are one statement.
+
+117
+00:05:58.727 --> 00:06:00.157
+You could write it all on one line;
+
+118
+00:06:00.807 --> 00:06:03.917
+breaking a chain of method calls at each dot just makes it
+
+119
+00:06:03.847 --> 00:06:04.477
+easier to read.
+
+120
+00:06:05.533 --> 00:06:08.563
+What if you call read line and ignore its Result?
+
+121
+00:06:09.253 --> 00:06:12.163
+The program still compiles, but Rust warns you:
+
+122
+00:06:12.693 --> 00:06:15.123
+an unused Result, which must be used.
+
+123
+00:06:15.773 --> 00:06:17.843
+It may be an Err, which should be handled.
+
+124
+00:06:18.653 --> 00:06:20.403
+It even shows a way to silence it:
+
+125
+00:06:20.893 --> 00:06:22.083
+let underscore equals.
+
+126
+00:06:23.053 --> 00:06:24.563
+But silencing isn't handling.
+
+127
+00:06:25.453 --> 00:06:27.923
+The real answer is code that deals with the error,
+
+128
+00:06:28.333 --> 00:06:30.163
+and recovering gracefully comes later.
+
+129
+00:06:30.973 --> 00:06:34.323
+For now, expect is the choice: if reading fails,
+
+130
+00:06:34.973 --> 00:06:35.123
+stop.
+
+131
+00:06:36.267 --> 00:06:40.577
+Last line: print-line, with an exclamation mark because it's a macro,
+
+132
+00:06:41.147 --> 00:06:41.537
+not a function.
+
+133
+00:06:42.507 --> 00:06:43.937
+The curly brackets are a placeholder.
+
+134
+00:06:44.987 --> 00:06:48.377
+Put a variable's name inside, and its value is printed there.
+
+135
+00:06:48.907 --> 00:06:52.417
+For anything more than a name, leave the brackets empty and list
+
+136
+00:06:52.507 --> 00:06:54.737
+the expressions after the string, in order.
+
+137
+00:06:55.467 --> 00:06:58.177
+With x five and y ten, this prints:
+
+138
+00:06:58.987 --> 00:07:02.337
+x equals five, and y plus two equals twelve.
+
+139
+00:07:03.567 --> 00:07:04.037
+Run it.
+
+140
+00:07:04.607 --> 00:07:05.077
+Type six.
+
+141
+00:07:05.887 --> 00:07:07.237
+You guessed: six.
+
+142
+00:07:07.807 --> 00:07:08.757
+And then a blank line.
+
+143
+00:07:09.407 --> 00:07:10.437
+Where did that come from?
+
+144
+00:07:14.721 --> 00:07:15.511
+From the guess itself.
+
+145
+00:07:16.561 --> 00:07:19.911
+The string holds six and the newline from the Enter key,
+
+146
+00:07:20.241 --> 00:07:22.231
+and print-line adds a newline of its own.
+
+147
+00:07:22.988 --> 00:07:24.791
+Two newlines, one blank line.
+
+148
+00:07:25.521 --> 00:07:29.111
+It's harmless here, but that same newline has to be trimmed off
+
+149
+00:07:29.361 --> 00:07:30.871
+before this text can become a number.
+
+150
+00:07:33.567 --> 00:07:37.637
+The game needs a secret number, and the standard library doesn't generate
+
+151
+00:07:37.887 --> 00:07:38.277
+random numbers.
+
+152
+00:07:39.167 --> 00:07:40.437
+So we borrow code.
+
+153
+00:07:41.247 --> 00:07:44.117
+In Rust, a bundle of source code is called a crate.
+
+154
+00:07:44.887 --> 00:07:48.437
+Ours is a binary crate: it builds into a program you can
+
+155
+00:07:48.447 --> 00:07:48.597
+run.
+
+156
+00:07:49.247 --> 00:07:51.157
+What we want is a library crate:
+
+157
+00:07:51.807 --> 00:07:53.477
+code meant to be used by other programs,
+
+158
+00:07:54.167 --> 00:07:55.317
+which can't run on its own.
+
+159
+00:07:55.927 --> 00:07:58.597
+The widely used one for randomness is called rand.
+
+160
+00:07:59.407 --> 00:08:01.317
+Crates are published on crates dot I-O,
+
+161
+00:08:01.887 --> 00:08:03.477
+and Cargo fetches them for you.
+
+162
+00:08:04.367 --> 00:08:07.637
+To use rand, add one line to Cargo dot toml,
+
+163
+00:08:08.327 --> 00:08:12.477
+under dependencies: rand equals zero point eight point five.
+
+164
+00:08:13.247 --> 00:08:15.717
+That number is a range, not an exact version.
+
+165
+00:08:16.607 --> 00:08:21.197
+Cargo follows semantic versioning, and zero point eight point five is shorthand
+
+166
+00:08:21.567 --> 00:08:24.397
+for any version at least zero point eight point five,
+
+167
+00:08:24.847 --> 00:08:26.397
+but below zero point nine.
+
+168
+00:08:27.087 --> 00:08:30.277
+For versions that start with zero, the middle number is the one
+
+169
+00:08:30.287 --> 00:08:31.477
+that signals breaking changes.
+
+170
+00:08:32.647 --> 00:08:36.037
+Anything inside the range promises to work with code written for zero
+
+171
+00:08:36.207 --> 00:08:37.317
+point eight point five.
+
+172
+00:08:38.300 --> 00:08:38.850
+Your turn.
+
+173
+00:08:39.500 --> 00:08:43.330
+Three versions of rand exist: zero point eight point eight,
+
+174
+00:08:44.020 --> 00:08:47.890
+zero point nine point zero, and zero point ten point four.
+
+175
+00:08:48.620 --> 00:08:50.770
+With this line, which may Cargo pick?
+
+176
+00:08:55.123 --> 00:08:57.113
+Only zero point eight point eight.
+
+177
+00:08:57.843 --> 00:09:01.193
+Zero point nine and zero point ten are outside the range.
+
+178
+00:09:02.043 --> 00:09:04.793
+They're allowed to change things in ways that break your code.
+
+179
+00:09:06.100 --> 00:09:08.490
+Now build, without changing any code.
+
+180
+00:09:09.300 --> 00:09:11.290
+Cargo updates its copy of the registry,
+
+181
+00:09:11.780 --> 00:09:14.490
+works out which versions to use, downloads them,
+
+182
+00:09:14.700 --> 00:09:15.690
+and compiles everything.
+
+183
+00:09:16.660 --> 00:09:20.090
+Notice which rand it chose: zero point eight point eight,
+
+184
+00:09:20.660 --> 00:09:24.170
+the newest release inside the range, not the zero point eight point
+
+185
+00:09:24.420 --> 00:09:25.250
+five we typed.
+
+186
+00:09:25.940 --> 00:09:27.930
+It even mentions that zero point ten exists,
+
+187
+00:09:28.540 --> 00:09:29.450
+and stays out of it.
+
+188
+00:09:29.940 --> 00:09:31.370
+And it compiled more than rand.
+
+189
+00:09:32.260 --> 00:09:35.530
+rand depends on other crates, like get-random and lib-C,
+
+190
+00:09:36.500 --> 00:09:38.730
+and Cargo fetches and builds those too.
+
+191
+00:09:39.633 --> 00:09:42.503
+Build again straight away, and there's almost no output:
+
+192
+00:09:43.233 --> 00:09:43.783
+just Finished.
+
+193
+00:09:44.593 --> 00:09:46.743
+Nothing changed, so there's nothing to do.
+
+194
+00:09:47.553 --> 00:09:50.343
+Make a small edit to main dot R-S and build,
+
+195
+00:09:50.913 --> 00:09:52.423
+and only our own crate recompiles.
+
+196
+00:09:53.473 --> 00:09:57.463
+The dependencies haven't changed, so Cargo reuses what it already built.
+
+197
+00:09:58.533 --> 00:10:00.683
+The first build also wrote a new file,
+
+198
+00:10:01.253 --> 00:10:02.203
+Cargo dot lock.
+
+199
+00:10:03.013 --> 00:10:05.963
+It records the exact version of every crate that was chosen.
+
+200
+00:10:06.773 --> 00:10:09.443
+From now on, every build uses those versions,
+
+201
+00:10:09.933 --> 00:10:12.923
+even if a newer zero point eight release comes out next week.
+
+202
+00:10:13.693 --> 00:10:17.603
+That's a reproducible build, and it's why the lock file usually goes
+
+203
+00:10:17.773 --> 00:10:19.443
+into version control with your code.
+
+204
+00:10:20.133 --> 00:10:23.643
+When you do want newer versions, cargo update ignores the lock,
+
+205
+00:10:24.053 --> 00:10:26.843
+picks the newest releases that still fit Cargo dot toml,
+
+206
+00:10:27.413 --> 00:10:28.283
+and writes them back.
+
+207
+00:10:28.813 --> 00:10:30.123
+It never leaves the range.
+
+208
+00:10:30.733 --> 00:10:34.283
+To move to zero point ten, you'd edit Cargo dot toml yourself.
+
+209
+00:10:35.600 --> 00:10:36.470
+Why be so careful?
+
+210
+00:10:37.520 --> 00:10:38.310
+Here's a real example.
+
+211
+00:10:39.280 --> 00:10:42.150
+The line we'll use to pick a secret number works with any
+
+212
+00:10:42.320 --> 00:10:43.270
+zero point eight release.
+
+213
+00:10:44.240 --> 00:10:47.590
+Point Cargo dot toml at zero point ten instead,
+
+214
+00:10:48.440 --> 00:10:49.910
+and the same line no longer compiles:
+
+215
+00:10:51.120 --> 00:10:54.430
+cannot find function thread R-N-G in crate rand.
+
+216
+00:10:55.120 --> 00:10:56.790
+The newer release renamed things.
+
+217
+00:10:57.520 --> 00:11:00.470
+The same idea is now rand colon colon R-N-G,
+
+218
+00:11:01.440 --> 00:11:02.550
+then random range.
+
+219
+00:11:03.360 --> 00:11:05.390
+Neither is wrong; they're different versions.
+
+220
+00:11:06.160 --> 00:11:08.950
+The range in Cargo dot toml, and the lock file,
+
+221
+00:11:09.360 --> 00:11:11.430
+keep you on the one your code was written for.
+
+222
+00:11:13.900 --> 00:11:16.210
+So far: a project made by Cargo,
+
+223
+00:11:16.980 --> 00:11:20.370
+a mutable string, a line read into it through a mutable reference,
+
+224
+00:11:21.180 --> 00:11:24.290
+and a Result that either hands back a value or stops the
+
+225
+00:11:24.460 --> 00:11:24.610
+program.
+
+226
+00:11:25.380 --> 00:11:27.170
+Plus one line in Cargo dot toml,
+
+227
+00:11:27.620 --> 00:11:29.090
+and a lock file that keeps it steady.
+
+228
+00:11:29.980 --> 00:11:30.850
+The game can listen.
+
+229
+00:11:31.660 --> 00:11:33.290
+It still needs a secret to hide,
+
+230
+00:11:33.620 --> 00:11:36.370
+a way to compare, and a reason to ask again.
+
+231
+00:11:37.060 --> 00:11:38.890
+The ingredients are all in place.
+

@@ -1,0 +1,834 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:01.550
+Here's a small Rust program.
+
+2
+00:00:02.360 --> 00:00:05.430
+It asks for a guess, reads a line from the keyboard into
+
+3
+00:00:05.440 --> 00:00:06.990
+a string, and prints it back.
+
+4
+00:00:07.720 --> 00:00:10.430
+Its Cargo dot toml already lists one dependency:
+
+5
+00:00:11.480 --> 00:00:14.110
+rand, a widely used crate for random numbers.
+
+6
+00:00:15.000 --> 00:00:16.910
+It can listen, but it can't judge.
+
+7
+00:00:17.720 --> 00:00:20.470
+To become a guessing game, it needs three more things:
+
+8
+00:00:21.000 --> 00:00:24.030
+a secret number, a way to compare a guess against it,
+
+9
+00:00:24.440 --> 00:00:27.070
+and a loop that asks again until the player wins.
+
+10
+00:00:28.300 --> 00:00:29.650
+Too Big, Too Small.
+
+11
+00:00:30.700 --> 00:00:34.690
+Five stops: a secret number, comparing a guess with it,
+
+12
+00:00:35.100 --> 00:00:38.610
+turning text into a number, asking again and again,
+
+13
+00:00:39.420 --> 00:00:41.970
+and coping with input that isn't a number at all.
+
+14
+00:00:44.500 --> 00:00:46.330
+Picking a secret takes two lines.
+
+15
+00:00:47.300 --> 00:00:51.690
+rand colon colon thread R-N-G gives us a random number generator.
+
+16
+00:00:52.740 --> 00:00:54.410
+It's local to the current thread of execution,
+
+17
+00:00:55.100 --> 00:00:56.810
+and the operating system seeds it.
+
+18
+00:00:57.380 --> 00:00:59.690
+On it, we call gen range with a range:
+
+19
+00:01:00.420 --> 00:01:01.530
+from one up to a hundred.
+
+20
+00:01:02.340 --> 00:01:04.010
+The result is our secret number.
+
+21
+00:01:05.060 --> 00:01:08.810
+One caution: this is how rand zero point eight spells it,
+
+22
+00:01:09.100 --> 00:01:10.730
+the version in our Cargo dot toml.
+
+23
+00:01:11.940 --> 00:01:16.090
+The newer zero point ten calls the same things R-N-G and random
+
+24
+00:01:16.420 --> 00:01:16.570
+range.
+
+25
+00:01:17.700 --> 00:01:18.570
+Now the first line.
+
+26
+00:01:19.460 --> 00:01:22.090
+gen range is a method of a trait called R-N-G.
+
+27
+00:01:23.300 --> 00:01:26.770
+A trait describes a set of methods that different types can share.
+
+28
+00:01:27.300 --> 00:01:30.330
+And a trait's methods can only be called when the trait is
+
+29
+00:01:30.340 --> 00:01:34.530
+in scope; that's what use rand colon colon R-N-G does.
+
+30
+00:01:35.060 --> 00:01:36.970
+Leave it out, and the compiler stops:
+
+31
+00:01:37.540 --> 00:01:39.290
+no method named gen range.
+
+32
+00:01:39.780 --> 00:01:43.690
+Then it explains: items from traits can only be used if the
+
+33
+00:01:43.740 --> 00:01:46.890
+trait is in scope, and it shows the exact line to add.
+
+34
+00:01:47.460 --> 00:01:49.250
+Traits are a big topic of their own.
+
+35
+00:01:49.780 --> 00:01:52.650
+For now: when a crate's examples bring a trait in,
+
+36
+00:01:53.060 --> 00:01:53.530
+do the same.
+
+37
+00:01:54.600 --> 00:01:57.470
+That range, one dot dot equals a hundred,
+
+38
+00:01:58.280 --> 00:02:00.590
+includes both ends: one and a hundred.
+
+39
+00:02:01.480 --> 00:02:02.670
+Now drop the equals sign.
+
+40
+00:02:03.480 --> 00:02:07.110
+Could gen range of one dot dot a hundred ever return a
+
+41
+00:02:07.080 --> 00:02:07.230
+hundred?
+
+42
+00:02:11.684 --> 00:02:11.834
+No.
+
+43
+00:02:12.724 --> 00:02:14.714
+Two dots on their own exclude the end,
+
+44
+00:02:15.204 --> 00:02:16.634
+so that range stops at ninety-nine.
+
+45
+00:02:17.844 --> 00:02:20.154
+It's the equals sign that brings a hundred in.
+
+46
+00:02:21.300 --> 00:02:23.930
+While building the game, it helps to see the secret.
+
+47
+00:02:24.740 --> 00:02:28.330
+One temporary line prints it, and every run picks a different number.
+
+48
+00:02:29.140 --> 00:02:31.210
+And how would you discover a trait called R-N-G,
+
+49
+00:02:32.580 --> 00:02:34.050
+or what gen range expects?
+
+50
+00:02:34.820 --> 00:02:39.050
+cargo doc dash dash open builds reference pages for every crate your
+
+51
+00:02:39.060 --> 00:02:41.450
+project depends on, and opens them in your browser.
+
+52
+00:02:44.000 --> 00:02:44.950
+Next, comparing.
+
+53
+00:02:46.160 --> 00:02:49.630
+Another use line brings in Ordering, from the standard library.
+
+54
+00:02:50.400 --> 00:02:53.750
+Ordering is an enum, a type whose value is one of a
+
+55
+00:02:53.760 --> 00:02:56.070
+fixed set of variants, and it has three:
+
+56
+00:02:56.800 --> 00:02:58.550
+Less, Greater and Equal.
+
+57
+00:02:59.360 --> 00:03:02.390
+Anything that can be put in order has a method called C-M-P.
+
+58
+00:03:03.680 --> 00:03:06.790
+guess dot C-M-P, with a reference to the secret number,
+
+59
+00:03:07.560 --> 00:03:10.550
+returns an Ordering: Less if the guess is smaller,
+
+60
+00:03:11.120 --> 00:03:13.750
+Greater if it's bigger, Equal if they match.
+
+61
+00:03:14.900 --> 00:03:17.130
+To act on the answer, we use match.
+
+62
+00:03:17.940 --> 00:03:19.130
+A match is made of arms.
+
+63
+00:03:19.860 --> 00:03:21.610
+Each arm has a pattern, an arrow,
+
+64
+00:03:22.220 --> 00:03:24.570
+and the code to run if the value fits that pattern.
+
+65
+00:03:25.300 --> 00:03:28.730
+Here there's one arm per variant: Less prints too small,
+
+66
+00:03:29.380 --> 00:03:32.330
+Greater prints too big, Equal prints you win.
+
+67
+00:03:33.140 --> 00:03:36.250
+Rust checks the arms in order, runs the first one that matches,
+
+68
+00:03:36.900 --> 00:03:37.930
+and then the match is done.
+
+69
+00:03:38.500 --> 00:03:41.530
+And the compiler insists that every variant has an arm,
+
+70
+00:03:41.980 --> 00:03:43.050
+so no case can be forgotten.
+
+71
+00:03:44.367 --> 00:03:45.477
+Walk through one guess.
+
+72
+00:03:46.207 --> 00:03:49.077
+Say the player types fifty, and the secret is thirty-eight.
+
+73
+00:03:50.087 --> 00:03:52.357
+Fifty compared with thirty-eight is Greater.
+
+74
+00:03:53.167 --> 00:03:54.757
+The first arm's pattern is Less.
+
+75
+00:03:55.407 --> 00:03:56.997
+That doesn't match, so it's skipped.
+
+76
+00:03:57.647 --> 00:03:58.597
+The next is Greater.
+
+77
+00:03:59.247 --> 00:04:02.117
+It matches, so its code runs and prints too big.
+
+78
+00:04:02.687 --> 00:04:05.957
+The match is finished; the last arm is never even looked at.
+
+79
+00:04:06.933 --> 00:04:08.363
+But this version doesn't compile.
+
+80
+00:04:09.413 --> 00:04:12.443
+Mismatched types: expected a reference to a String,
+
+81
+00:04:13.173 --> 00:04:14.363
+found a reference to an integer.
+
+82
+00:04:15.573 --> 00:04:18.123
+Rust has a strong, static type system,
+
+83
+00:04:18.373 --> 00:04:20.283
+and it infers types where it can.
+
+84
+00:04:21.013 --> 00:04:23.963
+guess was made with String new, so it's a String.
+
+85
+00:04:24.533 --> 00:04:26.523
+The secret is some kind of integer;
+
+86
+00:04:26.933 --> 00:04:29.403
+with nothing else to go on, Rust picks I-thirty-two,
+
+87
+00:04:30.533 --> 00:04:32.283
+a signed thirty-two-bit number.
+
+88
+00:04:32.933 --> 00:04:35.243
+A string can't be compared with a number.
+
+89
+00:04:35.653 --> 00:04:38.683
+The text the player typed has to become a number first.
+
+90
+00:04:40.900 --> 00:04:43.690
+The fix is one new line, right after reading:
+
+91
+00:04:44.340 --> 00:04:48.730
+let guess, colon U-thirty-two, equals guess dot trim,
+
+92
+00:04:49.220 --> 00:04:50.330
+dot parse, dot expect.
+
+93
+00:04:51.780 --> 00:04:53.770
+Notice it says let guess again.
+
+94
+00:04:54.300 --> 00:04:55.210
+Rust allows that.
+
+95
+00:04:55.620 --> 00:04:57.690
+The new guess shadows the old one:
+
+96
+00:04:58.100 --> 00:05:00.650
+from here on, the name guess means the number,
+
+97
+00:05:00.820 --> 00:05:02.090
+and the string is out of sight.
+
+98
+00:05:03.060 --> 00:05:06.970
+Shadowing is handy exactly here, when converting a value from one type
+
+99
+00:05:06.900 --> 00:05:07.530
+to another.
+
+100
+00:05:07.940 --> 00:05:11.930
+There's no need for two names like guess str and guess num.
+
+101
+00:05:12.733 --> 00:05:13.523
+Start with trim.
+
+102
+00:05:13.933 --> 00:05:17.083
+Remember, the string holds whatever was typed,
+
+103
+00:05:17.453 --> 00:05:19.123
+plus the newline from the Enter key.
+
+104
+00:05:19.853 --> 00:05:23.683
+trim removes whitespace from both ends, and that includes the newline.
+
+105
+00:05:24.653 --> 00:05:27.763
+Type two spaces, seven, six, and Enter,
+
+106
+00:05:28.413 --> 00:05:30.163
+and trim leaves just seven six.
+
+107
+00:05:30.973 --> 00:05:34.083
+On Windows, Enter adds a carriage return before the newline.
+
+108
+00:05:35.013 --> 00:05:36.043
+trim removes both.
+
+109
+00:05:37.000 --> 00:05:40.190
+Then parse, which converts a string into another type,
+
+110
+00:05:40.640 --> 00:05:41.150
+such as a number.
+
+111
+00:05:42.040 --> 00:05:43.230
+But which number type?
+
+112
+00:05:43.960 --> 00:05:46.230
+parse can't tell on its own, so we say:
+
+113
+00:05:46.760 --> 00:05:52.190
+colon U-thirty-two, an unsigned thirty-two-bit integer, a good fit for a small
+
+114
+00:05:52.440 --> 00:05:53.070
+positive number.
+
+115
+00:05:53.960 --> 00:05:56.830
+Rust has others, like I-thirty-two and U-sixty-four.
+
+116
+00:05:58.120 --> 00:05:59.790
+That annotation does double duty.
+
+117
+00:06:00.600 --> 00:06:04.430
+guess is now a U-thirty-two, and it's compared with the secret number,
+
+118
+00:06:05.080 --> 00:06:08.270
+so Rust infers that the secret is a U-thirty-two as well.
+
+119
+00:06:09.000 --> 00:06:09.870
+Both sides match.
+
+120
+00:06:10.840 --> 00:06:14.030
+Parsing can fail, so parse returns a Result too,
+
+121
+00:06:14.640 --> 00:06:16.670
+and expect handles it the same way as before:
+
+122
+00:06:17.480 --> 00:06:19.070
+if it's Ok, you get the number,
+
+123
+00:06:19.720 --> 00:06:23.230
+and if it's an Err, the program stops with please type a
+
+124
+00:06:23.160 --> 00:06:23.310
+number.
+
+125
+00:06:24.467 --> 00:06:24.977
+Run it.
+
+126
+00:06:25.427 --> 00:06:26.937
+This time the secret is twenty-three.
+
+127
+00:06:28.147 --> 00:06:30.137
+Type a couple of spaces and seventy-six.
+
+128
+00:06:31.427 --> 00:06:33.897
+trim cleans it up, parse makes it a number,
+
+129
+00:06:34.427 --> 00:06:36.617
+and the game says: you guessed seventy-six.
+
+130
+00:06:37.747 --> 00:06:38.217
+Too big.
+
+131
+00:06:38.867 --> 00:06:42.297
+And notice the blank line that used to follow you guessed has
+
+132
+00:06:42.387 --> 00:06:42.537
+gone.
+
+133
+00:06:43.347 --> 00:06:46.457
+guess is a number now, with no newline inside it.
+
+134
+00:06:47.367 --> 00:06:47.837
+Your turn.
+
+135
+00:06:48.567 --> 00:06:50.877
+What happens if the player types minus five?
+
+136
+00:06:55.334 --> 00:06:56.124
+The program stops.
+
+137
+00:06:57.094 --> 00:07:01.564
+A U-thirty-two is unsigned: it has no room for a minus sign.
+
+138
+00:07:01.894 --> 00:07:04.244
+So parse fails with an invalid digit,
+
+139
+00:07:04.534 --> 00:07:07.244
+and expect stops the program with our message.
+
+140
+00:07:07.654 --> 00:07:10.444
+A number that's simply too big, like five billion,
+
+141
+00:07:11.121 --> 00:07:14.044
+fails too, with a different reason: positive overflow.
+
+142
+00:07:17.000 --> 00:07:20.750
+To let the player try again, wrap everything from the prompt to
+
+143
+00:07:20.720 --> 00:07:21.710
+the match in loop.
+
+144
+00:07:22.440 --> 00:07:23.950
+loop repeats its body forever.
+
+145
+00:07:24.920 --> 00:07:26.910
+Now the player can guess and guess.
+
+146
+00:07:27.800 --> 00:07:28.910
+Fifty, too small.
+
+147
+00:07:29.720 --> 00:07:30.670
+Forty, too small.
+
+148
+00:07:31.400 --> 00:07:33.550
+Even a right answer just says you win,
+
+149
+00:07:33.960 --> 00:07:34.590
+and asks again.
+
+150
+00:07:35.400 --> 00:07:36.310
+So how do you stop?
+
+151
+00:07:36.920 --> 00:07:38.670
+Control C interrupts the program.
+
+152
+00:07:39.480 --> 00:07:41.630
+Or type quit: it isn't a number,
+
+153
+00:07:42.040 --> 00:07:44.830
+so parse fails and expect stops the program.
+
+154
+00:07:45.560 --> 00:07:47.390
+That works, but only by accident.
+
+155
+00:07:48.700 --> 00:07:50.050
+For winning, there's break.
+
+156
+00:07:50.860 --> 00:07:53.650
+The Equal arm becomes a block, in curly brackets,
+
+157
+00:07:54.460 --> 00:07:56.850
+so it can do two things: print you win,
+
+158
+00:07:57.460 --> 00:07:57.810
+then break.
+
+159
+00:07:58.700 --> 00:07:59.810
+break leaves the loop.
+
+160
+00:08:00.460 --> 00:08:02.050
+Nothing comes after the loop in main,
+
+161
+00:08:02.620 --> 00:08:05.010
+so main ends, and with it, the program.
+
+162
+00:08:07.700 --> 00:08:09.690
+Quitting by accident shouldn't be possible.
+
+163
+00:08:10.660 --> 00:08:14.410
+Instead of crashing when parse fails, the game should ignore the bad
+
+164
+00:08:14.500 --> 00:08:15.690
+input and ask again.
+
+165
+00:08:16.580 --> 00:08:20.250
+So expect is replaced by a match on parse's Result.
+
+166
+00:08:20.900 --> 00:08:25.130
+If it's Ok, the pattern Ok of num pulls out the number
+
+167
+00:08:25.300 --> 00:08:29.130
+inside, and that arm's value, num, is what guess becomes.
+
+168
+00:08:30.020 --> 00:08:32.970
+If it's Err, the underscore matches any error,
+
+169
+00:08:33.460 --> 00:08:37.090
+whatever is inside, and continue skips straight to the next round of
+
+170
+00:08:37.020 --> 00:08:38.490
+the loop: a fresh prompt.
+
+171
+00:08:39.633 --> 00:08:42.343
+Here's a real game, with the secret still showing:
+
+172
+00:08:43.233 --> 00:08:43.383
+thirty-three.
+
+173
+00:08:44.513 --> 00:08:45.463
+Eight, too small.
+
+174
+00:08:46.273 --> 00:08:47.623
+Sixty-three, too big.
+
+175
+00:08:48.353 --> 00:08:49.143
+Then foo.
+
+176
+00:08:49.873 --> 00:08:51.543
+It's not a number, so it's ignored:
+
+177
+00:08:52.113 --> 00:08:53.623
+no crash, just another prompt.
+
+178
+00:08:54.513 --> 00:08:54.663
+Thirty-three.
+
+179
+00:08:55.713 --> 00:08:57.383
+You win, and the program ends.
+
+180
+00:08:58.273 --> 00:09:01.143
+One last edit: delete the line that prints the secret.
+
+181
+00:09:01.873 --> 00:09:03.383
+Otherwise, it's not much of a game.
+
+182
+00:09:04.600 --> 00:09:07.150
+And that's the whole game, about thirty lines.
+
+183
+00:09:07.960 --> 00:09:09.150
+All four jobs are here.
+
+184
+00:09:09.800 --> 00:09:12.190
+Pick a secret, once, before the loop.
+
+185
+00:09:12.920 --> 00:09:16.270
+Then, every round, read a guess and turn it into a number,
+
+186
+00:09:16.920 --> 00:09:18.830
+compare it with the secret, and repeat,
+
+187
+00:09:19.320 --> 00:09:20.110
+until the player wins.
+
+188
+00:09:21.333 --> 00:09:22.043
+One last question.
+
+189
+00:09:22.933 --> 00:09:26.363
+Instead of typing a number, the player presses Control D,
+
+190
+00:09:26.893 --> 00:09:27.803
+which closes the input.
+
+191
+00:09:28.773 --> 00:09:30.203
+What does the finished game do?
+
+192
+00:09:34.499 --> 00:09:35.449
+It spins forever.
+
+193
+00:09:36.419 --> 00:09:40.489
+With no input left, read line returns Ok with zero bytes,
+
+194
+00:09:41.059 --> 00:09:42.329
+and guess stays empty.
+
+195
+00:09:43.219 --> 00:09:45.369
+An empty string can't be parsed as a number,
+
+196
+00:09:45.939 --> 00:09:51.129
+so continue asks again, and again: hundreds of thousands of prompts a
+
+197
+00:09:51.579 --> 00:09:51.729
+second.
+
+198
+00:09:52.179 --> 00:09:54.409
+The fix goes a step beyond the usual game.
+
+199
+00:09:55.219 --> 00:09:57.649
+Keep the number of bytes that read line returns,
+
+200
+00:09:58.019 --> 00:09:59.369
+and if it's zero, break.
+
+201
+00:10:02.000 --> 00:10:04.310
+Look back at what one small game needed.
+
+202
+00:10:05.040 --> 00:10:07.430
+Variables, mutable only when marked.
+
+203
+00:10:08.240 --> 00:10:11.590
+Shadowing, to turn text into a number under the same name.
+
+204
+00:10:12.320 --> 00:10:15.350
+Result, handled with expect, or with a match.
+
+205
+00:10:16.080 --> 00:10:17.990
+An enum and a match, for comparing.
+
+206
+00:10:18.880 --> 00:10:21.750
+A crate from outside, and a trait to call its methods.
+
+207
+00:10:22.480 --> 00:10:25.950
+And a loop, with break to finish and continue to carry on.
+
+208
+00:10:26.400 --> 00:10:29.510
+About thirty lines, and every one earns its place.
+

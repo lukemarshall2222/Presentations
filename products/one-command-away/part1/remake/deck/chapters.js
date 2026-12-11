@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"Installing with rustup","t":38.1},{"name":"A first program with rustc","t":186.7},{"name":"Cargo","t":394.2},{"name":"Profiles and recap","t":631.17}];
