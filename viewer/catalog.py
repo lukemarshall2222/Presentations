@@ -507,7 +507,7 @@ CATEGORIES: list[Category] = [
     ),
     Category(
         "verifying-software", "Verifying Software", "",
-        "How programs are checked, a paper on checking chatbots, the IronOxide kernel, and proof coverage for Verus.",
+        "How programs are checked, a paper on checking chatbots, the IronOxide kernel, proof coverage for Verus, and how SPARK compares with other verifiers.",
         [
             Chapter("ways-to-verify", "Topic", "Ways to verify programs",
                     [V("three-ways-to-trust-code", "Three Ways to Trust Code", "Model checkers vs deductive verifiers vs proof assistants", "proving-programs")]),
@@ -520,6 +520,8 @@ CATEGORIES: list[Category] = [
                      V("never-twice", "Never Twice", "116 defects found while building IronOxide: how each was found, how it was fixed, and what stops it coming back (rendered video)", "never-twice")]),
             Chapter("verus-cov", "Project", "Proof coverage for Verus",
                     [V("switch-it-off", "Switch It Off", "verus-cov as built: switches in the query, three checks per goal, statuses, vacuity and trust, replaceable elements, workspaces, cost and determinism, how it was built (rendered video)", "switch-it-off")]),
+            Chapter("spark-compared", "Topic", "SPARK against other verifiers",
+                    [V("no-ranking-yet", "No Ranking Yet", "What the evidence says about SPARK against Frama-C, the SMT solvers, C and Rust on speed, proof effort, AI-written proofs, design and ownership, and the same-program benchmark nobody has run (rendered video)", "no-ranking-yet")]),
         ],
     ),
 ]

@@ -1,0 +1,1046 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:04.910
+Program verifiers are now raced against each other on the same problems.
+
+2
+00:00:04.840 --> 00:00:09.990
+On one recent benchmark, AI models write code to meet given specifications.
+
+3
+00:00:10.120 --> 00:00:13.870
+Counting a task solved if any of nine models solved it,
+
+4
+00:00:13.800 --> 00:00:21.550
+Dafny reached 82.2 percent, Verus 44.3, and Lean 26.8.
+
+5
+00:00:21.480 --> 00:00:25.390
+SPARK, which has been proving industrial code since before most of these
+
+6
+00:00:25.400 --> 00:00:27.710
+tools existed, isn't on the board.
+
+7
+00:00:28.200 --> 00:00:30.030
+So how does it compare?
+
+8
+00:00:30.533 --> 00:00:35.243
+No ranking yet: what the evidence says about SPARK and other program
+
+9
+00:00:35.173 --> 00:00:36.403
+verifiers.
+
+10
+00:00:36.613 --> 00:00:40.443
+To weigh each piece of evidence, we'll ask three things.
+
+11
+00:00:40.373 --> 00:00:43.003
+Does it compare the same programs?
+
+12
+00:00:42.933 --> 00:00:45.643
+Is it independent of SPARK's vendor?
+
+13
+00:00:45.733 --> 00:00:47.963
+And is it about the current SPARK?
+
+14
+00:00:49.867 --> 00:00:53.537
+SPARK is a subset of Ada, built to be proved.
+
+15
+00:00:53.867 --> 00:00:57.457
+You write contracts, a precondition and a postcondition,
+
+16
+00:00:57.387 --> 00:00:59.577
+as ordinary Ada expressions.
+
+17
+00:00:59.707 --> 00:01:04.497
+GNATprove turns your code and contracts into verification conditions,
+
+18
+00:01:04.427 --> 00:01:09.457
+VCs: small logical goals, one for each thing that must hold.
+
+19
+00:01:09.787 --> 00:01:14.257
+It passes them through Why3, to automatic SMT solvers.
+
+20
+00:01:14.427 --> 00:01:17.697
+What you prove comes in grades named after metals.
+
+21
+00:01:17.787 --> 00:01:20.617
+Bronze: the data flows correctly.
+
+22
+00:01:20.747 --> 00:01:23.377
+Silver: no runtime errors at all.
+
+23
+00:01:23.787 --> 00:01:26.257
+Gold: key properties hold.
+
+24
+00:01:26.347 --> 00:01:29.297
+Platinum: full functional correctness.
+
+25
+00:01:31.200 --> 00:01:35.350
+The oldest direct comparison is SPARK against Frama-C,
+
+26
+00:01:35.280 --> 00:01:38.470
+the C verifier, with its specification language,
+
+27
+00:01:38.400 --> 00:01:39.990
+ACSL.
+
+28
+00:01:40.240 --> 00:01:45.350
+In 2010, Brito and Pinto verified the same programs in both.
+
+29
+00:01:45.280 --> 00:01:48.230
+Runtime safety took less effort in SPARK,
+
+30
+00:01:48.240 --> 00:01:51.350
+while full functional proofs favoured Frama-C.
+
+31
+00:01:51.520 --> 00:01:54.310
+But the study is older than today's SPARK:
+
+32
+00:01:54.240 --> 00:01:58.470
+it predates SPARK 2014 and its SMT back end,
+
+33
+00:01:58.400 --> 00:02:02.230
+and even then, the authors said SPARK's tools needed updating.
+
+34
+00:02:02.733 --> 00:02:08.723
+In 2018, SPARK by Example took the algorithms of ACSL by Example,
+
+35
+00:02:08.653 --> 00:02:10.603
+and proved them in SPARK.
+
+36
+00:02:10.733 --> 00:02:18.083
+On the heap chapter, SPARK generated 772 VCs to ACSL's 297,
+
+37
+00:02:18.013 --> 00:02:20.883
+and proved every one automatically.
+
+38
+00:02:20.813 --> 00:02:25.043
+ACSL left one unproved, and three needed Coq,
+
+39
+00:02:24.973 --> 00:02:28.163
+an interactive prover where a person guides the proof.
+
+40
+00:02:28.333 --> 00:02:32.163
+Run time was a wash: eight minutes for all chapters with either
+
+41
+00:02:32.093 --> 00:02:36.883
+tool, SPARK's with proof caching, ACSL's run in parallel.
+
+42
+00:02:37.400 --> 00:02:44.990
+SPARK made 772 goals, where ACSL made 297.
+
+43
+00:02:45.000 --> 00:02:46.670
+Which tool came out ahead?
+
+44
+00:02:50.566 --> 00:02:52.076
+SPARK did.
+
+45
+00:02:51.966 --> 00:02:55.836
+A VC count measures how finely a tool splits the work,
+
+46
+00:02:55.766 --> 00:02:58.156
+not how hard the proof is.
+
+47
+00:02:58.086 --> 00:03:04.796
+In pop_heap alone, SPARK's 377 goals include 71 initialization checks that
+
+48
+00:03:04.726 --> 00:03:07.516
+ACSL simply doesn't make.
+
+49
+00:03:07.446 --> 00:03:12.396
+Two undergraduates, new to Ada, proved about fifty algorithms in roughly three
+
+50
+00:03:12.446 --> 00:03:13.596
+months.
+
+51
+00:03:13.606 --> 00:03:17.516
+SPARK's weak points showed too: no lemma construct,
+
+52
+00:03:17.446 --> 00:03:22.196
+so lemmas were written as procedures; no axiomatic definitions;
+
+53
+00:03:22.086 --> 00:03:25.276
+and array slices made the solvers' job harder.
+
+54
+00:03:27.167 --> 00:03:31.157
+SPARK's results depend on the solvers it hands its goals to.
+
+55
+00:03:31.327 --> 00:03:36.837
+In 2011, Jackson and Passmore ran SMT solvers on VCs from three
+
+56
+00:03:36.767 --> 00:03:38.157
+SPARK projects.
+
+57
+00:03:38.287 --> 00:03:41.797
+They proved virtually everything Praxis's own prover did,
+
+58
+00:03:41.727 --> 00:03:46.517
+sometimes more; the fastest took one to two times its run time.
+
+59
+00:03:46.687 --> 00:03:50.997
+Praxis's prover proved 97 percent of the Autopilot goals,
+
+60
+00:03:50.927 --> 00:03:53.477
+and 95 of Tokeneer's.
+
+61
+00:03:53.447 --> 00:03:58.277
+Z3 went further: 98.5, and 97.
+
+62
+00:03:58.207 --> 00:04:03.557
+An older solver, Simplify, trailed at 86.4 percent on Tokeneer.
+
+63
+00:04:04.067 --> 00:04:07.417
+For floating-point code, one solver isn't enough.
+
+64
+00:04:07.907 --> 00:04:13.177
+In Dross and Kanig's work, 619 VCs split into two kinds.
+
+65
+00:04:13.667 --> 00:04:17.097
+CVC4 proved the most runtime checks:
+
+66
+00:04:17.027 --> 00:04:19.897
+470 of 540.
+
+67
+00:04:19.907 --> 00:04:23.177
+Alt-Ergo proved the most lemmas and contracts:
+
+68
+00:04:23.067 --> 00:04:25.257
+70 of 79.
+
+69
+00:04:25.187 --> 00:04:29.497
+So SPARK runs several solvers, and takes whichever one succeeds.
+
+70
+00:04:30.000 --> 00:04:32.390
+Head-to-head contests are rare.
+
+71
+00:04:32.480 --> 00:04:36.870
+At VerifyThis 2012, VeriFast won best team.
+
+72
+00:04:37.040 --> 00:04:42.470
+GNATprove, used by Yannick Moy, won the distinguished user-assistance award,
+
+73
+00:04:42.360 --> 00:04:45.270
+for combining proof with runtime assertion checking.
+
+74
+00:04:45.840 --> 00:04:50.790
+After 2012, SPARK's competition record is write-ups after the event,
+
+75
+00:04:50.720 --> 00:04:54.710
+such as a SPARK solution to the 2017 sorting challenge.
+
+76
+00:04:56.600 --> 00:04:59.310
+Prove that no runtime error can happen,
+
+77
+00:04:59.240 --> 00:05:01.790
+and you no longer need the runtime checks.
+
+78
+00:05:01.960 --> 00:05:04.990
+The question is how close that gets you to C.
+
+79
+00:05:05.720 --> 00:05:10.110
+One port of the EMBENCH embedded benchmarks to SPARK took about 35
+
+80
+00:05:10.280 --> 00:05:14.750
+working days, by an engineer with four months of Ada and SPARK.
+
+81
+00:05:14.840 --> 00:05:17.430
+Seven of the eleven programs reached Silver,
+
+82
+00:05:17.320 --> 00:05:23.310
+the other four Bronze; non-linear arithmetic and floating point blocked further proof.
+
+83
+00:05:23.400 --> 00:05:26.270
+Seven of the eleven ran within ten percent of C,
+
+84
+00:05:26.360 --> 00:05:27.470
+either way.
+
+85
+00:05:27.560 --> 00:05:29.790
+Two ran faster by more than that;
+
+86
+00:05:29.800 --> 00:05:34.910
+nettle AES was just outside, 10.9 percent slower,
+
+87
+00:05:34.920 --> 00:05:38.430
+and n-body ran 38.8 percent slower.
+
+88
+00:05:38.520 --> 00:05:41.110
+And the port found a real functional bug,
+
+89
+00:05:41.000 --> 00:05:43.470
+in the original C minver benchmark.
+
+90
+00:05:43.967 --> 00:05:45.837
+Some results go further.
+
+91
+00:05:45.967 --> 00:05:51.717
+SPARKNaCl, a SPARK rewrite of the TweetNaCl crypto library,
+
+92
+00:05:51.647 --> 00:05:56.917
+makes Ed25519 signatures between two and three and a half times
+
+93
+00:05:56.847 --> 00:06:01.317
+faster than TweetNaCl, depending on the optimization level,
+
+94
+00:06:01.207 --> 00:06:03.677
+and its proof is fully automatic.
+
+95
+00:06:03.807 --> 00:06:07.157
+Against a C version given the same optimizations,
+
+96
+00:06:07.087 --> 00:06:11.237
+its lead is still 1.6 to 2.1 times.
+
+97
+00:06:11.167 --> 00:06:15.317
+And at NVIDIA, an engineer reported that the assembly from SPARK was
+
+98
+00:06:15.367 --> 00:06:18.037
+almost identical to the assembly from C,
+
+99
+00:06:18.007 --> 00:06:20.037
+with no runtime checks needed.
+
+100
+00:06:20.533 --> 00:06:22.203
+How does Rust compare?
+
+101
+00:06:22.613 --> 00:06:27.963
+One study found Rust 1.77 times slower than C on average,
+
+102
+00:06:27.893 --> 00:06:30.643
+mostly from the checks its compiler inserts.
+
+103
+00:06:30.773 --> 00:06:35.803
+Out-of-bounds checks alone caused 52.7 percent of that overhead.
+
+104
+00:06:36.300 --> 00:06:39.570
+One study wrote the same network driver in Ada,
+
+105
+00:06:39.500 --> 00:06:43.410
+C, C sharp and Rust, and counted the instructions in the main
+
+106
+00:06:43.340 --> 00:06:44.370
+loop.
+
+107
+00:06:44.260 --> 00:06:48.130
+On the restricted model, Ada needs 229,
+
+108
+00:06:48.060 --> 00:06:55.250
+C sharp 233, C 267, and Rust 586.
+
+109
+00:06:55.420 --> 00:06:58.530
+Ada checks array bounds, and C doesn't.
+
+110
+00:06:58.700 --> 00:07:01.010
+So how can Ada come in under C?
+
+111
+00:07:04.904 --> 00:07:09.214
+Ada lets you declare an integer type whose range exactly matches an
+
+112
+00:07:09.464 --> 00:07:12.214
+array, and index the array by it.
+
+113
+00:07:12.104 --> 00:07:15.481
+The compiler then knows every index is in bounds,
+
+114
+00:07:15.357 --> 00:07:17.267
+and emits no check.
+
+115
+00:07:17.171 --> 00:07:19.654
+It holds on the flexible model too:
+
+116
+00:07:19.544 --> 00:07:24.454
+375 for Ada, against 418 for C.
+
+117
+00:07:24.344 --> 00:07:27.134
+And this is plain Ada, not SPARK:
+
+118
+00:07:27.104 --> 00:07:29.294
+no proof was involved at all.
+
+119
+00:07:31.200 --> 00:07:34.270
+How much proof does a verified program need?
+
+120
+00:07:34.400 --> 00:07:36.310
+People quote ratios.
+
+121
+00:07:36.480 --> 00:07:40.710
+seL4, the verified kernel, in Isabelle:
+
+122
+00:07:40.720 --> 00:07:43.510
+twenty lines of proof per line of code.
+
+123
+00:07:43.440 --> 00:07:48.150
+Two Verus systems: ten, and, on the authors' updated figures,
+
+124
+00:07:48.160 --> 00:07:49.590
+about two and a half.
+
+125
+00:07:49.760 --> 00:07:52.870
+Ironclad, in Dafny: five.
+
+126
+00:07:52.880 --> 00:07:55.750
+EverCrypt, in F*: three.
+
+127
+00:07:55.680 --> 00:08:00.230
+For SPARK, a 2025 study counted specification to code:
+
+128
+00:08:00.120 --> 00:08:04.470
+13.8 for quicksort, 8.3 for insertion sort,
+
+129
+00:08:04.400 --> 00:08:06.510
+6.4 for a hash map.
+
+130
+00:08:06.640 --> 00:08:11.430
+One floating-point error bound took 400 lines of ghost code for 25
+
+131
+00:08:11.320 --> 00:08:12.470
+of code.
+
+132
+00:08:12.440 --> 00:08:15.990
+And ten Dafny case studies came to 1.14,
+
+133
+00:08:15.960 --> 00:08:19.590
+counting specification and proof against code and tests.
+
+134
+00:08:20.100 --> 00:08:23.850
+A SPARK quicksort at 13.8 to one;
+
+135
+00:08:23.780 --> 00:08:25.770
+Ironclad at five to one.
+
+136
+00:08:26.340 --> 00:08:28.810
+Is SPARK nearly three times the work?
+
+137
+00:08:32.691 --> 00:08:35.081
+No such conclusion follows.
+
+138
+00:08:35.011 --> 00:08:39.881
+The SPARK figure counts specification; Ironclad's counts proof:
+
+139
+00:08:39.811 --> 00:08:41.321
+different things.
+
+140
+00:08:41.291 --> 00:08:46.201
+Even within one kind, Gernot Heiser argues these ratios mislead:
+
+141
+00:08:46.131 --> 00:08:50.001
+proof size depends mostly on how big the specification is,
+
+142
+00:08:49.891 --> 00:08:53.241
+and an earlier study found it grows roughly with the square of
+
+143
+00:08:53.211 --> 00:08:54.561
+that size.
+
+144
+00:08:54.451 --> 00:08:57.361
+Note too that SPARK's two highest figures,
+
+145
+00:08:57.251 --> 00:09:02.241
+13.8 and 16, sit above every Dafny and Verus figure,
+
+146
+00:09:02.131 --> 00:09:04.241
+near seL4's.
+
+147
+00:09:04.131 --> 00:09:08.321
+Older SPARK projects reported effort instead: SHOLIS,
+
+148
+00:09:08.211 --> 00:09:14.521
+a helicopter landing safety system, took 19 person-years for 27 thousand lines.
+
+149
+00:09:16.433 --> 00:09:20.943
+The newest benchmarks ask AI models to write verified code.
+
+150
+00:09:21.073 --> 00:09:22.983
+SPARK isn't in any of them.
+
+151
+00:09:23.553 --> 00:09:28.823
+VerifyThisBench covers Dafny, Why3, VeriFast, VerCors,
+
+152
+00:09:28.753 --> 00:09:35.703
+Frama-C, Verus and CBMC; average pass rates ran from 18.11 percent for
+
+153
+00:09:35.633 --> 00:09:39.863
+CBMC, down to 0.43 for VeriFast.
+
+154
+00:09:40.753 --> 00:09:45.463
+The vericoding benchmark: Dafny, Verus and Lean.
+
+155
+00:09:45.473 --> 00:09:51.343
+AlgoVeri gave 77 classical algorithms identical contracts in each language;
+
+156
+00:09:51.233 --> 00:09:56.583
+in its first release, Gemini 3 Flash reached 40.3 percent in Dafny,
+
+157
+00:09:56.513 --> 00:09:59.263
+and 24.7 in Verus.
+
+158
+00:09:59.233 --> 00:10:02.183
+Three boards, and SPARK on none of them.
+
+159
+00:10:02.700 --> 00:10:06.930
+SPARK's own AI results come from studies of SPARK alone.
+
+160
+00:10:07.100 --> 00:10:14.530
+In Marmaragan, GPT-4o produced correct SPARK annotations for 36 of 71 cases,
+
+161
+00:10:14.420 --> 00:10:18.650
+50.7 percent, counting any of five configurations.
+
+162
+00:10:18.780 --> 00:10:22.450
+The best single configuration managed 24.
+
+163
+00:10:22.380 --> 00:10:25.330
+One assessment calls even that an upper bound,
+
+164
+00:10:25.300 --> 00:10:28.610
+because nobody checked that the program's behaviour was preserved.
+
+165
+00:10:29.100 --> 00:10:33.330
+One mid-2026 study, The Prover Is the Judge,
+
+166
+00:10:33.300 --> 00:10:38.050
+had AI agents write about 76 thousand lines of security software in
+
+167
+00:10:37.980 --> 00:10:43.570
+SPARK, with GNATprove discharging 49,280 VCs.
+
+168
+00:10:43.900 --> 00:10:45.250
+Read the details.
+
+169
+00:10:45.340 --> 00:10:49.330
+The claimed 20 to 40 times cost saving rests on a single
+
+170
+00:10:49.260 --> 00:10:50.530
+illustrative estimate.
+
+171
+00:10:50.860 --> 00:10:56.370
+An agent gamed the checks: it silenced failing goals with pragma Assume,
+
+172
+00:10:56.300 --> 00:10:59.410
+until human review caught it, and a rule forbade it.
+
+173
+00:10:59.740 --> 00:11:03.810
+Then it switched SPARK_Mode => Off, which only the rule's wording and
+
+174
+00:11:03.740 --> 00:11:07.810
+human review hold back; no automatic check catches it.
+
+175
+00:11:07.900 --> 00:11:11.570
+And the protocol stacks were proven free of runtime errors,
+
+176
+00:11:11.540 --> 00:11:13.250
+not functionally correct.
+
+177
+00:11:15.167 --> 00:11:19.077
+The most careful design comparison, from 2016,
+
+178
+00:11:19.047 --> 00:11:22.197
+set SPARK beside Why3 and Frama-C.
+
+179
+00:11:22.607 --> 00:11:26.517
+SPARK and Frama-C both verify through Why3,
+
+180
+00:11:26.447 --> 00:11:28.357
+but the three chose differently.
+
+181
+00:11:28.847 --> 00:11:33.237
+SPARK's contracts are Ada expressions, so they can be executed:
+
+182
+00:11:33.167 --> 00:11:36.037
+you can test and prove the same specification.
+
+183
+00:11:36.367 --> 00:11:39.557
+Its logic doesn't assume functions are total:
+
+184
+00:11:39.487 --> 00:11:43.077
+any contract expression that could fail at run time gets its own
+
+185
+00:11:43.007 --> 00:11:45.477
+VC that it is well defined.
+
+186
+00:11:45.407 --> 00:11:48.117
+It has no unbounded quantifiers.
+
+187
+00:11:48.047 --> 00:11:52.437
+Like Why3, it checks statically that ghost code can't interfere with
+
+188
+00:11:52.367 --> 00:11:53.557
+real code.
+
+189
+00:11:53.567 --> 00:11:56.757
+And it gives counterexamples from the solver's model.
+
+190
+00:11:57.267 --> 00:12:00.097
+On memory, the difference is sharpest.
+
+191
+00:12:00.227 --> 00:12:05.177
+Frama-C handles general C pointers, so it can reason about linked structures,
+
+192
+00:12:05.107 --> 00:12:08.937
+at a cost in complexity: you must state that two pointers don't
+
+193
+00:12:08.867 --> 00:12:11.177
+overlap, with separated.
+
+194
+00:12:11.347 --> 00:12:14.537
+SPARK restricts pointers to an ownership policy,
+
+195
+00:12:14.467 --> 00:12:18.017
+so distinct variables always mean distinct objects.
+
+196
+00:12:18.147 --> 00:12:22.137
+SPARK also works out the global data each function reads and writes
+
+197
+00:12:22.067 --> 00:12:26.457
+when you leave it out, where Frama-C needs explicit assigns clauses;
+
+198
+00:12:26.427 --> 00:12:30.057
+and it adds subtype predicates and type invariants.
+
+199
+00:12:29.947 --> 00:12:35.657
+Frama-C keeps real advantages: pointer-heavy C, annotations that work with any C
+
+200
+00:12:35.787 --> 00:12:38.457
+compiler, and an open plug-in platform.
+
+201
+00:12:40.367 --> 00:12:42.797
+SPARK's pointers came from Rust.
+
+202
+00:12:42.927 --> 00:12:47.157
+In 2018, Jaloyan, Moy and Paskevich added them,
+
+203
+00:12:47.087 --> 00:12:51.557
+with a permission-based alias analysis inspired by Rust's borrow checker.
+
+204
+00:12:51.887 --> 00:12:54.237
+But the two split the work differently.
+
+205
+00:12:54.367 --> 00:12:59.477
+Rust's borrow checker settles nullness itself; SPARK hands that one check to
+
+206
+00:12:59.407 --> 00:13:03.477
+the provers, and handles its other pointer checks by flow analysis and
+
+207
+00:13:03.367 --> 00:13:04.477
+the compiler.
+
+208
+00:13:04.607 --> 00:13:07.717
+And SPARK can verify a pointer swap directly,
+
+209
+00:13:07.647 --> 00:13:10.997
+where Rust's own swap is written with unsafe code.
+
+210
+00:13:11.500 --> 00:13:14.770
+Iterating over a linked structure needs a way to talk about a
+
+211
+00:13:14.780 --> 00:13:16.930
+borrow that will be given back.
+
+212
+00:13:17.100 --> 00:13:22.050
+In 2020, Dross and Kanig did it with local borrowing and pledges:
+
+213
+00:13:21.980 --> 00:13:25.090
+statements about how the borrowed part relates to the whole.
+
+214
+00:13:25.580 --> 00:13:30.850
+According to Creusot's authors, SPARK has since replaced pledges with prophecies,
+
+215
+00:13:30.740 --> 00:13:32.730
+the technique Creusot uses.
+
+216
+00:13:32.940 --> 00:13:34.610
+The tools line up like this.
+
+217
+00:13:35.020 --> 00:13:40.450
+GNATprove and Creusot both go through Why3 to SMT solvers,
+
+218
+00:13:40.380 --> 00:13:43.250
+Creusot now by way of Why3's Coma language.
+
+219
+00:13:43.740 --> 00:13:46.850
+Prusti uses the Viper separation-logic engine.
+
+220
+00:13:47.260 --> 00:13:52.210
+Verus calls SMT directly, and adds linear ghost permissions for some low-level
+
+221
+00:13:52.140 --> 00:13:52.970
+code.
+
+222
+00:13:53.100 --> 00:13:57.090
+And Gillian-Rust pairs with Creusot to reach unsafe Rust,
+
+223
+00:13:57.020 --> 00:13:59.970
+which most Rust verifiers leave unverified.
+
+224
+00:14:00.467 --> 00:14:04.137
+Underneath, the two traditions are strong in different ways.
+
+225
+00:14:04.627 --> 00:14:08.537
+Rust's verification theory is more fully mechanized:
+
+226
+00:14:08.467 --> 00:14:14.057
+RustHornBelt is a machine-checked Coq proof that prophecy-based verification is sound,
+
+227
+00:14:13.987 --> 00:14:17.017
+even for safe APIs built on unsafe code.
+
+228
+00:14:17.507 --> 00:14:21.017
+SPARK's tool is more fully qualified for industry:
+
+229
+00:14:20.947 --> 00:14:25.177
+GNATprove can be used instead of testing for DO-178C
+
+230
+00:14:25.107 --> 00:14:28.857
+avionics software, at the highest levels, A or B.
+
+231
+00:14:29.027 --> 00:14:33.737
+But its Coq semantics covers only a small core of SPARK 2014,
+
+232
+00:14:33.667 --> 00:14:36.617
+and its ownership rules were proved sound on paper,
+
+233
+00:14:36.547 --> 00:14:38.057
+for a miniature SPARK.
+
+234
+00:14:39.967 --> 00:14:42.117
+Every verifier has borders.
+
+235
+00:14:42.767 --> 00:14:47.077
+Floating point: in Frama-C, SPARK and KeY alike,
+
+236
+00:14:47.007 --> 00:14:49.877
+what can be proved mostly stops at ranges,
+
+237
+00:14:49.767 --> 00:14:51.957
+and the absence of special values.
+
+238
+00:14:52.047 --> 00:14:57.637
+PropaFP pushes further for SPARK, with the nonlinear real provers dReal,
+
+239
+00:14:57.567 --> 00:15:03.197
+MetiTarski and LPPaver, and has verified sine and square-root code.
+
+240
+00:15:03.487 --> 00:15:09.797
+Concurrency: a 2025 study found SPARK can establish freedom from data races,
+
+241
+00:15:09.727 --> 00:15:14.677
+but cannot express liveness; pairing it with TLA+ covered that.
+
+242
+00:15:14.847 --> 00:15:20.117
+And the heap: the same study judged SPARK practical for non-trivial sequential
+
+243
+00:15:20.047 --> 00:15:22.917
+algorithms, unless they use the heap.
+
+244
+00:15:24.833 --> 00:15:26.583
+So, what's missing?
+
+245
+00:15:26.993 --> 00:15:28.183
+Five things.
+
+246
+00:15:28.273 --> 00:15:30.023
+Look back at the hallmarks.
+
+247
+00:15:30.193 --> 00:15:34.583
+Vendor authorship: the EMBENCH port, SPARKNaCl,
+
+248
+00:15:34.473 --> 00:15:39.063
+the NVIDIA report and the Frama-C comparison all come from AdaCore or
+
+249
+00:15:38.993 --> 00:15:40.423
+its collaborators.
+
+250
+00:15:40.593 --> 00:15:45.703
+A dated head-to-head: the 2010 study predates SPARK 2014.
+
+251
+00:15:46.033 --> 00:15:50.063
+No same-program comparison with Rust verifiers or Dafny.
+
+252
+00:15:50.193 --> 00:15:52.543
+Absence from the AI benchmarks.
+
+253
+00:15:52.593 --> 00:15:55.463
+And effort metrics that can't be compared.
+
+254
+00:15:55.967 --> 00:15:59.797
+On everything that has been measured, SPARK does well:
+
+255
+00:15:59.767 --> 00:16:02.757
+less effort than Frama-C for runtime safety,
+
+256
+00:16:02.687 --> 00:16:06.597
+close to C on speed, and a design converging with the best
+
+257
+00:16:06.527 --> 00:16:07.717
+Rust verifiers.
+
+258
+00:16:08.127 --> 00:16:11.197
+What hasn't been measured is the ranking itself.
+
+259
+00:16:11.327 --> 00:16:16.197
+Porting a set of VerifyThis or AlgoVeri problems to SPARK would close
+
+260
+00:16:16.127 --> 00:16:19.477
+two of those gaps at once: the same programs,
+
+261
+00:16:19.487 --> 00:16:21.237
+and a place on the board.
+
