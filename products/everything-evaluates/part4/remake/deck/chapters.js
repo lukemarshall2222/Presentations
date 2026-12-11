@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open and refresher","t":0},{"name":"Characters, strings and slices","t":123.47},{"name":"Less to write","t":310.93},{"name":"Naming and matching","t":496.4},{"name":"Functions without names, and namespaces","t":816.37},{"name":"Wrap-up","t":1070}];

@@ -1,0 +1,1558 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.590
+Here's a function that counts the entries in a list.
+
+2
+00:00:03.400 --> 00:00:06.350
+And here it is again, saying exactly the same thing,
+
+3
+00:00:06.720 --> 00:00:07.390
+in fewer words.
+
+4
+00:00:08.280 --> 00:00:10.510
+Or take a function that adds one to a number.
+
+5
+00:00:11.240 --> 00:00:13.630
+You can write it with a keyword and a parameter name,
+
+6
+00:00:14.280 --> 00:00:16.550
+or with nothing but a centred dot in parentheses.
+
+7
+00:00:17.800 --> 00:00:19.870
+This video is about that kind of shorthand:
+
+8
+00:00:20.880 --> 00:00:24.430
+what Lean lets you leave out, and when it's worth leaving out.
+
+9
+00:00:25.080 --> 00:00:28.830
+And it starts with text, because strings have a trick of their
+
+10
+00:00:29.000 --> 00:00:29.150
+own.
+
+11
+00:00:30.033 --> 00:00:32.023
+First, a quick refresher on the basics.
+
+12
+00:00:32.993 --> 00:00:35.063
+In Lean, a program is an expression,
+
+13
+00:00:35.873 --> 00:00:37.783
+and running it means evaluating it.
+
+14
+00:00:38.353 --> 00:00:41.543
+Hash-eval one plus two, and Lean answers three.
+
+15
+00:00:42.353 --> 00:00:44.023
+You give things names with def.
+
+16
+00:00:44.833 --> 00:00:45.543
+Here's add-one.
+
+17
+00:00:46.513 --> 00:00:48.343
+It takes a Nat, a natural number,
+
+18
+00:00:48.913 --> 00:00:50.583
+and returns that number plus one.
+
+19
+00:00:51.153 --> 00:00:53.223
+So its type is Nat arrow Nat.
+
+20
+00:00:53.953 --> 00:00:55.863
+Think of it as a machine with one slot.
+
+21
+00:00:56.513 --> 00:00:58.503
+Put in seven, and out comes eight.
+
+22
+00:00:59.500 --> 00:01:00.770
+Data is built from constructors.
+
+23
+00:01:01.980 --> 00:01:04.050
+A point is a box made by Point-dot-mk,
+
+24
+00:01:05.500 --> 00:01:06.770
+holding an x and a y.
+
+25
+00:01:07.660 --> 00:01:11.770
+You take values apart with match, which checks which constructor built a
+
+26
+00:01:11.860 --> 00:01:13.370
+value and names what's inside.
+
+27
+00:01:14.220 --> 00:01:16.210
+A list is a chain of cons cells,
+
+28
+00:01:16.460 --> 00:01:17.090
+ending in nil.
+
+29
+00:01:17.900 --> 00:01:20.050
+Square brackets write the whole chain at once,
+
+30
+00:01:20.500 --> 00:01:22.770
+and a double colon adds one entry to the front.
+
+31
+00:01:23.820 --> 00:01:26.690
+An argument in curly braces, like alpha here,
+
+32
+00:01:26.940 --> 00:01:30.290
+is implicit: Lean works it out from the other arguments,
+
+33
+00:01:30.380 --> 00:01:31.570
+so you never pass it yourself.
+
+34
+00:01:32.620 --> 00:01:34.770
+And two small types do a lot of work.
+
+35
+00:01:35.340 --> 00:01:38.050
+An Option holds either some value, or none.
+
+36
+00:01:38.540 --> 00:01:40.690
+A pair holds two values at once.
+
+37
+00:01:41.500 --> 00:01:42.530
+So here's the plan.
+
+38
+00:01:43.260 --> 00:01:46.930
+First, strings, and a clever way to cut them without copying.
+
+39
+00:01:47.820 --> 00:01:50.450
+Then, the parts of a definition you can leave out,
+
+40
+00:01:50.900 --> 00:01:51.810
+and the parts you shouldn't.
+
+41
+00:01:52.540 --> 00:01:56.290
+Then, naming things along the way, and matching on more than one
+
+42
+00:01:56.380 --> 00:01:56.930
+thing at once.
+
+43
+00:01:57.660 --> 00:02:00.410
+And finally, functions with no name at all,
+
+44
+00:02:00.780 --> 00:02:02.050
+and names that live in namespaces.
+
+45
+00:02:05.067 --> 00:02:06.897
+In Lean, text is Unicode.
+
+46
+00:02:07.867 --> 00:02:11.217
+A single character is a Char, written in single quotes.
+
+47
+00:02:12.027 --> 00:02:13.777
+A string is a sequence of characters,
+
+48
+00:02:14.507 --> 00:02:15.377
+written in double quotes.
+
+49
+00:02:16.107 --> 00:02:18.977
+Two plus signs join two strings: Hello,
+
+50
+00:02:19.387 --> 00:02:21.697
+plus world, gives Hello, world.
+
+51
+00:02:22.427 --> 00:02:25.457
+And String-dot-push adds one character to the end.
+
+52
+00:02:26.267 --> 00:02:27.857
+Like any function in the String namespace,
+
+53
+00:02:28.587 --> 00:02:29.617
+you can call it with a dot,
+
+54
+00:02:30.027 --> 00:02:33.057
+straight from the string itself: Hello, dot push,
+
+55
+00:02:33.587 --> 00:02:34.337
+exclamation mark.
+
+56
+00:02:35.333 --> 00:02:37.803
+Under the hood, a string is stored as bytes,
+
+57
+00:02:38.413 --> 00:02:39.803
+in the encoding called U-T-F-eight.
+
+58
+00:02:41.413 --> 00:02:43.083
+Most letters take one byte each.
+
+59
+00:02:43.653 --> 00:02:45.083
+A Greek alpha takes two.
+
+60
+00:02:45.733 --> 00:02:48.123
+So the bytes don't line up neatly with the characters.
+
+61
+00:02:48.693 --> 00:02:51.003
+And because Lean never changes a value in place,
+
+62
+00:02:51.653 --> 00:02:55.243
+removing even one character from the front would mean copying all the
+
+63
+00:02:55.333 --> 00:02:56.283
+rest into a new string.
+
+64
+00:02:57.213 --> 00:02:59.443
+So many string operations do something cheaper.
+
+65
+00:03:00.133 --> 00:03:03.323
+They return a slice: a window onto the original string,
+
+66
+00:03:03.773 --> 00:03:04.923
+with a start and an end.
+
+67
+00:03:05.573 --> 00:03:06.883
+The bytes never move.
+
+68
+00:03:07.900 --> 00:03:11.010
+Here's a slice at work, on the words small tortoiseshell.
+
+69
+00:03:12.300 --> 00:03:13.970
+Drop six characters from the front.
+
+70
+00:03:14.860 --> 00:03:16.370
+Lean doesn't build a new string.
+
+71
+00:03:17.100 --> 00:03:20.010
+It slides the left edge of a window six places to the
+
+72
+00:03:19.980 --> 00:03:22.090
+right, and the result is a String-dot-Slice.
+
+73
+00:03:23.660 --> 00:03:25.170
+Now drop five from the end.
+
+74
+00:03:25.900 --> 00:03:27.250
+The right edge slides in.
+
+75
+00:03:27.740 --> 00:03:31.970
+The window shows tortoise, and still, not one character has been copied.
+
+76
+00:03:32.780 --> 00:03:35.730
+Only at the very end does copy lift what's in the window
+
+77
+00:03:35.980 --> 00:03:37.810
+out, as a real string of its own.
+
+78
+00:03:38.540 --> 00:03:41.650
+One copy, at the end, instead of one at every step.
+
+79
+00:03:42.700 --> 00:03:48.290
+Functions like drop-While and drop-End-While keep removing characters for as long as
+
+80
+00:03:48.260 --> 00:03:48.850
+a pattern matches.
+
+81
+00:03:49.820 --> 00:03:51.490
+The pattern can be one of three things.
+
+82
+00:03:52.380 --> 00:03:52.690
+A character.
+
+83
+00:03:53.660 --> 00:03:56.130
+Drop the letter l from the end of red admiral,
+
+84
+00:03:56.860 --> 00:03:58.050
+and you get red admira.
+
+85
+00:03:59.100 --> 00:04:03.290
+Notice there are no quotation marks: Lean shows slices without them.
+
+86
+00:04:03.900 --> 00:04:04.690
+A string.
+
+87
+00:04:05.340 --> 00:04:07.410
+Drop the word the, and a space,
+
+88
+00:04:07.660 --> 00:04:09.010
+from the front of the the butterfly,
+
+89
+00:04:09.900 --> 00:04:11.810
+and both copies go, leaving butterfly.
+
+90
+00:04:13.100 --> 00:04:14.930
+Only complete matches are removed.
+
+91
+00:04:15.500 --> 00:04:19.170
+In gray grayling, the first gray and its space go.
+
+92
+00:04:19.540 --> 00:04:21.570
+The second gray is followed by an l,
+
+93
+00:04:21.820 --> 00:04:23.250
+not a space, so it stays.
+
+94
+00:04:24.300 --> 00:04:27.730
+Or a test: a function that answers true or false.
+
+95
+00:04:28.380 --> 00:04:33.090
+Char-dot-is-Alpha is true for letters, so dropping from the end stops at
+
+96
+00:04:33.060 --> 00:04:35.490
+the space, and red, with its space,
+
+97
+00:04:35.740 --> 00:04:36.290
+is left.
+
+98
+00:04:37.033 --> 00:04:39.503
+Two error messages are worth learning to read here.
+
+99
+00:04:40.313 --> 00:04:43.583
+Leave the pattern out, and Lean says it doesn't know how to
+
+100
+00:04:43.593 --> 00:04:45.983
+synthesize an implicit argument called rho.
+
+101
+00:04:46.793 --> 00:04:49.343
+In plain words: you didn't say what to drop,
+
+102
+00:04:49.833 --> 00:04:52.303
+so Lean can't tell which kind of pattern you meant.
+
+103
+00:04:53.193 --> 00:04:56.623
+Pass something that isn't a pattern, like a list holding the number
+
+104
+00:04:56.793 --> 00:05:00.983
+twelve, and Lean says it failed to synthesize a backward pattern for
+
+105
+00:05:01.033 --> 00:05:01.183
+it.
+
+106
+00:05:01.753 --> 00:05:04.383
+It has no way to search text for a list of numbers.
+
+107
+00:05:05.113 --> 00:05:06.783
+The fix is the same both times:
+
+108
+00:05:07.553 --> 00:05:09.983
+give it a character, a string, or a test.
+
+109
+00:05:12.533 --> 00:05:15.083
+Start with the parts of a definition you can leave out.
+
+110
+00:05:15.813 --> 00:05:18.523
+Here's length, with its type argument, alpha,
+
+111
+00:05:19.013 --> 00:05:20.923
+in curly braces, so it's implicit.
+
+112
+00:05:21.653 --> 00:05:23.163
+You don't even have to declare alpha.
+
+113
+00:05:23.733 --> 00:05:24.363
+Just use it.
+
+114
+00:05:24.933 --> 00:05:27.283
+When Lean meets a name it doesn't know in a type,
+
+115
+00:05:27.613 --> 00:05:31.163
+like this alpha, it adds it as an implicit argument for you,
+
+116
+00:05:31.493 --> 00:05:31.643
+automatically.
+
+117
+00:05:32.693 --> 00:05:34.443
+For definitions with lots of type arguments,
+
+118
+00:05:35.093 --> 00:05:36.683
+that saves a great deal of writing.
+
+119
+00:05:37.733 --> 00:05:41.323
+Notice that xs, the list, is used only once:
+
+120
+00:05:42.013 --> 00:05:43.163
+it's handed straight to match.
+
+121
+00:05:43.973 --> 00:05:46.123
+When that happens, you can skip naming it.
+
+122
+00:05:46.613 --> 00:05:48.203
+Move its type to the right of the colon,
+
+123
+00:05:48.773 --> 00:05:52.043
+so length's type reads List alpha arrow Nat.
+
+124
+00:05:52.853 --> 00:05:55.963
+Then write the match arms directly, in place of the colon-equals.
+
+125
+00:05:57.253 --> 00:05:58.763
+Three versions, one function.
+
+126
+00:05:59.653 --> 00:06:01.403
+The last one says only what matters:
+
+127
+00:06:02.133 --> 00:06:03.403
+what to do with an empty list,
+
+128
+00:06:03.853 --> 00:06:06.123
+and what to do with an entry followed by the rest.
+
+129
+00:06:07.267 --> 00:06:09.497
+The same style works with several arguments:
+
+130
+00:06:10.227 --> 00:06:11.737
+separate the patterns with commas.
+
+131
+00:06:12.867 --> 00:06:14.697
+drop takes a number and a list,
+
+132
+00:06:15.187 --> 00:06:17.177
+and removes that many entries from the front.
+
+133
+00:06:18.467 --> 00:06:21.097
+Zero and any list: give back the list.
+
+134
+00:06:22.067 --> 00:06:24.217
+Anything and an empty list: empty.
+
+135
+00:06:24.787 --> 00:06:29.097
+A successor and a non-empty list: drop one fewer from the rest.
+
+136
+00:06:29.827 --> 00:06:32.457
+Drop two from one, two, three, four,
+
+137
+00:06:32.707 --> 00:06:34.217
+and you get three, four.
+
+138
+00:06:34.787 --> 00:06:36.617
+You can also mix the two styles:
+
+139
+00:06:37.187 --> 00:06:40.297
+name some arguments before the colon, and match on the rest.
+
+140
+00:06:41.107 --> 00:06:43.737
+from-Option takes a default, then an Option.
+
+141
+00:06:44.067 --> 00:06:46.297
+It's in the standard library as Option-dot-get-D.
+
+142
+00:06:48.147 --> 00:06:49.657
+Some salmonberry gives salmonberry.
+
+143
+00:06:50.867 --> 00:06:53.177
+None gives the default, the empty string.
+
+144
+00:06:54.000 --> 00:06:55.950
+Lean can often work types out for itself,
+
+145
+00:06:56.640 --> 00:06:59.670
+so you can leave them off, on def and on let alike.
+
+146
+00:07:00.560 --> 00:07:03.510
+As a rule of thumb: literal values usually work.
+
+147
+00:07:04.560 --> 00:07:06.710
+Fourteen, on its own, is a Nat.
+
+148
+00:07:07.600 --> 00:07:09.030
+Return types often work.
+
+149
+00:07:09.680 --> 00:07:12.950
+Give id's argument a type, and Lean works out that it returns
+
+150
+00:07:13.320 --> 00:07:13.910
+the same type.
+
+151
+00:07:14.640 --> 00:07:16.550
+But parameters usually need their types.
+
+152
+00:07:17.360 --> 00:07:20.550
+Leave x's type off, and Lean fails to infer it.
+
+153
+00:07:21.120 --> 00:07:22.790
+And even when Lean does find a type,
+
+154
+00:07:23.200 --> 00:07:24.430
+it may not be the one you meant.
+
+155
+00:07:25.200 --> 00:07:27.190
+Fourteen could just as well have been an Int.
+
+156
+00:07:27.840 --> 00:07:30.350
+Lean picked Nat, because nothing said otherwise.
+
+157
+00:07:31.467 --> 00:07:33.137
+So how much should you leave out?
+
+158
+00:07:33.947 --> 00:07:36.897
+Generally, err on the side of too many type annotations,
+
+159
+00:07:37.787 --> 00:07:38.417
+not too few.
+
+160
+00:07:39.147 --> 00:07:40.417
+They tell a reader what you meant,
+
+161
+00:07:40.987 --> 00:07:42.257
+without making them ask Lean.
+
+162
+00:07:43.067 --> 00:07:45.697
+They make errors show up where the mistake really is.
+
+163
+00:07:46.347 --> 00:07:49.417
+They help you write the program: the type is a specification,
+
+164
+00:07:50.507 --> 00:07:52.577
+and Lean checks you against it as you go.
+
+165
+00:07:53.227 --> 00:07:55.297
+And inference is only best effort.
+
+166
+00:07:56.147 --> 00:07:59.977
+Lean's types are so expressive that there's often no single best type
+
+167
+00:08:00.027 --> 00:08:00.337
+to find.
+
+168
+00:08:01.227 --> 00:08:03.297
+Leave every type off unzip, for example,
+
+169
+00:08:04.107 --> 00:08:06.417
+and Lean complains that a pattern contains metavariables:
+
+170
+00:08:07.787 --> 00:08:09.217
+unknown parts it couldn't fill in.
+
+171
+00:08:09.867 --> 00:08:11.617
+When a message says failed to infer,
+
+172
+00:08:12.307 --> 00:08:15.697
+or mentions a metavariable, that's your cue to add a type.
+
+173
+00:08:18.000 --> 00:08:19.430
+Now, naming things.
+
+174
+00:08:20.400 --> 00:08:24.590
+Here's unzip: it turns a list of pairs into a pair of
+
+175
+00:08:24.560 --> 00:08:24.710
+lists.
+
+176
+00:08:25.600 --> 00:08:27.670
+For a pair x, y at the front,
+
+177
+00:08:28.440 --> 00:08:30.310
+put x on the front of the first list,
+
+178
+00:08:30.800 --> 00:08:32.150
+and y on the front of the second.
+
+179
+00:08:33.040 --> 00:08:36.390
+But look closely: it unzips the rest of the list twice,
+
+180
+00:08:37.120 --> 00:08:37.990
+once for each half.
+
+181
+00:08:38.720 --> 00:08:40.790
+And each of those calls does the same again,
+
+182
+00:08:41.360 --> 00:08:41.990
+all the way down.
+
+183
+00:08:42.800 --> 00:08:45.030
+With three pairs, that's fifteen calls.
+
+184
+00:08:46.000 --> 00:08:47.910
+Every extra pair doubles the count.
+
+185
+00:08:48.720 --> 00:08:51.190
+Ten pairs would mean over two thousand calls,
+
+186
+00:08:51.800 --> 00:08:53.070
+for a job that needs eleven.
+
+187
+00:08:54.267 --> 00:08:56.017
+The fix is to name the result.
+
+188
+00:08:56.987 --> 00:08:59.937
+let gives a name to a value inside a definition.
+
+189
+00:09:00.667 --> 00:09:04.337
+Here, unzipped is the result of unzipping the rest of the list,
+
+190
+00:09:05.067 --> 00:09:06.737
+computed once, and then used twice.
+
+191
+00:09:07.627 --> 00:09:10.257
+Now three pairs take four calls, not fifteen.
+
+192
+00:09:11.307 --> 00:09:13.617
+Naming a value is also saving it.
+
+193
+00:09:14.267 --> 00:09:17.897
+One layout rule: the expression that uses the name goes on the
+
+194
+00:09:17.867 --> 00:09:20.897
+next line, starting no further right than the word let.
+
+195
+00:09:21.467 --> 00:09:23.057
+Or, to keep it all on one line,
+
+196
+00:09:23.547 --> 00:09:24.817
+separate the two with a semicolon.
+
+197
+00:09:26.267 --> 00:09:28.297
+let can also take a value apart.
+
+198
+00:09:29.227 --> 00:09:32.977
+The result here is a pair, so instead of one name and
+
+199
+00:09:33.067 --> 00:09:36.497
+two accessor calls, you can match it straight away against a pair
+
+200
+00:09:36.667 --> 00:09:38.657
+pattern, xs and ys.
+
+201
+00:09:39.707 --> 00:09:44.017
+Unzip one-a, two-b, three-c, and you get the numbers in one list
+
+202
+00:09:44.347 --> 00:09:45.377
+and the letters in the other.
+
+203
+00:09:46.187 --> 00:09:49.297
+This only works when one pattern covers every possible value.
+
+204
+00:09:50.107 --> 00:09:53.697
+A pair has just one constructor, so a single pattern is enough.
+
+205
+00:09:54.427 --> 00:09:56.097
+A list could be empty or not,
+
+206
+00:09:56.587 --> 00:09:58.257
+so a single pattern won't do.
+
+207
+00:09:59.167 --> 00:10:03.877
+One difference from def: a local definition that calls itself has to
+
+208
+00:10:03.927 --> 00:10:05.637
+say so, with let rec.
+
+209
+00:10:06.447 --> 00:10:07.117
+Here's reverse.
+
+210
+00:10:07.807 --> 00:10:09.957
+It uses a helper that walks down the list,
+
+211
+00:10:10.567 --> 00:10:12.837
+moving one entry at a time onto a second list,
+
+212
+00:10:13.327 --> 00:10:13.877
+called so-far.
+
+213
+00:10:15.087 --> 00:10:18.757
+Start with one, two, three, and nothing so far.
+
+214
+00:10:19.567 --> 00:10:20.357
+One moves over.
+
+215
+00:10:20.927 --> 00:10:22.597
+Then two lands on top of it.
+
+216
+00:10:23.007 --> 00:10:23.477
+Then three.
+
+217
+00:10:24.287 --> 00:10:27.317
+When the input runs out, so-far holds the list reversed:
+
+218
+00:10:28.287 --> 00:10:29.477
+three, two, one.
+
+219
+00:10:30.127 --> 00:10:33.477
+Without the word rec, helper wouldn't be allowed to refer to itself.
+
+220
+00:10:34.700 --> 00:10:36.850
+match can inspect several values at once,
+
+221
+00:10:37.100 --> 00:10:40.930
+too: list them with commas, and write the patterns the same way.
+
+222
+00:10:41.500 --> 00:10:43.330
+Here's drop again, written that way.
+
+223
+00:10:43.900 --> 00:10:45.530
+It looks like matching on a pair,
+
+224
+00:10:45.980 --> 00:10:47.130
+but there's a real difference.
+
+225
+00:10:47.900 --> 00:10:50.930
+Here's a function that checks whether two lists have the same length,
+
+226
+00:10:51.500 --> 00:10:53.890
+written by matching on the pair of xs and ys.
+
+227
+00:10:54.780 --> 00:10:57.890
+Lean rejects it: it can't show that the function finishes.
+
+228
+00:10:58.940 --> 00:11:02.530
+Wrapped in a pair, the link between xs and the shorter list,
+
+229
+00:11:02.780 --> 00:11:04.770
+xs-prime, is hidden from it.
+
+230
+00:11:05.340 --> 00:11:09.650
+Match on xs comma ys instead, and Lean keeps track of each
+
+231
+00:11:09.740 --> 00:11:11.010
+value and its own pattern.
+
+232
+00:11:11.740 --> 00:11:14.770
+It can see both lists shrinking, and it accepts the definition.
+
+233
+00:11:16.167 --> 00:11:19.037
+Numbers can be matched with ordinary numerals and plus,
+
+234
+00:11:19.767 --> 00:11:21.837
+just as lists can be matched with square brackets.
+
+235
+00:11:22.727 --> 00:11:25.517
+Here's even, written with zero and successor.
+
+236
+00:11:26.487 --> 00:11:29.197
+And here it is with zero, and n plus one.
+
+237
+00:11:29.927 --> 00:11:34.157
+Behind the scenes, n plus one means one successor wrapped around n.
+
+238
+00:11:34.887 --> 00:11:36.717
+n plus two means two of them.
+
+239
+00:11:37.287 --> 00:11:39.437
+Lean turns this notation back into successors.
+
+240
+00:11:40.487 --> 00:11:43.517
+So halve, which divides by two and drops the remainder,
+
+241
+00:11:44.247 --> 00:11:47.277
+reads naturally: zero and one both give zero,
+
+242
+00:11:48.007 --> 00:11:49.997
+and n plus two gives half of n,
+
+243
+00:11:50.367 --> 00:11:50.717
+plus one.
+
+244
+00:11:51.767 --> 00:11:52.717
+Here's halve again.
+
+245
+00:11:53.207 --> 00:11:55.677
+Your turn: what is halve of five?
+
+246
+00:12:00.283 --> 00:12:04.673
+Five is three plus two, so halve five is halve three,
+
+247
+00:12:05.243 --> 00:12:05.633
+plus one.
+
+248
+00:12:06.803 --> 00:12:10.753
+Three is one plus two, so that's halve one plus one,
+
+249
+00:12:11.163 --> 00:12:11.473
+plus one.
+
+250
+00:12:12.483 --> 00:12:15.633
+Halve one is zero, so the answer is two.
+
+251
+00:12:16.043 --> 00:12:19.873
+And remember, halve n plus one means halve of n,
+
+252
+00:12:20.203 --> 00:12:24.313
+then plus one: a function call binds more tightly than plus.
+
+253
+00:12:25.500 --> 00:12:25.970
+One catch.
+
+254
+00:12:26.700 --> 00:12:30.610
+Addition is commutative, so you might write two plus n instead.
+
+255
+00:12:31.660 --> 00:12:32.690
+Lean rejects it.
+
+256
+00:12:33.180 --> 00:12:37.330
+The message says n only occurs in positions that are inaccessible to
+
+257
+00:12:37.420 --> 00:12:37.930
+pattern matching.
+
+258
+00:12:38.620 --> 00:12:40.650
+The plus in a pattern isn't really addition.
+
+259
+00:12:41.380 --> 00:12:44.490
+It's a way of writing successors, and the number of them has
+
+260
+00:12:44.540 --> 00:12:46.050
+to be the literal on the right.
+
+261
+00:12:46.740 --> 00:12:50.770
+With n plus two, Lean peels off two successors and finds n.
+
+262
+00:12:51.540 --> 00:12:54.050
+With two plus n, there's nothing it can peel.
+
+263
+00:12:55.100 --> 00:12:57.090
+Last in this group: if let.
+
+264
+00:12:57.980 --> 00:13:00.450
+Here's a type for a few pieces of formatted text:
+
+265
+00:13:01.340 --> 00:13:04.130
+a line break, a plain string, emphasis,
+
+266
+00:13:04.660 --> 00:13:05.690
+or strong emphasis.
+
+267
+00:13:06.620 --> 00:13:08.930
+Suppose you only care whether it's a plain string.
+
+268
+00:13:09.740 --> 00:13:11.730
+With match, you write the case you want,
+
+269
+00:13:12.140 --> 00:13:13.810
+and an underscore to catch all the rest.
+
+270
+00:13:14.940 --> 00:13:17.130
+if let says the same thing more directly:
+
+271
+00:13:18.060 --> 00:13:21.970
+if this value is an Inline-dot-string, call its contents s,
+
+272
+00:13:22.300 --> 00:13:23.410
+and return some s.
+
+273
+00:13:23.980 --> 00:13:24.930
+Otherwise, none.
+
+274
+00:13:25.740 --> 00:13:27.010
+It's like a let with a pattern,
+
+275
+00:13:27.740 --> 00:13:30.850
+but because there's an else, the pattern doesn't have to cover every
+
+276
+00:13:31.220 --> 00:13:31.370
+case.
+
+277
+00:13:31.980 --> 00:13:33.570
+A string gives some of its text.
+
+278
+00:13:34.220 --> 00:13:35.490
+A line break gives none.
+
+279
+00:13:37.967 --> 00:13:39.317
+Functions don't need names.
+
+280
+00:13:40.127 --> 00:13:42.757
+Write fun, a parameter, a double arrow,
+
+281
+00:13:43.087 --> 00:13:45.757
+and the body, and you have a function as an expression:
+
+282
+00:13:46.447 --> 00:13:48.517
+fun x, to x plus one.
+
+283
+00:13:49.247 --> 00:13:51.717
+Lean says its type is Nat arrow Nat.
+
+284
+00:13:52.527 --> 00:13:55.397
+Parameter types go in parentheses, just as with def,
+
+285
+00:13:55.967 --> 00:13:57.717
+and implicit ones in curly braces.
+
+286
+00:13:58.607 --> 00:14:02.357
+These are called lambda expressions, after the Greek letter lambda that mathematicians
+
+287
+00:14:03.007 --> 00:14:03.557
+use for them.
+
+288
+00:14:04.167 --> 00:14:07.797
+Lean accepts the lambda too, but fun is what you'll usually see.
+
+289
+00:14:08.767 --> 00:14:12.037
+fun can take match arms directly, the same way def can.
+
+290
+00:14:12.847 --> 00:14:14.997
+This one returns the predecessor of a number,
+
+291
+00:14:15.487 --> 00:14:16.117
+if there is one.
+
+292
+00:14:16.767 --> 00:14:20.117
+Ask Lean for its type, and it echoes the function back with
+
+293
+00:14:20.087 --> 00:14:21.877
+a named argument and a match expression.
+
+294
+00:14:23.007 --> 00:14:26.397
+Much of Lean's shorthand expands into simpler forms like this,
+
+295
+00:14:26.847 --> 00:14:28.837
+and sometimes the expansion shows through.
+
+296
+00:14:29.647 --> 00:14:32.677
+It also means any def can be written as a name for
+
+297
+00:14:32.687 --> 00:14:32.997
+a fun.
+
+298
+00:14:33.727 --> 00:14:36.677
+Here, double is defined as a fun with two arms.
+
+299
+00:14:37.567 --> 00:14:39.077
+Double twenty-one is forty-two.
+
+300
+00:14:40.533 --> 00:14:43.563
+For tiny functions, even fun is a lot of ceremony.
+
+301
+00:14:44.533 --> 00:14:46.683
+In fun x, to x plus one,
+
+302
+00:14:47.253 --> 00:14:50.603
+six characters introduce the function, and the body is just three.
+
+303
+00:14:51.333 --> 00:14:52.443
+So Lean has a shorthand.
+
+304
+00:14:53.333 --> 00:14:56.203
+A centred dot inside parentheses stands for the parameter,
+
+305
+00:14:56.893 --> 00:14:58.363
+and the parentheses mark the body.
+
+306
+00:14:59.093 --> 00:15:02.123
+Open paren, dot, plus one, close paren:
+
+307
+00:15:02.813 --> 00:15:03.403
+the same function.
+
+308
+00:15:04.293 --> 00:15:06.123
+Both kinds apply like any other function.
+
+309
+00:15:06.933 --> 00:15:09.723
+fun x, to x plus x, applied to five,
+
+310
+00:15:10.293 --> 00:15:10.603
+is ten.
+
+311
+00:15:11.333 --> 00:15:13.323
+And dot times two, applied to five,
+
+312
+00:15:13.813 --> 00:15:14.563
+is ten as well.
+
+313
+00:15:15.500 --> 00:15:19.090
+The dot makes a function out of the nearest parentheses around it.
+
+314
+00:15:19.580 --> 00:15:22.530
+So in open paren, dot plus five,
+
+315
+00:15:23.180 --> 00:15:26.450
+comma three, close paren, the whole thing is the function:
+
+316
+00:15:27.340 --> 00:15:29.170
+it takes a number, and returns a pair.
+
+317
+00:15:29.980 --> 00:15:32.770
+Put one more pair of parentheses around dot plus five,
+
+318
+00:15:33.340 --> 00:15:35.090
+and now it's a pair: a function,
+
+319
+00:15:35.620 --> 00:15:36.370
+and the number three.
+
+320
+00:15:37.180 --> 00:15:40.210
+With several dots, they become parameters from left to right.
+
+321
+00:15:40.940 --> 00:15:43.010
+Two dots, applied to one and two:
+
+322
+00:15:43.660 --> 00:15:46.370
+the first dot takes one, the second takes two,
+
+323
+00:15:46.860 --> 00:15:48.370
+giving the pair one, two.
+
+324
+00:15:49.433 --> 00:15:51.503
+Every name in Lean lives in a namespace,
+
+325
+00:15:52.473 --> 00:15:53.343
+written with a dot.
+
+326
+00:15:54.153 --> 00:15:58.863
+List-dot-map and Array-dot-map are different names, so they never clash.
+
+327
+00:15:59.753 --> 00:16:01.743
+You can define a name straight into a namespace.
+
+328
+00:16:02.793 --> 00:16:06.703
+Nat-dot-double lives in Nat, and because Nat is also a type,
+
+329
+00:16:07.193 --> 00:16:09.103
+you can call it with a dot from any Nat:
+
+330
+00:16:09.753 --> 00:16:11.503
+four, dot double, is eight.
+
+331
+00:16:12.313 --> 00:16:15.583
+Or put a run of definitions between namespace and end.
+
+332
+00:16:16.313 --> 00:16:19.343
+Here, triple and quadruple both land in New-Namespace,
+
+333
+00:16:20.473 --> 00:16:22.063
+and their full names carry its prefix.
+
+334
+00:16:23.033 --> 00:16:25.423
+To use them without the prefix, open the namespace.
+
+335
+00:16:26.553 --> 00:16:30.063
+Open, then in, does it for a single expression or command.
+
+336
+00:16:30.953 --> 00:16:33.263
+Open on its own does it for the rest of the file.
+
+337
+00:16:34.400 --> 00:16:36.470
+Structures can be built without field names,
+
+338
+00:16:36.720 --> 00:16:36.870
+too.
+
+339
+00:16:37.680 --> 00:16:40.230
+Write the values in angle brackets, in order,
+
+340
+00:16:40.640 --> 00:16:42.390
+and Lean passes them to the constructor.
+
+341
+00:16:43.280 --> 00:16:46.630
+Careful: these aren't the less-than and greater-than signs.
+
+342
+00:16:47.360 --> 00:16:51.350
+They're different characters, typed with a backslash before less-than and greater-than.
+
+343
+00:16:52.400 --> 00:16:56.510
+Like the curly-brace notation, this needs Lean to know which structure you
+
+344
+00:16:56.480 --> 00:16:56.630
+mean.
+
+345
+00:16:57.440 --> 00:17:00.230
+On its own, angle brackets one, two fails:
+
+346
+00:17:01.000 --> 00:17:02.670
+the expected type couldn't be determined.
+
+347
+00:17:03.760 --> 00:17:06.710
+Say it's a Point, and you get the point with x one
+
+348
+00:17:06.960 --> 00:17:07.670
+and y two.
+
+349
+00:17:08.733 --> 00:17:10.803
+Last shorthand: string interpolation.
+
+350
+00:17:12.093 --> 00:17:13.923
+Put s-bang in front of a string,
+
+351
+00:17:14.613 --> 00:17:18.323
+and any expression in curly braces inside it is replaced by its
+
+352
+00:17:18.333 --> 00:17:20.643
+value, much like f-strings in Python.
+
+353
+00:17:21.533 --> 00:17:22.803
+Three fives is fifteen.
+
+354
+00:17:23.853 --> 00:17:25.603
+But not every value can go in.
+
+355
+00:17:26.253 --> 00:17:28.323
+Put the function triple itself in the hole,
+
+356
+00:17:28.653 --> 00:17:33.043
+without its argument, and Lean fails to synthesize a To-String instance for
+
+357
+00:17:33.053 --> 00:17:33.843
+Nat arrow Nat.
+
+358
+00:17:34.813 --> 00:17:37.883
+Lean keeps a lookup table of how to turn each type into
+
+359
+00:17:37.933 --> 00:17:38.083
+text.
+
+360
+00:17:39.133 --> 00:17:41.123
+Numbers, strings and floats are in it.
+
+361
+00:17:41.613 --> 00:17:45.523
+Functions aren't: there's no standard way to write a function down as
+
+362
+00:17:45.533 --> 00:17:45.683
+text.
+
+363
+00:17:46.453 --> 00:17:48.963
+It's the same reason hash-eval can't show you a function.
+
+364
+00:17:51.600 --> 00:17:52.710
+So, to sum up.
+
+365
+00:17:52.880 --> 00:17:58.470
+In Lean, computing is evaluating: you replace pieces of an expression with
+
+366
+00:17:58.480 --> 00:18:02.150
+their values, step by step, until only a value is left.
+
+367
+00:18:02.800 --> 00:18:05.590
+Names never change; they're labels for values.
+
+368
+00:18:06.480 --> 00:18:08.790
+Every function takes exactly one argument.
+
+369
+00:18:09.600 --> 00:18:12.470
+Several arguments means a function that returns a function.
+
+370
+00:18:13.360 --> 00:18:14.790
+Every expression has a type.
+
+371
+00:18:15.440 --> 00:18:17.830
+Write most of them down: they say what you meant,
+
+372
+00:18:18.240 --> 00:18:19.270
+and Lean checks them.
+
+373
+00:18:19.840 --> 00:18:23.110
+New types are built from constructors, which only hold data,
+
+374
+00:18:23.680 --> 00:18:25.670
+and pattern matching takes them apart again.
+
+375
+00:18:26.240 --> 00:18:31.430
+Strings are stored as U-T-F-eight, and slices let you cut them without
+
+376
+00:18:31.520 --> 00:18:31.670
+copying.
+
+377
+00:18:32.520 --> 00:18:36.870
+And every recursive function must finish, which Lean checks by making sure
+
+378
+00:18:37.120 --> 00:18:38.790
+each call works on something smaller.
+
+379
+00:18:40.000 --> 00:18:42.350
+Notice the thread that runs through all of it.
+
+380
+00:18:42.880 --> 00:18:45.030
+The way you write a value, some two,
+
+381
+00:18:45.680 --> 00:18:48.150
+is the same way you write the pattern that takes it apart:
+
+382
+00:18:49.040 --> 00:18:49.590
+some x.
+
+383
+00:18:50.400 --> 00:18:53.430
+Knowing how to build a value means knowing how to take it
+
+384
+00:18:53.360 --> 00:18:53.510
+apart.
+
+385
+00:18:54.320 --> 00:18:57.790
+And everything in this video, from slices to the centred dot,
+
+386
+00:18:58.240 --> 00:19:00.230
+is shorthand for those same few ideas.
+
+387
+00:19:01.200 --> 00:19:03.350
+Less to write, and the same meaning underneath.
+
+388
+00:19:04.667 --> 00:19:07.377
+Write an expression, and Lean evaluates it.
+
+389
+00:19:07.867 --> 00:19:08.657
+Everything evaluates.
+

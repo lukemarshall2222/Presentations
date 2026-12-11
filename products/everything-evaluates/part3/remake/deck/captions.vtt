@@ -1,0 +1,1542 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:01.150
+Here are three lists.
+
+2
+00:00:01.960 --> 00:00:03.790
+Some prime numbers, a couple of words,
+
+3
+00:00:04.360 --> 00:00:05.870
+and two true-or-false values.
+
+4
+00:00:06.760 --> 00:00:08.110
+Each one has a different type.
+
+5
+00:00:08.840 --> 00:00:09.590
+Now count them.
+
+6
+00:00:10.120 --> 00:00:11.790
+Do you need three different length functions,
+
+7
+00:00:12.440 --> 00:00:13.390
+one for each kind of entry?
+
+8
+00:00:14.200 --> 00:00:15.390
+In Lean, you don't.
+
+9
+00:00:16.120 --> 00:00:17.790
+One function handles all three.
+
+10
+00:00:18.680 --> 00:00:20.350
+Four, two and two.
+
+11
+00:00:21.080 --> 00:00:24.070
+The trick is that in Lean, a type can be passed to
+
+12
+00:00:24.040 --> 00:00:25.750
+a function like any other argument.
+
+13
+00:00:26.600 --> 00:00:28.870
+That one idea, and what it lets you build,
+
+14
+00:00:29.160 --> 00:00:30.550
+is what this video is about.
+
+15
+00:00:31.567 --> 00:00:32.117
+Here's the plan.
+
+16
+00:00:32.847 --> 00:00:37.797
+First, types as arguments: datatypes and functions that work for any type.
+
+17
+00:00:38.527 --> 00:00:42.597
+Then lists, the most common example, and why a list is shaped
+
+18
+00:00:42.767 --> 00:00:43.157
+like a number.
+
+19
+00:00:43.967 --> 00:00:46.677
+Then how Lean works out type arguments for you,
+
+20
+00:00:47.007 --> 00:00:48.277
+and what to do when it can't.
+
+21
+00:00:49.087 --> 00:00:51.877
+Then a small toolkit every Lean program uses:
+
+22
+00:00:52.847 --> 00:00:55.477
+Option instead of null, pairs, and sums.
+
+23
+00:00:56.287 --> 00:00:59.717
+And finally, a few messages you'll meet when Lean says no.
+
+24
+00:01:02.167 --> 00:01:05.917
+First, a quick refresher, so everything here stands on its own.
+
+25
+00:01:06.647 --> 00:01:08.637
+In Lean, a program is an expression,
+
+26
+00:01:09.527 --> 00:01:11.437
+and running it means evaluating it.
+
+27
+00:01:12.007 --> 00:01:13.437
+You define names with def.
+
+28
+00:01:14.327 --> 00:01:17.357
+Here, add-one takes a natural number, a Nat,
+
+29
+00:01:17.847 --> 00:01:18.477
+and adds one.
+
+30
+00:01:19.127 --> 00:01:23.117
+To evaluate add-one of seven, Lean replaces the call with the body,
+
+31
+00:01:23.607 --> 00:01:26.157
+seven plus one, and then that with eight.
+
+32
+00:01:26.967 --> 00:01:28.237
+Every function has a type.
+
+33
+00:01:28.887 --> 00:01:30.797
+Add-one's is Nat arrow Nat.
+
+34
+00:01:31.447 --> 00:01:33.757
+And every function takes one argument at a time:
+
+35
+00:01:34.487 --> 00:01:37.437
+maximum, given three, hands back a new function,
+
+36
+00:01:38.087 --> 00:01:39.037
+waiting for the second number.
+
+37
+00:01:40.167 --> 00:01:41.357
+Second: data.
+
+38
+00:01:42.247 --> 00:01:45.437
+A structure bundles named fields into a brand-new type.
+
+39
+00:01:46.247 --> 00:01:48.157
+A Point holds an x and a y,
+
+40
+00:01:48.687 --> 00:01:52.157
+and its constructor, Point-dot-mk, just holds them,
+
+41
+00:01:52.487 --> 00:01:53.677
+like a box with two slots.
+
+42
+00:01:54.647 --> 00:01:57.037
+An inductive type offers a choice of constructors.
+
+43
+00:01:57.927 --> 00:02:00.397
+The natural numbers are built from zero and succ,
+
+44
+00:02:00.887 --> 00:02:03.597
+short for successor: one more than another number.
+
+45
+00:02:04.247 --> 00:02:07.197
+So three is three succ beads on a zero cap.
+
+46
+00:02:07.927 --> 00:02:09.837
+And you take data apart with match.
+
+47
+00:02:10.647 --> 00:02:12.957
+The value drops through the first pattern it fits,
+
+48
+00:02:13.487 --> 00:02:15.757
+and a name like k captures what's inside.
+
+49
+00:02:16.567 --> 00:02:17.917
+That's all you need for what follows.
+
+50
+00:02:20.533 --> 00:02:21.643
+Start with something familiar.
+
+51
+00:02:22.773 --> 00:02:24.603
+In Lean, types can take arguments.
+
+52
+00:02:25.733 --> 00:02:27.963
+List Nat is a list of natural numbers,
+
+53
+00:02:28.773 --> 00:02:33.083
+List String a list of strings, and List of List Point a
+
+54
+00:02:33.093 --> 00:02:34.203
+list of lists of points.
+
+55
+00:02:35.173 --> 00:02:39.163
+If you've used C-sharp or Java, that's List of Nat in angle
+
+56
+00:02:39.333 --> 00:02:39.483
+brackets.
+
+57
+00:02:40.453 --> 00:02:43.643
+Lean just uses a space, the same way it passes an argument
+
+58
+00:02:43.933 --> 00:02:44.283
+to a function.
+
+59
+00:02:45.333 --> 00:02:48.443
+In functional programming, this is what polymorphism means:
+
+60
+00:02:49.253 --> 00:02:52.123
+datatypes and definitions that take types as arguments.
+
+61
+00:02:53.173 --> 00:02:57.723
+It's not the object-oriented sense, of subclasses overriding their parent's behavior.
+
+62
+00:02:58.693 --> 00:03:01.883
+Here, polymorphism always means types as arguments.
+
+63
+00:03:03.267 --> 00:03:05.017
+Here's a point that works for any type.
+
+64
+00:03:05.747 --> 00:03:08.457
+A plain Point insists its coordinates are Floats.
+
+65
+00:03:09.267 --> 00:03:11.097
+But nothing about points needs that.
+
+66
+00:03:11.587 --> 00:03:15.577
+P-Point takes a type, named alpha, and uses it for both fields.
+
+67
+00:03:16.387 --> 00:03:18.497
+Greek letters are the custom for type arguments.
+
+68
+00:03:19.107 --> 00:03:21.977
+Give it Nat, and alpha is replaced by Nat everywhere:
+
+69
+00:03:22.907 --> 00:03:24.057
+both fields become Nats.
+
+70
+00:03:24.947 --> 00:03:28.297
+Nat-origin is a P-Point of Nat with both coordinates zero.
+
+71
+00:03:29.107 --> 00:03:30.537
+And what's the type of a type?
+
+72
+00:03:31.187 --> 00:03:31.977
+It's called Type.
+
+73
+00:03:32.787 --> 00:03:36.457
+Nat, List String and P-Point Int all have type Type.
+
+74
+00:03:37.187 --> 00:03:40.697
+Types are ordinary values, so passing one needs no special syntax.
+
+75
+00:03:42.067 --> 00:03:43.737
+Functions can take types too.
+
+76
+00:03:44.547 --> 00:03:47.657
+Replace-X swaps out the x coordinate of a P-Point.
+
+77
+00:03:48.707 --> 00:03:50.137
+To work for points of any type,
+
+78
+00:03:50.667 --> 00:03:52.417
+its first argument is the type itself,
+
+79
+00:03:53.347 --> 00:03:53.497
+alpha.
+
+80
+00:03:54.227 --> 00:03:58.217
+The later arguments mention alpha: the point is a P-Point of alpha,
+
+81
+00:03:58.787 --> 00:04:00.297
+and the new x is an alpha.
+
+82
+00:04:01.187 --> 00:04:04.457
+Whatever type comes first, the rest must agree with it.
+
+83
+00:04:05.027 --> 00:04:06.857
+Ask Lean for its type with hash-check,
+
+84
+00:04:07.547 --> 00:04:10.057
+and you'll see the first argument named inside the type:
+
+85
+00:04:10.787 --> 00:04:14.377
+alpha, of type Type, then arrow P-Point alpha,
+
+86
+00:04:15.107 --> 00:04:17.337
+arrow alpha, arrow P-Point alpha.
+
+87
+00:04:18.147 --> 00:04:20.217
+The later parts refer back to that name.
+
+88
+00:04:21.267 --> 00:04:24.377
+Watch what happens as you supply the arguments one at a time.
+
+89
+00:04:25.507 --> 00:04:30.177
+Give replace-X the type Nat, and every alpha in the rest of
+
+90
+00:04:30.147 --> 00:04:31.337
+its type becomes Nat.
+
+91
+00:04:32.067 --> 00:04:33.977
+It's exactly how a function call works:
+
+92
+00:04:34.707 --> 00:04:36.777
+the argument's name is replaced by its value,
+
+93
+00:04:37.387 --> 00:04:38.617
+only this time in the type.
+
+94
+00:04:39.427 --> 00:04:43.337
+Give it nat-origin, and what's left is a function from Nat to
+
+95
+00:04:43.347 --> 00:04:44.297
+a P-Point of Nat.
+
+96
+00:04:45.027 --> 00:04:47.337
+Give it five, and you have a P-Point of Nat.
+
+97
+00:04:47.987 --> 00:04:50.857
+And evaluating it works as usual: x is five,
+
+98
+00:04:51.427 --> 00:04:52.377
+y is still zero.
+
+99
+00:04:53.107 --> 00:04:55.737
+A type argument doesn't get in the way of running the code.
+
+100
+00:04:56.800 --> 00:05:00.390
+Type arguments are named, so later types can refer to them.
+
+101
+00:05:00.960 --> 00:05:03.190
+But nothing says only types can be named.
+
+102
+00:05:04.080 --> 00:05:07.030
+Here's a type with two values, positive and negative.
+
+103
+00:05:07.920 --> 00:05:12.470
+Pos-or-neg-three takes a sign, and its return type is computed by a
+
+104
+00:05:12.480 --> 00:05:14.710
+match on that sign: Nat for positive,
+
+105
+00:05:15.440 --> 00:05:15.990
+Int for negative.
+
+106
+00:05:16.960 --> 00:05:18.630
+The body matches on the same sign:
+
+107
+00:05:19.360 --> 00:05:22.070
+three as a Nat, or minus three as an Int.
+
+108
+00:05:22.800 --> 00:05:24.390
+The two matches move in lockstep.
+
+109
+00:05:25.360 --> 00:05:27.190
+A type that depends on a value.
+
+110
+00:05:27.920 --> 00:05:30.150
+That's what the phrase dependent types means,
+
+111
+00:05:30.760 --> 00:05:32.870
+and it's the most unusual thing about Lean.
+
+112
+00:05:34.000 --> 00:05:34.950
+Here's how that evaluates.
+
+113
+00:05:36.000 --> 00:05:38.310
+Apply pos-or-neg-three to positive.
+
+114
+00:05:39.280 --> 00:05:40.470
+On the left, the expression.
+
+115
+00:05:41.440 --> 00:05:44.710
+On the right, its type, which mentions the very same sign.
+
+116
+00:05:45.600 --> 00:05:48.390
+First, the function's name is replaced by its body:
+
+117
+00:05:49.000 --> 00:05:49.910
+a match on the sign.
+
+118
+00:05:50.720 --> 00:05:52.950
+Now both matches can be decided at once.
+
+119
+00:05:53.600 --> 00:05:56.310
+The sign is positive, so the value becomes three,
+
+120
+00:05:56.800 --> 00:05:58.950
+as a Nat, and the type becomes Nat.
+
+121
+00:05:59.600 --> 00:06:00.870
+Three, of type Nat.
+
+122
+00:06:01.600 --> 00:06:04.550
+Evaluation happens in the expression and in its type,
+
+123
+00:06:04.960 --> 00:06:05.750
+by the same rules.
+
+124
+00:06:08.367 --> 00:06:10.837
+Lean's standard list is written in square brackets.
+
+125
+00:06:11.807 --> 00:06:15.277
+Primes-under-ten is the list two, three, five,
+
+126
+00:06:15.647 --> 00:06:16.997
+seven: a List of Nat.
+
+127
+00:06:17.887 --> 00:06:20.597
+Behind the brackets, List is an inductive type,
+
+128
+00:06:21.167 --> 00:06:23.477
+and like P-Point, it takes a type argument:
+
+129
+00:06:24.367 --> 00:06:25.717
+alpha, the type of its entries.
+
+130
+00:06:26.607 --> 00:06:29.957
+The real library definition differs slightly, but this is the idea.
+
+131
+00:06:30.767 --> 00:06:31.557
+It has two constructors.
+
+132
+00:06:32.607 --> 00:06:33.957
+Nil is the empty list.
+
+133
+00:06:34.607 --> 00:06:36.597
+Cons takes an entry, called the head,
+
+134
+00:06:37.167 --> 00:06:40.277
+and another list, called the tail, and puts the head in front.
+
+135
+00:06:41.333 --> 00:06:44.763
+Written out with its constructors, the same list looks like this:
+
+136
+00:06:45.573 --> 00:06:48.843
+cons two, onto cons three, onto cons five,
+
+137
+00:06:49.613 --> 00:06:51.483
+onto cons seven, onto nil.
+
+138
+00:06:52.453 --> 00:06:54.923
+Picture each cons as a cell with two slots:
+
+139
+00:06:55.613 --> 00:06:58.163
+an entry, and an arrow to the rest of the list.
+
+140
+00:06:58.693 --> 00:07:00.123
+The chain ends at nil.
+
+141
+00:07:01.013 --> 00:07:04.123
+A list with n entries has exactly n cons cells,
+
+142
+00:07:04.653 --> 00:07:06.123
+and the last one points at nil.
+
+143
+00:07:06.853 --> 00:07:08.883
+The two definitions are completely equivalent.
+
+144
+00:07:09.573 --> 00:07:11.563
+The brackets are just much easier to read.
+
+145
+00:07:12.467 --> 00:07:14.137
+Here's a useful way to see a list.
+
+146
+00:07:15.027 --> 00:07:18.697
+Remember the natural numbers: a string of succ beads on a zero
+
+147
+00:07:18.947 --> 00:07:19.097
+cap.
+
+148
+00:07:19.747 --> 00:07:20.857
+Two is two beads.
+
+149
+00:07:21.747 --> 00:07:23.817
+A list is the same shape with luggage.
+
+150
+00:07:24.787 --> 00:07:27.657
+Every cons is a bead with an entry hanging off it,
+
+151
+00:07:27.907 --> 00:07:28.937
+and nil is the cap.
+
+152
+00:07:29.747 --> 00:07:31.417
+A list is a number with luggage.
+
+153
+00:07:32.307 --> 00:07:35.137
+So finding a list's length means dropping the luggage:
+
+154
+00:07:36.067 --> 00:07:38.937
+replace each cons with a succ, and nil with zero.
+
+155
+00:07:39.827 --> 00:07:43.057
+For the list sourdough, bread: unfold the brackets,
+
+156
+00:07:43.747 --> 00:07:45.177
+turn the first cons into a succ,
+
+157
+00:07:45.747 --> 00:07:47.737
+then the second, and nil into zero.
+
+158
+00:07:48.627 --> 00:07:50.457
+Two succs on zero is two.
+
+159
+00:07:51.533 --> 00:07:52.803
+Here's length as a function.
+
+160
+00:07:53.693 --> 00:07:56.483
+It takes the entry type alpha, and a list of alphas,
+
+161
+00:07:57.093 --> 00:07:57.523
+called exes.
+
+162
+00:07:58.493 --> 00:08:00.563
+It's polymorphic, because it takes a type,
+
+163
+00:08:01.093 --> 00:08:02.883
+and recursive, because it calls itself.
+
+164
+00:08:03.853 --> 00:08:04.563
+Notice the shape.
+
+165
+00:08:05.293 --> 00:08:08.963
+The list type has two constructors, so the match has two arms:
+
+166
+00:08:09.773 --> 00:08:13.523
+nil gives zero, and cons gives succ of the length of the
+
+167
+00:08:13.533 --> 00:08:13.683
+tail.
+
+168
+00:08:14.493 --> 00:08:19.603
+Recursive data leads to recursive functions, and polymorphic data to polymorphic ones.
+
+169
+00:08:20.413 --> 00:08:23.043
+Lean lets you write the patterns the way lists are written:
+
+170
+00:08:23.653 --> 00:08:25.683
+empty brackets for nil, and a double colon,
+
+171
+00:08:26.293 --> 00:08:28.163
+read cons, between head and tail.
+
+172
+00:08:28.973 --> 00:08:31.443
+And names like exes and whys are plurals:
+
+173
+00:08:32.333 --> 00:08:33.843
+lists of x's and y's.
+
+174
+00:08:36.467 --> 00:08:38.457
+Passing the type every time is bureaucratic.
+
+175
+00:08:39.747 --> 00:08:44.777
+In replace-X Nat nat-origin five, the Nat is already decided by nat-origin:
+
+176
+00:08:45.787 --> 00:08:46.937
+it's a P-Point of Nat.
+
+177
+00:08:47.667 --> 00:08:50.697
+The same goes for String in length String sourdough bread.
+
+178
+00:08:51.507 --> 00:08:53.657
+So Lean lets you make an argument implicit:
+
+179
+00:08:54.427 --> 00:08:56.497
+wrap it in curly braces instead of parentheses.
+
+180
+00:08:57.747 --> 00:08:59.657
+Now alpha isn't written at the call.
+
+181
+00:09:00.307 --> 00:09:03.297
+Lean fills it in itself, by looking at the types of the
+
+182
+00:09:03.427 --> 00:09:04.297
+arguments you did give.
+
+183
+00:09:04.947 --> 00:09:09.417
+Nat-origin's type tag says P-Point Nat, so alpha must be Nat.
+
+184
+00:09:09.907 --> 00:09:11.337
+The answer is the same as before.
+
+185
+00:09:12.633 --> 00:09:13.983
+Length works the same way.
+
+186
+00:09:14.633 --> 00:09:18.863
+With alpha in curly braces, the recursive call is just length of
+
+187
+00:09:18.873 --> 00:09:21.263
+whys, and you can apply it straight to primes-under-ten.
+
+188
+00:09:23.073 --> 00:09:23.223
+Four.
+
+189
+00:09:23.793 --> 00:09:26.063
+The standard library calls this function List-dot-length,
+
+190
+00:09:27.433 --> 00:09:30.703
+so the dot notation you'd use for a structure's fields works too:
+
+191
+00:09:31.353 --> 00:09:34.063
+primes-under-ten dot length, also four.
+
+192
+00:09:35.233 --> 00:09:37.583
+Sometimes Lean can't work out an implicit argument,
+
+193
+00:09:38.193 --> 00:09:39.303
+or you want to fix it yourself.
+
+194
+00:09:40.193 --> 00:09:41.943
+Then give it by name, in parentheses,
+
+195
+00:09:42.633 --> 00:09:42.943
+with colon-equals.
+
+196
+00:09:44.313 --> 00:09:48.183
+List-dot-length with alpha set to Int is a function from lists of
+
+197
+00:09:48.153 --> 00:09:49.023
+integers to Nat.
+
+198
+00:09:50.100 --> 00:09:51.930
+Here's a case where inference fails.
+
+199
+00:09:52.900 --> 00:09:55.770
+Head-question-mark asks for the first entry of a list,
+
+200
+00:09:56.260 --> 00:09:56.890
+if it has one.
+
+201
+00:09:57.540 --> 00:09:58.570
+Try it on the empty list.
+
+202
+00:09:59.380 --> 00:10:00.970
+Lean replies with two errors.
+
+203
+00:10:01.780 --> 00:10:04.730
+It doesn't know how to synthesize the implicit argument alpha:
+
+204
+00:10:05.620 --> 00:10:08.850
+once for head-question-mark, and once for the empty list itself.
+
+205
+00:10:09.780 --> 00:10:12.770
+The empty list has no entries, so there's nothing to read the
+
+206
+00:10:12.740 --> 00:10:13.210
+type from.
+
+207
+00:10:13.940 --> 00:10:16.890
+The question-mark-m-three in the messages is a metavariable:
+
+208
+00:10:17.980 --> 00:10:19.290
+an unknown part of the program.
+
+209
+00:10:20.260 --> 00:10:23.930
+Both messages use the same one, so Lean knows the two unknowns
+
+210
+00:10:24.180 --> 00:10:24.890
+are the same type.
+
+211
+00:10:25.620 --> 00:10:26.970
+It just doesn't know which type.
+
+212
+00:10:28.033 --> 00:10:30.343
+The fix is to give Lean the missing piece.
+
+213
+00:10:31.233 --> 00:10:35.703
+Name the implicit argument: head-question-mark with alpha set to Int.
+
+214
+00:10:36.513 --> 00:10:38.503
+Now both unknowns are solved at once,
+
+215
+00:10:38.953 --> 00:10:42.583
+and the answer is none: an empty list has no first entry.
+
+216
+00:10:43.473 --> 00:10:46.503
+Or annotate the list itself: the empty list,
+
+217
+00:10:46.913 --> 00:10:47.863
+as a List of Int.
+
+218
+00:10:48.513 --> 00:10:49.103
+Same answer.
+
+219
+00:10:49.793 --> 00:10:53.063
+A rule of thumb worth keeping: when an error mentions a metavariable,
+
+220
+00:10:54.113 --> 00:10:57.783
+Lean is missing a type, and an annotation usually fixes it.
+
+221
+00:11:00.100 --> 00:11:02.570
+Many languages mark a missing value with null.
+
+222
+00:11:03.380 --> 00:11:04.010
+Lean doesn't.
+
+223
+00:11:04.820 --> 00:11:07.930
+Instead, the standard library has a type called Option,
+
+224
+00:11:08.580 --> 00:11:11.530
+which wraps another type with a way to say nothing's there.
+
+225
+00:11:12.260 --> 00:11:13.290
+Some holds a value.
+
+226
+00:11:14.100 --> 00:11:15.210
+None holds nothing.
+
+227
+00:11:15.940 --> 00:11:18.330
+An Option Int is a different type from Int,
+
+228
+00:11:18.740 --> 00:11:21.010
+so you can't use one where an Int is expected.
+
+229
+00:11:21.700 --> 00:11:24.650
+You have to look inside first, and decide what to do about
+
+230
+00:11:24.900 --> 00:11:25.050
+none.
+
+231
+00:11:25.820 --> 00:11:28.650
+That means the type checker won't let you forget the check for
+
+232
+00:11:28.620 --> 00:11:29.210
+a missing value.
+
+233
+00:11:30.100 --> 00:11:33.250
+A nullable type in C-sharp or Kotlin does something similar,
+
+234
+00:11:33.740 --> 00:11:34.970
+with one important difference.
+
+235
+00:11:36.267 --> 00:11:36.977
+Here's that difference.
+
+236
+00:11:37.947 --> 00:11:38.817
+Options nest.
+
+237
+00:11:39.707 --> 00:11:42.497
+An Option of Option Int has three kinds of value:
+
+238
+00:11:43.387 --> 00:11:46.657
+none; some none, a box holding an empty box;
+
+239
+00:11:47.227 --> 00:11:48.737
+and some of some three-sixty.
+
+240
+00:11:49.947 --> 00:11:52.417
+Kotlin's nullable types don't nest that way.
+
+241
+00:11:52.987 --> 00:11:56.177
+A doubly nullable type is the same as a singly nullable one,
+
+242
+00:11:56.667 --> 00:11:58.257
+so the inner layer simply disappears.
+
+243
+00:11:59.307 --> 00:12:00.577
+It rarely matters in practice.
+
+244
+00:12:01.307 --> 00:12:04.417
+But when you need to tell 'there was no answer' apart from
+
+245
+00:12:04.747 --> 00:12:07.697
+'the answer was nothing', the extra layer is there.
+
+246
+00:12:08.767 --> 00:12:12.837
+Head-question-mark is written with a match: the empty list gives none,
+
+247
+00:12:13.287 --> 00:12:14.997
+and a cons gives some of its head.
+
+248
+00:12:15.647 --> 00:12:18.037
+On primes-under-ten, that's some two.
+
+249
+00:12:18.767 --> 00:12:22.477
+The underscore in the second pattern matches anything without giving it a
+
+250
+00:12:22.447 --> 00:12:22.597
+name.
+
+251
+00:12:23.327 --> 00:12:25.637
+It says, clearly, that the tail is ignored.
+
+252
+00:12:26.687 --> 00:12:29.317
+Lean names operations that might fail as a family.
+
+253
+00:12:30.207 --> 00:12:32.117
+Head-question-mark returns an Option.
+
+254
+00:12:32.687 --> 00:12:34.597
+Head-bang crashes on an empty list.
+
+255
+00:12:35.167 --> 00:12:37.677
+Head-D takes a default to return instead.
+
+256
+00:12:38.207 --> 00:12:41.397
+And plain head asks you for evidence that the list isn't empty.
+
+257
+00:12:42.127 --> 00:12:45.277
+The question mark and the exclamation mark are simply part of the
+
+258
+00:12:45.247 --> 00:12:45.397
+names.
+
+259
+00:12:46.700 --> 00:12:47.730
+Next, pairs.
+
+260
+00:12:48.700 --> 00:12:53.250
+Prod, short for product, joins two values of possibly different types:
+
+261
+00:12:53.940 --> 00:12:55.010
+a first and a second.
+
+262
+00:12:55.820 --> 00:12:57.850
+It's a structure with two type arguments,
+
+263
+00:12:58.500 --> 00:12:59.370
+alpha and beta.
+
+264
+00:13:00.060 --> 00:13:02.370
+Pairs are so common they get special notation.
+
+265
+00:13:03.020 --> 00:13:05.170
+The type is written alpha cross beta,
+
+266
+00:13:05.740 --> 00:13:08.970
+like a Cartesian product, and a pair is written in parentheses:
+
+267
+00:13:10.100 --> 00:13:12.250
+five the string, and five the number.
+
+268
+00:13:12.940 --> 00:13:16.850
+Both notations nest to the right: a triple is really a pair
+
+269
+00:13:17.100 --> 00:13:18.690
+whose second half is another pair.
+
+270
+00:13:19.420 --> 00:13:22.930
+For ideas in your own program, a structure with good field names
+
+271
+00:13:23.180 --> 00:13:23.890
+is usually clearer.
+
+272
+00:13:24.620 --> 00:13:27.250
+Pairs are for generic code, and for tiny jobs.
+
+273
+00:13:28.400 --> 00:13:29.910
+If a product is this and that,
+
+274
+00:13:30.480 --> 00:13:31.990
+a sum is this or that.
+
+275
+00:13:32.560 --> 00:13:36.310
+A Sum of alpha and beta is either in-L applied to an
+
+276
+00:13:36.320 --> 00:13:38.790
+alpha, or in-R applied to a beta:
+
+277
+00:13:39.720 --> 00:13:41.350
+left injection, and right injection.
+
+278
+00:13:42.240 --> 00:13:44.950
+It's written alpha, circled plus, beta.
+
+279
+00:13:46.240 --> 00:13:49.030
+Say a pet's name is either a dog's name or a cat's
+
+280
+00:13:49.280 --> 00:13:49.430
+name.
+
+281
+00:13:50.080 --> 00:13:53.030
+Both are strings, so pet-name is String,
+
+282
+00:13:53.360 --> 00:13:57.910
+circled plus, String: in-L for dogs, in-R for cats.
+
+283
+00:13:58.800 --> 00:13:59.990
+Here are five pets.
+
+284
+00:14:00.480 --> 00:14:02.310
+Each name carries which side it's on.
+
+285
+00:14:03.200 --> 00:14:07.430
+Spot, Fifi and Rex are dogs; Tiger and Floof are cats.
+
+286
+00:14:07.920 --> 00:14:11.750
+In a real program, a custom type with constructors named dog and
+
+287
+00:14:12.000 --> 00:14:13.030
+cat would read better.
+
+288
+00:14:13.867 --> 00:14:16.057
+To count the dogs, match on the list.
+
+289
+00:14:16.587 --> 00:14:18.417
+The empty list has no dogs.
+
+290
+00:14:19.307 --> 00:14:20.777
+If the first name is an in-L,
+
+291
+00:14:21.507 --> 00:14:23.937
+a dog, count the rest and add one.
+
+292
+00:14:24.587 --> 00:14:27.537
+If it's an in-R, a cat, just count the rest.
+
+293
+00:14:28.347 --> 00:14:30.177
+The underscores ignore the names themselves.
+
+294
+00:14:31.387 --> 00:14:33.537
+Down the list: Spot, one.
+
+295
+00:14:34.187 --> 00:14:35.137
+Tiger, skip.
+
+296
+00:14:35.787 --> 00:14:36.737
+Fifi, two.
+
+297
+00:14:37.467 --> 00:14:38.417
+Rex, three.
+
+298
+00:14:39.067 --> 00:14:40.017
+Floof, skip.
+
+299
+00:14:40.747 --> 00:14:41.137
+Three dogs.
+
+300
+00:14:42.107 --> 00:14:47.257
+One detail in the code: how-many-dogs more-pets plus one means count the
+
+301
+00:14:47.227 --> 00:14:48.497
+rest, then add one.
+
+302
+00:14:49.147 --> 00:14:52.257
+Function calls bind more tightly than operators like plus.
+
+303
+00:14:53.467 --> 00:14:55.217
+Two small types finish the kit.
+
+304
+00:14:55.947 --> 00:14:59.617
+Unit has exactly one constructor, unit, with no arguments,
+
+305
+00:15:00.427 --> 00:15:03.697
+so it has exactly one value, written as empty parentheses.
+
+306
+00:15:04.907 --> 00:15:06.417
+On its own, that's not much.
+
+307
+00:15:07.067 --> 00:15:08.977
+But in polymorphic code it's a placeholder.
+
+308
+00:15:10.107 --> 00:15:13.457
+This arithmetic-expression type is annotated at every node.
+
+309
+00:15:14.187 --> 00:15:16.657
+Expressions from a parser might carry source positions.
+
+310
+00:15:17.547 --> 00:15:19.857
+Expressions built by hand have none to give,
+
+311
+00:15:20.347 --> 00:15:22.097
+so their annotation type is Unit.
+
+312
+00:15:22.827 --> 00:15:24.977
+It also plays the part of void in C:
+
+313
+00:15:25.627 --> 00:15:28.497
+a function can return a Unit, meaning nothing interesting.
+
+314
+00:15:29.547 --> 00:15:32.337
+Empty goes further: no constructors at all,
+
+315
+00:15:32.747 --> 00:15:33.457
+so no values.
+
+316
+00:15:34.347 --> 00:15:36.337
+It marks code that can never be reached.
+
+317
+00:15:37.467 --> 00:15:39.217
+Why are they called sums and products?
+
+318
+00:15:40.187 --> 00:15:40.737
+Count the values.
+
+319
+00:15:41.707 --> 00:15:43.937
+Bool has two, true and false.
+
+320
+00:15:44.747 --> 00:15:45.697
+Unit has one.
+
+321
+00:15:46.347 --> 00:15:48.977
+A pair of a Bool and a Unit picks one of each:
+
+322
+00:15:49.547 --> 00:15:51.617
+true with unit, or false with unit.
+
+323
+00:15:52.347 --> 00:15:54.337
+Two values: two times one.
+
+324
+00:15:55.067 --> 00:15:57.817
+A sum of Bool and Unit is either a Bool on the
+
+325
+00:15:57.787 --> 00:15:59.297
+left or a Unit on the right:
+
+326
+00:15:59.947 --> 00:16:03.377
+in-L true, in-L false, or in-R unit.
+
+327
+00:16:04.107 --> 00:16:06.177
+Three values: two plus one.
+
+328
+00:16:06.907 --> 00:16:09.377
+In general, for types with finitely many values:
+
+329
+00:16:10.347 --> 00:16:12.737
+if alpha has n and beta has k,
+
+330
+00:16:13.387 --> 00:16:15.377
+the product has n times k values,
+
+331
+00:16:15.987 --> 00:16:17.777
+and the sum has n plus k.
+
+332
+00:16:18.833 --> 00:16:19.743
+Now try one yourself.
+
+333
+00:16:20.593 --> 00:16:23.463
+Here are two more types, each built from two Bools.
+
+334
+00:16:24.433 --> 00:16:26.263
+How many values does each one have?
+
+335
+00:16:30.719 --> 00:16:31.909
+Four, and four.
+
+336
+00:16:32.959 --> 00:16:34.789
+The pair picks true or false twice:
+
+337
+00:16:35.679 --> 00:16:36.549
+two times two.
+
+338
+00:16:37.519 --> 00:16:39.909
+The sum picks a side, then true or false:
+
+339
+00:16:40.759 --> 00:16:41.429
+two plus two.
+
+340
+00:16:42.239 --> 00:16:43.909
+The same number, for different reasons.
+
+341
+00:16:46.767 --> 00:16:50.517
+When Lean says no, the message usually teaches you something.
+
+342
+00:16:51.247 --> 00:16:52.837
+Here are a few you'll meet with datatypes.
+
+343
+00:16:54.047 --> 00:16:57.957
+A type of wood-splitting tools: axe, maul and froe.
+
+344
+00:16:58.847 --> 00:17:00.997
+Evaluate one, and Lean prints it.
+
+345
+00:17:01.487 --> 00:17:03.957
+But put all three in a list and evaluate that,
+
+346
+00:17:04.287 --> 00:17:04.917
+and Lean can't.
+
+347
+00:17:05.727 --> 00:17:08.357
+To show a list, it needs display code for the entries,
+
+348
+00:17:09.007 --> 00:17:09.997
+and there isn't any yet.
+
+349
+00:17:10.607 --> 00:17:14.597
+Add deriving Repper to the definition, and Lean writes the display code
+
+350
+00:17:14.767 --> 00:17:15.557
+when the type is defined.
+
+351
+00:17:16.527 --> 00:17:18.357
+Now a list of firewood prints fine.
+
+352
+00:17:19.500 --> 00:17:20.690
+Here's a confusing one.
+
+353
+00:17:21.420 --> 00:17:24.610
+In this definition, the constructor's type ends with My-Type.
+
+354
+00:17:25.740 --> 00:17:28.930
+But My-Type takes an argument, alpha, and it's missing.
+
+355
+00:17:29.900 --> 00:17:32.530
+Lean says it expected a type, and got My-Type,
+
+356
+00:17:33.300 --> 00:17:35.410
+whose own type is Type arrow Type.
+
+357
+00:17:36.220 --> 00:17:37.970
+That's a template with an empty socket:
+
+358
+00:17:38.660 --> 00:17:41.890
+a function from types to types, not yet a type itself.
+
+359
+00:17:42.940 --> 00:17:46.370
+Fill the socket, My-Type alpha, and the definition is accepted.
+
+360
+00:17:47.420 --> 00:17:50.130
+The same message appears anywhere you forget a type argument:
+
+361
+00:17:50.820 --> 00:17:52.690
+for example, in a definition's signature.
+
+362
+00:17:54.000 --> 00:17:57.590
+Two last refusals, both about what a constructor may take.
+
+363
+00:17:58.320 --> 00:18:01.590
+A constructor that takes any type as an argument is rejected,
+
+364
+00:18:02.080 --> 00:18:03.750
+with a message about universe levels.
+
+365
+00:18:04.560 --> 00:18:08.230
+The practical fix: make the type an argument of the whole datatype,
+
+366
+00:18:09.040 --> 00:18:11.750
+My-Type alpha, instead of an argument of the constructor.
+
+367
+00:18:12.960 --> 00:18:16.470
+And a constructor can't take a function that consumes the very type
+
+368
+00:18:16.640 --> 00:18:17.030
+being defined.
+
+369
+00:18:18.000 --> 00:18:20.790
+Allowing that would let you encode functions that never finish,
+
+370
+00:18:21.440 --> 00:18:24.870
+and that would undermine Lean's logic, the part it uses for proofs.
+
+371
+00:18:27.500 --> 00:18:28.370
+So, in short.
+
+372
+00:18:28.700 --> 00:18:33.570
+Types are values in Lean, so a datatype or a function can
+
+373
+00:18:33.660 --> 00:18:36.450
+take one as an argument, and the rest of its type can
+
+374
+00:18:36.620 --> 00:18:37.010
+mention it.
+
+375
+00:18:37.580 --> 00:18:39.250
+A list is a number with luggage,
+
+376
+00:18:39.980 --> 00:18:41.970
+and functions follow the shape of their data:
+
+377
+00:18:42.700 --> 00:18:45.810
+one arm per constructor, recursive where the type is.
+
+378
+00:18:46.460 --> 00:18:49.650
+Curly braces let Lean work out type arguments for you.
+
+379
+00:18:50.140 --> 00:18:53.490
+When it can't, a metavariable in the message tells you to add
+
+380
+00:18:53.540 --> 00:18:53.810
+a type.
+
+381
+00:18:54.460 --> 00:18:57.170
+And the standard kit: Option instead of null,
+
+382
+00:18:57.900 --> 00:19:00.770
+products for this and that, sums for this or that,
+
+383
+00:19:01.340 --> 00:19:04.610
+Unit for nothing much, and Empty for nothing at all.
+
+384
+00:19:05.667 --> 00:19:07.657
+One definition, written once.
+
+385
+00:19:08.387 --> 00:19:09.257
+Any type will do.
+

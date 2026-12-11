@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"A quick refresher","t":60.57},{"name":"Types as arguments","t":138.93},{"name":"Lists","t":366.77},{"name":"Letting Lean find the type","t":514.87},{"name":"The toolkit: Option, pairs, sums, Unit, Empty","t":658.5},{"name":"When Lean says no","t":1005.17},{"name":"Outro","t":1105.9}];

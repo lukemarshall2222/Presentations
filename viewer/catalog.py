@@ -246,10 +246,10 @@ CATEGORIES: list[Category] = [
         "Programming in Lean from the ground up.",
         [
             Chapter("ch1", "Introduction and Chapter 1", "Getting to know Lean",
-                    [V("everything-evaluates", "Everything Evaluates", "What Lean is, evaluation, types, functions and currying, types as values", "everything-evaluates/part1"),
-                     V("build-it-take-it-apart", "Build It, Take It Apart", "Structures, inductive types, pattern matching, recursion and termination", "everything-evaluates/part2"),
-                     V("any-type-will-do", "Any Type Will Do", "Polymorphism, lists, implicit arguments, Option, Prod, Sum, Unit, Empty", "everything-evaluates/part3"),
-                     V("saying-it-shorter", "Saying It Shorter", "Strings and slices, Lean's shorthand, and a look back", "everything-evaluates/part4")]),
+                    [V("everything-evaluates-video", "Everything Evaluates", "What Lean is, evaluation, types, functions and currying, types as values (rendered video)", "everything-evaluates/part1/remake"),
+                     V("build-it-take-it-apart-video", "Build It, Take It Apart", "Structures, inductive types, pattern matching, recursion and termination (rendered video)", "everything-evaluates/part2/remake"),
+                     V("any-type-will-do-video", "Any Type Will Do", "Polymorphism, lists, implicit arguments, Option, Prod, Sum, Unit, Empty (rendered video)", "everything-evaluates/part3/remake"),
+                     V("saying-it-shorter-video", "Saying It Shorter", "Strings and slices, Lean's shorthand, and a look back (rendered video)", "everything-evaluates/part4/remake")]),
         ],
     ),
     Category(
