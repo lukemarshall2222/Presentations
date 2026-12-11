@@ -1,0 +1,670 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.950
+ML-KEM is a way for two computers to agree on
+
+2
+00:00:03.880 --> 00:00:05.470
+a secret key.
+
+3
+00:00:05.400 --> 00:00:10.550
+NIST standardised it as FIPS 203; you may know it as Kyber.
+
+4
+00:00:10.680 --> 00:00:15.790
+It's post-quantum: the key should stay secret even against a quantum computer.
+
+5
+00:00:15.960 --> 00:00:19.630
+Microsoft's SymCrypt library has an implementation in Rust,
+
+6
+00:00:19.560 --> 00:00:23.870
+and that implementation has been verified, with Aeneas and Lean.
+
+7
+00:00:23.880 --> 00:00:25.390
+This is how it was done.
+
+8
+00:00:25.900 --> 00:00:28.530
+Modulo 3329.
+
+9
+00:00:28.460 --> 00:00:31.730
+Verifying cryptographic Rust, with Aeneas.
+
+10
+00:00:33.633 --> 00:00:36.623
+Aeneas turns Rust into pure Lean.
+
+11
+00:00:36.753 --> 00:00:39.463
+A Rust addition becomes a Lean bind,
+
+12
+00:00:39.393 --> 00:00:42.903
+and every function returns a Result: it can fail,
+
+13
+00:00:42.833 --> 00:00:44.783
+on overflow or panic.
+
+14
+00:00:44.913 --> 00:00:48.903
+A spec says the function succeeds, with a result that satisfies a
+
+15
+00:00:48.993 --> 00:00:53.063
+property: here, z's value is x plus y.
+
+16
+00:00:53.073 --> 00:00:56.423
+Proofs step through the calls, one spec at a time.
+
+17
+00:00:56.933 --> 00:01:00.923
+Cryptographic code is hard to verify, for five reasons.
+
+18
+00:01:01.333 --> 00:01:06.683
+It's modular arithmetic: polynomials whose coefficients are numbers mod a prime.
+
+19
+00:01:07.093 --> 00:01:11.003
+It's bit tricks: shifts, masks, bitwise and,
+
+20
+00:01:10.973 --> 00:01:11.723
+and or.
+
+21
+00:01:12.133 --> 00:01:15.803
+It's fixed-size arrays, indexed by computed values.
+
+22
+00:01:16.133 --> 00:01:19.483
+It's long inline computations, written for speed.
+
+23
+00:01:19.813 --> 00:01:22.123
+And its meaning lives in a standard,
+
+24
+00:01:22.053 --> 00:01:23.483
+far from the code.
+
+25
+00:01:25.367 --> 00:01:30.717
+ML-KEM works modulo q, which is 3329,
+
+26
+00:01:30.607 --> 00:01:31.357
+a prime.
+
+27
+00:01:31.847 --> 00:01:36.157
+q minus one is 3328, which is 2^8,
+
+28
+00:01:36.167 --> 00:01:37.197
+times thirteen.
+
+29
+00:01:37.607 --> 00:01:41.037
+That factor of 2^8 is what lets polynomials with
+
+30
+00:01:40.967 --> 00:01:44.557
+256 coefficients be multiplied fast,
+
+31
+00:01:44.487 --> 00:01:46.677
+with a number-theoretic transform.
+
+32
+00:01:46.807 --> 00:01:50.477
+A polynomial here is just 256 numbers,
+
+33
+00:01:50.447 --> 00:01:52.077
+each one mod q.
+
+34
+00:01:53.967 --> 00:01:57.917
+Between the standard and the code sit four levels of spec.
+
+35
+00:01:58.047 --> 00:02:01.917
+At the top, the standard's mathematics, written in Lean.
+
+36
+00:02:02.047 --> 00:02:04.597
+Next, a direct Lean reading of it.
+
+37
+00:02:04.687 --> 00:02:07.637
+It's pure: it may use do notation,
+
+38
+00:02:07.567 --> 00:02:10.837
+through the identity monad, but never Result.
+
+39
+00:02:11.007 --> 00:02:15.317
+Then an auxiliary spec, still pure, but shaped like the code,
+
+40
+00:02:15.247 --> 00:02:18.317
+with its loops, its indexing, and its bit-packing.
+
+41
+00:02:18.447 --> 00:02:21.477
+And at the bottom, the generated code itself,
+
+42
+00:02:21.407 --> 00:02:22.437
+in Result.
+
+43
+00:02:22.933 --> 00:02:25.163
+Prove each link on its own.
+
+44
+00:02:25.253 --> 00:02:28.283
+Each is easy, because neighbours look alike.
+
+45
+00:02:28.613 --> 00:02:33.643
+SymCrypt's proofs come in pairs: compress_coeff.spec_aux takes the code
+
+46
+00:02:33.573 --> 00:02:37.923
+to the auxiliary spec; then compress_coeff.spec takes it on to
+
+47
+00:02:37.813 --> 00:02:40.443
+the Lean spec, using the first.
+
+48
+00:02:40.373 --> 00:02:44.083
+Its compression and encoding file writes the whole chain in a comment
+
+49
+00:02:43.973 --> 00:02:47.043
+at the top, naming the definition at each level,
+
+50
+00:02:46.933 --> 00:02:49.163
+and the theorem for each link.
+
+51
+00:02:49.093 --> 00:02:53.163
+The lesson: never bridge the standard and the generated code in a
+
+52
+00:02:53.333 --> 00:02:54.283
+single theorem.
+
+53
+00:02:54.767 --> 00:02:58.117
+Of the four levels, which one lives in Result?
+
+54
+00:03:02.003 --> 00:03:04.033
+Only the generated code.
+
+55
+00:03:04.163 --> 00:03:06.633
+Every spec above it is pure.
+
+56
+00:03:08.533 --> 00:03:12.923
+Reducing mod q needs a division, and division is slow.
+
+57
+00:03:13.413 --> 00:03:16.523
+Montgomery reduction replaces it with a multiply,
+
+58
+00:03:16.413 --> 00:03:18.763
+a mask, and a shift by sixteen.
+
+59
+00:03:19.253 --> 00:03:22.843
+With R a power of two, taking a number mod R is
+
+60
+00:03:22.773 --> 00:03:25.723
+a mask, and dividing by R is a shift.
+
+61
+00:03:26.053 --> 00:03:28.803
+The price: what comes out is a,
+
+62
+00:03:28.773 --> 00:03:31.403
+times the inverse of R, mod q,
+
+63
+00:03:31.333 --> 00:03:33.403
+where R is 2^16.
+
+64
+00:03:33.813 --> 00:03:35.483
+Two constants make it work.
+
+65
+00:03:35.813 --> 00:03:40.203
+Negative q inverse, mod R, is 3327,
+
+66
+00:03:40.213 --> 00:03:45.243
+because 3329 times 3327 is one less than a multiple
+
+67
+00:03:45.133 --> 00:03:46.523
+of 2^16.
+
+68
+00:03:46.853 --> 00:03:50.523
+And R's inverse, mod q, is 169.
+
+69
+00:03:51.033 --> 00:03:55.503
+Why is a plus inv times q always divisible by two to
+
+70
+00:03:55.433 --> 00:03:56.543
+the sixteen?
+
+71
+00:04:00.437 --> 00:04:04.267
+Because inv is a times 3327,
+
+72
+00:04:04.197 --> 00:04:09.547
+mod 2^16, and 3327 times q is minus
+
+73
+00:04:09.477 --> 00:04:10.307
+one.
+
+74
+00:04:10.517 --> 00:04:13.867
+So inv times q is minus a,
+
+75
+00:04:13.797 --> 00:04:18.027
+and a plus inv times q is zero in the low sixteen
+
+76
+00:04:17.957 --> 00:04:18.907
+bits.
+
+77
+00:04:19.157 --> 00:04:24.827
+Take a equal to one thousand: inv is 50,200.
+
+78
+00:04:24.717 --> 00:04:29.707
+The low half rinses to zero, and a1 is 2550.
+
+79
+00:04:29.637 --> 00:04:33.840
+Check: one thousand times 169, mod q,
+
+80
+00:04:33.744 --> 00:04:35.387
+is 2550.
+
+81
+00:04:37.300 --> 00:04:42.410
+In SymCrypt's NTT code, those five operations sit inline,
+
+82
+00:04:42.300 --> 00:04:44.010
+in a long function.
+
+83
+00:04:43.940 --> 00:04:46.090
+The proof names them as a helper:
+
+84
+00:04:46.220 --> 00:04:48.090
+reduce_add_mont_reduce.
+
+85
+00:04:48.420 --> 00:04:51.210
+Then a fold theorem says the inline five,
+
+86
+00:04:51.180 --> 00:04:55.450
+followed by anything, equal the helper, followed by the same thing.
+
+87
+00:04:55.380 --> 00:05:00.490
+Three facts prove it: binds re-associate; a bind on ok passes its
+
+88
+00:05:00.420 --> 00:05:03.450
+value on; and pure is ok.
+
+89
+00:05:03.967 --> 00:05:06.157
+The helper gets its own spec.
+
+90
+00:05:06.287 --> 00:05:08.437
+If the input is below a bound,
+
+91
+00:05:08.327 --> 00:05:11.317
+the output is at most 4711,
+
+92
+00:05:11.247 --> 00:05:16.437
+and, as numbers mod q, it equals a times 169.
+
+93
+00:05:16.367 --> 00:05:18.597
+It's marked as a local step spec,
+
+94
+00:05:18.527 --> 00:05:20.677
+so only this file's proofs use it.
+
+95
+00:05:21.007 --> 00:05:24.677
+In the main proof, simp only with the fold theorem swaps the
+
+96
+00:05:24.607 --> 00:05:28.597
+inline code for the helper, and one step uses this spec.
+
+97
+00:05:30.500 --> 00:05:34.810
+The proof unfolds the helper, and steps through its five operations,
+
+98
+00:05:34.740 --> 00:05:39.130
+naming each result: amul, inv, invq,
+
+99
+00:05:39.060 --> 00:05:41.530
+ainvq, and a1.
+
+100
+00:05:41.700 --> 00:05:45.170
+Then it proves three facts, each in its own world.
+
+101
+00:05:45.300 --> 00:05:49.450
+With bit-vectors: a1 is a plus inv times q,
+
+102
+00:05:49.420 --> 00:05:53.210
+over 2^16; bv_tac proves it.
+
+103
+00:05:53.100 --> 00:05:56.970
+The congruence: a1 is a times 169,
+
+104
+00:05:56.900 --> 00:05:59.690
+mod q, from a general Montgomery lemma,
+
+105
+00:05:59.620 --> 00:06:03.530
+moved into the integers with zify, and closed by simp.
+
+106
+00:06:03.460 --> 00:06:07.210
+And the bound: a1 is at most 4711,
+
+107
+00:06:07.100 --> 00:06:08.970
+by scalar_tac.
+
+108
+00:06:08.940 --> 00:06:13.610
+Each world makes its fact easy: bit-vectors say exactly what the machine
+
+109
+00:06:13.540 --> 00:06:18.170
+does, ZMod knows algebra, and the integers know sizes.
+
+110
+00:06:18.667 --> 00:06:22.657
+So: a1 is at most 4711,
+
+111
+00:06:22.587 --> 00:06:25.297
+and a1 is a times 169,
+
+112
+00:06:25.267 --> 00:06:26.337
+mod q.
+
+113
+00:06:26.507 --> 00:06:30.417
+Which fact goes to ZMod, and which stays in the integers?
+
+114
+00:06:34.314 --> 00:06:38.784
+The congruence goes to ZMod, where ring and algebra work;
+
+115
+00:06:38.714 --> 00:06:42.584
+or through zify and integer remainders, as here.
+
+116
+00:06:42.474 --> 00:06:46.304
+The bound stays in the integers, for scalar_tac.
+
+117
+00:06:46.800 --> 00:06:50.950
+The Barrett reduction proof goes further, through three number systems.
+
+118
+00:06:51.360 --> 00:06:54.870
+Its analysis is in the rationals, with field_simp.
+
+119
+00:06:55.040 --> 00:06:57.430
+Its concrete bounds are in the integers,
+
+120
+00:06:57.320 --> 00:07:00.030
+with scalar_tac, made non-linear.
+
+121
+00:07:00.160 --> 00:07:02.710
+And its result is in the naturals.
+
+122
+00:07:04.600 --> 00:07:08.750
+Prove each constant's value once, and tag it for every tactic that
+
+123
+00:07:08.680 --> 00:07:11.870
+might need it: simp, scalar_tac,
+
+124
+00:07:11.800 --> 00:07:14.590
+bvify, and agrind.
+
+125
+00:07:14.560 --> 00:07:20.270
+q's value is 3329, and the negative inverse is 3327;
+
+126
+00:07:20.280 --> 00:07:22.190
+decide proves both.
+
+127
+00:07:22.120 --> 00:07:24.670
+Now no tactic has to work them out again.
+
+128
+00:07:26.567 --> 00:07:30.157
+Compression maps a coefficient mod q to d bits.
+
+129
+00:07:30.487 --> 00:07:35.437
+With one bit, the coefficients from 833 to 2496,
+
+130
+00:07:35.367 --> 00:07:37.757
+about a quarter of q to three quarters,
+
+131
+00:07:37.767 --> 00:07:40.317
+become one, and the rest become zero.
+
+132
+00:07:40.727 --> 00:07:43.277
+With four bits there are sixteen bands,
+
+133
+00:07:43.207 --> 00:07:45.837
+and one thousand lands in band five.
+
+134
+00:07:45.927 --> 00:07:48.157
+The modulus is 2^d,
+
+135
+00:07:48.247 --> 00:07:51.157
+except at d equals twelve, where it's q.
+
+136
+00:07:51.367 --> 00:07:54.957
+The proof from code to standard starts with one step that uses
+
+137
+00:07:54.887 --> 00:07:59.437
+the code-to-auxiliary result: step with compress_coeff.spec_aux.
+
+138
+00:07:59.847 --> 00:08:02.637
+The rest is a short finish: split,
+
+139
+00:08:02.567 --> 00:08:05.677
+simp_all, zify, simp_scalar.
+
+140
+00:08:07.567 --> 00:08:11.237
+The arrays in ML-KEM have fixed sizes,
+
+141
+00:08:11.167 --> 00:08:14.277
+like 256 U32s,
+
+142
+00:08:14.207 --> 00:08:16.757
+and their element types have defaults.
+
+143
+00:08:16.727 --> 00:08:19.397
+So a spec can read a at i,
+
+144
+00:08:19.447 --> 00:08:22.117
+bang, which needs no bounds proof.
+
+145
+00:08:22.007 --> 00:08:24.997
+A spec never has to carry a bounds proof around,
+
+146
+00:08:24.927 --> 00:08:27.557
+and refinement proofs are cleaner for it.
+
+147
+00:08:27.487 --> 00:08:30.837
+For reading after writing, try agrind.
+
+148
+00:08:30.727 --> 00:08:33.317
+If that's slow, split on the indices,
+
+149
+00:08:33.247 --> 00:08:34.837
+and use simp_lists.
+
+150
+00:08:35.333 --> 00:08:37.243
+These proofs are expensive.
+
+151
+00:08:37.493 --> 00:08:40.763
+Cutting functions up with fold theorems is the main tool.
+
+152
+00:08:41.093 --> 00:08:45.283
+Raise maxHeartbeats for one theorem only when nothing else works.
+
+153
+00:08:45.333 --> 00:08:47.563
+Prefer agrind to grind.
+
+154
+00:08:47.813 --> 00:08:52.043
+SymCrypt's project even keeps a file of every proof's checking time.
+
+155
+00:08:53.933 --> 00:08:55.243
+The checklist.
+
+156
+00:08:55.373 --> 00:08:57.843
+Set up the file's attribute switches.
+
+157
+00:08:57.933 --> 00:08:59.843
+Lay out the levels of spec.
+
+158
+00:08:59.933 --> 00:09:02.723
+Write auxiliary specs shaped like the code.
+
+159
+00:09:03.053 --> 00:09:05.843
+Cut big functions with fold theorems.
+
+160
+00:09:05.933 --> 00:09:08.963
+Use bit-vector specs for bitwise code.
+
+161
+00:09:09.053 --> 00:09:12.923
+Use ZMod for congruences, and integers for bounds.
+
+162
+00:09:13.053 --> 00:09:15.523
+Register constants for every tactic.
+
+163
+00:09:15.773 --> 00:09:18.803
+Index arrays with defaults, where the types allow.
+
+164
+00:09:19.053 --> 00:09:20.523
+Watch proof times.
+
+165
+00:09:20.493 --> 00:09:22.563
+And shorten proofs once they work.
+
+166
+00:09:22.893 --> 00:09:26.403
+Climb from the standard to the code one level at a time,
+
+167
+00:09:26.333 --> 00:09:28.723
+and prove each fact where it's easy.
+

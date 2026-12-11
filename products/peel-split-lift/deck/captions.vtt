@@ -1,0 +1,982 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:04.030
+Here is a goal: x's value is below a hundred,
+
+2
+00:00:03.960 --> 00:00:08.270
+so x plus one fits in a thirty-two bit unsigned integer.
+
+3
+00:00:08.360 --> 00:00:09.390
+Obvious to you.
+
+4
+00:00:09.720 --> 00:00:14.110
+Lean's general-purpose tactics can spend minutes on goals like this,
+
+5
+00:00:14.040 --> 00:00:15.670
+or fail outright.
+
+6
+00:00:15.800 --> 00:00:18.910
+Aeneas ships a small toolbox on top of Lean,
+
+7
+00:00:18.840 --> 00:00:21.670
+and each tool is made for one shape of goal.
+
+8
+00:00:21.800 --> 00:00:24.830
+Learn the shapes, and you know which tool to reach for.
+
+9
+00:00:25.333 --> 00:00:30.203
+Peel, split, lift: three of the five things these tools do to
+
+10
+00:00:30.093 --> 00:00:31.083
+a goal.
+
+11
+00:00:31.253 --> 00:00:35.643
+These are the tactics behind proofs about the Lean that Aeneas generates.
+
+12
+00:00:37.533 --> 00:00:42.603
+Aeneas turns Rust into Lean, where every function returns a Result.
+
+13
+00:00:42.813 --> 00:00:47.443
+A spec says: f of x, such that the result satisfies P.
+
+14
+00:00:47.773 --> 00:00:51.283
+It succeeds, and its result r satisfies P.
+
+15
+00:00:51.853 --> 00:00:54.803
+Proving a spec leaves goals of four kinds.
+
+16
+00:00:54.893 --> 00:00:57.363
+A monadic call, still to get past.
+
+17
+00:00:57.613 --> 00:00:59.243
+An arithmetic bound.
+
+18
+00:00:59.293 --> 00:01:00.883
+A fact about bits.
+
+19
+00:01:00.893 --> 00:01:02.643
+And a fact about lists.
+
+20
+00:01:02.733 --> 00:01:04.963
+Each kind has its own tools.
+
+21
+00:01:06.867 --> 00:01:09.097
+When the goal begins with a call,
+
+22
+00:01:09.027 --> 00:01:11.657
+let x be f of some arguments,
+
+23
+00:01:11.587 --> 00:01:15.337
+then the rest, step looks for a theorem tagged at step whose
+
+24
+00:01:15.267 --> 00:01:17.257
+conclusion is about that call.
+
+25
+00:01:17.667 --> 00:01:22.537
+It applies the theorem, introduces x and the postcondition as hypotheses,
+
+26
+00:01:22.467 --> 00:01:25.697
+and leaves the precondition as a new goal to prove.
+
+27
+00:01:25.827 --> 00:01:29.497
+Tag your own specs at step, and every later proof can use
+
+28
+00:01:29.427 --> 00:01:31.017
+them without naming them.
+
+29
+00:01:31.533 --> 00:01:33.683
+Step comes in five forms.
+
+30
+00:01:34.013 --> 00:01:36.603
+Plain step applies the matching spec.
+
+31
+00:01:36.733 --> 00:01:39.603
+Step as, with names in angle brackets,
+
+32
+00:01:39.533 --> 00:01:41.043
+names what comes back.
+
+33
+00:01:41.453 --> 00:01:44.243
+Step with a theorem's name uses that theorem.
+
+34
+00:01:44.653 --> 00:01:48.963
+step* repeats until it can't, splitting the goal wherever the code
+
+35
+00:01:48.893 --> 00:01:49.683
+branches.
+
+36
+00:01:49.933 --> 00:01:52.563
+And step*? does the same,
+
+37
+00:01:52.533 --> 00:01:55.363
+then prints the proof it found, so you can paste it in
+
+38
+00:01:55.293 --> 00:01:56.403
+and edit it.
+
+39
+00:01:56.900 --> 00:02:01.610
+Without names, the new result and hypotheses get inaccessible names,
+
+40
+00:02:01.540 --> 00:02:04.890
+marked with a dagger, which the rest of the proof can't refer
+
+41
+00:02:04.860 --> 00:02:05.530
+to.
+
+42
+00:02:05.780 --> 00:02:08.970
+With step as, names are given in order:
+
+43
+00:02:08.900 --> 00:02:12.530
+the result first, then each part of the postcondition.
+
+44
+00:02:12.820 --> 00:02:15.850
+Say the spec promises that r's length is n,
+
+45
+00:02:15.820 --> 00:02:18.570
+and every element of r is zero.
+
+46
+00:02:18.580 --> 00:02:21.450
+Step as r names only the result.
+
+47
+00:02:21.620 --> 00:02:25.450
+Step as r, h len also names the length fact.
+
+48
+00:02:25.540 --> 00:02:29.530
+And step as r, h len, h val names both.
+
+49
+00:02:29.780 --> 00:02:31.410
+Unsure how many there are?
+
+50
+00:02:31.540 --> 00:02:34.010
+Run a plain step, look at the goal view,
+
+51
+00:02:33.980 --> 00:02:35.370
+then add names.
+
+52
+00:02:35.460 --> 00:02:40.090
+Give too many, and Lean warns: too many ids provided.
+
+53
+00:02:40.600 --> 00:02:41.830
+Two notes.
+
+54
+00:02:41.960 --> 00:02:44.510
+If a proof that starts unfold f,
+
+55
+00:02:44.520 --> 00:02:49.310
+then step, seems finished, but Lean reports a termination error,
+
+56
+00:02:49.240 --> 00:02:52.430
+step used the very theorem being proved.
+
+57
+00:02:52.440 --> 00:02:55.230
+Split the match or the if first.
+
+58
+00:02:55.120 --> 00:02:57.310
+And loops have lemmas of their own:
+
+59
+00:02:57.240 --> 00:03:01.230
+loop dot spec decr nat, with a natural-number measure,
+
+60
+00:03:01.120 --> 00:03:05.230
+an invariant and a postcondition; and loop dot spec,
+
+61
+00:03:05.160 --> 00:03:06.990
+for any well-founded measure.
+
+62
+00:03:08.900 --> 00:03:12.730
+scalar_tac proves arithmetic goals about Rust integers.
+
+63
+00:03:12.820 --> 00:03:15.130
+It knows the range of every type:
+
+64
+00:03:15.140 --> 00:03:17.770
+U eight up to U one twenty-eight,
+
+65
+00:03:17.700 --> 00:03:20.250
+I eight up to I one twenty-eight,
+
+66
+00:03:20.180 --> 00:03:22.090
+U size and I size.
+
+67
+00:03:22.420 --> 00:03:27.050
+It handles addition, subtraction, multiplication, division and remainder.
+
+68
+00:03:27.460 --> 00:03:31.530
+Here, x is below a hundred, and a U32 goes past
+
+69
+00:03:31.540 --> 00:03:35.290
+four billion, so x plus one has room to spare.
+
+70
+00:03:35.620 --> 00:03:37.210
+scalar_tac closes it.
+
+71
+00:03:37.780 --> 00:03:41.290
+scalar_tac plus non lin adds nonlinear reasoning,
+
+72
+00:03:41.180 --> 00:03:42.730
+for products of variables.
+
+73
+00:03:42.980 --> 00:03:46.170
+Its known weak spot is switching between Int and Nat.
+
+74
+00:03:46.500 --> 00:03:50.010
+Then convert first, with zify or natify,
+
+75
+00:03:49.940 --> 00:03:51.610
+or try agrind.
+
+76
+00:03:52.100 --> 00:03:57.450
+simp_scalar simplifies arithmetic, using facts it can prove with scalar_tac.
+
+77
+00:03:57.780 --> 00:04:01.690
+It's roughly simp, with scalar_tac proving the side conditions,
+
+78
+00:04:01.620 --> 00:04:02.850
+but faster.
+
+79
+00:04:03.140 --> 00:04:05.410
+Min of a and b becomes a,
+
+80
+00:04:05.380 --> 00:04:07.450
+when a is at most b.
+
+81
+00:04:07.460 --> 00:04:11.530
+And a mod n becomes a, when a is below n.
+
+82
+00:04:11.540 --> 00:04:13.850
+Give it extra lemmas in square brackets,
+
+83
+00:04:13.780 --> 00:04:16.410
+or tag them so it uses them every time.
+
+84
+00:04:16.900 --> 00:04:20.330
+Here, x and y are both below a hundred,
+
+85
+00:04:20.260 --> 00:04:24.170
+and the goal says x times y is at most nine thousand
+
+86
+00:04:24.180 --> 00:04:25.290
+eight hundred and one.
+
+87
+00:04:25.780 --> 00:04:28.570
+Plain scalar_tac, or something more?
+
+88
+00:04:32.443 --> 00:04:34.913
+scalar_tac plus non lin.
+
+89
+00:04:34.843 --> 00:04:37.713
+The goal multiplies two variables.
+
+90
+00:04:37.643 --> 00:04:41.993
+Ninety-nine times ninety-nine is nine thousand eight hundred and one,
+
+91
+00:04:41.883 --> 00:04:43.753
+exactly the bound.
+
+92
+00:04:43.643 --> 00:04:46.646
+A product of two unknowns is nonlinear,
+
+93
+00:04:46.550 --> 00:04:49.433
+and plain scalar_tac reasons linearly.
+
+94
+00:04:49.323 --> 00:04:52.353
+With plus non lin, the goal closes.
+
+95
+00:04:54.267 --> 00:04:57.937
+simp_lists simplifies lists built from gets,
+
+96
+00:04:57.987 --> 00:04:59.537
+sets and appends.
+
+97
+00:04:59.707 --> 00:05:02.177
+Join a list of three to a list of two.
+
+98
+00:05:02.587 --> 00:05:05.217
+Read index four of the joined list:
+
+99
+00:05:05.147 --> 00:05:06.977
+that's past the first list.
+
+100
+00:05:07.067 --> 00:05:10.337
+So it reads the second list, at four minus three:
+
+101
+00:05:10.267 --> 00:05:11.137
+index one.
+
+102
+00:05:11.627 --> 00:05:15.217
+In general, reading l zero appended to l one,
+
+103
+00:05:15.107 --> 00:05:19.217
+at an index past l zero, reads l one at that index
+
+104
+00:05:19.307 --> 00:05:21.337
+minus l zero's length.
+
+105
+00:05:21.467 --> 00:05:24.177
+simp_lists makes that rewrite for you.
+
+106
+00:05:24.667 --> 00:05:29.697
+Set index i to v zero, then set index j to v
+
+107
+00:05:29.627 --> 00:05:32.337
+one, where i and j are different.
+
+108
+00:05:32.747 --> 00:05:34.657
+Now read index i.
+
+109
+00:05:34.747 --> 00:05:35.857
+What comes back?
+
+110
+00:05:39.740 --> 00:05:41.170
+V zero.
+
+111
+00:05:41.100 --> 00:05:43.730
+The second write went somewhere else.
+
+112
+00:05:43.660 --> 00:05:47.490
+Reading i after a write to a different index gives what was
+
+113
+00:05:47.420 --> 00:05:51.490
+there before, and simp_lists makes that step for you.
+
+114
+00:05:52.000 --> 00:05:56.070
+Like simp_scalar, simp_lists takes extra lemmas,
+
+115
+00:05:56.000 --> 00:05:58.070
+in brackets or by attribute.
+
+116
+00:05:58.160 --> 00:06:00.470
+And it's safe to add many locally:
+
+117
+00:06:00.440 --> 00:06:03.670
+both tactics only rewrite, one step at a time.
+
+118
+00:06:04.000 --> 00:06:07.750
+Unlike a solver, they don't go off on long chains of reasoning,
+
+119
+00:06:07.680 --> 00:06:10.230
+so more lemmas don't make them blow up.
+
+120
+00:06:12.133 --> 00:06:14.923
+The same number can live in four places:
+
+121
+00:06:14.853 --> 00:06:19.643
+Nat, Int, bit-vectors of some width, and ZMod n,
+
+122
+00:06:19.573 --> 00:06:21.323
+the integers modulo n.
+
+123
+00:06:21.653 --> 00:06:23.563
+Each makes some goals easy.
+
+124
+00:06:23.893 --> 00:06:26.203
+Bounds are easy in Nat and Int.
+
+125
+00:06:26.293 --> 00:06:30.763
+Bitwise identities are easy in bit-vectors, where a decision procedure checks them.
+
+126
+00:06:31.013 --> 00:06:33.563
+Congruences are easy in ZMod n,
+
+127
+00:06:33.493 --> 00:06:34.363
+which is a ring.
+
+128
+00:06:34.773 --> 00:06:37.963
+Aeneas has a tactic to move goals each way:
+
+129
+00:06:37.893 --> 00:06:41.163
+bvify, natify and zmodify.
+
+130
+00:06:41.493 --> 00:06:44.603
+Moving a goal to another type is called lifting it.
+
+131
+00:06:45.100 --> 00:06:50.210
+bvify thirty-two moves a goal about Nat or Int into thirty-two bit
+
+132
+00:06:50.140 --> 00:06:54.650
+vectors; bvify eight at h moves a hypothesis.
+
+133
+00:06:54.780 --> 00:06:58.530
+For example: from x's value below y's value,
+
+134
+00:06:58.460 --> 00:07:04.250
+on bytes, bvify eight at h gives x's bit-vector below y's.
+
+135
+00:07:04.620 --> 00:07:06.130
+Moving isn't free.
+
+136
+00:07:06.060 --> 00:07:09.330
+A number only fits in eight bits if it's below two hundred
+
+137
+00:07:09.260 --> 00:07:12.690
+and fifty-six: three hundred, cut to eight bits,
+
+138
+00:07:12.620 --> 00:07:14.170
+is forty-four.
+
+139
+00:07:14.140 --> 00:07:17.090
+So some moves leave that bound as a goal.
+
+140
+00:07:17.180 --> 00:07:22.210
+Then bv_tac thirty-two decides the bit-vector goal outright:
+
+141
+00:07:22.220 --> 00:07:25.090
+x, bitwise and two hundred and fifty-five,
+
+142
+00:07:25.020 --> 00:07:27.490
+is at most two hundred and fifty-five.
+
+143
+00:07:28.000 --> 00:07:31.030
+Sometimes bvify can't move a goal.
+
+144
+00:07:31.360 --> 00:07:33.110
+Then go the long way round.
+
+145
+00:07:33.520 --> 00:07:37.350
+If a goal won't lift, write its bit-vector version yourself,
+
+146
+00:07:37.280 --> 00:07:40.390
+as a have; prove it with bv_tac;
+
+147
+00:07:40.320 --> 00:07:43.750
+then natify it back, tidy it with simp_scalar,
+
+148
+00:07:43.680 --> 00:07:44.390
+and use it.
+
+149
+00:07:44.800 --> 00:07:49.190
+If a hypothesis won't lift, write its bit-vector version as a have,
+
+150
+00:07:49.120 --> 00:07:52.950
+and in that proof, natify the target back to the hypothesis you
+
+151
+00:07:53.000 --> 00:07:54.070
+already have.
+
+152
+00:07:54.567 --> 00:07:57.277
+natify moves goals from ZMod n,
+
+153
+00:07:57.447 --> 00:08:00.197
+Int or bit-vectors to Nat.
+
+154
+00:08:00.487 --> 00:08:03.917
+x, bitwise and two hundred and fifty-five,
+
+155
+00:08:03.847 --> 00:08:08.077
+as a natural number, is x mod two hundred and fifty-six:
+
+156
+00:08:08.007 --> 00:08:11.757
+with x a thousand, both sides are two hundred and thirty-two.
+
+157
+00:08:12.487 --> 00:08:15.357
+zmodify moves goals to ZMod n.
+
+158
+00:08:15.687 --> 00:08:18.637
+It infers the modulus, or you give it:
+
+159
+00:08:18.567 --> 00:08:21.437
+zmodify to two hundred and fifty-six.
+
+160
+00:08:21.607 --> 00:08:25.357
+There, a plus b, mod two hundred and fifty-six,
+
+161
+00:08:25.287 --> 00:08:27.197
+is just a plus b.
+
+162
+00:08:27.367 --> 00:08:31.197
+Two hundred plus a hundred lands on forty-four either way,
+
+163
+00:08:31.127 --> 00:08:32.477
+and ring closes it.
+
+164
+00:08:32.967 --> 00:08:36.437
+Use ZMod n for congruences, then ring.
+
+165
+00:08:36.567 --> 00:08:38.877
+Stay in Nat or Int for bounds.
+
+166
+00:08:39.287 --> 00:08:44.397
+The Montgomery and Barrett reduction proofs in SymCrypt's verified cryptography split their
+
+167
+00:08:44.327 --> 00:08:46.237
+work exactly this way.
+
+168
+00:08:48.133 --> 00:08:52.283
+split_conjs breaks a nested conjunction into its parts,
+
+169
+00:08:52.333 --> 00:08:53.403
+however deep.
+
+170
+00:08:53.573 --> 00:08:56.443
+A, and B, and C, and D,
+
+171
+00:08:56.453 --> 00:08:57.963
+becomes four goals.
+
+172
+00:08:58.453 --> 00:09:02.043
+split_conjs at h does the same to a hypothesis.
+
+173
+00:09:02.373 --> 00:09:06.523
+Its best partner is agrind, run on each part:
+
+174
+00:09:06.453 --> 00:09:10.603
+each small goal is easier, so this often works where agrind on
+
+175
+00:09:10.533 --> 00:09:12.363
+the whole goal fails.
+
+176
+00:09:12.867 --> 00:09:13.817
+Three more.
+
+177
+00:09:14.307 --> 00:09:18.657
+simp_ifs simplifies only the ifs, and leaves the rest of the
+
+178
+00:09:18.547 --> 00:09:19.977
+goal alone.
+
+179
+00:09:20.307 --> 00:09:24.857
+fcongr: to prove f of a and b equals f of a
+
+180
+00:09:24.787 --> 00:09:28.617
+prime and b prime, prove a equals a prime,
+
+181
+00:09:28.507 --> 00:09:30.217
+and b equals b prime.
+
+182
+00:09:30.707 --> 00:09:35.497
+It works at reducible transparency, so Lean doesn't unfold everything and slow
+
+183
+00:09:35.427 --> 00:09:36.257
+down.
+
+184
+00:09:36.387 --> 00:09:38.937
+fcongr three limits the depth.
+
+185
+00:09:39.427 --> 00:09:43.257
+And simp_bool_prop is a set of lemmas that tidies booleans
+
+186
+00:09:43.147 --> 00:09:44.497
+and propositions.
+
+187
+00:09:44.627 --> 00:09:46.537
+It isn't a tactic of its own:
+
+188
+00:09:46.427 --> 00:09:49.977
+the other simplifiers use it, and it has its own attribute.
+
+189
+00:09:51.867 --> 00:09:54.977
+Lean's own grind is a strong general prover.
+
+190
+00:09:55.307 --> 00:09:58.257
+But on these goals it tends to pull in too much,
+
+191
+00:09:58.147 --> 00:09:59.417
+and blow up.
+
+192
+00:09:59.707 --> 00:10:04.977
+agrind is Aeneas's version: it uses only lemmas tagged at agrind.
+
+193
+00:10:04.907 --> 00:10:06.097
+Prefer it.
+
+194
+00:10:06.107 --> 00:10:10.097
+When agrind fails, try simp with every hypothesis,
+
+195
+00:10:10.107 --> 00:10:11.537
+then agrind.
+
+196
+00:10:11.547 --> 00:10:13.617
+Because of a current issue in grind,
+
+197
+00:10:13.547 --> 00:10:16.497
+simplifying first sometimes gets it through.
+
+198
+00:10:17.000 --> 00:10:21.934
+simp_all simplifies everything, and can throw away a hypothesis you still
+
+199
+00:10:21.808 --> 00:10:22.190
+need.
+
+200
+00:10:22.120 --> 00:10:26.990
+Use simp with the lemmas named, or simp with a star,
+
+201
+00:10:26.920 --> 00:10:29.950
+which uses every hypothesis without removing any.
+
+202
+00:10:30.360 --> 00:10:33.230
+Tauto closes propositional tautologies.
+
+203
+00:10:33.560 --> 00:10:37.390
+And decide computes a concrete, finite fact,
+
+204
+00:10:37.320 --> 00:10:40.990
+such as two to the ten is one thousand and twenty-four.
+
+205
+00:10:41.500 --> 00:10:44.130
+One more look at the opening goal:
+
+206
+00:10:44.140 --> 00:10:48.210
+x's value is below a hundred, so x plus one is at
+
+207
+00:10:48.140 --> 00:10:50.290
+most U32 max.
+
+208
+00:10:50.860 --> 00:10:53.010
+Why is this goal for scalar_tac,
+
+209
+00:10:52.940 --> 00:10:54.210
+and not for omega?
+
+210
+00:10:58.088 --> 00:11:01.478
+Omega doesn't know what U32 max is,
+
+211
+00:11:01.368 --> 00:11:03.958
+or the bounds that come with each scalar type,
+
+212
+00:11:03.848 --> 00:11:05.478
+or list lengths.
+
+213
+00:11:05.368 --> 00:11:09.158
+scalar_tac does: the max is four billion,
+
+214
+00:11:09.048 --> 00:11:13.091
+two hundred and ninety-four million, nine hundred and sixty-seven thousand,
+
+215
+00:11:12.995 --> 00:11:17.478
+two hundred and ninety-five, and x is a U32.
+
+216
+00:11:17.368 --> 00:11:20.158
+Keep omega out of Aeneas proofs.
+
+217
+00:11:22.067 --> 00:11:26.057
+Tactics find their lemmas by attribute, and you can change that per
+
+218
+00:11:25.987 --> 00:11:26.817
+file.
+
+219
+00:11:26.947 --> 00:11:29.977
+Attribute minus step, on the cast spec,
+
+220
+00:11:29.907 --> 00:11:32.577
+switches off the general spec for casts.
+
+221
+00:11:32.707 --> 00:11:36.377
+Attribute local step, on the in-bounds cast spec,
+
+222
+00:11:36.347 --> 00:11:40.217
+switches on a simpler one, for casts that can't overflow.
+
+223
+00:11:40.147 --> 00:11:44.617
+Local simp adds a simp lemma, and local simp_scalar and local
+
+224
+00:11:44.627 --> 00:11:48.217
+simp_lists feed the two Aeneas simplifiers.
+
+225
+00:11:48.227 --> 00:11:51.577
+Switch in the narrow version when the default spec is more general
+
+226
+00:11:51.507 --> 00:11:53.177
+than this proof needs.
+
+227
+00:11:53.107 --> 00:11:55.177
+The change stays in this file.
+
+228
+00:11:55.667 --> 00:11:58.697
+Older proof files start with a setup line:
+
+229
+00:11:58.667 --> 00:12:00.617
+hash setup Aeneas simps.
+
+230
+00:12:00.947 --> 00:12:03.577
+It changes how indexing simplifies.
+
+231
+00:12:03.667 --> 00:12:07.497
+It prefers l at i bang, which returns a default value out
+
+232
+00:12:07.427 --> 00:12:11.097
+of bounds, over l at i, which needs a bounds proof.
+
+233
+00:12:11.427 --> 00:12:15.657
+It turns set into set bang, and switches off two lemmas that
+
+234
+00:12:15.587 --> 00:12:17.817
+blow up on cryptographic specs.
+
+235
+00:12:17.907 --> 00:12:21.177
+Today it's deprecated, and warns when used.
+
+236
+00:12:21.107 --> 00:12:23.257
+The default now goes the other way:
+
+237
+00:12:23.227 --> 00:12:25.257
+when i is known to be in bounds,
+
+238
+00:12:25.187 --> 00:12:28.617
+l at i bang simplifies to plain l at i.
+
+239
+00:12:30.533 --> 00:12:31.803
+The full rack.
+
+240
+00:12:32.053 --> 00:12:33.323
+Peel with step.
+
+241
+00:12:33.653 --> 00:12:37.643
+Solve with scalar_tac, bv_tac and agrind.
+
+242
+00:12:37.573 --> 00:12:41.523
+Rewrite with simp_scalar, simp_lists and simp_ifs.
+
+243
+00:12:41.653 --> 00:12:45.403
+Lift with bvify, natify and zmodify.
+
+244
+00:12:45.653 --> 00:12:49.163
+And split, with split_conjs and fcongr.
+
+245
+00:12:49.573 --> 00:12:52.603
+Read the goal, then pick the tool made for it.
+

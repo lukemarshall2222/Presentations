@@ -1,0 +1,778 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.550
+A proof stalls on slice length, or on the value of a
+
+2
+00:00:03.480 --> 00:00:04.670
+scalar.
+
+3
+00:00:04.560 --> 00:00:07.150
+The reflex is to unfold the definition,
+
+4
+00:00:07.120 --> 00:00:08.510
+and push through.
+
+5
+00:00:08.440 --> 00:00:10.910
+Then its parts, and their parts.
+
+6
+00:00:10.880 --> 00:00:14.510
+Three screens of internals later, the proof works today,
+
+7
+00:00:14.440 --> 00:00:18.110
+and breaks the next time the Lean is regenerated from the Rust.
+
+8
+00:00:18.600 --> 00:00:23.310
+Before You Unfold: habits for proofs about Aeneas code.
+
+9
+00:00:23.640 --> 00:00:27.150
+The road map has three stops: before the proof,
+
+10
+00:00:27.080 --> 00:00:29.150
+during it, and after it.
+
+11
+00:00:31.033 --> 00:00:34.223
+Aeneas turns safe Rust into pure Lean.
+
+12
+00:00:34.713 --> 00:00:39.503
+Here, mul two add one: each addition becomes a bind that can
+
+13
+00:00:39.433 --> 00:00:42.063
+fail, and the function returns a Result,
+
+14
+00:00:41.993 --> 00:00:44.223
+which fails on panic or overflow.
+
+15
+00:00:44.633 --> 00:00:48.583
+A spec says the function succeeds, with a result that satisfies a
+
+16
+00:00:48.473 --> 00:00:49.383
+property.
+
+17
+00:00:49.513 --> 00:00:52.943
+Proofs unfold the function, and step through its calls,
+
+18
+00:00:52.873 --> 00:00:54.543
+one bind at a time.
+
+19
+00:00:56.433 --> 00:00:59.863
+Before touching tactics, write the argument down,
+
+20
+00:00:59.793 --> 00:01:03.863
+as a comment: the key steps, the invariants of any loops,
+
+21
+00:01:03.793 --> 00:01:05.783
+and the main reason it's true.
+
+22
+00:01:05.953 --> 00:01:09.383
+A few lines of plain words tell you which lemmas you'll need,
+
+23
+00:01:09.393 --> 00:01:11.423
+before you're deep in the goals.
+
+24
+00:01:11.713 --> 00:01:14.823
+If a piece of the function has its own clean spec,
+
+25
+00:01:14.753 --> 00:01:16.023
+cut it out.
+
+26
+00:01:15.913 --> 00:01:18.503
+In particular, an if, or a match,
+
+27
+00:01:18.393 --> 00:01:21.303
+in the middle of a long body is often worth its own
+
+28
+00:01:21.353 --> 00:01:24.103
+helper, joined back with a fold theorem.
+
+29
+00:01:24.600 --> 00:01:27.950
+Don't close a goal with one huge exact term.
+
+30
+00:01:28.280 --> 00:01:31.470
+Each edit makes the editor re-check the whole term.
+
+31
+00:01:31.800 --> 00:01:36.270
+Instead, use refine, with holes, or apply,
+
+32
+00:01:36.160 --> 00:01:39.950
+to leave separate goals, and prove each one in its own focus
+
+33
+00:01:39.880 --> 00:01:40.590
+block.
+
+34
+00:01:40.680 --> 00:01:43.710
+Then an edit re-checks only the block it's in,
+
+35
+00:01:43.600 --> 00:01:45.790
+and the proof stays quick to work on.
+
+36
+00:01:47.700 --> 00:01:50.970
+Aeneas can turn a Rust loop into one of two things.
+
+37
+00:01:51.300 --> 00:01:54.890
+A recursive Lean function, proved with termination by,
+
+38
+00:01:55.060 --> 00:01:56.330
+unfold, and step.
+
+39
+00:01:56.580 --> 00:02:00.810
+Or a loop combinator, proved with loop.spec_decr_nat.
+
+40
+00:02:01.140 --> 00:02:04.810
+The combinator's proof support is younger: fewer lemmas,
+
+41
+00:02:04.740 --> 00:02:06.970
+less automation, and less tested.
+
+42
+00:02:07.380 --> 00:02:11.370
+Aeneas is moving toward the combinator, but its proof support isn't there
+
+43
+00:02:11.300 --> 00:02:11.930
+yet.
+
+44
+00:02:12.020 --> 00:02:16.010
+So for a project with proofs, pass the loops-to-rec option,
+
+45
+00:02:15.980 --> 00:02:18.130
+which always makes loops recursive.
+
+46
+00:02:18.260 --> 00:02:22.330
+Without either option, Aeneas chooses, loop by loop.
+
+47
+00:02:22.833 --> 00:02:25.863
+In the middle of a proof, you should never need to unfold
+
+48
+00:02:25.793 --> 00:02:30.663
+a library definition: slices, arrays, scalars, iterators,
+
+49
+00:02:30.553 --> 00:02:31.863
+or core.
+
+50
+00:02:31.793 --> 00:02:35.543
+If you're about to, that's a sign a lemma is missing.
+
+51
+00:02:35.473 --> 00:02:36.663
+So stop.
+
+52
+00:02:36.593 --> 00:02:40.103
+Search the library, by name, and by attribute.
+
+53
+00:02:39.993 --> 00:02:42.583
+If it isn't there, state the lemma you need,
+
+54
+00:02:42.553 --> 00:02:44.263
+and prove it once.
+
+55
+00:02:44.193 --> 00:02:46.956
+Make it private, or keep it in a local section,
+
+56
+00:02:46.860 --> 00:02:51.383
+if it's specific to your proof; propose it upstream if it's general.
+
+57
+00:02:51.313 --> 00:02:54.183
+The same goes for your own helper definitions:
+
+58
+00:02:54.113 --> 00:02:56.423
+if a big proof keeps unfolding them,
+
+59
+00:02:56.353 --> 00:02:58.343
+add bridging lemmas instead.
+
+60
+00:02:58.833 --> 00:03:02.716
+A shift right by four sits in a goal about division.
+
+61
+00:03:02.620 --> 00:03:05.543
+What do you rewrite it to, before simp_scalar?
+
+62
+00:03:09.439 --> 00:03:12.109
+x divided by two to the four:
+
+63
+00:03:12.079 --> 00:03:17.429
+x over sixteen, with the lemma Nat.shiftRight_eq_div_pow.
+
+64
+00:03:17.359 --> 00:03:20.509
+Left shifts go the same way, to multiplication.
+
+65
+00:03:20.399 --> 00:03:21.962
+Do it early.
+
+66
+00:03:21.866 --> 00:03:25.549
+A thousand, shifted right by four, is sixty-two,
+
+67
+00:03:25.439 --> 00:03:27.909
+and so is a thousand over sixteen.
+
+68
+00:03:28.400 --> 00:03:32.190
+Arithmetic with several steps, like modulo, division,
+
+69
+00:03:32.080 --> 00:03:35.590
+or shifts, goes best as a chain of small facts.
+
+70
+00:03:36.080 --> 00:03:39.190
+a times b is below two to the thirty-two.
+
+71
+00:03:39.600 --> 00:03:42.550
+a times b, over q, is below q.
+
+72
+00:03:42.880 --> 00:03:46.630
+And a times b mod q is a times b,
+
+73
+00:03:46.560 --> 00:03:48.390
+minus q times the quotient.
+
+74
+00:03:48.720 --> 00:03:51.110
+Each one is closed by simp_scalar,
+
+75
+00:03:51.000 --> 00:03:52.790
+and a last rewrite finishes.
+
+76
+00:03:53.200 --> 00:03:57.350
+When it's one equation after another, write a calc block instead.
+
+77
+00:03:57.520 --> 00:04:01.270
+If a step won't close, give simp_scalar the lemma it needs,
+
+78
+00:04:01.200 --> 00:04:03.070
+or prove that lemma first.
+
+79
+00:04:03.200 --> 00:04:05.350
+If a piece of arithmetic is hard,
+
+80
+00:04:05.440 --> 00:04:07.910
+especially in the middle of a long run of steps,
+
+81
+00:04:07.840 --> 00:04:09.910
+move it into its own lemma.
+
+82
+00:04:09.960 --> 00:04:13.910
+There its context is small, and the main proof stays clean.
+
+83
+00:04:13.840 --> 00:04:17.110
+And step* n runs exactly n steps,
+
+84
+00:04:17.040 --> 00:04:20.230
+and stops, so you can work at that exact point.
+
+85
+00:04:22.133 --> 00:04:24.603
+The generated Lean isn't stable.
+
+86
+00:04:24.693 --> 00:04:27.003
+A proof full of simp only lists,
+
+87
+00:04:26.893 --> 00:04:30.323
+naming generated lemmas, is tied to those names.
+
+88
+00:04:30.453 --> 00:04:34.043
+Regenerate the Lean from the Rust, and names change:
+
+89
+00:04:33.933 --> 00:04:37.963
+an intermediate called i two may now be i four.
+
+90
+00:04:37.893 --> 00:04:40.523
+Every reference to a changed name breaks,
+
+91
+00:04:40.413 --> 00:04:41.883
+and the proof with it.
+
+92
+00:04:42.053 --> 00:04:45.483
+In implementation proofs, prefer simp [*],
+
+93
+00:04:45.413 --> 00:04:47.643
+agrind, or a targeted rewrite.
+
+94
+00:04:47.893 --> 00:04:51.643
+Big simp only lists are fine in proofs about pure specs,
+
+95
+00:04:51.573 --> 00:04:53.243
+whose definitions don't move.
+
+96
+00:04:53.493 --> 00:04:56.683
+And when Lean warns that a simp argument is unused,
+
+97
+00:04:56.613 --> 00:04:57.563
+delete it.
+
+98
+00:04:59.467 --> 00:05:03.537
+A postcondition that indexes a result needs to know that the index
+
+99
+00:05:03.467 --> 00:05:05.697
+is in bounds, while it's being checked.
+
+100
+00:05:06.187 --> 00:05:10.097
+Take a postcondition that says: the result's length is n,
+
+101
+00:05:10.027 --> 00:05:12.737
+and res at i is forty-two.
+
+102
+00:05:13.227 --> 00:05:16.817
+Written as a conjunction, the length fact sits on the left,
+
+103
+00:05:16.747 --> 00:05:19.057
+but the index on the right can't see it.
+
+104
+00:05:19.467 --> 00:05:23.297
+Written as an exists, with the proof named hlen,
+
+105
+00:05:23.227 --> 00:05:26.097
+the proof is in scope when the index is checked.
+
+106
+00:05:26.600 --> 00:05:29.070
+So this conjunction is rejected.
+
+107
+00:05:29.160 --> 00:05:29.870
+Why?
+
+108
+00:05:33.758 --> 00:05:37.908
+Indexing res at i needs a proof that i is less than
+
+109
+00:05:37.798 --> 00:05:41.428
+the length, and the left side of the and isn't in scope
+
+110
+00:05:41.358 --> 00:05:43.588
+while the right side is checked.
+
+111
+00:05:43.518 --> 00:05:46.588
+Write it as: there exists hlen,
+
+112
+00:05:46.478 --> 00:05:48.588
+a proof that the length is n,
+
+113
+00:05:48.478 --> 00:05:51.428
+such that res at i is forty-two.
+
+114
+00:05:53.333 --> 00:05:57.123
+An Aeneas slice is a list, with a bound on its length.
+
+115
+00:05:57.253 --> 00:06:00.763
+It coerces to a list: s, as a list,
+
+116
+00:06:00.693 --> 00:06:02.283
+is s.val.
+
+117
+00:06:02.613 --> 00:06:05.443
+And indexing a slice, s at i,
+
+118
+00:06:05.493 --> 00:06:08.203
+is list indexing on s.val,
+
+119
+00:06:08.133 --> 00:06:12.203
+through an instance marked reducible, so Lean can see straight through it.
+
+120
+00:06:12.700 --> 00:06:14.610
+There are two ways to index.
+
+121
+00:06:14.940 --> 00:06:18.050
+s at i needs a proof that i is less than the
+
+122
+00:06:17.980 --> 00:06:18.810
+length.
+
+123
+00:06:18.940 --> 00:06:23.330
+s at i, bang, doesn't: it returns a default value out of
+
+124
+00:06:23.460 --> 00:06:24.170
+bounds.
+
+125
+00:06:24.300 --> 00:06:27.410
+They are different instances, and they don't unify,
+
+126
+00:06:27.340 --> 00:06:30.370
+so a goal written with one and a hypothesis written with the
+
+127
+00:06:30.300 --> 00:06:31.650
+other won't match.
+
+128
+00:06:32.140 --> 00:06:36.850
+Today, the simplifiers turn s at i bang into s at i,
+
+129
+00:06:36.740 --> 00:06:39.090
+whenever i is known to be in bounds.
+
+130
+00:06:39.260 --> 00:06:42.290
+When you must bridge by hand, two lemmas do it.
+
+131
+00:06:42.380 --> 00:06:46.130
+The first says s at i bang is s.val at
+
+132
+00:06:46.100 --> 00:06:47.170
+i bang.
+
+133
+00:06:47.100 --> 00:06:50.450
+The second turns a list's l at i into l at i
+
+134
+00:06:50.380 --> 00:06:52.130
+bang, given the bound.
+
+135
+00:06:52.300 --> 00:06:55.250
+If an error says it expected the list's get elem,
+
+136
+00:06:55.180 --> 00:06:58.850
+but got the slice's, Lean didn't see through the slice:
+
+137
+00:06:58.860 --> 00:07:01.090
+simp, or one of those two lemmas,
+
+138
+00:07:01.020 --> 00:07:01.970
+fixes it.
+
+139
+00:07:03.867 --> 00:07:07.937
+A Rust constant that Aeneas translates as a plain value should be
+
+140
+00:07:07.867 --> 00:07:09.217
+told to the automation.
+
+141
+00:07:09.547 --> 00:07:14.897
+Prove its value once, for example that Q's value is thirty-three twenty-nine,
+
+142
+00:07:14.827 --> 00:07:17.937
+and tag that lemma for simp, for agrind,
+
+143
+00:07:17.827 --> 00:07:20.897
+for scalar_tac, and for bvify,
+
+144
+00:07:20.827 --> 00:07:22.497
+if it's used in bit tricks.
+
+145
+00:07:23.000 --> 00:07:26.750
+A constant that lives in Result is treated like a function,
+
+146
+00:07:26.680 --> 00:07:28.070
+in two theorems.
+
+147
+00:07:28.200 --> 00:07:32.750
+First, compute it: my const equals ok of its value,
+
+148
+00:07:32.680 --> 00:07:33.950
+by native_decide.
+
+149
+00:07:34.360 --> 00:07:37.230
+Then give step a spec: my const,
+
+150
+00:07:37.160 --> 00:07:39.630
+such that the result equals that value,
+
+151
+00:07:39.560 --> 00:07:44.270
+by rewriting with the first theorem, and simp with WP.spec_ok.
+
+152
+00:07:44.680 --> 00:07:48.270
+That lemma says a spec about ok of x is just the
+
+153
+00:07:48.280 --> 00:07:49.790
+postcondition of x.
+
+154
+00:07:49.960 --> 00:07:53.550
+After that, step handles the constant, like any call.
+
+155
+00:07:55.433 --> 00:07:58.143
+Here's a rough guide to how long a proof should take to
+
+156
+00:07:58.073 --> 00:07:58.623
+check.
+
+157
+00:07:59.113 --> 00:08:02.983
+Three to five binds: half a second to two seconds.
+
+158
+00:08:03.113 --> 00:08:06.183
+Ten to fifteen: two to ten seconds.
+
+159
+00:08:06.313 --> 00:08:09.343
+Twenty or more: ten to sixty seconds,
+
+160
+00:08:09.313 --> 00:08:11.143
+and consider splitting it up.
+
+161
+00:08:11.273 --> 00:08:14.383
+Anything over sixty seconds: split it up,
+
+162
+00:08:14.313 --> 00:08:16.823
+with fold theorems and helper lemmas.
+
+163
+00:08:17.113 --> 00:08:21.583
+The red flags: more than about twenty-five steps in a row;
+
+164
+00:08:21.553 --> 00:08:25.183
+deeply nested quantifiers in the spec; grind,
+
+165
+00:08:25.233 --> 00:08:29.983
+instead of agrind; large simp calls with many hypotheses;
+
+166
+00:08:29.953 --> 00:08:32.783
+and simp_all, in a big function.
+
+167
+00:08:32.953 --> 00:08:35.023
+And to see what a tactic is doing,
+
+168
+00:08:34.993 --> 00:08:37.503
+turn on its trace with set option:
+
+169
+00:08:37.553 --> 00:08:40.623
+Lean then prints each decision the tactic makes.
+
+170
+00:08:41.133 --> 00:08:44.963
+A forty-bind function's proof takes ninety seconds to check.
+
+171
+00:08:45.373 --> 00:08:47.683
+Raise maxHeartbeats, or what?
+
+172
+00:08:51.556 --> 00:08:55.306
+Split it up, with fold theorems and helper lemmas.
+
+173
+00:08:55.236 --> 00:08:59.706
+Max heartbeats, and maxRecDepth, are escape hatches for one theorem
+
+174
+00:08:59.636 --> 00:09:01.026
+at a time.
+
+175
+00:09:00.916 --> 00:09:03.599
+If a proof needs over a million heartbeats,
+
+176
+00:09:03.503 --> 00:09:06.346
+it needs restructuring, not more time.
+
+177
+00:09:06.833 --> 00:09:08.583
+When it works, shorten it.
+
+178
+00:09:08.993 --> 00:09:10.863
+Can two simps merge?
+
+179
+00:09:10.913 --> 00:09:12.343
+Can a step go?
+
+180
+00:09:12.273 --> 00:09:16.063
+Can step* do more, given one more registered lemma?
+
+181
+00:09:16.353 --> 00:09:20.423
+Shorter proofs check faster, break less, and are easier for the next
+
+182
+00:09:20.593 --> 00:09:21.463
+person to read.
+
+183
+00:09:23.367 --> 00:09:26.317
+The usual suspects, in one breath.
+
+184
+00:09:26.487 --> 00:09:30.717
+Unfold, then step, on a function that starts with a match,
+
+185
+00:09:30.607 --> 00:09:33.597
+gives a termination error: split first.
+
+186
+00:09:33.767 --> 00:09:38.357
+Nat subtraction stops at zero: three minus five is zero.
+
+187
+00:09:38.487 --> 00:09:41.437
+simp_all can delete a hypothesis you need:
+
+188
+00:09:41.367 --> 00:09:43.157
+use simp [*].
+
+189
+00:09:43.287 --> 00:09:46.317
+When agrind fails, try simp [*],
+
+190
+00:09:46.287 --> 00:09:47.277
+then agrind.
+
+191
+00:09:47.607 --> 00:09:52.797
+Grind can explode where agrind won't, and omega doesn't know Rust's integer
+
+192
+00:09:52.887 --> 00:09:53.517
+types.
+
+193
+00:09:54.033 --> 00:09:58.023
+Don't unfold: find the lemma, name the step,
+
+194
+00:09:58.033 --> 00:10:00.503
+shape the spec, and watch the clock.
+
