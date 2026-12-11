@@ -257,9 +257,9 @@ CATEGORIES: list[Category] = [
         "Verifying Rust by translating it to pure code with Charon and Aeneas: how to use it, and why it works.",
         [
             Chapter("getting-started", "Getting Started", "From Rust to a first proof",
-                    [V("rust-in-proof-out", "Rust In, Proof Out", "Charon, Aeneas, a Lean project, a first spec, step, and the build", "rust-in-proof-out")]),
+                    [V("rust-in-proof-out-video", "Rust In, Proof Out", "Charon, Aeneas, a Lean project, a first spec, step, and the build (rendered video)", "rust-in-proof-out/remake")]),
             Chapter("overview", "Overview", "Reading the generated Lean and proving things about it",
-                    [V("read-spec-step", "Read, Spec, Step", "Values for references, backward functions, Result, loops, specs with back, and the step proof pattern", "read-spec-step")]),
+                    [V("read-spec-step-video", "Read, Spec, Step", "Values for references, backward functions, Result, loops, specs with back, and the step proof pattern (rendered video)", "read-spec-step/remake")]),
             Chapter("proof-strategies", "Proof Strategies", "Strategies for proofs about Aeneas code",
                     [V("step-until-stuck", "Step Until Stuck", "The standard proof shape, step*? and refolding, monadic code, the recursion trap, loop invariants and measures, fold theorems for big functions, searching for specs, layered specs, Nat subtraction, and reading the goal when stuck (rendered video)", "step-until-stuck")]),
             Chapter("tactics", "Tactics", "Aeneas's Lean tactics",
@@ -271,7 +271,7 @@ CATEGORIES: list[Category] = [
             Chapter("std-models", "Standard library models", "Modelling the Rust standard library, the glossary, and the translation manifest",
                     [V("model-test-prove", "Model, Test, Prove", "Lean models of Rust std functions (Result::map), named and tagged after their Rust paths; the documentation's examples as tests run in Rust and in the Lean build; spec theorems for callers and unfold-and-step* proofs of the examples; the -emit-json translation manifest; the glossary as term cards (rendered video)", "model-test-prove")]),
             Chapter("paper", "Paper", "Rust verification by functional translation (ICFP 2022)",
-                    [V("forward-and-back", "Forward and Back", "A semantics with no memory, region abstractions, forward and backward functions, the verified hash table", "forward-and-back")]),
+                    [V("forward-and-back-video", "Forward and Back", "A semantics with no memory, region abstractions, forward and backward functions, the verified hash table (rendered video)", "forward-and-back/remake")]),
         ],
     ),
     Category(

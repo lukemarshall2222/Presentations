@@ -1,0 +1,1606 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.950
+In two thousand and six, the software in Graydon Hoar's lift crashed
+
+2
+00:00:04.280 --> 00:00:05.110
+once too often.
+
+3
+00:00:05.960 --> 00:00:07.950
+After walking up twenty-one flights of stairs,
+
+4
+00:00:08.680 --> 00:00:10.550
+he started designing a new language.
+
+5
+00:00:11.320 --> 00:00:14.350
+That language became Rust, and it had two goals.
+
+6
+00:00:15.200 --> 00:00:17.470
+It would be a systems language, with references,
+
+7
+00:00:17.960 --> 00:00:19.910
+pointers, and memory you manage yourself.
+
+8
+00:00:20.840 --> 00:00:24.710
+And it would be safe: the compiler would rule out errors like
+
+9
+00:00:24.840 --> 00:00:25.710
+use after free.
+
+10
+00:00:26.520 --> 00:00:27.790
+Rust delivers on that.
+
+11
+00:00:28.440 --> 00:00:31.310
+But for a lot of software, memory safety isn't enough.
+
+12
+00:00:32.160 --> 00:00:35.830
+A program can be perfectly safe, and still compute the wrong answer.
+
+13
+00:00:36.520 --> 00:00:38.510
+To know that it's right, you need a proof.
+
+14
+00:00:39.667 --> 00:00:42.617
+Here's the trouble with proving things about low-level code.
+
+15
+00:00:43.587 --> 00:00:45.817
+Take a function that adds one through a pointer.
+
+16
+00:00:46.787 --> 00:00:50.297
+A verification tool for C has to establish a pile of facts
+
+17
+00:00:50.707 --> 00:00:53.817
+before it reaches the interesting one: the pointer is valid,
+
+18
+00:00:54.387 --> 00:00:57.737
+it doesn't overlap anything else, and nothing else in memory changed.
+
+19
+00:00:58.827 --> 00:01:01.257
+Only then: the addition doesn't overflow.
+
+20
+00:01:02.147 --> 00:01:03.657
+Most of the proof is about memory.
+
+21
+00:01:04.627 --> 00:01:08.137
+In Rust, the borrow checker has already ruled those problems out,
+
+22
+00:01:08.627 --> 00:01:10.137
+because a mutable reference is unique.
+
+23
+00:01:11.107 --> 00:01:13.097
+But Rust brings a difficulty of its own.
+
+24
+00:01:13.827 --> 00:01:17.377
+When a borrow ends, whatever was written through it has to flow
+
+25
+00:01:17.427 --> 00:01:18.217
+back to the owner.
+
+26
+00:01:18.987 --> 00:01:20.777
+Other tools handle that with special devices,
+
+27
+00:01:21.507 --> 00:01:22.297
+like prophecy variables.
+
+28
+00:01:23.427 --> 00:01:27.977
+A 2022 paper by Son Ho and Jonathan Protzenko takes a different
+
+29
+00:01:28.067 --> 00:01:28.217
+route.
+
+30
+00:01:29.133 --> 00:01:32.963
+The tool is called Aeneas, and the paper's central claim is easy
+
+31
+00:01:33.133 --> 00:01:33.443
+to say.
+
+32
+00:01:34.253 --> 00:01:37.843
+In safe Rust, references don't change what a program means.
+
+33
+00:01:38.653 --> 00:01:41.683
+They make it faster, and they control how memory is laid out,
+
+34
+00:01:42.253 --> 00:01:45.723
+but a program that uses them is really a pure function in
+
+35
+00:01:45.693 --> 00:01:45.843
+disguise.
+
+36
+00:01:47.053 --> 00:01:49.443
+Aeneas translates it into that pure function,
+
+37
+00:01:50.013 --> 00:01:53.203
+and you prove things about that, with no memory model at all.
+
+38
+00:01:54.173 --> 00:01:57.003
+We'll see the idea on three small examples first.
+
+39
+00:01:57.613 --> 00:01:59.363
+Then the semantics that makes it precise,
+
+40
+00:02:00.173 --> 00:02:01.363
+where memory has no addresses.
+
+41
+00:02:02.493 --> 00:02:05.123
+Then how function calls become bags of borrows.
+
+42
+00:02:05.933 --> 00:02:09.203
+And finally, what it bought the authors on a real data structure.
+
+43
+00:02:11.833 --> 00:02:13.023
+Here's the smallest example.
+
+44
+00:02:13.993 --> 00:02:16.703
+ref incr takes a mutable reference to an i-thirty-two,
+
+45
+00:02:17.793 --> 00:02:19.543
+and adds one to what it points to.
+
+46
+00:02:20.073 --> 00:02:23.663
+test incr makes a variable y, lends it to ref incr,
+
+47
+00:02:24.113 --> 00:02:26.063
+and asserts that y is now one.
+
+48
+00:02:26.873 --> 00:02:30.463
+Aeneas turns ref incr into a function that takes x as a
+
+49
+00:02:30.513 --> 00:02:32.863
+plain value, and returns x plus one.
+
+50
+00:02:33.513 --> 00:02:34.943
+The mutable reference is gone.
+
+51
+00:02:35.593 --> 00:02:38.383
+Nobody else can see x while ref incr has it,
+
+52
+00:02:38.713 --> 00:02:40.223
+so tracking the value is enough.
+
+53
+00:02:41.193 --> 00:02:43.983
+One thing does remain: the addition is checked.
+
+54
+00:02:44.713 --> 00:02:46.703
+If it overflows, the result is Fail,
+
+55
+00:02:47.273 --> 00:02:48.303
+just as Rust would panic.
+
+56
+00:02:49.033 --> 00:02:51.223
+That's a second property you might want to prove.
+
+57
+00:02:52.167 --> 00:02:52.957
+And here's the test.
+
+58
+00:02:53.847 --> 00:02:55.997
+The call becomes an ordinary function call:
+
+59
+00:02:56.727 --> 00:02:59.837
+zero goes in, and the result comes back out as the new
+
+60
+00:03:00.007 --> 00:03:00.157
+y.
+
+61
+00:03:00.967 --> 00:03:03.917
+The borrow, and its end, leave no trace at all.
+
+62
+00:03:04.567 --> 00:03:07.117
+The reference really was an implementation detail.
+
+63
+00:03:08.007 --> 00:03:09.757
+And because the output is a real program,
+
+64
+00:03:10.487 --> 00:03:11.117
+you can run it.
+
+65
+00:03:11.687 --> 00:03:15.117
+The F-star prover checks this test just by evaluating it,
+
+66
+00:03:15.367 --> 00:03:16.317
+with no solver involved.
+
+67
+00:03:17.207 --> 00:03:21.357
+Aeneas produces an executable translation, not a logical encoding.
+
+68
+00:03:24.067 --> 00:03:26.937
+Things get interesting when a function returns a borrow.
+
+69
+00:03:27.907 --> 00:03:30.297
+choose takes a flag and two mutable references,
+
+70
+00:03:30.987 --> 00:03:32.057
+and returns one of them.
+
+71
+00:03:32.547 --> 00:03:35.417
+Both references, and the result, live in the same region,
+
+72
+00:03:36.067 --> 00:03:36.537
+tick a.
+
+73
+00:03:37.187 --> 00:03:39.177
+The test lends x and y to choose,
+
+74
+00:03:39.827 --> 00:03:42.377
+gets z back, and adds one through z.
+
+75
+00:03:43.027 --> 00:03:44.457
+Then it checks that x is one,
+
+76
+00:03:44.827 --> 00:03:45.977
+and y is still zero.
+
+77
+00:03:46.787 --> 00:03:50.937
+The obvious translation is just: if b then x else y.
+
+78
+00:03:51.747 --> 00:03:52.857
+But that loses something.
+
+79
+00:03:53.507 --> 00:03:56.457
+After the update through z, what are x and y now?
+
+80
+00:03:57.267 --> 00:03:59.097
+The pure version has no way to say.
+
+81
+00:03:59.667 --> 00:04:02.617
+And remember, the translation goes one function at a time.
+
+82
+00:04:03.347 --> 00:04:06.537
+At the call site, all the caller knows about choose is its
+
+83
+00:04:06.627 --> 00:04:06.777
+type.
+
+84
+00:04:07.833 --> 00:04:09.903
+So Aeneas looks at what the type says.
+
+85
+00:04:10.793 --> 00:04:14.623
+When choose is called, ownership of x and y moves into region
+
+86
+00:04:14.873 --> 00:04:16.943
+tick a, and z comes out.
+
+87
+00:04:17.593 --> 00:04:18.823
+That's the forward direction.
+
+88
+00:04:19.513 --> 00:04:21.423
+For a while, the caller uses z,
+
+89
+00:04:21.913 --> 00:04:23.463
+and x and y are locked away.
+
+90
+00:04:24.153 --> 00:04:25.743
+Then region tick a ends.
+
+91
+00:04:26.553 --> 00:04:29.503
+z goes back, and x and y return to their owner,
+
+92
+00:04:30.073 --> 00:04:30.543
+possibly changed.
+
+93
+00:04:31.433 --> 00:04:32.663
+That's the backward direction.
+
+94
+00:04:33.433 --> 00:04:35.343
+Both of these moments compute something.
+
+95
+00:04:35.913 --> 00:04:37.663
+So Aeneas makes each one a function:
+
+96
+00:04:38.553 --> 00:04:41.783
+a forward function for the call, and a backward function for the
+
+97
+00:04:41.753 --> 00:04:42.383
+end of the region.
+
+98
+00:04:43.600 --> 00:04:44.070
+Here they are.
+
+99
+00:04:44.240 --> 00:04:47.750
+choose forward is the obvious part: if b,
+
+100
+00:04:48.240 --> 00:04:50.630
+return x, else return y.
+
+101
+00:04:51.440 --> 00:04:54.310
+choose back takes the same arguments, plus ret,
+
+102
+00:04:54.880 --> 00:04:56.470
+the final value of the borrowed result.
+
+103
+00:04:57.360 --> 00:04:59.990
+If b was true, ret goes back to x,
+
+104
+00:05:00.400 --> 00:05:01.670
+and y comes back unchanged.
+
+105
+00:05:02.880 --> 00:05:03.990
+Otherwise it's the other way round.
+
+106
+00:05:04.800 --> 00:05:07.670
+To write it, you just reverse the direction of the assignments.
+
+107
+00:05:08.320 --> 00:05:11.350
+In the translated test, the call becomes choose forward,
+
+108
+00:05:11.960 --> 00:05:13.430
+and the update is a checked addition.
+
+109
+00:05:14.320 --> 00:05:16.950
+Then, exactly where region tick a ends,
+
+110
+00:05:17.520 --> 00:05:20.790
+comes a call to choose back, which hands back the new x
+
+111
+00:05:20.880 --> 00:05:21.190
+and y.
+
+112
+00:05:21.920 --> 00:05:23.430
+And now the asserts can be checked.
+
+113
+00:05:24.500 --> 00:05:25.210
+Try this one.
+
+114
+00:05:25.940 --> 00:05:28.730
+What does choose back give, with b true,
+
+115
+00:05:29.380 --> 00:05:32.250
+x and y both zero, and ret equal to one?
+
+116
+00:05:36.621 --> 00:05:38.131
+It returns one and zero.
+
+117
+00:05:39.021 --> 00:05:41.651
+b is true, so ret goes back to x,
+
+118
+00:05:41.928 --> 00:05:43.011
+and y keeps its zero.
+
+119
+00:05:43.901 --> 00:05:45.811
+That's exactly what the Rust test asserts:
+
+120
+00:05:46.861 --> 00:05:48.651
+x is one, and y is zero.
+
+121
+00:05:49.833 --> 00:05:52.143
+If you've met lenses, this will feel familiar.
+
+122
+00:05:53.033 --> 00:05:56.983
+The forward function is a get: it focuses on one part of
+
+123
+00:05:56.953 --> 00:05:57.183
+the data.
+
+124
+00:05:57.993 --> 00:06:01.583
+The backward function is a put: it writes a new value back.
+
+125
+00:06:02.313 --> 00:06:05.143
+The twist is that a Rust borrow can point into one of
+
+126
+00:06:05.193 --> 00:06:08.863
+several places, so the put may have to update several inputs.
+
+127
+00:06:09.673 --> 00:06:13.303
+And the shape of each backward function follows from the function's signature.
+
+128
+00:06:13.913 --> 00:06:16.703
+So the translation is modular: there's no inlining,
+
+129
+00:06:17.353 --> 00:06:18.943
+and no analysis of the whole program.
+
+130
+00:06:21.633 --> 00:06:23.463
+Now recursion and data structures.
+
+131
+00:06:24.433 --> 00:06:28.183
+Here's a linked list, where each Cons cell holds a value and
+
+132
+00:06:28.193 --> 00:06:29.463
+a box pointing to the rest.
+
+133
+00:06:30.353 --> 00:06:34.863
+list-nth-mut walks down the list and returns a mutable reference to the
+
+134
+00:06:34.833 --> 00:06:38.583
+element at index i, or panics if the list is too short.
+
+135
+00:06:39.313 --> 00:06:41.503
+The test builds the list one, two,
+
+136
+00:06:41.793 --> 00:06:43.943
+three, takes a reference to element two,
+
+137
+00:06:44.353 --> 00:06:46.503
+the third one, and adds one through it.
+
+138
+00:06:46.993 --> 00:06:49.463
+Then it checks that the list now sums to seven.
+
+139
+00:06:50.273 --> 00:06:53.623
+Box, by the way, is a uniquely owned pointer to the heap.
+
+140
+00:06:54.273 --> 00:06:57.623
+In the translation, it disappears just like the references do.
+
+141
+00:06:58.600 --> 00:07:00.670
+Here's the backward function Aeneas generates.
+
+142
+00:07:01.560 --> 00:07:04.350
+It follows the same path through the list as the forward one.
+
+143
+00:07:04.920 --> 00:07:08.310
+When the index reaches zero, it puts ret in place of the
+
+144
+00:07:08.360 --> 00:07:09.870
+old element, and keeps the tail.
+
+145
+00:07:10.520 --> 00:07:12.510
+Otherwise it calls itself on the tail,
+
+146
+00:07:12.840 --> 00:07:16.190
+with the index minus one, and then puts its own cell back
+
+147
+00:07:16.280 --> 00:07:16.670
+on the front.
+
+148
+00:07:17.320 --> 00:07:21.030
+So every level of the recursion rebuilds its own Cons cell on
+
+149
+00:07:21.000 --> 00:07:21.470
+the way out.
+
+150
+00:07:22.040 --> 00:07:23.870
+The caller uses the pair like a lens:
+
+151
+00:07:24.680 --> 00:07:26.190
+get the element with the forward function,
+
+152
+00:07:26.840 --> 00:07:29.230
+add one, and put it back with the backward function.
+
+153
+00:07:30.433 --> 00:07:30.903
+Your turn.
+
+154
+00:07:31.553 --> 00:07:33.463
+Take the list one, two, three.
+
+155
+00:07:34.113 --> 00:07:38.903
+What does list-nth-mut-back give for index two,
+
+156
+00:07:39.393 --> 00:07:40.583
+with ret equal to four?
+
+157
+00:07:45.035 --> 00:07:46.625
+One, two, four.
+
+158
+00:07:47.355 --> 00:07:49.145
+The first two levels keep their cells,
+
+159
+00:07:49.515 --> 00:07:52.945
+one and two, and the last level puts four in place of
+
+160
+00:07:53.395 --> 00:07:53.545
+three.
+
+161
+00:07:53.995 --> 00:07:56.705
+And one plus two plus four is seven:
+
+162
+00:07:57.035 --> 00:07:58.585
+the assert in the Rust test.
+
+163
+00:08:00.933 --> 00:08:04.043
+To make this precise, the paper defines a small language,
+
+164
+00:08:04.853 --> 00:08:07.563
+the Low-Level Borrow Calculus, or L-L-B-C.
+
+165
+00:08:09.093 --> 00:08:13.643
+It's close to M-I-R, the internal form the Rust compiler uses after
+
+166
+00:08:13.933 --> 00:08:14.083
+desugaring.
+
+167
+00:08:15.173 --> 00:08:16.843
+Every use of a variable is explicit:
+
+168
+00:08:17.773 --> 00:08:19.723
+a move, a copy, or a borrow.
+
+169
+00:08:20.533 --> 00:08:22.683
+And everything you read or write is a place:
+
+170
+00:08:23.413 --> 00:08:26.203
+a base variable, plus a path of fields and dereferences.
+
+171
+00:08:27.493 --> 00:08:30.683
+Unlike M-I-R, though, it keeps structured control flow,
+
+172
+00:08:31.173 --> 00:08:34.683
+if and match, so the translation can follow the shape of the
+
+173
+00:08:34.693 --> 00:08:34.843
+source.
+
+174
+00:08:35.813 --> 00:08:37.003
+Then comes the key choice.
+
+175
+00:08:37.813 --> 00:08:40.283
+The semantics has no memory addresses at all.
+
+176
+00:08:40.973 --> 00:08:43.243
+An environment maps each variable to a value,
+
+177
+00:08:43.813 --> 00:08:44.403
+and that's it.
+
+178
+00:08:45.267 --> 00:08:46.937
+Here's how a mutable borrow looks.
+
+179
+00:08:47.747 --> 00:08:50.937
+After let x equal zero, x maps to zero.
+
+180
+00:08:51.747 --> 00:08:53.817
+Now px borrows x mutably.
+
+181
+00:08:54.707 --> 00:08:58.377
+The zero moves into px, wrapped in a borrow with a fresh
+
+182
+00:08:58.547 --> 00:08:59.737
+name, loan L.
+
+183
+00:09:00.387 --> 00:09:02.297
+And x is left holding just a marker:
+
+184
+00:09:02.947 --> 00:09:04.297
+loaned out, under L.
+
+185
+00:09:05.027 --> 00:09:07.737
+Borrow px in turn, and the zero moves again.
+
+186
+00:09:08.547 --> 00:09:11.577
+ppx now holds a borrow of a borrow of zero,
+
+187
+00:09:12.147 --> 00:09:13.657
+and px is loaned out too.
+
+188
+00:09:14.387 --> 00:09:17.417
+So the value always sits with whoever currently owns it,
+
+189
+00:09:17.627 --> 00:09:18.937
+and you can read it right there,
+
+190
+00:09:19.267 --> 00:09:20.057
+without chasing pointers.
+
+191
+00:09:20.787 --> 00:09:22.457
+That's what makes the translation simple.
+
+192
+00:09:23.667 --> 00:09:25.577
+Shared borrows work the other way round.
+
+193
+00:09:26.387 --> 00:09:27.817
+Many of them can exist at once,
+
+194
+00:09:28.267 --> 00:09:29.417
+and they only allow reading.
+
+195
+00:09:30.307 --> 00:09:32.377
+So here, the value stays with x.
+
+196
+00:09:33.267 --> 00:09:38.057
+px1 holds a shared borrow, L, and x records that L is
+
+197
+00:09:38.067 --> 00:09:38.617
+one of its loans.
+
+198
+00:09:39.507 --> 00:09:42.297
+A second shared borrow adds L-prime to the set.
+
+199
+00:09:42.947 --> 00:09:46.537
+To read through px2, you look up who holds that loan,
+
+200
+00:09:46.787 --> 00:09:47.737
+and read the value there.
+
+201
+00:09:48.627 --> 00:09:52.857
+Because Rust allows no cycles, this ownership graph is always a tree.
+
+202
+00:09:53.667 --> 00:09:56.377
+That's also why Aeneas leaves unsafe code out:
+
+203
+00:09:56.947 --> 00:10:01.697
+unrestricted aliasing could make cycles, and this representation can't express them.
+
+204
+00:10:02.227 --> 00:10:05.177
+For unsafe code, tools like RustBelt are the complement.
+
+205
+00:10:07.867 --> 00:10:11.017
+The rules of the semantics say what you may do with these
+
+206
+00:10:11.267 --> 00:10:13.857
+values, and together they act as a borrow checker.
+
+207
+00:10:14.747 --> 00:10:16.737
+Say x is loaned out to px.
+
+208
+00:10:17.707 --> 00:10:20.817
+You can't borrow x mutably again: it's already loaned.
+
+209
+00:10:21.547 --> 00:10:23.937
+You can't move x away while the loan is outstanding.
+
+210
+00:10:24.907 --> 00:10:28.577
+And you can't overwrite x, because a value that's loaned out can't
+
+211
+00:10:28.707 --> 00:10:28.977
+be replaced.
+
+212
+00:10:29.947 --> 00:10:32.177
+Each rule just looks at the values in the environment.
+
+213
+00:10:33.067 --> 00:10:34.577
+There are no lifetimes in sight.
+
+214
+00:10:35.633 --> 00:10:36.983
+And how does a borrow end?
+
+215
+00:10:37.473 --> 00:10:39.623
+Not at a fixed point in the code.
+
+216
+00:10:40.433 --> 00:10:44.503
+The semantics ends a borrow lazily, only when someone needs the value
+
+217
+00:10:44.753 --> 00:10:44.903
+back.
+
+218
+00:10:45.793 --> 00:10:47.863
+Here, the assert wants to read x,
+
+219
+00:10:48.433 --> 00:10:49.703
+but x is loaned out.
+
+220
+00:10:50.353 --> 00:10:54.423
+So the environment is reorganised: the zero goes back into x,
+
+221
+00:10:54.833 --> 00:10:58.343
+and px becomes unusable, marked with a bottom symbol.
+
+222
+00:10:59.633 --> 00:11:01.863
+Two more details make real Rust fit.
+
+223
+00:11:02.513 --> 00:11:05.743
+When you overwrite a reference, the old borrow is kept as a
+
+224
+00:11:05.713 --> 00:11:08.583
+ghost value, so no ownership information is lost.
+
+225
+00:11:09.393 --> 00:11:12.423
+And the compiler's two-phase borrows become reserved borrows,
+
+226
+00:11:13.073 --> 00:11:16.783
+which turn into ordinary mutable borrows once the other borrows have ended.
+
+227
+00:11:19.133 --> 00:11:20.483
+Now, function calls.
+
+228
+00:11:21.373 --> 00:11:23.803
+The translation works one function at a time,
+
+229
+00:11:24.413 --> 00:11:27.123
+so inside a function, the parameters are unknown.
+
+230
+00:11:28.013 --> 00:11:32.283
+They become symbolic values, written sigma: we know their type,
+
+231
+00:11:32.653 --> 00:11:33.363
+but not their value.
+
+232
+00:11:34.173 --> 00:11:35.643
+A match refines them.
+
+233
+00:11:36.173 --> 00:11:38.483
+In the None branch, sigma is None.
+
+234
+00:11:39.133 --> 00:11:42.803
+In the Some branch, sigma becomes Some of a fresh unknown,
+
+235
+00:11:43.613 --> 00:11:43.763
+sigma-prime.
+
+236
+00:11:44.973 --> 00:11:46.723
+That refinement matters for soundness.
+
+237
+00:11:47.693 --> 00:11:50.163
+Once you're in the Some branch and you borrow the inside,
+
+238
+00:11:51.053 --> 00:11:54.323
+nobody can switch the outside to None while that borrow lives.
+
+239
+00:11:55.533 --> 00:11:58.323
+At a call, the caller can't look inside choose.
+
+240
+00:11:59.013 --> 00:12:00.963
+It only has the type, which says:
+
+241
+00:12:01.453 --> 00:12:03.443
+two borrows go in, one comes out,
+
+242
+00:12:03.973 --> 00:12:05.443
+all in one region, rho.
+
+243
+00:12:06.253 --> 00:12:09.163
+So Aeneas makes a region abstraction: a bag.
+
+244
+00:12:09.853 --> 00:12:11.843
+The bag takes ownership of the two borrows,
+
+245
+00:12:12.493 --> 00:12:13.683
+of x and of y.
+
+246
+00:12:14.453 --> 00:12:16.723
+And pz gets a borrow of a fresh unknown,
+
+247
+00:12:17.493 --> 00:12:19.283
+sigma, which the bag has loaned out.
+
+248
+00:12:19.933 --> 00:12:21.803
+A bag holds what the call consumed,
+
+249
+00:12:22.466 --> 00:12:23.203
+and what it produced.
+
+250
+00:12:24.173 --> 00:12:27.203
+Adding one through pz just turns sigma into sigma-prime.
+
+251
+00:12:28.413 --> 00:12:29.283
+The bag doesn't care.
+
+252
+00:12:30.333 --> 00:12:31.843
+Now the assert needs x.
+
+253
+00:12:32.653 --> 00:12:35.723
+First, pz is given up: its value,
+
+254
+00:12:36.093 --> 00:12:38.003
+sigma-prime, goes back into the bag.
+
+255
+00:12:38.733 --> 00:12:41.603
+With nothing left on loan, the bag itself can end.
+
+256
+00:12:42.333 --> 00:12:44.483
+It hands back the borrows of x and y,
+
+257
+00:12:45.053 --> 00:12:47.763
+but with fresh unknowns, sigma-x and sigma-y.
+
+258
+00:12:48.893 --> 00:12:51.683
+From the outside, we can't tell which one choose changed,
+
+259
+00:12:52.413 --> 00:12:53.283
+so both might have.
+
+260
+00:12:53.853 --> 00:12:57.123
+Then the borrow of x ends, and x holds sigma-x.
+
+261
+00:12:58.253 --> 00:12:58.963
+And what is sigma-x?
+
+262
+00:13:00.013 --> 00:13:02.083
+Exactly what the backward function computes.
+
+263
+00:13:02.973 --> 00:13:06.883
+That's the whole connection: opening a bag in the semantics is a
+
+264
+00:13:06.893 --> 00:13:08.803
+call to a backward function in the code.
+
+265
+00:13:09.933 --> 00:13:11.923
+When a function's type has several regions,
+
+266
+00:13:12.573 --> 00:13:13.923
+there's one bag per region.
+
+267
+00:13:14.813 --> 00:13:18.163
+swap takes a pair of borrows, in regions alpha and beta,
+
+268
+00:13:18.813 --> 00:13:20.243
+and returns them the other way round.
+
+269
+00:13:21.053 --> 00:13:23.843
+Aeneas splits the argument and the result by region,
+
+270
+00:13:24.493 --> 00:13:26.563
+so each bag holds only its own part.
+
+271
+00:13:27.773 --> 00:13:31.043
+If you know separation logic, a bag is a magic wand:
+
+272
+00:13:31.933 --> 00:13:34.083
+the call gives you a result plus a wand,
+
+273
+00:13:34.733 --> 00:13:37.163
+and giving the result back gets you back what you lent.
+
+274
+00:13:38.173 --> 00:13:41.443
+In 2022, this symbolic semantics had limits:
+
+275
+00:13:42.333 --> 00:13:47.203
+no loops, though recursion was fine; no borrows nested inside function signatures;
+
+276
+00:13:48.093 --> 00:13:50.323
+and no borrows stored inside type definitions.
+
+277
+00:13:53.100 --> 00:13:54.290
+Now the translation itself.
+
+278
+00:13:55.660 --> 00:13:59.090
+Aeneas walks through the function once, running the symbolic semantics,
+
+279
+00:13:59.740 --> 00:14:01.010
+and writing code as it goes.
+
+280
+00:14:01.900 --> 00:14:04.930
+A call creates a bag, and writes a call to the forward
+
+281
+00:14:05.100 --> 00:14:06.690
+function, binding its result.
+
+282
+00:14:07.500 --> 00:14:10.610
+Plain operations, like the addition, become checked operations.
+
+283
+00:14:11.660 --> 00:14:14.570
+And whenever a bag is opened, it writes a call to the
+
+284
+00:14:14.540 --> 00:14:18.770
+backward function, passing the original arguments, and the values being given back.
+
+285
+00:14:19.660 --> 00:14:23.650
+Bags are opened lazily, only when something needs the values they hold.
+
+286
+00:14:24.633 --> 00:14:25.903
+The types barely change.
+
+287
+00:14:26.793 --> 00:14:29.183
+A mutable borrow of T becomes T.
+
+288
+00:14:29.913 --> 00:14:31.983
+A shared borrow of T becomes T.
+
+289
+00:14:32.633 --> 00:14:34.463
+And a box of T becomes T.
+
+290
+00:14:35.273 --> 00:14:38.943
+A match on a value whose constructor is already known produces no
+
+291
+00:14:38.953 --> 00:14:39.583
+match at all.
+
+292
+00:14:40.233 --> 00:14:42.463
+On an unknown, it produces a real match,
+
+293
+00:14:42.953 --> 00:14:44.543
+with the fresh names as pattern variables.
+
+294
+00:14:45.593 --> 00:14:46.543
+And the backward functions?
+
+295
+00:14:47.353 --> 00:14:51.023
+Aeneas makes them the same way, by running each function's own body,
+
+296
+00:14:51.593 --> 00:14:53.663
+with ret coming back in from the caller's side.
+
+297
+00:14:54.393 --> 00:14:57.343
+For choose, ret lands where x's borrow was,
+
+298
+00:14:57.833 --> 00:15:01.823
+y comes back unchanged, and the bag closes holding ret and y.
+
+299
+00:15:02.953 --> 00:15:07.103
+One limitation in 2022: the code after an if or a match
+
+300
+00:15:07.473 --> 00:15:08.703
+was copied into each branch.
+
+301
+00:15:09.553 --> 00:15:13.463
+The authors call merging the branches back together a well-understood problem,
+
+302
+00:15:13.833 --> 00:15:14.623
+to be solved later.
+
+303
+00:15:17.167 --> 00:15:18.917
+The implementation has two parts.
+
+304
+00:15:19.807 --> 00:15:21.797
+Charon is a plugin for the Rust compiler.
+
+305
+00:15:22.687 --> 00:15:25.397
+It turns the compiler's M-I-R into L-L-B-C,
+
+306
+00:15:26.767 --> 00:15:29.877
+sorting the definitions and grouping mutually recursive ones,
+
+307
+00:15:30.447 --> 00:15:31.917
+and writes the result to a file.
+
+308
+00:15:32.447 --> 00:15:34.677
+It's meant to be reused by other tools too.
+
+309
+00:15:35.567 --> 00:15:38.357
+Aeneas, written in O-Caml, reads that file.
+
+310
+00:15:39.007 --> 00:15:40.997
+It has one interpreter, with two modes.
+
+311
+00:15:41.727 --> 00:15:44.517
+The concrete mode runs a closed program to its value.
+
+312
+00:15:45.247 --> 00:15:48.917
+The symbolic mode produces the translation, and along the way,
+
+313
+00:15:49.407 --> 00:15:51.237
+it acts as a borrow checker of its own.
+
+314
+00:15:51.967 --> 00:15:54.357
+The tool is trusted, not proven correct.
+
+315
+00:15:55.087 --> 00:15:58.117
+But after every single rule, it checks a long list of invariants:
+
+316
+00:15:59.167 --> 00:16:02.037
+the environment is well typed, the borrows are consistent,
+
+317
+00:16:02.527 --> 00:16:02.997
+and so on.
+
+318
+00:16:03.967 --> 00:16:06.677
+Aeneas asks for no annotations in the Rust code.
+
+319
+00:16:07.327 --> 00:16:11.237
+Instead, three mechanisms connect the generated code to your own proofs.
+
+320
+00:16:12.047 --> 00:16:15.637
+For recursive functions, the output refers to a termination lemma,
+
+321
+00:16:16.127 --> 00:16:18.357
+which you prove in a separate file that you maintain.
+
+322
+00:16:19.327 --> 00:16:20.677
+Modules can be marked opaque.
+
+323
+00:16:21.567 --> 00:16:25.157
+Their functions are then only declared, and you write lemmas about how
+
+324
+00:16:25.247 --> 00:16:25.557
+they behave.
+
+325
+00:16:26.367 --> 00:16:28.677
+External dependencies are handled the same way.
+
+326
+00:16:29.247 --> 00:16:32.557
+And for input and output, the generated code can run in a
+
+327
+00:16:32.527 --> 00:16:35.237
+monad that combines the outside world with failure.
+
+328
+00:16:36.467 --> 00:16:38.297
+That's Aeneas as it was in 2022.
+
+329
+00:16:39.747 --> 00:16:41.577
+Several of those limits have since been lifted.
+
+330
+00:16:42.387 --> 00:16:44.937
+The main backend today is Lean, not F-star.
+
+331
+00:16:45.827 --> 00:16:49.257
+Loops are supported: each one becomes an auxiliary loop function.
+
+332
+00:16:49.987 --> 00:16:52.457
+Traits are supported too, and become type classes.
+
+333
+00:16:53.267 --> 00:16:56.377
+And the forward and backward functions now come out as one function,
+
+334
+00:16:56.947 --> 00:16:59.337
+which returns the value together with a backward closure.
+
+335
+00:17:00.147 --> 00:17:02.137
+It's still the same lens: a get,
+
+336
+00:17:02.427 --> 00:17:02.857
+and a set.
+
+337
+00:17:05.333 --> 00:17:06.043
+Now the payoff.
+
+338
+00:17:07.093 --> 00:17:08.923
+The main case study is a hash table:
+
+339
+00:17:10.013 --> 00:17:13.763
+resizing, with insert, get, get-mut and remove,
+
+340
+00:17:14.373 --> 00:17:16.043
+where each bucket is a linked list.
+
+341
+00:17:16.853 --> 00:17:18.603
+It's two hundred and one lines of Rust,
+
+342
+00:17:19.053 --> 00:17:20.923
+and they proved that it behaves like a map.
+
+343
+00:17:21.653 --> 00:17:23.363
+Here's what the insert lemma says.
+
+344
+00:17:24.053 --> 00:17:26.363
+Insert fails only if the key is new,
+
+345
+00:17:26.813 --> 00:17:29.483
+and the table already holds the maximum number of entries.
+
+346
+00:17:30.373 --> 00:17:33.963
+Otherwise, the invariant still holds, the key maps to the value,
+
+347
+00:17:34.613 --> 00:17:35.963
+and every other key is unchanged.
+
+348
+00:17:37.013 --> 00:17:38.523
+And the size goes up by one,
+
+349
+00:17:38.973 --> 00:17:40.363
+exactly when the key was new.
+
+350
+00:17:41.173 --> 00:17:43.403
+Most of the work was about resizing and overflow,
+
+351
+00:17:44.133 --> 00:17:44.523
+not memory.
+
+352
+00:17:45.667 --> 00:17:47.177
+The proofs took four person-days.
+
+353
+00:17:48.387 --> 00:17:51.737
+To the authors' knowledge, it was the first verified hash table in
+
+354
+00:17:51.747 --> 00:17:53.737
+Rust, so there's no direct comparison.
+
+355
+00:17:54.867 --> 00:17:56.617
+Instead, they asked other experts.
+
+356
+00:17:57.667 --> 00:17:59.897
+Students can verify a hash table in V-S-T,
+
+357
+00:18:00.707 --> 00:18:04.217
+for C, in about three days, but that table doesn't resize.
+
+358
+00:18:05.347 --> 00:18:08.057
+One verified with C-F-M-L took about a week,
+
+359
+00:18:08.627 --> 00:18:11.177
+and that code was in O-Caml, a higher-level language.
+
+360
+00:18:11.987 --> 00:18:14.137
+And a map built on an association list,
+
+361
+00:18:14.387 --> 00:18:16.137
+in Low-star, took several weeks.
+
+362
+00:18:16.867 --> 00:18:18.857
+These are estimates, not a controlled study.
+
+363
+00:18:19.587 --> 00:18:20.697
+But the gap is large.
+
+364
+00:18:22.000 --> 00:18:24.070
+Part of the gain is the style of proof.
+
+365
+00:18:24.880 --> 00:18:26.550
+Because the output is a pure program,
+
+366
+00:18:27.440 --> 00:18:30.390
+you prove lemmas about existing functions, from the outside.
+
+367
+00:18:31.360 --> 00:18:33.990
+You don't thread assertions and ghost code through the program.
+
+368
+00:18:34.880 --> 00:18:37.190
+The proof can even split cases the code doesn't,
+
+369
+00:18:37.840 --> 00:18:39.510
+like whether a key was already present.
+
+370
+00:18:40.480 --> 00:18:43.350
+And the semantics turned out more general than the compiler.
+
+371
+00:18:44.080 --> 00:18:46.550
+This function returns the whole list in one branch,
+
+372
+00:18:47.160 --> 00:18:48.310
+after borrowing into it.
+
+373
+00:18:48.720 --> 00:18:50.310
+The borrow checker rejects it.
+
+374
+00:18:50.720 --> 00:18:53.870
+Polonius, a rewrite of the borrow checker that was in progress,
+
+375
+00:18:54.360 --> 00:18:54.870
+accepts it.
+
+376
+00:18:55.200 --> 00:18:57.510
+And so does Aeneas, with no special effort.
+
+377
+00:18:58.667 --> 00:19:01.777
+Here's where Aeneas sat among the other tools for safe Rust.
+
+378
+00:19:02.587 --> 00:19:08.177
+Electrolysis, its closest relative, also translated Rust into pure code for Lean,
+
+379
+00:19:08.987 --> 00:19:11.937
+but it could return borrows only in very restricted cases.
+
+380
+00:19:12.987 --> 00:19:15.537
+Kreu-zo and Prusti handled loops and traits,
+
+381
+00:19:16.267 --> 00:19:18.177
+but worked with annotations inside the code,
+
+382
+00:19:18.667 --> 00:19:20.417
+and produced no executable program.
+
+383
+00:19:21.627 --> 00:19:25.377
+Aeneas's stance: safe Rust only, proofs from the outside,
+
+384
+00:19:26.067 --> 00:19:27.137
+and an executable translation.
+
+385
+00:19:28.427 --> 00:19:31.377
+Its two gaps in 2022, loops and traits,
+
+386
+00:19:32.027 --> 00:19:34.177
+were engineering, and they've since been filled.
+
+387
+00:19:34.987 --> 00:19:36.977
+For unsafe code, it points to RustBelt,
+
+388
+00:19:37.747 --> 00:19:39.377
+as a complement rather than a rival.
+
+389
+00:19:42.000 --> 00:19:43.830
+So here's the idea in four steps.
+
+390
+00:19:44.720 --> 00:19:48.230
+In safe Rust, references don't change what a program means.
+
+391
+00:19:49.040 --> 00:19:51.190
+So track ownership with values and loans,
+
+392
+00:19:51.840 --> 00:19:52.230
+not addresses.
+
+393
+00:19:53.200 --> 00:19:56.070
+At a call, put what the callee borrowed into a bag,
+
+394
+00:19:56.640 --> 00:19:57.350
+one per region.
+
+395
+00:19:58.080 --> 00:20:00.710
+And translate: the call is a forward function,
+
+396
+00:20:01.360 --> 00:20:03.350
+and opening the bag, when the borrow ends,
+
+397
+00:20:03.840 --> 00:20:04.710
+is a backward function.
+
+398
+00:20:05.440 --> 00:20:07.910
+What's left is a pure program that you can run,
+
+399
+00:20:08.200 --> 00:20:10.710
+and prove things about, with no memory in sight.
+
+400
+00:20:11.440 --> 00:20:12.310
+Forward when you borrow.
+
+401
+00:20:12.960 --> 00:20:13.670
+Back when you're done.
+

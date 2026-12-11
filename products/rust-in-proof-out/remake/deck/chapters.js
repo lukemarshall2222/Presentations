@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"What Aeneas does","t":58.83},{"name":"What you need","t":190.03},{"name":"Step 1: Rust to LLBC","t":216.57},{"name":"Step 2: LLBC to Lean","t":271.9},{"name":"Step 3: a Lean project","t":351.73},{"name":"Step 4: the first spec","t":450.93},{"name":"Steps 5 and 6: prove, then build","t":626.87},{"name":"Outro","t":715.2}];
