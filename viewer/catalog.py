@@ -513,8 +513,7 @@ CATEGORIES: list[Category] = [
                      V("inside-ironoxide", "Inside IronOxide", "Every component, the build pipeline, and the full tutorial, with animated diagrams (rendered video, 1 h 41 min)", "inside-ironoxide"),
                      V("never-twice", "Never Twice", "116 defects found while building IronOxide: how each was found, how it was fixed, and what stops it coming back (rendered video)", "never-twice")]),
             Chapter("verus-cov", "Project", "Proof coverage for Verus",
-                    [V("what-the-proof-used", "What the Proof Used", "verus-cov: which lines a proof needed, and where it stops", "verus-cov"),
-                     V("switch-it-off", "Switch It Off", "verus-cov as built: switches in the query, three checks per goal, statuses, vacuity and trust, replaceable elements, workspaces, cost and determinism, how it was built (rendered video)", "switch-it-off")]),
+                    [V("switch-it-off", "Switch It Off", "verus-cov as built: switches in the query, three checks per goal, statuses, vacuity and trust, replaceable elements, workspaces, cost and determinism, how it was built (rendered video)", "switch-it-off")]),
         ],
     ),
 ]
