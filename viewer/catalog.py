@@ -304,6 +304,10 @@ CATEGORIES: list[Category] = [
                     [V("the-ghost-heap", "The Ghost Heap", "ghost! and Ghost<T>, the rules that keep ghost code erasable, ghost functions, permission tokens, Seq/FMap/FSet as ghost data, Int in ghost code (rendered video)", "the-ghost-heap")]),
             Chapter("type-invariants", "Type Invariants", "Facts about a type kept true between calls",
                     [V("true-between-calls", "True Between Calls", "The Invariant trait, assumed in and proved out, breaking and restoring, mutable borrows and field borrows, structural invariants, none in logic functions (rendered video)", "true-between-calls")]),
+            Chapter("erasure-check", "Erasure Check", "The function you prove is the function you ship",
+                    [V("what-actually-runs", "What Actually Runs", "#[erasure(f)], erase/replace/normalize, A-normal form, how it fails, method calls, cross-crate checks and -Zbuild-std, naming targets, ghost functions (rendered video)", "what-actually-runs")]),
+            Chapter("limitations-cli", "Known Limitations and the CLI", "What a proof doesn't cover, and every command",
+                    [V("know-the-edges", "Know the Edges", "Allowed panics, one target, the vec! stand-in, cargo creusot's two stages, patterns and options, packages, clean/doc/why3, new/init, version check (rendered video)", "know-the-edges")]),
         ],
     ),
     Category(
