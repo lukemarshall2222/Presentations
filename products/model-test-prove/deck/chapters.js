@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"Thirty seconds of Aeneas","t":30.83},{"name":"The model","t":60.23},{"name":"The examples become tests","t":161.13},{"name":"The spec theorem","t":241.8},{"name":"Specs of the examples","t":274.73},{"name":"The manifest","t":329.13},{"name":"The map of a project","t":440.93},{"name":"Close","t":467.23}];

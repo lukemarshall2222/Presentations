@@ -268,6 +268,8 @@ CATEGORIES: list[Category] = [
                     [V("before-you-unfold", "Before You Unfold", "Sketch before proving, refine over big exact terms, -loops-to-rec, find lemmas instead of unfolding, shifts and have-chains, step* n, names that survive regeneration, dependent postconditions, slices vs lists, constants, the proof-time budget (rendered video, part 1 of 2)", "proofs-that-last/part1")]),
             Chapter("crypto", "Crypto", "Verifying cryptographic code",
                     [V("modulo-3329", "Modulo 3329", "Verified ML-KEM (FIPS 203) in SymCrypt: q = 3329, four levels of spec, Montgomery reduction cut out with a fold theorem and proved in three worlds (bit-vectors, ZMod, integer bounds), Barrett, registering constants, compression, arrays and proof time (rendered video, part 2 of 2)", "proofs-that-last/part2")]),
+            Chapter("std-models", "Standard library models", "Modelling the Rust standard library, the glossary, and the translation manifest",
+                    [V("model-test-prove", "Model, Test, Prove", "Lean models of Rust std functions (Result::map), named and tagged after their Rust paths; the documentation's examples as tests run in Rust and in the Lean build; spec theorems for callers and unfold-and-step* proofs of the examples; the -emit-json translation manifest; the glossary as term cards (rendered video)", "model-test-prove")]),
             Chapter("paper", "Paper", "Rust verification by functional translation (ICFP 2022)",
                     [V("forward-and-back", "Forward and Back", "A semantics with no memory, region abstractions, forward and backward functions, the verified hash table", "forward-and-back")]),
         ],
