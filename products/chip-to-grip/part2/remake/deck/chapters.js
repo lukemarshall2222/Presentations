@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"What a sensor does","t":46.03},{"name":"A tour of sensors","t":152.67},{"name":"Reading a spec sheet","t":318.43},{"name":"Actuators: the muscles","t":427.6},{"name":"The circuits between","t":631.4},{"name":"Outro","t":742.1}];

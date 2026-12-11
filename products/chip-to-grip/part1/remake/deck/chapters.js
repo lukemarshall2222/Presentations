@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"What an embedded system is","t":48.97},{"name":"Kinds, traits and where they live","t":263.3},{"name":"What a robot is","t":418.2},{"name":"The words for a robot body","t":590.67},{"name":"Robots at work","t":741.07},{"name":"Outro","t":792.07}];

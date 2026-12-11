@@ -1,0 +1,870 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.630
+Picture a hand that closes when you think about closing it.
+
+2
+00:00:04.280 --> 00:00:08.510
+Before a muscle moves, it fires: a tiny electrical signal,
+
+3
+00:00:09.080 --> 00:00:10.670
+strong enough to be read through the skin.
+
+4
+00:00:11.560 --> 00:00:13.630
+Read that signal, decide what it means,
+
+5
+00:00:14.360 --> 00:00:17.950
+drive a motor, and an artificial hand closes around a cup.
+
+6
+00:00:18.680 --> 00:00:22.670
+Building something like that takes nearly every idea in robotics at once:
+
+7
+00:00:23.240 --> 00:00:26.270
+sensing, a small computer, motors and feedback.
+
+8
+00:00:27.360 --> 00:00:31.190
+So here are some real robots, taken apart piece by piece.
+
+9
+00:00:32.200 --> 00:00:34.830
+Student teams have built every robot in this video.
+
+10
+00:00:35.800 --> 00:00:38.990
+First, a rover that goes where the air might be poisonous.
+
+11
+00:00:39.960 --> 00:00:43.630
+Then, the hand: how a muscle's signal becomes a grip.
+
+12
+00:00:44.280 --> 00:00:46.190
+Fingers that control their own squeeze.
+
+13
+00:00:47.080 --> 00:00:49.390
+Hands and fingers that copy the human body.
+
+14
+00:00:50.120 --> 00:00:54.430
+And finally, the workbench: the tools and machines that robots are built
+
+15
+00:00:54.600 --> 00:00:54.750
+with.
+
+16
+00:00:57.133 --> 00:00:59.523
+The first robot has a job nobody wants.
+
+17
+00:01:00.533 --> 00:01:03.443
+Someone needs to know whether a building or a tunnel is full
+
+18
+00:01:03.453 --> 00:01:05.923
+of dangerous gas, and which gas it is,
+
+19
+00:01:06.493 --> 00:01:07.923
+without walking in to find out.
+
+20
+00:01:08.653 --> 00:01:10.763
+So a small rover goes in instead.
+
+21
+00:01:11.533 --> 00:01:13.843
+It drives around on its own, sniffs the air,
+
+22
+00:01:14.253 --> 00:01:17.043
+and radios back what it found, and exactly where,
+
+23
+00:01:17.573 --> 00:01:21.123
+to a handheld unit carried by the person waiting safely outside.
+
+24
+00:01:22.167 --> 00:01:23.037
+Start with the body.
+
+25
+00:01:23.767 --> 00:01:27.437
+It's a rocker-bogie, the same kind of chassis planetary rovers use.
+
+26
+00:01:28.167 --> 00:01:32.237
+Each side has two linked frames: a rocker carrying the back wheel,
+
+27
+00:01:32.687 --> 00:01:34.877
+and a bogie carrying the middle and front wheels.
+
+28
+00:01:35.607 --> 00:01:36.557
+Both pivot freely.
+
+29
+00:01:37.447 --> 00:01:40.797
+When a wheel meets a rock, the frames tilt and that wheel
+
+30
+00:01:40.887 --> 00:01:43.517
+climbs, while the other wheels stay pressed to the ground.
+
+31
+00:01:44.247 --> 00:01:45.037
+No springs needed.
+
+32
+00:01:45.927 --> 00:01:48.717
+Six wheels, every one driven by its own motor,
+
+33
+00:01:49.327 --> 00:01:52.237
+and four of them steerable, so it can even turn on the
+
+34
+00:01:52.167 --> 00:01:52.317
+spot.
+
+35
+00:01:53.533 --> 00:01:54.603
+Next, its senses.
+
+36
+00:01:55.533 --> 00:01:58.883
+An ultrasonic sensor sends out a click and times the echo,
+
+37
+00:01:59.453 --> 00:02:02.403
+so the rover knows how far away the nearest obstacle is.
+
+38
+00:02:02.973 --> 00:02:06.643
+A passive infrared sensor notices the warmth of a moving body,
+
+39
+00:02:07.133 --> 00:02:09.283
+so it can report if a person is trapped inside.
+
+40
+00:02:10.173 --> 00:02:13.203
+A set of gas sensors, each sensitive to different gases,
+
+41
+00:02:13.813 --> 00:02:16.883
+like carbon dioxide, cooking gas and alcohol vapour.
+
+42
+00:02:17.533 --> 00:02:20.883
+And a GPS receiver, so every reading comes with a position,
+
+43
+00:02:21.573 --> 00:02:23.043
+and the gas can be put on a map.
+
+44
+00:02:24.033 --> 00:02:25.463
+Now the brain and muscles.
+
+45
+00:02:26.353 --> 00:02:30.343
+The sensors feed a microcontroller, a whole computer on one chip.
+
+46
+00:02:31.073 --> 00:02:33.703
+It drives six DC motors, one per wheel,
+
+47
+00:02:34.153 --> 00:02:38.423
+through motor-driver chips: H-bridges that can spin each motor either way.
+
+48
+00:02:39.233 --> 00:02:43.223
+A low-power radio link, called ZigBee, carries the readings and the position
+
+49
+00:02:43.713 --> 00:02:44.823
+out to the handheld unit.
+
+50
+00:02:45.473 --> 00:02:47.303
+And two pieces of control on top.
+
+51
+00:02:48.193 --> 00:02:51.823
+Avoiding obstacles is a simple reflex: something close ahead,
+
+52
+00:02:52.193 --> 00:02:52.783
+steer away.
+
+53
+00:02:53.393 --> 00:02:56.423
+And naming the gas is a job for a small neural network,
+
+54
+00:02:56.993 --> 00:02:58.903
+which learned to tell the gases apart from examples.
+
+55
+00:02:59.873 --> 00:03:01.863
+The team reported 98 per cent accuracy,
+
+56
+00:03:02.513 --> 00:03:02.823
+on average.
+
+57
+00:03:04.033 --> 00:03:05.703
+None of this was built in one go.
+
+58
+00:03:06.433 --> 00:03:07.903
+The team planned it on a chart,
+
+59
+00:03:08.393 --> 00:03:09.063
+six months wide.
+
+60
+00:03:09.993 --> 00:03:12.743
+First, design and build: the computer model,
+
+61
+00:03:13.113 --> 00:03:16.903
+the body, the motors, the sensors, GPS and the radio.
+
+62
+00:03:17.633 --> 00:03:19.623
+Then test each part on its own,
+
+63
+00:03:20.033 --> 00:03:21.463
+before trusting it inside the whole.
+
+64
+00:03:22.273 --> 00:03:27.303
+Then navigation: a flowchart, the code, and trials somewhere the robot had
+
+65
+00:03:27.353 --> 00:03:27.703
+never seen.
+
+66
+00:03:28.433 --> 00:03:31.703
+And finally, getting the readings and the position out to the handheld.
+
+67
+00:03:32.833 --> 00:03:35.356
+A robot is a project before it's a machine.
+
+68
+00:03:35.953 --> 00:03:38.103
+The plan, with time for things going wrong,
+
+69
+00:03:38.633 --> 00:03:39.943
+matters as much as the parts.
+
+70
+00:03:42.567 --> 00:03:43.277
+Now the hand.
+
+71
+00:03:44.167 --> 00:03:47.597
+Every time a muscle tightens, its fibres fire electrically,
+
+72
+00:03:48.327 --> 00:03:49.917
+and a little of that reaches the skin.
+
+73
+00:03:50.807 --> 00:03:53.917
+So: two small electrodes on the skin over the biceps,
+
+74
+00:03:54.687 --> 00:03:56.477
+the big muscle at the front of the upper arm,
+
+75
+00:03:57.047 --> 00:03:58.317
+and a reference electrode nearby.
+
+76
+00:03:59.367 --> 00:04:01.997
+Tense the muscle and the signal bursts into life.
+
+77
+00:04:02.727 --> 00:04:04.237
+Relax, and it goes quiet.
+
+78
+00:04:05.207 --> 00:04:08.557
+This recording is called an electromyogram, or EMG.
+
+79
+00:04:09.767 --> 00:04:12.317
+The trouble is that it's tiny, around a millivolt,
+
+80
+00:04:13.167 --> 00:04:15.757
+and it's buried in the hum picked up from the mains wiring
+
+81
+00:04:16.087 --> 00:04:16.717
+all around us.
+
+82
+00:04:17.700 --> 00:04:20.490
+Two jobs come next: make the signal bigger,
+
+83
+00:04:21.060 --> 00:04:21.770
+and make it cleaner.
+
+84
+00:04:22.660 --> 00:04:23.210
+Here's the trick.
+
+85
+00:04:23.940 --> 00:04:27.050
+Both electrodes pick up almost exactly the same hum,
+
+86
+00:04:27.700 --> 00:04:30.650
+but only one sits right over the busiest part of the muscle.
+
+87
+00:04:31.380 --> 00:04:36.170
+So an instrumentation amplifier takes the difference between them and multiplies it
+
+88
+00:04:36.180 --> 00:04:36.490
+by 100.
+
+89
+00:04:37.540 --> 00:04:39.530
+Anything common to both, like the hum,
+
+90
+00:04:39.980 --> 00:04:40.130
+cancels.
+
+91
+00:04:41.060 --> 00:04:43.450
+This one rejects it by a factor of about 300,000.
+
+92
+00:04:45.140 --> 00:04:49.850
+Then a band-pass filter keeps only frequencies between 10 and 500 hertz,
+
+93
+00:04:50.500 --> 00:04:51.690
+where muscle signals live.
+
+94
+00:04:52.180 --> 00:04:55.010
+Below that is slow drift from the electrodes moving.
+
+95
+00:04:55.540 --> 00:04:56.730
+Above it is hiss.
+
+96
+00:04:57.967 --> 00:05:00.677
+A microcontroller can't work with a wavy voltage.
+
+97
+00:05:01.407 --> 00:05:01.957
+It needs numbers.
+
+98
+00:05:02.927 --> 00:05:08.837
+So an analogue-to-digital converter measures the signal 8,200 times every second.
+
+99
+00:05:09.647 --> 00:05:13.357
+Each measurement becomes a 10-bit number: ten on-off bits,
+
+100
+00:05:13.727 --> 00:05:18.117
+which gives 1,024 possible levels from the lowest voltage to the highest.
+
+101
+00:05:19.007 --> 00:05:19.877
+Is that fast enough?
+
+102
+00:05:20.687 --> 00:05:23.317
+The rule of thumb says you must sample at more than twice
+
+103
+00:05:23.567 --> 00:05:25.237
+the highest frequency you want to keep.
+
+104
+00:05:25.887 --> 00:05:29.477
+The filter stops at 500 hertz, so you need more than 1,000
+
+105
+00:05:29.967 --> 00:05:30.877
+samples a second.
+
+106
+00:05:31.567 --> 00:05:34.277
+8,200 is comfortably above that.
+
+107
+00:05:35.267 --> 00:05:39.097
+8,200 wiggly numbers a second are still hard to use.
+
+108
+00:05:39.827 --> 00:05:43.737
+The question is simpler: how hard is the muscle working right now?
+
+109
+00:05:44.627 --> 00:05:47.777
+So the hand takes the samples 50 milliseconds at a time.
+
+110
+00:05:48.387 --> 00:05:52.777
+That's 0.05 times 8,200: 410 samples.
+
+111
+00:05:54.467 --> 00:05:57.097
+It squares each one, so negatives count too,
+
+112
+00:05:57.747 --> 00:05:59.737
+takes the average, and then the square root.
+
+113
+00:06:00.307 --> 00:06:02.617
+That's the root mean square, or RMS:
+
+114
+00:06:03.667 --> 00:06:04.937
+one number for the whole window.
+
+115
+00:06:05.827 --> 00:06:09.097
+One bar per window, and the wiggle turns into a smooth envelope:
+
+116
+00:06:09.987 --> 00:06:12.857
+low while relaxed, tall while the muscle is tense.
+
+117
+00:06:14.067 --> 00:06:14.857
+Now the decision.
+
+118
+00:06:15.907 --> 00:06:17.977
+The hand is always in one of a few states:
+
+119
+00:06:18.867 --> 00:06:22.297
+open, intent detected, closing, or holding.
+
+120
+00:06:23.267 --> 00:06:25.017
+Simple rules move it between them.
+
+121
+00:06:25.587 --> 00:06:27.337
+When the RMS jumps above a threshold,
+
+122
+00:06:28.187 --> 00:06:29.377
+that's a possible intent.
+
+123
+00:06:29.987 --> 00:06:31.257
+If it stays above for a moment,
+
+124
+00:06:31.747 --> 00:06:33.737
+it's real, and the motors start closing.
+
+125
+00:06:34.547 --> 00:06:37.177
+When the fingers' sensors feel contact, it holds.
+
+126
+00:06:37.907 --> 00:06:40.217
+When the muscle relaxes, it opens again.
+
+127
+00:06:41.027 --> 00:06:42.457
+Why not a machine-learning model?
+
+128
+00:06:43.187 --> 00:06:45.177
+Because this little state machine is cheap,
+
+129
+00:06:45.787 --> 00:06:49.017
+predictable, and fast enough to run in real time on a small
+
+130
+00:06:49.107 --> 00:06:50.217
+chip inside the hand.
+
+131
+00:06:51.367 --> 00:06:52.797
+So how fast is it?
+
+132
+00:06:53.447 --> 00:06:55.597
+From the muscle firing to a stable grip:
+
+133
+00:06:56.287 --> 00:06:57.277
+about a quarter of a second.
+
+134
+00:06:58.167 --> 00:06:59.917
+A human hand takes about 0.3.
+
+135
+00:07:01.367 --> 00:07:03.837
+The prosthetic is slightly quicker than the real thing.
+
+136
+00:07:04.967 --> 00:07:09.197
+Stable was measured, not guessed: the hand wore a glove with six
+
+137
+00:07:09.367 --> 00:07:12.557
+force sensors, and a grip counted once at least two of them
+
+138
+00:07:12.727 --> 00:07:14.157
+felt three newtons or more.
+
+139
+00:07:14.887 --> 00:07:18.557
+Five people tried it, over four sessions of 20 grasps each,
+
+140
+00:07:18.927 --> 00:07:19.997
+sitting and standing.
+
+141
+00:07:20.647 --> 00:07:23.010
+About 96 per cent of grasps succeeded,
+
+142
+00:07:23.287 --> 00:07:24.317
+as the team reported.
+
+143
+00:07:26.533 --> 00:07:30.123
+Another team asked a different question: not when to close,
+
+144
+00:07:30.773 --> 00:07:31.403
+but how hard.
+
+145
+00:07:32.373 --> 00:07:34.363
+Grip an egg too gently and it slips.
+
+146
+00:07:35.173 --> 00:07:36.523
+Too hard and it cracks.
+
+147
+00:07:37.493 --> 00:07:39.323
+So each fingertip has a force sensor,
+
+148
+00:07:39.933 --> 00:07:42.763
+and the force is steered up to a target and held there.
+
+149
+00:07:43.413 --> 00:07:45.563
+That's a PID loop in every finger.
+
+150
+00:07:46.293 --> 00:07:48.923
+It compares the force it feels with the force it wants,
+
+151
+00:07:49.520 --> 00:07:52.443
+and adjusts the finger's joint angle, over and over.
+
+152
+00:07:53.253 --> 00:07:56.083
+One EMG channel on the arm says when to grip.
+
+153
+00:07:56.693 --> 00:07:59.883
+A phone app chooses which of 16 grasp types to use:
+
+154
+00:08:00.533 --> 00:08:02.763
+a pinch for a pen, a wrap for a ball.
+
+155
+00:08:03.653 --> 00:08:08.283
+The team reported all 16 working, in tests with four able-bodied volunteers.
+
+156
+00:08:11.133 --> 00:08:14.083
+Hands have a lot of joints, and motors are heavy.
+
+157
+00:08:14.893 --> 00:08:16.643
+Here's a trick that saves a lot of them.
+
+158
+00:08:17.213 --> 00:08:20.803
+This three-fingered hand has six joints but only three motors,
+
+159
+00:08:21.533 --> 00:08:22.083
+one per finger.
+
+160
+00:08:22.893 --> 00:08:26.403
+Each motor pulls one joint directly, and the other follows along.
+
+161
+00:08:27.213 --> 00:08:29.763
+When the first segment touches the object and stops,
+
+162
+00:08:30.253 --> 00:08:31.963
+the pull carries on into the second,
+
+163
+00:08:32.373 --> 00:08:34.563
+which keeps curling until it touches too.
+
+164
+00:08:35.293 --> 00:08:37.963
+So the fingers wrap around the shape of whatever they meet,
+
+165
+00:08:38.333 --> 00:08:40.003
+an egg, a ball or a cup,
+
+166
+00:08:40.573 --> 00:08:42.643
+without the controller knowing the shape at all.
+
+167
+00:08:43.413 --> 00:08:46.803
+That's called underactuation: fewer motors than joints,
+
+168
+00:08:47.533 --> 00:08:47.923
+on purpose.
+
+169
+00:08:49.233 --> 00:08:51.503
+Another team copied the human finger itself.
+
+170
+00:08:52.433 --> 00:08:56.103
+Finger prostheses are often rejected because they don't move like fingers:
+
+171
+00:08:56.913 --> 00:09:00.423
+too few joints, too little range, and no sideways spread.
+
+172
+00:09:01.233 --> 00:09:03.783
+This finger has tendons in pairs, like yours.
+
+173
+00:09:04.513 --> 00:09:05.783
+Pull the one on the palm side,
+
+174
+00:09:06.153 --> 00:09:06.583
+and it curls.
+
+175
+00:09:07.393 --> 00:09:09.143
+Pull the one on the back, and it straightens.
+
+176
+00:09:10.033 --> 00:09:13.543
+Two motors working against each other, just like the flexor and extensor
+
+177
+00:09:13.953 --> 00:09:14.823
+muscles in your forearm.
+
+178
+00:09:15.633 --> 00:09:19.063
+And it can spread sideways too, on command from muscle signals.
+
+179
+00:09:20.033 --> 00:09:22.743
+The method has three steps: study the anatomy,
+
+180
+00:09:23.473 --> 00:09:26.503
+work out what each part does, then imitate it.
+
+181
+00:09:26.993 --> 00:09:28.983
+Copying nature like this is called biomimetics.
+
+182
+00:09:32.167 --> 00:09:35.117
+Every one of these robots was built on an ordinary workbench.
+
+183
+00:09:36.327 --> 00:09:40.877
+Mechanical tools: a vice, screwdrivers, wrenches, a saw,
+
+184
+00:09:41.527 --> 00:09:45.637
+files, a drill press, a vernier caliper for measuring to a fraction
+
+185
+00:09:45.727 --> 00:09:48.757
+of a millimetre, a hot-glue gun, and safety goggles.
+
+186
+00:09:49.687 --> 00:09:54.237
+Electrical tools: a soldering iron, an anti-static wrist strap so you don't
+
+187
+00:09:54.327 --> 00:09:56.477
+zap the chips, and a bench power supply.
+
+188
+00:09:57.367 --> 00:10:02.397
+And software: free simulators and robotics toolboxes that build the joint tables,
+
+189
+00:10:02.807 --> 00:10:04.957
+the kinematics and the dynamics for you,
+
+190
+00:10:05.447 --> 00:10:07.757
+so you can test an arm before you cut any metal.
+
+191
+00:10:08.833 --> 00:10:12.983
+Two machines deserve a closer look: the 3-D printer and the CNC
+
+192
+00:10:13.473 --> 00:10:13.623
+mill.
+
+193
+00:10:14.433 --> 00:10:15.543
+You draw the part on a computer,
+
+194
+00:10:16.353 --> 00:10:19.863
+and software turns the drawing into a list of moves called G-code.
+
+195
+00:10:20.913 --> 00:10:22.343
+Each line is one move.
+
+196
+00:10:23.153 --> 00:10:28.503
+G-zero-one, X ten, Y five, means: go in a straight line to
+
+197
+00:10:28.593 --> 00:10:29.783
+x 10, y 5.
+
+198
+00:10:30.753 --> 00:10:34.503
+G-zero-two means: go there along a clockwise arc instead,
+
+199
+00:10:35.073 --> 00:10:36.663
+and G-zero-three counter-clockwise.
+
+200
+00:10:38.113 --> 00:10:40.983
+An embedded controller reads the list, line by line,
+
+201
+00:10:41.473 --> 00:10:43.063
+and drives a motor on each axis.
+
+202
+00:10:43.953 --> 00:10:47.943
+On many machines, encoders report where each axis actually is,
+
+203
+00:10:48.313 --> 00:10:49.223
+and the controller corrects.
+
+204
+00:10:50.193 --> 00:10:53.543
+Code in, motion out, sensors closing the loop.
+
+205
+00:10:54.193 --> 00:10:57.063
+The machines that build robots are robots too.
+
+206
+00:10:59.533 --> 00:11:01.243
+Look at the rover one more time.
+
+207
+00:11:01.853 --> 00:11:04.403
+A body, designed for how it needs to move.
+
+208
+00:11:05.213 --> 00:11:08.323
+Sensors, each answering one question about the world.
+
+209
+00:11:09.053 --> 00:11:11.123
+A computer on a chip, running the program.
+
+210
+00:11:12.013 --> 00:11:14.003
+Motors and the drivers that power them.
+
+211
+00:11:14.493 --> 00:11:18.443
+And loops on top: reflexes, feedback, and a little learning.
+
+212
+00:11:19.053 --> 00:11:21.523
+A real robot is every idea at once,
+
+213
+00:11:22.173 --> 00:11:24.363
+planned and built one box at a time.
+
+214
+00:11:24.813 --> 00:11:26.723
+And every box is something you can buy,
+
+215
+00:11:27.053 --> 00:11:28.043
+wire and program.
+
+216
+00:11:28.653 --> 00:11:30.563
+The rest is deciding what to build.
+
+217
+00:11:31.700 --> 00:11:34.250
+Plan it, build it, close the loop.
+

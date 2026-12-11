@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"What a microcontroller is","t":45.93},{"name":"Four ways to sort them","t":158.87},{"name":"From text to a blinking light","t":295.83},{"name":"Two bits drive a motor","t":510.17},{"name":"The usual chips","t":557.1},{"name":"Outro","t":605}];

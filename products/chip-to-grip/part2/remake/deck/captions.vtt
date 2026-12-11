@@ -1,0 +1,1026 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.150
+Touch a hot plate, and your hand is back before you've even
+
+2
+00:00:03.280 --> 00:00:03.870
+thought about it.
+
+3
+00:00:04.440 --> 00:00:07.470
+Nerves in your skin turn the heat into a signal that races
+
+4
+00:00:07.800 --> 00:00:08.670
+to your spinal cord.
+
+5
+00:00:09.360 --> 00:00:11.350
+The spinal cord doesn't wait for the brain.
+
+6
+00:00:11.880 --> 00:00:13.630
+It fires straight back to your arm muscles,
+
+7
+00:00:14.040 --> 00:00:15.150
+and they pull your hand away.
+
+8
+00:00:16.000 --> 00:00:18.350
+That's a robot's loop, made of you.
+
+9
+00:00:19.000 --> 00:00:20.190
+A sensor, the skin.
+
+10
+00:00:20.920 --> 00:00:22.590
+A controller, the nervous system.
+
+11
+00:00:23.320 --> 00:00:24.750
+An actuator, the muscles.
+
+12
+00:00:26.133 --> 00:00:27.963
+A robot needs the same three things,
+
+13
+00:00:28.693 --> 00:00:30.443
+and this video opens two of the boxes.
+
+14
+00:00:31.493 --> 00:00:35.163
+Sensors: how a machine turns the world into electrical signals,
+
+15
+00:00:35.893 --> 00:00:37.723
+and how to read a sensor's spec sheet.
+
+16
+00:00:38.373 --> 00:00:42.523
+Actuators: the motors and pistons that turn power back into motion.
+
+17
+00:00:43.253 --> 00:00:44.923
+And the small circuits in between.
+
+18
+00:00:47.633 --> 00:00:50.903
+A sensor turns something physical into an electrical signal.
+
+19
+00:00:51.633 --> 00:00:53.543
+The thing it measures is called the measurand:
+
+20
+00:00:54.513 --> 00:00:56.903
+a temperature, a light level, a pressure,
+
+21
+00:00:57.313 --> 00:00:58.703
+a sound, a touch.
+
+22
+00:00:59.393 --> 00:01:01.983
+The sensor turns it into a voltage or a current.
+
+23
+00:01:02.633 --> 00:01:06.023
+That signal is either analog, able to take any value in its
+
+24
+00:01:06.033 --> 00:01:08.663
+range, or digital, with only fixed levels,
+
+25
+00:01:09.153 --> 00:01:10.103
+like on and off.
+
+26
+00:01:10.873 --> 00:01:12.903
+Either way, it ends up in the controller.
+
+27
+00:01:14.033 --> 00:01:15.783
+Most sensors work the same way.
+
+28
+00:01:16.513 --> 00:01:18.903
+Something inside changes when the world does:
+
+29
+00:01:19.633 --> 00:01:22.023
+a resistance, a capacitance or an inductance.
+
+30
+00:01:23.233 --> 00:01:25.863
+A light-dependent resistor conducts better in light,
+
+31
+00:01:26.273 --> 00:01:27.383
+so its resistance drops.
+
+32
+00:01:28.193 --> 00:01:30.463
+Two tiny plates, one on a spring:
+
+33
+00:01:31.073 --> 00:01:34.023
+shake them and they move closer, and the capacitance rises.
+
+34
+00:01:34.993 --> 00:01:39.463
+Etched into silicon, this is MEMS, micro-electro-mechanical systems,
+
+35
+00:01:40.273 --> 00:01:42.423
+the inside of almost every motion sensor.
+
+36
+00:01:43.233 --> 00:01:45.943
+Bring metal near a coil and its inductance changes.
+
+37
+00:01:46.753 --> 00:01:50.503
+A small circuit turns each change into a voltage the controller can
+
+38
+00:01:50.513 --> 00:01:50.663
+read.
+
+39
+00:01:51.733 --> 00:01:54.843
+Take a small wheeled robot and start fitting sensors.
+
+40
+00:01:55.893 --> 00:02:00.123
+Some read the robot itself: encoders count how far the wheels have
+
+41
+00:02:00.133 --> 00:02:05.163
+turned, a monitor watches the battery, an accelerometer feels tilt and jolts.
+
+42
+00:02:06.053 --> 00:02:09.723
+These are proprioceptive, from the Latin for 'one's own'.
+
+43
+00:02:10.613 --> 00:02:11.643
+Others read the world.
+
+44
+00:02:12.453 --> 00:02:14.363
+Ultrasound on the front finds obstacles.
+
+45
+00:02:15.253 --> 00:02:17.483
+Infrared underneath spots a table edge.
+
+46
+00:02:18.053 --> 00:02:19.723
+A gas sensor sniffs the air.
+
+47
+00:02:20.453 --> 00:02:23.723
+GPS says where it is, and a compass which way it faces.
+
+48
+00:02:24.533 --> 00:02:25.323
+These are exteroceptive.
+
+49
+00:02:26.693 --> 00:02:29.643
+You have both kinds: you know where your arm is with your
+
+50
+00:02:29.653 --> 00:02:31.803
+eyes shut, and you can see the room.
+
+51
+00:02:34.267 --> 00:02:37.057
+Infrared sensors come in two quite different kinds.
+
+52
+00:02:37.867 --> 00:02:41.977
+An active one shines an invisible infrared beam and watches for the
+
+53
+00:02:42.187 --> 00:02:42.337
+reflection.
+
+54
+00:02:43.067 --> 00:02:45.377
+More light coming back means something is close.
+
+55
+00:02:46.267 --> 00:02:48.537
+A passive one, the kind on a porch light,
+
+56
+00:02:48.867 --> 00:02:49.377
+has no beam.
+
+57
+00:02:50.027 --> 00:02:53.937
+It holds a pyroelectric crystal, which makes a tiny charge when its
+
+58
+00:02:53.947 --> 00:02:54.577
+temperature changes.
+
+59
+00:02:55.387 --> 00:02:57.777
+There are two, wired so their signals subtract.
+
+60
+00:02:58.667 --> 00:03:01.457
+A person walking past warms one, then the other,
+
+61
+00:03:01.947 --> 00:03:04.177
+so the output jumps one way, then the other.
+
+62
+00:03:04.747 --> 00:03:07.217
+A room that's simply warm warms both equally,
+
+63
+00:03:07.667 --> 00:03:08.097
+and they cancel.
+
+64
+00:03:08.907 --> 00:03:12.337
+So it notices people moving, and ignores a heater that's been on
+
+65
+00:03:12.347 --> 00:03:12.657
+all day.
+
+66
+00:03:13.733 --> 00:03:15.963
+An ultrasonic sensor works like a bat:
+
+67
+00:03:16.613 --> 00:03:18.123
+a tiny speaker and a microphone.
+
+68
+00:03:19.093 --> 00:03:21.483
+It sends a ping, too high for you to hear.
+
+69
+00:03:22.133 --> 00:03:24.283
+The ping bounces off whatever is in front,
+
+70
+00:03:24.653 --> 00:03:25.803
+and the echo comes back.
+
+71
+00:03:26.613 --> 00:03:28.683
+Say the echo arrives after 5.8 milliseconds.
+
+72
+00:03:30.293 --> 00:03:33.243
+Sound travels about 343 metres a second,
+
+73
+00:03:33.893 --> 00:03:35.963
+and the time covers the trip there and back,
+
+74
+00:03:36.293 --> 00:03:37.243
+so halve it.
+
+75
+00:03:37.733 --> 00:03:41.403
+343 times zero point zero zero five eight,
+
+76
+00:03:41.813 --> 00:03:44.123
+halved, is zero point nine nine.
+
+77
+00:03:44.773 --> 00:03:46.283
+The wall is about a metre away,
+
+78
+00:03:46.746 --> 00:03:48.963
+and the sensor works just as well in the dark.
+
+79
+00:03:49.900 --> 00:03:52.130
+Two sensors a robot uses on itself.
+
+80
+00:03:53.180 --> 00:03:56.210
+A rotary encoder is a slotted disc on a motor shaft,
+
+81
+00:03:56.660 --> 00:03:58.210
+with a beam of light shining through.
+
+82
+00:03:59.020 --> 00:04:01.890
+As it turns, the slots chop the light into pulses.
+
+83
+00:04:02.940 --> 00:04:05.970
+With 20 slots, 5 pulses is a quarter turn,
+
+84
+00:04:06.500 --> 00:04:09.570
+90 degrees, and pulses per second give the speed.
+
+85
+00:04:10.700 --> 00:04:14.610
+An accelerometer is a tiny mass on springs inside a chip.
+
+86
+00:04:15.340 --> 00:04:17.090
+Speed up, and the mass lags behind.
+
+87
+00:04:17.980 --> 00:04:19.410
+It also feels gravity.
+
+88
+00:04:19.980 --> 00:04:23.170
+Sitting still, it reads one g, straight down.
+
+89
+00:04:23.740 --> 00:04:26.690
+Tilt it, and that pull moves to another axis,
+
+90
+00:04:26.940 --> 00:04:28.850
+which is how a robot, or a phone,
+
+91
+00:04:29.260 --> 00:04:30.370
+knows which way is up.
+
+92
+00:04:31.100 --> 00:04:32.770
+There's a sensor for almost anything.
+
+93
+00:04:33.820 --> 00:04:35.570
+Touch sensors feel a finger's capacitance.
+
+94
+00:04:36.700 --> 00:04:39.010
+Pressure sensors change resistance when squeezed.
+
+95
+00:04:39.980 --> 00:04:43.330
+A temperature chip's voltage rises ten millivolts per degree.
+
+96
+00:04:43.980 --> 00:04:46.930
+Colour sensors measure red, green and blue separately.
+
+97
+00:04:47.900 --> 00:04:49.810
+GPS times signals from satellites.
+
+98
+00:04:50.860 --> 00:04:53.010
+A magnetic sensor measures the Earth's field,
+
+99
+00:04:53.500 --> 00:04:54.370
+so it works as a compass.
+
+100
+00:04:55.180 --> 00:04:57.410
+A microphone and amplifier pick up sound.
+
+101
+00:04:58.300 --> 00:05:01.490
+A flow sensor counts one pulse per turn of a little rotor.
+
+102
+00:05:02.300 --> 00:05:04.930
+A rain sensor notices water bridging its tracks.
+
+103
+00:05:05.740 --> 00:05:09.330
+A gas sensor's heated element changes resistance in certain gases.
+
+104
+00:05:10.140 --> 00:05:11.810
+A camera module can read faces.
+
+105
+00:05:12.700 --> 00:05:16.690
+And a biosensor uses a biological layer that reacts to one particular
+
+106
+00:05:17.220 --> 00:05:17.370
+substance.
+
+107
+00:05:20.033 --> 00:05:22.943
+The first two words on a spec sheet are easy to mix
+
+108
+00:05:22.993 --> 00:05:23.143
+up.
+
+109
+00:05:23.953 --> 00:05:26.423
+Picture a dartboard with the true value in the middle.
+
+110
+00:05:27.513 --> 00:05:30.023
+Accuracy is how close readings land to the truth.
+
+111
+00:05:31.153 --> 00:05:33.303
+Precision is how close they land to each other.
+
+112
+00:05:34.033 --> 00:05:36.423
+A tight cluster in the wrong place is precise,
+
+113
+00:05:37.073 --> 00:05:37.703
+but not accurate.
+
+114
+00:05:38.513 --> 00:05:41.543
+Scattered readings centred on the truth are accurate on average,
+
+115
+00:05:42.113 --> 00:05:42.783
+but not precise.
+
+116
+00:05:43.793 --> 00:05:46.903
+In numbers: the true pressure is 101.0 kilopascals,
+
+117
+00:05:49.193 --> 00:05:53.183
+and a sensor reads 100.2, 100.3, 100.2.
+
+118
+00:05:54.593 --> 00:05:56.783
+They agree within a tenth, so it's precise.
+
+119
+00:05:57.473 --> 00:06:01.383
+But they're about 0.8 off, and that gap is called the error.
+
+120
+00:06:02.433 --> 00:06:04.423
+Most of the rest fits on one curve:
+
+121
+00:06:05.313 --> 00:06:07.623
+input along the bottom, output up the side.
+
+122
+00:06:08.433 --> 00:06:10.663
+An ideal sensor draws a straight line.
+
+123
+00:06:11.313 --> 00:06:15.463
+Its slope is the sensitivity: how much the output moves per step
+
+124
+00:06:15.593 --> 00:06:15.863
+of input.
+
+125
+00:06:16.753 --> 00:06:20.863
+Real sensors wobble around the line; the biggest gap is the linearity.
+
+126
+00:06:21.953 --> 00:06:23.623
+Zoom in and the curve is a staircase.
+
+127
+00:06:24.593 --> 00:06:27.063
+The smallest step it can tell apart is the resolution.
+
+128
+00:06:28.113 --> 00:06:30.423
+Push too far and the output stops changing,
+
+129
+00:06:31.033 --> 00:06:32.503
+pinned at the top: saturation.
+
+130
+00:06:33.553 --> 00:06:36.503
+And the stretch of inputs it's built to measure is its range.
+
+131
+00:06:37.800 --> 00:06:38.270
+Two more.
+
+132
+00:06:39.080 --> 00:06:41.150
+Suppose the input changes all at once.
+
+133
+00:06:41.800 --> 00:06:42.590
+The temperature jumps.
+
+134
+00:06:43.240 --> 00:06:46.670
+The output doesn't jump with it; it creeps up and settles.
+
+135
+00:06:47.560 --> 00:06:50.630
+The time to get 95 percent of the way is the response
+
+136
+00:06:50.840 --> 00:06:50.990
+time.
+
+137
+00:06:51.640 --> 00:06:54.990
+A slow sensor reports the world as it was a moment ago.
+
+138
+00:06:55.720 --> 00:07:00.470
+Repeatability asks: same sensor, same conditions, again and again,
+
+139
+00:07:01.120 --> 00:07:01.470
+same answer?
+
+140
+00:07:02.280 --> 00:07:05.510
+Reproducibility asks the same with a different instrument,
+
+141
+00:07:06.040 --> 00:07:06.670
+person or lab.
+
+142
+00:07:09.200 --> 00:07:09.910
+Now the muscles.
+
+143
+00:07:10.960 --> 00:07:15.750
+An actuator turns energy, electrical, compressed air or oil under pressure,
+
+144
+00:07:16.480 --> 00:07:18.470
+into a force, or a turning force,
+
+145
+00:07:19.000 --> 00:07:19.270
+a torque.
+
+146
+00:07:20.160 --> 00:07:23.510
+Rotary actuators turn, and are rated by torque and speed.
+
+147
+00:07:24.400 --> 00:07:27.270
+Linear ones push and pull, and are rated by stroke,
+
+148
+00:07:27.920 --> 00:07:30.150
+how far they travel, plus force and speed.
+
+149
+00:07:30.960 --> 00:07:33.430
+They drive a joint directly, or through gears,
+
+150
+00:07:34.160 --> 00:07:38.230
+chains, belts, cables or screws, which trade speed for force.
+
+151
+00:07:39.467 --> 00:07:41.377
+The workhorse is the electric motor.
+
+152
+00:07:42.187 --> 00:07:45.817
+A wire carrying current through a magnetic field feels a push,
+
+153
+00:07:46.267 --> 00:07:48.497
+sideways to both: the Lorentz force.
+
+154
+00:07:49.307 --> 00:07:51.137
+Wind the wire into a loop on a shaft,
+
+155
+00:07:51.707 --> 00:07:54.857
+and one side is pushed up while the other is pushed down,
+
+156
+00:07:55.227 --> 00:07:55.697
+so it turns.
+
+157
+00:07:56.587 --> 00:07:58.337
+Reverse the current and the push reverses:
+
+158
+00:07:59.227 --> 00:08:00.697
+the motor turns the other way.
+
+159
+00:08:01.347 --> 00:08:04.897
+That's a DC motor, which drives most small robots' wheels.
+
+160
+00:08:05.907 --> 00:08:08.897
+An AC motor's fixed coils make a field that rotates.
+
+161
+00:08:09.814 --> 00:08:13.377
+It induces currents in the rotor, which gets dragged round after it.
+
+162
+00:08:13.907 --> 00:08:16.857
+These induction motors are the tough workhorses of factories.
+
+163
+00:08:18.133 --> 00:08:20.283
+A stepper motor moves in fixed clicks.
+
+164
+00:08:21.173 --> 00:08:24.603
+Switch one coil on and the magnet rotor lines up with it.
+
+165
+00:08:25.013 --> 00:08:26.923
+Switch on the next, and the rotor follows:
+
+166
+00:08:27.813 --> 00:08:28.203
+one step.
+
+167
+00:08:28.853 --> 00:08:29.163
+And again.
+
+168
+00:08:29.893 --> 00:08:30.403
+And again.
+
+169
+00:08:31.253 --> 00:08:34.843
+Real steppers have many more steps, often 200 a turn,
+
+170
+00:08:35.333 --> 00:08:36.683
+1.8 degrees each.
+
+171
+00:08:37.333 --> 00:08:40.443
+Count the steps you've sent and you know the angle without measuring
+
+172
+00:08:40.693 --> 00:08:42.123
+it, as long as it never slips.
+
+173
+00:08:43.013 --> 00:08:44.563
+That's why they run 3-D printers.
+
+174
+00:08:45.733 --> 00:08:48.123
+A servo is a small box with three wires:
+
+175
+00:08:49.053 --> 00:08:50.443
+power, ground and signal.
+
+176
+00:08:51.253 --> 00:08:54.843
+Inside: a DC motor, gears, a driver circuit,
+
+177
+00:08:55.293 --> 00:08:58.043
+and a potentiometer on the output that measures its angle.
+
+178
+00:08:58.853 --> 00:09:01.003
+You command it with a pulse every 20 milliseconds.
+
+179
+00:09:02.133 --> 00:09:04.323
+About one millisecond sends it to one end,
+
+180
+00:09:04.773 --> 00:09:05.883
+one and a half to the middle,
+
+181
+00:09:06.453 --> 00:09:07.923
+about two to the other end.
+
+182
+00:09:08.533 --> 00:09:11.563
+The driver compares the angle you asked for with the angle it
+
+183
+00:09:11.573 --> 00:09:14.043
+reads, and runs the motor until they match.
+
+184
+00:09:14.653 --> 00:09:16.123
+Push it, and it pushes back.
+
+185
+00:09:16.853 --> 00:09:20.043
+A sensor, a controller and an actuator in one box:
+
+186
+00:09:20.773 --> 00:09:22.043
+a robot loop in miniature.
+
+187
+00:09:23.333 --> 00:09:26.203
+For straight-line motion, the common trick is a screw.
+
+188
+00:09:27.093 --> 00:09:29.323
+A screw is a ramp wrapped round a rod.
+
+189
+00:09:30.053 --> 00:09:32.643
+Turn it, and a nut on the thread slides along.
+
+190
+00:09:33.333 --> 00:09:35.243
+So a linear actuator is a motor,
+
+191
+00:09:35.813 --> 00:09:37.163
+gears and a long screw.
+
+192
+00:09:37.973 --> 00:09:40.043
+The nut and its rod travel in and out,
+
+193
+00:09:40.453 --> 00:09:41.803
+and how far is the stroke.
+
+194
+00:09:42.533 --> 00:09:47.243
+A sliding sensor, a linear potentiometer, tells the controller where the rod
+
+195
+00:09:47.333 --> 00:09:47.483
+is.
+
+196
+00:09:48.293 --> 00:09:52.603
+Two smaller options: a solenoid, a coil that yanks a plunger in,
+
+197
+00:09:53.093 --> 00:09:56.843
+and muscle wire, an alloy that shrinks when a current heats it.
+
+198
+00:09:57.667 --> 00:09:59.737
+The same cylinder can run on two fluids.
+
+199
+00:10:00.547 --> 00:10:05.017
+Pneumatic actuators use compressed air: light, clean and fast.
+
+200
+00:10:05.827 --> 00:10:09.417
+But air squashes, so they're springy and hard to stop at an
+
+201
+00:10:09.547 --> 00:10:09.977
+exact spot.
+
+202
+00:10:10.627 --> 00:10:13.017
+Perfect for grippers that are just open or closed.
+
+203
+00:10:13.907 --> 00:10:16.697
+Hydraulic actuators use oil under high pressure.
+
+204
+00:10:17.427 --> 00:10:20.297
+Oil hardly squashes, so they're stiff and precise,
+
+205
+00:10:21.027 --> 00:10:22.777
+with the biggest forces of any actuator:
+
+206
+00:10:23.787 --> 00:10:26.217
+excavators, presses, the largest robots.
+
+207
+00:10:27.107 --> 00:10:30.457
+Both push in a straight line; add a crank and they turn.
+
+208
+00:10:33.000 --> 00:10:35.630
+The power supply turns one source, the mains,
+
+209
+00:10:36.160 --> 00:10:38.190
+a battery, a fuel cell or the sun,
+
+210
+00:10:38.760 --> 00:10:40.590
+into the voltages each part needs.
+
+211
+00:10:41.480 --> 00:10:42.510
+Take a 12-volt battery.
+
+212
+00:10:43.320 --> 00:10:44.910
+The motors might take the full 12.
+
+213
+00:10:45.800 --> 00:10:48.350
+A regulator makes a steady 5 volts for the controller,
+
+214
+00:10:49.160 --> 00:10:51.310
+and another makes 3.3 for the sensors.
+
+215
+00:10:52.200 --> 00:10:56.030
+Each rail must hold steady even when a motor suddenly gulps current,
+
+216
+00:10:56.600 --> 00:10:58.350
+or the controller can reset mid-move.
+
+217
+00:10:59.800 --> 00:11:02.350
+To drive a motor both ways, you need an H-bridge:
+
+218
+00:11:03.400 --> 00:11:06.270
+four switches in an H, with the motor across the middle.
+
+219
+00:11:07.000 --> 00:11:11.230
+Close top-left and bottom-right, and current flows through the motor from left
+
+220
+00:11:11.360 --> 00:11:11.630
+to right.
+
+221
+00:11:12.200 --> 00:11:13.150
+It turns one way.
+
+222
+00:11:13.880 --> 00:11:16.590
+Close the other diagonal instead, and the current reverses,
+
+223
+00:11:17.400 --> 00:11:18.190
+and so does the motor.
+
+224
+00:11:19.320 --> 00:11:21.630
+Never close both switches on one side.
+
+225
+00:11:22.120 --> 00:11:24.270
+That connects the supply straight to ground:
+
+226
+00:11:24.600 --> 00:11:28.590
+a short circuit called shoot-through, which can destroy the switches instantly.
+
+227
+00:11:29.567 --> 00:11:32.597
+For speed, the same switches flick on and off,
+
+228
+00:11:33.007 --> 00:11:33.477
+very fast.
+
+229
+00:11:34.367 --> 00:11:37.877
+On a quarter of the time, a 12-volt supply averages 3 volts,
+
+230
+00:11:38.407 --> 00:11:39.557
+and the motor turns slowly.
+
+231
+00:11:40.447 --> 00:11:41.877
+Half the time, 6 volts.
+
+232
+00:11:42.607 --> 00:11:44.837
+Three quarters, 9 volts: fast.
+
+233
+00:11:45.727 --> 00:11:48.237
+The switching is far too quick for the motor to follow,
+
+234
+00:11:48.607 --> 00:11:49.557
+so it feels the average.
+
+235
+00:11:50.527 --> 00:11:53.077
+This is pulse-width modulation, PWM.
+
+236
+00:11:54.447 --> 00:11:58.437
+It wastes very little power, because each switch is always fully on
+
+237
+00:11:58.687 --> 00:11:59.397
+or fully off.
+
+238
+00:12:00.467 --> 00:12:01.497
+Last, the amplifier.
+
+239
+00:12:02.787 --> 00:12:06.297
+A microphone's signal is a wiggle of a few thousandths of a
+
+240
+00:12:06.227 --> 00:12:06.377
+volt.
+
+241
+00:12:07.187 --> 00:12:10.777
+An amplifier makes a copy, the same shape but much bigger,
+
+242
+00:12:11.507 --> 00:12:13.257
+big enough for the controller to read.
+
+243
+00:12:13.947 --> 00:12:18.057
+Its cousin, the buffer, keeps the voltage the same but supplies more
+
+244
+00:12:18.227 --> 00:12:21.377
+current, so a weak source can drive a hungry load.
+
+245
+00:12:23.700 --> 00:12:26.890
+So: the robot loop, with two boxes opened.
+
+246
+00:12:28.020 --> 00:12:32.090
+Sensors turn the world into voltages, mostly by letting it change a
+
+247
+00:12:32.020 --> 00:12:34.250
+resistance, a capacitance or an inductance.
+
+248
+00:12:35.380 --> 00:12:39.050
+Actuators turn power back into motion: motors spin,
+
+249
+00:12:39.380 --> 00:12:42.530
+steppers click, pistons push, servos hold.
+
+250
+00:12:43.220 --> 00:12:45.530
+In between, the power supply makes the voltages,
+
+251
+00:12:46.340 --> 00:12:49.850
+the H-bridge sets direction, PWM sets speed,
+
+252
+00:12:50.500 --> 00:12:52.730
+and amplifiers make small signals readable.
+
+253
+00:12:53.780 --> 00:12:58.250
+Sensors turn the world into voltages, and actuators turn them back into
+
+254
+00:12:58.580 --> 00:12:58.730
+motion.
+
+255
+00:12:59.567 --> 00:13:02.517
+Skin and muscle, or sensor and motor.
+
+256
+00:13:03.247 --> 00:13:04.837
+The same loop, either way.
+

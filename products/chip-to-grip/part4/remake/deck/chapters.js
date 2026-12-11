@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"Frames: rulers glued to things","t":57.3},{"name":"Rotations and the 4 × 4 trick","t":165.03},{"name":"Four numbers per joint","t":372.43},{"name":"Forward and inverse","t":484.67},{"name":"How fast: the Jacobian","t":758.87},{"name":"Outro","t":895.67}];

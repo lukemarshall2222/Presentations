@@ -1,0 +1,1282 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.110
+Tell a robot: pick up the cup.
+
+2
+00:00:02.840 --> 00:00:02.990
+Simple.
+
+3
+00:00:03.800 --> 00:00:04.990
+But where is the cup?
+
+4
+00:00:05.800 --> 00:00:07.630
+The camera sees it at one set of coordinates,
+
+5
+00:00:08.320 --> 00:00:10.910
+measured from the camera, along the camera's own axes.
+
+6
+00:00:11.960 --> 00:00:13.310
+Measured from the corner of the table,
+
+7
+00:00:13.880 --> 00:00:14.870
+it's somewhere else entirely.
+
+8
+00:00:15.720 --> 00:00:18.190
+And from the robot's gripper, it's somewhere else again.
+
+9
+00:00:19.080 --> 00:00:21.790
+It's one cup, with three different sets of numbers.
+
+10
+00:00:22.760 --> 00:00:24.350
+Before a robot can reach for anything,
+
+11
+00:00:25.000 --> 00:00:27.070
+it needs a way to translate between them.
+
+12
+00:00:27.560 --> 00:00:29.110
+That's what this video is about.
+
+13
+00:00:30.133 --> 00:00:30.763
+Here's the road.
+
+14
+00:00:31.493 --> 00:00:35.163
+First, frames: coordinate systems glued to things,
+
+15
+00:00:35.693 --> 00:00:37.923
+and the matrices that translate between them.
+
+16
+00:00:38.453 --> 00:00:42.603
+Then a recipe that describes any robot arm with four numbers per
+
+17
+00:00:42.693 --> 00:00:42.843
+joint.
+
+18
+00:00:43.733 --> 00:00:46.923
+Then the two big questions: given the joint angles,
+
+19
+00:00:47.573 --> 00:00:48.283
+where is the hand?
+
+20
+00:00:49.013 --> 00:00:50.923
+And given where you want the hand,
+
+21
+00:00:51.413 --> 00:00:52.483
+what should the joints be?
+
+22
+00:00:53.013 --> 00:00:56.443
+And finally, how fast the hand moves when the joints do.
+
+23
+00:00:58.900 --> 00:01:02.810
+The fix is to think of coordinate systems as rulers glued to
+
+24
+00:01:02.940 --> 00:01:03.090
+things.
+
+25
+00:01:03.780 --> 00:01:06.250
+Paint one on the floor: that's the fixed frame.
+
+26
+00:01:06.980 --> 00:01:09.770
+Glue another to a block: that's a moving frame,
+
+27
+00:01:10.260 --> 00:01:11.850
+and it goes wherever the block goes.
+
+28
+00:01:12.740 --> 00:01:15.210
+Slide the block, and its frame slides with it.
+
+29
+00:01:15.700 --> 00:01:18.450
+That's a translation: you just add a vector.
+
+30
+00:01:19.180 --> 00:01:21.290
+Turn the block, and its frame turns too.
+
+31
+00:01:21.860 --> 00:01:22.730
+That's a rotation.
+
+32
+00:01:23.540 --> 00:01:24.970
+So to say where the block is,
+
+33
+00:01:25.340 --> 00:01:28.330
+and which way it faces, you give the position and the direction
+
+34
+00:01:28.700 --> 00:01:30.970
+of its frame, measured in the floor's frame.
+
+35
+00:01:31.860 --> 00:01:33.610
+Together, those are called its pose.
+
+36
+00:01:34.900 --> 00:01:38.090
+Within one frame, there are two common ways to give a point.
+
+37
+00:01:38.900 --> 00:01:42.730
+Cartesian coordinates say how far to go along each of three perpendicular
+
+38
+00:01:43.380 --> 00:01:46.330
+axes: x, then y, then z.
+
+39
+00:01:47.220 --> 00:01:50.370
+Spherical coordinates say how far away the point is,
+
+40
+00:01:50.740 --> 00:01:53.770
+rho; how far it tips down from straight up,
+
+41
+00:01:54.260 --> 00:01:57.450
+theta; and how far round it is from the x axis,
+
+42
+00:01:58.100 --> 00:01:58.250
+phi.
+
+43
+00:01:59.460 --> 00:02:01.210
+Same point, different numbers.
+
+44
+00:02:01.940 --> 00:02:05.370
+Robots mostly use Cartesian, because those are easy to add.
+
+45
+00:02:06.100 --> 00:02:07.530
+A pose takes six numbers.
+
+46
+00:02:08.340 --> 00:02:11.530
+Three are easy: where, x, y and z.
+
+47
+00:02:12.260 --> 00:02:14.290
+But which way something faces is trickier.
+
+48
+00:02:15.140 --> 00:02:18.410
+A tempting answer is the angles between the object and the three
+
+49
+00:02:18.500 --> 00:02:18.650
+axes.
+
+50
+00:02:19.620 --> 00:02:21.530
+But spin this pen about its own length.
+
+51
+00:02:22.260 --> 00:02:24.330
+Its angles to the axes don't change at all,
+
+52
+00:02:24.900 --> 00:02:26.650
+yet the clip has rolled round to the side,
+
+53
+00:02:27.220 --> 00:02:28.970
+so it's clearly facing a different way.
+
+54
+00:02:29.860 --> 00:02:33.290
+Those angles only fix a direction, and only two of them are
+
+55
+00:02:33.300 --> 00:02:33.690
+even independent.
+
+56
+00:02:34.740 --> 00:02:37.610
+A full orientation needs three independent numbers,
+
+57
+00:02:38.180 --> 00:02:41.290
+like roll, pitch and yaw, or, better for calculation,
+
+58
+00:02:42.180 --> 00:02:43.930
+a three-by-three rotation matrix.
+
+59
+00:02:46.633 --> 00:02:49.503
+Rotation matrices aren't handed down from above.
+
+60
+00:02:50.073 --> 00:02:50.863
+You can build one.
+
+61
+00:02:51.593 --> 00:02:53.423
+Start with a frame's two unit arrows,
+
+62
+00:02:54.153 --> 00:02:55.983
+one along x and one along y.
+
+63
+00:02:56.713 --> 00:02:58.623
+Turn the x arrow by an angle theta.
+
+64
+00:02:59.273 --> 00:03:03.023
+Its tip lands at cos theta across and sin theta up.
+
+65
+00:03:03.673 --> 00:03:05.503
+Turn the y arrow by the same angle.
+
+66
+00:03:06.073 --> 00:03:07.983
+It lands at minus sin theta across,
+
+67
+00:03:08.513 --> 00:03:09.743
+and cos theta up.
+
+68
+00:03:10.393 --> 00:03:12.623
+Now stack those two results side by side,
+
+69
+00:03:13.033 --> 00:03:14.263
+as the columns of a matrix.
+
+70
+00:03:14.873 --> 00:03:16.143
+That's the rotation matrix.
+
+71
+00:03:17.033 --> 00:03:20.463
+The columns of a rotation matrix are simply where the axes go.
+
+72
+00:03:21.033 --> 00:03:24.143
+Multiply any point by it, and the point turns with the frame.
+
+73
+00:03:25.300 --> 00:03:28.890
+In three dimensions, there's one basic rotation for each axis.
+
+74
+00:03:29.780 --> 00:03:33.050
+Write c for cos theta and s for sin theta.
+
+75
+00:03:33.940 --> 00:03:36.490
+Turning about z is the flat rotation again,
+
+76
+00:03:36.980 --> 00:03:39.530
+with z left alone: a one in the corner.
+
+77
+00:03:40.420 --> 00:03:42.570
+Turning about x uses the same block,
+
+78
+00:03:43.140 --> 00:03:45.050
+moved down to where y and z live.
+
+79
+00:03:45.620 --> 00:03:47.130
+y turns towards z.
+
+80
+00:03:47.860 --> 00:03:49.930
+Turning about y looks almost the same,
+
+81
+00:03:50.460 --> 00:03:52.650
+but the minus sign has moved to the bottom row.
+
+82
+00:03:53.300 --> 00:03:55.290
+That's because the axes go round in a cycle:
+
+83
+00:03:56.100 --> 00:03:59.050
+x to y, y to z, z to x.
+
+84
+00:03:59.780 --> 00:04:02.810
+For y, the pair that turns is z then x,
+
+85
+00:04:03.220 --> 00:04:05.850
+in that order, so the sign lands on the other side.
+
+86
+00:04:06.740 --> 00:04:09.930
+Any orientation at all can be built by chaining these three.
+
+87
+00:04:11.000 --> 00:04:13.870
+One warning: the order of rotations matters.
+
+88
+00:04:14.840 --> 00:04:18.270
+Take two identical books, lying flat, cover up.
+
+89
+00:04:18.840 --> 00:04:21.150
+Turn the first one 90 degrees about x.
+
+90
+00:04:21.800 --> 00:04:23.550
+Then 90 degrees about z.
+
+91
+00:04:24.280 --> 00:04:25.870
+The cover ends up facing you.
+
+92
+00:04:26.520 --> 00:04:29.390
+Now do the same two turns to the second book in the
+
+93
+00:04:29.400 --> 00:04:29.870
+other order.
+
+94
+00:04:30.600 --> 00:04:33.630
+90 degrees about z first, then about x.
+
+95
+00:04:34.360 --> 00:04:37.510
+This time the spine is on top and the cover faces sideways.
+
+96
+00:04:38.440 --> 00:04:41.230
+Same two turns, different order, different result.
+
+97
+00:04:42.120 --> 00:04:45.230
+In matrix language, rotation matrices don't commute:
+
+98
+00:04:46.160 --> 00:04:48.670
+A times B is not B times A.
+
+99
+00:04:49.733 --> 00:04:50.403
+Here's an annoyance.
+
+100
+00:04:51.413 --> 00:04:55.323
+Turning a point is a multiplication, but sliding it is an addition.
+
+101
+00:04:56.373 --> 00:04:58.283
+Chain two moves and you get this:
+
+102
+00:04:59.013 --> 00:05:01.243
+messy, and it gets worse with every joint.
+
+103
+00:05:02.053 --> 00:05:03.403
+The fix is a small trick.
+
+104
+00:05:04.053 --> 00:05:07.163
+Give every point a fourth coordinate that's always one.
+
+105
+00:05:07.813 --> 00:05:11.723
+Then build a four-by-four matrix: the rotation in the top-left corner,
+
+106
+00:05:12.253 --> 00:05:14.603
+the slide down the last column, and zero,
+
+107
+00:05:14.853 --> 00:05:16.603
+zero, zero, one along the bottom.
+
+108
+00:05:17.253 --> 00:05:18.763
+It's called a homogeneous transformation.
+
+109
+00:05:19.893 --> 00:05:23.163
+Multiply it by the point, and out comes the point turned and
+
+110
+00:05:23.253 --> 00:05:24.443
+slid, in one go.
+
+111
+00:05:25.093 --> 00:05:26.923
+The one at the end is what picks up the slide.
+
+112
+00:05:27.733 --> 00:05:31.083
+Now a whole chain of moves is just one product of four-by-four
+
+113
+00:05:31.653 --> 00:05:33.403
+matrices, multiplied in order.
+
+114
+00:05:34.467 --> 00:05:35.097
+Let's run one.
+
+115
+00:05:35.827 --> 00:05:38.617
+A block's frame is turned 90 degrees about z,
+
+116
+00:05:39.187 --> 00:05:41.977
+then slid by 2 along x and 1 up.
+
+117
+00:05:42.627 --> 00:05:44.697
+Here's its matrix: the turn in the corner,
+
+118
+00:05:45.307 --> 00:05:46.297
+the slide down the side.
+
+119
+00:05:47.107 --> 00:05:50.217
+Where does the point one unit along the block's own x axis
+
+120
+00:05:50.547 --> 00:05:51.017
+end up?
+
+121
+00:05:51.667 --> 00:05:51.817
+Multiply.
+
+122
+00:05:52.787 --> 00:05:53.977
+The first row gives 2.
+
+123
+00:05:54.547 --> 00:05:55.657
+The second gives 1.
+
+124
+00:05:56.227 --> 00:05:57.257
+The third gives 1.
+
+125
+00:05:57.907 --> 00:06:01.137
+So the point at 1, 0, 0 on the block is at
+
+126
+00:06:01.187 --> 00:06:02.697
+2, 1, 1 on the floor.
+
+127
+00:06:03.427 --> 00:06:07.177
+You can see why: the turn swings the block's x axis round
+
+128
+00:06:07.427 --> 00:06:10.937
+to point along y, and the slide lifts it and carries it
+
+129
+00:06:10.947 --> 00:06:11.737
+over by 2.
+
+130
+00:06:14.033 --> 00:06:15.463
+Now apply this to an arm.
+
+131
+00:06:16.193 --> 00:06:18.743
+The idea is to glue a frame to every link.
+
+132
+00:06:19.393 --> 00:06:19.943
+One at the base.
+
+133
+00:06:20.593 --> 00:06:22.983
+One at the elbow, pointing along the first link.
+
+134
+00:06:23.553 --> 00:06:26.183
+The hop from the base frame to this one is a single
+
+135
+00:06:26.513 --> 00:06:29.223
+four-by-four matrix: call it T one.
+
+136
+00:06:29.953 --> 00:06:32.263
+One at the hand, pointing along the second link.
+
+137
+00:06:32.753 --> 00:06:35.383
+The hop from the elbow to the hand is T two.
+
+138
+00:06:36.033 --> 00:06:37.383
+To get from the base to the hand,
+
+139
+00:06:37.953 --> 00:06:41.383
+multiply the hops in order: T one times T two.
+
+140
+00:06:41.953 --> 00:06:44.743
+With six joints, it's six matrices in a row.
+
+141
+00:06:45.800 --> 00:06:47.670
+There's a standard recipe for these hops,
+
+142
+00:06:48.160 --> 00:06:50.030
+and it needs just four numbers per joint.
+
+143
+00:06:50.840 --> 00:06:53.150
+First, turn about the joint's z axis.
+
+144
+00:06:53.880 --> 00:06:55.310
+That's the joint angle, theta.
+
+145
+00:06:56.200 --> 00:06:57.870
+Second, slide along z.
+
+146
+00:06:58.520 --> 00:07:00.190
+That's the joint offset, b.
+
+147
+00:07:01.000 --> 00:07:03.310
+Third, slide along the new x axis.
+
+148
+00:07:03.960 --> 00:07:05.470
+That's the link length, a.
+
+149
+00:07:06.280 --> 00:07:08.350
+Fourth, twist about that x axis.
+
+150
+00:07:09.000 --> 00:07:10.430
+That's the twist angle, alpha.
+
+151
+00:07:11.320 --> 00:07:13.710
+Always these four, always in this order,
+
+152
+00:07:14.360 --> 00:07:17.470
+because each move happens in the frame the previous one left behind.
+
+153
+00:07:18.360 --> 00:07:21.230
+It's called the Denavit–Hartenberg convention, from 1955,
+
+154
+00:07:22.520 --> 00:07:25.390
+and it describes almost every robot arm ever built.
+
+155
+00:07:26.467 --> 00:07:28.697
+So the whole arm becomes a small table,
+
+156
+00:07:29.427 --> 00:07:30.377
+one row per joint.
+
+157
+00:07:31.267 --> 00:07:35.017
+For a flat two-link arm, the offsets and twists are all zero.
+
+158
+00:07:35.827 --> 00:07:37.577
+All that's left is each joint's angle,
+
+159
+00:07:38.147 --> 00:07:39.097
+and each link's length.
+
+160
+00:07:39.907 --> 00:07:42.537
+Each row turns into one four-by-four matrix.
+
+161
+00:07:43.507 --> 00:07:45.737
+With no twist, the turn sits in the corner,
+
+162
+00:07:46.347 --> 00:07:48.857
+and the slide down the last column is the link length,
+
+163
+00:07:49.307 --> 00:07:50.457
+pointed along the joint angle.
+
+164
+00:07:51.267 --> 00:07:54.777
+Multiply the two, and the last column tells you exactly where the
+
+165
+00:07:54.867 --> 00:07:57.337
+hand is: l one cos theta one,
+
+166
+00:07:57.787 --> 00:08:00.857
+plus l two cos of theta one plus theta two,
+
+167
+00:08:01.267 --> 00:08:03.977
+across; and the same with sines, up.
+
+168
+00:08:06.267 --> 00:08:09.057
+That formula answers the first of two big questions.
+
+169
+00:08:10.027 --> 00:08:11.697
+On one side are the joint angles,
+
+170
+00:08:12.307 --> 00:08:13.537
+the numbers the motors control.
+
+171
+00:08:14.427 --> 00:08:16.657
+On the other is where the hand is in the room.
+
+172
+00:08:17.467 --> 00:08:20.737
+Going this way is forward kinematics: I set the joints,
+
+173
+00:08:21.387 --> 00:08:22.137
+where is the hand?
+
+174
+00:08:22.707 --> 00:08:25.617
+It's always easy, and there's always exactly one answer.
+
+175
+00:08:26.507 --> 00:08:30.177
+Going back is inverse kinematics: I want the hand there,
+
+176
+00:08:30.747 --> 00:08:31.617
+how do I set the joints?
+
+177
+00:08:32.427 --> 00:08:32.937
+That's harder.
+
+178
+00:08:33.467 --> 00:08:35.217
+There may be two answers, or one,
+
+179
+00:08:35.747 --> 00:08:36.577
+or none at all.
+
+180
+00:08:37.567 --> 00:08:41.277
+For a flat arm, you can even see forward kinematics without matrices.
+
+181
+00:08:42.447 --> 00:08:44.917
+Link one is an arrow of length l one,
+
+182
+00:08:45.247 --> 00:08:46.757
+pointing at angle theta one.
+
+183
+00:08:47.567 --> 00:08:50.117
+Link two is another arrow, starting at the elbow.
+
+184
+00:08:51.047 --> 00:08:54.277
+Its joint angle, theta two, is measured from link one,
+
+185
+00:08:54.847 --> 00:08:58.437
+so compared with the floor it points at theta one plus theta
+
+186
+00:08:58.687 --> 00:08:58.837
+two.
+
+187
+00:08:59.767 --> 00:09:01.157
+Angles add up along the chain.
+
+188
+00:09:02.047 --> 00:09:04.037
+The hand is just the sum of the two arrows:
+
+189
+00:09:04.847 --> 00:09:07.477
+l one times cos and sin of theta one,
+
+190
+00:09:07.967 --> 00:09:11.557
+plus l two times cos and sin of theta one plus theta
+
+191
+00:09:11.727 --> 00:09:11.877
+two.
+
+192
+00:09:12.607 --> 00:09:14.597
+That's the same answer the matrices gave.
+
+193
+00:09:15.407 --> 00:09:17.157
+A third link adds a third arrow,
+
+194
+00:09:17.607 --> 00:09:21.157
+and the direction the hand faces is all three angles added together.
+
+195
+00:09:22.367 --> 00:09:23.397
+Let's put numbers in.
+
+196
+00:09:24.047 --> 00:09:25.797
+Both links are one unit long.
+
+197
+00:09:26.527 --> 00:09:30.757
+Set the shoulder to zero degrees: link one lies flat along x,
+
+198
+00:09:31.247 --> 00:09:32.357
+ending at one, zero.
+
+199
+00:09:33.167 --> 00:09:36.837
+Set the elbow to 90 degrees: link two points straight up.
+
+200
+00:09:37.407 --> 00:09:40.117
+Add the arrows: one, zero, plus zero,
+
+201
+00:09:40.487 --> 00:09:42.757
+one, puts the hand at one, one.
+
+202
+00:09:43.647 --> 00:09:45.397
+For a real arm in three dimensions,
+
+203
+00:09:45.967 --> 00:09:48.437
+the chaining is the product of the four-by-four matrices,
+
+204
+00:09:49.247 --> 00:09:53.077
+one per joint, and the result describes the hand's position and orientation
+
+205
+00:09:53.727 --> 00:09:53.877
+together.
+
+206
+00:09:54.767 --> 00:09:57.237
+That product is sometimes called the closure equation.
+
+207
+00:09:58.533 --> 00:09:59.483
+Now the hard direction.
+
+208
+00:10:00.293 --> 00:10:01.803
+Here's a target for the hand.
+
+209
+00:10:02.693 --> 00:10:04.443
+Draw a line from the shoulder to it,
+
+210
+00:10:04.653 --> 00:10:05.403
+of length r.
+
+211
+00:10:06.213 --> 00:10:09.083
+The shoulder, the elbow and the target make a triangle,
+
+212
+00:10:09.893 --> 00:10:12.603
+with sides l one, l two, and r.
+
+213
+00:10:13.413 --> 00:10:16.763
+All three lengths are known, so the law of cosines gives the
+
+214
+00:10:16.773 --> 00:10:21.403
+angle at the elbow: cos theta two is r squared minus l
+
+215
+00:10:21.493 --> 00:10:25.803
+one squared minus l two squared, over twice l one l two.
+
+216
+00:10:26.533 --> 00:10:28.923
+But a triangle on a given base can flip over.
+
+217
+00:10:29.573 --> 00:10:31.723
+So there are two answers: elbow up,
+
+218
+00:10:32.053 --> 00:10:32.843
+and elbow down.
+
+219
+00:10:33.733 --> 00:10:36.043
+Once you've picked one, the shoulder angle follows:
+
+220
+00:10:36.813 --> 00:10:40.323
+the direction to the target, minus the angle the triangle makes at
+
+221
+00:10:40.293 --> 00:10:40.523
+the shoulder.
+
+222
+00:10:41.733 --> 00:10:43.723
+Sometimes there's no answer at all.
+
+223
+00:10:44.453 --> 00:10:47.403
+If the target is farther than the two links laid end to
+
+224
+00:10:47.413 --> 00:10:49.483
+end, no triangle can reach it.
+
+225
+00:10:50.093 --> 00:10:52.923
+The arm stretches out straight and still falls short.
+
+226
+00:10:53.813 --> 00:10:55.243
+And if the links have different lengths,
+
+227
+00:10:55.693 --> 00:10:58.483
+there's a hole in the middle: a target too close to the
+
+228
+00:10:58.453 --> 00:11:01.923
+shoulder can't be reached either, because the elbow can't fold the hand
+
+229
+00:11:01.973 --> 00:11:02.523
+in that far.
+
+230
+00:11:03.333 --> 00:11:06.603
+So the places a flat two-link arm can reach form a ring.
+
+231
+00:11:07.293 --> 00:11:08.763
+It's the arm's reachable workspace.
+
+232
+00:11:09.933 --> 00:11:12.843
+Inverse kinematics has an answer only inside it.
+
+233
+00:11:13.667 --> 00:11:17.817
+Same arm, both links one unit, and the target is the point
+
+234
+00:11:18.147 --> 00:11:18.617
+one, one.
+
+235
+00:11:19.427 --> 00:11:22.297
+r squared is one plus one, so two.
+
+236
+00:11:23.107 --> 00:11:26.697
+Then cos theta two is two minus one minus one,
+
+237
+00:11:27.187 --> 00:11:28.297
+over two: zero.
+
+238
+00:11:29.107 --> 00:11:31.497
+So the elbow is at plus or minus 90 degrees.
+
+239
+00:11:32.467 --> 00:11:34.857
+The direction to the target is 45 degrees,
+
+240
+00:11:35.587 --> 00:11:38.137
+and the triangle's angle at the shoulder is another 45.
+
+241
+00:11:39.227 --> 00:11:41.817
+So the shoulder is at either zero or 90 degrees.
+
+242
+00:11:43.187 --> 00:11:46.377
+Answer one: shoulder at zero, elbow at 90.
+
+243
+00:11:47.187 --> 00:11:49.497
+That's exactly the arm from the forward example.
+
+244
+00:11:50.307 --> 00:11:53.977
+Answer two: shoulder at 90, elbow at minus 90.
+
+245
+00:11:54.787 --> 00:11:57.177
+Two different arms, one hand position.
+
+246
+00:11:57.933 --> 00:12:01.683
+For a full six-joint arm, there's no single triangle to draw.
+
+247
+00:12:02.413 --> 00:12:03.443
+Two approaches are used.
+
+248
+00:12:04.173 --> 00:12:06.883
+The first peels the matrices off one at a time.
+
+249
+00:12:07.693 --> 00:12:11.243
+Multiply both sides by the inverse of the first joint's matrix,
+
+250
+00:12:11.773 --> 00:12:14.323
+and the left side no longer depends on theta one,
+
+251
+00:12:14.733 --> 00:12:15.843
+so you can solve for it.
+
+252
+00:12:16.333 --> 00:12:19.123
+Then repeat for theta two, and so on down the chain.
+
+253
+00:12:20.093 --> 00:12:21.763
+The second is a numerical search.
+
+254
+00:12:22.573 --> 00:12:25.203
+Guess some joint angles, see how far the hand misses,
+
+255
+00:12:25.933 --> 00:12:27.443
+nudge the joints to shrink the miss,
+
+256
+00:12:27.813 --> 00:12:29.203
+and repeat until it's close enough.
+
+257
+00:12:29.933 --> 00:12:32.163
+Either way, more joints mean more answers.
+
+258
+00:12:33.133 --> 00:12:36.723
+A general six-joint arm can have up to sixteen ways to put
+
+259
+00:12:36.733 --> 00:12:37.843
+its hand in the same place.
+
+260
+00:12:40.467 --> 00:12:43.017
+The last question: when the joints move,
+
+261
+00:12:43.707 --> 00:12:46.297
+how fast does the hand move, and which way?
+
+262
+00:12:47.187 --> 00:12:49.377
+Take the arm at zero and 90 degrees.
+
+263
+00:12:50.067 --> 00:12:52.297
+Freeze the elbow and turn only the shoulder,
+
+264
+00:12:52.947 --> 00:12:54.137
+at one radian per second.
+
+265
+00:12:55.107 --> 00:12:56.937
+The whole arm swings round the shoulder,
+
+266
+00:12:57.587 --> 00:13:00.257
+so the tip moves at right angles to the line from the
+
+267
+00:13:00.227 --> 00:13:01.097
+shoulder to the tip.
+
+268
+00:13:01.747 --> 00:13:04.057
+Here, that's minus one, one.
+
+269
+00:13:04.947 --> 00:13:07.497
+Now freeze the shoulder and turn only the elbow.
+
+270
+00:13:08.307 --> 00:13:10.057
+The tip swings round the elbow instead,
+
+271
+00:13:10.787 --> 00:13:12.457
+at right angles to the second link:
+
+272
+00:13:13.027 --> 00:13:14.137
+minus one, zero.
+
+273
+00:13:15.107 --> 00:13:17.577
+Put those two velocities side by side as columns,
+
+274
+00:13:18.227 --> 00:13:19.657
+and you have the Jacobian matrix.
+
+275
+00:13:20.627 --> 00:13:23.017
+One column per joint: what that joint,
+
+276
+00:13:23.587 --> 00:13:24.777
+alone, does to the hand.
+
+277
+00:13:26.000 --> 00:13:29.190
+Written out for any pose, the Jacobian looks like this.
+
+278
+00:13:30.000 --> 00:13:33.990
+Each entry is how fast the hand's x or y changes as
+
+279
+00:13:34.080 --> 00:13:34.870
+one joint turns.
+
+280
+00:13:35.600 --> 00:13:39.990
+And the rule is simple: hand velocity equals the Jacobian times the
+
+281
+00:13:40.000 --> 00:13:40.390
+joint speeds.
+
+282
+00:13:41.280 --> 00:13:43.590
+At our pose, it's just minus one,
+
+283
+00:13:44.080 --> 00:13:45.910
+minus one; one, zero.
+
+284
+00:13:46.640 --> 00:13:49.830
+Turn only the shoulder, and the hand moves at minus one,
+
+285
+00:13:50.120 --> 00:13:50.870
+one, as before.
+
+286
+00:13:51.760 --> 00:13:54.950
+Now turn the shoulder forward and the elbow back at the same
+
+287
+00:13:55.040 --> 00:13:55.190
+rate.
+
+288
+00:13:55.840 --> 00:13:59.910
+Multiply, and you get zero, one: the hand moves straight up.
+
+289
+00:14:00.640 --> 00:14:03.030
+That's how a controller plans a straight-line move:
+
+290
+00:14:03.680 --> 00:14:06.910
+pick the hand velocity you want, and solve for the joint speeds.
+
+291
+00:14:07.840 --> 00:14:10.550
+In three dimensions, the Jacobian has six rows:
+
+292
+00:14:11.360 --> 00:14:12.790
+three for how fast the hand moves,
+
+293
+00:14:13.360 --> 00:14:14.870
+and three for how fast it turns.
+
+294
+00:14:16.100 --> 00:14:17.530
+Now straighten the arm out completely.
+
+295
+00:14:18.580 --> 00:14:20.650
+Turning the shoulder moves the tip up.
+
+296
+00:14:21.220 --> 00:14:23.450
+Turning the elbow also moves the tip up,
+
+297
+00:14:23.820 --> 00:14:24.330
+just more slowly.
+
+298
+00:14:25.140 --> 00:14:26.890
+Both columns point the same way.
+
+299
+00:14:27.620 --> 00:14:31.770
+The Jacobian's determinant, which for this arm is l one times l
+
+300
+00:14:31.860 --> 00:14:33.770
+two times the sine of the elbow angle,
+
+301
+00:14:34.340 --> 00:14:35.130
+has dropped to zero.
+
+302
+00:14:35.860 --> 00:14:37.690
+At our earlier pose it was one.
+
+303
+00:14:38.420 --> 00:14:41.370
+That means there's a direction the hand simply can't move in,
+
+304
+00:14:41.620 --> 00:14:44.650
+at any joint speed: straight out along the arm.
+
+305
+00:14:45.300 --> 00:14:46.330
+This is called a singularity.
+
+306
+00:14:47.660 --> 00:14:51.610
+Near one, even a small hand movement can demand enormous joint speeds,
+
+307
+00:14:52.340 --> 00:14:54.810
+so robot controllers are built to steer well clear.
+
+308
+00:14:57.267 --> 00:14:57.417
+So.
+
+309
+00:14:57.747 --> 00:15:00.697
+Every part of a robot carries its own frame,
+
+310
+00:15:01.387 --> 00:15:04.697
+and a four-by-four matrix gets you from one frame to the next.
+
+311
+00:15:05.507 --> 00:15:08.377
+Multiply them along the arm, or just add the arrows,
+
+312
+00:15:09.027 --> 00:15:10.297
+and you know where the hand is:
+
+313
+00:15:11.067 --> 00:15:11.497
+forward kinematics.
+
+314
+00:15:12.547 --> 00:15:14.377
+Work backwards from where you want the hand,
+
+315
+00:15:14.827 --> 00:15:17.337
+and you find the joint angles: inverse kinematics,
+
+316
+00:15:18.267 --> 00:15:20.457
+with two answers, or one, or none.
+
+317
+00:15:21.187 --> 00:15:23.417
+And the Jacobian, one column per joint,
+
+318
+00:15:23.987 --> 00:15:26.537
+says how fast the hand moves when the joints do.
+
+319
+00:15:27.107 --> 00:15:31.337
+Kinematics says where the hand goes; the Jacobian says how fast.
+
+320
+00:15:32.333 --> 00:15:33.923
+Now you know where the hand is.
+

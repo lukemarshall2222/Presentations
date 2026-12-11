@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"What it takes to move","t":58.57},{"name":"The feedback loop","t":253.37},{"name":"PID, one term at a time","t":335.2},{"name":"Beyond PID","t":488.43},{"name":"How to organise a robot's mind","t":624.2},{"name":"Senses and smarter control","t":745.43},{"name":"Outro","t":865.5}];

@@ -1,0 +1,1034 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:00.910
+A washing machine.
+
+2
+00:00:01.520 --> 00:00:01.950
+A pacemaker.
+
+3
+00:00:03.000 --> 00:00:04.830
+A robot arm on a factory line.
+
+4
+00:00:05.560 --> 00:00:08.110
+Open any of them up and you'll find the same thing:
+
+5
+00:00:08.760 --> 00:00:11.150
+a small computer, built right into the machine.
+
+6
+00:00:11.960 --> 00:00:14.830
+Each one does a single job, over and over,
+
+7
+00:00:15.320 --> 00:00:16.270
+and does it on time.
+
+8
+00:00:17.080 --> 00:00:19.630
+That kind of computer is called an embedded system.
+
+9
+00:00:20.440 --> 00:00:22.830
+And a robot is what you get when you give one a
+
+10
+00:00:22.920 --> 00:00:23.710
+body that moves.
+
+11
+00:00:24.767 --> 00:00:27.517
+This video is about both halves of that sentence.
+
+12
+00:00:28.207 --> 00:00:31.957
+First, what an embedded system is, what's inside one,
+
+13
+00:00:32.367 --> 00:00:34.037
+and what makes it different from a laptop.
+
+14
+00:00:34.927 --> 00:00:37.237
+Then, what turns one into a robot,
+
+15
+00:00:37.967 --> 00:00:39.317
+with a little history along the way.
+
+16
+00:00:39.967 --> 00:00:44.277
+And finally, the handful of words roboticists use to describe a robot's
+
+17
+00:00:44.847 --> 00:00:44.997
+body.
+
+18
+00:00:45.567 --> 00:00:48.277
+Almost everything in robotics is built on them.
+
+19
+00:00:50.567 --> 00:00:54.197
+An embedded system is a computer built into a machine to do
+
+20
+00:00:54.247 --> 00:00:55.357
+one specific job.
+
+21
+00:00:56.087 --> 00:00:56.957
+It has two halves.
+
+22
+00:00:57.767 --> 00:01:02.477
+The hardware: a processor, with memory, and connections to the outside world.
+
+23
+00:01:03.287 --> 00:01:07.677
+And the software: a program, usually written in a language like C,
+
+24
+00:01:08.327 --> 00:01:10.877
+compiled into machine code and loaded onto the chip.
+
+25
+00:01:11.527 --> 00:01:14.237
+Together, they're built and programmed for one task,
+
+26
+00:01:14.887 --> 00:01:15.597
+and nothing else.
+
+27
+00:01:16.733 --> 00:01:18.083
+Compare that with a laptop.
+
+28
+00:01:18.973 --> 00:01:20.083
+A laptop is general-purpose.
+
+29
+00:01:21.293 --> 00:01:22.883
+Right now it might be playing a video,
+
+30
+00:01:23.533 --> 00:01:25.443
+holding a document open and running a browser,
+
+31
+00:01:26.013 --> 00:01:29.043
+all at once, and tomorrow you'll install something new.
+
+32
+00:01:29.853 --> 00:01:31.523
+A microwave runs one program.
+
+33
+00:01:32.413 --> 00:01:35.363
+Read the keypad, heat, count down, beep.
+
+34
+00:01:36.013 --> 00:01:38.563
+It will run that same program for its whole life.
+
+35
+00:01:39.293 --> 00:01:40.163
+That's the difference.
+
+36
+00:01:40.733 --> 00:01:42.643
+A general-purpose computer is for anything.
+
+37
+00:01:43.413 --> 00:01:45.763
+An embedded one is married to its job.
+
+38
+00:01:46.667 --> 00:01:49.457
+Every embedded system runs the same basic loop.
+
+39
+00:01:50.187 --> 00:01:52.737
+Read the inputs: a button press, a temperature,
+
+40
+00:01:53.427 --> 00:01:54.217
+a sensor value.
+
+41
+00:01:54.827 --> 00:01:59.057
+Decide: the processor runs its program, with memory to hold the code
+
+42
+00:01:59.307 --> 00:01:59.697
+and the data.
+
+43
+00:02:00.587 --> 00:02:03.777
+Act: drive the outputs, a motor, a light,
+
+44
+00:02:04.147 --> 00:02:04.617
+a display.
+
+45
+00:02:05.307 --> 00:02:08.097
+Then do it again, thousands of times a second,
+
+46
+00:02:08.787 --> 00:02:09.537
+paced by a clock.
+
+47
+00:02:10.267 --> 00:02:12.817
+Read, decide, act, repeat.
+
+48
+00:02:13.467 --> 00:02:16.017
+A robot is built around exactly this loop.
+
+49
+00:02:17.000 --> 00:02:19.630
+Open the box and you'll find a handful of parts.
+
+50
+00:02:20.280 --> 00:02:21.790
+The processor, or CPU.
+
+51
+00:02:22.840 --> 00:02:25.150
+Usually it's a microcontroller or a microprocessor,
+
+52
+00:02:26.440 --> 00:02:28.110
+sometimes a digital signal processor.
+
+53
+00:02:29.000 --> 00:02:29.790
+It runs the instructions.
+
+54
+00:02:31.080 --> 00:02:34.310
+Memory, to hold the program and the data it's working on.
+
+55
+00:02:34.840 --> 00:02:36.110
+Input and output ports.
+
+56
+00:02:36.840 --> 00:02:40.350
+Some talk to other devices, like USB or a radio link.
+
+57
+00:02:40.840 --> 00:02:43.990
+Others talk to people, through keys, lights and displays.
+
+58
+00:02:45.080 --> 00:02:48.750
+And the support crew: a power supply to keep the voltage steady,
+
+59
+00:02:49.320 --> 00:02:51.230
+and timers driven by a crystal clock,
+
+60
+00:02:51.720 --> 00:02:54.870
+so the system can measure time and wait exactly as long as
+
+61
+00:02:54.840 --> 00:02:55.470
+it needs to.
+
+62
+00:02:56.367 --> 00:02:59.797
+Memory comes in two kinds, and you can tell them apart the
+
+63
+00:02:59.887 --> 00:03:01.157
+moment the power goes off.
+
+64
+00:03:01.967 --> 00:03:04.677
+Volatile memory, RAM, forgets everything.
+
+65
+00:03:05.727 --> 00:03:09.397
+Non-volatile memory, like ROM or flash, keeps it.
+
+66
+00:03:10.047 --> 00:03:11.717
+That's why the program lives in flash:
+
+67
+00:03:12.607 --> 00:03:14.837
+switch the machine back on and it's still there.
+
+68
+00:03:15.727 --> 00:03:16.997
+RAM comes in two flavours.
+
+69
+00:03:17.887 --> 00:03:20.837
+Static RAM holds each bit in a little loop of transistors:
+
+70
+00:03:21.727 --> 00:03:22.757
+fast, but bulky.
+
+71
+00:03:23.847 --> 00:03:27.637
+Dynamic RAM stores each bit as charge on a tiny capacitor that
+
+72
+00:03:27.727 --> 00:03:30.517
+slowly leaks, so it has to be refreshed constantly.
+
+73
+00:03:31.407 --> 00:03:33.437
+It's slower, but cheaper and denser.
+
+74
+00:03:34.447 --> 00:03:36.757
+The non-volatile family grew up over the decades,
+
+75
+00:03:37.487 --> 00:03:40.917
+from memory fixed at the factory, through chips you could erase with
+
+76
+00:03:41.007 --> 00:03:45.237
+ultraviolet light or with electricity, to the flash in almost every device
+
+77
+00:03:45.567 --> 00:03:45.717
+today.
+
+78
+00:03:46.933 --> 00:03:48.763
+The software side has layers too.
+
+79
+00:03:49.573 --> 00:03:53.443
+Firmware is the low-level software that ships with the hardware and gets
+
+80
+00:03:53.493 --> 00:03:53.923
+it running.
+
+81
+00:03:54.533 --> 00:03:57.043
+On modern devices it can usually be updated.
+
+82
+00:03:57.813 --> 00:04:00.283
+Some systems add a real-time operating system:
+
+83
+00:04:00.973 --> 00:04:04.363
+a small operating system whose whole job is to make sure every
+
+84
+00:04:04.533 --> 00:04:06.203
+task finishes before its deadline.
+
+85
+00:04:07.093 --> 00:04:09.403
+On top sits the program for this one machine,
+
+86
+00:04:10.133 --> 00:04:11.323
+written for its exact hardware.
+
+87
+00:04:12.213 --> 00:04:14.923
+Developers write it in an integrated development environment:
+
+88
+00:04:15.773 --> 00:04:18.923
+an editor to write the code, a compiler to turn it into
+
+89
+00:04:18.933 --> 00:04:22.363
+machine code, and a debugger to step through it while it runs.
+
+90
+00:04:24.900 --> 00:04:26.810
+Embedded systems go back to the 1960s,
+
+91
+00:04:27.980 --> 00:04:31.050
+when a computer helped guide the Apollo spacecraft to the Moon.
+
+92
+00:04:32.020 --> 00:04:34.890
+The first ones built on microprocessors, in the 1970s,
+
+93
+00:04:36.220 --> 00:04:37.970
+handled just 4 bits at a time.
+
+94
+00:04:38.660 --> 00:04:43.050
+Then 8, then 16, then 32, which is where most of the
+
+95
+00:04:43.260 --> 00:04:44.890
+controllers inside robots sit today.
+
+96
+00:04:45.780 --> 00:04:48.730
+And 64 bits in phones, where a whole system,
+
+97
+00:04:49.220 --> 00:04:52.010
+with several processor cores, sits on a single chip.
+
+98
+00:04:52.740 --> 00:04:56.970
+That number, the word size, is how much data the processor handles
+
+99
+00:04:57.300 --> 00:04:57.930
+in one go.
+
+100
+00:04:59.000 --> 00:05:02.270
+Embedded systems are also sorted by what they need to do.
+
+101
+00:05:03.080 --> 00:05:06.510
+Stand-alone systems work by themselves, like a digital camera.
+
+102
+00:05:07.480 --> 00:05:10.590
+Real-time systems must finish each task within a deadline.
+
+103
+00:05:11.560 --> 00:05:14.910
+For a flight controller, an answer that comes late is a wrong
+
+104
+00:05:15.080 --> 00:05:15.230
+answer.
+
+105
+00:05:16.360 --> 00:05:18.750
+Networked systems share data over a network,
+
+106
+00:05:19.400 --> 00:05:20.590
+like a home security system.
+
+107
+00:05:21.560 --> 00:05:24.750
+Mobile systems run on batteries, like the phone in your pocket.
+
+108
+00:05:25.720 --> 00:05:28.190
+A robot is usually all four at once.
+
+109
+00:05:28.840 --> 00:05:31.310
+It works on its own, it must react in time,
+
+110
+00:05:32.000 --> 00:05:35.310
+it often talks to a network, and it carries its own power.
+
+111
+00:05:36.467 --> 00:05:40.057
+Four traits matter most when the embedded system is inside a robot.
+
+112
+00:05:41.027 --> 00:05:44.777
+Real time: a pacemaker has to fire each beat on schedule,
+
+113
+00:05:45.427 --> 00:05:46.457
+not roughly on schedule.
+
+114
+00:05:47.427 --> 00:05:51.097
+Power: it also has to last for years on one small battery,
+
+115
+00:05:51.787 --> 00:05:53.257
+so every bit of current counts.
+
+116
+00:05:54.467 --> 00:05:56.777
+Size and weight: whatever you put on a drone,
+
+117
+00:05:57.267 --> 00:05:58.297
+it has to lift.
+
+118
+00:05:58.947 --> 00:06:02.457
+Reliability: a pump that delivers medicine can't crash.
+
+119
+00:06:03.427 --> 00:06:07.097
+Add a few more, being specialised, working as part of a larger
+
+120
+00:06:07.507 --> 00:06:09.977
+system, and coping with heat, cold and wind,
+
+121
+00:06:10.467 --> 00:06:12.057
+and you have the designer's checklist.
+
+122
+00:06:13.200 --> 00:06:16.790
+Embedded systems are everywhere: at home, at work,
+
+123
+00:06:17.360 --> 00:06:19.910
+in sports watches and hospitals, in cars,
+
+124
+00:06:20.160 --> 00:06:21.910
+cash machines and security cameras.
+
+125
+00:06:22.880 --> 00:06:24.590
+Three trends are pushing them further.
+
+126
+00:06:25.440 --> 00:06:29.670
+The internet of things connects them, so billions of sensors produce big
+
+127
+00:06:29.760 --> 00:06:34.510
+data, and better algorithms and faster chips turn that data into decisions
+
+128
+00:06:34.920 --> 00:06:35.750
+on the device itself.
+
+129
+00:06:36.800 --> 00:06:40.710
+Cyber-physical systems tie computing tightly to the physical world,
+
+130
+00:06:41.280 --> 00:06:43.390
+as in remote surgery or space exploration.
+
+131
+00:06:44.480 --> 00:06:47.950
+And context-aware systems sense their surroundings and adapt,
+
+132
+00:06:48.480 --> 00:06:50.350
+like a smart speaker that knows who's talking.
+
+133
+00:06:51.200 --> 00:06:53.190
+But the biggest step is a simple one.
+
+134
+00:06:53.760 --> 00:06:55.750
+Put the loop inside a body that moves,
+
+135
+00:06:56.400 --> 00:06:57.110
+and you have a robot.
+
+136
+00:06:59.800 --> 00:07:02.190
+The word robot is about a century old.
+
+137
+00:07:02.840 --> 00:07:06.510
+It comes from a 1921 play by the Czech writer Karel Chapek,
+
+138
+00:07:07.160 --> 00:07:11.390
+called R-U-R, about factory-made workers who eventually rebel.
+
+139
+00:07:12.440 --> 00:07:13.950
+The word came from the Czech robota,
+
+140
+00:07:14.680 --> 00:07:18.910
+meaning forced labour, and it was Chapek's brother Josef who suggested it.
+
+141
+00:07:19.480 --> 00:07:21.230
+Today the word means something more precise:
+
+142
+00:07:22.240 --> 00:07:25.510
+a machine that senses its surroundings, decides what to do,
+
+143
+00:07:25.880 --> 00:07:26.910
+and moves to do it.
+
+144
+00:07:27.800 --> 00:07:29.790
+From there, the milestones come quickly.
+
+145
+00:07:30.760 --> 00:07:35.230
+In 1942 the writer Isaac Asimov set out his Three Laws of
+
+146
+00:07:35.360 --> 00:07:35.510
+Robotics.
+
+147
+00:07:36.520 --> 00:07:41.470
+The first industrial robot, Unimate, was patented in the 1950s and went
+
+148
+00:07:41.480 --> 00:07:43.430
+to work on a General Motors line in 1961,
+
+149
+00:07:44.840 --> 00:07:46.990
+lifting hot metal out of die-casting machines.
+
+150
+00:07:48.120 --> 00:07:51.790
+From 1966, Shakey, at the Stanford Research Institute,
+
+151
+00:07:52.600 --> 00:07:55.870
+was the first mobile robot that could reason about its own actions.
+
+152
+00:07:56.920 --> 00:08:01.310
+In 1985 a robot arm helped guide a needle during brain surgery.
+
+153
+00:08:02.200 --> 00:08:05.390
+Honda's walking humanoid, ASIMO, arrived in 2000,
+
+154
+00:08:06.360 --> 00:08:07.830
+and the Roomba vacuum in 2002.
+
+155
+00:08:09.240 --> 00:08:12.830
+BigDog, a four-legged robot that kept its balance on rough ground,
+
+156
+00:08:13.440 --> 00:08:13.910
+came in 2005.
+
+157
+00:08:15.280 --> 00:08:18.790
+And in 2012 the Curiosity rover landed on Mars.
+
+158
+00:08:20.067 --> 00:08:23.857
+Asimov's laws are the most famous rules ever written for robots.
+
+159
+00:08:24.707 --> 00:08:28.137
+One: a robot may not injure a human being or,
+
+160
+00:08:28.547 --> 00:08:31.417
+through inaction, allow a human being to come to harm.
+
+161
+00:08:32.307 --> 00:08:35.417
+Two: it must obey orders given by human beings,
+
+162
+00:08:36.027 --> 00:08:37.737
+unless they conflict with the first law.
+
+163
+00:08:38.467 --> 00:08:40.777
+Three: it must protect its own existence,
+
+164
+00:08:41.707 --> 00:08:43.497
+unless that conflicts with the first two.
+
+165
+00:08:44.547 --> 00:08:47.537
+But they're fiction, and nobody knows how to build them in.
+
+166
+00:08:48.147 --> 00:08:49.497
+No sensor measures harm.
+
+167
+00:08:50.307 --> 00:08:53.537
+A real robot only knows what its sensors tell it and what
+
+168
+00:08:53.547 --> 00:08:58.377
+its program decides, which is exactly why sensing and control matter so
+
+169
+00:08:58.467 --> 00:08:58.617
+much.
+
+170
+00:08:59.667 --> 00:09:04.137
+In 1979 the Robot Institute of America wrote a formal definition:
+
+171
+00:09:05.187 --> 00:09:09.257
+a reprogrammable, multi-functional manipulator, designed to move material,
+
+172
+00:09:10.147 --> 00:09:14.337
+parts, tools or specialised devices through variable programmed motions,
+
+173
+00:09:14.947 --> 00:09:15.977
+for a variety of tasks.
+
+174
+00:09:17.107 --> 00:09:19.577
+Strip that down and a robot has four parts:
+
+175
+00:09:20.347 --> 00:09:23.817
+sensors, a controller, actuators and a power supply.
+
+176
+00:09:24.787 --> 00:09:27.977
+Sensors feed the controller, the controller drives the actuators,
+
+177
+00:09:28.867 --> 00:09:30.297
+and power runs all three.
+
+178
+00:09:30.947 --> 00:09:34.537
+It's the same read, decide, act loop as any embedded system.
+
+179
+00:09:35.347 --> 00:09:36.537
+The difference is the body.
+
+180
+00:09:37.427 --> 00:09:39.617
+Here the outputs move the machine itself,
+
+181
+00:09:40.307 --> 00:09:42.497
+and that changes what the sensors see next.
+
+182
+00:09:43.187 --> 00:09:47.017
+And today we expect more: a robot that learns and reacts,
+
+183
+00:09:47.747 --> 00:09:49.897
+even in places it was never programmed for.
+
+184
+00:09:52.267 --> 00:09:54.177
+Now the words for a robot's body.
+
+185
+00:09:54.827 --> 00:09:55.697
+Take a simple arm.
+
+186
+00:09:56.507 --> 00:09:58.337
+The rigid pieces are called links.
+
+187
+00:09:59.147 --> 00:10:00.977
+The connections between them are joints.
+
+188
+00:10:01.867 --> 00:10:05.217
+A joint lets one link move relative to the one before it.
+
+189
+00:10:05.707 --> 00:10:06.897
+There are two basic kinds.
+
+190
+00:10:07.707 --> 00:10:10.177
+A revolute joint rotates, like your elbow.
+
+191
+00:10:10.907 --> 00:10:13.457
+A prismatic joint slides, like a drawer,
+
+192
+00:10:13.867 --> 00:10:14.177
+or a telescope.
+
+193
+00:10:15.567 --> 00:10:17.397
+Now look at the very end of the arm.
+
+194
+00:10:18.127 --> 00:10:20.917
+The tool there is the end-effector: a gripper,
+
+195
+00:10:21.447 --> 00:10:25.157
+a welding torch, a paint nozzle, whatever does the actual work.
+
+196
+00:10:25.967 --> 00:10:27.877
+Swing the joints through all their positions,
+
+197
+00:10:28.247 --> 00:10:30.197
+and the end-effector sweeps out a region.
+
+198
+00:10:31.007 --> 00:10:34.837
+That region is the workspace: every place the robot can reach.
+
+199
+00:10:35.487 --> 00:10:38.437
+Anything outside it, the robot simply cannot touch.
+
+200
+00:10:39.567 --> 00:10:42.117
+To say where something is, you need its position:
+
+201
+00:10:43.047 --> 00:10:47.077
+three numbers, x, y and z, measured along three axes.
+
+202
+00:10:48.127 --> 00:10:50.517
+To say which way it's facing, you need its orientation:
+
+203
+00:10:51.767 --> 00:10:54.917
+three more numbers, the angles it's turned about each axis.
+
+204
+00:10:55.807 --> 00:10:58.997
+Position and orientation together are called its pose.
+
+205
+00:10:59.887 --> 00:11:03.477
+And the number of independent ways something can move is its degrees
+
+206
+00:11:03.647 --> 00:11:03.957
+of freedom.
+
+207
+00:11:04.767 --> 00:11:06.757
+A point floating in space has three:
+
+208
+00:11:07.407 --> 00:11:09.797
+it can slide along x, y and z.
+
+209
+00:11:10.527 --> 00:11:12.997
+A solid object has six: three slides,
+
+210
+00:11:13.567 --> 00:11:14.197
+and three turns.
+
+211
+00:11:15.500 --> 00:11:18.850
+A robot's degrees of freedom usually equal its number of joints.
+
+212
+00:11:19.740 --> 00:11:22.530
+This arm has two joints, moving in a flat plane,
+
+213
+00:11:23.180 --> 00:11:24.610
+so it has two degrees of freedom.
+
+214
+00:11:25.420 --> 00:11:26.770
+It can put its hand on a point,
+
+215
+00:11:27.340 --> 00:11:30.050
+but then it can't also choose which way the hand points.
+
+216
+00:11:31.020 --> 00:11:33.570
+That's why so many industrial arms have six joints.
+
+217
+00:11:34.380 --> 00:11:38.650
+A full pose takes six numbers, so with six joints the hand
+
+218
+00:11:38.700 --> 00:11:41.130
+can reach a point and face any direction there,
+
+219
+00:11:41.540 --> 00:11:42.690
+anywhere inside its workspace.
+
+220
+00:11:44.067 --> 00:11:46.217
+Two words describe how a robot moves.
+
+221
+00:11:47.027 --> 00:11:51.057
+Kinematics is motion without forces: where the joints are,
+
+222
+00:11:51.347 --> 00:11:53.097
+where the hand goes, and how fast.
+
+223
+00:11:53.907 --> 00:11:58.177
+Dynamics adds the forces and torques: how hard each motor has to
+
+224
+00:11:58.227 --> 00:12:02.097
+push to make that motion happen, against gravity and the arm's own
+
+225
+00:12:02.227 --> 00:12:02.377
+weight.
+
+226
+00:12:03.027 --> 00:12:04.377
+And three more words to finish.
+
+227
+00:12:05.187 --> 00:12:07.737
+An actuator is whatever makes a part move:
+
+228
+00:12:08.387 --> 00:12:10.084
+electric, hydraulic or pneumatic.
+
+229
+00:12:11.027 --> 00:12:14.377
+A sensor turns a physical quantity into an electrical signal.
+
+230
+00:12:15.107 --> 00:12:19.497
+And a co-robot, or collaborative robot, is one designed to work right
+
+231
+00:12:19.667 --> 00:12:20.337
+next to people.
+
+232
+00:12:22.667 --> 00:12:24.497
+So where do robots work?
+
+233
+00:12:25.227 --> 00:12:26.897
+Industrial robots came first.
+
+234
+00:12:27.627 --> 00:12:31.497
+In factories, articulated arms weld, paint, assemble,
+
+235
+00:12:31.867 --> 00:12:34.097
+and pick and place, over and over,
+
+236
+00:12:34.667 --> 00:12:36.017
+in carefully controlled surroundings.
+
+237
+00:12:37.067 --> 00:12:39.777
+In warehouses, mobile robots carry the goods,
+
+238
+00:12:40.387 --> 00:12:43.377
+and there are more of them every year as online shopping grows.
+
+239
+00:12:44.347 --> 00:12:47.537
+Service robots help people more directly: at home,
+
+240
+00:12:47.867 --> 00:12:50.417
+cleaning floors or helping older people live independently;
+
+241
+00:12:51.547 --> 00:12:54.577
+in hospitals, as surgical robots and prosthetic limbs;
+
+242
+00:12:55.427 --> 00:12:58.657
+and in the military, defusing bombs and flying drones.
+
+243
+00:12:59.627 --> 00:13:01.937
+Others entertain, like robot pets.
+
+244
+00:13:02.587 --> 00:13:05.057
+Others explore, like the rovers on Mars.
+
+245
+00:13:05.787 --> 00:13:10.297
+And some teach: kits that let students watch their code move something
+
+246
+00:13:10.387 --> 00:13:11.137
+in the real world.
+
+247
+00:13:13.667 --> 00:13:14.617
+So, in short.
+
+248
+00:13:15.147 --> 00:13:18.937
+An embedded system is a small computer married to one job:
+
+249
+00:13:19.747 --> 00:13:24.537
+read, decide, act, on time, for as long as the machine runs.
+
+250
+00:13:25.427 --> 00:13:27.497
+A robot is that loop with a body:
+
+251
+00:13:28.067 --> 00:13:31.577
+sensors in, a controller deciding, actuators moving.
+
+252
+00:13:32.387 --> 00:13:35.337
+And a robot's body is described with a short list of words:
+
+253
+00:13:36.147 --> 00:13:38.937
+links and joints, the end-effector and its workspace,
+
+254
+00:13:39.867 --> 00:13:41.977
+its pose, and its degrees of freedom.
+
+255
+00:13:43.133 --> 00:13:43.283
+Sense.
+
+256
+00:13:44.173 --> 00:13:44.323
+Decide.
+
+257
+00:13:45.213 --> 00:13:45.363
+Act.
+
+258
+00:13:46.093 --> 00:13:47.483
+And then do it all again.
+

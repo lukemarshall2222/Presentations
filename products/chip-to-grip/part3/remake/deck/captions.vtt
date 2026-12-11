@@ -1,0 +1,854 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.790
+Every robot runs the same loop: sensors read the world,
+
+2
+00:00:04.400 --> 00:00:06.990
+a controller decides, and actuators move.
+
+3
+00:00:07.880 --> 00:00:09.070
+Look inside that middle box.
+
+4
+00:00:09.800 --> 00:00:12.510
+You'll find a small circuit board, and at its heart,
+
+5
+00:00:12.800 --> 00:00:13.630
+a single chip.
+
+6
+00:00:14.280 --> 00:00:16.190
+Inside that chip is a whole computer:
+
+7
+00:00:17.120 --> 00:00:19.710
+a processor, memory for the program and the data,
+
+8
+00:00:20.480 --> 00:00:22.750
+timers, and connections to the outside world.
+
+9
+00:00:23.480 --> 00:00:26.910
+It's called a microcontroller, and it's the robot's brain.
+
+10
+00:00:27.967 --> 00:00:29.797
+This video opens that chip.
+
+11
+00:00:30.527 --> 00:00:34.597
+First, what a microcontroller is, and the few ways they differ from
+
+12
+00:00:34.607 --> 00:00:35.037
+each other.
+
+13
+00:00:35.647 --> 00:00:39.397
+Then, how text you type on a computer ends up inside one,
+
+14
+00:00:39.687 --> 00:00:40.677
+and makes a light blink.
+
+15
+00:00:41.247 --> 00:00:44.837
+And finally, how two bits in the chip's memory make a motor
+
+16
+00:00:44.927 --> 00:00:45.077
+turn.
+
+17
+00:00:47.533 --> 00:00:48.083
+Here are the parts.
+
+18
+00:00:49.053 --> 00:00:52.883
+The CPU runs the program's instructions, one after another.
+
+19
+00:00:53.693 --> 00:00:55.923
+The program itself lives in flash memory,
+
+20
+00:00:56.373 --> 00:00:57.763
+which keeps it with the power off.
+
+21
+00:00:58.493 --> 00:01:02.083
+The working data lives in RAM, which forgets when the power goes.
+
+22
+00:01:02.893 --> 00:01:04.563
+Timers count the ticks of the clock,
+
+23
+00:01:05.013 --> 00:01:07.683
+for delays and for switching things at exact moments.
+
+24
+00:01:08.493 --> 00:01:13.123
+An analog-to-digital converter turns a sensor's voltage into a number the CPU
+
+25
+00:01:13.533 --> 00:01:13.923
+can use.
+
+26
+00:01:14.653 --> 00:01:17.683
+Input and output pins are the chip's wires to the world,
+
+27
+00:01:18.373 --> 00:01:20.083
+each one either on or off.
+
+28
+00:01:20.733 --> 00:01:23.123
+And a serial port sends bytes to other chips,
+
+29
+00:01:23.693 --> 00:01:24.763
+one bit at a time.
+
+30
+00:01:25.373 --> 00:01:27.643
+All of it on one chip, so it's cheap,
+
+31
+00:01:28.133 --> 00:01:30.003
+small, and sips very little power.
+
+32
+00:01:31.133 --> 00:01:33.923
+That's the difference between a microcontroller and a microprocessor.
+
+33
+00:01:35.373 --> 00:01:37.523
+A microprocessor is just the CPU.
+
+34
+00:01:38.573 --> 00:01:43.083
+Memory, input and output, and timers are separate chips around it on
+
+35
+00:01:43.053 --> 00:01:43.283
+the board.
+
+36
+00:01:44.093 --> 00:01:47.563
+That's flexible and powerful, and it's how a laptop is built.
+
+37
+00:01:48.173 --> 00:01:50.963
+A microcontroller puts all of them on one chip.
+
+38
+00:01:51.613 --> 00:01:53.763
+It's far less powerful, but it's cheap,
+
+39
+00:01:54.213 --> 00:01:56.643
+small and frugal, and for one fixed job,
+
+40
+00:01:57.053 --> 00:01:58.003
+that's exactly right.
+
+41
+00:01:58.733 --> 00:02:00.363
+So a laptop runs on a microprocessor,
+
+42
+00:02:01.373 --> 00:02:03.203
+and a washing machine, or a small robot,
+
+43
+00:02:03.853 --> 00:02:04.763
+runs on a microcontroller.
+
+44
+00:02:06.333 --> 00:02:10.323
+Inside the chip, the CPU talks to memory over three sets of
+
+45
+00:02:10.333 --> 00:02:11.603
+wires, called buses.
+
+46
+00:02:12.573 --> 00:02:14.643
+Memory is a long row of numbered boxes.
+
+47
+00:02:15.613 --> 00:02:18.163
+Say the CPU needs the number in box two-A.
+
+48
+00:02:19.133 --> 00:02:20.883
+It puts that box number, the address,
+
+49
+00:02:21.533 --> 00:02:22.323
+on the address bus.
+
+50
+00:02:22.973 --> 00:02:25.683
+On the control bus, it signals what it wants to do:
+
+51
+00:02:26.333 --> 00:02:26.483
+read.
+
+52
+00:02:27.133 --> 00:02:28.883
+And the value in the box, three-F,
+
+53
+00:02:29.533 --> 00:02:31.043
+comes back along the data bus.
+
+54
+00:02:31.693 --> 00:02:34.003
+Where, what to do, and the value itself.
+
+55
+00:02:34.893 --> 00:02:38.003
+Every instruction the chip runs is made of moves like this.
+
+56
+00:02:40.467 --> 00:02:44.057
+The first way to sort microcontrollers is by how many bits they
+
+57
+00:02:44.067 --> 00:02:44.697
+handle at once.
+
+58
+00:02:45.587 --> 00:02:48.297
+Think of eight lamps, each on or off.
+
+59
+00:02:49.187 --> 00:02:51.497
+Each lamp is worth double the one to its right,
+
+60
+00:02:52.067 --> 00:02:54.617
+so this pattern, the 4 lamp and the 1 lamp,
+
+61
+00:02:55.027 --> 00:02:55.497
+means 5.
+
+62
+00:02:56.387 --> 00:02:58.137
+Turn them all on and you get 255.
+
+63
+00:02:59.867 --> 00:03:04.057
+Counting zero, that's 256 different patterns from eight bits.
+
+64
+00:03:05.107 --> 00:03:07.257
+Sixteen bits give 65,536 patterns.
+
+65
+00:03:10.067 --> 00:03:11.657
+Thirty-two give about 4.3 billion.
+
+66
+00:03:13.427 --> 00:03:17.017
+A wider chip handles bigger and more precise numbers in a single
+
+67
+00:03:17.107 --> 00:03:17.257
+step.
+
+68
+00:03:18.067 --> 00:03:20.777
+The classic eighty fifty-one is an 8-bit chip,
+
+69
+00:03:21.347 --> 00:03:24.297
+the sixty-eight H-C twelve is a 16-bit one,
+
+70
+00:03:24.787 --> 00:03:28.537
+and the ARM Cortex-M family, inside most modern robot controllers,
+
+71
+00:03:29.307 --> 00:03:29.617
+is 32-bit.
+
+72
+00:03:31.200 --> 00:03:34.350
+The second way to sort them is how memory is wired to
+
+73
+00:03:34.320 --> 00:03:34.630
+the CPU.
+
+74
+00:03:35.720 --> 00:03:39.910
+In the von Neumann design, instructions and data share one memory and
+
+75
+00:03:40.000 --> 00:03:40.390
+one road.
+
+76
+00:03:41.280 --> 00:03:43.510
+Fetch an instruction, then fetch its data.
+
+77
+00:03:44.160 --> 00:03:44.790
+They take turns.
+
+78
+00:03:45.760 --> 00:03:48.870
+The Harvard design gives instructions and data separate memories,
+
+79
+00:03:49.520 --> 00:03:50.670
+each with its own road.
+
+80
+00:03:51.320 --> 00:03:54.390
+The next instruction can arrive while the data for this one is
+
+81
+00:03:54.400 --> 00:03:55.030
+still on the move.
+
+82
+00:03:55.840 --> 00:03:58.950
+That's faster, and it's how most microcontrollers are built.
+
+83
+00:03:59.840 --> 00:04:01.457
+A third way to sort them is simpler:
+
+84
+00:04:02.200 --> 00:04:04.070
+whether the program memory is on the chip itself,
+
+85
+00:04:04.800 --> 00:04:06.390
+as it is in almost all of them today,
+
+86
+00:04:07.040 --> 00:04:08.390
+or on a separate chip.
+
+87
+00:04:09.300 --> 00:04:11.450
+The fourth way is the instruction set,
+
+88
+00:04:11.900 --> 00:04:12.850
+the chip's own vocabulary.
+
+89
+00:04:14.100 --> 00:04:17.210
+Take one job: multiply two numbers stored in memory,
+
+90
+00:04:17.660 --> 00:04:18.530
+and store the answer.
+
+91
+00:04:19.300 --> 00:04:22.170
+A CISC chip, a complex instruction set computer,
+
+92
+00:04:22.660 --> 00:04:25.130
+has one rich instruction that does all of it:
+
+93
+00:04:25.660 --> 00:04:28.130
+fetch both numbers, multiply, store.
+
+94
+00:04:28.740 --> 00:04:30.170
+It takes several ticks of the clock.
+
+95
+00:04:30.980 --> 00:04:33.770
+A RISC chip, a reduced instruction set computer,
+
+96
+00:04:34.260 --> 00:04:35.290
+only has simple instructions.
+
+97
+00:04:36.340 --> 00:04:38.850
+Load one number, load the other, multiply,
+
+98
+00:04:39.500 --> 00:04:42.890
+store: four instructions, each taking about one tick.
+
+99
+00:04:43.540 --> 00:04:45.850
+Only loads and stores ever touch memory.
+
+100
+00:04:46.660 --> 00:04:49.050
+So CISC needs fewer instructions per program,
+
+101
+00:04:49.700 --> 00:04:51.850
+and RISC needs fewer clock ticks per instruction.
+
+102
+00:04:52.900 --> 00:04:54.890
+Most modern microcontrollers are RISC.
+
+103
+00:04:57.433 --> 00:04:59.903
+So how does a program get into the chip?
+
+104
+00:05:00.793 --> 00:05:02.223
+You write it on an ordinary computer,
+
+105
+00:05:02.953 --> 00:05:05.823
+usually in C, in an integrated development environment,
+
+106
+00:05:06.553 --> 00:05:09.343
+or I-D-E, made for that family of chips.
+
+107
+00:05:10.233 --> 00:05:13.343
+The compiler translates it into the chip's own machine code,
+
+108
+00:05:13.753 --> 00:05:15.103
+and saves it as a hex file:
+
+109
+00:05:15.753 --> 00:05:17.423
+the machine code written out as text.
+
+110
+00:05:18.393 --> 00:05:20.623
+A programmer, a small cable and circuit,
+
+111
+00:05:21.353 --> 00:05:23.583
+writes that file into the chip's flash memory.
+
+112
+00:05:24.393 --> 00:05:25.823
+Give the chip power and a clock,
+
+113
+00:05:26.393 --> 00:05:29.583
+usually a little quartz crystal, and it starts running the program.
+
+114
+00:05:30.553 --> 00:05:33.583
+Switch it off and on again, and the program is still there,
+
+115
+00:05:34.193 --> 00:05:36.303
+because flash keeps what's written into it.
+
+116
+00:05:37.200 --> 00:05:40.550
+The language is usually embedded C: ordinary C,
+
+117
+00:05:41.040 --> 00:05:41.510
+on a diet.
+
+118
+00:05:42.400 --> 00:05:43.270
+Three things change.
+
+119
+00:05:44.160 --> 00:05:45.190
+Memory is tiny.
+
+120
+00:05:46.000 --> 00:05:48.470
+A small chip might have two kilobytes of RAM,
+
+121
+00:05:48.960 --> 00:05:50.710
+millions of times less than a laptop.
+
+122
+00:05:51.520 --> 00:05:54.470
+So programs don't grow and shrink their memory as they run;
+
+123
+00:05:55.040 --> 00:05:56.630
+everything is sized up front.
+
+124
+00:05:57.280 --> 00:05:58.550
+You talk to the hardware directly.
+
+125
+00:05:59.520 --> 00:06:03.110
+Each pin is a single bit in a special memory location called
+
+126
+00:06:03.280 --> 00:06:03.590
+a register.
+
+127
+00:06:04.400 --> 00:06:06.950
+Write a one to it, and a wire on the chip goes
+
+128
+00:06:07.120 --> 00:06:07.270
+high.
+
+129
+00:06:07.920 --> 00:06:09.830
+And the code is tied to its chip.
+
+130
+00:06:10.400 --> 00:06:13.750
+Register names and libraries change from one family to the next,
+
+131
+00:06:14.320 --> 00:06:16.070
+so the program won't simply run elsewhere.
+
+132
+00:06:16.960 --> 00:06:18.630
+Even the sizes of numbers differ.
+
+133
+00:06:19.200 --> 00:06:22.950
+On a small 8-bit chip, an int is often just 16 bits,
+
+134
+00:06:23.520 --> 00:06:25.990
+and some compilers add a type that's a single bit.
+
+135
+00:06:26.967 --> 00:06:30.317
+Here's a complete program for a classic eighty fifty-one chip.
+
+136
+00:06:30.967 --> 00:06:31.837
+It blinks an LED.
+
+137
+00:06:32.807 --> 00:06:35.117
+At the top, a comment saying what it does,
+
+138
+00:06:35.727 --> 00:06:38.397
+and an include line that pulls in the names of this chip's
+
+139
+00:06:38.567 --> 00:06:38.717
+registers.
+
+140
+00:06:39.687 --> 00:06:40.717
+Then the global names.
+
+141
+00:06:41.447 --> 00:06:45.197
+This line says: call bit 0 of port 1 'led'.
+
+142
+00:06:46.247 --> 00:06:47.997
+That bit is wired to pin P1.0.
+
+143
+00:06:49.767 --> 00:06:51.757
+Then main, the program itself.
+
+144
+00:06:52.567 --> 00:06:55.917
+Its heart is while one, a loop that never ends,
+
+145
+00:06:56.447 --> 00:06:58.157
+because an embedded program never finishes.
+
+146
+00:06:59.047 --> 00:07:02.077
+It switches the LED, waits, switches it back,
+
+147
+00:07:02.647 --> 00:07:03.597
+waits, forever.
+
+148
+00:07:04.487 --> 00:07:06.957
+And at the bottom, a subprogram called delay,
+
+149
+00:07:07.607 --> 00:07:08.557
+which waits by counting.
+
+150
+00:07:09.767 --> 00:07:10.397
+Watch the bit.
+
+151
+00:07:11.127 --> 00:07:13.277
+Port 1 is a register of eight bits,
+
+152
+00:07:13.847 --> 00:07:16.077
+and each bit is a real pin on the chip.
+
+153
+00:07:16.887 --> 00:07:20.077
+Here the LED is wired from the supply into pin P1.0,
+
+154
+00:07:21.687 --> 00:07:23.357
+so it lights when the pin goes low.
+
+155
+00:07:24.087 --> 00:07:26.957
+led equals zero: bit 0 is cleared,
+
+156
+00:07:27.607 --> 00:07:29.997
+the pin drops to zero volts, current flows,
+
+157
+00:07:30.527 --> 00:07:31.437
+and the LED lights.
+
+158
+00:07:32.327 --> 00:07:34.957
+led equals one: the pin goes high,
+
+159
+00:07:35.407 --> 00:07:36.637
+and the LED goes dark.
+
+160
+00:07:37.527 --> 00:07:39.277
+Writing a bit is switching a wire.
+
+161
+00:07:40.007 --> 00:07:40.397
+And the delay?
+
+162
+00:07:41.207 --> 00:07:41.997
+The chip just counts.
+
+163
+00:07:42.807 --> 00:07:45.517
+With an eleven point oh five nine two megahertz crystal,
+
+164
+00:07:46.167 --> 00:07:48.877
+counting to twelve seventy-five takes about one millisecond,
+
+165
+00:07:49.847 --> 00:07:52.557
+so delay of 100 is about a tenth of a second.
+
+166
+00:07:53.287 --> 00:07:55.117
+The chip waits by being busy.
+
+167
+00:07:56.267 --> 00:07:58.337
+On a hobby board like the Arduino Uno,
+
+168
+00:07:58.867 --> 00:08:01.377
+which runs an ATmega three-twenty-eight P microcontroller,
+
+169
+00:08:02.667 --> 00:08:04.057
+the same blink looks friendlier.
+
+170
+00:08:05.227 --> 00:08:09.457
+setup runs once, at power-on, and makes pin 13 an output.
+
+171
+00:08:10.187 --> 00:08:11.057
+loop runs forever.
+
+172
+00:08:11.947 --> 00:08:14.657
+Write the pin high, five volts, and the LED,
+
+173
+00:08:15.307 --> 00:08:17.777
+wired through a resistor to ground, lights.
+
+174
+00:08:18.347 --> 00:08:19.857
+Wait a thousand milliseconds.
+
+175
+00:08:20.347 --> 00:08:22.097
+Write it low, and wait again.
+
+176
+00:08:22.667 --> 00:08:25.057
+It's the same idea with friendlier names.
+
+177
+00:08:25.627 --> 00:08:29.537
+Underneath, digitalWrite still sets one bit in one register.
+
+178
+00:08:31.767 --> 00:08:32.797
+Now make something move.
+
+179
+00:08:33.687 --> 00:08:36.037
+A chip's pins can't power a motor directly;
+
+180
+00:08:36.607 --> 00:08:37.597
+they're far too weak.
+
+181
+00:08:38.087 --> 00:08:43.037
+So two pins, R-B-zero and R-B-one, feed a driver chip with an
+
+182
+00:08:43.087 --> 00:08:46.557
+H-bridge inside: four switches with the motor across the middle.
+
+183
+00:08:47.287 --> 00:08:48.597
+Write 1 into the register.
+
+184
+00:08:49.367 --> 00:08:53.837
+R-B-zero goes high, the driver closes the top-left and bottom-right switches,
+
+185
+00:08:54.567 --> 00:08:56.717
+current flows through the motor from left to right,
+
+186
+00:08:57.167 --> 00:08:58.957
+and it turns clockwise for two seconds.
+
+187
+00:08:59.847 --> 00:09:02.637
+Write 0, both pins low, and it stops.
+
+188
+00:09:03.527 --> 00:09:05.997
+Write 2, and now R-B-one is high.
+
+189
+00:09:06.647 --> 00:09:09.037
+The other two switches close, the current reverses,
+
+190
+00:09:09.767 --> 00:09:11.077
+and the motor turns anticlockwise.
+
+191
+00:09:12.327 --> 00:09:15.997
+That's a robot's very first motion: two bits in a register.
+
+192
+00:09:18.700 --> 00:09:21.410
+Four families of chips come up again and again.
+
+193
+00:09:22.460 --> 00:09:25.570
+The eighty fifty-one, introduced by Intel in 1980:
+
+194
+00:09:26.620 --> 00:09:29.170
+an 8-bit CISC chip that's still taught everywhere,
+
+195
+00:09:29.820 --> 00:09:31.170
+and still made by many companies.
+
+196
+00:09:32.220 --> 00:09:36.610
+PIC, pronounced "pick", a line that began at General Instrument in the
+
+197
+00:09:36.540 --> 00:09:38.850
+1970s and is now made by Microchip.
+
+198
+00:09:40.140 --> 00:09:43.730
+RISC, Harvard, with lines from 8 to 32 bits,
+
+199
+00:09:44.140 --> 00:09:48.210
+and built-in extras like PWM, analog inputs and serial ports.
+
+200
+00:09:49.180 --> 00:09:53.890
+AVR, also RISC and Harvard, best known as the ATmega chip inside
+
+201
+00:09:54.220 --> 00:09:55.570
+the classic Arduino Uno.
+
+202
+00:09:56.380 --> 00:10:01.250
+And the 32-bit ARM Cortex-M family, in boards like the S-T-M thirty-two,
+
+203
+00:10:01.980 --> 00:10:04.050
+which runs most robot controllers built today.
+
+204
+00:10:06.600 --> 00:10:07.550
+So, in short.
+
+205
+00:10:08.280 --> 00:10:11.470
+A microcontroller is a whole computer on one chip:
+
+206
+00:10:12.360 --> 00:10:14.510
+processor, memory, timers and pins.
+
+207
+00:10:15.480 --> 00:10:17.790
+They differ in how many bits they handle at once,
+
+208
+00:10:18.360 --> 00:10:21.310
+how their memory is wired, and what their instructions are like.
+
+209
+00:10:22.040 --> 00:10:25.070
+You write the program in C, compile it to machine code,
+
+210
+00:10:25.560 --> 00:10:27.390
+and write it into flash, where it stays.
+
+211
+00:10:28.360 --> 00:10:30.430
+And every pin is a bit in a register:
+
+212
+00:10:31.320 --> 00:10:34.830
+programming a microcontroller means writing the bits that are its pins.
+
+213
+00:10:36.067 --> 00:10:37.657
+Text in, light out.
+

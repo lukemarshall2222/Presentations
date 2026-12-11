@@ -1,0 +1,1186 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:01.630
+Two ways to make toast.
+
+2
+00:00:02.280 --> 00:00:04.750
+The first uses a timer: two minutes,
+
+3
+00:00:05.240 --> 00:00:05.950
+no matter what.
+
+4
+00:00:06.600 --> 00:00:08.190
+Put in thin bread and it's fine.
+
+5
+00:00:08.840 --> 00:00:11.070
+Put in a thick slice and it comes out pale.
+
+6
+00:00:12.120 --> 00:00:15.230
+The second has someone standing by, watching the colour,
+
+7
+00:00:15.720 --> 00:00:17.070
+and popping it up when it's golden,
+
+8
+00:00:17.720 --> 00:00:18.350
+whatever the bread.
+
+9
+00:00:19.160 --> 00:00:21.710
+The difference is that the second one measures the result,
+
+10
+00:00:22.360 --> 00:00:24.350
+and uses that to decide what to do.
+
+11
+00:00:25.240 --> 00:00:28.950
+That idea, called feedback, is how robots move precisely.
+
+12
+00:00:29.880 --> 00:00:32.990
+And before it, there's the question of how hard a robot has
+
+13
+00:00:33.080 --> 00:00:33.710
+to push at all.
+
+14
+00:00:34.767 --> 00:00:35.317
+Here's the plan.
+
+15
+00:00:36.127 --> 00:00:38.277
+First, what it takes to move an arm:
+
+16
+00:00:38.967 --> 00:00:40.037
+the forces and torques.
+
+17
+00:00:41.007 --> 00:00:44.877
+Then feedback, and the controller that runs most of the world's machines,
+
+18
+00:00:45.487 --> 00:00:46.037
+called PID.
+
+19
+00:00:47.247 --> 00:00:49.877
+Then, how to organise a robot's whole mind,
+
+20
+00:00:50.567 --> 00:00:51.717
+from one loop to many.
+
+21
+00:00:52.447 --> 00:00:55.157
+And finally, the senses a robot hand needs,
+
+22
+00:00:55.727 --> 00:00:57.477
+and two ideas for smarter control.
+
+23
+00:01:00.167 --> 00:01:02.797
+Start with one link: a weight on a stick,
+
+24
+00:01:03.327 --> 00:01:04.717
+driven by a motor at the pivot.
+
+25
+00:01:05.607 --> 00:01:07.757
+The torque the motor needs has two parts.
+
+26
+00:01:08.567 --> 00:01:12.957
+One part speeds the link up: mass times length squared times the
+
+27
+00:01:12.967 --> 00:01:13.517
+angular acceleration.
+
+28
+00:01:14.727 --> 00:01:18.797
+The other part fights gravity: m g l times the sine of
+
+29
+00:01:18.727 --> 00:01:20.397
+the angle from hanging straight down.
+
+30
+00:01:21.287 --> 00:01:22.637
+Say you just want to hold it still,
+
+31
+00:01:23.127 --> 00:01:24.077
+sticking straight out.
+
+32
+00:01:24.647 --> 00:01:27.837
+No acceleration, and the sine of 90 degrees is one.
+
+33
+00:01:28.487 --> 00:01:30.317
+So the torque is m g l.
+
+34
+00:01:31.047 --> 00:01:36.557
+For one kilogram at 30 centimetres, that's one times 9.81 times 0.3:
+
+35
+00:01:37.967 --> 00:01:39.517
+about 2.94 newton-metres.
+
+36
+00:01:40.727 --> 00:01:43.037
+That's more than a small hobby servo can hold.
+
+37
+00:01:43.607 --> 00:01:46.077
+Just keeping an arm still takes real torque.
+
+38
+00:01:47.233 --> 00:01:48.823
+Where does that equation come from?
+
+39
+00:01:49.553 --> 00:01:51.063
+One neat route goes through energy.
+
+40
+00:01:51.953 --> 00:01:55.703
+The link's energy of motion is a half m l squared times
+
+41
+00:01:55.993 --> 00:01:57.063
+its angular speed squared.
+
+42
+00:01:58.033 --> 00:02:00.023
+Its energy of height, measured from the pivot,
+
+43
+00:02:00.593 --> 00:02:02.823
+is minus m g l cos theta.
+
+44
+00:02:03.793 --> 00:02:06.703
+Take the first minus the second: that's called the Lagrangian.
+
+45
+00:02:07.873 --> 00:02:09.543
+There's one rule to apply to it:
+
+46
+00:02:09.993 --> 00:02:12.343
+the rate of change of its slope with respect to speed,
+
+47
+00:02:12.993 --> 00:02:14.663
+minus its slope with respect to angle,
+
+48
+00:02:15.353 --> 00:02:15.943
+equals the torque.
+
+49
+00:02:16.833 --> 00:02:20.103
+Do the two derivatives, and out comes exactly the torque equation:
+
+50
+00:02:21.073 --> 00:02:24.903
+m l squared theta double-dot, plus m g l sin theta.
+
+51
+00:02:25.713 --> 00:02:27.823
+The same bookkeeping works for a whole arm.
+
+52
+00:02:28.833 --> 00:02:31.543
+For a whole arm, the equation looks like this,
+
+53
+00:02:32.073 --> 00:02:33.423
+and it has the same ingredients.
+
+54
+00:02:34.353 --> 00:02:35.303
+M is the inertia.
+
+55
+00:02:36.113 --> 00:02:39.783
+It's not fixed: a stretched-out arm is much harder to swing at
+
+56
+00:02:39.753 --> 00:02:41.143
+the shoulder than a folded one.
+
+57
+00:02:42.113 --> 00:02:45.463
+C collects the forces that appear because things are already moving.
+
+58
+00:02:46.273 --> 00:02:49.143
+Swing the elbow fast and it yanks the upper arm sideways.
+
+59
+00:02:50.193 --> 00:02:52.743
+These are called the Coriolis and centripetal terms,
+
+60
+00:02:53.313 --> 00:02:55.463
+and even a simple two-joint arm has them.
+
+61
+00:02:56.353 --> 00:02:59.063
+G is gravity, pulling on every link.
+
+62
+00:02:59.713 --> 00:03:02.583
+And tau is the column of motor torques that have to pay
+
+63
+00:03:02.593 --> 00:03:03.703
+for all three at once.
+
+64
+00:03:04.833 --> 00:03:07.703
+Like kinematics, dynamics runs two ways.
+
+65
+00:03:08.673 --> 00:03:12.663
+Forward dynamics: given the motor torques, how will the arm move?
+
+66
+00:03:13.473 --> 00:03:16.903
+Solve the equation for the acceleration and step it forward in time.
+
+67
+00:03:17.633 --> 00:03:20.823
+That's simulation: trying a robot out before it exists.
+
+68
+00:03:22.113 --> 00:03:24.743
+Inverse dynamics: given the motion you want,
+
+69
+00:03:25.353 --> 00:03:26.503
+what torques does it take?
+
+70
+00:03:27.153 --> 00:03:30.663
+Plug the wanted angles, speeds and accelerations straight in.
+
+71
+00:03:31.153 --> 00:03:33.143
+Controllers do this many times a second.
+
+72
+00:03:33.793 --> 00:03:35.943
+And designers do it once, at the start,
+
+73
+00:03:36.473 --> 00:03:39.783
+to choose motors, gears and bearings strong enough for the job.
+
+74
+00:03:40.833 --> 00:03:43.943
+There are two classic ways to get those equations for a real
+
+75
+00:03:44.113 --> 00:03:44.263
+arm.
+
+76
+00:03:44.993 --> 00:03:48.183
+The Lagrange way keeps the energy books for the whole arm at
+
+77
+00:03:48.193 --> 00:03:48.343
+once.
+
+78
+00:03:49.153 --> 00:03:52.743
+Forces inside the joints never appear, and you get tidy formulas,
+
+79
+00:03:53.393 --> 00:03:55.303
+which suits analysis and designing controllers.
+
+80
+00:03:56.433 --> 00:03:58.983
+The Newton–Euler way treats each link separately,
+
+81
+00:03:59.793 --> 00:04:01.703
+balancing the forces and torques on it,
+
+82
+00:04:02.033 --> 00:04:03.863
+working out from the base and back again.
+
+83
+00:04:04.513 --> 00:04:07.703
+It keeps the internal forces, and it's very fast for a computer
+
+84
+00:04:07.993 --> 00:04:08.263
+to run.
+
+85
+00:04:08.993 --> 00:04:10.103
+Both give the same answer.
+
+86
+00:04:10.753 --> 00:04:12.423
+They're two routes up the same hill.
+
+87
+00:04:14.967 --> 00:04:17.357
+Feedback, drawn properly, is a loop.
+
+88
+00:04:18.087 --> 00:04:19.837
+It starts with where you want to be:
+
+89
+00:04:20.247 --> 00:04:21.357
+the reference, r.
+
+90
+00:04:22.087 --> 00:04:24.157
+Subtract where the sensors say you are,
+
+91
+00:04:24.487 --> 00:04:25.917
+and you get the error, e.
+
+92
+00:04:26.647 --> 00:04:28.877
+The controller turns that error into a command,
+
+93
+00:04:29.687 --> 00:04:29.837
+u.
+
+94
+00:04:30.567 --> 00:04:31.357
+The robot moves.
+
+95
+00:04:32.327 --> 00:04:34.717
+Its true state, x, is its real position,
+
+96
+00:04:35.527 --> 00:04:36.237
+speed and force.
+
+97
+00:04:37.127 --> 00:04:39.597
+Things the controller didn't plan for, like friction,
+
+98
+00:04:40.167 --> 00:04:42.397
+a heavier load or a bump, push it around.
+
+99
+00:04:43.287 --> 00:04:45.677
+The sensors measure x, never quite exactly,
+
+100
+00:04:46.487 --> 00:04:48.077
+and report an estimate, y.
+
+101
+00:04:48.887 --> 00:04:51.637
+That goes back to the start, and the loop runs again.
+
+102
+00:04:52.407 --> 00:04:55.437
+The whole job of control is to choose u so that the
+
+103
+00:04:55.447 --> 00:04:58.557
+error shrinks to zero, and x follows r,
+
+104
+00:04:59.127 --> 00:04:59.837
+despite everything.
+
+105
+00:05:01.133 --> 00:05:02.403
+Here's the difference on a robot.
+
+106
+00:05:03.373 --> 00:05:05.443
+Tell a small rover to drive one metre,
+
+107
+00:05:05.933 --> 00:05:06.723
+with a rug in the way.
+
+108
+00:05:07.373 --> 00:05:10.243
+An open-loop rover runs its motors for four seconds,
+
+109
+00:05:11.053 --> 00:05:13.363
+because four seconds was a metre on the bare floor.
+
+110
+00:05:14.253 --> 00:05:16.483
+The rug slows it down, and it stops short.
+
+111
+00:05:17.133 --> 00:05:17.923
+It has no idea.
+
+112
+00:05:18.893 --> 00:05:21.763
+A closed-loop rover counts the ticks from its wheel encoders,
+
+113
+00:05:22.493 --> 00:05:24.803
+and keeps driving until they add up to one metre,
+
+114
+00:05:25.453 --> 00:05:26.323
+however long that takes.
+
+115
+00:05:27.053 --> 00:05:27.403
+It arrives.
+
+116
+00:05:28.333 --> 00:05:30.403
+Feedback corrects for anything it can measure.
+
+117
+00:05:31.213 --> 00:05:33.843
+Open loop is only ever as good as its last calibration.
+
+118
+00:05:36.800 --> 00:05:37.910
+Now the controller itself.
+
+119
+00:05:38.480 --> 00:05:42.990
+Here's one joint, hanging down, told to swing out to 90 degrees.
+
+120
+00:05:43.840 --> 00:05:48.070
+The simplest controller is proportional: push in proportion to the error.
+
+121
+00:05:48.800 --> 00:05:50.470
+Far from the target, push hard.
+
+122
+00:05:51.200 --> 00:05:52.390
+Close, push gently.
+
+123
+00:05:53.360 --> 00:05:55.990
+It swings up, overshoots a little, and settles:
+
+124
+00:05:56.680 --> 00:05:58.070
+at about 76 degrees.
+
+125
+00:05:58.880 --> 00:05:59.350
+Not 90.
+
+126
+00:06:00.160 --> 00:06:00.550
+It droops.
+
+127
+00:06:01.520 --> 00:06:02.630
+The reason is gravity.
+
+128
+00:06:03.520 --> 00:06:05.510
+Holding the arm out takes a steady torque,
+
+129
+00:06:06.040 --> 00:06:08.950
+and a proportional controller only pushes when there's an error.
+
+130
+00:06:09.600 --> 00:06:13.430
+So it settles exactly where the leftover error makes just enough torque
+
+131
+00:06:13.680 --> 00:06:14.310
+to hold the weight.
+
+132
+00:06:15.040 --> 00:06:16.950
+Turn the gain up, and the droop shrinks,
+
+133
+00:06:17.680 --> 00:06:21.110
+but now the arm overshoots wildly and rings before settling.
+
+134
+00:06:22.000 --> 00:06:24.150
+More feedback isn't automatically better.
+
+135
+00:06:24.800 --> 00:06:26.550
+Too much makes a system shake.
+
+136
+00:06:27.700 --> 00:06:30.010
+So add a second term: the integral.
+
+137
+00:06:30.980 --> 00:06:33.250
+Keep a running total of the error over time,
+
+138
+00:06:33.700 --> 00:06:35.450
+and push in proportion to that too.
+
+139
+00:06:36.260 --> 00:06:38.170
+As long as the arm is even slightly short,
+
+140
+00:06:38.740 --> 00:06:41.370
+the total keeps growing, so the push keeps growing.
+
+141
+00:06:42.100 --> 00:06:45.290
+And it only stops growing when the error is exactly zero.
+
+142
+00:06:46.100 --> 00:06:49.610
+The arm climbs the last few degrees and settles right on 90.
+
+143
+00:06:50.420 --> 00:06:51.370
+The droop is gone.
+
+144
+00:06:52.180 --> 00:06:53.690
+The price is a little more overshoot:
+
+145
+00:06:54.660 --> 00:06:56.090
+the total built up on the way,
+
+146
+00:06:56.500 --> 00:06:57.730
+and takes a moment to unwind.
+
+147
+00:06:59.000 --> 00:07:02.990
+The third term is the derivative: how fast the error is changing.
+
+148
+00:07:03.880 --> 00:07:05.710
+If the arm is rushing towards the target,
+
+149
+00:07:06.360 --> 00:07:09.990
+the error is shrinking fast, and this term eases off the push
+
+150
+00:07:10.040 --> 00:07:14.110
+before it arrives, like braking before a junction rather than at it.
+
+151
+00:07:14.680 --> 00:07:17.230
+The overshoot shrinks, the swinging dies away,
+
+152
+00:07:17.800 --> 00:07:20.110
+and the arm settles smoothly on 90 degrees.
+
+153
+00:07:21.480 --> 00:07:24.910
+That's PID: proportional, integral, derivative.
+
+154
+00:07:25.880 --> 00:07:28.510
+The present error, the past error added up,
+
+155
+00:07:28.840 --> 00:07:31.550
+and a guess at the future from how fast it's changing.
+
+156
+00:07:32.280 --> 00:07:35.470
+Three numbers to tune, and it runs most of the world's machines.
+
+157
+00:07:36.700 --> 00:07:38.450
+You may already own one of these loops.
+
+158
+00:07:39.260 --> 00:07:42.770
+Open a hobby servo, the small motor box used in model planes
+
+159
+00:07:43.100 --> 00:07:43.810
+and robot kits.
+
+160
+00:07:44.540 --> 00:07:46.730
+The command pulse you send it is the reference.
+
+161
+00:07:47.340 --> 00:07:49.810
+The potentiometer on the output shaft is the sensor.
+
+162
+00:07:50.540 --> 00:07:52.770
+And the little driver circuit compares the two,
+
+163
+00:07:53.060 --> 00:07:53.730
+and runs the motor.
+
+164
+00:07:54.540 --> 00:07:59.410
+Reference in, error, command, motion, measurement, and back again.
+
+165
+00:08:00.220 --> 00:08:02.650
+A hobby servo is a complete feedback loop,
+
+166
+00:08:02.940 --> 00:08:04.130
+sealed in a plastic box.
+
+167
+00:08:04.860 --> 00:08:07.490
+Push on its arm and you can feel the loop push back.
+
+168
+00:08:10.033 --> 00:08:12.983
+Tuning three numbers by hand is fine for one joint.
+
+169
+00:08:13.713 --> 00:08:17.463
+For a whole robot, with many motors and sensors all affecting each
+
+170
+00:08:17.593 --> 00:08:19.623
+other, there's a more systematic way.
+
+171
+00:08:20.273 --> 00:08:23.463
+You decide two things: how much error you can live with,
+
+172
+00:08:23.873 --> 00:08:25.943
+and how much effort, meaning motor power,
+
+173
+00:08:26.393 --> 00:08:27.063
+you're willing to spend.
+
+174
+00:08:27.953 --> 00:08:31.063
+Then the maths works out the best feedback gains for that trade-off.
+
+175
+00:08:32.033 --> 00:08:34.343
+It does it by minimising one total cost:
+
+176
+00:08:35.273 --> 00:08:38.743
+error, weighted by Q, plus effort, weighted by R,
+
+177
+00:08:39.273 --> 00:08:40.183
+added up over time.
+
+178
+00:08:40.913 --> 00:08:43.943
+That's the linear quadratic regulator, or LQR.
+
+179
+00:08:45.153 --> 00:08:48.423
+Its strength is that it handles many inputs and outputs at once,
+
+180
+00:08:48.833 --> 00:08:49.463
+in one recipe.
+
+181
+00:08:50.700 --> 00:08:52.450
+Two more ideas from modern control.
+
+182
+00:08:53.900 --> 00:08:56.130
+Model predictive control looks ahead.
+
+183
+00:08:56.700 --> 00:08:59.730
+It uses a model to predict where the robot will be over
+
+184
+00:08:59.660 --> 00:09:02.450
+the next few moments, plans the best moves,
+
+185
+00:09:03.020 --> 00:09:06.290
+takes just the first one, then measures and plans again.
+
+186
+00:09:06.780 --> 00:09:09.090
+It's like driving: you look down the road,
+
+187
+00:09:09.420 --> 00:09:11.650
+but you only ever turn the wheel for now.
+
+188
+00:09:12.780 --> 00:09:15.010
+Adaptive control learns as it goes.
+
+189
+00:09:15.580 --> 00:09:17.890
+Pick up a heavy cup, and the arm moves differently.
+
+190
+00:09:18.940 --> 00:09:22.610
+An adaptive controller notices, updates its model of the arm,
+
+191
+00:09:22.620 --> 00:09:23.410
+and adjusts.
+
+192
+00:09:23.980 --> 00:09:25.970
+It's good for changes that happen slowly,
+
+193
+00:09:26.380 --> 00:09:29.890
+like wear or a new load, but not for sudden knocks.
+
+194
+00:09:30.700 --> 00:09:34.770
+Control engineers sort systems into pairs, and it's worth knowing the words.
+
+195
+00:09:35.820 --> 00:09:38.850
+Open loop or closed loop: a toaster's timer,
+
+196
+00:09:39.420 --> 00:09:39.810
+or a thermostat.
+
+197
+00:09:41.420 --> 00:09:45.730
+Linear or non-linear: a spring, where double the push gives double the
+
+198
+00:09:46.140 --> 00:09:49.490
+stretch, or an on-off thermostat, which is anything but.
+
+199
+00:09:50.220 --> 00:09:55.490
+Time-invariant or time-varying: a kitchen scale behaves the same every day,
+
+200
+00:09:55.740 --> 00:09:58.210
+but a rocket gets lighter as it burns fuel.
+
+201
+00:09:59.420 --> 00:10:03.330
+Continuous or discrete: an analogue circuit reacts all the time,
+
+202
+00:10:03.580 --> 00:10:07.330
+a microcontroller samples, say, a thousand times a second.
+
+203
+00:10:08.140 --> 00:10:12.930
+Single-input single-output, like cruise control, throttle in and speed out,
+
+204
+00:10:13.420 --> 00:10:15.890
+or many in and many out, like an aircraft.
+
+205
+00:10:17.020 --> 00:10:20.130
+And deterministic or stochastic: a room heater,
+
+206
+00:10:20.700 --> 00:10:23.290
+or a drone being knocked about by random gusts.
+
+207
+00:10:25.800 --> 00:10:28.430
+Beyond single loops, there's a bigger question:
+
+208
+00:10:29.240 --> 00:10:31.470
+how should a robot's whole mind be organised?
+
+209
+00:10:32.760 --> 00:10:36.190
+The first answer came from Shakey, a robot built at SRI,
+
+210
+00:10:37.000 --> 00:10:39.390
+the Stanford Research Institute, in the late 1960s.
+
+211
+00:10:41.560 --> 00:10:43.230
+Sense, plan, act.
+
+212
+00:10:43.960 --> 00:10:45.470
+Take in the world through a camera,
+
+213
+00:10:45.960 --> 00:10:48.590
+build a detailed model of it, plan a path,
+
+214
+00:10:48.840 --> 00:10:50.030
+and then carry it out.
+
+215
+00:10:50.840 --> 00:10:53.550
+The trouble is that planning took a long time.
+
+216
+00:10:53.960 --> 00:10:56.590
+And while it was thinking, the world didn't wait.
+
+217
+00:10:57.160 --> 00:10:59.230
+The box it planned around had moved.
+
+218
+00:11:00.040 --> 00:11:03.710
+So it worked in bursts: look, think for a long time,
+
+219
+00:11:04.200 --> 00:11:06.510
+take a few steps, and stop to look again.
+
+220
+00:11:07.267 --> 00:11:10.857
+In 1986, Rodney Brooks proposed something radical:
+
+221
+00:11:11.827 --> 00:11:13.177
+skip the world model entirely.
+
+222
+00:11:14.307 --> 00:11:16.457
+Build the robot from layers of simple reflexes,
+
+223
+00:11:17.347 --> 00:11:19.497
+each wired straight from sensors to motors.
+
+224
+00:11:20.467 --> 00:11:22.057
+The bottom layer just avoids obstacles.
+
+225
+00:11:22.947 --> 00:11:24.217
+The next one wanders about.
+
+226
+00:11:25.107 --> 00:11:27.817
+The layer above explores, heading for open space.
+
+227
+00:11:28.787 --> 00:11:31.817
+Each higher layer can override the ones below it when it has
+
+228
+00:11:31.827 --> 00:11:34.297
+something to say, and otherwise leaves them alone.
+
+229
+00:11:35.147 --> 00:11:36.697
+It's called the subsumption architecture.
+
+230
+00:11:37.747 --> 00:11:39.257
+No map, no long thinking.
+
+231
+00:11:40.147 --> 00:11:44.137
+Robots built this way reacted instantly and scurried about like insects.
+
+232
+00:11:45.533 --> 00:11:49.763
+Most modern robots use a compromise: three layers that run at different
+
+233
+00:11:50.013 --> 00:11:50.163
+speeds.
+
+234
+00:11:51.133 --> 00:11:55.283
+At the bottom, the controller: fast reflexes and feedback loops,
+
+235
+00:11:55.733 --> 00:11:59.123
+running every millisecond, like the PID loops on each joint,
+
+236
+00:11:59.693 --> 00:12:01.803
+or stopping the instant something is hit.
+
+237
+00:12:02.493 --> 00:12:05.243
+In the middle, a sequencer, working in seconds:
+
+238
+00:12:05.853 --> 00:12:07.523
+pick up the cup, move to the table,
+
+239
+00:12:08.093 --> 00:12:08.683
+put it down.
+
+240
+00:12:09.373 --> 00:12:12.083
+At the top, a planner, thinking over minutes:
+
+241
+00:12:12.653 --> 00:12:15.363
+the route through the house, or the order of jobs for the
+
+242
+00:12:15.293 --> 00:12:15.443
+day.
+
+243
+00:12:16.333 --> 00:12:19.483
+Think slowly at the top, react fast at the bottom.
+
+244
+00:12:20.013 --> 00:12:23.763
+It's called a hybrid architecture, and it's how most robots built today
+
+245
+00:12:24.013 --> 00:12:24.403
+are organised.
+
+246
+00:12:27.033 --> 00:12:29.983
+A robot that picks things up needs senses of its own.
+
+247
+00:12:30.713 --> 00:12:34.383
+Tactile sensors cover the fingers with a grid of tiny pressure points,
+
+248
+00:12:34.913 --> 00:12:38.543
+a little like skin, so the hand knows where it's touching and
+
+249
+00:12:38.553 --> 00:12:38.863
+how hard.
+
+250
+00:12:39.753 --> 00:12:42.783
+A slip sensor is a small roller pressed against the object.
+
+251
+00:12:43.593 --> 00:12:46.263
+If the object starts to slide, the roller turns,
+
+252
+00:12:46.593 --> 00:12:47.663
+and the hand grips tighter.
+
+253
+00:12:48.553 --> 00:12:51.743
+A force sensor in the wrist is a membrane that bends slightly
+
+254
+00:12:52.113 --> 00:12:54.543
+under load, changing its resistance or capacitance.
+
+255
+00:12:55.753 --> 00:12:58.343
+And to judge distance without touching, there's triangulation.
+
+256
+00:12:59.673 --> 00:13:02.943
+Shine a beam straight out, watch the spot from a camera a
+
+257
+00:13:02.953 --> 00:13:05.583
+known distance b away, and measure the angle.
+
+258
+00:13:06.313 --> 00:13:09.023
+The distance is b times the tangent of that angle.
+
+259
+00:13:10.167 --> 00:13:12.717
+Real decisions aren't always yes or no.
+
+260
+00:13:13.527 --> 00:13:16.717
+Fuzzy logic lets a controller reason with degrees of truth.
+
+261
+00:13:17.527 --> 00:13:20.077
+Is a wall 1.1 metres away near?
+
+262
+00:13:20.887 --> 00:13:24.797
+Not completely, not at all: it's near to a degree of 0.6.
+
+263
+00:13:26.247 --> 00:13:26.797
+Fairly near.
+
+264
+00:13:27.607 --> 00:13:29.277
+Then you write rules in plain words:
+
+265
+00:13:30.127 --> 00:13:31.357
+if near, then slow.
+
+266
+00:13:32.247 --> 00:13:34.397
+The more near it is, the more the rule applies.
+
+267
+00:13:35.367 --> 00:13:39.077
+The result: instead of driving at full speed and then slamming on
+
+268
+00:13:39.047 --> 00:13:43.357
+the brakes at some sharp cut-off, the robot eases off smoothly as
+
+269
+00:13:43.327 --> 00:13:44.157
+the wall gets closer.
+
+270
+00:13:45.367 --> 00:13:47.757
+The other big idea is borrowed from the brain.
+
+271
+00:13:48.647 --> 00:13:50.877
+An artificial neuron takes several inputs.
+
+272
+00:13:51.767 --> 00:13:53.837
+Each input is multiplied by a weight:
+
+273
+00:13:54.487 --> 00:13:56.397
+how much this neuron cares about it.
+
+274
+00:13:56.887 --> 00:14:00.397
+The neuron adds up the weighted inputs and compares the total with
+
+275
+00:14:00.367 --> 00:14:04.397
+a threshold, passing it through a smooth on-off curve called the activation
+
+276
+00:14:04.967 --> 00:14:05.117
+function.
+
+277
+00:14:05.927 --> 00:14:07.437
+Out comes a single signal.
+
+278
+00:14:08.327 --> 00:14:11.877
+Wire thousands of these together and adjust the weights by showing the
+
+279
+00:14:11.847 --> 00:14:13.757
+network examples, and it learns.
+
+280
+00:14:14.727 --> 00:14:18.237
+Networks like this can learn to recognise patterns that are very hard
+
+281
+00:14:18.407 --> 00:14:21.997
+to write rules for, like the electrical signals in an arm's muscles
+
+282
+00:14:22.327 --> 00:14:24.557
+that say which way its owner wants to move a hand.
+
+283
+00:14:27.100 --> 00:14:27.250
+So.
+
+284
+00:14:28.060 --> 00:14:32.690
+Dynamics tells you what moving costs: even holding one small arm out
+
+285
+00:14:32.780 --> 00:14:33.650
+takes real torque.
+
+286
+00:14:34.460 --> 00:14:38.050
+Feedback measures where the robot is, compares it with where it should
+
+287
+00:14:38.140 --> 00:14:38.930
+be, and corrects.
+
+288
+00:14:39.820 --> 00:14:43.010
+PID does that with three terms: the present error,
+
+289
+00:14:43.500 --> 00:14:45.890
+its past total, and how fast it's changing.
+
+290
+00:14:46.620 --> 00:14:49.090
+And a robot's whole mind is layers of loops,
+
+291
+00:14:49.660 --> 00:14:51.730
+from fast reflexes up to slow plans.
+
+292
+00:14:52.620 --> 00:14:55.570
+Control is the loop that turns where I am and where I
+
+293
+00:14:55.580 --> 00:14:57.330
+want to be into what to do next,
+
+294
+00:14:58.060 --> 00:14:58.890
+again and again.
+
+295
+00:14:59.900 --> 00:15:01.890
+Measure, compare, correct.
+
+296
+00:15:02.780 --> 00:15:03.090
+And again.
+
