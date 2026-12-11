@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"Defining an enum","t":37.87},{"name":"Message: four shapes, one type","t":238.9},{"name":"Option: something or nothing","t":312.8},{"name":"Close","t":488.4}];

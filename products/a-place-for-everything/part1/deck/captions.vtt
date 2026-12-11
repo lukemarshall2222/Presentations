@@ -1,0 +1,770 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.390
+Every program so far has lived in one file,
+
+2
+00:00:03.320 --> 00:00:04.990
+in one module.
+
+3
+00:00:04.920 --> 00:00:08.030
+As a program grows, that stops working.
+
+4
+00:00:07.960 --> 00:00:10.430
+You need to find code by what it does,
+
+5
+00:00:10.360 --> 00:00:14.750
+change one feature without reading everything, and hide the details other code
+
+6
+00:00:14.680 --> 00:00:16.110
+shouldn't touch.
+
+7
+00:00:16.040 --> 00:00:20.110
+Rust's answer is called, collectively, the module system.
+
+8
+00:00:20.600 --> 00:00:26.030
+Private by default: packages, crates, modules and paths.
+
+9
+00:00:26.360 --> 00:00:28.790
+The module system has four parts.
+
+10
+00:00:28.920 --> 00:00:33.870
+Packages, a Cargo feature that builds, tests and shares crates.
+
+11
+00:00:34.040 --> 00:00:38.190
+Crates, a tree of modules that makes a library or a program.
+
+12
+00:00:38.680 --> 00:00:43.150
+Modules and use, which control organisation, scope and privacy.
+
+13
+00:00:43.480 --> 00:00:46.350
+And paths, a way to name an item.
+
+14
+00:00:48.267 --> 00:00:52.257
+A crate is the smallest amount of code the Rust compiler considers
+
+15
+00:00:52.147 --> 00:00:53.457
+at a time.
+
+16
+00:00:53.467 --> 00:00:57.377
+Even rustc on a single file, main.rs,
+
+17
+00:00:57.267 --> 00:00:59.457
+treats that file as a crate.
+
+18
+00:00:59.387 --> 00:01:03.457
+A crate can contain modules, and modules can live in other files
+
+19
+00:01:03.347 --> 00:01:05.697
+that are compiled together with the crate.
+
+20
+00:01:05.627 --> 00:01:08.897
+The file the compiler starts from is the crate root,
+
+21
+00:01:08.787 --> 00:01:11.297
+and it makes up the crate's root module.
+
+22
+00:01:11.800 --> 00:01:15.150
+A binary crate compiles to a program you can run,
+
+23
+00:01:15.120 --> 00:01:17.790
+such as a command-line tool or a server,
+
+24
+00:01:17.720 --> 00:01:20.110
+and it must have a main function.
+
+25
+00:01:20.280 --> 00:01:23.790
+A library crate has no main, and isn't run.
+
+26
+00:01:23.720 --> 00:01:26.990
+It provides functionality for other projects to share,
+
+27
+00:01:26.920 --> 00:01:29.870
+as the rand crate does for random numbers.
+
+28
+00:01:29.800 --> 00:01:33.950
+When Rust programmers say crate, they usually mean a library.
+
+29
+00:01:34.467 --> 00:01:37.497
+A package is a bundle of one or more crates,
+
+30
+00:01:37.387 --> 00:01:40.617
+with a Cargo.toml file that says how to build them.
+
+31
+00:01:40.707 --> 00:01:43.577
+cargo new my-project, makes one.
+
+32
+00:01:43.827 --> 00:01:47.817
+Cargo.toml never mentions src/main.rs.
+
+33
+00:01:47.907 --> 00:01:52.217
+Cargo follows a convention: src/main.rs is the root of
+
+34
+00:01:52.147 --> 00:01:54.777
+a binary crate named after the package,
+
+35
+00:01:54.747 --> 00:01:57.737
+and src/lib.rs, if it's there,
+
+36
+00:01:57.667 --> 00:02:00.137
+is the root of a library crate with the same name.
+
+37
+00:02:00.467 --> 00:02:03.257
+Cargo hands the crate roots to rustc.
+
+38
+00:02:03.767 --> 00:02:07.117
+A package can hold any number of binary crates,
+
+39
+00:02:07.007 --> 00:02:11.037
+but at most one library crate, and it must hold at least
+
+40
+00:02:10.967 --> 00:02:11.957
+one crate.
+
+41
+00:02:12.087 --> 00:02:14.877
+Each file in src/bin is another binary.
+
+42
+00:02:15.287 --> 00:02:21.197
+With lib.rs, main.rs and bin/second.rs,
+
+43
+00:02:21.127 --> 00:02:24.277
+cargo builds two programs and one library.
+
+44
+00:02:24.407 --> 00:02:27.197
+A plain cargo run then refuses to choose.
+
+45
+00:02:27.447 --> 00:02:30.797
+It asks you to pick one with --bin.
+
+46
+00:02:32.700 --> 00:02:35.890
+The rules for modules, on one card.
+
+47
+00:02:35.820 --> 00:02:39.010
+One: the compiler starts from the crate root,
+
+48
+00:02:38.940 --> 00:02:42.250
+lib.rs or main.rs.
+
+49
+00:02:42.460 --> 00:02:45.050
+Two: you declare modules there.
+
+50
+00:02:45.180 --> 00:02:47.970
+Mod garden makes the compiler look inline,
+
+51
+00:02:47.900 --> 00:02:51.250
+in braces, then in garden.rs,
+
+52
+00:02:51.260 --> 00:02:54.370
+then in garden/mod.rs.
+
+53
+00:02:54.700 --> 00:02:58.130
+Three: you declare submodules in other files.
+
+54
+00:02:58.220 --> 00:03:02.370
+Mod vegetables, in garden.rs, is looked for in a garden
+
+55
+00:03:02.540 --> 00:03:03.490
+folder.
+
+56
+00:03:03.500 --> 00:03:06.330
+Four: an item is reached by its path,
+
+57
+00:03:06.300 --> 00:03:11.890
+such as crate::garden::vegetables::Asparagus, as far as privacy allows.
+
+58
+00:03:12.140 --> 00:03:16.330
+Five: code is private to its parents unless it's marked pub,
+
+59
+00:03:16.300 --> 00:03:18.690
+and use makes a shortcut to a path.
+
+60
+00:03:19.200 --> 00:03:23.270
+A small binary crate called backyard puts the rules to work.
+
+61
+00:03:23.680 --> 00:03:27.350
+Main dot R-S says use crate, garden,
+
+62
+00:03:27.360 --> 00:03:30.710
+vegetables, Asparagus, and pub mod garden.
+
+63
+00:03:31.120 --> 00:03:34.750
+Garden dot R-S says only pub mod vegetables,
+
+64
+00:03:34.800 --> 00:03:37.590
+and the vegetables file defines a public struct,
+
+65
+00:03:37.560 --> 00:03:38.630
+Asparagus.
+
+66
+00:03:38.720 --> 00:03:42.390
+It runs, and prints: I'm growing Asparagus.
+
+67
+00:03:44.300 --> 00:03:47.010
+Now a library crate for a restaurant:
+
+68
+00:03:47.060 --> 00:03:49.650
+cargo new restaurant, --lib.
+
+69
+00:03:50.220 --> 00:03:54.250
+The function bodies are empty, because the shape is the point.
+
+70
+00:03:54.540 --> 00:03:56.530
+A restaurant has a front of house,
+
+71
+00:03:56.460 --> 00:04:00.370
+where hosts seat customers and servers take_orders and payment,
+
+72
+00:04:00.300 --> 00:04:02.930
+and a back of house, the kitchen and the office.
+
+73
+00:04:03.420 --> 00:04:07.250
+In code, mod front_of_house contains mod hosting,
+
+74
+00:04:07.220 --> 00:04:10.450
+with add_to_waitlist and seat_at_table,
+
+75
+00:04:10.380 --> 00:04:15.890
+and mod serving, with take_order, serve_order and take_payment.
+
+76
+00:04:16.380 --> 00:04:20.130
+Modules group related definitions and name why they belong together,
+
+77
+00:04:20.060 --> 00:04:22.370
+so readers find code by its group,
+
+78
+00:04:22.300 --> 00:04:24.610
+and new code has an obvious place.
+
+79
+00:04:25.100 --> 00:04:29.810
+Lib dot R-S and main.rs are called crate roots because
+
+80
+00:04:29.740 --> 00:04:32.370
+their contents form a module named crate,
+
+81
+00:04:32.260 --> 00:04:33.890
+at the root of the module tree.
+
+82
+00:04:34.380 --> 00:04:38.130
+In the restaurant's tree, hosting and serving are siblings,
+
+83
+00:04:38.180 --> 00:04:40.610
+children of front_of_house, which is their parent.
+
+84
+00:04:41.020 --> 00:04:43.570
+The whole tree hangs from the implicit crate.
+
+85
+00:04:43.820 --> 00:04:46.530
+It's like a directory tree in a filesystem,
+
+86
+00:04:46.420 --> 00:04:48.530
+and the next question is the same:
+
+87
+00:04:48.460 --> 00:04:50.290
+how do you name something in it?
+
+88
+00:04:52.200 --> 00:04:54.990
+A path names an item by walking the tree.
+
+89
+00:04:55.400 --> 00:04:58.510
+An absolute path starts at the crate root,
+
+90
+00:04:58.440 --> 00:05:01.950
+with the literal word crate, or with a crate's name for an
+
+91
+00:05:01.880 --> 00:05:02.910
+external crate.
+
+92
+00:05:03.400 --> 00:05:06.350
+A relative path starts from the current module,
+
+93
+00:05:06.320 --> 00:05:09.550
+with self, super, or a name in that module.
+
+94
+00:05:09.720 --> 00:05:12.430
+The parts are joined with double colons.
+
+95
+00:05:12.760 --> 00:05:15.950
+From a new public function, eat_at_restaurant,
+
+96
+00:05:15.880 --> 00:05:19.670
+in the crate root: the absolute call is crate::
+
+97
+00:05:19.640 --> 00:05:23.070
+front_of_house::hosting::add_to_waitlist.
+
+98
+00:05:23.000 --> 00:05:27.070
+The relative call drops crate, and starts at front_of_house.
+
+99
+00:05:27.000 --> 00:05:30.110
+They're like an absolute and a relative path in a shell.
+
+100
+00:05:30.600 --> 00:05:34.110
+Which you choose depends on whether the code and its callers are
+
+101
+00:05:34.120 --> 00:05:36.590
+likely to move together or apart.
+
+102
+00:05:36.760 --> 00:05:41.630
+The general preference is absolute paths, because definitions and calls tend to
+
+103
+00:05:41.600 --> 00:05:42.750
+move independently.
+
+104
+00:05:43.320 --> 00:05:47.390
+Suppose eat_at_restaurant moves on its own into a new module,
+
+105
+00:05:47.280 --> 00:05:47.950
+dining.
+
+106
+00:05:48.440 --> 00:05:49.790
+Which call breaks?
+
+107
+00:05:53.666 --> 00:05:57.336
+The relative one: its starting point moved.
+
+108
+00:05:57.306 --> 00:06:00.896
+If front_of_house and eat_at_restaurant moved together,
+
+109
+00:06:00.786 --> 00:06:05.336
+into customer_experience, the absolute one would break instead.
+
+110
+00:06:05.833 --> 00:06:09.503
+Building this gives two errors, one per path:
+
+111
+00:06:09.433 --> 00:06:14.143
+error E0603, module hosting is private.
+
+112
+00:06:14.073 --> 00:06:17.023
+The paths are correct, but hosting is private,
+
+113
+00:06:16.953 --> 00:06:20.063
+and Rust won't let eat_at_restaurant reach into it.
+
+114
+00:06:21.967 --> 00:06:26.197
+In Rust, every item, function, method, struct,
+
+115
+00:06:26.127 --> 00:06:31.397
+enum, module and constant, is private to its parent modules by default.
+
+116
+00:06:31.567 --> 00:06:33.957
+To hide something, put it in a module.
+
+117
+00:06:34.367 --> 00:06:37.797
+A child module can use anything in its ancestors;
+
+118
+00:06:37.727 --> 00:06:41.237
+a parent can't use the private items inside its children.
+
+119
+00:06:41.647 --> 00:06:44.517
+Children wrap and hide their own details,
+
+120
+00:06:44.447 --> 00:06:47.157
+but they can see the context they're defined in.
+
+121
+00:06:47.327 --> 00:06:51.157
+In restaurant terms: what happens in the back office is private to
+
+122
+00:06:51.287 --> 00:06:55.557
+customers, but the office managers can see the whole restaurant they run.
+
+123
+00:06:56.067 --> 00:06:57.897
+Make it pub mod hosting.
+
+124
+00:06:58.227 --> 00:06:59.657
+Will it compile now?
+
+125
+00:07:03.538 --> 00:07:04.488
+No.
+
+126
+00:07:04.418 --> 00:07:08.848
+Today's compiler says: function add_to_waitlist is private,
+
+127
+00:07:08.738 --> 00:07:10.368
+once per path.
+
+128
+00:07:10.258 --> 00:07:13.968
+Pub on a module lets its ancestors refer to the module,
+
+129
+00:07:13.858 --> 00:07:15.808
+not to what's inside it.
+
+130
+00:07:15.698 --> 00:07:20.968
+A module is a container: opening the container doesn't open its contents.
+
+131
+00:07:21.467 --> 00:07:24.457
+Add pub to the function, and it compiles.
+
+132
+00:07:24.587 --> 00:07:26.417
+Walk the absolute path.
+
+133
+00:07:26.827 --> 00:07:28.417
+Crate is the root.
+
+134
+00:07:28.507 --> 00:07:32.017
+Front of house isn't public, but it's a sibling of eat at
+
+135
+00:07:32.147 --> 00:07:35.097
+restaurant, in the same module, so it can be named.
+
+136
+00:07:35.227 --> 00:07:38.537
+Hosting is pub, and its parent is reachable.
+
+137
+00:07:38.667 --> 00:07:42.417
+Add to waitlist is pub, and its parent is reachable.
+
+138
+00:07:42.307 --> 00:07:45.617
+The relative path is the same, except that it starts at front
+
+139
+00:07:45.547 --> 00:07:46.577
+of house.
+
+140
+00:07:47.067 --> 00:07:51.217
+If others will use your library, its public items are its public
+
+141
+00:07:51.227 --> 00:07:55.537
+API: a contract with its users about how they can use it.
+
+142
+00:07:55.947 --> 00:08:00.017
+A common pattern: a package with both a library and a binary
+
+143
+00:08:00.107 --> 00:08:02.337
+keeps the module tree in the library,
+
+144
+00:08:02.267 --> 00:08:05.377
+and gives the binary just enough code to start the program.
+
+145
+00:08:05.707 --> 00:08:09.617
+The binary then uses the library like any outside crate would,
+
+146
+00:08:09.547 --> 00:08:12.257
+through its name, and only its public items.
+
+147
+00:08:12.667 --> 00:08:16.337
+You are the library's author, and its first client.
+
+148
+00:08:18.233 --> 00:08:21.263
+A relative path can start in the parent module,
+
+149
+00:08:21.193 --> 00:08:24.943
+with super, like dot dot in a filesystem path.
+
+150
+00:08:25.113 --> 00:08:29.103
+A chef fixes an incorrect order and brings it out personally.
+
+151
+00:08:29.273 --> 00:08:32.783
+Fix incorrect order, in mod back_of_house,
+
+152
+00:08:32.793 --> 00:08:35.103
+calls cook_order from its own module,
+
+153
+00:08:35.033 --> 00:08:38.463
+then super::deliver_order, in the parent:
+
+154
+00:08:38.353 --> 00:08:39.543
+the crate root.
+
+155
+00:08:39.673 --> 00:08:43.903
+Super keeps working if back_of_house and deliver_order move together,
+
+156
+00:08:43.833 --> 00:08:44.943
+which is likely.
+
+157
+00:08:45.433 --> 00:08:49.903
+Pub struct makes the struct public, but leaves each field private,
+
+158
+00:08:49.833 --> 00:08:51.503
+to be opened one by one.
+
+159
+00:08:51.993 --> 00:08:55.743
+Breakfast has a public toast, and a private seasonal_fruit.
+
+160
+00:08:56.153 --> 00:08:59.903
+The customer chooses the toast; the chef chooses the fruit,
+
+161
+00:08:59.833 --> 00:09:00.943
+from what's in season.
+
+162
+00:09:01.433 --> 00:09:04.943
+In eat_at_restaurant, Breakfast summer, with Rye,
+
+163
+00:09:04.873 --> 00:09:05.663
+makes one.
+
+164
+00:09:05.993 --> 00:09:08.463
+Then setting the toast to Wheat works,
+
+165
+00:09:08.393 --> 00:09:09.583
+and so does printing it.
+
+166
+00:09:09.913 --> 00:09:14.143
+But setting the seasonal_fruit to blueberries gives error E zero six
+
+167
+00:09:14.113 --> 00:09:18.783
+one six: field seasonal_fruit of struct Breakfast is private.
+
+168
+00:09:19.300 --> 00:09:23.050
+Can code outside back_of_house build a Breakfast directly,
+
+169
+00:09:23.020 --> 00:09:24.650
+with both fields written out?
+
+170
+00:09:28.547 --> 00:09:32.217
+No: error E0451,
+
+171
+00:09:32.267 --> 00:09:36.097
+field seasonal_fruit of struct Breakfast is private.
+
+172
+00:09:35.987 --> 00:09:40.297
+Because one field is private, only code inside the module can build
+
+173
+00:09:40.227 --> 00:09:41.457
+the struct.
+
+174
+00:09:41.347 --> 00:09:44.337
+That's why it needs a public function that builds one,
+
+175
+00:09:44.227 --> 00:09:45.577
+such as summer.
+
+176
+00:09:46.067 --> 00:09:47.737
+An enum is the opposite.
+
+177
+00:09:47.667 --> 00:09:51.177
+Pub enum Appetizer, with Soup and Salad,
+
+178
+00:09:51.187 --> 00:09:52.937
+makes every variant public.
+
+179
+00:09:53.347 --> 00:09:56.297
+Enums aren't much use unless their variants are,
+
+180
+00:09:56.267 --> 00:10:00.777
+so variants are public by default; structs are often useful with private
+
+181
+00:10:00.707 --> 00:10:03.817
+fields, so fields follow the general rule.
+
+182
+00:10:04.067 --> 00:10:07.097
+Building order1 and order2 compiles,
+
+183
+00:10:07.027 --> 00:10:10.137
+with only today's warnings for the unused variables.
+
+184
+00:10:12.033 --> 00:10:14.343
+A package holds crates.
+
+185
+00:10:14.273 --> 00:10:16.903
+A crate is a tree of modules.
+
+186
+00:10:16.833 --> 00:10:19.543
+A path walks the tree, from crate,
+
+187
+00:10:19.513 --> 00:10:21.383
+or from where you stand.
+
+188
+00:10:21.393 --> 00:10:24.663
+Nothing in it is public until you say pub:
+
+189
+00:10:24.593 --> 00:10:27.783
+a module, then each item, and for structs,
+
+190
+00:10:27.753 --> 00:10:28.983
+each field.
+
+191
+00:10:28.913 --> 00:10:31.863
+Modules make a tree, paths walk it,
+
+192
+00:10:31.833 --> 00:10:34.743
+and nothing is public until you say pub.
+

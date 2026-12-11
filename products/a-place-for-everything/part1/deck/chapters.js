@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"Packages and crates","t":46.67},{"name":"The rules on one card","t":151.1},{"name":"Modules make a tree","t":222.7},{"name":"Paths","t":290.6},{"name":"Opening up with pub","t":380.37},{"name":"super, structs and enums","t":496.63},{"name":"Close","t":610.43}];

@@ -1,0 +1,678 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.070
+An I-P address comes in two versions:
+
+2
+00:00:03.000 --> 00:00:05.590
+version four, or version six.
+
+3
+00:00:05.720 --> 00:00:08.190
+Any address is one or the other,
+
+4
+00:00:08.120 --> 00:00:10.990
+never both at once, and nothing else.
+
+5
+00:00:10.920 --> 00:00:14.030
+A struct groups things that are all there together,
+
+6
+00:00:13.960 --> 00:00:17.150
+like a rectangle with its width and its height.
+
+7
+00:00:17.080 --> 00:00:20.670
+For a value that is exactly one of a few possibilities,
+
+8
+00:00:20.640 --> 00:00:23.870
+Rust has another kind of type: the enum,
+
+9
+00:00:23.960 --> 00:00:28.110
+short for enumeration, because you enumerate the possibilities.
+
+10
+00:00:28.600 --> 00:00:33.470
+One of these: what enums are, how their variants carry data,
+
+11
+00:00:33.400 --> 00:00:36.270
+and how Rust uses one, called option,
+
+12
+00:00:36.200 --> 00:00:37.550
+in place of null.
+
+13
+00:00:39.467 --> 00:00:42.177
+Here's the I-P address case as an enum.
+
+14
+00:00:42.587 --> 00:00:46.577
+Enum IpAddrKind lists the possible kinds:
+
+15
+00:00:46.507 --> 00:00:48.697
+V4, and V6.
+
+16
+00:00:48.827 --> 00:00:51.937
+Each one is called a variant, and a value of this type
+
+17
+00:00:51.907 --> 00:00:54.137
+is always exactly one of them.
+
+18
+00:00:54.267 --> 00:00:58.577
+Once it's defined, IpAddrKind is a type like any other:
+
+19
+00:00:58.467 --> 00:01:01.777
+you can use it for variables, fields and parameters.
+
+20
+00:01:02.267 --> 00:01:04.897
+You make a value by naming the enum,
+
+21
+00:01:04.827 --> 00:01:08.097
+then the variant, with a double colon between them:
+
+22
+00:01:08.067 --> 00:01:11.777
+let four be IpAddrKind, V4;
+
+23
+00:01:11.707 --> 00:01:15.337
+let six be IpAddrKind, V6.
+
+24
+00:01:15.467 --> 00:01:18.417
+The variants are namespaced under the enum's name.
+
+25
+00:01:18.747 --> 00:01:22.577
+That matters, because now both values have the same type,
+
+26
+00:01:22.507 --> 00:01:24.257
+IpAddrKind.
+
+27
+00:01:24.187 --> 00:01:26.897
+So one function can take either kind:
+
+28
+00:01:26.827 --> 00:01:30.337
+route takes a parameter of type IpAddrKind,
+
+29
+00:01:30.267 --> 00:01:32.257
+and you can call it with V4,
+
+30
+00:01:32.227 --> 00:01:33.697
+or with V6.
+
+31
+00:01:34.200 --> 00:01:37.230
+So far we know what kind an address is,
+
+32
+00:01:37.200 --> 00:01:39.470
+but not the address itself.
+
+33
+00:01:39.400 --> 00:01:42.590
+One way to store it is a struct around the enum:
+
+34
+00:01:42.520 --> 00:01:46.430
+IpAddr, with a kind field and an address field that's a
+
+35
+00:01:46.520 --> 00:01:47.230
+String.
+
+36
+00:01:47.400 --> 00:01:51.430
+Home has kind V4, and address one twenty-seven,
+
+37
+00:01:51.320 --> 00:01:52.990
+zero, zero, one.
+
+38
+00:01:52.920 --> 00:01:57.630
+Loopback has kind V6, and address ::1.
+
+39
+00:01:57.560 --> 00:02:01.710
+It works, but it's two things tied together side by side:
+
+40
+00:02:01.640 --> 00:02:04.990
+a kind, and a string that on its own doesn't know which
+
+41
+00:02:04.920 --> 00:02:06.350
+kind it belongs to.
+
+42
+00:02:06.867 --> 00:02:09.097
+An enum can do this more simply,
+
+43
+00:02:09.027 --> 00:02:11.897
+by putting the data inside the variant itself.
+
+44
+00:02:12.307 --> 00:02:16.137
+Now IpAddr is an enum whose V4 variant holds a
+
+45
+00:02:16.067 --> 00:02:18.457
+String, and so does V6.
+
+46
+00:02:18.547 --> 00:02:23.177
+Home is IpAddr V4, of the String one twenty-seven,
+
+47
+00:02:23.187 --> 00:02:24.697
+zero, zero, one.
+
+48
+00:02:24.627 --> 00:02:26.297
+No extra struct is needed.
+
+49
+00:02:26.627 --> 00:02:30.697
+And there's a detail hiding here: each variant's name is also a
+
+50
+00:02:30.627 --> 00:02:32.377
+function that builds a value.
+
+51
+00:02:32.467 --> 00:02:36.617
+IpAddr V4 takes a String and returns an IpAddr.
+
+52
+00:02:36.947 --> 00:02:41.017
+You get that constructor automatically, just by defining the enum.
+
+53
+00:02:41.533 --> 00:02:43.243
+There's another advantage.
+
+54
+00:02:43.373 --> 00:02:47.043
+Each variant can hold a different type and amount of data.
+
+55
+00:02:47.213 --> 00:02:50.403
+A version four address is always four numbers,
+
+56
+00:02:50.333 --> 00:02:55.123
+each from zero to 255, so V4 can hold four
+
+57
+00:02:55.133 --> 00:02:59.683
+u8s, packed into one variant, while V6 still holds one
+
+58
+00:02:59.613 --> 00:03:00.603
+String.
+
+59
+00:03:00.893 --> 00:03:02.043
+Here's a question.
+
+60
+00:03:02.173 --> 00:03:06.243
+Could a single struct store version four as four u8s,
+
+61
+00:03:06.173 --> 00:03:08.323
+and version six as one String?
+
+62
+00:03:12.201 --> 00:03:12.991
+No.
+
+63
+00:03:13.081 --> 00:03:15.951
+A struct has one fixed set of fields,
+
+64
+00:03:15.881 --> 00:03:18.031
+the same for every value.
+
+65
+00:03:17.961 --> 00:03:20.698
+An enum gives each variant its own,
+
+66
+00:03:20.574 --> 00:03:23.391
+and the whole thing is still one type.
+
+67
+00:03:23.361 --> 00:03:27.351
+Printed for debugging, the two values show as V4,
+
+68
+00:03:27.241 --> 00:03:31.498
+one twenty-seven, zero, zero, one, and V6,
+
+69
+00:03:31.454 --> 00:03:32.991
+::1.
+
+70
+00:03:33.500 --> 00:03:37.890
+Storing I-P addresses is common enough that the standard library defines its
+
+71
+00:03:37.820 --> 00:03:40.930
+own IpAddr, with the same two variants,
+
+72
+00:03:40.900 --> 00:03:45.490
+each holding a struct: Ipv4Addr and I-P V6
+
+73
+00:03:45.420 --> 00:03:46.210
+adder.
+
+74
+00:03:46.380 --> 00:03:49.010
+So a variant can hold any kind of data:
+
+75
+00:03:48.940 --> 00:03:52.610
+strings, numbers, structs, even another enum.
+
+76
+00:03:52.780 --> 00:03:56.130
+Our own IpAddr doesn't clash with the standard library's,
+
+77
+00:03:56.300 --> 00:03:58.610
+because we never brought that one into scope.
+
+78
+00:04:00.500 --> 00:04:04.650
+Here's an enum whose four variants hold very different things.
+
+79
+00:04:04.820 --> 00:04:07.210
+Quit holds no data at all.
+
+80
+00:04:07.380 --> 00:04:10.250
+Move has named fields, x and y,
+
+81
+00:04:10.140 --> 00:04:11.650
+the way a struct does.
+
+82
+00:04:11.780 --> 00:04:13.970
+Write holds a single String.
+
+83
+00:04:14.020 --> 00:04:17.530
+And ChangeColor holds three i32s.
+
+84
+00:04:17.460 --> 00:04:21.050
+Four shapes of data, one enum called message.
+
+85
+00:04:21.533 --> 00:04:25.123
+You could hold the same data in four structs instead:
+
+86
+00:04:25.053 --> 00:04:29.203
+a unit struct for quit, a struct with named fields for move,
+
+87
+00:04:29.173 --> 00:04:32.403
+and tuple structs for write and ChangeColor.
+
+88
+00:04:32.333 --> 00:04:34.883
+But then each struct is its own type,
+
+89
+00:04:34.813 --> 00:04:38.403
+four types in all, and a function couldn't easily take any one
+
+90
+00:04:38.293 --> 00:04:39.843
+of these messages.
+
+91
+00:04:39.773 --> 00:04:43.843
+The enum is a single type, so one parameter of type message
+
+92
+00:04:43.773 --> 00:04:45.123
+takes all four.
+
+93
+00:04:45.633 --> 00:04:50.183
+Enums share another feature with structs: you can define methods on them,
+
+94
+00:04:50.073 --> 00:04:51.543
+in an impl block.
+
+95
+00:04:51.713 --> 00:04:54.583
+Here, message gets a method called call.
+
+96
+00:04:54.913 --> 00:04:58.423
+Let m be message write, of the String hello,
+
+97
+00:04:58.353 --> 00:05:00.823
+and then call m.call().
+
+98
+00:05:01.313 --> 00:05:04.903
+Inside the method, self is the value it was called on:
+
+99
+00:05:04.833 --> 00:05:06.423
+that very write hello.
+
+100
+00:05:06.833 --> 00:05:09.223
+Give call a body that prints self,
+
+101
+00:05:09.153 --> 00:05:11.783
+and running it shows: called on write,
+
+102
+00:05:11.833 --> 00:05:12.503
+hello.
+
+103
+00:05:14.400 --> 00:05:17.670
+Many languages have a feature Rust leaves out:
+
+104
+00:05:17.600 --> 00:05:21.270
+null, a value that means there's no value.
+
+105
+00:05:21.440 --> 00:05:27.070
+Tony Hoare, who introduced null references, later called them his billion-dollar mistake.
+
+106
+00:05:27.200 --> 00:05:30.390
+He put them in, he said, simply because it was so easy
+
+107
+00:05:30.320 --> 00:05:33.350
+to implement, and they led to innumerable errors,
+
+108
+00:05:33.280 --> 00:05:35.510
+vulnerabilities, and system crashes.
+
+109
+00:05:36.000 --> 00:05:38.630
+The trouble isn't the idea of a missing value.
+
+110
+00:05:38.880 --> 00:05:41.910
+It's that null hides inside every type,
+
+111
+00:05:41.840 --> 00:05:45.270
+so any variable might be null, and it's easy to use one
+
+112
+00:05:45.200 --> 00:05:47.110
+as if it held a real value,
+
+113
+00:05:47.040 --> 00:05:48.150
+and crash.
+
+114
+00:05:48.667 --> 00:05:50.337
+Rust has no null.
+
+115
+00:05:50.747 --> 00:05:54.977
+What it has instead is an ordinary enum from the standard library,
+
+116
+00:05:54.907 --> 00:05:58.577
+Option<T>, for a value that might be there or might
+
+117
+00:05:58.507 --> 00:05:59.337
+not.
+
+118
+00:05:59.627 --> 00:06:02.017
+Ask for the first item of a list:
+
+119
+00:06:01.947 --> 00:06:03.937
+a full list gives you an item,
+
+120
+00:06:03.827 --> 00:06:05.617
+an empty one gives you nothing.
+
+121
+00:06:06.107 --> 00:06:09.697
+Option has two variants: none, and some,
+
+122
+00:06:09.627 --> 00:06:11.017
+which holds a value.
+
+123
+00:06:11.147 --> 00:06:14.817
+It's in the prelude, so you can write some and none directly,
+
+124
+00:06:14.827 --> 00:06:16.097
+without option in front.
+
+125
+00:06:16.427 --> 00:06:20.337
+And the T means some can hold one value of any type.
+
+126
+00:06:20.833 --> 00:06:23.463
+Let some number be some five.
+
+127
+00:06:23.553 --> 00:06:25.943
+That's an Option<i32>.
+
+128
+00:06:26.113 --> 00:06:29.263
+Let some char be some e, a char,
+
+129
+00:06:29.313 --> 00:06:32.263
+and that's an Option<char>: a different type.
+
+130
+00:06:32.433 --> 00:06:35.703
+Each type you put in place of T makes a different option
+
+131
+00:06:35.633 --> 00:06:38.583
+type, and Rust infers it from what's inside.
+
+132
+00:06:39.073 --> 00:06:42.663
+But let absent number be none has to have its type written
+
+133
+00:06:42.673 --> 00:06:43.303
+out.
+
+134
+00:06:43.473 --> 00:06:46.663
+What's the type of some e, and why does that none need
+
+135
+00:06:46.593 --> 00:06:47.703
+an annotation?
+
+136
+00:06:51.579 --> 00:06:54.249
+Some e is an Option<char>.
+
+137
+00:06:54.379 --> 00:06:57.649
+A bare none doesn't say what a some would hold,
+
+138
+00:06:57.579 --> 00:07:00.689
+so Rust can't work out the T on its own.
+
+139
+00:07:00.779 --> 00:07:03.649
+Writing Option<i32> tells it.
+
+140
+00:07:04.133 --> 00:07:07.403
+So is Option<T> any better than null?
+
+141
+00:07:07.813 --> 00:07:09.083
+Here's the test.
+
+142
+00:07:09.253 --> 00:07:12.363
+Let x, an i8, be five.
+
+143
+00:07:12.453 --> 00:07:14.923
+Let y, an Option<i8>,
+
+144
+00:07:15.013 --> 00:07:16.123
+be some five.
+
+145
+00:07:16.533 --> 00:07:18.843
+Then let sum be x plus y.
+
+146
+00:07:19.253 --> 00:07:20.363
+Does it compile?
+
+147
+00:07:24.247 --> 00:07:25.197
+No.
+
+148
+00:07:25.127 --> 00:07:28.157
+It's error E0277:
+
+149
+00:07:28.207 --> 00:07:31.437
+cannot add Option<i8> to i8.
+
+150
+00:07:31.367 --> 00:07:33.797
+The caret points at the plus sign:
+
+151
+00:07:33.687 --> 00:07:38.117
+there's no implementation for i8 plus Option<i8>.
+
+152
+00:07:38.007 --> 00:07:42.397
+Today's compiler then goes on to list the additions that do exist.
+
+153
+00:07:42.900 --> 00:07:44.810
+That error is the point.
+
+154
+00:07:45.220 --> 00:07:48.330
+An Option<i8> has to be turned into an i
+
+155
+00:07:48.260 --> 00:07:51.530
+eight before you can do i8 things with it.
+
+156
+00:07:51.460 --> 00:07:55.210
+So wherever a type isn't option, you can count on the value
+
+157
+00:07:55.140 --> 00:07:56.130
+being there.
+
+158
+00:07:56.260 --> 00:07:59.690
+Where it is option, the compiler makes you deal with the nothing
+
+159
+00:07:59.620 --> 00:08:02.090
+case first, explicitly.
+
+160
+00:08:02.020 --> 00:08:05.770
+To use what's inside, you need code that runs when it's some,
+
+161
+00:08:05.740 --> 00:08:08.090
+and other code that runs when it's none.
+
+162
+00:08:10.000 --> 00:08:13.030
+An enum is exactly one of its variants,
+
+163
+00:08:12.960 --> 00:08:15.590
+and each variant can carry its own data,
+
+164
+00:08:15.480 --> 00:08:16.790
+in its own shape.
+
+165
+00:08:16.960 --> 00:08:19.910
+Option<T> is the enum for maybe,
+
+166
+00:08:19.840 --> 00:08:22.310
+and because it's a different type from T,
+
+167
+00:08:22.240 --> 00:08:25.910
+the compiler won't let a missing value slip through unnoticed.
+
+168
+00:08:26.080 --> 00:08:29.270
+One of a few things, each with its own data,
+
+169
+00:08:29.200 --> 00:08:31.190
+and maybe spelled as a type.
+

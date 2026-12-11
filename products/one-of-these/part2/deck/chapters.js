@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"match","t":46.1},{"name":"Patterns that bind","t":127.67},{"name":"Matching Option","t":171.23},{"name":"Matches are exhaustive","t":224.03},{"name":"Catch-alls and _","t":274.23},{"name":"if let","t":374.9},{"name":"let…else","t":458.17},{"name":"Close","t":560.13}];

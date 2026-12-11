@@ -480,7 +480,7 @@ CATEGORIES: list[Category] = [
     # pl-readings: end
     Category(
         "rust-book", "The Rust Programming Language", "",
-        "Rust from the first install to structs: Cargo, a first program, the core language, ownership and borrowing, and methods.",
+        "Rust from the first install to modules: Cargo, a first program, the core language, ownership and borrowing, structs and methods, enums and pattern matching, and packages, crates and modules.",
         [
             Chapter("ch1", "Chapter 1", "Getting started",
                     [V("one-command-away", "One Command Away", "rustup, Hello world with rustc, the anatomy of a program, and Cargo: new, build, run, check, release", "one-command-away/part1")]),
@@ -497,6 +497,12 @@ CATEGORIES: list[Category] = [
             Chapter("ch5", "Chapter 5", "Using structs",
                     [V("name-the-parts", "Name the Parts", "Defining and building structs, shorthand and update syntax, tuple and unit-like structs, owned fields", "name-the-parts/part1"),
                      V("print-it-then-teach-it", "Print It, Then Teach It", "The rectangles program, derive(Debug) and dbg!, methods, &self, associated functions", "name-the-parts/part2")]),
+            Chapter("ch6", "Chapter 6", "Enums and pattern matching",
+                    [V("one-of-these", "One of These", "Enums and their variants, data inside variants, IpAddr, the Message enum and methods on enums, Option<T> instead of null (rendered video, part 1 of 2)", "one-of-these/part1"),
+                     V("every-case-covered", "Every Case Covered", "match and its arms, patterns that bind, matching Option, exhaustive matches, catch-alls and _, if let, let...else (rendered video, part 2 of 2)", "one-of-these/part2")]),
+            Chapter("ch7", "Chapter 7", "Packages, crates and modules",
+                    [V("private-by-default", "Private by Default", "Packages and crates, the module tree, absolute and relative paths, privacy and pub, super, public structs and enums (rendered video, part 1 of 2)", "a-place-for-everything/part1"),
+                     V("short-names-same-tree", "Short Names, Same Tree", "use and its scope, idiomatic paths, as, pub use, external crates and std, nested and glob imports, modules in their own files (rendered video, part 2 of 2)", "a-place-for-everything/part2")]),
         ],
     ),
     Category(

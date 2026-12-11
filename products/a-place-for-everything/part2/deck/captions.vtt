@@ -1,0 +1,574 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.230
+Call add_to_waitlist from outside its module,
+
+2
+00:00:03.160 --> 00:00:05.870
+and you write the whole path: crate,
+
+3
+00:00:05.840 --> 00:00:08.750
+front_of_house, hosting, add_to_waitlist.
+
+4
+00:00:09.000 --> 00:00:11.230
+And again, every time you call it.
+
+5
+00:00:11.720 --> 00:00:13.230
+First, a quick recap.
+
+6
+00:00:13.640 --> 00:00:16.990
+A crate's modules form a tree, rooted at crate.
+
+7
+00:00:17.320 --> 00:00:21.230
+A path walks that tree: absolute, from crate,
+
+8
+00:00:21.160 --> 00:00:23.070
+or relative, from where you are.
+
+9
+00:00:23.400 --> 00:00:26.190
+And every item is private to its parents,
+
+10
+00:00:26.200 --> 00:00:27.710
+unless it's marked pub.
+
+11
+00:00:28.200 --> 00:00:33.190
+Short names, same tree: how a growing project stays tidy.
+
+12
+00:00:33.400 --> 00:00:37.150
+Use, pub use, and modules in their own files.
+
+13
+00:00:39.067 --> 00:00:42.497
+Write use crate, front_of_house, hosting,
+
+14
+00:00:42.427 --> 00:00:46.177
+in the crate root, and hosting becomes a valid name there,
+
+15
+00:00:46.107 --> 00:00:47.937
+as if it had been defined in the root.
+
+16
+00:00:48.347 --> 00:00:51.137
+Now eat_at_restaurant can call hosting,
+
+17
+00:00:51.107 --> 00:00:52.177
+add_to_waitlist.
+
+18
+00:00:52.587 --> 00:00:55.457
+It's like a symbolic link in a file system:
+
+19
+00:00:55.387 --> 00:00:57.737
+a short name that points to a long one.
+
+20
+00:00:57.867 --> 00:01:01.377
+And a path brought in with use is still checked for privacy,
+
+21
+00:01:01.347 --> 00:01:02.737
+like any other path.
+
+22
+00:01:03.233 --> 00:01:07.263
+But use makes its shortcut only in the scope where it's written.
+
+23
+00:01:07.473 --> 00:01:10.583
+Move eat_at_restaurant into a child module,
+
+24
+00:01:10.513 --> 00:01:13.543
+customer, and leave the use line in the root.
+
+25
+00:01:13.713 --> 00:01:16.903
+Does hosting, add_to_waitlist, still compile?
+
+26
+00:01:20.787 --> 00:01:21.737
+No.
+
+27
+00:01:21.667 --> 00:01:26.537
+Error E0433: cannot find module or crate hosting
+
+28
+00:01:26.467 --> 00:01:27.950
+in this scope.
+
+29
+00:01:27.854 --> 00:01:32.017
+And a warning: the use line in the root is now unused.
+
+30
+00:01:31.907 --> 00:01:35.057
+To fix it, move the use line into customer,
+
+31
+00:01:34.947 --> 00:01:38.937
+or call super, hosting, add_to_waitlist.
+
+32
+00:01:38.907 --> 00:01:40.217
+Both compile.
+
+33
+00:01:40.733 --> 00:01:43.443
+You could bring in add_to_waitlist itself,
+
+34
+00:01:43.373 --> 00:01:44.643
+and call it bare.
+
+35
+00:01:44.973 --> 00:01:47.443
+That works, but it isn't idiomatic.
+
+36
+00:01:47.773 --> 00:01:51.443
+Bring in its parent module instead, and call hosting,
+
+37
+00:01:51.373 --> 00:01:55.363
+add_to_waitlist: it's clear the function isn't defined locally,
+
+38
+00:01:55.293 --> 00:01:57.363
+and it still saves typing.
+
+39
+00:01:57.293 --> 00:02:02.003
+For structs, enums and other items, the idiom is the full path:
+
+40
+00:02:01.933 --> 00:02:06.323
+use std::collections::HashMap, then HashMap new.
+
+41
+00:02:06.213 --> 00:02:07.683
+There's no deep reason.
+
+42
+00:02:07.573 --> 00:02:09.763
+It's the convention people have settled on.
+
+43
+00:02:10.267 --> 00:02:14.097
+Rust won't let two items with the same name into one scope.
+
+44
+00:02:14.507 --> 00:02:18.177
+So what happens with use std::fmt::Result,
+
+45
+00:02:18.147 --> 00:02:21.697
+and use std::io::Result, in the same file?
+
+46
+00:02:25.575 --> 00:02:30.685
+Error E0252: the name Result is defined multiple
+
+47
+00:02:31.055 --> 00:02:31.765
+times.
+
+48
+00:02:31.655 --> 00:02:34.485
+Today's compiler even suggests a way out,
+
+49
+00:02:34.375 --> 00:02:36.045
+with as.
+
+50
+00:02:35.975 --> 00:02:38.405
+There are two idiomatic answers.
+
+51
+00:02:38.295 --> 00:02:43.445
+Keep the parent modules, and write fmt::Result and io::Result.
+
+52
+00:02:43.335 --> 00:02:47.965
+Or rename one with as: use std::io::Result,
+
+53
+00:02:47.895 --> 00:02:49.645
+as IoResult.
+
+54
+00:02:51.533 --> 00:02:54.723
+A name brought in with use is private to the scope it's
+
+55
+00:02:54.653 --> 00:02:55.683
+brought into.
+
+56
+00:02:55.773 --> 00:02:58.243
+Pub use makes it public there too.
+
+57
+00:02:58.333 --> 00:02:59.923
+That's a re-export.
+
+58
+00:03:00.013 --> 00:03:02.323
+With pub use crate, front_of_house,
+
+59
+00:03:02.253 --> 00:03:06.643
+hosting, in the crate root, outside code can call restaurant,
+
+60
+00:03:06.653 --> 00:03:08.563
+hosting, add_to_waitlist.
+
+61
+00:03:08.653 --> 00:03:11.843
+Without it, outside code would need the full path,
+
+62
+00:03:11.853 --> 00:03:15.123
+through front_of_house, and front_of_house is private:
+
+63
+00:03:15.053 --> 00:03:17.283
+error E0603.
+
+64
+00:03:17.800 --> 00:03:22.350
+Re-exporting helps when your code's structure isn't how your callers think about
+
+65
+00:03:22.280 --> 00:03:22.870
+it.
+
+66
+00:03:23.000 --> 00:03:26.630
+Restaurant staff think in front_of_house and back of house.
+
+67
+00:03:26.760 --> 00:03:27.870
+Customers don't.
+
+68
+00:03:28.200 --> 00:03:32.270
+With pub use, you write one structure and expose another,
+
+69
+00:03:32.200 --> 00:03:34.670
+so the library suits the people who write it,
+
+70
+00:03:34.640 --> 00:03:36.270
+and the people who call it.
+
+71
+00:03:38.167 --> 00:03:42.957
+To use an external package, list it in Cargo.toml:
+
+72
+00:03:42.887 --> 00:03:46.477
+rand, version 0.8.5.
+
+73
+00:03:46.407 --> 00:03:51.117
+Cargo downloads it, and its dependencies, from crates.io.
+
+74
+00:03:51.127 --> 00:03:54.237
+Here it built version 0.8.8,
+
+75
+00:03:54.127 --> 00:03:57.157
+the newest compatible one, so yours may differ.
+
+76
+00:03:57.287 --> 00:04:01.357
+Then use rand, Rng, brings in what you need,
+
+77
+00:04:01.247 --> 00:04:03.837
+with a path that starts at the crate's name.
+
+78
+00:04:04.333 --> 00:04:07.843
+The standard library is a crate outside your package too.
+
+79
+00:04:07.933 --> 00:04:11.683
+It ships with Rust, so it needs no line in Cargo.toml.
+
+80
+00:04:11.933 --> 00:04:14.643
+But you still bring its items in with use.
+
+81
+00:04:14.813 --> 00:04:18.803
+Use std::collections::HashMap is an absolute path,
+
+82
+00:04:18.733 --> 00:04:22.163
+starting with the crate's name, std.
+
+83
+00:04:24.067 --> 00:04:28.057
+When several items share a prefix, one use line can bring them
+
+84
+00:04:28.027 --> 00:04:28.857
+all in.
+
+85
+00:04:29.027 --> 00:04:33.497
+Use std::cmp::Ordering, and use std::io,
+
+86
+00:04:33.427 --> 00:04:37.417
+become one line: use standard, then in braces,
+
+87
+00:04:37.347 --> 00:04:40.137
+cmp::Ordering, and io.
+
+88
+00:04:40.633 --> 00:04:43.103
+When one path is the start of another,
+
+89
+00:04:43.033 --> 00:04:46.383
+like std::io, and std::io::Write,
+
+90
+00:04:46.313 --> 00:04:49.743
+merge them with self: use std::io,
+
+91
+00:04:49.673 --> 00:04:52.463
+then in braces, self, and Write.
+
+92
+00:04:52.873 --> 00:04:56.183
+That one line brings in both: io itself,
+
+93
+00:04:56.153 --> 00:04:57.183
+and Write.
+
+94
+00:04:57.667 --> 00:05:02.297
+The glob operator, a star, brings every public item in a module
+
+95
+00:05:02.267 --> 00:05:05.817
+into scope: use std::collections::*.
+
+96
+00:05:06.147 --> 00:05:07.497
+Use it with care.
+
+97
+00:05:07.587 --> 00:05:10.297
+It gets hard to tell which names are in scope,
+
+98
+00:05:10.267 --> 00:05:12.057
+and where each one came from.
+
+99
+00:05:12.147 --> 00:05:14.937
+And if a dependency adds a name that clashes with one of
+
+100
+00:05:14.867 --> 00:05:18.217
+yours, an upgrade can break your build.
+
+101
+00:05:18.147 --> 00:05:20.217
+The glob is at home in tests,
+
+102
+00:05:20.267 --> 00:05:23.257
+bringing everything under test into a tests module,
+
+103
+00:05:23.187 --> 00:05:25.097
+and in the prelude pattern.
+
+104
+00:05:27.000 --> 00:05:30.750
+When a module grows, move its body into its own file.
+
+105
+00:05:31.080 --> 00:05:35.150
+In lib.rs, leave just mod front_of_house,
+
+106
+00:05:35.040 --> 00:05:40.870
+with a semicolon, and put what was inside the braces into front_of_house.rs.
+
+107
+00:05:41.000 --> 00:05:44.350
+The compiler looks for that file because it met the declaration.
+
+108
+00:05:44.840 --> 00:05:47.470
+Declare each file once in the tree;
+
+109
+00:05:47.400 --> 00:05:49.630
+everything else refers to it by path.
+
+110
+00:05:50.120 --> 00:05:54.190
+Mod isn't an include: it declares where a module sits in the
+
+111
+00:05:54.120 --> 00:05:54.870
+tree.
+
+112
+00:05:55.000 --> 00:06:00.350
+Until that file exists, the compiler says error E0583,
+
+113
+00:06:00.360 --> 00:06:03.150
+file not found for module front_of_house,
+
+114
+00:06:03.080 --> 00:06:05.710
+and suggests both places the file can go.
+
+115
+00:06:06.200 --> 00:06:08.830
+Hosting is a child of front_of_house,
+
+116
+00:06:08.800 --> 00:06:12.510
+so front_of_house.rs keeps just pub mod hosting.
+
+117
+00:06:13.080 --> 00:06:16.030
+Which file does the compiler open for hosting?
+
+118
+00:06:19.914 --> 00:06:23.664
+Front of house, slash, hosting.rs:
+
+119
+00:06:23.594 --> 00:06:26.704
+a file in a folder named after its parent.
+
+120
+00:06:26.634 --> 00:06:30.704
+Or the older hosting, slash, mod.rs.
+
+121
+00:06:30.634 --> 00:06:33.464
+Put it at source, hosting.rs,
+
+122
+00:06:33.354 --> 00:06:36.651
+and it's error E0583 again.
+
+123
+00:06:36.527 --> 00:06:39.691
+And the calls in eat_at_restaurant don't change.
+
+124
+00:06:39.567 --> 00:06:41.264
+The tree is the same.
+
+125
+00:06:41.767 --> 00:06:46.157
+Rust also accepts that older layout, with a mod.rs file
+
+126
+00:06:46.087 --> 00:06:47.837
+in each module's folder.
+
+127
+00:06:48.007 --> 00:06:51.277
+Mixing the styles across different modules is allowed,
+
+128
+00:06:51.247 --> 00:06:52.397
+but confusing.
+
+129
+00:06:52.807 --> 00:06:55.917
+Using both for the same module is an error:
+
+130
+00:06:55.847 --> 00:07:00.597
+E0761, file for module hosting found at both.
+
+131
+00:07:00.727 --> 00:07:03.277
+And the older style has a downside:
+
+132
+00:07:03.207 --> 00:07:07.277
+a project fills with files all named mod.rs,
+
+133
+00:07:07.207 --> 00:07:09.197
+and with several open in an editor,
+
+134
+00:07:09.127 --> 00:07:10.717
+they're hard to tell apart.
+
+135
+00:07:12.633 --> 00:07:15.023
+Use makes a shortcut in one scope.
+
+136
+00:07:15.273 --> 00:07:17.423
+Pub use makes a public one.
+
+137
+00:07:17.513 --> 00:07:21.503
+External crates come in through Cargo.toml and use,
+
+138
+00:07:21.393 --> 00:07:23.743
+and the standard library is already there.
+
+139
+00:07:23.833 --> 00:07:26.783
+Nested paths and globs shorten the list.
+
+140
+00:07:26.873 --> 00:07:30.383
+And files follow the tree: however you arrange them,
+
+141
+00:07:30.273 --> 00:07:32.143
+the tree stays the same.
+
+142
+00:07:32.313 --> 00:07:36.303
+Use is a local shortcut, pub use is a public one,
+
+143
+00:07:36.233 --> 00:07:38.223
+and files follow the tree.
+

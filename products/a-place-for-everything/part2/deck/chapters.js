@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"use makes a shortcut","t":37.47},{"name":"Re-exporting with pub use","t":169.93},{"name":"External packages, and std","t":216.57},{"name":"Shorter use lists","t":262.47},{"name":"Modules in their own files","t":325.4},{"name":"Close","t":431.03}];
