@@ -1,0 +1,414 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.270
+A snapshot freezes a value for the proof.
+
+2
+00:00:03.400 --> 00:00:06.190
+But some proofs need a value that changes:
+
+3
+00:00:06.120 --> 00:00:08.750
+a counter, a log of what happened,
+
+4
+00:00:08.680 --> 00:00:11.750
+a permission handed from one function to the next.
+
+5
+00:00:11.880 --> 00:00:15.150
+Each call adds to it, and then passes it on.
+
+6
+00:00:15.320 --> 00:00:20.270
+That's ownership and borrowing, the parts of Rust a snapshot doesn't have.
+
+7
+00:00:20.360 --> 00:00:23.310
+A frozen value can't be handed on like this.
+
+8
+00:00:23.800 --> 00:00:24.910
+The ghost heap.
+
+9
+00:00:25.320 --> 00:00:27.070
+Ghost code in Creusot.
+
+10
+00:00:27.400 --> 00:00:31.150
+Real Rust, checked by the compiler, that never runs.
+
+11
+00:00:31.560 --> 00:00:35.310
+We'll open a ghost block, see the rules that keep it harmless,
+
+12
+00:00:35.240 --> 00:00:39.150
+meet the ghost type, and then the data ghost code works with.
+
+13
+00:00:41.033 --> 00:00:44.383
+Here a ghost block starts with the value fifty,
+
+14
+00:00:44.313 --> 00:00:46.463
+doubles it in a second ghost block,
+
+15
+00:00:46.393 --> 00:00:49.103
+and a proof assertion checks that it's a hundred.
+
+16
+00:00:49.273 --> 00:00:50.943
+What makes it ghost?
+
+17
+00:00:51.113 --> 00:00:55.703
+In the compiled program, every ghost block sits behind if false.
+
+18
+00:00:55.833 --> 00:00:58.863
+The compiler still type-checks it and borrow-checks it,
+
+19
+00:00:58.793 --> 00:01:00.103
+so it's real Rust.
+
+20
+00:01:00.153 --> 00:01:01.423
+It just never runs.
+
+21
+00:01:01.753 --> 00:01:04.143
+And the block's value comes back wrapped,
+
+22
+00:01:04.073 --> 00:01:05.663
+as a Ghost<T>.
+
+23
+00:01:06.167 --> 00:01:09.997
+A ghost block may only call functions marked #[check(ghost)].
+
+24
+00:01:10.407 --> 00:01:14.477
+add_one is ordinary code with a contract and that marking,
+
+25
+00:01:14.407 --> 00:01:16.317
+so a real program can run it,
+
+26
+00:01:16.247 --> 00:01:18.077
+and ghost code can call it too.
+
+27
+00:01:18.407 --> 00:01:21.837
+A function that's only marked to terminate isn't enough.
+
+28
+00:01:21.927 --> 00:01:24.557
+Calling it from a ghost block is an error.
+
+29
+00:01:26.467 --> 00:01:29.897
+Every rule for ghost code comes from one principle.
+
+30
+00:01:30.067 --> 00:01:34.817
+Delete every ghost block, and the program must behave exactly the same.
+
+31
+00:01:35.027 --> 00:01:39.577
+So ghost code must terminate: a ghost loop that never ended would
+
+32
+00:01:39.547 --> 00:01:42.257
+hang the version of the program the proof is about.
+
+33
+00:01:42.387 --> 00:01:45.097
+It may call only ghost functions.
+
+34
+00:01:45.027 --> 00:01:48.137
+It may read real data only by copying it,
+
+35
+00:01:48.067 --> 00:01:51.817
+since taking a real value would move it away from the program.
+
+36
+00:01:51.707 --> 00:01:54.537
+And it may write only ghost data.
+
+37
+00:01:54.547 --> 00:01:58.617
+Writing a real variable, or jumping out with return or break,
+
+38
+00:01:58.587 --> 00:02:00.777
+would change what the program does.
+
+39
+00:02:01.267 --> 00:02:05.497
+A ghost block takes v, a vector of i32s.
+
+40
+00:02:05.747 --> 00:02:06.937
+Is that accepted?
+
+41
+00:02:10.828 --> 00:02:11.938
+It isn't.
+
+42
+00:02:11.828 --> 00:02:14.978
+A vector isn't copy, so this would move it out of the
+
+43
+00:02:14.908 --> 00:02:16.378
+real program.
+
+44
+00:02:16.268 --> 00:02:18.018
+Creusot rejects it.
+
+45
+00:02:19.933 --> 00:02:23.363
+A Ghost<T> holds a T in a second heap that
+
+46
+00:02:23.293 --> 00:02:25.043
+only ghost code can reach.
+
+47
+00:02:25.453 --> 00:02:28.883
+From the real program, it's a value of size zero.
+
+48
+00:02:29.053 --> 00:02:32.803
+Ordinary code may hold one, pass it to a function and return
+
+49
+00:02:32.733 --> 00:02:36.283
+it, but never look inside, and never make one.
+
+50
+00:02:36.493 --> 00:02:40.003
+Ordinary code writes *g = 3,
+
+51
+00:02:39.893 --> 00:02:41.923
+on a Ghost<i32>.
+
+52
+00:02:42.253 --> 00:02:43.363
+Is that accepted?
+
+53
+00:02:47.257 --> 00:02:52.967
+That's rejected too: a dereference of a ghost variable in program context.
+
+54
+00:02:52.857 --> 00:02:55.847
+Creating one, or taking its contents out,
+
+55
+00:02:55.737 --> 00:02:57.927
+is refused the same way.
+
+56
+00:02:57.817 --> 00:03:01.647
+Only ghost code goes up there, and from there the view of
+
+57
+00:03:01.697 --> 00:03:03.407
+g reads its value.
+
+58
+00:03:03.900 --> 00:03:06.050
+A ghost value can be a permission.
+
+59
+00:03:06.380 --> 00:03:09.570
+Making a PCell also hands back a ghost Perm.
+
+60
+00:03:09.900 --> 00:03:12.290
+To read the cell, you show the Perm,
+
+61
+00:03:12.220 --> 00:03:12.850
+shared.
+
+62
+00:03:13.100 --> 00:03:15.970
+To write it, you hand over the Perm itself,
+
+63
+00:03:15.900 --> 00:03:17.650
+as a borrow you can write through.
+
+64
+00:03:17.980 --> 00:03:21.570
+One writable Perm at a time means one writer at a time.
+
+65
+00:03:21.820 --> 00:03:25.170
+The borrow checker enforces that, and it costs nothing,
+
+66
+00:03:25.140 --> 00:03:28.130
+because the Perm doesn't exist when the program runs.
+
+67
+00:03:30.033 --> 00:03:32.783
+Why not just use a vector in ghost code?
+
+68
+00:03:32.913 --> 00:03:36.423
+A vector lives in real memory, so its length can never pass
+
+69
+00:03:36.353 --> 00:03:37.543
+usize::MAX.
+
+70
+00:03:37.633 --> 00:03:40.103
+A ghost vector would have no such limit.
+
+71
+00:03:40.193 --> 00:03:43.063
+Push past the edge, and a proof could show the length is
+
+72
+00:03:42.993 --> 00:03:46.023
+at most usize::MAX, and also more than it.
+
+73
+00:03:46.353 --> 00:03:49.863
+So pushing onto a vector isn't a ghost function at all.
+
+74
+00:03:50.367 --> 00:03:53.877
+Ghost code uses the mathematical structures instead:
+
+75
+00:03:53.807 --> 00:03:57.077
+sequences, finite maps and finite sets.
+
+76
+00:03:57.487 --> 00:04:00.037
+A ghost sequence grows with push_back,
+
+77
+00:03:59.967 --> 00:04:02.837
+like a vector, but it's the sequence itself,
+
+78
+00:04:02.767 --> 00:04:05.317
+with no size limit and no view needed.
+
+79
+00:04:05.567 --> 00:04:07.557
+Its length is just len.
+
+80
+00:04:08.047 --> 00:04:10.117
+At this version the names are plain.
+
+81
+00:04:10.127 --> 00:04:12.757
+There's no push_ghost or len_ghost:
+
+82
+00:04:12.687 --> 00:04:15.557
+the ghost methods are push_back and len.
+
+83
+00:04:16.067 --> 00:04:19.657
+Inside a ghost block, can you push onto a vector?
+
+84
+00:04:23.538 --> 00:04:25.208
+Not at this version.
+
+85
+00:04:25.178 --> 00:04:28.208
+Pushing onto a vector isn't a ghost function.
+
+86
+00:04:28.098 --> 00:04:31.448
+A ghost sequence and push_back take its place.
+
+87
+00:04:31.933 --> 00:04:35.763
+In ghost code you can use mathematical integers directly,
+
+88
+00:04:35.693 --> 00:04:39.283
+with the int suffix: 2int, 3int.
+
+89
+00:04:39.453 --> 00:04:43.683
+They never overflow, so the arithmetic is the arithmetic of the proof.
+
+90
+00:04:44.093 --> 00:04:47.363
+Ghost lengths and indices are integers like these.
+
+91
+00:04:47.533 --> 00:04:50.403
+And a ghost loop is allowed, as long as it carries a
+
+92
+00:04:50.493 --> 00:04:52.643
+variant, because it must end.
+
+93
+00:04:54.533 --> 00:04:57.643
+So: a ghost block is real Rust,
+
+94
+00:04:57.653 --> 00:04:59.963
+checked by the compiler, and never run.
+
+95
+00:05:00.293 --> 00:05:03.483
+It must terminate, call only ghost functions,
+
+96
+00:05:03.413 --> 00:05:06.683
+read only copies, and write only ghost data.
+
+97
+00:05:07.093 --> 00:05:09.883
+A Ghost<T> lives in the ghost heap,
+
+98
+00:05:09.853 --> 00:05:13.243
+where ordinary code can pass it on but never open it.
+
+99
+00:05:13.333 --> 00:05:16.283
+And ghost code works with sequences, maps,
+
+100
+00:05:16.333 --> 00:05:18.603
+sets and integers with no limit.
+
+101
+00:05:18.693 --> 00:05:20.203
+Snapshots remember.
+
+102
+00:05:20.613 --> 00:05:23.963
+Ghost code computes, with all of Rust's rules,
+
+103
+00:05:23.893 --> 00:05:25.803
+and then it disappears.
+

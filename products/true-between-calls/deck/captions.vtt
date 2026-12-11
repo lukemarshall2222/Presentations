@@ -1,0 +1,478 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.510
+Here is a struct with two numbers,
+
+2
+00:00:02.440 --> 00:00:03.550
+a and b.
+
+3
+00:00:04.040 --> 00:00:07.950
+Rust's type says any two i32s will do:
+
+4
+00:00:07.880 --> 00:00:11.790
+three and seven, four and nine, minus two and zero.
+
+5
+00:00:11.960 --> 00:00:14.750
+But suppose the type means something more:
+
+6
+00:00:14.680 --> 00:00:17.230
+a and b always add up to ten.
+
+7
+00:00:17.400 --> 00:00:19.950
+Nothing in Rust's type can say that.
+
+8
+00:00:19.920 --> 00:00:22.430
+Every other pair is a value Rust allows,
+
+9
+00:00:22.320 --> 00:00:23.790
+and the meaning doesn't.
+
+10
+00:00:24.300 --> 00:00:27.650
+Creusot can say it, with a type invariant:
+
+11
+00:00:27.540 --> 00:00:31.250
+a rule attached to a type, and kept true for every value
+
+12
+00:00:31.180 --> 00:00:33.250
+that crosses a function boundary.
+
+13
+00:00:33.260 --> 00:00:35.010
+True between calls.
+
+14
+00:00:35.100 --> 00:00:37.490
+How you define one, where it's checked,
+
+15
+00:00:37.420 --> 00:00:39.330
+and what borrows change.
+
+16
+00:00:41.233 --> 00:00:44.503
+You define one by implementing a single trait,
+
+17
+00:00:44.433 --> 00:00:47.063
+Invariant, with one logic function.
+
+18
+00:00:47.393 --> 00:00:49.943
+It returns what must always hold.
+
+19
+00:00:50.033 --> 00:00:53.703
+Here: a plus b, as mathematical integers,
+
+20
+00:00:53.633 --> 00:00:54.663
+equals ten.
+
+21
+00:00:55.153 --> 00:00:58.903
+Mark the function open if code outside the module should know what
+
+22
+00:00:58.833 --> 00:01:00.103
+the rule says.
+
+23
+00:01:00.193 --> 00:01:03.623
+Without open, other modules know there is an invariant,
+
+24
+00:01:03.553 --> 00:01:04.983
+but not what it is.
+
+25
+00:01:05.073 --> 00:01:08.903
+In a spec, you refer to it as the invariant of x.
+
+26
+00:01:08.993 --> 00:01:11.943
+That works for any type, even one with no rule of its
+
+27
+00:01:11.873 --> 00:01:12.343
+own.
+
+28
+00:01:12.673 --> 00:01:15.543
+For an i32, it's simply true.
+
+29
+00:01:17.433 --> 00:01:21.023
+Creusot enforces the rule at every function boundary.
+
+30
+00:01:21.193 --> 00:01:24.863
+Picture each function as a room, with an airlock at each end.
+
+31
+00:01:25.273 --> 00:01:28.143
+Every argument comes in through the first airlock,
+
+32
+00:01:28.073 --> 00:01:32.383
+and there its invariant is assumed: the function may rely on it.
+
+33
+00:01:32.873 --> 00:01:35.383
+Inside the room, nothing is checked.
+
+34
+00:01:35.513 --> 00:01:38.143
+Every result leaves through the second airlock,
+
+35
+00:01:38.073 --> 00:01:40.463
+and there its invariant must be proved.
+
+36
+00:01:40.873 --> 00:01:44.063
+A constructor is the one place the rule has to be earned
+
+37
+00:01:43.993 --> 00:01:44.863
+from nothing.
+
+38
+00:01:45.353 --> 00:01:49.583
+NonZeroU32's new needs n above zero,
+
+39
+00:01:49.513 --> 00:01:52.383
+or the value it builds would fail the exit check.
+
+40
+00:01:52.900 --> 00:01:55.130
+Here is add, on the same type.
+
+41
+00:01:55.460 --> 00:01:58.890
+Its contract only asks that the sum fits in a u thirty
+
+42
+00:01:58.820 --> 00:01:59.290
+two.
+
+43
+00:01:59.620 --> 00:02:01.610
+It says nothing about zero.
+
+44
+00:02:01.780 --> 00:02:04.490
+Can it prove that its result is non-zero?
+
+45
+00:02:08.364 --> 00:02:09.634
+It can.
+
+46
+00:02:09.564 --> 00:02:12.154
+Both arguments came in through the airlock,
+
+47
+00:02:12.044 --> 00:02:15.194
+so both are assumed to be above zero.
+
+48
+00:02:15.084 --> 00:02:19.101
+Their sum can't overflow, so it's above zero too,
+
+49
+00:02:18.977 --> 00:02:21.074
+and the exit check passes.
+
+50
+00:02:21.567 --> 00:02:25.037
+Inside the room, the rule is yours to break.
+
+51
+00:02:25.167 --> 00:02:28.317
+This example comes with Creusot's own library.
+
+52
+00:02:28.527 --> 00:02:31.597
+x arrives valid: three and seven.
+
+53
+00:02:31.727 --> 00:02:34.797
+Set a to five, and the sum is twelve.
+
+54
+00:02:34.927 --> 00:02:38.117
+For a moment x is invalid, and that's allowed.
+
+55
+00:02:38.447 --> 00:02:41.517
+Set b to five, and the sum is ten again.
+
+56
+00:02:41.647 --> 00:02:44.517
+By the time x leaves through the exit airlock,
+
+57
+00:02:44.447 --> 00:02:45.637
+the rule holds.
+
+58
+00:02:45.967 --> 00:02:49.237
+An invariant is a promise about what leaves,
+
+59
+00:02:49.167 --> 00:02:51.157
+not about everything in between.
+
+60
+00:02:53.067 --> 00:02:55.697
+Borrows you can write through need more care.
+
+61
+00:02:56.027 --> 00:03:00.897
+Here, r borrows s, and the two fields are swapped through r.
+
+62
+00:03:01.307 --> 00:03:04.817
+Such a borrow has a current value and a final value,
+
+63
+00:03:04.707 --> 00:03:06.217
+the value it ends with.
+
+64
+00:03:06.347 --> 00:03:10.177
+Creusot checks the invariant once, when the borrow ends,
+
+65
+00:03:10.107 --> 00:03:13.257
+so from the start it may assume the final value will be
+
+66
+00:03:13.147 --> 00:03:13.777
+valid.
+
+67
+00:03:14.107 --> 00:03:17.457
+In between, the fields pass through seven and seven,
+
+68
+00:03:17.387 --> 00:03:18.417
+which is fourteen.
+
+69
+00:03:18.747 --> 00:03:20.257
+That's fine inside.
+
+70
+00:03:20.347 --> 00:03:22.977
+When the borrow ends, the check runs:
+
+71
+00:03:22.907 --> 00:03:26.777
+seven and three is ten, and s is valid afterwards.
+
+72
+00:03:26.907 --> 00:03:31.297
+This version is corrected: the field is assigned as r dot a,
+
+73
+00:03:31.227 --> 00:03:33.777
+and the value checked at the end is s.
+
+74
+00:03:34.267 --> 00:03:37.457
+Now a function that hands out a borrow of a field.
+
+75
+00:03:37.867 --> 00:03:40.817
+inner_mut returns a borrow you can write through,
+
+76
+00:03:40.787 --> 00:03:43.457
+pointing straight at a NonZero's number.
+
+77
+00:03:43.627 --> 00:03:44.817
+Can it be proved?
+
+78
+00:03:48.713 --> 00:03:50.063
+It can't.
+
+79
+00:03:49.993 --> 00:03:53.623
+Whoever holds that borrow can write zero into the field,
+
+80
+00:03:53.513 --> 00:03:56.823
+so the NonZero's final value might not be valid,
+
+81
+00:03:56.713 --> 00:03:59.383
+and this test is expected to fail.
+
+82
+00:03:59.273 --> 00:04:02.783
+A type with an invariant shouldn't hand out the fields its rule
+
+83
+00:04:02.873 --> 00:04:04.023
+depends on.
+
+84
+00:04:03.913 --> 00:04:07.103
+Offer methods that keep the rule true instead.
+
+85
+00:04:09.000 --> 00:04:12.270
+Many types get an invariant without writing one:
+
+86
+00:04:12.200 --> 00:04:14.030
+they inherit their parts'.
+
+87
+00:04:14.200 --> 00:04:17.150
+A pair is valid if both halves are.
+
+88
+00:04:17.040 --> 00:04:20.190
+A vector is valid if every element is.
+
+89
+00:04:20.120 --> 00:04:23.470
+A borrow you can write through is valid if both its current
+
+90
+00:04:23.400 --> 00:04:25.350
+and its final values are.
+
+91
+00:04:25.480 --> 00:04:29.790
+A raw pointer carries nothing: the invariant doesn't follow it.
+
+92
+00:04:29.720 --> 00:04:33.070
+And a type with no rule, and no parts that have one,
+
+93
+00:04:33.040 --> 00:04:35.790
+gets the trivial invariant: true.
+
+94
+00:04:37.700 --> 00:04:41.130
+One kind of function gets no invariants at all:
+
+95
+00:04:41.060 --> 00:04:42.450
+logic functions.
+
+96
+00:04:42.580 --> 00:04:45.850
+Program code only ever sees valid values,
+
+97
+00:04:45.860 --> 00:04:48.650
+because every value came through an airlock.
+
+98
+00:04:48.540 --> 00:04:51.930
+A logic function can be applied to any value of the type,
+
+99
+00:04:51.860 --> 00:04:53.530
+valid or not.
+
+100
+00:04:53.460 --> 00:04:57.290
+So this logic function on a SumTo10 promises that a
+
+101
+00:04:57.220 --> 00:04:59.210
+plus b is ten.
+
+102
+00:04:59.140 --> 00:05:00.170
+Provable?
+
+103
+00:05:04.058 --> 00:05:05.408
+It isn't.
+
+104
+00:05:05.338 --> 00:05:08.968
+The same function written as program code is provable,
+
+105
+00:05:08.858 --> 00:05:11.768
+because there the invariant is assumed.
+
+106
+00:05:11.658 --> 00:05:13.928
+If a logic function needs the rule,
+
+107
+00:05:13.818 --> 00:05:16.688
+it asks for it, with a precondition.
+
+108
+00:05:18.600 --> 00:05:21.950
+So: define the rule with one logic function,
+
+109
+00:05:21.880 --> 00:05:23.910
+and mark it open to share it.
+
+110
+00:05:24.040 --> 00:05:27.710
+It's assumed for every argument, and proved for every result.
+
+111
+00:05:28.120 --> 00:05:30.350
+You may break it inside a function,
+
+112
+00:05:30.280 --> 00:05:32.750
+as long as it's restored before anyone looks.
+
+113
+00:05:33.160 --> 00:05:36.750
+Borrows are checked when they end, which is why their final value
+
+114
+00:05:36.680 --> 00:05:37.710
+can be assumed.
+
+115
+00:05:38.040 --> 00:05:40.670
+Types inherit the rules of their parts,
+
+116
+00:05:40.600 --> 00:05:42.710
+and logic functions get none.
+
+117
+00:05:42.840 --> 00:05:46.590
+A type invariant is a promise kept at every door:
+
+118
+00:05:46.520 --> 00:05:50.470
+you can rearrange the room, but tidy it before anyone walks in.
+
+119
+00:05:50.600 --> 00:05:52.510
+True between calls.
+

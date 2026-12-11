@@ -1,0 +1,486 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.270
+Here is a logic function that promises false.
+
+2
+00:00:03.320 --> 00:00:08.150
+Its proof looks easy: falso returns whatever falso returns.
+
+3
+00:00:08.280 --> 00:00:11.070
+So every call hands off to another call,
+
+4
+00:00:11.000 --> 00:00:12.990
+and nothing ever comes back.
+
+5
+00:00:13.160 --> 00:00:16.670
+If a definition like that counted, it would prove false,
+
+6
+00:00:16.560 --> 00:00:19.070
+and then every proof would be worthless.
+
+7
+00:00:19.567 --> 00:00:23.317
+So before Creusot proves anything about a definition,
+
+8
+00:00:23.247 --> 00:00:27.237
+it asks one question: does every call come back?
+
+9
+00:00:27.887 --> 00:00:29.637
+Termination in Creusot.
+
+10
+00:00:29.967 --> 00:00:32.437
+Why it matters, how you show it,
+
+11
+00:00:32.367 --> 00:00:35.477
+what's forbidden, and what traits make harder.
+
+12
+00:00:37.367 --> 00:00:39.997
+Three kinds of code, three rules.
+
+13
+00:00:40.167 --> 00:00:45.957
+Logic functions must terminate, or a definition like falso could prove anything.
+
+14
+00:00:46.167 --> 00:00:50.157
+Ghost code must terminate too: it's erased from the build,
+
+15
+00:00:50.047 --> 00:00:53.477
+and erasing it must never change what the program does.
+
+16
+00:00:53.607 --> 00:00:57.197
+A ghost loop that never ended would do exactly that.
+
+17
+00:00:57.527 --> 00:00:59.917
+Ordinary code is your choice.
+
+18
+00:00:59.847 --> 00:01:03.517
+By default, a proof says: if this function returns,
+
+19
+00:01:03.447 --> 00:01:05.317
+its result is right.
+
+20
+00:01:05.287 --> 00:01:07.277
+That's partial correctness.
+
+21
+00:01:07.367 --> 00:01:10.477
+Add check terminates, and the proof says more:
+
+22
+00:01:10.407 --> 00:01:13.637
+it returns, and its result is right.
+
+23
+00:01:13.607 --> 00:01:15.357
+That's total correctness.
+
+24
+00:01:17.267 --> 00:01:19.337
+Here's the price of that "if".
+
+25
+00:01:19.827 --> 00:01:23.537
+This function loops forever, then would return one.
+
+26
+00:01:23.667 --> 00:01:26.297
+Its contract says the result is forty-two.
+
+27
+00:01:26.707 --> 00:01:28.777
+Does it verify, by default?
+
+28
+00:01:32.653 --> 00:01:33.923
+It does.
+
+29
+00:01:33.853 --> 00:01:36.883
+It never returns, so "if it returns,
+
+30
+00:01:36.773 --> 00:01:39.723
+the result is forty-two" is true.
+
+31
+00:01:39.613 --> 00:01:43.723
+Partial correctness can't tell this function from a correct one.
+
+32
+00:01:43.613 --> 00:01:48.323
+Add check terminates, and Creusot rejects it before any proof:
+
+33
+00:01:48.253 --> 00:01:52.163
+a terminating function can't contain a loop without a variant.
+
+34
+00:01:52.667 --> 00:01:56.497
+A function marked check terminates must follow three rules.
+
+35
+00:01:56.907 --> 00:02:00.097
+It can't call a function that isn't marked to terminate.
+
+36
+00:02:00.187 --> 00:02:02.417
+It can't recurse without a variant.
+
+37
+00:02:02.667 --> 00:02:04.737
+And it can't loop without one either.
+
+38
+00:02:05.387 --> 00:02:08.657
+Give f a variant, x, and it's accepted.
+
+39
+00:02:09.067 --> 00:02:12.577
+x gets smaller with every call, and the provers check that it
+
+40
+00:02:12.507 --> 00:02:13.217
+does.
+
+41
+00:02:13.700 --> 00:02:18.090
+Mutual recursion is different: f1 calls f2,
+
+42
+00:02:18.020 --> 00:02:22.370
+f2 calls f3, and f3 calls f1 again.
+
+43
+00:02:22.500 --> 00:02:26.090
+Creusot rejects it outright, even when it would end,
+
+44
+00:02:26.020 --> 00:02:28.010
+and it shows you the whole cycle,
+
+45
+00:02:27.940 --> 00:02:29.690
+one call at a time.
+
+46
+00:02:29.620 --> 00:02:32.170
+Mutual recursion isn't supported yet.
+
+47
+00:02:34.067 --> 00:02:37.377
+A variant is anything that can't go down forever.
+
+48
+00:02:37.507 --> 00:02:42.057
+A u32 can't: each call takes it one step lower,
+
+49
+00:02:41.947 --> 00:02:44.537
+and at zero there's nowhere left to go.
+
+50
+00:02:44.707 --> 00:02:47.657
+A mathematical integer could go down forever,
+
+51
+00:02:47.587 --> 00:02:51.017
+so it only counts while it stays at zero or above.
+
+52
+00:02:50.947 --> 00:02:54.217
+A pair counts as smaller when its first part drops,
+
+53
+00:02:54.187 --> 00:02:57.497
+or when the first part stays and the second drops.
+
+54
+00:02:57.427 --> 00:02:59.737
+That's the shape of most nested loops.
+
+55
+00:03:00.233 --> 00:03:04.223
+And when a function ends for reasons Creusot can't follow,
+
+56
+00:03:04.153 --> 00:03:08.463
+there's trusted terminates: trust me, this one returns.
+
+57
+00:03:08.553 --> 00:03:11.583
+It isn't checked, so it's your responsibility.
+
+58
+00:03:11.513 --> 00:03:14.143
+But terminating code is allowed to call it.
+
+59
+00:03:16.033 --> 00:03:20.663
+To find recursion, Creusot draws every definition as a dot,
+
+60
+00:03:20.593 --> 00:03:24.423
+and every mention of one definition in another as an arrow.
+
+61
+00:03:24.593 --> 00:03:27.223
+A dot with no loop through it is fine,
+
+62
+00:03:27.153 --> 00:03:29.143
+as long as what it points to is fine.
+
+63
+00:03:29.633 --> 00:03:32.423
+A loop of arrows is a recursive group,
+
+64
+00:03:32.353 --> 00:03:35.223
+and what happens next depends on what's in it.
+
+65
+00:03:35.393 --> 00:03:37.783
+Functions in a group need variants.
+
+66
+00:03:37.873 --> 00:03:40.743
+Types in a group have to pass a different test.
+
+67
+00:03:42.633 --> 00:03:45.663
+Peano is a recursive type that's fine:
+
+68
+00:03:45.633 --> 00:03:49.103
+each successor holds a smaller Peano, down to Zero,
+
+69
+00:03:49.033 --> 00:03:50.383
+like a list.
+
+70
+00:03:50.313 --> 00:03:52.063
+L is different.
+
+71
+00:03:52.033 --> 00:03:55.823
+An L contains a function whose input is another L.
+
+72
+00:03:55.753 --> 00:03:57.903
+So you can feed an L to itself,
+
+73
+00:03:57.833 --> 00:04:01.743
+and build a contradiction without writing any recursion at all.
+
+74
+00:04:01.713 --> 00:04:03.903
+Does Creusot accept the type L?
+
+75
+00:04:07.789 --> 00:04:11.299
+It rejects it as an illegal recursive type:
+
+76
+00:04:11.229 --> 00:04:15.619
+L occurs under Mapping, in the one place that isn't allowed.
+
+77
+00:04:16.133 --> 00:04:19.403
+A recursive type may appear only as contents,
+
+78
+00:04:19.333 --> 00:04:21.563
+never as the input of a function.
+
+79
+00:04:21.733 --> 00:04:24.283
+Mapping is marked positive in its result,
+
+80
+00:04:24.213 --> 00:04:26.923
+but not in its argument, and in L,
+
+81
+00:04:26.853 --> 00:04:29.083
+the L is the argument.
+
+82
+00:04:29.333 --> 00:04:32.603
+This list, written as a struct, is accepted:
+
+83
+00:04:32.693 --> 00:04:34.763
+Option holds its contents directly.
+
+84
+00:04:35.253 --> 00:04:39.643
+For types Creusot can't see into, trusted positive says the same thing
+
+85
+00:04:39.533 --> 00:04:40.643
+as a promise.
+
+86
+00:04:40.693 --> 00:04:43.803
+Like every trusted annotation, it isn't checked.
+
+87
+00:04:44.300 --> 00:04:47.370
+The same danger comes in two more disguises.
+
+88
+00:04:47.500 --> 00:04:51.490
+A trait whose own method bound loops back to the trait itself
+
+89
+00:04:51.420 --> 00:04:53.890
+is an illegal recursive trait.
+
+90
+00:04:53.860 --> 00:04:56.930
+And an associated type that, once unfolded,
+
+91
+00:04:56.860 --> 00:05:00.450
+refers back to the type that uses it is an illegal recursive
+
+92
+00:05:00.700 --> 00:05:02.210
+associated type.
+
+93
+00:05:02.180 --> 00:05:04.610
+Both would let a proof of false slip in,
+
+94
+00:05:04.660 --> 00:05:06.210
+so both are rejected.
+
+95
+00:05:08.100 --> 00:05:11.530
+A generic function that calls a trait method is fine on its
+
+96
+00:05:11.460 --> 00:05:14.850
+own: which method it calls isn't known yet.
+
+97
+00:05:15.060 --> 00:05:17.770
+Now i32 implements the trait,
+
+98
+00:05:17.660 --> 00:05:20.490
+and its f calls g of i32.
+
+99
+00:05:20.900 --> 00:05:22.090
+Is that accepted?
+
+100
+00:05:25.968 --> 00:05:27.558
+It's rejected.
+
+101
+00:05:27.528 --> 00:05:30.558
+Once the type is filled in as i32,
+
+102
+00:05:30.448 --> 00:05:34.518
+g calls i32's f, which calls g again:
+
+103
+00:05:34.448 --> 00:05:37.798
+a cycle, reported as mutual recursion.
+
+104
+00:05:38.300 --> 00:05:42.770
+Across crates, Creusot can't read a dependency's function bodies.
+
+105
+00:05:42.860 --> 00:05:45.410
+So it assumes the check passed there,
+
+106
+00:05:45.340 --> 00:05:48.690
+and that a generic function with a trait bound might call every
+
+107
+00:05:48.620 --> 00:05:50.130
+method of that trait.
+
+108
+00:05:50.300 --> 00:05:54.130
+And inside an implementation, a method is checked with the bounds the
+
+109
+00:05:54.060 --> 00:05:55.090
+trait declared.
+
+110
+00:05:55.420 --> 00:05:59.570
+An extra where clause on the implementation can't make a self-call look
+
+111
+00:05:59.500 --> 00:06:00.290
+safe.
+
+112
+00:06:02.200 --> 00:06:06.590
+So: logic functions and ghost code must terminate.
+
+113
+00:06:06.760 --> 00:06:10.350
+Ordinary code proves "if it returns" by default,
+
+114
+00:06:10.320 --> 00:06:13.150
+and "it returns" with check terminates.
+
+115
+00:06:13.560 --> 00:06:16.710
+A variant is a value that can't shrink forever.
+
+116
+00:06:16.840 --> 00:06:19.790
+And Creusot forbids what it can't measure:
+
+117
+00:06:19.720 --> 00:06:23.790
+mutual recursion, and types and traits that refer to themselves the wrong
+
+118
+00:06:23.720 --> 00:06:24.510
+way.
+
+119
+00:06:24.680 --> 00:06:27.790
+A proof about a function is only as good as the promise
+
+120
+00:06:27.720 --> 00:06:29.310
+that the function comes back.
+
+121
+00:06:29.720 --> 00:06:31.550
+Every call comes back.
+
