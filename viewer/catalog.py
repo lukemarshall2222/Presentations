@@ -480,7 +480,7 @@ CATEGORIES: list[Category] = [
     # pl-readings: end
     Category(
         "rust-book", "The Rust Programming Language", "",
-        "Rust from the first install to modules: Cargo, a first program, the core language, ownership and borrowing, structs and methods, enums and pattern matching, and packages, crates and modules.",
+        "Rust from the first install to modules: Cargo, a first program, the core language, ownership and borrowing, structs and methods, enums and pattern matching, packages, crates and modules, common collections, and error handling.",
         [
             Chapter("ch1", "Chapter 1", "Getting started",
                     [V("one-command-away-video", "One Command Away", "rustup, Hello world with rustc, the anatomy of a program, and Cargo: new, build, run, check, release (rendered video)", "one-command-away/part1/remake")]),
@@ -503,6 +503,12 @@ CATEGORIES: list[Category] = [
             Chapter("ch7", "Chapter 7", "Packages, crates and modules",
                     [V("private-by-default", "Private by Default", "Packages and crates, the module tree, absolute and relative paths, privacy and pub, super, public structs and enums (rendered video, part 1 of 2)", "a-place-for-everything/part1"),
                      V("short-names-same-tree", "Short Names, Same Tree", "use and its scope, idiomatic paths, as, pub use, external crates and std, nested and glob imports, modules in their own files (rendered video, part 2 of 2)", "a-place-for-everything/part2")]),
+            Chapter("ch8", "Chapter 8", "Common collections",
+                    [V("room-to-grow", "Room to Grow", "Vectors: creating, updating, reading with indexing and get, iterating, enums for many kinds; String, its UTF-8 bytes, push_str, + and format! (rendered video, part 1 of 2)", "room-to-grow/part1"),
+                     V("not-by-index", "Not by Index", "Why strings refuse indexing: bytes, scalar values and grapheme clusters, slicing and iterating; hash maps, ownership of keys and values, and updating (rendered video, part 2 of 2)", "room-to-grow/part2")]),
+            Chapter("ch9", "Chapter 9", "Error handling",
+                    [V("crash-and-burn", "Crash and Burn", "Recoverable and unrecoverable errors, panic! and backtraces, reading past the end, Result, matching on different errors, unwrap and expect (rendered video, part 1 of 2)", "crash-and-burn/part1"),
+                     V("pass-it-up", "Pass It Up", "Propagating errors, the ? operator and where it works, main returning Result, when to panic, guidelines, and a type that checks itself (rendered video, part 2 of 2)", "crash-and-burn/part2")]),
         ],
     ),
     Category(

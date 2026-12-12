@@ -1,0 +1,622 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.030
+Errors are a fact of life in software.
+
+2
+00:00:03.160 --> 00:00:06.350
+Rust makes you acknowledge many of them before your code will even
+
+3
+00:00:06.520 --> 00:00:07.550
+compile.
+
+4
+00:00:07.480 --> 00:00:10.670
+You see where something can fail, and you say what happens when
+
+5
+00:00:10.600 --> 00:00:14.750
+it does, call by call, so it's dealt with before the program
+
+6
+00:00:14.760 --> 00:00:15.870
+ever ships.
+
+7
+00:00:16.367 --> 00:00:21.797
+Crash and burn: panic, result, and how to read what went wrong.
+
+8
+00:00:23.700 --> 00:00:26.010
+Errors come in two kinds.
+
+9
+00:00:26.020 --> 00:00:28.010
+Some you can recover from.
+
+10
+00:00:27.940 --> 00:00:30.570
+If a file isn't found, you tell the user,
+
+11
+00:00:30.500 --> 00:00:32.010
+and try again.
+
+12
+00:00:32.100 --> 00:00:35.610
+Others are symptoms of bugs, like reading past the end of an
+
+13
+00:00:35.540 --> 00:00:36.650
+array.
+
+14
+00:00:36.580 --> 00:00:40.090
+For those, the right thing is to stop at once.
+
+15
+00:00:40.600 --> 00:00:43.630
+Many languages handle both kinds the same way,
+
+16
+00:00:43.560 --> 00:00:46.350
+with exceptions: throw, and catch.
+
+17
+00:00:46.760 --> 00:00:48.670
+Rust has no exceptions.
+
+18
+00:00:49.000 --> 00:00:51.470
+For the recoverable kind it has a type,
+
+19
+00:00:51.560 --> 00:00:53.150
+Result<T, E>.
+
+20
+00:00:53.480 --> 00:00:56.990
+For the other, it has a macro that stops the program:
+
+21
+00:00:56.920 --> 00:00:57.790
+panic.
+
+22
+00:00:59.700 --> 00:01:02.490
+A panic happens in one of two ways.
+
+23
+00:01:02.580 --> 00:01:06.090
+Your code does something that panics, like reading past the end of
+
+24
+00:01:05.980 --> 00:01:10.330
+a vector, or you call the panic macro yourself.
+
+25
+00:01:10.300 --> 00:01:13.610
+Either way, by default, a panic prints a message,
+
+26
+00:01:13.580 --> 00:01:16.650
+unwinds, cleans up the stack, and quits.
+
+27
+00:01:17.167 --> 00:01:20.197
+Unwinding means walking back up the stack,
+
+28
+00:01:20.167 --> 00:01:22.517
+cleaning up each function's data on the way.
+
+29
+00:01:22.847 --> 00:01:24.517
+That's a lot of work.
+
+30
+00:01:24.687 --> 00:01:27.877
+The alternative is to abort: end at once,
+
+31
+00:01:27.807 --> 00:01:31.357
+with no cleanup, and leave the memory to the operating system.
+
+32
+00:01:31.487 --> 00:01:34.197
+If you need the smallest possible binary,
+
+33
+00:01:34.167 --> 00:01:36.677
+ask for that in Cargo.toml:
+
+34
+00:01:36.607 --> 00:01:39.797
+in the release profile, set panic to abort.
+
+35
+00:01:39.887 --> 00:01:42.397
+A release build then aborts on a panic.
+
+36
+00:01:42.447 --> 00:01:46.117
+The message still prints, but the process is ended by the abort
+
+37
+00:01:46.047 --> 00:01:49.477
+signal, instead of exiting with code one hundred and one.
+
+38
+00:01:49.967 --> 00:01:53.797
+Here's the smallest panic: a main that calls panic,
+
+39
+00:01:53.727 --> 00:01:55.997
+with the message crash and burn.
+
+40
+00:01:56.127 --> 00:01:58.837
+Run it, and it panics: the message,
+
+41
+00:01:58.767 --> 00:02:00.517
+then a note about backtraces.
+
+42
+00:02:00.927 --> 00:02:05.717
+src/main.rs, two, five, means line two,
+
+43
+00:02:05.767 --> 00:02:08.757
+character five: exactly where the panic happened.
+
+44
+00:02:09.087 --> 00:02:13.317
+Today the first line also carries the thread's id in parentheses,
+
+45
+00:02:13.567 --> 00:02:15.877
+a number that will differ on your machine.
+
+46
+00:02:16.367 --> 00:02:18.997
+Here, the location is your own line.
+
+47
+00:02:19.327 --> 00:02:22.677
+But when a panic comes from code that your code called,
+
+48
+00:02:22.607 --> 00:02:25.717
+the location points into that code instead:
+
+49
+00:02:25.607 --> 00:02:27.877
+the line where the panic really is,
+
+50
+00:02:27.807 --> 00:02:29.957
+not the line of yours that led to it.
+
+51
+00:02:31.867 --> 00:02:34.817
+Here, v is a vector of three elements,
+
+52
+00:02:34.827 --> 00:02:39.617
+and we ask for v, ninety-nine: the hundredth element of a three-element
+
+53
+00:02:39.547 --> 00:02:40.177
+vector.
+
+54
+00:02:40.587 --> 00:02:43.217
+There's no right answer for indexing to return.
+
+55
+00:02:43.707 --> 00:02:47.537
+In C, reading past the end is undefined behaviour.
+
+56
+00:02:47.627 --> 00:02:50.017
+You get whatever happens to be in memory there,
+
+57
+00:02:49.947 --> 00:02:54.017
+a buffer overread, and an attacker who controls the index can read
+
+58
+00:02:54.027 --> 00:02:55.257
+data they shouldn't.
+
+59
+00:02:55.387 --> 00:02:57.297
+Rust stops instead.
+
+60
+00:02:57.800 --> 00:03:00.510
+It panics, with index out of bounds.
+
+61
+00:03:00.760 --> 00:03:04.430
+The length is three, but the index is ninety-nine.
+
+62
+00:03:04.360 --> 00:03:07.390
+The location is src/main.rs,
+
+63
+00:03:07.320 --> 00:03:09.550
+line four, where we index v.
+
+64
+00:03:09.880 --> 00:03:13.470
+And the note offers a backtrace: the list of every function that
+
+65
+00:03:13.400 --> 00:03:14.910
+was called to get here.
+
+66
+00:03:15.400 --> 00:03:18.350
+Set RUST_BACKTRACE to anything but zero,
+
+67
+00:03:18.280 --> 00:03:19.550
+and run it again.
+
+68
+00:03:19.720 --> 00:03:21.950
+The frames are listed from the top:
+
+69
+00:03:21.840 --> 00:03:24.830
+the functions your code called, then your code,
+
+70
+00:03:24.800 --> 00:03:26.110
+then whatever called it.
+
+71
+00:03:26.600 --> 00:03:29.630
+Read down from the top until you reach the first file you
+
+72
+00:03:29.560 --> 00:03:30.110
+wrote.
+
+73
+00:03:30.600 --> 00:03:34.510
+Backtraces need debug symbols, which a plain cargo run has.
+
+74
+00:03:35.000 --> 00:03:35.950
+Eight frames.
+
+75
+00:03:36.280 --> 00:03:37.470
+Which one is yours?
+
+76
+00:03:41.366 --> 00:03:43.756
+Read down from frame zero.
+
+77
+00:03:43.766 --> 00:03:46.876
+Frame six is our own main, at source,
+
+78
+00:03:46.806 --> 00:03:50.716
+main dot R-S, line four, column six.
+
+79
+00:03:50.766 --> 00:03:55.116
+Frames zero to five are standard library code that ours called.
+
+80
+00:03:55.126 --> 00:03:57.596
+Frame seven is what called main.
+
+81
+00:03:59.500 --> 00:04:01.890
+Most errors aren't worth stopping for.
+
+82
+00:04:02.300 --> 00:04:05.570
+Recall result: an enum with two variants.
+
+83
+00:04:05.820 --> 00:04:10.170
+Ok, holding a T, and err, holding an E.
+
+84
+00:04:10.300 --> 00:04:12.930
+T is the type of the value on success,
+
+85
+00:04:13.020 --> 00:04:14.130
+inside the Ok.
+
+86
+00:04:14.540 --> 00:04:17.170
+E is the type of the error on failure,
+
+87
+00:04:17.220 --> 00:04:18.450
+inside the err.
+
+88
+00:04:18.967 --> 00:04:22.077
+Opening a file is a classic failure.
+
+89
+00:04:22.007 --> 00:04:25.037
+The file might not exist, or we might not be allowed to
+
+90
+00:04:25.007 --> 00:04:28.477
+read it, and from inside the program there's no way to know
+
+91
+00:04:28.407 --> 00:04:29.837
+in advance.
+
+92
+00:04:29.807 --> 00:04:33.677
+So File::open returns a result: on success,
+
+93
+00:04:33.607 --> 00:04:36.957
+a file handle of type file; on failure,
+
+94
+00:04:36.887 --> 00:04:38.317
+an io::Error.
+
+95
+00:04:38.800 --> 00:04:41.030
+To use it, match on the result.
+
+96
+00:04:41.440 --> 00:04:44.870
+Ok and err need no result prefix,
+
+97
+00:04:44.840 --> 00:04:48.550
+because the prelude, the set of names every program starts with,
+
+98
+00:04:48.480 --> 00:04:49.750
+brings them into scope.
+
+99
+00:04:50.160 --> 00:04:53.990
+On Ok, the file handle comes out and is stored in greeting
+
+100
+00:04:53.920 --> 00:04:54.470
+file.
+
+101
+00:04:54.800 --> 00:04:57.350
+On err, this version panics.
+
+102
+00:04:57.440 --> 00:05:00.310
+With no hello.txt, it prints:
+
+103
+00:05:00.560 --> 00:05:03.430
+problem opening the file, then the error,
+
+104
+00:05:03.360 --> 00:05:04.710
+kind not found.
+
+105
+00:05:05.040 --> 00:05:09.350
+The location is line nine: the panic inside the err arm.
+
+106
+00:05:11.233 --> 00:05:14.303
+Different failures can deserve different answers.
+
+107
+00:05:14.433 --> 00:05:17.143
+error.kind() says why it failed,
+
+108
+00:05:17.073 --> 00:05:19.943
+as a value of the enum io::ErrorKind.
+
+109
+00:05:20.273 --> 00:05:23.263
+If the kind is not found, create the file.
+
+110
+00:05:23.393 --> 00:05:26.583
+File::create can fail too, so it gets a match of its
+
+111
+00:05:26.513 --> 00:05:26.983
+own.
+
+112
+00:05:27.393 --> 00:05:30.503
+For any other kind, such as permission denied,
+
+113
+00:05:30.433 --> 00:05:32.023
+panic as before.
+
+114
+00:05:32.533 --> 00:05:36.683
+There's no hello.txt, and you run this version.
+
+115
+00:05:36.773 --> 00:05:37.723
+What happens?
+
+116
+00:05:41.597 --> 00:05:46.147
+Here's the folder before: no hello.txt.
+
+117
+00:05:46.077 --> 00:05:47.107
+Run it.
+
+118
+00:05:47.117 --> 00:05:51.507
+File::open fails with not found, so the inner match creates the
+
+119
+00:05:51.437 --> 00:05:53.867
+file and hands back its handle.
+
+120
+00:05:53.757 --> 00:05:56.760
+No panic: the program finishes normally.
+
+121
+00:05:56.664 --> 00:06:00.387
+And afterwards, hello.txt exists.
+
+122
+00:06:00.900 --> 00:06:02.690
+That's a lot of match.
+
+123
+00:06:02.820 --> 00:06:05.930
+Result has methods that do the same with less.
+
+124
+00:06:06.020 --> 00:06:09.690
+Here it's unwrap_or_else, which takes a closure,
+
+125
+00:06:09.580 --> 00:06:13.690
+a small function written inline, and calls it only on err.
+
+126
+00:06:13.780 --> 00:06:16.410
+Same behaviour, and no match at all.
+
+127
+00:06:18.300 --> 00:06:21.170
+Unwrap is that first match in one call.
+
+128
+00:06:21.500 --> 00:06:25.730
+Ok gives you the value inside; err panics for you.
+
+129
+00:06:26.060 --> 00:06:28.850
+With no hello.txt, it prints:
+
+130
+00:06:29.180 --> 00:06:31.970
+called result unwrap on an err value,
+
+131
+00:06:31.900 --> 00:06:32.770
+then the error.
+
+132
+00:06:33.500 --> 00:06:36.610
+Now suppose hello.txt exists.
+
+133
+00:06:36.540 --> 00:06:39.570
+What does File::open, hello.txt,
+
+134
+00:06:39.500 --> 00:06:40.850
+dot unwrap, do?
+
+135
+00:06:44.658 --> 00:06:48.208
+It returns the file handle from inside the Ok,
+
+136
+00:06:48.098 --> 00:06:50.368
+and greeting_file holds it.
+
+137
+00:06:50.258 --> 00:06:52.968
+Unwrap only panics on an err.
+
+138
+00:06:53.467 --> 00:06:57.097
+Expect does the same, but you choose the message.
+
+139
+00:06:57.227 --> 00:07:01.617
+The string you pass, hello.txt should be included in this
+
+140
+00:07:01.547 --> 00:07:04.657
+project, becomes the start of the panic message,
+
+141
+00:07:04.587 --> 00:07:06.057
+followed by the error.
+
+142
+00:07:06.187 --> 00:07:09.377
+And the location, line five, column ten,
+
+143
+00:07:09.307 --> 00:07:10.817
+is the expect line.
+
+144
+00:07:11.300 --> 00:07:16.410
+In production code, most Rustaceans choose expect over unwrap,
+
+145
+00:07:16.340 --> 00:07:20.330
+and use the message to say why the operation should always succeed.
+
+146
+00:07:20.500 --> 00:07:22.970
+If that assumption ever turns out wrong,
+
+147
+00:07:22.900 --> 00:07:25.290
+the message tells you which one it was.
+
+148
+00:07:27.200 --> 00:07:28.870
+Two kinds of error.
+
+149
+00:07:28.960 --> 00:07:32.790
+For bugs, panic: it stops, says where,
+
+150
+00:07:32.720 --> 00:07:35.030
+and with a backtrace, how you got there.
+
+151
+00:07:35.520 --> 00:07:39.270
+For failures you can expect, result: match it,
+
+152
+00:07:39.200 --> 00:07:42.950
+by kind if you need to, or unwrap and expect,
+
+153
+00:07:42.920 --> 00:07:45.230
+when panicking really is the answer.
+
+154
+00:07:45.440 --> 00:07:48.390
+Panic for bugs, result for everything else,
+
+155
+00:07:48.320 --> 00:07:50.790
+and read the first frame that's yours.
+

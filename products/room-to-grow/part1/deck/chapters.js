@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"Making a vector","t":38.1},{"name":"Reading elements","t":96.63},{"name":"Walking a vector","t":229.17},{"name":"Many kinds in one vector","t":285.8},{"name":"A string is a collection too","t":349.47},{"name":"Growing a String","t":411.13},{"name":"Close","t":536.53}];

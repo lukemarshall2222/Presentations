@@ -1,0 +1,634 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:04.270
+In many languages, s at zero gives you the first character of
+
+2
+00:00:04.200 --> 00:00:05.390
+a string.
+
+3
+00:00:05.320 --> 00:00:10.270
+In Rust, let h be s one at zero doesn't compile,
+
+4
+00:00:10.200 --> 00:00:12.110
+and that isn't an oversight.
+
+5
+00:00:12.040 --> 00:00:17.230
+Rust refuses because "the character at position zero" has no single honest
+
+6
+00:00:17.320 --> 00:00:17.990
+answer.
+
+7
+00:00:18.120 --> 00:00:21.070
+Is it a byte, a char, or a letter?
+
+8
+00:00:21.240 --> 00:00:24.670
+This video is about why, and what to do instead.
+
+9
+00:00:25.167 --> 00:00:29.717
+Not by index: strings as bytes, and hash maps that find things
+
+10
+00:00:29.647 --> 00:00:30.597
+by key.
+
+11
+00:00:32.500 --> 00:00:34.170
+Here's what the compiler says.
+
+12
+00:00:34.580 --> 00:00:40.010
+Error E0277: the type str cannot be indexed
+
+13
+00:00:39.940 --> 00:00:40.810
+by integer.
+
+14
+00:00:41.300 --> 00:00:46.730
+Under the zero, its label reads: string indices are ranges of u-size.
+
+15
+00:00:47.060 --> 00:00:49.210
+You can index a string with a range,
+
+16
+00:00:49.140 --> 00:00:51.130
+but not with a single number.
+
+17
+00:00:51.300 --> 00:00:54.010
+Today's compiler adds more help after that,
+
+18
+00:00:53.980 --> 00:00:55.530
+which we'll leave aside.
+
+19
+00:00:57.433 --> 00:00:59.983
+Start with a plain word, hola.
+
+20
+00:01:00.153 --> 00:01:03.263
+Underneath, a String is a vector of bytes.
+
+21
+00:01:03.353 --> 00:01:07.743
+Hola is four bytes long: seventy-two, one eleven,
+
+22
+00:01:07.633 --> 00:01:09.823
+one oh eight, ninety-seven.
+
+23
+00:01:09.753 --> 00:01:13.263
+One byte per letter, because each of these letters fits in one
+
+24
+00:01:13.193 --> 00:01:15.023
+byte of UTF-8.
+
+25
+00:01:14.953 --> 00:01:17.583
+And len counts bytes: four.
+
+26
+00:01:18.100 --> 00:01:21.210
+Now the Russian greeting, zdrah-stvooy-tyeh.
+
+27
+00:01:21.540 --> 00:01:24.250
+It starts with the Cyrillic capital Ze,
+
+28
+00:01:24.180 --> 00:01:27.490
+not the digit three, and it has twelve letters.
+
+29
+00:01:27.620 --> 00:01:29.130
+What does len say?
+
+30
+00:01:33.016 --> 00:01:34.526
+Twenty-four.
+
+31
+00:01:34.456 --> 00:01:38.086
+Each of these letters takes two bytes in UTF-8,
+
+32
+00:01:37.976 --> 00:01:40.406
+so the letters start at bytes zero,
+
+33
+00:01:40.296 --> 00:01:44.006
+two, four, and so on, up to twenty-two.
+
+34
+00:01:43.896 --> 00:01:46.846
+A byte index doesn't line up with a letter.
+
+35
+00:01:47.333 --> 00:01:51.483
+So if hello at zero compiled, what would it return?
+
+36
+00:01:51.973 --> 00:01:54.923
+The first byte of Ze is two oh eight,
+
+37
+00:01:54.813 --> 00:01:57.403
+and the second is one fifty-one.
+
+38
+00:01:57.333 --> 00:01:59.643
+Two oh eight on its own isn't a letter.
+
+39
+00:01:59.973 --> 00:02:03.723
+Even for plain Latin text, hi at zero would give the byte
+
+40
+00:02:03.733 --> 00:02:05.923
+one oh four, not h.
+
+41
+00:02:06.133 --> 00:02:09.003
+Rather than hand back a number that looks like a letter and
+
+42
+00:02:08.933 --> 00:02:12.203
+isn't, Rust refuses to compile the code,
+
+43
+00:02:12.133 --> 00:02:14.203
+so the mistake shows up at once.
+
+44
+00:02:16.100 --> 00:02:20.010
+Rust can look at the Hindi word namaste in three ways.
+
+45
+00:02:20.100 --> 00:02:22.490
+As bytes, there are eighteen.
+
+46
+00:02:22.420 --> 00:02:25.450
+As chars, which are Unicode scalar values,
+
+47
+00:02:25.380 --> 00:02:26.650
+there are six.
+
+48
+00:02:26.580 --> 00:02:29.530
+But the fourth and the sixth are marks that combine with the
+
+49
+00:02:29.500 --> 00:02:32.170
+letter before them, and mean nothing alone.
+
+50
+00:02:32.340 --> 00:02:35.930
+As grapheme clusters, what a reader would call its letters,
+
+51
+00:02:35.860 --> 00:02:38.810
+there are three under today's Unicode rules.
+
+52
+00:02:38.780 --> 00:02:41.050
+Older tools split the last one in two,
+
+53
+00:02:40.940 --> 00:02:42.490
+and count four.
+
+54
+00:02:42.380 --> 00:02:44.650
+Rust gives you the bytes and the chars,
+
+55
+00:02:44.580 --> 00:02:46.330
+and your program chooses.
+
+56
+00:02:46.833 --> 00:02:48.023
+One more reason.
+
+57
+00:02:48.433 --> 00:02:52.983
+Indexing is expected to be instant, the same cost whatever the position.
+
+58
+00:02:53.313 --> 00:02:55.383
+A string can't promise that.
+
+59
+00:02:55.553 --> 00:02:58.583
+To find the sixth letter, Rust would have to walk from the
+
+60
+00:02:58.673 --> 00:03:02.103
+start, counting how many bytes each letter takes:
+
+61
+00:03:02.033 --> 00:03:04.503
+five steps, to reach byte ten.
+
+62
+00:03:06.400 --> 00:03:08.950
+If you really want a piece by position,
+
+63
+00:03:08.880 --> 00:03:13.590
+give a range of bytes: let s be a reference to hello,
+
+64
+00:03:13.520 --> 00:03:15.110
+zero dot dot four.
+
+65
+00:03:15.440 --> 00:03:19.510
+That's the first four bytes, which here is two whole letters:
+
+66
+00:03:19.520 --> 00:03:20.950
+Ze, De.
+
+67
+00:03:21.433 --> 00:03:24.583
+So what does hello, zero dot dot one,
+
+68
+00:03:24.473 --> 00:03:25.103
+do?
+
+69
+00:03:28.982 --> 00:03:33.492
+It cuts Ze in half, and the program panics when it runs:
+
+70
+00:03:33.382 --> 00:03:36.599
+end byte index one is not a char boundary;
+
+71
+00:03:36.475 --> 00:03:40.052
+it is inside Ze, bytes zero to two.
+
+72
+00:03:39.942 --> 00:03:43.452
+Ranges are powerful, and they can crash a program.
+
+73
+00:03:43.967 --> 00:03:46.437
+The safe way is to say which you mean.
+
+74
+00:03:46.767 --> 00:03:50.197
+Call chars, and you get chars: for Ze De,
+
+75
+00:03:50.207 --> 00:03:52.277
+that prints Ze, then De.
+
+76
+00:03:52.687 --> 00:03:55.317
+Call bytes, and you get the raw bytes:
+
+77
+00:03:55.247 --> 00:03:58.037
+two oh eight, one fifty-one, two oh eight,
+
+78
+00:03:57.927 --> 00:03:58.597
+one eighty.
+
+79
+00:03:59.007 --> 00:04:01.957
+Grapheme clusters aren't in the standard library;
+
+80
+00:04:01.887 --> 00:04:04.597
+crates on crates dot io provide them.
+
+81
+00:04:04.927 --> 00:04:08.837
+And for everyday work there are methods like contains and replace.
+
+82
+00:04:10.733 --> 00:04:13.203
+When you want to find a value by a key,
+
+83
+00:04:13.133 --> 00:04:15.963
+not by a position, use a hash map.
+
+84
+00:04:16.093 --> 00:04:19.683
+Hash map of K to V maps keys of type K to
+
+85
+00:04:19.613 --> 00:04:21.243
+values of type V.
+
+86
+00:04:21.373 --> 00:04:24.243
+Other languages call it a hash, a dictionary,
+
+87
+00:04:24.213 --> 00:04:25.763
+or an associative array.
+
+88
+00:04:26.173 --> 00:04:29.283
+In a game, each team's name could be the key,
+
+89
+00:04:29.213 --> 00:04:31.083
+and its score the value.
+
+90
+00:04:31.213 --> 00:04:34.163
+The hash map isn't brought into scope automatically,
+
+91
+00:04:34.093 --> 00:04:38.083
+so you write use, standard collections, hash map,
+
+92
+00:04:38.013 --> 00:04:39.763
+and there's no macro to build one.
+
+93
+00:04:40.173 --> 00:04:44.323
+Then insert Blue with ten, and Yellow with fifty.
+
+94
+00:04:44.253 --> 00:04:47.203
+Like a vector, it keeps its data on the heap,
+
+95
+00:04:47.133 --> 00:04:50.883
+all its keys share one type, and all its values another.
+
+96
+00:04:51.400 --> 00:04:53.710
+Get, with a reference to the team name,
+
+97
+00:04:53.800 --> 00:04:57.150
+returns an option of a reference to i32:
+
+98
+00:04:57.080 --> 00:04:58.910
+some, if the key is there.
+
+99
+00:04:59.400 --> 00:05:02.830
+Copied turns that into an Option<i32>,
+
+100
+00:05:02.760 --> 00:05:06.830
+and unwrap or zero gives zero when the key is missing.
+
+101
+00:05:07.240 --> 00:05:09.230
+For Blue, the score is ten.
+
+102
+00:05:09.480 --> 00:05:12.430
+For a team that isn't there, Red for example,
+
+103
+00:05:12.360 --> 00:05:13.150
+it's zero.
+
+104
+00:05:13.640 --> 00:05:17.310
+A for loop over a reference to scores visits every key and
+
+105
+00:05:17.240 --> 00:05:19.670
+value pair, in an arbitrary order.
+
+106
+00:05:19.800 --> 00:05:22.670
+In five runs, four printed Blue first,
+
+107
+00:05:22.600 --> 00:05:24.670
+and one printed Yellow first.
+
+108
+00:05:26.567 --> 00:05:30.397
+A value whose type is Copy, like an i32,
+
+109
+00:05:30.327 --> 00:05:32.037
+is copied into the map.
+
+110
+00:05:32.167 --> 00:05:35.517
+An owned value like a String is moved:
+
+111
+00:05:35.527 --> 00:05:39.277
+after map dot insert, field name, field value,
+
+112
+00:05:39.167 --> 00:05:40.637
+the map owns both.
+
+113
+00:05:41.047 --> 00:05:45.677
+Use field name afterwards, and it's error E zero three eight two:
+
+114
+00:05:45.727 --> 00:05:47.197
+borrow of moved value.
+
+115
+00:05:47.607 --> 00:05:51.917
+If you insert references instead, the values they point to must stay
+
+116
+00:05:51.847 --> 00:05:54.077
+valid for as long as the map does.
+
+117
+00:05:55.967 --> 00:05:58.517
+Each key holds one value at a time.
+
+118
+00:05:58.847 --> 00:06:02.597
+Insert Blue with ten, then Blue with twenty-five,
+
+119
+00:06:02.527 --> 00:06:05.077
+and the second value replaces the first.
+
+120
+00:06:05.167 --> 00:06:08.037
+The map prints Blue, twenty-five.
+
+121
+00:06:08.533 --> 00:06:12.523
+Entry asks about a key that may or may not be there,
+
+122
+00:06:12.413 --> 00:06:13.963
+and returns an entry.
+
+123
+00:06:14.133 --> 00:06:18.203
+Or insert puts a value in only if the key was absent,
+
+124
+00:06:18.133 --> 00:06:21.723
+and either way, it returns a mutable reference to the value now
+
+125
+00:06:21.613 --> 00:06:22.723
+in the map.
+
+126
+00:06:23.013 --> 00:06:24.843
+Start with Blue, ten.
+
+127
+00:06:25.173 --> 00:06:30.203
+Then entry Yellow, or insert fifty, and entry Blue,
+
+128
+00:06:30.133 --> 00:06:31.763
+or insert fifty.
+
+129
+00:06:31.893 --> 00:06:33.003
+What's in the map?
+
+130
+00:06:36.876 --> 00:06:41.586
+Yellow, fifty: Yellow was missing, so it went in.
+
+131
+00:06:41.516 --> 00:06:44.866
+And Blue, ten: Blue was already there,
+
+132
+00:06:44.796 --> 00:06:46.706
+so it kept its ten.
+
+133
+00:06:46.636 --> 00:06:49.026
+The order of the printout varies.
+
+134
+00:06:49.533 --> 00:06:52.323
+You can also update a value from its old one.
+
+135
+00:06:52.653 --> 00:06:56.083
+Count the words in hello world wonderful world.
+
+136
+00:06:56.333 --> 00:06:59.603
+For each word, map dot entry of the word,
+
+137
+00:06:59.573 --> 00:07:03.523
+or insert zero, gives a mutable reference to its count,
+
+138
+00:07:03.573 --> 00:07:09.123
+starting at zero, and count, dereferenced, plus-equals one adds one.
+
+139
+00:07:09.213 --> 00:07:11.603
+The second world brings its count to two.
+
+140
+00:07:11.853 --> 00:07:16.243
+The result: world two, hello one, wonderful one,
+
+141
+00:07:16.173 --> 00:07:18.403
+in whatever order a run prints them.
+
+142
+00:07:18.900 --> 00:07:22.090
+To place a key, a hash map runs it through a hashing
+
+143
+00:07:22.020 --> 00:07:22.970
+function.
+
+144
+00:07:23.140 --> 00:07:29.290
+Rust's default, SipHash, resists denial-of-service attacks that feed a table keys chosen
+
+145
+00:07:29.220 --> 00:07:30.290
+to collide.
+
+146
+00:07:30.420 --> 00:07:33.890
+It isn't the fastest, and that's a deliberate trade.
+
+147
+00:07:34.020 --> 00:07:37.370
+If profiling says it's too slow, you can plug in a different
+
+148
+00:07:37.300 --> 00:07:41.290
+hasher; crates on crates dot io provide many.
+
+149
+00:07:43.200 --> 00:07:47.270
+A string's bytes aren't its letters, so Rust won't index it.
+
+150
+00:07:47.600 --> 00:07:51.550
+Slice by a byte range, or ask for chars or bytes.
+
+151
+00:07:51.680 --> 00:07:54.070
+A hash map finds values by key.
+
+152
+00:07:54.320 --> 00:07:57.830
+It owns what you insert; insert overwrites,
+
+153
+00:07:57.760 --> 00:08:00.430
+and entry inserts only if absent.
+
+154
+00:08:00.720 --> 00:08:04.230
+Things to try next: the median and mode of a list of
+
+155
+00:08:04.160 --> 00:08:10.070
+numbers; Pig Latin, minding UTF-8; and a small text interface that files
+
+156
+00:08:10.000 --> 00:08:11.830
+employees into departments.
+
+157
+00:08:12.800 --> 00:08:16.710
+Bytes, not letters: slice by range, or iterate.
+
+158
+00:08:16.720 --> 00:08:19.030
+Look up by key: a hash map.
+

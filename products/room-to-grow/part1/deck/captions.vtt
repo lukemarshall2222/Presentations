@@ -1,0 +1,738 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.990
+Arrays and tuples have a fixed size,
+
+2
+00:00:02.920 --> 00:00:05.190
+known when the program is compiled.
+
+3
+00:00:05.320 --> 00:00:08.590
+But often you can't know in advance how many values there will
+
+4
+00:00:08.520 --> 00:00:12.310
+be: the lines of a file, the items in a basket.
+
+5
+00:00:12.440 --> 00:00:16.190
+For that, Rust's standard library has collections.
+
+6
+00:00:16.280 --> 00:00:19.630
+Their data lives on the heap, so they can grow and shrink
+
+7
+00:00:19.560 --> 00:00:21.190
+while the program runs.
+
+8
+00:00:21.320 --> 00:00:24.110
+The three you'll use most: the vector,
+
+9
+00:00:24.040 --> 00:00:25.830
+a list of values of one type,
+
+10
+00:00:25.720 --> 00:00:29.710
+side by side; the string, a collection of characters;
+
+11
+00:00:29.640 --> 00:00:32.990
+and the hash map, which pairs keys with values.
+
+12
+00:00:33.500 --> 00:00:34.690
+Room to grow.
+
+13
+00:00:35.100 --> 00:00:37.810
+Vectors, and strings that grow.
+
+14
+00:00:39.700 --> 00:00:42.730
+Let v, a Vec<i32>,
+
+15
+00:00:42.660 --> 00:00:43.770
+be Vec::new.
+
+16
+00:00:44.100 --> 00:00:45.930
+That makes an empty vector.
+
+17
+00:00:46.020 --> 00:00:48.090
+Its values will live on the heap,
+
+18
+00:00:48.020 --> 00:00:50.970
+and right now there are none: length zero,
+
+19
+00:00:51.140 --> 00:00:52.090
+capacity zero.
+
+20
+00:00:52.500 --> 00:00:55.850
+With nothing in it, Rust can't tell what it will hold,
+
+21
+00:00:55.780 --> 00:00:59.370
+so you write the type: Vec<i32>,
+
+22
+00:00:59.260 --> 00:01:01.690
+a vector of i32s.
+
+23
+00:01:01.620 --> 00:01:04.330
+The angle brackets name the element type.
+
+24
+00:01:04.220 --> 00:01:07.290
+A vector can hold any type, but only one type at a
+
+25
+00:01:07.340 --> 00:01:07.930
+time.
+
+26
+00:01:08.433 --> 00:01:10.663
+More often you start with values.
+
+27
+00:01:10.753 --> 00:01:13.623
+Let v be vec! of one,
+
+28
+00:01:13.553 --> 00:01:14.703
+two, three.
+
+29
+00:01:14.833 --> 00:01:19.383
+The macro builds the vector, and Rust infers Vec<i32>
+
+30
+00:01:19.313 --> 00:01:20.503
+from the numbers.
+
+31
+00:01:20.593 --> 00:01:24.263
+To add values later, the vector has to be mutable:
+
+32
+00:01:24.233 --> 00:01:26.263
+let mut v be Vec::new.
+
+33
+00:01:26.593 --> 00:01:29.463
+Then push five, six, seven, and eight.
+
+34
+00:01:29.793 --> 00:01:33.143
+Each push puts one value in the next free cell,
+
+35
+00:01:33.073 --> 00:01:36.343
+and printed, it's five, six, seven, eight.
+
+36
+00:01:38.233 --> 00:01:40.663
+There are two ways to read an element.
+
+37
+00:01:40.793 --> 00:01:43.903
+Take the vector one to five, and ask for the third.
+
+38
+00:01:44.313 --> 00:01:48.623
+Positions start at zero, so the third element is at index two.
+
+39
+00:01:49.033 --> 00:01:52.383
+A reference to v at two, with square brackets,
+
+40
+00:01:52.313 --> 00:01:54.463
+hands you a reference straight to the value.
+
+41
+00:01:54.793 --> 00:01:58.623
+Or v.get(2) hands you an option of a reference
+
+42
+00:01:58.553 --> 00:02:01.823
+to i32, which you handle with match:
+
+43
+00:02:01.753 --> 00:02:03.663
+some third, or none.
+
+44
+00:02:03.833 --> 00:02:07.423
+Either way, it prints: the third element is three.
+
+45
+00:02:07.933 --> 00:02:11.363
+Same five values, and two new lines.
+
+46
+00:02:11.533 --> 00:02:14.323
+What does a reference to v at a hundred do?
+
+47
+00:02:14.413 --> 00:02:16.403
+And v.get(100)?
+
+48
+00:02:20.289 --> 00:02:23.879
+The square brackets panic: index out of bounds,
+
+49
+00:02:23.809 --> 00:02:26.919
+the len is five but the index is a hundred.
+
+50
+00:02:26.849 --> 00:02:28.679
+The program stops.
+
+51
+00:02:28.609 --> 00:02:31.746
+Get makes the same check, but hands back none,
+
+52
+00:02:31.622 --> 00:02:33.719
+and the program carries on.
+
+53
+00:02:33.729 --> 00:02:36.999
+So use square brackets when an index out of range would be
+
+54
+00:02:37.009 --> 00:02:39.719
+a bug, and get when it can happen,
+
+55
+00:02:39.649 --> 00:02:43.639
+say from user input, and you'd rather tell the user than crash.
+
+56
+00:02:44.133 --> 00:02:46.763
+Now hold a reference, then push.
+
+57
+00:02:46.933 --> 00:02:49.643
+Let first be a reference to v at zero.
+
+58
+00:02:49.973 --> 00:02:51.243
+Then push six.
+
+59
+00:02:51.573 --> 00:02:53.083
+Then print first.
+
+60
+00:02:53.173 --> 00:02:54.203
+Does it compile?
+
+61
+00:02:58.082 --> 00:02:59.112
+No.
+
+62
+00:02:59.162 --> 00:03:04.072
+Error E0502: cannot borrow v as mutable because
+
+63
+00:03:03.962 --> 00:03:06.752
+it is also borrowed as immutable.
+
+64
+00:03:06.642 --> 00:03:09.392
+The immutable borrow starts on line four,
+
+65
+00:03:09.282 --> 00:03:11.712
+and it's still in use on line eight.
+
+66
+00:03:11.602 --> 00:03:14.512
+The push on line six needs a mutable borrow,
+
+67
+00:03:14.402 --> 00:03:15.912
+right in the middle of it.
+
+68
+00:03:16.400 --> 00:03:19.990
+A reference to the first element, refused because of a push at
+
+69
+00:03:19.920 --> 00:03:20.790
+the end?
+
+70
+00:03:20.960 --> 00:03:24.310
+It's because a vector keeps its values side by side,
+
+71
+00:03:24.240 --> 00:03:25.510
+in one block.
+
+72
+00:03:25.680 --> 00:03:29.350
+When there's no room left, a push allocates a bigger block,
+
+73
+00:03:29.360 --> 00:03:32.150
+copies the values across, and frees the old block.
+
+74
+00:03:32.640 --> 00:03:36.230
+Any reference into the old block would now point at freed memory.
+
+75
+00:03:36.640 --> 00:03:39.590
+The borrowing rule prevents exactly that.
+
+76
+00:03:39.920 --> 00:03:44.310
+Measured on this machine: the vector of five has capacity five,
+
+77
+00:03:44.320 --> 00:03:48.870
+and after push six, its length is six and its capacity ten.
+
+78
+00:03:50.767 --> 00:03:54.597
+To use every element in turn, loop over a reference to the
+
+79
+00:03:54.527 --> 00:03:58.837
+vector: for i in v, borrowed, print i.
+
+80
+00:03:59.247 --> 00:04:02.197
+Each pass gets a reference to the next element:
+
+81
+00:04:02.127 --> 00:04:05.237
+a hundred, thirty-two, fifty-seven.
+
+82
+00:04:05.167 --> 00:04:08.517
+To change them, loop over a mutable reference instead.
+
+83
+00:04:08.847 --> 00:04:13.317
+Inside, i, dereferenced, plus-equals fifty.
+
+84
+00:04:13.207 --> 00:04:16.277
+The star follows the reference to the value itself,
+
+85
+00:04:16.207 --> 00:04:18.517
+so the value in the vector changes.
+
+86
+00:04:18.607 --> 00:04:21.637
+Afterwards, the vector holds a hundred and fifty,
+
+87
+00:04:21.567 --> 00:04:23.797
+eighty-two, and a hundred and seven.
+
+88
+00:04:24.300 --> 00:04:28.770
+While the loop holds that reference, nothing else can change the vector:
+
+89
+00:04:28.700 --> 00:04:30.690
+no pushing, and no removing.
+
+90
+00:04:31.100 --> 00:04:34.850
+Push inside the loop, and it's the same error as before,
+
+91
+00:04:34.780 --> 00:04:37.330
+E0502.
+
+92
+00:04:37.260 --> 00:04:40.290
+This time both labels point at one place:
+
+93
+00:04:40.220 --> 00:04:42.450
+the borrowed v in the loop's header,
+
+94
+00:04:42.380 --> 00:04:45.490
+where the borrow starts, and where it's still in use.
+
+95
+00:04:47.400 --> 00:04:49.310
+A vector holds one type.
+
+96
+00:04:49.640 --> 00:04:52.510
+So how do you keep a spreadsheet row of integers,
+
+97
+00:04:52.440 --> 00:04:54.390
+floats and text together?
+
+98
+00:04:54.520 --> 00:04:58.110
+Define an enum whose variants hold each kind:
+
+99
+00:04:58.040 --> 00:05:01.310
+SpreadsheetCell, with int of i32,
+
+100
+00:05:01.240 --> 00:05:04.790
+float of f64, and text of String.
+
+101
+00:05:04.920 --> 00:05:07.630
+Now one vector can hold int three,
+
+102
+00:05:07.640 --> 00:05:10.270
+text blue, and float ten point one two.
+
+103
+00:05:10.840 --> 00:05:14.350
+Rust needs the size of every element when it compiles.
+
+104
+00:05:14.440 --> 00:05:17.630
+On their own, an i32 is four bytes,
+
+105
+00:05:17.520 --> 00:05:21.390
+an f64 is eight, and a String is twenty-four.
+
+106
+00:05:21.480 --> 00:05:24.590
+But every SpreadsheetCell takes the same room:
+
+107
+00:05:24.520 --> 00:05:27.550
+twenty-four bytes, on this sixty-four bit machine.
+
+108
+00:05:27.640 --> 00:05:30.910
+And a match on the enum has to handle every kind.
+
+109
+00:05:31.400 --> 00:05:34.350
+To take the last element off, use pop.
+
+110
+00:05:34.760 --> 00:05:38.350
+On one, two, three, it returns some three,
+
+111
+00:05:38.280 --> 00:05:40.070
+and leaves one, two.
+
+112
+00:05:40.200 --> 00:05:42.270
+And when a vector goes out of scope,
+
+113
+00:05:42.200 --> 00:05:44.830
+it's freed, and every element goes with it.
+
+114
+00:05:45.160 --> 00:05:49.150
+The borrow checker makes sure no reference into it outlives it.
+
+115
+00:05:51.067 --> 00:05:52.257
+Now strings.
+
+116
+00:05:52.187 --> 00:05:55.297
+The core language has one string type,
+
+117
+00:05:55.307 --> 00:05:59.617
+str, usually seen borrowed: a string slice.
+
+118
+00:05:59.707 --> 00:06:03.337
+It's a view of UTF-8 text stored somewhere else.
+
+119
+00:06:03.467 --> 00:06:07.057
+String literals are slices into the program's own binary.
+
+120
+00:06:07.467 --> 00:06:11.457
+String, with a capital S, comes from the standard library:
+
+121
+00:06:11.387 --> 00:06:14.897
+growable, mutable, owned, and UTF-8.
+
+122
+00:06:15.307 --> 00:06:19.217
+Underneath, it's a vector of bytes, a Vec<u8>,
+
+123
+00:06:19.147 --> 00:06:22.577
+with a promise that those bytes are valid UTF-8.
+
+124
+00:06:23.067 --> 00:06:25.617
+String::new makes an empty one.
+
+125
+00:06:25.787 --> 00:06:28.817
+To start from a literal, call to_string on it,
+
+126
+00:06:28.747 --> 00:06:30.497
+or use String::from.
+
+127
+00:06:30.907 --> 00:06:32.897
+Both give you initial contents.
+
+128
+00:06:32.907 --> 00:06:35.937
+They do the same thing, so which you use is a matter
+
+129
+00:06:35.867 --> 00:06:36.657
+of style.
+
+130
+00:06:36.987 --> 00:06:41.057
+And because strings are UTF-8, any language fits:
+
+131
+00:06:40.987 --> 00:06:44.737
+greetings in Arabic, Czech, English, Hebrew, Hindi,
+
+132
+00:06:44.667 --> 00:06:50.817
+Japanese, Korean, Chinese, Portuguese, Russian and Spanish are all valid Strings.
+
+133
+00:06:52.733 --> 00:06:54.523
+A String can grow.
+
+134
+00:06:54.653 --> 00:06:57.763
+push_str of bar turns foo into foobar.
+
+135
+00:06:58.173 --> 00:07:01.843
+push_str takes a string slice, so it doesn't take ownership of
+
+136
+00:07:01.773 --> 00:07:02.883
+what you give it.
+
+137
+00:07:03.053 --> 00:07:06.643
+Let s two be bar, and push it onto s one.
+
+138
+00:07:06.573 --> 00:07:09.683
+S two is still usable afterwards, and prints:
+
+139
+00:07:09.613 --> 00:07:11.043
+s two is bar.
+
+140
+00:07:11.533 --> 00:07:14.523
+Push adds a single character: an l,
+
+141
+00:07:14.493 --> 00:07:17.683
+pushed onto l o, makes l o l.
+
+142
+00:07:18.200 --> 00:07:21.350
+To join two Strings, you can use plus.
+
+143
+00:07:21.560 --> 00:07:25.470
+Let s three be s one plus a reference to s two,
+
+144
+00:07:25.360 --> 00:07:27.230
+and it's: hello, world.
+
+145
+00:07:27.720 --> 00:07:30.750
+Plus calls a method shaped like this:
+
+146
+00:07:30.680 --> 00:07:33.390
+add takes self and a string slice,
+
+147
+00:07:33.280 --> 00:07:34.830
+and returns a String.
+
+148
+00:07:35.000 --> 00:07:38.270
+It takes self, so s one is moved in.
+
+149
+00:07:38.360 --> 00:07:40.670
+The second string is only borrowed.
+
+150
+00:07:40.840 --> 00:07:44.110
+A reference to s two is a reference to a String,
+
+151
+00:07:44.040 --> 00:07:47.270
+and Rust converts it to a string slice automatically.
+
+152
+00:07:47.480 --> 00:07:51.310
+Add two Strings directly, s one plus s two,
+
+153
+00:07:51.200 --> 00:07:54.190
+and it's error E0308:
+
+154
+00:07:54.120 --> 00:07:57.230
+expected a string slice, found String.
+
+155
+00:07:57.120 --> 00:07:59.590
+The compiler suggests the ampersand.
+
+156
+00:07:59.720 --> 00:08:04.110
+And plus doesn't copy both: it appends to s one's buffer,
+
+157
+00:08:04.040 --> 00:08:07.110
+and hands that same buffer back as s three.
+
+158
+00:08:07.320 --> 00:08:10.430
+After the plus, can you still use s one?
+
+159
+00:08:10.400 --> 00:08:11.470
+And s two?
+
+160
+00:08:15.356 --> 00:08:16.946
+Not s one.
+
+161
+00:08:16.876 --> 00:08:20.386
+Using it is error E0382:
+
+162
+00:08:20.316 --> 00:08:22.546
+borrow of moved value.
+
+163
+00:08:22.476 --> 00:08:25.666
+S two was only borrowed, so it's still fine.
+
+164
+00:08:26.167 --> 00:08:28.917
+For many pieces, plus gets heavy.
+
+165
+00:08:29.047 --> 00:08:31.757
+Join tic, tac and toe with dashes,
+
+166
+00:08:31.687 --> 00:08:36.237
+and it's s one plus dash plus s two plus dash plus
+
+167
+00:08:36.167 --> 00:08:37.237
+s three.
+
+168
+00:08:37.367 --> 00:08:39.997
+That's correct, but it's full of pluses,
+
+169
+00:08:40.047 --> 00:08:41.437
+quotes and ampersands.
+
+170
+00:08:41.847 --> 00:08:44.877
+The format macro gives the same tic-tac-toe,
+
+171
+00:08:44.807 --> 00:08:46.357
+and reads at a glance.
+
+172
+00:08:46.487 --> 00:08:49.997
+It works like println!, but returns a String instead of printing
+
+173
+00:08:49.927 --> 00:08:50.637
+it.
+
+174
+00:08:50.527 --> 00:08:53.117
+And it only borrows, so s one,
+
+175
+00:08:53.047 --> 00:08:56.237
+s two and s three are all still usable.
+
+176
+00:08:58.133 --> 00:09:01.323
+A vector is a row of one type that can grow.
+
+177
+00:09:01.653 --> 00:09:05.323
+Read it with square brackets when a bad index is a bug,
+
+178
+00:09:05.253 --> 00:09:07.403
+and with get when one may happen.
+
+179
+00:09:07.733 --> 00:09:10.363
+Hold no reference into it while it grows,
+
+180
+00:09:10.333 --> 00:09:12.323
+because growing can move it.
+
+181
+00:09:12.613 --> 00:09:16.523
+A String is a vector of bytes that grows the same way:
+
+182
+00:09:16.533 --> 00:09:20.043
+push_str, push, plus and format.
+
+183
+00:09:20.373 --> 00:09:24.283
+A vector grows, so hold no reference while it does;
+
+184
+00:09:24.213 --> 00:09:27.963
+a String is a vector of bytes that grows the same way.
+
