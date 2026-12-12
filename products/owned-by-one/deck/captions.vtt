@@ -1,0 +1,630 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:04.630
+A Ravenscar program is a fixed set of tasks that never end.
+
+2
+00:00:04.760 --> 00:00:08.750
+When they share data, the usual way is a protected object:
+
+3
+00:00:08.760 --> 00:00:11.830
+data behind a lock, one caller at a time.
+
+4
+00:00:11.960 --> 00:00:13.870
+But that isn't the whole story.
+
+5
+00:00:13.960 --> 00:00:16.510
+The outside world arrives as interrupts.
+
+6
+00:00:16.760 --> 00:00:19.230
+Hardware sits at fixed addresses.
+
+7
+00:00:19.320 --> 00:00:22.430
+Some tasks only need a flag, or a single number.
+
+8
+00:00:23.000 --> 00:00:26.110
+RavenSPARK is SPARK's concurrent subset.
+
+9
+00:00:26.200 --> 00:00:28.510
+It lets each of these be shared too,
+
+10
+00:00:28.440 --> 00:00:32.670
+on terms a checker can verify from the package specifications alone.
+
+11
+00:00:32.640 --> 00:00:37.430
+This is the older SPARK style, with annotations written as special comments.
+
+12
+00:00:37.720 --> 00:00:43.230
+Four kinds, then: interrupt handlers, state owned by one protected object,
+
+13
+00:00:43.120 --> 00:00:46.190
+suspension objects, and Atomic variables.
+
+14
+00:00:46.920 --> 00:00:51.390
+Owned by one: interrupts and shared state in RavenSPARK.
+
+15
+00:00:53.300 --> 00:00:56.810
+An interrupt handler is a procedure in a protected type,
+
+16
+00:00:56.740 --> 00:00:58.130
+with no parameters.
+
+17
+00:00:58.180 --> 00:01:00.010
+Your code never calls it.
+
+18
+00:01:00.100 --> 00:01:03.450
+Calling it yourself is ruled out, because what that would do is
+
+19
+00:01:03.380 --> 00:01:04.650
+up to the compiler.
+
+20
+00:01:04.740 --> 00:01:07.890
+The hardware calls it, when interrupt seven arrives.
+
+21
+00:01:08.020 --> 00:01:09.530
+Three things are required.
+
+22
+00:01:09.780 --> 00:01:11.850
+The procedure takes no parameters.
+
+23
+00:01:12.100 --> 00:01:16.410
+Attach handler comes straight after it, naming the procedure and the interrupt.
+
+24
+00:01:16.660 --> 00:01:19.210
+And the type has an interrupt priority,
+
+25
+00:01:19.220 --> 00:01:23.370
+above every ordinary task's priority, because the handler must be able to
+
+26
+00:01:23.340 --> 00:01:25.210
+run whenever the hardware fires.
+
+27
+00:01:25.780 --> 00:01:29.770
+One thing is left to you: never attach two handlers to the
+
+28
+00:01:29.700 --> 00:01:30.850
+same interrupt.
+
+29
+00:01:30.900 --> 00:01:33.770
+The checker can't see that across the whole-program,
+
+30
+00:01:33.660 --> 00:01:36.810
+so it warns you at every object that holds a handler.
+
+31
+00:01:37.300 --> 00:01:40.090
+Every object that holds a handler says so,
+
+32
+00:01:39.980 --> 00:01:43.130
+on its own variable: the word interrupt,
+
+33
+00:01:43.020 --> 00:01:44.450
+in its property list.
+
+34
+00:01:44.580 --> 00:01:47.530
+Its priority is still written as priority,
+
+35
+00:01:47.500 --> 00:01:50.170
+even though the type used interrupt priority.
+
+36
+00:01:50.580 --> 00:01:54.010
+You can go further, and name where each interrupt comes from.
+
+37
+00:01:54.420 --> 00:01:56.890
+Pressed comes from first floor fire.
+
+38
+00:01:57.300 --> 00:02:00.410
+That name matters to the whole-program flow check:
+
+39
+00:02:00.340 --> 00:02:02.530
+it becomes an input to the program.
+
+40
+00:02:02.660 --> 00:02:05.930
+Without a name, the input is called after the object,
+
+41
+00:02:05.820 --> 00:02:06.490
+the button.
+
+42
+00:02:06.820 --> 00:02:10.890
+With one, the check can say: the first floor fire button changes
+
+43
+00:02:10.820 --> 00:02:13.050
+this, and nothing else does.
+
+44
+00:02:13.567 --> 00:02:15.797
+A handler can do real work.
+
+45
+00:02:15.887 --> 00:02:18.837
+This one pushes a one onto a shared stack,
+
+46
+00:02:18.807 --> 00:02:21.437
+which might wake a task that was waiting to pop.
+
+47
+00:02:21.567 --> 00:02:22.997
+But look at the numbers.
+
+48
+00:02:23.087 --> 00:02:25.317
+The handler runs at thirty-one.
+
+49
+00:02:25.207 --> 00:02:27.397
+The stack's ceiling is one.
+
+50
+00:02:27.287 --> 00:02:30.517
+A protected call must never go down in priority,
+
+51
+00:02:30.447 --> 00:02:33.237
+so as written, this is rejected.
+
+52
+00:02:33.167 --> 00:02:37.157
+The fix is to raise the stack's ceiling to at least thirty-one.
+
+53
+00:02:37.207 --> 00:02:40.997
+Anything a handler touches has to live at interrupt priority too.
+
+54
+00:02:42.900 --> 00:02:47.330
+A protected object's own data can't be pinned to a hardware address.
+
+55
+00:02:47.460 --> 00:02:50.650
+So how do you share a device register safely?
+
+56
+00:02:50.820 --> 00:02:53.370
+You declare it as an ordinary variable,
+
+57
+00:02:53.500 --> 00:02:57.850
+outside the protected type, and give one protected object sole ownership of
+
+58
+00:02:57.780 --> 00:03:00.050
+it, with the protects property.
+
+59
+00:03:00.180 --> 00:03:03.770
+From then on it behaves exactly as if it were inside:
+
+60
+00:03:03.700 --> 00:03:06.090
+only that object's body can see it,
+
+61
+00:03:06.020 --> 00:03:07.770
+and only through its lock.
+
+62
+00:03:07.860 --> 00:03:11.050
+Everyone else sees the object, never the variable.
+
+63
+00:03:11.540 --> 00:03:14.330
+Keep data inside the type when you can.
+
+64
+00:03:14.420 --> 00:03:17.930
+Use protects when you can't, as with a register at a fixed
+
+65
+00:03:18.020 --> 00:03:18.730
+address.
+
+66
+00:03:19.233 --> 00:03:21.463
+The rules keep the ownership honest.
+
+67
+00:03:21.793 --> 00:03:24.823
+The variable lives in the same package as its owner.
+
+68
+00:03:25.153 --> 00:03:29.143
+It's initialised where it's declared, or it's an external port that the
+
+69
+00:03:29.073 --> 00:03:30.503
+outside world fills.
+
+70
+00:03:30.913 --> 00:03:33.543
+And it's visible only in the owner's body.
+
+71
+00:03:34.113 --> 00:03:38.343
+One more rule: only one object of that protected type may ever
+
+72
+00:03:38.273 --> 00:03:39.223
+be declared.
+
+73
+00:03:39.553 --> 00:03:40.263
+Why?
+
+74
+00:03:44.154 --> 00:03:47.744
+Two objects of the type would each claim sole ownership of the
+
+75
+00:03:47.754 --> 00:03:50.904
+same variable, each with its own lock.
+
+76
+00:03:50.794 --> 00:03:54.117
+Two locks on one store is no lock at all:
+
+77
+00:03:54.021 --> 00:03:57.077
+the variable would be shared without protection.
+
+78
+00:03:56.981 --> 00:04:00.331
+And if everything an object owns is an input port,
+
+79
+00:04:00.207 --> 00:04:03.064
+the object itself can be declared protected in,
+
+80
+00:04:02.954 --> 00:04:04.544
+as an input too.
+
+81
+00:04:06.433 --> 00:04:09.863
+The simplest shared thing is a suspension object:
+
+82
+00:04:09.793 --> 00:04:13.543
+a flag, true or false, that a task can wait on.
+
+83
+00:04:13.873 --> 00:04:17.943
+It's declared protected, and suspendable, and nothing else:
+
+84
+00:04:17.873 --> 00:04:20.823
+no priority, no owner, no interrupt.
+
+85
+00:04:21.153 --> 00:04:24.663
+It starts false, always, so you can't initialise it.
+
+86
+00:04:24.913 --> 00:04:27.783
+And it lives directly in a library package:
+
+87
+00:04:27.713 --> 00:04:31.143
+never inside a record, never passed as a parameter.
+
+88
+00:04:31.313 --> 00:04:34.263
+A fixed program has a fixed set of flags,
+
+89
+00:04:34.193 --> 00:04:35.463
+each with a name.
+
+90
+00:04:35.553 --> 00:04:38.663
+A task waits with Suspend_Until_True.
+
+91
+00:04:38.753 --> 00:04:41.383
+When the flag goes up, the task runs,
+
+92
+00:04:41.273 --> 00:04:44.183
+and the flag drops back to false as it goes.
+
+93
+00:04:44.700 --> 00:04:47.490
+The last kind needs no lock at all:
+
+94
+00:04:47.380 --> 00:04:48.770
+an Atomic variable.
+
+95
+00:04:49.180 --> 00:04:52.050
+The hardware reads and writes it in one step,
+
+96
+00:04:51.980 --> 00:04:54.690
+so no task ever sees half a value.
+
+97
+00:04:54.780 --> 00:04:57.850
+It's for small things, a counter or a flag.
+
+98
+00:04:57.980 --> 00:05:00.210
+The type must be one you declare:
+
+99
+00:05:00.100 --> 00:05:03.730
+a scalar, or a record with a single field of a predefined
+
+100
+00:05:03.660 --> 00:05:04.490
+type.
+
+101
+00:05:04.620 --> 00:05:08.610
+And you're vouching for the hardware: the compiler must really do it
+
+102
+00:05:08.540 --> 00:05:09.890
+in one step.
+
+103
+00:05:10.060 --> 00:05:14.770
+To share it, declare it protected, and initialise it where it's declared.
+
+104
+00:05:15.100 --> 00:05:18.250
+X is Atomic, shared by two tasks.
+
+105
+00:05:18.380 --> 00:05:21.010
+Can X less than X ever be true?
+
+106
+00:05:24.902 --> 00:05:26.252
+It can.
+
+107
+00:05:26.182 --> 00:05:30.332
+Each X is a separate read, and another task may change X
+
+108
+00:05:30.262 --> 00:05:31.572
+in between.
+
+109
+00:05:31.462 --> 00:05:35.052
+So an Atomic variable may only appear on its own:
+
+110
+00:05:34.982 --> 00:05:37.892
+assigned in one statement, or returned.
+
+111
+00:05:37.782 --> 00:05:41.692
+One read per statement, never two in one expression.
+
+112
+00:05:43.600 --> 00:05:45.190
+Here's everything at work.
+
+113
+00:05:45.520 --> 00:05:48.230
+A hardware input port at a fixed address.
+
+114
+00:05:48.560 --> 00:05:51.830
+Volatile, so the compiler reads it every time.
+
+115
+00:05:52.000 --> 00:05:55.590
+One protected object owns it, and since all it owns is an
+
+116
+00:05:55.520 --> 00:05:59.190
+input, the object itself is declared protected in as well.
+
+117
+00:05:59.600 --> 00:06:02.830
+Every caller polls through Read, one at a time.
+
+118
+00:06:02.880 --> 00:06:05.350
+And because hardware can hand you garbage,
+
+119
+00:06:05.280 --> 00:06:08.550
+the body checks that the value is valid before passing it on.
+
+120
+00:06:08.880 --> 00:06:12.230
+If it isn't, it substitutes a "safe" value,
+
+121
+00:06:12.160 --> 00:06:12.790
+zero.
+
+122
+00:06:13.120 --> 00:06:16.390
+Callers should know that a zero might mean either.
+
+123
+00:06:16.900 --> 00:06:18.650
+Polling wastes time.
+
+124
+00:06:19.060 --> 00:06:22.170
+This version lets a task wait instead.
+
+125
+00:06:22.500 --> 00:06:25.210
+The object now holds an interrupt handler,
+
+126
+00:06:25.100 --> 00:06:27.890
+an entry, and its own two elements.
+
+127
+00:06:28.100 --> 00:06:31.050
+A reader calls Read, and waits at the entry.
+
+128
+00:06:31.540 --> 00:06:34.890
+When the hardware fires, the handler reads the port,
+
+129
+00:06:34.900 --> 00:06:38.290
+checks it, stores the value, and opens the barrier.
+
+130
+00:06:38.500 --> 00:06:41.850
+The reader takes the value, and the barrier closes again,
+
+131
+00:06:41.780 --> 00:06:43.850
+so nothing is read twice.
+
+132
+00:06:44.180 --> 00:06:46.250
+No name was given for the interrupt,
+
+133
+00:06:46.180 --> 00:06:50.010
+so the whole-program check calls its source after the object:
+
+134
+00:06:49.940 --> 00:06:50.730
+SafePort.
+
+135
+00:06:51.300 --> 00:06:54.330
+This object only ever reads an input port.
+
+136
+00:06:54.500 --> 00:06:57.530
+Can it be declared protected in, like the polled one?
+
+137
+00:07:01.413 --> 00:07:02.763
+It can't.
+
+138
+00:07:02.693 --> 00:07:06.363
+An object can take a mode only if everything inside it is
+
+139
+00:07:06.293 --> 00:07:08.816
+an owned port with that mode.
+
+140
+00:07:08.720 --> 00:07:11.123
+This one also holds its own data,
+
+141
+00:07:11.013 --> 00:07:14.323
+the flag and the stored value, which it writes.
+
+142
+00:07:14.213 --> 00:07:16.763
+So it stays plain protected.
+
+143
+00:07:18.667 --> 00:07:23.297
+So: an interrupt handler is a parameterless protected procedure,
+
+144
+00:07:23.387 --> 00:07:26.417
+attached right after it, at interrupt priority,
+
+145
+00:07:26.387 --> 00:07:28.177
+and never called by you.
+
+146
+00:07:28.347 --> 00:07:31.057
+The object that holds it says interrupt,
+
+147
+00:07:30.987 --> 00:07:33.137
+and can name each source.
+
+148
+00:07:33.187 --> 00:07:36.737
+Anything a handler calls lives at its priority.
+
+149
+00:07:36.667 --> 00:07:40.017
+State owned by one is declared with protects:
+
+150
+00:07:39.947 --> 00:07:44.177
+same package, one object, visible only in its body.
+
+151
+00:07:44.107 --> 00:07:46.897
+Suspension objects are bare flags.
+
+152
+00:07:46.947 --> 00:07:50.497
+Atomic values are small, and read once per statement.
+
+153
+00:07:50.467 --> 00:07:53.857
+And ports are owned, and checked before use.
+
+154
+00:07:53.787 --> 00:07:56.897
+Everything shared is either locked, owned by one,
+
+155
+00:07:56.827 --> 00:08:00.977
+a flag, or a single value, and its annotation says which,
+
+156
+00:08:00.907 --> 00:08:02.737
+where the checker can see it.
+
+157
+00:08:02.667 --> 00:08:04.017
+Owned by one.
+

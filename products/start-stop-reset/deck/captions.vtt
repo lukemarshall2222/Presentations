@@ -1,0 +1,702 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.390
+Three buttons, one number.
+
+2
+00:00:02.520 --> 00:00:07.550
+Start counts seconds, Stop pauses, and Reset sets the count back to
+
+3
+00:00:07.480 --> 00:00:10.510
+zero, without starting or stopping anything.
+
+4
+00:00:10.680 --> 00:00:12.910
+Inside, it's a concurrent program.
+
+5
+00:00:13.160 --> 00:00:16.670
+Buttons arrive as interrupts, a task keeps time,
+
+6
+00:00:16.560 --> 00:00:18.310
+and the display is shared.
+
+7
+00:00:18.440 --> 00:00:21.470
+Let's build the whole thing, and have every part of it checked
+
+8
+00:00:21.400 --> 00:00:22.750
+before it runs.
+
+9
+00:00:23.233 --> 00:00:26.663
+Ravenscar is a subset of Ada's tasking:
+
+10
+00:00:26.593 --> 00:00:29.303
+a fixed set of tasks that never end,
+
+11
+00:00:29.233 --> 00:00:33.703
+shared data only inside protected objects, fixed priorities,
+
+12
+00:00:33.633 --> 00:00:36.343
+and waits only until an absolute time,
+
+13
+00:00:36.313 --> 00:00:38.023
+or on one signal.
+
+14
+00:00:38.353 --> 00:00:42.743
+RavenSPARK adds annotations, so a checker can rule out the concurrency
+
+15
+00:00:42.673 --> 00:00:45.623
+errors that are left, before the program runs.
+
+16
+00:00:45.793 --> 00:00:49.703
+This is SPARK's older style, where the annotations are written as special
+
+17
+00:00:49.633 --> 00:00:50.343
+comments.
+
+18
+00:00:50.913 --> 00:00:55.543
+Start, stop, reset: a stopwatch in RavenSPARK.
+
+19
+00:00:57.433 --> 00:01:00.063
+Open the case, and there are four packages.
+
+20
+00:01:00.473 --> 00:01:04.463
+User holds the buttons, Timer holds the task that counts,
+
+21
+00:01:04.393 --> 00:01:08.783
+Display holds the number, and TuningData holds the constants they share.
+
+22
+00:01:09.193 --> 00:01:13.503
+Two priorities sit at thirty-one, the top of the interrupt range,
+
+23
+00:01:13.393 --> 00:01:16.703
+and the timer sits at fifteen, an ordinary priority.
+
+24
+00:01:17.113 --> 00:01:20.863
+The period is a thousand milliseconds: one second.
+
+25
+00:01:21.033 --> 00:01:25.183
+Every priority is a constant, fixed before the program runs,
+
+26
+00:01:25.113 --> 00:01:27.583
+so every priority rule can be checked.
+
+27
+00:01:29.500 --> 00:01:34.530
+Each button is an interrupt handler: a protected procedure with no parameters,
+
+28
+00:01:34.620 --> 00:01:36.490
+attached to an interrupt number.
+
+29
+00:01:36.620 --> 00:01:41.570
+Handlers run at interrupt priority, so the type says interrupt priority,
+
+30
+00:01:41.460 --> 00:01:42.290
+thirty-one.
+
+31
+00:01:42.700 --> 00:01:46.290
+The own variable tells the checker three things up front:
+
+32
+00:01:46.220 --> 00:01:49.730
+Buttons is protected, it holds interrupt handlers,
+
+33
+00:01:49.660 --> 00:01:53.330
+and each handler gets a name for where its interrupts come from:
+
+34
+00:01:53.260 --> 00:01:56.530
+start button, stop button, reset button.
+
+35
+00:01:56.700 --> 00:01:59.570
+Start and Stop each set a flag in the timer,
+
+36
+00:01:59.500 --> 00:02:00.490
+from nothing.
+
+37
+00:02:00.620 --> 00:02:02.930
+Reset changes the display's state.
+
+38
+00:02:03.260 --> 00:02:05.010
+The type is in the private part.
+
+39
+00:02:05.260 --> 00:02:08.770
+Nobody outside needs it, and the checker reads it anyway.
+
+40
+00:02:09.267 --> 00:02:13.497
+Timer owns the catch: Operate, a suspension object.
+
+41
+00:02:13.907 --> 00:02:17.177
+It's a protected flag a task can wait on,
+
+42
+00:02:17.067 --> 00:02:20.057
+and the own variable says so: suspendable.
+
+43
+00:02:20.547 --> 00:02:23.177
+StartClock and StopClock just set it,
+
+44
+00:02:23.107 --> 00:02:24.217
+up or down.
+
+45
+00:02:24.627 --> 00:02:28.137
+The task, TimingLoop, is declared with its type,
+
+46
+00:02:28.067 --> 00:02:31.737
+so the checker knows it exists from this specification alone.
+
+47
+00:02:31.907 --> 00:02:35.017
+Its annotation is the whole story of one lap,
+
+48
+00:02:34.947 --> 00:02:39.897
+repeated forever: it sets Operate, it updates the display's state,
+
+49
+00:02:39.787 --> 00:02:43.457
+and it reads the clock, but nothing it produces depends on the
+
+50
+00:02:43.347 --> 00:02:44.617
+clock's value.
+
+51
+00:02:44.787 --> 00:02:48.937
+And it admits where it waits: suspends on Operate.
+
+52
+00:02:48.867 --> 00:02:52.377
+That's how the checker knows only one task ever waits on this
+
+53
+00:02:52.427 --> 00:02:53.017
+catch.
+
+54
+00:02:54.933 --> 00:02:58.203
+Display keeps the count inside a protected object,
+
+55
+00:02:58.133 --> 00:03:01.083
+State, with one counter starting at zero.
+
+56
+00:03:01.493 --> 00:03:05.203
+It also owns an output port: the wire to the screen.
+
+57
+00:03:05.333 --> 00:03:09.723
+The port is an ordinary variable, but protects says State is its
+
+58
+00:03:09.653 --> 00:03:10.803
+only user.
+
+59
+00:03:10.933 --> 00:03:13.803
+The port behaves as if it were inside State,
+
+60
+00:03:13.733 --> 00:03:16.483
+so only State's operations can write it.
+
+61
+00:03:16.773 --> 00:03:22.603
+Outside, Display offers two plain procedures: Initialize and AddSecond.
+
+62
+00:03:22.693 --> 00:03:24.843
+Each simply calls into State.
+
+63
+00:03:25.333 --> 00:03:30.763
+Display has no interrupt handler, yet its protected object sits at thirty-one,
+
+64
+00:03:30.653 --> 00:03:31.643
+the very top.
+
+65
+00:03:32.133 --> 00:03:34.203
+Why does it need a ceiling that high?
+
+66
+00:03:38.081 --> 00:03:40.751
+Because an interrupt handler calls it.
+
+67
+00:03:40.641 --> 00:03:44.711
+ResetClock runs at thirty-one, and it calls Initialize,
+
+68
+00:03:44.641 --> 00:03:46.364
+which calls into State.
+
+69
+00:03:46.268 --> 00:03:49.511
+The ceiling rule says a protected call may only go to an
+
+70
+00:03:49.441 --> 00:03:52.791
+object whose ceiling is the same or higher.
+
+71
+00:03:52.721 --> 00:03:55.671
+So State's ceiling must be at least thirty-one,
+
+72
+00:03:55.601 --> 00:03:57.711
+and thirty-one is the top.
+
+73
+00:03:57.601 --> 00:04:00.351
+The timer calls in too, at fifteen.
+
+74
+00:04:00.241 --> 00:04:02.551
+Going up is always fine.
+
+75
+00:04:02.481 --> 00:04:05.484
+Start and Stop are interrupt handlers as well,
+
+76
+00:04:05.388 --> 00:04:07.391
+but they only touch the catch.
+
+77
+00:04:07.281 --> 00:04:10.351
+A suspension object has no priority at all,
+
+78
+00:04:10.241 --> 00:04:12.231
+so there's no ceiling to break.
+
+79
+00:04:14.133 --> 00:04:15.683
+Turn the watch over.
+
+80
+00:04:15.813 --> 00:04:18.363
+The main program does almost nothing.
+
+81
+00:04:18.453 --> 00:04:20.243
+Its body is null.
+
+82
+00:04:20.373 --> 00:04:23.963
+Its with clause decides which packages are in the program,
+
+83
+00:04:23.853 --> 00:04:27.883
+and its annotation states how information flows through the whole of it.
+
+84
+00:04:28.053 --> 00:04:31.083
+Inputs: the three buttons and the clock.
+
+85
+00:04:31.253 --> 00:04:34.443
+What changes: the catch and the display.
+
+86
+00:04:34.613 --> 00:04:37.323
+The checker builds the same picture itself.
+
+87
+00:04:37.413 --> 00:04:40.803
+It takes every task and every interrupt handler it finds in the
+
+88
+00:04:40.693 --> 00:04:46.123
+specifications, joins their annotations wherever one's output is another's input,
+
+89
+00:04:46.053 --> 00:04:48.203
+and follows every chain to its end.
+
+90
+00:04:48.613 --> 00:04:51.163
+Then it compares the result with what you wrote.
+
+91
+00:04:51.653 --> 00:04:53.723
+Leave out a package with a task in it,
+
+92
+00:04:53.613 --> 00:04:55.243
+and the picture won't match.
+
+93
+00:04:55.333 --> 00:04:58.003
+And none of this needs a single package body.
+
+94
+00:04:58.053 --> 00:04:59.683
+The bodies come later.
+
+95
+00:04:59.813 --> 00:05:02.923
+There's no loop here: the program has a task,
+
+96
+00:05:02.813 --> 00:05:04.763
+and the task never ends.
+
+97
+00:05:05.267 --> 00:05:06.617
+Read the annotation.
+
+98
+00:05:07.027 --> 00:05:10.297
+Does pressing Reset affect whether the clock is running?
+
+99
+00:05:14.175 --> 00:05:15.525
+It doesn't.
+
+100
+00:05:15.535 --> 00:05:19.965
+Timer.Operate depends on itself, Start and Stop.
+
+101
+00:05:19.855 --> 00:05:21.805
+Reset isn't there.
+
+102
+00:05:21.695 --> 00:05:24.378
+The display depends on all three buttons,
+
+103
+00:05:24.282 --> 00:05:28.445
+which is right: Start and Stop decide whether the count moves,
+
+104
+00:05:28.335 --> 00:05:30.858
+and Reset sets it to zero.
+
+105
+00:05:30.762 --> 00:05:33.645
+Two details the checker supplies itself.
+
+106
+00:05:33.535 --> 00:05:37.245
+Operate depends on itself because the task waits on it:
+
+107
+00:05:37.135 --> 00:05:40.725
+whatever a task waits on counts as an input to everything the
+
+108
+00:05:40.735 --> 00:05:41.978
+task does.
+
+109
+00:05:41.882 --> 00:05:46.205
+And the display depends on Start and Stop only through the catch:
+
+110
+00:05:46.095 --> 00:05:49.405
+button, catch, task, display.
+
+111
+00:05:49.295 --> 00:05:52.005
+The checker follows every chain to its end.
+
+112
+00:05:53.900 --> 00:05:57.770
+StartClock and StopClock set the catch up or down.
+
+113
+00:05:57.900 --> 00:06:00.610
+The task puts zero on the screen once,
+
+114
+00:06:00.540 --> 00:06:01.890
+then loops forever.
+
+115
+00:06:02.220 --> 00:06:04.610
+Each lap, it waits on the catch.
+
+116
+00:06:04.780 --> 00:06:08.690
+Waiting takes the catch down again as it lets the task through,
+
+117
+00:06:08.620 --> 00:06:10.930
+so the task puts it straight back up,
+
+118
+00:06:10.820 --> 00:06:12.050
+to keep itself running.
+
+119
+00:06:12.460 --> 00:06:15.490
+Then it reads the clock and adds one second,
+
+120
+00:06:15.420 --> 00:06:18.770
+waits until that time, and adds a second to the display.
+
+121
+00:06:19.180 --> 00:06:22.450
+Reading the clock is a simple assignment on its own line,
+
+122
+00:06:22.420 --> 00:06:26.370
+because a function that reads shared state may only appear directly in
+
+123
+00:06:26.300 --> 00:06:27.490
+an assignment.
+
+124
+00:06:27.660 --> 00:06:31.330
+One thing to notice: each second is measured from when the task
+
+125
+00:06:31.260 --> 00:06:35.330
+read the clock, so small delays add up over a long run.
+
+126
+00:06:35.660 --> 00:06:39.010
+Here, that buys a clean restart after Stop.
+
+127
+00:06:39.500 --> 00:06:43.010
+The task waits on the catch, then sets it again to keep
+
+128
+00:06:42.940 --> 00:06:43.490
+running.
+
+129
+00:06:44.060 --> 00:06:47.490
+What happens if Stop is pressed between those two lines?
+
+130
+00:06:51.386 --> 00:06:55.216
+Stop sets the catch down, and a moment later the task sets
+
+131
+00:06:55.146 --> 00:06:56.256
+it back up.
+
+132
+00:06:56.426 --> 00:06:59.136
+The press is lost, and the clock keeps running.
+
+133
+00:06:59.626 --> 00:07:03.216
+The code's own comment admits it: this is a race with the
+
+134
+00:07:03.146 --> 00:07:06.816
+stop button, and it's exactly the kind of race Set_False is
+
+135
+00:07:06.786 --> 00:07:07.696
+warned against.
+
+136
+00:07:08.106 --> 00:07:09.936
+The checker can't see it.
+
+137
+00:07:10.186 --> 00:07:14.336
+Every annotation here is true: the race is about timing,
+
+138
+00:07:14.266 --> 00:07:16.856
+not about which values flow where.
+
+139
+00:07:17.146 --> 00:07:21.616
+One fix, as a sketch: replace the catch with a small protected
+
+140
+00:07:21.546 --> 00:07:25.296
+object holding a running flag, with an entry that only lets the
+
+141
+00:07:25.226 --> 00:07:27.456
+task through while running is true.
+
+142
+00:07:27.946 --> 00:07:32.016
+Start and Stop set the flag, and the task never resets anything
+
+143
+00:07:31.986 --> 00:07:35.056
+itself, so a Stop can't be overwritten.
+
+144
+00:07:35.567 --> 00:07:38.437
+The buttons' bodies are one line each:
+
+145
+00:07:38.367 --> 00:07:41.437
+StartClock, StopClock, Initialize.
+
+146
+00:07:41.567 --> 00:07:44.717
+Interrupt handlers should be short, and these are.
+
+147
+00:07:44.847 --> 00:07:48.317
+Display's body puts the port at a fixed memory address.
+
+148
+00:07:48.527 --> 00:07:52.037
+Inside the protected body, the port really is used like one of
+
+149
+00:07:51.967 --> 00:07:56.517
+State's own variables: Increment adds one and writes the count to the
+
+150
+00:07:56.447 --> 00:07:57.157
+port.
+
+151
+00:07:57.247 --> 00:07:59.157
+Reset writes zero.
+
+152
+00:07:59.327 --> 00:08:02.517
+The annotations here are written in terms of the counter and the
+
+153
+00:08:02.447 --> 00:08:04.517
+port, State's real parts.
+
+154
+00:08:04.927 --> 00:08:09.277
+Outside, the same operations are described just as changing State.
+
+155
+00:08:09.487 --> 00:08:12.997
+One line is missing: the port should be marked volatile,
+
+156
+00:08:12.927 --> 00:08:16.997
+as other ports are, so the compiler can't optimise its writes away.
+
+157
+00:08:18.900 --> 00:08:22.890
+So: specs first, with every part, its priority,
+
+158
+00:08:22.780 --> 00:08:23.930
+and what it touches.
+
+159
+00:08:24.420 --> 00:08:27.850
+The buttons are interrupt handlers with named sources,
+
+160
+00:08:27.780 --> 00:08:29.690
+at interrupt priority.
+
+161
+00:08:29.620 --> 00:08:34.170
+The catch is a suspension object, with one waiter and no ceiling.
+
+162
+00:08:34.100 --> 00:08:37.450
+The display is a protected object that owns its port,
+
+163
+00:08:37.340 --> 00:08:40.250
+with a ceiling high enough for its highest caller.
+
+164
+00:08:40.180 --> 00:08:43.530
+The whole program's flow is stated on the main program,
+
+165
+00:08:43.460 --> 00:08:46.090
+and checked before any body exists.
+
+166
+00:08:46.020 --> 00:08:50.410
+What's left are timing races, which flow analysis can't see.
+
+167
+00:08:50.340 --> 00:08:52.890
+The same approach scales to bigger systems,
+
+168
+00:08:52.820 --> 00:08:55.370
+like a mine pump that must pump out water,
+
+169
+00:08:55.300 --> 00:08:57.930
+but never run while methane is high.
+
+170
+00:08:57.860 --> 00:09:01.450
+The pattern is the same: declare every part up front,
+
+171
+00:09:01.340 --> 00:09:03.130
+and let the checker hold you to it.
+
+172
+00:09:03.540 --> 00:09:06.090
+A stopwatch is three buttons and a number.
+
+173
+00:09:06.420 --> 00:09:08.970
+In RavenSPARK it's also a promise,
+
+174
+00:09:08.980 --> 00:09:13.130
+written down before it runs, of exactly what can affect what.
+
+175
+00:09:13.300 --> 00:09:15.850
+Start, stop, reset.
+

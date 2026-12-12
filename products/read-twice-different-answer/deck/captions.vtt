@@ -1,0 +1,718 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.790
+In ordinary code, if you write a value into a variable and
+
+2
+00:00:03.720 --> 00:00:06.190
+read it straight back, you get what you wrote.
+
+3
+00:00:06.600 --> 00:00:10.350
+With several tasks sharing that variable, you might not:
+
+4
+00:00:10.400 --> 00:00:12.350
+another task can write in between.
+
+5
+00:00:12.920 --> 00:00:16.510
+Ravenscar is a strict subset of Ada tasking:
+
+6
+00:00:16.440 --> 00:00:18.990
+a fixed set of never ending tasks,
+
+7
+00:00:19.040 --> 00:00:21.830
+sharing data only through protected objects.
+
+8
+00:00:22.040 --> 00:00:26.190
+RavenSPARK adds annotations so that a checker can show the program
+
+9
+00:00:26.080 --> 00:00:28.990
+keeps the rules, before it ever runs.
+
+10
+00:00:28.960 --> 00:00:32.830
+This is the older SPARK style, with the annotations written as special
+
+11
+00:00:32.760 --> 00:00:34.030
+comments.
+
+12
+00:00:34.080 --> 00:00:38.430
+SPARK's flow analysis follows every value from input to output:
+
+13
+00:00:38.360 --> 00:00:43.390
+global names what a subprogram touches, and derives says which outputs come
+
+14
+00:00:43.320 --> 00:00:45.070
+from which inputs.
+
+15
+00:00:45.040 --> 00:00:48.910
+This video is about what that analysis has to change once variables
+
+16
+00:00:48.840 --> 00:00:52.030
+are shared, and what can still be proved.
+
+17
+00:00:51.960 --> 00:00:54.270
+Read twice, different answer.
+
+18
+00:00:56.167 --> 00:01:00.317
+In a concurrent program, the main program does almost nothing.
+
+19
+00:01:00.407 --> 00:01:03.357
+Its body can be a single null statement:
+
+20
+00:01:03.287 --> 00:01:05.437
+all the work is in the tasks.
+
+21
+00:01:05.527 --> 00:01:08.317
+But it still decides what the program is.
+
+22
+00:01:08.407 --> 00:01:11.437
+The packages it names are the packages in the program.
+
+23
+00:01:11.687 --> 00:01:14.157
+Leave one out, and you have a different program.
+
+24
+00:01:14.647 --> 00:01:17.597
+So RavenSPARK gives it a second job.
+
+25
+00:01:17.687 --> 00:01:21.837
+After the main program annotation comes a partition annotation:
+
+26
+00:01:21.727 --> 00:01:24.877
+a global and a derives for the whole program,
+
+27
+00:01:24.807 --> 00:01:27.837
+every task and every interrupt handler together.
+
+28
+00:01:28.007 --> 00:01:29.677
+Notice the two derives.
+
+29
+00:01:29.927 --> 00:01:33.797
+The one after the main program annotation is for the whole program.
+
+30
+00:01:33.847 --> 00:01:37.517
+The one on procedure Main is only for the main program's own
+
+31
+00:01:37.527 --> 00:01:41.277
+thread, which here does nothing, so it derives nothing.
+
+32
+00:01:41.767 --> 00:01:43.717
+What must that map show?
+
+33
+00:01:43.847 --> 00:01:47.597
+The globals of every task, of every interrupt handler,
+
+34
+00:01:47.607 --> 00:01:50.237
+and of the main program itself.
+
+35
+00:01:50.167 --> 00:01:52.557
+For each object with an interrupt handler,
+
+36
+00:01:52.487 --> 00:01:55.117
+the name of the source its interrupts come from,
+
+37
+00:01:55.087 --> 00:01:57.997
+or the object's own name if you didn't give one.
+
+38
+00:01:57.927 --> 00:02:01.624
+The main program needs a priority, written as a literal or a
+
+39
+00:02:01.527 --> 00:02:02.637
+constant.
+
+40
+00:02:02.567 --> 00:02:04.637
+And if there are no tasks at all,
+
+41
+00:02:04.527 --> 00:02:07.677
+the main program's body must end in a plain loop,
+
+42
+00:02:07.607 --> 00:02:09.117
+with no exit.
+
+43
+00:02:09.047 --> 00:02:11.997
+Something has to keep the program running forever.
+
+44
+00:02:13.900 --> 00:02:17.490
+Not every shared variable is a problem for flow analysis.
+
+45
+00:02:17.900 --> 00:02:21.410
+The ones that matter are communicating: protected,
+
+46
+00:02:21.340 --> 00:02:24.930
+and without a mode, so one task can write a value and
+
+47
+00:02:24.860 --> 00:02:26.130
+another can read it.
+
+48
+00:02:26.540 --> 00:02:30.050
+A protected variable with a mode is a port to the outside
+
+49
+00:02:29.980 --> 00:02:30.810
+world.
+
+50
+00:02:30.940 --> 00:02:33.810
+An out port can be shared by several tasks,
+
+51
+00:02:33.740 --> 00:02:37.410
+each writing in turn, but none of them can read what another
+
+52
+00:02:37.340 --> 00:02:38.090
+wrote.
+
+53
+00:02:38.220 --> 00:02:41.330
+Water goes out, and nothing comes back.
+
+54
+00:02:41.260 --> 00:02:45.170
+From here on, a shared variable means a communicating one.
+
+55
+00:02:45.667 --> 00:02:48.377
+Here's a swap that uses a shared variable,
+
+56
+00:02:48.307 --> 00:02:50.137
+T, as its scratch space.
+
+57
+00:02:50.627 --> 00:02:53.497
+Not a good design, but a clear example.
+
+58
+00:02:53.667 --> 00:02:57.097
+Its annotation is the one you'd write for ordinary code:
+
+59
+00:02:57.027 --> 00:02:59.737
+Y comes from X, X from Y,
+
+60
+00:02:59.667 --> 00:03:00.937
+and T from X.
+
+61
+00:03:01.347 --> 00:03:02.537
+T gets X.
+
+62
+00:03:02.787 --> 00:03:03.897
+X gets Y.
+
+63
+00:03:04.147 --> 00:03:05.657
+Then Y gets T.
+
+64
+00:03:06.227 --> 00:03:07.817
+Is that annotation right?
+
+65
+00:03:11.711 --> 00:03:12.981
+It isn't.
+
+66
+00:03:13.031 --> 00:03:16.301
+Between T getting X and Y getting T,
+
+67
+00:03:16.191 --> 00:03:18.461
+another task can write T.
+
+68
+00:03:18.351 --> 00:03:20.541
+So Y might end up with X,
+
+69
+00:03:20.431 --> 00:03:23.021
+or with whatever that task wrote.
+
+70
+00:03:22.911 --> 00:03:25.581
+Y is derived from X and T,
+
+71
+00:03:25.471 --> 00:03:28.661
+and T is an input as well as an output.
+
+72
+00:03:28.591 --> 00:03:32.421
+That's the rule: every read of a shared variable is a fresh
+
+73
+00:03:32.351 --> 00:03:35.221
+input, whatever you wrote to it before.
+
+74
+00:03:35.733 --> 00:03:39.003
+Three procedures on a shared variable, P.
+
+75
+00:03:38.933 --> 00:03:41.163
+SetTo writes it without looking at it.
+
+76
+00:03:41.573 --> 00:03:44.043
+Modify updates it from itself.
+
+77
+00:03:44.453 --> 00:03:45.803
+Get reads it.
+
+78
+00:03:46.373 --> 00:03:50.123
+Now this sequence: SetTo ten, Modify,
+
+79
+00:03:50.053 --> 00:03:53.083
+SetTo twenty, SetTo thirty, then Get.
+
+80
+00:03:53.653 --> 00:03:57.243
+In ordinary SPARK, the first three statements would only be flagged as
+
+81
+00:03:57.173 --> 00:04:00.043
+ineffective, because their results are overwritten.
+
+82
+00:04:00.533 --> 00:04:02.843
+Why is this sequence illegal here?
+
+83
+00:04:06.740 --> 00:04:09.530
+Because they aren't ineffective any more.
+
+84
+00:04:09.460 --> 00:04:13.250
+Another task can read the ten before it becomes twenty,
+
+85
+00:04:13.140 --> 00:04:15.957
+or the twenty before it becomes thirty.
+
+86
+00:04:15.913 --> 00:04:19.130
+Each blind write is a value the rest of the program might
+
+87
+00:04:19.060 --> 00:04:20.130
+see.
+
+88
+00:04:20.020 --> 00:04:24.010
+So RavenSPARK allows one blind write per sequence:
+
+89
+00:04:23.940 --> 00:04:28.730
+work things out in local variables, then write the shared variable once.
+
+90
+00:04:28.660 --> 00:04:30.890
+And time doesn't enter into it.
+
+91
+00:04:30.780 --> 00:04:34.210
+The analysis assumes every task eventually runs,
+
+92
+00:04:34.100 --> 00:04:36.930
+and every interrupt eventually arrives.
+
+93
+00:04:36.820 --> 00:04:40.330
+Delays and waits change when, never what.
+
+94
+00:04:42.233 --> 00:04:43.903
+Now the whole program.
+
+95
+00:04:44.313 --> 00:04:47.183
+The checker takes every task's flow relation,
+
+96
+00:04:47.153 --> 00:04:50.063
+and every interrupt handler's, and joins them.
+
+97
+00:04:50.233 --> 00:04:52.783
+First it adds what each one waits on.
+
+98
+00:04:52.873 --> 00:04:57.183
+A task that suspends on an object produces nothing until something releases
+
+99
+00:04:57.113 --> 00:05:01.263
+it, so at this level the object becomes an input to everything
+
+100
+00:05:01.153 --> 00:05:02.463
+the task produces.
+
+101
+00:05:02.873 --> 00:05:05.983
+Each interrupt handler gets its source as an input:
+
+102
+00:05:05.873 --> 00:05:09.023
+the button or the sensor, under whatever name you gave it.
+
+103
+00:05:09.433 --> 00:05:13.063
+Then it joins them all together, and follows the connections all the
+
+104
+00:05:12.953 --> 00:05:13.983
+way through.
+
+105
+00:05:14.153 --> 00:05:16.623
+Task one derives B from A.
+
+106
+00:05:16.953 --> 00:05:19.703
+Task two derives C from B.
+
+107
+00:05:19.833 --> 00:05:22.703
+Task three derives D from C.
+
+108
+00:05:22.873 --> 00:05:24.543
+Can A affect D?
+
+109
+00:05:28.417 --> 00:05:29.447
+Yes.
+
+110
+00:05:29.377 --> 00:05:34.620
+The tasks run forever, so whatever reaches B eventually reaches C,
+
+111
+00:05:34.524 --> 00:05:35.807
+and then D.
+
+112
+00:05:35.697 --> 00:05:38.687
+That's why the checker takes the transitive closure:
+
+113
+00:05:38.577 --> 00:05:42.447
+it keeps following connections until nothing new is reached.
+
+114
+00:05:42.337 --> 00:05:45.407
+The result is compared with the partition annotation,
+
+115
+00:05:45.297 --> 00:05:47.727
+the flow the main program claims.
+
+116
+00:05:47.617 --> 00:05:50.007
+Any difference is a flow error.
+
+117
+00:05:50.500 --> 00:05:54.010
+This also catches something no other check can.
+
+118
+00:05:54.180 --> 00:05:57.290
+Leave a package with a task out of the main program,
+
+119
+00:05:57.220 --> 00:05:59.170
+and the program is still legal.
+
+120
+00:05:59.300 --> 00:06:02.490
+It's just a different program, doing less than you meant.
+
+121
+00:06:02.660 --> 00:06:06.730
+But leaving a task out is certain to change the computed flow,
+
+122
+00:06:06.660 --> 00:06:08.650
+so it no longer matches the claim,
+
+123
+00:06:08.540 --> 00:06:10.330
+and the checker reports it.
+
+124
+00:06:10.660 --> 00:06:13.530
+A real program states its flow this way,
+
+125
+00:06:13.460 --> 00:06:16.410
+with its inputs named after the buttons that drive it.
+
+126
+00:06:16.900 --> 00:06:19.090
+You don't have to start from scratch.
+
+127
+00:06:19.220 --> 00:06:21.930
+Take a working sequential SPARK program.
+
+128
+00:06:22.020 --> 00:06:25.530
+Its main program probably runs an endless loop already,
+
+129
+00:06:25.420 --> 00:06:27.290
+a scheduler, and that's allowed.
+
+130
+00:06:27.620 --> 00:06:32.410
+Copy the main program's own global and derives into a partition annotation,
+
+131
+00:06:32.340 --> 00:06:33.370
+word for word.
+
+132
+00:06:33.700 --> 00:06:37.130
+Now it's a RavenSPARK program with a single task,
+
+133
+00:06:37.060 --> 00:06:39.770
+the main program itself, and the same flow.
+
+134
+00:06:40.180 --> 00:06:42.890
+Then add a task, or an interrupt handler.
+
+135
+00:06:43.220 --> 00:06:46.090
+Any state it now shares becomes protected,
+
+136
+00:06:45.980 --> 00:06:50.410
+and the partition annotation grows to show what the new piece contributes.
+
+137
+00:06:50.340 --> 00:06:54.170
+The main program can safely read state that's initialised as its package
+
+138
+00:06:54.180 --> 00:06:57.930
+starts up, because it doesn't run until all of that is finished.
+
+139
+00:06:57.820 --> 00:06:59.770
+It's the one thread that can.
+
+140
+00:07:01.667 --> 00:07:04.937
+Proof starts with showing there are no run time errors,
+
+141
+00:07:04.867 --> 00:07:06.417
+and that's unchanged.
+
+142
+00:07:06.547 --> 00:07:10.857
+It matters more here: an exception inside a task doesn't stop the
+
+143
+00:07:10.987 --> 00:07:14.297
+program, it silently stops that task.
+
+144
+00:07:14.227 --> 00:07:17.977
+What you can't do is write a precondition or a postcondition about
+
+145
+00:07:17.907 --> 00:07:19.577
+a shared variable.
+
+146
+00:07:19.547 --> 00:07:22.697
+Its value can change under you, so any proof about it could
+
+147
+00:07:22.627 --> 00:07:23.817
+be wrong.
+
+148
+00:07:23.747 --> 00:07:26.937
+So for Swap, you can prove that X ends up as the
+
+149
+00:07:26.947 --> 00:07:28.137
+old Y.
+
+150
+00:07:28.067 --> 00:07:32.057
+About Y you can prove nothing, because it came through T.
+
+151
+00:07:31.987 --> 00:07:35.497
+And tasks themselves carry no proof annotations:
+
+152
+00:07:35.427 --> 00:07:38.457
+nobody calls a task, and it never returns.
+
+153
+00:07:38.967 --> 00:07:41.317
+Everything else is still provable.
+
+154
+00:07:41.447 --> 00:07:45.997
+Inside a protected body, its fields behave like ordinary variables,
+
+155
+00:07:45.927 --> 00:07:48.997
+because no other task can touch them while you're in there.
+
+156
+00:07:49.127 --> 00:07:52.957
+So the accumulator can promise exactly what Clear does:
+
+157
+00:07:52.887 --> 00:07:56.237
+the call count goes to zero, and the stored data goes back
+
+158
+00:07:56.167 --> 00:07:57.717
+to its initial value.
+
+159
+00:07:57.847 --> 00:08:01.437
+And IncBy: the call count is one more than its old
+
+160
+00:08:01.367 --> 00:08:05.117
+value, and the stored data is its old value plus X.
+
+161
+00:08:05.527 --> 00:08:09.757
+As written, IncBy would also need a precondition before its overflow
+
+162
+00:08:09.687 --> 00:08:11.037
+checks go through.
+
+163
+00:08:12.933 --> 00:08:16.523
+So: the main program names the program's packages,
+
+164
+00:08:16.453 --> 00:08:18.523
+and states the whole program's flow.
+
+165
+00:08:19.013 --> 00:08:23.003
+Shared means communicating: protected, and without a mode.
+
+166
+00:08:23.333 --> 00:08:26.523
+Every read of a shared variable is a new input,
+
+167
+00:08:26.453 --> 00:08:27.883
+and you write it once.
+
+168
+00:08:27.973 --> 00:08:31.883
+The whole program's flow joins every task and every handler,
+
+169
+00:08:31.813 --> 00:08:35.323
+follows them to the end, and checks the result against the claim,
+
+170
+00:08:35.253 --> 00:08:37.243
+so a missing task shows up.
+
+171
+00:08:37.173 --> 00:08:39.403
+You can start from a sequential program,
+
+172
+00:08:39.293 --> 00:08:40.363
+and grow.
+
+173
+00:08:40.253 --> 00:08:45.323
+And proof still covers everything that doesn't depend on another task's timing.
+
+174
+00:08:45.213 --> 00:08:48.763
+In a concurrent program, you can't trust a second look at shared
+
+175
+00:08:48.693 --> 00:08:49.643
+state.
+
+176
+00:08:49.573 --> 00:08:51.563
+RavenSPARK doesn't try to.
+
+177
+00:08:51.493 --> 00:08:54.763
+It counts every look as new, and checks the whole program at
+
+178
+00:08:54.693 --> 00:08:55.643
+once.
+
+179
+00:08:55.573 --> 00:08:57.723
+Read twice, different answer.
+

@@ -1,0 +1,594 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:04.710
+Ravenscar is the part of Ada's tasking that's simple enough to analyse.
+
+2
+00:00:04.840 --> 00:00:07.630
+A fixed set of tasks that run forever,
+
+3
+00:00:07.560 --> 00:00:10.350
+a fixed set of shared objects they talk through,
+
+4
+00:00:10.360 --> 00:00:11.870
+and fixed priorities.
+
+5
+00:00:12.600 --> 00:00:15.830
+RavenSPARK is SPARK for that subset.
+
+6
+00:00:15.800 --> 00:00:19.590
+Its promise is to rule out the profile's run-time errors before the
+
+7
+00:00:19.640 --> 00:00:23.550
+program runs, and to do it from the specifications alone.
+
+8
+00:00:23.480 --> 00:00:26.990
+That only works if everything that matters is said up front,
+
+9
+00:00:27.000 --> 00:00:31.550
+in annotations: special comments, in SPARK's older style.
+
+10
+00:00:31.640 --> 00:00:34.003
+This is how you say it: the switch,
+
+11
+00:00:33.907 --> 00:00:36.830
+the packages, the pragmas, and the labels.
+
+12
+00:00:38.733 --> 00:00:40.723
+It's switched on with one option.
+
+13
+00:00:40.973 --> 00:00:43.603
+Profile equals ravenscar.
+
+14
+00:00:43.933 --> 00:00:47.203
+The default is sequential, and if you never set it,
+
+15
+00:00:47.133 --> 00:00:49.563
+nothing about ordinary SPARK changes.
+
+16
+00:00:49.613 --> 00:00:51.443
+No new keywords are invented.
+
+17
+00:00:51.853 --> 00:00:56.243
+Ada's own tasking words, task, protected, entry,
+
+18
+00:00:56.253 --> 00:01:00.163
+when, and delay until, simply stop being rejected.
+
+19
+00:01:00.653 --> 00:01:03.123
+One word is borrowed with a new meaning:
+
+20
+00:01:03.053 --> 00:01:03.843
+declare.
+
+21
+00:01:04.253 --> 00:01:06.963
+It doesn't declare anything in the Ada sense.
+
+22
+00:01:07.213 --> 00:01:08.523
+It's an admission.
+
+23
+00:01:08.653 --> 00:01:13.043
+I declare that this procedure delays, or that this task waits on
+
+24
+00:01:12.973 --> 00:01:14.003
+that object.
+
+25
+00:01:15.900 --> 00:01:19.490
+The clock arrives as a package, and the interesting line is the
+
+26
+00:01:19.420 --> 00:01:20.690
+first annotation.
+
+27
+00:01:21.020 --> 00:01:25.130
+The time is an own variable: an input from outside,
+
+28
+00:01:25.100 --> 00:01:26.130
+and protected.
+
+29
+00:01:26.460 --> 00:01:29.970
+To SPARK, the clock is a stream of values flowing in from
+
+30
+00:01:29.900 --> 00:01:32.930
+outside, safe to share between tasks.
+
+31
+00:01:33.020 --> 00:01:38.210
+Reading it is a function, Clock, whose only global is that stream.
+
+32
+00:01:38.100 --> 00:01:42.610
+There's no Duration here, because the profile has no relative delays.
+
+33
+00:01:42.620 --> 00:01:45.410
+Every wait is until an absolute time.
+
+34
+00:01:45.900 --> 00:01:50.370
+SPARK is strict about elaboration, the code that runs as packages are
+
+35
+00:01:50.300 --> 00:01:53.730
+set up, and this package brings two exceptions.
+
+36
+00:01:54.140 --> 00:01:57.010
+Clock may set a constant at library level,
+
+37
+00:01:56.940 --> 00:02:01.730
+once, as the program starts: a fixed starting point that every task
+
+38
+00:02:01.660 --> 00:02:02.610
+can count from.
+
+39
+00:02:03.100 --> 00:02:04.770
+The second is stranger.
+
+40
+00:02:05.180 --> 00:02:09.010
+SPARK forbids calling your own functions in elaboration code.
+
+41
+00:02:09.420 --> 00:02:11.890
+Yet Milliseconds of fifty is allowed there.
+
+42
+00:02:12.300 --> 00:02:13.410
+What's the difference?
+
+43
+00:02:17.299 --> 00:02:20.809
+The rule exists so that the order packages are set up in
+
+44
+00:02:20.819 --> 00:02:22.329
+can't matter.
+
+45
+00:02:22.219 --> 00:02:26.769
+A predefined function can't depend on anything your packages set up,
+
+46
+00:02:26.659 --> 00:02:30.609
+and with a fixed argument it always gives the same result.
+
+47
+00:02:30.499 --> 00:02:33.529
+Milliseconds of fifty is as good as a constant.
+
+48
+00:02:35.433 --> 00:02:39.423
+A suspension object is a flag a task can wait on.
+
+49
+00:02:39.353 --> 00:02:43.103
+Set_True raises it, Set_False lowers it,
+
+50
+00:02:43.073 --> 00:02:47.263
+and Suspend_Until_True parks a task until it's raised.
+
+51
+00:02:47.233 --> 00:02:49.583
+Set_True takes its flag in out.
+
+52
+00:02:50.153 --> 00:02:53.703
+But the annotation says S derives from nothing.
+
+53
+00:02:53.833 --> 00:02:55.663
+Why not S from S?
+
+54
+00:02:59.544 --> 00:03:02.414
+The Ada run-time does read the flag,
+
+55
+00:03:02.304 --> 00:03:04.734
+to decide which task to wake.
+
+56
+00:03:04.664 --> 00:03:09.334
+But that's inside the run-time, outside the code being analysed.
+
+57
+00:03:09.224 --> 00:03:12.294
+As far as your program's information flow goes,
+
+58
+00:03:12.184 --> 00:03:16.174
+Set_True always gives the flag a new value that depends on
+
+59
+00:03:16.624 --> 00:03:17.414
+nothing.
+
+60
+00:03:17.304 --> 00:03:22.134
+The annotation describes what happens, rather than matching the parameter mode.
+
+61
+00:03:22.024 --> 00:03:26.254
+So within a task, a suspension object only ever appears as an
+
+62
+00:03:26.624 --> 00:03:27.334
+output.
+
+63
+00:03:27.224 --> 00:03:30.894
+It only appears as an input when the whole program is analysed
+
+64
+00:03:30.824 --> 00:03:31.854
+together.
+
+65
+00:03:32.367 --> 00:03:35.157
+The standard package also has a function,
+
+66
+00:03:35.167 --> 00:03:38.197
+Current_State, that tells you whether the flag is up.
+
+67
+00:03:38.607 --> 00:03:40.357
+RavenSPARK removes it.
+
+68
+00:03:40.767 --> 00:03:41.317
+Why?
+
+69
+00:03:45.193 --> 00:03:47.783
+Because by the time you act on the answer,
+
+70
+00:03:47.673 --> 00:03:49.783
+it may already be wrong.
+
+71
+00:03:49.673 --> 00:03:53.583
+Another task can raise or lower the flag between your question and
+
+72
+00:03:53.513 --> 00:03:55.223
+your next statement.
+
+73
+00:03:55.113 --> 00:03:57.290
+That isn't an occasional race.
+
+74
+00:03:57.166 --> 00:03:59.623
+It almost always is one.
+
+75
+00:03:59.513 --> 00:04:02.903
+Set_False survives, with a warning.
+
+76
+00:04:02.793 --> 00:04:07.143
+Lowering a flag that someone else has just raised depends on timing,
+
+77
+00:04:07.033 --> 00:04:10.223
+and the advice is not to use it without an analysis such
+
+78
+00:04:10.153 --> 00:04:11.503
+as model checking.
+
+79
+00:04:13.400 --> 00:04:18.110
+Priorities come from a configuration file, so the Examiner knows your compiler's
+
+80
+00:04:18.040 --> 00:04:18.990
+numbers.
+
+81
+00:04:19.160 --> 00:04:23.550
+In this example, ordinary priorities run from zero to thirty,
+
+82
+00:04:23.480 --> 00:04:25.710
+and thirty-one is kept for interrupts.
+
+83
+00:04:26.040 --> 00:04:28.830
+The default, fifteen, is worked out for you.
+
+84
+00:04:29.400 --> 00:04:32.590
+Pragma Priority sets how urgent a task is,
+
+85
+00:04:32.560 --> 00:04:34.430
+or a protected object's ceiling.
+
+86
+00:04:34.760 --> 00:04:39.310
+Its argument must be static: you can't check priorities before the program
+
+87
+00:04:39.240 --> 00:04:41.550
+runs if they're computed while it runs.
+
+88
+00:04:42.120 --> 00:04:46.030
+Pragma Interrupt_Priority reaches above the ordinary range,
+
+89
+00:04:46.000 --> 00:04:48.510
+into the band kept for interrupt handlers.
+
+90
+00:04:49.000 --> 00:04:52.590
+Interrupts are attached once, when the program is built,
+
+91
+00:04:52.600 --> 00:04:54.270
+never at run time.
+
+92
+00:04:54.440 --> 00:04:57.710
+So the interrupts package is cut down to a single type,
+
+93
+00:04:57.640 --> 00:04:59.150
+the interrupt ID.
+
+94
+00:04:59.720 --> 00:05:03.830
+Each interrupt comes in from outside on its own fixed line.
+
+95
+00:05:03.960 --> 00:05:08.110
+Pragma Attach_Handler joins a protected procedure to one of them.
+
+96
+00:05:08.040 --> 00:05:10.990
+It must come straight after the procedure it names,
+
+97
+00:05:10.920 --> 00:05:14.030
+the same rule SPARK already has for imports.
+
+98
+00:05:14.000 --> 00:05:17.710
+Two handlers on one interrupt would be a mistake the Examiner can't
+
+99
+00:05:17.640 --> 00:05:19.390
+see from one package.
+
+100
+00:05:19.320 --> 00:05:22.697
+So it warns, at every object that holds a handler,
+
+101
+00:05:22.573 --> 00:05:24.190
+as a reminder to check.
+
+102
+00:05:24.700 --> 00:05:28.210
+The simplest shared data is an atomic variable,
+
+103
+00:05:28.140 --> 00:05:31.130
+read and written in one indivisible step.
+
+104
+00:05:31.260 --> 00:05:34.930
+Atomic goes on a type, never on a single object,
+
+105
+00:05:34.860 --> 00:05:38.930
+so an object can't lose its atomicity by being passed somewhere.
+
+106
+00:05:39.020 --> 00:05:42.850
+It's for flags and counters: a scalar type you declare,
+
+107
+00:05:42.780 --> 00:05:45.490
+or a record with exactly one field,
+
+108
+00:05:45.420 --> 00:05:48.290
+which is how you get an atomic Boolean or Integer.
+
+109
+00:05:48.540 --> 00:05:51.330
+Anything bigger needs a protected object.
+
+110
+00:05:51.500 --> 00:05:53.730
+And some things are simply left out.
+
+111
+00:05:54.060 --> 00:05:58.130
+Asking how many tasks wait on an entry can only answer zero
+
+112
+00:05:58.060 --> 00:06:01.730
+or one here, and the answer lives inside the run-time.
+
+113
+00:06:02.060 --> 00:06:05.810
+Questions about a task's identity, or whether it has ended,
+
+114
+00:06:05.700 --> 00:06:08.690
+don't fit a program whose tasks never end.
+
+115
+00:06:10.600 --> 00:06:13.390
+Everything so far ends up on a label,
+
+116
+00:06:13.320 --> 00:06:14.510
+in three places.
+
+117
+00:06:14.920 --> 00:06:17.550
+First, a word on the own variable:
+
+118
+00:06:17.480 --> 00:06:19.310
+task, or protected.
+
+119
+00:06:19.720 --> 00:06:22.510
+Second, a list of properties after it:
+
+120
+00:06:22.440 --> 00:06:26.270
+its priority; suspendable, if a task can wait on it;
+
+121
+00:06:26.200 --> 00:06:29.870
+interrupt, if it holds handlers; and protects,
+
+122
+00:06:29.800 --> 00:06:32.510
+if it alone may touch some ordinary variables.
+
+123
+00:06:32.920 --> 00:06:36.190
+Third, an admission on a task or procedure:
+
+124
+00:06:36.120 --> 00:06:40.270
+declare suspends on this object, or declare delay.
+
+125
+00:06:40.767 --> 00:06:42.437
+Why say all this up front?
+
+126
+00:06:42.767 --> 00:06:46.517
+Because every check can then be made from the specifications alone.
+
+127
+00:06:46.847 --> 00:06:49.917
+Protected tells the Examiner what can be shared.
+
+128
+00:06:49.967 --> 00:06:53.717
+A task's priority and globals let it check the ceilings where the
+
+129
+00:06:53.647 --> 00:06:55.077
+task is declared.
+
+130
+00:06:55.167 --> 00:06:58.757
+Suspends lets it check that no two tasks wait on the same
+
+131
+00:06:58.687 --> 00:06:59.237
+thing.
+
+132
+00:06:59.407 --> 00:07:01.957
+And delay travels up the call chain,
+
+133
+00:07:01.887 --> 00:07:04.597
+so blocking is found without reading every body.
+
+134
+00:07:04.847 --> 00:07:08.517
+Without the labels, each of those checks would need the whole program
+
+135
+00:07:08.407 --> 00:07:09.237
+in hand.
+
+136
+00:07:09.733 --> 00:07:15.003
+So: one switch turns it on, and ordinary SPARK is untouched.
+
+137
+00:07:14.933 --> 00:07:17.963
+The clock is a protected stream from outside,
+
+138
+00:07:17.893 --> 00:07:19.883
+read once for a constant.
+
+139
+00:07:20.053 --> 00:07:24.203
+Suspension objects are flags, annotated for what they do.
+
+140
+00:07:24.213 --> 00:07:27.723
+Priorities come from configuration, and they're static.
+
+141
+00:07:27.853 --> 00:07:30.603
+Interrupts are attached when the program is built.
+
+142
+00:07:30.733 --> 00:07:33.803
+Atomic goes on types, for small values.
+
+143
+00:07:33.733 --> 00:07:37.163
+And every task and shared object carries its kind,
+
+144
+00:07:37.133 --> 00:07:40.283
+its properties and its admissions on its label.
+
+145
+00:07:40.253 --> 00:07:42.523
+Concurrent SPARK doesn't guess.
+
+146
+00:07:42.453 --> 00:07:44.843
+Everything it needs is written on the label,
+
+147
+00:07:44.773 --> 00:07:48.603
+so it can check the whole shelf without opening a single jar.
+
+148
+00:07:48.693 --> 00:07:50.523
+Everything is said up front.
+

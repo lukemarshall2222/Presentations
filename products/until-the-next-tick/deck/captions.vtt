@@ -1,0 +1,774 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.310
+Some programs have jobs that must run forever,
+
+2
+00:00:03.240 --> 00:00:07.750
+and on time: sample a sensor every fifty milliseconds,
+
+3
+00:00:07.800 --> 00:00:09.630
+wake up when a button is pressed.
+
+4
+00:00:09.960 --> 00:00:12.670
+Ada calls each of these jobs a task.
+
+5
+00:00:13.000 --> 00:00:17.150
+The Ravenscar profile is a strict subset of Ada tasking:
+
+6
+00:00:17.040 --> 00:00:20.510
+a fixed set of tasks, all declared at library level,
+
+7
+00:00:20.560 --> 00:00:24.670
+waiting only for absolute times, each with a fixed priority,
+
+8
+00:00:24.600 --> 00:00:27.390
+and sharing data only through protected objects.
+
+9
+00:00:27.720 --> 00:00:29.750
+None of them ever ends.
+
+10
+00:00:29.960 --> 00:00:31.910
+RavenSPARK goes further.
+
+11
+00:00:31.960 --> 00:00:35.470
+It adds annotations that let a checker show the rules are kept,
+
+12
+00:00:35.520 --> 00:00:37.230
+before the program ever runs.
+
+13
+00:00:37.560 --> 00:00:41.150
+This is the older SPARK style, where the annotations are written as
+
+14
+00:00:41.080 --> 00:00:42.190
+special comments.
+
+15
+00:00:42.600 --> 00:00:45.470
+This video is about the tasks themselves:
+
+16
+00:00:45.400 --> 00:00:49.150
+how they wait, how they're declared, and the patterns they come in.
+
+17
+00:00:49.240 --> 00:00:52.830
+Until the next tick: tasks in RavenSPARK.
+
+18
+00:00:54.733 --> 00:01:00.083
+A task waits with delay until, and only delay until:
+
+19
+00:01:00.013 --> 00:01:02.883
+an absolute time on the real-time clock,
+
+20
+00:01:02.813 --> 00:01:05.043
+never "wait this long".
+
+21
+00:01:04.933 --> 00:01:06.963
+You can write it in a task body,
+
+22
+00:01:06.933 --> 00:01:08.883
+or in an ordinary procedure.
+
+23
+00:01:09.053 --> 00:01:13.523
+Never in a function: a pause part-way through evaluating an expression
+
+24
+00:01:13.453 --> 00:01:16.883
+would let the result depend on the order of evaluation.
+
+25
+00:01:16.853 --> 00:01:20.803
+And never inside a protected operation, where it would block while holding
+
+26
+00:01:20.733 --> 00:01:21.923
+the lock.
+
+27
+00:01:21.813 --> 00:01:24.963
+To the flow analysis, a delay changes when,
+
+28
+00:01:24.893 --> 00:01:26.123
+never what.
+
+29
+00:01:26.253 --> 00:01:31.283
+It derives nothing: derives null from whatever the time expression reads.
+
+30
+00:01:31.373 --> 00:01:34.403
+If that's the clock, the value must be defined,
+
+31
+00:01:34.293 --> 00:01:35.763
+but it goes nowhere.
+
+32
+00:01:36.267 --> 00:01:40.577
+Two tasks, both meant to run every fifty milliseconds.
+
+33
+00:01:40.747 --> 00:01:44.177
+The left one waits with a relative delay of one period,
+
+34
+00:01:44.147 --> 00:01:46.017
+which Ravenscar doesn't allow.
+
+35
+00:01:46.427 --> 00:01:49.217
+The right one waits until its next release time.
+
+36
+00:01:49.627 --> 00:01:52.817
+After an hour, which one is still on time?
+
+37
+00:01:56.695 --> 00:01:58.125
+The right one.
+
+38
+00:01:58.095 --> 00:02:02.045
+Each of its release times is the last one plus exactly one
+
+39
+00:02:02.295 --> 00:02:05.352
+period, so every lap lands on its mark.
+
+40
+00:02:05.228 --> 00:02:08.445
+The left one waits a full period from whenever it got round
+
+41
+00:02:08.375 --> 00:02:09.605
+to asking.
+
+42
+00:02:09.495 --> 00:02:13.365
+Each lap starts a little late, and the lateness adds up,
+
+43
+00:02:13.255 --> 00:02:15.045
+lap after lap.
+
+44
+00:02:14.935 --> 00:02:19.405
+That drift is why Ravenscar only has absolute delays.
+
+45
+00:02:19.900 --> 00:02:23.490
+If an ordinary procedure might wait, it has to admit it in
+
+46
+00:02:23.420 --> 00:02:28.450
+its specification: declare delay, or declare suspends,
+
+47
+00:02:28.380 --> 00:02:30.090
+naming what it waits on.
+
+48
+00:02:30.220 --> 00:02:33.570
+This procedure simply delays until the time it's given.
+
+49
+00:02:33.740 --> 00:02:35.490
+And the admission travels.
+
+50
+00:02:35.580 --> 00:02:39.570
+Any procedure that calls one that delays is itself a procedure that
+
+51
+00:02:39.500 --> 00:02:42.850
+delays, and must say so too, all the way up the call
+
+52
+00:02:42.780 --> 00:02:43.450
+tree.
+
+53
+00:02:43.580 --> 00:02:47.170
+That's what lets the checker spot a blocking call inside a protected
+
+54
+00:02:47.340 --> 00:02:51.810
+operation from the specifications alone, without reading every body in the program.
+
+55
+00:02:52.140 --> 00:02:55.490
+And if a body is hidden, say it's hand-written input or
+
+56
+00:02:55.420 --> 00:02:58.050
+output, the checker can't look inside.
+
+57
+00:02:58.380 --> 00:03:01.170
+There, the annotation is your promise.
+
+58
+00:03:03.067 --> 00:03:07.337
+A task is a little main program that runs alongside the others.
+
+59
+00:03:07.467 --> 00:03:10.257
+Nobody calls it and nobody starts it:
+
+60
+00:03:10.187 --> 00:03:12.977
+once its object exists, it runs.
+
+61
+00:03:13.147 --> 00:03:16.097
+You write a task type, and it must sit in a package
+
+62
+00:03:16.067 --> 00:03:17.377
+specification.
+
+63
+00:03:17.347 --> 00:03:20.417
+That way the checker can see what every task touches,
+
+64
+00:03:20.427 --> 00:03:22.737
+without opening any package body.
+
+65
+00:03:22.667 --> 00:03:25.137
+A task type needs three things.
+
+66
+00:03:25.067 --> 00:03:28.497
+First, a priority: a plain static value,
+
+67
+00:03:28.427 --> 00:03:30.657
+with no arithmetic in the pragma.
+
+68
+00:03:30.587 --> 00:03:34.417
+If you need a computed value, put it in a constant first.
+
+69
+00:03:34.347 --> 00:03:38.577
+Second, its globals: a task with none could do nothing but use
+
+70
+00:03:38.507 --> 00:03:39.777
+up clock ticks.
+
+71
+00:03:39.947 --> 00:03:44.457
+Third, a derives annotation, if you want information flow analysis.
+
+72
+00:03:44.587 --> 00:03:47.617
+P.State here is protected state.
+
+73
+00:03:47.547 --> 00:03:48.897
+That will matter later.
+
+74
+00:03:49.400 --> 00:03:53.470
+A discriminant lets one task type serve several tasks,
+
+75
+00:03:53.400 --> 00:03:55.310
+say with different priorities.
+
+76
+00:03:55.720 --> 00:03:58.670
+But you can't declare an object from the bare type.
+
+77
+00:03:59.080 --> 00:04:01.630
+Name a subtype with the values first,
+
+78
+00:04:01.560 --> 00:04:03.350
+then declare the object.
+
+79
+00:04:03.560 --> 00:04:06.670
+Each task object is a package-level variable,
+
+80
+00:04:06.600 --> 00:04:09.230
+so it goes in the package's own annotation,
+
+81
+00:04:09.160 --> 00:04:12.270
+marked task, and announced with its type,
+
+82
+00:04:12.200 --> 00:04:13.470
+not its subtype.
+
+83
+00:04:13.880 --> 00:04:17.550
+From that line alone, the checker knows every task in the program.
+
+84
+00:04:18.280 --> 00:04:21.950
+Careful with modifiers: in an own annotation,
+
+85
+00:04:21.880 --> 00:04:25.070
+a word like "in" reaches only the next name.
+
+86
+00:04:25.480 --> 00:04:29.470
+And tasks live at library level, never inside a record,
+
+87
+00:04:29.400 --> 00:04:31.070
+never passed as a parameter.
+
+88
+00:04:31.400 --> 00:04:33.630
+The set of tasks is fixed.
+
+89
+00:04:35.533 --> 00:04:38.963
+One body per task type: set-up first,
+
+90
+00:04:38.893 --> 00:04:39.683
+then a loop.
+
+91
+00:04:40.013 --> 00:04:42.363
+The loop is the last thing in the body.
+
+92
+00:04:42.493 --> 00:04:45.683
+A plain loop: no exit, no while,
+
+93
+00:04:45.613 --> 00:04:46.483
+no way out.
+
+94
+00:04:46.893 --> 00:04:49.363
+Give it an exit, and the task can end.
+
+95
+00:04:49.773 --> 00:04:53.523
+What happens when a task ends is left to the implementation,
+
+96
+00:04:53.453 --> 00:04:56.643
+so RavenSPARK makes ending impossible to write.
+
+97
+00:04:57.053 --> 00:05:00.163
+If the package hides its state behind an abstraction,
+
+98
+00:05:00.053 --> 00:05:03.443
+the body repeats its globals in terms of the hidden parts,
+
+99
+00:05:03.373 --> 00:05:05.403
+just as a procedure body would.
+
+100
+00:05:05.693 --> 00:05:09.123
+Here's the timer: start from a time in a shared start-up
+
+101
+00:05:09.053 --> 00:05:12.323
+package, wait until it, do the work,
+
+102
+00:05:12.413 --> 00:05:15.283
+advance by one period, and go round again.
+
+103
+00:05:17.200 --> 00:05:20.950
+Tasks can start running before the program has finished setting up its
+
+104
+00:05:20.880 --> 00:05:21.670
+packages.
+
+105
+00:05:22.080 --> 00:05:25.510
+So if a task reads a variable that package start-up is
+
+106
+00:05:25.440 --> 00:05:28.470
+meant to initialise, it might read it first,
+
+107
+00:05:28.400 --> 00:05:29.750
+and get whatever was there.
+
+108
+00:05:30.400 --> 00:05:32.750
+RavenSPARK's answer is simple.
+
+109
+00:05:32.880 --> 00:05:37.350
+A task may use unprotected state, but only state that it alone
+
+110
+00:05:37.280 --> 00:05:38.270
+sets up.
+
+111
+00:05:38.400 --> 00:05:42.150
+It may not import it, and that state can't be initialised anywhere
+
+112
+00:05:42.080 --> 00:05:42.910
+else.
+
+113
+00:05:43.120 --> 00:05:45.110
+Here's a task that follows the rule.
+
+114
+00:05:45.520 --> 00:05:48.710
+It reads LocalState every time round its loop,
+
+115
+00:05:48.640 --> 00:05:52.710
+yet its annotation says LocalState is derived from nothing.
+
+116
+00:05:52.880 --> 00:05:54.390
+Is the annotation right?
+
+117
+00:05:58.264 --> 00:05:59.534
+It is.
+
+118
+00:05:59.464 --> 00:06:03.014
+The body sets LocalState to zero before the loop,
+
+119
+00:06:02.904 --> 00:06:07.174
+so every value it later reads was made inside the task.
+
+120
+00:06:07.064 --> 00:06:11.134
+Nothing comes in from outside, which is exactly what the rule asks
+
+121
+00:06:11.344 --> 00:06:11.907
+for.
+
+122
+00:06:11.811 --> 00:06:15.534
+And since nothing else initialises it, there's no start-up race to
+
+123
+00:06:15.744 --> 00:06:16.334
+lose.
+
+124
+00:06:18.233 --> 00:06:21.663
+Here's the shape every periodic task takes:
+
+125
+00:06:21.593 --> 00:06:24.783
+one release time, one period, one loop.
+
+126
+00:06:25.193 --> 00:06:27.103
+Wait until the release time.
+
+127
+00:06:27.193 --> 00:06:28.263
+Do the work.
+
+128
+00:06:28.393 --> 00:06:31.743
+Then add one period to the previous release time,
+
+129
+00:06:31.673 --> 00:06:32.903
+not to the clock.
+
+130
+00:06:33.033 --> 00:06:35.023
+That's what keeps it on its marks.
+
+131
+00:06:35.193 --> 00:06:38.543
+Start from a shared start time instead of reading the clock,
+
+132
+00:06:38.473 --> 00:06:43.023
+and the task's annotation stays clean: no clock in its globals.
+
+133
+00:06:43.533 --> 00:06:45.923
+Not every task runs on a timer.
+
+134
+00:06:46.253 --> 00:06:49.043
+A sporadic task waits for something to happen.
+
+135
+00:06:49.453 --> 00:06:52.483
+The simplest signal is a suspension object:
+
+136
+00:06:52.373 --> 00:06:55.043
+a flag that is either true or false,
+
+137
+00:06:54.933 --> 00:06:57.203
+and the task's type must name it,
+
+138
+00:06:57.173 --> 00:06:59.123
+with declare suspends.
+
+139
+00:06:59.453 --> 00:07:02.483
+The task waits with Suspend_Until_True.
+
+140
+00:07:02.813 --> 00:07:04.803
+Someone else calls Set_True.
+
+141
+00:07:04.973 --> 00:07:08.003
+The task wakes, the flag drops back to false,
+
+142
+00:07:07.893 --> 00:07:10.803
+and it does its work and comes round to wait again.
+
+143
+00:07:10.973 --> 00:07:14.483
+Naming the flag in the specification is how the checker makes sure
+
+144
+00:07:14.413 --> 00:07:17.443
+no two tasks ever wait on the same one,
+
+145
+00:07:17.333 --> 00:07:21.003
+a rule of the profile, checked from specifications alone.
+
+146
+00:07:21.133 --> 00:07:24.323
+To the flow analysis, the flag only says when.
+
+147
+00:07:24.573 --> 00:07:27.363
+It's an export of the task, never an import.
+
+148
+00:07:27.773 --> 00:07:31.203
+A task can also wait at a protected object's entry,
+
+149
+00:07:31.133 --> 00:07:33.443
+which can hand it data as it wakes.
+
+150
+00:07:33.933 --> 00:07:38.723
+Here's the pattern in one package: StartTask raises the flag,
+
+151
+00:07:38.613 --> 00:07:40.563
+and the task's loop waits on it.
+
+152
+00:07:41.053 --> 00:07:44.083
+Right now the task is busy, and the flag is down.
+
+153
+00:07:44.573 --> 00:07:47.283
+Set_True is called twice while it's busy.
+
+154
+00:07:47.773 --> 00:07:49.843
+How many more times does it run?
+
+155
+00:07:53.734 --> 00:07:54.844
+Once.
+
+156
+00:07:54.734 --> 00:07:57.764
+A suspension object holds true or false,
+
+157
+00:07:57.654 --> 00:07:59.057
+not a count.
+
+158
+00:07:58.961 --> 00:08:03.364
+The first call raises the flag, and the second changes nothing.
+
+159
+00:08:03.254 --> 00:08:06.724
+When the task comes round, it finds the flag up,
+
+160
+00:08:06.614 --> 00:08:09.124
+runs once more, and lowers it.
+
+161
+00:08:09.014 --> 00:08:13.484
+If every signal matters, a suspension object is the wrong tool.
+
+162
+00:08:14.000 --> 00:08:16.230
+To start a set of tasks in step,
+
+163
+00:08:16.520 --> 00:08:19.110
+read the clock once, into a constant,
+
+164
+00:08:19.040 --> 00:08:21.430
+and measure every start time from it.
+
+165
+00:08:21.600 --> 00:08:25.350
+Plain SPARK doesn't let you call functions while packages are being set
+
+166
+00:08:25.280 --> 00:08:25.950
+up.
+
+167
+00:08:26.080 --> 00:08:29.510
+RavenSPARK makes two exceptions: the clock,
+
+168
+00:08:29.480 --> 00:08:33.030
+but only into a constant, and the millisecond conversions,
+
+169
+00:08:33.000 --> 00:08:35.110
+but only with fixed arguments.
+
+170
+00:08:35.280 --> 00:08:40.310
+Here, three tasks are released ten, twenty and thirty milliseconds after the
+
+171
+00:08:40.240 --> 00:08:44.870
+start, then run every seven, nineteen and twenty-three milliseconds.
+
+172
+00:08:45.280 --> 00:08:49.430
+Because these are constants, they never show up in any task's annotations.
+
+173
+00:08:49.760 --> 00:08:52.710
+Nobody knows the actual value of the start time,
+
+174
+00:08:52.640 --> 00:08:56.230
+but everybody knows "start time plus ten milliseconds".
+
+175
+00:08:56.640 --> 00:09:00.310
+Each task's body starts from its own release time and adds its
+
+176
+00:09:00.280 --> 00:09:01.350
+own period.
+
+177
+00:09:03.267 --> 00:09:07.417
+So: a task waits only until an absolute time,
+
+178
+00:09:07.347 --> 00:09:10.417
+and never in a function or a protected operation.
+
+179
+00:09:10.547 --> 00:09:14.457
+Procedures that wait admit it, and the admission travels up the call
+
+180
+00:09:14.387 --> 00:09:15.337
+tree.
+
+181
+00:09:15.267 --> 00:09:17.897
+A task type sits in a specification,
+
+182
+00:09:17.787 --> 00:09:20.457
+with a static priority and its globals,
+
+183
+00:09:20.387 --> 00:09:23.737
+and each task object is announced with its type.
+
+184
+00:09:23.707 --> 00:09:26.724
+Its body ends in a loop that never exits.
+
+185
+00:09:26.600 --> 00:09:30.137
+It initialises any unprotected state it uses.
+
+186
+00:09:30.067 --> 00:09:33.817
+And the patterns: periodic from a shared start time,
+
+187
+00:09:33.747 --> 00:09:37.017
+sporadic on one suspension object, a flag,
+
+188
+00:09:36.947 --> 00:09:38.137
+not a count.
+
+189
+00:09:38.027 --> 00:09:42.217
+A RavenSPARK task is a promise written down in advance:
+
+190
+00:09:42.147 --> 00:09:44.537
+what it touches, what it waits for,
+
+191
+00:09:44.467 --> 00:09:47.737
+and that it will still be going round long after everything else
+
+192
+00:09:47.667 --> 00:09:48.737
+has started.
+
+193
+00:09:48.867 --> 00:09:50.457
+Until the next tick.
+

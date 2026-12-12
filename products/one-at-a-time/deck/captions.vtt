@@ -1,0 +1,758 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.670
+Two tasks, one shared counter.
+
+2
+00:00:03.000 --> 00:00:05.470
+If both update it at the same moment,
+
+3
+00:00:05.400 --> 00:00:07.470
+one of the writes can be lost.
+
+4
+00:00:07.720 --> 00:00:10.990
+Ravenscar is a subset of Ada's tasking:
+
+5
+00:00:10.880 --> 00:00:13.710
+a fixed set of tasks that never end,
+
+6
+00:00:13.640 --> 00:00:17.550
+fixed priorities, and shared data only through protected state.
+
+7
+00:00:18.120 --> 00:00:22.270
+RavenSPARK is SPARK's concurrent subset of that subset,
+
+8
+00:00:22.200 --> 00:00:26.110
+with annotations that let a checker rule out concurrency errors before the
+
+9
+00:00:26.040 --> 00:00:27.350
+program runs.
+
+10
+00:00:27.480 --> 00:00:32.510
+This is SPARK's 2005 style: the annotations are comments that start with
+
+11
+00:00:32.440 --> 00:00:33.710
+dash dash hash.
+
+12
+00:00:34.360 --> 00:00:36.830
+Three kinds of shared state are allowed.
+
+13
+00:00:36.920 --> 00:00:40.030
+A suspension object is a flag a task waits on.
+
+14
+00:00:40.280 --> 00:00:43.310
+An atomic variable is one small value,
+
+15
+00:00:43.240 --> 00:00:45.470
+read and written in a single step.
+
+16
+00:00:45.560 --> 00:00:49.790
+Everything bigger needs a protected object: data with its own lock and
+
+17
+00:00:49.720 --> 00:00:51.390
+its own operations.
+
+18
+00:00:51.560 --> 00:00:54.430
+Picture a kiosk with one serving window:
+
+19
+00:00:54.360 --> 00:00:56.390
+one customer at a time.
+
+20
+00:00:56.680 --> 00:01:00.510
+One at a time: protected objects in RavenSPARK.
+
+21
+00:01:02.400 --> 00:01:05.830
+A protected type is declared in a package specification.
+
+22
+00:01:06.160 --> 00:01:09.510
+Its priority comes first, then its operations,
+
+23
+00:01:09.440 --> 00:01:11.830
+then, after private, its data.
+
+24
+00:01:12.320 --> 00:01:15.790
+Each piece of data is initialised right where it's declared.
+
+25
+00:01:15.920 --> 00:01:20.150
+Protected data is how tasks talk, so it must be ready before
+
+26
+00:01:20.120 --> 00:01:21.710
+any task starts.
+
+27
+00:01:21.840 --> 00:01:24.710
+Leaving it to start-up code would be a race.
+
+28
+00:01:24.720 --> 00:01:28.070
+Only the object's own body ever sees that private part.
+
+29
+00:01:28.800 --> 00:01:32.470
+Now look at the annotations: global Store.
+
+30
+00:01:32.720 --> 00:01:36.230
+Store is the type's own name, and here it means the particular
+
+31
+00:01:36.480 --> 00:01:38.630
+object this operation is called on.
+
+32
+00:01:38.640 --> 00:01:42.150
+One word, instead of a new keyword for "this".
+
+33
+00:01:42.040 --> 00:01:44.510
+And there must be at least one operation:
+
+34
+00:01:44.400 --> 00:01:47.350
+a protected type you can't call would be useless.
+
+35
+00:01:47.867 --> 00:01:51.777
+Discriminants let one protected type make different objects,
+
+36
+00:01:51.707 --> 00:01:54.337
+here with a priority and a starting value.
+
+37
+00:01:54.747 --> 00:01:58.737
+In RavenSPARK you fix those values in a named subtype,
+
+38
+00:01:58.667 --> 00:02:01.697
+statically, and declare the object from that.
+
+39
+00:02:01.867 --> 00:02:04.257
+The object is a package-level variable,
+
+40
+00:02:04.187 --> 00:02:07.057
+so its package's own annotation lists it:
+
+41
+00:02:06.987 --> 00:02:10.977
+marked protected, announced with the type, not the subtype,
+
+42
+00:02:10.907 --> 00:02:12.737
+and with its priority stated.
+
+43
+00:02:13.147 --> 00:02:14.897
+Why say the priority twice?
+
+44
+00:02:15.227 --> 00:02:18.337
+Because the check that callers stay under the roof is made from
+
+45
+00:02:18.267 --> 00:02:19.857
+specifications alone.
+
+46
+00:02:20.187 --> 00:02:22.657
+The checker never needs to open the package body.
+
+47
+00:02:23.067 --> 00:02:25.537
+And a protected object stays a single,
+
+48
+00:02:25.587 --> 00:02:28.257
+fixed thing: it can't be put in an array,
+
+49
+00:02:28.267 --> 00:02:30.577
+passed as a parameter, or returned.
+
+50
+00:02:31.067 --> 00:02:32.537
+Two more rules.
+
+51
+00:02:32.667 --> 00:02:36.337
+A protected object may not touch unprotected variables.
+
+52
+00:02:36.667 --> 00:02:40.497
+If it could, you could no longer tell which unprotected data two
+
+53
+00:02:40.427 --> 00:02:41.937
+tasks might reach through it.
+
+54
+00:02:42.427 --> 00:02:47.457
+Shared data goes inside; a task's private data stays with the task.
+
+55
+00:02:47.867 --> 00:02:52.817
+There's one sanctioned exception, a variable that a single protected object claims
+
+56
+00:02:52.747 --> 00:02:55.617
+as its own, and that's a story of its own.
+
+57
+00:02:56.107 --> 00:03:00.017
+And an operation's name may not clash with a name already visible
+
+58
+00:02:59.907 --> 00:03:00.817
+in the package.
+
+59
+00:03:01.067 --> 00:03:03.777
+SPARK avoids overloading everywhere.
+
+60
+00:03:04.027 --> 00:03:08.577
+One more limit: a protected type may declare at most one entry,
+
+61
+00:03:08.507 --> 00:03:10.737
+an operation a caller can wait on.
+
+62
+00:03:10.907 --> 00:03:11.937
+Why not two?
+
+63
+00:03:15.815 --> 00:03:19.405
+With one entry, and at most one task waiting on it,
+
+64
+00:03:19.335 --> 00:03:22.845
+the run-time never has to choose between queues or order a
+
+65
+00:03:22.815 --> 00:03:24.312
+line of callers.
+
+66
+00:03:24.268 --> 00:03:28.525
+Every wait is simple, so every task's waiting time can be bounded
+
+67
+00:03:28.535 --> 00:03:30.392
+before the program runs.
+
+68
+00:03:30.268 --> 00:03:33.965
+Ravenscar keeps waiting that simple on purpose.
+
+69
+00:03:35.867 --> 00:03:38.737
+An entry is a call that can wait.
+
+70
+00:03:38.667 --> 00:03:41.777
+Its body runs only when its barrier is open.
+
+71
+00:03:42.027 --> 00:03:45.537
+In RavenSPARK the barrier is just a Boolean element of the
+
+72
+00:03:45.467 --> 00:03:47.857
+object, here TheGuard.
+
+73
+00:03:47.787 --> 00:03:53.377
+No expressions, no conditions over parameters: one stored truth value.
+
+74
+00:03:53.307 --> 00:03:56.657
+A task that calls GetDataWhenReady while TheGuard is
+
+75
+00:03:56.587 --> 00:03:58.817
+false waits at the window.
+
+76
+00:03:58.747 --> 00:04:01.057
+Release opens the barrier.
+
+77
+00:04:00.947 --> 00:04:03.777
+The waiting caller gets in, takes the data,
+
+78
+00:04:03.707 --> 00:04:07.217
+and closes the barrier behind it, so nobody reads the same value
+
+79
+00:04:07.107 --> 00:04:08.257
+twice.
+
+80
+00:04:08.187 --> 00:04:12.310
+Because a task might wait here, the object is declared suspendable,
+
+81
+00:04:12.214 --> 00:04:14.950
+and every task that calls the entry says so,
+
+82
+00:04:14.854 --> 00:04:18.217
+with a suspends annotation naming this object.
+
+83
+00:04:18.107 --> 00:04:21.937
+That's how the checker sees that at most one task ever waits.
+
+84
+00:04:22.433 --> 00:04:26.983
+Outside, an operation's annotation speaks of the whole object:
+
+85
+00:04:26.953 --> 00:04:28.143
+Accumulator.
+
+86
+00:04:28.273 --> 00:04:32.063
+Inside, the body says which elements it really uses.
+
+87
+00:04:32.193 --> 00:04:35.143
+IncBy derives CallCount from itself,
+
+88
+00:04:35.033 --> 00:04:37.943
+and TheStoredData from itself and X.
+
+89
+00:04:38.113 --> 00:04:41.543
+That's the move SPARK makes for any abstract state:
+
+90
+00:04:41.473 --> 00:04:45.223
+one view for callers, a precise view for the implementation,
+
+91
+00:04:45.153 --> 00:04:47.143
+and the checker holds the two together.
+
+92
+00:04:47.633 --> 00:04:51.223
+Inside the body, nothing else can run on this object.
+
+93
+00:04:51.153 --> 00:04:53.623
+So the elements are plain variables here,
+
+94
+00:04:53.593 --> 00:04:57.223
+and all of sequential SPARK applies, including proof.
+
+95
+00:04:59.133 --> 00:05:02.083
+While a task is inside a protected object,
+
+96
+00:05:02.013 --> 00:05:03.523
+the object is locked.
+
+97
+00:05:03.613 --> 00:05:05.763
+So nothing inside may wait.
+
+98
+00:05:05.853 --> 00:05:08.963
+No delay, because if the clerk stopped to wait,
+
+99
+00:05:08.893 --> 00:05:11.203
+everyone in the line would wait too,
+
+100
+00:05:11.133 --> 00:05:13.603
+and every timing guarantee would be gone.
+
+101
+00:05:14.093 --> 00:05:18.163
+No entry call, no suspending, and no call to a procedure that
+
+102
+00:05:18.133 --> 00:05:20.483
+admits it delays or suspends.
+
+103
+00:05:20.653 --> 00:05:25.203
+For example: a protected function's body calls a protected procedure of the
+
+104
+00:05:25.133 --> 00:05:26.323
+same object.
+
+105
+00:05:26.413 --> 00:05:27.203
+Allowed?
+
+106
+00:05:31.081 --> 00:05:32.271
+It isn't.
+
+107
+00:05:32.201 --> 00:05:36.791
+That's Ada's own rule: a protected function may only read,
+
+108
+00:05:36.681 --> 00:05:38.711
+never change the object.
+
+109
+00:05:38.601 --> 00:05:41.671
+SPARK could prove some such calls harmless,
+
+110
+00:05:41.561 --> 00:05:45.151
+but then the program would no longer be legal Ada.
+
+111
+00:05:45.667 --> 00:05:48.177
+One more rule, about heights.
+
+112
+00:05:48.307 --> 00:05:51.257
+A protected object runs at its ceiling:
+
+113
+00:05:51.187 --> 00:05:53.017
+the priority on its roof.
+
+114
+00:05:53.347 --> 00:05:57.017
+Whoever calls in, a task or another protected object,
+
+115
+00:05:56.947 --> 00:05:59.257
+must be at or below that roof.
+
+116
+00:05:59.667 --> 00:06:03.417
+A task at priority fifteen may call an object whose ceiling is
+
+117
+00:06:03.347 --> 00:06:03.977
+twenty.
+
+118
+00:06:04.387 --> 00:06:07.657
+But if code running under that twenty roof calls an object whose
+
+119
+00:06:07.547 --> 00:06:10.417
+ceiling is ten, the call goes down.
+
+120
+00:06:10.547 --> 00:06:14.457
+That's a ceiling violation, and the locking that keeps everyone out no
+
+121
+00:06:14.387 --> 00:06:15.337
+longer works.
+
+122
+00:06:15.747 --> 00:06:18.457
+Priorities are fixed and stated up front,
+
+123
+00:06:18.387 --> 00:06:21.657
+so the checker catches this from specifications alone.
+
+124
+00:06:23.567 --> 00:06:26.517
+From outside, you call through the object:
+
+125
+00:06:26.447 --> 00:06:28.437
+PO.Modify.
+
+126
+00:06:28.767 --> 00:06:32.037
+The annotation said PT, the type's name.
+
+127
+00:06:32.287 --> 00:06:35.477
+At the call, the checker reads it as PO,
+
+128
+00:06:35.407 --> 00:06:36.917
+this particular object.
+
+129
+00:06:37.167 --> 00:06:40.997
+So two objects of one type count as two different things.
+
+130
+00:06:41.407 --> 00:06:45.957
+A protected function's result goes straight into a variable or a return,
+
+131
+00:06:45.967 --> 00:06:47.957
+never into the middle of an expression.
+
+132
+00:06:48.207 --> 00:06:51.717
+If you could write X less than X with a shared X,
+
+133
+00:06:51.607 --> 00:06:54.237
+the answer could change between the two reads.
+
+134
+00:06:54.367 --> 00:06:57.077
+And you can't rename a protected operation.
+
+135
+00:06:57.327 --> 00:07:00.197
+SPARK only lets you drop a package prefix,
+
+136
+00:07:00.127 --> 00:07:03.077
+and here part of the prefix is an object.
+
+137
+00:07:03.567 --> 00:07:06.797
+A task can wait at a protected entry instead of on a
+
+138
+00:07:06.687 --> 00:07:07.597
+flag.
+
+139
+00:07:07.727 --> 00:07:11.517
+The difference: the entry hands it data as it wakes.
+
+140
+00:07:11.647 --> 00:07:15.717
+Here, one task loops on Q.PO.Wait.
+
+141
+00:07:15.807 --> 00:07:18.517
+Another task calls Signal with a value.
+
+142
+00:07:18.607 --> 00:07:21.957
+The value goes into the object, and the barrier opens.
+
+143
+00:07:22.047 --> 00:07:25.877
+The waiting task takes the value, and the entry closes the barrier
+
+144
+00:07:25.807 --> 00:07:26.517
+behind it.
+
+145
+00:07:27.007 --> 00:07:28.917
+Two details need correcting here.
+
+146
+00:07:29.247 --> 00:07:32.197
+The task's data type lives in package Q,
+
+147
+00:07:32.127 --> 00:07:32.837
+not P.
+
+148
+00:07:33.087 --> 00:07:35.397
+And because the entry closes the barrier,
+
+149
+00:07:35.327 --> 00:07:39.157
+it changes the object, so its annotation must say so:
+
+150
+00:07:39.087 --> 00:07:42.997
+global in out, with the object derived from itself.
+
+151
+00:07:44.900 --> 00:07:48.370
+A shared stack can't be designed like a private one.
+
+152
+00:07:48.500 --> 00:07:53.810
+For example: a shared stack offers Clear and Push as two operations.
+
+153
+00:07:53.940 --> 00:07:56.970
+A task calls Clear, then Push seven.
+
+154
+00:07:57.380 --> 00:08:00.250
+Does the stack now hold exactly one value?
+
+155
+00:08:04.126 --> 00:08:05.796
+Not necessarily.
+
+156
+00:08:05.846 --> 00:08:08.516
+Between the two calls the lock is released,
+
+157
+00:08:08.406 --> 00:08:11.076
+and another task can push, or worse,
+
+158
+00:08:11.086 --> 00:08:11.876
+pop.
+
+159
+00:08:11.806 --> 00:08:14.596
+So the shared stack offers one operation,
+
+160
+00:08:14.686 --> 00:08:18.116
+ClearAndPush, done in a single locked step.
+
+161
+00:08:18.600 --> 00:08:21.470
+Here's the stack as it's really declared:
+
+162
+00:08:21.400 --> 00:08:25.710
+one object, State, with priority one, and suspendable,
+
+163
+00:08:25.680 --> 00:08:26.910
+because it has an entry.
+
+164
+00:08:27.400 --> 00:08:30.990
+Pop is an entry, and its barrier is NotEmpty.
+
+165
+00:08:31.160 --> 00:08:34.870
+Popping an empty stack simply waits until someone pushes.
+
+166
+00:08:35.000 --> 00:08:37.470
+Pushing onto a full stack does nothing:
+
+167
+00:08:37.360 --> 00:08:38.590
+the value is dropped.
+
+168
+00:08:38.920 --> 00:08:41.150
+That's a choice, stated up front.
+
+169
+00:08:41.640 --> 00:08:46.750
+The package exports Push, ClearAndPush and Pop as ordinary procedures
+
+170
+00:08:46.680 --> 00:08:47.870
+that call the object.
+
+171
+00:08:48.200 --> 00:08:51.230
+They can't share names with the protected operations,
+
+172
+00:08:51.160 --> 00:08:55.230
+so those are SPush, SClearAndPush and SPop.
+
+173
+00:08:55.480 --> 00:08:59.150
+And Pop declares that it suspends, because it calls an entry.
+
+174
+00:08:59.560 --> 00:09:03.470
+One more choice: the stack's ceiling is priority one,
+
+175
+00:09:03.400 --> 00:09:06.830
+so only callers at priority one or below may use it.
+
+176
+00:09:08.733 --> 00:09:12.803
+So: a protected type sits in a package specification,
+
+177
+00:09:12.893 --> 00:09:17.483
+priority first, its data private and initialised where it's declared.
+
+178
+00:09:17.613 --> 00:09:20.723
+Each object is a fixed package-level variable,
+
+179
+00:09:20.653 --> 00:09:24.163
+announced as protected, with its type and its priority.
+
+180
+00:09:24.493 --> 00:09:28.243
+At most one entry, its barrier a Boolean element,
+
+181
+00:09:28.173 --> 00:09:31.963
+with suspendable on the object and suspends on the caller.
+
+182
+00:09:32.093 --> 00:09:35.283
+Inside, a second annotation over the elements,
+
+183
+00:09:35.213 --> 00:09:38.963
+functions that only read, and no waiting of any kind.
+
+184
+00:09:39.213 --> 00:09:41.763
+Callers stay at or below the ceiling.
+
+185
+00:09:41.933 --> 00:09:46.083
+And when you design for sharing, use one locked step per meaning.
+
+186
+00:09:46.493 --> 00:09:49.843
+A protected object is a kiosk with one window:
+
+187
+00:09:49.773 --> 00:09:52.643
+one customer at a time, one place to wait,
+
+188
+00:09:52.573 --> 00:09:54.963
+and a clerk who never stops to wait.
+
+189
+00:09:55.453 --> 00:09:56.963
+One at a time.
+

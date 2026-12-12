@@ -530,6 +530,26 @@ CATEGORIES: list[Category] = [
                     [V("no-ranking-yet", "No Ranking Yet", "What the evidence says about SPARK against Frama-C, the SMT solvers, C and Rust on speed, proof effort, AI-written proofs, design and ownership, and the same-program benchmark nobody has run (rendered video)", "no-ranking-yet")]),
         ],
     ),
+    Category(
+        "ravenscar", "SPARK Ravenscar", "",
+        "Concurrent SPARK: the Ravenscar profile and RavenSPARK, from what can go wrong through tasks, protected objects, interrupts and whole-program flow analysis to a worked stopwatch.",
+        [
+            Chapter("why", "Overview", "Why Ravenscar and RavenSPARK",
+                    [V("fixed-tasks-fixed-rules", "Fixed Tasks, Fixed Rules", "What the Ravenscar profile allows, the errors it still leaves, and how RavenSPARK rules each one out before the program runs (rendered video)", "fixed-tasks-fixed-rules")]),
+            Chapter("environment", "Setup", "The profile switch, packages, pragmas and annotations",
+                    [V("said-up-front", "Said Up Front", "The ravenscar profile switch, Ada.Real_Time and suspension objects, priorities, interrupts, Atomic, and the six properties every check reads from specifications (rendered video)", "said-up-front")]),
+            Chapter("tasks", "Tasks", "Tasks, delays and start-up",
+                    [V("until-the-next-tick", "Until the Next Tick", "delay until, declaring blocking, task types and objects, the plain loop, a task's own state, periodic and sporadic tasks, and an epoch for start-up (rendered video)", "until-the-next-tick")]),
+            Chapter("protected", "Protected", "Protected objects",
+                    [V("one-at-a-time", "One at a Time", "Declaring protected types and objects, one entry with a Boolean barrier, the second annotation inside the body, no waiting inside, ceilings, calling from outside, and a stack built for sharing (rendered video)", "one-at-a-time")]),
+            Chapter("interrupts", "Interrupts", "Interrupts and other shared state",
+                    [V("owned-by-one", "Owned by One", "Interrupt handlers and their sources, state owned by one protected object, suspension objects, Atomic variables, and polled and interrupt-driven ports (rendered video)", "owned-by-one")]),
+            Chapter("flow", "Flow", "Flow analysis of the whole program",
+                    [V("read-twice-different-answer", "Read Twice, Different Answer", "The main program's map of the whole program, shared variables as fresh inputs, writing once, checking every task together, and what can still be proved (rendered video)", "read-twice-different-answer")]),
+            Chapter("stopwatch", "Example", "A worked example: the stopwatch",
+                    [V("start-stop-reset", "Start, Stop, Reset", "A stopwatch in RavenSPARK: four packages, three interrupt handlers, a suspension object, a display that owns its port, why thirty-one, and the race flow analysis can't see (rendered video)", "start-stop-reset")]),
+        ],
+    ),
 ]
 
 
