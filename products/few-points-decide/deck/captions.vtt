@@ -1,0 +1,1290 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.910
+By 2000, one method seemed to be everywhere.
+
+2
+00:00:04.040 --> 00:00:06.910
+Physicists used it to identify particles.
+
+3
+00:00:07.000 --> 00:00:09.950
+Others used it to find faces in photographs,
+
+4
+00:00:09.880 --> 00:00:13.630
+sort text into topics, hear knocking in car engines,
+
+5
+00:00:13.560 --> 00:00:16.990
+read gene activity, and pick customers for marketing.
+
+6
+00:00:17.320 --> 00:00:19.710
+It's called the support vector machine.
+
+7
+00:00:20.120 --> 00:00:22.750
+When a method turns up everywhere at once,
+
+8
+00:00:22.680 --> 00:00:25.150
+it's fair to ask: is it hype,
+
+9
+00:00:25.120 --> 00:00:26.590
+or hallelujah?
+
+10
+00:00:27.100 --> 00:00:30.850
+The answer rests on three ideas: margins,
+
+11
+00:00:30.780 --> 00:00:32.770
+duality, and kernels.
+
+12
+00:00:33.260 --> 00:00:36.610
+All three show up on the simplest problem there is:
+
+13
+00:00:36.540 --> 00:00:39.410
+two groups of points, and a straight line between them.
+
+14
+00:00:39.820 --> 00:00:43.490
+We'll build the method from that, see how far it stretches,
+
+15
+00:00:43.420 --> 00:00:45.970
+look at where it worked, and then decide.
+
+16
+00:00:47.867 --> 00:00:51.617
+Each example is a point, described by its measurements,
+
+17
+00:00:51.507 --> 00:00:54.337
+and labelled plus one or minus one:
+
+18
+00:00:54.347 --> 00:00:56.537
+here, circles and squares.
+
+19
+00:00:56.667 --> 00:01:00.137
+A straight-line classifier gives every point a score.
+
+20
+00:01:00.267 --> 00:01:03.537
+Multiply each measurement by a weight, add them up,
+
+21
+00:01:03.427 --> 00:01:05.737
+and subtract an offset, b.
+
+22
+00:01:05.867 --> 00:01:10.177
+A positive score means circle, a negative one means square,
+
+23
+00:01:10.107 --> 00:01:12.897
+and the line is where the score is exactly zero.
+
+24
+00:01:13.307 --> 00:01:17.217
+The weights, w, set which way the line faces;
+
+25
+00:01:17.147 --> 00:01:19.377
+b slides it back and forth.
+
+26
+00:01:19.867 --> 00:01:24.097
+When two groups can be separated, infinitely many lines do it.
+
+27
+00:01:24.427 --> 00:01:25.697
+Which one should we pick?
+
+28
+00:01:26.267 --> 00:01:29.377
+Most people prefer the solid line to the dashed one,
+
+29
+00:01:29.267 --> 00:01:31.297
+and the reason is robustness.
+
+30
+00:01:31.787 --> 00:01:34.737
+Nudge a point a little, and the dashed line can start making
+
+31
+00:01:34.747 --> 00:01:37.777
+mistakes; the solid one has room to spare.
+
+32
+00:01:38.267 --> 00:01:41.457
+With nothing else to go on, the line that sits furthest from
+
+33
+00:01:41.467 --> 00:01:44.657
+both groups should do best on points it hasn't seen.
+
+34
+00:01:46.567 --> 00:01:48.557
+So build that line directly.
+
+35
+00:01:48.887 --> 00:01:52.557
+Draw two parallel lines, one beside each group,
+
+36
+00:01:52.487 --> 00:01:55.917
+and push them apart until each one bumps into points.
+
+37
+00:01:56.087 --> 00:01:58.477
+The strip between them is the margin,
+
+38
+00:01:58.367 --> 00:02:01.277
+and the points it touches are the support vectors:
+
+39
+00:02:01.287 --> 00:02:02.717
+here, just three.
+
+40
+00:02:02.887 --> 00:02:05.197
+The classifier runs down the middle.
+
+41
+00:02:05.367 --> 00:02:08.877
+Scale w so the score is plus one on one edge and
+
+42
+00:02:08.807 --> 00:02:12.797
+minus one on the other, and the strip's width is two divided
+
+43
+00:02:12.727 --> 00:02:14.077
+by the length of w.
+
+44
+00:02:14.407 --> 00:02:17.997
+So widening the strip means making w shorter:
+
+45
+00:02:17.927 --> 00:02:21.477
+the shortest w that keeps every point on its own side.
+
+46
+00:02:21.607 --> 00:02:23.677
+That's the whole training problem.
+
+47
+00:02:24.167 --> 00:02:29.237
+Before the answer: delete every point except the three with rings.
+
+48
+00:02:29.447 --> 00:02:30.797
+Does the line move?
+
+49
+00:02:34.694 --> 00:02:35.964
+It doesn't.
+
+50
+00:02:35.894 --> 00:02:39.284
+The solution depends only on the support vectors.
+
+51
+00:02:39.174 --> 00:02:42.151
+Every other point could move, or vanish,
+
+52
+00:02:42.027 --> 00:02:44.284
+and as long as it stays out of the strip,
+
+53
+00:02:44.214 --> 00:02:45.777
+nothing changes.
+
+54
+00:02:45.681 --> 00:02:50.364
+That's where the name comes from: these few points support the answer.
+
+55
+00:02:52.267 --> 00:02:55.377
+Here's a completely different way to find a line.
+
+56
+00:02:55.547 --> 00:02:59.297
+Put each group in the smallest pen with straight sides that holds
+
+57
+00:02:59.227 --> 00:03:00.537
+all its points.
+
+58
+00:03:00.667 --> 00:03:03.377
+Mathematicians call it the convex hull.
+
+59
+00:03:03.867 --> 00:03:06.897
+Now find the two points, one on each pen,
+
+60
+00:03:06.787 --> 00:03:10.897
+that are closest together, and draw the line that crosses halfway between
+
+61
+00:03:10.827 --> 00:03:12.577
+them, at right angles.
+
+62
+00:03:12.747 --> 00:03:16.257
+Each closest point is a blend of a few corners:
+
+63
+00:03:16.267 --> 00:03:20.417
+here, one blends two circles, and the other is a single square.
+
+64
+00:03:20.933 --> 00:03:23.243
+Lay the two answers on top of each other.
+
+65
+00:03:23.573 --> 00:03:27.003
+It's the same line, built from the same three points,
+
+66
+00:03:26.933 --> 00:03:30.283
+and the distance between the pens equals the width of the strip.
+
+67
+00:03:30.613 --> 00:03:31.963
+That's no coincidence.
+
+68
+00:03:32.373 --> 00:03:37.403
+Mathematicians call it duality: one problem, asked from two sides,
+
+69
+00:03:37.333 --> 00:03:38.363
+with one answer.
+
+70
+00:03:38.773 --> 00:03:41.643
+In both versions, each point gets a weight,
+
+71
+00:03:41.573 --> 00:03:44.523
+and only the support vectors get weights above zero.
+
+72
+00:03:44.853 --> 00:03:48.363
+The pen version has simpler rules, so it's the one that stretches
+
+73
+00:03:48.293 --> 00:03:49.243
+furthest.
+
+74
+00:03:49.733 --> 00:03:52.843
+Both versions are a standard kind of problem:
+
+75
+00:03:52.773 --> 00:03:55.323
+find the lowest point of a smooth bowl,
+
+76
+00:03:55.253 --> 00:03:57.563
+while obeying straight-line rules.
+
+77
+00:03:57.733 --> 00:04:01.243
+A bowl has one bottom, with no false dips to get stuck
+
+78
+00:04:01.173 --> 00:04:04.683
+in, so any method that finds a bottom has found the best
+
+79
+00:04:04.613 --> 00:04:05.563
+answer.
+
+80
+00:04:05.813 --> 00:04:09.363
+Neural networks of the day had no such guarantee:
+
+81
+00:04:09.333 --> 00:04:12.603
+where training ended up depended on where it started.
+
+82
+00:04:12.533 --> 00:04:15.643
+And because these problems had been studied for decades,
+
+83
+00:04:15.653 --> 00:04:17.723
+good solvers were ready to use.
+
+84
+00:04:19.633 --> 00:04:22.903
+Why should the widest gap do well on new points?
+
+85
+00:04:23.073 --> 00:04:28.183
+Statistical learning theory bounds the error on future data by two things:
+
+86
+00:04:28.113 --> 00:04:32.503
+the error on the training data, and how flexible the classifier is.
+
+87
+00:04:32.673 --> 00:04:36.583
+A bare line can turn through 80 degrees here and still separate
+
+88
+00:04:36.473 --> 00:04:37.223
+the groups.
+
+89
+00:04:37.553 --> 00:04:41.703
+A strip two units wide can turn through only 29 degrees,
+
+90
+00:04:41.633 --> 00:04:43.703
+and the widest strip hardly at all.
+
+91
+00:04:44.113 --> 00:04:47.383
+A shape with fewer ways to fit the data has less room
+
+92
+00:04:47.313 --> 00:04:48.783
+to fit its noise.
+
+93
+00:04:48.913 --> 00:04:53.703
+So widening the margin limits flexibility, and that limit doesn't depend on
+
+94
+00:04:53.633 --> 00:04:55.943
+how many measurements each point has.
+
+95
+00:04:56.033 --> 00:04:59.223
+That's why the method copes with thousands of attributes.
+
+96
+00:05:01.133 --> 00:05:04.043
+Real data rarely splits so cleanly.
+
+97
+00:05:04.173 --> 00:05:08.163
+Add one circle among the squares, and the two pens overlap:
+
+98
+00:05:08.093 --> 00:05:11.363
+no line separates the groups, and both methods fail.
+
+99
+00:05:11.693 --> 00:05:14.803
+Take that one point away and everything works again.
+
+100
+00:05:15.133 --> 00:05:18.323
+So stop any single point from having that much say.
+
+101
+00:05:18.653 --> 00:05:22.723
+Shrink each pen by capping how much weight one corner can carry,
+
+102
+00:05:22.733 --> 00:05:23.843
+here at a half.
+
+103
+00:05:24.093 --> 00:05:27.443
+The corners now sit between points instead of on them,
+
+104
+00:05:27.333 --> 00:05:29.083
+and the pens pull apart.
+
+105
+00:05:29.133 --> 00:05:31.443
+The line can be found as before.
+
+106
+00:05:31.933 --> 00:05:35.323
+The gap version gets the same fix from the other side.
+
+107
+00:05:35.453 --> 00:05:38.403
+Let each point break the rule by some amount,
+
+108
+00:05:38.373 --> 00:05:41.283
+its slack, and charge a penalty, C,
+
+109
+00:05:41.213 --> 00:05:43.283
+for every unit of slack.
+
+110
+00:05:43.333 --> 00:05:46.323
+Training now balances a wide gap against few,
+
+111
+00:05:46.333 --> 00:05:48.083
+small violations.
+
+112
+00:05:48.013 --> 00:05:50.483
+In the weights, the change is tiny:
+
+113
+00:05:50.453 --> 00:05:54.643
+each weight is capped at C, so no single point can dominate.
+
+114
+00:05:54.653 --> 00:05:58.083
+This is the soft margin, and it's the version most people mean
+
+115
+00:05:58.013 --> 00:06:00.163
+by "support vector machine".
+
+116
+00:06:00.667 --> 00:06:04.177
+Before the answer: with the stray in the data,
+
+117
+00:06:04.107 --> 00:06:07.617
+does a small C or a large C give the wider gap?
+
+118
+00:06:11.508 --> 00:06:12.858
+A small one.
+
+119
+00:06:12.788 --> 00:06:16.298
+When violations are cheap, the method buys width:
+
+120
+00:06:16.228 --> 00:06:20.778
+at C equal to one tenth, the gap is 4.12 wide,
+
+121
+00:06:20.708 --> 00:06:22.658
+with seven support vectors.
+
+122
+00:06:22.548 --> 00:06:25.925
+At C equal to one, it's 3.01.
+
+123
+00:06:25.801 --> 00:06:28.578
+At a hundred, 2.85.
+
+124
+00:06:28.468 --> 00:06:31.658
+A large C tries harder to keep every point out of the
+
+125
+00:06:31.588 --> 00:06:33.938
+strip, and the strip narrows.
+
+126
+00:06:33.828 --> 00:06:37.218
+Either way, the stray stays on the wrong side.
+
+127
+00:06:37.108 --> 00:06:40.138
+Choosing C means choosing the balance.
+
+128
+00:06:42.033 --> 00:06:45.223
+Now a harder shape: squares in the middle,
+
+129
+00:06:45.153 --> 00:06:46.983
+circles in a ring around them.
+
+130
+00:06:47.393 --> 00:06:51.303
+No straight line can split this; the best gets under two thirds
+
+131
+00:06:51.233 --> 00:06:52.183
+right.
+
+132
+00:06:52.113 --> 00:06:55.703
+The classic fix is to make new measurements from the old ones.
+
+133
+00:06:55.673 --> 00:06:58.823
+From r and s, make five: r,
+
+134
+00:06:58.753 --> 00:07:02.983
+s, r times s, r squared, and s squared.
+
+135
+00:07:02.913 --> 00:07:05.703
+A straight cut in those five can be a curve back in
+
+136
+00:07:05.593 --> 00:07:07.223
+the original two.
+
+137
+00:07:07.233 --> 00:07:12.103
+Here, weights of zero, zero, zero, one and one just add r
+
+138
+00:07:12.033 --> 00:07:16.663
+squared and s squared, and cutting at 2.25 gives a circle.
+
+139
+00:07:17.167 --> 00:07:20.037
+Making new measurements brings two problems.
+
+140
+00:07:20.127 --> 00:07:23.557
+The first is overfitting: with more dimensions,
+
+141
+00:07:23.447 --> 00:07:25.557
+there are more ways to fit noise.
+
+142
+00:07:25.647 --> 00:07:29.557
+But the margin limits flexibility however many dimensions there are,
+
+143
+00:07:29.487 --> 00:07:30.917
+so that one's handled.
+
+144
+00:07:31.327 --> 00:07:32.997
+The second is cost.
+
+145
+00:07:33.247 --> 00:07:37.317
+A sixteen-by-sixteen image has 256 values.
+
+146
+00:07:37.567 --> 00:07:40.277
+All the products of up to five of them come to about
+
+147
+00:07:40.207 --> 00:07:44.797
+9.7 billion new measurements, for every single image.
+
+148
+00:07:44.927 --> 00:07:46.837
+Nobody can compute those.
+
+149
+00:07:47.333 --> 00:07:48.723
+Here's the escape.
+
+150
+00:07:48.853 --> 00:07:50.923
+In the weights version of the problem,
+
+151
+00:07:50.853 --> 00:07:53.163
+the points never appear on their own,
+
+152
+00:07:53.093 --> 00:07:56.523
+only in pairs, through one number per pair:
+
+153
+00:07:56.453 --> 00:08:00.683
+their dot product, which measures how much they point the same way.
+
+154
+00:08:00.613 --> 00:08:03.243
+So training only ever needs that number,
+
+155
+00:08:03.173 --> 00:08:05.363
+as if worked out in the big space.
+
+156
+00:08:05.493 --> 00:08:08.763
+A kernel is a function that gives it straight from the original
+
+157
+00:08:08.693 --> 00:08:11.843
+points, without making the new measurements at all.
+
+158
+00:08:11.973 --> 00:08:15.883
+That's the third idea, and it turns a straight-line method into a
+
+159
+00:08:15.853 --> 00:08:16.843
+curved one.
+
+160
+00:08:17.333 --> 00:08:22.643
+Before the answer: training needs a similarity for every pair of points.
+
+161
+00:08:22.853 --> 00:08:26.923
+Which needs the bigger table: a hundred points with a million measurements
+
+162
+00:08:26.853 --> 00:08:30.043
+each, or a million points with a hundred each?
+
+163
+00:08:33.921 --> 00:08:35.671
+The million points.
+
+164
+00:08:35.601 --> 00:08:38.031
+The table has one entry per pair,
+
+165
+00:08:37.921 --> 00:08:41.071
+so its size is the number of points squared.
+
+166
+00:08:40.961 --> 00:08:43.884
+A hundred points need ten thousand entries,
+
+167
+00:08:43.868 --> 00:08:45.631
+however long each point is.
+
+168
+00:08:45.521 --> 00:08:48.511
+A million points need a million million.
+
+169
+00:08:48.401 --> 00:08:52.911
+Once the similarities are known, the number of measurements no longer matters;
+
+170
+00:08:52.801 --> 00:08:54.711
+the number of examples does.
+
+171
+00:08:55.200 --> 00:08:57.270
+Three kernels were the popular ones.
+
+172
+00:08:57.600 --> 00:09:01.190
+The polynomial kernel, u dot v plus one,
+
+173
+00:09:01.200 --> 00:09:04.390
+raised to a power d, gives curves of degree d.
+
+174
+00:09:04.800 --> 00:09:09.110
+The radial basis function kernel, e to the minus the squared distance
+
+175
+00:09:09.040 --> 00:09:13.670
+over two sigma squared, is a similarity that's one for identical points
+
+176
+00:09:13.680 --> 00:09:17.110
+and fades with distance; sigma sets how fast.
+
+177
+00:09:17.360 --> 00:09:21.350
+And a sigmoid kernel makes the machine a two-layer neural network.
+
+178
+00:09:21.840 --> 00:09:26.230
+Not every similarity function qualifies: it has to equal a dot product
+
+179
+00:09:26.160 --> 00:09:30.070
+in some bigger space, and there's a mathematical test for that;
+
+180
+00:09:29.960 --> 00:09:32.750
+the sigmoid passes only for some settings.
+
+181
+00:09:32.880 --> 00:09:36.310
+Swap a kernel in, and nothing else in the method changes.
+
+182
+00:09:38.200 --> 00:09:42.510
+Put together, training a support vector machine takes four steps.
+
+183
+00:09:42.680 --> 00:09:46.510
+Choose the penalty C, a kernel, and its settings:
+
+184
+00:09:46.400 --> 00:09:48.990
+for the radial basis kernel, the width,
+
+185
+00:09:48.920 --> 00:09:49.830
+sigma.
+
+186
+00:09:50.040 --> 00:09:51.470
+Solve the weights problem.
+
+187
+00:09:51.800 --> 00:09:55.270
+Recover the offset, b, from the support vectors.
+
+188
+00:09:55.400 --> 00:09:59.870
+Then classify a new point by adding up the support vectors' votes:
+
+189
+00:09:59.840 --> 00:10:02.750
+each one pushes the score toward its own label,
+
+190
+00:10:02.680 --> 00:10:06.270
+in proportion to its weight and its similarity to the new point.
+
+191
+00:10:06.360 --> 00:10:09.390
+Subtract b, and the sign is the answer.
+
+192
+00:10:09.900 --> 00:10:13.410
+The settings are usually chosen by cross-validation:
+
+193
+00:10:13.380 --> 00:10:16.370
+hold back part of the data, train on the rest,
+
+194
+00:10:16.300 --> 00:10:19.170
+see how each setting does on the part held back,
+
+195
+00:10:19.100 --> 00:10:19.890
+and rotate.
+
+196
+00:10:20.300 --> 00:10:22.210
+It works, but it's slow.
+
+197
+00:10:22.620 --> 00:10:26.850
+By 2000, faster methods could estimate the error from a single training
+
+198
+00:10:26.780 --> 00:10:27.250
+run.
+
+199
+00:10:28.060 --> 00:10:32.370
+One, from Joachims, bounds the leave-one-out error,
+
+200
+00:10:32.300 --> 00:10:35.330
+the error you'd get by leaving out each point in turn and
+
+201
+00:10:35.300 --> 00:10:38.530
+retraining, using only the weights from one solution.
+
+202
+00:10:38.860 --> 00:10:42.610
+So a kernel's setting could be tuned without retraining at all.
+
+203
+00:10:44.500 --> 00:10:47.850
+Training means solving one of those bowl-shaped problems.
+
+204
+00:10:48.260 --> 00:10:53.370
+General-purpose solvers handle thousands of points; linear-programming solvers,
+
+205
+00:10:53.260 --> 00:10:55.370
+tens or hundreds of thousands.
+
+206
+00:10:55.780 --> 00:10:58.410
+Beyond that, the obstacle is memory.
+
+207
+00:10:58.740 --> 00:11:03.050
+A curved classifier needs a similarity for every pair of points,
+
+208
+00:11:02.980 --> 00:11:06.090
+so the table grows with the square of the data:
+
+209
+00:11:06.020 --> 00:11:11.210
+sixteen thousand points already means 256 million entries.
+
+210
+00:11:11.700 --> 00:11:14.410
+So larger problems are solved in pieces.
+
+211
+00:11:14.820 --> 00:11:17.610
+Some methods update one weight at a time,
+
+212
+00:11:17.540 --> 00:11:21.610
+like the Kernel Adatron: simple, but slow on big data.
+
+213
+00:11:22.020 --> 00:11:26.570
+Chunking and decomposition methods solve many small problems on a working set
+
+214
+00:11:26.460 --> 00:11:29.290
+of the data, instead of one huge one;
+
+215
+00:11:29.220 --> 00:11:33.450
+programs called SVMTorch and SVMLight work this way.
+
+216
+00:11:33.940 --> 00:11:37.930
+The extreme is Platt's Sequential Minimal Optimization,
+
+217
+00:11:37.860 --> 00:11:40.530
+which changes just two weights at a time.
+
+218
+00:11:40.660 --> 00:11:41.450
+Why two?
+
+219
+00:11:41.780 --> 00:11:45.530
+The weights have to stay balanced: the circles' weights add up to
+
+220
+00:11:45.420 --> 00:11:46.330
+the squares'.
+
+221
+00:11:46.660 --> 00:11:49.290
+Change one alone and the balance breaks.
+
+222
+00:11:49.380 --> 00:11:51.930
+Change two together and it can hold,
+
+223
+00:11:51.860 --> 00:11:55.450
+and a two-weight problem is small enough to solve with a formula.
+
+224
+00:11:55.967 --> 00:11:58.757
+A third route reshapes the problem itself.
+
+225
+00:11:59.167 --> 00:12:04.117
+Keerthi and colleagues built a fast method on the closest-points-of-the-pens picture.
+
+226
+00:12:04.527 --> 00:12:09.237
+The Lagrangian support vector machine turns training into nothing more than systems
+
+227
+00:12:09.167 --> 00:12:12.917
+of linear equations: about eleven lines of Matlab,
+
+228
+00:12:12.847 --> 00:12:15.957
+solving problems with millions of points in minutes,
+
+229
+00:12:15.847 --> 00:12:17.637
+on a Pentium III.
+
+230
+00:12:17.567 --> 00:12:23.317
+Other methods handled linear problems with 60 million points in 34 dimensions.
+
+231
+00:12:23.247 --> 00:12:26.677
+By 2000, the size limit was moving fast.
+
+232
+00:12:28.567 --> 00:12:30.637
+The ideas can be re-aimed.
+
+233
+00:12:31.047 --> 00:12:34.597
+First: change how the length of w is measured.
+
+234
+00:12:34.727 --> 00:12:38.717
+Instead of straight across, add up the sizes of its parts.
+
+235
+00:12:38.807 --> 00:12:43.077
+Training becomes a linear program, a problem with flat sides instead of
+
+236
+00:12:42.967 --> 00:12:43.677
+a bowl.
+
+237
+00:12:44.087 --> 00:12:48.797
+Flat sides have a useful habit: most weights come out exactly zero.
+
+238
+00:12:49.127 --> 00:12:51.597
+So the method picks its own features.
+
+239
+00:12:51.687 --> 00:12:54.397
+On ten measurements where only two matter,
+
+240
+00:12:54.287 --> 00:12:57.117
+the usual version keeps all ten weights;
+
+241
+00:12:57.047 --> 00:13:00.677
+this one keeps three, and the two that matter are among them.
+
+242
+00:13:00.807 --> 00:13:04.557
+With kernels, the same trick gives few support vectors.
+
+243
+00:13:05.067 --> 00:13:07.537
+Second: no labels at all.
+
+244
+00:13:07.467 --> 00:13:11.377
+Sometimes the task is to spot the unusual:
+
+245
+00:13:11.267 --> 00:13:14.977
+a machine starting to fail, an abnormal blood sample.
+
+246
+00:13:15.147 --> 00:13:18.177
+Fit the smallest ball that holds most of the data,
+
+247
+00:13:18.107 --> 00:13:20.337
+and call anything outside it novel.
+
+248
+00:13:21.067 --> 00:13:24.097
+Slack lets a few training points sit outside,
+
+249
+00:13:23.987 --> 00:13:27.217
+and a setting called nu has a neat meaning:
+
+250
+00:13:27.147 --> 00:13:30.977
+it's an upper bound on the fraction of training points left outside,
+
+251
+00:13:30.867 --> 00:13:34.097
+and a lower bound on the fraction that are support vectors.
+
+252
+00:13:34.267 --> 00:13:38.097
+In a small example of sixty points with nu at a tenth,
+
+253
+00:13:38.027 --> 00:13:43.577
+8.3 percent land outside, and 11.7 percent are support vectors.
+
+254
+00:13:43.867 --> 00:13:46.897
+Other versions push a boundary away from the origin,
+
+255
+00:13:46.827 --> 00:13:49.057
+or wrap a surface round the data.
+
+256
+00:13:49.227 --> 00:13:54.257
+They've flagged faults in ball-bearing cages, and unusual handwritten digits.
+
+257
+00:13:54.767 --> 00:13:58.357
+Third: predict a number instead of a class.
+
+258
+00:13:58.527 --> 00:14:02.117
+Around the prediction, draw a tube of half-width epsilon.
+
+259
+00:14:02.447 --> 00:14:06.117
+Errors smaller than epsilon cost nothing; beyond it,
+
+260
+00:14:06.047 --> 00:14:08.237
+the cost grows in a straight line.
+
+261
+00:14:08.367 --> 00:14:12.837
+Only points on the tube's edge or outside it become support vectors.
+
+262
+00:14:12.927 --> 00:14:15.957
+Add slack for points above and below the tube,
+
+263
+00:14:15.887 --> 00:14:20.357
+keep w short, and you have epsilon support vector regression,
+
+264
+00:14:20.247 --> 00:14:21.477
+the most common kind.
+
+265
+00:14:21.807 --> 00:14:23.957
+Kernels let the tube curve.
+
+266
+00:14:25.867 --> 00:14:26.657
+Faces.
+
+267
+00:14:26.587 --> 00:14:30.337
+A standard set had 400 face images:
+
+268
+00:14:30.267 --> 00:14:32.337
+ten each of forty people.
+
+269
+00:14:32.507 --> 00:14:35.697
+Trained on 200 of them, five per person,
+
+270
+00:14:35.627 --> 00:14:40.417
+a support vector machine had 5.5 percent error on the test images;
+
+271
+00:14:40.347 --> 00:14:43.857
+with heavier preprocessing, 3.7.
+
+272
+00:14:43.747 --> 00:14:50.097
+Trained instead on 1,400 images, the 200 plus shifted and zoomed copies,
+
+273
+00:14:50.027 --> 00:14:53.057
+the error fell to 1.5 percent.
+
+274
+00:14:52.987 --> 00:14:56.817
+The best of the other methods compared managed 2.7.
+
+275
+00:14:57.333 --> 00:14:58.763
+Handwritten digits.
+
+276
+00:14:58.933 --> 00:15:04.283
+The US Postal Service set has 9,298 digits,
+
+277
+00:15:04.213 --> 00:15:06.683
+each sixteen by sixteen values.
+
+278
+00:15:07.093 --> 00:15:12.363
+Trained on 7,291 and tested on 2,007,
+
+279
+00:15:12.293 --> 00:15:16.043
+a support vector machine beat a radial basis function network of the
+
+280
+00:15:15.973 --> 00:15:17.163
+same size.
+
+281
+00:15:17.253 --> 00:15:22.683
+And on a larger set, 60,000 training digits and 10,000 test digits,
+
+282
+00:15:22.613 --> 00:15:27.163
+an invariant support vector machine by DeCoste and Schölkopf beat every
+
+283
+00:15:27.093 --> 00:15:28.203
+other technique.
+
+284
+00:15:28.700 --> 00:15:29.890
+Gene activity.
+
+285
+00:15:30.060 --> 00:15:34.210
+A microarray measures thousands of genes at once.
+
+286
+00:15:34.140 --> 00:15:40.397
+In one ovarian cancer study, each sample had 97,802 measurements,
+
+287
+00:15:40.273 --> 00:15:42.770
+and there were only 30 samples.
+
+288
+00:15:42.700 --> 00:15:47.650
+A neural network would need 97,802 inputs.
+
+289
+00:15:47.540 --> 00:15:51.730
+A support vector machine's cost follows the 30 samples instead,
+
+290
+00:15:51.660 --> 00:15:55.490
+because each sample enters only through its similarities.
+
+291
+00:15:55.420 --> 00:15:59.250
+On colon tissue, 40 tumour and 22 normal,
+
+292
+00:15:59.340 --> 00:16:03.330
+testing each tissue with it left out of training misclassified six of
+
+293
+00:16:03.260 --> 00:16:04.850
+the 62.
+
+294
+00:16:04.740 --> 00:16:09.010
+On leukaemia, with 38 training and 34 test samples,
+
+295
+00:16:08.900 --> 00:16:13.730
+a weighted-voting method got 29 right and declined to call 5;
+
+296
+00:16:13.660 --> 00:16:17.010
+support vector machines got 30 to 32 right,
+
+297
+00:16:16.900 --> 00:16:18.730
+in all but one setting.
+
+298
+00:16:18.860 --> 00:16:22.050
+They also matched new proteins to known families,
+
+299
+00:16:21.980 --> 00:16:25.330
+and found where the protein-coding part of a gene starts.
+
+300
+00:16:27.233 --> 00:16:28.343
+The case for.
+
+301
+00:16:28.273 --> 00:16:35.783
+Geometry, solid mathematics, guarantees and practical algorithms meet in one method.
+
+302
+00:16:35.873 --> 00:16:38.503
+There are no false dips to get stuck in.
+
+303
+00:16:38.593 --> 00:16:41.943
+There are few settings: for a radial basis machine,
+
+304
+00:16:41.873 --> 00:16:45.463
+just C and sigma, and the method picks its own number of
+
+305
+00:16:45.513 --> 00:16:46.703
+basis functions.
+
+306
+00:16:46.833 --> 00:16:50.663
+Two people with the same data and settings get the same answer,
+
+307
+00:16:50.633 --> 00:16:52.983
+which wasn't true of neural networks.
+
+308
+00:16:53.153 --> 00:16:57.703
+Robust solvers already existed, the method is easy to use without being
+
+309
+00:16:57.633 --> 00:17:01.543
+an expert, and the same three ideas cover classification,
+
+310
+00:17:01.513 --> 00:17:03.943
+regression and novelty detection.
+
+311
+00:17:04.433 --> 00:17:05.703
+The case against.
+
+312
+00:17:05.993 --> 00:17:11.303
+No method wins everywhere, and support vector machines still took skill.
+
+313
+00:17:11.713 --> 00:17:14.823
+The very largest problems needed better algorithms.
+
+314
+00:17:15.233 --> 00:17:19.303
+Choosing C and the kernel mostly still meant cross-validation.
+
+315
+00:17:19.713 --> 00:17:22.823
+Knowledge about the problem could get in only through how the data
+
+316
+00:17:22.753 --> 00:17:25.663
+was prepared, and which kernel was chosen.
+
+317
+00:17:25.793 --> 00:17:29.463
+The support vectors explained little about why an answer came out as
+
+318
+00:17:29.393 --> 00:17:30.023
+it did.
+
+319
+00:17:30.433 --> 00:17:33.063
+And the data had to be real numbers:
+
+320
+00:17:33.193 --> 00:17:37.543
+scaling, categories and missing values all needed handling first.
+
+321
+00:17:37.713 --> 00:17:40.743
+So: neither hype nor hallelujah.
+
+322
+00:17:40.833 --> 00:17:44.183
+A sound, flexible tool, still growing.
+

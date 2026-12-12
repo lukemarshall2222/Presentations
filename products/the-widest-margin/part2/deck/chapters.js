@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"The kernel trick","t":41.6},{"name":"The standard kernels","t":162.3},{"name":"Kernels built for the application","t":408.97},{"name":"Combining kernels","t":501.17},{"name":"Many classes","t":565},{"name":"Close","t":697.3}];

@@ -423,6 +423,14 @@ CATEGORIES: list[Category] = [
         ],
     ),
     Category(
+        "ml-readings", "Machine Learning: Readings", "",
+        "Papers on machine learning methods, explained from the ground up.",
+        [
+            Chapter("svm-hype", "Paper", "Support Vector Machines: Hype or Hallelujah?",
+                    [V("few-points-decide", "Few Points Decide", "Support vector machines from the ground up: the widest gap, support vectors, the same answer from the pens' closest points, soft margins, kernels, training at scale, sparse, novelty and regression versions, results in faces, digits and genes, and the case for and against (rendered video)", "few-points-decide")]),
+        ],
+    ),
+    Category(
         "programming-languages", "Programming Languages: Concepts and Constructs", "",
         "What programming languages are for, how a program reaches the machine, how a language's syntax is described, and how statements structure control flow.",
         [

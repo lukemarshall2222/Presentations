@@ -1,0 +1,766 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.310
+Here's a support vector machine for two classes,
+
+2
+00:00:03.360 --> 00:00:04.590
+written as a recipe.
+
+3
+00:00:05.000 --> 00:00:08.190
+It takes the widest margin between the classes:
+
+4
+00:00:08.120 --> 00:00:11.350
+it minimizes one half the squared length of w,
+
+5
+00:00:11.320 --> 00:00:15.870
+a smoothness penalty, plus C times the slack of every example that
+
+6
+00:00:15.800 --> 00:00:17.590
+falls short of the margin.
+
+7
+00:00:17.720 --> 00:00:21.310
+Its dual has one multiplier, alpha, per example.
+
+8
+00:00:21.720 --> 00:00:25.070
+Most are zero; the rest, the support vectors,
+
+9
+00:00:25.120 --> 00:00:26.110
+define the answer.
+
+10
+00:00:26.440 --> 00:00:29.550
+And every dot product in it can be swapped for a kernel.
+
+11
+00:00:30.120 --> 00:00:34.990
+Margin, slack, smoothness, the dual, support vectors:
+
+12
+00:00:34.920 --> 00:00:37.950
+that recipe isn't only for separating classes.
+
+13
+00:00:38.467 --> 00:00:41.337
+The same recipe does five more jobs:
+
+14
+00:00:41.267 --> 00:00:43.897
+fitting a curve, putting things in order,
+
+15
+00:00:43.827 --> 00:00:48.217
+spotting outliers, learning a distance, and reducing dimensions.
+
+16
+00:00:50.100 --> 00:00:55.130
+For regression, start with a line: f of x equals w transpose
+
+17
+00:00:55.140 --> 00:00:57.050
+x, plus the bias.
+
+18
+00:00:57.220 --> 00:00:59.730
+Ordinary regression squares the error.
+
+19
+00:00:59.860 --> 00:01:04.490
+Support vector regression uses the epsilon-sensitive loss instead:
+
+20
+00:01:04.420 --> 00:01:08.090
+zero for errors smaller than epsilon, and the size of the error
+
+21
+00:01:08.180 --> 00:01:09.770
+minus epsilon beyond.
+
+22
+00:01:10.180 --> 00:01:13.690
+Small errors are forgiven, and large ones count linearly,
+
+23
+00:01:13.620 --> 00:01:14.490
+not squared.
+
+24
+00:01:14.820 --> 00:01:17.530
+Drop one far-off point onto the data,
+
+25
+00:01:17.420 --> 00:01:19.930
+and the squared fit tilts hard towards it.
+
+26
+00:01:20.260 --> 00:01:24.450
+With the epsilon-sensitive loss, the line swings most of the way back.
+
+27
+00:01:24.580 --> 00:01:28.170
+So it's more tolerant of noise, and more robust to outliers.
+
+28
+00:01:28.500 --> 00:01:32.170
+And like the hinge loss, it has a region of zero loss,
+
+29
+00:01:32.100 --> 00:01:34.170
+which is where sparseness comes from.
+
+30
+00:01:34.667 --> 00:01:38.337
+So the recipe's slack becomes slack outside a tube.
+
+31
+00:01:38.667 --> 00:01:41.777
+Put a tube of half-width epsilon round the line.
+
+32
+00:01:41.867 --> 00:01:44.097
+Points inside it cost nothing.
+
+33
+00:01:44.187 --> 00:01:48.017
+Points outside get a slack: one kind above the tube,
+
+34
+00:01:48.027 --> 00:01:51.017
+another below, so that both stay positive.
+
+35
+00:01:51.147 --> 00:01:54.177
+Minimize one half the squared length of w,
+
+36
+00:01:54.147 --> 00:01:56.977
+plus C times the sum of both slacks,
+
+37
+00:01:56.947 --> 00:02:00.177
+requiring every point to be within epsilon of the line,
+
+38
+00:02:00.107 --> 00:02:01.377
+give or take its slack.
+
+39
+00:02:01.627 --> 00:02:04.017
+It's two hinges, back to back.
+
+40
+00:02:04.500 --> 00:02:08.410
+Solve the dual, and there's a pair of multipliers per example,
+
+41
+00:02:08.340 --> 00:02:09.850
+one for each side.
+
+42
+00:02:09.940 --> 00:02:12.890
+Points inside the tube have both at zero:
+
+43
+00:02:12.780 --> 00:02:14.170
+they're fitted well enough.
+
+44
+00:02:14.260 --> 00:02:17.050
+The support vectors are the rest, of two kinds.
+
+45
+00:02:17.380 --> 00:02:21.610
+Points on the tube's edge have a multiplier between zero and C,
+
+46
+00:02:21.540 --> 00:02:23.530
+and they're used to find the bias.
+
+47
+00:02:23.620 --> 00:02:26.810
+Points outside it have a multiplier equal to C.
+
+48
+00:02:27.220 --> 00:02:30.730
+The fit is a weighted sum over the support vectors:
+
+49
+00:02:30.700 --> 00:02:35.530
+each one's two multipliers, subtracted, times its dot product with x,
+
+50
+00:02:35.500 --> 00:02:36.690
+plus the bias.
+
+51
+00:02:36.820 --> 00:02:38.970
+Swap the dot product for a kernel,
+
+52
+00:02:38.860 --> 00:02:40.450
+and the tube bends.
+
+53
+00:02:40.580 --> 00:02:45.290
+A polynomial kernel fits a polynomial; a Gaussian one fits a smooth
+
+54
+00:02:45.220 --> 00:02:49.370
+curve, like a smoother that keeps only a subset of the data.
+
+55
+00:02:49.300 --> 00:02:53.450
+There's a ν version too: fix the fraction of support vectors instead
+
+56
+00:02:53.340 --> 00:02:54.650
+of epsilon.
+
+57
+00:02:54.700 --> 00:02:56.170
+C is still needed.
+
+58
+00:02:56.667 --> 00:02:58.177
+Pause and try.
+
+59
+00:02:58.107 --> 00:03:02.977
+With epsilon a quarter, four residuals: point one,
+
+60
+00:03:02.907 --> 00:03:06.457
+point two five, point six, and minus one.
+
+61
+00:03:06.667 --> 00:03:11.137
+What's the epsilon-sensitive loss for each, and the squared error?
+
+62
+00:03:11.067 --> 00:03:12.577
+Which are support vectors?
+
+63
+00:03:16.468 --> 00:03:22.618
+Epsilon-sensitive: zero, zero, point three five, point seven five.
+
+64
+00:03:22.548 --> 00:03:27.098
+Squared: point zero one, point zero six two five,
+
+65
+00:03:27.068 --> 00:03:28.938
+point three six, and one.
+
+66
+00:03:29.348 --> 00:03:32.978
+The first is inside the tube: alpha zero.
+
+67
+00:03:33.108 --> 00:03:36.418
+The second is on its edge: a support vector.
+
+68
+00:03:36.548 --> 00:03:41.498
+The last two are outside: support vectors with alpha equal to C.
+
+69
+00:03:43.400 --> 00:03:46.030
+In ranking, the slack is per pair.
+
+70
+00:03:46.360 --> 00:03:50.190
+The data are pairs: u should come before v,
+
+71
+00:03:50.120 --> 00:03:52.950
+so u's score must be higher than v's.
+
+72
+00:03:53.080 --> 00:03:55.670
+Treat each such pair as one example.
+
+73
+00:03:55.800 --> 00:04:01.630
+Require a margin: w transpose x_u must beat w transpose x
+
+74
+00:04:01.560 --> 00:04:04.830
+v by at least one, minus a slack,
+
+75
+00:04:04.760 --> 00:04:07.870
+and minimize one half the squared length of w,
+
+76
+00:04:07.840 --> 00:04:09.630
+plus C times the slacks.
+
+77
+00:04:09.960 --> 00:04:12.430
+There's a constraint for every ordered pair,
+
+78
+00:04:12.400 --> 00:04:14.110
+so up to N squared of them.
+
+79
+00:04:14.440 --> 00:04:19.150
+Rewrite it as w transpose, times the difference x_u minus x
+
+80
+00:04:19.080 --> 00:04:22.030
+v, at least one minus the slack:
+
+81
+00:04:21.960 --> 00:04:24.030
+classify the difference vectors.
+
+82
+00:04:24.200 --> 00:04:28.430
+Any two-class kernel machine can rank, though faster methods exist.
+
+83
+00:04:28.680 --> 00:04:31.310
+Pairs that are satisfied have alpha zero.
+
+84
+00:04:31.560 --> 00:04:34.350
+Pairs in the right order but inside the margin,
+
+85
+00:04:34.320 --> 00:04:37.230
+and pairs in the wrong order, are the support vectors.
+
+86
+00:04:37.480 --> 00:04:40.270
+And a new x is scored by a weighted sum of its
+
+87
+00:04:40.200 --> 00:04:42.270
+dot products with the differences.
+
+88
+00:04:42.767 --> 00:04:44.357
+Pause and try.
+
+89
+00:04:44.767 --> 00:04:46.917
+The weights are one, two.
+
+90
+00:04:47.407 --> 00:04:51.917
+Example u, two, one, should rank above v,
+
+91
+00:04:51.967 --> 00:04:53.317
+one, one point two.
+
+92
+00:04:53.727 --> 00:04:55.397
+Is the constraint met?
+
+93
+00:04:55.327 --> 00:04:56.437
+What's the slack?
+
+94
+00:05:00.321 --> 00:05:03.591
+The scores are four and three point four:
+
+95
+00:05:03.521 --> 00:05:06.631
+the right order, but only by point six,
+
+96
+00:05:06.601 --> 00:05:08.631
+less than the margin of one.
+
+97
+00:05:08.561 --> 00:05:11.031
+The slack is point four.
+
+98
+00:05:10.921 --> 00:05:15.351
+As a classification, the difference, one, minus point two,
+
+99
+00:05:15.281 --> 00:05:18.471
+scores point six: inside the margin.
+
+100
+00:05:20.367 --> 00:05:22.517
+Now there's only one class.
+
+101
+00:05:22.687 --> 00:05:25.717
+Find a boundary round where the data are dense:
+
+102
+00:05:25.727 --> 00:05:28.597
+anything outside is a novelty, or an outlier.
+
+103
+00:05:28.927 --> 00:05:31.317
+This is one-class classification.
+
+104
+00:05:31.647 --> 00:05:34.117
+The recipe's margin becomes a radius.
+
+105
+00:05:34.607 --> 00:05:37.797
+Take a sphere with centre a and radius R.
+
+106
+00:05:38.127 --> 00:05:40.437
+Enclose as much of the data as possible,
+
+107
+00:05:40.367 --> 00:05:44.197
+while keeping R small: minimize R squared,
+
+108
+00:05:44.207 --> 00:05:48.517
+plus C times the slacks, where only points outside the sphere get
+
+109
+00:05:48.407 --> 00:05:49.397
+a slack.
+
+110
+00:05:49.567 --> 00:05:52.437
+In the dual, the multipliers sum to one,
+
+111
+00:05:52.327 --> 00:05:54.677
+and the centre is their weighted average.
+
+112
+00:05:54.767 --> 00:05:57.757
+Typical points inside have alpha zero.
+
+113
+00:05:57.887 --> 00:06:01.397
+Points on the sphere have alpha between zero and C,
+
+114
+00:06:01.367 --> 00:06:02.797
+and set the radius.
+
+115
+00:06:02.847 --> 00:06:05.957
+Points outside have alpha equal to C:
+
+116
+00:06:05.887 --> 00:06:07.197
+the outliers.
+
+117
+00:06:07.327 --> 00:06:10.677
+A new x is an outlier if its squared distance from the
+
+118
+00:06:10.607 --> 00:06:13.077
+centre is more than R squared.
+
+119
+00:06:13.567 --> 00:06:15.877
+Swap the dot products for a kernel,
+
+120
+00:06:15.807 --> 00:06:17.637
+and the boundary needn't be a sphere.
+
+121
+00:06:18.047 --> 00:06:21.957
+A polynomial kernel of degree two gives a quadratic surface.
+
+122
+00:06:22.287 --> 00:06:25.397
+A Gaussian kernel gives a union of local spheres.
+
+123
+00:06:25.887 --> 00:06:29.477
+With a Gaussian kernel, a new point is an outlier when its
+
+124
+00:06:29.407 --> 00:06:33.157
+weighted sum of kernel values to the support vectors falls below a
+
+125
+00:06:33.287 --> 00:06:36.997
+constant: like a kernel density estimate with a threshold,
+
+126
+00:06:37.047 --> 00:06:39.597
+except that only the support vectors are kept.
+
+127
+00:06:39.727 --> 00:06:44.517
+There's an equivalent ν version that uses the usual smoothness penalty instead.
+
+128
+00:06:45.033 --> 00:06:46.543
+Pause and try.
+
+129
+00:06:46.473 --> 00:06:50.543
+A one-class machine learned a circle centred at zero,
+
+130
+00:06:50.473 --> 00:06:52.303
+zero, with radius two.
+
+131
+00:06:52.793 --> 00:06:56.303
+Classify one, one; two, one; and zero,
+
+132
+00:06:56.273 --> 00:06:56.783
+two.
+
+133
+00:07:00.680 --> 00:07:04.590
+The squared distances are two, five and four,
+
+134
+00:07:04.640 --> 00:07:07.390
+against a radius squared of four.
+
+135
+00:07:07.320 --> 00:07:09.390
+One, one is inside.
+
+136
+00:07:09.320 --> 00:07:11.470
+Two, one is an outlier.
+
+137
+00:07:11.400 --> 00:07:14.350
+Zero, two is exactly on the boundary.
+
+138
+00:07:16.267 --> 00:07:19.217
+Next, the margin goes between distances.
+
+139
+00:07:19.627 --> 00:07:23.937
+A k-nearest-neighbour classifier is only as good as its distance,
+
+140
+00:07:23.867 --> 00:07:26.617
+so learn the distance, with a margin.
+
+141
+00:07:26.827 --> 00:07:30.417
+Among the neighbours of a point, a target shares its class,
+
+142
+00:07:30.387 --> 00:07:31.857
+and an impostor doesn't.
+
+143
+00:07:32.267 --> 00:07:34.497
+Here the impostor is closer.
+
+144
+00:07:34.667 --> 00:07:37.617
+Require the impostor to be farther than the target,
+
+145
+00:07:37.547 --> 00:07:40.257
+by a margin of one, give or take a slack.
+
+146
+00:07:40.427 --> 00:07:43.297
+Each such triple is a ranking constraint.
+
+147
+00:07:43.467 --> 00:07:47.297
+Use a Mahalanobis distance, with a matrix M to learn,
+
+148
+00:07:47.267 --> 00:07:51.377
+and minimize the distances to targets plus the impostors' slacks.
+
+149
+00:07:51.787 --> 00:07:55.777
+Here M weights vertical differences four times as much:
+
+150
+00:07:55.707 --> 00:07:59.857
+the impostor's squared distance goes from point six four to two point
+
+151
+00:07:59.787 --> 00:08:02.977
+five six, past the target's one, plus one.
+
+152
+00:08:03.467 --> 00:08:08.497
+This is LMNN, the large margin nearest neighbour.
+
+153
+00:08:08.427 --> 00:08:11.137
+It's convex, with a single minimum.
+
+154
+00:08:11.107 --> 00:08:16.337
+With many inputs and few examples, factor M as L transpose L,
+
+155
+00:08:16.307 --> 00:08:21.617
+with L mapping to fewer dimensions: a Euclidean distance after a projection.
+
+156
+00:08:21.587 --> 00:08:26.177
+That's large margin component analysis, and it's no longer convex.
+
+157
+00:08:28.067 --> 00:08:31.457
+For the last job, the recipe keeps the variance.
+
+158
+00:08:31.587 --> 00:08:35.897
+PCA projects data onto the directions of largest variance:
+
+159
+00:08:35.827 --> 00:08:38.857
+the eigenvectors of the d by d covariance.
+
+160
+00:08:39.267 --> 00:08:43.177
+When the kernel's space has more dimensions than there are examples,
+
+161
+00:08:43.107 --> 00:08:46.057
+work with the N by N kernel matrix instead.
+
+162
+00:08:46.547 --> 00:08:50.617
+Kernel PCA takes its eigenvectors and eigenvalues;
+
+163
+00:08:50.547 --> 00:08:54.297
+each example's new coordinates are its eigenvector entries,
+
+164
+00:08:54.227 --> 00:08:57.177
+scaled by the square roots of the eigenvalues.
+
+165
+00:08:57.267 --> 00:09:00.057
+It's linear PCA in the kernel's space,
+
+166
+00:08:59.987 --> 00:09:02.097
+which is curved in the original one.
+
+167
+00:09:02.227 --> 00:09:05.017
+With a quadratic kernel on these two classes,
+
+168
+00:09:04.907 --> 00:09:09.337
+a ring round a disc, two of five dimensions keep about seventy-nine
+
+169
+00:09:09.267 --> 00:09:10.857
+percent of the variance.
+
+170
+00:09:10.947 --> 00:09:13.737
+And in those two, the classes separate:
+
+171
+00:09:13.627 --> 00:09:16.057
+a linear SVM there does the job.
+
+172
+00:09:16.307 --> 00:09:18.977
+Here the eigenvalues fall off fast.
+
+173
+00:09:19.027 --> 00:09:23.057
+With a Gaussian kernel, they needn't, so it may not reduce much.
+
+174
+00:09:23.187 --> 00:09:27.817
+It's multidimensional scaling, with kernel values as similarities:
+
+175
+00:09:27.747 --> 00:09:31.977
+in two dimensions, you can see how a kernel defines similarity.
+
+176
+00:09:33.867 --> 00:09:36.017
+Five jobs, one recipe.
+
+177
+00:09:36.507 --> 00:09:39.537
+Mapping data to new features is an old idea.
+
+178
+00:09:39.947 --> 00:09:43.537
+What's new is a learner whose parameters are written in terms of
+
+179
+00:09:43.467 --> 00:09:46.417
+a subset of the training data: the dual.
+
+180
+00:09:46.827 --> 00:09:50.497
+So the features are never computed, and the cost is bounded by
+
+181
+00:09:50.387 --> 00:09:51.977
+the number of examples.
+
+182
+00:09:52.107 --> 00:09:56.977
+The solution is sparse, unlike nearest neighbours or kernel density estimates,
+
+183
+00:09:56.907 --> 00:09:58.017
+which keep everything.
+
+184
+00:09:58.347 --> 00:10:01.377
+And kernels work on data that aren't vectors.
+
+185
+00:10:01.547 --> 00:10:04.657
+The problem is convex, with one optimum,
+
+186
+00:10:04.587 --> 00:10:07.657
+found without the guesswork of training a neural network.
+
+187
+00:10:07.787 --> 00:10:10.977
+And underneath it is a different idea of data:
+
+188
+00:10:10.867 --> 00:10:14.097
+an example is described not by its own attributes,
+
+189
+00:10:14.027 --> 00:10:16.577
+but by how similar it is to the others.
+
+190
+00:10:16.827 --> 00:10:21.937
+Margin, slack, dual, support vectors: one recipe,
+
+191
+00:10:21.907 --> 00:10:22.977
+five jobs.
+
