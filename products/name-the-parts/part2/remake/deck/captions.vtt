@@ -1,0 +1,922 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.150
+Here's a small program that works out the area of a rectangle,
+
+2
+00:00:04.120 --> 00:00:06.030
+thirty pixels wide and fifty high.
+
+3
+00:00:06.920 --> 00:00:09.550
+Run it, and it prints fifteen hundred square pixels.
+
+4
+00:00:10.360 --> 00:00:10.510
+Correct.
+
+5
+00:00:11.320 --> 00:00:12.590
+But look at what it's made of:
+
+6
+00:00:13.320 --> 00:00:14.270
+two separate numbers.
+
+7
+00:00:15.160 --> 00:00:17.790
+They belong together, they describe one rectangle,
+
+8
+00:00:18.360 --> 00:00:19.910
+and nothing in the code says so.
+
+9
+00:00:20.867 --> 00:00:22.457
+Print It, Then Teach It.
+
+10
+00:00:23.107 --> 00:00:24.857
+We'll gather the two numbers into a struct,
+
+11
+00:00:25.587 --> 00:00:29.257
+get that struct to print itself, teach it to answer questions with
+
+12
+00:00:29.267 --> 00:00:33.257
+methods, and finish with functions that belong to the type rather than
+
+13
+00:00:33.267 --> 00:00:34.137
+to any one value.
+
+14
+00:00:36.767 --> 00:00:37.557
+Start with the signature.
+
+15
+00:00:38.607 --> 00:00:41.877
+The function is called area, and it takes a width and a
+
+16
+00:00:41.807 --> 00:00:41.957
+height.
+
+17
+00:00:42.607 --> 00:00:43.557
+Two separate parameters.
+
+18
+00:00:44.767 --> 00:00:47.837
+That they're the two sides of the same rectangle is something you
+
+19
+00:00:47.807 --> 00:00:49.077
+can only guess from their names.
+
+20
+00:00:49.807 --> 00:00:51.157
+And nothing enforces it.
+
+21
+00:00:51.647 --> 00:00:54.317
+Pass the width of one rectangle and the height of another,
+
+22
+00:00:54.767 --> 00:00:56.197
+and it compiles just the same.
+
+23
+00:00:57.333 --> 00:01:00.923
+One fix is a tuple: put both numbers in one value,
+
+24
+00:01:01.653 --> 00:01:03.523
+rect one, thirty and fifty.
+
+25
+00:01:04.453 --> 00:01:08.283
+Now area takes a single argument, and the two numbers travel together.
+
+26
+00:01:08.933 --> 00:01:09.563
+That's better.
+
+27
+00:01:10.133 --> 00:01:12.363
+But inside, the parts have lost their names.
+
+28
+00:01:13.173 --> 00:01:16.043
+Dimensions dot zero times dimensions dot one.
+
+29
+00:01:16.853 --> 00:01:17.643
+Which one is the width?
+
+30
+00:01:18.453 --> 00:01:20.523
+You have to remember that the width comes first.
+
+31
+00:01:21.373 --> 00:01:22.843
+For the area it makes no difference.
+
+32
+00:01:23.613 --> 00:01:25.643
+But if this code drew the rectangle on screen,
+
+33
+00:01:26.413 --> 00:01:27.403
+mixing them up would matter.
+
+34
+00:01:28.533 --> 00:01:30.043
+Better still: a struct.
+
+35
+00:01:30.853 --> 00:01:34.283
+Call it Rectangle, with two fields, width and height,
+
+36
+00:01:34.773 --> 00:01:35.323
+both u-thirty-two.
+
+37
+00:01:36.773 --> 00:01:39.323
+Now the whole has a name, and so does each side.
+
+38
+00:01:40.213 --> 00:01:42.443
+The area function takes a reference to a Rectangle,
+
+39
+00:01:43.253 --> 00:01:45.723
+and main passes ampersand rect one.
+
+40
+00:01:46.453 --> 00:01:50.243
+That's a borrow, not a move, so main still owns rect one
+
+41
+00:01:50.293 --> 00:01:52.043
+afterwards and can keep using it.
+
+42
+00:01:52.693 --> 00:01:57.563
+Inside, the body reads rectangle dot width times rectangle dot height.
+
+43
+00:01:58.373 --> 00:02:00.803
+Reading fields through a borrow doesn't move them.
+
+44
+00:02:01.253 --> 00:02:03.403
+The program prints the same fifteen hundred,
+
+45
+00:02:04.053 --> 00:02:05.723
+and now the code says what it means.
+
+46
+00:02:08.333 --> 00:02:11.763
+While debugging, it would help to print a rectangle and see its
+
+47
+00:02:11.853 --> 00:02:12.003
+fields.
+
+48
+00:02:12.813 --> 00:02:14.803
+Try the usual curly brackets in println.
+
+49
+00:02:15.933 --> 00:02:16.843
+It doesn't compile.
+
+50
+00:02:17.533 --> 00:02:21.843
+Rectangle doesn't implement Display, the trait that the empty curly brackets use.
+
+51
+00:02:22.493 --> 00:02:26.083
+The compiler points at the struct, and its note suggests another format:
+
+52
+00:02:26.933 --> 00:02:27.843
+colon question mark.
+
+53
+00:02:28.573 --> 00:02:31.243
+Numbers have one obvious way to be shown to a person.
+
+54
+00:02:31.773 --> 00:02:32.643
+A struct doesn't.
+
+55
+00:02:33.533 --> 00:02:34.403
+Commas or not?
+
+56
+00:02:34.893 --> 00:02:35.363
+Curly brackets?
+
+57
+00:02:36.013 --> 00:02:36.483
+All the fields?
+
+58
+00:02:37.293 --> 00:02:41.363
+Rust won't guess, so a struct gets no Display unless you write
+
+59
+00:02:41.453 --> 00:02:41.603
+one.
+
+60
+00:02:42.600 --> 00:02:43.710
+So follow the note.
+
+61
+00:02:44.280 --> 00:02:46.830
+Put colon question mark inside the curly brackets.
+
+62
+00:02:47.800 --> 00:02:51.550
+That asks for the Debug format, meant for developers rather than users.
+
+63
+00:02:52.440 --> 00:02:54.190
+Still an error, but a different one.
+
+64
+00:02:54.680 --> 00:02:56.670
+Rectangle doesn't implement Debug either.
+
+65
+00:02:57.480 --> 00:02:59.310
+This time the help is a concrete fix:
+
+66
+00:03:00.200 --> 00:03:02.270
+annotate the struct with hash derive Debug,
+
+67
+00:03:02.880 --> 00:03:04.830
+and it shows you exactly where the line goes.
+
+68
+00:03:05.480 --> 00:03:09.150
+Rust can print debugging information, but a struct has to opt in.
+
+69
+00:03:10.133 --> 00:03:12.843
+Add that one line, hash derive Debug,
+
+70
+00:03:13.573 --> 00:03:14.043
+above the struct.
+
+71
+00:03:14.853 --> 00:03:18.123
+Deriving means the compiler writes the Debug code for you.
+
+72
+00:03:18.773 --> 00:03:21.643
+Now it runs, and prints rect one is Rectangle,
+
+73
+00:03:22.613 --> 00:03:25.323
+then each field with its value, inside curly brackets.
+
+74
+00:03:26.293 --> 00:03:28.443
+For bigger structs there's a roomier version:
+
+75
+00:03:29.133 --> 00:03:30.443
+colon hash question mark.
+
+76
+00:03:31.013 --> 00:03:32.923
+It puts each field on its own line.
+
+77
+00:03:33.967 --> 00:03:36.917
+Another way to look inside is the D-B-G macro.
+
+78
+00:03:37.887 --> 00:03:39.077
+Wrap it around any expression.
+
+79
+00:03:39.967 --> 00:03:42.117
+When the program runs, it prints the file,
+
+80
+00:03:42.767 --> 00:03:45.797
+line and column, the expression's source, and its value:
+
+81
+00:03:46.607 --> 00:03:48.437
+thirty times scale equals sixty.
+
+82
+00:03:49.327 --> 00:03:52.757
+Then it hands that value back, so the width still gets sixty.
+
+83
+00:03:53.567 --> 00:03:55.557
+Here it's given a reference to rect one,
+
+84
+00:03:56.127 --> 00:03:59.157
+because D-B-G takes ownership of whatever you pass it,
+
+85
+00:03:59.367 --> 00:04:00.677
+and you want to keep rect one.
+
+86
+00:04:01.327 --> 00:04:03.197
+It prints the whole struct, pretty-printed.
+
+87
+00:04:04.287 --> 00:04:07.557
+One more detail: D-B-G writes to standard error,
+
+88
+00:04:08.047 --> 00:04:12.317
+while println writes to standard output, so its messages stay out of
+
+89
+00:04:12.287 --> 00:04:13.477
+your program's real output.
+
+90
+00:04:14.700 --> 00:04:15.170
+Your turn.
+
+91
+00:04:15.820 --> 00:04:19.730
+Drop the ampersand: D-B-G of rect one,
+
+92
+00:04:20.140 --> 00:04:23.570
+with no reference, and then read rect one dot width.
+
+93
+00:04:24.380 --> 00:04:25.010
+Does it compile?
+
+94
+00:04:29.381 --> 00:04:29.531
+No.
+
+95
+00:04:30.341 --> 00:04:33.811
+D-B-G took ownership of rect one, so it was moved,
+
+96
+00:04:34.261 --> 00:04:37.531
+and reading its width afterwards is a borrow of a moved value.
+
+97
+00:04:38.528 --> 00:04:40.971
+The compiler's help is exactly the fix from before:
+
+98
+00:04:41.701 --> 00:04:43.091
+pass a reference instead.
+
+99
+00:04:45.500 --> 00:04:47.570
+The area function only works on rectangles,
+
+100
+00:04:48.460 --> 00:04:50.850
+so make that official: turn it into a method.
+
+101
+00:04:51.740 --> 00:04:54.850
+Methods live in an impl block, short for implementation.
+
+102
+00:04:56.220 --> 00:04:59.810
+Everything inside impl Rectangle belongs to the Rectangle type.
+
+103
+00:05:00.540 --> 00:05:02.930
+A method's first parameter is always self,
+
+104
+00:05:03.580 --> 00:05:04.850
+the instance it's called on.
+
+105
+00:05:05.340 --> 00:05:08.930
+Here it's ampersand self, so the method borrows the rectangle.
+
+106
+00:05:09.820 --> 00:05:12.210
+To call it, write the value, a dot,
+
+107
+00:05:12.700 --> 00:05:15.490
+and the method's name: rect one dot area.
+
+108
+00:05:16.380 --> 00:05:17.970
+Same answer, fifteen hundred.
+
+109
+00:05:19.100 --> 00:05:20.770
+Ampersand self is shorthand.
+
+110
+00:05:21.740 --> 00:05:25.970
+In full, it's a parameter named self of type reference to Self,
+
+111
+00:05:26.460 --> 00:05:27.250
+with a capital S.
+
+112
+00:05:28.060 --> 00:05:31.970
+Inside an impl block, capital Self means the type the block is
+
+113
+00:05:31.980 --> 00:05:33.810
+for: here, Rectangle.
+
+114
+00:05:34.620 --> 00:05:35.890
+There are three common forms.
+
+115
+00:05:36.780 --> 00:05:39.570
+Ampersand self borrows the instance to read it,
+
+116
+00:05:39.900 --> 00:05:41.170
+which is what most methods need.
+
+117
+00:05:41.860 --> 00:05:45.410
+Ampersand mut self borrows it mutably, to change it.
+
+118
+00:05:45.900 --> 00:05:47.650
+And plain self takes ownership.
+
+119
+00:05:48.540 --> 00:05:51.970
+That's rare: it's for methods that turn the value into something else,
+
+120
+00:05:52.460 --> 00:05:54.530
+so the caller can't use the original afterwards.
+
+121
+00:05:55.767 --> 00:05:56.157
+Your turn.
+
+122
+00:05:57.047 --> 00:05:59.397
+This method doubles the rectangle's width.
+
+123
+00:06:00.087 --> 00:06:02.157
+Which receiver should replace the question marks:
+
+124
+00:06:02.967 --> 00:06:06.957
+ampersand self, ampersand mut self, or self?
+
+125
+00:06:11.493 --> 00:06:12.763
+Ampersand mut self.
+
+126
+00:06:13.653 --> 00:06:16.283
+It changes a field, so it needs a mutable borrow.
+
+127
+00:06:17.173 --> 00:06:19.843
+With plain ampersand self the compiler refuses:
+
+128
+00:06:20.773 --> 00:06:24.003
+self is a shared reference, so it can't be written to.
+
+129
+00:06:24.506 --> 00:06:27.883
+Plain self would compile, but it would take the rectangle away from
+
+130
+00:06:27.853 --> 00:06:30.083
+the caller just to change one number.
+
+131
+00:06:30.480 --> 00:06:32.763
+And the caller's variable has to be mutable too.
+
+132
+00:06:33.413 --> 00:06:35.843
+Call it on a rect one declared without mut,
+
+133
+00:06:36.053 --> 00:06:38.843
+and the compiler says it cannot borrow rect one as mutable.
+
+134
+00:06:40.233 --> 00:06:42.783
+Why bother with methods, when functions worked?
+
+135
+00:06:43.593 --> 00:06:46.863
+Partly it's less typing: inside the impl block,
+
+136
+00:06:47.353 --> 00:06:51.063
+self already has a type, so you don't repeat Rectangle in every
+
+137
+00:06:51.113 --> 00:06:51.263
+signature.
+
+138
+00:06:52.233 --> 00:06:53.863
+But mostly it's organisation.
+
+139
+00:06:54.793 --> 00:06:57.743
+Everything a Rectangle can do sits in one impl block,
+
+140
+00:06:58.393 --> 00:07:00.703
+so someone using the type knows where to look,
+
+141
+00:07:01.193 --> 00:07:04.183
+instead of hunting through the code for functions that happen to take
+
+142
+00:07:04.233 --> 00:07:04.383
+one.
+
+143
+00:07:05.367 --> 00:07:07.797
+A method can even share a name with a field.
+
+144
+00:07:08.327 --> 00:07:11.757
+Here, width is a method that says whether the width is greater
+
+145
+00:07:11.927 --> 00:07:12.317
+than zero.
+
+146
+00:07:13.127 --> 00:07:14.957
+Rust tells them apart by the parentheses.
+
+147
+00:07:16.087 --> 00:07:19.357
+rect one dot width, with parentheses, calls the method.
+
+148
+00:07:20.087 --> 00:07:22.157
+Without them, it's the field, thirty.
+
+149
+00:07:23.047 --> 00:07:26.237
+Often a method with a field's name simply returns that field.
+
+150
+00:07:26.967 --> 00:07:30.397
+That's called a getter, and it's useful because a field can be
+
+151
+00:07:30.327 --> 00:07:32.397
+kept private while the method stays public,
+
+152
+00:07:33.127 --> 00:07:35.997
+so other code can read the value but not change it.
+
+153
+00:07:36.900 --> 00:07:40.650
+In C and C plus plus, calling a method needs two different
+
+154
+00:07:40.900 --> 00:07:44.330
+operators: a dot on a value, and an arrow on a pointer,
+
+155
+00:07:44.860 --> 00:07:46.090
+which dereferences it first.
+
+156
+00:07:47.060 --> 00:07:48.330
+Rust has no arrow.
+
+157
+00:07:48.820 --> 00:07:50.490
+When you write p one dot distance,
+
+158
+00:07:51.300 --> 00:07:54.570
+Rust adds the ampersand for you, so the call means the same
+
+159
+00:07:54.740 --> 00:07:57.210
+as the version with ampersand p one in parentheses.
+
+160
+00:07:58.260 --> 00:08:00.410
+It's called automatic referencing and dereferencing.
+
+161
+00:08:01.620 --> 00:08:03.850
+Because a method's receiver says whether it reads,
+
+162
+00:08:04.340 --> 00:08:07.290
+changes or takes the value, Rust can add ampersand,
+
+163
+00:08:07.860 --> 00:08:11.050
+ampersand mut, or a dereference, to make the call fit.
+
+164
+00:08:12.100 --> 00:08:14.570
+Methods can take more parameters after self.
+
+165
+00:08:15.460 --> 00:08:19.850
+can hold asks whether another rectangle fits completely inside this one:
+
+166
+00:08:20.500 --> 00:08:22.090
+it must be narrower and shorter.
+
+167
+00:08:22.820 --> 00:08:23.370
+Here are three.
+
+168
+00:08:24.180 --> 00:08:28.330
+Rect two is small; rect three is wider than rect one.
+
+169
+00:08:29.140 --> 00:08:31.490
+The second parameter is just a normal parameter,
+
+170
+00:08:32.100 --> 00:08:33.690
+other, a reference to a Rectangle.
+
+171
+00:08:34.740 --> 00:08:38.090
+Borrowing it means main keeps rect two and rect three.
+
+172
+00:08:39.140 --> 00:08:41.850
+Rect one can hold rect two: true.
+
+173
+00:08:42.420 --> 00:08:44.970
+It can't hold rect three: false.
+
+174
+00:08:45.800 --> 00:08:46.270
+One more.
+
+175
+00:08:47.000 --> 00:08:49.070
+Ask rect one whether it can hold itself.
+
+176
+00:08:49.880 --> 00:08:50.670
+True or false?
+
+177
+00:08:55.204 --> 00:08:55.354
+False.
+
+178
+00:08:56.204 --> 00:09:00.874
+The comparisons are strictly greater than, so a rectangle never holds one
+
+179
+00:09:00.844 --> 00:09:03.274
+of the same size, itself included.
+
+180
+00:09:03.844 --> 00:09:07.234
+Whether that's right depends on what can hold should mean.
+
+181
+00:09:07.631 --> 00:09:11.914
+If touching the edges should count, use greater than or equal instead.
+
+182
+00:09:12.431 --> 00:09:15.914
+The code makes that choice silently, so it's worth making on purpose.
+
+183
+00:09:18.700 --> 00:09:22.130
+Every function in an impl block is called an associated function,
+
+184
+00:09:22.820 --> 00:09:24.370
+because it's associated with the type.
+
+185
+00:09:25.180 --> 00:09:27.010
+And it doesn't have to take self at all.
+
+186
+00:09:27.740 --> 00:09:31.530
+Without self, it's not a method: there's no instance to work on.
+
+187
+00:09:32.380 --> 00:09:34.770
+square takes a size, and returns Self,
+
+188
+00:09:35.380 --> 00:09:38.690
+which here means Rectangle, with both sides set to that size.
+
+189
+00:09:39.580 --> 00:09:41.570
+You call it on the type, with two colons:
+
+190
+00:09:42.460 --> 00:09:46.610
+Rectangle colon colon square of three gives a three by three rectangle.
+
+191
+00:09:47.900 --> 00:09:51.810
+You've met these already: String colon colon from is one.
+
+192
+00:09:52.700 --> 00:09:55.490
+Functions that build a new value are often called new,
+
+193
+00:09:56.020 --> 00:09:56.850
+but that's only a convention.
+
+194
+00:09:57.820 --> 00:09:58.770
+new isn't a keyword.
+
+195
+00:10:00.067 --> 00:10:02.697
+So there are two ways to call something in an impl block.
+
+196
+00:10:03.427 --> 00:10:06.457
+A type, two colons, and an associated function:
+
+197
+00:10:07.267 --> 00:10:08.937
+Rectangle colon colon square.
+
+198
+00:10:09.747 --> 00:10:12.137
+Or a value, a dot, and a method:
+
+199
+00:10:12.867 --> 00:10:14.057
+rect one dot area.
+
+200
+00:10:14.947 --> 00:10:17.017
+The two colons aren't special to impl blocks,
+
+201
+00:10:17.267 --> 00:10:17.417
+either.
+
+202
+00:10:18.067 --> 00:10:20.737
+They're the same path separator that reaches into modules,
+
+203
+00:10:21.147 --> 00:10:23.257
+like standard colon colon f-m-t.
+
+204
+00:10:24.733 --> 00:10:25.443
+One last detail.
+
+205
+00:10:26.173 --> 00:10:28.643
+A type can have more than one impl block.
+
+206
+00:10:29.373 --> 00:10:33.403
+Here area is in one, and can hold is in another.
+
+207
+00:10:34.013 --> 00:10:37.403
+That's legal, and it means exactly the same as putting both in
+
+208
+00:10:37.373 --> 00:10:38.003
+a single block.
+
+209
+00:10:38.653 --> 00:10:40.243
+There's no reason to split them here.
+
+210
+00:10:40.733 --> 00:10:44.563
+The pattern earns its keep later, once traits and generic types come
+
+211
+00:10:44.573 --> 00:10:44.963
+into the picture.
+
+212
+00:10:47.433 --> 00:10:48.663
+Here's where we ended up.
+
+213
+00:10:49.273 --> 00:10:51.503
+One struct that gives the two numbers a name.
+
+214
+00:10:52.393 --> 00:10:55.223
+One derive line, so it can be printed while debugging.
+
+215
+00:10:55.993 --> 00:10:59.503
+One impl block, with two methods and an associated function.
+
+216
+00:11:00.233 --> 00:11:01.983
+And a main that just uses them.
+
+217
+00:11:02.473 --> 00:11:06.543
+It prints fifteen hundred, true, because the three by three square fits
+
+218
+00:11:06.713 --> 00:11:09.823
+inside, and the square itself, in Debug format.
+
+219
+00:11:11.033 --> 00:11:11.343
+To recap.
+
+220
+00:11:12.233 --> 00:11:16.143
+A struct turns loose values into one value with named parts.
+
+221
+00:11:16.953 --> 00:11:19.263
+To print it while debugging, derive Debug,
+
+222
+00:11:19.913 --> 00:11:23.183
+and use colon question mark, or the D-B-G macro,
+
+223
+00:11:23.673 --> 00:11:24.703
+which hands the value back.
+
+224
+00:11:25.433 --> 00:11:27.983
+Methods go in an impl block and take self:
+
+225
+00:11:28.633 --> 00:11:31.503
+by reference to read, by mutable reference to change,
+
+226
+00:11:32.153 --> 00:11:33.623
+or by value to consume.
+
+227
+00:11:34.233 --> 00:11:36.943
+And functions without self are associated functions,
+
+228
+00:11:37.593 --> 00:11:39.183
+called on the type with two colons.
+
+229
+00:11:40.153 --> 00:11:42.703
+Data with names, and the behaviour that goes with it,
+
+230
+00:11:43.073 --> 00:11:43.823
+all in one place.
+

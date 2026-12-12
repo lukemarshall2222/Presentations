@@ -1,0 +1,678 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.310
+Here's a function that only wants to know how long a String
+
+2
+00:00:03.400 --> 00:00:03.550
+is.
+
+3
+00:00:04.200 --> 00:00:07.870
+Under Rust's ownership rules, passing the String in moves it,
+
+4
+00:00:08.280 --> 00:00:10.830
+so the function has to hand it back along with its answer,
+
+5
+00:00:11.280 --> 00:00:11.830
+in a tuple.
+
+6
+00:00:12.520 --> 00:00:15.310
+Every function that looks at a value would need the same ceremony.
+
+7
+00:00:16.360 --> 00:00:17.150
+There's a better way.
+
+8
+00:00:17.800 --> 00:00:19.630
+Put an ampersand in front of the type,
+
+9
+00:00:20.120 --> 00:00:22.190
+and in front of the argument when you call it,
+
+10
+00:00:22.480 --> 00:00:25.150
+and the function can look at the String without taking it.
+
+11
+00:00:25.800 --> 00:00:29.230
+main keeps its String, and the function returns just the length.
+
+12
+00:00:30.300 --> 00:00:34.210
+That ampersand makes a reference, and this is all about references.
+
+13
+00:00:35.340 --> 00:00:39.170
+First, what a reference is, and why using one is called borrowing.
+
+14
+00:00:40.060 --> 00:00:42.850
+Then the fact that references are read-only by default.
+
+15
+00:00:43.660 --> 00:00:47.090
+Then mutable references, which can change what they point to.
+
+16
+00:00:47.660 --> 00:00:50.090
+Then the rule that limits them: many readers,
+
+17
+00:00:50.620 --> 00:00:51.250
+or one writer.
+
+18
+00:00:51.980 --> 00:00:55.690
+And last, why a reference in Rust can never point at memory
+
+19
+00:00:55.820 --> 00:00:56.850
+that's already gone.
+
+20
+00:00:59.233 --> 00:01:00.103
+Here's the full version.
+
+21
+00:01:01.153 --> 00:01:05.623
+main makes s-one, and passes ampersand s-one to calculate length,
+
+22
+00:01:06.273 --> 00:01:08.823
+whose parameter has the type ampersand String:
+
+23
+00:01:09.633 --> 00:01:10.743
+a reference to a String.
+
+24
+00:01:11.553 --> 00:01:14.983
+A reference is like a pointer: an address you can follow to
+
+25
+00:01:14.993 --> 00:01:17.143
+reach data that some other variable owns.
+
+26
+00:01:17.953 --> 00:01:21.863
+Here, s points at s-one, and s-one points at the heap.
+
+27
+00:01:22.593 --> 00:01:25.943
+On a sixty-four bit machine, a reference to a String is just
+
+28
+00:01:26.113 --> 00:01:27.623
+eight bytes, a single address.
+
+29
+00:01:28.513 --> 00:01:32.303
+Unlike a raw pointer, though, a reference is guaranteed to point at
+
+30
+00:01:32.273 --> 00:01:34.183
+a valid value for as long as it lives.
+
+31
+00:01:35.073 --> 00:01:38.023
+The program prints: the length of hello is five.
+
+32
+00:01:39.233 --> 00:01:42.103
+What happens when s goes out of scope at the end of
+
+33
+00:01:42.193 --> 00:01:42.903
+calculate length?
+
+34
+00:01:43.793 --> 00:01:43.943
+Nothing.
+
+35
+00:01:44.673 --> 00:01:47.383
+s doesn't own the String, so there's nothing to drop.
+
+36
+00:01:48.033 --> 00:01:51.863
+The String still belongs to s-one, and main can keep using it.
+
+37
+00:01:52.273 --> 00:01:53.943
+And because the function never took ownership,
+
+38
+00:01:54.713 --> 00:01:56.103
+it doesn't have to give anything back.
+
+39
+00:01:56.993 --> 00:01:59.063
+Creating a reference is called borrowing.
+
+40
+00:01:59.953 --> 00:02:01.703
+It's like borrowing something from a person:
+
+41
+00:02:02.473 --> 00:02:04.183
+you can use it, and when you're done,
+
+42
+00:02:04.473 --> 00:02:05.063
+you give it back.
+
+43
+00:02:05.713 --> 00:02:06.823
+You never owned it.
+
+44
+00:02:09.133 --> 00:02:11.923
+So what if a function tries to change something it borrowed?
+
+45
+00:02:12.813 --> 00:02:15.123
+Here, change takes a reference to a String,
+
+46
+00:02:15.693 --> 00:02:17.683
+and tries to push more text onto it.
+
+47
+00:02:18.253 --> 00:02:18.883
+It doesn't compile.
+
+48
+00:02:19.773 --> 00:02:24.083
+Error E0596: cannot borrow some string as mutable,
+
+49
+00:02:24.773 --> 00:02:26.403
+because it's behind an ampersand reference.
+
+50
+00:02:27.453 --> 00:02:29.683
+Just as variables are immutable by default,
+
+51
+00:02:30.413 --> 00:02:30.883
+so are references.
+
+52
+00:02:31.933 --> 00:02:34.563
+You can't change something you've only borrowed to look at.
+
+53
+00:02:35.173 --> 00:02:37.283
+The compiler also says how to fix it:
+
+54
+00:02:37.813 --> 00:02:38.963
+make it a mutable reference.
+
+55
+00:02:40.267 --> 00:02:42.177
+To allow it, three things change.
+
+56
+00:02:43.147 --> 00:02:47.217
+s itself has to be mutable, so it's declared with let mut.
+
+57
+00:02:47.947 --> 00:02:51.617
+The call passes ampersand mut s, a mutable reference,
+
+58
+00:02:52.427 --> 00:02:55.297
+and the parameter's type is ampersand mut String.
+
+59
+00:02:56.187 --> 00:02:58.817
+That makes it clear, at the call and in the signature,
+
+60
+00:02:59.547 --> 00:03:01.857
+that this function will change the value it borrows.
+
+61
+00:03:02.827 --> 00:03:06.177
+Now it compiles, and printing s afterwards gives hello,
+
+62
+00:03:06.627 --> 00:03:06.777
+world.
+
+63
+00:03:09.200 --> 00:03:11.670
+Mutable references come with one big restriction.
+
+64
+00:03:12.800 --> 00:03:14.710
+If you have a mutable reference to a value,
+
+65
+00:03:15.440 --> 00:03:18.070
+you can't have any other reference to it at the same time.
+
+66
+00:03:18.960 --> 00:03:23.190
+Here, r-one and r-two are both mutable references to s,
+
+67
+00:03:23.680 --> 00:03:24.550
+and both are used.
+
+68
+00:03:25.760 --> 00:03:30.470
+Error E zero four nine nine: cannot borrow s as mutable more
+
+69
+00:03:30.560 --> 00:03:31.350
+than once at a time.
+
+70
+00:03:32.320 --> 00:03:34.950
+The compiler shows where the first mutable borrow happens,
+
+71
+00:03:35.680 --> 00:03:38.630
+where the second one happens, and where the first is used afterwards,
+
+72
+00:03:39.440 --> 00:03:40.790
+which is what makes the two overlap.
+
+73
+00:03:42.100 --> 00:03:42.810
+Why so strict?
+
+74
+00:03:43.700 --> 00:03:47.090
+Because it rules out a whole class of bugs called data races.
+
+75
+00:03:48.020 --> 00:03:50.810
+A data race happens when three things are true at once.
+
+76
+00:03:51.700 --> 00:03:54.730
+Two or more pointers reach the same data at the same time.
+
+77
+00:03:55.460 --> 00:03:57.370
+At least one of them is writing to it.
+
+78
+00:03:57.780 --> 00:03:59.930
+And nothing keeps those accesses in order.
+
+79
+00:04:00.660 --> 00:04:05.370
+The result is undefined behaviour, and races are notoriously hard to track
+
+80
+00:04:05.620 --> 00:04:09.210
+down, because they depend on timing and often vanish when you look
+
+81
+00:04:09.180 --> 00:04:09.450
+for them.
+
+82
+00:04:10.260 --> 00:04:12.650
+Rust won't compile code that could have one.
+
+83
+00:04:13.633 --> 00:04:14.023
+Your turn.
+
+84
+00:04:14.353 --> 00:04:18.183
+Here, r-one is a mutable reference to s,
+
+85
+00:04:18.753 --> 00:04:20.743
+made inside its own pair of curly brackets.
+
+86
+00:04:21.713 --> 00:04:25.143
+After them, r-two is another mutable reference to s.
+
+87
+00:04:25.873 --> 00:04:26.423
+Does this compile?
+
+88
+00:04:31.031 --> 00:04:32.101
+Yes, it does.
+
+89
+00:04:32.871 --> 00:04:35.341
+r-one goes out of scope at its closing bracket,
+
+90
+00:04:35.991 --> 00:04:37.741
+so by the time r-two is made,
+
+91
+00:04:38.204 --> 00:04:41.101
+there's only ever one mutable reference at a time.
+
+92
+00:04:41.618 --> 00:04:43.821
+Curly brackets are one way to make a new scope,
+
+93
+00:04:44.418 --> 00:04:46.861
+and so to allow several mutable references,
+
+94
+00:04:47.351 --> 00:04:48.941
+just not simultaneous ones.
+
+95
+00:04:50.233 --> 00:04:52.543
+A similar rule covers mixing the two kinds.
+
+96
+00:04:53.353 --> 00:04:56.623
+Here, r-one and r-two are ordinary references,
+
+97
+00:04:56.993 --> 00:04:59.743
+and that's fine: any number of them can exist at once.
+
+98
+00:05:00.553 --> 00:05:04.463
+But r-three is a mutable reference, made while the other two are
+
+99
+00:05:04.513 --> 00:05:05.023
+still in use.
+
+100
+00:05:06.313 --> 00:05:10.223
+Error E0502: cannot borrow s as mutable,
+
+101
+00:05:10.473 --> 00:05:12.703
+because it is also borrowed as immutable.
+
+102
+00:05:13.273 --> 00:05:17.023
+And again the compiler points at the later use of r-one that
+
+103
+00:05:17.193 --> 00:05:18.623
+makes the borrows overlap.
+
+104
+00:05:19.367 --> 00:05:22.717
+So the rule is: many readers, or one writer.
+
+105
+00:05:23.767 --> 00:05:25.997
+Any number of ordinary references is fine,
+
+106
+00:05:26.567 --> 00:05:30.037
+because nobody who is only reading can affect anyone else's reading.
+
+107
+00:05:30.807 --> 00:05:33.277
+One mutable reference on its own is fine too.
+
+108
+00:05:34.087 --> 00:05:36.237
+What isn't allowed is both at once.
+
+109
+00:05:37.127 --> 00:05:40.237
+The people reading don't expect the value to change under them,
+
+110
+00:05:40.647 --> 00:05:43.557
+and a writer could change it, or even make it move to
+
+111
+00:05:43.527 --> 00:05:46.877
+a new place on the heap, as a growing String sometimes does.
+
+112
+00:05:47.867 --> 00:05:51.377
+Now here's code that does compile, even though it has both kinds
+
+113
+00:05:51.507 --> 00:05:51.777
+of reference.
+
+114
+00:05:52.827 --> 00:05:55.257
+r-one and r-two are made and printed,
+
+115
+00:05:55.707 --> 00:05:59.097
+and then r-three, a mutable reference, is made and printed.
+
+116
+00:05:59.867 --> 00:06:03.177
+The key is that a reference's scope doesn't run to the closing
+
+117
+00:06:03.307 --> 00:06:03.457
+bracket.
+
+118
+00:06:04.187 --> 00:06:07.497
+It starts where the reference is made and lasts until the last
+
+119
+00:06:07.547 --> 00:06:08.177
+time it's used.
+
+120
+00:06:08.987 --> 00:06:12.097
+r-one and r-two are last used in the first print.
+
+121
+00:06:12.667 --> 00:06:14.337
+So by the time r-three is made,
+
+122
+00:06:14.547 --> 00:06:16.657
+they're finished, and the borrows never overlap.
+
+123
+00:06:17.507 --> 00:06:20.337
+The compiler can see this, even before the end of the scope.
+
+124
+00:06:21.467 --> 00:06:21.937
+Your turn.
+
+125
+00:06:22.667 --> 00:06:23.937
+r-one reads s.
+
+126
+00:06:24.747 --> 00:06:29.697
+Then r-three, a mutable reference, pushes an exclamation mark onto it.
+
+127
+00:06:30.187 --> 00:06:31.377
+Then r-one is printed.
+
+128
+00:06:32.187 --> 00:06:32.657
+Does this compile?
+
+129
+00:06:37.271 --> 00:06:37.421
+No.
+
+130
+00:06:38.231 --> 00:06:39.981
+r-one is used in the last line,
+
+131
+00:06:40.471 --> 00:06:44.061
+so its borrow lasts until then, and that overlaps r-three.
+
+132
+00:06:45.271 --> 00:06:50.621
+Error E0502 again: cannot borrow s as mutable because it is also
+
+133
+00:06:50.871 --> 00:06:52.341
+borrowed as immutable.
+
+134
+00:06:52.871 --> 00:06:56.461
+If it were allowed, r-one would be reading a String that changed
+
+135
+00:06:56.631 --> 00:06:57.101
+under it.
+
+136
+00:06:59.333 --> 00:07:02.843
+In languages with pointers, it's easy to make a dangling pointer:
+
+137
+00:07:03.653 --> 00:07:06.043
+one that points at memory that has already been freed,
+
+138
+00:07:06.533 --> 00:07:07.723
+or handed to someone else.
+
+139
+00:07:08.453 --> 00:07:09.563
+Here's an attempt in Rust.
+
+140
+00:07:10.453 --> 00:07:14.203
+dangle makes a String, s, and returns a reference to it.
+
+141
+00:07:14.613 --> 00:07:18.603
+But s is created inside dangle, so at dangle's closing bracket,
+
+142
+00:07:19.093 --> 00:07:20.923
+s goes out of scope and is dropped,
+
+143
+00:07:21.293 --> 00:07:22.363
+and its memory is freed.
+
+144
+00:07:23.093 --> 00:07:25.563
+The reference we return would point at nothing valid.
+
+145
+00:07:26.293 --> 00:07:28.443
+In Rust, that never gets past the compiler.
+
+146
+00:07:29.833 --> 00:07:31.103
+Here's what the compiler says.
+
+147
+00:07:31.993 --> 00:07:35.823
+Error E0106: missing lifetime specifier.
+
+148
+00:07:37.113 --> 00:07:38.943
+Lifetimes are a topic of their own,
+
+149
+00:07:39.273 --> 00:07:40.983
+but the key line is the help underneath:
+
+150
+00:07:41.913 --> 00:07:44.623
+this function's return type contains a borrowed value,
+
+151
+00:07:45.233 --> 00:07:47.423
+but there is no value for it to be borrowed from.
+
+152
+00:07:48.153 --> 00:07:52.463
+The compiler also suggests the fix: return an owned value instead.
+
+153
+00:07:53.353 --> 00:07:56.543
+Return the String itself, and ownership moves out to the caller,
+
+154
+00:07:57.113 --> 00:07:59.023
+so nothing is freed, and nothing dangles.
+
+155
+00:08:01.800 --> 00:08:03.230
+So here are the rules of references.
+
+156
+00:08:04.440 --> 00:08:08.270
+At any given time, you can have either one mutable reference to
+
+157
+00:08:08.200 --> 00:08:10.990
+a value, or any number of immutable ones,
+
+158
+00:08:11.560 --> 00:08:12.190
+but not both.
+
+159
+00:08:13.080 --> 00:08:17.590
+And references must always be valid: a reference can never outlive the
+
+160
+00:08:17.560 --> 00:08:18.590
+value it points to.
+
+161
+00:08:19.567 --> 00:08:22.837
+Every one of these mistakes is found when the program is compiled,
+
+162
+00:08:23.407 --> 00:08:25.077
+not when it's running in front of a user.
+
+163
+00:08:25.887 --> 00:08:28.437
+The part of the compiler that does it is called the borrow
+
+164
+00:08:28.767 --> 00:08:28.917
+checker.
+
+165
+00:08:29.967 --> 00:08:32.837
+So far, every reference has pointed at a whole value.
+
+166
+00:08:33.647 --> 00:08:35.437
+But what if you only want part of one,
+
+167
+00:08:35.887 --> 00:08:37.077
+like the first word of a sentence?
+
+168
+00:08:38.047 --> 00:08:41.157
+That's a different kind of reference, with a story of its own.
+
+169
+00:08:41.927 --> 00:08:43.317
+Borrow, don't take.
+

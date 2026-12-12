@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"Stack and heap","t":68.8},{"name":"The rules","t":177.43},{"name":"The String type","t":223.33},{"name":"Move","t":333.03},{"name":"Clone and Copy","t":502.37},{"name":"Functions","t":645.57},{"name":"Outro","t":756.03}];

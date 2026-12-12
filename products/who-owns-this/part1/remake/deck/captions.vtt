@@ -1,0 +1,1062 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.510
+Every program that runs asks for memory,
+
+2
+00:00:03.280 --> 00:00:05.710
+and sooner or later it has to give it back.
+
+3
+00:00:06.360 --> 00:00:07.950
+There are three ways to do that.
+
+4
+00:00:08.600 --> 00:00:11.470
+Some languages have a garbage collector, which keeps looking,
+
+5
+00:00:11.880 --> 00:00:15.350
+while your program runs, for memory that nothing uses any more.
+
+6
+00:00:15.960 --> 00:00:17.150
+Others leave it to you.
+
+7
+00:00:17.800 --> 00:00:19.990
+You ask for memory, and you free it yourself.
+
+8
+00:00:20.920 --> 00:00:22.190
+Forget, and you leak.
+
+9
+00:00:22.840 --> 00:00:25.550
+Free it too early, and something is still using it.
+
+10
+00:00:26.040 --> 00:00:28.190
+Free it twice, and that's a bug too.
+
+11
+00:00:29.240 --> 00:00:30.670
+Rust takes a third way.
+
+12
+00:00:31.320 --> 00:00:32.830
+It follows a small set of rules,
+
+13
+00:00:33.400 --> 00:00:36.110
+the compiler checks them, and if any rule is broken,
+
+14
+00:00:36.520 --> 00:00:37.990
+the program doesn't compile.
+
+15
+00:00:38.680 --> 00:00:41.070
+Nothing extra runs while your program does.
+
+16
+00:00:42.200 --> 00:00:46.190
+This is about ownership: the set of rules Rust uses to manage
+
+17
+00:00:46.440 --> 00:00:49.390
+memory, and the reason it needs no garbage collector.
+
+18
+00:00:50.360 --> 00:00:53.710
+First, where values live: the stack and the heap.
+
+19
+00:00:54.440 --> 00:00:55.550
+Then the three rules.
+
+20
+00:00:56.360 --> 00:00:59.230
+Then what happens when you assign a value to another variable,
+
+21
+00:00:59.880 --> 00:01:00.830
+which is called a move.
+
+22
+00:01:01.640 --> 00:01:02.990
+Then clone and Copy.
+
+23
+00:01:03.640 --> 00:01:07.390
+And finally, what happens to values that go into and out of
+
+24
+00:01:07.480 --> 00:01:07.630
+functions.
+
+25
+00:01:10.400 --> 00:01:13.670
+Your program has two places to keep values while it runs.
+
+26
+00:01:14.400 --> 00:01:15.590
+The first is the stack.
+
+27
+00:01:16.480 --> 00:01:19.350
+Think of a stack of plates: you put new ones on top,
+
+28
+00:01:19.720 --> 00:01:20.790
+and you take them off the top.
+
+29
+00:01:21.360 --> 00:01:22.710
+Last in, first out.
+
+30
+00:01:23.440 --> 00:01:26.710
+Adding is called pushing, and removing is called popping.
+
+31
+00:01:27.600 --> 00:01:30.830
+Everything on the stack has a fixed size that's known when the
+
+32
+00:01:30.800 --> 00:01:31.510
+program is compiled.
+
+33
+00:01:32.480 --> 00:01:35.030
+Anything whose size isn't known, or might change,
+
+34
+00:01:35.600 --> 00:01:36.630
+has to go somewhere else.
+
+35
+00:01:37.360 --> 00:01:41.190
+When you call a function, its arguments and its local variables are
+
+36
+00:01:41.280 --> 00:01:42.150
+pushed onto the stack.
+
+37
+00:01:42.880 --> 00:01:44.790
+When it returns, they're popped off again.
+
+38
+00:01:45.933 --> 00:01:49.123
+The second place is the heap, and it's less tidy.
+
+39
+00:01:50.013 --> 00:01:52.963
+To put data there, you ask for a certain amount of space.
+
+40
+00:01:53.853 --> 00:01:56.563
+The memory allocator finds a free spot that's big enough,
+
+41
+00:01:57.133 --> 00:02:00.083
+marks it as in use, and hands you back a pointer:
+
+42
+00:02:00.893 --> 00:02:02.123
+the address of that spot.
+
+43
+00:02:02.733 --> 00:02:03.603
+That's called allocating.
+
+44
+00:02:04.653 --> 00:02:07.763
+It's like arriving at a restaurant: you say how many you are,
+
+45
+00:02:08.133 --> 00:02:09.763
+and the host finds a table that fits.
+
+46
+00:02:10.573 --> 00:02:12.563
+A pointer always has the same size,
+
+47
+00:02:13.213 --> 00:02:15.203
+so the pointer itself can live on the stack.
+
+48
+00:02:15.933 --> 00:02:17.843
+When you want the data, you follow it.
+
+49
+00:02:18.733 --> 00:02:20.243
+The difference matters for speed.
+
+50
+00:02:21.133 --> 00:02:24.563
+Pushing onto the stack is quick, because the spot is always the
+
+51
+00:02:24.573 --> 00:02:24.723
+top.
+
+52
+00:02:25.453 --> 00:02:29.283
+Allocating takes more work: the allocator has to search for space,
+
+53
+00:02:29.813 --> 00:02:31.363
+and keep its books for next time.
+
+54
+00:02:32.013 --> 00:02:33.763
+Reading is slower on the heap too,
+
+55
+00:02:34.293 --> 00:02:35.523
+because you have to follow a pointer,
+
+56
+00:02:36.253 --> 00:02:39.203
+and processors work best on data that sits close together,
+
+57
+00:02:39.893 --> 00:02:43.123
+the way a waiter takes every order at one table before moving
+
+58
+00:02:43.173 --> 00:02:43.723
+to the next.
+
+59
+00:02:44.413 --> 00:02:47.043
+Keeping track of which code is using which heap data,
+
+60
+00:02:47.733 --> 00:02:51.203
+not making needless copies of it, and freeing what's no longer needed:
+
+61
+00:02:51.933 --> 00:02:53.763
+those are the problems ownership solves.
+
+62
+00:02:54.693 --> 00:02:56.563
+Its main job is managing the heap.
+
+63
+00:02:59.033 --> 00:02:59.663
+Here are the rules.
+
+64
+00:03:00.473 --> 00:03:03.663
+Keep them in mind, because everything else follows from them.
+
+65
+00:03:04.633 --> 00:03:06.623
+Each value in Rust has an owner:
+
+66
+00:03:07.113 --> 00:03:09.103
+a variable that's responsible for it.
+
+67
+00:03:09.673 --> 00:03:11.903
+There can only be one owner at a time.
+
+68
+00:03:12.313 --> 00:03:14.063
+And when the owner goes out of scope,
+
+69
+00:03:14.273 --> 00:03:17.423
+the value is dropped, and anything it holds on the heap is
+
+70
+00:03:17.513 --> 00:03:17.663
+freed.
+
+71
+00:03:18.733 --> 00:03:22.683
+Rule three talks about scope: the stretch of a program where a
+
+72
+00:03:22.653 --> 00:03:23.283
+name is valid.
+
+73
+00:03:24.173 --> 00:03:25.443
+Take a pair of curly brackets.
+
+74
+00:03:26.333 --> 00:03:28.963
+The variable s comes into scope at its let,
+
+75
+00:03:29.493 --> 00:03:31.043
+and it's valid from that point on.
+
+76
+00:03:31.773 --> 00:03:33.763
+At the closing bracket, the scope ends,
+
+77
+00:03:34.253 --> 00:03:35.683
+and s is no longer valid.
+
+78
+00:03:36.573 --> 00:03:38.683
+So far, this is just like most languages.
+
+79
+00:03:39.373 --> 00:03:42.403
+What's new is what Rust does at that closing bracket.
+
+80
+00:03:44.933 --> 00:03:48.443
+To see ownership at work, we need a value that lives on
+
+81
+00:03:48.453 --> 00:03:48.683
+the heap.
+
+82
+00:03:49.413 --> 00:03:51.883
+A string literal, like hello in quotes,
+
+83
+00:03:52.413 --> 00:03:55.283
+doesn't: its text is written into the program itself,
+
+84
+00:03:55.893 --> 00:03:57.883
+so it's fast, but it can never change,
+
+85
+00:03:58.493 --> 00:04:00.803
+and its contents have to be known when you compile.
+
+86
+00:04:01.653 --> 00:04:03.803
+For text you only learn while the program runs,
+
+87
+00:04:04.413 --> 00:04:07.643
+like something a user types, Rust has the String type.
+
+88
+00:04:08.373 --> 00:04:10.203
+String from hello makes one.
+
+89
+00:04:10.933 --> 00:04:12.443
+Because its text lives on the heap,
+
+90
+00:04:12.853 --> 00:04:16.203
+it can grow: push stir appends more text to it.
+
+91
+00:04:16.773 --> 00:04:18.843
+Printing it gives hello, world.
+
+92
+00:04:19.833 --> 00:04:23.023
+A String needs memory from the allocator while the program runs,
+
+93
+00:04:23.673 --> 00:04:25.503
+and that memory has to be given back.
+
+94
+00:04:26.233 --> 00:04:29.743
+Asking is the easy part: String from does it for you.
+
+95
+00:04:30.313 --> 00:04:32.143
+Giving it back is the hard part.
+
+96
+00:04:32.793 --> 00:04:36.143
+Exactly one free for every allocation: not zero,
+
+97
+00:04:36.713 --> 00:04:38.463
+not two, and not too soon.
+
+98
+00:04:39.353 --> 00:04:42.623
+Rust's answer is that the memory goes back when the variable that
+
+99
+00:04:42.793 --> 00:04:43.983
+owns it goes out of scope.
+
+100
+00:04:44.633 --> 00:04:48.303
+At the closing bracket, Rust calls a special function named drop,
+
+101
+00:04:48.953 --> 00:04:50.983
+and drop returns the String's memory.
+
+102
+00:04:51.593 --> 00:04:54.463
+If you know C plus plus, it's the pattern called R-A-I-I.
+
+103
+00:04:56.900 --> 00:04:58.890
+So what is a String, exactly?
+
+104
+00:04:59.860 --> 00:05:02.010
+It has three parts, and they sit on the stack:
+
+105
+00:05:02.900 --> 00:05:04.730
+a pointer to the text, a length,
+
+106
+00:05:05.260 --> 00:05:05.610
+and a capacity.
+
+107
+00:05:06.660 --> 00:05:09.370
+On a sixty-four bit machine, that's twenty-four bytes.
+
+108
+00:05:10.340 --> 00:05:13.370
+The pointer leads to the heap, where the bytes themselves live:
+
+109
+00:05:14.020 --> 00:05:17.770
+h, e, l, l, o, at positions zero to four.
+
+110
+00:05:18.340 --> 00:05:21.210
+The length is how many bytes the text is using right now:
+
+111
+00:05:21.860 --> 00:05:22.010
+five.
+
+112
+00:05:22.740 --> 00:05:25.970
+The capacity is how many bytes the String has received from the
+
+113
+00:05:25.940 --> 00:05:28.090
+allocator: here, also five.
+
+114
+00:05:28.820 --> 00:05:31.970
+They can differ, but for ownership it's the pointer that matters.
+
+115
+00:05:34.633 --> 00:05:37.823
+Now, what happens when one variable is assigned to another?
+
+116
+00:05:38.713 --> 00:05:40.663
+With integers, it's what you'd guess.
+
+117
+00:05:41.193 --> 00:05:44.943
+Bind five to x, then copy the value in x into y.
+
+118
+00:05:45.593 --> 00:05:48.863
+You get two variables, both five, and both on the stack.
+
+119
+00:05:49.753 --> 00:05:51.743
+An integer has a fixed, known size,
+
+120
+00:05:52.393 --> 00:05:53.543
+so copying one is trivial.
+
+121
+00:05:54.800 --> 00:05:56.470
+Now the same thing with a String.
+
+122
+00:05:57.120 --> 00:06:00.150
+It looks just the same, so you might expect a copy of
+
+123
+00:06:00.120 --> 00:06:00.390
+the text.
+
+124
+00:06:01.200 --> 00:06:02.310
+Here's what actually happens.
+
+125
+00:06:03.120 --> 00:06:05.110
+The three parts on the stack, the pointer,
+
+126
+00:06:05.640 --> 00:06:08.470
+the length and the capacity, are copied into s-two.
+
+127
+00:06:09.440 --> 00:06:10.950
+The bytes on the heap are not.
+
+128
+00:06:11.680 --> 00:06:13.910
+Both pointers lead to the same five bytes.
+
+129
+00:06:14.720 --> 00:06:18.470
+Copying the heap data as well would make every assignment slower the
+
+130
+00:06:18.480 --> 00:06:19.670
+longer the text gets.
+
+131
+00:06:20.633 --> 00:06:24.023
+Both s-one and s-two reach the same closing bracket,
+
+132
+00:06:24.753 --> 00:06:26.503
+and when a variable goes out of scope,
+
+133
+00:06:26.873 --> 00:06:27.823
+its String is dropped.
+
+134
+00:06:28.713 --> 00:06:31.623
+If Rust did nothing special here, what would go wrong?
+
+135
+00:06:35.941 --> 00:06:39.331
+Both would be dropped, and both would free the same memory.
+
+136
+00:06:39.701 --> 00:06:41.131
+That's called a double free.
+
+137
+00:06:41.781 --> 00:06:43.691
+It's one of the classic memory bugs,
+
+138
+00:06:43.914 --> 00:06:46.891
+and it can corrupt memory and open security holes.
+
+139
+00:06:47.867 --> 00:06:49.777
+So Rust does do something special.
+
+140
+00:06:50.667 --> 00:06:55.297
+After s-two is set to s-one, Rust treats s-one as no longer
+
+141
+00:06:55.667 --> 00:06:55.817
+valid.
+
+142
+00:06:56.427 --> 00:06:59.577
+When the closing bracket comes, there's only one owner left,
+
+143
+00:07:00.067 --> 00:07:03.217
+s-two, so the memory is freed exactly once.
+
+144
+00:07:04.027 --> 00:07:07.857
+Copying the pointer, the length and the capacity might sound like a
+
+145
+00:07:07.827 --> 00:07:08.337
+shallow copy.
+
+146
+00:07:09.147 --> 00:07:11.777
+But because the first variable is invalidated too,
+
+147
+00:07:12.187 --> 00:07:16.057
+Rust calls it a move: s-one was moved into s-two.
+
+148
+00:07:16.987 --> 00:07:20.017
+That also means Rust never makes a deep copy on its own,
+
+149
+00:07:20.587 --> 00:07:23.137
+so any copying it does automatically is cheap.
+
+150
+00:07:24.133 --> 00:07:26.763
+What if you try to use s-one after the move anyway?
+
+151
+00:07:27.653 --> 00:07:29.043
+The program doesn't compile.
+
+152
+00:07:29.653 --> 00:07:33.923
+Error E0382: borrow of moved value, s-one.
+
+153
+00:07:34.853 --> 00:07:38.443
+The compiler points at three places: where s-one was created,
+
+154
+00:07:39.133 --> 00:07:41.323
+as a String, which doesn't implement Copy;
+
+155
+00:07:42.213 --> 00:07:45.203
+where the value was moved; and where you tried to use it
+
+156
+00:07:45.173 --> 00:07:45.323
+afterwards.
+
+157
+00:07:46.453 --> 00:07:49.003
+Today's compiler also suggests a way out:
+
+158
+00:07:49.573 --> 00:07:51.163
+if you really do want two Strings,
+
+159
+00:07:51.973 --> 00:07:54.003
+clone it, as long as the cost is acceptable.
+
+160
+00:07:54.813 --> 00:07:56.043
+More on clone in a moment.
+
+161
+00:07:57.200 --> 00:08:00.390
+The same rules cover giving a variable a brand new value.
+
+162
+00:08:01.120 --> 00:08:04.470
+Here, s owns hello, and then it's given a new String,
+
+163
+00:08:04.960 --> 00:08:05.110
+ahoy.
+
+164
+00:08:06.000 --> 00:08:09.710
+Nothing refers to hello any more, so Rust drops it right there,
+
+165
+00:08:10.000 --> 00:08:12.910
+at the assignment, and its memory is freed straight away,
+
+166
+00:08:13.280 --> 00:08:14.510
+not at the end of the scope.
+
+167
+00:08:15.120 --> 00:08:17.830
+A quick test with a type that prints when it's dropped confirms
+
+168
+00:08:18.280 --> 00:08:18.550
+the order.
+
+169
+00:08:19.120 --> 00:08:21.350
+The program prints ahoy, world.
+
+170
+00:08:23.967 --> 00:08:25.317
+If you do want a deep copy,
+
+171
+00:08:25.807 --> 00:08:28.597
+with its own heap bytes, you ask for it with clone.
+
+172
+00:08:29.967 --> 00:08:33.957
+Now s-two gets a new allocation, holding its own copy of hello,
+
+173
+00:08:34.447 --> 00:08:36.117
+and both variables stay valid.
+
+174
+00:08:36.607 --> 00:08:40.917
+So this prints s-one equals hello, s-two equals hello.
+
+175
+00:08:41.407 --> 00:08:43.957
+And that's the point of making it a call you can see.
+
+176
+00:08:44.447 --> 00:08:48.037
+When you read clone in code, you know that some work is
+
+177
+00:08:48.127 --> 00:08:49.797
+being done, and that it might be expensive.
+
+178
+00:08:51.000 --> 00:08:51.390
+But wait.
+
+179
+00:08:52.040 --> 00:08:55.950
+With integers, setting y to x left x perfectly usable,
+
+180
+00:08:56.600 --> 00:08:57.390
+and there was no clone.
+
+181
+00:08:58.280 --> 00:08:58.430
+Why?
+
+182
+00:08:59.320 --> 00:09:03.030
+Types like integers have a known size and live entirely on the
+
+183
+00:09:03.000 --> 00:09:06.750
+stack, so a copy is quick, and there's no difference between deep
+
+184
+00:09:06.920 --> 00:09:07.230
+and shallow.
+
+185
+00:09:08.040 --> 00:09:11.150
+Rust marks such types with a special trait called Copy.
+
+186
+00:09:11.960 --> 00:09:14.750
+If a type is Copy, assigning it copies it,
+
+187
+00:09:14.960 --> 00:09:16.270
+and the original stays valid.
+
+188
+00:09:17.000 --> 00:09:19.230
+The Copy types include all the integer types,
+
+189
+00:09:19.720 --> 00:09:23.790
+like u-thirty-two; bool; the floating-point types, like f-sixty-four;
+
+190
+00:09:24.840 --> 00:09:28.270
+char; and tuples, as long as everything inside is Copy.
+
+191
+00:09:29.080 --> 00:09:31.750
+A tuple of two i-thirty-twos is Copy.
+
+192
+00:09:32.320 --> 00:09:35.070
+A tuple of an i-thirty-two and a String is not,
+
+193
+00:09:35.480 --> 00:09:36.150
+so it moves.
+
+194
+00:09:37.167 --> 00:09:37.557
+Your turn.
+
+195
+00:09:38.367 --> 00:09:41.637
+After b is set to a, you use a again.
+
+196
+00:09:42.607 --> 00:09:45.237
+For which of these types of a does that still compile?
+
+197
+00:09:46.287 --> 00:09:46.677
+An i-thirty-two.
+
+198
+00:09:48.127 --> 00:09:50.597
+A tuple of an f-sixty-four and a char.
+
+199
+00:09:51.407 --> 00:09:51.717
+A String.
+
+200
+00:09:52.607 --> 00:09:55.157
+Or a tuple of an i-thirty-two and a String.
+
+201
+00:09:59.763 --> 00:10:00.473
+The first two.
+
+202
+00:10:01.203 --> 00:10:05.193
+An i-thirty-two is Copy, and so is a tuple whose parts are
+
+203
+00:10:05.203 --> 00:10:05.513
+all Copy.
+
+204
+00:10:06.323 --> 00:10:07.553
+A String moves.
+
+205
+00:10:07.950 --> 00:10:10.153
+And the tuple with a String inside moves too,
+
+206
+00:10:10.696 --> 00:10:12.713
+because one part that isn't Copy is enough.
+
+207
+00:10:13.416 --> 00:10:15.353
+The compiler gives the same error as before:
+
+208
+00:10:16.163 --> 00:10:17.433
+borrow of moved value.
+
+209
+00:10:18.800 --> 00:10:20.150
+One more rule about Copy.
+
+210
+00:10:21.040 --> 00:10:23.190
+A type that needs something done when it's dropped,
+
+211
+00:10:23.680 --> 00:10:25.830
+like freeing memory, can't be Copy.
+
+212
+00:10:26.640 --> 00:10:28.630
+Here's a small type that asks for both.
+
+213
+00:10:29.360 --> 00:10:35.270
+The compiler refuses, with error E0184: the trait Copy cannot be implemented
+
+214
+00:10:35.680 --> 00:10:37.910
+for this type, because the type has a destructor.
+
+215
+00:10:39.040 --> 00:10:39.790
+That makes sense.
+
+216
+00:10:40.320 --> 00:10:43.190
+If copies were made freely, which one would run the clean-up,
+
+217
+00:10:43.840 --> 00:10:44.470
+and how many times?
+
+218
+00:10:47.167 --> 00:10:50.437
+Passing a value to a function works just like assigning it:
+
+219
+00:10:50.807 --> 00:10:52.677
+the value either moves or is copied.
+
+220
+00:10:53.567 --> 00:10:55.877
+Here, s is passed to takes ownership.
+
+221
+00:10:56.767 --> 00:10:59.317
+Its value moves into the parameter, some string,
+
+222
+00:11:00.047 --> 00:11:02.037
+so s is no longer valid in main.
+
+223
+00:11:02.767 --> 00:11:05.157
+Use it after the call, and the program won't compile.
+
+224
+00:11:06.287 --> 00:11:10.197
+x is passed to makes copy, but an i-thirty-two is Copy,
+
+225
+00:11:10.847 --> 00:11:13.237
+so x is copied, and you can keep using it.
+
+226
+00:11:13.967 --> 00:11:14.437
+Now the drops.
+
+227
+00:11:15.407 --> 00:11:18.357
+some string goes out of scope at the end of takes ownership,
+
+228
+00:11:19.087 --> 00:11:20.917
+so that's where the String's memory is freed.
+
+229
+00:11:21.727 --> 00:11:23.957
+At the end of main, x goes out of scope,
+
+230
+00:11:24.367 --> 00:11:26.557
+and so does s, but s was moved,
+
+231
+00:11:26.927 --> 00:11:27.517
+so nothing happens.
+
+232
+00:11:28.700 --> 00:11:30.610
+Returning a value moves it too.
+
+233
+00:11:31.340 --> 00:11:35.250
+gives ownership makes a String, yours, and returns it,
+
+234
+00:11:35.580 --> 00:11:38.370
+so ownership moves out of the function and into s-one.
+
+235
+00:11:39.500 --> 00:11:43.330
+takes and gives back takes s-two, which moves in as a string,
+
+236
+00:11:43.820 --> 00:11:45.890
+and then returns it, which moves it out again,
+
+237
+00:11:46.420 --> 00:11:46.770
+into s-three.
+
+238
+00:11:47.900 --> 00:11:51.730
+At the end of main, s-three and s-one are dropped and freed.
+
+239
+00:11:52.460 --> 00:11:55.090
+s-two was moved, so nothing happens to it.
+
+240
+00:11:55.740 --> 00:11:57.690
+The pattern is the same every time:
+
+241
+00:11:58.380 --> 00:12:01.970
+assigning moves a value, and a value with heap data is dropped
+
+242
+00:12:02.220 --> 00:12:05.690
+when its owner leaves scope, unless it was moved somewhere else first.
+
+243
+00:12:06.700 --> 00:12:09.330
+So what if a function only needs to look at a value?
+
+244
+00:12:10.140 --> 00:12:12.290
+Under these rules, it would have to give it back.
+
+245
+00:12:12.940 --> 00:12:16.370
+Here, calculate length takes the String, measures it,
+
+246
+00:12:16.580 --> 00:12:18.690
+and returns a tuple: the String itself,
+
+247
+00:12:19.300 --> 00:12:22.130
+plus its length, so that main can carry on using it.
+
+248
+00:12:22.620 --> 00:12:22.930
+It works.
+
+249
+00:12:23.820 --> 00:12:26.610
+But it's a lot of ceremony for something you'd do all the
+
+250
+00:12:26.620 --> 00:12:26.770
+time.
+
+251
+00:12:27.660 --> 00:12:29.650
+Rust has a feature for exactly this:
+
+252
+00:12:30.300 --> 00:12:33.570
+letting a function use a value without taking ownership of it.
+
+253
+00:12:34.060 --> 00:12:34.930
+It's called borrowing.
+
+254
+00:12:37.633 --> 00:12:38.503
+Here's the whole picture.
+
+255
+00:12:39.393 --> 00:12:42.743
+Every value has one owner, and when the owner goes out of
+
+256
+00:12:42.753 --> 00:12:45.863
+scope, the value is dropped and its memory is freed:
+
+257
+00:12:46.673 --> 00:12:48.823
+once, and at a place you can see in the code.
+
+258
+00:12:49.633 --> 00:12:52.023
+Assigning or passing a value moves it,
+
+259
+00:12:52.233 --> 00:12:54.143
+and the old name can't be used any more.
+
+260
+00:12:54.593 --> 00:12:56.583
+Call clone when you want a real copy.
+
+261
+00:12:57.393 --> 00:12:59.903
+And small values that live on the stack are Copy,
+
+262
+00:13:00.273 --> 00:13:01.183
+so they're simply copied.
+
+263
+00:13:01.793 --> 00:13:02.783
+One owner at a time.
+
+264
+00:13:03.273 --> 00:13:06.823
+The compiler checks it all, and nothing extra runs while your program
+
+265
+00:13:07.073 --> 00:13:07.223
+does.
+

@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"Define and build","t":43.3},{"name":"Update and move","t":186.8},{"name":"Tuple and unit-like structs","t":312.53},{"name":"Owning the data","t":412.2},{"name":"Outro","t":485.8}];

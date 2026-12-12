@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"From loose numbers to a struct","t":35.17},{"name":"Printing it","t":126.73},{"name":"Methods","t":283.9},{"name":"Associated functions","t":557.1},{"name":"Outro","t":645.83}];
