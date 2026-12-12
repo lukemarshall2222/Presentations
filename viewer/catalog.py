@@ -428,6 +428,8 @@ CATEGORIES: list[Category] = [
         [
             Chapter("svm-hype", "Paper", "Support Vector Machines: Hype or Hallelujah?",
                     [V("few-points-decide", "Few Points Decide", "Support vector machines from the ground up: the widest gap, support vectors, the same answer from the pens' closest points, soft margins, kernels, training at scale, sparse, novelty and regression versions, results in faces, digits and genes, and the case for and against (rendered video)", "few-points-decide")]),
+            Chapter("svm-tree-problems", "Problems", "Support vectors and decision trees, worked",
+                    [V("pause-and-sort", "Pause and Sort", "Four worked problems, each shown first with a 4-second pause: the closest points of two hulls and the widest-gap line, an XOR kernel machine's vote at a new point, picking a tree's next split, and weighted entropy after a split (rendered video)", "pause-and-sort")]),
         ],
     ),
     Category(
