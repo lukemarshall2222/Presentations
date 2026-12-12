@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"Words first","t":60.33},{"name":"① Writing down what it must do","t":238.17},{"name":"② When the world changes","t":480.73},{"name":"③ Trusting what it learned","t":595.93},{"name":"④ Choosing a process","t":909.07},{"name":"Model a little","t":1022.57},{"name":"Outro","t":1241.1}];

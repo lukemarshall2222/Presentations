@@ -1,0 +1,1358 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:01.550
+Give a machine a set of instructions,
+
+2
+00:00:02.440 --> 00:00:03.070
+and let it loose.
+
+3
+00:00:03.720 --> 00:00:05.310
+It does exactly what you asked.
+
+4
+00:00:06.120 --> 00:00:08.110
+Then you realize the instructions were incomplete,
+
+5
+00:00:08.920 --> 00:00:10.990
+and you scramble to stop it before it gets,
+
+6
+00:00:11.360 --> 00:00:15.310
+in some clever and horrible way, precisely what you asked for.
+
+7
+00:00:16.280 --> 00:00:20.110
+The writer Brian Christian calls this the sorcerer's apprentice problem.
+
+8
+00:00:21.333 --> 00:00:24.843
+In 2014, a working group met with a simple hope:
+
+9
+00:00:25.733 --> 00:00:31.643
+roboticists, computer scientists, engineers, verification specialists, and at least one translator.
+
+10
+00:00:32.773 --> 00:00:34.603
+They would explain their problem to the mathematicians,
+
+11
+00:00:35.613 --> 00:00:38.363
+who would find a mathematical space to tame its complexity,
+
+12
+00:00:39.413 --> 00:00:41.003
+or prove that none could exist.
+
+13
+00:00:42.093 --> 00:00:43.083
+That's not what happened.
+
+14
+00:00:44.013 --> 00:00:47.243
+What came out was a list of twenty-seven open research challenges,
+
+15
+00:00:48.013 --> 00:00:52.603
+in four categories: models, abstraction, testing, and tools.
+
+16
+00:00:53.653 --> 00:00:57.883
+So today: what verification is, why autonomy breaks it,
+
+17
+00:00:58.293 --> 00:00:59.483
+and why we need it anyway.
+
+18
+00:01:02.100 --> 00:01:05.050
+Building anything that matters involves three checks.
+
+19
+00:01:05.940 --> 00:01:10.570
+First, validate: does the list of requirements match what the system is
+
+20
+00:01:10.580 --> 00:01:10.730
+for?
+
+21
+00:01:11.620 --> 00:01:15.730
+Second, verify: once it's designed, does the design,
+
+22
+00:01:16.100 --> 00:01:18.210
+or a model of it, meet those requirements?
+
+23
+00:01:19.060 --> 00:01:24.170
+Third, validate again: does the finished system meet its users' real needs?
+
+24
+00:01:25.460 --> 00:01:29.170
+Verification is the middle step, and it's the one this story is
+
+25
+00:01:29.140 --> 00:01:29.290
+about.
+
+26
+00:01:30.433 --> 00:01:34.663
+Verification is the process of gaining confidence that a design is correct,
+
+27
+00:01:35.273 --> 00:01:36.503
+or that it has certain properties.
+
+28
+00:01:37.633 --> 00:01:40.823
+Usually properties about safety, security, or ethics.
+
+29
+00:01:41.953 --> 00:01:44.343
+The evidence piles up into an assurance case:
+
+30
+00:01:45.033 --> 00:01:47.783
+the argument that the system really has those properties.
+
+31
+00:01:48.833 --> 00:01:50.303
+A handy way to keep the two apart:
+
+32
+00:01:51.153 --> 00:01:53.863
+validation asks whether we're building the right thing.
+
+33
+00:01:54.673 --> 00:01:57.623
+Verification asks whether we're building the thing right.
+
+34
+00:02:00.100 --> 00:02:01.850
+What counts as an autonomous system?
+
+35
+00:02:02.740 --> 00:02:03.050
+Two conditions.
+
+36
+00:02:04.100 --> 00:02:07.130
+It makes decisions based on local information about its environment,
+
+37
+00:02:08.100 --> 00:02:11.770
+and its interaction with that environment is intractably complex.
+
+38
+00:02:12.900 --> 00:02:16.650
+That second clause is the point: it picks out exactly the systems
+
+39
+00:02:17.060 --> 00:02:18.490
+where verification gets hard.
+
+40
+00:02:19.620 --> 00:02:21.770
+Some move through their world: robots.
+
+41
+00:02:22.660 --> 00:02:24.570
+Some stay put, but change their surroundings,
+
+42
+00:02:25.300 --> 00:02:26.090
+like a factory cell.
+
+43
+00:02:26.740 --> 00:02:27.770
+Those are called immobots.
+
+44
+00:02:28.820 --> 00:02:31.610
+And they come in teams, sometimes with humans in them,
+
+45
+00:02:32.020 --> 00:02:33.610
+with the decisions made in one place,
+
+46
+00:02:34.140 --> 00:02:35.290
+or spread across them all.
+
+47
+00:02:36.267 --> 00:02:37.857
+So where does the system end?
+
+48
+00:02:38.667 --> 00:02:43.697
+It's the hardware, software, perception, actuation, communications and decision-making,
+
+49
+00:02:44.547 --> 00:02:46.817
+treated as one unit that acts in the world.
+
+50
+00:02:47.787 --> 00:02:49.057
+A robot picks up a cup.
+
+51
+00:02:49.707 --> 00:02:50.897
+Is the cup part of the system?
+
+52
+00:02:51.707 --> 00:02:54.417
+And its tool changer keeps a spare gripper on a rack.
+
+53
+00:02:55.067 --> 00:02:55.457
+Is that?
+
+54
+00:02:56.267 --> 00:02:56.657
+Your turn.
+
+55
+00:03:01.031 --> 00:03:02.301
+The cup is environment.
+
+56
+00:03:03.111 --> 00:03:05.181
+The spare gripper is part of the system,
+
+57
+00:03:05.711 --> 00:03:07.048
+whether or not it's attached.
+
+58
+00:03:08.000 --> 00:03:08.710
+Two more distinctions.
+
+59
+00:03:09.920 --> 00:03:14.310
+A user controls the system without understanding the technology inside it.
+
+60
+00:03:14.880 --> 00:03:18.550
+An operator understands that complexity, and uses it.
+
+61
+00:03:19.200 --> 00:03:22.310
+And a user who gives the system a task its designers never
+
+62
+00:03:22.600 --> 00:03:25.350
+imagined becomes an operator, for that task.
+
+63
+00:03:26.400 --> 00:03:30.070
+The behavior a system exhibits is the actions it chooses in the
+
+64
+00:03:30.000 --> 00:03:30.150
+world.
+
+65
+00:03:31.040 --> 00:03:35.030
+The designed behavior is the algorithm that says which action to take
+
+66
+00:03:35.200 --> 00:03:35.750
+in which situation.
+
+67
+00:03:36.960 --> 00:03:41.750
+For autonomy, those situations are unstructured, and the right action is genuinely
+
+68
+00:03:42.240 --> 00:03:42.390
+uncertain.
+
+69
+00:03:45.267 --> 00:03:47.177
+Verification rests on three assumptions.
+
+70
+00:03:48.387 --> 00:03:50.617
+There's an adequate specification to check against.
+
+71
+00:03:51.427 --> 00:03:54.537
+What you learn in evaluation carries over to real operation.
+
+72
+00:03:55.587 --> 00:03:59.097
+And the evaluation fits a limited budget of time and cost,
+
+73
+00:03:59.707 --> 00:04:01.177
+while still cutting the risk enough.
+
+74
+00:04:02.227 --> 00:04:05.897
+Autonomous systems are usually poorly specified, or underspecified.
+
+75
+00:04:07.267 --> 00:04:09.937
+And we lack the theory to say which part of their behavior
+
+76
+00:04:10.147 --> 00:04:13.337
+must be evaluated, so results don't obviously generalize.
+
+77
+00:04:14.467 --> 00:04:18.017
+Which means there's no way to bound how much evaluation is enough.
+
+78
+00:04:19.133 --> 00:04:20.243
+Here's the deeper reason.
+
+79
+00:04:21.133 --> 00:04:25.923
+An autonomous system exists to choose a sensible action in circumstances nobody
+
+80
+00:04:26.253 --> 00:04:26.963
+could list in advance.
+
+81
+00:04:28.093 --> 00:04:32.163
+Its designers, by definition, don't know the details of what it will
+
+82
+00:04:32.173 --> 00:04:32.323
+face.
+
+83
+00:04:33.293 --> 00:04:37.243
+So a complete specification can't exist; if we could write one,
+
+84
+00:04:37.533 --> 00:04:38.323
+we wouldn't need autonomy.
+
+85
+00:04:39.373 --> 00:04:42.243
+And the situations we do test are a scatter of points,
+
+86
+00:04:42.773 --> 00:04:44.163
+in a space we can't even bound.
+
+87
+00:04:45.133 --> 00:04:47.763
+The challenge lies beyond the reach of today's tools.
+
+88
+00:04:50.367 --> 00:04:52.517
+So who needs autonomous systems verified?
+
+89
+00:04:53.647 --> 00:04:54.357
+Start with industry.
+
+90
+00:04:55.407 --> 00:04:59.077
+Verification is how a company knows its product meets customers' expectations,
+
+91
+00:05:00.047 --> 00:05:00.997
+and won't trigger lawsuits.
+
+92
+00:05:01.887 --> 00:05:03.397
+And autonomy already pays.
+
+93
+00:05:04.287 --> 00:05:08.237
+One brand of robot vacuum shipped three point nine million units in
+
+94
+00:05:08.207 --> 00:05:13.157
+the first nine months of 2021, alongside milking robots and industrial arms.
+
+95
+00:05:13.887 --> 00:05:17.117
+Venture capital keeps pouring in, and it wants a return.
+
+96
+00:05:17.807 --> 00:05:21.157
+That return only comes when the risk of using the system is
+
+97
+00:05:21.167 --> 00:05:23.557
+reduced, through verification and validation.
+
+98
+00:05:25.033 --> 00:05:26.223
+Science needs it too.
+
+99
+00:05:26.953 --> 00:05:29.263
+A single impressive demo is an anecdote.
+
+100
+00:05:30.233 --> 00:05:32.063
+To show a system meets its requirements,
+
+101
+00:05:32.633 --> 00:05:36.890
+its performance must be reproducible, and it must generalize to a broad
+
+102
+00:05:37.033 --> 00:05:37.663
+range of contexts.
+
+103
+00:05:38.633 --> 00:05:39.983
+That's what any science demands.
+
+104
+00:05:40.913 --> 00:05:44.863
+So verification forces researchers to look at their own work with a
+
+105
+00:05:45.033 --> 00:05:45.503
+critical eye.
+
+106
+00:05:46.633 --> 00:05:48.303
+And then there's the public interest.
+
+107
+00:05:49.353 --> 00:05:53.743
+Governments and other public bodies design autonomous systems where industry doesn't,
+
+108
+00:05:54.393 --> 00:05:56.783
+and test, verify and certify them.
+
+109
+00:05:57.433 --> 00:06:00.143
+They deploy them, and regulate them across every use.
+
+110
+00:06:00.873 --> 00:06:04.383
+And they make the policy that says which uses are acceptable at
+
+111
+00:06:04.393 --> 00:06:04.543
+all.
+
+112
+00:06:05.273 --> 00:06:09.063
+So the degree to which these systems can be verified effectively sets
+
+113
+00:06:09.073 --> 00:06:11.663
+the degree to which they can be deployed and regulated.
+
+114
+00:06:14.200 --> 00:06:16.190
+Military users have a pressing need.
+
+115
+00:06:16.840 --> 00:06:18.830
+They often think in terms of the OODA loop:
+
+116
+00:06:19.400 --> 00:06:22.310
+observe, orient, decide, act.
+
+117
+00:06:23.000 --> 00:06:24.670
+Close your loop faster than an adversary,
+
+118
+00:06:25.320 --> 00:06:26.230
+and you have the advantage.
+
+119
+00:06:27.240 --> 00:06:29.630
+Autonomy helps most with observing and orienting,
+
+120
+00:06:30.440 --> 00:06:32.670
+and sometimes it can make the decision too.
+
+121
+00:06:33.400 --> 00:06:35.950
+But on top of the technical loop sit rules of engagement,
+
+122
+00:06:36.680 --> 00:06:39.870
+which vary by nation; doctrine, which varies by alliance;
+
+123
+00:06:40.680 --> 00:06:43.950
+and regulations like the COLREGs, the collision rules at sea.
+
+124
+00:06:44.680 --> 00:06:46.430
+Each one is another layer of requirements,
+
+125
+00:06:47.320 --> 00:06:49.310
+and each makes verification more complex.
+
+126
+00:06:50.700 --> 00:06:54.930
+Military systems also face an adversary, whose intent has to be guessed.
+
+127
+00:06:55.900 --> 00:07:00.210
+When uncertainty climbs past a threshold, the autonomy may be taken offline,
+
+128
+00:07:01.100 --> 00:07:03.730
+deferring to the operator's broader experience and judgment.
+
+129
+00:07:04.700 --> 00:07:07.330
+At that point the operator is part of the autonomy,
+
+130
+00:07:08.180 --> 00:07:11.250
+and the thing to verify is a hybrid of robot and human,
+
+131
+00:07:11.980 --> 00:07:13.570
+where mistakes are very costly.
+
+132
+00:07:14.860 --> 00:07:17.250
+Other agencies send robots to inspect dams,
+
+133
+00:07:17.940 --> 00:07:19.330
+power plants and nuclear reactors.
+
+134
+00:07:20.460 --> 00:07:23.090
+Those environments are hostile and hard to work around,
+
+135
+00:07:23.820 --> 00:07:25.650
+but they aren't deliberately trying to win.
+
+136
+00:07:26.700 --> 00:07:29.890
+Governments also regulate what consumers and companies use:
+
+137
+00:07:30.740 --> 00:07:34.370
+self-driving cars and transit, cargo ships and truck convoys,
+
+138
+00:07:35.260 --> 00:07:36.930
+robot arms on factory floors.
+
+139
+00:07:37.900 --> 00:07:40.050
+Standards bodies, like NIST in the US,
+
+140
+00:07:40.700 --> 00:07:42.490
+are working out how to verify autonomy.
+
+141
+00:07:43.820 --> 00:07:45.650
+When a system serves the public good,
+
+142
+00:07:46.220 --> 00:07:49.330
+its ethical and moral implications have to be verified too.
+
+143
+00:07:50.140 --> 00:07:52.290
+And public safety raises subtler questions.
+
+144
+00:07:53.420 --> 00:07:57.170
+Each robot avoids people; is a crowd of them still safe?
+
+145
+00:07:57.900 --> 00:07:59.570
+Is it safe in low-power mode?
+
+146
+00:08:00.300 --> 00:08:03.330
+Could its interaction with the world set off a cascade of events
+
+147
+00:08:03.660 --> 00:08:04.930
+that ends somewhere unsafe?
+
+148
+00:08:07.700 --> 00:08:09.530
+Each domain brings its own risks.
+
+149
+00:08:10.340 --> 00:08:11.050
+Here's a quick test.
+
+150
+00:08:11.860 --> 00:08:13.290
+Cut the power to each of these.
+
+151
+00:08:14.020 --> 00:08:15.210
+Which ones end up safe?
+
+152
+00:08:16.180 --> 00:08:16.650
+Your turn.
+
+153
+00:08:20.944 --> 00:08:24.454
+The ground robot stops, and that's usually safe.
+
+154
+00:08:24.971 --> 00:08:26.454
+The drone falls out of the sky.
+
+155
+00:08:27.424 --> 00:08:29.974
+The underwater vehicle can float to the surface,
+
+156
+00:08:30.331 --> 00:08:33.174
+which is safe enough, though help may be weeks away.
+
+157
+00:08:33.957 --> 00:08:37.974
+And the satellite just keeps going, on a path nobody can predict.
+
+158
+00:08:39.200 --> 00:08:42.590
+On the ground, removing power usually leaves a safe,
+
+159
+00:08:43.000 --> 00:08:43.430
+stopped robot.
+
+160
+00:08:44.240 --> 00:08:46.230
+A self-driving car parked at the roadside.
+
+161
+00:08:47.040 --> 00:08:51.430
+A robot vacuum stalled mid-floor, far easier to spot than a stray
+
+162
+00:08:51.680 --> 00:08:52.150
+Lego brick.
+
+163
+00:08:52.720 --> 00:08:55.270
+A security robot face down in a mall fountain:
+
+164
+00:08:56.200 --> 00:08:57.670
+more tourist attraction than danger.
+
+165
+00:08:58.560 --> 00:09:01.510
+But a car that shuts down in the fast lane isn't safe,
+
+166
+00:09:02.160 --> 00:09:04.310
+and a walking robot can't just stop mid-stride.
+
+167
+00:09:05.520 --> 00:09:08.870
+Ground robots also share our space: nursing robots,
+
+168
+00:09:09.560 --> 00:09:12.070
+delivery robots, surgical robots, vacuums.
+
+169
+00:09:13.120 --> 00:09:15.590
+Stopping is less often the wrong answer here.
+
+170
+00:09:16.160 --> 00:09:18.150
+But hurting a person is more likely.
+
+171
+00:09:19.367 --> 00:09:20.557
+Space is the opposite.
+
+172
+00:09:21.527 --> 00:09:24.877
+Once deployed, a spacecraft can't be retrieved or repaired,
+
+173
+00:09:25.767 --> 00:09:28.277
+and even a dead one can do damage just by drifting.
+
+174
+00:09:29.287 --> 00:09:32.557
+It may be far from everyone, yet a failure can knock out
+
+175
+00:09:32.647 --> 00:09:36.317
+navigation or phone service, or come crashing back to Earth.
+
+176
+00:09:37.127 --> 00:09:41.757
+So fault management matters: stay in contact during every available window,
+
+177
+00:09:42.407 --> 00:09:44.677
+and behave predictably while out of contact.
+
+178
+00:09:45.927 --> 00:09:49.997
+Small satellites are cheaper and riskier, but even they bother astronomers,
+
+179
+00:09:50.647 --> 00:09:52.237
+and threaten bigger missions with debris.
+
+180
+00:09:53.467 --> 00:09:56.817
+At sea, three things make underwater autonomy special.
+
+181
+00:09:57.787 --> 00:10:01.777
+Communication: under ice, the operator can barely reach the vehicle,
+
+182
+00:10:02.427 --> 00:10:05.137
+so when something goes wrong, it has to figure it out itself.
+
+183
+00:10:06.347 --> 00:10:11.297
+Sensing: the signal-to-noise ratio is poor, yet a high-stakes decision,
+
+184
+00:10:11.547 --> 00:10:14.337
+like whether a contact is friendly, may rest on it.
+
+185
+00:10:15.067 --> 00:10:19.777
+And persistence: some vehicles sit on the seabed for months or years,
+
+186
+00:10:20.027 --> 00:10:22.897
+crusted with growth, shoved around by storms,
+
+187
+00:10:23.147 --> 00:10:24.337
+their landmarks gone.
+
+188
+00:10:24.827 --> 00:10:27.297
+So it isn't enough to verify it on day one.
+
+189
+00:10:27.627 --> 00:10:29.537
+It has to work after the storm.
+
+190
+00:10:30.367 --> 00:10:32.677
+In the air, the safe state isn't off.
+
+191
+00:10:33.287 --> 00:10:33.877
+It's down.
+
+192
+00:10:34.527 --> 00:10:36.837
+And a safe landing needs decisions about when,
+
+193
+00:10:37.487 --> 00:10:40.197
+where, and how, even with no air traffic control,
+
+194
+00:10:40.887 --> 00:10:42.437
+and a major failure on board.
+
+195
+00:10:43.247 --> 00:10:47.197
+A crop sprayer over empty fields faces very different rules from a
+
+196
+00:10:47.167 --> 00:10:47.877
+jet full of passengers.
+
+197
+00:10:49.087 --> 00:10:52.677
+The hardest cases are the rare emergencies we've always left to a
+
+198
+00:10:52.647 --> 00:10:53.317
+pilot's judgment.
+
+199
+00:10:54.127 --> 00:10:57.637
+Deciding whether a machine will make the right call there is extraordinarily
+
+200
+00:10:58.367 --> 00:10:58.517
+difficult.
+
+201
+00:11:01.233 --> 00:11:02.263
+Then there are people.
+
+202
+00:11:02.753 --> 00:11:08.183
+Factories solve the problem by separation: robots work in areas humans may
+
+203
+00:11:08.273 --> 00:11:09.383
+not enter while they're running.
+
+204
+00:11:10.193 --> 00:11:13.463
+Where separation isn't possible, robots are built to be harmless.
+
+205
+00:11:14.353 --> 00:11:16.903
+A robot vacuum is too slow to injure anyone,
+
+206
+00:11:17.513 --> 00:11:19.063
+and it's all rounded edges.
+
+207
+00:11:20.133 --> 00:11:22.603
+But safety isn't only about not getting hurt.
+
+208
+00:11:23.493 --> 00:11:26.283
+One robot scouted ahead of a convoy on rough roads,
+
+209
+00:11:26.853 --> 00:11:29.283
+while an operator in the convoy watched its video.
+
+210
+00:11:29.973 --> 00:11:32.523
+The bouncing feed, seen from a bouncing vehicle,
+
+211
+00:11:33.253 --> 00:11:35.163
+left the operators extremely nauseous.
+
+212
+00:11:36.133 --> 00:11:40.563
+Interfaces matter: they can undermine trust by showing the wrong information,
+
+213
+00:11:41.133 --> 00:11:45.003
+the right information the wrong way, or the right information at the
+
+214
+00:11:44.933 --> 00:11:45.403
+wrong time.
+
+215
+00:11:46.293 --> 00:11:49.003
+And sometimes control is handed over for good.
+
+216
+00:11:49.733 --> 00:11:53.003
+On the DART mission's final approach, the spacecraft took control,
+
+217
+00:11:53.813 --> 00:11:55.563
+and the only way it ended was impact.
+
+218
+00:11:56.800 --> 00:11:58.870
+Bystanders interact with robots too.
+
+219
+00:11:59.680 --> 00:12:03.430
+A robot hitchhiking around the world was carried along by kind strangers,
+
+220
+00:12:04.400 --> 00:12:06.310
+then destroyed by malicious ones.
+
+221
+00:12:07.360 --> 00:12:11.030
+On stage, how do you specify projecting the right emotion?
+
+222
+00:12:11.680 --> 00:12:15.030
+And who keeps the crew, the cast and the audience safe if
+
+223
+00:12:15.040 --> 00:12:16.870
+the robot misjudges the edge of the stage?
+
+224
+00:12:17.840 --> 00:12:20.550
+A delivery robot has to obey traffic laws,
+
+225
+00:12:20.880 --> 00:12:25.190
+steer around drunk patrons, act predictably, protect itself from theft,
+
+226
+00:12:25.680 --> 00:12:26.790
+and harm no one.
+
+227
+00:12:28.933 --> 00:12:34.323
+In 2022, a chess-playing robot arm grabbed its seven-year-old opponent's finger,
+
+228
+00:12:34.693 --> 00:12:35.403
+and broke it.
+
+229
+00:12:36.133 --> 00:12:37.963
+The robot did what it was built to do.
+
+230
+00:12:38.693 --> 00:12:40.923
+So which assumption behind it was wrong?
+
+231
+00:12:41.893 --> 00:12:42.283
+Your turn.
+
+232
+00:12:46.644 --> 00:12:49.314
+It was designed and tested with factory assumptions.
+
+233
+00:12:50.967 --> 00:12:53.837
+In a factory, people get out of the way while the robot
+
+234
+00:12:54.167 --> 00:12:56.477
+works, and the robot must be precise.
+
+235
+00:12:57.607 --> 00:13:00.077
+In the home, people keep interacting with it,
+
+236
+00:13:00.327 --> 00:13:01.637
+and few assumptions hold.
+
+237
+00:13:02.647 --> 00:13:05.757
+The chess robot was designed and tested like a factory machine,
+
+238
+00:13:06.327 --> 00:13:07.117
+relying on separation.
+
+239
+00:13:08.327 --> 00:13:11.757
+But its task required a child to keep reaching into its workspace,
+
+240
+00:13:12.367 --> 00:13:13.197
+turn after turn.
+
+241
+00:13:14.087 --> 00:13:15.037
+It was also imprecise.
+
+242
+00:13:16.327 --> 00:13:19.637
+A precise robot would use only the force needed to lift a
+
+243
+00:13:19.607 --> 00:13:22.037
+chess piece: too little to break a finger,
+
+244
+00:13:22.527 --> 00:13:23.757
+even if it grabbed one by mistake.
+
+245
+00:13:25.067 --> 00:13:27.057
+So each domain weighs things differently.
+
+246
+00:13:28.027 --> 00:13:30.097
+In entertainment, safety is paramount.
+
+247
+00:13:31.067 --> 00:13:35.537
+In delivery, especially by air, function and safety are both essential.
+
+248
+00:13:36.507 --> 00:13:40.737
+In the military, function is critical, and how much safety matters depends
+
+249
+00:13:41.027 --> 00:13:41.377
+on the situation.
+
+250
+00:13:42.507 --> 00:13:45.297
+On farms and in factories, precision is essential,
+
+251
+00:13:46.107 --> 00:13:49.057
+and safety is managed mostly by controlling the environment.
+
+252
+00:13:51.600 --> 00:13:53.750
+Underneath all of this is one thing:
+
+253
+00:13:54.560 --> 00:13:54.710
+trust.
+
+254
+00:13:55.760 --> 00:13:56.870
+Trust grows naturally.
+
+255
+00:13:57.840 --> 00:14:00.630
+As users watch a system work, under different circumstances,
+
+256
+00:14:01.840 --> 00:14:03.670
+they learn its strengths and its limits.
+
+257
+00:14:04.480 --> 00:14:06.790
+They come to trust it for the jobs it has shown it
+
+258
+00:14:06.840 --> 00:14:09.830
+can do, and to distrust it for the jobs it can't.
+
+259
+00:14:10.720 --> 00:14:12.590
+The system doesn't need to be perfect.
+
+260
+00:14:13.200 --> 00:14:16.070
+What matters is that the user understands its imperfections.
+
+261
+00:14:17.280 --> 00:14:20.430
+That's justified trust, and justified distrust.
+
+262
+00:14:21.867 --> 00:14:25.297
+But that takes time, and every user would have to do it.
+
+263
+00:14:25.787 --> 00:14:28.817
+It's slow, and it's repeated for every single user.
+
+264
+00:14:29.627 --> 00:14:30.977
+Verification is the shortcut.
+
+265
+00:14:31.867 --> 00:14:34.017
+It gathers one sufficient set of observations,
+
+266
+00:14:34.667 --> 00:14:34.817
+once.
+
+267
+00:14:35.547 --> 00:14:38.097
+The system inherits its trustworthiness from that evidence,
+
+268
+00:14:38.827 --> 00:14:42.777
+so every user knows how, when, and when not to rely on
+
+269
+00:14:42.747 --> 00:14:42.897
+it.
+
+270
+00:14:43.800 --> 00:14:46.830
+Good verification does more than say yes or no.
+
+271
+00:14:47.560 --> 00:14:49.870
+It maps out the space the system works in.
+
+272
+00:14:50.440 --> 00:14:52.670
+Here, it can and should be trusted.
+
+273
+00:14:53.480 --> 00:14:55.390
+Here, it's fundamentally untrustworthy.
+
+274
+00:14:56.600 --> 00:14:59.590
+And here, it depends on something outside the system,
+
+275
+00:15:00.160 --> 00:15:02.350
+like how willing the user is to trust it.
+
+276
+00:15:02.920 --> 00:15:06.590
+Airlines and space agencies earned their trust exactly this way:
+
+277
+00:15:07.240 --> 00:15:10.670
+every design flaw, every incident, every lesson learned,
+
+278
+00:15:11.320 --> 00:15:13.070
+folded back into the next design.
+
+279
+00:15:14.133 --> 00:15:16.523
+And the level of trust needed varies enormously.
+
+280
+00:15:17.813 --> 00:15:18.043
+A wrench.
+
+281
+00:15:18.853 --> 00:15:19.483
+A word processor.
+
+282
+00:15:20.373 --> 00:15:23.363
+A robot let loose in the world to deliver a pizza in
+
+283
+00:15:23.413 --> 00:15:24.283
+thirty minutes or less.
+
+284
+00:15:25.173 --> 00:15:28.123
+Verification is about proof, not trust itself.
+
+285
+00:15:29.173 --> 00:15:32.363
+But what counts as enough proof is set by how much trust
+
+286
+00:15:32.613 --> 00:15:34.003
+is needed, or allowed.
+
+287
+00:15:36.433 --> 00:15:37.383
+So what's the goal?
+
+288
+00:15:38.353 --> 00:15:39.703
+There are three ways to put it.
+
+289
+00:15:40.353 --> 00:15:44.743
+One: express the boundaries on how predictable the system's behavior is,
+
+290
+00:15:45.233 --> 00:15:47.783
+even when the environment decides its exact actions.
+
+291
+00:15:48.913 --> 00:15:52.103
+Two: verify that the system has implicit understanding,
+
+292
+00:15:53.233 --> 00:15:56.903
+that it can work out the unstated sub-goals a bigger task requires.
+
+293
+00:15:57.873 --> 00:16:01.623
+Three: verify at run time that it won't take an action outside
+
+294
+00:16:01.993 --> 00:16:03.383
+the bounds of safe operation.
+
+295
+00:16:04.533 --> 00:16:07.043
+And there's no single process for reaching it.
+
+296
+00:16:07.493 --> 00:16:09.083
+Verification can't take years.
+
+297
+00:16:09.813 --> 00:16:14.043
+Developers won't adopt design rules that exist only to make verification easier.
+
+298
+00:16:14.853 --> 00:16:17.803
+They'll verify as much as necessary, and no further.
+
+299
+00:16:18.693 --> 00:16:20.043
+And teams have different tools.
+
+300
+00:16:20.853 --> 00:16:23.403
+One has a digital twin and little hardware time;
+
+301
+00:16:24.133 --> 00:16:27.163
+another has racks of hardware testbeds, and little simulation.
+
+302
+00:16:28.333 --> 00:16:31.963
+Some use formal analysis to bound which scenarios must be tested;
+
+303
+00:16:32.733 --> 00:16:35.483
+others use it to show that specific failures can't happen.
+
+304
+00:16:36.213 --> 00:16:38.923
+So there's no one recipe, only a toolbox,
+
+305
+00:16:39.413 --> 00:16:41.083
+put together as each job needs.
+
+306
+00:16:43.633 --> 00:16:46.503
+Different people come to verification with different goals.
+
+307
+00:16:47.473 --> 00:16:50.423
+Consumers and end users care whether it does the job,
+
+308
+00:16:50.913 --> 00:16:55.143
+safely and securely; industrial buyers care about commercial reliability,
+
+309
+00:16:56.233 --> 00:16:58.463
+and public bodies about the public interest.
+
+310
+00:16:59.313 --> 00:17:03.543
+Regulators and certifiers need to understand the technology well enough to regulate
+
+311
+00:17:03.953 --> 00:17:07.103
+it, while serving both commercial and public customers.
+
+312
+00:17:07.953 --> 00:17:10.743
+Developers need to understand it, how it will be used,
+
+313
+00:17:11.193 --> 00:17:13.543
+and what it takes to produce and certify it.
+
+314
+00:17:14.113 --> 00:17:16.823
+And researchers want to understand it, its use,
+
+315
+00:17:17.273 --> 00:17:18.583
+and its impact on the public.
+
+316
+00:17:19.733 --> 00:17:22.283
+Every one of those goals comes back to two questions:
+
+317
+00:17:23.493 --> 00:17:26.523
+why do people verify, and what needs to be verified?
+
+318
+00:17:27.653 --> 00:17:30.603
+A company asks: is it certifiable, reliable,
+
+319
+00:17:31.333 --> 00:17:34.403
+at the right price, with known capabilities and limitations?
+
+320
+00:17:35.333 --> 00:17:38.163
+A user asks: is it useful, safe,
+
+321
+00:17:38.733 --> 00:17:39.403
+secure, effective?
+
+322
+00:17:40.293 --> 00:17:40.843
+Can it be trusted?
+
+323
+00:17:41.813 --> 00:17:44.483
+The public asks: is it legally, ethically,
+
+324
+00:17:44.933 --> 00:17:45.963
+and morally acceptable?
+
+325
+00:17:47.173 --> 00:17:53.083
+For autonomous systems, security often matters, but safety and functionality are critical.
+
+326
+00:17:53.653 --> 00:17:56.283
+Their capabilities must be known for them to be useful,
+
+327
+00:17:56.693 --> 00:17:59.803
+and their limitations known, so that liability is understood.
+
+328
+00:18:02.333 --> 00:18:03.363
+So, in short.
+
+329
+00:18:04.093 --> 00:18:09.363
+Autonomous systems are underspecified by design: they exist for the cases nobody
+
+330
+00:18:09.653 --> 00:18:10.083
+wrote down.
+
+331
+00:18:10.893 --> 00:18:12.883
+Every domain fails in its own way,
+
+332
+00:18:13.453 --> 00:18:14.883
+and people change everything.
+
+333
+00:18:15.853 --> 00:18:19.923
+Verification is the shortcut to trust: a map of where to rely
+
+334
+00:18:20.053 --> 00:18:21.883
+on the system, and where not to.
+
+335
+00:18:22.413 --> 00:18:25.283
+And there are twenty-seven open challenges, in models,
+
+336
+00:18:25.773 --> 00:18:27.763
+abstraction, testing and tools.
+
+337
+00:18:28.493 --> 00:18:29.723
+That's where the work is.
+
+338
+00:18:30.667 --> 00:18:32.737
+Autonomous systems are built for the unknown.
+
+339
+00:18:33.867 --> 00:18:37.177
+Verifying them means learning exactly when to trust them.
+

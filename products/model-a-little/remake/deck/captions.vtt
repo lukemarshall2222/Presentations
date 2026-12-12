@@ -1,0 +1,1562 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.270
+Autonomous systems are arriving everywhere.
+
+2
+00:00:03.240 --> 00:00:04.350
+Drones that deliver packages.
+
+3
+00:00:05.240 --> 00:00:08.030
+Ground vehicles that steer themselves and hunt for mines.
+
+4
+00:00:08.760 --> 00:00:12.110
+Even spacecraft that repair satellites in geosynchronous orbit,
+
+5
+00:00:12.600 --> 00:00:13.790
+where no person could go.
+
+6
+00:00:14.440 --> 00:00:16.590
+They can work faster and cheaper than people,
+
+7
+00:00:17.320 --> 00:00:19.310
+and they keep people out of harm's way.
+
+8
+00:00:19.880 --> 00:00:23.390
+But a 2020 report on autonomy put the catch in one line:
+
+9
+00:00:24.200 --> 00:00:27.070
+no good can come from autonomy without proper assurance.
+
+10
+00:00:28.533 --> 00:00:31.643
+Assuring an autonomous system raises four big challenges.
+
+11
+00:00:32.773 --> 00:00:35.723
+First, writing down precisely what it must do.
+
+12
+00:00:36.453 --> 00:00:40.363
+Second, keeping it safe when its world changes after deployment.
+
+13
+00:00:41.173 --> 00:00:43.723
+Third, trusting the parts it learned from data.
+
+14
+00:00:44.453 --> 00:00:47.483
+And fourth, choosing a development process at all.
+
+15
+00:00:48.133 --> 00:00:51.523
+We'll take them in order, and finish with one process that puts
+
+16
+00:00:51.573 --> 00:00:56.123
+the answers together: small formal models, checked a little at a time,
+
+17
+00:00:56.613 --> 00:00:59.403
+and a proven monitor watching the system once it runs.
+
+18
+00:01:01.933 --> 00:01:02.883
+First, some words.
+
+19
+00:01:03.933 --> 00:01:06.723
+Three quite different kinds of system get called autonomous.
+
+20
+00:01:07.933 --> 00:01:11.043
+A tele-operated system is driven directly by a person,
+
+21
+00:01:11.813 --> 00:01:14.723
+like a surgical robot or a remote-controlled vehicle.
+
+22
+00:01:15.533 --> 00:01:19.763
+An automated system works largely unsupervised, but it's preprogrammed,
+
+23
+00:01:20.733 --> 00:01:23.923
+like an industrial robot packaging products in controlled surroundings.
+
+24
+00:01:25.133 --> 00:01:27.283
+A truly autonomous system goes further.
+
+25
+00:01:28.013 --> 00:01:30.643
+It adapts on its own when its conditions change.
+
+26
+00:01:31.293 --> 00:01:32.403
+Those are still rare.
+
+27
+00:01:33.213 --> 00:01:38.403
+A 2019 Rand Corporation forecast said systems that handle unexpected events safely
+
+28
+00:01:38.893 --> 00:01:40.403
+may be a decade or more away.
+
+29
+00:01:41.533 --> 00:01:43.603
+Most of what's on the road today is automated,
+
+30
+00:01:44.493 --> 00:01:45.043
+not autonomous.
+
+31
+00:01:46.173 --> 00:01:49.043
+A driver-assistance system can keep a car in its lane,
+
+32
+00:01:49.573 --> 00:01:51.283
+and a safe distance from the car ahead.
+
+33
+00:01:52.093 --> 00:01:56.163
+But it can't handle surprises, like sunlight that hides an obstacle from
+
+34
+00:01:56.173 --> 00:01:56.483
+its sensors.
+
+35
+00:01:57.453 --> 00:01:59.763
+So the driver must keep their hands on the wheel.
+
+36
+00:02:00.653 --> 00:02:02.803
+The trouble is, people are poor monitors,
+
+37
+00:02:03.533 --> 00:02:05.083
+and fatal crashes have happened.
+
+38
+00:02:06.013 --> 00:02:08.643
+One carmaker now watches its drivers with a camera,
+
+39
+00:02:09.213 --> 00:02:11.763
+and switches the system off if they stop watching the road.
+
+40
+00:02:12.653 --> 00:02:16.243
+From here on, autonomous just means a system that does its job
+
+41
+00:02:16.493 --> 00:02:17.523
+largely without people.
+
+42
+00:02:18.333 --> 00:02:20.803
+Even an airliner counts, for most of a flight.
+
+43
+00:02:21.933 --> 00:02:23.123
+Next, a few definitions.
+
+44
+00:02:24.333 --> 00:02:28.243
+A critical system is one where a malfunction could injure or kill
+
+45
+00:02:28.693 --> 00:02:30.403
+someone, or destroy costly equipment.
+
+46
+00:02:31.493 --> 00:02:32.323
+Many robots qualify.
+
+47
+00:02:33.293 --> 00:02:34.803
+A payroll program doesn't.
+
+48
+00:02:35.933 --> 00:02:39.443
+A system's requirements are the set of all its acceptable implementations.
+
+49
+00:02:40.893 --> 00:02:44.003
+So they shouldn't be overspecified, ruling out good implementations,
+
+50
+00:02:44.973 --> 00:02:47.603
+or underspecified, letting in bad ones.
+
+51
+00:02:48.573 --> 00:02:51.923
+A property is a statement that must hold on every run.
+
+52
+00:02:52.733 --> 00:02:56.243
+And assurance is confidence that the system meets its requirements.
+
+53
+00:02:57.467 --> 00:03:02.337
+Formal methods are mathematics-based ways to describe systems and reason about them.
+
+54
+00:03:02.987 --> 00:03:05.057
+A formal model has a precise meaning.
+
+55
+00:03:05.947 --> 00:03:09.457
+Formal verification proves that the model has the right properties:
+
+56
+00:03:10.107 --> 00:03:12.337
+that it's consistent, complete and safe.
+
+57
+00:03:13.307 --> 00:03:15.297
+Validation asks a different question.
+
+58
+00:03:16.187 --> 00:03:17.217
+Is it the right model?
+
+59
+00:03:17.867 --> 00:03:20.137
+Does it describe what the customer actually intends?
+
+60
+00:03:21.467 --> 00:03:24.577
+One simple, automatic tool is a consistency checker.
+
+61
+00:03:25.387 --> 00:03:28.017
+It checks for coverage, meaning no missing cases,
+
+62
+00:03:28.747 --> 00:03:31.617
+and disjointness, meaning no case with two answers.
+
+63
+00:03:32.587 --> 00:03:36.737
+Others include model checkers, theorem provers, and S-M-T solvers.
+
+64
+00:03:38.033 --> 00:03:40.343
+And what needs assuring most is the software.
+
+65
+00:03:41.313 --> 00:03:43.863
+It runs the sensors, the processing and the communications,
+
+66
+00:03:44.913 --> 00:03:46.583
+and it makes the critical decisions.
+
+67
+00:03:47.633 --> 00:03:50.583
+Yet unmanned programs have traditionally focused on hardware,
+
+68
+00:03:51.393 --> 00:03:54.103
+with the autonomy software added late, as an afterthought.
+
+69
+00:03:55.073 --> 00:03:56.983
+So that's where assurance has to concentrate.
+
+70
+00:03:59.767 --> 00:04:03.117
+Challenge one: writing down what the system must do.
+
+71
+00:04:04.167 --> 00:04:06.717
+In 1987, Fred Brooks put it bluntly:
+
+72
+00:04:07.607 --> 00:04:11.637
+the hardest single part of building a software system is deciding precisely
+
+73
+00:04:12.207 --> 00:04:12.837
+what to build.
+
+74
+00:04:13.567 --> 00:04:16.237
+And nothing cripples a system more if it's done wrong.
+
+75
+00:04:17.127 --> 00:04:18.557
+The autonomy community agrees.
+
+76
+00:04:19.527 --> 00:04:24.277
+In 2016, one researcher called requirements the biggest bottleneck in autonomy.
+
+77
+00:04:25.247 --> 00:04:27.957
+A 2020 report pointed to the lack of actionable,
+
+78
+00:04:28.487 --> 00:04:29.757
+unambiguous requirements.
+
+79
+00:04:30.487 --> 00:04:35.277
+And in 2021, Admiral Michael Gilday told Congress the Navy must get
+
+80
+00:04:35.287 --> 00:04:39.237
+its requirements and systems right before investing big in unmanned vessels.
+
+81
+00:04:40.500 --> 00:04:43.850
+In practice, requirements are mostly written in natural language.
+
+82
+00:04:44.580 --> 00:04:45.930
+Often as shall statements.
+
+83
+00:04:46.900 --> 00:04:50.730
+The system shall not maneuver if its remaining battery power is below
+
+84
+00:04:50.820 --> 00:04:52.250
+an operator-specified threshold.
+
+85
+00:04:53.220 --> 00:04:56.850
+The system shall not begin a maneuver unless a specified time has
+
+86
+00:04:57.020 --> 00:04:58.170
+passed since its last one.
+
+87
+00:04:58.820 --> 00:04:59.250
+They're intuitive.
+
+88
+00:05:00.260 --> 00:05:03.490
+But natural language is inherently imprecise and ambiguous.
+
+89
+00:05:04.340 --> 00:05:09.050
+So researchers proposed alternatives: tables, and finite state diagrams.
+
+90
+00:05:10.180 --> 00:05:14.490
+Give them a precise mathematical meaning, and they become formal requirements models,
+
+91
+00:05:14.980 --> 00:05:17.370
+which can be checked, by hand or by machine,
+
+92
+00:05:17.820 --> 00:05:18.970
+for completeness and consistency.
+
+93
+00:05:20.100 --> 00:05:22.170
+And engineers find them easy to read.
+
+94
+00:05:23.167 --> 00:05:27.157
+The first notable requirements model was written for the flight program of
+
+95
+00:05:27.127 --> 00:05:28.597
+the A-seven, a U.S.
+
+96
+00:05:28.847 --> 00:05:29.317
+Navy aircraft.
+
+97
+00:05:30.287 --> 00:05:34.677
+Instead of prose, it used tables, each defining a mathematical function,
+
+98
+00:05:35.407 --> 00:05:38.917
+so reviewers could check that every function was complete and consistent.
+
+99
+00:05:39.727 --> 00:05:41.477
+Working engineers trusted it.
+
+100
+00:05:41.887 --> 00:05:45.477
+The A-seven's maintainers used it, rather than the older prose documents,
+
+101
+00:05:46.167 --> 00:05:48.117
+whenever the flight software had to change.
+
+102
+00:05:48.687 --> 00:05:51.317
+It even helped build the flight software for a similar aircraft,
+
+103
+00:05:51.967 --> 00:05:52.277
+the A-six.
+
+104
+00:05:53.167 --> 00:05:57.277
+And it shows a general lesson: requirements are far easier to work
+
+105
+00:05:57.327 --> 00:06:00.837
+out when the system already exists, and you can study its documents
+
+106
+00:06:01.407 --> 00:06:02.237
+and ask its maintainers.
+
+107
+00:06:03.667 --> 00:06:07.737
+Two independent review teams had inspected the A-seven tables by hand,
+
+108
+00:06:08.227 --> 00:06:08.857
+looking for defects.
+
+109
+00:06:09.987 --> 00:06:13.257
+Then, in 1995, researchers at the U.S.
+
+110
+00:06:13.507 --> 00:06:16.857
+Naval Research Laboratory gave the tables a precise meaning,
+
+111
+00:06:17.507 --> 00:06:21.017
+as a state machine, and built a consistency checker for them.
+
+112
+00:06:21.667 --> 00:06:23.057
+They ran it over the tables.
+
+113
+00:06:23.907 --> 00:06:25.697
+How many defects do you think it found?
+
+114
+00:06:26.707 --> 00:06:27.177
+Your turn.
+
+115
+00:06:31.305 --> 00:06:36.415
+Seventeen missing cases, and fifty-seven places where the tables gave two different
+
+116
+00:06:36.505 --> 00:06:36.655
+answers.
+
+117
+00:06:37.785 --> 00:06:42.335
+Seventy-four defects, in a document that two teams had already reviewed.
+
+118
+00:06:43.065 --> 00:06:44.495
+Even the researchers were surprised.
+
+119
+00:06:45.867 --> 00:06:48.817
+There are two complementary ways to write requirements formally.
+
+120
+00:06:49.787 --> 00:06:52.337
+One is a set of properties, call it P,
+
+121
+00:06:52.987 --> 00:06:56.977
+each a mathematical formula, perhaps derived from those shall statements.
+
+122
+00:06:57.947 --> 00:07:00.257
+The other is a requirements model, S:
+
+123
+00:07:00.907 --> 00:07:02.217
+say, a state machine.
+
+124
+00:07:02.907 --> 00:07:04.337
+A model can be checked for completeness.
+
+125
+00:07:05.387 --> 00:07:08.017
+A set of properties, for any but the simplest system,
+
+126
+00:07:08.587 --> 00:07:09.537
+is inherently incomplete.
+
+127
+00:07:10.507 --> 00:07:14.737
+Ideally you have both, and verify that the model satisfies every property.
+
+128
+00:07:15.627 --> 00:07:17.057
+And a state machine can be run.
+
+129
+00:07:17.707 --> 00:07:21.617
+Turned into a simulator, it lets a customer step through inputs and
+
+130
+00:07:21.707 --> 00:07:23.377
+check that the behavior is what they meant.
+
+131
+00:07:24.433 --> 00:07:26.983
+So how do you get the requirements in the first place?
+
+132
+00:07:27.793 --> 00:07:32.023
+As the A-seven showed, it's much easier if the system already exists.
+
+133
+00:07:32.753 --> 00:07:35.623
+For a brand-new system, agile development helps:
+
+134
+00:07:36.593 --> 00:07:39.863
+short implement-and-test cycles, with early customer feedback,
+
+135
+00:07:40.593 --> 00:07:42.743
+sharpen everyone's picture of what's required.
+
+136
+00:07:43.553 --> 00:07:46.623
+Another approach works well, even for autonomous systems:
+
+137
+00:07:47.313 --> 00:07:52.103
+interview experts, and draw finite state diagrams of the required behavior from
+
+138
+00:07:52.193 --> 00:07:52.743
+what they say.
+
+139
+00:07:53.473 --> 00:07:55.863
+Engineers find those easy to read and check,
+
+140
+00:07:56.393 --> 00:07:59.863
+and they translate easily into a formal model that tools can check.
+
+141
+00:08:02.333 --> 00:08:04.003
+Challenge two: change.
+
+142
+00:08:05.133 --> 00:08:09.363
+For most traditional systems, the environment is known in advance and stays
+
+143
+00:08:09.533 --> 00:08:09.683
+put.
+
+144
+00:08:10.493 --> 00:08:14.563
+So testing and other analysis quietly assume a fixed environment.
+
+145
+00:08:15.453 --> 00:08:18.403
+For an autonomous system, that assumption often fails.
+
+146
+00:08:19.293 --> 00:08:23.123
+Its environment is dynamic, and it changes after the system is deployed.
+
+147
+00:08:24.173 --> 00:08:27.043
+The system's required behavior has to change with it.
+
+148
+00:08:27.853 --> 00:08:32.563
+Less often, but just as hard: the requirements themselves change after deployment.
+
+149
+00:08:33.613 --> 00:08:36.563
+How do you keep assuring a system whose target keeps moving?
+
+150
+00:08:37.800 --> 00:08:40.390
+Today, most defects are found by testing.
+
+151
+00:08:41.080 --> 00:08:44.990
+Testing scales to huge systems, but it's largely ad hoc,
+
+152
+00:08:45.600 --> 00:08:47.510
+so critical behaviors can go untested.
+
+153
+00:08:48.520 --> 00:08:52.350
+Formal verification closes those gaps, but it's rarely used,
+
+154
+00:08:53.120 --> 00:08:56.430
+partly because building the formal model takes so much manual effort.
+
+155
+00:08:57.400 --> 00:08:59.790
+A promising middle way is runtime verification.
+
+156
+00:09:01.000 --> 00:09:03.550
+A monitor watches the running system and its environment.
+
+157
+00:09:04.600 --> 00:09:06.350
+When it spots a potential safety violation,
+
+158
+00:09:07.160 --> 00:09:09.710
+it reports the hazard, or acts to remove it.
+
+159
+00:09:10.200 --> 00:09:12.990
+That handles something neither testing nor proof can:
+
+160
+00:09:13.800 --> 00:09:15.790
+hazards nobody predicted during development.
+
+161
+00:09:17.167 --> 00:09:19.477
+Building a runtime monitor takes three steps.
+
+162
+00:09:20.367 --> 00:09:23.637
+First, write a formal model of what the monitor must do,
+
+163
+00:09:24.047 --> 00:09:25.717
+and validate and verify it.
+
+164
+00:09:26.207 --> 00:09:29.557
+Second, synthesize executable code from that model,
+
+165
+00:09:29.967 --> 00:09:30.117
+automatically.
+
+166
+00:09:31.247 --> 00:09:34.037
+Third, build that code into the autonomous system.
+
+167
+00:09:34.927 --> 00:09:37.717
+In operation, if the monitor detects a potential violation,
+
+168
+00:09:38.527 --> 00:09:41.277
+it can report it, and let the system work out a fix.
+
+169
+00:09:41.807 --> 00:09:42.917
+That's runtime monitoring.
+
+170
+00:09:43.807 --> 00:09:45.397
+Or it can fix the problem itself:
+
+171
+00:09:46.367 --> 00:09:46.837
+runtime enforcement.
+
+172
+00:09:47.887 --> 00:09:50.357
+The system does the everyday job, and a small,
+
+173
+00:09:50.847 --> 00:09:53.050
+high-assurance monitor guarantees safety.
+
+174
+00:09:53.727 --> 00:09:55.237
+It's useful in testing, too.
+
+175
+00:09:57.533 --> 00:10:01.723
+Challenge three: machine learning, a key technology for autonomy,
+
+176
+00:10:02.573 --> 00:10:06.003
+from obstacle avoidance and navigation to recognizing images.
+
+177
+00:10:06.973 --> 00:10:09.603
+It's used when a task can't be written as an algorithm,
+
+178
+00:10:10.413 --> 00:10:13.843
+so data teaches the module what correct behavior looks like.
+
+179
+00:10:14.413 --> 00:10:18.163
+In supervised learning, every training example comes with its answer:
+
+180
+00:10:19.053 --> 00:10:21.683
+features like weight and colour, and the right object.
+
+181
+00:10:22.573 --> 00:10:26.483
+Unsupervised learning gets no answers, and finds patterns on its own.
+
+182
+00:10:27.293 --> 00:10:30.723
+In reinforcement learning, the module acts in a model of its environment
+
+183
+00:10:31.373 --> 00:10:32.163
+and collects rewards.
+
+184
+00:10:33.053 --> 00:10:37.603
+Training produces a policy: a map from states to actions that maximizes
+
+185
+00:10:38.253 --> 00:10:38.883
+the total reward.
+
+186
+00:10:40.100 --> 00:10:42.490
+Building a learned module takes four phases.
+
+187
+00:10:43.460 --> 00:10:46.570
+Collect the data and prepare it: standardize it,
+
+188
+00:10:46.860 --> 00:10:50.010
+fill gaps, and for supervised learning, label it.
+
+189
+00:10:50.660 --> 00:10:52.970
+Train a model from it: decision rules,
+
+190
+00:10:53.500 --> 00:10:57.530
+decision trees, or neural networks, nodes joined by weighted edges,
+
+191
+00:10:58.020 --> 00:10:58.330
+in layers.
+
+192
+00:10:59.060 --> 00:11:00.890
+A deep network has many layers.
+
+193
+00:11:01.780 --> 00:11:04.090
+Evaluate the model on data it hasn't seen,
+
+194
+00:11:04.660 --> 00:11:07.610
+usually by testing, only rarely by formal verification.
+
+195
+00:11:08.980 --> 00:11:10.170
+Then deploy it.
+
+196
+00:11:10.820 --> 00:11:13.450
+Today, learning usually stops before deployment.
+
+197
+00:11:14.260 --> 00:11:16.250
+But a module can keep learning as it runs,
+
+198
+00:11:16.900 --> 00:11:19.130
+and then the model keeps changing in operation.
+
+199
+00:11:20.500 --> 00:11:24.330
+Say a trained network passes every test on data it has never
+
+200
+00:11:24.500 --> 00:11:24.650
+seen.
+
+201
+00:11:25.540 --> 00:11:27.530
+Why could it still fail once it's deployed?
+
+202
+00:11:28.580 --> 00:11:29.610
+Try to name a few reasons.
+
+203
+00:11:30.660 --> 00:11:31.050
+Your turn.
+
+204
+00:11:35.416 --> 00:11:38.926
+First, nobody can see why it decides what it decides.
+
+205
+00:11:39.896 --> 00:11:43.006
+Deep networks are too complex for people to follow.
+
+206
+00:11:43.496 --> 00:11:46.126
+Second, it's only as good as its training data,
+
+207
+00:11:46.723 --> 00:11:49.686
+which can be incomplete, inconsistent, or mislabelled.
+
+208
+00:11:51.256 --> 00:11:54.206
+Third, the world it works in will likely differ from the one
+
+209
+00:11:54.216 --> 00:11:54.926
+it trained in.
+
+210
+00:11:55.496 --> 00:11:59.486
+And fourth, if it keeps learning, you can't verify it once and
+
+211
+00:11:59.456 --> 00:11:59.726
+be done.
+
+212
+00:12:00.376 --> 00:12:02.926
+Assurance has to continue for as long as it runs.
+
+213
+00:12:04.300 --> 00:12:06.610
+So how do you assure a learned module?
+
+214
+00:12:07.500 --> 00:12:08.930
+One way is formal verification.
+
+215
+00:12:10.220 --> 00:12:12.770
+It only works if learning stops before deployment.
+
+216
+00:12:13.820 --> 00:12:15.170
+The approaches are all similar.
+
+217
+00:12:15.980 --> 00:12:18.290
+Represent the network in a verification tool,
+
+218
+00:12:18.820 --> 00:12:23.330
+either exactly, or as an over-approximation that covers everything it could do.
+
+219
+00:12:23.980 --> 00:12:26.570
+Then check the properties you care about against that.
+
+220
+00:12:27.180 --> 00:12:32.130
+Many techniques have been tried, from S-M-T solvers and linear programming to
+
+221
+00:12:32.140 --> 00:12:34.930
+abstract interpretation and reachability analysis.
+
+222
+00:12:35.660 --> 00:12:38.050
+And sometimes the results guide further training,
+
+223
+00:12:38.660 --> 00:12:39.810
+to produce a better policy.
+
+224
+00:12:40.967 --> 00:12:42.397
+Three examples show the range.
+
+225
+00:12:43.367 --> 00:12:47.437
+One tool turns a trained network controller into a formal model called
+
+226
+00:12:47.567 --> 00:12:51.357
+a hybrid automaton, combines it with a hand-built model of the environment,
+
+227
+00:12:52.127 --> 00:12:52.877
+and checks the combination.
+
+228
+00:12:54.087 --> 00:12:55.277
+Another works by simulation.
+
+229
+00:12:56.407 --> 00:13:00.477
+When a property fails, the counterexample becomes new data for retraining.
+
+230
+00:13:01.527 --> 00:13:06.037
+And in reinforcement learning, a safety shield can sit inside training itself.
+
+231
+00:13:06.887 --> 00:13:10.157
+At every step, it checks that the chosen action is safe.
+
+232
+00:13:10.807 --> 00:13:13.077
+If it isn't, the policy isn't updated.
+
+233
+00:13:13.767 --> 00:13:16.957
+The same idea could keep assuring a module that goes on learning
+
+234
+00:13:17.287 --> 00:13:17.757
+after deployment.
+
+235
+00:13:19.133 --> 00:13:24.083
+Runtime verification handles learned modules too, and it's especially good for modules
+
+236
+00:13:24.453 --> 00:13:25.923
+that keep learning while they run.
+
+237
+00:13:27.133 --> 00:13:30.643
+Picture the system's state space, with a safe area inside it.
+
+238
+00:13:31.133 --> 00:13:34.243
+At each step, the learned policy proposes an action.
+
+239
+00:13:34.733 --> 00:13:37.523
+If it keeps the system where it can always stay safe,
+
+240
+00:13:37.773 --> 00:13:38.483
+it goes ahead.
+
+241
+00:13:38.973 --> 00:13:41.923
+But if the next step could eventually lead the system into an
+
+242
+00:13:42.333 --> 00:13:45.123
+unsafe area, an online shield steps in.
+
+243
+00:13:45.693 --> 00:13:48.323
+A second policy, a mathematically based one,
+
+244
+00:13:48.653 --> 00:13:52.083
+chooses an action that's guaranteed to keep the system in the safe
+
+245
+00:13:52.333 --> 00:13:52.483
+area.
+
+246
+00:13:53.300 --> 00:13:55.450
+Another runtime approach is called Simplex.
+
+247
+00:13:56.660 --> 00:13:59.210
+An advanced module, say a learned one,
+
+248
+00:13:59.700 --> 00:14:02.930
+is paired with a baseline module that does a similar job more
+
+249
+00:14:02.980 --> 00:14:04.810
+simply, but with guaranteed behavior.
+
+250
+00:14:05.940 --> 00:14:08.290
+When the advanced module violates the requirements,
+
+251
+00:14:08.820 --> 00:14:10.250
+control switches to the baseline.
+
+252
+00:14:11.380 --> 00:14:15.050
+In the original Simplex, the baseline kept control from then on.
+
+253
+00:14:15.780 --> 00:14:17.690
+But to get the benefits of the advanced module,
+
+254
+00:14:18.340 --> 00:14:21.290
+it's better to hand control back once the problem has been dealt
+
+255
+00:14:21.380 --> 00:14:21.530
+with.
+
+256
+00:14:22.340 --> 00:14:24.610
+That switching logic has to be designed carefully,
+
+257
+00:14:25.140 --> 00:14:28.090
+so the system doesn't thrash back and forth between the two.
+
+258
+00:14:29.000 --> 00:14:33.070
+Some architectures go further, with several runtime monitors at once.
+
+259
+00:14:33.960 --> 00:14:38.350
+In one demonstration, a deep network estimates how far a taxiing aircraft
+
+260
+00:14:38.880 --> 00:14:42.750
+is from the runway centerline, using images from a camera on board.
+
+261
+00:14:43.400 --> 00:14:47.790
+Around it sit several monitors, a monitor selector that picks which monitor
+
+262
+00:14:48.040 --> 00:14:52.270
+applies at each step, and a contingency manager that decides whether the
+
+263
+00:14:52.280 --> 00:14:55.030
+selected monitor has been violated, and if so,
+
+264
+00:14:55.400 --> 00:14:55.870
+what to do.
+
+265
+00:14:56.600 --> 00:14:59.550
+The selector and the manager were themselves formally specified,
+
+266
+00:15:00.280 --> 00:15:01.310
+verified and synthesized.
+
+267
+00:15:02.520 --> 00:15:05.390
+Together they detect when the network is no longer reliable,
+
+268
+00:15:06.040 --> 00:15:07.870
+or safety is threatened, and intervene.
+
+269
+00:15:10.667 --> 00:15:13.537
+Challenge four: what process should you use,
+
+270
+00:15:14.147 --> 00:15:16.177
+and should formal methods be part of it?
+
+271
+00:15:16.907 --> 00:15:19.937
+Until the late nineteen-eighties, the waterfall model dominated:
+
+272
+00:15:20.987 --> 00:15:24.017
+finish and document each phase before starting the next.
+
+273
+00:15:24.667 --> 00:15:25.137
+It's document-driven.
+
+274
+00:15:26.587 --> 00:15:31.537
+In 1988, the V model added verification and validation to every phase,
+
+275
+00:15:32.347 --> 00:15:36.977
+and model-based systems engineering attached increasingly detailed models to each phase.
+
+276
+00:15:37.707 --> 00:15:38.337
+That's model-driven.
+
+277
+00:15:39.547 --> 00:15:43.937
+The spiral model, the same year, added incremental development and risk management.
+
+278
+00:15:44.907 --> 00:15:47.857
+Critics said waterfall delivered working code too late,
+
+279
+00:15:48.387 --> 00:15:50.497
+resisted change, and drowned in documents.
+
+280
+00:15:51.627 --> 00:15:56.817
+In 2000 came agile: small releases, fast cycles with customer feedback,
+
+281
+00:15:57.467 --> 00:15:58.097
+and little documentation.
+
+282
+00:15:59.307 --> 00:16:00.337
+Agile is test-driven.
+
+283
+00:16:01.467 --> 00:16:05.817
+And most recently, DevOps folds the running system itself into an agile
+
+284
+00:16:06.107 --> 00:16:06.257
+framework.
+
+285
+00:16:07.567 --> 00:16:11.877
+Agile brought great practices: incremental development, short cycles,
+
+286
+00:16:12.567 --> 00:16:13.397
+early customer feedback.
+
+287
+00:16:14.287 --> 00:16:18.597
+But it almost eliminates requirements documents, specifications and models,
+
+288
+00:16:19.167 --> 00:16:21.717
+the things that matter most for a safety-critical system.
+
+289
+00:16:22.607 --> 00:16:24.197
+Even its champions admit it.
+
+290
+00:16:24.767 --> 00:16:26.837
+In 2021, the head of the U.S.
+
+291
+00:16:27.007 --> 00:16:31.637
+Air Force's DevOps efforts said software supporting nuclear vehicles should be developed
+
+292
+00:16:32.047 --> 00:16:32.197
+separately.
+
+293
+00:16:33.247 --> 00:16:37.637
+In 2018, one researcher proposed a marriage of formal methods and agile,
+
+294
+00:16:38.367 --> 00:16:40.837
+with formal methods inside an agile process.
+
+295
+00:16:41.967 --> 00:16:43.957
+The process we'll look at flips that.
+
+296
+00:16:44.527 --> 00:16:47.797
+It puts formal methods inside model-based systems engineering,
+
+297
+00:16:48.527 --> 00:16:52.757
+which is spreading fast: eighty-nine percent of embedded systems in one 2018
+
+298
+00:16:53.327 --> 00:16:53.477
+study.
+
+299
+00:16:54.287 --> 00:16:56.517
+Then it borrows agile's best practices.
+
+300
+00:16:57.727 --> 00:16:58.917
+Formal methods give assurance.
+
+301
+00:16:59.887 --> 00:17:01.717
+Agile shortens development time.
+
+302
+00:17:04.167 --> 00:17:05.917
+Here's the whole process as a loop.
+
+303
+00:17:06.567 --> 00:17:10.957
+It starts with engineers building small models of the required safety-critical behavior,
+
+304
+00:17:11.807 --> 00:17:12.397
+including the environment.
+
+305
+00:17:13.447 --> 00:17:17.437
+Each model is formally verified, and validated by the customer through simulation.
+
+306
+00:17:18.487 --> 00:17:24.317
+That's loop one: model, analyze, repeat, composing small models into larger ones.
+
+307
+00:17:25.047 --> 00:17:27.517
+With high confidence in the model, the code is produced,
+
+308
+00:17:28.247 --> 00:17:30.397
+some of it synthesized straight from the model.
+
+309
+00:17:31.047 --> 00:17:33.917
+Loop two is testing, including runtime verification,
+
+310
+00:17:34.967 --> 00:17:37.517
+and defects found there fix the models or the code.
+
+311
+00:17:38.327 --> 00:17:42.397
+Then the system is deployed, and runtime verification keeps watching it,
+
+312
+00:17:42.647 --> 00:17:44.957
+to handle environmental behavior nobody foresaw.
+
+313
+00:17:45.927 --> 00:17:46.637
+That's loop three.
+
+314
+00:17:47.447 --> 00:17:51.597
+And loop four: data the running system collects about its environment updates
+
+315
+00:17:51.967 --> 00:17:55.157
+the original assumptions, and through them, the system itself.
+
+316
+00:17:56.433 --> 00:17:58.623
+Three parts of the process come from agile.
+
+317
+00:17:59.473 --> 00:18:00.583
+The first is the rhythm.
+
+318
+00:18:01.473 --> 00:18:01.783
+A U.S.
+
+319
+00:18:01.953 --> 00:18:04.663
+Navy rear admiral summed up agile like this:
+
+320
+00:18:05.393 --> 00:18:08.663
+build a little, test a little, experiment a little,
+
+321
+00:18:09.153 --> 00:18:09.783
+learn a lot.
+
+322
+00:18:10.713 --> 00:18:14.263
+Here, it becomes: model a little, simulate a little,
+
+323
+00:18:14.913 --> 00:18:16.343
+formally verify a little.
+
+324
+00:18:17.073 --> 00:18:17.703
+Learn a lot.
+
+325
+00:18:18.753 --> 00:18:19.943
+The second is the customer.
+
+326
+00:18:20.913 --> 00:18:25.583
+Because the formal model is executable, a simulation comes almost for free.
+
+327
+00:18:26.193 --> 00:18:28.343
+Give it a front end that looks like the real system,
+
+328
+00:18:28.913 --> 00:18:31.703
+and customers can check whether the behavior is what they intended.
+
+329
+00:18:33.000 --> 00:18:37.790
+The third is incremental development, producing small models instead of code.
+
+330
+00:18:38.680 --> 00:18:41.950
+Start with one safety-critical operation, like cruise control.
+
+331
+00:18:42.760 --> 00:18:45.310
+Model it, verify it, validate it.
+
+332
+00:18:45.800 --> 00:18:47.790
+Then a second, like automatic parking.
+
+333
+00:18:48.520 --> 00:18:49.390
+Verify that too.
+
+334
+00:18:50.040 --> 00:18:50.510
+Both pass.
+
+335
+00:18:51.240 --> 00:18:51.950
+Is the car safe?
+
+336
+00:18:52.760 --> 00:18:53.150
+Your turn.
+
+337
+00:18:57.503 --> 00:18:57.973
+Not necessarily.
+
+338
+00:18:59.463 --> 00:19:04.333
+Operations interact, and those feature interactions, a kind of emergent behavior,
+
+339
+00:19:04.943 --> 00:19:06.133
+can break critical properties.
+
+340
+00:19:07.263 --> 00:19:10.333
+So compose the models, and check the combination.
+
+341
+00:19:10.863 --> 00:19:14.853
+A 2009 analysis of a semiautonomous car did just that,
+
+342
+00:19:15.343 --> 00:19:18.373
+and found eleven critical defects in its design.
+
+343
+00:19:19.433 --> 00:19:21.183
+Three more pieces complete the process.
+
+344
+00:19:22.153 --> 00:19:25.423
+Runtime verification, in testing and in operation,
+
+345
+00:19:25.993 --> 00:19:27.023
+monitoring or enforcing.
+
+346
+00:19:28.153 --> 00:19:32.543
+A precise requirements document, built from the formal model and kept up
+
+347
+00:19:32.553 --> 00:19:36.223
+to date: variables, data types, operations, properties,
+
+348
+00:19:36.753 --> 00:19:37.823
+and environmental assumptions.
+
+349
+00:19:38.953 --> 00:19:40.943
+It fixes a weakness of agile, too.
+
+350
+00:19:41.673 --> 00:19:45.023
+In a running demo, you can't tell what's required from what just
+
+351
+00:19:45.113 --> 00:19:45.823
+happened to be built.
+
+352
+00:19:46.553 --> 00:19:49.823
+Is that user interface required, or one option among many?
+
+353
+00:19:50.713 --> 00:19:55.023
+And product lines: families of related systems built from shared parts.
+
+354
+00:19:55.833 --> 00:19:59.143
+From the second product on, a verified model pays for itself.
+
+355
+00:20:00.400 --> 00:20:03.030
+Formal methods have already worked on real systems:
+
+356
+00:20:03.920 --> 00:20:08.870
+Esterel, the B-Method, Lustre, and the S-C-R toolset that grew up around
+
+357
+00:20:09.000 --> 00:20:10.950
+those A-seven tables, to name a few.
+
+358
+00:20:11.680 --> 00:20:13.190
+But for this process to become routine,
+
+359
+00:20:14.040 --> 00:20:15.270
+some barriers have to fall.
+
+360
+00:20:16.080 --> 00:20:19.670
+First, the tools: their quality, usability and robustness,
+
+361
+00:20:20.640 --> 00:20:21.830
+and their professional maintenance.
+
+362
+00:20:22.880 --> 00:20:27.910
+Second, the foundations: the models engineers already build need a solid mathematical
+
+363
+00:20:28.480 --> 00:20:28.630
+basis.
+
+364
+00:20:29.600 --> 00:20:33.430
+Third, training: most developers have none in formal methods.
+
+365
+00:20:34.400 --> 00:20:37.510
+Fix those, and the biggest barrier should start to fall too:
+
+366
+00:20:38.160 --> 00:20:39.990
+today's high cost of formal methods.
+
+367
+00:20:42.700 --> 00:20:44.690
+Four challenges aren't the whole story.
+
+368
+00:20:45.580 --> 00:20:49.410
+There's also people: how autonomous systems and humans interact.
+
+369
+00:20:50.460 --> 00:20:54.850
+Formal methods have already cut defects in the interfaces of safety-critical medical
+
+370
+00:20:55.100 --> 00:20:55.250
+devices.
+
+371
+00:20:56.460 --> 00:20:56.930
+And security.
+
+372
+00:20:58.060 --> 00:21:02.770
+For decades, formal methods have verified that critical systems keep sensitive information
+
+373
+00:21:03.340 --> 00:21:06.690
+from leaking or being changed, and keep intruders out.
+
+374
+00:21:07.580 --> 00:21:10.450
+But verifying the safety and security of autonomous systems,
+
+375
+00:21:11.180 --> 00:21:14.530
+including how they interact with people, is extremely hard.
+
+376
+00:21:15.300 --> 00:21:16.290
+It will take new research.
+
+377
+00:21:17.667 --> 00:21:18.057
+In short.
+
+378
+00:21:18.867 --> 00:21:23.177
+Write requirements as formal models that tools can check and customers can
+
+379
+00:21:23.267 --> 00:21:23.417
+simulate.
+
+380
+00:21:24.387 --> 00:21:27.257
+Keep a small, proven monitor watching the running system,
+
+381
+00:21:28.027 --> 00:21:29.417
+because its world will change.
+
+382
+00:21:30.307 --> 00:21:34.137
+Verify learned modules where you can, and shield them where you can't.
+
+383
+00:21:34.867 --> 00:21:38.457
+And build it all with formal methods inside model-based engineering,
+
+384
+00:21:39.267 --> 00:21:40.857
+borrowing agile's best habits.
+
+385
+00:21:41.747 --> 00:21:42.537
+The pieces exist.
+
+386
+00:21:43.347 --> 00:21:47.177
+Putting them together will take researchers and practitioners working on it together.
+
+387
+00:21:48.467 --> 00:21:49.177
+Model a little.
+
+388
+00:21:49.827 --> 00:21:50.617
+Simulate a little.
+
+389
+00:21:51.267 --> 00:21:52.697
+Formally verify a little.
+
+390
+00:21:53.427 --> 00:21:54.297
+Learn a lot.
+

@@ -1,0 +1,1598 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:01.790
+Here's a simple order for a robot:
+
+2
+00:00:02.680 --> 00:00:03.470
+avoid obstacles.
+
+3
+00:00:04.760 --> 00:00:07.310
+Simple, until you ask what counts as an obstacle.
+
+4
+00:00:08.360 --> 00:00:11.070
+If the real goal is to keep the robot from damaging itself,
+
+5
+00:00:11.720 --> 00:00:13.790
+an obstacle is anything that could hurt it.
+
+6
+00:00:14.360 --> 00:00:17.950
+So it dodges raindrops, and drives straight through a drywall panel.
+
+7
+00:00:18.840 --> 00:00:20.910
+If the goal is to keep it from damaging its surroundings,
+
+8
+00:00:21.680 --> 00:00:24.430
+it's the other way round: it steers around the drywall,
+
+9
+00:00:24.880 --> 00:00:25.790
+and ignores the rain.
+
+10
+00:00:26.680 --> 00:00:29.390
+The same two words describe two opposite robots.
+
+11
+00:00:30.280 --> 00:00:32.750
+And which one you wanted has to be written down somewhere.
+
+12
+00:00:33.900 --> 00:00:36.450
+On paper, engineering goes in three steps.
+
+13
+00:00:37.340 --> 00:00:40.610
+Specify what's required, design something that meets it,
+
+14
+00:00:41.020 --> 00:00:42.930
+then verify the design against the specification.
+
+15
+00:00:44.300 --> 00:00:47.250
+Without a specification, there's nothing to verify against.
+
+16
+00:00:48.060 --> 00:00:51.010
+So the specification has to be specific enough to check.
+
+17
+00:00:51.660 --> 00:00:55.050
+But not so detailed that it dictates one particular design.
+
+18
+00:00:55.740 --> 00:00:59.490
+For autonomous systems, striking that balance turns out to be the hardest
+
+19
+00:00:59.740 --> 00:00:59.890
+part.
+
+20
+00:01:00.780 --> 00:01:02.530
+So this video is about one question:
+
+21
+00:01:03.500 --> 00:01:06.610
+where does the specification end, and the design begin?
+
+22
+00:01:09.300 --> 00:01:10.570
+Compare ordinary software.
+
+23
+00:01:11.620 --> 00:01:13.850
+In a word processor, if you type a k,
+
+24
+00:01:14.420 --> 00:01:17.850
+the document must store a k, and the screen must show a
+
+25
+00:01:17.940 --> 00:01:18.090
+k.
+
+26
+00:01:18.740 --> 00:01:19.530
+Never an m.
+
+27
+00:01:20.340 --> 00:01:22.810
+Same input, same output, every time.
+
+28
+00:01:23.620 --> 00:01:26.330
+That predictability is exactly what makes it checkable.
+
+29
+00:01:27.540 --> 00:01:29.370
+An autonomous system is different.
+
+30
+00:01:29.700 --> 00:01:32.970
+It may need to take different actions in situations that look the
+
+31
+00:01:33.060 --> 00:01:37.050
+same on the surface, and sometimes even in situations that really are
+
+32
+00:01:37.060 --> 00:01:37.530
+the same.
+
+33
+00:01:38.100 --> 00:01:40.090
+It's unpredictable by design.
+
+34
+00:01:40.500 --> 00:01:43.450
+That's the whole point of it, and it's the problem.
+
+35
+00:01:44.267 --> 00:01:46.697
+Suppose you tried to write down, in advance,
+
+36
+00:01:47.107 --> 00:01:48.737
+the right action for every situation.
+
+37
+00:01:49.707 --> 00:01:50.417
+A lookup table.
+
+38
+00:01:51.147 --> 00:01:54.737
+Temperature, visibility, an earthquake, a torrential downpour,
+
+39
+00:01:55.507 --> 00:01:55.777
+a bystander.
+
+40
+00:01:56.827 --> 00:02:00.257
+Battery level, tire tread, a worn or blocked sensor.
+
+41
+00:02:01.067 --> 00:02:02.777
+And every combination of them.
+
+42
+00:02:03.227 --> 00:02:03.937
+You'd never finish.
+
+43
+00:02:04.667 --> 00:02:07.297
+And if you could, you wouldn't need autonomy at all:
+
+44
+00:02:07.707 --> 00:02:08.497
+the table would do.
+
+45
+00:02:09.227 --> 00:02:12.097
+What you can state in advance is the inputs and outputs:
+
+46
+00:02:12.987 --> 00:02:15.297
+what the system can sense, and how it can move.
+
+47
+00:02:16.027 --> 00:02:19.217
+What you can't state is which output goes with which input.
+
+48
+00:02:20.067 --> 00:02:21.537
+That choice is handed to the system,
+
+49
+00:02:22.267 --> 00:02:24.257
+so it's unknown to whoever writes the specification.
+
+50
+00:02:25.967 --> 00:02:29.077
+So requirements for autonomy tend to be written in the negative.
+
+51
+00:02:30.047 --> 00:02:31.877
+The system shall not hit things.
+
+52
+00:02:32.607 --> 00:02:32.757
+Fine.
+
+53
+00:02:33.487 --> 00:02:34.437
+But what should it do instead?
+
+54
+00:02:35.327 --> 00:02:35.477
+Stop?
+
+55
+00:02:36.047 --> 00:02:36.517
+Turn left?
+
+56
+00:02:37.007 --> 00:02:37.317
+Turn right?
+
+57
+00:02:37.807 --> 00:02:38.197
+Back up?
+
+58
+00:02:38.927 --> 00:02:41.477
+It depends on its goals, on the state of the robot,
+
+59
+00:02:42.167 --> 00:02:44.437
+and on the state of the world at that exact moment.
+
+60
+00:02:45.327 --> 00:02:47.797
+Until you know the situation, you can't pick.
+
+61
+00:02:48.447 --> 00:02:52.757
+So a good specification has to carry uncertainty and abstraction on purpose.
+
+62
+00:02:53.727 --> 00:02:56.357
+It defines the room the robot has to decide in,
+
+63
+00:02:56.807 --> 00:02:58.037
+without deciding for it.
+
+64
+00:02:58.933 --> 00:03:00.363
+Here's why it's hard in practice.
+
+65
+00:03:01.493 --> 00:03:04.363
+Change one measurement on a robot by half an inch.
+
+66
+00:03:04.933 --> 00:03:06.683
+The effect on its structure is predictable;
+
+67
+00:03:07.413 --> 00:03:08.123
+you can work it out.
+
+68
+00:03:08.853 --> 00:03:11.243
+The effect on its autonomous behavior isn't,
+
+69
+00:03:11.973 --> 00:03:12.603
+even for experts.
+
+70
+00:03:13.493 --> 00:03:17.563
+And the systems engineers who write specifications are rarely trained in autonomy.
+
+71
+00:03:18.613 --> 00:03:22.163
+So, wanting something testable, they slide into design,
+
+72
+00:03:22.613 --> 00:03:27.523
+spending weeks, months, even years scripting the exact sequence of actions the
+
+73
+00:03:27.493 --> 00:03:28.283
+robot should take.
+
+74
+00:03:29.013 --> 00:03:29.923
+Try telling them apart.
+
+75
+00:03:31.173 --> 00:03:31.563
+Four statements.
+
+76
+00:03:32.533 --> 00:03:34.323
+Which say what the system must achieve,
+
+77
+00:03:34.933 --> 00:03:35.723
+and which say how?
+
+78
+00:03:40.259 --> 00:03:43.969
+The first and third are specification: a goal,
+
+79
+00:03:44.179 --> 00:03:45.129
+and a measurable accuracy.
+
+80
+00:03:46.259 --> 00:03:50.529
+The second and fourth are design: they choose how the robot behaves,
+
+81
+00:03:51.059 --> 00:03:51.769
+and how it's built.
+
+82
+00:03:54.467 --> 00:03:56.897
+How do people specify autonomy today?
+
+83
+00:03:57.667 --> 00:04:02.537
+One family is formal: set-based models and temporal logics that describe the
+
+84
+00:04:02.467 --> 00:04:03.137
+system mathematically.
+
+85
+00:04:04.307 --> 00:04:06.297
+A formal model of avoidance might say:
+
+86
+00:04:06.867 --> 00:04:08.377
+the system must be able to stop,
+
+87
+00:04:08.867 --> 00:04:12.857
+turn left, turn right, back up, and move forward when nothing's in
+
+88
+00:04:12.827 --> 00:04:13.097
+the way.
+
+89
+00:04:13.827 --> 00:04:17.297
+And then: it must choose which motion to make based on the
+
+90
+00:04:17.307 --> 00:04:19.817
+obstacle, with more rules for when to choose which.
+
+91
+00:04:20.947 --> 00:04:21.737
+But look at what's happened.
+
+92
+00:04:22.627 --> 00:04:24.217
+That isn't just the goal any more;
+
+93
+00:04:24.467 --> 00:04:25.417
+it's a design.
+
+94
+00:04:26.147 --> 00:04:28.457
+Only designs that fit the model are acceptable.
+
+95
+00:04:29.187 --> 00:04:31.497
+Instead of marking where the specification ends,
+
+96
+00:04:31.907 --> 00:04:33.017
+it blurs the line.
+
+97
+00:04:33.767 --> 00:04:35.437
+Formal models do pay off.
+
+98
+00:04:36.167 --> 00:04:37.917
+Solvers can comb a model for contradictions,
+
+99
+00:04:38.927 --> 00:04:42.557
+turn up missing requirements, and, if the design matches the model,
+
+100
+00:04:43.127 --> 00:04:46.477
+prove coverage and consistency, with no endless loops.
+
+101
+00:04:47.367 --> 00:04:51.197
+But an autonomous behavior often assumes its safety comes from a layer
+
+102
+00:04:51.367 --> 00:04:55.677
+below it: a path planner that counts on a separate obstacle-avoidance behavior
+
+103
+00:04:56.087 --> 00:04:56.237
+underneath.
+
+104
+00:04:57.207 --> 00:04:59.277
+And some flaws live in the environment itself,
+
+105
+00:05:00.127 --> 00:05:01.997
+not in the system's assumptions about it.
+
+106
+00:05:02.487 --> 00:05:04.677
+A model of the system can't catch those.
+
+107
+00:05:05.207 --> 00:05:08.357
+At best it can flag when the world isn't behaving as assumed,
+
+108
+00:05:09.047 --> 00:05:10.717
+and only if the sensors can tell.
+
+109
+00:05:11.447 --> 00:05:13.837
+You can't even be sure the right tests were run.
+
+110
+00:05:14.733 --> 00:05:16.563
+The other family starts from goals.
+
+111
+00:05:17.533 --> 00:05:21.283
+Goal-based requirements engineering stacks four levels: the goals,
+
+112
+00:05:22.013 --> 00:05:24.403
+how to compose them, the adaptation mechanisms,
+
+113
+00:05:25.133 --> 00:05:26.683
+and which mechanisms exist.
+
+114
+00:05:27.373 --> 00:05:32.963
+Policy-based approaches attach rules to situations, with probabilities saying which rule fits
+
+115
+00:05:33.133 --> 00:05:33.283
+where.
+
+116
+00:05:34.013 --> 00:05:38.163
+And space missions, from the first autonomous spacecraft experiments to the Mars
+
+117
+00:05:38.413 --> 00:05:42.563
+rovers, specify high-level planning and low-level control separately,
+
+118
+00:05:43.373 --> 00:05:45.443
+and test the environment assumptions in the field.
+
+119
+00:05:46.173 --> 00:05:46.963
+Each of these helps.
+
+120
+00:05:47.693 --> 00:05:51.603
+But each one, sooner or later, spells out how the behaviors fit
+
+121
+00:05:51.693 --> 00:05:53.243
+together inside the requirements.
+
+122
+00:05:54.013 --> 00:05:56.683
+Which means it's designing the autonomy again.
+
+123
+00:05:59.100 --> 00:06:01.170
+One approach starts from a single word:
+
+124
+00:06:01.980 --> 00:06:02.130
+capability.
+
+125
+00:06:03.420 --> 00:06:06.770
+The dictionary calls it the power or ability to do something.
+
+126
+00:06:07.740 --> 00:06:08.450
+Split that sentence.
+
+127
+00:06:09.500 --> 00:06:11.330
+The power is what a robot provides:
+
+128
+00:06:12.180 --> 00:06:14.130
+a behavior, sitting ready to run.
+
+129
+00:06:14.860 --> 00:06:16.290
+Call it a provided capability.
+
+130
+00:06:17.500 --> 00:06:19.730
+The something is what the user needs done:
+
+131
+00:06:20.380 --> 00:06:22.930
+a task, a change that has to happen in the world.
+
+132
+00:06:23.660 --> 00:06:24.610
+A desired capability.
+
+133
+00:06:25.820 --> 00:06:26.610
+Here's the key idea.
+
+134
+00:06:27.420 --> 00:06:31.090
+To specify a task and to specify the behavior that does it,
+
+135
+00:06:31.500 --> 00:06:34.930
+you need exactly the same information: the same level of detail,
+
+136
+00:06:35.580 --> 00:06:38.930
+the same uncertainty, the same constraints, the same measures.
+
+137
+00:06:39.820 --> 00:06:42.290
+So treat them as two faces of one thing.
+
+138
+00:06:43.100 --> 00:06:45.930
+Every capability is both a task and a behavior.
+
+139
+00:06:46.660 --> 00:06:48.290
+That's the task-behavior duality.
+
+140
+00:06:49.667 --> 00:06:51.897
+Take a capability called grasp cup.
+
+141
+00:06:52.627 --> 00:06:56.497
+As a task: the robot starts with its gripper not touching a
+
+142
+00:06:56.467 --> 00:06:59.657
+cup, and ends with the gripper holding it so that it can't
+
+143
+00:06:59.747 --> 00:07:02.217
+slide along, or turn around, any axis.
+
+144
+00:07:03.267 --> 00:07:05.577
+As a behavior: a sequence of actions,
+
+145
+00:07:06.147 --> 00:07:09.257
+or rules that generate them, that takes the gripper from the first
+
+146
+00:07:09.547 --> 00:07:10.217
+state to the second.
+
+147
+00:07:11.347 --> 00:07:13.017
+Same information, two readings.
+
+148
+00:07:14.147 --> 00:07:17.257
+Now change the behavior so it only works on cups with handles.
+
+149
+00:07:18.227 --> 00:07:19.737
+That's no longer grasp cup.
+
+150
+00:07:20.227 --> 00:07:24.297
+It's a new capability, grasp cup-with-handle, with its own task.
+
+151
+00:07:25.267 --> 00:07:27.577
+Change either side, and you have a different capability.
+
+152
+00:07:29.033 --> 00:07:31.183
+Once tasks and behaviors share one language,
+
+153
+00:07:31.953 --> 00:07:32.903
+you can compare them.
+
+154
+00:07:33.513 --> 00:07:37.503
+Designing a behavior means shrinking the distance between what the robot does
+
+155
+00:07:37.913 --> 00:07:39.903
+and what it's supposed to do: say,
+
+156
+00:07:40.393 --> 00:07:43.743
+between grasp cup-with-handle and grasp cup.
+
+157
+00:07:44.633 --> 00:07:46.783
+Verifying it means asking two questions.
+
+158
+00:07:47.753 --> 00:07:48.223
+Is it correct?
+
+159
+00:07:49.113 --> 00:07:50.943
+Will it make the system take the right actions?
+
+160
+00:07:51.913 --> 00:07:52.983
+And is it adequate?
+
+161
+00:07:53.833 --> 00:07:57.143
+Is it close enough to the desired capability to meet its performance
+
+162
+00:07:57.353 --> 00:07:57.503
+needs?
+
+163
+00:07:58.473 --> 00:08:00.463
+The approach here takes on the first question,
+
+164
+00:08:01.233 --> 00:08:01.383
+correctness.
+
+165
+00:08:02.353 --> 00:08:05.903
+Measuring that distance, adequacy, is still an open problem.
+
+166
+00:08:06.967 --> 00:08:11.277
+Two IEEE standards efforts have worked out what each side needs.
+
+167
+00:08:12.167 --> 00:08:15.757
+To define a robot's task: the command that starts it,
+
+168
+00:08:16.167 --> 00:08:19.477
+how the job should be done, the result wanted and how it'll
+
+169
+00:08:19.567 --> 00:08:22.277
+be judged, the constraints, and the resources:
+
+170
+00:08:22.914 --> 00:08:27.037
+the environment, the platform, the objects, anything that gets used up.
+
+171
+00:08:27.767 --> 00:08:31.877
+To define an autonomous behavior: the starting state of the system and
+
+172
+00:08:31.847 --> 00:08:35.037
+the world, how the behavior works, what it can do,
+
+173
+00:08:35.447 --> 00:08:39.037
+how it decides, what it senses, and the end state it's after.
+
+174
+00:08:39.847 --> 00:08:42.717
+Put them side by side and they're asking for the same things.
+
+175
+00:08:43.647 --> 00:08:46.637
+That shared core is what a capability has to capture.
+
+176
+00:08:49.100 --> 00:08:51.810
+From that shared core comes a Capability Representation:
+
+177
+00:08:53.260 --> 00:08:55.970
+four facets that together describe any capability.
+
+178
+00:08:57.260 --> 00:09:00.450
+Context: the task as the user understands it.
+
+179
+00:09:00.940 --> 00:09:04.810
+The goals, the outcome wanted when things go right and when they
+
+180
+00:09:04.940 --> 00:09:08.450
+fail, the measures that judge it, and when it may be used.
+
+181
+00:09:09.900 --> 00:09:11.970
+Action: how the task gets done.
+
+182
+00:09:12.380 --> 00:09:15.370
+For autonomy, this is where you mark the boundary of what the
+
+183
+00:09:15.660 --> 00:09:16.690
+robot decides for itself.
+
+184
+00:09:18.140 --> 00:09:19.410
+Platform: the hardware.
+
+185
+00:09:19.820 --> 00:09:22.770
+Some behaviors need color images; others need a gripper.
+
+186
+00:09:23.820 --> 00:09:26.530
+And Environment: the world it works in.
+
+187
+00:09:27.020 --> 00:09:30.770
+Flat ground or deep water, a simulation or the real thing,
+
+188
+00:09:31.180 --> 00:09:32.850
+what it must touch, what it mustn't,
+
+189
+00:09:33.340 --> 00:09:35.170
+and what gets used up along the way.
+
+190
+00:09:36.000 --> 00:09:38.390
+Each facet is a branching tree of options.
+
+191
+00:09:39.360 --> 00:09:42.350
+In Action, a grasp is a gripper-centred action,
+
+192
+00:09:42.720 --> 00:09:44.870
+as opposed to moving the arm or the whole body,
+
+193
+00:09:45.600 --> 00:09:48.070
+and below grasp sit many particular grasps.
+
+194
+00:09:49.120 --> 00:09:52.070
+Stop the description at grasp, and you've specified a range:
+
+195
+00:09:52.920 --> 00:09:54.550
+some grasp, without saying which.
+
+196
+00:09:55.360 --> 00:09:56.950
+Stop at the root, and you've said:
+
+197
+00:09:57.520 --> 00:09:57.670
+anything.
+
+198
+00:09:58.800 --> 00:10:01.670
+Stopping early is how a specification leaves room.
+
+199
+00:10:02.480 --> 00:10:04.310
+And there are two different reasons to stop:
+
+200
+00:10:05.080 --> 00:10:06.310
+abstraction, and uncertainty.
+
+201
+00:10:07.520 --> 00:10:10.710
+They look alike on the page, but they mean opposite things for
+
+202
+00:10:11.040 --> 00:10:11.190
+verification.
+
+203
+00:10:12.400 --> 00:10:13.030
+Here's the difference.
+
+204
+00:10:14.080 --> 00:10:16.870
+Say the Environment facet reads: a flat surface,
+
+205
+00:10:17.520 --> 00:10:18.550
+perpendicular to gravity.
+
+206
+00:10:19.520 --> 00:10:21.510
+Rugged outdoor terrain is out.
+
+207
+00:10:22.320 --> 00:10:25.830
+As an abstraction, it means every flat floor is in:
+
+208
+00:10:26.480 --> 00:10:28.870
+a concrete parking garage, a carpeted office,
+
+209
+00:10:29.400 --> 00:10:30.070
+a tiled kitchen.
+
+210
+00:10:30.880 --> 00:10:32.870
+The robot must work on all of them,
+
+211
+00:10:33.200 --> 00:10:34.790
+and verification has to show it.
+
+212
+00:10:35.440 --> 00:10:39.590
+As uncertainty, it means nobody knows in advance which one it'll be,
+
+213
+00:10:39.920 --> 00:10:40.950
+and any of them is acceptable.
+
+214
+00:10:42.080 --> 00:10:46.430
+In the Action facet, uncertainty is exactly where the autonomy gets to
+
+215
+00:10:46.480 --> 00:10:46.630
+choose.
+
+216
+00:10:47.680 --> 00:10:50.790
+Now delete three words: perpendicular to gravity.
+
+217
+00:10:51.760 --> 00:10:54.470
+As an abstraction, what must the robot handle now?
+
+218
+00:10:58.924 --> 00:11:00.514
+Walls, as well as floors.
+
+219
+00:11:01.444 --> 00:11:03.474
+Any flat surface, at any angle.
+
+220
+00:11:04.524 --> 00:11:06.514
+Three words widened the job enormously.
+
+221
+00:11:08.200 --> 00:11:11.950
+Now a concrete case: about the simplest behavior there is,
+
+222
+00:11:12.520 --> 00:11:15.230
+move-motor, on a robot arm mounted on a spacecraft.
+
+223
+00:11:16.360 --> 00:11:17.630
+It does three different jobs.
+
+224
+00:11:18.600 --> 00:11:22.670
+After launch, a system checkout confirms each motor gets power and commands.
+
+225
+00:11:23.560 --> 00:11:26.830
+Then calibration checks that each motor is still accurate enough.
+
+226
+00:11:27.560 --> 00:11:31.710
+And during autonomous work, an avoidance routine calls it over and over,
+
+227
+00:11:32.173 --> 00:11:34.030
+to reach goals without hitting the spacecraft.
+
+228
+00:11:35.080 --> 00:11:36.870
+The core representation is short.
+
+229
+00:11:37.480 --> 00:11:41.150
+Action: the motor moves itself, relative to its own frame.
+
+230
+00:11:41.960 --> 00:11:45.150
+Platform: a motor, and some sensor, any kind,
+
+231
+00:11:45.560 --> 00:11:46.590
+deliberately left open.
+
+232
+00:11:47.320 --> 00:11:50.430
+Context: left open too, until we know the job.
+
+233
+00:11:51.080 --> 00:11:54.910
+Environment: a temperature between two limits, tagged all:
+
+234
+00:11:55.480 --> 00:11:57.550
+it must work at every temperature in that range.
+
+235
+00:11:58.280 --> 00:12:00.270
+The evidence can be the manufacturer's certification,
+
+236
+00:12:01.240 --> 00:12:02.830
+rather than a test at every degree.
+
+237
+00:12:03.800 --> 00:12:06.270
+What changes between the three jobs is the Context,
+
+238
+00:12:07.160 --> 00:12:10.750
+and with it, the success tag: how success will be judged.
+
+239
+00:12:12.280 --> 00:12:16.110
+Checkout: any start, any end, as long as the motor moved far
+
+240
+00:12:16.120 --> 00:12:17.710
+enough for the sensor to notice.
+
+241
+00:12:18.200 --> 00:12:19.550
+The tag is any.
+
+242
+00:12:20.120 --> 00:12:23.950
+One working case is enough, so a single demonstration verifies it.
+
+243
+00:12:24.680 --> 00:12:28.190
+Calibration: a specific start, a specific end,
+
+244
+00:12:28.440 --> 00:12:29.390
+reached within a tolerance.
+
+245
+00:12:30.280 --> 00:12:31.870
+The tag is accuracy.
+
+246
+00:12:32.520 --> 00:12:34.030
+Now it has to hit the target,
+
+247
+00:12:34.280 --> 00:12:36.190
+which may take many trials to show.
+
+248
+00:12:37.080 --> 00:12:40.030
+Avoidance: the goal isn't a position at all.
+
+249
+00:12:40.360 --> 00:12:43.070
+It's to follow whatever speed and direction it's commanded.
+
+250
+00:12:43.720 --> 00:12:48.190
+The tag is range: it must respond correctly across every input it
+
+251
+00:12:48.200 --> 00:12:50.510
+could get, which means a lot of testing.
+
+252
+00:12:51.400 --> 00:12:52.030
+Same motor.
+
+253
+00:12:52.440 --> 00:12:52.910
+Three specifications.
+
+254
+00:12:54.200 --> 00:12:56.590
+Three very different amounts of verification.
+
+255
+00:12:57.400 --> 00:12:59.470
+Because all three are written the same way,
+
+256
+00:12:59.960 --> 00:13:00.990
+you can compare them directly.
+
+257
+00:13:02.040 --> 00:13:06.270
+Calibration's move-motor pins down everything that checkout leaves vague.
+
+258
+00:13:07.080 --> 00:13:10.910
+So a motor that meets calibration's specification can do the checkout job.
+
+259
+00:13:11.560 --> 00:13:15.070
+Not the other way round: a motor that merely moves is no
+
+260
+00:13:15.240 --> 00:13:16.750
+proof it can hit an exact angle.
+
+261
+00:13:17.640 --> 00:13:20.030
+And avoidance has a different kind of goal altogether:
+
+262
+00:13:20.800 --> 00:13:23.230
+an action to follow, not a position to reach.
+
+263
+00:13:23.880 --> 00:13:25.710
+So it can't stand in for either one.
+
+264
+00:13:26.440 --> 00:13:28.510
+Same hardware, but not the same capability.
+
+265
+00:13:31.467 --> 00:13:35.377
+The representation is precise, but it's not friendly to read.
+
+266
+00:13:36.107 --> 00:13:38.577
+And it deliberately stops where the design begins:
+
+267
+00:13:39.547 --> 00:13:41.697
+it says what's wanted and how it'll be judged,
+
+268
+00:13:42.427 --> 00:13:43.937
+not how the behavior works.
+
+269
+00:13:44.667 --> 00:13:46.417
+So the design needs its own record,
+
+270
+00:13:47.147 --> 00:13:48.657
+one that people can read and check:
+
+271
+00:13:49.387 --> 00:13:51.137
+the Capability Analysis Table.
+
+272
+00:13:51.867 --> 00:13:54.657
+One table per behavior, at one level of detail.
+
+273
+00:13:55.387 --> 00:13:57.737
+It records the design that's meant to meet the specification,
+
+274
+00:13:58.827 --> 00:14:02.177
+and the specification each smaller behavior inside it must meet.
+
+275
+00:14:03.233 --> 00:14:06.263
+Here's the smallest example: a Braitenberg vehicle.
+
+276
+00:14:07.073 --> 00:14:09.943
+Two light sensors at the front, two motors at the back,
+
+277
+00:14:10.433 --> 00:14:13.623
+wired crossed: the left sensor drives the right motor,
+
+278
+00:14:14.073 --> 00:14:15.703
+and the right sensor drives the left.
+
+279
+00:14:16.433 --> 00:14:18.343
+Its table has one row per output,
+
+280
+00:14:19.073 --> 00:14:22.183
+the things it can affect: the right motor and the left motor.
+
+281
+00:14:22.833 --> 00:14:25.463
+And one column per input: the left sensor,
+
+282
+00:14:25.993 --> 00:14:28.183
+the right sensor, and two fixed parameters,
+
+283
+00:14:28.993 --> 00:14:29.783
+a and b.
+
+284
+00:14:30.593 --> 00:14:32.983
+Where a row meets a column there are two cells:
+
+285
+00:14:33.673 --> 00:14:35.703
+a condition, and the behavior that runs.
+
+286
+00:14:36.593 --> 00:14:38.183
+Whenever the left sensor has a reading,
+
+287
+00:14:38.833 --> 00:14:40.903
+the right motor runs at a times that reading,
+
+288
+00:14:41.433 --> 00:14:41.863
+plus b.
+
+289
+00:14:42.513 --> 00:14:44.983
+So the brighter side drives the far wheel faster,
+
+290
+00:14:45.593 --> 00:14:46.903
+and it turns toward the light.
+
+291
+00:14:47.967 --> 00:14:49.557
+Conditions come in three kinds.
+
+292
+00:14:50.327 --> 00:14:53.957
+T, a trigger: something that must be true to start,
+
+293
+00:14:54.527 --> 00:14:55.797
+but isn't passed into the behavior.
+
+294
+00:14:56.927 --> 00:15:00.597
+P, a precondition: information handed over at the start,
+
+295
+00:15:01.087 --> 00:15:02.157
+that doesn't need updating.
+
+296
+00:15:03.007 --> 00:15:07.557
+O, ongoing: information that keeps arriving while the behavior runs.
+
+297
+00:15:08.607 --> 00:15:12.037
+Every condition in a row must hold for that row's behavior to
+
+298
+00:15:12.047 --> 00:15:12.197
+fire.
+
+299
+00:15:13.167 --> 00:15:16.837
+Two more columns track states: the old state and the new one.
+
+300
+00:15:17.407 --> 00:15:18.917
+They say who may follow whom.
+
+301
+00:15:19.727 --> 00:15:22.597
+A state that never appears as an old state is a dead
+
+302
+00:15:22.687 --> 00:15:24.597
+end: once you're there, you stay.
+
+303
+00:15:25.487 --> 00:15:28.757
+And every row gets an entry, even when the answer is any
+
+304
+00:15:29.087 --> 00:15:32.437
+or none, so you can see that someone actually thought about it.
+
+305
+00:15:33.333 --> 00:15:37.323
+Tables like this make gaps visible, even before you know what the
+
+306
+00:15:37.253 --> 00:15:38.123
+behaviors do.
+
+307
+00:15:38.853 --> 00:15:39.643
+Here are three rows.
+
+308
+00:15:40.453 --> 00:15:42.363
+At the start, B1 runs.
+
+309
+00:15:43.253 --> 00:15:46.603
+B1 hands over to B5 when a certain variable updates.
+
+310
+00:15:47.493 --> 00:15:50.603
+And B5 hands back to B1, when B5 succeeds.
+
+311
+00:15:51.893 --> 00:15:52.523
+Something's missing.
+
+312
+00:15:53.413 --> 00:15:53.563
+What?
+
+313
+00:15:57.940 --> 00:15:59.770
+A row for when B5 fails.
+
+314
+00:16:00.740 --> 00:16:03.450
+If success has a row, failure needs one too.
+
+315
+00:16:04.180 --> 00:16:07.930
+Without it the table is incomplete, and you can see that without
+
+316
+00:16:08.100 --> 00:16:09.010
+running anything.
+
+317
+00:16:09.540 --> 00:16:11.290
+The same kind of reading catches more:
+
+318
+00:16:12.100 --> 00:16:15.050
+no exit state, when the behavior must end cleanly;
+
+319
+00:16:15.940 --> 00:16:18.130
+or a value that must stay in a range,
+
+320
+00:16:18.420 --> 00:16:20.650
+with no row saying what happens when it leaves.
+
+321
+00:16:22.033 --> 00:16:26.263
+Now a real design: the system checkout for the spacecraft arm.
+
+322
+00:16:26.833 --> 00:16:28.423
+Its table chains five behaviors.
+
+323
+00:16:29.473 --> 00:16:30.423
+Move the arm motor.
+
+324
+00:16:31.153 --> 00:16:32.103
+Then the gripper motor.
+
+325
+00:16:32.833 --> 00:16:34.703
+Then the camera's pan-tilt motor.
+
+326
+00:16:35.313 --> 00:16:37.863
+Then take a picture, and send it home as a test message.
+
+327
+00:16:38.673 --> 00:16:39.223
+Then exit.
+
+328
+00:16:40.113 --> 00:16:43.543
+If any of them fails, a fault response shuts the system down
+
+329
+00:16:43.793 --> 00:16:43.943
+gracefully.
+
+330
+00:16:45.073 --> 00:16:48.583
+One variable runs through the chain: the active motor's ID.
+
+331
+00:16:49.553 --> 00:16:51.143
+The arm behavior sets it to arm,
+
+332
+00:16:51.793 --> 00:16:53.543
+the gripper behavior changes it to gripper,
+
+333
+00:16:54.153 --> 00:16:55.703
+and the camera behavior to camera.
+
+334
+00:16:56.513 --> 00:16:58.423
+If it's ever wrong, that's a failure.
+
+335
+00:16:59.233 --> 00:17:01.543
+And every motor behavior needs the same inputs:
+
+336
+00:17:02.393 --> 00:17:05.223
+which motor, where it is, how far to move it,
+
+337
+00:17:05.553 --> 00:17:07.623
+where it started, and how close counts.
+
+338
+00:17:08.833 --> 00:17:11.783
+Each behavior in that chain can have a table of its own.
+
+339
+00:17:12.513 --> 00:17:13.463
+Zoom into move-arm-motor.
+
+340
+00:17:15.153 --> 00:17:17.783
+At this level the cells aren't behaviors any more;
+
+341
+00:17:18.233 --> 00:17:18.983
+they're plain math.
+
+342
+00:17:19.793 --> 00:17:21.463
+The motor command depends on the tolerance,
+
+343
+00:17:22.233 --> 00:17:24.103
+and on how much change in pose remains:
+
+344
+00:17:24.953 --> 00:17:27.703
+the goal change, minus how far it has already moved.
+
+345
+00:17:28.593 --> 00:17:30.743
+This is where the hierarchy bottoms out.
+
+346
+00:17:31.313 --> 00:17:33.783
+The inputs line up one-to-one with the level above:
+
+347
+00:17:34.593 --> 00:17:38.103
+current pose with current pose, goal change with goal change,
+
+348
+00:17:38.753 --> 00:17:40.743
+starting pose and tolerance with theirs.
+
+349
+00:17:41.393 --> 00:17:44.743
+And the inner table's last row is the exit the outer table
+
+350
+00:17:44.833 --> 00:17:45.543
+was counting on.
+
+351
+00:17:47.833 --> 00:17:50.303
+Because every behavior is the dual of a task,
+
+352
+00:17:51.113 --> 00:17:53.703
+you can swap each one in the table for its capability.
+
+353
+00:17:54.553 --> 00:17:56.063
+Look at the arm and gripper behaviors.
+
+354
+00:17:57.113 --> 00:18:00.543
+They're the same model of motor, using the same inputs and the
+
+355
+00:18:00.593 --> 00:18:01.343
+same control equation.
+
+356
+00:18:02.313 --> 00:18:06.303
+Only the motor's ID, its starting pose and its tolerance differ.
+
+357
+00:18:07.193 --> 00:18:09.983
+So turn those into parameters, and you get one capability,
+
+358
+00:18:10.873 --> 00:18:13.103
+move-X-motor, that does both jobs.
+
+359
+00:18:14.033 --> 00:18:16.143
+Its table has the same structure as the arm's.
+
+360
+00:18:17.033 --> 00:18:20.943
+Two things to verify become one, verified once and reused.
+
+361
+00:18:22.153 --> 00:18:25.983
+The camera's motor takes different inputs, so it keeps a capability of
+
+362
+00:18:25.993 --> 00:18:26.303
+its own.
+
+363
+00:18:27.033 --> 00:18:30.223
+Matching specifications is how you find the parts you can reuse.
+
+364
+00:18:31.700 --> 00:18:33.770
+So where does the specification end?
+
+365
+00:18:34.660 --> 00:18:36.810
+With these two tools, there's a clean rule.
+
+366
+00:18:37.460 --> 00:18:40.250
+If it's in the Capability Representation, it's specification:
+
+367
+00:18:41.540 --> 00:18:44.570
+what's wanted, where it must work, and how it'll be judged.
+
+368
+00:18:45.300 --> 00:18:46.570
+The table holds the design.
+
+369
+00:18:47.460 --> 00:18:50.330
+If the representation starts filling in the table's cells,
+
+370
+00:18:50.740 --> 00:18:55.290
+saying which behavior runs when, it has stopped specifying and started designing.
+
+371
+00:18:56.180 --> 00:19:00.010
+And the line itself sits exactly where the specification declares its abstraction
+
+372
+00:19:00.580 --> 00:19:03.050
+and its uncertainty: the point where it says,
+
+373
+00:19:03.620 --> 00:19:05.450
+from here on, the robot decides.
+
+374
+00:19:06.833 --> 00:19:09.463
+So verification gets four things out of it.
+
+375
+00:19:10.033 --> 00:19:14.903
+Specifications it can test: each success tag says how a capability will
+
+376
+00:19:14.913 --> 00:19:17.223
+be judged, and how much evidence that takes.
+
+377
+00:19:18.113 --> 00:19:22.903
+Quick structural checks: does the platform actually provide every input and output
+
+378
+00:19:23.233 --> 00:19:24.303
+the table asks for?
+
+379
+00:19:24.913 --> 00:19:27.143
+A glance along the rows and columns tells you.
+
+380
+00:19:27.793 --> 00:19:31.223
+Gaps a tool can find, like a range with no row for
+
+381
+00:19:31.233 --> 00:19:32.343
+what happens outside it.
+
+382
+00:19:32.873 --> 00:19:36.383
+And the tables are deliberately redundant, so people can check them by
+
+383
+00:19:36.553 --> 00:19:39.223
+hand without having to trust software to interpret them.
+
+384
+00:19:39.793 --> 00:19:43.943
+And a structured bridge between the physical system and formal verification tools,
+
+385
+00:19:44.673 --> 00:19:48.023
+because the specification and the design are both written down in a
+
+386
+00:19:48.033 --> 00:19:49.543
+form those tools can take.
+
+387
+00:19:51.833 --> 00:19:55.583
+So, to specify an autonomous system without designing it:
+
+388
+00:19:56.113 --> 00:20:00.063
+Treat every task and every behavior as two sides of one capability,
+
+389
+00:20:00.953 --> 00:20:02.063
+described in one language.
+
+390
+00:20:03.193 --> 00:20:05.183
+Describe that capability in four facets.
+
+391
+00:20:06.153 --> 00:20:10.783
+Stop each one on purpose: abstraction where every option must work,
+
+392
+00:20:11.433 --> 00:20:13.103
+uncertainty where the robot decides.
+
+393
+00:20:14.113 --> 00:20:15.903
+And tag how success will be judged.
+
+394
+00:20:16.873 --> 00:20:19.023
+Then record the design in a table of inputs,
+
+395
+00:20:19.873 --> 00:20:22.703
+outputs, conditions and states, where the gaps show.
+
+396
+00:20:23.273 --> 00:20:27.023
+Say what it must achieve, and stop exactly where the robot is
+
+397
+00:20:27.033 --> 00:20:27.503
+meant to decide.
+
+398
+00:20:28.800 --> 00:20:30.470
+Where does the specification end?
+
+399
+00:20:31.360 --> 00:20:32.470
+Right where the robot decides.
+

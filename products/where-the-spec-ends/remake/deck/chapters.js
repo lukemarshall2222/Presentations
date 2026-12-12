@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"Why it's hard","t":67.7},{"name":"How it's done today","t":232.87},{"name":"One description, two sides","t":357.5},{"name":"The Capability Representation","t":527.5},{"name":"Capability Analysis Tables","t":809.87},{"name":"Drawing the line","t":1066.23},{"name":"Outro","t":1190.23}];
