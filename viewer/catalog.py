@@ -485,6 +485,9 @@ CATEGORIES: list[Category] = [
                     [V("names-cells-and-frames", "Names, Cells and Frames", "Worked problems: parameter passing, static and dynamic scope, frames that outlive their calls, what pointers break, aliases (rendered video, part 1 of 3)", "pause-and-trace/part1"),
                      V("what-types-promise", "What Types Promise", "Worked problems: type safety, when two types are the same, principal types, the type of accumulate, a list that holds anything (rendered video, part 2 of 3)", "pause-and-trace/part2"),
                      V("loops-continuations-and-search", "Loops, Continuations and Search", "Worked problems: a loop from an invariant, tail calls by continuations, summing a tree with a continuation, Prolog patterns, lists and search (rendered video, part 3 of 3)", "pause-and-trace/part3")]),
+            Chapter("ml-prolog-problems", "Topic", "Worked problems: ML and Prolog", [],
+                    [V("pause-and-encode", "Pause and Encode", "Six worked ML problems, each shown first with a 4-second pause: a search tree for any item, what its types promise against C's void pointer, logic as a datatype with a tautology checker, while and repeat loops as functions, Fibonacci in continuation-passing style, and a search-tree functor behind a signature (rendered video)", "pause-and-encode"),
+                     V("pause-and-backtrack", "Pause and Backtrack", "Four worked Prolog problems, each shown first with a 4-second pause: list queries using only append, permute and evenLength, search trees for the same goals in two orders, and cliques by generate and test (rendered video)", "pause-and-backtrack")]),
         ],
     ),
     # pl-readings: end

@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Intro","t":0},{"name":"How Prolog searches","t":18},{"name":"Only append","t":97.43},{"name":"Shuffle and pair","t":264.7},{"name":"Same goals, other order","t":429.2},{"name":"Cliques by select and check","t":591.23},{"name":"Outro","t":740.73}];

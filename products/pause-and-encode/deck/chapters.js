@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Intro","t":0},{"name":"A search tree for any item","t":24.97},{"name":"What the types promise","t":240.07},{"name":"Logic as a datatype","t":367.9},{"name":"Loops as functions","t":606.27},{"name":"Passing the rest along","t":841.93},{"name":"A tree from a functor","t":996.9},{"name":"Outro","t":1219.1}];
