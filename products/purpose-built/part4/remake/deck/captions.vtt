@@ -1,0 +1,1670 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:01.310
+Here's an embedded system.
+
+2
+00:00:02.120 --> 00:00:05.630
+In the middle, a microcontroller, with copper pins down each side.
+
+3
+00:00:06.440 --> 00:00:08.190
+Hanging off those pins are its peripherals:
+
+4
+00:00:09.160 --> 00:00:12.110
+an LED, a button, a sensor and a motor.
+
+5
+00:00:13.000 --> 00:00:14.910
+Above the hardware sits a layer of drivers:
+
+6
+00:00:15.800 --> 00:00:17.870
+code whose job is to talk to those parts.
+
+7
+00:00:18.600 --> 00:00:20.830
+And above that, your code, the application.
+
+8
+00:00:22.040 --> 00:00:24.670
+Everything in this video is about the bottom of this picture,
+
+9
+00:00:25.240 --> 00:00:27.310
+and how a software person gets to know it.
+
+10
+00:00:28.200 --> 00:00:30.990
+Your code is ready: motor run, full speed.
+
+11
+00:00:31.960 --> 00:00:33.470
+The new board lands on your desk.
+
+12
+00:00:34.120 --> 00:00:35.870
+You flash it, and nothing moves.
+
+13
+00:00:36.760 --> 00:00:38.350
+Within the hour, there are two opinions.
+
+14
+00:00:39.240 --> 00:00:41.470
+The software engineer says the hardware's broken.
+
+15
+00:00:42.160 --> 00:00:44.430
+The hardware engineer says the software's broken.
+
+16
+00:00:45.240 --> 00:00:46.030
+Neither of them knows.
+
+17
+00:00:46.680 --> 00:00:47.590
+Both are guessing.
+
+18
+00:00:48.360 --> 00:00:50.990
+The better move is quieter: read the datasheet,
+
+19
+00:00:51.680 --> 00:00:53.070
+and start with one LED.
+
+20
+00:00:54.040 --> 00:00:55.710
+One blink, and you know the board,
+
+21
+00:00:56.040 --> 00:00:57.950
+the tools and your code all work,
+
+22
+00:00:58.520 --> 00:00:59.350
+at least that far.
+
+23
+00:00:59.960 --> 00:01:01.950
+Most of making a new board work is reading,
+
+24
+00:01:02.520 --> 00:01:04.430
+and the rest is taking tiny steps.
+
+25
+00:01:05.320 --> 00:01:06.870
+This video is about both.
+
+26
+00:01:09.200 --> 00:01:11.990
+A product starts as an idea, or a need.
+
+27
+00:01:12.800 --> 00:01:16.390
+Someone turns features, cost and time to market into a design,
+
+28
+00:01:17.120 --> 00:01:18.070
+and then a schedule.
+
+29
+00:01:18.720 --> 00:01:21.830
+Here's one, as a Gantt chart: one bar per activity,
+
+30
+00:01:22.560 --> 00:01:23.750
+coloured by who does it.
+
+31
+00:01:24.240 --> 00:01:29.910
+First, requirements, system design, choosing parts, and early prototypes on development kits.
+
+32
+00:01:30.640 --> 00:01:33.030
+Then the hardware path: capture the schematic,
+
+33
+00:01:33.840 --> 00:01:36.430
+review it, gather the parts, lay out the boards,
+
+34
+00:01:36.880 --> 00:01:38.350
+fabricate and assemble them.
+
+35
+00:01:38.800 --> 00:01:40.790
+The boards come back, get powered up,
+
+36
+00:01:41.120 --> 00:01:44.070
+and bring-up begins: making each peripheral work.
+
+37
+00:01:44.800 --> 00:01:47.070
+Software development runs on through an alpha,
+
+38
+00:01:47.413 --> 00:01:48.390
+a beta and a release.
+
+39
+00:01:49.280 --> 00:01:51.670
+Last, manufacturing software and production.
+
+40
+00:01:52.720 --> 00:01:55.270
+Three moments to remember: the schematic review,
+
+41
+00:01:56.000 --> 00:01:57.990
+the day the boards come back, and bring-up.
+
+42
+00:01:59.200 --> 00:02:00.790
+This is the ideal flow.
+
+43
+00:02:01.520 --> 00:02:05.510
+Follow the gold chain: requirements, design, parts,
+
+44
+00:02:06.120 --> 00:02:10.150
+schematic, boards, bring-up, software, production.
+
+45
+00:02:10.880 --> 00:02:12.870
+Each step waits for the one before it.
+
+46
+00:02:13.360 --> 00:02:15.590
+A plan shaped like this is called waterfall.
+
+47
+00:02:16.720 --> 00:02:19.110
+With hardware, much of it is forced on you:
+
+48
+00:02:19.520 --> 00:02:21.430
+you can't bring up a board that hasn't been made.
+
+49
+00:02:22.160 --> 00:02:23.590
+And this is only part of the project.
+
+50
+00:02:24.400 --> 00:02:26.710
+A real product also has mechanical engineering,
+
+51
+00:02:27.440 --> 00:02:29.670
+server-side software, a marketing launch.
+
+52
+00:02:30.480 --> 00:02:33.670
+This is the slice with hardware and embedded software in it.
+
+53
+00:02:34.160 --> 00:02:34.630
+Your slice.
+
+54
+00:02:35.867 --> 00:02:36.817
+Here's why you plan.
+
+55
+00:02:37.867 --> 00:02:39.857
+Say the boards take twelve weeks to make,
+
+56
+00:02:40.267 --> 00:02:41.937
+and the embedded software takes fourteen.
+
+57
+00:02:43.067 --> 00:02:44.497
+Both start on day one.
+
+58
+00:02:45.307 --> 00:02:46.417
+When is the project done?
+
+59
+00:02:50.705 --> 00:02:54.695
+Not fourteen weeks: some of the software can't be finished without the
+
+60
+00:02:54.745 --> 00:02:55.095
+real board.
+
+61
+00:02:56.145 --> 00:03:00.535
+Hopefully not twenty-six, twelve plus fourteen, because most of it can be
+
+62
+00:03:00.585 --> 00:03:02.615
+written in parallel, on dev kits.
+
+63
+00:03:03.025 --> 00:03:05.695
+Say four of the fourteen weeks need the board.
+
+64
+00:03:05.985 --> 00:03:07.655
+Then it lands at twelve plus four:
+
+65
+00:03:08.145 --> 00:03:08.295
+sixteen.
+
+66
+00:03:09.452 --> 00:03:12.055
+Where it really lands depends on the dependencies.
+
+67
+00:03:12.705 --> 00:03:14.455
+Finding them is the point of planning.
+
+68
+00:03:15.833 --> 00:03:18.063
+A schedule tells you more than a ship date.
+
+69
+00:03:18.713 --> 00:03:20.263
+It shows what can run in parallel:
+
+70
+00:03:20.993 --> 00:03:24.623
+dev-kit testing, the schematic, kitting and layout all overlap.
+
+71
+00:03:25.593 --> 00:03:27.263
+It shows who you need, and when:
+
+72
+00:03:28.073 --> 00:03:31.183
+around bring-up, hardware and software are both on the hook.
+
+73
+00:03:31.793 --> 00:03:33.543
+And it shows when the money goes out:
+
+74
+00:03:33.913 --> 00:03:35.823
+on parts, and on making boards.
+
+75
+00:03:36.873 --> 00:03:37.423
+Then reality.
+
+76
+00:03:38.473 --> 00:03:40.583
+Bars slip, a board needs a fix,
+
+77
+00:03:40.833 --> 00:03:42.943
+and the embedded software, last in line,
+
+78
+00:03:43.473 --> 00:03:45.823
+gets squeezed by every delay before it.
+
+79
+00:03:46.313 --> 00:03:50.143
+So start early, on dev kits, and have your bring-up tests ready
+
+80
+00:03:50.393 --> 00:03:51.263
+before the boards arrive.
+
+81
+00:03:52.113 --> 00:03:53.263
+Agile is fine too.
+
+82
+00:03:53.753 --> 00:03:55.663
+The hardware still has its own schedule.
+
+83
+00:03:58.133 --> 00:04:00.803
+Meanwhile, two teams work side by side.
+
+84
+00:04:01.413 --> 00:04:05.283
+The hardware team reads datasheets and reference designs to choose the parts,
+
+85
+00:04:05.893 --> 00:04:07.163
+ideally with you in the room.
+
+86
+00:04:08.013 --> 00:04:09.963
+Dev kits get bought for the riskiest parts:
+
+87
+00:04:10.733 --> 00:04:13.163
+usually the processor, and the least understood peripherals.
+
+88
+00:04:14.333 --> 00:04:15.243
+Then they draw the schematic.
+
+89
+00:04:16.213 --> 00:04:17.883
+It looks like weeks on one drawing,
+
+90
+00:04:18.493 --> 00:04:21.043
+but most of that time is hunting for parts with the right
+
+91
+00:04:21.093 --> 00:04:23.723
+function, price, size and temperature range.
+
+92
+00:04:24.573 --> 00:04:25.483
+You're not idle either.
+
+93
+00:04:26.213 --> 00:04:29.403
+On the dev kits, the software team sets up a compiler and
+
+94
+00:04:29.413 --> 00:04:31.723
+debugger, builds a way to get debug output,
+
+95
+00:04:32.533 --> 00:04:35.403
+tries out the peripherals, and maybe a sandbox for algorithms.
+
+96
+00:04:36.867 --> 00:04:39.337
+The schematic lives in an expensive CAD package,
+
+97
+00:04:39.987 --> 00:04:42.097
+so you'll usually get a PDF at checkpoints.
+
+98
+00:04:42.947 --> 00:04:43.937
+Review it all.
+
+99
+00:04:44.547 --> 00:04:47.657
+But what matters most to you is the processor's view of the
+
+100
+00:04:47.667 --> 00:04:49.657
+world: what's on every pin.
+
+101
+00:04:50.467 --> 00:04:53.417
+Many hardware engineers hand that over as an IO map,
+
+102
+00:04:53.907 --> 00:04:54.937
+one line per pin.
+
+103
+00:04:55.667 --> 00:04:57.097
+These two rows are just an example.
+
+104
+00:04:58.147 --> 00:05:00.137
+Turn the IO map into a header file.
+
+105
+00:05:00.867 --> 00:05:02.857
+Then the pin assignments live in one place,
+
+106
+00:05:03.507 --> 00:05:05.017
+and when the next board moves a pin,
+
+107
+00:05:05.507 --> 00:05:06.377
+you change one line.
+
+108
+00:05:07.533 --> 00:05:10.723
+Then the drawing becomes a board, one station at a time.
+
+109
+00:05:11.613 --> 00:05:15.043
+The schematic says how things connect, not exactly which parts.
+
+110
+00:05:15.933 --> 00:05:20.003
+The bill of materials, the BOM, says exactly which parts,
+
+111
+00:05:20.653 --> 00:05:22.483
+usually with a datasheet link for each.
+
+112
+00:05:23.773 --> 00:05:27.683
+Layout, often a different specialist, turns the schematic into copper traces.
+
+113
+00:05:28.973 --> 00:05:31.283
+Fab makes the printed circuit board, the PCB.
+
+114
+00:05:32.493 --> 00:05:34.483
+Kitting gathers every part on the BOM.
+
+115
+00:05:35.613 --> 00:05:37.203
+One part with a long lead time,
+
+116
+00:05:37.453 --> 00:05:38.403
+and everything waits.
+
+117
+00:05:39.693 --> 00:05:41.203
+Assembly puts the parts on the board,
+
+118
+00:05:41.453 --> 00:05:45.283
+and you get a PCBA, a printed circuit board assembly:
+
+119
+00:05:45.693 --> 00:05:47.443
+the board you'll actually hold.
+
+120
+00:05:48.200 --> 00:05:51.710
+Your job while the belt runs: write the tests that will bring
+
+121
+00:05:51.760 --> 00:05:52.430
+the boards up.
+
+122
+00:05:52.920 --> 00:05:57.870
+One per part: LED, button, flash, sensor,
+
+123
+00:05:58.600 --> 00:05:58.750
+motor.
+
+124
+00:05:59.640 --> 00:06:02.030
+Ask your electrical engineer which parts are riskiest.
+
+125
+00:06:02.880 --> 00:06:05.710
+Write those tests first, on a dev kit if you can.
+
+126
+00:06:06.360 --> 00:06:09.830
+When boards come back, the hardware engineer powers one up first,
+
+127
+00:06:10.120 --> 00:06:10.990
+to check for power problems.
+
+128
+00:06:11.920 --> 00:06:14.110
+Then you get a board, and bring-up starts.
+
+129
+00:06:16.567 --> 00:06:18.157
+Bring-up can go two ways.
+
+130
+00:06:18.727 --> 00:06:21.117
+A good week of learning from someone who thinks differently.
+
+131
+00:06:22.007 --> 00:06:23.197
+Or a shouting match.
+
+132
+00:06:23.847 --> 00:06:25.517
+Same board, same bugs.
+
+133
+00:06:26.007 --> 00:06:27.357
+That part is up to you.
+
+134
+00:06:28.007 --> 00:06:29.437
+And the board will have bugs.
+
+135
+00:06:30.167 --> 00:06:31.997
+You recompile a hundred times a day;
+
+136
+00:06:32.527 --> 00:06:34.557
+a board gets made a few times per project,
+
+137
+00:06:35.287 --> 00:06:36.077
+weeks per try.
+
+138
+00:06:36.807 --> 00:06:39.437
+The sillier the mistake, the longer it takes to find.
+
+139
+00:06:40.087 --> 00:06:42.237
+Think of the longest you ever spent on a typo.
+
+140
+00:06:43.127 --> 00:06:44.957
+So ask for help finding your problem.
+
+141
+00:06:45.607 --> 00:06:47.037
+Put it exactly that way.
+
+142
+00:06:47.607 --> 00:06:49.437
+A bug found now is a gift:
+
+143
+00:06:50.007 --> 00:06:51.597
+no customer ever sees it.
+
+144
+00:06:51.967 --> 00:06:53.997
+And if your hardware engineer sits far away,
+
+145
+00:06:54.727 --> 00:06:55.357
+lunches help.
+
+146
+00:06:56.333 --> 00:06:58.323
+The first rule of bring-up is size.
+
+147
+00:06:59.293 --> 00:07:01.203
+Don't start with the fancy motor controller.
+
+148
+00:07:02.013 --> 00:07:04.723
+If the motor doesn't move, you've learned almost nothing.
+
+149
+00:07:05.613 --> 00:07:07.883
+Start with the smallest thing the board can do:
+
+150
+00:07:08.413 --> 00:07:11.123
+turn one pin on, wait, turn it off.
+
+151
+00:07:11.773 --> 00:07:14.403
+If the LED blinks, the power, the clock,
+
+152
+00:07:14.773 --> 00:07:17.843
+the toolchain, the debugger and that pin all work.
+
+153
+00:07:18.573 --> 00:07:20.083
+A lot of proof from three lines.
+
+154
+00:07:21.053 --> 00:07:23.683
+Then do the least you can to make the motor move.
+
+155
+00:07:24.253 --> 00:07:24.643
+Not run.
+
+156
+00:07:25.213 --> 00:07:25.843
+Just twitch.
+
+157
+00:07:27.067 --> 00:07:28.337
+Bring-up has three rules.
+
+158
+00:07:29.227 --> 00:07:32.097
+One: make each part testable on its own,
+
+159
+00:07:32.627 --> 00:07:35.617
+even if that means a separate test project sharing the same modules.
+
+160
+00:07:36.587 --> 00:07:40.017
+Two: start with the lowest level, and the smallest steps.
+
+161
+00:07:41.107 --> 00:07:43.617
+Three: make the tests run without you.
+
+162
+00:07:44.107 --> 00:07:45.777
+If someone else can reproduce a failure,
+
+163
+00:07:46.307 --> 00:07:49.457
+it can be fixed, sometimes before anyone's sure of the cause.
+
+164
+00:07:50.267 --> 00:07:53.297
+And these tests stick around: for the next board revision,
+
+165
+00:07:53.787 --> 00:07:56.337
+and often on the factory line, as manufacturing tests.
+
+166
+00:07:57.307 --> 00:08:00.417
+Which tests to write depends on knowing the parts in depth.
+
+167
+00:08:00.987 --> 00:08:02.337
+Which means reading datasheets.
+
+168
+00:08:05.133 --> 00:08:06.643
+Datasheets are hard to read.
+
+169
+00:08:07.373 --> 00:08:10.083
+It's easy to turn every page and have nothing stick.
+
+170
+00:08:10.973 --> 00:08:12.923
+Here's a way in, if you write software.
+
+171
+00:08:13.693 --> 00:08:15.203
+Think of each chip as a library.
+
+172
+00:08:16.173 --> 00:08:19.843
+Learning your processor and peripherals takes about as long as learning a
+
+173
+00:08:19.853 --> 00:08:24.443
+big package, like cute or TensorFlow, and the datasheet is its API
+
+174
+00:08:25.053 --> 00:08:25.203
+manual.
+
+175
+00:08:25.773 --> 00:08:28.163
+You only need part of it, if you know which part.
+
+176
+00:08:28.973 --> 00:08:33.203
+The catch: datasheets are written for an electrical engineer who already knows
+
+177
+00:08:33.453 --> 00:08:34.643
+this part, or its cousin.
+
+178
+00:08:35.373 --> 00:08:38.043
+So when you open one, it's like walking into the middle of
+
+179
+00:08:38.093 --> 00:08:39.283
+someone else's conversation.
+
+180
+00:08:40.500 --> 00:08:42.090
+Here's a part you won't meet at work:
+
+181
+00:08:42.780 --> 00:08:47.290
+the Analog Triceratops, a prehistoric gait controller for leg actuators.
+
+182
+00:08:48.500 --> 00:08:50.650
+The top of its datasheet looks like any other:
+
+183
+00:08:51.180 --> 00:08:53.210
+the maker, the part numbers, the title.
+
+184
+00:08:54.020 --> 00:08:56.970
+Then two columns: features, and a description.
+
+185
+00:08:58.260 --> 00:09:00.090
+Skip the feature list on your first pass.
+
+186
+00:09:00.660 --> 00:09:03.530
+It's a summary for people who've used three or four parts like
+
+187
+00:09:03.620 --> 00:09:03.770
+this.
+
+188
+00:09:04.420 --> 00:09:05.770
+The block diagram is the same.
+
+189
+00:09:06.420 --> 00:09:07.690
+Come back to both at the end.
+
+190
+00:09:08.580 --> 00:09:09.610
+Start with the description.
+
+191
+00:09:10.260 --> 00:09:12.810
+It's short, about half a page, and dense.
+
+192
+00:09:14.033 --> 00:09:17.383
+Read the description thoroughly, not a few words per paragraph.
+
+193
+00:09:18.433 --> 00:09:21.383
+Underline what matters, which may be most of it.
+
+194
+00:09:21.953 --> 00:09:22.543
+Read it aloud.
+
+195
+00:09:23.313 --> 00:09:25.223
+Better still, explain it to someone.
+
+196
+00:09:26.113 --> 00:09:28.423
+A real part's description says what it measures,
+
+197
+00:09:28.993 --> 00:09:31.303
+drives or stores, and under what conditions.
+
+198
+00:09:32.353 --> 00:09:33.783
+Everything else hangs off that.
+
+199
+00:09:34.513 --> 00:09:36.503
+If nobody's around, a teddy bear works.
+
+200
+00:09:37.233 --> 00:09:38.423
+So does your electrical engineer.
+
+201
+00:09:41.133 --> 00:09:45.443
+After page one, the order varies, and not every datasheet has every
+
+202
+00:09:45.613 --> 00:09:45.763
+section.
+
+203
+00:09:46.653 --> 00:09:48.883
+Some of it, the hardware team has already read:
+
+204
+00:09:49.773 --> 00:09:53.443
+absolute maximum ratings, operating conditions, electrical characteristics,
+
+205
+00:09:54.613 --> 00:09:56.163
+packaging, layout, mechanical.
+
+206
+00:09:57.053 --> 00:09:58.923
+Trust them, and skip those for now.
+
+207
+00:09:59.533 --> 00:10:02.403
+Four more you can skip today, but remember where they are:
+
+208
+00:10:03.013 --> 00:10:07.683
+the pinout, the pin descriptions, performance characteristics and sample schematics.
+
+209
+00:10:08.653 --> 00:10:10.323
+You'll be back for them when things go wrong,
+
+210
+00:10:10.893 --> 00:10:12.723
+usually with an oscilloscope in your hand,
+
+211
+00:10:13.373 --> 00:10:16.163
+or when the part works, just not as advertised.
+
+212
+00:10:17.533 --> 00:10:20.723
+The pinout first: you need it when you probe the chip.
+
+213
+00:10:21.453 --> 00:10:23.203
+The Triceratops has seven pins.
+
+214
+00:10:24.013 --> 00:10:26.083
+Feet and hands are pins one to four.
+
+215
+00:10:26.733 --> 00:10:29.843
+The front is pin five, V-in, the supply.
+
+216
+00:10:30.733 --> 00:10:32.483
+The horn is six, and the tail,
+
+217
+00:10:33.053 --> 00:10:33.843
+seven, is ground.
+
+218
+00:10:34.813 --> 00:10:36.483
+Four names have a bar over them.
+
+219
+00:10:36.973 --> 00:10:40.483
+A bar means active low: the signal is on when the voltage
+
+220
+00:10:40.813 --> 00:10:41.123
+is low.
+
+221
+00:10:41.853 --> 00:10:44.323
+Other datasheets write it differently: a slash,
+
+222
+00:10:44.853 --> 00:10:46.963
+a little n, a hash, an underscore,
+
+223
+00:10:47.733 --> 00:10:50.163
+a star, or underscore N on the end.
+
+224
+00:10:50.813 --> 00:10:54.283
+They all say the same thing: check whether this pin is active
+
+225
+00:10:54.413 --> 00:10:54.563
+low.
+
+226
+00:10:55.700 --> 00:10:58.010
+Your probe is on pin one, foot one.
+
+227
+00:10:58.660 --> 00:11:00.570
+The scope shows a flat zero volts.
+
+228
+00:11:01.300 --> 00:11:03.450
+Is the foot-one signal on, or off?
+
+229
+00:11:07.821 --> 00:11:07.971
+On.
+
+230
+00:11:08.781 --> 00:11:10.931
+The bar, or the slash in the pin table,
+
+231
+00:11:11.661 --> 00:11:15.411
+says this pin is active low: low voltage means asserted.
+
+232
+00:11:16.501 --> 00:11:19.651
+Read zero volts as off, and you'll chase a bug that isn't
+
+233
+00:11:20.181 --> 00:11:20.331
+there.
+
+234
+00:11:20.728 --> 00:11:23.251
+The pin descriptions table confirms it: symbol,
+
+235
+00:11:23.821 --> 00:11:26.091
+pin, type, and what it does.
+
+236
+00:11:26.461 --> 00:11:29.171
+All four limbs are outputs, and each has a slash.
+
+237
+00:11:30.061 --> 00:11:33.491
+Carry it into your code: when your software reads this pin,
+
+238
+00:11:33.821 --> 00:11:35.331
+on reads as zero.
+
+239
+00:11:36.300 --> 00:11:37.970
+Two more sections for bad days.
+
+240
+00:11:38.940 --> 00:11:43.090
+Performance characteristics: graphs of exactly what the part does.
+
+241
+00:11:43.980 --> 00:11:45.730
+When it talks to you but still misbehaves,
+
+242
+00:11:46.740 --> 00:11:47.170
+look here.
+
+243
+00:11:47.820 --> 00:11:51.890
+Maybe accuracy falls off when the input drifts outside the specified range.
+
+244
+00:11:52.620 --> 00:11:56.050
+Or it's rated to seventy degrees and sits next to a very
+
+245
+00:11:56.220 --> 00:11:56.690
+warm processor.
+
+246
+00:11:58.300 --> 00:12:02.370
+Sample schematics are the electrical engineer's version of vendor driver code.
+
+247
+00:12:02.860 --> 00:12:04.530
+If yours differs and the part misbehaves,
+
+248
+00:12:05.660 --> 00:12:07.410
+ask your electrical engineer why.
+
+249
+00:12:07.860 --> 00:12:08.770
+It might be nothing.
+
+250
+00:12:09.260 --> 00:12:10.370
+It might be important.
+
+251
+00:12:12.600 --> 00:12:16.270
+Somewhere in the middle, the datasheet switches from tables to sentences:
+
+252
+00:12:17.400 --> 00:12:20.350
+Theory of Operation, or Application Information.
+
+253
+00:12:21.000 --> 00:12:21.630
+That's your section.
+
+254
+00:12:22.440 --> 00:12:24.590
+Skim it, then read it start to end,
+
+255
+00:12:25.000 --> 00:12:26.270
+as the person writing the driver.
+
+256
+00:12:27.160 --> 00:12:27.990
+How does it talk?
+
+257
+00:12:28.600 --> 00:12:29.150
+How is it initialised?
+
+258
+00:12:30.280 --> 00:12:31.550
+What must my code do?
+
+259
+00:12:32.120 --> 00:12:33.150
+How strict is the timing?
+
+260
+00:12:34.040 --> 00:12:35.630
+Mark whatever touches your code.
+
+261
+00:12:36.760 --> 00:12:38.430
+The Triceratops has two modes.
+
+262
+00:12:39.240 --> 00:12:41.350
+In normal mode, opposite limbs are synchronized:
+
+263
+00:12:42.400 --> 00:12:45.470
+foot one with hand two, foot two with hand one.
+
+264
+00:12:46.120 --> 00:12:48.590
+Each signal is high for about a quarter of the cycle.
+
+265
+00:12:49.560 --> 00:12:51.630
+Pull the horn pin low for charge mode:
+
+266
+00:12:52.320 --> 00:12:55.870
+all four move together, low for only about a quarter of each
+
+267
+00:12:55.880 --> 00:12:57.550
+cycle, and faster and faster.
+
+268
+00:12:58.440 --> 00:12:59.630
+One pin picks the mode.
+
+269
+00:13:00.767 --> 00:13:04.157
+Timing diagrams turn the text into something you can check on a
+
+270
+00:13:04.127 --> 00:13:04.277
+scope.
+
+271
+00:13:05.247 --> 00:13:06.117
+Here's normal mode.
+
+272
+00:13:06.767 --> 00:13:08.277
+Start on the left, with the names.
+
+273
+00:13:09.167 --> 00:13:12.197
+Remember the bars: all four are active low.
+
+274
+00:13:12.927 --> 00:13:14.397
+Time runs left to right.
+
+275
+00:13:15.087 --> 00:13:17.317
+Hand one and foot two go high together,
+
+276
+00:13:17.847 --> 00:13:18.757
+for a quarter of the cycle.
+
+277
+00:13:19.567 --> 00:13:22.117
+A quarter later, hand two and foot one.
+
+278
+00:13:22.927 --> 00:13:26.117
+So one hand goes down, and a little later the other comes
+
+279
+00:13:26.287 --> 00:13:26.437
+up.
+
+280
+00:13:27.167 --> 00:13:29.557
+Low is the ground state, a hoof planted:
+
+281
+00:13:30.487 --> 00:13:32.517
+each limb is down three quarters of the time.
+
+282
+00:13:33.667 --> 00:13:34.617
+Now charge mode.
+
+283
+00:13:35.507 --> 00:13:37.737
+The horn line is pulled low at the dashed line.
+
+284
+00:13:38.467 --> 00:13:40.697
+Here are three guesses at what the limbs do next.
+
+285
+00:13:41.587 --> 00:13:42.777
+Which one is charge mode?
+
+286
+00:13:47.146 --> 00:13:47.296
+B.
+
+287
+00:13:48.106 --> 00:13:51.376
+All four in step, in the ground state only a quarter of
+
+288
+00:13:51.426 --> 00:13:53.456
+each cycle, and faster and faster.
+
+289
+00:13:54.506 --> 00:13:56.856
+C has the rhythm but the wrong level:
+
+290
+00:13:57.146 --> 00:13:58.416
+it forgot the bars.
+
+291
+00:13:58.933 --> 00:14:00.096
+Here's the full picture.
+
+292
+00:14:00.506 --> 00:14:02.976
+After the horn falls, an interval, T-e.
+
+293
+00:14:03.866 --> 00:14:07.176
+Then all four dip low together, closer and closer,
+
+294
+00:14:07.626 --> 00:14:08.256
+until a crash.
+
+295
+00:14:09.093 --> 00:14:11.136
+The horn is drawn both high and low,
+
+296
+00:14:11.546 --> 00:14:15.056
+and after T-u, the limbs ramp down into the boot sequence.
+
+297
+00:14:16.367 --> 00:14:18.757
+The boot sequence uses the rest of the notation.
+
+298
+00:14:19.407 --> 00:14:20.597
+The supply steps up.
+
+299
+00:14:21.167 --> 00:14:24.117
+An arrow with a name, T-wake, marks an interval:
+
+300
+00:14:24.927 --> 00:14:27.477
+its value belongs in a table, so look it up.
+
+301
+00:14:28.047 --> 00:14:30.917
+Until then, the horn is drawn both high and low:
+
+302
+00:14:31.567 --> 00:14:33.357
+an input nobody's watching yet.
+
+303
+00:14:33.887 --> 00:14:37.317
+The limbs ramp down: a ramp means a signal in transition.
+
+304
+00:14:38.287 --> 00:14:41.317
+A dashed line shows order: this before that.
+
+305
+00:14:41.967 --> 00:14:43.957
+After T-walk, normal mode begins.
+
+306
+00:14:44.767 --> 00:14:45.477
+And read the footnotes.
+
+307
+00:14:46.367 --> 00:14:49.797
+Every mark on a timing diagram is a requirement your code may
+
+308
+00:14:49.807 --> 00:14:50.277
+have to meet.
+
+309
+00:14:51.333 --> 00:14:53.363
+One more thing to read: the errata.
+
+310
+00:14:54.373 --> 00:14:57.963
+Errata are corrections to the datasheet, or to the part itself.
+
+311
+00:14:58.933 --> 00:15:02.003
+The Triceratops sheet says it may mature into a Torosaurus,
+
+312
+00:15:02.933 --> 00:15:05.723
+as light and temperature cycles put holes in its frill.
+
+313
+00:15:06.533 --> 00:15:08.683
+So the frill isn't recommended for use.
+
+314
+00:15:09.493 --> 00:15:10.363
+So much for the frill.
+
+315
+00:15:11.253 --> 00:15:14.123
+A table says which devices each datasheet covers.
+
+316
+00:15:14.933 --> 00:15:18.043
+And the front page's promise, no fe-ness-tree frills,
+
+317
+00:15:18.693 --> 00:15:19.683
+is no longer true.
+
+318
+00:15:20.293 --> 00:15:21.163
+Errata win.
+
+319
+00:15:21.973 --> 00:15:25.243
+Most parts have some: search for the part number and the word
+
+320
+00:15:25.573 --> 00:15:25.723
+errata.
+
+321
+00:15:26.693 --> 00:15:27.643
+And match versions.
+
+322
+00:15:28.533 --> 00:15:30.923
+Datasheets have revisions, and so do chips.
+
+323
+00:15:32.133 --> 00:15:35.723
+If you're very lucky, after all that reading you can just use
+
+324
+00:15:35.813 --> 00:15:36.123
+the chip.
+
+325
+00:15:36.853 --> 00:15:39.883
+Usually, you write the driver and reread as you go.
+
+326
+00:15:40.453 --> 00:15:42.603
+Read, write the interface, reread.
+
+327
+00:15:43.413 --> 00:15:44.843
+Get it talking, reread.
+
+328
+00:15:45.733 --> 00:15:46.523
+Then use the chip.
+
+329
+00:15:47.253 --> 00:15:48.683
+The tortoise wins this race.
+
+330
+00:15:49.413 --> 00:15:51.803
+The hare skims, writes it all in one go,
+
+331
+00:15:52.133 --> 00:15:53.483
+and debugs it all week.
+
+332
+00:15:54.373 --> 00:15:57.323
+Once the driver works, go back and read the feature list.
+
+333
+00:15:57.973 --> 00:15:58.923
+Now it makes sense.
+
+334
+00:15:59.653 --> 00:16:02.603
+And look around before diving in: the user manual,
+
+335
+00:16:03.173 --> 00:16:07.123
+application notes with vendor example code, and other people's code for the
+
+336
+00:16:07.093 --> 00:16:07.563
+same part.
+
+337
+00:16:10.033 --> 00:16:11.663
+Sometimes you choose the part.
+
+338
+00:16:12.233 --> 00:16:16.823
+That's a more advanced skill, usually learned after implementing other people's choices.
+
+339
+00:16:17.793 --> 00:16:19.943
+The goal is to throw parts out fast.
+
+340
+00:16:20.833 --> 00:16:23.063
+Write down your must-haves and wants first.
+
+341
+00:16:23.873 --> 00:16:26.023
+If your system runs on 5 volts DC,
+
+342
+00:16:26.833 --> 00:16:30.103
+a part that needs 120 volts AC is out.
+
+343
+00:16:30.753 --> 00:16:31.783
+Don't study its features.
+
+344
+00:16:32.833 --> 00:16:37.303
+Two things no datasheet has: price, which depends on how many you
+
+345
+00:16:37.473 --> 00:16:38.823
+buy, and lead time.
+
+346
+00:16:39.553 --> 00:16:41.623
+The perfect part may be six months away.
+
+347
+00:16:42.353 --> 00:16:44.423
+For those, talk to the vendor or a distributor,
+
+348
+00:16:45.233 --> 00:16:48.343
+and ask for example code and app notes while you're at it.
+
+349
+00:16:49.233 --> 00:16:52.343
+The first filter is the sections you skipped as a driver writer:
+
+350
+00:16:53.353 --> 00:16:55.623
+absolute maximum ratings and electrical characteristics.
+
+351
+00:16:56.993 --> 00:16:59.623
+The Triceratops takes up to six volts on V-in,
+
+352
+00:17:00.393 --> 00:17:03.863
+so a five-volt supply is fine, and its two point seven to
+
+353
+00:17:04.033 --> 00:17:06.183
+five volt range sits inside that limit.
+
+354
+00:17:06.913 --> 00:17:08.983
+When a part fails, write down why,
+
+355
+00:17:09.593 --> 00:17:11.223
+or you'll reject it again next week.
+
+356
+00:17:12.113 --> 00:17:15.143
+Next, typical characteristics: fast enough?
+
+357
+00:17:15.713 --> 00:17:16.183
+Enough output?
+
+358
+00:17:16.833 --> 00:17:17.623
+Acceptable noise?
+
+359
+00:17:18.433 --> 00:17:19.543
+Keep two to four candidates.
+
+360
+00:17:20.353 --> 00:17:21.783
+More than four, ask purchasing.
+
+361
+00:17:22.753 --> 00:17:25.623
+One or none, your criteria may be too strict:
+
+362
+00:17:26.433 --> 00:17:27.423
+keep the best two anyway.
+
+363
+00:17:28.433 --> 00:17:30.423
+With a few finalists, dig in.
+
+364
+00:17:31.153 --> 00:17:32.463
+Are the applications like yours?
+
+365
+00:17:33.233 --> 00:17:35.943
+If a part is only sold for underwater sensor networks,
+
+366
+00:17:36.753 --> 00:17:38.903
+find out why before you put it in a toaster.
+
+367
+00:17:39.793 --> 00:17:43.063
+The performance graphs will show requirements you didn't know you had:
+
+368
+00:17:43.833 --> 00:17:45.463
+temperature, supply, noise.
+
+369
+00:17:46.113 --> 00:17:47.703
+Add them, in priority order.
+
+370
+00:17:48.433 --> 00:17:50.023
+Find the tricky part of each driver,
+
+371
+00:17:50.633 --> 00:17:51.783
+and prototype a little.
+
+372
+00:17:52.273 --> 00:17:53.943
+You probably are about to write it.
+
+373
+00:17:54.513 --> 00:17:58.423
+Check the family: is there a pin-for-pin compatible part with more room?
+
+374
+00:17:59.073 --> 00:18:00.423
+Headroom is worth a lot.
+
+375
+00:18:01.073 --> 00:18:04.263
+And now the feature list at the top is written for you.
+
+376
+00:18:04.753 --> 00:18:06.263
+You've become the reader it expected.
+
+377
+00:18:09.033 --> 00:18:12.303
+The most important part is the one your software runs on.
+
+378
+00:18:12.953 --> 00:18:15.343
+Several vendors build chips around the same core,
+
+379
+00:18:15.793 --> 00:18:17.983
+for example an Arm Cortex M-four-F.
+
+380
+00:18:19.193 --> 00:18:21.023
+But each surrounds it with different peripherals,
+
+381
+00:18:21.953 --> 00:18:23.663
+and those are where your code talks.
+
+382
+00:18:24.553 --> 00:18:28.183
+Moving between chips with the same core is easier than going from
+
+383
+00:18:28.273 --> 00:18:29.023
+eight-bit to sixty-four-bit.
+
+384
+00:18:30.153 --> 00:18:30.903
+But expect differences.
+
+385
+00:18:31.913 --> 00:18:35.023
+Learning a processor is nearly as much work as learning a language.
+
+386
+00:18:36.073 --> 00:18:39.023
+More exactly, it's a big library with an odd interface:
+
+387
+00:18:39.993 --> 00:18:40.143
+registers.
+
+388
+00:18:41.273 --> 00:18:42.863
+You learn them the way you learned keywords:
+
+389
+00:18:43.633 --> 00:18:45.663
+a few to start, more as you need them,
+
+390
+00:18:46.073 --> 00:18:47.183
+the strange ones last.
+
+391
+00:18:48.400 --> 00:18:49.630
+Pick what gets your time.
+
+392
+00:18:50.320 --> 00:18:53.110
+Start with the vendor's user manual, or reference manual.
+
+393
+00:18:53.840 --> 00:18:55.910
+Its introduction says what the chip can do:
+
+394
+00:18:56.440 --> 00:18:58.750
+how many timers, how memory is laid out.
+
+395
+00:18:59.360 --> 00:19:01.350
+Get the vendor's manual, not the core's.
+
+396
+00:19:02.400 --> 00:19:06.950
+For an STM thirty-two F one-oh-three, built on an Arm Cortex M-three,
+
+397
+00:19:07.840 --> 00:19:10.870
+about eighty-eight percent of the Arm manual isn't for you.
+
+398
+00:19:11.520 --> 00:19:13.910
+About ten percent is in the vendor's family manual,
+
+399
+00:19:14.440 --> 00:19:16.710
+and the last few percent you'll likely never need.
+
+400
+00:19:17.840 --> 00:19:19.510
+Read the notes that tell the family apart,
+
+401
+00:19:20.320 --> 00:19:21.830
+then the chapters for your board.
+
+402
+00:19:22.320 --> 00:19:25.830
+The dev kit's getting started guide sets up your compiler and debugger
+
+403
+00:19:26.320 --> 00:19:27.510
+before your board exists.
+
+404
+00:19:28.000 --> 00:19:30.710
+And the slides: good for choosing a processor,
+
+405
+00:19:31.120 --> 00:19:32.230
+not for writing code.
+
+406
+00:19:34.367 --> 00:19:36.597
+So: the datasheet is the API.
+
+407
+00:19:38.127 --> 00:19:41.877
+Plan for dependencies, and write bring-up tests while the boards are made.
+
+408
+00:19:42.687 --> 00:19:46.597
+Bring up in small steps: one LED before the motor,
+
+409
+00:19:47.167 --> 00:19:48.837
+and tests that run without you.
+
+410
+00:19:49.487 --> 00:19:51.557
+Read a datasheet like an API manual:
+
+411
+00:19:52.167 --> 00:19:55.877
+the description first, the theory of operation and timing as the driver's
+
+412
+00:19:56.207 --> 00:19:57.437
+author, and the errata.
+
+413
+00:19:58.607 --> 00:20:00.517
+Know where to look when things go wrong:
+
+414
+00:20:01.007 --> 00:20:03.877
+pinout, pin table, performance, sample schematics.
+
+415
+00:20:05.487 --> 00:20:09.477
+Evaluate by elimination: ratings first, then two to four finalists.
+
+416
+00:20:10.527 --> 00:20:13.157
+Your processor is the biggest datasheet of all.
+
+417
+00:20:13.487 --> 00:20:16.837
+Treat it like a new language: a few registers at a time.
+

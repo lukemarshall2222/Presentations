@@ -1,0 +1,1610 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:01.070
+Here's where we are.
+
+2
+00:00:01.720 --> 00:00:05.870
+A small board: a microcontroller, an LED on one pin,
+
+3
+00:00:06.320 --> 00:00:07.430
+and a button on another.
+
+4
+00:00:08.120 --> 00:00:11.390
+The main loop toggles the LED whenever it gets around to it,
+
+5
+00:00:11.800 --> 00:00:13.630
+and a button press makes it blink faster.
+
+6
+00:00:14.840 --> 00:00:17.150
+Two ideas carry everything that follows.
+
+7
+00:00:17.800 --> 00:00:21.150
+A register is an address whose bits drive the hardware.
+
+8
+00:00:21.640 --> 00:00:24.750
+And an interrupt is the hardware calling a function of yours,
+
+9
+00:00:25.080 --> 00:00:26.190
+the moment something happens.
+
+10
+00:00:27.400 --> 00:00:28.990
+Right now the blink is uneven.
+
+11
+00:00:29.880 --> 00:00:32.270
+The LED toggles when the loop gets to it.
+
+12
+00:00:32.840 --> 00:00:34.110
+Then marketing comes back.
+
+13
+00:00:34.760 --> 00:00:37.550
+The button should step through three exact blink rates:
+
+14
+00:00:38.200 --> 00:00:39.630
+six and a half, eight and a half,
+
+15
+00:00:39.960 --> 00:00:40.590
+and ten hertz.
+
+16
+00:00:41.400 --> 00:00:44.150
+Whenever it gets around to it isn't good enough any more.
+
+17
+00:00:44.760 --> 00:00:47.630
+For the first time, the software has to keep time.
+
+18
+00:00:48.400 --> 00:00:50.270
+One blink is an on and an off.
+
+19
+00:00:50.840 --> 00:00:53.470
+So a 10 hertz blink means 20 toggles a second.
+
+20
+00:00:54.200 --> 00:00:57.230
+Eight and a half means 17, and six and a half means
+
+21
+00:00:57.400 --> 00:00:57.550
+13.
+
+22
+00:00:58.520 --> 00:00:59.470
+Hold on to that 20.
+
+23
+00:01:00.360 --> 00:01:02.670
+This video is about hitting those numbers exactly,
+
+24
+00:01:03.480 --> 00:01:04.070
+with a timer.
+
+25
+00:01:06.567 --> 00:01:08.797
+A timer is a counter fed by a clock:
+
+26
+00:01:09.567 --> 00:01:11.597
+every tick, the count goes up by one.
+
+27
+00:01:12.247 --> 00:01:14.397
+It runs in the silicon, beside your code,
+
+28
+00:01:14.967 --> 00:01:16.717
+so counting costs your code nothing.
+
+29
+00:01:17.527 --> 00:01:19.517
+But it's only as precise as its clock.
+
+30
+00:01:20.327 --> 00:01:21.877
+So where does that clock come from?
+
+31
+00:01:22.687 --> 00:01:26.637
+Most chips multiply a slow, cheap crystal up with a phase-locked loop,
+
+32
+00:01:27.047 --> 00:01:27.397
+a PLL.
+
+33
+00:01:28.567 --> 00:01:30.917
+Eight megahertz in, seventy-two out, say.
+
+34
+00:01:31.647 --> 00:01:35.317
+Many small chips skip the crystal and use an internal RC oscillator.
+
+35
+00:01:36.167 --> 00:01:40.717
+It's cheaper, but it drifts, and drift becomes error in anything timed.
+
+36
+00:01:41.933 --> 00:01:44.003
+Engineers describe a chip in one breath:
+
+37
+00:01:44.653 --> 00:01:46.803
+the part, how many bits, and the clock.
+
+38
+00:01:47.533 --> 00:01:52.243
+An STM thirty-two F one-oh-three, 32-bit, 72 megahertz.
+
+39
+00:01:53.213 --> 00:01:56.723
+An MSP four-thirty, 16-bit, 16 megahertz.
+
+40
+00:01:57.773 --> 00:02:01.683
+Our example chip is small: 8-bit, with a 4 megahertz clock.
+
+41
+00:02:02.413 --> 00:02:05.923
+For a 20 hertz interrupt, the timer has to divide four million
+
+42
+00:02:06.173 --> 00:02:07.683
+ticks a second down to twenty.
+
+43
+00:02:08.573 --> 00:02:10.403
+That's dividing by two hundred thousand.
+
+44
+00:02:11.373 --> 00:02:14.563
+The chip has two 8-bit timers and a 16-bit one.
+
+45
+00:02:15.133 --> 00:02:16.963
+An 8-bit counter tops out at 255,
+
+46
+00:02:18.413 --> 00:02:19.923
+the 16-bit one at 65,535.
+
+47
+00:02:22.733 --> 00:02:24.883
+Two hundred thousand needs eighteen bits.
+
+48
+00:02:25.613 --> 00:02:26.963
+None of them can count that high.
+
+49
+00:02:27.613 --> 00:02:29.043
+The fix is called a prescaler.
+
+50
+00:02:32.000 --> 00:02:33.190
+Here's how the pieces fit.
+
+51
+00:02:33.920 --> 00:02:36.430
+Along the top, the system clock, ticking.
+
+52
+00:02:37.200 --> 00:02:40.710
+The prescaler divides that clock before the counter ever sees it.
+
+53
+00:02:41.120 --> 00:02:44.710
+With a prescaler of two, the counter's clock runs at half speed:
+
+54
+00:02:45.600 --> 00:02:47.110
+one tick for every two above.
+
+55
+00:02:47.840 --> 00:02:49.590
+The counter climbs on the slow clock:
+
+56
+00:02:50.400 --> 00:02:54.190
+zero, one, two, three, and on up.
+
+57
+00:02:54.720 --> 00:02:56.310
+And the compare register watches.
+
+58
+00:02:57.280 --> 00:02:57.990
+Set it to three.
+
+59
+00:02:58.720 --> 00:03:02.470
+On every tick, the timer asks: is the count equal to three?
+
+60
+00:03:03.280 --> 00:03:05.750
+No, no, no, yes.
+
+61
+00:03:06.560 --> 00:03:08.150
+That match is where something happens.
+
+62
+00:03:08.960 --> 00:03:11.830
+Then the timer keeps counting, or resets to zero,
+
+63
+00:03:12.440 --> 00:03:13.590
+depending on how you set it up.
+
+64
+00:03:14.500 --> 00:03:16.650
+Now set the timer to reset on a match.
+
+65
+00:03:17.380 --> 00:03:21.010
+The count goes zero, one, two, three,
+
+66
+00:03:21.380 --> 00:03:21.690
+and then?
+
+67
+00:03:22.340 --> 00:03:25.850
+Prescaler two, compare three, reset on match.
+
+68
+00:03:26.660 --> 00:03:29.650
+How many ticks of the system clock pass from one match to
+
+69
+00:03:29.620 --> 00:03:30.050
+the next?
+
+70
+00:03:34.301 --> 00:03:34.851
+Not six.
+
+71
+00:03:35.581 --> 00:03:35.731
+Eight.
+
+72
+00:03:36.541 --> 00:03:38.971
+After three, the counter goes back to zero,
+
+73
+00:03:39.501 --> 00:03:42.691
+so it visits zero, one, two and three:
+
+74
+00:03:43.021 --> 00:03:44.931
+four counts, two clock ticks each.
+
+75
+00:03:45.661 --> 00:03:47.411
+Counting from zero adds one.
+
+76
+00:03:48.633 --> 00:03:50.223
+That off-by-one matters.
+
+77
+00:03:51.193 --> 00:03:55.103
+A counter that starts at zero and resets at N takes N
+
+78
+00:03:55.353 --> 00:03:59.503
+plus one steps, so compare three divides by four.
+
+79
+00:04:00.313 --> 00:04:02.783
+Many prescaler registers work the same way.
+
+80
+00:04:03.433 --> 00:04:07.663
+So from here on, prescaler and compare in the math mean how
+
+81
+00:04:07.753 --> 00:04:09.263
+much each one divides by.
+
+82
+00:04:09.913 --> 00:04:13.143
+The register holds one less: to divide by a thousand,
+
+83
+00:04:13.913 --> 00:04:14.383
+write 999.
+
+84
+00:04:16.153 --> 00:04:19.023
+Check your manual, because not every chip counts from zero.
+
+85
+00:04:19.753 --> 00:04:21.503
+Some timers only act when they overflow.
+
+86
+00:04:22.473 --> 00:04:25.983
+That's an implied match at 255 for an 8-bit timer,
+
+87
+00:04:26.713 --> 00:04:27.903
+so they divide by 256.
+
+88
+00:04:29.593 --> 00:04:32.143
+So: in the math, divide-by amounts.
+
+89
+00:04:33.033 --> 00:04:34.623
+In the register, one less.
+
+90
+00:04:35.767 --> 00:04:37.877
+A timer is a handful of registers.
+
+91
+00:04:38.567 --> 00:04:41.117
+Names differ by vendor; the jobs don't.
+
+92
+00:04:41.767 --> 00:04:43.517
+The counter holds the ticks so far.
+
+93
+00:04:44.167 --> 00:04:47.997
+The compare register holds the target; there are often two or three.
+
+94
+00:04:48.647 --> 00:04:50.957
+The action register says what happens on a match.
+
+95
+00:04:51.607 --> 00:04:54.237
+It can raise an interrupt, stop or keep counting,
+
+96
+00:04:54.967 --> 00:04:57.357
+reload the counter, or drive an output pin,
+
+97
+00:04:57.767 --> 00:04:58.557
+with no code running.
+
+98
+00:04:59.207 --> 00:05:01.677
+A clock register picks which clock comes in,
+
+99
+00:05:01.967 --> 00:05:03.517
+and the prescaler divides it.
+
+100
+00:05:03.927 --> 00:05:07.357
+The control register starts it, and the interrupt registers enable,
+
+101
+00:05:08.127 --> 00:05:09.637
+clear and report its interrupts.
+
+102
+00:05:10.487 --> 00:05:13.997
+To learn a new chip's timer, read the vendor's sample code with
+
+103
+00:05:13.967 --> 00:05:14.797
+the datasheet open.
+
+104
+00:05:17.333 --> 00:05:17.963
+Now the math.
+
+105
+00:05:18.853 --> 00:05:21.003
+A timer is two dividers in a row.
+
+106
+00:05:21.813 --> 00:05:24.923
+Our example chip's four megahertz clock comes in on the left.
+
+107
+00:05:25.613 --> 00:05:27.243
+The prescaler divides it first.
+
+108
+00:05:28.053 --> 00:05:31.523
+Then the counter divides again: it counts up to compare,
+
+109
+00:05:31.973 --> 00:05:33.403
+matches, and starts over.
+
+110
+00:05:34.053 --> 00:05:36.043
+What comes out is the interrupt frequency.
+
+111
+00:05:37.013 --> 00:05:40.603
+As a formula: interrupt frequency equals clock in,
+
+112
+00:05:41.013 --> 00:05:43.083
+divided by prescaler times compare.
+
+113
+00:05:44.213 --> 00:05:45.963
+You know the clock, and you know the goal.
+
+114
+00:05:46.773 --> 00:05:51.403
+Frequency is one over the period, so 20 hertz means once every
+
+115
+00:05:51.653 --> 00:05:52.123
+fifty milliseconds.
+
+116
+00:05:53.173 --> 00:05:55.723
+Picking the two numbers is an optimisation problem.
+
+117
+00:05:56.933 --> 00:05:58.603
+And every register has a size.
+
+118
+00:05:59.573 --> 00:06:01.563
+N bits hold two to the N values,
+
+119
+00:06:02.213 --> 00:06:03.563
+so the largest is one less.
+
+120
+00:06:04.373 --> 00:06:05.723
+Eight bits go up to 255.
+
+121
+00:06:07.413 --> 00:06:10.763
+Ten bits, 1,023: that's our prescaler.
+
+122
+00:06:11.653 --> 00:06:13.043
+Sixteen bits, 65,535.
+
+123
+00:06:15.893 --> 00:06:18.763
+Twenty-four bits, about sixteen point eight million.
+
+124
+00:06:19.653 --> 00:06:21.803
+Signed numbers spend the top bit on the sign,
+
+125
+00:06:22.373 --> 00:06:26.483
+so a signed 8-bit value runs from minus 128 to 127.
+
+126
+00:06:28.053 --> 00:06:31.403
+Even 64 bits can't count the orders of a shuffled deck of
+
+127
+00:06:31.413 --> 00:06:31.563
+cards.
+
+128
+00:06:32.533 --> 00:06:34.363
+So for our timer, three rules.
+
+129
+00:06:35.093 --> 00:06:35.883
+Whole numbers only.
+
+130
+00:06:36.453 --> 00:06:37.643
+Compare at most 255.
+
+131
+00:06:39.333 --> 00:06:40.763
+Prescaler at most 1,023.
+
+132
+00:06:42.800 --> 00:06:45.910
+First try: the smallest prescaler that could work.
+
+133
+00:06:46.640 --> 00:06:49.350
+Pin compare at 255, and solve.
+
+134
+00:06:50.240 --> 00:06:53.790
+Four million over 255 times 20 is 784.31.
+
+135
+00:06:56.240 --> 00:06:56.990
+You have to round.
+
+136
+00:06:57.520 --> 00:07:03.750
+Round up to 785: 19.983 hertz, under a tenth of a percent
+
+137
+00:07:04.000 --> 00:07:04.150
+slow.
+
+138
+00:07:04.960 --> 00:07:11.990
+Round down to 784: 20.008 hertz, four hundredths of a percent fast.
+
+139
+00:07:12.800 --> 00:07:16.230
+Close, but not exact, and compare can't go past 255.
+
+140
+00:07:17.920 --> 00:07:22.230
+Better: prescaler times compare has to equal four million over 20.
+
+141
+00:07:22.960 --> 00:07:23.910
+That's two hundred thousand.
+
+142
+00:07:24.720 --> 00:07:27.030
+And that splits into a thousand times two hundred.
+
+143
+00:07:27.760 --> 00:07:31.030
+A thousand fits in ten bits, two hundred in eight.
+
+144
+00:07:31.600 --> 00:07:33.990
+Exactly 20 hertz, zero error.
+
+145
+00:07:34.640 --> 00:07:36.150
+When it splits into pieces that fit,
+
+146
+00:07:36.600 --> 00:07:36.950
+you're done.
+
+147
+00:07:38.000 --> 00:07:39.990
+That's the first question of a little flowchart.
+
+148
+00:07:41.040 --> 00:07:44.870
+Does clock over goal split into a prescaler and compare that fit?
+
+149
+00:07:45.520 --> 00:07:46.710
+If yes, you're done.
+
+150
+00:07:47.280 --> 00:07:50.470
+If not, find the minimum prescaler and round it up.
+
+151
+00:07:51.040 --> 00:07:53.910
+If that doesn't fit the register, the timer can't do it:
+
+152
+00:07:54.280 --> 00:07:54.550
+an exception.
+
+153
+00:07:55.560 --> 00:07:58.710
+If it fits, calculate compare, round to nearest,
+
+154
+00:07:59.040 --> 00:07:59.670
+and check the error.
+
+155
+00:08:00.400 --> 00:08:01.950
+If you can live with it, you're done.
+
+156
+00:08:02.560 --> 00:08:05.030
+If not, double the prescaler, if it fits,
+
+157
+00:08:05.520 --> 00:08:06.230
+and go round again.
+
+158
+00:08:07.040 --> 00:08:09.990
+Failing that, brute force: try them all.
+
+159
+00:08:10.800 --> 00:08:12.390
+Twenty hertz took the shortest path.
+
+160
+00:08:13.040 --> 00:08:14.950
+Straight down the first arrow, to done.
+
+161
+00:08:17.500 --> 00:08:18.050
+Next rate.
+
+162
+00:08:18.700 --> 00:08:22.050
+An 8.5 hertz blink needs a 17 hertz interrupt.
+
+163
+00:08:22.940 --> 00:08:28.370
+Four million over seventeen is 235,294 point one,
+
+164
+00:08:28.940 --> 00:08:29.370
+and a bit.
+
+165
+00:08:29.900 --> 00:08:30.770
+It won't split cleanly.
+
+166
+00:08:31.660 --> 00:08:33.970
+On the flowchart, the first answer is no.
+
+167
+00:08:34.700 --> 00:08:36.130
+So find the minimum prescaler.
+
+168
+00:08:37.180 --> 00:08:41.290
+Four million over seventeen times 255 is 922.72.
+
+169
+00:08:43.740 --> 00:08:44.610
+Round up to 923.
+
+170
+00:08:46.060 --> 00:08:47.330
+That fits in ten bits.
+
+171
+00:08:48.060 --> 00:08:53.490
+Now compare: four million over seventeen times 923 is 254.92,
+
+172
+00:08:55.820 --> 00:08:56.770
+which rounds to 255.
+
+173
+00:08:58.220 --> 00:09:01.810
+And the actual frequency is 16.995 hertz.
+
+174
+00:09:02.620 --> 00:09:05.090
+The error is a hundred times the difference from the goal,
+
+175
+00:09:05.540 --> 00:09:08.210
+divided by the goal: three hundredths of a percent.
+
+176
+00:09:09.433 --> 00:09:11.903
+That's one end of the range of prescalers that work.
+
+177
+00:09:12.633 --> 00:09:15.583
+The other end is the largest prescaler the register holds:
+
+178
+00:09:16.393 --> 00:09:16.543
+1,023.
+
+179
+00:09:18.553 --> 00:09:22.863
+Then compare is 230, and the frequency is 17.0003 hertz.
+
+180
+00:09:25.593 --> 00:09:27.823
+The error drops to two thousandths of a percent.
+
+181
+00:09:28.713 --> 00:09:31.823
+The smallest prescaler gets within three hundredths of a percent.
+
+182
+00:09:32.553 --> 00:09:34.943
+The largest does fifteen times better.
+
+183
+00:09:35.833 --> 00:09:36.463
+What about doubling?
+
+184
+00:09:37.353 --> 00:09:43.663
+923 times two is 1,846, and the register stops at 1,023.
+
+185
+00:09:45.353 --> 00:09:48.703
+That branch is closed, and the flowchart ends at brute force.
+
+186
+00:09:49.933 --> 00:09:53.283
+Brute force sounds expensive, but here it's small.
+
+187
+00:09:54.173 --> 00:09:57.203
+For every prescaler from 923 to 1,023,
+
+188
+00:09:58.813 --> 00:10:02.003
+work out compare, round it, compute the actual frequency,
+
+189
+00:10:02.813 --> 00:10:04.643
+and keep the pair with the smallest error.
+
+190
+00:10:05.373 --> 00:10:06.643
+That's a hundred and one tries.
+
+191
+00:10:07.613 --> 00:10:08.883
+Here's the error for each one.
+
+192
+00:10:09.533 --> 00:10:11.123
+Most are around a tenth of a percent.
+
+193
+00:10:11.933 --> 00:10:12.963
+A few are much shorter.
+
+194
+00:10:13.773 --> 00:10:15.043
+The shortest is at 997.
+
+195
+00:10:16.893 --> 00:10:25.043
+997 times 236 is 235,292, just two away from the ideal.
+
+196
+00:10:25.933 --> 00:10:32.403
+That's 17.00015 hertz: an error of nine ten-thousandths of a percent.
+
+197
+00:10:33.213 --> 00:10:34.723
+There's no better pair in the range.
+
+198
+00:10:35.933 --> 00:10:37.203
+So which one do you pick?
+
+199
+00:10:37.933 --> 00:10:41.843
+The minimum prescaler was one division, and three hundredths of a percent
+
+200
+00:10:42.173 --> 00:10:42.323
+off.
+
+201
+00:10:42.973 --> 00:10:45.683
+The maximum was one more division, and two thousandths.
+
+202
+00:10:46.653 --> 00:10:50.643
+Brute force found the very best, nine ten-thousandths of a percent,
+
+203
+00:10:51.533 --> 00:10:53.523
+but it cost you a script, and your time.
+
+204
+00:10:54.333 --> 00:10:58.643
+For a blinking LED, nobody will ever see the difference between any
+
+205
+00:10:58.813 --> 00:10:59.203
+of these.
+
+206
+00:10:59.773 --> 00:11:02.323
+The error is a requirement, like anything else.
+
+207
+00:11:02.973 --> 00:11:04.563
+Decide what error you can live with,
+
+208
+00:11:05.053 --> 00:11:05.643
+then stop.
+
+209
+00:11:08.000 --> 00:11:08.550
+Last rate.
+
+210
+00:11:08.880 --> 00:11:12.630
+A 6.5 hertz blink needs a 13 hertz interrupt.
+
+211
+00:11:13.600 --> 00:11:18.870
+Even with compare at 255, the minimum prescaler is four million over
+
+212
+00:11:19.040 --> 00:11:21.790
+thirteen times 255: 1,206.6.
+
+213
+00:11:24.520 --> 00:11:26.070
+Our prescaler stops at 1,023.
+
+214
+00:11:27.920 --> 00:11:29.750
+Twelve hundred needs an eleventh bit.
+
+215
+00:11:30.320 --> 00:11:32.150
+On the flowchart, that's the exception.
+
+216
+00:11:32.880 --> 00:11:34.630
+The simplest fix is a bigger timer.
+
+217
+00:11:35.440 --> 00:11:38.150
+With the 16-bit one, compare can go up to 65,535.
+
+218
+00:11:41.080 --> 00:11:44.790
+The minimum prescaler is 4.7, so round it up to five.
+
+219
+00:11:45.520 --> 00:11:46.630
+Then compare is 61,538.
+
+220
+00:11:49.400 --> 00:11:55.110
+That gives 13.0001 hertz, eight ten-thousandths of a percent off.
+
+221
+00:11:55.720 --> 00:11:59.230
+The compare does the heavy lifting, and the prescaler drops to five.
+
+222
+00:12:00.167 --> 00:12:02.557
+If there's no bigger timer, there's another way.
+
+223
+00:12:03.287 --> 00:12:04.717
+Disconnect the pin from the timer.
+
+224
+00:12:05.447 --> 00:12:08.957
+Instead, have the timer interrupt you, and count in the handler.
+
+225
+00:12:09.847 --> 00:12:11.957
+Set the 8-bit timer to 26 hertz:
+
+226
+00:12:12.647 --> 00:12:15.597
+brute force finds 666 times 231.
+
+227
+00:12:17.047 --> 00:12:19.277
+On every second interrupt, toggle the LED.
+
+228
+00:12:20.167 --> 00:12:23.757
+That's 13 toggles a second, a 6.5 hertz blink.
+
+229
+00:12:24.327 --> 00:12:25.437
+It works on the small timer.
+
+230
+00:12:26.167 --> 00:12:27.757
+But now software is in the loop,
+
+231
+00:12:28.167 --> 00:12:29.677
+and software can be kept waiting.
+
+232
+00:12:30.327 --> 00:12:32.717
+If another interrupt is running when the timer fires,
+
+233
+00:12:33.127 --> 00:12:34.157
+the toggle lands late.
+
+234
+00:12:34.807 --> 00:12:36.157
+The average rate is still right.
+
+235
+00:12:36.527 --> 00:12:38.077
+The edges just aren't as crisp.
+
+236
+00:12:40.633 --> 00:12:43.183
+With the settings found, the hard part is over.
+
+237
+00:12:43.913 --> 00:12:46.103
+The old main loop toggled the LED itself.
+
+238
+00:12:47.033 --> 00:12:50.663
+That toggle moves out of main and into the timer's interrupt handler.
+
+239
+00:12:51.353 --> 00:12:54.223
+What's left in main is short: when the button is pressed,
+
+240
+00:12:54.873 --> 00:12:56.143
+load the next timer setting.
+
+241
+00:12:56.953 --> 00:13:00.783
+The settings are a small table: a thousand and 200 for ten
+
+242
+00:13:00.793 --> 00:13:05.023
+hertz, 997 and 236 for eight and a half,
+
+243
+00:13:05.713 --> 00:13:09.743
+and five and 61,538, on the 16-bit timer,
+
+244
+00:13:10.233 --> 00:13:11.103
+for six and a half.
+
+245
+00:13:11.753 --> 00:13:13.423
+Each press moves to the next row,
+
+246
+00:13:13.793 --> 00:13:15.823
+and the blink changes rate without a wobble.
+
+247
+00:13:16.553 --> 00:13:18.543
+Main picks a row and writes two registers.
+
+248
+00:13:19.433 --> 00:13:20.703
+The timer does the timing.
+
+249
+00:13:21.833 --> 00:13:23.743
+So the job comes down to four steps.
+
+250
+00:13:24.633 --> 00:13:26.463
+Take the toggle out of the main loop.
+
+251
+00:13:27.033 --> 00:13:29.343
+Write the interrupt handler that toggles the LED.
+
+252
+00:13:30.233 --> 00:13:31.023
+Connect the pin.
+
+253
+00:13:31.833 --> 00:13:35.103
+Some processors let any timer drive any output pin.
+
+254
+00:13:35.673 --> 00:13:37.583
+Others allow it only on certain pins,
+
+255
+00:13:37.993 --> 00:13:38.703
+with special settings.
+
+256
+00:13:39.513 --> 00:13:41.103
+If your timer can't drive the pin,
+
+257
+00:13:41.553 --> 00:13:43.823
+the interrupt handler toggles just that pin.
+
+258
+00:13:44.553 --> 00:13:47.343
+Then configure the timer with your prescaler and compare,
+
+259
+00:13:48.153 --> 00:13:48.863
+and start it.
+
+260
+00:13:51.167 --> 00:13:54.677
+Then market research says the LED is blindingly bright.
+
+261
+00:13:55.487 --> 00:13:58.997
+Marketing wants four brightness settings: 100, 80,
+
+262
+00:13:59.607 --> 00:14:00.917
+70 and 50 percent.
+
+263
+00:14:01.687 --> 00:14:03.877
+But a pin is only on or off.
+
+264
+00:14:04.527 --> 00:14:07.397
+So switch it fast, and choose how long it stays on:
+
+265
+00:14:08.127 --> 00:14:09.877
+pulse-width modulation, PWM.
+
+266
+00:14:11.567 --> 00:14:14.357
+Here's a pin that's high for 20 percent of every period.
+
+267
+00:14:15.087 --> 00:14:18.917
+Here, 50 percent: the plain toggle the timer has been doing all
+
+268
+00:14:19.167 --> 00:14:19.317
+along.
+
+269
+00:14:19.807 --> 00:14:20.757
+And 80 percent.
+
+270
+00:14:21.647 --> 00:14:24.677
+The share of each period spent high is the duty cycle,
+
+271
+00:14:25.207 --> 00:14:26.757
+and it's also the signal's average.
+
+272
+00:14:27.487 --> 00:14:29.797
+An LED's brightness follows that average.
+
+273
+00:14:30.607 --> 00:14:32.517
+Zero percent is a pin held low.
+
+274
+00:14:33.087 --> 00:14:35.277
+A hundred percent is a pin held high.
+
+275
+00:14:36.233 --> 00:14:38.943
+You can build PWM out of interrupts.
+
+276
+00:14:40.073 --> 00:14:43.983
+Take the 20 hertz setting: the counter ticks four thousand times a
+
+277
+00:14:43.913 --> 00:14:46.063
+second, and compare is 200.
+
+278
+00:14:47.193 --> 00:14:48.943
+Now ping-pong between two interrupts.
+
+279
+00:14:49.913 --> 00:14:53.343
+The first turns the LED on and sets a new compare.
+
+280
+00:14:54.153 --> 00:14:56.143
+The second turns it off and sets another.
+
+281
+00:14:57.033 --> 00:15:01.343
+Keep the same 200-tick cycle, with the LED on for 80 percent
+
+282
+00:15:01.513 --> 00:15:01.823
+of it.
+
+283
+00:15:02.473 --> 00:15:03.423
+What goes in each blank?
+
+284
+00:15:07.867 --> 00:15:09.777
+160, then 40.
+
+285
+00:15:10.827 --> 00:15:13.004
+The two halves still add up to 200 ticks,
+
+286
+00:15:13.947 --> 00:15:16.017
+so the cycle still lasts 50 milliseconds:
+
+287
+00:15:17.067 --> 00:15:19.057
+on for 40, off for 10.
+
+288
+00:15:20.200 --> 00:15:20.990
+But look at it.
+
+289
+00:15:21.560 --> 00:15:24.750
+Twenty cycles a second, and you see the LED flashing,
+
+290
+00:15:25.520 --> 00:15:25.870
+not dimming.
+
+291
+00:15:26.680 --> 00:15:29.670
+Shorten the cycle, and the flicker blurs into a steady,
+
+292
+00:15:30.000 --> 00:15:30.350
+dim glow.
+
+293
+00:15:31.240 --> 00:15:32.430
+The price is interrupts.
+
+294
+00:15:33.400 --> 00:15:35.270
+Every cycle costs two of them.
+
+295
+00:15:35.800 --> 00:15:37.790
+Twenty cycles a second is 40 interrupts.
+
+296
+00:15:38.640 --> 00:15:39.870
+Two hundred is 400.
+
+297
+00:15:40.760 --> 00:15:44.150
+The better it looks, the more time the processor spends answering the
+
+298
+00:15:44.120 --> 00:15:44.270
+timer.
+
+299
+00:15:45.160 --> 00:15:46.110
+There's a better way.
+
+300
+00:15:47.100 --> 00:15:50.930
+Many timers have several compare registers, each with its own action.
+
+301
+00:15:51.740 --> 00:15:54.290
+That's enough for PWM with no code at all.
+
+302
+00:15:54.940 --> 00:15:55.970
+Watch the counter climb.
+
+303
+00:15:56.780 --> 00:15:58.130
+Compare A is 100.
+
+304
+00:15:59.140 --> 00:16:02.690
+When the count reaches A, the timer resets and sets the pin
+
+305
+00:16:02.860 --> 00:16:03.010
+high.
+
+306
+00:16:03.740 --> 00:16:06.050
+So A sets how often the cycle repeats.
+
+307
+00:16:06.940 --> 00:16:08.290
+Compare B is 80.
+
+308
+00:16:09.100 --> 00:16:12.370
+When the count reaches B, the timer sets the pin low and
+
+309
+00:16:12.460 --> 00:16:12.930
+keeps counting.
+
+310
+00:16:13.740 --> 00:16:16.210
+So B sets the duty cycle: here,
+
+311
+00:16:16.700 --> 00:16:17.010
+80 percent.
+
+312
+00:16:17.900 --> 00:16:19.570
+The timer does both on its own.
+
+313
+00:16:20.060 --> 00:16:20.450
+No interrupts.
+
+314
+00:16:21.380 --> 00:16:23.810
+For example: with our 4 megahertz clock,
+
+315
+00:16:24.300 --> 00:16:28.610
+a prescaler of 200 and A at 100 switch at 200 hertz,
+
+316
+00:16:29.260 --> 00:16:30.770
+one cycle every five milliseconds.
+
+317
+00:16:32.233 --> 00:16:36.223
+Once PWM is set up, a button press writes one number.
+
+318
+00:16:37.033 --> 00:16:39.623
+B goes from 80 to 70 to 50,
+
+319
+00:16:40.393 --> 00:16:42.383
+and the LED dims in steps.
+
+320
+00:16:43.273 --> 00:16:45.663
+A hundred percent is just the pin held on.
+
+321
+00:16:46.313 --> 00:16:47.903
+Main never touches the LED.
+
+322
+00:16:49.033 --> 00:16:50.143
+The same trick does more.
+
+323
+00:16:50.873 --> 00:16:52.543
+Step the duty cycle up and down,
+
+324
+00:16:52.993 --> 00:16:55.023
+and the LED breathes in and out,
+
+325
+00:16:55.593 --> 00:16:57.023
+a slow snoring fade.
+
+326
+00:16:57.833 --> 00:17:00.063
+Give a tricolour LED three duty cycles,
+
+327
+00:17:00.673 --> 00:17:01.503
+and you can mix colours.
+
+328
+00:17:02.473 --> 00:17:02.863
+Two cautions.
+
+329
+00:17:03.833 --> 00:17:06.623
+Which pins can do PWM depends on the processor,
+
+330
+00:17:07.513 --> 00:17:09.583
+and it's usually a subset of the timer pins.
+
+331
+00:17:10.393 --> 00:17:12.463
+And motors need their own flavours of PWM,
+
+332
+00:17:13.353 --> 00:17:14.063
+with extra hardware.
+
+333
+00:17:16.700 --> 00:17:17.650
+Marketing has decided.
+
+334
+00:17:18.540 --> 00:17:21.410
+A blue LED, eight hertz, full brightness.
+
+335
+00:17:22.380 --> 00:17:23.330
+Yes, eight.
+
+336
+00:17:23.900 --> 00:17:24.930
+It wasn't one of the options.
+
+337
+00:17:25.900 --> 00:17:28.850
+So: an 8 hertz blink, on our example chip.
+
+338
+00:17:29.500 --> 00:17:31.010
+Find a prescaler and a compare.
+
+339
+00:17:35.613 --> 00:17:38.803
+Double the blink rate first: a 16 hertz interrupt.
+
+340
+00:17:39.693 --> 00:17:44.083
+Four million over sixteen is 250,000, a whole number.
+
+341
+00:17:44.733 --> 00:17:47.203
+It splits cleanly into a thousand times 250.
+
+342
+00:17:48.413 --> 00:17:52.363
+A thousand fits the prescaler, and 250 fits under 255.
+
+343
+00:17:53.853 --> 00:17:56.643
+Exactly sixteen hertz, zero error.
+
+344
+00:17:57.293 --> 00:18:00.923
+Zero-based registers would hold 999 and 249.
+
+345
+00:18:02.833 --> 00:18:05.463
+And they want to ship as soon as the parameters are set.
+
+346
+00:18:06.033 --> 00:18:07.983
+But look at what the prototypes left behind.
+
+347
+00:18:08.913 --> 00:18:10.663
+Nine modules, tangled together.
+
+348
+00:18:11.473 --> 00:18:15.143
+At full brightness there's nothing for PWM to do.
+
+349
+00:18:15.713 --> 00:18:17.143
+There's no rate to pick with the button,
+
+350
+00:18:17.713 --> 00:18:19.223
+and no LED to choose.
+
+351
+00:18:19.953 --> 00:18:22.583
+Those modules go into version control, tagged,
+
+352
+00:18:22.993 --> 00:18:24.023
+where you can find them again.
+
+353
+00:18:24.593 --> 00:18:26.343
+The shipped design keeps four boxes.
+
+354
+00:18:27.393 --> 00:18:31.263
+Main starts the LED timer, which uses the IO mapping and the
+
+355
+00:18:31.233 --> 00:18:32.423
+processor's hardware layer.
+
+356
+00:18:33.500 --> 00:18:35.410
+Don't keep the old code around as comments.
+
+357
+00:18:36.300 --> 00:18:39.970
+Commented-out code tells the next person nothing about why it's there,
+
+358
+00:18:40.300 --> 00:18:41.330
+or whether it still works.
+
+359
+00:18:42.060 --> 00:18:43.890
+Delete it, and trust the history.
+
+360
+00:18:44.860 --> 00:18:49.650
+The harder call is dependency injection: handing the LED code its pin
+
+361
+00:18:49.900 --> 00:18:52.690
+through an IO handler, so it can drive any LED.
+
+362
+00:18:53.740 --> 00:18:54.210
+That's flexible.
+
+363
+00:18:55.180 --> 00:18:57.170
+But once a timer is tied to one pin,
+
+364
+00:18:57.620 --> 00:19:01.970
+the setup is processor-specific anyway, and keeping it flexible means a configuration
+
+365
+00:19:02.620 --> 00:19:03.730
+file for every case.
+
+366
+00:19:04.780 --> 00:19:08.450
+Here, readable files win, even at the cost of a few bugs
+
+367
+00:19:08.540 --> 00:19:08.850
+at first.
+
+368
+00:19:09.740 --> 00:19:10.850
+Either choice is respectable.
+
+369
+00:19:12.067 --> 00:19:14.937
+One thing stays: the IO mapping header,
+
+370
+00:19:15.507 --> 00:19:16.217
+old board included.
+
+371
+00:19:17.107 --> 00:19:20.217
+It's a separate file, and it costs no cycles at run time.
+
+372
+00:19:20.867 --> 00:19:24.017
+And embedded engineers tend to end up with the oldest hardware.
+
+373
+00:19:24.707 --> 00:19:26.297
+The prototype code wasn't wasted.
+
+374
+00:19:27.027 --> 00:19:30.297
+It helped marketing see the product, it taught you how the timer
+
+375
+00:19:30.547 --> 00:19:33.537
+works, and it's why the final code can be this small.
+
+376
+00:19:34.227 --> 00:19:35.577
+If you ever need a feature back,
+
+377
+00:19:36.147 --> 00:19:38.057
+trust your future self to write it again.
+
+378
+00:19:40.600 --> 00:19:42.510
+Here's a question worth being able to answer.
+
+379
+00:19:43.320 --> 00:19:45.710
+This function waits for a register bit to change.
+
+380
+00:19:46.520 --> 00:19:47.310
+What's wrong with it?
+
+381
+00:19:49.534 --> 00:19:51.364
+No comment, and no timeout.
+
+382
+00:19:52.334 --> 00:19:54.084
+Fair points, but not the bug.
+
+383
+00:19:54.894 --> 00:19:58.084
+The clue: on a scope, the bit clearly changes,
+
+384
+00:19:58.787 --> 00:20:00.524
+but the function never returns.
+
+385
+00:20:01.081 --> 00:20:03.364
+And it was compiled with optimisations on.
+
+386
+00:20:04.094 --> 00:20:06.684
+The loop never changes what reg points to,
+
+387
+00:20:06.894 --> 00:20:08.564
+so the compiler may read it once,
+
+388
+00:20:09.054 --> 00:20:10.324
+and spin on the copy forever.
+
+389
+00:20:11.214 --> 00:20:13.444
+The fix is one word: volatile.
+
+390
+00:20:14.494 --> 00:20:17.444
+It tells the compiler the value can change behind its back,
+
+391
+00:20:18.014 --> 00:20:19.204
+so read it every time.
+
+392
+00:20:20.433 --> 00:20:22.463
+So, four things to take away.
+
+393
+00:20:23.153 --> 00:20:26.903
+A timer divides a clock: the interrupt frequency is the clock,
+
+394
+00:20:27.553 --> 00:20:29.543
+divided by prescaler times compare.
+
+395
+00:20:30.513 --> 00:20:31.623
+Registers have sizes.
+
+396
+00:20:32.593 --> 00:20:34.943
+Factor when you can, search when you can't,
+
+397
+00:20:35.473 --> 00:20:37.463
+and use a bigger timer when nothing fits.
+
+398
+00:20:38.193 --> 00:20:40.983
+For PWM, one compare sets the period,
+
+399
+00:20:41.833 --> 00:20:44.743
+another sets the duty cycle, and the hardware does the switching.
+
+400
+00:20:45.553 --> 00:20:48.663
+And before shipping, prune the prototype into version control,
+
+401
+00:20:49.313 --> 00:20:51.343
+and keep what's cheap and likely to matter.
+
+402
+00:20:51.873 --> 00:20:54.823
+Know the hardware well enough to make it keep time for you.
+

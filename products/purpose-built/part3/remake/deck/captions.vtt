@@ -1,0 +1,1638 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.950
+Sometimes the only debug output a system has is one pin,
+
+2
+00:00:04.520 --> 00:00:05.710
+with an LED on it.
+
+3
+00:00:06.280 --> 00:00:08.510
+So you blink your messages out in Morse code.
+
+4
+00:00:09.240 --> 00:00:12.510
+Dot dot dot, dash dash dash, dot dot dot.
+
+5
+00:00:13.160 --> 00:00:14.190
+S, O, S.
+
+6
+00:00:15.000 --> 00:00:16.670
+No joke: this really happens.
+
+7
+00:00:17.640 --> 00:00:19.230
+Most of the time you get more than that.
+
+8
+00:00:19.720 --> 00:00:21.710
+You get to write text messages to some interface.
+
+9
+00:00:22.680 --> 00:00:25.790
+But which interface it is changes over the life of a product.
+
+10
+00:00:26.933 --> 00:00:28.043
+Here's one line of C.
+
+11
+00:00:28.133 --> 00:00:30.763
+Log, for the display subsystem, a warning:
+
+12
+00:00:31.573 --> 00:00:32.203
+frame late.
+
+13
+00:00:32.933 --> 00:00:36.203
+On the development kit, that line goes out a spare serial port,
+
+14
+00:00:36.573 --> 00:00:36.923
+to a computer.
+
+15
+00:00:37.893 --> 00:00:40.923
+On the custom board, maybe all you have is an LED or
+
+16
+00:00:40.933 --> 00:00:41.083
+two.
+
+17
+00:00:41.773 --> 00:00:43.643
+Or the message lands in a buffer in ram,
+
+18
+00:00:44.093 --> 00:00:46.523
+and you read it over JTAG, with the processor stopped.
+
+19
+00:00:47.413 --> 00:00:49.763
+The same line of code, three different pipes.
+
+20
+00:00:50.373 --> 00:00:52.763
+The code that logs shouldn't care which one is underneath.
+
+21
+00:00:53.933 --> 00:00:56.923
+That's this video: one interface, any pipe.
+
+22
+00:00:59.367 --> 00:01:01.677
+A quick refresher on how the software is built.
+
+23
+00:01:02.407 --> 00:01:05.517
+At the bottom, hardware: the SPI peripheral,
+
+24
+00:01:06.207 --> 00:01:07.637
+a flash chip, a display.
+
+25
+00:01:08.407 --> 00:01:09.597
+The software is boxes.
+
+26
+00:01:10.407 --> 00:01:12.157
+Each module hides how it works.
+
+27
+00:01:12.967 --> 00:01:14.557
+Between the boxes sit interfaces.
+
+28
+00:01:15.687 --> 00:01:18.237
+An interface is the only door into a module.
+
+29
+00:01:19.047 --> 00:01:22.797
+Drivers share one shape: open, close, read,
+
+30
+00:01:23.287 --> 00:01:24.477
+write, and IO control.
+
+31
+00:01:25.287 --> 00:01:28.277
+And an adapter lets one interface sit on top of another,
+
+32
+00:01:28.807 --> 00:01:30.637
+so the flash looks like any other driver.
+
+33
+00:01:31.447 --> 00:01:34.717
+If the hardware changes, only the box that touches it has to
+
+34
+00:01:34.727 --> 00:01:34.877
+change.
+
+35
+00:01:36.033 --> 00:01:37.703
+Now fill in each box's interface.
+
+36
+00:01:38.673 --> 00:01:42.583
+Almost every module needs one thing: an initialization function.
+
+37
+00:01:43.393 --> 00:01:44.903
+Drivers usually call it open.
+
+38
+00:01:45.713 --> 00:01:46.343
+Who calls it?
+
+39
+00:01:46.833 --> 00:01:48.983
+The application calls the display's init.
+
+40
+00:01:49.633 --> 00:01:53.223
+The display depends on the flash, so its init calls the flash's
+
+41
+00:01:53.553 --> 00:01:53.703
+init.
+
+42
+00:01:54.193 --> 00:01:56.423
+And the flash depends on the SPI bus,
+
+43
+00:01:56.953 --> 00:01:58.663
+so it opens the SPI driver.
+
+44
+00:01:59.393 --> 00:02:01.943
+Each module initializes what it depends on.
+
+45
+00:02:02.353 --> 00:02:05.783
+The application calls one init, and never needs to know there's an
+
+46
+00:02:05.793 --> 00:02:07.343
+SPI bus under the display.
+
+47
+00:02:08.433 --> 00:02:10.743
+Several modules can share one dependency.
+
+48
+00:02:11.553 --> 00:02:14.583
+Here a logging module needs the SPI driver too,
+
+49
+00:02:15.073 --> 00:02:16.663
+so it calls open as well.
+
+50
+00:02:17.313 --> 00:02:19.303
+A good init can be called more than once:
+
+51
+00:02:19.993 --> 00:02:22.263
+the second call finds the driver already up,
+
+52
+00:02:22.513 --> 00:02:23.223
+and does no harm.
+
+53
+00:02:24.033 --> 00:02:26.663
+One common way is a flag: already open?
+
+54
+00:02:27.233 --> 00:02:28.103
+Then just return.
+
+55
+00:02:28.993 --> 00:02:31.703
+Now suppose the flash fails partway through something.
+
+56
+00:02:32.433 --> 00:02:34.343
+A very good init can be called again,
+
+57
+00:02:34.633 --> 00:02:38.023
+to reset the subsystem and its hardware to a known good state.
+
+58
+00:02:38.753 --> 00:02:40.903
+A good init survives being called twice.
+
+59
+00:02:41.633 --> 00:02:44.263
+A very good one puts things right after a fault.
+
+60
+00:02:46.733 --> 00:02:49.603
+So, a logging module, built to be reused.
+
+61
+00:02:51.053 --> 00:02:54.003
+Making a system debuggable is part of making it maintainable:
+
+62
+00:02:55.133 --> 00:02:57.763
+the next person to add a feature needs to see inside.
+
+63
+00:02:58.493 --> 00:03:01.483
+The trouble is, you always want to push a lot through a
+
+64
+00:03:01.533 --> 00:03:02.083
+small pipe.
+
+65
+00:03:02.813 --> 00:03:05.883
+And as the system grows, more modules want to talk.
+
+66
+00:03:06.493 --> 00:03:07.803
+The pipe doesn't grow.
+
+67
+00:03:08.493 --> 00:03:11.283
+As the system gets bigger, the pipe looks smaller.
+
+68
+00:03:12.013 --> 00:03:14.363
+You'd like a complete mind meld with the device.
+
+69
+00:03:14.973 --> 00:03:16.803
+What you get is a serial port,
+
+70
+00:03:17.373 --> 00:03:17.843
+if you're lucky.
+
+71
+00:03:19.000 --> 00:03:20.830
+Before any design, a warning.
+
+72
+00:03:21.960 --> 00:03:24.190
+Here's a task that runs on a steady beat,
+
+73
+00:03:24.760 --> 00:03:26.030
+every pulse on time.
+
+74
+00:03:26.920 --> 00:03:29.710
+Turn logging on, and put a log call inside the task.
+
+75
+00:03:30.520 --> 00:03:33.470
+Sending that message takes time, so the pulse stretches.
+
+76
+00:03:34.360 --> 00:03:35.950
+And the next pulse starts late.
+
+77
+00:03:36.680 --> 00:03:38.830
+Logging can slow a processor down a lot.
+
+78
+00:03:39.640 --> 00:03:42.590
+If the system behaves differently with logging on and off,
+
+79
+00:03:43.240 --> 00:03:45.550
+look at how the subsystems' timing fits together.
+
+80
+00:03:46.520 --> 00:03:48.750
+If the bug goes away when you turn logging off,
+
+81
+00:03:49.360 --> 00:03:50.910
+the logging was part of the bug.
+
+82
+00:03:51.967 --> 00:03:54.037
+So what must the logging module do?
+
+83
+00:03:54.767 --> 00:03:55.157
+Three requirements.
+
+84
+00:03:56.287 --> 00:03:59.797
+One: it has to work over different implementations underneath.
+
+85
+00:04:00.607 --> 00:04:02.997
+A serial port, a debug packet on the network,
+
+86
+00:04:03.727 --> 00:04:07.477
+a ram buffer read over JTAG, or something only the development kit
+
+87
+00:04:07.567 --> 00:04:07.717
+has.
+
+88
+00:04:08.607 --> 00:04:10.757
+Two: logging is per subsystem.
+
+89
+00:04:11.807 --> 00:04:14.477
+Working on the display, you don't want everyone else's chatter,
+
+90
+00:04:15.087 --> 00:04:17.397
+but you still need to hear about a catastrophe elsewhere.
+
+91
+00:04:18.527 --> 00:04:22.837
+Three: priority levels, so you see every detail of your own subsystem
+
+92
+00:04:23.567 --> 00:04:25.717
+without losing critical messages from the rest.
+
+93
+00:04:27.867 --> 00:04:30.497
+Those three requirements fit in one line of C.
+
+94
+00:04:31.307 --> 00:04:33.297
+The function name is the interface itself.
+
+95
+00:04:34.187 --> 00:04:36.337
+Whatever is underneath, you call Log.
+
+96
+00:04:37.147 --> 00:04:39.577
+The first argument says which subsystem is talking.
+
+97
+00:04:40.347 --> 00:04:42.657
+The second says how important the message is.
+
+98
+00:04:43.227 --> 00:04:45.697
+And then the message itself, a plain string.
+
+99
+00:04:46.587 --> 00:04:48.977
+Which subsystems there are depends on your product:
+
+100
+00:04:49.707 --> 00:04:54.097
+here, communications, display, system, sensor and firmware update.
+
+101
+00:04:54.907 --> 00:04:58.617
+This prototype will change, but it's useful shorthand to hand to the
+
+102
+00:04:58.587 --> 00:04:59.217
+rest of the team.
+
+103
+00:05:00.267 --> 00:05:00.897
+Now the levels.
+
+104
+00:05:01.587 --> 00:05:02.737
+Their order matters.
+
+105
+00:05:03.627 --> 00:05:07.057
+Debug is the chattiest, then information, warning,
+
+106
+00:05:07.627 --> 00:05:08.417
+error and critical.
+
+107
+00:05:09.307 --> 00:05:13.217
+At the top, no logging: a setting no message ever uses.
+
+108
+00:05:14.027 --> 00:05:16.897
+The rule: a message goes out if logging is on,
+
+109
+00:05:17.187 --> 00:05:20.577
+and its level is at or above its subsystem's output level.
+
+110
+00:05:21.227 --> 00:05:22.737
+And the message is a plain string,
+
+111
+00:05:23.307 --> 00:05:25.537
+not printf with a variable list of arguments.
+
+112
+00:05:26.427 --> 00:05:29.657
+When space runs short, printf is one of the first things to
+
+113
+00:05:29.627 --> 00:05:32.017
+go, so the interface carries the bare minimum.
+
+114
+00:05:32.747 --> 00:05:34.537
+You usually need at least one number,
+
+115
+00:05:34.907 --> 00:05:37.057
+so a second version, log with num,
+
+116
+00:05:37.627 --> 00:05:38.737
+takes one integer too.
+
+117
+00:05:39.633 --> 00:05:40.023
+Your turn.
+
+118
+00:05:40.513 --> 00:05:41.623
+Logging is on.
+
+119
+00:05:42.273 --> 00:05:44.983
+The display is set to debug, so it shows everything.
+
+120
+00:05:45.873 --> 00:05:47.463
+Comms has been turned down to errors.
+
+121
+00:05:48.273 --> 00:05:49.063
+Here are three calls.
+
+122
+00:05:49.873 --> 00:05:51.623
+Which of these messages reach the pipe?
+
+123
+00:05:55.986 --> 00:05:56.696
+Two of the three.
+
+124
+00:05:57.466 --> 00:06:00.216
+The display's debug message is right at its threshold,
+
+125
+00:06:00.626 --> 00:06:01.336
+so it goes out.
+
+126
+00:06:01.986 --> 00:06:03.976
+The warning from comms is below error,
+
+127
+00:06:04.413 --> 00:06:04.856
+so it's dropped.
+
+128
+00:06:05.586 --> 00:06:09.256
+But losing the link is critical, and critical is above error,
+
+129
+00:06:09.719 --> 00:06:10.376
+so it gets through.
+
+130
+00:06:11.026 --> 00:06:13.816
+That's requirement three at work: comms is quiet,
+
+131
+00:06:14.359 --> 00:06:16.096
+but its critical news still arrives.
+
+132
+00:06:17.500 --> 00:06:21.170
+Two more functions: a global switch, on and off.
+
+133
+00:06:21.900 --> 00:06:25.330
+With logging off everywhere, you know for sure it isn't what's changing
+
+134
+00:06:25.540 --> 00:06:25.810
+the timing.
+
+135
+00:06:26.700 --> 00:06:28.770
+All logging goes through these five functions;
+
+136
+00:06:29.700 --> 00:06:31.090
+callers get no other way in.
+
+137
+00:06:31.740 --> 00:06:34.370
+The log's own init sets up what it depends on,
+
+138
+00:06:34.660 --> 00:06:35.490
+like the serial driver.
+
+139
+00:06:36.300 --> 00:06:38.210
+So swap the serial port for an LED,
+
+140
+00:06:38.940 --> 00:06:40.290
+and nothing above the bar moves.
+
+141
+00:06:41.180 --> 00:06:44.050
+The other subsystems don't depend on how logging is done;
+
+142
+00:06:44.540 --> 00:06:45.330
+they just call the interface.
+
+143
+00:06:46.300 --> 00:06:48.210
+If you can say that sentence about a module,
+
+144
+00:06:48.860 --> 00:06:49.810
+you've designed its interface.
+
+145
+00:06:52.600 --> 00:06:55.870
+Someone will need to know exactly which version of the code is
+
+146
+00:06:55.880 --> 00:06:56.030
+running.
+
+147
+00:06:56.760 --> 00:06:59.750
+So make the version available over the main path you talk to
+
+148
+00:06:59.720 --> 00:07:02.990
+the device on: USB, WiFi, a UART,
+
+149
+00:07:03.640 --> 00:07:04.190
+some other bus.
+
+150
+00:07:05.000 --> 00:07:06.590
+Best: print it at boot.
+
+151
+00:07:07.240 --> 00:07:09.070
+If you can't, answer when asked.
+
+152
+00:07:09.760 --> 00:07:10.910
+And if you can't do that either,
+
+153
+00:07:11.480 --> 00:07:13.870
+compile the version into its own object file,
+
+154
+00:07:14.360 --> 00:07:17.590
+placed at a fixed address, so someone with a debugger can find
+
+155
+00:07:17.640 --> 00:07:17.790
+it.
+
+156
+00:07:18.700 --> 00:07:22.410
+Use a three-part version: major, minor, build.
+
+157
+00:07:23.180 --> 00:07:24.850
+Major and minor get a byte each;
+
+158
+00:07:25.500 --> 00:07:26.930
+the build number gets two bytes.
+
+159
+00:07:27.660 --> 00:07:31.090
+So one dot three dot forty-five is major one,
+
+160
+00:07:31.660 --> 00:07:33.090
+minor three, build forty-five.
+
+161
+00:07:34.540 --> 00:07:36.690
+If your build system doesn't bump the build number,
+
+162
+00:07:37.260 --> 00:07:37.810
+bump it often.
+
+163
+00:07:38.540 --> 00:07:41.730
+Numbers are cheap: two bytes go up to sixty-five thousand,
+
+164
+00:07:42.140 --> 00:07:42.890
+five hundred and thirty-five.
+
+165
+00:07:44.100 --> 00:07:45.290
+Logging can have a call for it,
+
+166
+00:07:45.340 --> 00:07:45.490
+too.
+
+167
+00:07:46.300 --> 00:07:49.410
+And anything built or programmed separately gets its own version.
+
+168
+00:07:50.220 --> 00:07:52.450
+Say an EEPROM is programmed in the factory:
+
+169
+00:07:53.260 --> 00:07:55.810
+the code reads its version first, and if it matches,
+
+170
+00:07:56.380 --> 00:07:56.850
+uses it.
+
+171
+00:07:57.340 --> 00:07:58.690
+If not, it leaves it alone.
+
+172
+00:07:59.580 --> 00:08:02.530
+Whatever else you can afford, check that the pieces fit.
+
+173
+00:08:04.900 --> 00:08:08.490
+Once the boxes have interfaces, there's a pull to build the fun,
+
+174
+00:08:08.980 --> 00:08:09.850
+easy module first.
+
+175
+00:08:10.740 --> 00:08:11.770
+Logging is a classic.
+
+176
+00:08:12.660 --> 00:08:13.490
+Resist it.
+
+177
+00:08:14.100 --> 00:08:17.370
+A module polished far beyond the others may not fit them when
+
+178
+00:08:17.380 --> 00:08:20.090
+they catch up: its edges no longer line up.
+
+179
+00:08:20.740 --> 00:08:23.050
+Keep all the modules at the same level of definition,
+
+180
+00:08:23.780 --> 00:08:24.810
+and bring them along together.
+
+181
+00:08:26.100 --> 00:08:28.330
+The next question for each module is its state:
+
+182
+00:08:29.060 --> 00:08:30.730
+what it must remember between calls.
+
+183
+00:08:31.700 --> 00:08:35.210
+Less is better, since a function without state does the same thing
+
+184
+00:08:35.460 --> 00:08:35.970
+every time.
+
+185
+00:08:36.500 --> 00:08:38.570
+But you usually can't remove all of it.
+
+186
+00:08:39.467 --> 00:08:42.497
+Logging's state is small: one on-off switch,
+
+187
+00:08:42.987 --> 00:08:44.497
+and one output level per subsystem.
+
+188
+00:08:45.547 --> 00:08:47.857
+With five subsystems, that's six values.
+
+189
+00:08:48.747 --> 00:08:49.457
+Where do they live?
+
+190
+00:08:50.347 --> 00:08:54.097
+One option: a structure that every caller holds and passes in.
+
+191
+00:08:54.747 --> 00:08:58.177
+That means passing the logging object to every function that might log,
+
+192
+00:08:58.587 --> 00:09:01.657
+and every function that calls one, even if it only passes it
+
+193
+00:09:01.627 --> 00:09:01.777
+along.
+
+194
+00:09:02.667 --> 00:09:05.217
+An open file handle works exactly this way.
+
+195
+00:09:05.787 --> 00:09:07.457
+It carries the read and write position,
+
+196
+00:09:07.827 --> 00:09:10.337
+a buffer, and where the file is on the drive.
+
+197
+00:09:10.987 --> 00:09:13.417
+For files, carrying state around is normal.
+
+198
+00:09:13.947 --> 00:09:15.777
+For logging, it's a lot of ceremony.
+
+199
+00:09:17.067 --> 00:09:18.017
+Where to keep it, then?
+
+200
+00:09:18.667 --> 00:09:22.977
+Embedded code is often C, and the object-oriented ideas still apply.
+
+201
+00:09:23.707 --> 00:09:25.777
+The most important one is data hiding.
+
+202
+00:09:26.587 --> 00:09:28.817
+Here's a public global in the logging file.
+
+203
+00:09:29.547 --> 00:09:32.817
+Any other file that declares it extern can read it and write
+
+204
+00:09:32.987 --> 00:09:33.137
+it.
+
+205
+00:09:33.547 --> 00:09:35.097
+Then another does, and another.
+
+206
+00:09:35.867 --> 00:09:37.977
+This is what spaghetti code is built on.
+
+207
+00:09:38.587 --> 00:09:42.257
+Add static at file scope, and the variable is private to its
+
+208
+00:09:42.347 --> 00:09:42.497
+file.
+
+209
+00:09:43.227 --> 00:09:46.177
+It's still a global, but only this file can see it.
+
+210
+00:09:47.067 --> 00:09:50.497
+A warning about static: it means two different things.
+
+211
+00:09:51.147 --> 00:09:53.537
+Outside a function, it means hide me.
+
+212
+00:09:54.027 --> 00:09:55.537
+No other file can see this.
+
+213
+00:09:56.267 --> 00:09:59.697
+Inside a function, it means keep my value between calls.
+
+214
+00:10:00.587 --> 00:10:03.137
+Call this function three times, and the count is one,
+
+215
+00:10:03.627 --> 00:10:04.977
+then two, then three.
+
+216
+00:10:05.667 --> 00:10:09.057
+It's a global variable whose scope is just that one function.
+
+217
+00:10:09.867 --> 00:10:11.377
+Same keyword, two jobs.
+
+218
+00:10:12.067 --> 00:10:13.057
+You'll see both everywhere.
+
+219
+00:10:14.367 --> 00:10:17.117
+Loose private variables are hard to keep track of.
+
+220
+00:10:17.567 --> 00:10:20.277
+So gather them into one structure, with one private,
+
+221
+00:10:20.927 --> 00:10:21.397
+static instance.
+
+222
+00:10:22.287 --> 00:10:24.357
+The module's whole state, in one place,
+
+223
+00:10:25.007 --> 00:10:25.957
+hidden in one file.
+
+224
+00:10:26.847 --> 00:10:27.957
+To make it more like an object,
+
+225
+00:10:28.607 --> 00:10:31.877
+create the structure in init instead: allocate it,
+
+226
+00:10:32.167 --> 00:10:34.997
+turn logging off, set every subsystem to no logging,
+
+227
+00:10:35.487 --> 00:10:36.437
+and hand the pointer back.
+
+228
+00:10:37.087 --> 00:10:38.917
+Add one more function to free it.
+
+229
+00:10:39.487 --> 00:10:42.757
+Now the caller holds the object, which brings us right back to
+
+230
+00:10:42.887 --> 00:10:43.397
+passing it around.
+
+231
+00:10:46.033 --> 00:10:49.463
+Another way to make sure everyone uses the same log is a
+
+232
+00:10:49.553 --> 00:10:50.663
+pattern called the singleton.
+
+233
+00:10:51.633 --> 00:10:52.983
+Here it is in C plus plus.
+
+234
+00:10:53.793 --> 00:10:55.983
+The first time anyone asks for the logger,
+
+235
+00:10:56.353 --> 00:10:57.863
+get instance creates it.
+
+236
+00:10:58.353 --> 00:11:00.663
+Every call after that gets the same one.
+
+237
+00:11:01.233 --> 00:11:04.343
+And nobody can make a second: the constructor isn't public,
+
+238
+00:11:04.913 --> 00:11:07.543
+so new Singleton only works inside the class.
+
+239
+00:11:08.353 --> 00:11:11.863
+It suits logging, and any single resource several parts share,
+
+240
+00:11:12.393 --> 00:11:13.543
+like the one serial port.
+
+241
+00:11:14.193 --> 00:11:15.863
+And since it's built on first use,
+
+242
+00:11:16.353 --> 00:11:18.303
+an unused module costs nothing.
+
+243
+00:11:19.233 --> 00:11:21.303
+Sometimes you need to get in from outside.
+
+244
+00:11:22.353 --> 00:11:23.703
+To test the module from a harness,
+
+245
+00:11:24.393 --> 00:11:26.263
+or to borrow its ram for something else.
+
+246
+00:11:26.993 --> 00:11:29.303
+In C plus plus you'd make a friend class.
+
+247
+00:11:30.193 --> 00:11:31.943
+In C, don't drop static.
+
+248
+00:11:32.753 --> 00:11:36.103
+Leave the data private, and add a function that returns a pointer
+
+249
+00:11:36.193 --> 00:11:36.503
+to it.
+
+250
+00:11:36.993 --> 00:11:40.223
+Now a test can reach through that one hatch and inspect the
+
+251
+00:11:40.193 --> 00:11:40.343
+state.
+
+252
+00:11:40.993 --> 00:11:44.023
+Or another part of the system can borrow that memory while logging
+
+253
+00:11:44.273 --> 00:11:44.983
+isn't using it.
+
+254
+00:11:45.393 --> 00:11:47.463
+It's a back door, so use it sparingly.
+
+255
+00:11:48.353 --> 00:11:49.063
+And guard it.
+
+256
+00:11:49.967 --> 00:11:51.077
+Here's the guarded version.
+
+257
+00:11:52.047 --> 00:11:55.557
+If production is set, the preprocessor stops with an error;
+
+258
+00:11:56.487 --> 00:11:58.277
+otherwise the function returns the pointer.
+
+259
+00:11:59.247 --> 00:12:01.557
+Build the product with production set to one.
+
+260
+00:12:02.367 --> 00:12:04.197
+Nothing in the product calls this function.
+
+261
+00:12:05.087 --> 00:12:05.797
+Does the build succeed?
+
+262
+00:12:10.395 --> 00:12:10.545
+No.
+
+263
+00:12:11.355 --> 00:12:13.825
+The preprocessor runs before anything is compiled.
+
+264
+00:12:14.795 --> 00:12:18.145
+It reaches the #error line and stops the build.
+
+265
+00:12:18.582 --> 00:12:21.225
+The error fires just because the code is there.
+
+266
+00:12:21.595 --> 00:12:23.585
+So the back door can't ship by accident:
+
+267
+00:12:24.422 --> 00:12:26.785
+to build the product, you take the function out.
+
+268
+00:12:27.355 --> 00:12:30.465
+With production at zero, the development build goes through.
+
+269
+00:12:33.167 --> 00:12:35.477
+The low-level boxes have interfaces now.
+
+270
+00:12:36.207 --> 00:12:39.717
+What's left are the algorithm boxes, and you want those kept apart.
+
+271
+00:12:40.687 --> 00:12:42.397
+Model-view-controller does that.
+
+272
+00:12:42.847 --> 00:12:45.557
+The model is the data, the state and the logic:
+
+273
+00:12:46.367 --> 00:12:48.437
+often the algorithm that makes the product special.
+
+274
+00:12:49.247 --> 00:12:51.877
+In a music player, the song database and the codec.
+
+275
+00:12:52.767 --> 00:12:55.077
+The view is what goes in and comes out.
+
+276
+00:12:55.647 --> 00:12:58.997
+Here the user may be hardware: buttons and sensors in,
+
+277
+00:12:59.367 --> 00:13:00.197
+a screen out.
+
+278
+00:13:00.847 --> 00:13:02.197
+The controller is the glue.
+
+279
+00:13:02.847 --> 00:13:05.397
+It turns a button press into an event for the model.
+
+280
+00:13:06.047 --> 00:13:10.197
+The controller changes the display; the view reports what the user did.
+
+281
+00:13:10.767 --> 00:13:14.997
+The controller changes the model's state; the model reports errors back.
+
+282
+00:13:15.567 --> 00:13:17.797
+And the model tells the view when data changes,
+
+283
+00:13:18.527 --> 00:13:20.997
+while the view asks the model for data and state.
+
+284
+00:13:22.133 --> 00:13:25.083
+Everyone agrees model-view-controller has three parts.
+
+285
+00:13:26.053 --> 00:13:27.883
+That may be the only thing they agree on.
+
+286
+00:13:28.533 --> 00:13:29.723
+Here's the version just drawn.
+
+287
+00:13:30.533 --> 00:13:33.403
+In another, the model takes data only from the controller.
+
+288
+00:13:34.373 --> 00:13:36.563
+The view no longer asks the model directly.
+
+289
+00:13:37.413 --> 00:13:39.243
+In another, the controller is a translator,
+
+290
+00:13:40.093 --> 00:13:42.203
+and the view and the model never talk at all.
+
+291
+00:13:42.853 --> 00:13:46.443
+And some drop the controller entirely: a model-view pattern.
+
+292
+00:13:47.333 --> 00:13:48.763
+The name is like the word sanguine,
+
+293
+00:13:49.493 --> 00:13:51.803
+which can mean murderous, or cheerfully optimistic.
+
+294
+00:13:52.933 --> 00:13:54.843
+Either way, it's about someone's mood.
+
+295
+00:13:55.573 --> 00:13:58.763
+So when someone says MVC, read the arrows,
+
+296
+00:13:59.333 --> 00:13:59.803
+not the name.
+
+297
+00:14:00.867 --> 00:14:02.937
+Here's why this matters in embedded work.
+
+298
+00:14:03.747 --> 00:14:05.737
+On the device, the view is hardware:
+
+299
+00:14:06.627 --> 00:14:09.897
+the buttons, the display, the DAC that drives the speaker.
+
+300
+00:14:10.787 --> 00:14:13.017
+If the algorithm only ever talks to a view,
+
+301
+00:14:13.667 --> 00:14:15.177
+the view doesn't have to be the hardware.
+
+302
+00:14:16.067 --> 00:14:19.497
+On a PC, the same model can read its inputs from files,
+
+303
+00:14:20.027 --> 00:14:21.337
+and write its outputs to files.
+
+304
+00:14:22.147 --> 00:14:25.097
+Put every input and output of the algorithm behind a view,
+
+305
+00:14:25.707 --> 00:14:27.897
+and you can run the real algorithm on your desk.
+
+306
+00:14:30.433 --> 00:14:32.343
+Here's a sandbox for a music player.
+
+307
+00:14:32.993 --> 00:14:35.463
+In the middle, the model: a player class.
+
+308
+00:14:36.273 --> 00:14:39.383
+Set the audio ID, then play: read the audio,
+
+309
+00:14:39.953 --> 00:14:40.903
+and write it to the DAC.
+
+310
+00:14:42.033 --> 00:14:45.463
+The controller sends actions to the model and keeps a virtual system
+
+311
+00:14:45.713 --> 00:14:45.863
+time.
+
+312
+00:14:46.513 --> 00:14:48.743
+Play the song; the model reports back,
+
+313
+00:14:49.233 --> 00:14:49.703
+song complete.
+
+314
+00:14:50.593 --> 00:14:52.823
+The UI view reads a file of button presses,
+
+315
+00:14:53.553 --> 00:14:56.423
+passes them on, and writes what it would have shown into a
+
+316
+00:14:56.433 --> 00:14:57.463
+virtual display file.
+
+317
+00:14:58.113 --> 00:15:01.863
+The DAC view writes everything sent to the DAC into a file:
+
+318
+00:15:02.513 --> 00:15:02.743
+the bitstream.
+
+319
+00:15:03.633 --> 00:15:06.183
+And one dashed line splits the picture in two.
+
+320
+00:15:07.333 --> 00:15:09.803
+Now move this from the PC to the real player.
+
+321
+00:15:10.653 --> 00:15:14.363
+Which boxes get replaced, and which must stay exactly as they are?
+
+322
+00:15:18.644 --> 00:15:19.794
+Everything but the model.
+
+323
+00:15:20.324 --> 00:15:21.674
+The model is kept, unmodified.
+
+324
+00:15:22.804 --> 00:15:26.394
+The views, the controller and the files are sandbox-only code;
+
+325
+00:15:27.044 --> 00:15:30.874
+on the device, real buttons, a real display and a real DAC
+
+326
+00:15:31.444 --> 00:15:31.994
+take their place.
+
+327
+00:15:32.724 --> 00:15:36.314
+That's the point: the code you tested on the PC is the
+
+328
+00:15:36.364 --> 00:15:37.314
+code that ships.
+
+329
+00:15:37.711 --> 00:15:39.834
+And the parts you replace need strict interfaces.
+
+330
+00:15:41.467 --> 00:15:44.977
+To drive the sandbox, write an input file like a movie script:
+
+331
+00:15:45.627 --> 00:15:47.937
+a time, an action, any arguments.
+
+332
+00:15:48.747 --> 00:15:50.257
+At zero, power on.
+
+333
+00:15:51.067 --> 00:15:55.377
+The log shows the system starting: sandbox version one dot three dot
+
+334
+00:15:55.467 --> 00:15:55.617
+forty-five.
+
+335
+00:15:56.747 --> 00:15:59.537
+At one second, play, with no song loaded:
+
+336
+00:16:00.067 --> 00:16:00.657
+a minor error.
+
+337
+00:16:01.307 --> 00:16:04.337
+At two seconds, a search: four songs found,
+
+338
+00:16:04.827 --> 00:16:06.017
+one selected by its ID.
+
+339
+00:16:06.907 --> 00:16:10.817
+Half a second later, play: the controller loads the player for that
+
+340
+00:16:10.827 --> 00:16:10.977
+ID.
+
+341
+00:16:11.787 --> 00:16:14.977
+If the wrong song plays, print the song ID on every line.
+
+342
+00:16:15.627 --> 00:16:18.097
+And the same script gives the same run every time,
+
+343
+00:16:18.667 --> 00:16:20.577
+so rerun it after every small change.
+
+344
+00:16:21.867 --> 00:16:23.537
+The pattern works at any scale.
+
+345
+00:16:24.427 --> 00:16:26.737
+Say you only want to test the code that sends a song
+
+346
+00:16:26.907 --> 00:16:28.097
+from memory to the DAC.
+
+347
+00:16:29.227 --> 00:16:32.417
+Then the file name in and the bitstream out are the view,
+
+348
+00:16:32.947 --> 00:16:34.337
+and the conversion is the model.
+
+349
+00:16:35.067 --> 00:16:38.897
+The file handler is the controller, because that's what changes between PC
+
+350
+00:16:39.387 --> 00:16:39.697
+and device.
+
+351
+00:16:40.747 --> 00:16:42.817
+Some inputs need their own interface object,
+
+352
+00:16:43.347 --> 00:16:44.097
+or several files.
+
+353
+00:16:44.907 --> 00:16:48.937
+But a sandbox costs time, and a PC isn't the device:
+
+354
+00:16:49.547 --> 00:16:51.057
+an int may be a different width,
+
+355
+00:16:51.507 --> 00:16:53.057
+and the compiler may behave differently.
+
+356
+00:16:53.947 --> 00:16:55.937
+Hold off unless the algorithm is complex,
+
+357
+00:16:56.667 --> 00:16:58.017
+or the hardware is far away.
+
+358
+00:16:58.747 --> 00:17:00.257
+Building it now is a trade.
+
+359
+00:17:01.147 --> 00:17:03.617
+Being able to build one is a design question.
+
+360
+00:17:06.233 --> 00:17:09.023
+Now look again at the four standard sketches of a system.
+
+361
+00:17:09.993 --> 00:17:13.703
+Sketches are cheap: change them before you change a system's worth of
+
+362
+00:17:13.673 --> 00:17:13.823
+code.
+
+363
+00:17:14.713 --> 00:17:17.583
+The context diagram is a you-are-here map:
+
+364
+00:17:18.233 --> 00:17:18.783
+what are we building?
+
+365
+00:17:19.593 --> 00:17:21.263
+It helps when you're talking requirements.
+
+366
+00:17:22.073 --> 00:17:25.023
+The block diagram shows the pieces and what each is for.
+
+367
+00:17:25.753 --> 00:17:28.383
+Start with generic boxes; the chips will change.
+
+368
+00:17:29.193 --> 00:17:32.503
+The organigram asks who is bossing this component around.
+
+369
+00:17:33.113 --> 00:17:35.423
+It shows where subsystems fight over a resource,
+
+370
+00:17:36.073 --> 00:17:37.263
+and helps with weird bugs.
+
+371
+00:17:38.153 --> 00:17:40.463
+The layering diagram shows what can be hidden,
+
+372
+00:17:40.993 --> 00:17:42.703
+and when a module has grown too big.
+
+373
+00:17:43.513 --> 00:17:47.143
+Ask these questions now, while changing an answer costs an eraser.
+
+374
+00:17:48.333 --> 00:17:51.363
+Systems are made of subsystems, all the way down.
+
+375
+00:17:52.173 --> 00:17:54.563
+Don't cram everything into the top-level picture.
+
+376
+00:17:55.453 --> 00:17:58.083
+When one box gets crowded, give it its own page,
+
+377
+00:17:58.613 --> 00:18:00.963
+where it becomes a fresh block diagram of its own.
+
+378
+00:18:01.773 --> 00:18:05.443
+Designs don't stay still, and you don't need to update every diagram
+
+379
+00:18:05.853 --> 00:18:06.483
+with every change.
+
+380
+00:18:07.293 --> 00:18:08.323
+A few become documentation.
+
+381
+00:18:09.613 --> 00:18:12.643
+Most are for your own understanding, and for talking with the team.
+
+382
+00:18:13.613 --> 00:18:15.043
+And there are other ways to draw an architecture,
+
+383
+00:18:15.933 --> 00:18:19.123
+like the C-four model, or the four-plus-one view model.
+
+384
+00:18:21.667 --> 00:18:24.217
+So: one interface, any pipe.
+
+385
+00:18:24.947 --> 00:18:26.937
+Start every interface with an init.
+
+386
+00:18:27.587 --> 00:18:30.777
+A good one can run twice, and it initializes what it depends
+
+387
+00:18:31.147 --> 00:18:31.297
+on.
+
+388
+00:18:31.827 --> 00:18:34.617
+Requirements become one line of code: log,
+
+389
+00:18:35.107 --> 00:18:37.177
+with a subsystem, a level and a message.
+
+390
+00:18:37.907 --> 00:18:39.337
+The pipe underneath can change.
+
+391
+00:18:40.227 --> 00:18:42.857
+Hide state with static, and share it on purpose:
+
+392
+00:18:43.667 --> 00:18:46.697
+one structure, a singleton, or a guarded back door.
+
+393
+00:18:47.347 --> 00:18:49.257
+And keep the model, replace the rest.
+
+394
+00:18:49.987 --> 00:18:54.297
+Model-view-controller turns your product's algorithm into something you can run in a
+
+395
+00:18:54.547 --> 00:18:55.497
+sandbox, on a PC.
+
+396
+00:18:56.800 --> 00:18:58.710
+Here's a question worth being able to answer.
+
+397
+00:18:59.600 --> 00:19:02.630
+Pick an object in the room, say a conference phone,
+
+398
+00:19:03.200 --> 00:19:04.230
+and describe its architecture.
+
+399
+00:19:07.014 --> 00:19:09.004
+Start with what goes in and out.
+
+400
+00:19:09.734 --> 00:19:14.644
+The speaker and display are outputs; the buttons and microphone are inputs;
+
+401
+00:19:15.094 --> 00:19:16.684
+the cable is both.
+
+402
+00:19:17.174 --> 00:19:18.844
+Then ask how each piece works.
+
+403
+00:19:19.814 --> 00:19:21.644
+How does the power button reach the software?
+
+404
+00:19:22.614 --> 00:19:25.084
+A microphone means an analog-to-digital converter.
+
+405
+00:19:26.054 --> 00:19:30.044
+Drivers at the bottom, objects above, and notice what you could reuse
+
+406
+00:19:30.494 --> 00:19:31.604
+in the next phone.
+
+407
+00:19:31.974 --> 00:19:33.644
+Make up the details you don't know.
+
+408
+00:19:34.454 --> 00:19:35.964
+And draw it, even badly.
+
+409
+00:19:36.614 --> 00:19:37.964
+The drawing is the answer.
+

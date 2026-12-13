@@ -1,0 +1,1570 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.750
+Here's a board running your program: a loop,
+
+2
+00:00:03.320 --> 00:00:05.470
+going round and round, checking for work.
+
+3
+00:00:06.360 --> 00:00:09.070
+A chicken stands at a button wired to one of the pins.
+
+4
+00:00:09.960 --> 00:00:11.790
+Your code has no idea it exists.
+
+5
+00:00:12.840 --> 00:00:13.630
+The chicken presses.
+
+6
+00:00:14.520 --> 00:00:16.670
+A signal runs down the wire into the processor.
+
+7
+00:00:17.640 --> 00:00:19.710
+The processor stops your loop where it is,
+
+8
+00:00:20.280 --> 00:00:23.470
+marks its place, and jumps to a tiny piece of code that
+
+9
+00:00:23.480 --> 00:00:26.350
+sets one variable: the feed-chicken flag.
+
+10
+00:00:27.160 --> 00:00:28.190
+Then it jumps back.
+
+11
+00:00:28.920 --> 00:00:31.710
+On its next turn, your loop finds the flag set.
+
+12
+00:00:32.360 --> 00:00:33.950
+Your code never called anything.
+
+13
+00:00:34.840 --> 00:00:35.630
+That's an interrupt.
+
+14
+00:00:36.867 --> 00:00:37.977
+Interrupts have a reputation.
+
+15
+00:00:39.107 --> 00:00:42.137
+They swoop in from nowhere and change the flow of your code.
+
+16
+00:00:42.867 --> 00:00:44.697
+They can safely call only some functions,
+
+17
+00:00:45.507 --> 00:00:47.257
+usually not the ones you'd debug with.
+
+18
+00:00:47.827 --> 00:00:48.937
+They must be fast.
+
+19
+00:00:49.507 --> 00:00:50.857
+And their bugs are hard to find,
+
+20
+00:00:51.347 --> 00:00:54.697
+because they happen asynchronously, out of step with the rest of your
+
+21
+00:00:54.707 --> 00:00:54.857
+program.
+
+22
+00:00:55.827 --> 00:00:56.657
+But they aren't monsters.
+
+23
+00:00:57.667 --> 00:01:01.097
+Know what happens when one fires, and an interrupt becomes a useful
+
+24
+00:01:01.547 --> 00:01:01.977
+design tool.
+
+25
+00:01:02.707 --> 00:01:04.617
+So let's follow one, all the way round.
+
+26
+00:01:05.427 --> 00:01:07.977
+Save, look up, call, restore.
+
+27
+00:01:10.767 --> 00:01:11.637
+Three ideas first.
+
+28
+00:01:12.607 --> 00:01:14.957
+One: a register is an address.
+
+29
+00:01:15.647 --> 00:01:18.117
+Peripherals are controlled through registers in memory,
+
+30
+00:01:18.687 --> 00:01:23.637
+so REG |= hex zero-one sets bit zero,
+
+31
+00:01:24.167 --> 00:01:25.197
+and the hardware responds.
+
+32
+00:01:26.287 --> 00:01:30.117
+Two: a function pointer is a variable holding a function's address.
+
+33
+00:01:30.927 --> 00:01:33.637
+Here, handler holds the address of feed the chicken.
+
+34
+00:01:34.287 --> 00:01:36.757
+Call through it, and you call whatever it points at.
+
+35
+00:01:37.647 --> 00:01:39.237
+Three: the main loop.
+
+36
+00:01:39.807 --> 00:01:42.517
+Most embedded programs are one loop that never ends,
+
+37
+00:01:43.007 --> 00:01:44.597
+checking for work and doing it.
+
+38
+00:01:45.087 --> 00:01:47.077
+An interrupt is built from all three.
+
+39
+00:01:49.633 --> 00:01:52.103
+When an interrupt fires, five things happen.
+
+40
+00:01:52.913 --> 00:01:57.703
+One: an interrupt request, an IRQ, happens inside the processor.
+
+41
+00:01:58.753 --> 00:02:02.263
+Two: the processor saves its context: where it was,
+
+42
+00:02:02.633 --> 00:02:03.863
+and the registers it was using.
+
+43
+00:02:04.593 --> 00:02:07.063
+Three: it looks up which function to call,
+
+44
+00:02:07.433 --> 00:02:08.263
+in the vector table.
+
+45
+00:02:08.913 --> 00:02:12.263
+Four: it calls that function, the interrupt service routine,
+
+46
+00:02:12.753 --> 00:02:13.303
+or ISR.
+
+47
+00:02:14.433 --> 00:02:17.223
+Five: it restores the context and goes back,
+
+48
+00:02:17.633 --> 00:02:18.503
+as if nothing had happened.
+
+49
+00:02:19.393 --> 00:02:22.143
+Save, look up, call, restore.
+
+50
+00:02:22.833 --> 00:02:25.103
+The rest of this video takes them one at a time.
+
+51
+00:02:26.033 --> 00:02:28.183
+Each step has a little more to it.
+
+52
+00:02:28.833 --> 00:02:30.823
+The request can come from outside the chip,
+
+53
+00:02:31.233 --> 00:02:34.423
+like our button; from the software; or from a fault.
+
+54
+00:02:35.153 --> 00:02:38.263
+The context is a bookmark: where the processor was,
+
+55
+00:02:38.793 --> 00:02:39.743
+and what it was holding.
+
+56
+00:02:40.433 --> 00:02:42.663
+The vector table has one entry per interrupt,
+
+57
+00:02:43.313 --> 00:02:44.543
+saying where its handler lives.
+
+58
+00:02:45.233 --> 00:02:47.063
+The handler is a function you write:
+
+59
+00:02:47.593 --> 00:02:51.503
+an interrupt service routine, ISR, or interrupt handler.
+
+60
+00:02:52.113 --> 00:02:54.343
+Restoring is the save, run backwards.
+
+61
+00:02:55.313 --> 00:02:56.583
+Details vary by processor.
+
+62
+00:02:57.473 --> 00:03:01.583
+ATtiny parts are simpler, MSP four-thirties more involved.
+
+63
+00:03:02.433 --> 00:03:05.383
+Our example, an STM thirty-two F one-oh-three,
+
+64
+00:03:06.153 --> 00:03:06.743
+sits in the middle.
+
+65
+00:03:09.200 --> 00:03:11.270
+Step one: an interrupt request.
+
+66
+00:03:12.080 --> 00:03:13.030
+There are two kinds.
+
+67
+00:03:13.920 --> 00:03:17.590
+Most behave like small, urgent tasks: a timer ticks,
+
+68
+00:03:18.040 --> 00:03:20.030
+an input changes, a byte arrives.
+
+69
+00:03:20.800 --> 00:03:23.990
+The handler runs, and the main code carries on as though nothing
+
+70
+00:03:24.160 --> 00:03:24.310
+happened.
+
+71
+00:03:25.280 --> 00:03:28.230
+Others behave like exceptions: a memory error,
+
+72
+00:03:28.600 --> 00:03:30.950
+a divide by zero, an invalid instruction,
+
+73
+00:03:31.760 --> 00:03:34.550
+or a brownout, when the supply voltage is too low.
+
+74
+00:03:35.280 --> 00:03:36.390
+These never return.
+
+75
+00:03:37.200 --> 00:03:39.750
+The system loops forever, or resets.
+
+76
+00:03:41.120 --> 00:03:42.550
+Who switched interrupts on?
+
+77
+00:03:43.520 --> 00:03:44.070
+Usually you.
+
+78
+00:03:44.560 --> 00:03:46.950
+If not, the vendor's startup code did.
+
+79
+00:03:47.440 --> 00:03:49.910
+It runs before main, sets up the clocks,
+
+80
+00:03:50.080 --> 00:03:52.950
+and installs default handlers, usually for the faults.
+
+81
+00:03:53.933 --> 00:03:56.083
+Some interrupts can't be switched off.
+
+82
+00:03:56.653 --> 00:04:01.763
+A nonmaskable interrupt, an NMI, gets through even in your most critical
+
+83
+00:04:02.093 --> 00:04:02.243
+code.
+
+84
+00:04:03.173 --> 00:04:06.523
+Processor faults are one kind, and often one pin can be tied
+
+85
+00:04:06.653 --> 00:04:08.683
+to it, usually for an on button.
+
+86
+00:04:09.373 --> 00:04:10.883
+Interrupts also have priorities.
+
+87
+00:04:11.933 --> 00:04:14.723
+The chicken now has a button for when it spots a fox.
+
+88
+00:04:15.253 --> 00:04:17.163
+And a timer interrupt feeds the chicken.
+
+89
+00:04:18.013 --> 00:04:19.523
+Suppose both fire at once.
+
+90
+00:04:20.253 --> 00:04:21.123
+The fox wins.
+
+91
+00:04:21.613 --> 00:04:22.803
+Predators beat lunch.
+
+92
+00:04:23.693 --> 00:04:25.763
+Some processors fix the order by peripheral:
+
+93
+00:04:26.733 --> 00:04:28.883
+timer one, then two, then three.
+
+94
+00:04:29.653 --> 00:04:31.563
+Others let you set each priority yourself.
+
+95
+00:04:32.733 --> 00:04:35.443
+What if the fox fires while the feed handler is running?
+
+96
+00:04:36.333 --> 00:04:37.723
+The feed handler has started.
+
+97
+00:04:38.413 --> 00:04:42.723
+On some processors, a higher-priority interrupt can interrupt a running handler.
+
+98
+00:04:43.693 --> 00:04:46.483
+The fox handler drops on top and runs to the end,
+
+99
+00:04:46.893 --> 00:04:48.483
+and only then does feeding finish.
+
+100
+00:04:49.373 --> 00:04:50.643
+Those are nested interrupts.
+
+101
+00:04:51.533 --> 00:04:54.403
+Powerful, but usually more complexity than you need.
+
+102
+00:04:55.133 --> 00:04:57.123
+So unless nesting solves a clear problem,
+
+103
+00:04:57.733 --> 00:05:00.803
+the custom is to keep other interrupts off while a handler runs.
+
+104
+00:05:03.433 --> 00:05:06.703
+Step two: save the context, onto the stack.
+
+105
+00:05:07.593 --> 00:05:10.943
+Every program has a call stack, a set area of ram,
+
+106
+00:05:11.473 --> 00:05:13.183
+drawn with high addresses at the top.
+
+107
+00:05:13.673 --> 00:05:15.823
+The stack pointer marks the next free slot.
+
+108
+00:05:16.633 --> 00:05:18.863
+Call main, and a stack frame drops in:
+
+109
+00:05:19.353 --> 00:05:21.583
+locals, parameters, and the return address.
+
+110
+00:05:22.393 --> 00:05:23.423
+The pointer moves down.
+
+111
+00:05:24.233 --> 00:05:26.543
+Main calls FeedLoop: a second frame.
+
+112
+00:05:27.193 --> 00:05:31.183
+FeedLoop returns: its frame comes off, and the pointer moves back up.
+
+113
+00:05:31.753 --> 00:05:33.103
+Last in, first out.
+
+114
+00:05:33.673 --> 00:05:37.103
+Calls push, returns pop, and the stack grows down.
+
+115
+00:05:38.233 --> 00:05:41.823
+Below the stack sits other memory, like this global array.
+
+116
+00:05:42.473 --> 00:05:45.143
+Keep calling, and frames keep stacking down.
+
+117
+00:05:45.753 --> 00:05:48.263
+Too far, and the stack overwrites the array.
+
+118
+00:05:48.793 --> 00:05:52.303
+That's a stack overflow, and it shows up as bad data somewhere
+
+119
+00:05:52.633 --> 00:05:52.783
+else.
+
+120
+00:05:53.433 --> 00:05:54.623
+It can go the other way, too.
+
+121
+00:05:55.433 --> 00:05:56.823
+Write past the end of the array,
+
+122
+00:05:57.113 --> 00:05:58.623
+and you can corrupt a return address.
+
+123
+00:05:59.433 --> 00:06:01.503
+The function returns to a bogus address,
+
+124
+00:06:01.793 --> 00:06:02.703
+and the program crashes.
+
+125
+00:06:04.067 --> 00:06:05.097
+Back to the running loop.
+
+126
+00:06:05.747 --> 00:06:09.337
+The processor's program counter holds the address of the next instruction.
+
+127
+00:06:10.067 --> 00:06:11.377
+An interrupt request arrives.
+
+128
+00:06:12.147 --> 00:06:15.977
+Before anything else, the processor pushes its own frame onto the stack:
+
+129
+00:06:16.707 --> 00:06:19.337
+the program counter, and a handful of its registers,
+
+130
+00:06:19.827 --> 00:06:20.937
+its small working storage.
+
+131
+00:06:21.747 --> 00:06:22.377
+That's its bookmark.
+
+132
+00:06:23.347 --> 00:06:26.697
+Now the handler can use those registers without wrecking what the main
+
+133
+00:06:26.787 --> 00:06:27.577
+code was doing.
+
+134
+00:06:28.147 --> 00:06:30.137
+Where it was, and what it was holding:
+
+135
+00:06:30.707 --> 00:06:31.337
+that's the context.
+
+136
+00:06:32.733 --> 00:06:33.843
+Saving takes time.
+
+137
+00:06:34.733 --> 00:06:38.643
+From the request to your handler's first instruction is the interrupt latency:
+
+138
+00:06:39.533 --> 00:06:42.563
+a fixed cost, given in the user manual as a number of
+
+139
+00:06:42.573 --> 00:06:42.723
+cycles.
+
+140
+00:06:43.693 --> 00:06:44.643
+That's the best case.
+
+141
+00:06:45.373 --> 00:06:47.603
+If another handler is running with interrupts off,
+
+142
+00:06:48.093 --> 00:06:48.803
+the new one waits.
+
+143
+00:06:49.773 --> 00:06:53.043
+System latency is the worst case: interrupt latency,
+
+144
+00:06:53.693 --> 00:06:56.083
+plus the longest time interrupts are ever off.
+
+145
+00:06:56.733 --> 00:06:58.083
+So keep interrupts short.
+
+146
+00:06:58.973 --> 00:07:02.643
+To keep latency low, the processor saves as little as it can.
+
+147
+00:07:03.293 --> 00:07:05.523
+The compiler saves the rest your handler needs,
+
+148
+00:07:06.093 --> 00:07:07.203
+and that adds to it.
+
+149
+00:07:08.100 --> 00:07:09.130
+Put numbers on it.
+
+150
+00:07:09.620 --> 00:07:13.450
+A 30 megahertz processor runs thirty million cycles a second.
+
+151
+00:07:14.020 --> 00:07:18.290
+It's handling audio: 44,100 interrupts a second,
+
+152
+00:07:18.740 --> 00:07:20.330
+at 10 cycles just to get in.
+
+153
+00:07:20.980 --> 00:07:24.570
+That's 1.47 percent, before your handler does anything.
+
+154
+00:07:25.620 --> 00:07:29.450
+Now the handler: five short function calls at 10 cycles each,
+
+155
+00:07:29.900 --> 00:07:32.010
+and 275 cycles of work.
+
+156
+00:07:32.740 --> 00:07:34.930
+335 cycles per interrupt.
+
+157
+00:07:35.540 --> 00:07:37.770
+44,100 of those a second.
+
+158
+00:07:38.740 --> 00:07:40.930
+What share of the processor goes to the interrupt?
+
+159
+00:07:41.700 --> 00:07:44.810
+Five, twenty-five, fifty, or seventy-five percent?
+
+160
+00:07:49.243 --> 00:07:49.953
+About half.
+
+161
+00:07:50.603 --> 00:07:56.993
+44,100 times 335 is nearly 14.8 million cycles,
+
+162
+00:07:57.723 --> 00:08:00.033
+out of thirty million: 49 percent.
+
+163
+00:08:01.003 --> 00:08:03.553
+And for 335 cycles at a time,
+
+164
+00:08:04.083 --> 00:08:07.553
+about eleven microseconds, no other interrupt can start.
+
+165
+00:08:08.483 --> 00:08:10.513
+Short handlers, few function calls.
+
+166
+00:08:13.133 --> 00:08:15.203
+Step three: look up the handler.
+
+167
+00:08:16.013 --> 00:08:17.363
+Remember the function pointer.
+
+168
+00:08:18.173 --> 00:08:20.083
+Make a list of them, one per interrupt,
+
+169
+00:08:20.853 --> 00:08:22.323
+each pointing at its own handler.
+
+170
+00:08:23.213 --> 00:08:24.803
+That's the interrupt vector table.
+
+171
+00:08:25.533 --> 00:08:27.203
+It sits at a fixed place in memory,
+
+172
+00:08:27.653 --> 00:08:30.003
+and the processor looks in it to find what to call.
+
+173
+00:08:30.733 --> 00:08:34.563
+It's often written in assembly, but secretly it's an array of function
+
+174
+00:08:34.893 --> 00:08:35.043
+pointers.
+
+175
+00:08:35.933 --> 00:08:37.283
+You already know this data structure.
+
+176
+00:08:38.600 --> 00:08:39.790
+Who fills the table in?
+
+177
+00:08:40.360 --> 00:08:42.790
+The startup code, with placeholder handlers.
+
+178
+00:08:43.480 --> 00:08:46.270
+Every entry you haven't claimed points at the same default.
+
+179
+00:08:47.080 --> 00:08:50.110
+While debugging, make that default an infinite loop.
+
+180
+00:08:50.760 --> 00:08:53.150
+An unhandled interrupt stops the system dead,
+
+181
+00:08:53.640 --> 00:08:54.350
+and you'll notice.
+
+182
+00:08:54.920 --> 00:08:57.590
+In a shipped product, a frozen device is worse.
+
+183
+00:08:58.360 --> 00:09:01.350
+You might let unhandled interrupts simply return instead.
+
+184
+00:09:01.880 --> 00:09:04.590
+It's still a bug, but the customer sees a slight slowdown,
+
+185
+00:09:05.320 --> 00:09:05.710
+not a reboot.
+
+186
+00:09:06.933 --> 00:09:08.763
+How does your handler get into the table?
+
+187
+00:09:09.573 --> 00:09:12.323
+On the STM thirty-two, with the vendor's hal,
+
+188
+00:09:12.773 --> 00:09:15.123
+you name your function to match the table's entry:
+
+189
+00:09:15.853 --> 00:09:17.723
+tim two IRQ Handler.
+
+190
+00:09:18.613 --> 00:09:20.443
+The linker puts its address in that slot.
+
+191
+00:09:21.173 --> 00:09:23.243
+Same name, and the tools wire it up.
+
+192
+00:09:23.893 --> 00:09:26.363
+On other processors, you write the address in yourself.
+
+193
+00:09:27.333 --> 00:09:31.243
+Here, one line puts the timer handler's address into the interrupt controller's
+
+194
+00:09:31.893 --> 00:09:35.323
+Source Vector Register array, in the slot for timer channel one.
+
+195
+00:09:36.053 --> 00:09:37.483
+Do it when you initialize the interrupt,
+
+196
+00:09:38.333 --> 00:09:39.323
+before you enable it.
+
+197
+00:09:40.233 --> 00:09:43.183
+Here's the table in the STM thirty-two's startup code.
+
+198
+00:09:43.913 --> 00:09:46.383
+The attribute puts this array in a special section,
+
+199
+00:09:47.033 --> 00:09:51.063
+ISR vector, which the linker script places where the manual says the
+
+200
+00:09:51.033 --> 00:09:53.023
+table must be: address zero.
+
+201
+00:09:53.913 --> 00:09:55.903
+The array holds constant function pointers.
+
+202
+00:09:56.713 --> 00:09:58.503
+The first entry is the odd one out:
+
+203
+00:09:58.913 --> 00:10:00.103
+the initial stack pointer.
+
+204
+00:10:00.713 --> 00:10:03.983
+An address, not a function, so real code casts it.
+
+205
+00:10:04.633 --> 00:10:08.543
+Next, the reset vector: the code that runs at power-on and after
+
+206
+00:10:08.713 --> 00:10:09.343
+every reset.
+
+207
+00:10:09.993 --> 00:10:11.983
+Then the other faults, and further down,
+
+208
+00:10:12.233 --> 00:10:12.463
+the peripherals.
+
+209
+00:10:13.593 --> 00:10:15.303
+So even reset is an interrupt.
+
+210
+00:10:15.913 --> 00:10:18.223
+The processor powers up, reads entry one,
+
+211
+00:10:18.513 --> 00:10:19.223
+and jumps there.
+
+212
+00:10:20.167 --> 00:10:22.157
+How does the processor find the right entry?
+
+213
+00:10:23.127 --> 00:10:25.917
+Here's the table in code space, from address zero.
+
+214
+00:10:26.807 --> 00:10:30.157
+Each entry is one 32-bit address, four bytes.
+
+215
+00:10:30.967 --> 00:10:32.797
+Exceptions first, then the peripherals.
+
+216
+00:10:33.927 --> 00:10:35.677
+An interrupt arrives as just a number.
+
+217
+00:10:36.407 --> 00:10:37.677
+Timer three's is twenty.
+
+218
+00:10:38.487 --> 00:10:41.197
+Twenty entries of four bytes is eighty bytes in:
+
+219
+00:10:41.807 --> 00:10:42.397
+hex five-zero.
+
+220
+00:10:43.487 --> 00:10:46.797
+The processor reads that entry, and jumps to the timer three handler.
+
+221
+00:10:47.527 --> 00:10:48.717
+Multiply, and read.
+
+222
+00:10:49.607 --> 00:10:49.917
+Your turn.
+
+223
+00:10:50.567 --> 00:10:51.757
+Interrupt twenty-one arrives.
+
+224
+00:10:52.567 --> 00:10:54.237
+Which address does the processor read?
+
+225
+00:10:58.593 --> 00:11:02.103
+Twenty-one times four is eighty-four: hex five-four.
+
+226
+00:11:03.233 --> 00:11:04.583
+The UART zero handler.
+
+227
+00:11:07.267 --> 00:11:09.097
+Step four: call the handler.
+
+228
+00:11:10.067 --> 00:11:10.457
+Three rules.
+
+229
+00:11:11.267 --> 00:11:11.817
+Keep it short.
+
+230
+00:11:12.547 --> 00:11:15.537
+Every line can be time when no other interrupt runs.
+
+231
+00:11:16.147 --> 00:11:17.257
+Avoid function calls.
+
+232
+00:11:17.987 --> 00:11:21.497
+Each costs cycles, and each can hide more calls beneath it.
+
+233
+00:11:21.987 --> 00:11:23.977
+And never call a function that isn't reentrant,
+
+234
+00:11:24.747 --> 00:11:26.057
+like printf or malloc.
+
+235
+00:11:27.107 --> 00:11:29.977
+Reentrant means safe to call again while it's already running.
+
+236
+00:11:30.867 --> 00:11:32.217
+That third rule needs a picture.
+
+237
+00:11:33.433 --> 00:11:36.223
+Here's an everyday swap, using a global temporary,
+
+238
+00:11:37.033 --> 00:11:37.183
+t.
+
+239
+00:11:38.073 --> 00:11:40.463
+A handler calls swap on its own two variables.
+
+240
+00:11:41.513 --> 00:11:43.983
+And main calls swap on a and b:
+
+241
+00:11:44.553 --> 00:11:45.503
+five and seven.
+
+242
+00:11:46.473 --> 00:11:50.383
+Suppose an interrupt lands right here, in the middle of main's swap.
+
+243
+00:11:51.033 --> 00:11:54.063
+So far, t is five, and a is seven.
+
+244
+00:11:54.873 --> 00:11:55.743
+Then it freezes.
+
+245
+00:11:56.713 --> 00:11:59.183
+The handler swaps its own one and two.
+
+246
+00:11:59.913 --> 00:12:03.103
+When main's swap finishes, what are a and b?
+
+247
+00:12:07.235 --> 00:12:09.385
+The handler's swap sets t to one,
+
+248
+00:12:09.835 --> 00:12:11.065
+and its own result is right.
+
+249
+00:12:11.995 --> 00:12:14.985
+Back in main, the last line writes t into b.
+
+250
+00:12:15.635 --> 00:12:16.905
+But t is now one.
+
+251
+00:12:17.635 --> 00:12:19.785
+So a is seven, and b is one,
+
+252
+00:12:20.275 --> 00:12:21.145
+not five.
+
+253
+00:12:21.555 --> 00:12:22.105
+Nothing crashed.
+
+254
+00:12:22.835 --> 00:12:26.425
+One number is wrong, and only when the interrupt lands in exactly
+
+255
+00:12:26.835 --> 00:12:27.225
+that spot.
+
+256
+00:12:27.955 --> 00:12:30.025
+That's why interrupt bugs are hard to find.
+
+257
+00:12:31.333 --> 00:12:33.083
+So which functions aren't safe?
+
+258
+00:12:33.973 --> 00:12:37.243
+Anything using a static or global variable without protection.
+
+259
+00:12:38.213 --> 00:12:41.003
+Many C plus plus objects, with their private data.
+
+260
+00:12:41.733 --> 00:12:44.963
+And library calls like malloc, new, printf,
+
+261
+00:12:45.413 --> 00:12:46.123
+and any IO.
+
+262
+00:12:46.853 --> 00:12:48.763
+The saved context is a bare minimum,
+
+263
+00:12:49.413 --> 00:12:50.283
+not a clean slate.
+
+264
+00:12:51.093 --> 00:12:54.123
+Yet a global or two is exactly how a handler tells the
+
+265
+00:12:54.053 --> 00:12:55.243
+main code something happened.
+
+266
+00:12:56.053 --> 00:12:57.643
+Just protect what touches it.
+
+267
+00:12:58.053 --> 00:13:00.763
+And count on interrupts to occur at the worst time.
+
+268
+00:13:01.900 --> 00:13:04.530
+Here's the feed-the-chicken handler, for timer two.
+
+269
+00:13:05.180 --> 00:13:06.130
+It sets one flag.
+
+270
+00:13:06.940 --> 00:13:10.450
+The flag is volatile, because it changes outside the normal flow,
+
+271
+00:13:11.100 --> 00:13:13.170
+so the compiler reads it fresh every time.
+
+272
+00:13:13.900 --> 00:13:16.650
+The handler turns interrupts off and back on,
+
+273
+00:13:16.940 --> 00:13:17.570
+so nothing nests.
+
+274
+00:13:18.460 --> 00:13:22.370
+And it still needs one line: many processors want the handler to
+
+275
+00:13:22.420 --> 00:13:25.930
+acknowledge the timer's interrupt, or it fires again as soon as it
+
+276
+00:13:25.900 --> 00:13:26.050
+returns.
+
+277
+00:13:27.100 --> 00:13:29.410
+No debug message, no feeding in here.
+
+278
+00:13:30.300 --> 00:13:32.610
+The main loop sees the flag, clears it,
+
+279
+00:13:32.860 --> 00:13:33.490
+and runs the feeder.
+
+280
+00:13:34.220 --> 00:13:35.810
+The interrupt says it's time.
+
+281
+00:13:36.220 --> 00:13:37.810
+The main loop does the feeding.
+
+282
+00:13:40.033 --> 00:13:43.223
+Acknowledging often means reading or writing a status register,
+
+283
+00:13:44.033 --> 00:13:46.103
+and registers don't always act like variables.
+
+284
+00:13:47.153 --> 00:13:52.503
+A line like memoryReg |= hex zero-one hides three steps.
+
+285
+00:13:53.393 --> 00:13:57.543
+Read: the value, hex eight-zero, is copied into the processor.
+
+286
+00:13:58.593 --> 00:14:01.063
+Modify: bit two is set in the copy:
+
+287
+00:14:01.713 --> 00:14:02.103
+hex eight-four.
+
+288
+00:14:03.233 --> 00:14:06.863
+Now an interrupt slips in, and its handler sets bit zero in
+
+289
+00:14:06.833 --> 00:14:08.583
+the real register: hex eight-one.
+
+290
+00:14:09.713 --> 00:14:12.343
+Write: the copy goes back, hex eight-four,
+
+291
+00:14:13.113 --> 00:14:14.263
+and bit zero is lost.
+
+292
+00:14:15.153 --> 00:14:16.663
+Three steps, two gaps.
+
+293
+00:14:17.393 --> 00:14:20.663
+That's a race condition, so for registers that control interrupts,
+
+294
+00:14:21.393 --> 00:14:23.703
+the change has to be atomic: one instruction.
+
+295
+00:14:25.167 --> 00:14:27.877
+Hardware avoids the race with indirect registers:
+
+296
+00:14:28.487 --> 00:14:32.437
+a set register, a clear register, and between them the functional register,
+
+297
+00:14:33.247 --> 00:14:34.117
+holding hex eight-zero.
+
+298
+00:14:35.367 --> 00:14:38.757
+Write hex zero-four to set: bit two sets below,
+
+299
+00:14:39.407 --> 00:14:39.877
+hex eight-four.
+
+300
+00:14:40.847 --> 00:14:41.877
+Zero bits do nothing.
+
+301
+00:14:42.847 --> 00:14:46.037
+Write hex eight-zero to clear: bit seven clears,
+
+302
+00:14:46.767 --> 00:14:47.237
+hex zero-four.
+
+303
+00:14:48.367 --> 00:14:49.877
+One write, nothing to interrupt.
+
+304
+00:14:50.847 --> 00:14:54.517
+If a register is write-only, keep a shadow copy in ram and
+
+305
+00:14:54.607 --> 00:14:55.157
+write it whole.
+
+306
+00:14:55.887 --> 00:14:57.957
+And some registers clear when you read them.
+
+307
+00:14:58.447 --> 00:15:00.757
+Reading this status register gives hex zero-two,
+
+308
+00:15:01.607 --> 00:15:02.277
+and clears it.
+
+309
+00:15:02.687 --> 00:15:03.717
+Reading it is the acknowledgement.
+
+310
+00:15:04.767 --> 00:15:06.837
+Your manual says which registers do this.
+
+311
+00:15:07.900 --> 00:15:09.730
+One interrupt can have many causes.
+
+312
+00:15:10.780 --> 00:15:15.210
+Some processors have only one interrupt, because the machinery costs silicon and
+
+313
+00:15:15.260 --> 00:15:15.410
+power.
+
+314
+00:15:16.220 --> 00:15:19.090
+The handler reads a cause register, bit by bit.
+
+315
+00:15:19.740 --> 00:15:21.090
+Timer one, was it you?
+
+316
+00:15:21.660 --> 00:15:21.810
+No.
+
+317
+00:15:22.380 --> 00:15:22.850
+Timer two?
+
+318
+00:15:23.420 --> 00:15:24.770
+Don't stop at the first hit.
+
+319
+00:15:25.580 --> 00:15:28.530
+Two can be set at once, and you decide which to handle
+
+320
+00:15:28.620 --> 00:15:28.770
+first.
+
+321
+00:15:29.660 --> 00:15:32.370
+Bigger processors give each peripheral its own interrupt,
+
+322
+00:15:33.180 --> 00:15:35.250
+but timer three may serve several purposes,
+
+323
+00:15:36.060 --> 00:15:38.690
+so its handler checks timer three's status register.
+
+324
+00:15:39.420 --> 00:15:41.170
+Bit zero flags a counter update.
+
+325
+00:15:42.060 --> 00:15:45.970
+SPI is the same: sent, received, or error.
+
+326
+00:15:46.780 --> 00:15:50.210
+GPIO may share one interrupt per bank of pins.
+
+327
+00:15:52.900 --> 00:15:59.170
+On the STM thirty-two, disable IRQ and enable IRQ come from the
+
+328
+00:15:59.140 --> 00:16:01.530
+vendor's support code, one instruction each.
+
+329
+00:16:02.260 --> 00:16:04.970
+Flip the switch off, and incoming interrupts bounce.
+
+330
+00:16:05.700 --> 00:16:07.610
+Preventing nesting costs almost nothing.
+
+331
+00:16:08.500 --> 00:16:09.290
+Except the NMI.
+
+332
+00:16:10.580 --> 00:16:11.450
+It goes straight through.
+
+333
+00:16:12.260 --> 00:16:16.170
+The same switch protects critical sections: code touching shared data,
+
+334
+00:16:16.660 --> 00:16:18.010
+where an interrupt would cause a race.
+
+335
+00:16:18.740 --> 00:16:20.330
+Turn off all interrupts there.
+
+336
+00:16:21.060 --> 00:16:22.970
+Disabling just one has its own trap:
+
+337
+00:16:23.820 --> 00:16:24.330
+priority inversion.
+
+338
+00:16:25.700 --> 00:16:27.330
+Critical sections have a trap.
+
+339
+00:16:27.940 --> 00:16:31.210
+A handy helper turns interrupts off, does something critical,
+
+340
+00:16:31.860 --> 00:16:32.690
+and turns them on.
+
+341
+00:16:33.220 --> 00:16:36.450
+A critical function does the same, and calls the helper in the
+
+342
+00:16:36.420 --> 00:16:36.570
+middle.
+
+343
+00:16:37.140 --> 00:16:38.970
+The caller turns interrupts off.
+
+344
+00:16:39.540 --> 00:16:41.690
+It calls the helper, which turns them off again,
+
+345
+00:16:42.180 --> 00:16:43.290
+and does its critical things.
+
+346
+00:16:44.100 --> 00:16:46.330
+Then the helper turns interrupts back on,
+
+347
+00:16:46.660 --> 00:16:47.210
+and returns.
+
+348
+00:16:47.940 --> 00:16:50.050
+Now the caller's critical things run unprotected,
+
+349
+00:16:50.860 --> 00:16:52.730
+and an interrupt can walk right in.
+
+350
+00:16:53.300 --> 00:16:56.050
+Keep critical sections short, don't nest them,
+
+351
+00:16:56.420 --> 00:16:59.610
+and name functions so it's clear they turn interrupts off.
+
+352
+00:17:00.667 --> 00:17:03.057
+If your processor allows it, there's a fix:
+
+353
+00:17:04.187 --> 00:17:08.497
+disable returns the state it found, and enable puts that state back.
+
+354
+00:17:09.227 --> 00:17:12.257
+The caller disables, and gets back: they were on.
+
+355
+00:17:12.907 --> 00:17:15.857
+The helper disables, and gets back: they were off.
+
+356
+00:17:16.587 --> 00:17:18.897
+The helper finishes and restores off.
+
+357
+00:17:19.627 --> 00:17:20.177
+Nothing changes.
+
+358
+00:17:21.067 --> 00:17:23.537
+The caller does its critical things, still protected,
+
+359
+00:17:24.347 --> 00:17:25.457
+then restores on.
+
+360
+00:17:26.107 --> 00:17:27.137
+Put back what you found.
+
+361
+00:17:27.947 --> 00:17:28.897
+Can't do that on your processor?
+
+362
+00:17:29.707 --> 00:17:33.457
+Then don't nest, and name the functions that turn interrupts off.
+
+363
+00:17:35.833 --> 00:17:37.983
+Step five: restore the context.
+
+364
+00:17:39.033 --> 00:17:39.823
+The handler finishes.
+
+365
+00:17:40.713 --> 00:17:42.383
+The saved frame comes off the stack,
+
+366
+00:17:42.913 --> 00:17:45.903
+and the program counter and registers go back where they were.
+
+367
+00:17:46.633 --> 00:17:48.783
+Some compilers mark handlers with a keyword,
+
+368
+00:17:49.353 --> 00:17:52.863
+like interrupt, so their start and return get special treatment.
+
+369
+00:17:53.833 --> 00:17:56.783
+A handler has to undo what the processor did on the way
+
+370
+00:17:56.873 --> 00:17:57.023
+in.
+
+371
+00:17:57.753 --> 00:18:00.463
+The whole chain, once more: the chicken presses.
+
+372
+00:18:01.273 --> 00:18:01.423
+Request.
+
+373
+00:18:02.393 --> 00:18:02.543
+Save.
+
+374
+00:18:03.273 --> 00:18:06.063
+Look up: twenty times four, hex five-zero.
+
+375
+00:18:07.113 --> 00:18:08.703
+Call: the flag is set.
+
+376
+00:18:09.353 --> 00:18:09.503
+Restore.
+
+377
+00:18:10.473 --> 00:18:12.943
+The loop resumes where it stopped, sees the flag,
+
+378
+00:18:13.433 --> 00:18:14.143
+and feeds the chicken.
+
+379
+00:18:16.700 --> 00:18:19.170
+So, what happens when an interrupt fires.
+
+380
+00:18:20.140 --> 00:18:23.970
+The request: most interrupts come back, faults may not,
+
+381
+00:18:24.620 --> 00:18:28.210
+NMIs can't be switched off, and priority picks who goes first.
+
+382
+00:18:29.180 --> 00:18:32.610
+Save: the program counter and some registers go on the stack,
+
+383
+00:18:33.100 --> 00:18:34.290
+and latency adds up.
+
+384
+00:18:34.780 --> 00:18:35.810
+Keep handlers short.
+
+385
+00:18:36.620 --> 00:18:38.770
+Look up: an array of function pointers;
+
+386
+00:18:39.460 --> 00:18:41.330
+the number times four finds the entry.
+
+387
+00:18:42.140 --> 00:18:44.370
+Call: set a flag and get out,
+
+388
+00:18:44.860 --> 00:18:47.970
+nothing non-reentrant, acknowledge it, check every cause.
+
+389
+00:18:48.700 --> 00:18:50.610
+Restore, and put back what you found.
+
+390
+00:18:51.420 --> 00:18:52.530
+Interrupts aren't magic.
+
+391
+00:18:53.100 --> 00:18:54.730
+They're five steps you can name.
+
+392
+00:18:55.260 --> 00:18:58.690
+What's left is telling the processor which events should start them.
+

@@ -1,0 +1,1274 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:04.990
+Here's a small board: a microcontroller, an LED blinking on one pin,
+
+2
+00:00:05.480 --> 00:00:06.670
+and a push button on another.
+
+3
+00:00:07.480 --> 00:00:08.670
+Tap the button, once.
+
+4
+00:00:09.480 --> 00:00:12.870
+The code adds one to a counter on every rising edge of
+
+5
+00:00:12.840 --> 00:00:13.550
+the button's pin.
+
+6
+00:00:14.280 --> 00:00:16.430
+One tap, and the counter runs up to nine.
+
+7
+00:00:17.320 --> 00:00:18.030
+You pressed once.
+
+8
+00:00:18.760 --> 00:00:20.270
+The code counted nine presses.
+
+9
+00:00:21.160 --> 00:00:21.523
+What happened?
+
+10
+00:00:22.700 --> 00:00:24.370
+Put a scope on the button's pin,
+
+11
+00:00:24.740 --> 00:00:25.890
+and zoom in on that tap.
+
+12
+00:00:26.700 --> 00:00:29.090
+It isn't one clean step down and back up.
+
+13
+00:00:29.660 --> 00:00:32.290
+It chatters at both ends, as the contacts bounce.
+
+14
+00:00:33.260 --> 00:00:35.730
+Count the rising edges: five going down,
+
+15
+00:00:36.380 --> 00:00:37.650
+four more coming back up.
+
+16
+00:00:38.380 --> 00:00:38.530
+Nine.
+
+17
+00:00:39.340 --> 00:00:41.570
+You pressed once; the pin said nine.
+
+18
+00:00:42.540 --> 00:00:46.490
+Every mechanical button bounces, and software has to work out what the
+
+19
+00:00:46.460 --> 00:00:47.010
+person meant.
+
+20
+00:00:47.900 --> 00:00:49.650
+This video is about reading a button,
+
+21
+00:00:50.220 --> 00:00:53.010
+and then using it to choose which LED to drive.
+
+22
+00:00:55.467 --> 00:00:58.017
+First, the output side, in three pictures.
+
+23
+00:00:59.067 --> 00:01:00.817
+A pin is a bit in a register,
+
+24
+00:01:01.467 --> 00:01:02.817
+like P1OUT here.
+
+25
+00:01:03.467 --> 00:01:07.137
+P1OUT |= bit two sets bit two,
+
+26
+00:01:07.507 --> 00:01:08.417
+and the LED lights.
+
+27
+00:01:09.147 --> 00:01:12.497
+P1OUT &= not bit two clears it,
+
+28
+00:01:12.747 --> 00:01:14.017
+and the LED goes dark.
+
+29
+00:01:14.827 --> 00:01:18.097
+Which pin the LED uses lives in one header per board:
+
+30
+00:01:18.867 --> 00:01:21.377
+pin two on one board, pin three on the next.
+
+31
+00:01:22.027 --> 00:01:24.417
+And the rest of the code never touches a register:
+
+32
+00:01:25.067 --> 00:01:28.897
+main asks a facade to blink, and only the IO module talks
+
+33
+00:01:29.027 --> 00:01:29.657
+to the processor.
+
+34
+00:01:30.507 --> 00:01:31.537
+That was the output side.
+
+35
+00:01:32.307 --> 00:01:32.817
+Now the input.
+
+36
+00:01:35.433 --> 00:01:35.983
+Now the input.
+
+37
+00:01:36.953 --> 00:01:40.223
+Here's the chip, pins seven to twelve down its right side,
+
+38
+00:01:40.633 --> 00:01:42.223
+with the LED on pin ten.
+
+39
+00:01:42.953 --> 00:01:45.583
+The button, S-one, goes on pin nine:
+
+40
+00:01:46.233 --> 00:01:47.583
+port two, pin two.
+
+41
+00:01:48.153 --> 00:01:49.983
+Pressed, it connects the pin to ground.
+
+42
+00:01:50.713 --> 00:01:52.783
+Pin nine can also be an analog input,
+
+43
+00:01:53.273 --> 00:01:55.183
+so make sure it's set up as plain IO.
+
+44
+00:01:55.993 --> 00:01:58.223
+Released, nothing drives the pin at all.
+
+45
+00:01:58.793 --> 00:02:00.543
+That's what the internal pull-up is for:
+
+46
+00:02:01.033 --> 00:02:03.423
+a resistor inside the chip, up to the supply,
+
+47
+00:02:04.073 --> 00:02:05.663
+that holds an input pin at one.
+
+48
+00:02:06.313 --> 00:02:10.503
+Most chips also have pull-downs; then the switch goes to power instead.
+
+49
+00:02:11.033 --> 00:02:14.863
+And pull-ups draw a little current, so a low-power design turns off
+
+50
+00:02:14.873 --> 00:02:15.903
+the ones it doesn't need.
+
+51
+00:02:16.967 --> 00:02:18.717
+Setting the pin up takes three steps:
+
+52
+00:02:19.767 --> 00:02:21.197
+add it to the IO map header,
+
+53
+00:02:21.687 --> 00:02:24.157
+make it an input that no other peripheral is using,
+
+54
+00:02:24.927 --> 00:02:26.757
+and turn on a pull-up if it needs one.
+
+55
+00:02:27.367 --> 00:02:31.317
+Then a function to read it: IO get returns true if the
+
+56
+00:02:31.287 --> 00:02:33.197
+pin is high, false if it's low.
+
+57
+00:02:34.007 --> 00:02:35.317
+Now hold the button down.
+
+58
+00:02:35.927 --> 00:02:38.477
+What does IO get, port two, pin two,
+
+59
+00:02:38.807 --> 00:02:38.957
+return?
+
+60
+00:02:43.325 --> 00:02:43.475
+False.
+
+61
+00:02:44.325 --> 00:02:46.115
+The button ties the pin to ground,
+
+62
+00:02:46.525 --> 00:02:47.315
+so it reads low.
+
+63
+00:02:47.965 --> 00:02:49.315
+That's called active low.
+
+64
+00:02:50.533 --> 00:02:52.603
+IO get reports the level of the pin,
+
+65
+00:02:53.173 --> 00:02:55.323
+but the rest of the program wants to know what the person
+
+66
+00:02:55.653 --> 00:02:55.803
+did.
+
+67
+00:02:56.533 --> 00:03:00.283
+So put a facade on top: button init sets the pin up,
+
+68
+00:03:00.813 --> 00:03:03.963
+and button pressed returns true while the button is down,
+
+69
+00:03:04.453 --> 00:03:05.323
+by inverting the level.
+
+70
+00:03:06.053 --> 00:03:08.523
+Nobody else has to remember that pressed means zero.
+
+71
+00:03:09.493 --> 00:03:12.683
+Here's the architecture: main, the LED module,
+
+72
+00:03:13.413 --> 00:03:15.883
+the IO mapping header with one version per board,
+
+73
+00:03:16.533 --> 00:03:17.963
+and the pin handler over the processor.
+
+74
+00:03:19.093 --> 00:03:19.883
+Now add the button.
+
+75
+00:03:20.613 --> 00:03:23.083
+It uses the same mapping and the same pin handler.
+
+76
+00:03:23.733 --> 00:03:25.003
+That's what the layers were for.
+
+77
+00:03:27.400 --> 00:03:30.230
+First request: while the button is held down,
+
+78
+00:03:30.680 --> 00:03:31.310
+stop blinking.
+
+79
+00:03:32.600 --> 00:03:35.470
+The simplest main loop: if the button is pressed,
+
+80
+00:03:35.880 --> 00:03:38.830
+turn the LED off, otherwise toggle it,
+
+81
+00:03:39.320 --> 00:03:40.190
+then wait a while.
+
+82
+00:03:40.760 --> 00:03:43.070
+But the button is checked only once a lap.
+
+83
+00:03:43.720 --> 00:03:46.990
+Press just after a check, and the LED carries on until the
+
+84
+00:03:47.080 --> 00:03:49.630
+wait is over: up to one whole delay.
+
+85
+00:03:50.280 --> 00:03:51.870
+How much lag is too much?
+
+86
+00:03:52.520 --> 00:03:54.350
+Under fifty milliseconds feels snappy.
+
+87
+00:03:55.080 --> 00:03:56.830
+A hundred, people notice.
+
+88
+00:03:57.240 --> 00:03:59.710
+Two hundred and fifty, a quarter of a second,
+
+89
+00:04:00.040 --> 00:04:00.670
+feels sluggish.
+
+90
+00:04:01.900 --> 00:04:03.810
+Second try: check constantly.
+
+91
+00:04:04.860 --> 00:04:07.570
+If the button is pressed, turn the LED off;
+
+92
+00:04:08.500 --> 00:04:11.010
+otherwise, toggle only when enough time has passed.
+
+93
+00:04:12.220 --> 00:04:14.370
+Now a press is caught at the very next check,
+
+94
+00:04:14.820 --> 00:04:16.290
+and the LED goes off at once.
+
+95
+00:04:17.180 --> 00:04:19.330
+This continuous asking is called polling.
+
+96
+00:04:20.140 --> 00:04:21.810
+It's easy to read, top to bottom.
+
+97
+00:04:22.540 --> 00:04:25.890
+But the loop spends its life asking a question whose answer is
+
+98
+00:04:26.100 --> 00:04:27.250
+almost always no.
+
+99
+00:04:28.300 --> 00:04:31.490
+For the fastest response, let the button interrupt the program.
+
+100
+00:04:32.540 --> 00:04:35.410
+The main loop shrinks: if the button's not pressed,
+
+101
+00:04:36.180 --> 00:04:37.650
+toggle, wait, repeat.
+
+102
+00:04:38.300 --> 00:04:41.810
+When the button is pressed, the hardware pauses the loop and runs
+
+103
+00:04:41.900 --> 00:04:44.450
+a short function, an interrupt service routine,
+
+104
+00:04:45.060 --> 00:04:48.450
+or ISR, which turns the LED off at once.
+
+105
+00:04:49.180 --> 00:04:52.850
+But now the button code switches off the LED behind the main
+
+106
+00:04:53.020 --> 00:04:55.890
+loop's back: a hidden link between two modules.
+
+107
+00:04:56.860 --> 00:04:59.410
+Sometimes that's the price of being fast enough.
+
+108
+00:05:01.967 --> 00:05:05.077
+New request: each tap halves the blink delay,
+
+109
+00:05:05.647 --> 00:05:07.317
+and near zero it starts again.
+
+110
+00:05:08.127 --> 00:05:10.757
+Now the program needs each press and its release.
+
+111
+00:05:11.727 --> 00:05:14.437
+On an ideal button, the pin drops when you press,
+
+112
+00:05:15.007 --> 00:05:18.517
+stays low, here for fifty milliseconds, and comes back up.
+
+113
+00:05:19.247 --> 00:05:22.197
+With an active-low button, the falling edge is the press,
+
+114
+00:05:22.647 --> 00:05:24.197
+and the rising edge is the release.
+
+115
+00:05:24.927 --> 00:05:27.637
+Pins can interrupt on an edge, or on a level.
+
+116
+00:05:28.407 --> 00:05:31.797
+On the low level, you get interrupt after interrupt while the button
+
+117
+00:05:31.887 --> 00:05:32.397
+is held.
+
+118
+00:05:32.967 --> 00:05:35.157
+On the rising edge, you get exactly one,
+
+119
+00:05:35.607 --> 00:05:36.357
+when it's let go.
+
+120
+00:05:37.267 --> 00:05:39.257
+So the interrupt does almost nothing.
+
+121
+00:05:40.307 --> 00:05:43.977
+On a press, which with a rising-edge trigger means on release,
+
+122
+00:05:44.627 --> 00:05:48.057
+it sets one global: button pressed equals true.
+
+123
+00:05:48.947 --> 00:05:51.977
+The main loop does the rest: if the global is set,
+
+124
+00:05:52.387 --> 00:05:55.977
+change the delay, clear the global, and turn the LED off.
+
+125
+00:05:56.627 --> 00:05:58.737
+Then toggle the LED when it's time.
+
+126
+00:05:59.427 --> 00:06:01.417
+Between them sits one shared flag.
+
+127
+00:06:02.147 --> 00:06:05.497
+The interrupt writes it; the loop reads and clears it.
+
+128
+00:06:06.067 --> 00:06:09.497
+The interrupt raises a flag, and the main loop decides what it
+
+129
+00:06:09.507 --> 00:06:09.657
+means.
+
+130
+00:06:10.867 --> 00:06:12.697
+One catch, and it's a C catch.
+
+131
+00:06:13.667 --> 00:06:15.577
+Look at the loop through the compiler's eyes.
+
+132
+00:06:16.387 --> 00:06:18.057
+Nothing in the loop changes the flag,
+
+133
+00:06:18.787 --> 00:06:21.417
+so an optimizing compiler may read it once,
+
+134
+00:06:21.907 --> 00:06:24.697
+keep a copy in a register, and check that copy forever.
+
+135
+00:06:25.667 --> 00:06:27.417
+The interrupt sets the flag in memory,
+
+136
+00:06:27.987 --> 00:06:29.417
+but the loop never sees it.
+
+137
+00:06:29.987 --> 00:06:34.217
+The fix is the keyword volatile: something else can change this,
+
+138
+00:06:34.667 --> 00:06:36.457
+so every read must go to memory.
+
+139
+00:06:37.187 --> 00:06:40.217
+Every register, and every global shared with an interrupt,
+
+140
+00:06:40.587 --> 00:06:40.937
+gets it.
+
+141
+00:06:41.427 --> 00:06:44.217
+If code works unoptimized and fails optimized,
+
+142
+00:06:44.787 --> 00:06:45.817
+look for a missing volatile.
+
+143
+00:06:48.600 --> 00:06:51.870
+Making a pin interrupt is a separate job from making it an
+
+144
+00:06:52.120 --> 00:06:54.030
+input, so it gets its own functions.
+
+145
+00:06:55.080 --> 00:06:57.630
+Pins that never interrupt never pay for them.
+
+146
+00:06:58.200 --> 00:07:01.230
+There are three: configure interrupt, with a port,
+
+147
+00:07:01.600 --> 00:07:03.870
+a pin, a trigger type and a trigger state;
+
+148
+00:07:04.800 --> 00:07:06.270
+then enable, and disable.
+
+149
+00:07:07.320 --> 00:07:09.310
+The trigger type is edge or level.
+
+150
+00:07:10.040 --> 00:07:14.110
+An edge is rising or falling; a level is high or low.
+
+151
+00:07:14.840 --> 00:07:16.830
+For our button: edge, rising.
+
+152
+00:07:17.800 --> 00:07:21.150
+When it fires, some systems call a callback you hand over;
+
+153
+00:07:21.720 --> 00:07:23.790
+others call a function with a fixed name,
+
+154
+00:07:24.040 --> 00:07:24.830
+and you fill it in.
+
+155
+00:07:25.400 --> 00:07:28.430
+And interrupts may be per pin, or one per bank.
+
+156
+00:07:29.160 --> 00:07:32.510
+With one per bank, the handler must work out which pin fired,
+
+157
+00:07:33.160 --> 00:07:36.270
+so per-pin interrupts keep modules more loosely coupled.
+
+158
+00:07:38.800 --> 00:07:40.390
+Real buttons aren't that clean.
+
+159
+00:07:41.280 --> 00:07:43.030
+Here are three views of one press.
+
+160
+00:07:43.760 --> 00:07:47.990
+On top, the ideal: one clean step down and back up.
+
+161
+00:07:48.560 --> 00:07:51.710
+In the middle, what a bouncy button gives a digital input:
+
+162
+00:07:52.240 --> 00:07:55.350
+a burst of edges going down, and another coming back up.
+
+163
+00:07:56.080 --> 00:07:57.990
+At the bottom, the analog view.
+
+164
+00:07:58.640 --> 00:08:02.150
+The voltage sags slowly through a band between high and low,
+
+165
+00:08:02.640 --> 00:08:04.310
+and later climbs back through it.
+
+166
+00:08:04.880 --> 00:08:07.110
+In that band, the logic level is uncertain.
+
+167
+00:08:07.920 --> 00:08:10.470
+But a digital input must say one or zero,
+
+168
+00:08:11.120 --> 00:08:13.030
+so in the band each reading is a guess:
+
+169
+00:08:13.760 --> 00:08:17.990
+ones, then guesses, zeros, guesses, and ones again.
+
+170
+00:08:18.967 --> 00:08:21.757
+What if you interrupt on the rising edge of a bouncy button?
+
+171
+00:08:22.487 --> 00:08:25.997
+Every bounce has a rising edge, so one press fires the interrupt
+
+172
+00:08:26.407 --> 00:08:26.877
+nine times.
+
+173
+00:08:27.687 --> 00:08:31.237
+That's wasted cycles and phantom presses, and it can even make the
+
+174
+00:08:31.207 --> 00:08:31.917
+processor unstable.
+
+175
+00:08:33.047 --> 00:08:35.277
+So, back to polling, on purpose.
+
+176
+00:08:36.247 --> 00:08:37.357
+The fix is debouncing.
+
+177
+00:08:38.487 --> 00:08:40.077
+Sample the pin at a steady pace,
+
+178
+00:08:40.647 --> 00:08:42.397
+several times faster than you need to respond.
+
+179
+00:08:43.287 --> 00:08:45.317
+Only when enough samples in a row agree,
+
+180
+00:08:45.767 --> 00:08:46.837
+tell the rest of the system.
+
+181
+00:08:47.447 --> 00:08:49.837
+That takes three variables: the raw reading,
+
+182
+00:08:50.407 --> 00:08:52.357
+a counter, and the debounced value.
+
+183
+00:08:52.967 --> 00:08:57.277
+Switches have datasheets, and batches differ, so don't size this by trying
+
+184
+00:08:57.367 --> 00:08:57.757
+two buttons.
+
+185
+00:08:59.067 --> 00:09:00.657
+How long should debouncing take?
+
+186
+00:09:01.547 --> 00:09:02.257
+Think about typing.
+
+187
+00:09:03.227 --> 00:09:05.777
+A fast typist does a hundred and twenty words a minute,
+
+188
+00:09:06.347 --> 00:09:09.737
+five characters a word, and each key is down about half the
+
+189
+00:09:09.707 --> 00:09:09.857
+time.
+
+190
+00:09:10.747 --> 00:09:12.297
+How long is a key held down?
+
+191
+00:09:16.621 --> 00:09:20.691
+A hundred and twenty times five: six hundred keys a minute.
+
+192
+00:09:21.101 --> 00:09:23.411
+Divide by sixty: ten a second.
+
+193
+00:09:23.821 --> 00:09:26.051
+One key every hundred milliseconds.
+
+194
+00:09:26.621 --> 00:09:29.131
+Down for half of that: fifty milliseconds.
+
+195
+00:09:29.634 --> 00:09:32.051
+If your button can't see a fifty-millisecond press,
+
+196
+00:09:32.621 --> 00:09:34.051
+it can't keep up with a typist.
+
+197
+00:09:35.367 --> 00:09:36.317
+Now size it.
+
+198
+00:09:36.887 --> 00:09:39.597
+Say the switch rings for at most twelve and a half milliseconds,
+
+199
+00:09:40.447 --> 00:09:42.637
+and we must catch any press of fifty milliseconds.
+
+200
+00:09:43.847 --> 00:09:46.957
+That leaves thirty-seven and a half milliseconds of steady signal.
+
+201
+00:09:47.847 --> 00:09:51.197
+Sample every ten milliseconds: a hundred times a second.
+
+202
+00:09:52.087 --> 00:09:54.557
+A cautious plan is five samples in a row.
+
+203
+00:09:55.287 --> 00:09:59.277
+But five samples span forty milliseconds, and that doesn't fit in thirty-seven
+
+204
+00:09:59.607 --> 00:10:02.477
+and a half, so five can miss the shortest presses.
+
+205
+00:10:03.567 --> 00:10:05.757
+Three samples span twenty, which fits.
+
+206
+00:10:06.567 --> 00:10:08.717
+And the ringing can cover two samples at most,
+
+207
+00:10:09.167 --> 00:10:10.237
+so it can't fake three.
+
+208
+00:10:11.087 --> 00:10:14.397
+In the end, balance the cost of being wrong against the cost
+
+209
+00:10:14.567 --> 00:10:15.197
+of being slow.
+
+210
+00:10:16.333 --> 00:10:17.843
+Here's the counter, in pseudocode.
+
+211
+00:10:18.893 --> 00:10:21.923
+Each read compares the raw reading with the debounced value.
+
+212
+00:10:22.733 --> 00:10:24.723
+If they're the same, nothing is changing:
+
+213
+00:10:25.493 --> 00:10:27.923
+reset the counter to its start, five here.
+
+214
+00:10:28.493 --> 00:10:30.083
+If they differ, count down.
+
+215
+00:10:30.813 --> 00:10:34.163
+When the counter reaches zero, the new reading has held long enough:
+
+216
+00:10:34.853 --> 00:10:37.283
+copy it into the debounced value, and start again.
+
+217
+00:10:38.253 --> 00:10:39.763
+One more variable: changed.
+
+218
+00:10:40.653 --> 00:10:44.563
+As with the rising-edge interrupt, the change matters more than the state.
+
+219
+00:10:45.700 --> 00:10:46.410
+Let's run it.
+
+220
+00:10:46.900 --> 00:10:49.850
+The counter starts at five, debounced is one,
+
+221
+00:10:50.420 --> 00:10:54.090
+and nine samples arrive: one, zero, one,
+
+222
+00:10:54.500 --> 00:10:55.370
+then six zeros.
+
+223
+00:10:56.260 --> 00:10:58.730
+At which sample does debounced become zero?
+
+224
+00:11:03.254 --> 00:11:03.884
+Sample eight.
+
+225
+00:11:04.614 --> 00:11:06.884
+Sample two disagrees: four.
+
+226
+00:11:07.654 --> 00:11:10.764
+Sample three agrees again, so the counter goes back to five.
+
+227
+00:11:11.574 --> 00:11:15.804
+Then four, three, two, one, and at sample eight,
+
+228
+00:11:16.294 --> 00:11:19.724
+zero: debounced flips, and changed goes true.
+
+229
+00:11:20.454 --> 00:11:22.044
+That's the fifth zero in a row.
+
+230
+00:11:22.694 --> 00:11:24.444
+The glitch at sample two didn't count,
+
+231
+00:11:24.934 --> 00:11:26.684
+because sample three reset the counter.
+
+232
+00:11:27.900 --> 00:11:28.770
+And the main loop.
+
+233
+00:11:29.420 --> 00:11:31.210
+When it's time, read the button.
+
+234
+00:11:31.740 --> 00:11:33.650
+If it changed and it's no longer pressed,
+
+235
+00:11:34.300 --> 00:11:37.010
+clear changed and reset or halve the delay.
+
+236
+00:11:37.900 --> 00:11:39.890
+And when it's time, toggle the LED.
+
+237
+00:11:41.020 --> 00:11:44.210
+On the press, changed goes true, but the button is pressed,
+
+238
+00:11:44.660 --> 00:11:45.730
+so nothing happens yet.
+
+239
+00:11:46.380 --> 00:11:49.170
+On the release, it has changed and is no longer pressed:
+
+240
+00:11:49.860 --> 00:11:51.490
+clear the flag, and halve the delay.
+
+241
+00:11:52.380 --> 00:11:54.930
+The counter needn't be symmetric: quick on a press,
+
+242
+00:11:55.580 --> 00:11:56.370
+slow on a release.
+
+243
+00:11:57.020 --> 00:11:59.170
+And reading the button, or toggling the LED,
+
+244
+00:11:59.900 --> 00:12:01.010
+could each run from a timer.
+
+245
+00:12:01.820 --> 00:12:03.730
+Now one tap means one tap.
+
+246
+00:12:06.200 --> 00:12:09.870
+Next request: several LEDs on different pins,
+
+247
+00:12:10.480 --> 00:12:11.950
+and the button cycles through them.
+
+248
+00:12:12.520 --> 00:12:15.630
+Blue, then red, then yellow, then back to blue.
+
+249
+00:12:16.360 --> 00:12:18.350
+The main loop could choose every time round:
+
+250
+00:12:19.040 --> 00:12:20.430
+if the count of presses is zero,
+
+251
+00:12:21.000 --> 00:12:23.950
+toggle blue; if one, red; if two,
+
+252
+00:12:24.360 --> 00:12:24.510
+yellow.
+
+253
+00:12:25.240 --> 00:12:28.510
+But that needs three LED modules, which is a lot of copied
+
+254
+00:12:28.760 --> 00:12:32.830
+code, or one toggle that looks up the colour's pin on every
+
+255
+00:12:33.000 --> 00:12:35.790
+single blink, which costs cycles every time.
+
+256
+00:12:36.933 --> 00:12:38.363
+Better: choose once.
+
+257
+00:12:39.333 --> 00:12:42.843
+When the button is released, change a variable that says which LED
+
+258
+00:12:43.253 --> 00:12:43.563
+is current.
+
+259
+00:12:44.373 --> 00:12:46.683
+The toggle doesn't care which LED it is.
+
+260
+00:12:47.333 --> 00:12:50.363
+The tap writes the variable; the toggle reads it.
+
+261
+00:12:50.933 --> 00:12:53.083
+That's a state variable: a little ram,
+
+262
+00:12:53.533 --> 00:12:55.803
+traded for fewer cycles and a simpler toggle.
+
+263
+00:12:56.613 --> 00:12:59.323
+The catch is that the line that sets it can be far
+
+264
+00:12:59.413 --> 00:13:02.603
+from the line that uses it, and whoever fixes the next bug
+
+265
+00:13:02.933 --> 00:13:04.003
+has to connect the two.
+
+266
+00:13:04.693 --> 00:13:05.323
+Comment it.
+
+267
+00:13:07.633 --> 00:13:10.103
+Dependency injection goes one step further.
+
+268
+00:13:10.993 --> 00:13:13.943
+Until now, the pin was built into the LED code,
+
+269
+00:13:14.513 --> 00:13:16.663
+so changing it meant changing that code,
+
+270
+00:13:17.033 --> 00:13:17.783
+or at least recompiling.
+
+271
+00:13:19.073 --> 00:13:20.423
+Now take the pin out.
+
+272
+00:13:21.153 --> 00:13:23.223
+The LED module gets a socket instead:
+
+273
+00:13:24.113 --> 00:13:26.743
+when it's initialized, it's handed an IO handler.
+
+274
+00:13:27.553 --> 00:13:30.343
+The handlers live outside it, one per LED.
+
+275
+00:13:31.313 --> 00:13:33.543
+Each knows which pin to drive, and how.
+
+276
+00:13:34.273 --> 00:13:37.223
+The LED module only knows how to call the one it was
+
+277
+00:13:37.233 --> 00:13:37.383
+given.
+
+278
+00:13:38.193 --> 00:13:40.383
+Main picks a handler and plugs it in.
+
+279
+00:13:40.913 --> 00:13:43.143
+Each tap, main swaps in the next one,
+
+280
+00:13:43.473 --> 00:13:44.823
+and a different LED blinks.
+
+281
+00:13:45.633 --> 00:13:46.983
+The choice is made at runtime.
+
+282
+00:13:48.367 --> 00:13:49.957
+Think of a car and its engine.
+
+283
+00:13:50.767 --> 00:13:53.397
+The car needs an engine, but it doesn't choose one.
+
+284
+00:13:53.967 --> 00:13:56.837
+The manufacturer installs one: eight hundred horsepower,
+
+285
+00:13:57.487 --> 00:13:59.557
+or twenty, and the car works with either.
+
+286
+00:14:00.127 --> 00:14:00.957
+And off it goes.
+
+287
+00:14:01.887 --> 00:14:05.797
+The LED code is the car, the IO pin handler is the
+
+288
+00:14:05.807 --> 00:14:10.277
+engine, and main is the manufacturer, installing the pin at runtime instead
+
+289
+00:14:10.487 --> 00:14:12.197
+of hard-coding it at compile time.
+
+290
+00:14:13.267 --> 00:14:14.697
+Here's a sketch of that in C.
+
+291
+00:14:15.507 --> 00:14:17.577
+A handler is a pointer to a function.
+
+292
+00:14:18.467 --> 00:14:21.217
+The LED module keeps one, set at initialization,
+
+293
+00:14:22.227 --> 00:14:23.737
+and blinking just calls it.
+
+294
+00:14:24.307 --> 00:14:26.857
+The LED code never learns which pin it drives,
+
+295
+00:14:27.507 --> 00:14:30.457
+and main can hand it a different handler whenever the button says
+
+296
+00:14:30.667 --> 00:14:30.817
+so.
+
+297
+00:14:31.427 --> 00:14:35.337
+In an object-oriented language, you'd pass a new handler object on each
+
+298
+00:14:35.427 --> 00:14:35.577
+press.
+
+299
+00:14:36.387 --> 00:14:39.257
+But that choice lives somewhere: these are variables,
+
+300
+00:14:39.787 --> 00:14:41.257
+costing ram and adding clutter.
+
+301
+00:14:42.067 --> 00:14:44.817
+Flexibility is paid for in ram and indirection,
+
+302
+00:14:45.747 --> 00:14:47.177
+the same trade as the state variable,
+
+303
+00:14:47.827 --> 00:14:48.377
+made on purpose.
+
+304
+00:14:51.000 --> 00:14:52.510
+So, reading a button.
+
+305
+00:14:53.400 --> 00:14:55.230
+An input is a register bit too:
+
+306
+00:14:55.960 --> 00:14:58.830
+a pull-up holds it high, the button pulls it low,
+
+307
+00:14:59.440 --> 00:15:01.470
+and a facade turns the level into pressed.
+
+308
+00:15:02.440 --> 00:15:05.310
+Polling is simple to read; an interrupt is faster,
+
+309
+00:15:05.800 --> 00:15:06.590
+but couples modules.
+
+310
+00:15:07.560 --> 00:15:09.310
+Keep the interrupt to a volatile flag,
+
+311
+00:15:09.960 --> 00:15:10.870
+on the edge you mean.
+
+312
+00:15:11.560 --> 00:15:15.870
+Every button bounces: sample steadily, count samples that agree,
+
+313
+00:15:16.480 --> 00:15:20.110
+then change the debounced value, sized from the ringing and the shortest
+
+314
+00:15:20.440 --> 00:15:20.590
+press.
+
+315
+00:15:21.320 --> 00:15:25.310
+And choose once: a state variable, or an injected pin handler.
+
+316
+00:15:26.280 --> 00:15:29.870
+One last thing: the main loop still counts its own time between
+
+317
+00:15:30.120 --> 00:15:30.270
+blinks.
+
+318
+00:15:31.000 --> 00:15:33.470
+A hardware timer can keep that time for it.
+
