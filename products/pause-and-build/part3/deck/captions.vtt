@@ -1,0 +1,1150 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:04.910
+Three problems about what happens when one piece of code calls another:
+
+2
+00:00:04.840 --> 00:00:08.190
+what gets handed over, where the new storage goes,
+
+3
+00:00:08.120 --> 00:00:11.630
+and how every name still finds its own cell.
+
+4
+00:00:11.560 --> 00:00:14.750
+For each question you'll get four seconds of quiet.
+
+5
+00:00:14.680 --> 00:00:17.630
+That's your cue to pause the video and work it out.
+
+6
+00:00:17.560 --> 00:00:19.790
+Then we'll build the answer together.
+
+7
+00:00:21.700 --> 00:00:23.210
+First, the rules.
+
+8
+00:00:23.380 --> 00:00:26.650
+The formal is the name in the declaration;
+
+9
+00:00:26.540 --> 00:00:29.610
+the actual is the expression in the call.
+
+10
+00:00:29.540 --> 00:00:34.090
+By value, the actual's value is copied into a fresh local cell,
+
+11
+00:00:34.060 --> 00:00:36.410
+and only the copy changes.
+
+12
+00:00:36.340 --> 00:00:40.250
+By reference, the formal names the actual's own cell,
+
+13
+00:00:40.140 --> 00:00:42.810
+the one it denotes when the call is made.
+
+14
+00:00:42.740 --> 00:00:45.690
+By value-result, the value is copied in,
+
+15
+00:00:45.580 --> 00:00:49.530
+and the actual's location is worked out at the call and remembered;
+
+16
+00:00:49.460 --> 00:00:53.610
+when the procedure returns, the formal's final value is copied back out
+
+17
+00:00:53.500 --> 00:00:55.210
+to that location.
+
+18
+00:00:55.140 --> 00:00:58.810
+By name, the formal stands for the actual's text,
+
+19
+00:00:58.740 --> 00:01:02.490
+and that text is evaluated again, in the caller's surroundings,
+
+20
+00:01:02.500 --> 00:01:04.410
+every time the formal is used.
+
+21
+00:01:04.900 --> 00:01:05.930
+Problem one.
+
+22
+00:01:06.420 --> 00:01:10.810
+Write a single program fragment that gives four different results:
+
+23
+00:01:10.740 --> 00:01:17.130
+one each under call-by-value, call-by-reference, call-by-value-result and call-by-name.
+
+24
+00:01:17.540 --> 00:01:19.690
+Then explain how it tells them apart.
+
+25
+00:01:20.100 --> 00:01:22.090
+Pause the video and try it.
+
+26
+00:01:26.567 --> 00:01:28.557
+Three things make it work.
+
+27
+00:01:28.727 --> 00:01:32.157
+First, the procedure assigns to its formal;
+
+28
+00:01:32.167 --> 00:01:35.197
+without that, value looks like everything else.
+
+29
+00:01:35.447 --> 00:01:39.357
+Second, it also changes the actual's cell directly,
+
+30
+00:01:39.287 --> 00:01:41.837
+through the global name a[1].
+
+31
+00:01:42.007 --> 00:01:44.797
+Reference sees that change and adds to it;
+
+32
+00:01:44.727 --> 00:01:47.717
+value-result's copy-out will write over it.
+
+33
+00:01:48.007 --> 00:01:51.197
+Third, the actual is a[i],
+
+34
+00:01:51.087 --> 00:01:54.557
+and the procedure changes i before it touches x.
+
+35
+00:01:54.727 --> 00:01:58.477
+Name will look the location up again and find a[2],
+
+36
+00:01:58.447 --> 00:02:02.277
+while reference and value-result fixed a[1] at the call.
+
+37
+00:02:02.487 --> 00:02:03.917
+Here is the fragment.
+
+38
+00:02:04.433 --> 00:02:07.423
+By value, x is a private ten.
+
+39
+00:02:07.553 --> 00:02:10.903
+The procedure sets the real a[1] to five,
+
+40
+00:02:10.833 --> 00:02:14.343
+bumps its copy to eleven, and throws the copy away:
+
+41
+00:02:14.393 --> 00:02:15.943
+five, twenty.
+
+42
+00:02:15.873 --> 00:02:19.143
+By reference, x is a[1] itself;
+
+43
+00:02:19.073 --> 00:02:22.983
+it becomes five, then six: six, twenty.
+
+44
+00:02:22.913 --> 00:02:26.023
+By value-result, x starts as a copy,
+
+45
+00:02:26.033 --> 00:02:29.383
+ten, and the location a[1] is remembered.
+
+46
+00:02:29.273 --> 00:02:32.823
+The procedure stores five there, bumps x to eleven,
+
+47
+00:02:32.753 --> 00:02:35.303
+and on return the eleven is copied out,
+
+48
+00:02:35.233 --> 00:02:38.183
+over the five: eleven, twenty.
+
+49
+00:02:38.113 --> 00:02:41.463
+By name, x means the text a[i],
+
+50
+00:02:41.353 --> 00:02:44.263
+and by the time it's used, i is two:
+
+51
+00:02:44.193 --> 00:02:47.623
+a[2] goes to twenty-one, and a[1] keeps the
+
+52
+00:02:47.673 --> 00:02:50.263
+five: five, twenty-one.
+
+53
+00:02:50.233 --> 00:02:52.783
+Four methods, four different arrays.
+
+54
+00:02:52.913 --> 00:02:56.743
+Value copies a value; reference shares the cell;
+
+55
+00:02:56.673 --> 00:03:00.983
+value-result copies in and back out to where the actual was;
+
+56
+00:03:00.913 --> 00:03:04.263
+name looks the actual up again at every use.
+
+57
+00:03:06.167 --> 00:03:07.837
+Next, the machinery.
+
+58
+00:03:08.247 --> 00:03:10.637
+Every call gets an activation record.
+
+59
+00:03:10.887 --> 00:03:13.437
+It holds a slot for the function's result,
+
+60
+00:03:13.367 --> 00:03:17.037
+two links, saved state such as the return address,
+
+61
+00:03:16.967 --> 00:03:19.197
+then the parameters and the locals.
+
+62
+00:03:19.287 --> 00:03:22.157
+The control link points to the caller's record;
+
+63
+00:03:22.087 --> 00:03:24.397
+it's how a return finds its way back.
+
+64
+00:03:24.487 --> 00:03:28.077
+The access link points to the most recent record of the procedure
+
+65
+00:03:28.007 --> 00:03:30.877
+that encloses this one in the program text;
+
+66
+00:03:30.807 --> 00:03:33.997
+it's how the code reaches variables that aren't its own.
+
+67
+00:03:34.087 --> 00:03:37.757
+And the run-time system keeps two pointers into the stack:
+
+68
+00:03:37.687 --> 00:03:40.477
+the frame pointer, at the record that's running,
+
+69
+00:03:40.367 --> 00:03:43.277
+and the stack top, where the next record will go.
+
+70
+00:03:43.767 --> 00:03:45.357
+Three counting rules.
+
+71
+00:03:45.847 --> 00:03:49.197
+Nesting depth: the main program is one,
+
+72
+00:03:49.127 --> 00:03:53.197
+and each procedure is one deeper than the procedure it's declared in.
+
+73
+00:03:53.367 --> 00:03:57.677
+A variable's address is a pair the compiler works out in advance:
+
+74
+00:03:57.567 --> 00:04:00.557
+how many access links to follow, which is the depth of the
+
+75
+00:04:00.487 --> 00:04:03.197
+use minus the depth of the declaration,
+
+76
+00:04:03.127 --> 00:04:06.397
+and then which slot to read in the record it reaches.
+
+77
+00:04:06.567 --> 00:04:09.037
+To set up a new record's access link,
+
+78
+00:04:09.047 --> 00:04:11.837
+start at the caller and follow the caller's depth,
+
+79
+00:04:11.767 --> 00:04:14.877
+minus the callee's depth, plus one, links.
+
+80
+00:04:15.367 --> 00:04:18.317
+Zero means: link to the caller itself.
+
+81
+00:04:18.727 --> 00:04:21.757
+And on return, the result stays in its slot,
+
+82
+00:04:21.687 --> 00:04:24.477
+the frame pointer goes back along the control link,
+
+83
+00:04:24.407 --> 00:04:28.077
+the stack top drops back, and the access link is simply thrown
+
+84
+00:04:28.007 --> 00:04:29.437
+away with the record.
+
+85
+00:04:29.933 --> 00:04:31.283
+Problem two.
+
+86
+00:04:31.453 --> 00:04:34.843
+Here's a program with procedures nested four deep.
+
+87
+00:04:34.973 --> 00:04:39.923
+The main program, M, contains P, P contains Q,
+
+88
+00:04:39.853 --> 00:04:41.363
+Q contains R.
+
+89
+00:04:41.853 --> 00:04:46.003
+The main program declares x; P declares w,
+
+90
+00:04:45.933 --> 00:04:49.443
+y and z; and Q declares its own x.
+
+91
+00:04:49.853 --> 00:04:54.683
+P, Q and R return values, so z := P means:
+
+92
+00:04:54.733 --> 00:04:57.123
+call P, and store what it returns.
+
+93
+00:04:57.453 --> 00:04:59.243
+Scope is lexical.
+
+94
+00:04:59.453 --> 00:05:02.763
+Before anything runs, the compiler has work to do.
+
+95
+00:05:02.893 --> 00:05:06.963
+For each of the four assignments, which declaration does the variable refer
+
+96
+00:05:06.893 --> 00:05:09.843
+to, and what address pair goes into the code?
+
+97
+00:05:09.933 --> 00:05:12.963
+And for each call, how many links will it follow to set
+
+98
+00:05:12.893 --> 00:05:14.603
+up the new access link?
+
+99
+00:05:14.813 --> 00:05:15.763
+Your turn.
+
+100
+00:05:20.200 --> 00:05:24.350
+Depths first: M is one, P two,
+
+101
+00:05:24.280 --> 00:05:26.430
+Q three, R four.
+
+102
+00:05:26.840 --> 00:05:28.830
+The x in P is the trap.
+
+103
+00:05:29.080 --> 00:05:32.910
+It is not Q's x: that one is declared inside Q,
+
+104
+00:05:32.840 --> 00:05:34.910
+so only Q and R can see it.
+
+105
+00:05:35.240 --> 00:05:37.230
+P has no x of its own,
+
+106
+00:05:37.160 --> 00:05:40.030
+so its x is M's, one level out:
+
+107
+00:05:39.960 --> 00:05:41.870
+one hop, slot zero.
+
+108
+00:05:42.040 --> 00:05:44.950
+W is P's own: zero hops.
+
+109
+00:05:45.080 --> 00:05:47.550
+The y in Q is P's y,
+
+110
+00:05:47.480 --> 00:05:49.230
+one hop out, slot one.
+
+111
+00:05:49.560 --> 00:05:52.030
+The z in R is P's z,
+
+112
+00:05:51.960 --> 00:05:54.230
+two hops out, slot two.
+
+113
+00:05:54.520 --> 00:05:57.950
+For the calls: Q is declared inside P,
+
+114
+00:05:57.880 --> 00:06:01.870
+and R inside Q, so those calls follow zero links;
+
+115
+00:06:01.880 --> 00:06:04.670
+each new record links straight to its caller.
+
+116
+00:06:04.600 --> 00:06:06.990
+But P is declared in M.
+
+117
+00:06:07.080 --> 00:06:09.550
+From R, at depth four, calling P,
+
+118
+00:06:09.480 --> 00:06:13.270
+at depth two, means four minus two plus one:
+
+119
+00:06:13.240 --> 00:06:15.230
+three links, up to M.
+
+120
+00:06:15.120 --> 00:06:18.150
+The compiler settles every name before the run:
+
+121
+00:06:18.040 --> 00:06:21.310
+a hop count and a slot, both from the program text.
+
+122
+00:06:21.800 --> 00:06:22.670
+Part two.
+
+123
+00:06:22.600 --> 00:06:24.510
+Main has called P.
+
+124
+00:06:24.440 --> 00:06:29.070
+In this first activation of P, trace x := Q,
+
+125
+00:06:29.000 --> 00:06:30.670
+then w := Q.
+
+126
+00:06:31.080 --> 00:06:34.910
+What happens at each call, what happens at each return,
+
+127
+00:06:34.840 --> 00:06:37.710
+and how is each variable's cell found?
+
+128
+00:06:37.680 --> 00:06:38.430
+Try it.
+
+129
+00:06:42.867 --> 00:06:44.857
+The call x := Q.
+
+130
+00:06:45.347 --> 00:06:49.097
+P1 reserves room at the top of the stack for Q's result,
+
+131
+00:06:49.067 --> 00:06:51.257
+its two links, and its saved state.
+
+132
+00:06:51.667 --> 00:06:53.977
+The control link is set to P1,
+
+133
+00:06:53.987 --> 00:06:55.737
+because P1 is the caller.
+
+134
+00:06:56.147 --> 00:06:59.817
+The access link: two, minus three, plus one,
+
+135
+00:06:59.747 --> 00:07:03.017
+is zero links, so it's P1 itself;
+
+136
+00:07:02.947 --> 00:07:07.737
+Q is declared inside P, so P1 is exactly the record Q
+
+137
+00:07:07.707 --> 00:07:08.857
+needs to see.
+
+138
+00:07:09.107 --> 00:07:12.697
+The return address is saved, the frame pointer moves to the new
+
+139
+00:07:12.627 --> 00:07:16.697
+record, Q1, and Q1 makes room for its locals:
+
+140
+00:07:16.627 --> 00:07:19.497
+its own x, which is nothing to do with M's.
+
+141
+00:07:19.667 --> 00:07:24.137
+Then Q1's body runs, and that's where the next three parts happen.
+
+142
+00:07:24.633 --> 00:07:29.343
+When Q1 finally finishes, after everything in the next three parts,
+
+143
+00:07:29.273 --> 00:07:31.783
+it leaves its value in the result slot.
+
+144
+00:07:31.913 --> 00:07:35.663
+The frame pointer goes back along the control link to P1,
+
+145
+00:07:35.593 --> 00:07:38.943
+the stack top drops back to the end of P1's record,
+
+146
+00:07:38.873 --> 00:07:41.183
+and control jumps to the return address.
+
+147
+00:07:41.593 --> 00:07:44.863
+Q1's links and its x are gone with it.
+
+148
+00:07:45.193 --> 00:07:46.303
+Now the store.
+
+149
+00:07:46.793 --> 00:07:50.783
+X is one hop, slot zero: from P1,
+
+150
+00:07:50.713 --> 00:07:54.623
+follow one access link to M, and write into M's x.
+
+151
+00:07:54.953 --> 00:07:58.543
+Then w := Q makes the same call again:
+
+152
+00:07:58.473 --> 00:08:01.183
+a fresh Q record, linked to P1,
+
+153
+00:08:01.113 --> 00:08:04.063
+and when it returns, w is zero hops,
+
+154
+00:08:03.993 --> 00:08:07.023
+slot zero: P1's own w.
+
+155
+00:08:07.193 --> 00:08:10.783
+A call into a procedure declared right inside the caller links to
+
+156
+00:08:10.713 --> 00:08:14.783
+the caller; the store then counts towlines from wherever the code is
+
+157
+00:08:14.713 --> 00:08:15.503
+running.
+
+158
+00:08:16.000 --> 00:08:17.190
+Part three.
+
+159
+00:08:17.360 --> 00:08:21.110
+Inside the first Q, y := R runs.
+
+160
+00:08:21.200 --> 00:08:24.390
+Trace the call, the return and the store.
+
+161
+00:08:24.360 --> 00:08:25.110
+Try it.
+
+162
+00:08:29.567 --> 00:08:31.157
+Q1 calls R.
+
+163
+00:08:31.167 --> 00:08:34.437
+The control link goes to Q1, the caller.
+
+164
+00:08:34.767 --> 00:08:38.757
+The access link: three, minus four, plus one:
+
+165
+00:08:38.687 --> 00:08:43.077
+zero links, so Q1 itself, since R is declared in Q.
+
+166
+00:08:43.407 --> 00:08:44.877
+R1 runs.
+
+167
+00:08:44.927 --> 00:08:47.237
+Its body holds the call back to P,
+
+168
+00:08:47.167 --> 00:08:48.277
+which is the next part.
+
+169
+00:08:48.527 --> 00:08:52.757
+When R1 returns, the frame pointer goes back to Q1 and R1
+
+170
+00:08:52.687 --> 00:08:53.797
+is popped.
+
+171
+00:08:53.727 --> 00:08:57.797
+Then y, one hop, slot one: from Q1,
+
+172
+00:08:57.727 --> 00:08:59.237
+one access link.
+
+173
+00:08:59.167 --> 00:09:02.677
+Q1's link was set to P1 when Q1 was called,
+
+174
+00:09:02.607 --> 00:09:05.157
+so the value lands in P1's y.
+
+175
+00:09:05.667 --> 00:09:06.617
+Part four.
+
+176
+00:09:06.747 --> 00:09:09.817
+Inside R, z := P.
+
+177
+00:09:10.227 --> 00:09:13.257
+P isn't declared in R, or in Q;
+
+178
+00:09:13.187 --> 00:09:14.777
+it's declared in M.
+
+179
+00:09:14.947 --> 00:09:18.617
+Trace the call, the return, and the store into z.
+
+180
+00:09:18.787 --> 00:09:19.737
+Your turn.
+
+181
+00:09:24.200 --> 00:09:26.070
+R1 calls P.
+
+182
+00:09:26.200 --> 00:09:29.390
+The control link goes to R1, as always:
+
+183
+00:09:29.320 --> 00:09:30.870
+R1 is the caller.
+
+184
+00:09:31.000 --> 00:09:33.390
+But the access link can't be R1,
+
+185
+00:09:33.360 --> 00:09:35.830
+because P wasn't written inside R.
+
+186
+00:09:35.960 --> 00:09:40.190
+P is written inside M, so its access link must reach M's
+
+187
+00:09:40.120 --> 00:09:41.150
+record.
+
+188
+00:09:41.040 --> 00:09:44.670
+The rule says four, minus two, plus one:
+
+189
+00:09:44.600 --> 00:09:45.670
+three links.
+
+190
+00:09:45.800 --> 00:09:49.070
+Start at R1, and follow its link to Q1,
+
+191
+00:09:49.000 --> 00:09:51.950
+Q1's to P1, P1's to M.
+
+192
+00:09:52.040 --> 00:09:54.910
+That's the record P2's access link points to.
+
+193
+00:09:55.240 --> 00:09:57.710
+Then the frame pointer moves to P2,
+
+194
+00:09:57.640 --> 00:10:01.710
+and P2 gets brand-new w, y and z of its own.
+
+195
+00:10:02.200 --> 00:10:05.310
+When P2 is done, it leaves its result,
+
+196
+00:10:05.200 --> 00:10:08.830
+the frame pointer goes back along the control link to R1,
+
+197
+00:10:08.760 --> 00:10:12.750
+and P2's record is popped: its long access link and its own
+
+198
+00:10:12.680 --> 00:10:15.150
+w, y and z disappear.
+
+199
+00:10:15.880 --> 00:10:18.750
+Now z, two hops, slot two.
+
+200
+00:10:18.760 --> 00:10:23.070
+From R1: one link to Q1, two to P1.
+
+201
+00:10:22.960 --> 00:10:25.390
+The value goes into P1's z.
+
+202
+00:10:25.400 --> 00:10:29.590
+Not P2's: that record is gone, and R1's links never ran through
+
+203
+00:10:29.480 --> 00:10:30.670
+it anyway.
+
+204
+00:10:30.600 --> 00:10:34.670
+The control link follows the caller; the access link follows the program
+
+205
+00:10:34.840 --> 00:10:37.390
+text, however many cars lie in between.
+
+206
+00:10:37.900 --> 00:10:39.090
+Last part.
+
+207
+00:10:39.260 --> 00:10:41.970
+When P is entered through R's call,
+
+208
+00:10:41.860 --> 00:10:45.970
+the new P runs x := Q and w := Q all
+
+209
+00:10:45.900 --> 00:10:46.690
+over again.
+
+210
+00:10:47.180 --> 00:10:51.730
+What changes from the first time, and what stays exactly the same?
+
+211
+00:10:51.660 --> 00:10:52.450
+Try it.
+
+212
+00:10:56.900 --> 00:10:58.890
+The code doesn't change at all.
+
+213
+00:10:58.980 --> 00:11:02.890
+Every address pair and every hop count is exactly what the compiler
+
+214
+00:11:02.820 --> 00:11:04.130
+wrote down once.
+
+215
+00:11:04.260 --> 00:11:07.090
+What changes is where the links lead.
+
+216
+00:11:07.300 --> 00:11:11.930
+X := Q, from P2, makes a new Q whose access link
+
+217
+00:11:11.860 --> 00:11:13.290
+is P2.
+
+218
+00:11:13.180 --> 00:11:17.130
+So when that Q stores y, one hop takes it to P2's
+
+219
+00:11:17.060 --> 00:11:18.890
+y, not P1's.
+
+220
+00:11:19.060 --> 00:11:22.890
+Storing x from P2 is one hop along P2's link,
+
+221
+00:11:22.820 --> 00:11:26.370
+which goes straight to M, skipping the three cars in between.
+
+222
+00:11:26.500 --> 00:11:28.890
+And w is P2's own.
+
+223
+00:11:29.060 --> 00:11:32.730
+Meanwhile the control links still record who called whom,
+
+224
+00:11:32.660 --> 00:11:35.290
+so every return comes back the right way.
+
+225
+00:11:35.460 --> 00:11:38.730
+Where records sit on the stack depends on the calls;
+
+226
+00:11:38.620 --> 00:11:42.570
+the hop counts don't, because the access links carry the program's text
+
+227
+00:11:42.620 --> 00:11:43.610
+structure along.
+
+228
+00:11:45.500 --> 00:11:50.130
+A display replaces the chain of access links with one small array:
+
+229
+00:11:50.060 --> 00:11:53.330
+one entry for each nesting depth, four here.
+
+230
+00:11:53.660 --> 00:11:57.410
+Entry i points to the most recent record at depth i.
+
+231
+00:11:57.660 --> 00:12:01.890
+A variable declared at depth i is then one array lookup away,
+
+232
+00:12:01.860 --> 00:12:02.930
+plus its slot.
+
+233
+00:12:03.020 --> 00:12:06.610
+Keeping it right is cheap: when a procedure at depth i is
+
+234
+00:12:06.540 --> 00:12:10.530
+called, the old entry i is saved inside the new record,
+
+235
+00:12:10.460 --> 00:12:12.770
+and entry i points to the new record.
+
+236
+00:12:13.020 --> 00:12:15.730
+On return, the saved value goes back.
+
+237
+00:12:15.820 --> 00:12:20.370
+Control links stay; the display only replaces the access links.
+
+238
+00:12:20.867 --> 00:12:21.897
+Problem three.
+
+239
+00:12:22.067 --> 00:12:26.617
+Same program, but now with a display instead of access links.
+
+240
+00:12:26.787 --> 00:12:29.657
+What does the compiler emit for each variable,
+
+241
+00:12:29.587 --> 00:12:32.057
+and what does each call, and each return,
+
+242
+00:12:31.987 --> 00:12:33.177
+do to the display?
+
+243
+00:12:33.667 --> 00:12:35.657
+Pause the video and try it.
+
+244
+00:12:40.100 --> 00:12:43.690
+Each variable becomes one display entry plus a slot.
+
+245
+00:12:44.100 --> 00:12:47.370
+X in P is M's, at depth one:
+
+246
+00:12:47.300 --> 00:12:49.450
+d[1], plus zero.
+
+247
+00:12:49.380 --> 00:12:52.250
+W, y and z are all P's,
+
+248
+00:12:52.420 --> 00:12:55.610
+at depth two: d[2] plus zero,
+
+249
+00:12:55.580 --> 00:12:56.490
+one and two.
+
+250
+00:12:56.820 --> 00:12:59.130
+The x trap is the same as before:
+
+251
+00:12:59.060 --> 00:13:01.290
+it's d[1], not d[3].
+
+252
+00:13:01.460 --> 00:13:04.570
+For the calls: Q lives at depth three,
+
+253
+00:13:04.500 --> 00:13:07.450
+so a call to Q saves d[3] in the new record
+
+254
+00:13:07.540 --> 00:13:12.010
+and points d[3] at it; a call to R saves d[4];
+
+255
+00:13:11.940 --> 00:13:14.090
+a call to P saves d[2].
+
+256
+00:13:14.420 --> 00:13:16.890
+Each return puts the saved entry back,
+
+257
+00:13:16.780 --> 00:13:18.890
+and then pops along the control link.
+
+258
+00:13:18.980 --> 00:13:22.890
+The run-time system keeps the display, the frame pointer and the stack
+
+259
+00:13:22.820 --> 00:13:23.450
+top.
+
+260
+00:13:23.967 --> 00:13:24.917
+Last part.
+
+261
+00:13:25.327 --> 00:13:27.957
+Trace R's call to P with the display.
+
+262
+00:13:28.367 --> 00:13:31.877
+What do d[1] to d[4] hold while the new P
+
+263
+00:13:31.807 --> 00:13:36.357
+runs, what happens when it returns, and how does R then find
+
+264
+00:13:36.367 --> 00:13:37.117
+z?
+
+265
+00:13:37.247 --> 00:13:38.037
+Try it.
+
+266
+00:13:42.500 --> 00:13:45.690
+Before the call, the display points at M1,
+
+267
+00:13:45.620 --> 00:13:48.410
+P1, Q1 and R1.
+
+268
+00:13:48.580 --> 00:13:52.810
+Calling P, at depth two: the old d[2],
+
+269
+00:13:52.780 --> 00:13:57.370
+P1, is saved inside P2's record, and d[2] now points at
+
+270
+00:13:57.300 --> 00:13:58.490
+P2.
+
+271
+00:13:58.420 --> 00:14:02.410
+D[3] and d[4] still point at Q1 and R1.
+
+272
+00:14:02.340 --> 00:14:05.770
+They're out of date, but nothing in P ever reads them;
+
+273
+00:14:05.700 --> 00:14:09.130
+P's code uses only d[1] and d[2].
+
+274
+00:14:09.100 --> 00:14:13.290
+If P2 calls Q and R, those entries are saved and replaced
+
+275
+00:14:13.220 --> 00:14:15.890
+in turn, and put back on each return.
+
+276
+00:14:16.020 --> 00:14:20.690
+When P2 returns, d[2] gets P1 back from the saved copy.
+
+277
+00:14:20.820 --> 00:14:25.290
+So when R1 then stores z, d[2] plus two is P1's
+
+278
+00:14:25.220 --> 00:14:28.730
+z, exactly where the access links took us before.
+
+279
+00:14:28.900 --> 00:14:32.570
+A display trades walking a chain of links for keeping one small
+
+280
+00:14:32.500 --> 00:14:36.330
+array up to date, saving one entry on every call and putting
+
+281
+00:14:36.260 --> 00:14:38.170
+it back on every return.
+
+282
+00:14:40.067 --> 00:14:41.457
+Three problems.
+
+283
+00:14:41.587 --> 00:14:44.817
+One fragment told four parameter methods apart.
+
+284
+00:14:44.947 --> 00:14:49.097
+Access links followed the program text, so every name was a fixed
+
+285
+00:14:49.067 --> 00:14:52.457
+hop count and slot, however the calls stacked up.
+
+286
+00:14:52.347 --> 00:14:55.817
+And a display did the same job with one small array,
+
+287
+00:14:55.787 --> 00:14:59.497
+kept honest by saving and restoring one entry per call.
+

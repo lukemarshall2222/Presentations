@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Intro","t":0},{"name":"An integer tree, four parts","t":21.6},{"name":"One tree for integers or strings","t":366},{"name":"Any element type","t":544.3},{"name":"Weigh the three","t":682.9},{"name":"Four problems, one tree","t":918.43}];

@@ -1,0 +1,1206 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:04.750
+Four problems about one data structure, the binary search tree,
+
+2
+00:00:04.720 --> 00:00:08.110
+built in C three ways: for integers only,
+
+3
+00:00:08.040 --> 00:00:12.070
+then for integers or strings, then for any type at all.
+
+4
+00:00:12.200 --> 00:00:14.510
+Then we'll weigh the three against each other.
+
+5
+00:00:14.680 --> 00:00:17.790
+For each question, you get four seconds of quiet.
+
+6
+00:00:17.760 --> 00:00:21.310
+Pause the video, try it, and then we'll build it together.
+
+7
+00:00:23.200 --> 00:00:24.790
+A quick toolkit.
+
+8
+00:00:24.960 --> 00:00:27.670
+A binary search tree is either empty,
+
+9
+00:00:27.600 --> 00:00:30.870
+or a node holding a value and two subtrees,
+
+10
+00:00:30.840 --> 00:00:34.150
+where everything on the left is smaller and everything on the right
+
+11
+00:00:34.160 --> 00:00:35.270
+is larger.
+
+12
+00:00:35.440 --> 00:00:38.470
+To look for a value, compare it with the node and go
+
+13
+00:00:38.400 --> 00:00:42.870
+left or right; each comparison throws away a whole subtree.
+
+14
+00:00:43.280 --> 00:00:46.390
+Read the tree in order, left, node,
+
+15
+00:00:46.320 --> 00:00:48.870
+right, and the values come out sorted.
+
+16
+00:00:49.200 --> 00:00:52.150
+And that ordering rule is a property of the data,
+
+17
+00:00:52.080 --> 00:00:55.510
+not of the C type: it's an invariant the code has to
+
+18
+00:00:55.440 --> 00:00:56.150
+keep.
+
+19
+00:00:56.667 --> 00:00:59.697
+Second: functions as arguments.
+
+20
+00:00:59.947 --> 00:01:03.057
+C passes a function by passing a pointer to it.
+
+21
+00:01:03.387 --> 00:01:08.097
+A typedef names the pointer type: RelFn points to a function from
+
+22
+00:01:08.107 --> 00:01:09.617
+two ints to an int.
+
+23
+00:01:09.947 --> 00:01:14.897
+Pass &lss, call through it with *cmp,
+
+24
+00:01:14.827 --> 00:01:18.017
+and afunction of three and five gives one,
+
+25
+00:01:17.947 --> 00:01:19.857
+of five and three, zero.
+
+26
+00:01:20.347 --> 00:01:24.177
+Hand it a different function, and the same code does something different.
+
+27
+00:01:24.667 --> 00:01:26.897
+Problem one has four parts.
+
+28
+00:01:27.227 --> 00:01:31.137
+First: an integer binary search tree is empty,
+
+29
+00:01:31.107 --> 00:01:34.897
+or a root holding an integer, with a left subtree of smaller
+
+30
+00:01:34.827 --> 00:01:37.697
+elements and a right subtree of larger ones.
+
+31
+00:01:38.187 --> 00:01:42.257
+Using structures and pointers, declare a C type for these trees.
+
+32
+00:01:42.667 --> 00:01:44.497
+Pause the video and try it.
+
+33
+00:01:48.967 --> 00:01:51.917
+A node is a structure: the integer,
+
+34
+00:01:51.887 --> 00:01:55.597
+and two pointers to nodes, one for each subtree.
+
+35
+00:01:55.527 --> 00:01:57.997
+The tree is just a pointer to its root,
+
+36
+00:01:57.927 --> 00:02:00.717
+and the null pointer is the empty tree.
+
+37
+00:02:00.647 --> 00:02:04.077
+While we're here, name the two function types we'll need:
+
+38
+00:02:03.967 --> 00:02:07.597
+a relation on two ints, and a printer for one.
+
+39
+00:02:07.567 --> 00:02:09.917
+Now notice what the type can't say:
+
+40
+00:02:09.887 --> 00:02:12.557
+that everything on the left is smaller.
+
+41
+00:02:12.527 --> 00:02:15.037
+No C declaration can express that.
+
+42
+00:02:14.967 --> 00:02:18.477
+It's an invariant of the data, and insert is the code that
+
+43
+00:02:18.407 --> 00:02:19.517
+has to keep it.
+
+44
+00:02:20.000 --> 00:02:20.950
+Part two.
+
+45
+00:02:21.440 --> 00:02:24.790
+Write member: given a tree, a value,
+
+46
+00:02:24.680 --> 00:02:27.830
+an equality function and an ordering function,
+
+47
+00:02:27.920 --> 00:02:30.470
+report whether the value is in the tree.
+
+48
+00:02:30.640 --> 00:02:34.230
+The relations are parameters because the same code should work for a
+
+49
+00:02:34.160 --> 00:02:37.110
+tree ordered by less-than or by greater-than.
+
+50
+00:02:37.600 --> 00:02:38.630
+Your turn.
+
+51
+00:02:43.100 --> 00:02:44.370
+Start at the root.
+
+52
+00:02:44.300 --> 00:02:47.330
+If the value equals the node's value,
+
+53
+00:02:47.260 --> 00:02:50.530
+by the equality we were given, the answer is yes.
+
+54
+00:02:50.700 --> 00:02:55.170
+Otherwise ask the ordering: if the value comes before the node's,
+
+55
+00:02:55.100 --> 00:02:57.810
+go left; if not, go right.
+
+56
+00:02:57.980 --> 00:03:00.370
+Fall off the bottom into a null pointer,
+
+57
+00:03:00.260 --> 00:03:01.930
+and the answer is no.
+
+58
+00:03:02.220 --> 00:03:04.850
+In the tree built from fifty, thirty,
+
+59
+00:03:04.780 --> 00:03:10.690
+seventy, twenty, forty, sixty and eighty, member finds forty in three steps
+
+60
+00:03:10.780 --> 00:03:15.330
+and doesn't find forty-five; and the empty tree contains nothing.
+
+61
+00:03:15.833 --> 00:03:19.823
+Now hand the very same code greater-than instead of less-than.
+
+62
+00:03:20.153 --> 00:03:22.543
+The tree comes out as a mirror image,
+
+63
+00:03:22.473 --> 00:03:26.623
+larger values on the left, and an in-order walk prints eighty down
+
+64
+00:03:26.553 --> 00:03:27.823
+to twenty.
+
+65
+00:03:27.753 --> 00:03:31.183
+One rule to keep: search a tree with the same ordering it
+
+66
+00:03:31.113 --> 00:03:32.223
+was built with.
+
+67
+00:03:32.313 --> 00:03:35.823
+Nothing in the code checks that; it's the caller's promise.
+
+68
+00:03:36.333 --> 00:03:38.323
+Part three: insert.
+
+69
+00:03:38.253 --> 00:03:41.283
+Return the tree with the value added,
+
+70
+00:03:41.293 --> 00:03:44.083
+without changing any part of the tree you were given,
+
+71
+00:03:44.013 --> 00:03:45.843
+though you may reuse its parts.
+
+72
+00:03:46.173 --> 00:03:48.243
+And if the value is already there,
+
+73
+00:03:48.173 --> 00:03:50.323
+return the original tree.
+
+74
+00:03:50.293 --> 00:03:50.963
+Try it.
+
+75
+00:03:55.433 --> 00:04:00.183
+The tempting version reaches into the tree and rewires a child pointer.
+
+76
+00:04:00.313 --> 00:04:04.143
+It returns the right tree, but look at the cost.
+
+77
+00:04:04.073 --> 00:04:07.503
+Suppose someone kept a pointer to the tree before the insert,
+
+78
+00:04:07.393 --> 00:04:09.663
+in a variable called keep.
+
+79
+00:04:09.593 --> 00:04:11.503
+It had seven nodes.
+
+80
+00:04:11.473 --> 00:04:15.183
+After inserting forty-five, keep has eight.
+
+81
+00:04:15.153 --> 00:04:19.103
+Their tree changed underneath them, which is exactly what we were told
+
+82
+00:04:19.033 --> 00:04:20.303
+not to allow.
+
+83
+00:04:20.800 --> 00:04:24.230
+The fix is to copy only what has to change.
+
+84
+00:04:24.320 --> 00:04:28.790
+To insert on the left, insert into the left subtree recursively,
+
+85
+00:04:28.720 --> 00:04:31.430
+then build a new node with the same value,
+
+86
+00:04:31.320 --> 00:04:34.710
+the new left subtree, and the old right subtree,
+
+87
+00:04:34.800 --> 00:04:36.430
+shared and untouched.
+
+88
+00:04:36.640 --> 00:04:40.710
+One more test matters: if the recursive call hands back the very
+
+89
+00:04:40.720 --> 00:04:45.830
+same subtree, nothing changed below, so return the original node rather than
+
+90
+00:04:45.760 --> 00:04:46.670
+a copy.
+
+91
+00:04:46.800 --> 00:04:50.630
+That's how inserting a value that's already there gives back the original
+
+92
+00:04:50.640 --> 00:04:51.350
+tree.
+
+93
+00:04:51.833 --> 00:04:53.823
+Here's inserting forty-five.
+
+94
+00:04:54.233 --> 00:04:57.743
+The search path runs fifty, thirty, forty,
+
+95
+00:04:57.673 --> 00:05:00.863
+so those three nodes are copied, and one new node is made
+
+96
+00:05:00.793 --> 00:05:03.743
+for forty-five: four allocations in all.
+
+97
+00:05:04.233 --> 00:05:07.903
+Everything else, the whole seventy subtree and the twenty,
+
+98
+00:05:07.833 --> 00:05:10.543
+is shared between the old tree and the new.
+
+99
+00:05:10.713 --> 00:05:13.423
+The old tree still prints seven values;
+
+100
+00:05:13.313 --> 00:05:15.103
+the new one prints eight.
+
+101
+00:05:15.273 --> 00:05:19.103
+Insert forty again, and you get back the very same pointer,
+
+102
+00:05:19.033 --> 00:05:20.823
+with no allocation at all.
+
+103
+00:05:20.953 --> 00:05:24.383
+Pass the relations in, copy only the search path,
+
+104
+00:05:24.313 --> 00:05:27.503
+and the ordering stays an invariant the code keeps.
+
+105
+00:05:28.000 --> 00:05:30.070
+Last part: printtree.
+
+106
+00:05:30.480 --> 00:05:33.190
+Print the elements with an in-order walk,
+
+107
+00:05:33.120 --> 00:05:36.790
+left subtree, then the node, then the right subtree,
+
+108
+00:05:36.720 --> 00:05:39.670
+and pass in the function that prints one element.
+
+109
+00:05:39.840 --> 00:05:40.790
+Your turn.
+
+110
+00:05:45.233 --> 00:05:48.663
+Three lines of recursion: the left subtree,
+
+111
+00:05:48.593 --> 00:05:50.823
+then the node through the print function,
+
+112
+00:05:50.753 --> 00:05:52.423
+then the right subtree.
+
+113
+00:05:52.593 --> 00:05:56.103
+For a tree ordered by less-than, that's ascending:
+
+114
+00:05:56.033 --> 00:05:57.663
+twenty up to eighty.
+
+115
+00:05:57.793 --> 00:06:00.663
+And because printing one element is a parameter,
+
+116
+00:06:00.553 --> 00:06:03.703
+the walk never needs to know what an element is.
+
+117
+00:06:03.633 --> 00:06:05.703
+That will pay off very soon.
+
+118
+00:06:07.600 --> 00:06:10.510
+Before problem two, the union.
+
+119
+00:06:10.720 --> 00:06:14.710
+A union declares several members that share one piece of storage,
+
+120
+00:06:14.640 --> 00:06:16.390
+as big as its biggest member.
+
+121
+00:06:16.880 --> 00:06:20.550
+Write one member and read another, and the same bytes are simply
+
+122
+00:06:20.480 --> 00:06:21.510
+reinterpreted.
+
+123
+00:06:21.760 --> 00:06:24.870
+And nothing records which member was written last:
+
+124
+00:06:24.800 --> 00:06:26.390
+the program has to know.
+
+125
+00:06:26.900 --> 00:06:28.010
+Problem two.
+
+126
+00:06:28.420 --> 00:06:32.730
+Search trees can hold strings too, ordered as in a dictionary.
+
+127
+00:06:32.900 --> 00:06:36.890
+First part: using a union, define a single type,
+
+128
+00:06:36.900 --> 00:06:41.290
+called StrorIntType, that can hold either an integer or a string.
+
+129
+00:06:41.380 --> 00:06:42.170
+Try it.
+
+130
+00:06:46.633 --> 00:06:49.823
+Two members: an int, and a char pointer,
+
+131
+00:06:49.913 --> 00:06:52.143
+which is how C holds a string,
+
+132
+00:06:52.073 --> 00:06:54.063
+as the address of its first character.
+
+133
+00:06:54.553 --> 00:06:57.263
+The union is as big as its larger member.
+
+134
+00:06:57.353 --> 00:07:01.263
+On this machine the int is four bytes and the pointer eight,
+
+135
+00:07:01.193 --> 00:07:02.943
+so the union is eight.
+
+136
+00:07:03.113 --> 00:07:06.143
+The characters themselves aren't inside the union;
+
+137
+00:07:06.113 --> 00:07:07.823
+only their address is.
+
+138
+00:07:07.713 --> 00:07:10.783
+And the union doesn't say which of the two it's holding.
+
+139
+00:07:11.300 --> 00:07:16.730
+Part two: using StrorIntType, declare a tree type that can hold integer
+
+140
+00:07:16.820 --> 00:07:20.250
+trees or string trees, and rewrite member,
+
+141
+00:07:20.380 --> 00:07:24.330
+insert and printtree for it, with the same arguments as before.
+
+142
+00:07:24.580 --> 00:07:27.450
+Any one tree holds one kind of data,
+
+143
+00:07:27.380 --> 00:07:31.450
+and whoever supplies the tree also supplies the right functions for it.
+
+144
+00:07:31.940 --> 00:07:32.890
+Your turn.
+
+145
+00:07:37.333 --> 00:07:39.723
+Set the new code beside the old,
+
+146
+00:07:39.653 --> 00:07:41.323
+and almost nothing moves.
+
+147
+00:07:41.733 --> 00:07:44.443
+The node's value becomes a StrorIntType.
+
+148
+00:07:44.693 --> 00:07:48.363
+The relation type and the printer take StrorIntType arguments.
+
+149
+00:07:48.613 --> 00:07:51.083
+Member's value parameter changes type.
+
+150
+00:07:51.333 --> 00:07:55.803
+The bodies are identical, and insert and printtree change in exactly the
+
+151
+00:07:55.773 --> 00:07:59.083
+same way: the whole difference is in the types.
+
+152
+00:07:59.600 --> 00:08:03.710
+The knowledge of the type moves into the functions the caller supplies.
+
+153
+00:08:03.840 --> 00:08:07.510
+An integer tree comes with relations that read the i member.
+
+154
+00:08:07.840 --> 00:08:11.750
+A string tree comes with relations that read s and compare with
+
+155
+00:08:11.680 --> 00:08:12.550
+strcmp.
+
+156
+00:08:12.960 --> 00:08:13.510
+Run it.
+
+157
+00:08:13.920 --> 00:08:18.070
+The integers print twenty, thirty, forty, fifty,
+
+158
+00:08:18.000 --> 00:08:19.110
+seventy.
+
+159
+00:08:19.000 --> 00:08:22.870
+The strings, inserted as pear, apple, plum,
+
+160
+00:08:22.880 --> 00:08:26.390
+fig and apple again, print apple, fig,
+
+161
+00:08:26.440 --> 00:08:29.350
+pear, plum, with the second apple ignored.
+
+162
+00:08:29.680 --> 00:08:32.230
+Fig is found; kiwi isn't.
+
+163
+00:08:32.733 --> 00:08:35.203
+But look at what the compiler accepts.
+
+164
+00:08:35.373 --> 00:08:38.403
+Search the integer tree with the string relations.
+
+165
+00:08:38.493 --> 00:08:40.883
+Put a string into the integer tree.
+
+166
+00:08:41.053 --> 00:08:44.483
+Both lines compile with every warning turned on:
+
+167
+00:08:44.413 --> 00:08:46.843
+zero errors, zero warnings.
+
+168
+00:08:46.973 --> 00:08:50.243
+Run the first, and strcmp is handed an integer as if it
+
+169
+00:08:50.173 --> 00:08:51.603
+were an address.
+
+170
+00:08:51.493 --> 00:08:54.803
+The union makes every element look alike to the compiler,
+
+171
+00:08:54.733 --> 00:08:57.363
+so it can no longer tell a string tree from an integer
+
+172
+00:08:57.293 --> 00:08:57.963
+one.
+
+173
+00:08:58.093 --> 00:09:01.283
+A union buys one copy of the code for a fixed list
+
+174
+00:09:01.213 --> 00:09:04.003
+of types, and pays for it in checking.
+
+175
+00:09:05.900 --> 00:09:07.170
+One more tool.
+
+176
+00:09:07.660 --> 00:09:10.930
+A void pointer is an address with no type attached.
+
+177
+00:09:11.260 --> 00:09:15.010
+Any object's address converts to void * and back again.
+
+178
+00:09:15.420 --> 00:09:17.570
+Before you use what it points to,
+
+179
+00:09:17.500 --> 00:09:19.650
+you cast it back to its real type,
+
+180
+00:09:19.540 --> 00:09:22.130
+and the compiler simply takes your word for it.
+
+181
+00:09:22.633 --> 00:09:24.103
+Problem three.
+
+182
+00:09:24.313 --> 00:09:27.903
+Now suppose we don't know the element types in advance:
+
+183
+00:09:27.793 --> 00:09:31.263
+we're writing a library, and its users will pick their own.
+
+184
+00:09:31.433 --> 00:09:34.543
+Declare a tree type for elements of any type,
+
+185
+00:09:34.473 --> 00:09:37.983
+rewrite member, insert and printtree for it,
+
+186
+00:09:37.913 --> 00:09:41.983
+and test them with integers, strings and one more kind of data.
+
+187
+00:09:42.153 --> 00:09:45.263
+Hint: make every element the same size,
+
+188
+00:09:45.193 --> 00:09:46.783
+and forget its type.
+
+189
+00:09:46.713 --> 00:09:47.503
+Try it.
+
+190
+00:09:51.967 --> 00:09:54.117
+Make every element a pointer.
+
+191
+00:09:54.527 --> 00:09:58.197
+A void pointer is the same size whatever it points to,
+
+192
+00:09:58.087 --> 00:10:00.357
+and it has forgotten what that was.
+
+193
+00:10:00.527 --> 00:10:02.757
+So the node holds a void pointer,
+
+194
+00:10:02.647 --> 00:10:05.397
+the relations take two const void pointers,
+
+195
+00:10:05.327 --> 00:10:06.757
+and the printer takes one.
+
+196
+00:10:07.247 --> 00:10:12.277
+Member's body is unchanged once more, and so are insert's and printtree's.
+
+197
+00:10:12.447 --> 00:10:17.317
+The tree now stores addresses; the objects themselves stay wherever the caller
+
+198
+00:10:17.247 --> 00:10:18.037
+put them.
+
+199
+00:10:18.533 --> 00:10:21.243
+The casting happens in the caller's functions,
+
+200
+00:10:21.213 --> 00:10:22.683
+which know the real type.
+
+201
+00:10:22.933 --> 00:10:27.643
+An integer relation casts both pointers to pointers to int and compares
+
+202
+00:10:27.573 --> 00:10:28.803
+what they point at.
+
+203
+00:10:28.853 --> 00:10:34.043
+A string relation casts to char pointers and calls strcmp.
+
+204
+00:10:33.933 --> 00:10:35.803
+And for the third kind of data,
+
+205
+00:10:35.693 --> 00:10:38.283
+a person with a first and a last name,
+
+206
+00:10:38.173 --> 00:10:42.683
+the relation casts to a person pointer and compares the last names.
+
+207
+00:10:42.573 --> 00:10:44.843
+The equalities are written the same way.
+
+208
+00:10:45.333 --> 00:10:48.363
+One compiled tree, three runs.
+
+209
+00:10:48.533 --> 00:10:52.443
+Integers, given as the addresses of an array's elements:
+
+210
+00:10:52.493 --> 00:10:56.923
+twenty, thirty, forty, fifty, seventy; forty found,
+
+211
+00:10:56.853 --> 00:10:58.763
+forty-five not.
+
+212
+00:10:59.253 --> 00:11:02.603
+Strings: apple, fig, pear, plum.
+
+213
+00:11:02.613 --> 00:11:06.443
+And people, ordered by last name: Ben Abara,
+
+214
+00:11:06.373 --> 00:11:11.203
+Ines Hale, Rosa Moreno, Tom Quist; a search for Hale,
+
+215
+00:11:11.173 --> 00:11:13.963
+with any first name at all, finds her.
+
+216
+00:11:13.973 --> 00:11:17.963
+A void pointer makes every element the same size and forgets its
+
+217
+00:11:18.213 --> 00:11:18.443
+type.
+
+218
+00:11:18.373 --> 00:11:22.603
+The caller's functions remember it, and every cast is taken on trust.
+
+219
+00:11:24.500 --> 00:11:25.930
+Problem four.
+
+220
+00:11:26.100 --> 00:11:30.090
+You now have three designs: one type per element type,
+
+221
+00:11:29.980 --> 00:11:32.290
+a union, and void pointers.
+
+222
+00:11:32.420 --> 00:11:37.850
+Critique them: flexibility, generality, efficiency in space and time,
+
+223
+00:11:37.820 --> 00:11:40.690
+type safety, and anything else that matters.
+
+224
+00:11:40.820 --> 00:11:41.610
+Try it.
+
+225
+00:11:46.067 --> 00:11:49.497
+Here's the scorecard, and then the evidence row by row.
+
+226
+00:11:49.907 --> 00:11:53.417
+The integer tree is the most checked and the least general.
+
+227
+00:11:53.667 --> 00:11:56.497
+The union covers a fixed list of types.
+
+228
+00:11:56.547 --> 00:11:59.497
+And the void pointer tree covers any type at all,
+
+229
+00:11:59.427 --> 00:12:00.977
+with the least checking.
+
+230
+00:12:01.107 --> 00:12:03.977
+Every row trades one of those against another.
+
+231
+00:12:04.467 --> 00:12:05.977
+Type safety first.
+
+232
+00:12:06.107 --> 00:12:09.017
+Hand the integer tree a string comparison,
+
+233
+00:12:08.907 --> 00:12:11.977
+and the compiler stops you: two errors,
+
+234
+00:12:11.947 --> 00:12:14.057
+incompatible function pointer types.
+
+235
+00:12:14.547 --> 00:12:17.897
+Do the same to the union tree or the void pointer tree,
+
+236
+00:12:17.827 --> 00:12:20.857
+and it compiles cleanly, with zero warnings.
+
+237
+00:12:21.027 --> 00:12:24.457
+In the first design, every function's type is checked.
+
+238
+00:12:24.547 --> 00:12:28.057
+In the other two, correctness rests on the caller picking the right
+
+239
+00:12:27.987 --> 00:12:30.377
+functions, and nothing checks the pick.
+
+240
+00:12:30.787 --> 00:12:33.737
+Both can even end up holding two kinds of data in one
+
+241
+00:12:33.667 --> 00:12:34.457
+tree.
+
+242
+00:12:34.967 --> 00:12:36.637
+Space and time.
+
+243
+00:12:37.367 --> 00:12:42.157
+On this 64-bit machine, every node is twenty-four bytes in all three
+
+244
+00:12:42.487 --> 00:12:46.717
+designs: the integer node is padded so its pointers line up,
+
+245
+00:12:46.647 --> 00:12:50.717
+and that padding happens to hide the union's extra four bytes.
+
+246
+00:12:50.647 --> 00:12:54.237
+But a union is always as big as its biggest member:
+
+247
+00:12:54.167 --> 00:12:57.397
+add a large member, and every node pays for it,
+
+248
+00:12:57.447 --> 00:12:59.197
+integer ones included.
+
+249
+00:12:59.127 --> 00:13:02.237
+The void pointer node stores only an address;
+
+250
+00:13:02.167 --> 00:13:06.077
+the element lives somewhere else, often in its own allocation,
+
+251
+00:13:06.007 --> 00:13:09.677
+and every comparison follows one more pointer to reach it.
+
+252
+00:13:09.687 --> 00:13:13.037
+And all three call their relations through function pointers,
+
+253
+00:13:12.967 --> 00:13:15.597
+which the compiler usually can't inline.
+
+254
+00:13:16.100 --> 00:13:18.490
+Flexibility and generality.
+
+255
+00:13:19.060 --> 00:13:22.570
+The first design is safe, but a tree of strings needs a
+
+256
+00:13:22.580 --> 00:13:26.730
+second copy of all four functions, and people a third:
+
+257
+00:13:26.660 --> 00:13:30.890
+the same logic with different types, and every bug fixed in every
+
+258
+00:13:30.820 --> 00:13:31.730
+copy.
+
+259
+00:13:31.940 --> 00:13:34.410
+The union gives one copy of the code,
+
+260
+00:13:34.300 --> 00:13:36.970
+but its list of types is closed.
+
+261
+00:13:36.900 --> 00:13:40.970
+A new kind of element means editing the union and recompiling everything
+
+262
+00:13:40.900 --> 00:13:42.330
+that uses it.
+
+263
+00:13:42.220 --> 00:13:45.450
+The void pointer tree can be compiled once and shipped as a
+
+264
+00:13:45.580 --> 00:13:49.450
+library, and it already works for types nobody had thought of,
+
+265
+00:13:49.380 --> 00:13:50.650
+like our people.
+
+266
+00:13:51.167 --> 00:13:53.957
+There's a subtler cost: ownership.
+
+267
+00:13:54.447 --> 00:13:57.797
+The string trees and the void pointer tree store pointers to the
+
+268
+00:13:57.727 --> 00:14:01.477
+caller's data, so the tree doesn't own its elements.
+
+269
+00:14:01.647 --> 00:14:05.717
+Store fig from a buffer, then let the caller reuse that buffer,
+
+270
+00:14:05.647 --> 00:14:08.997
+and the tree can find neither fig nor the new text:
+
+271
+00:14:08.967 --> 00:14:10.917
+its order is now a lie.
+
+272
+00:14:11.087 --> 00:14:13.557
+Change an integer behind the tree's back,
+
+273
+00:14:13.487 --> 00:14:16.597
+thirty to ninety-nine, and it prints twenty,
+
+274
+00:14:16.487 --> 00:14:20.037
+ninety-nine, forty, and can't find ninety-nine.
+
+275
+00:14:20.207 --> 00:14:22.837
+And who frees the elements, and when?
+
+276
+00:14:23.007 --> 00:14:25.637
+The integer tree never has these problems,
+
+277
+00:14:25.607 --> 00:14:27.317
+because it stores copies.
+
+278
+00:14:27.833 --> 00:14:31.183
+So C makes you choose: checked types,
+
+279
+00:14:31.113 --> 00:14:32.903
+or one copy of the code.
+
+280
+00:14:33.033 --> 00:14:36.383
+A language whose types can take parameters gets both.
+
+281
+00:14:36.553 --> 00:14:39.263
+In ML, declare a tree of alpha,
+
+282
+00:14:39.153 --> 00:14:40.543
+for any type alpha.
+
+283
+00:14:40.873 --> 00:14:44.343
+Insert takes an equality and an ordering on alpha.
+
+284
+00:14:44.473 --> 00:14:46.543
+There's still one copy of the code,
+
+285
+00:14:46.513 --> 00:14:49.463
+and underneath, the elements can still be pointers.
+
+286
+00:14:49.513 --> 00:14:53.983
+But the checker sees every use: a tree of strings accepts only
+
+287
+00:14:53.913 --> 00:14:58.383
+string relations, and handing it integer ones is rejected before the program
+
+288
+00:14:58.313 --> 00:14:59.343
+runs.
+
+289
+00:14:59.273 --> 00:15:02.383
+A tagged union, whose tag the compiler checks,
+
+290
+00:15:02.313 --> 00:15:05.103
+does the same for a fixed list of types.
+
+291
+00:15:05.033 --> 00:15:08.943
+In C, the integer tree is checked but single-purpose,
+
+292
+00:15:08.873 --> 00:15:12.943
+the union is shared but unchecked, and void pointers are open to
+
+293
+00:15:13.033 --> 00:15:14.543
+anything on trust.
+
+294
+00:15:14.473 --> 00:15:18.143
+A type parameter gives you checking and one copy of the code.
+
+295
+00:15:20.033 --> 00:15:22.263
+Four problems, one tree.
+
+296
+00:15:22.673 --> 00:15:26.103
+Pass the relations in, and copy only the search path.
+
+297
+00:15:26.593 --> 00:15:29.863
+A union shares one copy of the code across a fixed list
+
+298
+00:15:29.793 --> 00:15:30.663
+of types.
+
+299
+00:15:30.993 --> 00:15:33.463
+Void pointers open it to any type,
+
+300
+00:15:33.393 --> 00:15:34.263
+on trust.
+
+301
+00:15:34.753 --> 00:15:39.303
+And the critique: in C, generality costs checking.
+

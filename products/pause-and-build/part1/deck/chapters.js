@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Intro","t":0},{"name":"What we need","t":22.4},{"name":"Pre- and postcondition","t":127.43},{"name":"The loop","t":221.17},{"name":"Kept by every pass","t":341.7},{"name":"The exit","t":457.23},{"name":"It stops","t":592.97},{"name":"Tests","t":646.97},{"name":"The whole loop","t":778.9}];
