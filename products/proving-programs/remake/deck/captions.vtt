@@ -1,0 +1,1894 @@
+WEBVTT
+
+1
+00:00:00.280 --> 00:00:01.390
+Here's a tiny function.
+
+2
+00:00:02.200 --> 00:00:04.270
+It adds up the numbers from one to n.
+
+3
+00:00:04.968 --> 00:00:05.550
+Is it correct?
+
+4
+00:00:06.120 --> 00:00:06.910
+We could test it.
+
+5
+00:00:07.400 --> 00:00:08.030
+Six tests...
+
+6
+00:00:08.640 --> 00:00:08.990
+six passes.
+
+7
+00:00:09.937 --> 00:00:13.550
+But a thirty-two bit input has about four billion possible values...
+
+8
+00:00:14.440 --> 00:00:15.310
+and we checked six.
+
+9
+00:00:16.200 --> 00:00:19.070
+Every other point on this line is an input nobody tried.
+
+10
+00:00:20.200 --> 00:00:24.750
+Computer scientists have built three very different machines for closing that gap.
+
+11
+00:00:25.640 --> 00:00:27.070
+One searches every case.
+
+12
+00:00:27.880 --> 00:00:29.630
+One turns the program into math.
+
+13
+00:00:30.360 --> 00:00:32.670
+And one asks you to write the proof yourself.
+
+14
+00:00:33.800 --> 00:00:34.910
+Let's open each door...
+
+15
+00:00:35.720 --> 00:00:36.510
+and look at the gears.
+
+16
+00:00:39.380 --> 00:00:42.730
+Under the hood, every one of these tools does the same five
+
+17
+00:00:42.900 --> 00:00:43.050
+things.
+
+18
+00:00:43.940 --> 00:00:44.730
+Represent the program.
+
+19
+00:00:45.540 --> 00:00:46.570
+Represent the property.
+
+20
+00:00:47.140 --> 00:00:48.890
+Combine them into a question.
+
+21
+00:00:49.220 --> 00:00:50.650
+Hand the question to an engine.
+
+22
+00:00:51.007 --> 00:00:52.210
+And report what it says.
+
+23
+00:00:53.020 --> 00:00:55.370
+What differs, and what this whole video is about...
+
+24
+00:00:56.020 --> 00:00:58.010
+is what goes inside each box.
+
+25
+00:00:59.067 --> 00:01:01.657
+Before we open any doors, a tiny vocabulary.
+
+26
+00:01:02.907 --> 00:01:04.497
+P, C, Q.
+
+27
+00:01:05.360 --> 00:01:09.457
+If P holds before C runs, then Q holds after.
+
+28
+00:01:10.347 --> 00:01:11.137
+That's the whole idea.
+
+29
+00:01:12.027 --> 00:01:13.377
+Properties come in a few shapes.
+
+30
+00:01:14.187 --> 00:01:16.017
+Preconditions, true on entry.
+
+31
+00:01:16.827 --> 00:01:19.217
+Loop invariants, true on every pass.
+
+32
+00:01:20.027 --> 00:01:22.017
+Assertions, true at one line.
+
+33
+00:01:22.667 --> 00:01:24.897
+And postconditions, true on return.
+
+34
+00:01:25.867 --> 00:01:27.617
+Two engines will keep showing up.
+
+35
+00:01:28.267 --> 00:01:30.657
+SAT solvers, for true-or-false puzzles...
+
+36
+00:01:31.387 --> 00:01:35.137
+and SMT solvers, which add integers, arrays and functions.
+
+37
+00:01:36.107 --> 00:01:40.657
+One naming note: tools like Verus and Creusot are usually called deductive
+
+38
+00:01:41.227 --> 00:01:41.377
+verifiers.
+
+39
+00:01:42.347 --> 00:01:44.337
+They're built on automated theorem provers.
+
+40
+00:01:45.647 --> 00:01:47.397
+Here's the question to hold on to.
+
+41
+00:01:48.207 --> 00:01:49.557
+Where does the property live?
+
+42
+00:01:50.287 --> 00:01:50.997
+For model checkers...
+
+43
+00:01:51.647 --> 00:01:52.837
+inside the code.
+
+44
+00:01:53.167 --> 00:01:55.877
+For deductive verifiers, at the function's edges.
+
+45
+00:01:56.687 --> 00:01:59.344
+For proof assistants, the property is a type.
+
+46
+00:02:00.093 --> 00:02:04.197
+Each tool answers it differently, and each answer changes everything downstream.
+
+47
+00:02:07.127 --> 00:02:10.397
+First, a running example, and a classic trick.
+
+48
+00:02:11.207 --> 00:02:12.477
+Add up one to ten.
+
+49
+00:02:13.047 --> 00:02:14.477
+Pair the first number with the last...
+
+50
+00:02:15.167 --> 00:02:16.237
+the second with the second-to-last.
+
+51
+00:02:17.527 --> 00:02:20.237
+Every pair adds to eleven, and there are five pairs:
+
+52
+00:02:21.111 --> 00:02:21.261
+fifty-five.
+
+53
+00:02:22.551 --> 00:02:25.117
+In general: n times n plus one,
+
+54
+00:02:25.607 --> 00:02:26.077
+over two.
+
+55
+00:02:27.047 --> 00:02:30.637
+So here's our function again, and here's the claim every tool will
+
+56
+00:02:30.767 --> 00:02:31.437
+try to establish.
+
+57
+00:02:32.247 --> 00:02:33.157
+Two times s...
+
+58
+00:02:33.647 --> 00:02:35.517
+equals n times n plus one.
+
+59
+00:02:36.224 --> 00:02:38.077
+And there's a trap hiding in this code.
+
+60
+00:02:38.727 --> 00:02:39.677
+We won't spring it yet.
+
+61
+00:02:40.327 --> 00:02:41.677
+Let's see which tools do.
+
+62
+00:02:44.047 --> 00:02:46.437
+Behind the first door: the model checkers.
+
+63
+00:02:47.327 --> 00:02:51.317
+Meet CBMC, the C Bounded Model Checker...
+
+64
+00:02:52.007 --> 00:02:53.077
+the veteran of the family.
+
+65
+00:02:53.887 --> 00:02:56.277
+It grew out of academic research in the early two-thousands.
+
+66
+00:02:57.327 --> 00:03:00.277
+And the deal is simple: you hand it C code and a
+
+67
+00:03:00.207 --> 00:03:03.157
+bound, and it tries every path within that bound.
+
+68
+00:03:03.887 --> 00:03:08.197
+Today it checks real industrial C, like the libraries inside Amazon Web
+
+69
+00:03:08.287 --> 00:03:08.437
+Services.
+
+70
+00:03:09.733 --> 00:03:13.403
+To ask CBMC a question, you write a harness.
+
+71
+00:03:14.293 --> 00:03:16.203
+It looks like an ordinary C function.
+
+72
+00:03:16.830 --> 00:03:18.203
+But this isn't one input.
+
+73
+00:03:19.093 --> 00:03:23.163
+Non-det stands for every input, all four billion of them,
+
+74
+00:03:23.413 --> 00:03:23.803
+at once.
+
+75
+00:03:24.533 --> 00:03:28.403
+Assumptions prune that space: here, n is at most a hundred.
+
+76
+00:03:29.093 --> 00:03:30.203
+And this is the claim.
+
+77
+00:03:31.013 --> 00:03:31.163
+Notice...
+
+78
+00:03:31.933 --> 00:03:33.643
+it's just another statement in the program.
+
+79
+00:03:34.453 --> 00:03:36.603
+The property lives inside the code.
+
+80
+00:03:37.833 --> 00:03:43.183
+First, CBMC compiles the C into a GOTO program:
+
+81
+00:03:44.033 --> 00:03:46.543
+a flat list of instructions, with guarded jumps.
+
+82
+00:03:47.353 --> 00:03:51.263
+The loop turns into jumps: if i is not below n,
+
+83
+00:03:51.753 --> 00:03:52.623
+jump past the end...
+
+84
+00:03:53.553 --> 00:03:54.943
+otherwise, jump back to the top.
+
+85
+00:03:55.673 --> 00:03:57.743
+The assumption becomes an ASSUME instruction.
+
+86
+00:03:58.713 --> 00:04:00.503
+The assertion becomes an ASSERT...
+
+87
+00:04:01.073 --> 00:04:02.223
+in the very same list.
+
+88
+00:04:02.953 --> 00:04:07.143
+Now switch on overflow checking, and new assertions appear that we never
+
+89
+00:04:07.193 --> 00:04:07.343
+wrote.
+
+90
+00:04:08.121 --> 00:04:09.263
+They're just more instructions.
+
+91
+00:04:10.073 --> 00:04:12.783
+One graph holds the code, AND its properties.
+
+92
+00:04:14.100 --> 00:04:16.170
+But a loop can't live inside a formula...
+
+93
+00:04:17.300 --> 00:04:20.090
+so CBMC gets rid of it.
+
+94
+00:04:20.500 --> 00:04:22.650
+It cuts the back-edge, and copies the body,
+
+95
+00:04:23.100 --> 00:04:24.890
+k times, stacked like cards.
+
+96
+00:04:25.540 --> 00:04:28.250
+With n up to a hundred, a hundred copies will do.
+
+97
+00:04:29.028 --> 00:04:30.970
+At the bottom, it adds one more check:
+
+98
+00:04:31.580 --> 00:04:32.770
+the unwinding assertion.
+
+99
+00:04:33.540 --> 00:04:34.810
+Did we unroll far enough?
+
+100
+00:04:35.380 --> 00:04:37.850
+If not, CBMC tells you.
+
+101
+00:04:38.340 --> 00:04:39.370
+No invariant needed...
+
+102
+00:04:40.020 --> 00:04:40.570
+just copying.
+
+103
+00:04:41.700 --> 00:04:45.530
+Now CBMC runs the unrolled program...
+
+104
+00:04:46.500 --> 00:04:46.650
+symbolically.
+
+105
+00:04:47.860 --> 00:04:51.130
+The trouble is that s means different things at different moments.
+
+106
+00:04:52.020 --> 00:04:53.930
+So every assignment gets a fresh name:
+
+107
+00:04:54.700 --> 00:04:56.930
+s zero, s one, s two.
+
+108
+00:04:57.460 --> 00:05:00.410
+Branches become guards, and where two paths meet,
+
+109
+00:05:00.860 --> 00:05:03.210
+a choice: if g, this value...
+
+110
+00:05:04.020 --> 00:05:04.890
+else, that one.
+
+111
+00:05:05.540 --> 00:05:07.330
+Time has been turned into names.
+
+112
+00:05:08.020 --> 00:05:09.690
+The program is now a list of equations.
+
+113
+00:05:11.167 --> 00:05:13.317
+All the equations gather into one block.
+
+114
+00:05:14.127 --> 00:05:14.517
+Call it...
+
+115
+00:05:15.327 --> 00:05:15.477
+C.
+
+116
+00:05:16.287 --> 00:05:19.077
+The assertion, P, sits right beside it.
+
+117
+00:05:19.693 --> 00:05:21.157
+And then comes the key move.
+
+118
+00:05:22.127 --> 00:05:24.597
+CBMC flips the property...
+
+119
+00:05:25.607 --> 00:05:25.757
+over.
+
+120
+00:05:26.495 --> 00:05:29.957
+It never asks, "is this always true?" It asks the solver:
+
+121
+00:05:30.767 --> 00:05:32.437
+find me a way to make it false.
+
+122
+00:05:33.907 --> 00:05:35.257
+Zoom in on one variable.
+
+123
+00:05:36.307 --> 00:05:38.297
+A thirty-two bit number is really just...
+
+124
+00:05:38.867 --> 00:05:39.497
+thirty-two wires.
+
+125
+00:05:40.507 --> 00:05:42.417
+Addition becomes a little circuit of gates,
+
+126
+00:05:42.987 --> 00:05:47.737
+and the gates become clauses: tens of thousands of tiny "or" statements.
+
+127
+00:05:48.627 --> 00:05:50.297
+A SAT solver eats them all.
+
+128
+00:05:50.947 --> 00:05:53.617
+If it finds an assignment that satisfies every clause,
+
+129
+00:05:54.067 --> 00:05:57.497
+the bits snap back into numbers, and you get a step-by-step trace,
+
+130
+00:05:58.067 --> 00:05:59.017
+straight to the bug.
+
+131
+00:05:59.507 --> 00:06:02.057
+If it can't, you get a proof that no bug exists...
+
+132
+00:06:03.000 --> 00:06:04.137
+at least, within the bound.
+
+133
+00:06:05.200 --> 00:06:06.790
+So what did we actually prove?
+
+134
+00:06:07.840 --> 00:06:09.910
+Every input up to a hundred was checked:
+
+135
+00:06:10.560 --> 00:06:10.950
+not sampled...
+
+136
+00:06:11.920 --> 00:06:12.070
+exhaustively.
+
+137
+00:06:13.408 --> 00:06:15.270
+But the overflow lives out past the horizon,
+
+138
+00:06:16.080 --> 00:06:18.310
+at ninety-two thousand, six hundred and eighty-two.
+
+139
+00:06:19.320 --> 00:06:22.310
+Drop the bound, and the loop needs four billion copies.
+
+140
+00:06:23.120 --> 00:06:24.550
+The machine simply can't keep up.
+
+141
+00:06:25.200 --> 00:06:27.870
+A bounded proof is exhaustive within its bound...
+
+142
+00:06:28.440 --> 00:06:29.830
+and the bound is a choice.
+
+143
+00:06:30.640 --> 00:06:32.950
+So here's where CBMC lands.
+
+144
+00:06:33.760 --> 00:06:37.110
+Code becomes constraints, and the solver hunts for a bug.
+
+145
+00:06:39.727 --> 00:06:40.197
+Meet Kani...
+
+146
+00:06:41.087 --> 00:06:43.957
+CBMC's younger sibling, built for Rust.
+
+147
+00:06:44.687 --> 00:06:48.117
+It started at AWS, it runs on top of CBMC,
+
+148
+00:06:49.167 --> 00:06:52.077
+and it checks real Rust, unsafe code included.
+
+149
+00:06:52.687 --> 00:06:55.077
+A Kani harness looks just like a unit test.
+
+150
+00:06:55.807 --> 00:06:59.717
+Except for one thing: kani any means any value at all.
+
+151
+00:07:00.287 --> 00:07:02.117
+And kani assume narrows the inputs...
+
+152
+00:07:02.887 --> 00:07:04.397
+here, to n up to a hundred.
+
+153
+00:07:05.087 --> 00:07:07.077
+If this looks familiar, it should.
+
+154
+00:07:07.647 --> 00:07:10.677
+It's the same idea as CBMC's nondet and assume,
+
+155
+00:07:11.407 --> 00:07:12.597
+just with a Rust accent.
+
+156
+00:07:13.567 --> 00:07:15.957
+Rust code goes through the normal compiler first,
+
+157
+00:07:16.527 --> 00:07:18.597
+so types and borrows are already checked.
+
+158
+00:07:19.407 --> 00:07:22.517
+Kani takes Rust's mid-level IR, called MIR,
+
+159
+00:07:23.327 --> 00:07:25.157
+and translates it into a go-to program.
+
+160
+00:07:25.967 --> 00:07:29.397
+From there, it's CBMC all the way down.
+
+161
+00:07:30.207 --> 00:07:35.877
+Unwinding, SSA, bits, the SAT solver: everything we just watched.
+
+162
+00:07:36.527 --> 00:07:38.437
+And Rust brings properties for free.
+
+163
+00:07:39.087 --> 00:07:39.797
+Arithmetic overflow.
+
+164
+00:07:40.727 --> 00:07:41.717
+Indexing out of bounds.
+
+165
+00:07:42.167 --> 00:07:42.997
+Unwrapping a None.
+
+166
+00:07:43.727 --> 00:07:45.477
+Undefined behaviour in unsafe code.
+
+167
+00:07:46.271 --> 00:07:47.317
+In Rust, a panic...
+
+168
+00:07:47.887 --> 00:07:48.757
+is a property violation.
+
+169
+00:07:50.293 --> 00:07:51.723
+Now, shrink the world.
+
+170
+00:07:52.613 --> 00:07:54.283
+Make it eight bits instead of thirty-two.
+
+171
+00:07:55.333 --> 00:07:56.603
+Kani answers in a blink.
+
+172
+00:07:57.413 --> 00:07:59.643
+Counterexample: n equals twenty-three...
+
+173
+00:08:00.573 --> 00:08:01.563
+attempt to add with overflow.
+
+174
+00:08:02.533 --> 00:08:05.483
+Twenty-two fits: the sum is two hundred and fifty-three.
+
+175
+00:08:06.453 --> 00:08:10.523
+Twenty-three doesn't: two hundred and seventy-six won't fit in eight bits.
+
+176
+00:08:11.253 --> 00:08:14.523
+Model checkers are brilliant at finding bugs in small worlds.
+
+177
+00:08:15.333 --> 00:08:19.163
+And with concrete playback, the counterexample becomes a unit test you can
+
+178
+00:08:19.293 --> 00:08:19.443
+run.
+
+179
+00:08:20.380 --> 00:08:23.170
+Kani is starting to borrow an idea from the next family:
+
+180
+00:08:24.220 --> 00:08:26.370
+function contracts, and loop contracts...
+
+181
+00:08:27.460 --> 00:08:28.330
+both still experimental.
+
+182
+00:08:29.260 --> 00:08:31.610
+The idea is to describe what code does,
+
+183
+00:08:32.060 --> 00:08:34.090
+instead of exploring everything it might do.
+
+184
+00:08:34.620 --> 00:08:37.450
+For now, Kani lands where CBMC did:
+
+185
+00:08:37.980 --> 00:08:42.370
+one formula for the solver, with Rust's semantics supplying properties for free.
+
+186
+00:08:44.747 --> 00:08:47.217
+Meet Verus, from a different family entirely.
+
+187
+00:08:48.267 --> 00:08:50.657
+It grew out of CMU and Microsoft Research,
+
+188
+00:08:51.227 --> 00:08:52.057
+in the Dafny tradition.
+
+189
+00:08:52.907 --> 00:08:55.817
+You state what each function requires, and what it ensures...
+
+190
+00:08:56.667 --> 00:08:57.937
+and Verus proves it.
+
+191
+00:08:58.347 --> 00:08:59.137
+For every input.
+
+192
+00:08:59.787 --> 00:09:00.417
+With no bounds.
+
+193
+00:09:01.387 --> 00:09:02.337
+Remember the number line?
+
+194
+00:09:02.987 --> 00:09:05.457
+A model checker sweeps a searchlight across it,
+
+195
+00:09:05.707 --> 00:09:07.257
+one bounded region at a time.
+
+196
+00:09:07.947 --> 00:09:09.217
+Verus does something else.
+
+197
+00:09:09.947 --> 00:09:13.137
+One symbol, n, stands for every point at once.
+
+198
+00:09:13.867 --> 00:09:15.217
+Instead of exploring executions...
+
+199
+00:09:16.307 --> 00:09:17.137
+we describe them.
+
+200
+00:09:18.133 --> 00:09:19.963
+Verus code lives in three worlds.
+
+201
+00:09:20.853 --> 00:09:22.443
+Code that runs, in blue.
+
+202
+00:09:23.253 --> 00:09:27.243
+Math that describes it, in amber: spec functions like tri,
+
+203
+00:09:27.733 --> 00:09:29.563
+requires, ensures, invariants.
+
+204
+00:09:30.613 --> 00:09:33.643
+And proof that connects the two, like this call to a lemma,
+
+205
+00:09:34.213 --> 00:09:34.523
+in violet.
+
+206
+00:09:35.466 --> 00:09:38.043
+When you compile, the spec and proof code is erased,
+
+207
+00:09:38.693 --> 00:09:40.723
+and plain Rust goes to the normal compiler.
+
+208
+00:09:41.477 --> 00:09:45.003
+When you verify, everything stays, and all of it heads for the
+
+209
+00:09:45.013 --> 00:09:45.163
+solver.
+
+210
+00:09:45.973 --> 00:09:48.243
+So ghost code costs nothing at runtime.
+
+211
+00:09:49.267 --> 00:09:53.457
+After rustc checks types and borrows, Verus lowers the code into its
+
+212
+00:09:53.507 --> 00:09:55.017
+own IR, VIR...
+
+213
+00:09:56.520 --> 00:09:56.777
+a tree.
+
+214
+00:09:57.667 --> 00:10:00.857
+Then into AIR: a small language of havoc,
+
+215
+00:10:01.547 --> 00:10:02.297
+assume, and assert.
+
+216
+00:10:03.107 --> 00:10:07.337
+And finally into SMT lib, the language the solver reads.
+
+217
+00:10:08.227 --> 00:10:11.817
+By the end, program and specs are written in one logical language,
+
+218
+00:10:12.387 --> 00:10:17.497
+over mathematical integers, where u32 arithmetic carries explicit range facts.
+
+219
+00:10:18.371 --> 00:10:20.217
+But there's still a loop in the middle of it.
+
+220
+00:10:21.180 --> 00:10:21.810
+Here's the trick.
+
+221
+00:10:22.460 --> 00:10:24.290
+The loop is never unrolled.
+
+222
+00:10:25.340 --> 00:10:26.850
+Instead, it's cut open...
+
+223
+00:10:27.340 --> 00:10:28.210
+into three obligations.
+
+224
+00:10:29.500 --> 00:10:31.650
+One: the invariant holds on entry.
+
+225
+00:10:32.460 --> 00:10:34.610
+Two: take any state at all.
+
+226
+00:10:35.380 --> 00:10:36.930
+Assume the invariant and the loop condition,
+
+227
+00:10:37.660 --> 00:10:40.090
+run the body once, and check the invariant again.
+
+228
+00:10:40.900 --> 00:10:44.330
+Three: when the loop exits, the invariant hands you the postcondition.
+
+229
+00:10:45.340 --> 00:10:47.410
+Add an overflow check and a termination check,
+
+230
+00:10:48.036 --> 00:10:51.890
+and one arbitrary iteration stands in for all four billion.
+
+231
+00:10:53.260 --> 00:10:54.890
+Function calls get the same treatment.
+
+232
+00:10:55.820 --> 00:10:57.330
+Here's a caller that uses sum_to...
+
+233
+00:10:58.180 --> 00:10:59.490
+and it never looks inside.
+
+234
+00:11:00.220 --> 00:11:02.330
+The whole body shrinks down to its contract.
+
+235
+00:11:03.020 --> 00:11:05.210
+At the call, Verus checks the requires,
+
+236
+00:11:05.740 --> 00:11:06.610
+then assumes the ensures.
+
+237
+00:11:07.660 --> 00:11:11.250
+Each function is checked alone, trusting only its neighbours' promises.
+
+238
+00:11:12.140 --> 00:11:16.210
+Then every obligation goes to Z3, with the same negation trick as
+
+239
+00:11:16.300 --> 00:11:16.450
+CBMC.
+
+240
+00:11:17.580 --> 00:11:20.130
+If Z3 says "unsat", there's no counterexample,
+
+241
+00:11:20.980 --> 00:11:22.290
+and the obligation is proven.
+
+242
+00:11:23.084 --> 00:11:25.010
+But this time it's integers and functions,
+
+243
+00:11:25.380 --> 00:11:25.850
+not bits...
+
+244
+00:11:26.260 --> 00:11:27.130
+so there's no bound.
+
+245
+00:11:28.247 --> 00:11:31.037
+Of course, sometimes a card stays red.
+
+246
+00:11:31.687 --> 00:11:34.957
+Nonlinear arithmetic, say, or a fact that needs induction.
+
+247
+00:11:35.847 --> 00:11:37.197
+That's when you step in.
+
+248
+00:11:37.687 --> 00:11:40.317
+Edit, verify in seconds, read the error,
+
+249
+00:11:40.727 --> 00:11:41.477
+and edit again.
+
+250
+00:11:42.007 --> 00:11:44.917
+The fix is usually a hint, or a lemma written as a
+
+251
+00:11:45.087 --> 00:11:48.157
+recursive proof function: induction, as ghost code.
+
+252
+00:11:48.727 --> 00:11:49.797
+The solver does the bookkeeping...
+
+253
+00:11:50.647 --> 00:11:51.637
+you supply the insight.
+
+254
+00:11:52.464 --> 00:11:52.797
+And the trap?
+
+255
+00:11:53.447 --> 00:11:57.357
+Delete the precondition, and Verus flags the overflow at s plus i...
+
+256
+00:11:57.767 --> 00:11:58.557
+for every n.
+
+257
+00:11:59.047 --> 00:11:59.757
+No bound needed.
+
+258
+00:12:00.407 --> 00:12:02.317
+It doesn't find the bug at ninety-two thousand,
+
+259
+00:12:02.727 --> 00:12:03.517
+six hundred and eighty-two.
+
+260
+00:12:04.407 --> 00:12:06.397
+It refuses to believe your code is safe...
+
+261
+00:12:07.127 --> 00:12:07.997
+until you say why.
+
+262
+00:12:09.133 --> 00:12:10.350
+Rust helps here, too.
+
+263
+00:12:10.493 --> 00:12:15.483
+Safe Rust forbids aliased mutation, so Verus doesn't need a model of
+
+264
+00:12:15.453 --> 00:12:15.683
+the heap.
+
+265
+00:12:16.413 --> 00:12:18.723
+For low-level code, it uses ghost permissions,
+
+266
+00:12:19.533 --> 00:12:20.763
+passed around like tokens.
+
+267
+00:12:21.453 --> 00:12:23.043
+So here's where Verus lands.
+
+268
+00:12:24.013 --> 00:12:27.283
+Code becomes obligations, the specs sit at the edges,
+
+269
+00:12:27.973 --> 00:12:29.323
+and each function is checked...
+
+270
+00:12:29.733 --> 00:12:30.243
+on its own.
+
+271
+00:12:32.713 --> 00:12:33.183
+Meet Creusot.
+
+272
+00:12:33.993 --> 00:12:35.423
+It's in the same family as Verus,
+
+273
+00:12:36.073 --> 00:12:39.223
+it comes from Inria, in France, and it's built on the Why3
+
+274
+00:12:39.593 --> 00:12:39.743
+platform.
+
+275
+00:12:40.673 --> 00:12:43.543
+Its showcase is a SAT solver, written in Rust,
+
+276
+00:12:43.993 --> 00:12:45.143
+and verified with Creusot.
+
+277
+00:12:45.913 --> 00:12:47.183
+But it takes a different road.
+
+278
+00:12:47.833 --> 00:12:49.903
+Here's sum_to again, as plain Rust.
+
+279
+00:12:50.513 --> 00:12:52.223
+The specs are ordinary Rust attributes...
+
+280
+00:12:53.313 --> 00:12:54.823
+requires, ensures, invariant...
+
+281
+00:12:55.673 --> 00:12:57.583
+written in a logic language called Pearlite.
+
+282
+00:12:58.393 --> 00:13:00.303
+And this @ is the view operator.
+
+283
+00:13:01.073 --> 00:13:03.183
+It lifts a u32 into an unbounded,
+
+284
+00:13:03.873 --> 00:13:07.183
+mathematical integer, so specs can talk about real numbers,
+
+285
+00:13:07.673 --> 00:13:08.463
+not machine words.
+
+286
+00:13:09.533 --> 00:13:11.523
+Verus built its own road to the solver:
+
+287
+00:13:12.413 --> 00:13:17.683
+HIR, then VIR, then AIR, then Z3.
+
+288
+00:13:18.813 --> 00:13:20.083
+Creusot leaves Rust later...
+
+289
+00:13:20.853 --> 00:13:24.643
+at MIR, after the borrow checker has done its job.
+
+290
+00:13:25.293 --> 00:13:28.963
+It translates the program into Coma, a small language from the Why3
+
+291
+00:13:29.653 --> 00:13:32.323
+platform, and drives onto an existing highway...
+
+292
+00:13:33.293 --> 00:13:34.803
+one that leads to many solvers.
+
+293
+00:13:36.360 --> 00:13:38.350
+Now for Creusot's signature idea.
+
+294
+00:13:39.320 --> 00:13:41.310
+How do you reason about a mutable borrow,
+
+295
+00:13:41.880 --> 00:13:42.510
+in pure logic?
+
+296
+00:13:43.460 --> 00:13:43.610
+Creusot...
+
+297
+00:13:44.680 --> 00:13:45.670
+predicts the future.
+
+298
+00:13:46.520 --> 00:13:48.030
+A borrow carries two values.
+
+299
+00:13:48.840 --> 00:13:51.030
+What s is now: here, ten.
+
+300
+00:13:51.560 --> 00:13:53.870
+And what s will be when the borrow is given back:
+
+301
+00:13:54.280 --> 00:13:56.190
+the prophecy, sealed until then.
+
+302
+00:13:56.920 --> 00:13:57.550
+The code runs.
+
+303
+00:13:58.400 --> 00:14:01.550
+*s += i, and the current value becomes thirteen.
+
+304
+00:14:02.440 --> 00:14:04.430
+When the borrow ends, the envelope opens...
+
+305
+00:14:05.040 --> 00:14:07.110
+and the prophecy is resolved: thirteen.
+
+306
+00:14:08.000 --> 00:14:08.910
+Just as the spec promised.
+
+307
+00:14:09.926 --> 00:14:13.070
+That turns mutating Rust code into a pure functional program,
+
+308
+00:14:13.800 --> 00:14:15.230
+with no model of the heap at all.
+
+309
+00:14:16.300 --> 00:14:21.410
+Why3 generates the verification conditions, then splits them into many small goals.
+
+310
+00:14:22.300 --> 00:14:24.290
+It hands them to several solvers at once:
+
+311
+00:14:24.980 --> 00:14:27.250
+Alt-Ergo, Z3, and CVC5.
+
+312
+00:14:28.780 --> 00:14:30.610
+Any one of them succeeding is enough.
+
+313
+00:14:31.340 --> 00:14:34.370
+And the results are saved, so the proof can be replayed later.
+
+314
+00:14:35.612 --> 00:14:37.650
+Sometimes, a second opinion is all you need.
+
+315
+00:14:38.380 --> 00:14:40.130
+But when every solver says "unknown"...
+
+316
+00:14:41.180 --> 00:14:41.810
+you step in.
+
+317
+00:14:42.380 --> 00:14:45.010
+Add a lemma, open the goal in Why3's IDE,
+
+318
+00:14:46.060 --> 00:14:47.810
+or fall back to an interactive prover,
+
+319
+00:14:48.300 --> 00:14:48.690
+like Rocq.
+
+320
+00:14:49.767 --> 00:14:50.997
+Side by side, then.
+
+321
+00:14:51.607 --> 00:14:53.357
+Verus leaves Rust at HIR...
+
+322
+00:14:55.047 --> 00:14:56.237
+Creusot, at MIR.
+
+323
+00:14:57.607 --> 00:15:02.237
+Verus has its own intermediate languages; Creusot goes through Coma and Why3.
+
+324
+00:15:03.287 --> 00:15:07.677
+Verus talks to Z3; Creusot, to a whole portfolio of solvers.
+
+325
+00:15:08.567 --> 00:15:11.837
+For mutation, Verus leans on ownership and ghost permissions...
+
+326
+00:15:12.847 --> 00:15:13.837
+Creusot, on prophecies.
+
+327
+00:15:14.940 --> 00:15:17.357
+But underneath, they share everything that matters:
+
+328
+00:15:18.247 --> 00:15:23.517
+modular, unbounded, contracts and invariants, and a human supplying the insight.
+
+329
+00:15:24.487 --> 00:15:26.077
+Code becomes a functional program...
+
+330
+00:15:27.007 --> 00:15:28.637
+and the program becomes obligations.
+
+331
+00:15:31.827 --> 00:15:32.297
+Meet Lean.
+
+332
+00:15:32.947 --> 00:15:35.177
+It's a programming language and a theorem prover...
+
+333
+00:15:35.827 --> 00:15:36.137
+in one.
+
+334
+00:15:36.867 --> 00:15:40.057
+Leonardo de Moura started it at Microsoft Research in 2013,
+
+335
+00:15:41.107 --> 00:15:43.737
+and today the Lean FRO develops it.
+
+336
+00:15:44.147 --> 00:15:47.577
+It's home to Mathlib, a vast library of formalised mathematics,
+
+337
+00:15:48.467 --> 00:15:51.097
+and more and more to software, like Amazon's Cedar.
+
+338
+00:15:51.957 --> 00:15:53.417
+And here, the roles flip.
+
+339
+00:15:54.027 --> 00:15:55.897
+There's no solver searching on your behalf.
+
+340
+00:15:56.707 --> 00:15:57.417
+You write the proof...
+
+341
+00:15:57.987 --> 00:15:59.417
+and Lean only checks it.
+
+342
+00:15:59.867 --> 00:16:01.737
+But it checks every single step.
+
+343
+00:16:02.880 --> 00:16:04.630
+Here's the idea that makes this work.
+
+344
+00:16:05.440 --> 00:16:07.830
+In Lean, a function from A to B...
+
+345
+00:16:08.280 --> 00:16:10.150
+and a proof that A implies B,
+
+346
+00:16:10.520 --> 00:16:11.670
+are the same kind of thing.
+
+347
+00:16:12.480 --> 00:16:15.990
+sum_to is a program, and its type is "Nat to Nat".
+
+348
+00:16:16.840 --> 00:16:20.390
+Our claim is a statement, and a statement is also a type.
+
+349
+00:16:21.020 --> 00:16:22.310
+And a proof of the claim...
+
+350
+00:16:22.720 --> 00:16:24.150
+is a value of that type.
+
+351
+00:16:24.720 --> 00:16:26.710
+There's no wall between code and claims.
+
+352
+00:16:27.600 --> 00:16:28.950
+That's the Curry–Howard correspondence.
+
+353
+00:16:30.500 --> 00:16:33.530
+Here's our function in Lean, defined case by case,
+
+354
+00:16:34.020 --> 00:16:35.210
+and the theorem about it.
+
+355
+00:16:35.748 --> 00:16:36.010
+But notice...
+
+356
+00:16:36.820 --> 00:16:37.890
+the trap is gone.
+
+357
+00:16:38.500 --> 00:16:43.090
+Lean's natural numbers have no ceiling, so overflow simply doesn't exist in
+
+358
+00:16:43.060 --> 00:16:43.530
+this model.
+
+359
+00:16:44.100 --> 00:16:46.930
+In Lean, you prove things about the model you wrote.
+
+360
+00:16:47.620 --> 00:16:51.850
+To verify real Rust, tools like Aeneas translate it into Lean functions,
+
+361
+00:16:52.620 --> 00:16:54.330
+where u32 addition can fail...
+
+362
+00:16:54.900 --> 00:16:57.290
+and overflow comes back as something to prove.
+
+363
+00:16:58.267 --> 00:17:02.817
+Under the hood, Lean's elaborator turns that surface syntax into core terms,
+
+364
+00:17:03.467 --> 00:17:03.857
+called expressions.
+
+365
+00:17:05.067 --> 00:17:07.377
+Lambdas, applications, constants...
+
+366
+00:17:08.187 --> 00:17:11.297
+and, for our recursion, the recursor for natural numbers.
+
+367
+00:17:12.096 --> 00:17:14.257
+The theorem statement is an expression too...
+
+368
+00:17:15.027 --> 00:17:16.257
+and its type is Prop.
+
+369
+00:17:17.435 --> 00:17:20.577
+Program, property and proof: all the same kind of object.
+
+370
+00:17:21.960 --> 00:17:23.070
+Now we prove it.
+
+371
+00:17:23.640 --> 00:17:26.630
+Lean shows us the goal: whatever is left to prove.
+
+372
+00:17:27.320 --> 00:17:30.510
+Say "induction on n", and the goal splits in two:
+
+373
+00:17:31.160 --> 00:17:33.150
+the zero case, and the successor case...
+
+374
+00:17:33.800 --> 00:17:35.630
+which comes with a hypothesis, IH.
+
+375
+00:17:36.680 --> 00:17:38.350
+The zero case is true by computation.
+
+376
+00:17:39.400 --> 00:17:40.670
+rfl closes it.
+
+377
+00:17:41.080 --> 00:17:44.430
+For the other, unfold sum_to, and rewrite with IH.
+
+378
+00:17:45.400 --> 00:17:48.590
+What's left is pure algebra, and "ring" finishes it.
+
+379
+00:17:49.080 --> 00:17:49.470
+No goals.
+
+380
+00:17:50.280 --> 00:17:51.670
+Each tactic is a move.
+
+381
+00:17:52.320 --> 00:17:53.310
+Lean shows you the board...
+
+382
+00:17:53.760 --> 00:17:54.830
+and you choose the move.
+
+383
+00:17:55.980 --> 00:17:59.690
+Behind the scenes, every tactic was building a proof term.
+
+384
+00:18:00.380 --> 00:18:04.050
+Lean has powerful automation, too: simp, omega,
+
+385
+00:18:04.620 --> 00:18:04.770
+grind...
+
+386
+00:18:05.700 --> 00:18:08.850
+and bv_decide, which bit-blasts to a SAT solver,
+
+387
+00:18:09.380 --> 00:18:09.970
+just like CBMC.
+
+388
+00:18:11.580 --> 00:18:13.330
+But its answer comes with a certificate,
+
+389
+00:18:13.900 --> 00:18:15.250
+and Lean re-checks it.
+
+390
+00:18:15.820 --> 00:18:18.210
+Whatever the tools do, the result is a term...
+
+391
+00:18:18.820 --> 00:18:21.330
+and a small kernel checks it, node by node.
+
+392
+00:18:21.980 --> 00:18:23.170
+You don't have to trust the tactics,
+
+393
+00:18:23.740 --> 00:18:25.170
+the automation, or the solver.
+
+394
+00:18:25.980 --> 00:18:26.530
+Only the kernel...
+
+395
+00:18:27.180 --> 00:18:28.170
+and the model you wrote.
+
+396
+00:18:29.360 --> 00:18:31.310
+So where did the loop invariant go?
+
+397
+00:18:32.000 --> 00:18:33.990
+Write the loop as a tail-recursive function,
+
+398
+00:18:34.640 --> 00:18:35.110
+called "go".
+
+399
+00:18:35.920 --> 00:18:39.270
+Then the invariant becomes a lemma: go of k and s...
+
+400
+00:18:39.880 --> 00:18:41.990
+equals s, plus sum_to of k.
+
+401
+00:18:42.720 --> 00:18:45.990
+The invariant became a lemma, and the induction became a recursion.
+
+402
+00:18:46.960 --> 00:18:48.550
+And that's where Lean lands.
+
+403
+00:18:49.120 --> 00:18:50.870
+The program sits inside the theorem...
+
+404
+00:18:51.480 --> 00:18:53.030
+and the theorem, inside the proof.
+
+405
+00:18:53.840 --> 00:18:55.270
+Code is already math.
+
+406
+00:18:55.920 --> 00:18:56.230
+And proving...
+
+407
+00:18:56.960 --> 00:18:57.270
+is type-checking.
+
+408
+00:19:00.213 --> 00:19:01.963
+Let's line up where each tool landed.
+
+409
+00:19:03.013 --> 00:19:07.563
+Model checkers: code becomes constraints, and a solver hunts for a bug.
+
+410
+00:19:08.213 --> 00:19:12.523
+Verus: code becomes obligations, checked one function at a time.
+
+411
+00:19:13.253 --> 00:19:15.723
+Creusot: code becomes a functional program...
+
+412
+00:19:16.533 --> 00:19:17.403
+and then obligations.
+
+413
+00:19:18.533 --> 00:19:22.323
+And Lean: code is already math, and a proof is a term
+
+414
+00:19:22.333 --> 00:19:22.883
+you can type-check.
+
+415
+00:19:23.813 --> 00:19:26.683
+Step back, and the four pictures form one spectrum.
+
+416
+00:19:28.147 --> 00:19:30.297
+Here's the whole comparison, in one table.
+
+417
+00:19:31.267 --> 00:19:34.217
+What the program becomes: bits for the model checkers,
+
+418
+00:19:34.947 --> 00:19:38.537
+logical formulas for Verus and Creusot, and a term for Lean.
+
+419
+00:19:39.427 --> 00:19:43.177
+What the annotations become: assertions, verification conditions...
+
+420
+00:19:43.987 --> 00:19:44.297
+or types.
+
+421
+00:19:45.267 --> 00:19:47.657
+How the two meet: one big formula,
+
+422
+00:19:48.267 --> 00:19:51.577
+a set of obligations per function, or a term that has to
+
+423
+00:19:51.587 --> 00:19:52.217
+fit its type.
+
+424
+00:19:52.787 --> 00:19:55.017
+Loops get unrolled, cut open with invariants,
+
+425
+00:19:55.867 --> 00:19:56.897
+or replaced by induction.
+
+426
+00:19:57.907 --> 00:20:01.337
+The engine: a SAT solver, SMT solvers,
+
+427
+00:20:01.987 --> 00:20:04.137
+or you, with a kernel checking your work.
+
+428
+00:20:04.787 --> 00:20:06.857
+Your job: a harness and bounds...
+
+429
+00:20:07.387 --> 00:20:07.897
+specs and invariants...
+
+430
+00:20:08.827 --> 00:20:09.577
+or the whole proof.
+
+431
+00:20:10.387 --> 00:20:13.697
+And what a yes really means: no bug up to the bound,
+
+432
+00:20:14.187 --> 00:20:16.057
+true for all inputs if you trust the solver,
+
+433
+00:20:16.707 --> 00:20:17.857
+or checked by the kernel.
+
+434
+00:20:18.387 --> 00:20:20.137
+While a no hands you a trace,
+
+435
+00:20:20.467 --> 00:20:22.777
+a failed obligation, or an open goal.
+
+436
+00:20:24.073 --> 00:20:24.703
+Same bug...
+
+437
+00:20:25.553 --> 00:20:26.503
+four different stories.
+
+438
+00:20:27.433 --> 00:20:30.703
+CBMC verified everything up to a hundred,
+
+439
+00:20:31.233 --> 00:20:32.863
+and the trap sat out beyond the horizon.
+
+440
+00:20:33.913 --> 00:20:36.383
+Kani, in a smaller world, found it instantly:
+
+441
+00:20:37.353 --> 00:20:38.303
+n equals twenty-three.
+
+442
+00:20:39.433 --> 00:20:41.423
+Verus and Creusot refused to verify...
+
+443
+00:20:42.313 --> 00:20:43.343
+until we stated the limit.
+
+444
+00:20:43.993 --> 00:20:45.743
+And in Lean's model of the natural numbers,
+
+445
+00:20:46.193 --> 00:20:47.583
+the trap doesn't exist at all...
+
+446
+00:20:48.273 --> 00:20:50.623
+unless we translate the real Rust, with Aeneas.
+
+447
+00:20:51.513 --> 00:20:54.143
+Each story is a fact about what that tool represents.
+
+448
+00:20:55.667 --> 00:20:56.457
+Put them on a dial.
+
+449
+00:20:57.187 --> 00:20:59.737
+On one end, automation: push a button,
+
+450
+00:21:00.227 --> 00:21:00.697
+get an answer.
+
+451
+00:21:01.507 --> 00:21:02.617
+On the other, expressiveness...
+
+452
+00:21:03.907 --> 00:21:07.257
+and the strength of the guarantee, paid for with your effort.
+
+453
+00:21:08.067 --> 00:21:09.097
+But the lines are blurring.
+
+454
+00:21:10.067 --> 00:21:11.097
+Kani is gaining contracts.
+
+455
+00:21:12.147 --> 00:21:15.177
+Verus and Creusot lemmas look more and more like Lean proofs.
+
+456
+00:21:16.147 --> 00:21:17.897
+Lean is gaining serious automation.
+
+457
+00:21:18.627 --> 00:21:20.617
+And Aeneas carries Rust into Lean.
+
+458
+00:21:21.427 --> 00:21:21.577
+So.
+
+459
+00:21:22.227 --> 00:21:24.777
+To find bugs fast in tricky, bounded code,
+
+460
+00:21:25.347 --> 00:21:26.377
+reach for a model checker.
+
+461
+00:21:27.107 --> 00:21:29.497
+To prove a Rust library correct for all inputs,
+
+462
+00:21:29.947 --> 00:21:30.777
+a deductive verifier.
+
+463
+00:21:31.747 --> 00:21:33.177
+And for deep mathematical properties...
+
+464
+00:21:34.067 --> 00:21:34.617
+a proof assistant.
+
+465
+00:21:37.470 --> 00:21:40.923
+We started with one tiny function, six passing tests...
+
+466
+00:21:41.733 --> 00:21:44.483
+and four billion inputs nobody had checked.
+
+467
+00:21:45.173 --> 00:21:45.563
+Three doors.
+
+468
+00:21:46.373 --> 00:21:46.763
+Three answers.
+
+469
+00:21:47.813 --> 00:21:48.523
+Search for a counterexample.
+
+470
+00:21:49.733 --> 00:21:50.443
+Discharge obligations.
+
+471
+00:21:51.413 --> 00:21:52.203
+Construct a proof.
+
+472
+00:21:53.013 --> 00:21:54.283
+Three ways to trust code...
+
+473
+00:21:55.013 --> 00:21:57.003
+and now you know what's behind each door.
+

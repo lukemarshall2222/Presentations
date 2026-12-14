@@ -1,0 +1,1334 @@
+WEBVTT
+
+1
+00:00:00.280 --> 00:00:01.830
+Here's a chatbot for a park.
+
+2
+00:00:02.320 --> 00:00:05.550
+A visitor asks: I'm a senior, it's the low season,
+
+3
+00:00:06.000 --> 00:00:08.190
+and I have thirty-five dollars and forty cents.
+
+4
+00:00:08.760 --> 00:00:09.310
+Can I get in?
+
+5
+00:00:09.960 --> 00:00:11.190
+"No," says the bot.
+
+6
+00:00:11.600 --> 00:00:13.590
+"That's not enough." Is that right?
+
+7
+00:00:14.200 --> 00:00:15.710
+We could ask another AI to check.
+
+8
+00:00:16.360 --> 00:00:17.750
+In the paper we're looking at today,
+
+9
+00:00:18.120 --> 00:00:20.190
+two frontier models did exactly that...
+
+10
+00:00:20.760 --> 00:00:23.790
+and both of them said: yes, the answer is correct.
+
+11
+00:00:24.767 --> 00:00:25.837
+They were both wrong.
+
+12
+00:00:26.367 --> 00:00:29.157
+There's a cheaper way in, and the policy allows it.
+
+13
+00:00:29.727 --> 00:00:32.917
+This video is about a system that checks answers like this one
+
+14
+00:00:33.087 --> 00:00:34.757
+with logic, instead of opinions...
+
+15
+00:00:35.887 --> 00:00:38.837
+and about the one shaky bridge it still has to cross.
+
+16
+00:00:41.533 --> 00:00:45.123
+Banks, hospitals and airlines all run on written policies.
+
+17
+00:00:46.093 --> 00:00:48.723
+And they'd love chatbots to answer questions about them,
+
+18
+00:00:49.133 --> 00:00:50.323
+thousands of times a day.
+
+19
+00:00:51.120 --> 00:00:54.723
+But in a regulated industry, one confident wrong answer,
+
+20
+00:00:55.053 --> 00:00:57.523
+repeated at that scale, is a real cost.
+
+21
+00:00:58.733 --> 00:01:02.083
+The usual fix is to ask another LLM to grade the first
+
+22
+00:01:02.253 --> 00:01:02.403
+one.
+
+23
+00:01:03.245 --> 00:01:05.443
+But that's the same kind of tool that made the mistake.
+
+24
+00:01:06.253 --> 00:01:09.683
+There are cleverer versions: sampling the model several times,
+
+25
+00:01:10.333 --> 00:01:13.043
+splitting answers into claims, checking against references.
+
+26
+00:01:13.933 --> 00:01:14.323
+All useful.
+
+27
+00:01:15.213 --> 00:01:16.723
+None of them can promise anything.
+
+28
+00:01:17.933 --> 00:01:21.283
+A guardrail has two goals, and they pull against each other:
+
+29
+00:01:22.013 --> 00:01:25.843
+never wrongly approve, and always approve when the answer is right.
+
+30
+00:01:26.653 --> 00:01:31.043
+A false "yes" is far worse than a cautious "I can't confirm
+
+31
+00:01:31.293 --> 00:01:34.163
+that." And a "not valid" isn't a failure.
+
+32
+00:01:34.733 --> 00:01:35.603
+The answer can be revised...
+
+33
+00:01:36.786 --> 00:01:37.843
+or handed to a person.
+
+34
+00:01:40.604 --> 00:01:44.377
+In our last video, every verifier did the same five things.
+
+35
+00:01:45.187 --> 00:01:45.977
+Represent the program.
+
+36
+00:01:46.867 --> 00:01:47.657
+Represent the property.
+
+37
+00:01:48.467 --> 00:01:49.657
+Combine them into a question.
+
+38
+00:01:50.467 --> 00:01:51.417
+Hand it to an engine.
+
+39
+00:01:51.907 --> 00:01:52.777
+Report a verdict.
+
+40
+00:01:53.747 --> 00:01:54.777
+This system does too.
+
+41
+00:01:55.427 --> 00:01:57.337
+But here, the program is a policy,
+
+42
+00:01:58.067 --> 00:01:58.537
+written in English...
+
+43
+00:01:59.147 --> 00:02:01.097
+and the property is a chatbot's answer.
+
+44
+00:02:01.907 --> 00:02:03.977
+Nothing in the boxes starts out as code.
+
+45
+00:02:05.133 --> 00:02:08.963
+The policy becomes a model: logic, written down once.
+
+46
+00:02:09.773 --> 00:02:12.243
+The answer becomes a claim: these premises,
+
+47
+00:02:12.973 --> 00:02:14.003
+therefore this conclusion.
+
+48
+00:02:15.053 --> 00:02:18.363
+Both of those arrows are translations from English into logic,
+
+49
+00:02:18.853 --> 00:02:19.603
+done by an LLM.
+
+50
+00:02:20.653 --> 00:02:24.483
+Then a solver asks one question: do the policy and the premises
+
+51
+00:02:24.973 --> 00:02:25.603
+force the conclusion?
+
+52
+00:02:26.573 --> 00:02:28.243
+It answers with one of seven findings.
+
+53
+00:02:29.413 --> 00:02:33.283
+Everything interesting in this paper is about making those two translations trustworthy.
+
+54
+00:02:34.813 --> 00:02:37.923
+Meet Automated Reasoning checks: ARc, for short.
+
+55
+00:02:38.573 --> 00:02:41.923
+It comes from Amazon Web Services, and it ships as part of
+
+56
+00:02:41.933 --> 00:02:42.563
+Bedrock Guardrails.
+
+57
+00:02:43.573 --> 00:02:44.323
+It has two halves.
+
+58
+00:02:45.133 --> 00:02:47.603
+The Policy Model Creator runs once, offline.
+
+59
+00:02:48.373 --> 00:02:50.803
+The Answer Verifier runs on every answer.
+
+60
+00:02:51.493 --> 00:02:55.043
+And "neurosymbolic" just means this: LLMs translate...
+
+61
+00:02:55.933 --> 00:02:56.883
+and a solver decides.
+
+62
+00:02:59.667 --> 00:03:00.937
+Here's the park's whole policy.
+
+63
+00:03:01.907 --> 00:03:05.097
+Fifty dollars to get in, seventy-five percent of that in the low
+
+64
+00:03:05.187 --> 00:03:05.337
+season.
+
+65
+00:03:06.147 --> 00:03:10.137
+Seniors get forty percent off, but any discount adds a ten-dollar fee.
+
+66
+00:03:10.787 --> 00:03:14.057
+Credits can pay up to half, but using them caps the discount
+
+67
+00:03:14.227 --> 00:03:15.017
+at twenty-five percent.
+
+68
+00:03:15.827 --> 00:03:18.457
+Credits cost sixty cents each, sold in fives.
+
+69
+00:03:19.227 --> 00:03:21.017
+And there's ten percent tax on top.
+
+70
+00:03:22.000 --> 00:03:22.950
+Do the obvious math.
+
+71
+00:03:23.760 --> 00:03:25.510
+Thirty-seven fifty in the low season.
+
+72
+00:03:26.320 --> 00:03:28.550
+Forty percent off, plus the ten-dollar fee,
+
+73
+00:03:29.040 --> 00:03:31.190
+plus tax: thirty-five seventy-five.
+
+74
+00:03:32.440 --> 00:03:33.830
+Thirty-five cents over budget.
+
+75
+00:03:34.773 --> 00:03:35.910
+The chatbot looks right.
+
+76
+00:03:37.213 --> 00:03:39.923
+But use credits, and something odd happens.
+
+77
+00:03:40.813 --> 00:03:44.483
+The discount drops to twenty-five percent, so the price goes up,
+
+78
+00:03:44.840 --> 00:03:46.323
+to thirty-eight dollars and change.
+
+79
+00:03:47.053 --> 00:03:48.963
+Now pay fifteen dollars of it with credits,
+
+80
+00:03:49.453 --> 00:03:50.363
+which cost you nine.
+
+81
+00:03:50.933 --> 00:03:52.883
+Add tax: about thirty-five thirty-four.
+
+82
+00:03:53.933 --> 00:03:54.443
+Under budget.
+
+83
+00:03:55.053 --> 00:03:56.483
+The honest answer isn't "no".
+
+84
+00:03:57.213 --> 00:03:59.683
+It's "yes, if you buy fifteen credits."
+
+85
+00:04:02.527 --> 00:04:04.357
+First, the Policy Model Creator.
+
+86
+00:04:05.327 --> 00:04:09.797
+Real policies are long, and LLMs get worse when the context is
+
+87
+00:04:09.967 --> 00:04:10.544
+long and distracting.
+
+88
+00:04:11.487 --> 00:04:13.397
+So the document is cut into small spans,
+
+89
+00:04:14.047 --> 00:04:16.037
+and each one is formalized on its own.
+
+90
+00:04:17.100 --> 00:04:19.730
+Here's one span: the low-season sentence.
+
+91
+00:04:20.620 --> 00:04:22.130
+An LLM reads it...
+
+92
+00:04:22.620 --> 00:04:24.290
+and writes it down as a policy unit:
+
+93
+00:04:24.900 --> 00:04:27.090
+the kinds of things involved, the variables,
+
+94
+00:04:27.580 --> 00:04:31.650
+and the rules connecting them, in a solver's language called SMT lib.
+
+95
+00:04:32.300 --> 00:04:34.850
+Every variable also gets a plain-English description.
+
+96
+00:04:35.820 --> 00:04:36.610
+That will matter later.
+
+97
+00:04:37.393 --> 00:04:39.490
+And if the LLM writes something malformed,
+
+98
+00:04:40.380 --> 00:04:42.210
+the error goes straight back to it...
+
+99
+00:04:42.620 --> 00:04:43.330
+until it's fixed.
+
+100
+00:04:44.467 --> 00:04:47.497
+Different spans name the same idea in different ways.
+
+101
+00:04:48.387 --> 00:04:50.857
+So every variable is embedded by its meaning,
+
+102
+00:04:51.507 --> 00:04:53.897
+and variables that mean the same thing are merged.
+
+103
+00:04:54.787 --> 00:04:56.897
+Two that share a name, but not a meaning,
+
+104
+00:04:57.307 --> 00:04:57.817
+get pulled apart.
+
+105
+00:04:58.627 --> 00:05:00.297
+Rules are rewritten to the new names,
+
+106
+00:05:00.947 --> 00:05:01.817
+duplicates are dropped...
+
+107
+00:05:02.467 --> 00:05:04.297
+and out comes one policy model.
+
+108
+00:05:05.433 --> 00:05:08.303
+The logic is deliberately small: whole numbers,
+
+109
+00:05:08.873 --> 00:05:11.663
+real numbers, true or false, and named categories.
+
+110
+00:05:12.713 --> 00:05:16.543
+Add arithmetic, comparisons, and "and", "or", "not",
+
+111
+00:05:16.953 --> 00:05:17.103
+"implies".
+
+112
+00:05:18.313 --> 00:05:20.703
+But no "for all", and no "there exists".
+
+113
+00:05:21.825 --> 00:05:24.943
+Policies are written for people, and they rarely need them,
+
+114
+00:05:25.353 --> 00:05:27.103
+which keeps the solver fast and decisive.
+
+115
+00:05:28.233 --> 00:05:31.023
+It's the same SMT territory as Verus and Creusot.
+
+116
+00:05:31.913 --> 00:05:33.983
+Except this time, the program was English.
+
+117
+00:05:35.213 --> 00:05:38.803
+A first draft can be wrong, and only a person knows what
+
+118
+00:05:38.813 --> 00:05:39.923
+the policy really means.
+
+119
+00:05:40.733 --> 00:05:42.083
+So the model gets vetted.
+
+120
+00:05:42.813 --> 00:05:46.643
+A linter flags unused variables, rules that contradict each other,
+
+121
+00:05:47.093 --> 00:05:48.723
+and groups of rules that never interact.
+
+122
+00:05:49.653 --> 00:05:53.003
+Inspection shows every rule twice: as logic for experts,
+
+123
+00:05:53.613 --> 00:05:56.803
+and as plain if-then English, generated from templates,
+
+124
+00:05:57.133 --> 00:05:57.843
+so it can't hallucinate.
+
+125
+00:05:58.773 --> 00:06:00.323
+And you can just write feedback in English...
+
+126
+00:06:00.853 --> 00:06:02.803
+and an LLM repairs the model.
+
+127
+00:06:03.700 --> 00:06:05.930
+You can also test the model, like code:
+
+128
+00:06:06.740 --> 00:06:08.690
+write questions with the verdict you expect,
+
+129
+00:06:09.140 --> 00:06:09.730
+and run them.
+
+130
+00:06:10.180 --> 00:06:13.370
+Or let the solver explore the model and write tests itself.
+
+131
+00:06:14.340 --> 00:06:16.570
+Those come with verdicts that are provably right.
+
+132
+00:06:17.220 --> 00:06:18.890
+So if one looks wrong to you,
+
+133
+00:06:19.300 --> 00:06:20.410
+the model is what's wrong.
+
+134
+00:06:21.533 --> 00:06:27.043
+In the paper, a two-hundred-seventy-four-page document became about fifteen hundred rules.
+
+135
+00:06:27.933 --> 00:06:29.363
+Writing it down is automatic.
+
+136
+00:06:30.093 --> 00:06:31.843
+Checking it is the expensive part.
+
+137
+00:06:34.540 --> 00:06:36.930
+Now the other half: the Answer Verifier.
+
+138
+00:06:38.060 --> 00:06:41.170
+Take a simple answer: "Since you have at least fifty dollars,
+
+139
+00:06:41.740 --> 00:06:44.410
+you can enter the park." It splits in two.
+
+140
+00:06:45.020 --> 00:06:47.530
+The premise is the fact the answer relies on.
+
+141
+00:06:47.900 --> 00:06:49.810
+The conclusion is what it says follows.
+
+142
+00:06:50.780 --> 00:06:52.130
+Each half is written as logic...
+
+143
+00:06:52.780 --> 00:06:54.850
+using only the policy model's own variables.
+
+144
+00:06:55.820 --> 00:06:57.970
+That's why those plain-English descriptions mattered.
+
+145
+00:06:59.100 --> 00:07:00.450
+Here's ARc's best trick.
+
+146
+00:07:01.180 --> 00:07:03.090
+It doesn't translate the answer once.
+
+147
+00:07:03.820 --> 00:07:05.970
+It translates it three times, independently.
+
+148
+00:07:07.260 --> 00:07:09.530
+The three translations come back worded differently.
+
+149
+00:07:10.460 --> 00:07:13.170
+So the solver checks whether they mean the same thing...
+
+150
+00:07:13.860 --> 00:07:16.050
+by proof, not by comparing words.
+
+151
+00:07:16.940 --> 00:07:18.330
+Same meaning, different wording?
+
+152
+00:07:18.940 --> 00:07:19.410
+That's fine.
+
+153
+00:07:20.020 --> 00:07:22.930
+All three agree, so the confidence is three out of three.
+
+154
+00:07:23.740 --> 00:07:27.250
+Strictly speaking: each translation has to imply the claim,
+
+155
+00:07:27.780 --> 00:07:29.490
+without making its own premises impossible.
+
+156
+00:07:30.933 --> 00:07:33.563
+Now suppose one translation means something different.
+
+157
+00:07:34.453 --> 00:07:38.523
+The solver finds two candidate claims: one backed by two translations,
+
+158
+00:07:39.413 --> 00:07:40.523
+and one backed by one.
+
+159
+00:07:41.253 --> 00:07:43.563
+By default, all three must agree.
+
+160
+00:07:44.293 --> 00:07:45.403
+So ARc doesn't guess.
+
+161
+00:07:46.053 --> 00:07:49.323
+It says the translation is ambiguous, and shows you both readings.
+
+162
+00:07:50.213 --> 00:07:52.523
+Last time, the trick was "flip the property".
+
+163
+00:07:53.493 --> 00:07:56.763
+Here, it's "translate three times, and check the copies agree,
+
+164
+00:07:57.333 --> 00:07:57.723
+by proof."
+
+165
+00:07:58.867 --> 00:08:01.097
+Every check ends in one of seven findings,
+
+166
+00:08:01.867 --> 00:08:02.977
+and they're checked in order.
+
+167
+00:08:03.587 --> 00:08:09.297
+First, translation problems: too complex, ambiguous, or no translation at all.
+
+168
+00:08:09.907 --> 00:08:10.697
+Then, logic.
+
+169
+00:08:11.507 --> 00:08:13.177
+Do the premises contradict the policy?
+
+170
+00:08:14.067 --> 00:08:14.217
+Impossible.
+
+171
+00:08:15.187 --> 00:08:16.537
+Does the policy force the opposite?
+
+172
+00:08:17.347 --> 00:08:17.497
+Invalid.
+
+173
+00:08:18.467 --> 00:08:19.337
+Does it force the conclusion?
+
+174
+00:08:20.387 --> 00:08:20.537
+Valid.
+
+175
+00:08:21.267 --> 00:08:21.737
+And if neither...
+
+176
+00:08:22.547 --> 00:08:22.697
+satisfiable.
+
+177
+00:08:24.067 --> 00:08:25.817
+The first one that applies, wins.
+
+178
+00:08:27.033 --> 00:08:27.583
+Here's a picture.
+
+179
+00:08:28.473 --> 00:08:31.743
+Blue is every situation the policy and the premises allow.
+
+180
+00:08:32.633 --> 00:08:34.703
+Amber is where the conclusion is true.
+
+181
+00:08:35.513 --> 00:08:38.223
+Blue entirely inside amber: valid.
+
+182
+00:08:38.953 --> 00:08:40.903
+Entirely outside: invalid.
+
+183
+00:08:41.593 --> 00:08:43.263
+Straddling the edge: satisfiable.
+
+184
+00:08:44.393 --> 00:08:44.703
+It depends.
+
+185
+00:08:45.673 --> 00:08:47.263
+And if there's no blue at all...
+
+186
+00:08:48.073 --> 00:08:49.183
+the premises are impossible.
+
+187
+00:08:50.633 --> 00:08:51.343
+Back to the park.
+
+188
+00:08:52.233 --> 00:08:55.743
+ARc translates the answer three times, all three agree,
+
+189
+00:08:56.193 --> 00:08:57.663
+and the solver says: satisfiable.
+
+190
+00:08:59.033 --> 00:09:01.583
+It's possible you can't get in: no credits,
+
+191
+00:09:02.193 --> 00:09:03.023
+thirty-five seventy-five.
+
+192
+00:09:04.193 --> 00:09:06.703
+And it's possible you can: fifteen credits,
+
+193
+00:09:07.313 --> 00:09:08.063
+and you're under budget.
+
+194
+00:09:08.953 --> 00:09:10.943
+ARc doesn't just say "not valid".
+
+195
+00:09:11.753 --> 00:09:13.023
+It hands back both worlds...
+
+196
+00:09:13.726 --> 00:09:16.303
+and the difference between them is exactly the loophole.
+
+197
+00:09:17.600 --> 00:09:21.510
+Every verdict comes with evidence: the rules that justify it,
+
+198
+00:09:21.880 --> 00:09:23.350
+so anyone can re-check it.
+
+199
+00:09:24.000 --> 00:09:24.150
+Scenarios.
+
+200
+00:09:25.280 --> 00:09:26.470
+The two readings that disagree.
+
+201
+00:09:27.360 --> 00:09:28.950
+The words it couldn't translate.
+
+202
+00:09:29.680 --> 00:09:32.590
+That evidence turns out to be the most useful part.
+
+203
+00:09:35.093 --> 00:09:36.803
+Feed that evidence back to the chatbot,
+
+204
+00:09:37.333 --> 00:09:38.523
+and its answers get better.
+
+205
+00:09:39.413 --> 00:09:42.843
+Over three rounds, the share of valid answers goes from nine percent
+
+206
+00:09:43.333 --> 00:09:43.723
+to forty-six.
+
+207
+00:09:45.013 --> 00:09:49.443
+Scenarios are exactly what a chatbot needs to fix a "depends" answer:
+
+208
+00:09:50.053 --> 00:09:51.363
+here's the condition you forgot.
+
+209
+00:09:52.053 --> 00:09:54.123
+Invalid answers get fixed most often.
+
+210
+00:09:55.053 --> 00:09:56.443
+Impossible ones never do.
+
+211
+00:09:57.146 --> 00:09:59.243
+That's usually a problem with the policy model,
+
+212
+00:09:59.733 --> 00:10:00.203
+not the answer.
+
+213
+00:10:01.333 --> 00:10:04.123
+Now run the same loop with other checkers as the teacher.
+
+214
+00:10:04.933 --> 00:10:06.803
+The single-judge checkers are delighted.
+
+215
+00:10:07.653 --> 00:10:10.363
+Within a few rounds, nearly every answer is valid.
+
+216
+00:10:11.093 --> 00:10:13.723
+But check those final answers against the policy model,
+
+217
+00:10:14.213 --> 00:10:16.283
+and only about one in ten holds up.
+
+218
+00:10:16.973 --> 00:10:19.163
+On fourteen questions that people marked unanswerable,
+
+219
+00:10:20.213 --> 00:10:22.163
+ARc approved one revised answer.
+
+220
+00:10:22.853 --> 00:10:24.963
+The single judges approved all fourteen.
+
+221
+00:10:25.973 --> 00:10:29.963
+A checker that's easy to satisfy teaches the chatbot to satisfy the
+
+222
+00:10:30.093 --> 00:10:30.243
+checker...
+
+223
+00:10:30.853 --> 00:10:31.643
+not the policy.
+
+224
+00:10:32.700 --> 00:10:36.130
+Now a real policy: an airline's refund rules.
+
+225
+00:10:37.020 --> 00:10:39.490
+"My flight operated, but I was denied boarding.
+
+226
+00:10:40.220 --> 00:10:43.010
+Do I get a refund?" "Yes." The premises:
+
+227
+00:10:43.980 --> 00:10:46.570
+the flight operated, the passenger didn't travel,
+
+228
+00:10:47.020 --> 00:10:48.850
+and the reason was denied boarding.
+
+229
+00:10:49.820 --> 00:10:51.410
+Two rules in the model light up.
+
+230
+00:10:51.980 --> 00:10:55.210
+One says: if the flight operated and you didn't travel,
+
+231
+00:10:55.660 --> 00:10:56.050
+no refund.
+
+232
+00:10:57.020 --> 00:10:59.730
+The other says: denied boarding means a refund.
+
+233
+00:11:00.757 --> 00:11:01.010
+They collide.
+
+234
+00:11:02.140 --> 00:11:03.250
+ARc says: impossible.
+
+235
+00:11:04.444 --> 00:11:08.850
+The document says "no refund" early, and lists the exceptions much later.
+
+236
+00:11:09.660 --> 00:11:11.410
+The formalization missed the link...
+
+237
+00:11:11.780 --> 00:11:13.650
+and the verdict points right at it.
+
+238
+00:11:14.467 --> 00:11:17.937
+Vetting also turned up real ambiguities in the document itself.
+
+239
+00:11:18.947 --> 00:11:20.697
+Does a death on the day of travel count,
+
+240
+00:11:21.307 --> 00:11:22.377
+or only before it?
+
+241
+00:11:22.947 --> 00:11:26.177
+Does the five-hour-delay refund require that you didn't travel?
+
+242
+00:11:26.867 --> 00:11:28.577
+Only a person can answer those.
+
+243
+00:11:29.427 --> 00:11:33.137
+After a few hours of vetting, soundness went from ninety-six point eight
+
+244
+00:11:33.187 --> 00:11:36.257
+percent to a hundred, and recall nearly doubled.
+
+245
+00:11:37.147 --> 00:11:39.417
+About a third of the tests were held back from the vetting,
+
+246
+00:11:40.067 --> 00:11:41.577
+so this isn't marking its own homework.
+
+247
+00:11:44.267 --> 00:11:47.057
+So what does "ninety-nine percent sound" mean?
+
+248
+00:11:47.867 --> 00:11:49.497
+There are two questions you could ask.
+
+249
+00:11:50.107 --> 00:11:53.537
+Precision: when it says valid, how often is it right?
+
+250
+00:11:54.267 --> 00:11:57.377
+Or the paper's soundness: out of all the requests,
+
+251
+00:11:58.187 --> 00:12:00.457
+how often does a wrong "valid" slip through?
+
+252
+00:12:01.147 --> 00:12:04.257
+Someone running thousands of chats a day cares about the second.
+
+253
+00:12:05.227 --> 00:12:07.617
+One caveat: this is a measured rate,
+
+254
+00:12:08.027 --> 00:12:08.417
+not a proof.
+
+255
+00:12:09.147 --> 00:12:11.137
+And refusing to answer makes it go up,
+
+256
+00:12:11.627 --> 00:12:14.657
+which is why recall is always reported alongside it.
+
+257
+00:12:15.567 --> 00:12:20.517
+The benchmark starts from Conditional QA: questions about real government documents,
+
+258
+00:12:21.247 --> 00:12:22.677
+with answers that depend on conditions.
+
+259
+00:12:23.807 --> 00:12:26.437
+The authors mutated the answers to make harder cases:
+
+260
+00:12:27.367 --> 00:12:30.437
+drop a condition, negate the claim, merge in a contradiction.
+
+261
+00:12:31.567 --> 00:12:33.637
+That gives five hundred sixty-three examples.
+
+262
+00:12:34.687 --> 00:12:36.757
+Every method runs each one three times.
+
+263
+00:12:37.631 --> 00:12:39.477
+And the policy models were generated automatically,
+
+264
+00:12:40.407 --> 00:12:41.077
+and never vetted.
+
+265
+00:12:41.887 --> 00:12:43.797
+This is ARc with no human help.
+
+266
+00:12:44.867 --> 00:12:45.577
+Here's the scoreboard.
+
+267
+00:12:46.387 --> 00:12:48.857
+Each dot is one method, on the same examples.
+
+268
+00:12:49.827 --> 00:12:50.617
+Up is safer.
+
+269
+00:12:51.427 --> 00:12:53.257
+Right approves more of the correct answers.
+
+270
+00:12:54.067 --> 00:12:56.857
+The LLM judges sit just under ninety-nine percent.
+
+271
+00:12:57.667 --> 00:13:00.297
+Hallucination detectors approve lots of good answers...
+
+272
+00:13:01.027 --> 00:13:02.777
+but let far more bad ones through.
+
+273
+00:13:03.507 --> 00:13:06.217
+And the other neurosymbolic methods are all over the place.
+
+274
+00:13:07.027 --> 00:13:09.457
+ARc lands at ninety-nine point four.
+
+275
+00:13:10.067 --> 00:13:12.177
+Only one other method clears the line:
+
+276
+00:13:12.707 --> 00:13:16.057
+Link, which gives no verdict at all on four in ten decisions.
+
+277
+00:13:17.107 --> 00:13:18.217
+ARc fails on five.
+
+278
+00:13:19.027 --> 00:13:20.297
+And ARc pays with recall.
+
+279
+00:13:21.107 --> 00:13:23.577
+It approves only about one in seven correct answers.
+
+280
+00:13:24.387 --> 00:13:24.857
+That's deliberate.
+
+281
+00:13:25.547 --> 00:13:27.897
+A "not valid" means revise, or escalate...
+
+282
+00:13:28.827 --> 00:13:29.177
+not "wrong".
+
+283
+00:13:30.400 --> 00:13:31.270
+Zoom in on ARc.
+
+284
+00:13:32.080 --> 00:13:35.430
+With a single translation, it sits at ninety-eight point four,
+
+285
+00:13:36.120 --> 00:13:38.390
+about the same as three LLM judges voting.
+
+286
+00:13:39.120 --> 00:13:42.710
+Add the three couriers, and false approvals fall by more than half:
+
+287
+00:13:43.480 --> 00:13:44.950
+from four point eight percent of decisions,
+
+288
+00:13:45.560 --> 00:13:46.390
+to one point eight.
+
+289
+00:13:47.120 --> 00:13:48.790
+Relax the vote to two out of three,
+
+290
+00:13:49.200 --> 00:13:51.590
+and you win back some recall, for a little soundness.
+
+291
+00:13:52.640 --> 00:13:54.390
+That's the dial an operator gets.
+
+292
+00:13:55.392 --> 00:13:55.750
+Three couriers.
+
+293
+00:13:56.640 --> 00:13:57.110
+Take a bow.
+
+294
+00:13:59.733 --> 00:14:01.483
+So what are you actually trusting?
+
+295
+00:14:02.453 --> 00:14:04.203
+At the bottom, the document itself.
+
+296
+00:14:05.093 --> 00:14:05.803
+Is it even consistent?
+
+297
+00:14:06.853 --> 00:14:09.643
+Then the policy model: did it capture the document?
+
+298
+00:14:10.453 --> 00:14:11.563
+That's what vetting is for.
+
+299
+00:14:12.213 --> 00:14:14.603
+Then the translations, checked three ways.
+
+300
+00:14:15.333 --> 00:14:18.923
+And on top, the solver: the only fully mechanical part...
+
+301
+00:14:19.653 --> 00:14:20.123
+and the smallest.
+
+302
+00:14:21.013 --> 00:14:22.363
+Even the park has a crack.
+
+303
+00:14:23.093 --> 00:14:25.083
+Is the tax charged on the credits too?
+
+304
+00:14:25.693 --> 00:14:27.403
+The model's reading decides the verdict.
+
+305
+00:14:28.093 --> 00:14:32.163
+In the paper's own words, soundness heavily depends on the quality of
+
+306
+00:14:32.133 --> 00:14:32.843
+the policy model.
+
+307
+00:14:33.493 --> 00:14:35.243
+Lean's tower had the same shape.
+
+308
+00:14:35.853 --> 00:14:37.563
+This one has a much softer bottom.
+
+309
+00:14:38.800 --> 00:14:40.550
+The authors are upfront about the limits.
+
+310
+00:14:41.440 --> 00:14:45.470
+Tables, cross-references and unstated assumptions are hard to formalize.
+
+311
+00:14:46.320 --> 00:14:48.550
+Pronouns, and time, are slippery.
+
+312
+00:14:49.440 --> 00:14:52.870
+Each check costs three LLM calls, and several seconds.
+
+313
+00:14:53.760 --> 00:14:55.590
+Vetting is a real upfront cost.
+
+314
+00:14:56.240 --> 00:15:00.070
+And mutated benchmark answers may not look like a chatbot's real mistakes.
+
+315
+00:15:01.280 --> 00:15:04.310
+Next on their list: smarter vetting, better translators,
+
+316
+00:15:05.040 --> 00:15:05.750
+richer logic...
+
+317
+00:15:06.400 --> 00:15:07.110
+and three nines.
+
+318
+00:15:08.400 --> 00:15:10.550
+So where does ARc sit among its neighbours?
+
+319
+00:15:11.520 --> 00:15:15.110
+LLM judges and hallucination checkers give no formal guarantee.
+
+320
+00:15:16.200 --> 00:15:19.910
+Other neurosymbolic reasoners formalize everything, every time.
+
+321
+00:15:20.640 --> 00:15:25.070
+Math autoformalization starts from theories that people have already written down.
+
+322
+00:15:25.600 --> 00:15:29.310
+And languages like Catala have people write the law in logic directly.
+
+323
+00:15:30.240 --> 00:15:33.510
+ARc formalizes the policy once, has people vet it,
+
+324
+00:15:33.840 --> 00:15:36.990
+and cross-checks every answer's translation, by proof.
+
+325
+00:15:39.333 --> 00:15:41.723
+Back at the park, the chatbot gets the scenarios,
+
+326
+00:15:42.373 --> 00:15:43.003
+and tries again.
+
+327
+00:15:43.733 --> 00:15:43.883
+"Yes.
+
+328
+00:15:44.613 --> 00:15:49.163
+Buy fifteen credits, and you'll pay about thirty-five thirty-four." Valid.
+
+329
+00:15:49.973 --> 00:15:51.883
+You can't make a language model certain.
+
+330
+00:15:52.693 --> 00:15:54.443
+But you can write the rules down once,
+
+331
+00:15:55.013 --> 00:15:58.043
+check them with people, translate every answer three times...
+
+332
+00:15:58.853 --> 00:15:59.883
+and let a solver decide.
+
+333
+00:16:00.826 --> 00:16:03.403
+And when it says "valid", it shows its work.
+

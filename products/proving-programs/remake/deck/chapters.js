@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"The shared skeleton","t":37.7},{"name":"Running example and the trap","t":125.37},{"name":"CBMC","t":162.37},{"name":"Kani","t":397.97},{"name":"Verus","t":523.07},{"name":"Creusot","t":751.03},{"name":"Lean","t":930.07},{"name":"Synthesis","t":1138.53},{"name":"Outro","t":1295.73}];

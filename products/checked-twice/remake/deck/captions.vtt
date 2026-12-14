@@ -1,0 +1,2718 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:04.110
+IronOxide is a small Rust kernel for a Cortex-M4 microcontroller,
+
+2
+00:00:05.240 --> 00:00:06.990
+and it exists to make one claim:
+
+3
+00:00:07.960 --> 00:00:09.990
+every job finishes within its bound.
+
+4
+00:00:10.800 --> 00:00:13.350
+That claim stands on hundreds of smaller ones.
+
+5
+00:00:13.960 --> 00:00:15.150
+That the right task runs.
+
+6
+00:00:15.960 --> 00:00:17.630
+That a lock is always released.
+
+7
+00:00:18.280 --> 00:00:20.910
+That this register means what the code thinks it means.
+
+8
+00:00:21.920 --> 00:00:23.630
+No single tool can check them all.
+
+9
+00:00:24.280 --> 00:00:26.110
+Some are checked by provers on the source,
+
+10
+00:00:26.920 --> 00:00:30.550
+some on the compiled code, some by programs that read the finished
+
+11
+00:00:30.840 --> 00:00:33.870
+binary, and some can only be measured on real boards.
+
+12
+00:00:34.840 --> 00:00:36.670
+This video is about which is which,
+
+13
+00:00:37.080 --> 00:00:39.590
+how each check works, and what is still assumed.
+
+14
+00:00:40.440 --> 00:00:42.030
+In short: how do you know?
+
+15
+00:00:44.567 --> 00:00:47.197
+A proof is always a proof about some text.
+
+16
+00:00:48.167 --> 00:00:49.117
+Picture five levels.
+
+17
+00:00:49.927 --> 00:00:53.277
+At the bottom, the chip itself, and the binary it runs.
+
+18
+00:00:53.847 --> 00:00:57.237
+Above them, the compiled code, and the Rust source you wrote.
+
+19
+00:00:57.887 --> 00:01:00.917
+And on top, the specification: what you meant.
+
+20
+00:01:01.767 --> 00:01:05.517
+Between the compiled code and the binary sit the compiler's back end,
+
+21
+00:01:05.887 --> 00:01:07.037
+the assembler and the linker.
+
+22
+00:01:08.047 --> 00:01:11.997
+Different tools read different levels, so each catches what the others can't
+
+23
+00:01:12.167 --> 00:01:12.317
+see.
+
+24
+00:01:13.367 --> 00:01:15.277
+Verus is a verifier for Rust.
+
+25
+00:01:16.167 --> 00:01:18.237
+Next to a function, you write what it guarantees.
+
+26
+00:01:19.367 --> 00:01:22.237
+Here, the function that places a new job's stack frame.
+
+27
+00:01:22.887 --> 00:01:25.917
+If it returns a frame, the frame is eight-byte aligned,
+
+28
+00:01:26.327 --> 00:01:29.277
+at or above the stack's bottom, and fits below the floor.
+
+29
+00:01:30.087 --> 00:01:33.277
+If it returns nothing, one of three stated reasons holds.
+
+30
+00:01:34.167 --> 00:01:37.277
+Verus turns that into logic problems for an SMT solver,
+
+31
+00:01:37.767 --> 00:01:40.637
+Z3, and proves it for every possible input,
+
+32
+00:01:41.207 --> 00:01:42.157
+not a sample of them.
+
+33
+00:01:42.647 --> 00:01:46.237
+And without being asked, it also proves that no arithmetic overflows,
+
+34
+00:01:47.047 --> 00:01:49.677
+no index goes out of range, and nothing panics.
+
+35
+00:01:50.967 --> 00:01:52.477
+The contract is ghost code.
+
+36
+00:01:53.127 --> 00:01:56.397
+It exists for the proof, and it's erased from the program that
+
+37
+00:01:56.407 --> 00:01:58.877
+runs: what runs is the same text,
+
+38
+00:01:59.367 --> 00:02:00.317
+minus the ghost parts.
+
+39
+00:02:01.207 --> 00:02:03.437
+The kernel also carries one big invariant:
+
+40
+00:02:04.407 --> 00:02:06.797
+a statement every kernel function needs on entry,
+
+41
+00:02:07.207 --> 00:02:08.477
+and must restore on exit.
+
+42
+00:02:09.287 --> 00:02:12.077
+So adding a line to it proves that line of every state
+
+43
+00:02:12.407 --> 00:02:12.797
+between calls.
+
+44
+00:02:13.607 --> 00:02:15.517
+Like this one: in the safe state,
+
+45
+00:02:16.087 --> 00:02:16.797
+nothing is released.
+
+46
+00:02:18.100 --> 00:02:19.610
+Verus can only read Rust.
+
+47
+00:02:20.700 --> 00:02:22.730
+So whatever isn't Rust gets a model:
+
+48
+00:02:23.540 --> 00:02:26.090
+the interrupt controller and the memory protection unit,
+
+49
+00:02:26.620 --> 00:02:28.810
+the assembly stubs, the history of a run.
+
+50
+00:02:29.540 --> 00:02:31.490
+The code is proved against the model.
+
+51
+00:02:32.180 --> 00:02:35.810
+At the very bottom, a few functions are a single register access
+
+52
+00:02:36.100 --> 00:02:39.770
+or a single instruction, and no Rust proof can see inside them.
+
+53
+00:02:40.540 --> 00:02:43.210
+Their contracts are trusted: stated, and assumed.
+
+54
+00:02:44.300 --> 00:02:45.890
+Each one is listed in a register,
+
+55
+00:02:46.340 --> 00:02:48.570
+and the build's check fails on any that isn't.
+
+56
+00:02:49.380 --> 00:02:52.890
+In all, Verus verifies twelve hundred and forty-seven items,
+
+57
+00:02:53.460 --> 00:02:54.250
+across four crates.
+
+58
+00:02:55.567 --> 00:02:57.957
+The second route starts from what the compiler made.
+
+59
+00:02:58.687 --> 00:03:01.317
+The crate is compiled, ghost code already gone,
+
+60
+00:03:01.767 --> 00:03:03.397
+to the compiler's mid-level form.
+
+61
+00:03:04.127 --> 00:03:08.277
+A tool called Charon extracts it, and Aeneas translates it into pure
+
+62
+00:03:08.447 --> 00:03:09.477
+definitions in Lean.
+
+63
+00:03:10.287 --> 00:03:12.717
+Lean then checks theorems about those definitions.
+
+64
+00:03:13.487 --> 00:03:17.237
+Lean is a proof assistant: a person writes the proof step by
+
+65
+00:03:17.247 --> 00:03:20.277
+step, and Lean's small kernel checks every step.
+
+66
+00:03:21.007 --> 00:03:23.157
+So these theorems are about the code as compiled,
+
+67
+00:03:24.127 --> 00:03:25.757
+not about the text Verus read.
+
+68
+00:03:26.700 --> 00:03:27.490
+Here's one of them.
+
+69
+00:03:28.060 --> 00:03:29.170
+Read it in plain words.
+
+70
+00:03:30.060 --> 00:03:34.370
+If the compiled release function succeeds, for a periodic task with nothing
+
+71
+00:03:34.620 --> 00:03:38.610
+pending, outside the safe state, then the only change it makes is
+
+72
+00:03:38.620 --> 00:03:39.810
+that the task is now pending.
+
+73
+00:03:40.700 --> 00:03:44.650
+Even "this function returns for every input" is a theorem here.
+
+74
+00:03:45.180 --> 00:03:48.610
+That means no overflow, no bad index and no panic,
+
+75
+00:03:49.260 --> 00:03:50.610
+now on the compiled code.
+
+76
+00:03:51.733 --> 00:03:54.283
+Lean also does things that are awkward in Verus.
+
+77
+00:03:55.093 --> 00:03:57.763
+It proves things about whole runs, by induction:
+
+78
+00:03:58.573 --> 00:04:00.043
+the deadline theorem lives here.
+
+79
+00:04:00.693 --> 00:04:03.043
+It takes the hardware's contract as a parameter,
+
+80
+00:04:03.493 --> 00:04:05.643
+and builds it from proven parts where it can.
+
+81
+00:04:06.453 --> 00:04:08.523
+It has a model of the processor's instructions,
+
+82
+00:04:09.093 --> 00:04:11.723
+so the assembly stubs are proved from the bytes in the linked
+
+83
+00:04:11.893 --> 00:04:12.043
+binary.
+
+84
+00:04:12.893 --> 00:04:15.763
+And because Verus and Lean both prove the kernel's functions,
+
+85
+00:04:16.173 --> 00:04:19.003
+from different text, a slip would have to happen twice.
+
+86
+00:04:19.893 --> 00:04:23.243
+So Lean covers the compiled code, and reaches down to the binary
+
+87
+00:04:23.653 --> 00:04:24.043
+for the stubs.
+
+88
+00:04:25.333 --> 00:04:27.323
+Application code is proved with Creusot.
+
+89
+00:04:28.293 --> 00:04:30.683
+Here's a contract on a pacemaker's pacing step:
+
+90
+00:04:31.413 --> 00:04:33.123
+if the chamber's report is still unconfirmed,
+
+91
+00:04:34.053 --> 00:04:35.483
+the step leaves the state unchanged.
+
+92
+00:04:36.693 --> 00:04:41.003
+Creusot translates the code to Why3, which splits it into goals for
+
+93
+00:04:41.093 --> 00:04:41.883
+SMT solvers.
+
+94
+00:04:42.853 --> 00:04:47.003
+Every goal is proved twice: once using only Alt-Ergo or Z3,
+
+95
+00:04:47.973 --> 00:04:51.323
+and once using only CVC five or CVC four.
+
+96
+00:04:52.053 --> 00:04:54.923
+A bug in one solver can't pass a goal on its own.
+
+97
+00:04:55.573 --> 00:04:59.483
+The kernel calls an application makes are trusted contracts on this side.
+
+98
+00:05:00.053 --> 00:05:02.163
+The kernel's side of them is proved with Verus.
+
+99
+00:05:03.333 --> 00:05:05.163
+Kani is a bounded model checker.
+
+100
+00:05:05.893 --> 00:05:10.203
+In a harness, "kani any" stands for every possible value at once.
+
+101
+00:05:10.933 --> 00:05:13.323
+The compiled function becomes one large formula,
+
+102
+00:05:14.053 --> 00:05:17.483
+and a solver called CBMC searches it for a counterexample.
+
+103
+00:05:18.773 --> 00:05:19.563
+It finds none.
+
+104
+00:05:20.453 --> 00:05:23.483
+Kani is bit-precise, and it checks the compiled code,
+
+105
+00:05:24.053 --> 00:05:25.883
+but only at the sizes of one configuration.
+
+106
+00:05:27.093 --> 00:05:30.283
+So here it's a second check of what Verus proves for every
+
+107
+00:05:30.453 --> 00:05:32.683
+size, and the first check of bit encodings,
+
+108
+00:05:33.493 --> 00:05:35.963
+like the words that program the memory protection unit.
+
+109
+00:05:37.033 --> 00:05:38.783
+Three more ways a claim is held.
+
+110
+00:05:39.913 --> 00:05:43.183
+Some claims are about one binary, not every input:
+
+111
+00:05:43.753 --> 00:05:46.623
+this image is the configuration, no stack overflows.
+
+112
+00:05:47.593 --> 00:05:51.583
+For those, a checker that is itself proved correct reads the binary
+
+113
+00:05:51.673 --> 00:05:54.383
+at build time, and the build fails on "no".
+
+114
+00:05:55.353 --> 00:05:57.263
+Some claims are kept by the compiler:
+
+115
+00:05:57.833 --> 00:06:01.023
+lock the same resource twice, and the program doesn't compile.
+
+116
+00:06:01.593 --> 00:06:03.583
+And to show a proof says something at all,
+
+117
+00:06:03.913 --> 00:06:07.183
+the project plants bugs that a named proof must catch.
+
+118
+00:06:07.833 --> 00:06:09.503
+Nine hundred and fifteen of them.
+
+119
+00:06:10.333 --> 00:06:11.283
+That's the proof side.
+
+120
+00:06:12.013 --> 00:06:15.363
+Verus and Creusot on the source, Lean and Kani on the compiled
+
+121
+00:06:15.773 --> 00:06:18.323
+code, checkers and the stub proofs on the binary.
+
+122
+00:06:19.213 --> 00:06:20.323
+And nothing on the chip.
+
+123
+00:06:20.893 --> 00:06:22.003
+None of this reaches the silicon.
+
+124
+00:06:22.813 --> 00:06:23.923
+For that, there's a bench.
+
+125
+00:06:26.533 --> 00:06:30.363
+The rig is three nRF52840 development boards,
+
+126
+00:06:31.053 --> 00:06:33.083
+each on a J-Link debug probe to the host.
+
+127
+00:06:33.733 --> 00:06:35.803
+And a logic analyzer, with eight channels.
+
+128
+00:06:36.693 --> 00:06:39.003
+The target board runs the application under test.
+
+129
+00:06:39.773 --> 00:06:42.043
+The stimulus board drives pulses into it:
+
+130
+00:06:42.493 --> 00:06:45.723
+its pin is wired to an input that releases the sporadic task,
+
+131
+00:06:46.173 --> 00:06:46.323
+pulse.
+
+132
+00:06:46.933 --> 00:06:49.083
+Every pulse job toggles a response pin,
+
+133
+00:06:49.413 --> 00:06:52.363
+which the analyzer records, along with a mirror of the stimulus.
+
+134
+00:06:53.573 --> 00:06:56.683
+One number for later: the chip runs at sixty-four megahertz,
+
+135
+00:06:57.413 --> 00:06:59.483
+so sixty-four cycles are one microsecond.
+
+136
+00:07:01.033 --> 00:07:02.383
+A run is one command.
+
+137
+00:07:03.193 --> 00:07:05.903
+It builds the application for a named variant of the declaration,
+
+138
+00:07:06.873 --> 00:07:09.263
+and checks the binary with the same verified checkers.
+
+139
+00:07:10.073 --> 00:07:13.823
+It flashes it, reads the flash back and compares the hash with
+
+140
+00:07:13.793 --> 00:07:17.263
+the build manifest, so the board runs exactly what was built.
+
+141
+00:07:17.993 --> 00:07:18.783
+Then it runs.
+
+142
+00:07:19.673 --> 00:07:23.143
+Afterwards it reads the kernel's own records out of RAM over the
+
+143
+00:07:23.113 --> 00:07:26.703
+probe: an event log, a ring of the last five hundred and
+
+144
+00:07:26.713 --> 00:07:29.823
+twelve kernel entries, the release timing, the budget accounts.
+
+145
+00:07:30.793 --> 00:07:35.263
+A judge, written in code, turns those and the analyzer's capture into
+
+146
+00:07:35.433 --> 00:07:35.583
+steps.
+
+147
+00:07:36.393 --> 00:07:39.583
+And out comes a report, each step judged by code,
+
+148
+00:07:40.233 --> 00:07:41.903
+not by someone squinting at a trace.
+
+149
+00:07:43.133 --> 00:07:45.203
+So the rig covers the bottom shelf.
+
+150
+00:07:45.853 --> 00:07:48.963
+It has two jobs: test, rule by rule,
+
+151
+00:07:49.333 --> 00:07:52.283
+that the chip behaves like the hardware model the proofs assume,
+
+152
+00:07:53.053 --> 00:07:56.323
+and measure every time the deadline theorem takes as given.
+
+153
+00:07:57.293 --> 00:08:00.003
+One caveat, said once and kept on screen.
+
+154
+00:08:00.893 --> 00:08:03.443
+The kernel's code changed after the last of these runs:
+
+155
+00:08:04.133 --> 00:08:07.763
+a refused receive, the safe state, the DMA write service,
+
+156
+00:08:08.573 --> 00:08:10.483
+deadline and budget events in the safe state.
+
+157
+00:08:11.253 --> 00:08:14.243
+Every result you'll see is from the binary before those changes.
+
+158
+00:08:16.933 --> 00:08:18.563
+Here's the system, as a map.
+
+159
+00:08:19.413 --> 00:08:22.603
+The kernel's logic: the scheduler, the time base,
+
+160
+00:08:23.173 --> 00:08:26.523
+the intake of sporadic events, budgets and the health monitor.
+
+161
+00:08:27.413 --> 00:08:28.603
+Memory, and its protection.
+
+162
+00:08:29.653 --> 00:08:32.563
+Under them, the architecture layer: entry code,
+
+163
+00:08:33.053 --> 00:08:35.963
+drivers and assembly stubs, sitting on a model of the hardware.
+
+164
+00:08:36.853 --> 00:08:40.763
+Message channels and protocols, and the API applications call.
+
+165
+00:08:41.413 --> 00:08:44.123
+The generator that turns one declaration into tables,
+
+166
+00:08:44.813 --> 00:08:46.603
+and the checkers that re-read the binary.
+
+167
+00:08:47.333 --> 00:08:49.483
+The analyzer that bounds response times.
+
+168
+00:08:50.213 --> 00:08:53.883
+And two applications: a demo, and an experimental pacemaker.
+
+169
+00:08:54.933 --> 00:08:56.763
+For each part we'll see what is proved,
+
+170
+00:08:57.253 --> 00:08:58.923
+by what, and what the rig adds,
+
+171
+00:08:59.493 --> 00:09:01.403
+as cards like this one: the claim,
+
+172
+00:09:02.053 --> 00:09:03.643
+how it's held, and what it assumes.
+
+173
+00:09:06.433 --> 00:09:09.383
+Start with the kernel's logic: the scheduling code,
+
+174
+00:09:09.873 --> 00:09:12.103
+with no hardware and no assembly in it.
+
+175
+00:09:12.513 --> 00:09:14.103
+It's the most thoroughly proved part.
+
+176
+00:09:14.913 --> 00:09:18.743
+Verus checks every function for overflow, bad indexes and panics,
+
+177
+00:09:19.393 --> 00:09:23.143
+and that each keeps the invariant: three hundred and fifty-three items.
+
+178
+00:09:24.113 --> 00:09:27.463
+Lean proves, on the compiled code, that each function returns.
+
+179
+00:09:28.433 --> 00:09:31.583
+And Kani runs seventeen harnesses at the demo's sizes.
+
+180
+00:09:32.193 --> 00:09:35.783
+So no kernel function overflows, indexes out of range or panics,
+
+181
+00:09:36.553 --> 00:09:37.943
+and every one keeps the invariant.
+
+182
+00:09:39.333 --> 00:09:40.283
+Next, the scheduler.
+
+183
+00:09:41.253 --> 00:09:44.603
+The task dispatched is always the one the selection function returns,
+
+184
+00:09:45.373 --> 00:09:46.523
+and it's eligible to run.
+
+185
+00:09:47.253 --> 00:09:50.443
+Here, L is released, runs, and locks a resource,
+
+186
+00:09:50.853 --> 00:09:51.723
+so the ceiling rises.
+
+187
+00:09:52.533 --> 00:09:55.323
+H is released now, and waits: blocked once,
+
+188
+00:09:55.733 --> 00:09:58.203
+by one lower critical section, and never more.
+
+189
+00:09:58.853 --> 00:10:02.043
+Then H runs, M runs, and L resumes last:
+
+190
+00:10:02.773 --> 00:10:05.403
+preempted jobs come back last in, first out.
+
+191
+00:10:06.133 --> 00:10:09.163
+Each of these is a postcondition of a scheduler function in Verus,
+
+192
+00:10:09.733 --> 00:10:12.123
+and proved again on the compiled functions in Lean.
+
+193
+00:10:12.893 --> 00:10:14.683
+Three claims, two provers each.
+
+194
+00:10:15.733 --> 00:10:18.603
+A claim about one call isn't a claim about a run.
+
+195
+00:10:19.333 --> 00:10:21.483
+So take a whole run: lock A,
+
+196
+00:10:21.893 --> 00:10:24.443
+lock B, unlock B, unlock A.
+
+197
+00:10:25.093 --> 00:10:28.683
+Every unlock restores exactly the ceiling its matching lock found.
+
+198
+00:10:29.493 --> 00:10:32.683
+Verus proves this with lemmas over a ghost history of the run;
+
+199
+00:10:33.413 --> 00:10:36.563
+Lean proves it by induction over the run of the kernel's own
+
+200
+00:10:36.613 --> 00:10:36.763
+functions.
+
+201
+00:10:37.733 --> 00:10:41.083
+So the ceiling is always restored, and the system never deadlocks.
+
+202
+00:10:41.973 --> 00:10:44.843
+The only thing assumed is what the boot already checks.
+
+203
+00:10:46.200 --> 00:10:47.097
+A question to try.
+
+204
+00:10:47.987 --> 00:10:50.777
+Every kernel function is already proved, by Verus,
+
+205
+00:10:51.227 --> 00:10:51.497
+to return.
+
+206
+00:10:52.587 --> 00:10:54.617
+Why prove the same thing again, in Lean?
+
+207
+00:10:56.147 --> 00:10:57.417
+Pause, and think it through.
+
+208
+00:11:01.296 --> 00:11:03.206
+The two proofs read different text.
+
+209
+00:11:04.096 --> 00:11:05.686
+Verus reads the source.
+
+210
+00:11:06.096 --> 00:11:08.446
+Lean reads what the compiler made of it.
+
+211
+00:11:08.736 --> 00:11:10.926
+A mistake would have to slip past both,
+
+212
+00:11:11.296 --> 00:11:13.326
+and each is checked by a different kernel.
+
+213
+00:11:14.500 --> 00:11:15.450
+Two smaller results.
+
+214
+00:11:16.340 --> 00:11:19.610
+A configuration the boot's validation accepts is well formed.
+
+215
+00:11:20.500 --> 00:11:24.650
+And the kernel's slot tables, channel indexes and event log each behave
+
+216
+00:11:25.060 --> 00:11:27.130
+exactly like an abstract map or sequence.
+
+217
+00:11:28.420 --> 00:11:29.930
+Then the first touch of the rig:
+
+218
+00:11:30.580 --> 00:11:30.890
+the self-test.
+
+219
+00:11:32.020 --> 00:11:34.890
+It finds the boards, reads the flash back against the manifest,
+
+220
+00:11:35.700 --> 00:11:37.530
+and sees the kernel boot and count pulses.
+
+221
+00:11:40.233 --> 00:11:40.383
+Time.
+
+222
+00:11:41.273 --> 00:11:42.943
+If each release were a little late,
+
+223
+00:11:43.433 --> 00:11:44.543
+the error would add up.
+
+224
+00:11:45.193 --> 00:11:49.263
+Instead, a periodic task is released at its offset plus a whole
+
+225
+00:11:49.353 --> 00:11:50.903
+number of periods, exactly.
+
+226
+00:11:51.753 --> 00:11:52.143
+No drift.
+
+227
+00:11:52.873 --> 00:11:56.303
+And when the timer fires, the kernel's sweep visits every slot,
+
+228
+00:11:56.793 --> 00:11:59.183
+and serves only the ones that are armed and due.
+
+229
+00:11:59.833 --> 00:12:01.903
+Verus states it in the timer function's postcondition;
+
+230
+00:12:03.033 --> 00:12:05.263
+Lean proves the sweep reaches every slot,
+
+231
+00:12:05.753 --> 00:12:06.623
+on the compiled code.
+
+232
+00:12:07.593 --> 00:12:11.543
+One thing is carefully not claimed: that nothing is due when the
+
+233
+00:12:11.513 --> 00:12:12.063
+sweep ends.
+
+234
+00:12:12.793 --> 00:12:15.023
+A handler may arm a slot the sweep has passed,
+
+235
+00:12:15.593 --> 00:12:17.423
+and then the hardware simply fires again.
+
+236
+00:12:18.633 --> 00:12:21.023
+The hardware counter is thirty-two bits wide,
+
+237
+00:12:21.553 --> 00:12:21.983
+and it wraps.
+
+238
+00:12:22.793 --> 00:12:24.063
+The kernel's instant doesn't.
+
+239
+00:12:24.873 --> 00:12:28.343
+The kernel keeps a sixty-four-bit instant that is the true count of
+
+240
+00:12:28.313 --> 00:12:31.743
+ticks across every wrap, proved in Verus and in Lean,
+
+241
+00:12:32.313 --> 00:12:34.903
+assuming two readings are never a whole counter period apart.
+
+242
+00:12:35.593 --> 00:12:37.343
+And that assumption is proved as well:
+
+243
+00:12:37.993 --> 00:12:41.983
+after every entry, the kernel has a housekeeping compare armed within two
+
+244
+00:12:42.073 --> 00:12:42.623
+million ticks.
+
+245
+00:12:43.833 --> 00:12:47.903
+Sporadic tasks are released by events, and events can come in storms.
+
+246
+00:12:48.873 --> 00:12:50.943
+Here, an edge every three milliseconds.
+
+247
+00:12:52.073 --> 00:12:54.703
+The kernel accepts a release only when none is held,
+
+248
+00:12:55.073 --> 00:12:58.383
+and a whole minimum inter-arrival time has passed since the last.
+
+249
+00:12:59.353 --> 00:13:01.343
+Then it masks the line for that long,
+
+250
+00:13:01.753 --> 00:13:03.743
+so edges inside the window bounce off.
+
+251
+00:13:04.473 --> 00:13:06.223
+And the number of intakes is bounded.
+
+252
+00:13:06.793 --> 00:13:08.943
+That's a clause of the kernel invariant in Verus,
+
+253
+00:13:09.553 --> 00:13:11.743
+and a theorem on the compiled code in Lean.
+
+254
+00:13:12.800 --> 00:13:12.950
+Budgets.
+
+255
+00:13:14.000 --> 00:13:16.710
+Time is charged only to the job that's actually executing,
+
+256
+00:13:17.680 --> 00:13:20.150
+so when L is preempted, its meter freezes.
+
+257
+00:13:21.120 --> 00:13:23.830
+When L's budget hits zero, the overrun is detected,
+
+258
+00:13:24.360 --> 00:13:27.110
+and reported once per job, not over and over.
+
+259
+00:13:27.760 --> 00:13:31.057
+And an armed deadline slot always belongs to a task with a
+
+260
+00:13:30.960 --> 00:13:33.030
+release pending, or a job in progress.
+
+261
+00:13:34.080 --> 00:13:37.750
+One thing is trusted here: the single read of the cycle counter.
+
+262
+00:13:38.967 --> 00:13:41.997
+On the rig, the release-timing test runs for three minutes,
+
+263
+00:13:42.607 --> 00:13:46.877
+or for an hour, with the stimulus pulsing and DMA transfers loading
+
+264
+00:13:47.047 --> 00:13:47.277
+the bus.
+
+265
+00:13:48.167 --> 00:13:49.037
+Both runs pass.
+
+266
+00:13:50.007 --> 00:13:53.917
+In the hour run: eight hundred and twenty-three thousand periodic releases,
+
+267
+00:13:54.887 --> 00:13:56.397
+every one at its nominal instant.
+
+268
+00:13:57.207 --> 00:14:00.077
+The largest release lag was under a hundred and forty microseconds,
+
+269
+00:14:01.047 --> 00:14:02.917
+against a bound of about a hundred and ninety-five.
+
+270
+00:14:04.167 --> 00:14:06.877
+Every one of two hundred thousand pulses was answered.
+
+271
+00:14:07.607 --> 00:14:10.317
+And the longest a kernel interrupt had to wait was a hundred
+
+272
+00:14:10.487 --> 00:14:12.557
+and nine microseconds, against its bound.
+
+273
+00:14:13.367 --> 00:14:15.517
+Thirteen counter wraps, all handled.
+
+274
+00:14:16.327 --> 00:14:18.877
+The proof said the clock is right across every wrap;
+
+275
+00:14:19.607 --> 00:14:21.917
+the hour run is where wraps actually happen.
+
+276
+00:14:23.067 --> 00:14:24.737
+That run wasn't always green.
+
+277
+00:14:25.627 --> 00:14:28.737
+The first hour run, in November, failed one step:
+
+278
+00:14:29.547 --> 00:14:32.097
+one pulse in two hundred thousand went unanswered,
+
+279
+00:14:32.987 --> 00:14:37.217
+nine minutes and forty-eight seconds in, while every kernel-side check passed.
+
+280
+00:14:38.187 --> 00:14:41.937
+It was analysed, the kernel changed, and the run has passed since.
+
+281
+00:14:42.827 --> 00:14:45.137
+But that one pulse stays on the record,
+
+282
+00:14:45.547 --> 00:14:46.617
+as an open observation.
+
+283
+00:14:49.200 --> 00:14:49.350
+Faults.
+
+284
+00:14:49.840 --> 00:14:52.950
+Picture three partitions, each with its jobs,
+
+285
+00:14:53.520 --> 00:14:55.910
+flags, a budget account and timer slots.
+
+286
+00:14:56.880 --> 00:14:58.870
+Now something goes wrong in one of them.
+
+287
+00:14:59.520 --> 00:15:01.430
+The health monitor records the event first,
+
+288
+00:15:02.000 --> 00:15:03.990
+and then applies that partition's response.
+
+289
+00:15:05.040 --> 00:15:08.550
+A response other than the safe state changes only its own partition's
+
+290
+00:15:09.320 --> 00:15:09.470
+tasks.
+
+291
+00:15:10.160 --> 00:15:14.710
+Every other partition's jobs, flags, budget accounts and timer slots are exactly
+
+292
+00:15:15.200 --> 00:15:15.670
+as they were.
+
+293
+00:15:16.400 --> 00:15:17.990
+That's proved in Verus of the functions,
+
+294
+00:15:18.720 --> 00:15:21.550
+and in Lean for every state a run can reach.
+
+295
+00:15:22.500 --> 00:15:25.370
+The safe state is where the system goes when a fault escalates,
+
+296
+00:15:26.140 --> 00:15:27.210
+and it's proved to be safe.
+
+297
+00:15:28.020 --> 00:15:30.010
+Nothing is pending or deferred in it.
+
+298
+00:15:30.420 --> 00:15:33.450
+A deadline or budget event that arrives there has no effect,
+
+299
+00:15:34.180 --> 00:15:36.330
+and an entry that starts in it changes nothing.
+
+300
+00:15:37.140 --> 00:15:39.490
+Two planted bugs that break this are caught.
+
+301
+00:15:40.020 --> 00:15:42.410
+It's carried by that invariant clause from earlier.
+
+302
+00:15:43.300 --> 00:15:46.570
+And the handlers of last resort, the code that runs when something
+
+303
+00:15:46.740 --> 00:15:50.250
+is badly wrong, are proved to reach the safe state from any
+
+304
+00:15:50.420 --> 00:15:51.530
+kernel state at all.
+
+305
+00:15:52.433 --> 00:15:55.223
+The boot checks are tested by breaking the boot on purpose.
+
+306
+00:15:56.033 --> 00:15:59.303
+For each case, the rig writes a mutation number over the probe
+
+307
+00:15:59.553 --> 00:16:03.623
+and resets, and the boot corrupts one thing before its checks run.
+
+308
+00:16:04.193 --> 00:16:08.223
+The judge requires the safe state, exactly the one matching check bit,
+
+309
+00:16:08.513 --> 00:16:09.543
+and no task released.
+
+310
+00:16:10.353 --> 00:16:12.743
+A wrong chip ID, wrong priority bits,
+
+311
+00:16:13.113 --> 00:16:15.623
+the wrong clock source, a changed priority grouping.
+
+312
+00:16:16.433 --> 00:16:18.583
+Lazy floating-point stacking switched on.
+
+313
+00:16:19.073 --> 00:16:21.063
+The main stack overflowing below RAM.
+
+314
+00:16:21.793 --> 00:16:23.943
+And the untouched build has to boot normally.
+
+315
+00:16:25.167 --> 00:16:27.797
+Fault responses are tested by injecting faults.
+
+316
+00:16:28.607 --> 00:16:31.037
+Tasks overrun under each kind of response,
+
+317
+00:16:31.687 --> 00:16:34.677
+touch memory they shouldn't, overrun inside a critical section,
+
+318
+00:16:35.407 --> 00:16:38.597
+restart, stop, and finally enter the safe state.
+
+319
+00:16:39.327 --> 00:16:42.117
+Forty-five events, recorded in the expected order.
+
+320
+00:16:42.927 --> 00:16:46.037
+Meanwhile, the partition that injects nothing just keeps running:
+
+321
+00:16:46.767 --> 00:16:49.637
+a hundred and ninety control jobs, exactly as expected.
+
+322
+00:16:50.687 --> 00:16:53.557
+Along the way, this test helped pin down a real bug:
+
+323
+00:16:54.127 --> 00:16:57.317
+a stacking fault left pending behind an entry that ended a job.
+
+324
+00:16:57.967 --> 00:17:00.037
+Two witness builds reproduced it on the rig,
+
+325
+00:17:00.527 --> 00:17:01.557
+and then it was fixed.
+
+326
+00:17:04.033 --> 00:17:04.183
+Memory.
+
+327
+00:17:04.673 --> 00:17:08.983
+Each partition runs inside a view that the memory protection unit enforces.
+
+328
+00:17:10.193 --> 00:17:14.743
+Verus proves, from the layout's well-formedness, that views share nothing writable,
+
+329
+00:17:15.553 --> 00:17:18.263
+that no view grants kernel memory or a kernel peripheral,
+
+330
+00:17:19.233 --> 00:17:23.223
+that a read-only window isn't writable, and that nothing below a partition's
+
+331
+00:17:23.473 --> 00:17:27.543
+stack is writable, so a stack overflow faults instead of corrupting something.
+
+332
+00:17:28.513 --> 00:17:32.263
+Kani then checks, bit for bit, that the two hardware words programming
+
+333
+00:17:32.753 --> 00:17:35.143
+each region encode exactly that view.
+
+334
+00:17:35.953 --> 00:17:39.303
+What's assumed is that the protection unit decides the way the hardware
+
+335
+00:17:39.633 --> 00:17:40.103
+model says.
+
+336
+00:17:41.333 --> 00:17:45.403
+Peripherals with their own DMA can write memory behind the protection unit's
+
+337
+00:17:45.813 --> 00:17:48.323
+back, so the kernel checks every transfer.
+
+338
+00:17:49.053 --> 00:17:51.963
+A request is granted only for the owner's permitted buffer.
+
+339
+00:17:52.773 --> 00:17:55.803
+That's proved in Verus, and checked bit for bit by Kani.
+
+340
+00:17:56.613 --> 00:17:59.803
+The DMA write service reaches only the caller's own peripheral,
+
+341
+00:18:00.493 --> 00:18:02.363
+and never a pointer or count register;
+
+342
+00:18:03.013 --> 00:18:04.803
+four planted bugs in it are caught.
+
+343
+00:18:05.493 --> 00:18:08.523
+And a job that writes only what its view grants leaves kernel
+
+344
+00:18:08.773 --> 00:18:12.803
+RAM untouched, so a message stored in a kernel mailbox is the
+
+345
+00:18:12.773 --> 00:18:14.643
+one a later receive copies out.
+
+346
+00:18:15.433 --> 00:18:19.023
+On the rig, a task in each partition walks an access matrix:
+
+347
+00:18:19.913 --> 00:18:22.943
+reads, writes and jumps to places it must not reach.
+
+348
+00:18:23.793 --> 00:18:25.743
+Every attempt that has an address faults,
+
+349
+00:18:26.313 --> 00:18:30.023
+and ends the job; the ones this configuration has no such window
+
+350
+00:18:30.233 --> 00:18:30.903
+for are skipped.
+
+351
+00:18:31.753 --> 00:18:32.543
+No walker survived.
+
+352
+00:18:33.513 --> 00:18:37.623
+Five bad DMA requests are refused, and two good ones accepted.
+
+353
+00:18:38.313 --> 00:18:41.383
+And one hardware fact the proofs assume is measured directly:
+
+354
+00:18:42.153 --> 00:18:46.743
+a DMA transfer into a sixty-four-byte buffer with eight-byte guards on both
+
+355
+00:18:46.793 --> 00:18:49.583
+sides, at three bit rates, and on a second peripheral.
+
+356
+00:18:50.473 --> 00:18:51.823
+The guards are never touched.
+
+357
+00:18:54.433 --> 00:18:56.423
+Now the layer where Rust meets the hardware.
+
+358
+00:18:57.473 --> 00:19:00.103
+Every way into the kernel, a supervisor call,
+
+359
+00:19:00.473 --> 00:19:02.583
+an interrupt, the time base, a fault,
+
+360
+00:19:03.033 --> 00:19:06.663
+the boot, has an entry core, and each is proved in Verus
+
+361
+00:19:07.073 --> 00:19:10.583
+over a model of the hardware: four hundred and eighty-nine items.
+
+362
+00:19:11.553 --> 00:19:15.463
+After every entry, the priority mask is the value the kernel's state
+
+363
+00:19:15.553 --> 00:19:18.743
+calls for, the one vector pended is the selected task's,
+
+364
+00:19:19.553 --> 00:19:22.543
+and the memory view loaded is the dispatched job's partition's.
+
+365
+00:19:23.473 --> 00:19:25.383
+Lean and Kani check these cores again.
+
+366
+00:19:26.113 --> 00:19:28.543
+And if a partition runs out of stack at dispatch,
+
+367
+00:19:29.073 --> 00:19:31.143
+that's the partition's fault, not the kernel's.
+
+368
+00:19:32.433 --> 00:19:34.103
+Follow the calls all the way down,
+
+369
+00:19:34.513 --> 00:19:35.303
+and you reach the leaves.
+
+370
+00:19:36.273 --> 00:19:39.863
+Ten functions of the hardware trait, plus a plain read and write.
+
+371
+00:19:40.513 --> 00:19:43.223
+Each is a single register access or a single instruction.
+
+372
+00:19:44.273 --> 00:19:47.143
+Below that line there's nothing for a Rust prover to read,
+
+373
+00:19:47.633 --> 00:19:50.583
+so each is stated as one step of the model and trusted,
+
+374
+00:19:51.073 --> 00:19:52.583
+and each has a test on the rig.
+
+375
+00:19:53.393 --> 00:19:55.703
+Just above the line, though, everything is proved:
+
+376
+00:19:56.433 --> 00:19:57.863
+what each driver writes to the registers,
+
+377
+00:19:58.673 --> 00:20:01.943
+that choosing a driver for an action is exactly the model's step,
+
+378
+00:20:02.433 --> 00:20:06.583
+and that after boot, no interrupt's priority changes and no kernel vector
+
+379
+00:20:06.833 --> 00:20:07.543
+is ever disabled.
+
+380
+00:20:08.833 --> 00:20:11.623
+The hardware model is fifteen rules about the chip:
+
+381
+00:20:12.273 --> 00:20:15.503
+how priorities are encoded, how the priority mask works,
+
+382
+00:20:15.953 --> 00:20:19.863
+how the interrupt controller arbitrates, what an exception pushes on the stack,
+
+383
+00:20:20.513 --> 00:20:23.143
+how regions are matched, how the timer compare behaves,
+
+384
+00:20:23.713 --> 00:20:24.263
+and so on.
+
+385
+00:20:24.913 --> 00:20:27.783
+From the model come lemmas the kernel proofs rely on.
+
+386
+00:20:28.353 --> 00:20:30.823
+That the chip really is this model can't be proved;
+
+387
+00:20:31.513 --> 00:20:32.343
+it can only be tested.
+
+388
+00:20:33.153 --> 00:20:36.663
+So code in the boot and in probe tasks performs each rule
+
+389
+00:20:36.793 --> 00:20:38.796
+on the real chip, records what happened,
+
+390
+00:20:39.353 --> 00:20:40.103
+and the judge compares.
+
+391
+00:20:41.153 --> 00:20:42.903
+Fourteen matched, none mismatched.
+
+392
+00:20:43.873 --> 00:20:45.623
+Three have parts the rig doesn't exercise,
+
+393
+00:20:46.473 --> 00:20:50.423
+and the fifteenth, the DMA footprint, is the measurement we already saw.
+
+394
+00:20:51.567 --> 00:20:54.357
+The assembly stubs switch from one job to another.
+
+395
+00:20:55.007 --> 00:20:57.797
+A resumed job must get back exactly its registers,
+
+396
+00:20:58.527 --> 00:21:00.517
+its stack pointer and its control state.
+
+397
+00:21:01.327 --> 00:21:03.877
+This is proved in Verus against a model of the stubs,
+
+398
+00:21:04.527 --> 00:21:07.197
+and then, in Lean, from the machine code itself:
+
+399
+00:21:08.167 --> 00:21:11.357
+the halfwords of the linked binary are decoded by a model of
+
+400
+00:21:11.327 --> 00:21:15.877
+the processor's instructions, and every path through each stub is shown to
+
+401
+00:21:15.927 --> 00:21:17.357
+reach the state the model says.
+
+402
+00:21:18.047 --> 00:21:21.597
+No exception can split a stub, and the kernel is never re-entered
+
+403
+00:21:21.967 --> 00:21:22.757
+from a kernel section.
+
+404
+00:21:23.647 --> 00:21:26.397
+What's assumed is that the instruction model is the processor's,
+
+405
+00:21:27.087 --> 00:21:28.917
+which a test checks against two emulators.
+
+406
+00:21:29.927 --> 00:21:32.597
+And any binary can be compared against the proved one.
+
+407
+00:21:33.567 --> 00:21:34.277
+Two quick ones.
+
+408
+00:21:35.007 --> 00:21:38.437
+From the reset's very first action until the start clears it,
+
+409
+00:21:39.047 --> 00:21:43.157
+interrupts stay masked, and time zero comes only after a boot that
+
+410
+00:21:43.247 --> 00:21:43.957
+passed its checks.
+
+411
+00:21:44.847 --> 00:21:47.317
+The link checker also confirms, in each binary,
+
+412
+00:21:48.047 --> 00:21:50.517
+that the reset handler masks interrupts first.
+
+413
+00:21:51.407 --> 00:21:55.397
+And the kernel's checksum and the config checker's checksum compute the same
+
+414
+00:21:55.647 --> 00:22:00.357
+CRC of the same stated image, both proved against one Lean definition.
+
+415
+00:22:03.133 --> 00:22:05.363
+Partitions talk through kernel-owned mailboxes.
+
+416
+00:22:06.413 --> 00:22:08.563
+An accepted send appends at the back;
+
+417
+00:22:09.173 --> 00:22:11.363
+an accepted receive takes the oldest message,
+
+418
+00:22:11.733 --> 00:22:12.803
+and delivers all of it.
+
+419
+00:22:13.293 --> 00:22:17.123
+A refused send or receive leaves every channel exactly as it was.
+
+420
+00:22:17.773 --> 00:22:19.523
+And if a partition is stopped or restarted,
+
+421
+00:22:20.493 --> 00:22:22.843
+its channels are emptied, and its peers are told.
+
+422
+00:22:23.533 --> 00:22:27.043
+All proved in Verus, and again in Lean on the compiled entry
+
+423
+00:22:27.213 --> 00:22:27.363
+cores.
+
+424
+00:22:28.500 --> 00:22:32.650
+When an application calls the kernel, the API packs a request word,
+
+425
+00:22:33.020 --> 00:22:34.410
+and the kernel unpacks it.
+
+426
+00:22:34.900 --> 00:22:37.410
+Both sides are proved against one shared specification,
+
+427
+00:22:38.580 --> 00:22:40.730
+so the kernel reads back exactly the endpoint,
+
+428
+00:22:41.380 --> 00:22:45.410
+role and channel the API meant, and the API reads the reply
+
+429
+00:22:45.620 --> 00:22:47.770
+exactly as the kernel's codes mean it.
+
+430
+00:22:48.180 --> 00:22:51.170
+The call number is only ever read from an address checked to
+
+431
+00:22:51.140 --> 00:22:51.610
+be in flash.
+
+432
+00:22:52.420 --> 00:22:56.290
+What's trusted is that a supervisor call really is one run of
+
+433
+00:22:56.260 --> 00:22:59.890
+the kernel's handler, and even that is proved in Lean up to
+
+434
+00:22:59.860 --> 00:23:00.570
+the Rust half.
+
+435
+00:23:01.567 --> 00:23:05.797
+Partitions can follow multiparty protocols: who sends what to whom,
+
+436
+00:23:06.287 --> 00:23:06.837
+in what order.
+
+437
+00:23:07.567 --> 00:23:09.717
+The protocol checker runs on every build.
+
+438
+00:23:10.367 --> 00:23:13.317
+It explores every configuration the protocol can reach,
+
+439
+00:23:13.647 --> 00:23:15.557
+and accepts it only if none is deadlocked.
+
+440
+00:23:16.487 --> 00:23:18.357
+The checker itself is proved in Verus,
+
+441
+00:23:18.887 --> 00:23:21.157
+and again on its compiled code in Lean.
+
+442
+00:23:22.367 --> 00:23:24.517
+Some guarantees are kept by the type checker.
+
+443
+00:23:25.327 --> 00:23:28.037
+Enter a resource twice: a borrow error.
+
+444
+00:23:28.767 --> 00:23:30.677
+Let a reference escape its critical section,
+
+445
+00:23:31.487 --> 00:23:36.037
+reach an undeclared resource, call an operation the protocol state doesn't allow,
+
+446
+00:23:36.607 --> 00:23:40.117
+use a role value twice, or send a message type with padding:
+
+447
+00:23:41.007 --> 00:23:41.717
+none of these compile.
+
+448
+00:23:42.607 --> 00:23:45.237
+And each one has a rule-abiding twin that does.
+
+449
+00:23:45.967 --> 00:23:50.597
+A fixture workspace of twenty-one crates checks that every rule-breaker fails with
+
+450
+00:23:50.607 --> 00:23:52.917
+its named error, and that every twin compiles.
+
+451
+00:23:55.867 --> 00:24:00.097
+Everything starts from one declaration, which a generator turns into tables.
+
+452
+00:24:00.987 --> 00:24:05.857
+Priority bytes, ceilings, region sizes, the conversion of times into ticks,
+
+453
+00:24:06.547 --> 00:24:08.897
+the timer-slot plan, the lock stack's capacity.
+
+454
+00:24:09.947 --> 00:24:13.057
+Its arithmetic is proved: rounded in the safe direction,
+
+455
+00:24:13.627 --> 00:24:14.897
+with no truncation anywhere.
+
+456
+00:24:15.867 --> 00:24:17.857
+Three hundred and twenty-seven items in Verus,
+
+457
+00:24:18.427 --> 00:24:19.377
+and again in Lean.
+
+458
+00:24:20.600 --> 00:24:24.430
+Before anything is generated, the declaration passes three gates.
+
+459
+00:24:25.400 --> 00:24:28.310
+One for the numeric conditions; one for ownership:
+
+460
+00:24:29.080 --> 00:24:33.710
+names, peripherals, interrupt lines, resources, a gating order with no cycle;
+
+461
+00:24:34.600 --> 00:24:36.750
+and one for the memory plan: disjoint,
+
+462
+00:24:37.440 --> 00:24:39.470
+aligned regions inside the target's memory.
+
+463
+00:24:40.440 --> 00:24:44.270
+Each gate is a checker proved to answer true exactly when its
+
+464
+00:24:44.280 --> 00:24:44.910
+condition holds.
+
+465
+00:24:45.800 --> 00:24:48.190
+A declaration that fails one produces nothing.
+
+466
+00:24:49.240 --> 00:24:53.470
+After generation, a proved comparison checks that what was derived is what
+
+467
+00:24:53.480 --> 00:24:55.390
+was declared, field by field.
+
+468
+00:24:56.280 --> 00:25:00.510
+What isn't proved: the parser, the error messages and the emitted text.
+
+469
+00:25:01.320 --> 00:25:03.630
+The config checker reads the result back instead.
+
+470
+00:25:04.933 --> 00:25:09.003
+The generated tables of all fourteen configurations are proved in Lean.
+
+471
+00:25:09.893 --> 00:25:14.803
+Every accessor returns, every dispatch binding names a real task and one
+
+472
+00:25:14.733 --> 00:25:18.683
+of the board's interrupt lines, and the configuration image the checker reads
+
+473
+00:25:19.173 --> 00:25:22.443
+is exactly the image of the configuration the kernel runs from.
+
+474
+00:25:23.213 --> 00:25:25.003
+That last one is proved by evaluation,
+
+475
+00:25:25.853 --> 00:25:26.883
+inside Lean's kernel.
+
+476
+00:25:27.900 --> 00:25:30.130
+Then three checkers read the finished binary.
+
+477
+00:25:31.100 --> 00:25:33.570
+The elf reader: every read is in bounds,
+
+478
+00:25:34.100 --> 00:25:36.610
+and a symbol it finds has the name you asked for.
+
+479
+00:25:37.260 --> 00:25:41.810
+The config checker: its decoders accept exactly the encoding of what they
+
+480
+00:25:42.020 --> 00:25:46.130
+return, and the storage, the vector table and the peripheral windows are
+
+481
+00:25:46.300 --> 00:25:47.250
+placed as the model says.
+
+482
+00:25:48.060 --> 00:25:50.690
+And the link checker, which bounds stack use.
+
+483
+00:25:51.180 --> 00:25:55.490
+Its decoder reads each instruction's effect on the stack pointer exactly as
+
+484
+00:25:55.500 --> 00:25:57.650
+the Lean machine semantics executes it.
+
+485
+00:25:58.060 --> 00:26:01.490
+When it says yes, no function's frame and no chain of calls
+
+486
+00:26:01.820 --> 00:26:03.490
+can exceed the stack it runs on.
+
+487
+00:26:03.820 --> 00:26:06.330
+An instruction it can't read fails the build.
+
+488
+00:26:07.267 --> 00:26:10.777
+On the rig, every stack is painted with a pattern before the
+
+489
+00:26:10.707 --> 00:26:12.137
+run, and read back after.
+
+490
+00:26:13.027 --> 00:26:16.057
+The deepest use seen is a lower bound on the true maximum;
+
+491
+00:26:16.907 --> 00:26:18.857
+the link checker's bound is an upper bound.
+
+492
+00:26:19.587 --> 00:26:21.657
+They must never cross, and they don't.
+
+493
+00:26:22.347 --> 00:26:23.737
+And the checkers are checked too.
+
+494
+00:26:24.787 --> 00:26:28.937
+In November, the nightly campaign, verification plus the hour-long runs,
+
+495
+00:26:29.587 --> 00:26:33.417
+caught the link checker's decoder under-counting a class of stack frames by
+
+496
+00:26:33.427 --> 00:26:34.937
+about seventeen hundred bytes.
+
+497
+00:26:35.787 --> 00:26:36.217
+It was fixed.
+
+498
+00:26:37.067 --> 00:26:39.577
+Each campaign so far has failed on something,
+
+499
+00:26:39.987 --> 00:26:41.017
+and led to fixing it.
+
+500
+00:26:43.333 --> 00:26:45.323
+The deadline claim starts with the analyzer.
+
+501
+00:26:46.373 --> 00:26:48.083
+For each task it solves a recurrence:
+
+502
+00:26:49.013 --> 00:26:50.923
+its own work, plus the longest blocking,
+
+503
+00:26:51.613 --> 00:26:55.003
+plus kernel overhead, plus the interference of more urgent tasks,
+
+504
+00:26:55.813 --> 00:26:58.363
+each counted once per release that can land in the window.
+
+505
+00:26:59.253 --> 00:27:01.803
+Iterate from below until the number stops changing:
+
+506
+00:27:02.693 --> 00:27:05.723
+that's the least fixed point, and the response-time bound.
+
+507
+00:27:06.613 --> 00:27:09.643
+Verus and Lean both prove that's what the analyzer computes,
+
+508
+00:27:10.453 --> 00:27:13.723
+that each term is as specified, and that the verdict follows.
+
+509
+00:27:14.533 --> 00:27:17.083
+Its input readers and report text are tested,
+
+510
+00:27:17.493 --> 00:27:18.123
+not proved.
+
+511
+00:27:19.100 --> 00:27:21.010
+Now the theorem at the top of the pyramid.
+
+512
+00:27:21.980 --> 00:27:25.410
+If the analyzer reports a task schedulable with bound R,
+
+513
+00:27:26.140 --> 00:27:28.690
+every job of that task finishes within R.
+
+514
+00:27:29.420 --> 00:27:33.410
+It's proved in Lean, in layers, each closer to the real machine.
+
+515
+00:27:34.380 --> 00:27:36.130
+First, over an abstract run.
+
+516
+00:27:36.780 --> 00:27:39.010
+Then over the kernel's own extracted functions,
+
+517
+00:27:39.780 --> 00:27:43.690
+with the compiled input check's answer standing in for hypotheses about the
+
+518
+00:27:43.660 --> 00:27:43.810
+input.
+
+519
+00:27:44.620 --> 00:27:45.890
+Then over kernel entries.
+
+520
+00:27:46.540 --> 00:27:50.290
+And finally, over a machine with the interrupt controller's pending bits,
+
+521
+00:27:50.700 --> 00:27:51.490
+starting from reset.
+
+522
+00:27:52.700 --> 00:27:55.330
+Flip the theorem over, and here's what it supposes.
+
+523
+00:27:56.460 --> 00:27:58.610
+Each arrival is served within its jitter.
+
+524
+00:27:59.420 --> 00:28:01.010
+No job needs more than its budget.
+
+525
+00:28:01.820 --> 00:28:04.450
+Each kernel section stays within its measured bound.
+
+526
+00:28:05.180 --> 00:28:07.490
+And the model's run follows the machine's execution.
+
+527
+00:28:08.940 --> 00:28:10.130
+That last one has a story.
+
+528
+00:28:11.020 --> 00:28:13.650
+A proof showed that the assumption, as first written,
+
+529
+00:28:14.300 --> 00:28:17.010
+holds for no configuration whose tasks are all sporadic.
+
+530
+00:28:17.980 --> 00:28:20.690
+The theorem was resting on something that could never be true.
+
+531
+00:28:21.500 --> 00:28:24.210
+So it was replaced with one stated for a single execution,
+
+532
+00:28:25.140 --> 00:28:26.770
+and two witnesses of it were proved.
+
+533
+00:28:27.420 --> 00:28:30.210
+And notice: no time bound is proved anywhere.
+
+534
+00:28:31.100 --> 00:28:33.090
+Every one of them is measured on the rig.
+
+535
+00:28:34.247 --> 00:28:34.957
+Try this one.
+
+536
+00:28:35.607 --> 00:28:38.717
+The theorem supposes no job needs more than its budget.
+
+537
+00:28:39.607 --> 00:28:41.997
+So what happens on the real board when one does?
+
+538
+00:28:43.127 --> 00:28:44.717
+Pause, and think it through.
+
+539
+00:28:49.161 --> 00:28:52.991
+The kernel detects the overrun, and applies that partition's response,
+
+540
+00:28:53.481 --> 00:28:54.271
+both proved earlier.
+
+541
+00:28:55.161 --> 00:28:57.511
+The theorem stops covering that job.
+
+542
+00:28:57.854 --> 00:29:00.911
+And the containment proofs keep the damage inside its partition.
+
+543
+00:29:01.908 --> 00:29:04.111
+Which is exactly what the next test checks.
+
+544
+00:29:05.267 --> 00:29:07.737
+The stress test makes things go wrong on purpose.
+
+545
+00:29:08.707 --> 00:29:13.737
+Lower-criticality tasks overrun their budgets, and the stimulus storms the sporadic task
+
+546
+00:29:14.067 --> 00:29:17.257
+faster than its minimum inter-arrival time, for three minutes,
+
+547
+00:29:17.747 --> 00:29:18.297
+or for an hour.
+
+548
+00:29:19.107 --> 00:29:21.017
+The protected partition doesn't notice.
+
+549
+00:29:21.827 --> 00:29:24.857
+Control ran three hundred and sixty-six thousand jobs,
+
+550
+00:29:25.507 --> 00:29:27.337
+the longest under eight-tenths of a millisecond,
+
+551
+00:29:28.227 --> 00:29:31.017
+against an analysed worst case of eight point seven.
+
+552
+00:29:31.747 --> 00:29:34.297
+The storm was cut to at most one intake per window,
+
+553
+00:29:34.867 --> 00:29:37.337
+and every kernel figure stayed inside its bound.
+
+554
+00:29:38.107 --> 00:29:41.417
+And the analyzer's verdict on the configuration as a whole is a
+
+555
+00:29:41.427 --> 00:29:45.617
+fail, by design: the unprotected tasks really aren't schedulable.
+
+556
+00:29:46.547 --> 00:29:48.897
+What the run claims is the protected partition,
+
+557
+00:29:49.427 --> 00:29:50.697
+with a fifteen percent margin.
+
+558
+00:29:51.933 --> 00:29:55.763
+The numbers the theorem takes come from one configuration built for measuring:
+
+559
+00:29:56.733 --> 00:30:00.483
+forty thousand releases, the largest lag ninety-three microseconds,
+
+560
+00:30:01.533 --> 00:30:02.563
+the hold ninety.
+
+561
+00:30:03.533 --> 00:30:05.763
+One more test checks the budget accounting itself:
+
+562
+00:30:06.733 --> 00:30:09.603
+two tasks spin the same loop, one of them preempted,
+
+563
+00:30:10.373 --> 00:30:11.763
+and their accounts should agree.
+
+564
+00:30:12.333 --> 00:30:13.843
+With floating point, they do.
+
+565
+00:30:14.493 --> 00:30:18.323
+In the plain variant they don't, by twelve percent against a limit
+
+566
+00:30:18.453 --> 00:30:22.963
+of ten: a job's account also includes kernel entries that interrupt it
+
+567
+00:30:22.973 --> 00:30:23.523
+without a switch.
+
+568
+00:30:24.333 --> 00:30:27.123
+That one is open, and a change to the judgement is queued.
+
+569
+00:30:27.813 --> 00:30:30.723
+The difference per entry becomes a parameter of the analysis.
+
+570
+00:30:33.267 --> 00:30:35.577
+Back to application code, and Creusot.
+
+571
+00:30:36.627 --> 00:30:38.377
+A resource can be declared with an invariant:
+
+572
+00:30:39.427 --> 00:30:42.457
+here, that a flag is only ever zero or one,
+
+573
+00:30:42.867 --> 00:30:45.817
+and every critical section that touches it must keep it so.
+
+574
+00:30:46.627 --> 00:30:50.297
+Every loop carries a variant, so it provably ends within its declared
+
+575
+00:30:50.627 --> 00:30:52.777
+bound, and there's no overflow anywhere.
+
+576
+00:30:53.987 --> 00:30:56.937
+Twenty-six proof members cover the demo and the rig configurations,
+
+577
+00:30:57.827 --> 00:30:59.817
+each proved under both solver pairs.
+
+578
+00:31:00.307 --> 00:31:02.777
+The kernel calls they make are trusted on this side,
+
+579
+00:31:03.027 --> 00:31:04.137
+and proved on the kernel's.
+
+580
+00:31:05.100 --> 00:31:07.650
+The second application is an experimental pacemaker,
+
+581
+00:31:08.700 --> 00:31:12.370
+built from a published pacemaker specification as an exercise in verification,
+
+582
+00:31:13.420 --> 00:31:14.770
+not as a medical device.
+
+583
+00:31:15.500 --> 00:31:17.330
+Its pacing step is proved with Creusot,
+
+584
+00:31:18.100 --> 00:31:19.490
+and two properties matter most.
+
+585
+00:31:20.380 --> 00:31:24.130
+P one: the ventricle is never paced within the upper-rate interval,
+
+586
+00:31:24.700 --> 00:31:26.530
+so the heart is never driven too fast.
+
+587
+00:31:27.540 --> 00:31:31.370
+P two: a pace is always pending within the escape interval,
+
+588
+00:31:31.740 --> 00:31:34.770
+so it's never left too slow, across every change of state,
+
+589
+00:31:35.180 --> 00:31:36.610
+and every command from the programmer.
+
+590
+00:31:37.900 --> 00:31:41.930
+Two suppositions behind them are stated, and not yet discharged for every
+
+591
+00:31:41.980 --> 00:31:42.130
+mode.
+
+592
+00:31:43.267 --> 00:31:47.657
+Also proved: the instructions each step returns are those of the pace
+
+593
+00:31:47.907 --> 00:31:51.897
+its state has pending; a frame from the decoder really had its
+
+594
+00:31:51.907 --> 00:31:56.137
+checksum; and only a pace a timer compare could have delivered is
+
+595
+00:31:56.347 --> 00:31:57.097
+counted as delivered.
+
+596
+00:31:58.307 --> 00:32:02.337
+On the hardware side, a timing property is the declared invariant of
+
+597
+00:32:02.307 --> 00:32:04.857
+a resource, kept by every critical section.
+
+598
+00:32:05.747 --> 00:32:10.457
+And one property is only tested: that an unconfirmed chamber always has
+
+599
+00:32:10.467 --> 00:32:11.417
+a report to come.
+
+600
+00:32:12.227 --> 00:32:14.937
+A randomized test checks it in ten modes,
+
+601
+00:32:15.187 --> 00:32:17.577
+and it found a real bug, now fixed:
+
+602
+00:32:18.067 --> 00:32:21.177
+a late ventricular report could leave the atrium unpaced.
+
+603
+00:32:22.400 --> 00:32:24.790
+On the rig, a second board plays the heart,
+
+604
+00:32:25.400 --> 00:32:28.710
+and a judge written from the requirements reads the pace and sense
+
+605
+00:32:28.880 --> 00:32:29.670
+lines off the analyzer.
+
+606
+00:32:30.880 --> 00:32:34.630
+Single-chamber pacing across the parameter table, the inhibition window,
+
+607
+00:32:35.320 --> 00:32:39.790
+hour-long runs in two modes, dual-chamber pacing with six hundred and thirteen
+
+608
+00:32:40.080 --> 00:32:42.710
+paces judged against the instant each was due,
+
+609
+00:32:43.200 --> 00:32:46.310
+the programmer link, injected faults, rate adaptation,
+
+610
+00:32:47.120 --> 00:32:48.470
+the magnet and battery states.
+
+611
+00:32:49.520 --> 00:32:52.710
+Every run passed, before the pacing step's last change;
+
+612
+00:32:53.520 --> 00:32:54.710
+they haven't been repeated since.
+
+613
+00:32:55.600 --> 00:32:58.990
+And the timings were measured: a release lag of at most a
+
+614
+00:32:58.960 --> 00:33:01.430
+hundred and eight microseconds, and the longest response,
+
+615
+00:33:02.040 --> 00:33:02.950
+a little over a millisecond.
+
+616
+00:33:05.800 --> 00:33:08.750
+A green check is easy to get if the statement says nothing.
+
+617
+00:33:09.640 --> 00:33:11.710
+"Ensures true" always proves.
+
+618
+00:33:12.760 --> 00:33:16.030
+So every proof here has at least one planted bug it must
+
+619
+00:33:16.120 --> 00:33:18.270
+catch: a change to the Rust source,
+
+620
+00:33:18.720 --> 00:33:20.190
+to a Lean file, to the generator,
+
+621
+00:33:20.920 --> 00:33:24.670
+or to a configuration, each registered with the proof that must reject
+
+622
+00:33:25.000 --> 00:33:25.150
+it.
+
+623
+00:33:25.800 --> 00:33:28.750
+Nine hundred and fifteen of them, every one caught.
+
+624
+00:33:29.560 --> 00:33:31.710
+If a proof still passed with its bug in place,
+
+625
+00:33:32.360 --> 00:33:34.150
+its statement would be shown to be empty.
+
+626
+00:33:35.167 --> 00:33:36.077
+Three more habits.
+
+627
+00:33:37.007 --> 00:33:40.597
+Every Creusot goal is proved by two disjoint sets of solvers,
+
+628
+00:33:41.327 --> 00:33:43.397
+and every kernel function by two provers.
+
+629
+00:33:44.447 --> 00:33:46.877
+Every trusted item is written in a register,
+
+630
+00:33:47.274 --> 00:33:48.997
+and the check fails on one that isn't.
+
+631
+00:33:49.727 --> 00:33:52.757
+And the rig reruns its cases on an instrumented build,
+
+632
+00:33:53.207 --> 00:33:56.277
+to measure which lines of the kernel the tests actually exercised.
+
+633
+00:33:59.133 --> 00:34:01.043
+Now the edges, all of them.
+
+634
+00:34:01.613 --> 00:34:04.763
+The compiler, assembler and linker, the provers themselves,
+
+635
+00:34:05.533 --> 00:34:07.443
+and the translation into Lean are assumed.
+
+636
+00:34:08.413 --> 00:34:10.563
+That's reduced where a checker reads the binary,
+
+637
+00:34:11.213 --> 00:34:13.203
+and where two provers prove the same function.
+
+638
+00:34:14.173 --> 00:34:16.243
+That the chip is the hardware model is tested,
+
+639
+00:34:16.893 --> 00:34:17.763
+one rule at a time.
+
+640
+00:34:18.573 --> 00:34:21.043
+Every timing figure is measured, not derived.
+
+641
+00:34:21.933 --> 00:34:25.043
+And what a run supposes, arrivals and execution times,
+
+642
+00:34:25.613 --> 00:34:26.963
+are hypotheses of the theorem.
+
+643
+00:34:27.773 --> 00:34:30.643
+The parsers, reports and test tools are tested,
+
+644
+00:34:31.053 --> 00:34:31.443
+not proved.
+
+645
+00:34:32.293 --> 00:34:35.603
+And at the top: that the specification says what was meant.
+
+646
+00:34:36.333 --> 00:34:37.363
+No tool checks that.
+
+647
+00:34:38.133 --> 00:34:39.683
+People do, by reading it.
+
+648
+00:34:40.500 --> 00:34:42.010
+And the rig has its own edges.
+
+649
+00:34:42.900 --> 00:34:46.290
+Nothing it says is about the present binaries until the runs are
+
+650
+00:34:46.260 --> 00:34:46.410
+repeated.
+
+651
+00:34:47.380 --> 00:34:50.970
+Some cases no configuration produces, or the probe prevents.
+
+652
+00:34:51.900 --> 00:34:54.570
+And above all, it never shows a worst case.
+
+653
+00:34:55.300 --> 00:34:58.090
+Every timing figure is the largest seen in a run,
+
+654
+00:34:58.580 --> 00:34:59.170
+not a bound.
+
+655
+00:34:59.860 --> 00:35:02.130
+That's why the theorem takes those figures as hypotheses,
+
+656
+00:35:03.140 --> 00:35:04.410
+and why they carry a margin.
+
+657
+00:35:06.867 --> 00:35:08.217
+So here is what is proved.
+
+658
+00:35:09.107 --> 00:35:10.457
+The kernel cannot crash.
+
+659
+00:35:11.187 --> 00:35:12.297
+The right job runs.
+
+660
+00:35:13.187 --> 00:35:15.017
+Locks are safe, and never deadlock.
+
+661
+00:35:15.907 --> 00:35:18.937
+Time is kept, without drift, across every wrap.
+
+662
+00:35:19.587 --> 00:35:21.577
+Sporadic work cannot flood the system.
+
+663
+00:35:22.307 --> 00:35:23.177
+Budgets are enforced.
+
+664
+00:35:24.067 --> 00:35:26.537
+And faults stay in the partition where they start.
+
+665
+00:35:27.667 --> 00:35:28.777
+Memory is walled.
+
+666
+00:35:29.747 --> 00:35:32.937
+Context switches are exact, down to the machine code.
+
+667
+00:35:33.667 --> 00:35:35.257
+Messages and protocols behave.
+
+668
+00:35:36.227 --> 00:35:37.497
+The binary is the declaration.
+
+669
+00:35:38.707 --> 00:35:42.457
+Deadlines are met, for every task the analyzer reports schedulable,
+
+670
+00:35:43.147 --> 00:35:43.897
+given the measured times.
+
+671
+00:35:44.787 --> 00:35:49.497
+And applications meet their contracts, including a pacemaker that paces neither too
+
+672
+00:35:49.507 --> 00:35:50.697
+fast nor too slow.
+
+673
+00:35:51.833 --> 00:35:56.463
+Thirteen guarantees, each with its proof, and each with its edges written
+
+674
+00:35:56.833 --> 00:35:56.983
+down.
+
+675
+00:35:57.753 --> 00:35:59.183
+Verus checked the code as written.
+
+676
+00:36:00.033 --> 00:36:01.263
+Lean checked it as compiled.
+
+677
+00:36:01.953 --> 00:36:03.343
+The checkers re-read the binary.
+
+678
+00:36:04.193 --> 00:36:05.903
+And real boards measured the rest.
+
+679
+00:36:06.473 --> 00:36:07.023
+Checked twice.
+
