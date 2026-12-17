@@ -1,10 +1,17 @@
 #!/bin/bash
 # Render one or more scenes:  tools/render.sh preview|full|hd F01 [F02 ...]
 #   preview: 960x540 @ 15 fps (storyboard)   full/hd: 1920x1080 @ 30 fps
+# Manim comes from the repo's shared environment, tools/manim/.venv (build it with tools/manim/setup.sh).
+# Set MANIM to use a different manim executable.
 set -e
 export PATH="$PATH:$HOME/Library/TinyTeX/bin/universal-darwin"
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
-MANIM="${MANIM:-/private/tmp/claude-502/s/662731510580/scratchpad/manimenv/bin/manim}"
+ROOT="$(git -C "$HERE" rev-parse --show-toplevel)"
+MANIM="${MANIM:-$ROOT/tools/manim/.venv/bin/manim}"
+if [ ! -x "$MANIM" ]; then
+  echo "manim not found at $MANIM: run $ROOT/tools/manim/setup.sh first" >&2
+  exit 1
+fi
 q="$1"; shift
 case "$q" in
   preview) R="-r 960,540 --fps 15" ;;
