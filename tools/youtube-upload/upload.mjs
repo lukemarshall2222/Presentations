@@ -79,7 +79,7 @@ function describe(mp4) {
   const part = basename(project).match(/^part(\d+)$/);
   if (part && !flags['--title'] && !/part\s*\d/i.test(title)) title += `, part ${part[1]}`;
   // a blurb: the deck's intro paragraph, else the outline's subtitle line
-  const blurb = strip((html.match(/<div class="intro">[\s\S]*?<p>([\s\S]*?)<\/p>/) || [])[1] || (md.match(/^### (.+)$/m) || [])[1] || '');
+  const blurb = strip((html.match(/<div class="intro">[\s\S]*?<p>([\s\S]*?)<\/p>/) || [])[1] || (md.match(/^### (.+)$/m) || [])[1] || '').replace(/`/g, ''); // YouTube shows backticks as they are
   const chapFile = first(`${stem}.chapters.txt`, join(out, 'chapters.txt'));
   let chapters = chapFile ? readFileSync(chapFile, 'utf8').trim() : '';
   // YouTube reads 75:10 as a wrong time: past an hour, every stamp is written h:mm:ss
