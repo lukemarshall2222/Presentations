@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Opening","t":0},{"name":"Where you type them","t":62.8},{"name":"Splitting","t":147.7},{"name":"Goal and context","t":438.07},{"name":"Backwards","t":502.7},{"name":"Forwards","t":659.4},{"name":"Cases","t":766.8},{"name":"Hiding","t":917.97},{"name":"Close","t":953.53}];

@@ -1,0 +1,1194 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.230
+Here is a goal: a equals b.
+
+2
+00:00:03.560 --> 00:00:07.870
+The context says a equals c, c equals b,
+
+3
+00:00:07.800 --> 00:00:09.870
+and equality is transitive.
+
+4
+00:00:10.040 --> 00:00:12.030
+Say a prover can't see the link.
+
+5
+00:00:12.280 --> 00:00:13.550
+You can show it the way.
+
+6
+00:00:13.880 --> 00:00:16.910
+Apply transitivity, with c in the middle.
+
+7
+00:00:17.000 --> 00:00:22.110
+The one goal becomes two, a equals c and c equals b,
+
+8
+00:00:22.040 --> 00:00:24.070
+and each is proved at once.
+
+9
+00:00:24.200 --> 00:00:28.430
+That move is a transformation: a change you make to the task,
+
+10
+00:00:28.360 --> 00:00:29.310
+by hand.
+
+11
+00:00:29.800 --> 00:00:31.870
+A quick reminder of the pieces.
+
+12
+00:00:32.040 --> 00:00:36.350
+A task is a context, the declarations and hypotheses,
+
+13
+00:00:36.320 --> 00:00:37.950
+with one goal at the bottom.
+
+14
+00:00:38.360 --> 00:00:42.750
+A transformation turns one task into any number of new tasks,
+
+15
+00:00:42.760 --> 00:00:43.790
+even none.
+
+16
+00:00:43.960 --> 00:00:48.150
+The original counts as proved once every new task is proved.
+
+17
+00:00:48.280 --> 00:00:50.150
+Provers do the proving.
+
+18
+00:00:50.200 --> 00:00:53.710
+Transformations only reshape what the provers are asked.
+
+19
+00:00:54.200 --> 00:00:57.950
+Here are the moves for splitting, for shifting things between goal and
+
+20
+00:00:57.880 --> 00:01:02.510
+context, for reasoning backwards and forwards, and for cases.
+
+21
+00:01:04.400 --> 00:01:09.910
+In the IDE, Why3's graphical interface, right-click a row of the proof
+
+22
+00:01:09.920 --> 00:01:10.550
+tree.
+
+23
+00:01:10.720 --> 00:01:13.910
+The menu lists the provers and the strategies,
+
+24
+00:01:13.960 --> 00:01:16.550
+Edit to open the task in an editor,
+
+25
+00:01:16.480 --> 00:01:19.350
+two kinds of replay for obsolete proofs,
+
+26
+00:01:19.280 --> 00:01:21.990
+Clean and Remove for tidying the tree,
+
+27
+00:01:21.960 --> 00:01:25.030
+and Interrupt to cancel whatever is running.
+
+28
+00:01:25.200 --> 00:01:28.390
+The transformations themselves sit in the Tools menu,
+
+29
+00:01:28.400 --> 00:01:32.390
+under Transformations: every one Why3 knows.
+
+30
+00:01:32.900 --> 00:01:37.050
+Most transformations need an argument: a hypothesis name,
+
+31
+00:01:36.940 --> 00:01:38.730
+a term or a formula.
+
+32
+00:01:38.900 --> 00:01:42.250
+For those there's a text field, between the task view and the
+
+33
+00:01:42.180 --> 00:01:43.130
+messages.
+
+34
+00:01:43.220 --> 00:01:45.130
+Press Return to jump to it.
+
+35
+00:01:45.220 --> 00:01:47.650
+Type help for the list of commands.
+
+36
+00:01:47.780 --> 00:01:50.090
+Anything in the menus can be typed there,
+
+37
+00:01:50.060 --> 00:01:52.850
+and so can a transformation with its arguments.
+
+38
+00:01:52.980 --> 00:01:56.810
+A prover's name followed by a time limit runs that prover for
+
+39
+00:01:56.780 --> 00:01:58.090
+longer than usual.
+
+40
+00:01:58.600 --> 00:02:04.190
+From a terminal, why3 prove with -a applies a transformation to
+
+41
+00:02:04.080 --> 00:02:09.470
+the goals of a file, and why3 show transformations lists the ones
+
+42
+00:02:09.400 --> 00:02:11.110
+your installation has.
+
+43
+00:02:11.400 --> 00:02:14.910
+One name turns up everywhere: split_vc,
+
+44
+00:02:15.160 --> 00:02:17.230
+behind the Split VC button.
+
+45
+00:02:17.640 --> 00:02:21.470
+Oddly, the reference list of transformations has no entry for it.
+
+46
+00:02:21.880 --> 00:02:24.990
+The button runs a one-line strategy: t,
+
+47
+00:02:25.240 --> 00:02:27.390
+split_vc, exit.
+
+48
+00:02:29.300 --> 00:02:30.650
+Start with splitting.
+
+49
+00:02:30.580 --> 00:02:34.970
+split_goal turns a goal that is a conjunction into one goal
+
+50
+00:02:34.900 --> 00:02:38.410
+per part, and the number of goals grows only in step with
+
+51
+00:02:38.340 --> 00:02:39.610
+the size of the goal.
+
+52
+00:02:40.100 --> 00:02:43.210
+split_premise does the same to the hypotheses,
+
+53
+00:02:43.140 --> 00:02:45.850
+replacing each conjunction with its parts.
+
+54
+00:02:46.020 --> 00:02:48.130
+split_all does both.
+
+55
+00:02:48.260 --> 00:02:52.170
+split_intro splits the goal and then moves its premises into the
+
+56
+00:02:52.340 --> 00:02:53.130
+context.
+
+57
+00:02:53.633 --> 00:02:56.903
+Each has a full version: split_goal_full,
+
+58
+00:02:56.913 --> 00:02:59.863
+split_premise_full and split_all_full.
+
+59
+00:03:00.033 --> 00:03:02.983
+These also convert to conjunctive normal form,
+
+60
+00:03:02.913 --> 00:03:07.983
+an and of ors, so even a disjunction of conjunctions gets split.
+
+61
+00:03:08.113 --> 00:03:09.863
+The price is size.
+
+62
+00:03:10.273 --> 00:03:12.543
+Three such pairs give eight goals.
+
+63
+00:03:12.593 --> 00:03:14.503
+Four give sixteen.
+
+64
+00:03:14.433 --> 00:03:18.263
+The count can grow exponentially, which is why the plain versions leave
+
+65
+00:03:18.193 --> 00:03:19.783
+disjunctions alone.
+
+66
+00:03:20.300 --> 00:03:23.010
+Two connectives change how splitting works.
+
+67
+00:03:23.340 --> 00:03:27.650
+A double-ampersand B, as a goal, splits into A,
+
+68
+00:03:27.580 --> 00:03:31.690
+and A implies B: the second goal gets the first as a
+
+69
+00:03:31.580 --> 00:03:32.530
+hypothesis.
+
+70
+00:03:33.020 --> 00:03:37.250
+A double-bar B, as a hypothesis, reads as A,
+
+71
+00:03:37.180 --> 00:03:39.410
+or else not A and B.
+
+72
+00:03:39.900 --> 00:03:43.090
+So a case analysis on it hands the second case the fact
+
+73
+00:03:43.020 --> 00:03:44.530
+that A failed.
+
+74
+00:03:45.033 --> 00:03:46.863
+By is a proof hint.
+
+75
+00:03:47.433 --> 00:03:49.983
+A by B, as a goal, means:
+
+76
+00:03:50.233 --> 00:03:53.263
+prove B, then show that B gives A.
+
+77
+00:03:54.153 --> 00:03:57.743
+Splitting replaces it with B, plus a side condition,
+
+78
+00:03:57.913 --> 00:03:59.743
+B implies A.
+
+79
+00:03:59.753 --> 00:04:04.143
+As a hypothesis, the hint is dropped and only A is kept.
+
+80
+00:04:04.313 --> 00:04:07.743
+Splitting stops at disjunctions, but not for by:
+
+81
+00:04:07.673 --> 00:04:10.463
+it's handled wherever it appears.
+
+82
+00:04:10.393 --> 00:04:14.223
+A by B, and C, gives three goals:
+
+83
+00:04:14.393 --> 00:04:17.983
+B, then A implies C, then B implies A.
+
+84
+00:04:18.500 --> 00:04:22.570
+Inside a disjunction, each hint stays with its own side.
+
+85
+00:04:22.900 --> 00:04:25.290
+A by B, or C by D,
+
+86
+00:04:25.380 --> 00:04:28.810
+gives B or D, then B implies A,
+
+87
+00:04:28.740 --> 00:04:30.410
+and D implies C.
+
+88
+00:04:30.580 --> 00:04:32.410
+With a double bar in the middle,
+
+89
+00:04:32.300 --> 00:04:35.130
+the second side condition keeps its guard:
+
+90
+00:04:35.060 --> 00:04:38.090
+B, or else D implies C.
+
+91
+00:04:38.260 --> 00:04:42.730
+And exists x, P x, by x equals 42,
+
+92
+00:04:42.620 --> 00:04:43.850
+gives two goals.
+
+93
+00:04:44.180 --> 00:04:46.490
+Some x equals 42.
+
+94
+00:04:46.420 --> 00:04:48.890
+And for every x equal to 42,
+
+95
+00:04:48.860 --> 00:04:49.610
+P x.
+
+96
+00:04:49.940 --> 00:04:53.050
+The side condition is closed with for all.
+
+97
+00:04:53.567 --> 00:04:55.237
+So is the mirror image.
+
+98
+00:04:55.567 --> 00:04:59.237
+A so B means A, with B following from it.
+
+99
+00:04:59.567 --> 00:05:01.557
+As a goal, it's just A.
+
+100
+00:05:01.887 --> 00:05:06.117
+As a hypothesis, splitting keeps both, A and B,
+
+101
+00:05:06.047 --> 00:05:09.557
+and adds a side condition: A implies B.
+
+102
+00:05:09.967 --> 00:05:12.837
+Here the so sits left of an implication,
+
+103
+00:05:12.767 --> 00:05:14.557
+which makes it a hypothesis.
+
+104
+00:05:14.687 --> 00:05:17.157
+The first goal gets A and B,
+
+105
+00:05:17.047 --> 00:05:21.557
+the second only A, and the third checks that A gives B.
+
+106
+00:05:22.067 --> 00:05:23.137
+Your turn.
+
+107
+00:05:23.267 --> 00:05:28.057
+A by, exists x, P x, so Q x,
+
+108
+00:05:27.987 --> 00:05:30.457
+so R x, by T x.
+
+109
+00:05:30.947 --> 00:05:33.497
+By and so group to the right,
+
+110
+00:05:33.427 --> 00:05:37.497
+so it reads: A, by the existence of an x where P
+
+111
+00:05:37.587 --> 00:05:41.577
+holds, so Q, so R, which holds by T.
+
+112
+00:05:42.147 --> 00:05:44.617
+How many goals does split_goal make,
+
+113
+00:05:44.547 --> 00:05:45.697
+and what are they?
+
+114
+00:05:45.827 --> 00:05:47.737
+Pause the video and try it.
+
+115
+00:05:52.167 --> 00:05:52.317
+Five.
+
+116
+00:05:52.407 --> 00:05:55.517
+First, there is an x with P x.
+
+117
+00:05:55.527 --> 00:05:58.797
+Second, for any x with P x,
+
+118
+00:05:58.807 --> 00:05:59.757
+Q x.
+
+119
+00:05:59.847 --> 00:06:03.917
+Third, for any x with P x and Q x,
+
+120
+00:06:03.927 --> 00:06:04.877
+T x.
+
+121
+00:06:04.887 --> 00:06:09.117
+Fourth, with P, Q and T, R x.
+
+122
+00:06:09.127 --> 00:06:13.304
+Fifth, if some x has P, Q and R,
+
+123
+00:06:13.207 --> 00:06:14.337
+then A.
+
+124
+00:06:14.247 --> 00:06:18.317
+Read as a proof: there's a witness,
+
+125
+00:06:18.247 --> 00:06:22.077
+for it Q holds, and R holds because T does,
+
+126
+00:06:22.007 --> 00:06:24.477
+and from those three, A follows.
+
+127
+00:06:24.967 --> 00:06:27.197
+Two attributes control splitting.
+
+128
+00:06:27.607 --> 00:06:31.517
+stop_split, on a formula, blocks the split once.
+
+129
+00:06:31.607 --> 00:06:36.237
+The attribute is then removed, so applying the transformation again does split
+
+130
+00:06:36.167 --> 00:06:38.557
+it: you can split in steps.
+
+131
+00:06:38.727 --> 00:06:43.917
+On a hypothesis, stop_split also erases any by or so hints
+
+132
+00:06:44.047 --> 00:06:47.197
+inside, so the formula is used as it stands,
+
+133
+00:06:47.127 --> 00:06:49.997
+with no side conditions, like a local lemma.
+
+134
+00:06:50.500 --> 00:06:52.330
+case_split does the opposite.
+
+135
+00:06:52.740 --> 00:06:57.370
+On a disjunction in a hypothesis, it forces a case analysis:
+
+136
+00:06:57.300 --> 00:07:01.850
+A or B, implies C, becomes A implies C,
+
+137
+00:07:01.780 --> 00:07:03.610
+and B implies C.
+
+138
+00:07:03.780 --> 00:07:07.610
+Without the attribute, split_goal leaves that goal alone,
+
+139
+00:07:07.620 --> 00:07:12.890
+because splitting every hypothesis into cases can multiply the goals exponentially.
+
+140
+00:07:13.060 --> 00:07:16.570
+How case_split behaves is officially not yet settled,
+
+141
+00:07:16.500 --> 00:07:17.770
+and may change.
+
+142
+00:07:19.667 --> 00:07:22.777
+Now, moves between goal and context.
+
+143
+00:07:23.107 --> 00:07:28.857
+intros, given names, turns the goal's leading for-alls into new constants.
+
+144
+00:07:29.027 --> 00:07:32.617
+On for all x, y, z, p x y z,
+
+145
+00:07:32.547 --> 00:07:36.017
+intros n, m gives constants n and m,
+
+146
+00:07:35.987 --> 00:07:39.097
+and leaves for all z, p n m z.
+
+147
+00:07:39.507 --> 00:07:43.897
+intros_n 2 does the same but stops after the second variable
+
+148
+00:07:43.827 --> 00:07:47.017
+or premise, and keeps the names x and y.
+
+149
+00:07:47.500 --> 00:07:51.330
+introduce_premises moves everything it can at once.
+
+150
+00:07:51.500 --> 00:07:56.130
+The goal's universal quantifiers become constants, and the left side of each
+
+151
+00:07:56.060 --> 00:07:58.290
+implication becomes a hypothesis.
+
+152
+00:07:58.780 --> 00:08:01.890
+What's left in the goal is the bare conclusion.
+
+153
+00:08:02.400 --> 00:08:05.030
+revert is the opposite of intros.
+
+154
+00:08:05.440 --> 00:08:09.430
+revert x takes the constant x out of the context,
+
+155
+00:08:09.360 --> 00:08:12.070
+together with any hypothesis that mentions it,
+
+156
+00:08:12.000 --> 00:08:13.990
+and quantifies them in the goal.
+
+157
+00:08:14.160 --> 00:08:18.310
+With h saying x equals y, the goal true becomes:
+
+158
+00:08:18.560 --> 00:08:22.390
+for all x, x equals y implies true.
+
+159
+00:08:24.300 --> 00:08:26.010
+Reasoning backwards.
+
+160
+00:08:26.140 --> 00:08:31.250
+apply h, with h saying f1 implies f2,
+
+161
+00:08:31.220 --> 00:08:34.290
+turns a goal f2 into the goal f1.
+
+162
+00:08:34.780 --> 00:08:38.290
+It matches the goal against the conclusion to choose the variables.
+
+163
+00:08:38.780 --> 00:08:44.370
+With zero_is_even, saying is_zero x implies is_even x,
+
+164
+00:08:44.300 --> 00:08:47.810
+the goal is_even 0 matches with x as zero,
+
+165
+00:08:47.700 --> 00:08:49.730
+and becomes is_zero 0.
+
+166
+00:08:50.220 --> 00:08:53.810
+It helps when a prover doesn't know which hypothesis to use.
+
+167
+00:08:54.300 --> 00:08:55.810
+Back to the opening goal.
+
+168
+00:08:56.220 --> 00:09:01.090
+apply transitivity alone fails: unable to infer arguments,
+
+169
+00:09:01.060 --> 00:09:03.090
+try using with, for y.
+
+170
+00:09:03.580 --> 00:09:08.370
+Matching x equals z against a equals b fixes x as a
+
+171
+00:09:08.380 --> 00:09:12.290
+and z as b, but y appears only in the premises,
+
+172
+00:09:12.220 --> 00:09:13.570
+so nothing fixes it.
+
+173
+00:09:13.980 --> 00:09:18.690
+apply transitivity with c supplies it, and the two premises become the
+
+174
+00:09:18.620 --> 00:09:22.690
+two goals, a equals c and c equals b.
+
+175
+00:09:23.200 --> 00:09:26.790
+Now a hypothesis t with four variables:
+
+176
+00:09:26.720 --> 00:09:29.830
+for all x, y, z and k,
+
+177
+00:09:29.800 --> 00:09:35.590
+k equals k implies x equals y implies y equals z implies
+
+178
+00:09:35.600 --> 00:09:37.030
+x equals z.
+
+179
+00:09:37.200 --> 00:09:39.910
+The goal is still a equals b,
+
+180
+00:09:39.840 --> 00:09:42.390
+and we type apply t with c,
+
+181
+00:09:42.320 --> 00:09:43.190
+zero.
+
+182
+00:09:43.360 --> 00:09:46.070
+Which variables get c and zero?
+
+183
+00:09:45.960 --> 00:09:47.550
+And what goals are left?
+
+184
+00:09:47.680 --> 00:09:49.510
+Pause the video and try it.
+
+185
+00:09:53.967 --> 00:09:58.037
+Matching still fixes x and z, so two are left,
+
+186
+00:09:57.967 --> 00:10:01.397
+y and k, in the order the hypothesis lists them.
+
+187
+00:10:01.807 --> 00:10:04.877
+c goes to y, and zero goes to k.
+
+188
+00:10:05.007 --> 00:10:08.517
+That leaves three goals: zero equals zero,
+
+189
+00:10:08.447 --> 00:10:11.397
+a equals c, and c equals b,
+
+190
+00:10:11.367 --> 00:10:12.037
+all easy.
+
+191
+00:10:12.447 --> 00:10:13.717
+Order matters.
+
+192
+00:10:13.967 --> 00:10:17.557
+The other way round would ask for a equals zero and zero
+
+193
+00:10:17.567 --> 00:10:20.117
+equals b, which nothing proves.
+
+194
+00:10:20.633 --> 00:10:24.983
+For an existential goal, exists supplies the witness.
+
+195
+00:10:25.113 --> 00:10:29.263
+exists zero, on the goal, exists x,
+
+196
+00:10:29.193 --> 00:10:32.783
+x equals zero, puts zero in place of x,
+
+197
+00:10:32.673 --> 00:10:35.743
+and the goal becomes zero equals zero.
+
+198
+00:10:36.233 --> 00:10:40.783
+For a disjunction, left keeps the left side and drops the right,
+
+199
+00:10:40.713 --> 00:10:42.623
+and right does the reverse.
+
+200
+00:10:42.793 --> 00:10:46.063
+On x equals zero or x equals one,
+
+201
+00:10:45.993 --> 00:10:50.143
+left leaves x equals zero, and right leaves x equals one.
+
+202
+00:10:50.873 --> 00:10:52.223
+Choose carefully.
+
+203
+00:10:52.153 --> 00:10:55.423
+The side you keep has to be provable on its own,
+
+204
+00:10:55.433 --> 00:10:58.503
+so dropping the other can turn a true goal into one that
+
+205
+00:10:58.473 --> 00:10:59.103
+isn't.
+
+206
+00:11:01.000 --> 00:11:03.750
+Reasoning forwards adds facts.
+
+207
+00:11:03.880 --> 00:11:07.550
+assert, with a formula such as n equals zero,
+
+208
+00:11:07.480 --> 00:11:11.070
+makes two tasks: prove n equals zero,
+
+209
+00:11:11.000 --> 00:11:14.830
+then prove the original goal with n equals zero as a new
+
+210
+00:11:14.760 --> 00:11:16.590
+hypothesis, h.
+
+211
+00:11:16.760 --> 00:11:19.550
+It works like an assert written in the code:
+
+212
+00:11:19.480 --> 00:11:22.430
+one key step of the argument, handed to the prover.
+
+213
+00:11:22.920 --> 00:11:26.750
+assert, as x0, names the hypothesis.
+
+214
+00:11:27.267 --> 00:11:31.417
+cut does exactly the same, with the two tasks in the opposite
+
+215
+00:11:31.347 --> 00:11:34.697
+order: first the goal using the new fact,
+
+216
+00:11:34.627 --> 00:11:36.297
+then the fact itself.
+
+217
+00:11:36.800 --> 00:11:39.150
+pose gives a term a name.
+
+218
+00:11:39.280 --> 00:11:43.750
+pose t, x plus 2, adds a new constant t,
+
+219
+00:11:43.680 --> 00:11:46.870
+and a hypothesis that t equals x plus 2.
+
+220
+00:11:47.200 --> 00:11:49.030
+There's nothing new to prove.
+
+221
+00:11:49.533 --> 00:11:53.763
+instantiate turns a general hypothesis into a particular one.
+
+222
+00:11:54.413 --> 00:11:57.123
+h says: for all x and y,
+
+223
+00:11:57.213 --> 00:12:01.443
+x at most y implies p x and p y.
+
+224
+00:12:01.453 --> 00:12:05.443
+instantiate h zero, one adds Hinst:
+
+225
+00:12:05.613 --> 00:12:09.603
+zero at most one implies p zero and p one.
+
+226
+00:12:09.613 --> 00:12:12.483
+Provers are usually better with instances.
+
+227
+00:12:12.653 --> 00:12:15.883
+inst_rem does the same and then removes h,
+
+228
+00:12:15.853 --> 00:12:19.923
+which shrinks the context but loses all h said about other values.
+
+229
+00:12:20.433 --> 00:12:24.663
+use_th imports a theory into this one task rather than the
+
+230
+00:12:24.633 --> 00:12:28.183
+whole file, so the other goals' contexts stay small.
+
+231
+00:12:29.153 --> 00:12:33.223
+After use_th int.Int, the goal p 5 can use
+
+232
+00:12:33.473 --> 00:12:37.703
+integer addition, for instance to replace 5 with 2 plus 3,
+
+233
+00:12:37.633 --> 00:12:39.743
+as well as the theory's lemmas.
+
+234
+00:12:39.713 --> 00:12:44.143
+Its axioms come in too, and could make the context inconsistent.
+
+235
+00:12:44.113 --> 00:12:46.503
+Prefer theories with no axioms.
+
+236
+00:12:48.400 --> 00:12:50.030
+Case analysis.
+
+237
+00:12:50.320 --> 00:12:54.710
+case, with a formula f, splits the task in two:
+
+238
+00:12:54.640 --> 00:12:58.750
+one with f as a hypothesis, and one with not f.
+
+239
+00:12:59.040 --> 00:13:03.670
+On the goal, if x equals zero then y equals 2 else
+
+240
+00:13:03.680 --> 00:13:08.630
+y equals 3, case x equals zero gives one task where x
+
+241
+00:13:08.560 --> 00:13:11.110
+is zero and one where it isn't,
+
+242
+00:13:11.080 --> 00:13:13.390
+handing the prover the key step.
+
+243
+00:13:13.680 --> 00:13:17.510
+case, as x0, names the hypothesis.
+
+244
+00:13:18.000 --> 00:13:21.950
+destruct takes a hypothesis apart at its top symbol.
+
+245
+00:13:22.080 --> 00:13:25.950
+destruct h, on p1 equals True and,
+
+246
+00:13:25.920 --> 00:13:29.510
+for all x, p2 x, removes the and,
+
+247
+00:13:29.400 --> 00:13:32.310
+giving h1, p1 equals True,
+
+248
+00:13:32.240 --> 00:13:35.510
+and h, for all x, p2 x.
+
+249
+00:13:35.680 --> 00:13:38.350
+It works on true and false, and,
+
+250
+00:13:38.320 --> 00:13:45.110
+or, implies, not, exists, if-then-else, match, and equalities between constructors of the
+
+251
+00:13:45.040 --> 00:13:46.070
+same type.
+
+252
+00:13:46.567 --> 00:13:49.917
+destruct_rec keeps going on the parts it creates.
+
+253
+00:13:50.407 --> 00:13:54.557
+H, a implies b, and, b and c,
+
+254
+00:13:54.727 --> 00:13:58.837
+gives three hypotheses: a implies b, b,
+
+255
+00:13:58.807 --> 00:13:59.837
+and c.
+
+256
+00:14:00.007 --> 00:14:04.557
+The implication stays whole, because it sits inside a symbol already taken
+
+257
+00:14:04.487 --> 00:14:05.117
+apart.
+
+258
+00:14:05.607 --> 00:14:08.797
+That limit applies only to implication and match.
+
+259
+00:14:09.047 --> 00:14:12.237
+Everything else is taken apart all the way down.
+
+260
+00:14:12.733 --> 00:14:16.963
+destruct_term works on a term rather than a hypothesis,
+
+261
+00:14:16.893 --> 00:14:20.243
+giving one task for each constructor its type has.
+
+262
+00:14:20.413 --> 00:14:24.323
+With type t, either A or B of an int,
+
+263
+00:14:24.413 --> 00:14:28.723
+destruct_term a gives a task where a equals B x,
+
+264
+00:14:28.653 --> 00:14:32.643
+for a new constant x, and a task where a equals A.
+
+265
+00:14:33.053 --> 00:14:36.683
+destruct_term using lets you name those new constants.
+
+266
+00:14:36.813 --> 00:14:41.043
+destruct_term_subst also replaces the term with each result.
+
+267
+00:14:41.533 --> 00:14:43.683
+Look at those two tasks again.
+
+268
+00:14:43.853 --> 00:14:46.643
+Both have the goal a equals A.
+
+269
+00:14:46.813 --> 00:14:49.123
+Which of them can a prover prove?
+
+270
+00:14:49.293 --> 00:14:51.203
+Pause the video and try it.
+
+271
+00:14:55.667 --> 00:14:56.857
+Only the second.
+
+272
+00:14:57.107 --> 00:15:00.137
+In the first, a equals B x,
+
+273
+00:15:00.067 --> 00:15:01.817
+and that is never A.
+
+274
+00:15:01.987 --> 00:15:03.737
+That isn't the move's fault.
+
+275
+00:15:03.627 --> 00:15:06.137
+The original goal was never provable either,
+
+276
+00:15:06.107 --> 00:15:08.457
+since nothing said a was A.
+
+277
+00:15:08.627 --> 00:15:12.057
+A transformation can't make a false goal true.
+
+278
+00:15:11.987 --> 00:15:15.657
+If every new task were proved, the original would be too,
+
+279
+00:15:15.587 --> 00:15:17.657
+so one of them has to fail.
+
+280
+00:15:19.567 --> 00:15:21.237
+Last, hiding.
+
+281
+00:15:21.647 --> 00:15:26.277
+hide t, one plus one, creates a constant t,
+
+282
+00:15:26.247 --> 00:15:29.797
+adds the hypothesis that t equals one plus one,
+
+283
+00:15:29.727 --> 00:15:33.237
+and replaces every occurrence of one plus one in the task with
+
+284
+00:15:33.167 --> 00:15:33.957
+t.
+
+285
+00:15:34.127 --> 00:15:38.477
+So the goal becomes y minus t equals t minus t.
+
+286
+00:15:38.607 --> 00:15:42.037
+The task means the same, but its shape is much easier to
+
+287
+00:15:41.967 --> 00:15:42.597
+see.
+
+288
+00:15:43.100 --> 00:15:46.010
+hide_and_clear goes one step further.
+
+289
+00:15:46.140 --> 00:15:50.530
+After hiding, it removes that equation, so the term disappears from the
+
+290
+00:15:50.460 --> 00:15:53.250
+task completely and can't be recovered.
+
+291
+00:15:55.133 --> 00:15:58.403
+So when a prover is stuck, you have moves.
+
+292
+00:15:58.813 --> 00:16:00.083
+Split the goal.
+
+293
+00:16:00.173 --> 00:16:02.803
+Shift things between goal and context.
+
+294
+00:16:02.893 --> 00:16:04.963
+Work backwards from a hypothesis.
+
+295
+00:16:05.293 --> 00:16:07.283
+Add a fact going forwards.
+
+296
+00:16:07.373 --> 00:16:10.563
+Split into cases, or hide what gets in the way.
+
+297
+00:16:10.973 --> 00:16:15.443
+Each move reshapes the task, and once every new task is proved,
+
+298
+00:16:15.373 --> 00:16:17.203
+so is the one you started with.
+
