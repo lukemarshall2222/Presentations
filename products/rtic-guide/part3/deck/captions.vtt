@@ -1,0 +1,934 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.030
+A microcontroller does two kinds of work.
+
+2
+00:00:03.160 --> 00:00:04.990
+Some of it is a reaction.
+
+3
+00:00:05.080 --> 00:00:07.710
+A byte arrives, or a button is pressed,
+
+4
+00:00:07.600 --> 00:00:09.870
+and the code has to answer now,
+
+5
+00:00:09.800 --> 00:00:11.310
+and then get out of the way.
+
+6
+00:00:11.800 --> 00:00:13.710
+The rest is a sequence.
+
+7
+00:00:13.800 --> 00:00:16.430
+Send a request, wait for the reply,
+
+8
+00:00:16.360 --> 00:00:18.110
+check it, send the next one.
+
+9
+00:00:18.680 --> 00:00:22.750
+In RTIC, a reaction is a hardware task,
+
+10
+00:00:22.640 --> 00:00:23.950
+tied to an interrupt.
+
+11
+00:00:24.200 --> 00:00:26.510
+A sequence is a software task.
+
+12
+00:00:26.920 --> 00:00:29.630
+This is how software tasks get started,
+
+13
+00:00:29.560 --> 00:00:32.910
+where they actually run, and the handful of rules that keep them
+
+14
+00:00:32.840 --> 00:00:33.710
+honest.
+
+15
+00:00:34.200 --> 00:00:35.750
+Four facts first.
+
+16
+00:00:35.880 --> 00:00:40.910
+An RTIC app is one Rust module that declares every task in
+
+17
+00:00:40.840 --> 00:00:41.150
+it.
+
+18
+00:00:41.560 --> 00:00:45.190
+Each task has a priority, and the higher number wins.
+
+19
+00:00:45.320 --> 00:00:49.150
+A task at priority two interrupts one at priority one.
+
+20
+00:00:49.800 --> 00:00:52.830
+Init runs first, with interrupts switched off,
+
+21
+00:00:52.760 --> 00:00:54.110
+and sets everything up.
+
+22
+00:00:54.600 --> 00:00:58.670
+Idle, if there is one, runs after it at priority zero,
+
+23
+00:00:58.560 --> 00:01:00.670
+the lowest, and never returns.
+
+24
+00:01:01.160 --> 00:01:03.630
+Every other task waits for its turn.
+
+25
+00:01:05.533 --> 00:01:09.283
+A task is a function marked with the task attribute.
+
+26
+00:01:09.213 --> 00:01:13.283
+Give that attribute binds, equals, and an interrupt's name,
+
+27
+00:01:13.213 --> 00:01:16.083
+and the function becomes that interrupt's handler:
+
+28
+00:01:16.013 --> 00:01:20.083
+a hardware task, started by the hardware event itself.
+
+29
+00:01:20.053 --> 00:01:23.203
+Leave binds out, and you have a software task.
+
+30
+00:01:23.213 --> 00:01:25.523
+Nothing in the hardware ever starts it.
+
+31
+00:01:25.613 --> 00:01:28.483
+Instead, some other code calls spawn on it,
+
+32
+00:01:28.453 --> 00:01:31.283
+and if nothing more important is running at that moment,
+
+33
+00:01:31.213 --> 00:01:32.883
+it starts straight away.
+
+34
+00:01:33.367 --> 00:01:36.717
+A software task is written as an async function,
+
+35
+00:01:36.647 --> 00:01:39.277
+and that one word lets it wait.
+
+36
+00:01:39.207 --> 00:01:43.117
+At an await, the task steps aside until whatever it's waiting for
+
+37
+00:01:43.047 --> 00:01:46.397
+is ready, and other work runs in the meantime.
+
+38
+00:01:46.327 --> 00:01:51.517
+So hardware tasks give you reactions, software tasks give you sequences,
+
+39
+00:01:51.447 --> 00:01:54.157
+and one app can mix the two freely.
+
+40
+00:01:54.047 --> 00:01:56.397
+There's one difference in the contract.
+
+41
+00:01:56.327 --> 00:02:00.077
+A hardware task must run to completion and return.
+
+42
+00:02:00.007 --> 00:02:03.757
+A software task may be spawned once and then run forever,
+
+43
+00:02:03.687 --> 00:02:07.757
+on one condition: every loop in it passes through at least one
+
+44
+00:02:07.687 --> 00:02:08.557
+await.
+
+45
+00:02:08.647 --> 00:02:11.677
+A loop with no await never steps aside.
+
+46
+00:02:13.567 --> 00:02:16.957
+So where does a software task actually run?
+
+47
+00:02:17.087 --> 00:02:18.757
+On a borrowed interrupt.
+
+48
+00:02:19.167 --> 00:02:23.717
+All the software tasks at one priority share a single interrupt handler,
+
+49
+00:02:23.687 --> 00:02:28.357
+called a dispatcher, which works as an async executor for that level:
+
+50
+00:02:28.247 --> 00:02:30.357
+whenever one of its tasks is ready,
+
+51
+00:02:30.287 --> 00:02:31.077
+it runs it.
+
+52
+00:02:31.407 --> 00:02:33.637
+You choose which interrupts to borrow.
+
+53
+00:02:33.967 --> 00:02:37.157
+The app attribute takes a list, dispatchers,
+
+54
+00:02:37.247 --> 00:02:41.237
+equals, naming free interrupts that nothing else in the app is using.
+
+55
+00:02:41.567 --> 00:02:44.837
+Each one is given to exactly one priority level,
+
+56
+00:02:44.767 --> 00:02:48.597
+so the list has to cover every level your software tasks use.
+
+57
+00:02:49.100 --> 00:02:50.050
+Try this one.
+
+58
+00:02:50.380 --> 00:02:54.450
+An app has four software tasks, at priorities one,
+
+59
+00:02:54.380 --> 00:02:56.130
+one, two and three.
+
+60
+00:02:56.540 --> 00:02:59.090
+How many dispatchers must its list name?
+
+61
+00:03:02.971 --> 00:03:04.081
+Three.
+
+62
+00:03:04.011 --> 00:03:07.361
+It's one per priority level that has software tasks,
+
+63
+00:03:07.291 --> 00:03:09.254
+not one per task.
+
+64
+00:03:09.158 --> 00:03:12.534
+The two tasks at priority one share a dispatcher,
+
+65
+00:03:12.438 --> 00:03:14.121
+and take turns on it.
+
+66
+00:03:14.011 --> 00:03:17.628
+Priority zero is the exception, and needs none at all,
+
+67
+00:03:17.504 --> 00:03:19.441
+for a reason that comes later.
+
+68
+00:03:19.933 --> 00:03:23.163
+Get that list wrong, and the app doesn't build.
+
+69
+00:03:23.293 --> 00:03:27.043
+Name too few interrupts, say two for three levels,
+
+70
+00:03:26.973 --> 00:03:28.963
+and one level has nowhere to run.
+
+71
+00:03:29.213 --> 00:03:30.563
+That's a compile error.
+
+72
+00:03:30.973 --> 00:03:34.403
+Name an interrupt that's already bound to a hardware task,
+
+73
+00:03:34.293 --> 00:03:37.763
+and the two claims clash, because one interrupt can't be both a
+
+74
+00:03:37.693 --> 00:03:39.523
+handler and an executor.
+
+75
+00:03:39.853 --> 00:03:41.683
+That's a compile error too.
+
+76
+00:03:41.853 --> 00:03:45.843
+Both mistakes are caught before the program ever runs on a device,
+
+77
+00:03:45.773 --> 00:03:49.443
+which is the pattern throughout: the whole set of tasks is declared
+
+78
+00:03:49.453 --> 00:03:52.883
+up front, so the framework can check it all at once.
+
+79
+00:03:54.800 --> 00:03:56.550
+Here's the smallest spawn.
+
+80
+00:03:56.880 --> 00:03:59.670
+Init prints init, then spawns foo.
+
+81
+00:04:00.080 --> 00:04:02.470
+Foo prints foo, and ends the run.
+
+82
+00:04:02.800 --> 00:04:06.150
+The spawn inside init can't start foo straight away,
+
+83
+00:04:06.160 --> 00:04:08.150
+because interrupts are still off.
+
+84
+00:04:08.240 --> 00:04:11.190
+The request simply waits until init returns.
+
+85
+00:04:11.520 --> 00:04:14.550
+Then foo runs, and the output is init,
+
+86
+00:04:14.520 --> 00:04:15.270
+then foo.
+
+87
+00:04:15.680 --> 00:04:20.070
+One detail the listing doesn't show: foo gives no priority,
+
+88
+00:04:19.960 --> 00:04:23.190
+and a software task without one gets priority zero.
+
+89
+00:04:23.600 --> 00:04:26.710
+So here foo runs in the program's main thread,
+
+90
+00:04:26.640 --> 00:04:30.070
+once init is done, and the dispatcher on its list is never
+
+91
+00:04:30.080 --> 00:04:30.870
+used.
+
+92
+00:04:31.367 --> 00:04:34.797
+Now idle spawns foo, at priority one,
+
+93
+00:04:34.727 --> 00:04:38.477
+three times in a loop, and prints idle after each spawn.
+
+94
+00:04:38.887 --> 00:04:40.997
+Init prints init first.
+
+95
+00:04:41.127 --> 00:04:42.237
+What's the output?
+
+96
+00:04:46.126 --> 00:04:50.436
+Init, then foo, idle, three times over.
+
+97
+00:04:50.446 --> 00:04:52.836
+Idle runs at priority zero.
+
+98
+00:04:52.766 --> 00:04:56.116
+Foo, at priority one, is more important,
+
+99
+00:04:56.046 --> 00:04:58.889
+so every spawn starts foo at once,
+
+100
+00:04:58.873 --> 00:05:01.156
+before idle gets to its own print.
+
+101
+00:05:01.086 --> 00:05:04.836
+Foo finishes, and idle carries on from where it was.
+
+102
+00:05:05.333 --> 00:05:08.443
+Spawning the same task three times was fine,
+
+103
+00:05:08.453 --> 00:05:11.963
+because each time, foo had finished before the next spawn.
+
+104
+00:05:12.213 --> 00:05:13.163
+That's the rule.
+
+105
+00:05:13.493 --> 00:05:16.523
+You may spawn a software task again once it has run to
+
+106
+00:05:16.453 --> 00:05:17.243
+completion.
+
+107
+00:05:17.893 --> 00:05:20.923
+Underneath, a spawned task is a future,
+
+108
+00:05:20.853 --> 00:05:25.083
+its work in progress, and the executor polls that future:
+
+109
+00:05:25.013 --> 00:05:28.363
+it runs it until it either finishes or reaches an await it
+
+110
+00:05:28.293 --> 00:05:29.323
+can't pass yet.
+
+111
+00:05:29.733 --> 00:05:33.963
+Foo has no await, so a single poll leaves its future complete.
+
+112
+00:05:34.293 --> 00:05:38.763
+And a completed future is exactly what makes the next spawn legal.
+
+113
+00:05:40.667 --> 00:05:42.977
+So what if it hasn't finished?
+
+114
+00:05:42.987 --> 00:05:47.617
+Here, init spawns foo, and then immediately spawns it again,
+
+115
+00:05:47.627 --> 00:05:50.457
+printing a message if the second spawn fails.
+
+116
+00:05:50.587 --> 00:05:51.937
+Foo prints foo.
+
+117
+00:05:52.347 --> 00:05:56.097
+Does the second spawn succeed, and in what order do the lines
+
+118
+00:05:56.027 --> 00:05:56.737
+appear?
+
+119
+00:06:00.625 --> 00:06:01.975
+It fails.
+
+120
+00:06:01.905 --> 00:06:05.015
+The output is init, then the error message,
+
+121
+00:06:05.025 --> 00:06:05.975
+then foo.
+
+122
+00:06:06.467 --> 00:06:08.537
+Foo hadn't even started.
+
+123
+00:06:08.707 --> 00:06:12.377
+Spawning a task whose future isn't complete is an error,
+
+124
+00:06:12.307 --> 00:06:15.737
+and spawned-but-not-started counts as not complete.
+
+125
+00:06:15.907 --> 00:06:19.417
+The message comes out before foo's line because nothing at all can
+
+126
+00:06:19.387 --> 00:06:20.977
+run while init does.
+
+127
+00:06:21.107 --> 00:06:25.657
+Init runs with every interrupt disabled, and foo's chance only comes after
+
+128
+00:06:25.587 --> 00:06:26.937
+init returns.
+
+129
+00:06:27.107 --> 00:06:29.417
+And the error isn't saved for later:
+
+130
+00:06:29.467 --> 00:06:32.697
+spawn reports it on the spot, as a result you can check
+
+131
+00:06:32.627 --> 00:06:33.817
+and handle.
+
+132
+00:06:33.907 --> 00:06:36.270
+Here, the program handles it with a match,
+
+133
+00:06:36.174 --> 00:06:38.617
+and prints its message instead of crashing.
+
+134
+00:06:40.533 --> 00:06:42.883
+A spawn can carry arguments.
+
+135
+00:06:43.013 --> 00:06:46.843
+Here, foo takes an i32 and a u32,
+
+136
+00:06:46.773 --> 00:06:49.563
+and init spawns it with one and one.
+
+137
+00:06:49.493 --> 00:06:52.203
+Then it tries again, with one and four,
+
+138
+00:06:52.093 --> 00:06:56.043
+and that second spawn fails, for the same reason as before.
+
+139
+00:06:56.013 --> 00:06:59.963
+Foo's single slot is already taken by the first spawn.
+
+140
+00:06:59.893 --> 00:07:02.483
+So the run prints just foo, one,
+
+141
+00:07:02.373 --> 00:07:03.323
+one.
+
+142
+00:07:03.253 --> 00:07:06.843
+The arguments travel with the spawn, which is why each task can
+
+143
+00:07:06.773 --> 00:07:09.403
+hold at most one waiting set of them.
+
+144
+00:07:09.293 --> 00:07:13.323
+And because they're ordinary typed parameters, a spawn with the wrong number
+
+145
+00:07:13.253 --> 00:07:15.723
+or the wrong types doesn't compile.
+
+146
+00:07:17.633 --> 00:07:21.143
+A software task can take one of two shapes.
+
+147
+00:07:21.033 --> 00:07:23.463
+It can be an ordinary async function,
+
+148
+00:07:23.473 --> 00:07:25.463
+which eventually returns.
+
+149
+00:07:25.473 --> 00:07:28.423
+Or it can be declared to return never,
+
+150
+00:07:28.433 --> 00:07:31.183
+written with an arrow and an exclamation mark.
+
+151
+00:07:31.313 --> 00:07:34.943
+That's a divergent task, one that runs for as long as the
+
+152
+00:07:34.833 --> 00:07:36.263
+device does.
+
+153
+00:07:36.193 --> 00:07:38.343
+The shape buys you something.
+
+154
+00:07:38.273 --> 00:07:42.183
+A divergent task gets a context with a static lifetime,
+
+155
+00:07:42.113 --> 00:07:45.383
+so its local resources live for the whole program.
+
+156
+00:07:45.313 --> 00:07:48.663
+And anyone reading the code can see at a glance which tasks
+
+157
+00:07:48.593 --> 00:07:51.143
+are short jobs, and which are permanent.
+
+158
+00:07:51.633 --> 00:07:53.943
+The price is good manners.
+
+159
+00:07:54.113 --> 00:07:57.463
+Tasks at the same priority don't interrupt each other.
+
+160
+00:07:57.793 --> 00:08:00.743
+They take turns on their level's one executor,
+
+161
+00:08:00.633 --> 00:08:03.743
+and a task only gives up its turn at an await.
+
+162
+00:08:03.873 --> 00:08:08.263
+So a divergent task that loops without ever awaiting keeps the floor
+
+163
+00:08:08.193 --> 00:08:11.863
+forever, and every other task at its level starves.
+
+164
+00:08:11.953 --> 00:08:16.423
+Higher levels can still interrupt it, but its neighbours never run again.
+
+165
+00:08:16.593 --> 00:08:20.023
+Put an await inside the loop, and the others get their turns
+
+166
+00:08:19.953 --> 00:08:21.623
+in between its rounds.
+
+167
+00:08:23.533 --> 00:08:28.163
+Priority zero is the lowest level, and software tasks are allowed to
+
+168
+00:08:28.093 --> 00:08:28.963
+live there too.
+
+169
+00:08:29.453 --> 00:08:33.443
+It's the place for background work with no real-time deadline:
+
+170
+00:08:33.373 --> 00:08:36.483
+it runs only when nothing else wants the processor.
+
+171
+00:08:36.653 --> 00:08:40.603
+You can picture these tasks as running in the program's main thread.
+
+172
+00:08:40.813 --> 00:08:43.363
+And that brings a quiet bonus.
+
+173
+00:08:43.293 --> 00:08:48.083
+Data that never crosses into another context doesn't need the Send trait,
+
+174
+00:08:48.013 --> 00:08:51.683
+the marker for values that are safe to move between threads.
+
+175
+00:08:51.653 --> 00:08:56.483
+So a priority-zero task can own resources that aren't Send at all.
+
+176
+00:08:57.000 --> 00:09:01.230
+Here, a type called NotSend deliberately isn't Send.
+
+177
+00:09:01.640 --> 00:09:04.910
+One shared resource, x, and one local resource,
+
+178
+00:09:04.840 --> 00:09:06.750
+y, are both of that type.
+
+179
+00:09:07.000 --> 00:09:09.950
+Init spawns two tasks at priority zero.
+
+180
+00:09:10.200 --> 00:09:14.110
+The first uses x and y, and prints hello from async.
+
+181
+00:09:14.360 --> 00:09:18.030
+The second uses x, prints hello from async2,
+
+182
+00:09:18.120 --> 00:09:19.150
+and ends the run.
+
+183
+00:09:19.480 --> 00:09:22.350
+The output is init, then the two greetings.
+
+184
+00:09:22.600 --> 00:09:25.390
+And notice what's missing from the app attribute:
+
+185
+00:09:25.280 --> 00:09:27.070
+there's no dispatchers list.
+
+186
+00:09:27.160 --> 00:09:29.710
+Priority zero runs in the main thread,
+
+187
+00:09:29.600 --> 00:09:31.470
+so it doesn't borrow an interrupt.
+
+188
+00:09:31.967 --> 00:09:34.237
+One rule follows from all this.
+
+189
+00:09:34.367 --> 00:09:38.357
+A priority-zero task can't share an app with idle.
+
+190
+00:09:38.447 --> 00:09:43.077
+Idle also runs at priority zero, as a function that never returns,
+
+191
+00:09:43.007 --> 00:09:46.037
+so it would never hand the main thread to anything else,
+
+192
+00:09:45.927 --> 00:09:49.077
+and the tasks waiting at zero would never run.
+
+193
+00:09:49.007 --> 00:09:51.237
+You choose one or the other.
+
+194
+00:09:51.167 --> 00:09:54.197
+And one safety promise holds at every level:
+
+195
+00:09:54.087 --> 00:09:58.677
+the executor never polls a task whose future has already completed.
+
+196
+00:09:58.607 --> 00:10:01.717
+That's exactly what async Rust requires of it.
+
+197
+00:10:03.633 --> 00:10:08.343
+Priority zero isn't the only way to pass data that isn't Send.
+
+198
+00:10:08.273 --> 00:10:13.383
+The other is a local task, declared with local_task = true.
+
+199
+00:10:13.273 --> 00:10:16.823
+A local task can only be spawned by a software task at
+
+200
+00:10:16.793 --> 00:10:20.823
+its own priority, and not with the usual spawn function.
+
+201
+00:10:20.713 --> 00:10:25.463
+The spawning task reaches it through its context's local spawner instead.
+
+202
+00:10:25.433 --> 00:10:27.996
+Since both tasks live on the same level,
+
+203
+00:10:27.900 --> 00:10:31.783
+the argument never crosses between contexts, so it doesn't need to be
+
+204
+00:10:31.833 --> 00:10:32.743
+Send.
+
+205
+00:10:32.713 --> 00:10:35.943
+Try the usual spawn from init, and it's rejected.
+
+206
+00:10:36.433 --> 00:10:37.823
+Follow it through.
+
+207
+00:10:37.953 --> 00:10:41.143
+Init spawns task1, at priority one.
+
+208
+00:10:41.473 --> 00:10:44.503
+Task one prints hello from task1,
+
+209
+00:10:44.433 --> 00:10:48.183
+then hands task2 a value of a type that's neither Send
+
+210
+00:10:48.193 --> 00:10:52.023
+nor Sync, meaning it may neither move to nor be shared with
+
+211
+00:10:52.033 --> 00:10:53.063
+another thread.
+
+212
+00:10:53.153 --> 00:10:55.223
+It goes through the local spawner.
+
+213
+00:10:55.313 --> 00:10:57.463
+Task two is at the same priority,
+
+214
+00:10:57.393 --> 00:10:58.663
+so it doesn't interrupt.
+
+215
+00:10:58.913 --> 00:11:02.823
+It waits until task1 returns, and then it prints hello from
+
+216
+00:11:02.833 --> 00:11:05.023
+task2 and ends the run.
+
+217
+00:11:05.153 --> 00:11:07.383
+No output is printed for this program,
+
+218
+00:11:07.313 --> 00:11:10.103
+so take this as the order the rules predict,
+
+219
+00:11:10.033 --> 00:11:11.543
+not a recorded run.
+
+220
+00:11:13.433 --> 00:11:15.503
+So, all in one place.
+
+221
+00:11:15.993 --> 00:11:19.743
+A software task is an async function with no binds,
+
+222
+00:11:19.833 --> 00:11:21.263
+started by spawn.
+
+223
+00:11:21.433 --> 00:11:25.583
+Each priority level borrows one free interrupt as its dispatcher,
+
+224
+00:11:25.633 --> 00:11:28.783
+except priority zero, which runs in the main thread,
+
+225
+00:11:28.713 --> 00:11:30.863
+and never alongside idle.
+
+226
+00:11:30.953 --> 00:11:33.743
+Spawn fails while the task is still pending.
+
+227
+00:11:33.833 --> 00:11:37.663
+A task may run forever, as long as every loop awaits.
+
+228
+00:11:37.753 --> 00:11:40.063
+And when an argument can't be Send,
+
+229
+00:11:39.993 --> 00:11:42.783
+keep it on one level: priority zero,
+
+230
+00:11:42.673 --> 00:11:44.143
+or a local task.
+
+231
+00:11:44.633 --> 00:11:47.023
+Reactions on wired interrupts.
+
+232
+00:11:47.113 --> 00:11:49.343
+Sequences on borrowed ones.
+
+233
+00:11:49.433 --> 00:11:52.863
+And through all of it, the higher number goes first.
+
