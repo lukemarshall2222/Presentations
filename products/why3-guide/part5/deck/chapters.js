@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Opening","t":0},{"name":"Words","t":50.9},{"name":"Types","t":328.03},{"name":"Terms and formulas","t":393.17},{"name":"Collections","t":579.9},{"name":"Looking into the past","t":660.3},{"name":"Connectives","t":777.47},{"name":"Branching and binding","t":879.53},{"name":"Close","t":962.17}];

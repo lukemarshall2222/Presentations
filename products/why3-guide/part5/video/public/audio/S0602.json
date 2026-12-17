@@ -1,0 +1,676 @@
+{
+ "id": "S0602",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "356be70a1d238427",
+ "duration": 54.32,
+ "cues": {
+  "board": 0,
+  "and": 10.8,
+  "andp": 18.16,
+  "or": 21.04,
+  "org": 26.64,
+  "by": 29.52,
+  "byp": 34,
+  "so": 36.88,
+  "sop": 41.36,
+  "attr": 43.68,
+  "lazy": 48.48
+ },
+ "gaps": [],
+ "text": "Four more connectives mean the same as and, or and implies, but tell Why3 how to cut a goal into smaller goals, or splits. Double-ampersand as a goal splits into A, and A implies B, so the second part may assume the first. As a premise, it's a plain and. Double-bar, as a premise, splits the cases into A, and not A with B, while as a goal it's a plain or. A by B means: prove B, and that B gives A. As a premise, only A is kept. A so B means: prove A, and that A gives B. As a premise, both are kept. Two attributes, stop split and case split, adjust the splitting. In program code, double-ampersand and double-bar are simply the lazy and and or.",
+ "script": "Four more connectives mean the same as and, or and implies, but tell Why3 how to cut a goal into smaller goals, or splits. Double-ampersand as a goal splits into A, and A implies B, so the second part may assume the first. As a premise, it's a plain and. Double-bar, as a premise, splits the cases into A, and not A with B, while as a goal it's a plain or. A by B means: prove B, and that B gives A. As a premise, only A is kept. A so B means: prove A, and that A gives B. As a premise, both are kept. Two attributes, stop split and case split, adjust the splitting. In program code, double-ampersand and double-bar are simply the lazy and and or.",
+ "words": [
+  {
+   "w": "Four",
+   "s": 0,
+   "e": 0.32
+  },
+  {
+   "w": "more",
+   "s": 0.4,
+   "e": 0.56
+  },
+  {
+   "w": "connectives",
+   "s": 0.64,
+   "e": 1.28
+  },
+  {
+   "w": "mean",
+   "s": 1.36,
+   "e": 1.52
+  },
+  {
+   "w": "the",
+   "s": 1.6,
+   "e": 1.68
+  },
+  {
+   "w": "same",
+   "s": 1.8,
+   "e": 1.92
+  },
+  {
+   "w": "as",
+   "s": 2,
+   "e": 2.16
+  },
+  {
+   "w": "and,",
+   "s": 2.4,
+   "e": 3.12
+  },
+  {
+   "w": "or",
+   "s": 3.2,
+   "e": 3.52
+  },
+  {
+   "w": "and",
+   "s": 3.84,
+   "e": 3.92
+  },
+  {
+   "w": "implies,",
+   "s": 4.08,
+   "e": 4.96
+  },
+  {
+   "w": "but",
+   "s": 5.2,
+   "e": 5.36
+  },
+  {
+   "w": "tell",
+   "s": 5.48,
+   "e": 5.6
+  },
+  {
+   "w": "Why3",
+   "s": 5.76,
+   "e": 6.72
+  },
+  {
+   "w": "how",
+   "s": 6.96,
+   "e": 7.04
+  },
+  {
+   "w": "to",
+   "s": 7.12,
+   "e": 7.16
+  },
+  {
+   "w": "cut",
+   "s": 7.2,
+   "e": 7.36
+  },
+  {
+   "w": "a",
+   "s": 7.4,
+   "e": 7.44
+  },
+  {
+   "w": "goal",
+   "s": 7.52,
+   "e": 7.76
+  },
+  {
+   "w": "into",
+   "s": 7.88,
+   "e": 8
+  },
+  {
+   "w": "smaller",
+   "s": 8.08,
+   "e": 8.4
+  },
+  {
+   "w": "goals,",
+   "s": 8.48,
+   "e": 9.04
+  },
+  {
+   "w": "or",
+   "s": 9.12,
+   "e": 9.2
+  },
+  {
+   "w": "splits.",
+   "s": 9.36,
+   "e": 10.32
+  },
+  {
+   "w": "Double-ampersand",
+   "s": 10.8,
+   "e": 11.68
+  },
+  {
+   "w": "as",
+   "s": 11.84,
+   "e": 11.88
+  },
+  {
+   "w": "a",
+   "s": 11.92,
+   "e": 12
+  },
+  {
+   "w": "goal",
+   "s": 12.24,
+   "e": 12.32
+  },
+  {
+   "w": "splits",
+   "s": 12.4,
+   "e": 12.8
+  },
+  {
+   "w": "into",
+   "s": 12.96,
+   "e": 13.04
+  },
+  {
+   "w": "A,",
+   "s": 13.28,
+   "e": 13.6
+  },
+  {
+   "w": "and",
+   "s": 13.68,
+   "e": 13.84
+  },
+  {
+   "w": "A",
+   "s": 14.08,
+   "e": 14.16
+  },
+  {
+   "w": "implies",
+   "s": 14.4,
+   "e": 14.8
+  },
+  {
+   "w": "B,",
+   "s": 15.04,
+   "e": 15.52
+  },
+  {
+   "w": "so",
+   "s": 15.6,
+   "e": 15.68
+  },
+  {
+   "w": "the",
+   "s": 15.76,
+   "e": 15.92
+  },
+  {
+   "w": "second",
+   "s": 16.08,
+   "e": 16.16
+  },
+  {
+   "w": "part",
+   "s": 16.4,
+   "e": 16.48
+  },
+  {
+   "w": "may",
+   "s": 16.56,
+   "e": 16.76
+  },
+  {
+   "w": "assume",
+   "s": 16.96,
+   "e": 17.04
+  },
+  {
+   "w": "the",
+   "s": 17.12,
+   "e": 17.36
+  },
+  {
+   "w": "first.",
+   "s": 17.6,
+   "e": 18.12
+  },
+  {
+   "w": "As",
+   "s": 18.16,
+   "e": 18.24
+  },
+  {
+   "w": "a",
+   "s": 18.32,
+   "e": 18.4
+  },
+  {
+   "w": "premise,",
+   "s": 18.48,
+   "e": 19
+  },
+  {
+   "w": "it's",
+   "s": 19.04,
+   "e": 19.16
+  },
+  {
+   "w": "a",
+   "s": 19.2,
+   "e": 19.28
+  },
+  {
+   "w": "plain",
+   "s": 19.6,
+   "e": 19.76
+  },
+  {
+   "w": "and.",
+   "s": 20.16,
+   "e": 20.8
+  },
+  {
+   "w": "Double-bar,",
+   "s": 21.04,
+   "e": 21.92
+  },
+  {
+   "w": "as",
+   "s": 22,
+   "e": 22.04
+  },
+  {
+   "w": "a",
+   "s": 22.08,
+   "e": 22.16
+  },
+  {
+   "w": "premise,",
+   "s": 22.32,
+   "e": 22.8
+  },
+  {
+   "w": "splits",
+   "s": 22.88,
+   "e": 23.2
+  },
+  {
+   "w": "the",
+   "s": 23.28,
+   "e": 23.48
+  },
+  {
+   "w": "cases",
+   "s": 23.68,
+   "e": 23.8
+  },
+  {
+   "w": "into",
+   "s": 23.92,
+   "e": 24.08
+  },
+  {
+   "w": "A,",
+   "s": 24.32,
+   "e": 24.56
+  },
+  {
+   "w": "and",
+   "s": 24.72,
+   "e": 24.88
+  },
+  {
+   "w": "not",
+   "s": 25.04,
+   "e": 25.12
+  },
+  {
+   "w": "A",
+   "s": 25.28,
+   "e": 25.36
+  },
+  {
+   "w": "with",
+   "s": 25.52,
+   "e": 25.6
+  },
+  {
+   "w": "B,",
+   "s": 25.92,
+   "e": 26.4
+  },
+  {
+   "w": "while",
+   "s": 26.64,
+   "e": 26.72
+  },
+  {
+   "w": "as",
+   "s": 26.8,
+   "e": 26.84
+  },
+  {
+   "w": "a",
+   "s": 26.88,
+   "e": 27.04
+  },
+  {
+   "w": "goal",
+   "s": 27.36,
+   "e": 27.6
+  },
+  {
+   "w": "it's",
+   "s": 27.68,
+   "e": 27.76
+  },
+  {
+   "w": "a",
+   "s": 27.8,
+   "e": 27.84
+  },
+  {
+   "w": "plain",
+   "s": 28.16,
+   "e": 28.32
+  },
+  {
+   "w": "or.",
+   "s": 28.64,
+   "e": 29.28
+  },
+  {
+   "w": "A",
+   "s": 29.52,
+   "e": 29.6
+  },
+  {
+   "w": "by",
+   "s": 29.76,
+   "e": 29.92
+  },
+  {
+   "w": "B",
+   "s": 30.24,
+   "e": 30.32
+  },
+  {
+   "w": "means:",
+   "s": 30.64,
+   "e": 30.96
+  },
+  {
+   "w": "prove",
+   "s": 31.28,
+   "e": 31.36
+  },
+  {
+   "w": "B,",
+   "s": 31.68,
+   "e": 31.92
+  },
+  {
+   "w": "and",
+   "s": 32,
+   "e": 32.08
+  },
+  {
+   "w": "that",
+   "s": 32.16,
+   "e": 32.24
+  },
+  {
+   "w": "B",
+   "s": 32.56,
+   "e": 32.64
+  },
+  {
+   "w": "gives",
+   "s": 32.76,
+   "e": 33.04
+  },
+  {
+   "w": "A.",
+   "s": 33.28,
+   "e": 33.92
+  },
+  {
+   "w": "As",
+   "s": 34,
+   "e": 34.04
+  },
+  {
+   "w": "a",
+   "s": 34.08,
+   "e": 34.16
+  },
+  {
+   "w": "premise,",
+   "s": 34.32,
+   "e": 34.96
+  },
+  {
+   "w": "only",
+   "s": 35.12,
+   "e": 35.28
+  },
+  {
+   "w": "A",
+   "s": 35.44,
+   "e": 35.52
+  },
+  {
+   "w": "is",
+   "s": 35.6,
+   "e": 35.68
+  },
+  {
+   "w": "kept.",
+   "s": 36,
+   "e": 36.64
+  },
+  {
+   "w": "A",
+   "s": 36.88,
+   "e": 36.96
+  },
+  {
+   "w": "so",
+   "s": 37.2,
+   "e": 37.36
+  },
+  {
+   "w": "B",
+   "s": 37.68,
+   "e": 37.76
+  },
+  {
+   "w": "means:",
+   "s": 38.08,
+   "e": 38.4
+  },
+  {
+   "w": "prove",
+   "s": 38.72,
+   "e": 38.88
+  },
+  {
+   "w": "A,",
+   "s": 39.12,
+   "e": 39.36
+  },
+  {
+   "w": "and",
+   "s": 39.44,
+   "e": 39.52
+  },
+  {
+   "w": "that",
+   "s": 39.6,
+   "e": 39.68
+  },
+  {
+   "w": "A",
+   "s": 39.92,
+   "e": 40.08
+  },
+  {
+   "w": "gives",
+   "s": 40.16,
+   "e": 40.4
+  },
+  {
+   "w": "B.",
+   "s": 40.64,
+   "e": 41.28
+  },
+  {
+   "w": "As",
+   "s": 41.36,
+   "e": 41.44
+  },
+  {
+   "w": "a",
+   "s": 41.48,
+   "e": 41.52
+  },
+  {
+   "w": "premise,",
+   "s": 41.68,
+   "e": 42.24
+  },
+  {
+   "w": "both",
+   "s": 42.48,
+   "e": 42.52
+  },
+  {
+   "w": "are",
+   "s": 42.56,
+   "e": 42.64
+  },
+  {
+   "w": "kept.",
+   "s": 42.88,
+   "e": 43.52
+  },
+  {
+   "w": "Two",
+   "s": 43.68,
+   "e": 43.76
+  },
+  {
+   "w": "attributes,",
+   "s": 44.4,
+   "e": 44.8
+  },
+  {
+   "w": "stop",
+   "s": 45.12,
+   "e": 45.32
+  },
+  {
+   "w": "split",
+   "s": 45.52,
+   "e": 45.68
+  },
+  {
+   "w": "and",
+   "s": 45.76,
+   "e": 45.92
+  },
+  {
+   "w": "case",
+   "s": 46.16,
+   "e": 46.32
+  },
+  {
+   "w": "split,",
+   "s": 46.48,
+   "e": 46.96
+  },
+  {
+   "w": "adjust",
+   "s": 47.2,
+   "e": 47.24
+  },
+  {
+   "w": "the",
+   "s": 47.28,
+   "e": 47.36
+  },
+  {
+   "w": "splitting.",
+   "s": 47.6,
+   "e": 48.4
+  },
+  {
+   "w": "In",
+   "s": 48.48,
+   "e": 48.56
+  },
+  {
+   "w": "program",
+   "s": 49.04,
+   "e": 49.12
+  },
+  {
+   "w": "code,",
+   "s": 49.44,
+   "e": 49.76
+  },
+  {
+   "w": "double-ampersand",
+   "s": 49.92,
+   "e": 50.68
+  },
+  {
+   "w": "and",
+   "s": 50.72,
+   "e": 50.88
+  },
+  {
+   "w": "double-bar",
+   "s": 51.12,
+   "e": 51.68
+  },
+  {
+   "w": "are",
+   "s": 51.84,
+   "e": 51.92
+  },
+  {
+   "w": "simply",
+   "s": 52,
+   "e": 52.24
+  },
+  {
+   "w": "the",
+   "s": 52.32,
+   "e": 52.4
+  },
+  {
+   "w": "lazy",
+   "s": 52.8,
+   "e": 52.96
+  },
+  {
+   "w": "and",
+   "s": 53.36,
+   "e": 53.52
+  },
+  {
+   "w": "and",
+   "s": 53.68,
+   "e": 53.76
+  },
+  {
+   "w": "or.",
+   "s": 54,
+   "e": 54.32
+  }
+ ]
+}
