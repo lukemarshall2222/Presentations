@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"A lock on Arm","t":66.43},{"name":"Source masking, step by step","t":146.53},{"name":"RISC-V","t":284.8},{"name":"Reading the generated code","t":386.47},{"name":"RTIC and the rest","t":446.37},{"name":"From version one to version two","t":596.4},{"name":"Blinky, before and after","t":706.5},{"name":"Close","t":822.1}];

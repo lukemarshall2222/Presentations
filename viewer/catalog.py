@@ -618,6 +618,8 @@ CATEGORIES: list[Category] = [
                     [V("lock-to-the-ceiling", "Lock to the Ceiling", "Local resources, shared resources behind a lock that raises the priority to a ceiling, a lock traced step by step, several locks at once, read-only and lock-free sharing, destructuring, and a queue split between two tasks (rendered video)", "rtic-guide/part4")]),
             Chapter("part5", "Time", "Channels, delays and timeouts",
                     [V("send-wait-time-out", "Send, Wait, Time Out", "Channels between tasks and what happens when they fill or close, try-send and try-receive, monotonic clocks, delays and timeouts, the timer queue and counter wrap, and memory pools for big messages (rendered video)", "rtic-guide/part5")]),
+            Chapter("part6", "Targets", "Other chips and versions",
+                    [V("other-chips-other-versions", "Other Chips, Other Versions", "Locks with and without BASEPRI, source masking step by step, RISC-V backends, reading the generated code, RTIC beside an RTOS and Embassy, and moving from version 1 to 2 with a worked blinky (rendered video)", "rtic-guide/part6")]),
             # rtic: end
         ],
     ),
