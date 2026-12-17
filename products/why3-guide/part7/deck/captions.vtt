@@ -1,0 +1,994 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.470
+A WhyML file is a list of modules,
+
+2
+00:00:03.400 --> 00:00:06.110
+and a module is a list of declarations,
+
+3
+00:00:06.080 --> 00:00:07.990
+each starting with a keyword.
+
+4
+00:00:08.120 --> 00:00:14.030
+Type, constant, function, predicate, axiom, lemma, goal.
+
+5
+00:00:14.040 --> 00:00:16.670
+Let, val, exception.
+
+6
+00:00:16.600 --> 00:00:18.750
+Use, clone, scope.
+
+7
+00:00:19.160 --> 00:00:23.790
+Each keyword makes a different promise, and Why3 holds you to it.
+
+8
+00:00:24.300 --> 00:00:26.130
+This is the whole map.
+
+9
+00:00:26.300 --> 00:00:30.130
+One family declares types, and a type can be an alias,
+
+10
+00:00:30.020 --> 00:00:34.050
+a record, a tagged union, or a range or float with bounds
+
+11
+00:00:34.020 --> 00:00:34.610
+built in.
+
+12
+00:00:35.100 --> 00:00:39.490
+One family declares logic: functions, predicates, axioms,
+
+13
+00:00:39.460 --> 00:00:41.090
+inductive definitions.
+
+14
+00:00:41.260 --> 00:00:43.250
+One family declares programs.
+
+15
+00:00:43.580 --> 00:00:46.530
+One brings in other modules, which we'll leave aside.
+
+16
+00:00:46.860 --> 00:00:49.810
+We'll light the rest, one cell at a time.
+
+17
+00:00:51.700 --> 00:00:54.890
+A record type has named, typed fields.
+
+18
+00:00:54.980 --> 00:00:58.650
+You build one with braces, giving every field a value,
+
+19
+00:00:58.580 --> 00:01:00.250
+and read a field with a dot.
+
+20
+00:01:00.580 --> 00:01:04.170
+A record works in programs and in logic alike.
+
+21
+00:01:04.140 --> 00:01:07.690
+Each field is also a function from the record to its value,
+
+22
+00:01:07.660 --> 00:01:12.490
+called a projection, so x.a can be written “a x”.
+
+23
+00:01:13.000 --> 00:01:16.350
+A field marked mutable can be changed in place,
+
+24
+00:01:16.280 --> 00:01:17.870
+with a left arrow.
+
+25
+00:01:17.800 --> 00:01:21.870
+A function that changes one says so in a writes clause.
+
+26
+00:01:21.840 --> 00:01:26.243
+That's how Why3 knows which parts of memory a call can touch,
+
+27
+00:01:26.147 --> 00:01:27.870
+and which stay as they were.
+
+28
+00:01:28.367 --> 00:01:31.717
+A record can carry an invariant: here,
+
+29
+00:01:31.647 --> 00:01:34.917
+if b is true then a is at least zero.
+
+30
+00:01:35.247 --> 00:01:39.317
+In logic the invariant always holds, so you can no longer build
+
+31
+00:01:39.247 --> 00:01:41.117
+such a record with braces.
+
+32
+00:01:41.247 --> 00:01:44.717
+Instead, Why3 asks a question first.
+
+33
+00:01:44.847 --> 00:01:47.797
+Does any record satisfy the invariant at all?
+
+34
+00:01:48.127 --> 00:01:52.517
+That's a goal called t'vc: there exist an a and a b
+
+35
+00:01:52.607 --> 00:01:54.277
+making the invariant true.
+
+36
+00:01:54.607 --> 00:01:56.757
+You can answer it yourself with by,
+
+37
+00:01:56.687 --> 00:02:00.837
+giving one example: a is forty-two, b is true.
+
+38
+00:02:00.927 --> 00:02:03.477
+The example is really just the field values,
+
+39
+00:02:03.367 --> 00:02:04.917
+in their declared order.
+
+40
+00:02:05.433 --> 00:02:07.863
+In programs the rule is looser.
+
+41
+00:02:07.993 --> 00:02:11.023
+The invariant is assumed when a function starts,
+
+42
+00:02:10.953 --> 00:02:12.943
+and must hold again when it returns.
+
+43
+00:02:13.273 --> 00:02:15.103
+In between, it may break.
+
+44
+00:02:15.593 --> 00:02:19.183
+This f lowers a, which can make it negative,
+
+45
+00:02:19.113 --> 00:02:20.543
+then sets it to zero.
+
+46
+00:02:20.873 --> 00:02:21.903
+It verifies.
+
+47
+00:02:22.233 --> 00:02:26.303
+But f1 calls f while a may still be negative,
+
+48
+00:02:26.233 --> 00:02:30.103
+and a call needs the invariant, so f1 fails.
+
+49
+00:02:30.233 --> 00:02:34.063
+Then f2 hands x to a logic predicate in the middle,
+
+50
+00:02:33.993 --> 00:02:36.663
+and that needs it too, so it fails.
+
+51
+00:02:36.793 --> 00:02:38.863
+Just reading a field needs nothing.
+
+52
+00:02:39.273 --> 00:02:43.583
+A second version of f2 only compares a with its old value,
+
+53
+00:02:43.473 --> 00:02:45.903
+the value it had when the function started,
+
+54
+00:02:45.833 --> 00:02:47.183
+and it verifies.
+
+55
+00:02:47.700 --> 00:02:48.730
+Your turn.
+
+56
+00:02:48.820 --> 00:02:50.970
+Same record, same invariant.
+
+57
+00:02:51.380 --> 00:02:56.010
+g lowers a, checks that a plus one equals its old value,
+
+58
+00:02:55.940 --> 00:02:57.690
+then sets a to zero.
+
+59
+00:02:58.020 --> 00:03:00.650
+h lowers a, then calls f.
+
+60
+00:03:00.740 --> 00:03:03.250
+k only raises a by one.
+
+61
+00:03:03.380 --> 00:03:04.970
+Which of them verify?
+
+62
+00:03:09.433 --> 00:03:13.583
+g verifies: its assertion only reads fields,
+
+63
+00:03:13.553 --> 00:03:16.543
+and a is zero again before it returns.
+
+64
+00:03:16.713 --> 00:03:21.023
+h fails: it calls f while a may be negative,
+
+65
+00:03:20.953 --> 00:03:23.183
+so the call's requirement isn't met.
+
+66
+00:03:23.353 --> 00:03:27.183
+Starting from a equal to zero with b true is enough to
+
+67
+00:03:27.113 --> 00:03:27.983
+show it.
+
+68
+00:03:28.153 --> 00:03:31.583
+k verifies: if a was at least zero,
+
+69
+00:03:31.513 --> 00:03:32.623
+it still is.
+
+70
+00:03:34.533 --> 00:03:37.883
+A record declared private can't be built at all,
+
+71
+00:03:37.813 --> 00:03:42.603
+in logic or in programs, and its mutable fields can't be assigned.
+
+72
+00:03:43.013 --> 00:03:46.203
+So a create function with braces is rejected.
+
+73
+00:03:46.453 --> 00:03:47.483
+What's the use?
+
+74
+00:03:48.133 --> 00:03:49.163
+Interfaces.
+
+75
+00:03:49.573 --> 00:03:53.323
+You declare functions that return or change such records,
+
+76
+00:03:53.293 --> 00:03:56.203
+each with a contract, and leave the type for later.
+
+77
+00:03:56.613 --> 00:04:00.763
+Another module can then supply a real record and real bodies,
+
+78
+00:04:00.693 --> 00:04:02.683
+and must meet those contracts.
+
+79
+00:04:03.200 --> 00:04:06.390
+Private types usually go with ghost fields:
+
+80
+00:04:06.440 --> 00:04:08.710
+fields that exist only for the proof.
+
+81
+00:04:09.200 --> 00:04:12.870
+A queue of integers can be described by one ghost field,
+
+82
+00:04:12.760 --> 00:04:15.830
+the sequence of what's inside, and nothing else.
+
+83
+00:04:16.000 --> 00:04:19.990
+You can add invariants too, such as the sequence staying sorted,
+
+84
+00:04:19.880 --> 00:04:21.190
+for a priority queue.
+
+85
+00:04:21.680 --> 00:04:25.910
+When every field is ghost, the word abstract says the same thing
+
+86
+00:04:25.840 --> 00:04:26.950
+more briefly.
+
+87
+00:04:27.467 --> 00:04:29.777
+A record can mention its own type,
+
+88
+00:04:29.707 --> 00:04:32.417
+as in a list node with an optional next.
+
+89
+00:04:32.827 --> 00:04:35.697
+But a recursive record can't have an invariant,
+
+90
+00:04:35.627 --> 00:04:38.097
+mutable fields, or private status.
+
+91
+00:04:38.507 --> 00:04:41.297
+And when two records agree on every field,
+
+92
+00:04:41.227 --> 00:04:42.577
+they are the same record.
+
+93
+00:04:43.307 --> 00:04:47.697
+For a record with an invariant, Why3 states that with a predicate,
+
+94
+00:04:47.627 --> 00:04:50.497
+r'eq, and an axiom,
+
+95
+00:04:50.427 --> 00:04:51.697
+r'inj.
+
+96
+00:04:52.107 --> 00:04:56.017
+To use it, add by r'eq a b,
+
+97
+00:04:55.947 --> 00:04:57.377
+or assert it.
+
+98
+00:04:59.267 --> 00:05:03.057
+An algebraic type lists the shapes a value can take.
+
+99
+00:05:03.187 --> 00:05:07.017
+Type maybe is either No, or Yes with an integer.
+
+100
+00:05:07.507 --> 00:05:10.457
+No takes no argument, so it's a constant.
+
+101
+00:05:10.867 --> 00:05:13.817
+Yes builds values like Yes forty-two.
+
+102
+00:05:14.227 --> 00:05:16.537
+Choosing between shapes is the sum.
+
+103
+00:05:16.867 --> 00:05:19.657
+The arguments a shape carries are the product.
+
+104
+00:05:20.167 --> 00:05:22.317
+Types can take type parameters.
+
+105
+00:05:22.647 --> 00:05:26.317
+Option of a is None, or Some a,
+
+106
+00:05:26.247 --> 00:05:28.717
+and it is already in the standard library.
+
+107
+00:05:28.887 --> 00:05:33.037
+A type can also be recursive: a list of a is Nil,
+
+108
+00:05:32.967 --> 00:05:35.597
+or Cons of an element and another list.
+
+109
+00:05:35.927 --> 00:05:38.077
+That's in the standard library too.
+
+110
+00:05:38.567 --> 00:05:42.237
+Two types can be defined together, each mentioning the other.
+
+111
+00:05:42.647 --> 00:05:46.357
+A tree is a node holding an element and a forest.
+
+112
+00:05:46.487 --> 00:05:51.077
+A forest is empty, or a tree followed by another forest.
+
+113
+00:05:51.207 --> 00:05:54.877
+Neither makes sense alone, so they're declared in one step,
+
+114
+00:05:54.807 --> 00:05:56.397
+joined by with.
+
+115
+00:05:56.900 --> 00:05:59.930
+When every constructor has a field of the same type in the
+
+116
+00:05:59.900 --> 00:06:03.930
+same role, you can name it, and the name becomes a projection.
+
+117
+00:06:04.100 --> 00:06:08.330
+Here both shapes carry a size, so you get a function size,
+
+118
+00:06:08.260 --> 00:06:10.010
+from t to integers.
+
+119
+00:06:10.500 --> 00:06:12.890
+A constructor argument can be ghost.
+
+120
+00:06:13.220 --> 00:06:17.690
+Here Yes carries a ghost integer: the proof can use it,
+
+121
+00:06:17.620 --> 00:06:20.250
+but the compiled program never stores it.
+
+122
+00:06:20.733 --> 00:06:24.563
+A type's recursive use can even change its parameter.
+
+123
+00:06:24.493 --> 00:06:29.363
+In this random-access list, each level holds pairs of the level before.
+
+124
+00:06:29.453 --> 00:06:33.283
+An element, then pairs, then pairs of pairs.
+
+125
+00:06:33.253 --> 00:06:35.763
+Five elements are stored as One, Zero,
+
+126
+00:06:35.773 --> 00:06:38.163
+One: five in binary.
+
+127
+00:06:38.093 --> 00:06:41.043
+Functions on it call themselves at a different type,
+
+128
+00:06:40.973 --> 00:06:44.803
+and Why3 supports that, in logic and in programs.
+
+129
+00:06:45.300 --> 00:06:49.210
+A tuple is an algebraic type with a single constructor,
+
+130
+00:06:49.340 --> 00:06:53.690
+generated on the fly; you write its type with parentheses and commas.
+
+131
+00:06:53.860 --> 00:06:56.970
+A record is also a single-constructor type.
+
+132
+00:06:57.060 --> 00:07:00.090
+Only records, though, can have mutable fields,
+
+133
+00:06:59.980 --> 00:07:02.650
+an invariant, or private status.
+
+134
+00:07:04.533 --> 00:07:08.323
+A range type is a type of integers between two bounds.
+
+135
+00:07:08.453 --> 00:07:10.923
+Digit, a range from zero to nine,
+
+136
+00:07:10.853 --> 00:07:11.883
+is one example.
+
+137
+00:07:12.213 --> 00:07:15.723
+To declare one, the integer theory must be imported.
+
+138
+00:07:15.813 --> 00:07:18.683
+You get values by casting an integer literal,
+
+139
+00:07:18.613 --> 00:07:22.683
+and Why3 checks the literal is in range while it type-checks,
+
+140
+00:07:22.733 --> 00:07:24.123
+before any proof.
+
+141
+00:07:24.633 --> 00:07:27.503
+Declaring a range brings generated names.
+
+142
+00:07:27.913 --> 00:07:31.343
+r'int turns a value into its integer,
+
+143
+00:07:31.313 --> 00:07:33.703
+and two constants give the bounds.
+
+144
+00:07:33.913 --> 00:07:38.383
+r'eq and r'inj make r'int
+
+145
+00:07:38.393 --> 00:07:39.263
+one-to-one.
+
+146
+00:07:39.833 --> 00:07:43.663
+Unless you ask to keep literals, a later step adds an axiom
+
+147
+00:07:43.593 --> 00:07:46.623
+saying every value lies between the bounds,
+
+148
+00:07:46.553 --> 00:07:49.743
+and turns each cast into a constant with an axiom for its
+
+149
+00:07:49.673 --> 00:07:50.503
+value.
+
+150
+00:07:50.633 --> 00:07:53.983
+The standard library's bit-vector types are built this way.
+
+151
+00:07:54.467 --> 00:07:58.497
+A float type follows the IEEE floating-point standard.
+
+152
+00:07:58.627 --> 00:08:01.497
+You give two numbers: bits for the exponent,
+
+153
+00:08:01.427 --> 00:08:05.337
+and bits for the significand, counting the hidden bit that's never stored.
+
+154
+00:08:05.667 --> 00:08:09.017
+Eight and twenty-four give the usual 32-bit float.
+
+155
+00:08:09.507 --> 00:08:11.897
+The real-number theory must be imported.
+
+156
+00:08:12.147 --> 00:08:16.857
+Casting a real literal works only if the literal is exactly representable.
+
+157
+00:08:17.187 --> 00:08:21.097
+Why3 won't round it for you; it refuses the cast.
+
+158
+00:08:21.600 --> 00:08:22.390
+Your turn.
+
+159
+00:08:22.800 --> 00:08:27.830
+In this 32-bit format, which casts does Why3 accept:
+
+160
+00:08:27.800 --> 00:08:30.710
+point five, point one, or three?
+
+161
+00:08:35.167 --> 00:08:38.677
+Point five is one half, a power of two:
+
+162
+00:08:38.847 --> 00:08:39.877
+accepted.
+
+163
+00:08:39.927 --> 00:08:43.797
+Three is one-and-a-half times two: accepted.
+
+164
+00:08:43.767 --> 00:08:45.597
+Point one is not.
+
+165
+00:08:45.727 --> 00:08:49.557
+In binary it repeats forever, like a third in decimal,
+
+166
+00:08:49.487 --> 00:08:52.757
+so it falls between two representable values.
+
+167
+00:08:52.687 --> 00:08:55.237
+Why3 refuses the cast.
+
+168
+00:08:55.733 --> 00:09:00.363
+A float format also holds infinities, and NaN,
+
+169
+00:09:00.373 --> 00:09:04.523
+short for not a number, the result of something like zero divided
+
+170
+00:09:04.453 --> 00:09:05.243
+by zero.
+
+171
+00:09:05.653 --> 00:09:10.523
+Declaring a float type brings f'isFinite, which rules those out;
+
+172
+00:09:10.453 --> 00:09:13.003
+f'real, the value as a real number,
+
+173
+00:09:12.973 --> 00:09:17.083
+which says nothing about non-finite values; and the two bit counts as
+
+174
+00:09:17.013 --> 00:09:18.123
+constants.
+
+175
+00:09:18.293 --> 00:09:22.123
+Unless literals are kept, a later step adds an axiom that every
+
+176
+00:09:22.133 --> 00:09:25.723
+finite value lies within the largest finite float,
+
+177
+00:09:25.653 --> 00:09:28.923
+and turns each cast into a constant with an axiom for its
+
+178
+00:09:28.853 --> 00:09:29.883
+value.
+
+179
+00:09:29.773 --> 00:09:33.723
+The standard 32- and 64-bit types are built this way.
+
+180
+00:09:35.633 --> 00:09:37.223
+Now functions.
+
+181
+00:09:37.393 --> 00:09:40.183
+A let gives a function its prototype,
+
+182
+00:09:40.113 --> 00:09:41.943
+its contract, and its body.
+
+183
+00:09:42.433 --> 00:09:45.943
+A val gives only the prototype and the contract:
+
+184
+00:09:45.873 --> 00:09:48.103
+the caller is told what it promises,
+
+185
+00:09:48.073 --> 00:09:49.783
+and nothing about how.
+
+186
+00:09:49.953 --> 00:09:53.623
+A val with just a type declares a global variable.
+
+187
+00:09:54.133 --> 00:09:58.603
+Let function and let predicate define pure program functions,
+
+188
+00:09:58.533 --> 00:09:59.883
+with no side effects.
+
+189
+00:10:00.293 --> 00:10:03.803
+Because they are pure, specifications can mention them too.
+
+190
+00:10:04.293 --> 00:10:07.723
+Val function and val predicate declare the same,
+
+191
+00:10:07.733 --> 00:10:08.603
+without a body.
+
+192
+00:10:09.013 --> 00:10:13.163
+These are usable everywhere: in programs, in ghost code,
+
+193
+00:10:13.133 --> 00:10:14.363
+and in logic.
+
+194
+00:10:14.867 --> 00:10:18.417
+A plain function or predicate is a logic symbol.
+
+195
+00:10:18.547 --> 00:10:21.737
+Specifications use it, and so can ghost code,
+
+196
+00:10:21.707 --> 00:10:24.217
+which treats it as a program function.
+
+197
+00:10:24.147 --> 00:10:26.697
+Ordinary program code can't call it.
+
+198
+00:10:27.200 --> 00:10:30.150
+A let lemma is a function that is never meant to run.
+
+199
+00:10:30.080 --> 00:10:34.310
+Its contract becomes a lemma: for all arguments,
+
+200
+00:10:34.240 --> 00:10:36.870
+the precondition implies the postcondition.
+
+201
+00:10:37.120 --> 00:10:41.510
+If it returns a result, the lemma says such a result exists.
+
+202
+00:10:41.600 --> 00:10:45.350
+Once proved, the lemma joins the facts provers can use.
+
+203
+00:10:45.760 --> 00:10:50.950
+Lemma functions are mostly how you prove things by induction inside Why3,
+
+204
+00:10:50.880 --> 00:10:53.110
+with a recursive body as the proof.
+
+205
+00:10:53.600 --> 00:10:57.110
+Two markers change where a program function may go.
+
+206
+00:10:57.280 --> 00:11:00.390
+Ghost means it exists only for the proof.
+
+207
+00:11:00.480 --> 00:11:02.470
+It can be called from ghost code,
+
+208
+00:11:02.360 --> 00:11:03.830
+and is never compiled.
+
+209
+00:11:04.240 --> 00:11:08.550
+Partial means running it can have effects its contract doesn't describe.
+
+210
+00:11:08.880 --> 00:11:12.710
+Ghost code must leave no trace, so a partial function can't be
+
+211
+00:11:12.720 --> 00:11:15.510
+called there, only from ordinary programs.
+
+212
+00:11:16.000 --> 00:11:17.110
+Put it all together.
+
+213
+00:11:17.240 --> 00:11:20.710
+A pure let: programs and ghost code.
+
+214
+00:11:20.800 --> 00:11:24.150
+A let with real effects, or a partial one:
+
+215
+00:11:24.080 --> 00:11:25.350
+programs only.
+
+216
+00:11:25.440 --> 00:11:28.750
+A plain function: ghost code and logic.
+
+217
+00:11:28.880 --> 00:11:31.110
+Let function: all three.
+
+218
+00:11:31.200 --> 00:11:34.790
+A let ghost or a lemma: ghost code only.
+
+219
+00:11:34.880 --> 00:11:38.710
+And a let ghost function: ghost code and logic.
+
+220
+00:11:39.200 --> 00:11:40.270
+Your turn.
+
+221
+00:11:40.400 --> 00:11:42.790
+Where can a plain function be used,
+
+222
+00:11:42.760 --> 00:11:44.950
+and where can a let partial?
+
+223
+00:11:49.400 --> 00:11:52.830
+A plain function: ghost code and logic,
+
+224
+00:11:52.760 --> 00:11:54.830
+not ordinary programs.
+
+225
+00:11:54.760 --> 00:11:58.310
+A let partial: ordinary programs only.
+
+226
+00:11:58.680 --> 00:12:01.310
+Notice two combinations never appear.
+
+227
+00:12:01.480 --> 00:12:05.630
+Nothing is usable in logic alone, because anything usable in logic can
+
+228
+00:12:05.560 --> 00:12:07.550
+be called from ghost code.
+
+229
+00:12:07.480 --> 00:12:11.470
+For the same reason, nothing is usable in programs and logic but
+
+230
+00:12:11.560 --> 00:12:12.830
+not in ghost code.
+
+231
+00:12:13.333 --> 00:12:18.203
+Finally, a recursive program function must be declared with let rec,
+
+232
+00:12:18.133 --> 00:12:21.083
+and functions that call each other are joined with with.
+
+233
+00:12:21.733 --> 00:12:23.643
+To count the nodes of a tree,
+
+234
+00:12:23.573 --> 00:12:26.843
+size_tree adds one to the size of its forest,
+
+235
+00:12:26.773 --> 00:12:29.163
+and size_forest adds up its trees.
+
+236
+00:12:29.653 --> 00:12:33.803
+Each has a variant, a value that must shrink at every call:
+
+237
+00:12:33.733 --> 00:12:36.123
+here, the tree or forest itself.
+
+238
+00:12:36.613 --> 00:12:38.763
+Every call is on a smaller piece,
+
+239
+00:12:38.693 --> 00:12:40.323
+so the counting stops.
+
+240
+00:12:40.453 --> 00:12:42.843
+On our chandelier, it gives four.
+
+241
+00:12:44.733 --> 00:12:47.923
+Records that can change, keep an invariant,
+
+242
+00:12:47.893 --> 00:12:49.363
+or stay private.
+
+243
+00:12:49.533 --> 00:12:51.523
+Types built from shapes.
+
+244
+00:12:51.613 --> 00:12:53.683
+Numbers that carry their bounds.
+
+245
+00:12:54.013 --> 00:12:58.163
+Functions that say where they run, where ghost code can call them,
+
+246
+00:12:58.093 --> 00:13:00.003
+and whether logic can mention them.
+
+247
+00:13:00.493 --> 00:13:04.643
+Every declaration is a promise about where things come from and where
+
+248
+00:13:04.573 --> 00:13:08.003
+they may go, and Why3 holds you to it.
+

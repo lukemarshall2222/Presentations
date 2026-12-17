@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Opening","t":0},{"name":"Records","t":50.1},{"name":"Private and abstract records","t":212.93},{"name":"Algebraic types","t":297.67},{"name":"Numbers with built-in bounds","t":422.93},{"name":"Function declarations","t":574.03},{"name":"Close","t":763.13}];
