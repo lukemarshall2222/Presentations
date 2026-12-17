@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Proved is not running","t":0},{"name":"Extract, compile, run","t":50.83},{"name":"Choosing what to extract","t":187.4},{"name":"Functors from scopes","t":318.07},{"name":"A driver of your own","t":442.87},{"name":"Drivers for the provers","t":503.57},{"name":"Close","t":767.37}];

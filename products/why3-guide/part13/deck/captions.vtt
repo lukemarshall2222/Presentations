@@ -1,0 +1,970 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.030
+Here is a proved program.
+
+2
+00:00:01.960 --> 00:00:06.030
+It takes an array and returns its sum and its maximum,
+
+3
+00:00:05.960 --> 00:00:07.790
+and every goal is green.
+
+4
+00:00:08.200 --> 00:00:10.510
+But a prover never runs your code;
+
+5
+00:00:10.440 --> 00:00:11.550
+it only reads it.
+
+6
+00:00:11.880 --> 00:00:15.790
+To use the program, Why3 can translate it into OCaml,
+
+7
+00:00:15.720 --> 00:00:18.030
+which you compile like any other OCaml.
+
+8
+00:00:18.360 --> 00:00:21.790
+The file that steers that translation is called a driver.
+
+9
+00:00:22.040 --> 00:00:25.230
+And drivers have a second job, on the other side:
+
+10
+00:00:25.160 --> 00:00:27.950
+they translate your goals for each prover.
+
+11
+00:00:28.467 --> 00:00:31.457
+So: proved, then compiled.
+
+12
+00:00:31.587 --> 00:00:34.697
+First, extracting one file and running it.
+
+13
+00:00:34.787 --> 00:00:38.857
+Then choosing exactly what to extract, and what comes with it.
+
+14
+00:00:38.947 --> 00:00:41.337
+Then functors, built from scopes.
+
+15
+00:00:41.587 --> 00:00:43.337
+Then a driver of your own.
+
+16
+00:00:43.587 --> 00:00:47.657
+And last, the drivers and the configuration on the prover side,
+
+17
+00:00:47.587 --> 00:00:50.537
+where you can teach a prover about your own functions.
+
+18
+00:00:52.433 --> 00:00:55.223
+The command is why3 extract.
+
+19
+00:00:55.553 --> 00:00:58.343
+Give it a driver with -D,
+
+20
+00:00:58.273 --> 00:01:02.583
+then the WhyML file, then an output file with -o.
+
+21
+00:01:02.913 --> 00:01:05.943
+Here the driver is ocaml64.
+
+22
+00:01:06.113 --> 00:01:09.863
+A driver says how each theory and module of the standard library
+
+23
+00:01:09.793 --> 00:01:14.183
+turns into OCaml: which OCaml type stands for an array,
+
+24
+00:01:14.153 --> 00:01:15.703
+which function does addition.
+
+25
+00:01:16.033 --> 00:01:19.463
+The sixty-four means it assumes a 64-bit machine.
+
+26
+00:01:19.793 --> 00:01:24.343
+Afterwards, max_sum.ml holds OCaml code for the function
+
+27
+00:01:24.273 --> 00:01:25.143
+max_sum.
+
+28
+00:01:25.473 --> 00:01:28.503
+Swap the driver, and you can target another language;
+
+29
+00:01:28.433 --> 00:01:30.103
+here, it's OCaml.
+
+30
+00:01:30.600 --> 00:01:32.830
+What comes out is just the code.
+
+31
+00:01:33.080 --> 00:01:37.070
+The requires clauses, the postcondition, the loop invariant:
+
+32
+00:01:37.000 --> 00:01:40.910
+everything only the proof needed is left out of the OCaml.
+
+33
+00:01:41.000 --> 00:01:43.630
+The program is correct because you proved it,
+
+34
+00:01:43.560 --> 00:01:45.710
+not because it checks anything at run time.
+
+35
+00:01:46.200 --> 00:01:48.270
+There's one change you have to know about.
+
+36
+00:01:48.600 --> 00:01:52.910
+Why3's int is a mathematical integer, with no upper bound.
+
+37
+00:01:53.160 --> 00:01:57.950
+So it becomes Z.t, the arbitrary-precision integers of a library
+
+38
+00:01:57.880 --> 00:01:59.070
+called ZArith.
+
+39
+00:01:59.567 --> 00:02:03.157
+To run it, write a small main.ml.
+
+40
+00:02:03.487 --> 00:02:07.957
+It builds the array, converting each number with Z.of_int.
+
+41
+00:02:08.047 --> 00:02:11.557
+It calls max_sum, from the module Max_sum,
+
+42
+00:02:11.487 --> 00:02:14.677
+with ten as the length, and prints both results.
+
+43
+00:02:14.767 --> 00:02:17.037
+Then build the two files together.
+
+44
+00:02:17.167 --> 00:02:20.357
+The example's build tool is OCaml build,
+
+45
+00:02:20.327 --> 00:02:24.677
+with -pkg zarith, because the integers come from ZArith.
+
+46
+00:02:24.927 --> 00:02:28.557
+Any OCaml build will do, as long as ZArith is linked.
+
+47
+00:02:28.687 --> 00:02:32.357
+Run the program, and it prints sum equals forty-five,
+
+48
+00:02:32.407 --> 00:02:33.957
+max equals ten.
+
+49
+00:02:34.467 --> 00:02:40.137
+Arbitrary precision never overflows, but it is slower than OCaml's own integers.
+
+50
+00:02:40.547 --> 00:02:46.057
+For native integers, write the program with Why3's 63-bit types instead:
+
+51
+00:02:45.987 --> 00:02:49.577
+integers from mach.int.Int63,
+
+52
+00:02:49.467 --> 00:02:53.337
+and arrays from mach.array.Array63.
+
+53
+00:02:53.267 --> 00:02:57.337
+Those types are bounded, so each arithmetic step comes with a proof
+
+54
+00:02:57.267 --> 00:02:58.897
+that it stays in range.
+
+55
+00:02:59.027 --> 00:03:03.497
+That's the trade: ZArith is exact, and costs speed;
+
+56
+00:03:03.427 --> 00:03:07.097
+63-bit integers are fast, and cost proofs.
+
+57
+00:03:09.000 --> 00:03:11.310
+You don't have to extract a whole file.
+
+58
+00:03:11.640 --> 00:03:14.510
+The extract command takes three kinds of target.
+
+59
+00:03:14.840 --> 00:03:17.710
+A file name extracts every module in it.
+
+60
+00:03:18.200 --> 00:03:22.550
+f.M extracts only module M of file f.
+
+61
+00:03:22.600 --> 00:03:26.590
+And f.M.s extracts one symbol:
+
+62
+00:03:26.520 --> 00:03:29.110
+a function, a type or an exception.
+
+63
+00:03:29.240 --> 00:03:33.230
+For those last two, add -L and a directory,
+
+64
+00:03:33.160 --> 00:03:34.910
+to say where to find the file.
+
+65
+00:03:35.400 --> 00:03:40.110
+Take an amortized queue: a front list and a reversed rear list,
+
+66
+00:03:40.040 --> 00:03:43.630
+with both lengths stored, and the rule that the front is never
+
+67
+00:03:43.560 --> 00:03:44.750
+shorter than the rear.
+
+68
+00:03:45.080 --> 00:03:48.430
+Its enqueue calls a smart constructor, create,
+
+69
+00:03:48.400 --> 00:03:51.070
+which rebuilds the queue when the rule would break.
+
+70
+00:03:51.240 --> 00:03:55.390
+Extract just the symbol enqueue, and you get three lines of OCaml.
+
+71
+00:03:55.720 --> 00:03:58.590
+The list cons becomes OCaml's double colon.
+
+72
+00:03:58.920 --> 00:04:02.310
+Plus one becomes Z.add with a one.
+
+73
+00:04:02.440 --> 00:04:05.030
+The queue's type parameter moves to the front.
+
+74
+00:04:05.080 --> 00:04:07.150
+And the postcondition is gone.
+
+75
+00:04:07.667 --> 00:04:10.217
+That is the whole of aqueue.ml.
+
+76
+00:04:10.547 --> 00:04:13.777
+Give it to the OCaml compiler, and it refuses.
+
+77
+00:04:13.907 --> 00:04:17.537
+Which two names does the file use but never define?
+
+78
+00:04:17.667 --> 00:04:18.617
+Your turn.
+
+79
+00:04:23.067 --> 00:04:25.057
+Create, and the type queue.
+
+80
+00:04:24.987 --> 00:04:28.857
+Extracting one symbol gives you only that symbol.
+
+81
+00:04:28.987 --> 00:04:34.177
+Add --recursive, and Why3 follows the dependencies:
+
+82
+00:04:34.107 --> 00:04:37.937
+first the record type, then create, then enqueue,
+
+83
+00:04:37.907 --> 00:04:39.777
+each defined before it's used.
+
+84
+00:04:40.027 --> 00:04:41.457
+Nothing else comes along.
+
+85
+00:04:41.627 --> 00:04:43.697
+Not empty, head or tail.
+
+86
+00:04:43.867 --> 00:04:47.217
+And not sequence, which only the specification uses.
+
+87
+00:04:47.627 --> 00:04:50.577
+Now it compiles, provided ZArith is there.
+
+88
+00:04:50.987 --> 00:04:54.337
+Notice what is still missing: the queue's invariant.
+
+89
+00:04:54.587 --> 00:04:57.377
+It was proved, so the code never checks it.
+
+90
+00:04:57.867 --> 00:04:59.457
+There are two layouts.
+
+91
+00:04:59.547 --> 00:05:03.217
+Flat is the default: everything goes into one file,
+
+92
+00:05:03.147 --> 00:05:04.897
+and if you leave out -o,
+
+93
+00:05:05.067 --> 00:05:07.417
+the code is printed to standard output.
+
+94
+00:05:07.627 --> 00:05:10.817
+Modular puts each module in its own file.
+
+95
+00:05:10.787 --> 00:05:14.417
+Then -o is required, and it must name a directory that
+
+96
+00:05:14.347 --> 00:05:15.937
+already exists.
+
+97
+00:05:16.107 --> 00:05:17.777
+Recursive works with either.
+
+98
+00:05:19.667 --> 00:05:24.377
+OCaml has functors: modules that take other modules as parameters.
+
+99
+00:05:24.867 --> 00:05:28.897
+WhyML has no functors, and no sub-modules either.
+
+100
+00:05:29.027 --> 00:05:33.177
+What it has are scopes, which group declarations under a name.
+
+101
+00:05:33.587 --> 00:05:36.457
+So a functor is written as a pattern of scopes.
+
+102
+00:05:36.867 --> 00:05:38.697
+Here is a binary search tree.
+
+103
+00:05:39.027 --> 00:05:41.017
+Scope Make holds the tree.
+
+104
+00:05:41.347 --> 00:05:46.217
+Inside it, scope Ord declares a type t and a compare function,
+
+105
+00:05:46.227 --> 00:05:47.697
+without defining either.
+
+106
+00:05:47.827 --> 00:05:50.217
+That inner scope is the parameter.
+
+107
+00:05:50.700 --> 00:05:55.250
+Extract it with --modular, and scope Make becomes a real
+
+108
+00:05:55.180 --> 00:05:56.290
+OCaml functor.
+
+109
+00:05:56.620 --> 00:06:01.250
+Its parameter, Ord, is a signature with the type t and compare.
+
+110
+00:06:01.580 --> 00:06:04.450
+The body holds the tree type and insert.
+
+111
+00:06:04.540 --> 00:06:07.970
+That's the same shape as OCaml's own Set and Map,
+
+112
+00:06:07.900 --> 00:06:09.890
+which take an ordering as their parameter.
+
+113
+00:06:10.380 --> 00:06:11.450
+Two details.
+
+114
+00:06:11.500 --> 00:06:16.290
+Compare returns Z.t here, because it returned int in Why
+
+115
+00:06:16.220 --> 00:06:17.090
+M L.
+
+116
+00:06:17.180 --> 00:06:21.410
+And this insert keeps duplicates: an element equal to the root goes
+
+117
+00:06:21.420 --> 00:06:22.130
+left.
+
+118
+00:06:22.633 --> 00:06:24.143
+The rule in general.
+
+119
+00:06:24.633 --> 00:06:27.503
+Inside module M of a file f.mlw,
+
+120
+00:06:27.393 --> 00:06:29.983
+a scope A that contains scopes X,
+
+121
+00:06:29.913 --> 00:06:33.583
+Y and Z becomes module A, taking X,
+
+122
+00:06:33.513 --> 00:06:35.583
+Y and Z as parameters.
+
+123
+00:06:35.753 --> 00:06:38.743
+It's written to the file F, two underscores,
+
+124
+00:06:38.793 --> 00:06:40.423
+M dot M L.
+
+125
+00:06:40.713 --> 00:06:44.783
+The parameter scopes may hold only things that have no definition:
+
+126
+00:06:44.873 --> 00:06:48.383
+abstract types, function signatures and exceptions.
+
+127
+00:06:48.313 --> 00:06:51.583
+And functors come out only from modular extraction.
+
+128
+00:06:52.100 --> 00:06:54.490
+Three ways to lay out the same tree.
+
+129
+00:06:54.900 --> 00:06:59.450
+With --modular, which of them extract as a functor?
+
+130
+00:06:59.380 --> 00:07:00.330
+Your turn.
+
+131
+00:07:04.800 --> 00:07:05.990
+Only the first.
+
+132
+00:07:06.240 --> 00:07:09.590
+The second puts a defined function inside Ord,
+
+133
+00:07:09.520 --> 00:07:12.190
+and a parameter scope may only declare.
+
+134
+00:07:12.320 --> 00:07:15.270
+The third has no surrounding scope like Make,
+
+135
+00:07:15.240 --> 00:07:17.030
+so nothing can become the functor.
+
+136
+00:07:17.360 --> 00:07:21.550
+Both are refused, with a complaint about non-defined symbols that can't be
+
+137
+00:07:21.440 --> 00:07:22.550
+extracted.
+
+138
+00:07:24.467 --> 00:07:27.497
+Drivers aren't only for the standard library.
+
+139
+00:07:27.587 --> 00:07:31.497
+You can write one that maps your own symbols to existing OCaml.
+
+140
+00:07:31.667 --> 00:07:34.457
+Take a module M with an abstract type,
+
+141
+00:07:34.507 --> 00:07:38.537
+elt, a function f that is declared but not defined,
+
+142
+00:07:38.467 --> 00:07:41.257
+and double, which is f x x.
+
+143
+00:07:41.587 --> 00:07:44.897
+A driver file, mydriver.drv,
+
+144
+00:07:44.867 --> 00:07:50.057
+says: in module file.M, print the type elt as int,
+
+145
+00:07:49.987 --> 00:07:53.777
+and print f as %1 + %2.
+
+146
+00:07:53.907 --> 00:07:56.857
+The percent numbers stand for the actual arguments,
+
+147
+00:07:56.787 --> 00:07:57.657
+in order.
+
+148
+00:07:58.167 --> 00:08:03.117
+Pass -D twice: first ocaml64,
+
+149
+00:08:03.087 --> 00:08:04.397
+then your driver.
+
+150
+00:08:04.567 --> 00:08:08.557
+The output is: let double, X of type int,
+
+151
+00:08:08.607 --> 00:08:11.957
+returning int, equals X plus X.
+
+152
+00:08:12.247 --> 00:08:13.437
+One restriction.
+
+153
+00:08:13.527 --> 00:08:16.717
+With a custom driver you can't give a file name;
+
+154
+00:08:16.647 --> 00:08:20.157
+name the module you want, here file.M,
+
+155
+00:08:20.087 --> 00:08:23.277
+with -L saying where the file is.
+
+156
+00:08:25.167 --> 00:08:28.237
+The other kind of driver faces the provers.
+
+157
+00:08:28.367 --> 00:08:31.397
+Each prover reads its own input language:
+
+158
+00:08:31.407 --> 00:08:35.237
+SMT-LIB for solvers such as Z3 and C V
+
+159
+00:08:35.167 --> 00:08:40.277
+C five, TPTP for first-order provers such as Vampire,
+
+160
+00:08:40.207 --> 00:08:42.197
+and each proof assistant its own.
+
+161
+00:08:42.527 --> 00:08:46.197
+A prover driver tells Why3 how to work with one prover.
+
+162
+00:08:46.687 --> 00:08:49.157
+Driver files come in three kinds.
+
+163
+00:08:49.247 --> 00:08:52.197
+A .drv file is a full driver,
+
+164
+00:08:52.127 --> 00:08:54.277
+which the configuration links to a prover.
+
+165
+00:08:54.687 --> 00:08:57.157
+A .gen file is a shared piece,
+
+166
+00:08:57.087 --> 00:08:58.917
+imported by other drivers.
+
+167
+00:08:59.007 --> 00:09:03.317
+And .aux files are generated when Why3 itself is built.
+
+168
+00:09:03.833 --> 00:09:07.623
+Drivers import each other, and the imports form a graph.
+
+169
+00:09:07.753 --> 00:09:11.903
+All six TPTP drivers import one shared file,
+
+170
+00:09:11.833 --> 00:09:13.583
+tptp.gen.
+
+171
+00:09:13.913 --> 00:09:18.383
+Coq, now Rocq, Isabelle and PVS each have the same
+
+172
+00:09:18.313 --> 00:09:22.943
+small shape: the driver and a realize driver both import a common
+
+173
+00:09:22.873 --> 00:09:26.463
+file, which imports a generated realizations file.
+
+174
+00:09:26.633 --> 00:09:29.263
+The SMT drivers form a dense web.
+
+175
+00:09:29.593 --> 00:09:33.263
+Most import the shared SMT-LIB file plus pieces for
+
+176
+00:09:33.193 --> 00:09:38.703
+bit-vectors, floats or strings, and each counterexample variant imports the driver it
+
+177
+00:09:38.633 --> 00:09:39.743
+extends.
+
+178
+00:09:40.233 --> 00:09:44.863
+Before any driver is used, Why3 has to find the provers installed
+
+179
+00:09:44.753 --> 00:09:45.983
+on your machine.
+
+180
+00:09:46.153 --> 00:09:50.223
+The data that why3 config uses to recognise them is kept in
+
+181
+00:09:50.193 --> 00:09:54.063
+one file, provers-detection-data.conf,
+
+182
+00:09:53.993 --> 00:09:59.423
+which is installed with Why3, typically under /usr/local/share/why3.
+
+183
+00:09:59.933 --> 00:10:03.443
+The configuration file is why3.conf,
+
+184
+00:10:03.453 --> 00:10:06.003
+and Why3 looks for it in order.
+
+185
+00:10:06.173 --> 00:10:09.843
+First, a file given with the --config option.
+
+186
+00:10:09.933 --> 00:10:14.083
+Then a file named by the environment variable WHY3CONFIG.
+
+187
+00:10:14.413 --> 00:10:18.083
+Then .why3.conf in your home directory;
+
+188
+00:10:18.053 --> 00:10:21.603
+or, for a local build, why3.conf at the top of
+
+189
+00:10:21.533 --> 00:10:22.563
+the sources.
+
+190
+00:10:22.653 --> 00:10:25.003
+The first one that exists is used.
+
+191
+00:10:25.053 --> 00:10:28.963
+If none does, Why3 falls back on built-in defaults.
+
+192
+00:10:29.467 --> 00:10:31.577
+The file is made of sections.
+
+193
+00:10:31.627 --> 00:10:34.417
+Each starts with a header in square brackets:
+
+194
+00:10:34.347 --> 00:10:38.657
+either a single name, like main, or a family and an argument,
+
+195
+00:10:38.627 --> 00:10:40.417
+like prover alt-ergo.
+
+196
+00:10:40.747 --> 00:10:43.057
+A section runs until the next header.
+
+197
+00:10:43.147 --> 00:10:46.737
+Inside are lines of the form key equals value,
+
+198
+00:10:46.667 --> 00:10:50.257
+where a value is an integer, a boolean or a quoted string.
+
+199
+00:10:50.667 --> 00:10:54.577
+Some keys may appear several times, and then their order matters.
+
+200
+00:10:54.827 --> 00:10:58.457
+And every command accepts --extra-config,
+
+201
+00:10:58.427 --> 00:11:01.657
+to read more files on top: extra driver rules,
+
+202
+00:11:01.547 --> 00:11:02.577
+for instance.
+
+203
+00:11:03.067 --> 00:11:05.937
+Your own theories can have driver rules too.
+
+204
+00:11:06.107 --> 00:11:10.177
+Say a file bvmisc.mlw declares two
+
+205
+00:11:10.187 --> 00:11:13.537
+functions on 16-bit vectors: lsb,
+
+206
+00:11:13.627 --> 00:11:16.657
+the least significant eight bits, and msb,
+
+207
+00:11:16.747 --> 00:11:18.177
+the most significant eight.
+
+208
+00:11:18.587 --> 00:11:21.457
+To a prover, they're just unknown functions.
+
+209
+00:11:21.547 --> 00:11:25.777
+But SMT solvers with bit-vector support have an extract operation
+
+210
+00:11:25.707 --> 00:11:26.657
+built in.
+
+211
+00:11:26.747 --> 00:11:30.017
+So an extension driver, my.drv,
+
+212
+00:11:30.027 --> 00:11:33.457
+prints lsb as extract seven zero,
+
+213
+00:11:33.387 --> 00:11:36.417
+and msb as extract fifteen eight.
+
+214
+00:11:36.933 --> 00:11:39.723
+Then tell Why3 when to use it.
+
+215
+00:11:39.893 --> 00:11:43.723
+A small extra configuration file, my.conf,
+
+216
+00:11:43.693 --> 00:11:47.003
+has one prover_modifiers section per prover:
+
+217
+00:11:46.933 --> 00:11:51.003
+one adds my.drv to CVC4,
+
+218
+00:11:50.933 --> 00:11:52.923
+the other adds it to Z3.
+
+219
+00:11:53.413 --> 00:11:58.363
+Finally, run any command with --extra-config equals my dot
+
+220
+00:11:58.293 --> 00:11:59.323
+conf.
+
+221
+00:11:59.653 --> 00:12:02.923
+CVC4 has since been succeeded by C V C
+
+222
+00:12:02.973 --> 00:12:05.883
+five; today you'd name that instead.
+
+223
+00:12:06.400 --> 00:12:09.710
+Here is a 16-bit value, shown in binary.
+
+224
+00:12:09.840 --> 00:12:13.270
+What do msb and lsb return for it?
+
+225
+00:12:13.600 --> 00:12:14.550
+Your turn.
+
+226
+00:12:19.000 --> 00:12:20.910
+msb is the left half:
+
+227
+00:12:21.240 --> 00:12:23.843
+one zero one one, one one one zero.
+
+228
+00:12:23.747 --> 00:12:26.600
+lsb is the right half:
+
+229
+00:12:26.500 --> 00:12:29.523
+one one one zero, one one one one.
+
+230
+00:12:29.427 --> 00:12:33.870
+Taking msb is the same as shifting the value right
+
+231
+00:12:33.800 --> 00:12:35.310
+by eight places.
+
+232
+00:12:35.480 --> 00:12:39.470
+With the driver, the solver sees its own extract operation and can
+
+233
+00:12:39.400 --> 00:12:41.710
+reason about these bits directly.
+
+234
+00:12:41.720 --> 00:12:44.990
+Without it, lsb and msb would stay two
+
+235
+00:12:45.000 --> 00:12:47.070
+functions it knows nothing about.
+
+236
+00:12:48.967 --> 00:12:51.637
+So a proof can become a program.
+
+237
+00:12:51.767 --> 00:12:54.877
+why3 extract writes it out as OCaml:
+
+238
+00:12:54.887 --> 00:13:00.317
+specifications gone, integers exact unless you choose 63-bit ones,
+
+239
+00:13:00.247 --> 00:13:04.397
+one symbol or its whole closure, functors from scopes.
+
+240
+00:13:04.487 --> 00:13:07.037
+Drivers decide how each symbol is printed,
+
+241
+00:13:06.927 --> 00:13:09.677
+for the compiler and for the provers alike.
+
+242
+00:13:09.567 --> 00:13:12.237
+And a few lines of your own can extend them.
+
