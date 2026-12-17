@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Opening","t":0},{"name":"What Why3 is","t":43.13},{"name":"A first file","t":154.8},{"name":"In the graphical tool","t":232.03},{"name":"What a session remembers","t":341.4},{"name":"The command line","t":463.63},{"name":"What the answers mean","t":632.9},{"name":"Recap","t":756.63}];

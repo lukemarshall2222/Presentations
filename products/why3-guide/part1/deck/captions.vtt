@@ -1,0 +1,958 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.630
+Here is a claim: for every integer x,
+
+2
+00:00:03.560 --> 00:00:06.110
+x times x is at least zero.
+
+3
+00:00:06.440 --> 00:00:07.550
+You could test it.
+
+4
+00:00:07.640 --> 00:00:11.230
+Try minus three, zero, seven, a million.
+
+5
+00:00:11.560 --> 00:00:13.390
+Every test passes.
+
+6
+00:00:13.560 --> 00:00:16.470
+But tests only visit the numbers you thought of.
+
+7
+00:00:16.520 --> 00:00:19.710
+A proof covers every integer at once.
+
+8
+00:00:19.880 --> 00:00:23.870
+This video is about a tool that gets proofs done for you:
+
+9
+00:00:23.800 --> 00:00:25.070
+Why3.
+
+10
+00:00:25.567 --> 00:00:29.317
+We'll see what Why3 is and how to install it,
+
+11
+00:00:29.247 --> 00:00:33.957
+then prove three tiny goals: once in its graphical tool and once
+
+12
+00:00:33.887 --> 00:00:35.277
+on the command line.
+
+13
+00:00:35.407 --> 00:00:39.637
+Along the way: what a session remembers when you change your file,
+
+14
+00:00:39.567 --> 00:00:42.837
+and what a prover's answer actually means.
+
+15
+00:00:44.733 --> 00:00:48.963
+Why3 is a platform for deductive program verification.
+
+16
+00:00:49.133 --> 00:00:52.163
+You write in its language, WhyML,
+
+17
+00:00:52.173 --> 00:00:55.403
+which holds both specifications and programs.
+
+18
+00:00:55.533 --> 00:01:00.003
+From your programs, Why3 generates verification conditions:
+
+19
+00:00:59.933 --> 00:01:02.883
+goals that must hold for the code to be correct.
+
+20
+00:01:02.973 --> 00:01:06.043
+Then it hands each goal to outside provers.
+
+21
+00:01:06.173 --> 00:01:10.403
+Some are automatic, like the SMT solvers Alt-Ergo,
+
+22
+00:01:10.333 --> 00:01:13.123
+Z3 and CVC5.
+
+23
+00:01:13.173 --> 00:01:16.403
+Others are interactive proof assistants, like Coq,
+
+24
+00:01:16.333 --> 00:01:19.843
+now called Rocq, where you write the proof yourself.
+
+25
+00:01:19.773 --> 00:01:24.803
+Why3 also ships a standard library: logical theories for integer and real
+
+26
+00:01:24.733 --> 00:01:29.843
+arithmetic, Booleans, sets and maps, and data structures for programs,
+
+27
+00:01:29.813 --> 00:01:32.803
+such as arrays, queues and hash tables.
+
+28
+00:01:33.300 --> 00:01:35.610
+Two more jobs make it a platform.
+
+29
+00:01:36.020 --> 00:01:38.570
+Once a WhyML program is proved,
+
+30
+00:01:38.500 --> 00:01:42.890
+Why3 can extract it into OCaml code that is correct by construction.
+
+31
+00:01:43.220 --> 00:01:47.050
+And other verifiers use WhyML as their middle language:
+
+32
+00:01:47.060 --> 00:01:51.770
+tools for C, Java, Rust and Ada translate their programs into Why
+
+33
+00:01:51.700 --> 00:01:54.330
+M L and let Why3 do the proving.
+
+34
+00:01:54.820 --> 00:01:59.130
+Why3 is free and open source, a complete rewrite of an earlier
+
+35
+00:01:59.060 --> 00:02:02.730
+platform called Why, and it can also be used as an OCaml
+
+36
+00:02:02.660 --> 00:02:03.610
+library.
+
+37
+00:02:04.100 --> 00:02:08.250
+The simplest route is opam, the OCaml package manager:
+
+38
+00:02:08.180 --> 00:02:13.370
+install the why3 package, plus the ide package for the graphical tool,
+
+39
+00:02:13.300 --> 00:02:15.530
+and the Coq package if you'll use Coq.
+
+40
+00:02:15.860 --> 00:02:19.450
+There's also a Docker image with Why3 and a few provers,
+
+41
+00:02:19.380 --> 00:02:21.930
+which can even serve the graphical tool to your browser.
+
+42
+00:02:22.260 --> 00:02:26.250
+Or build from source, with configure, make and make install.
+
+43
+00:02:26.660 --> 00:02:30.490
+Whichever route you take, the provers are separate programs that you install
+
+44
+00:02:30.460 --> 00:02:31.130
+yourself.
+
+45
+00:02:31.460 --> 00:02:34.490
+Alt-Ergo, for one, also comes through opam.
+
+46
+00:02:36.400 --> 00:02:41.950
+Here is a first Why3 file, hello_proof.why.
+
+47
+00:02:42.240 --> 00:02:46.870
+Every declaration lives inside a theory, here called HelloProof.
+
+48
+00:02:47.040 --> 00:02:48.750
+It holds three goals.
+
+49
+00:02:48.880 --> 00:02:50.790
+G1 just says true.
+
+50
+00:02:51.120 --> 00:02:55.830
+G2 says that true implies false, and that true or false.
+
+51
+00:02:56.240 --> 00:03:00.470
+G3 says that every integer squared is at least zero.
+
+52
+00:03:00.400 --> 00:03:02.950
+For that one we need integer arithmetic,
+
+53
+00:03:02.920 --> 00:03:07.110
+so before G3 a use line brings in the theory int dot
+
+54
+00:03:07.040 --> 00:03:09.030
+Int from the standard library.
+
+55
+00:03:09.533 --> 00:03:13.683
+Before running anything, Why3 must find your provers.
+
+56
+00:03:14.173 --> 00:03:16.003
+Run why3 config.
+
+57
+00:03:16.413 --> 00:03:19.123
+It scans your PATH for the provers it knows,
+
+58
+00:03:19.053 --> 00:03:22.003
+and writes what it finds into your configuration file.
+
+59
+00:03:22.413 --> 00:03:24.963
+Run it again whenever you install a prover,
+
+60
+00:03:24.933 --> 00:03:26.403
+or a new version of one.
+
+61
+00:03:26.733 --> 00:03:31.643
+To see what it found, ask for why3 config list-provers.
+
+62
+00:03:31.773 --> 00:03:35.283
+The first word on each line is the prover's identifier:
+
+63
+00:03:35.173 --> 00:03:36.963
+the name you'll use to call it.
+
+64
+00:03:37.467 --> 00:03:41.457
+Before we run a prover: one of these three goals can never
+
+65
+00:03:41.387 --> 00:03:43.657
+be proved, by any prover.
+
+66
+00:03:43.787 --> 00:03:45.937
+Which one, and why?
+
+67
+00:03:45.907 --> 00:03:47.777
+Pause the video and try it.
+
+68
+00:03:53.633 --> 00:04:00.103
+Open the file with why3 ide, hello_proof.why.
+
+69
+00:04:00.273 --> 00:04:03.183
+On the left, a tree: one file,
+
+70
+00:04:03.153 --> 00:04:06.223
+holding one theory, holding three goals.
+
+71
+00:04:06.353 --> 00:04:08.303
+On the right, the source.
+
+72
+00:04:08.433 --> 00:04:11.783
+Click goal G1, then the Task tab,
+
+73
+00:04:11.713 --> 00:04:14.663
+and you see exactly what a prover would be sent:
+
+74
+00:04:14.593 --> 00:04:17.703
+the goal, and above it its local context,
+
+75
+00:04:17.633 --> 00:04:18.983
+here empty.
+
+76
+00:04:19.153 --> 00:04:22.503
+That bundle, a goal with everything it may assume,
+
+77
+00:04:22.433 --> 00:04:24.023
+is called a task.
+
+78
+00:04:24.533 --> 00:04:28.123
+Now right-click the theory and choose Alt-Ergo.
+
+79
+00:04:28.293 --> 00:04:32.043
+Selecting the theory runs the prover on every goal in it.
+
+80
+00:04:32.213 --> 00:04:36.363
+A moment later, G1 and G3 have green checks:
+
+81
+00:04:36.293 --> 00:04:37.483
+proved.
+
+82
+00:04:37.453 --> 00:04:39.643
+G2 keeps a question mark.
+
+83
+00:04:39.813 --> 00:04:41.683
+That's the answer to the pause.
+
+84
+00:04:41.813 --> 00:04:45.963
+G2 needs true implies false, and that's simply false.
+
+85
+00:04:46.213 --> 00:04:48.363
+No prover will ever prove it.
+
+86
+00:04:48.867 --> 00:04:51.257
+You don't have to send a goal whole.
+
+87
+00:04:51.147 --> 00:04:52.857
+You can apply a transformation.
+
+88
+00:04:53.187 --> 00:04:56.137
+G2 is an "and" of two parts,
+
+89
+00:04:56.067 --> 00:04:59.977
+so choose Split VC: it becomes two subgoals.
+
+90
+00:05:00.307 --> 00:05:04.377
+Run Alt-Ergo again: the second part, true or false,
+
+91
+00:05:04.307 --> 00:05:06.777
+is proved, and the first still isn't.
+
+92
+00:05:07.107 --> 00:05:11.577
+With proved rows piling up, collapse them with the exclamation mark key.
+
+93
+00:05:12.067 --> 00:05:15.577
+As a last resort, you can call an interactive prover on the
+
+94
+00:05:15.507 --> 00:05:16.657
+stubborn part.
+
+95
+00:05:16.787 --> 00:05:20.937
+Pick Coq, now Rocq, and Why3 writes a proof file for you
+
+96
+00:05:20.867 --> 00:05:23.737
+to complete, opening it in the Coq editor.
+
+97
+00:05:23.907 --> 00:05:27.977
+Keep its comments: Why3 needs them to regenerate the file when the
+
+98
+00:05:27.987 --> 00:05:29.097
+goal changes.
+
+99
+00:05:29.187 --> 00:05:31.897
+But look at what it asks you to prove:
+
+100
+00:05:31.827 --> 00:05:33.857
+G2 is False.
+
+101
+00:05:33.987 --> 00:05:35.817
+Nobody can prove that.
+
+102
+00:05:35.747 --> 00:05:39.577
+When a goal is false, the fix isn't a cleverer proof.
+
+103
+00:05:39.467 --> 00:05:41.097
+It's a correct file.
+
+104
+00:05:43.000 --> 00:05:44.750
+So fix the input.
+
+105
+00:05:44.840 --> 00:05:49.630
+In the source, change the first true in G2 to false:
+
+106
+00:05:49.560 --> 00:05:53.350
+now false implies false, and true or false.
+
+107
+00:05:53.480 --> 00:05:56.510
+Then save and refresh, with Ctrl-R.
+
+108
+00:05:56.680 --> 00:06:00.270
+Before we look: what happens to the proof attempts already in the
+
+109
+00:06:00.280 --> 00:06:01.070
+tree?
+
+110
+00:06:01.040 --> 00:06:04.150
+Which survive, and which can no longer be trusted?
+
+111
+00:06:04.280 --> 00:06:05.230
+Your turn.
+
+112
+00:06:09.700 --> 00:06:12.450
+The answer: nothing is lost.
+
+113
+00:06:12.580 --> 00:06:14.730
+The first time you opened the file,
+
+114
+00:06:14.740 --> 00:06:19.570
+Why3 created a session, a database kept as an XML file.
+
+115
+00:06:19.700 --> 00:06:23.370
+Every proof attempt and transformation is recorded there.
+
+116
+00:06:23.460 --> 00:06:27.370
+On refresh, goals that didn't change get their proofs back as they
+
+117
+00:06:27.300 --> 00:06:28.250
+were.
+
+118
+00:06:28.140 --> 00:06:31.850
+For the parts that did change, the old attempts are still shown,
+
+119
+00:06:31.780 --> 00:06:33.410
+but marked obsolete.
+
+120
+00:06:33.540 --> 00:06:37.010
+They tell you what was tried, not what is true now.
+
+121
+00:06:37.140 --> 00:06:39.850
+So retry them, with any prover.
+
+122
+00:06:40.367 --> 00:06:43.397
+Instead of pushing a prover button for each one,
+
+123
+00:06:43.367 --> 00:06:48.477
+replay them: in the Tools menu, Replay valid obsolete proofs.
+
+124
+00:06:48.607 --> 00:06:52.797
+The same is available in batch, as why3 replay.
+
+125
+00:06:52.927 --> 00:06:56.517
+Run on the original file, it prints two out of three,
+
+126
+00:06:56.447 --> 00:06:57.797
+replay OK.
+
+127
+00:06:58.287 --> 00:07:01.037
+OK doesn't mean everything is proved.
+
+128
+00:07:01.087 --> 00:07:04.037
+It means nothing differs from what the session recorded.
+
+129
+00:07:04.287 --> 00:07:06.997
+And the tree underneath reminds you which goal,
+
+130
+00:07:06.927 --> 00:07:09.397
+G2, is still not proved.
+
+131
+00:07:09.900 --> 00:07:13.010
+Once a project is fully proved, you can tidy up.
+
+132
+00:07:13.340 --> 00:07:15.490
+Delete removes one attempt.
+
+133
+00:07:15.580 --> 00:07:20.690
+Clean, the C key, removes every unsuccessful attempt that has a successful
+
+134
+00:07:20.620 --> 00:07:21.570
+one beside it.
+
+135
+00:07:21.820 --> 00:07:23.170
+There's no undo.
+
+136
+00:07:23.420 --> 00:07:27.010
+And when you upgrade a prover, old sessions still name the old
+
+137
+00:07:26.940 --> 00:07:27.570
+version.
+
+138
+00:07:28.060 --> 00:07:31.650
+On replay, Why3 asks what to do:
+
+139
+00:07:31.580 --> 00:07:35.650
+keep the old attempts, remove them, upgrade them to the new prover,
+
+140
+00:07:35.620 --> 00:07:38.610
+which marks them obsolete so they must be replayed,
+
+141
+00:07:38.540 --> 00:07:40.530
+or copy them, keeping both.
+
+142
+00:07:40.780 --> 00:07:43.330
+It remembers your choice, per prover.
+
+143
+00:07:45.233 --> 00:07:48.023
+Everything so far has a command-line form.
+
+144
+00:07:48.353 --> 00:07:51.463
+The tool is a single command, why3,
+
+145
+00:07:51.393 --> 00:07:54.063
+followed by a subcommand and its options.
+
+146
+00:07:54.113 --> 00:07:55.503
+There are thirteen.
+
+147
+00:07:55.633 --> 00:08:00.903
+Four matter today: config, ide, prove and replay.
+
+148
+00:08:01.233 --> 00:08:06.823
+The rest cover other jobs: execute and extract run and compile programs;
+
+149
+00:08:06.833 --> 00:08:12.343
+doc, pp and wc document, print and measure your files;
+
+150
+00:08:12.273 --> 00:08:16.743
+realize, session, show and bench manage interactive proofs,
+
+151
+00:08:16.673 --> 00:08:18.263
+sessions and batch runs.
+
+152
+00:08:18.593 --> 00:08:21.623
+Each one explains itself with --help.
+
+153
+00:08:22.133 --> 00:08:25.243
+why3 config has five subcommands.
+
+154
+00:08:25.413 --> 00:08:30.043
+Detect finds provers, and creates the configuration file if there isn't one.
+
+155
+00:08:30.453 --> 00:08:33.963
+Add-prover registers one by hand: for example,
+
+156
+00:08:33.973 --> 00:08:37.003
+a second version under its own executable name,
+
+157
+00:08:36.893 --> 00:08:38.083
+with a shortcut.
+
+158
+00:08:38.213 --> 00:08:42.843
+List-provers shows what's registered, by name, version and alternative.
+
+159
+00:08:43.173 --> 00:08:46.963
+List-supported-provers shows the names Why3 knows.
+
+160
+00:08:47.013 --> 00:08:49.563
+And show prints the full configuration.
+
+161
+00:08:49.973 --> 00:08:52.923
+Only detect and add-prover write to the file.
+
+162
+00:08:53.093 --> 00:08:55.643
+And only the prover versions are stored;
+
+163
+00:08:55.533 --> 00:08:58.923
+the rest is rebuilt each time Why3 starts.
+
+164
+00:08:59.433 --> 00:09:03.503
+To prove from the command line, name a prover with dash capital
+
+165
+00:09:03.433 --> 00:09:05.383
+P, then the file.
+
+166
+00:09:05.593 --> 00:09:09.583
+Each goal prints one line: G1, valid,
+
+167
+00:09:09.513 --> 00:09:13.583
+with its time and steps; G2, unknown;
+
+168
+00:09:13.513 --> 00:09:15.423
+G3, valid.
+
+169
+00:09:15.593 --> 00:09:18.863
+Unlike the graphical tool, this saves nothing.
+
+170
+00:09:18.793 --> 00:09:22.223
+No session is written, so there's nothing to replay later.
+
+171
+00:09:22.393 --> 00:09:26.943
+To check only some goals, add -T for a theory,
+
+172
+00:09:26.873 --> 00:09:29.663
+and -G for each goal.
+
+173
+00:09:30.167 --> 00:09:32.877
+One rule decides what those options mean.
+
+174
+00:09:33.287 --> 00:09:36.957
+-T applies to the file just before it.
+
+175
+00:09:37.287 --> 00:09:40.797
+-G applies to the theory just before it.
+
+176
+00:09:41.127 --> 00:09:44.637
+A file with no theory named has every theory checked,
+
+177
+00:09:44.567 --> 00:09:47.837
+and a theory with no goal named has every goal checked.
+
+178
+00:09:48.247 --> 00:09:52.317
+So, with two files, a.why and b.why,
+
+179
+00:09:52.647 --> 00:09:54.997
+which goals does this command check?
+
+180
+00:09:55.127 --> 00:09:55.917
+Try it.
+
+181
+00:10:00.367 --> 00:10:04.237
+From a.why, only g1 of A1.
+
+182
+00:10:04.367 --> 00:10:07.637
+A theory was named, so A2 is skipped,
+
+183
+00:10:07.567 --> 00:10:10.677
+and a goal was named, so g2 is skipped.
+
+184
+00:10:10.847 --> 00:10:15.237
+From b.why, every goal: k1 and k2,
+
+185
+00:10:15.247 --> 00:10:16.517
+since nothing follows it.
+
+186
+00:10:16.927 --> 00:10:18.917
+Transformations work here too.
+
+187
+00:10:19.247 --> 00:10:22.517
+why3 show transformations lists them by name.
+
+188
+00:10:22.847 --> 00:10:26.997
+Add -a, split_goal_right,
+
+189
+00:10:26.927 --> 00:10:30.277
+and G2 is split before Alt-Ergo runs:
+
+190
+00:10:30.207 --> 00:10:32.597
+one part unknown, one valid.
+
+191
+00:10:34.500 --> 00:10:37.290
+Here is everything prove does, in order.
+
+192
+00:10:37.700 --> 00:10:40.970
+It reads the command line, then your configuration,
+
+193
+00:10:40.940 --> 00:10:42.570
+then loads any plugins.
+
+194
+00:10:42.900 --> 00:10:45.210
+It parses and type-checks your file.
+
+195
+00:10:45.620 --> 00:10:50.570
+A program's modules become theories, whose goals are its verification conditions.
+
+196
+00:10:50.900 --> 00:10:54.490
+It picks the selected goals, and makes each one a task.
+
+197
+00:10:54.740 --> 00:10:57.290
+It applies your transformations, in order.
+
+198
+00:10:57.700 --> 00:11:01.850
+With --sub-goal, it keeps only the subgoals from one line
+
+199
+00:11:01.780 --> 00:11:02.570
+of the file.
+
+200
+00:11:02.980 --> 00:11:07.170
+Then the driver translates each task into the prover's own language.
+
+201
+00:11:07.300 --> 00:11:11.770
+Finally the prover is called, and with --check-ce,
+
+202
+00:11:11.700 --> 00:11:14.010
+any counterexample is tested.
+
+203
+00:11:14.340 --> 00:11:18.090
+Give -D instead of -P,
+
+204
+00:11:18.020 --> 00:11:21.370
+and the translated task is printed instead of sent:
+
+205
+00:11:21.300 --> 00:11:24.010
+you see exactly what the prover would read.
+
+206
+00:11:23.940 --> 00:11:26.810
+The time limit is ten seconds by default;
+
+207
+00:11:26.980 --> 00:11:28.170
+zero turns it off.
+
+208
+00:11:28.667 --> 00:11:30.897
+A prover can answer eight ways.
+
+209
+00:11:31.307 --> 00:11:33.937
+Valid: proved in the given context.
+
+210
+00:11:34.267 --> 00:11:37.657
+Invalid: the prover knows it can't be proved.
+
+211
+00:11:37.787 --> 00:11:40.337
+Then six that mean no verdict.
+
+212
+00:11:40.427 --> 00:11:43.217
+Unknown: the prover stopped searching.
+
+213
+00:11:43.307 --> 00:11:47.297
+Timeout, OutOfMemory, and StepLimitExceeded:
+
+214
+00:11:47.227 --> 00:11:48.177
+it hit a limit.
+
+215
+00:11:48.507 --> 00:11:51.257
+Failure: the prover reported one.
+
+216
+00:11:51.307 --> 00:11:54.497
+And HighFailure: the call itself went wrong,
+
+217
+00:11:54.427 --> 00:11:56.417
+or the output matched nothing.
+
+218
+00:11:56.587 --> 00:12:00.017
+The thing to remember: unknown is not false.
+
+219
+00:12:00.187 --> 00:12:02.737
+Only Invalid says the goal is wrong.
+
+220
+00:12:03.233 --> 00:12:06.663
+Some provers can go further and return a model:
+
+221
+00:12:06.593 --> 00:12:09.503
+values for your variables that break the goal.
+
+222
+00:12:09.633 --> 00:12:12.103
+Why3 maps it back onto your source,
+
+223
+00:12:11.993 --> 00:12:13.783
+as a potential counterexample.
+
+224
+00:12:14.193 --> 00:12:18.103
+With --check-ce, it then runs the code,
+
+225
+00:12:18.113 --> 00:12:20.863
+checking assertions as it goes, to confirm it.
+
+226
+00:12:20.993 --> 00:12:25.463
+The result is one of these: the program really fails;
+
+227
+00:12:25.393 --> 00:12:28.103
+a contract is too weak to prove it;
+
+228
+00:12:28.033 --> 00:12:31.943
+one of the two; no good counterexample after all;
+
+229
+00:12:31.873 --> 00:12:35.543
+or the check couldn't finish, and the potential one is shown with
+
+230
+00:12:35.433 --> 00:12:36.343
+a warning.
+
+231
+00:12:38.233 --> 00:12:39.743
+So that's the loop.
+
+232
+00:12:39.833 --> 00:12:43.343
+Install Why3, and your provers separately.
+
+233
+00:12:43.513 --> 00:12:45.543
+Run why3 config.
+
+234
+00:12:45.673 --> 00:12:47.623
+Write goals in theories.
+
+235
+00:12:47.673 --> 00:12:51.343
+Prove them, in the graphical tool or with why3 prove.
+
+236
+00:12:51.753 --> 00:12:54.783
+Split what's too big, and fix what's false.
+
+237
+00:12:54.873 --> 00:12:57.983
+Let the session remember, and when your file changes,
+
+238
+00:12:57.913 --> 00:12:58.863
+replay.
+
+239
+00:12:58.953 --> 00:13:03.583
+And when a prover says unknown, remember it isn't saying no.
+
