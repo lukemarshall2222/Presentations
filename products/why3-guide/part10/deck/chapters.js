@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"When the prover needs a hand","t":0},{"name":"Using an equation","t":57.63},{"name":"Opening definitions","t":261.37},{"name":"Letting Why3 calculate","t":363.8},{"name":"Induction","t":472.67},{"name":"Cleaning the context","t":636.57},{"name":"What the drivers do for you","t":718.4},{"name":"Close","t":765.17}];
