@@ -1,0 +1,914 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.710
+Picture a microcontroller program with several jobs.
+
+2
+00:00:03.800 --> 00:00:06.910
+One reacts to bytes arriving on a serial port,
+
+3
+00:00:06.840 --> 00:00:09.710
+one keeps time, one blinks a light,
+
+4
+00:00:09.640 --> 00:00:12.910
+and one does background work when nothing else is waiting.
+
+5
+00:00:13.080 --> 00:00:17.550
+In RTIC, you don't write a scheduler and start threads.
+
+6
+00:00:17.880 --> 00:00:21.790
+You write one Rust module that declares the whole system:
+
+7
+00:00:21.720 --> 00:00:25.150
+every job, how urgent it is, what wakes it up,
+
+8
+00:00:25.080 --> 00:00:26.870
+and what data it owns.
+
+9
+00:00:27.000 --> 00:00:31.230
+The framework turns that one declaration into the running program.
+
+10
+00:00:31.733 --> 00:00:34.723
+We'll go through it in the order a program lives.
+
+11
+00:00:34.853 --> 00:00:37.363
+Set up a project and run examples.
+
+12
+00:00:37.493 --> 00:00:40.203
+Look at the app attribute that holds everything,
+
+13
+00:00:40.133 --> 00:00:41.723
+and at priorities.
+
+14
+00:00:41.813 --> 00:00:44.123
+Read one complete program.
+
+15
+00:00:44.053 --> 00:00:48.363
+Then follow a run: init sets up with interrupts off,
+
+16
+00:00:48.413 --> 00:00:52.603
+hardware tasks answer interrupts, and idle takes what's left.
+
+17
+00:00:52.493 --> 00:00:55.403
+We'll end with the smallest application there is,
+
+18
+00:00:55.333 --> 00:00:57.643
+and how big it really is.
+
+19
+00:00:59.533 --> 00:01:05.203
+To start from scratch, the recommended route is RTIC's defmt app template.
+
+20
+00:01:05.533 --> 00:01:09.363
+It gives you logging over RTT with the defmt crate,
+
+21
+00:01:09.293 --> 00:01:12.323
+so a running board can print to your computer cheaply,
+
+22
+00:01:12.293 --> 00:01:16.003
+and stack overflow protection with a tool called flip-link.
+
+23
+00:01:15.933 --> 00:01:19.283
+There are many community examples to borrow from too.
+
+24
+00:01:19.253 --> 00:01:22.563
+One caution: on the smallest Cortex-M cores,
+
+25
+00:01:22.573 --> 00:01:28.883
+ARMv6-M and ARMv8-M-base, check their hardware limits before you design.
+
+26
+00:01:29.367 --> 00:01:31.917
+The examples run without any hardware.
+
+27
+00:01:32.327 --> 00:01:39.037
+QEMU, an emulator, pretends to be a Cortex-M3 microcontroller on a board
+
+28
+00:01:38.967 --> 00:01:42.957
+called the lm3s6965.
+
+29
+00:01:42.887 --> 00:01:45.997
+One command builds an example and runs it there:
+
+30
+00:01:45.927 --> 00:01:50.637
+cargo xtask QEMU, with the name of the example.
+
+31
+00:01:51.047 --> 00:01:54.157
+Run it plain and you only learn that everything passed.
+
+32
+00:01:54.487 --> 00:01:57.997
+To see what the program printed, add the verbose flag.
+
+33
+00:01:58.500 --> 00:02:01.850
+With verbose on, the log is long:
+
+34
+00:02:01.820 --> 00:02:04.530
+build steps, commands, timings.
+
+35
+00:02:04.660 --> 00:02:07.210
+The program's own output is near the end,
+
+36
+00:02:07.220 --> 00:02:08.810
+after the word Stdout.
+
+37
+00:02:09.140 --> 00:02:12.970
+For this example it's three lines, one from each task,
+
+38
+00:02:12.940 --> 00:02:14.530
+each counter at one.
+
+39
+00:02:14.660 --> 00:02:16.970
+That's the program we'll read in a moment.
+
+40
+00:02:18.867 --> 00:02:24.617
+Every RTIC application is a Rust module marked with the app attribute.
+
+41
+00:02:24.947 --> 00:02:30.297
+It takes one required argument, device, which names a peripheral access crate:
+
+42
+00:02:30.227 --> 00:02:33.737
+a crate generated from the chip maker's description file by a tool
+
+43
+00:02:33.667 --> 00:02:39.097
+called svd2rust, with a type for every register on that chip.
+
+44
+00:02:39.507 --> 00:02:42.777
+The attribute expands into the program's entry point,
+
+45
+00:02:42.707 --> 00:02:45.817
+so you no longer mark a main function with the entry attribute
+
+46
+00:02:45.747 --> 00:02:47.417
+from cortex M R-T.
+
+47
+00:02:47.827 --> 00:02:50.137
+The module is the program.
+
+48
+00:02:50.633 --> 00:02:54.943
+Inside the module you declare resources, local and shared,
+
+49
+00:02:54.873 --> 00:02:56.463
+and the tasks that use them.
+
+50
+00:02:56.873 --> 00:02:59.903
+Init runs first, before any other task,
+
+51
+00:02:59.793 --> 00:03:02.383
+and returns the starting values of the resources.
+
+52
+00:03:02.793 --> 00:03:05.743
+Hardware tasks are bound to hardware interrupts.
+
+53
+00:03:06.073 --> 00:03:09.823
+Software tasks are run by small async executors,
+
+54
+00:03:09.753 --> 00:03:11.423
+one for each priority level.
+
+55
+00:03:11.753 --> 00:03:15.583
+Idle has the lowest priority; it can do background work,
+
+56
+00:03:15.513 --> 00:03:18.263
+or put the chip to sleep until something happens.
+
+57
+00:03:18.393 --> 00:03:23.343
+All tasks run preemptively by priority: a more urgent one interrupts a
+
+58
+00:03:23.273 --> 00:03:24.543
+less urgent one.
+
+59
+00:03:25.033 --> 00:03:27.903
+Because the whole system is declared up front,
+
+60
+00:03:27.913 --> 00:03:31.823
+RTIC analyses it when you compile.
+
+61
+00:03:32.153 --> 00:03:36.223
+It uses a scheduling discipline called the Stack Resource Policy,
+
+62
+00:03:36.153 --> 00:03:40.143
+which works only when every task and every shared resource is known
+
+63
+00:03:40.033 --> 00:03:41.103
+in advance.
+
+64
+00:03:41.193 --> 00:03:44.543
+The result: no data races, no deadlocks,
+
+65
+00:03:44.513 --> 00:03:47.503
+and all tasks on one shared stack.
+
+66
+00:03:47.553 --> 00:03:51.263
+Hardware tasks are scheduled by the interrupt hardware itself;
+
+67
+00:03:51.193 --> 00:03:55.103
+software tasks by executors generated for your application.
+
+68
+00:03:55.033 --> 00:03:58.383
+And the generated code is no bigger or slower than what you'd
+
+69
+00:03:58.353 --> 00:04:01.663
+write by hand: a zero-cost abstraction.
+
+70
+00:04:02.167 --> 00:04:07.677
+Priorities are numbers, set with priority equals N on a task,
+
+71
+00:04:07.607 --> 00:04:09.917
+and a higher number means more urgent.
+
+72
+00:04:10.247 --> 00:04:14.477
+A task at priority two preempts one at priority one:
+
+73
+00:04:14.407 --> 00:04:17.677
+it runs right away, and the lower one picks up where it
+
+74
+00:04:17.647 --> 00:04:18.957
+left off when it's done.
+
+75
+00:04:19.367 --> 00:04:23.277
+Leave the priority out and a software task gets zero,
+
+76
+00:04:23.167 --> 00:04:26.317
+the lowest; a hardware task gets one,
+
+77
+00:04:26.247 --> 00:04:29.517
+and asking for zero on a hardware task is an error at
+
+78
+00:04:29.447 --> 00:04:30.317
+build time.
+
+79
+00:04:30.647 --> 00:04:33.517
+The idle task always sits at zero.
+
+80
+00:04:35.400 --> 00:04:37.150
+Here is a complete program.
+
+81
+00:04:37.400 --> 00:04:40.670
+It names its device and two spare interrupts,
+
+82
+00:04:40.600 --> 00:04:46.030
+UART0 and UART1, as dispatchers for software tasks.
+
+83
+00:04:46.120 --> 00:04:50.030
+It declares no shared data, and three local resources:
+
+84
+00:04:49.960 --> 00:04:52.670
+three counters, each meant for a single task.
+
+85
+00:04:53.000 --> 00:04:56.670
+Init spawns two software tasks, foo and bar.
+
+86
+00:04:56.920 --> 00:04:59.870
+Then it returns the resources' starting values:
+
+87
+00:04:59.800 --> 00:05:03.630
+an empty shared struct, and all three counters at zero.
+
+88
+00:05:04.133 --> 00:05:07.323
+Each local is listed by exactly one task.
+
+89
+00:05:07.653 --> 00:05:11.603
+Foo asks for local_to_foo, with priority one,
+
+90
+00:05:11.573 --> 00:05:13.043
+and adds one to it.
+
+91
+00:05:13.173 --> 00:05:15.803
+Idle asks for local_to_idle.
+
+92
+00:05:16.213 --> 00:05:19.963
+Inside foo, the counter for bar simply isn't there:
+
+93
+00:05:19.893 --> 00:05:22.603
+the commented-out line would fail to compile,
+
+94
+00:05:22.533 --> 00:05:26.123
+with no field local_to_bar in foo's local resources.
+
+95
+00:05:26.453 --> 00:05:28.283
+The same holds the other way round.
+
+96
+00:05:28.533 --> 00:05:32.203
+Giving one local to two tasks is also a build error.
+
+97
+00:05:32.293 --> 00:05:35.403
+No lock is needed, because nobody else can reach it.
+
+98
+00:05:35.900 --> 00:05:36.770
+Now run it.
+
+99
+00:05:37.100 --> 00:05:40.850
+Init spawns foo and bar, but interrupts are off,
+
+100
+00:05:40.820 --> 00:05:42.130
+so nothing runs yet.
+
+101
+00:05:42.540 --> 00:05:46.530
+When init returns, the two priority-one tasks run,
+
+102
+00:05:46.500 --> 00:05:48.850
+each adding one to its own counter.
+
+103
+00:05:49.020 --> 00:05:52.290
+Only when nothing more urgent is waiting does idle run,
+
+104
+00:05:52.220 --> 00:05:57.010
+at priority zero: it bumps its own counter and exits the emulator.
+
+105
+00:05:57.180 --> 00:06:00.610
+Between foo and bar, both at priority one,
+
+106
+00:06:00.540 --> 00:06:03.570
+RTIC promises no order.
+
+107
+00:06:03.540 --> 00:06:06.050
+This run happened to print bar first.
+
+108
+00:06:07.967 --> 00:06:10.277
+Every application needs init.
+
+109
+00:06:10.367 --> 00:06:15.157
+Its signature is fixed: it takes init's context and returns the shared
+
+110
+00:06:15.087 --> 00:06:16.717
+and local resources.
+
+111
+00:06:16.847 --> 00:06:20.917
+After a reset, an optional pre-init hook runs first,
+
+112
+00:06:20.847 --> 00:06:24.637
+then RTIC's own setup, then init.
+
+113
+00:06:24.767 --> 00:06:27.197
+Init runs with interrupts disabled.
+
+114
+00:06:27.247 --> 00:06:31.317
+It has the processor to itself, and it gets a critical-section token,
+
+115
+00:06:31.247 --> 00:06:33.077
+cs, to prove it.
+
+116
+00:06:33.247 --> 00:06:36.277
+Only when init returns do interrupts come on,
+
+117
+00:06:36.167 --> 00:06:38.197
+and the rest of the system starts.
+
+118
+00:06:38.700 --> 00:06:41.330
+Init's context hands it the hardware.
+
+119
+00:06:41.500 --> 00:06:44.770
+Core holds the peripherals every Cortex-M has.
+
+120
+00:06:44.860 --> 00:06:47.650
+Device holds the ones specific to this chip,
+
+121
+00:06:47.580 --> 00:06:49.650
+from its peripheral access crate.
+
+122
+00:06:49.820 --> 00:06:53.090
+Locals declared on init live for the whole program,
+
+123
+00:06:53.020 --> 00:06:56.850
+a static lifetime, so they can be handed on to other tasks.
+
+124
+00:06:57.020 --> 00:07:00.610
+Device is there because the peripherals argument defaults to true.
+
+125
+00:07:00.940 --> 00:07:04.610
+Set it to false for an ultra-slim application that doesn't need it.
+
+126
+00:07:04.780 --> 00:07:07.650
+This example prints init, and exits.
+
+127
+00:07:09.567 --> 00:07:10.997
+Idle is optional.
+
+128
+00:07:11.327 --> 00:07:14.277
+It runs after init, with interrupts on,
+
+129
+00:07:14.207 --> 00:07:18.437
+at priority zero, so it gets the processor whenever no other task
+
+130
+00:07:18.367 --> 00:07:19.357
+is waiting.
+
+131
+00:07:19.487 --> 00:07:22.597
+If you write it, its signature ends in an arrow and an
+
+132
+00:07:22.527 --> 00:07:25.957
+exclamation mark: it returns never.
+
+133
+00:07:26.127 --> 00:07:29.317
+Like init's, its locals live for the whole program.
+
+134
+00:07:29.647 --> 00:07:33.717
+This example prints init, then idle, and then loops forever,
+
+135
+00:07:33.647 --> 00:07:34.837
+doing nothing.
+
+136
+00:07:35.333 --> 00:07:38.203
+That empty loop keeps the processor busy,
+
+137
+00:07:38.133 --> 00:07:39.723
+burning power for nothing.
+
+138
+00:07:40.053 --> 00:07:42.643
+A common improvement takes two lines.
+
+139
+00:07:42.773 --> 00:07:46.283
+In init, set the Arm sleep-on-exit bit,
+
+140
+00:07:46.213 --> 00:07:48.763
+so the chip goes back to sleep as soon as it finishes
+
+141
+00:07:48.813 --> 00:07:49.883
+handling an interrupt.
+
+142
+00:07:50.213 --> 00:07:54.683
+In idle's loop, replace the no-op with WFI,
+
+143
+00:07:54.613 --> 00:07:56.083
+wait for interrupt.
+
+144
+00:07:56.213 --> 00:07:59.083
+Now the processor sleeps until something happens,
+
+145
+00:07:59.013 --> 00:08:01.083
+deals with it, and sleeps again.
+
+146
+00:08:01.600 --> 00:08:02.710
+One caution.
+
+147
+00:08:03.120 --> 00:08:06.310
+On some chips, unless they're configured otherwise,
+
+148
+00:08:06.240 --> 00:08:09.790
+the debug unit switches off while the processor sleeps.
+
+149
+00:08:09.920 --> 00:08:13.350
+A debugger attached to a sleeping chip can lose its connection.
+
+150
+00:08:13.760 --> 00:08:17.190
+That depends on the hardware, not on RTIC,
+
+151
+00:08:17.120 --> 00:08:20.870
+so check your chip's manual before you rely on debugging a sleeping
+
+152
+00:08:20.800 --> 00:08:21.510
+board.
+
+153
+00:08:22.000 --> 00:08:23.350
+And one restriction.
+
+154
+00:08:23.280 --> 00:08:27.350
+Software tasks can also run at priority zero,
+
+155
+00:08:27.280 --> 00:08:29.350
+for background work with no deadline.
+
+156
+00:08:29.680 --> 00:08:32.470
+But idle can't be used together with them.
+
+157
+00:08:32.640 --> 00:08:36.790
+Idle runs at zero as an ordinary function that never returns,
+
+158
+00:08:36.720 --> 00:08:41.470
+so the executor for priority-zero software tasks would never get its turn.
+
+159
+00:08:41.680 --> 00:08:46.630
+You choose: an idle loop, or async background tasks at zero.
+
+160
+00:08:48.533 --> 00:08:53.163
+At its core, RTIC uses the interrupt controller,
+
+161
+00:08:53.093 --> 00:08:56.603
+on Cortex-M the Nested Vectored Interrupt Controller,
+
+162
+00:08:56.493 --> 00:08:57.963
+to start tasks.
+
+163
+00:08:58.053 --> 00:09:02.843
+Every task except init, idle and a hidden pre-init runs as an
+
+164
+00:09:02.773 --> 00:09:03.803
+interrupt handler.
+
+165
+00:09:04.053 --> 00:09:06.123
+To bind a task to an interrupt,
+
+166
+00:09:06.053 --> 00:09:10.043
+give its task attribute binds equals the interrupt's name.
+
+167
+00:09:10.133 --> 00:09:13.403
+That task becomes the handler for that interrupt's vector.
+
+168
+00:09:13.493 --> 00:09:16.443
+Tasks bound this way are hardware tasks:
+
+169
+00:09:16.373 --> 00:09:18.923
+they start in response to a hardware event.
+
+170
+00:09:19.433 --> 00:09:24.063
+Interrupt names come from the peripheral access crate or the hardware abstraction
+
+171
+00:09:23.993 --> 00:09:25.103
+layer for your chip.
+
+172
+00:09:25.433 --> 00:09:28.223
+A name that doesn't exist is a compile error.
+
+173
+00:09:28.713 --> 00:09:32.063
+Any free interrupt should work, with two cautions.
+
+174
+00:09:32.473 --> 00:09:37.743
+Some devices fix the priority of particular interrupts outside your code's control,
+
+175
+00:09:37.673 --> 00:09:40.223
+as Nordic's nRF SoftDevice does.
+
+176
+00:09:40.553 --> 00:09:45.263
+And RTIC doesn't know which vectors the hardware uses internally,
+
+177
+00:09:45.193 --> 00:09:47.023
+so stay clear of those.
+
+178
+00:09:47.533 --> 00:09:48.883
+Here's a whole example.
+
+179
+00:09:49.293 --> 00:09:53.763
+Init pends UART0, marking it as waiting,
+
+180
+00:09:53.693 --> 00:09:55.403
+and then prints init.
+
+181
+00:09:55.533 --> 00:09:59.923
+The comment says what happens next: the handler won't run until after
+
+182
+00:09:59.933 --> 00:10:03.083
+init returns, because interrupts are disabled.
+
+183
+00:10:03.213 --> 00:10:08.243
+Idle prints idle, then pends UART0 again by hand,
+
+184
+00:10:08.173 --> 00:10:10.123
+which some back ends let you do.
+
+185
+00:10:10.253 --> 00:10:15.043
+The task, bound to UART0, keeps a local counter starting at
+
+186
+00:10:14.973 --> 00:10:15.803
+zero.
+
+187
+00:10:15.933 --> 00:10:19.763
+Each run adds one and prints how many times it's been called.
+
+188
+00:10:20.267 --> 00:10:24.977
+Before the answer: init pends UART0,
+
+189
+00:10:24.947 --> 00:10:26.097
+then prints.
+
+190
+00:10:26.267 --> 00:10:30.457
+Idle prints, then pends UART0 again.
+
+191
+00:10:30.587 --> 00:10:33.057
+In what order do the four lines come out?
+
+192
+00:10:36.933 --> 00:10:41.643
+Init first: its pend is held while interrupts are off.
+
+193
+00:10:41.573 --> 00:10:45.563
+As soon as init returns, the waiting handler runs:
+
+194
+00:10:45.493 --> 00:10:48.723
+UART0 called one time.
+
+195
+00:10:48.613 --> 00:10:51.443
+Then idle runs and prints idle.
+
+196
+00:10:51.333 --> 00:10:54.403
+Then idle pends again, and the hardware task,
+
+197
+00:10:54.293 --> 00:10:58.523
+at its default priority of one, preempts idle at once:
+
+198
+00:10:58.453 --> 00:11:01.483
+UART0 called two times.
+
+199
+00:11:01.967 --> 00:11:04.277
+Put the run on one line of time.
+
+200
+00:11:04.447 --> 00:11:09.797
+While init runs, interrupts are masked: the pend sets the waiting flag,
+
+201
+00:11:09.727 --> 00:11:11.397
+and nothing else happens.
+
+202
+00:11:11.567 --> 00:11:14.837
+The moment init returns, interrupts come on,
+
+203
+00:11:14.727 --> 00:11:17.917
+and the waiting handler runs before anything else.
+
+204
+00:11:18.207 --> 00:11:20.437
+Idle starts at priority zero.
+
+205
+00:11:20.767 --> 00:11:24.757
+When it pends UART0, the handler's priority,
+
+206
+00:11:24.687 --> 00:11:29.317
+one, beats idle's zero, so it runs at once and idle continues
+
+207
+00:11:29.247 --> 00:11:30.357
+afterwards.
+
+208
+00:11:30.687 --> 00:11:34.357
+Masking during init, and preemption by priority:
+
+209
+00:11:34.287 --> 00:11:36.597
+those two rules decide the order.
+
+210
+00:11:38.500 --> 00:11:42.650
+Here's the smallest RTIC application there is:
+
+211
+00:11:42.540 --> 00:11:45.450
+an app with no resources and only init,
+
+212
+00:11:45.420 --> 00:11:48.730
+which exits straight away, plus a panic handler.
+
+213
+00:11:48.900 --> 00:11:52.490
+RTIC itself allocates no memory at run time,
+
+214
+00:11:52.420 --> 00:11:55.850
+so how much RAM you need depends only on your application.
+
+215
+00:11:55.740 --> 00:11:59.210
+And the size tool reports 604 bytes of code,
+
+216
+00:11:59.140 --> 00:12:02.810
+no initialised data, and four bytes of zeroed data:
+
+217
+00:12:02.740 --> 00:12:04.490
+608 in all.
+
+218
+00:12:04.420 --> 00:12:08.570
+That's under a kilobyte of flash, interrupt vector table included.
+
+219
+00:12:10.467 --> 00:12:13.897
+So that's an RTIC application.
+
+220
+00:12:14.307 --> 00:12:17.337
+One module declares it all: a device,
+
+221
+00:12:17.227 --> 00:12:20.857
+the tasks and their priorities, the interrupts they answer,
+
+222
+00:12:20.787 --> 00:12:22.617
+and the data each one owns.
+
+223
+00:12:23.027 --> 00:12:25.337
+Init sets up with interrupts off.
+
+224
+00:12:25.587 --> 00:12:28.537
+Hardware tasks answer interrupts by priority.
+
+225
+00:12:28.867 --> 00:12:31.337
+Idle takes what's left, or sleeps.
+
+226
+00:12:31.587 --> 00:12:34.697
+And mistakes like reaching for another task's data,
+
+227
+00:12:34.627 --> 00:12:37.257
+or binding an interrupt that doesn't exist,
+
+228
+00:12:37.187 --> 00:12:40.057
+are caught before the program ever runs.
+

@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"Setting up","t":57.93},{"name":"The app attribute","t":137.27},{"name":"A first full program","t":273.8},{"name":"init","t":366.37},{"name":"idle","t":427.97},{"name":"Hardware tasks","t":526.93},{"name":"The smallest application","t":696.9},{"name":"Close","t":728.87}];

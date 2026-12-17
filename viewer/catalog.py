@@ -610,6 +610,8 @@ CATEGORIES: list[Category] = [
         [
             Chapter("part1", "Model", "How the hardware schedules",
                     [V("the-interrupt-controller-schedules", "The Interrupt Controller Schedules", "Kernel or no kernel, resource and system ceilings, the Stack Resource Policy matched to the NVIC's own rules, BASEPRI, nested locks, one stack, and where async fits (rendered video)", "rtic-guide/part1")]),
+            Chapter("part2", "App", "The app module, init, idle and hardware tasks",
+                    [V("one-module-whole-system", "One Module, Whole System", "Starting a project, the app attribute and module, init with interrupts disabled, idle and sleeping, hardware tasks bound to interrupts with one app's output worked out, and the smallest complete app (rendered video)", "rtic-guide/part2")]),
             Chapter("part3", "Tasks", "Software tasks and dispatchers",
                     [V("spawn-and-await", "Spawn and Await", "Async software tasks, the spare interrupts that dispatch them, spawn and when it says no, arguments, tasks that never end, priority zero, and tasks spawned from their own executor (rendered video)", "rtic-guide/part3")]),
             # rtic: end
