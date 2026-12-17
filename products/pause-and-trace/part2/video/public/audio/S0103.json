@@ -1,0 +1,563 @@
+{
+ "id": "S0103",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "8793818d8d63720a",
+ "duration": 38.96,
+ "cues": {
+  "safety": 0,
+  "checking": 5.52,
+  "rules": 7.68,
+  "leaves": 19.92,
+  "up": 21.6,
+  "gt": 26.08,
+  "branches": 29.08,
+  "tags": 34.4
+ },
+ "gaps": [],
+ "text": "Type safety: in no run does an operation get operands of the wrong type. Type checking guarantees it. Each operation has a rule: plus takes two ints and gives an int; a function from A to B, applied to an A, gives a B; both branches of an if must agree. The checker types the leaves, then works up the syntax tree, applying each rule to the types below. x greater than zero is a bool, fine, but the branches are an int and a string, so the program is rejected before it runs. A dynamic checker does the same at run time, on tags the values carry.",
+ "script": "Type safety: in no run does an operation get operands of the wrong type. Type checking guarantees it. Each operation has a rule: plus takes two ints and gives an int; a function from A to B, applied to an A, gives a B; both branches of an if must agree. The checker types the leaves, then works up the syntax tree, applying each rule to the types below. x greater than zero is a bool, fine, but the branches are an int and a string, so the program is rejected before it runs. A dynamic checker does the same at run time, on tags the values carry.",
+ "words": [
+  {
+   "w": "Type",
+   "s": 0,
+   "e": 0.32
+  },
+  {
+   "w": "safety:",
+   "s": 0.4,
+   "e": 0.88
+  },
+  {
+   "w": "in",
+   "s": 1.44,
+   "e": 1.52
+  },
+  {
+   "w": "no",
+   "s": 1.6,
+   "e": 1.76
+  },
+  {
+   "w": "run",
+   "s": 1.92,
+   "e": 2.16
+  },
+  {
+   "w": "does",
+   "s": 2.24,
+   "e": 2.4
+  },
+  {
+   "w": "an",
+   "s": 2.44,
+   "e": 2.48
+  },
+  {
+   "w": "operation",
+   "s": 2.56,
+   "e": 3.12
+  },
+  {
+   "w": "get",
+   "s": 3.2,
+   "e": 3.36
+  },
+  {
+   "w": "operands",
+   "s": 3.44,
+   "e": 4
+  },
+  {
+   "w": "of",
+   "s": 4.04,
+   "e": 4.08
+  },
+  {
+   "w": "the",
+   "s": 4.16,
+   "e": 4.24
+  },
+  {
+   "w": "wrong",
+   "s": 4.32,
+   "e": 4.56
+  },
+  {
+   "w": "type.",
+   "s": 4.64,
+   "e": 5.04
+  },
+  {
+   "w": "Type",
+   "s": 5.52,
+   "e": 5.68
+  },
+  {
+   "w": "checking",
+   "s": 5.76,
+   "e": 6.16
+  },
+  {
+   "w": "guarantees",
+   "s": 6.24,
+   "e": 6.8
+  },
+  {
+   "w": "it.",
+   "s": 6.88,
+   "e": 7.36
+  },
+  {
+   "w": "Each",
+   "s": 7.68,
+   "e": 7.84
+  },
+  {
+   "w": "operation",
+   "s": 7.92,
+   "e": 8.48
+  },
+  {
+   "w": "has",
+   "s": 8.56,
+   "e": 8.64
+  },
+  {
+   "w": "a",
+   "s": 8.72,
+   "e": 8.76
+  },
+  {
+   "w": "rule:",
+   "s": 8.8,
+   "e": 9.6
+  },
+  {
+   "w": "plus",
+   "s": 9.8,
+   "e": 10
+  },
+  {
+   "w": "takes",
+   "s": 10.16,
+   "e": 10.4
+  },
+  {
+   "w": "two",
+   "s": 10.48,
+   "e": 10.64
+  },
+  {
+   "w": "ints",
+   "s": 10.72,
+   "e": 11.04
+  },
+  {
+   "w": "and",
+   "s": 11.2,
+   "e": 11.36
+  },
+  {
+   "w": "gives",
+   "s": 11.44,
+   "e": 11.6
+  },
+  {
+   "w": "an",
+   "s": 11.68,
+   "e": 11.76
+  },
+  {
+   "w": "int;",
+   "s": 11.84,
+   "e": 12.56
+  },
+  {
+   "w": "a",
+   "s": 12.64,
+   "e": 12.72
+  },
+  {
+   "w": "function",
+   "s": 12.8,
+   "e": 13.2
+  },
+  {
+   "w": "from",
+   "s": 13.28,
+   "e": 13.44
+  },
+  {
+   "w": "A",
+   "s": 13.6,
+   "e": 13.68
+  },
+  {
+   "w": "to",
+   "s": 13.76,
+   "e": 13.84
+  },
+  {
+   "w": "B,",
+   "s": 13.92,
+   "e": 14.4
+  },
+  {
+   "w": "applied",
+   "s": 14.48,
+   "e": 14.8
+  },
+  {
+   "w": "to",
+   "s": 14.88,
+   "e": 14.96
+  },
+  {
+   "w": "an",
+   "s": 15.04,
+   "e": 15.12
+  },
+  {
+   "w": "A,",
+   "s": 15.2,
+   "e": 15.64
+  },
+  {
+   "w": "gives",
+   "s": 15.76,
+   "e": 15.92
+  },
+  {
+   "w": "a",
+   "s": 16,
+   "e": 16.04
+  },
+  {
+   "w": "B;",
+   "s": 16.08,
+   "e": 16.88
+  },
+  {
+   "w": "both",
+   "s": 16.96,
+   "e": 17.2
+  },
+  {
+   "w": "branches",
+   "s": 17.28,
+   "e": 17.68
+  },
+  {
+   "w": "of",
+   "s": 17.72,
+   "e": 17.76
+  },
+  {
+   "w": "an",
+   "s": 17.84,
+   "e": 17.92
+  },
+  {
+   "w": "if",
+   "s": 18,
+   "e": 18.4
+  },
+  {
+   "w": "must",
+   "s": 18.56,
+   "e": 18.8
+  },
+  {
+   "w": "agree.",
+   "s": 19.04,
+   "e": 19.6
+  },
+  {
+   "w": "The",
+   "s": 19.92,
+   "e": 20
+  },
+  {
+   "w": "checker",
+   "s": 20.08,
+   "e": 20.4
+  },
+  {
+   "w": "types",
+   "s": 20.56,
+   "e": 20.72
+  },
+  {
+   "w": "the",
+   "s": 20.8,
+   "e": 20.84
+  },
+  {
+   "w": "leaves,",
+   "s": 20.88,
+   "e": 21.52
+  },
+  {
+   "w": "then",
+   "s": 21.6,
+   "e": 21.76
+  },
+  {
+   "w": "works",
+   "s": 21.84,
+   "e": 22.08
+  },
+  {
+   "w": "up",
+   "s": 22.16,
+   "e": 22.24
+  },
+  {
+   "w": "the",
+   "s": 22.28,
+   "e": 22.32
+  },
+  {
+   "w": "syntax",
+   "s": 22.4,
+   "e": 22.88
+  },
+  {
+   "w": "tree,",
+   "s": 22.96,
+   "e": 23.36
+  },
+  {
+   "w": "applying",
+   "s": 23.44,
+   "e": 23.84
+  },
+  {
+   "w": "each",
+   "s": 23.96,
+   "e": 24.08
+  },
+  {
+   "w": "rule",
+   "s": 24.16,
+   "e": 24.4
+  },
+  {
+   "w": "to",
+   "s": 24.44,
+   "e": 24.48
+  },
+  {
+   "w": "the",
+   "s": 24.56,
+   "e": 24.6
+  },
+  {
+   "w": "types",
+   "s": 24.64,
+   "e": 24.96
+  },
+  {
+   "w": "below.",
+   "s": 25.04,
+   "e": 25.52
+  },
+  {
+   "w": "x",
+   "s": 26.08,
+   "e": 26.32
+  },
+  {
+   "w": "greater",
+   "s": 26.4,
+   "e": 26.64
+  },
+  {
+   "w": "than",
+   "s": 26.72,
+   "e": 26.8
+  },
+  {
+   "w": "zero",
+   "s": 26.88,
+   "e": 27.28
+  },
+  {
+   "w": "is",
+   "s": 27.36,
+   "e": 27.44
+  },
+  {
+   "w": "a",
+   "s": 27.52,
+   "e": 27.56
+  },
+  {
+   "w": "bool,",
+   "s": 27.6,
+   "e": 28.16
+  },
+  {
+   "w": "fine,",
+   "s": 28.36,
+   "e": 28.88
+  },
+  {
+   "w": "but",
+   "s": 28.96,
+   "e": 29.04
+  },
+  {
+   "w": "the",
+   "s": 29.08,
+   "e": 29.12
+  },
+  {
+   "w": "branches",
+   "s": 29.2,
+   "e": 29.76
+  },
+  {
+   "w": "are",
+   "s": 29.84,
+   "e": 29.92
+  },
+  {
+   "w": "an",
+   "s": 30,
+   "e": 30.08
+  },
+  {
+   "w": "int",
+   "s": 30.16,
+   "e": 30.4
+  },
+  {
+   "w": "and",
+   "s": 30.48,
+   "e": 30.56
+  },
+  {
+   "w": "a",
+   "s": 30.6,
+   "e": 30.64
+  },
+  {
+   "w": "string,",
+   "s": 30.72,
+   "e": 31.44
+  },
+  {
+   "w": "so",
+   "s": 31.52,
+   "e": 31.6
+  },
+  {
+   "w": "the",
+   "s": 31.64,
+   "e": 31.68
+  },
+  {
+   "w": "program",
+   "s": 31.76,
+   "e": 32.16
+  },
+  {
+   "w": "is",
+   "s": 32.2,
+   "e": 32.24
+  },
+  {
+   "w": "rejected",
+   "s": 32.32,
+   "e": 32.88
+  },
+  {
+   "w": "before",
+   "s": 32.96,
+   "e": 33.2
+  },
+  {
+   "w": "it",
+   "s": 33.28,
+   "e": 33.36
+  },
+  {
+   "w": "runs.",
+   "s": 33.44,
+   "e": 34.12
+  },
+  {
+   "w": "A",
+   "s": 34.4,
+   "e": 34.48
+  },
+  {
+   "w": "dynamic",
+   "s": 34.72,
+   "e": 34.96
+  },
+  {
+   "w": "checker",
+   "s": 35.04,
+   "e": 35.36
+  },
+  {
+   "w": "does",
+   "s": 35.44,
+   "e": 35.6
+  },
+  {
+   "w": "the",
+   "s": 35.68,
+   "e": 35.76
+  },
+  {
+   "w": "same",
+   "s": 35.88,
+   "e": 36
+  },
+  {
+   "w": "at",
+   "s": 36.08,
+   "e": 36.16
+  },
+  {
+   "w": "run",
+   "s": 36.24,
+   "e": 36.4
+  },
+  {
+   "w": "time,",
+   "s": 36.48,
+   "e": 37.04
+  },
+  {
+   "w": "on",
+   "s": 37.12,
+   "e": 37.2
+  },
+  {
+   "w": "tags",
+   "s": 37.28,
+   "e": 37.68
+  },
+  {
+   "w": "the",
+   "s": 37.72,
+   "e": 37.76
+  },
+  {
+   "w": "values",
+   "s": 37.84,
+   "e": 38.24
+  },
+  {
+   "w": "carry.",
+   "s": 38.44,
+   "e": 38.96
+  }
+ ]
+}

@@ -1,0 +1,509 @@
+{
+ "id": "S0802",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "75da802156020195",
+ "duration": 34.96,
+ "cues": {
+  "t1": 1.52,
+  "hand": 8,
+  "ret": 22.48,
+  "pred": 28.72
+ },
+ "gaps": [],
+ "text": "Follow it through. Init spawns task one, at priority one. Task one prints hello from task one, then hands task two a value of a type that's neither Send nor Sync, meaning it may neither move to nor be shared with another thread. It goes through the local spawner. Task two is at the same priority, so it doesn't interrupt. It waits until task one returns, and then it prints hello from task two and ends the run. No output is printed for this program, so take this as the order the rules predict, not a recorded run.",
+ "script": "Follow it through. Init spawns task one, at priority one. Task one prints hello from task one, then hands task two a value of a type that's neither Send nor Sync, meaning it may neither move to nor be shared with another thread. It goes through the local spawner. Task two is at the same priority, so it doesn't interrupt. It waits until task one returns, and then it prints hello from task two and ends the run. No output is printed for this program, so take this as the order the rules predict, not a recorded run.",
+ "words": [
+  {
+   "w": "Follow",
+   "s": 0,
+   "e": 0.32
+  },
+  {
+   "w": "it",
+   "s": 0.4,
+   "e": 0.48
+  },
+  {
+   "w": "through.",
+   "s": 0.56,
+   "e": 1.24
+  },
+  {
+   "w": "Init",
+   "s": 1.52,
+   "e": 1.92
+  },
+  {
+   "w": "spawns",
+   "s": 2,
+   "e": 2.4
+  },
+  {
+   "w": "task",
+   "s": 2.48,
+   "e": 2.8
+  },
+  {
+   "w": "one,",
+   "s": 2.96,
+   "e": 3.44
+  },
+  {
+   "w": "at",
+   "s": 3.52,
+   "e": 3.6
+  },
+  {
+   "w": "priority",
+   "s": 3.68,
+   "e": 4.16
+  },
+  {
+   "w": "one.",
+   "s": 4.24,
+   "e": 4.56
+  },
+  {
+   "w": "Task",
+   "s": 5.04,
+   "e": 5.36
+  },
+  {
+   "w": "one",
+   "s": 5.44,
+   "e": 5.68
+  },
+  {
+   "w": "prints",
+   "s": 5.76,
+   "e": 6.08
+  },
+  {
+   "w": "hello",
+   "s": 6.24,
+   "e": 6.72
+  },
+  {
+   "w": "from",
+   "s": 6.8,
+   "e": 6.96
+  },
+  {
+   "w": "task",
+   "s": 7.04,
+   "e": 7.36
+  },
+  {
+   "w": "one,",
+   "s": 7.44,
+   "e": 7.92
+  },
+  {
+   "w": "then",
+   "s": 8,
+   "e": 8.16
+  },
+  {
+   "w": "hands",
+   "s": 8.24,
+   "e": 8.56
+  },
+  {
+   "w": "task",
+   "s": 8.64,
+   "e": 8.96
+  },
+  {
+   "w": "two",
+   "s": 9.04,
+   "e": 9.36
+  },
+  {
+   "w": "a",
+   "s": 9.52,
+   "e": 9.6
+  },
+  {
+   "w": "value",
+   "s": 9.68,
+   "e": 10
+  },
+  {
+   "w": "of",
+   "s": 10.04,
+   "e": 10.08
+  },
+  {
+   "w": "a",
+   "s": 10.16,
+   "e": 10.2
+  },
+  {
+   "w": "type",
+   "s": 10.24,
+   "e": 10.56
+  },
+  {
+   "w": "that's",
+   "s": 10.64,
+   "e": 10.8
+  },
+  {
+   "w": "neither",
+   "s": 10.84,
+   "e": 11.12
+  },
+  {
+   "w": "Send",
+   "s": 11.2,
+   "e": 11.6
+  },
+  {
+   "w": "nor",
+   "s": 11.76,
+   "e": 11.92
+  },
+  {
+   "w": "Sync,",
+   "s": 12.08,
+   "e": 12.72
+  },
+  {
+   "w": "meaning",
+   "s": 12.8,
+   "e": 13.04
+  },
+  {
+   "w": "it",
+   "s": 13.12,
+   "e": 13.2
+  },
+  {
+   "w": "may",
+   "s": 13.28,
+   "e": 13.36
+  },
+  {
+   "w": "neither",
+   "s": 13.44,
+   "e": 13.68
+  },
+  {
+   "w": "move",
+   "s": 13.76,
+   "e": 14
+  },
+  {
+   "w": "to",
+   "s": 14.08,
+   "e": 14.32
+  },
+  {
+   "w": "nor",
+   "s": 14.56,
+   "e": 14.72
+  },
+  {
+   "w": "be",
+   "s": 14.8,
+   "e": 14.88
+  },
+  {
+   "w": "shared",
+   "s": 14.96,
+   "e": 15.28
+  },
+  {
+   "w": "with",
+   "s": 15.36,
+   "e": 15.44
+  },
+  {
+   "w": "another",
+   "s": 15.6,
+   "e": 15.76
+  },
+  {
+   "w": "thread.",
+   "s": 15.84,
+   "e": 16.48
+  },
+  {
+   "w": "It",
+   "s": 16.72,
+   "e": 16.8
+  },
+  {
+   "w": "goes",
+   "s": 16.88,
+   "e": 17.12
+  },
+  {
+   "w": "through",
+   "s": 17.24,
+   "e": 17.36
+  },
+  {
+   "w": "the",
+   "s": 17.4,
+   "e": 17.44
+  },
+  {
+   "w": "local",
+   "s": 17.52,
+   "e": 17.84
+  },
+  {
+   "w": "spawner.",
+   "s": 17.92,
+   "e": 18.64
+  },
+  {
+   "w": "Task",
+   "s": 18.88,
+   "e": 19.2
+  },
+  {
+   "w": "two",
+   "s": 19.28,
+   "e": 19.44
+  },
+  {
+   "w": "is",
+   "s": 19.52,
+   "e": 19.6
+  },
+  {
+   "w": "at",
+   "s": 19.64,
+   "e": 19.68
+  },
+  {
+   "w": "the",
+   "s": 19.76,
+   "e": 19.84
+  },
+  {
+   "w": "same",
+   "s": 19.92,
+   "e": 20.08
+  },
+  {
+   "w": "priority,",
+   "s": 20.16,
+   "e": 20.88
+  },
+  {
+   "w": "so",
+   "s": 20.96,
+   "e": 21.04
+  },
+  {
+   "w": "it",
+   "s": 21.08,
+   "e": 21.12
+  },
+  {
+   "w": "doesn't",
+   "s": 21.2,
+   "e": 21.44
+  },
+  {
+   "w": "interrupt.",
+   "s": 21.72,
+   "e": 22.08
+  },
+  {
+   "w": "It",
+   "s": 22.48,
+   "e": 22.64
+  },
+  {
+   "w": "waits",
+   "s": 22.68,
+   "e": 22.88
+  },
+  {
+   "w": "until",
+   "s": 22.96,
+   "e": 23.2
+  },
+  {
+   "w": "task",
+   "s": 23.28,
+   "e": 23.6
+  },
+  {
+   "w": "one",
+   "s": 23.68,
+   "e": 23.84
+  },
+  {
+   "w": "returns,",
+   "s": 24.16,
+   "e": 24.72
+  },
+  {
+   "w": "and",
+   "s": 24.8,
+   "e": 24.88
+  },
+  {
+   "w": "then",
+   "s": 24.96,
+   "e": 25.04
+  },
+  {
+   "w": "it",
+   "s": 25.08,
+   "e": 25.12
+  },
+  {
+   "w": "prints",
+   "s": 25.2,
+   "e": 25.52
+  },
+  {
+   "w": "hello",
+   "s": 25.68,
+   "e": 26.08
+  },
+  {
+   "w": "from",
+   "s": 26.16,
+   "e": 26.24
+  },
+  {
+   "w": "task",
+   "s": 26.4,
+   "e": 26.64
+  },
+  {
+   "w": "two",
+   "s": 26.72,
+   "e": 27.04
+  },
+  {
+   "w": "and",
+   "s": 27.28,
+   "e": 27.36
+  },
+  {
+   "w": "ends",
+   "s": 27.44,
+   "e": 27.68
+  },
+  {
+   "w": "the",
+   "s": 27.76,
+   "e": 27.8
+  },
+  {
+   "w": "run.",
+   "s": 27.84,
+   "e": 28.44
+  },
+  {
+   "w": "No",
+   "s": 28.72,
+   "e": 28.88
+  },
+  {
+   "w": "output",
+   "s": 29.04,
+   "e": 29.2
+  },
+  {
+   "w": "is",
+   "s": 29.28,
+   "e": 29.36
+  },
+  {
+   "w": "printed",
+   "s": 29.44,
+   "e": 29.76
+  },
+  {
+   "w": "for",
+   "s": 29.8,
+   "e": 29.84
+  },
+  {
+   "w": "this",
+   "s": 29.92,
+   "e": 30
+  },
+  {
+   "w": "program,",
+   "s": 30.16,
+   "e": 30.8
+  },
+  {
+   "w": "so",
+   "s": 30.88,
+   "e": 31.04
+  },
+  {
+   "w": "take",
+   "s": 31.2,
+   "e": 31.44
+  },
+  {
+   "w": "this",
+   "s": 31.56,
+   "e": 31.68
+  },
+  {
+   "w": "as",
+   "s": 31.72,
+   "e": 31.76
+  },
+  {
+   "w": "the",
+   "s": 31.84,
+   "e": 31.92
+  },
+  {
+   "w": "order",
+   "s": 32,
+   "e": 32.24
+  },
+  {
+   "w": "the",
+   "s": 32.28,
+   "e": 32.32
+  },
+  {
+   "w": "rules",
+   "s": 32.48,
+   "e": 32.72
+  },
+  {
+   "w": "predict,",
+   "s": 32.8,
+   "e": 33.52
+  },
+  {
+   "w": "not",
+   "s": 33.6,
+   "e": 33.76
+  },
+  {
+   "w": "a",
+   "s": 33.787,
+   "e": 33.813
+  },
+  {
+   "w": "recorded",
+   "s": 33.84,
+   "e": 34.32
+  },
+  {
+   "w": "run.",
+   "s": 34.4,
+   "e": 34.96
+  }
+ ]
+}

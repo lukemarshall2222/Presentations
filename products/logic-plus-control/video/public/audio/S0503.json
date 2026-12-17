@@ -1,0 +1,594 @@
+{
+ "id": "S0503",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "ebed4c630cce3c7c",
+ "duration": 45.04,
+ "cues": {
+  "thread": 0,
+  "dead": 17.76,
+  "second": 30.32,
+  "visit": 34.32
+ },
+ "gaps": [],
+ "text": "The goals form a search tree: a child for each rule that applies, in rule order, explored depth first, left to right, with a yes at every empty goal. Ask for an L with suffix b that is a prefix of a b c. Both append rules apply. The first binds L to b, and leads to an append of b onto something, giving a b c. B isn't a: no rule applies. Backtrack to the nearest goal with an untried rule. The second rule leads to yes: L is a b. As a procedure: visit a goal; if it's empty, succeed; otherwise visit each new goal in rule order, then return. Backtracking is returning.",
+ "script": "The goals form a search tree: a child for each rule that applies, in rule order, explored depth first, left to right, with a yes at every empty goal. Ask for an L with suffix b that is a prefix of a b c. Both append rules apply. The first binds L to b, and leads to an append of b onto something, giving a b c. B isn't a: no rule applies. Backtrack to the nearest goal with an untried rule. The second rule leads to yes: L is a b. As a procedure: visit a goal; if it's empty, succeed; otherwise visit each new goal in rule order, then return. Backtracking is returning.",
+ "words": [
+  {
+   "w": "The",
+   "s": 0,
+   "e": 0.08
+  },
+  {
+   "w": "goals",
+   "s": 0.16,
+   "e": 0.56
+  },
+  {
+   "w": "form",
+   "s": 0.64,
+   "e": 0.8
+  },
+  {
+   "w": "a",
+   "s": 0.88,
+   "e": 0.96
+  },
+  {
+   "w": "search",
+   "s": 1.04,
+   "e": 1.36
+  },
+  {
+   "w": "tree:",
+   "s": 1.44,
+   "e": 2.16
+  },
+  {
+   "w": "a",
+   "s": 2.24,
+   "e": 2.32
+  },
+  {
+   "w": "child",
+   "s": 2.52,
+   "e": 2.72
+  },
+  {
+   "w": "for",
+   "s": 2.8,
+   "e": 2.88
+  },
+  {
+   "w": "each",
+   "s": 2.96,
+   "e": 3.2
+  },
+  {
+   "w": "rule",
+   "s": 3.32,
+   "e": 3.44
+  },
+  {
+   "w": "that",
+   "s": 3.48,
+   "e": 3.52
+  },
+  {
+   "w": "applies,",
+   "s": 3.6,
+   "e": 4.4
+  },
+  {
+   "w": "in",
+   "s": 4.48,
+   "e": 4.56
+  },
+  {
+   "w": "rule",
+   "s": 4.64,
+   "e": 4.88
+  },
+  {
+   "w": "order,",
+   "s": 4.96,
+   "e": 5.44
+  },
+  {
+   "w": "explored",
+   "s": 5.64,
+   "e": 6
+  },
+  {
+   "w": "depth",
+   "s": 6.08,
+   "e": 6.32
+  },
+  {
+   "w": "first,",
+   "s": 6.4,
+   "e": 7.04
+  },
+  {
+   "w": "left",
+   "s": 7.12,
+   "e": 7.28
+  },
+  {
+   "w": "to",
+   "s": 7.36,
+   "e": 7.44
+  },
+  {
+   "w": "right,",
+   "s": 7.52,
+   "e": 8.08
+  },
+  {
+   "w": "with",
+   "s": 8.16,
+   "e": 8.24
+  },
+  {
+   "w": "a",
+   "s": 8.32,
+   "e": 8.36
+  },
+  {
+   "w": "yes",
+   "s": 8.4,
+   "e": 8.8
+  },
+  {
+   "w": "at",
+   "s": 8.88,
+   "e": 9.04
+  },
+  {
+   "w": "every",
+   "s": 9.12,
+   "e": 9.36
+  },
+  {
+   "w": "empty",
+   "s": 9.44,
+   "e": 9.68
+  },
+  {
+   "w": "goal.",
+   "s": 9.76,
+   "e": 10.64
+  },
+  {
+   "w": "Ask",
+   "s": 11.12,
+   "e": 11.36
+  },
+  {
+   "w": "for",
+   "s": 11.44,
+   "e": 11.52
+  },
+  {
+   "w": "an",
+   "s": 11.6,
+   "e": 11.68
+  },
+  {
+   "w": "L",
+   "s": 11.76,
+   "e": 12.08
+  },
+  {
+   "w": "with",
+   "s": 12.16,
+   "e": 12.24
+  },
+  {
+   "w": "suffix",
+   "s": 12.32,
+   "e": 12.72
+  },
+  {
+   "w": "b",
+   "s": 12.8,
+   "e": 13.12
+  },
+  {
+   "w": "that",
+   "s": 13.36,
+   "e": 13.44
+  },
+  {
+   "w": "is",
+   "s": 13.48,
+   "e": 13.52
+  },
+  {
+   "w": "a",
+   "s": 13.6,
+   "e": 13.68
+  },
+  {
+   "w": "prefix",
+   "s": 13.76,
+   "e": 14.24
+  },
+  {
+   "w": "of",
+   "s": 14.32,
+   "e": 14.4
+  },
+  {
+   "w": "a",
+   "s": 14.44,
+   "e": 14.48
+  },
+  {
+   "w": "b",
+   "s": 14.56,
+   "e": 14.72
+  },
+  {
+   "w": "c.",
+   "s": 14.88,
+   "e": 15.48
+  },
+  {
+   "w": "Both",
+   "s": 15.76,
+   "e": 16
+  },
+  {
+   "w": "append",
+   "s": 16.2,
+   "e": 16.4
+  },
+  {
+   "w": "rules",
+   "s": 16.56,
+   "e": 16.72
+  },
+  {
+   "w": "apply.",
+   "s": 17,
+   "e": 17.52
+  },
+  {
+   "w": "The",
+   "s": 17.76,
+   "e": 17.92
+  },
+  {
+   "w": "first",
+   "s": 18.08,
+   "e": 18.24
+  },
+  {
+   "w": "binds",
+   "s": 18.4,
+   "e": 18.8
+  },
+  {
+   "w": "L",
+   "s": 18.88,
+   "e": 19.04
+  },
+  {
+   "w": "to",
+   "s": 19.12,
+   "e": 19.2
+  },
+  {
+   "w": "b,",
+   "s": 19.28,
+   "e": 19.76
+  },
+  {
+   "w": "and",
+   "s": 19.84,
+   "e": 19.92
+  },
+  {
+   "w": "leads",
+   "s": 20,
+   "e": 20.24
+  },
+  {
+   "w": "to",
+   "s": 20.28,
+   "e": 20.32
+  },
+  {
+   "w": "an",
+   "s": 20.36,
+   "e": 20.4
+  },
+  {
+   "w": "append",
+   "s": 20.64,
+   "e": 20.88
+  },
+  {
+   "w": "of",
+   "s": 20.92,
+   "e": 20.96
+  },
+  {
+   "w": "b",
+   "s": 21.04,
+   "e": 21.28
+  },
+  {
+   "w": "onto",
+   "s": 21.36,
+   "e": 21.6
+  },
+  {
+   "w": "something,",
+   "s": 21.84,
+   "e": 22.32
+  },
+  {
+   "w": "giving",
+   "s": 22.4,
+   "e": 22.56
+  },
+  {
+   "w": "a",
+   "s": 22.6,
+   "e": 22.64
+  },
+  {
+   "w": "b",
+   "s": 22.72,
+   "e": 22.88
+  },
+  {
+   "w": "c.",
+   "s": 23.04,
+   "e": 23.6
+  },
+  {
+   "w": "B",
+   "s": 23.92,
+   "e": 24.24
+  },
+  {
+   "w": "isn't",
+   "s": 24.32,
+   "e": 24.64
+  },
+  {
+   "w": "a:",
+   "s": 24.72,
+   "e": 25.36
+  },
+  {
+   "w": "no",
+   "s": 25.44,
+   "e": 25.6
+  },
+  {
+   "w": "rule",
+   "s": 25.68,
+   "e": 25.84
+  },
+  {
+   "w": "applies.",
+   "s": 25.92,
+   "e": 26.76
+  },
+  {
+   "w": "Backtrack",
+   "s": 27.04,
+   "e": 27.52
+  },
+  {
+   "w": "to",
+   "s": 27.56,
+   "e": 27.6
+  },
+  {
+   "w": "the",
+   "s": 27.68,
+   "e": 27.76
+  },
+  {
+   "w": "nearest",
+   "s": 27.84,
+   "e": 28.16
+  },
+  {
+   "w": "goal",
+   "s": 28.24,
+   "e": 28.48
+  },
+  {
+   "w": "with",
+   "s": 28.56,
+   "e": 28.64
+  },
+  {
+   "w": "an",
+   "s": 28.72,
+   "e": 28.8
+  },
+  {
+   "w": "untried",
+   "s": 28.88,
+   "e": 29.36
+  },
+  {
+   "w": "rule.",
+   "s": 29.44,
+   "e": 30.24
+  },
+  {
+   "w": "The",
+   "s": 30.32,
+   "e": 30.4
+  },
+  {
+   "w": "second",
+   "s": 30.56,
+   "e": 30.72
+  },
+  {
+   "w": "rule",
+   "s": 30.8,
+   "e": 31.04
+  },
+  {
+   "w": "leads",
+   "s": 31.2,
+   "e": 31.36
+  },
+  {
+   "w": "to",
+   "s": 31.4,
+   "e": 31.44
+  },
+  {
+   "w": "yes:",
+   "s": 31.52,
+   "e": 32.32
+  },
+  {
+   "w": "L",
+   "s": 32.4,
+   "e": 32.72
+  },
+  {
+   "w": "is",
+   "s": 32.8,
+   "e": 32.88
+  },
+  {
+   "w": "a",
+   "s": 32.96,
+   "e": 33
+  },
+  {
+   "w": "b.",
+   "s": 33.04,
+   "e": 33.84
+  },
+  {
+   "w": "As",
+   "s": 34.32,
+   "e": 34.48
+  },
+  {
+   "w": "a",
+   "s": 34.507,
+   "e": 34.533
+  },
+  {
+   "w": "procedure:",
+   "s": 34.56,
+   "e": 35.76
+  },
+  {
+   "w": "visit",
+   "s": 35.84,
+   "e": 36.08
+  },
+  {
+   "w": "a",
+   "s": 36.12,
+   "e": 36.16
+  },
+  {
+   "w": "goal;",
+   "s": 36.24,
+   "e": 36.96
+  },
+  {
+   "w": "if",
+   "s": 37,
+   "e": 37.04
+  },
+  {
+   "w": "it's",
+   "s": 37.12,
+   "e": 37.28
+  },
+  {
+   "w": "empty,",
+   "s": 37.48,
+   "e": 37.92
+  },
+  {
+   "w": "succeed;",
+   "s": 37.96,
+   "e": 38.96
+  },
+  {
+   "w": "otherwise",
+   "s": 39.04,
+   "e": 39.6
+  },
+  {
+   "w": "visit",
+   "s": 39.76,
+   "e": 40
+  },
+  {
+   "w": "each",
+   "s": 40.08,
+   "e": 40.32
+  },
+  {
+   "w": "new",
+   "s": 40.4,
+   "e": 40.56
+  },
+  {
+   "w": "goal",
+   "s": 40.64,
+   "e": 40.88
+  },
+  {
+   "w": "in",
+   "s": 40.96,
+   "e": 41.04
+  },
+  {
+   "w": "rule",
+   "s": 41.12,
+   "e": 41.28
+  },
+  {
+   "w": "order,",
+   "s": 41.36,
+   "e": 41.92
+  },
+  {
+   "w": "then",
+   "s": 42,
+   "e": 42.08
+  },
+  {
+   "w": "return.",
+   "s": 42.36,
+   "e": 42.92
+  },
+  {
+   "w": "Backtracking",
+   "s": 43.2,
+   "e": 43.92
+  },
+  {
+   "w": "is",
+   "s": 44,
+   "e": 44.08
+  },
+  {
+   "w": "returning.",
+   "s": 44.16,
+   "e": 45.04
+  }
+ ]
+}

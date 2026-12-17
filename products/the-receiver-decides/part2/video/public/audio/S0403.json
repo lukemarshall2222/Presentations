@@ -1,0 +1,473 @@
+{
+ "id": "S0403",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "d82a07d565768f1b",
+ "duration": 46.446,
+ "cues": {
+  "super": 0,
+  "q": 12.4,
+  "ans": 36.206
+ },
+ "gaps": [
+  {
+   "at": 32.209,
+   "d": 3.997
+  }
+ ],
+ "text": "Super reaches the method the superclass would have used. That's how Stack's new is written: super new, initialize. It uses Object's new to make the stack, then initializes it. Try it. Class A has show, which returns one-A, and me-show, which returns self show. Class B, a subclass of A, has show, which returns two-B, and bypass, which returns super show. What do a me-show, b me-show, and b bypass return? One-A, two-B, one-A. Self is the receiver, even inside an inherited method. Super starts the search in the superclass.",
+ "script": "Super reaches the method the superclass would have used. That's how Stack's new is written: super new, initialize. It uses Object's new to make the stack, then initializes it. Try it. Class A has show, which returns one-A, and me-show, which returns self show. Class B, a subclass of A, has show, which returns two-B, and bypass, which returns super show. What do a me-show, b me-show, and b bypass return? One-A, two-B, one-A. Self is the receiver, even inside an inherited method. Super starts the search in the superclass.",
+ "words": [
+  {
+   "w": "Super",
+   "s": 0,
+   "e": 0.36
+  },
+  {
+   "w": "reaches",
+   "s": 0.4,
+   "e": 0.752
+  },
+  {
+   "w": "the",
+   "s": 0.8,
+   "e": 0.907
+  },
+  {
+   "w": "method",
+   "s": 0.92,
+   "e": 1.36
+  },
+  {
+   "w": "the",
+   "s": 1.4,
+   "e": 1.44
+  },
+  {
+   "w": "superclass",
+   "s": 1.6,
+   "e": 2.24
+  },
+  {
+   "w": "would",
+   "s": 2.32,
+   "e": 2.4
+  },
+  {
+   "w": "have",
+   "s": 2.44,
+   "e": 2.48
+  },
+  {
+   "w": "used.",
+   "s": 2.56,
+   "e": 3.24
+  },
+  {
+   "w": "That's",
+   "s": 3.52,
+   "e": 3.72
+  },
+  {
+   "w": "how",
+   "s": 3.76,
+   "e": 3.84
+  },
+  {
+   "w": "Stack's",
+   "s": 4,
+   "e": 4.4
+  },
+  {
+   "w": "new",
+   "s": 4.48,
+   "e": 4.72
+  },
+  {
+   "w": "is",
+   "s": 4.8,
+   "e": 4.88
+  },
+  {
+   "w": "written:",
+   "s": 4.96,
+   "e": 5.76
+  },
+  {
+   "w": "super",
+   "s": 5.84,
+   "e": 6.08
+  },
+  {
+   "w": "new,",
+   "s": 6.24,
+   "e": 6.72
+  },
+  {
+   "w": "initialize.",
+   "s": 7.12,
+   "e": 7.76
+  },
+  {
+   "w": "It",
+   "s": 8,
+   "e": 8.08
+  },
+  {
+   "w": "uses",
+   "s": 8.16,
+   "e": 8.48
+  },
+  {
+   "w": "Object's",
+   "s": 8.64,
+   "e": 9.04
+  },
+  {
+   "w": "new",
+   "s": 9.2,
+   "e": 9.52
+  },
+  {
+   "w": "to",
+   "s": 9.6,
+   "e": 9.68
+  },
+  {
+   "w": "make",
+   "s": 9.76,
+   "e": 9.92
+  },
+  {
+   "w": "the",
+   "s": 9.96,
+   "e": 10
+  },
+  {
+   "w": "stack,",
+   "s": 10.08,
+   "e": 10.72
+  },
+  {
+   "w": "then",
+   "s": 10.84,
+   "e": 10.96
+  },
+  {
+   "w": "initializes",
+   "s": 11.04,
+   "e": 11.68
+  },
+  {
+   "w": "it.",
+   "s": 11.76,
+   "e": 12.16
+  },
+  {
+   "w": "Try",
+   "s": 12.4,
+   "e": 12.56
+  },
+  {
+   "w": "it.",
+   "s": 12.64,
+   "e": 13.04
+  },
+  {
+   "w": "Class",
+   "s": 13.28,
+   "e": 13.6
+  },
+  {
+   "w": "A",
+   "s": 13.68,
+   "e": 13.92
+  },
+  {
+   "w": "has",
+   "s": 14,
+   "e": 14.24
+  },
+  {
+   "w": "show,",
+   "s": 14.32,
+   "e": 14.96
+  },
+  {
+   "w": "which",
+   "s": 15.04,
+   "e": 15.12
+  },
+  {
+   "w": "returns",
+   "s": 15.36,
+   "e": 15.6
+  },
+  {
+   "w": "one-A,",
+   "s": 15.76,
+   "e": 16.64
+  },
+  {
+   "w": "and",
+   "s": 16.76,
+   "e": 16.88
+  },
+  {
+   "w": "me-show,",
+   "s": 17.04,
+   "e": 17.76
+  },
+  {
+   "w": "which",
+   "s": 17.84,
+   "e": 18
+  },
+  {
+   "w": "returns",
+   "s": 18.24,
+   "e": 18.48
+  },
+  {
+   "w": "self",
+   "s": 18.64,
+   "e": 18.96
+  },
+  {
+   "w": "show.",
+   "s": 19.04,
+   "e": 19.36
+  },
+  {
+   "w": "Class",
+   "s": 19.84,
+   "e": 20.08
+  },
+  {
+   "w": "B,",
+   "s": 20.24,
+   "e": 20.72
+  },
+  {
+   "w": "a",
+   "s": 20.8,
+   "e": 20.88
+  },
+  {
+   "w": "subclass",
+   "s": 20.96,
+   "e": 21.44
+  },
+  {
+   "w": "of",
+   "s": 21.48,
+   "e": 21.52
+  },
+  {
+   "w": "A,",
+   "s": 21.6,
+   "e": 22.08
+  },
+  {
+   "w": "has",
+   "s": 22.2,
+   "e": 22.32
+  },
+  {
+   "w": "show,",
+   "s": 22.4,
+   "e": 22.96
+  },
+  {
+   "w": "which",
+   "s": 23.04,
+   "e": 23.12
+  },
+  {
+   "w": "returns",
+   "s": 23.2,
+   "e": 23.68
+  },
+  {
+   "w": "two-B,",
+   "s": 23.76,
+   "e": 24.64
+  },
+  {
+   "w": "and",
+   "s": 24.72,
+   "e": 24.8
+  },
+  {
+   "w": "bypass,",
+   "s": 24.88,
+   "e": 25.68
+  },
+  {
+   "w": "which",
+   "s": 25.76,
+   "e": 25.84
+  },
+  {
+   "w": "returns",
+   "s": 26.08,
+   "e": 26.32
+  },
+  {
+   "w": "super",
+   "s": 26.56,
+   "e": 26.8
+  },
+  {
+   "w": "show.",
+   "s": 26.88,
+   "e": 27.48
+  },
+  {
+   "w": "What",
+   "s": 27.76,
+   "e": 27.92
+  },
+  {
+   "w": "do",
+   "s": 28.04,
+   "e": 28.16
+  },
+  {
+   "w": "a",
+   "s": 28.24,
+   "e": 28.4
+  },
+  {
+   "w": "me-show,",
+   "s": 28.48,
+   "e": 29.36
+  },
+  {
+   "w": "b",
+   "s": 29.44,
+   "e": 29.52
+  },
+  {
+   "w": "me-show,",
+   "s": 29.6,
+   "e": 30.24
+  },
+  {
+   "w": "and",
+   "s": 30.32,
+   "e": 30.48
+  },
+  {
+   "w": "b",
+   "s": 30.64,
+   "e": 30.8
+  },
+  {
+   "w": "bypass",
+   "s": 30.88,
+   "e": 31.44
+  },
+  {
+   "w": "return?",
+   "s": 31.68,
+   "e": 32.16
+  },
+  {
+   "w": "One-A,",
+   "s": 36.206,
+   "e": 37.166
+  },
+  {
+   "w": "two-B,",
+   "s": 37.246,
+   "e": 38.126
+  },
+  {
+   "w": "one-A.",
+   "s": 38.206,
+   "e": 39.486
+  },
+  {
+   "w": "Self",
+   "s": 39.686,
+   "e": 39.886
+  },
+  {
+   "w": "is",
+   "s": 39.966,
+   "e": 40.126
+  },
+  {
+   "w": "the",
+   "s": 40.166,
+   "e": 40.206
+  },
+  {
+   "w": "receiver,",
+   "s": 40.486,
+   "e": 41.166
+  },
+  {
+   "w": "even",
+   "s": 41.286,
+   "e": 41.406
+  },
+  {
+   "w": "inside",
+   "s": 41.486,
+   "e": 41.966
+  },
+  {
+   "w": "an",
+   "s": 42.046,
+   "e": 42.126
+  },
+  {
+   "w": "inherited",
+   "s": 42.206,
+   "e": 42.686
+  },
+  {
+   "w": "method.",
+   "s": 42.766,
+   "e": 43.646
+  },
+  {
+   "w": "Super",
+   "s": 43.726,
+   "e": 44.126
+  },
+  {
+   "w": "starts",
+   "s": 44.206,
+   "e": 44.526
+  },
+  {
+   "w": "the",
+   "s": 44.606,
+   "e": 44.686
+  },
+  {
+   "w": "search",
+   "s": 44.766,
+   "e": 45.086
+  },
+  {
+   "w": "in",
+   "s": 45.166,
+   "e": 45.246
+  },
+  {
+   "w": "the",
+   "s": 45.286,
+   "e": 45.326
+  },
+  {
+   "w": "superclass.",
+   "s": 45.406,
+   "e": 46.446
+  }
+ ]
+}

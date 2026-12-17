@@ -1,0 +1,313 @@
+{
+ "example": {
+  "pA": 2,
+  "pB": 4,
+  "piR": 4
+ },
+ "pause1": {
+  "pC": 3,
+  "piR": 4
+ },
+ "pause2": {
+  "pD": 5,
+  "PI": 4,
+  "starts": true
+ },
+ "rules_agree_cases": 1240,
+ "snapshot": [
+  {
+   "index": 0,
+   "fn": "A",
+   "priority": 2,
+   "enabled": true,
+   "pending": true
+  },
+  {
+   "index": 1,
+   "fn": "B",
+   "priority": 4,
+   "enabled": true,
+   "pending": false
+  }
+ ],
+ "nested": {
+  "prio": {
+   "A": 1,
+   "B": 3,
+   "C": 5
+  },
+  "ceilings": {
+   "R1": 3,
+   "R2": 5
+  },
+  "levels": [
+   0,
+   3,
+   5,
+   3,
+   0
+  ],
+  "can": {
+   "0": [
+    "B",
+    "C"
+   ],
+   "3": [
+    "C"
+   ],
+   "5": []
+  }
+ },
+ "pause3": {
+  "PI": 3,
+  "runs": "C",
+  "waits": "B"
+ },
+ "mask_words_for_32": 1,
+ "start_safety_cases": 15702,
+ "timeline": [
+  {
+   "t": 1,
+   "event": "A requested"
+  },
+  {
+   "t": 1,
+   "event": "A starts"
+  },
+  {
+   "t": 2,
+   "event": "A locks R: PI = 4"
+  },
+  {
+   "t": 3,
+   "event": "B requested"
+  },
+  {
+   "t": 5,
+   "event": "A unlocks R: PI = 0"
+  },
+  {
+   "t": 5,
+   "event": "B starts (preempts A)"
+  },
+  {
+   "t": 5,
+   "event": "B locks R: PI = 4"
+  },
+  {
+   "t": 6,
+   "event": "B unlocks R: PI = 0"
+  },
+  {
+   "t": 6,
+   "event": "B completes"
+  },
+  {
+   "t": 7,
+   "event": "A completes"
+  }
+ ],
+ "random_runs": 400,
+ "async_example": {
+  "awaits": 3,
+  "sections": 4,
+  "states": [
+   0,
+   1,
+   2
+  ]
+ },
+ "lanes": {
+  "A_run": [
+   [
+    1,
+    5
+   ],
+   [
+    6,
+    7
+   ]
+  ],
+  "A_cs": [
+   [
+    2,
+    5
+   ]
+  ],
+  "B_pending": [
+   [
+    3,
+    5
+   ]
+  ],
+  "B_run": [
+   [
+    5,
+    6
+   ]
+  ]
+ },
+ "wait": {
+  "B": 2,
+  "A_cs": 3
+ },
+ "exposures": [
+  {
+   "t": 1,
+   "label": "A starts",
+   "PI": 0,
+   "running": "A",
+   "under": [],
+   "pending": []
+  },
+  {
+   "t": 2,
+   "label": "A locks R: PI = 4",
+   "PI": 4,
+   "running": "A",
+   "under": [],
+   "pending": []
+  },
+  {
+   "t": 3,
+   "label": "B requested",
+   "PI": 4,
+   "running": "A",
+   "under": [],
+   "pending": [
+    "B"
+   ]
+  },
+  {
+   "t": 5,
+   "label": "B starts (preempts A)",
+   "PI": 0,
+   "running": "B",
+   "under": [
+    "A"
+   ],
+   "pending": []
+  },
+  {
+   "t": 5,
+   "label": "B locks R: PI = 4",
+   "PI": 4,
+   "running": "B",
+   "under": [
+    "A"
+   ],
+   "pending": []
+  },
+  {
+   "t": 6,
+   "label": "B completes",
+   "PI": 0,
+   "running": "A",
+   "under": [],
+   "pending": []
+  },
+  {
+   "t": 7,
+   "label": "A completes",
+   "PI": 0,
+   "running": null,
+   "under": [],
+   "pending": []
+  }
+ ],
+ "board": {
+  "balls": [
+   {
+    "p": 1,
+    "pending": false,
+    "enabled": true
+   },
+   {
+    "p": 2,
+    "pending": true,
+    "enabled": true
+   },
+   {
+    "p": 3,
+    "pending": true,
+    "enabled": true
+   },
+   {
+    "p": 4,
+    "pending": true,
+    "enabled": true
+   },
+   {
+    "p": 5,
+    "pending": true,
+    "enabled": false
+   }
+  ],
+  "basepri": 2,
+  "out": {
+   "1": "pending",
+   "2": "basepri",
+   "5": "enabled"
+  },
+  "passed": [
+   3,
+   4
+  ],
+  "winner": 4
+ },
+ "lamps": {
+  "prio": [
+   4,
+   1,
+   3,
+   5,
+   2,
+   4,
+   1,
+   3,
+   5,
+   2,
+   4,
+   1,
+   3,
+   5,
+   2,
+   4,
+   1,
+   3,
+   5,
+   2,
+   4,
+   1,
+   3,
+   5,
+   2,
+   4,
+   1,
+   3,
+   5,
+   2,
+   4,
+   1
+  ],
+  "ceiling": 4,
+  "held_back": 26,
+  "mask": "0xEF7BDEF7",
+  "bits": "11101111011110111101111011110111"
+ },
+ "diorama": {
+  "idle": 0,
+  "hw": [
+   2,
+   3
+  ],
+  "sw": [
+   1,
+   2
+  ],
+  "executors": [
+   1,
+   2
+  ]
+ }
+}

@@ -1,0 +1,33 @@
+#!/usr/bin/env node
+/* Asserts src/values.ts against the outline's check/check.py values. Run: node tools/values-check.mjs */
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const V = await import(join(root, 'src', 'values.ts'));
+let ok = 0;
+const eq = (n, a, b) => { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error(`${n}: ${JSON.stringify(a)} != ${JSON.stringify(b)}`); ok++; };
+eq('vericoding', V.VERICODING.map(r => r.v), [82.2, 44.3, 26.8]);
+eq('SBE acsl auto', V.SBE_ACSL_AUTO, 293);
+eq('pop rest', V.POP_REST, 306);
+eq('per student-month', V.PER_STUDENT_MONTH, 8.3);
+eq('float total', V.FLOAT.rte + V.FLOAT.lem, 619);
+eq('cvc4 %', V.FLOAT_CVC4_PCT, '87.0');
+eq('alt %', V.FLOAT_ALT_PCT, '88.6');
+eq('embench n', V.EMBENCH.length, 11);
+eq('embench silver', V.EMB_SILVER, 7);
+eq('embench within', V.EMB_WITHIN, 7);
+eq('embench faster >10', V.EMBENCH.filter(e => e.v < -10).map(e => e.t).sort(), ['aha-mont64', 'st']);
+eq('embench slower >10', V.EMBENCH.filter(e => e.v > 10).map(e => e.t).sort(), ['nbody', 'nettle-aes']);
+eq('embench bronze', V.EMBENCH.filter(e => e.g === 'Bronze').map(e => e.t).sort(), ['minver', 'nbody', 'st', 'ud']);
+eq('nacl', V.NACL.map(r => [r.tweet, r.revised]), [[2.2, 1.6], [3.25, 2.1], [3.5, 2.1]]);
+eq('rust oob x', V.RUST_OOB_X, 0.41);
+eq('ada below c %', V.ADA_BELOW_C_PCT, 14);
+eq('rust over ada', V.RUST_OVER_ADA, 2.6);
+eq('flexible ada<c', V.TINYNF.flexible[0] < V.TINYNF.flexible[2], true);
+eq('ratios', V.RATIOS.map(r => r.r), [20, 10, 2.4, 5, 3, 13.8, 8.3, 6.4, 16, 1.14]);
+eq('sholis', V.SHOLIS.perPY, 1421);
+eq('marma', [V.MARMA.unionPct, V.MARMA.bestPct], ['50.7', '33.8']);
+eq('pij agent', V.PIJ.agent, 75.9);
+eq('vtb ends', [V.VTB[0].v, V.VTB[6].v], [18.11, 0.43]);
+eq('vtb tools', V.VTB.length, 7);
+console.log(`${ok}/${ok} values check`);

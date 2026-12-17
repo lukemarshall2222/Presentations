@@ -1,0 +1,570 @@
+{
+ "id": "S0204",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "ed325df3ccfd10ab",
+ "duration": 42.8,
+ "cues": {
+  "three": 0,
+  "first": 2.48,
+  "second": 5.52,
+  "dropped": 9.2,
+  "third": 15.68,
+  "start": 19.44,
+  "pass": 24.52,
+  "end": 28.32,
+  "sits": 32.16,
+  "ours": 36
+ },
+ "gaps": [],
+ "text": "One that works has three parts. First, i is never negative. Second, s is l with its first i elements dropped: the lengths add up, and element j of s is element i plus j of l. Third, none of the first i elements is zero. At the start, i is zero and s is l, so all three hold; each pass moves one non-zero element into the checked part. When it stops, either s is empty and there's no zero, or its head is the zero at index i: the postcondition. This invariant is ours, checked by running the loop on twenty thousand random lists, not with Why3.",
+ "script": "One that works has three parts. First, i is never negative. Second, s is l with its first i elements dropped: the lengths add up, and element j of s is element i plus j of l. Third, none of the first i elements is zero. At the start, i is zero and s is l, so all three hold; each pass moves one non-zero element into the checked part. When it stops, either s is empty and there's no zero, or its head is the zero at index i: the postcondition. This invariant is ours, checked by running the loop on twenty thousand random lists, not with Why3.",
+ "words": [
+  {
+   "w": "One",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "that",
+   "s": 0.32,
+   "e": 0.4
+  },
+  {
+   "w": "works",
+   "s": 0.48,
+   "e": 0.88
+  },
+  {
+   "w": "has",
+   "s": 1,
+   "e": 1.12
+  },
+  {
+   "w": "three",
+   "s": 1.2,
+   "e": 1.36
+  },
+  {
+   "w": "parts.",
+   "s": 1.52,
+   "e": 2
+  },
+  {
+   "w": "First,",
+   "s": 2.48,
+   "e": 3.28
+  },
+  {
+   "w": "i",
+   "s": 3.36,
+   "e": 3.68
+  },
+  {
+   "w": "is",
+   "s": 3.84,
+   "e": 4
+  },
+  {
+   "w": "never",
+   "s": 4.16,
+   "e": 4.32
+  },
+  {
+   "w": "negative.",
+   "s": 4.4,
+   "e": 5.04
+  },
+  {
+   "w": "Second,",
+   "s": 5.52,
+   "e": 6.4
+  },
+  {
+   "w": "s",
+   "s": 6.48,
+   "e": 6.8
+  },
+  {
+   "w": "is",
+   "s": 6.96,
+   "e": 7.12
+  },
+  {
+   "w": "l",
+   "s": 7.28,
+   "e": 7.6
+  },
+  {
+   "w": "with",
+   "s": 7.76,
+   "e": 7.84
+  },
+  {
+   "w": "its",
+   "s": 7.92,
+   "e": 8
+  },
+  {
+   "w": "first",
+   "s": 8.08,
+   "e": 8.4
+  },
+  {
+   "w": "i",
+   "s": 8.48,
+   "e": 8.64
+  },
+  {
+   "w": "elements",
+   "s": 8.72,
+   "e": 9.12
+  },
+  {
+   "w": "dropped:",
+   "s": 9.2,
+   "e": 10
+  },
+  {
+   "w": "the",
+   "s": 10.08,
+   "e": 10.12
+  },
+  {
+   "w": "lengths",
+   "s": 10.16,
+   "e": 10.56
+  },
+  {
+   "w": "add",
+   "s": 10.64,
+   "e": 10.8
+  },
+  {
+   "w": "up,",
+   "s": 10.88,
+   "e": 11.36
+  },
+  {
+   "w": "and",
+   "s": 11.44,
+   "e": 11.52
+  },
+  {
+   "w": "element",
+   "s": 11.6,
+   "e": 11.92
+  },
+  {
+   "w": "j",
+   "s": 12,
+   "e": 12.24
+  },
+  {
+   "w": "of",
+   "s": 12.32,
+   "e": 12.4
+  },
+  {
+   "w": "s",
+   "s": 12.48,
+   "e": 12.72
+  },
+  {
+   "w": "is",
+   "s": 12.88,
+   "e": 12.96
+  },
+  {
+   "w": "element",
+   "s": 13.04,
+   "e": 13.36
+  },
+  {
+   "w": "i",
+   "s": 13.52,
+   "e": 13.76
+  },
+  {
+   "w": "plus",
+   "s": 13.84,
+   "e": 14.08
+  },
+  {
+   "w": "j",
+   "s": 14.24,
+   "e": 14.48
+  },
+  {
+   "w": "of",
+   "s": 14.56,
+   "e": 14.64
+  },
+  {
+   "w": "l.",
+   "s": 14.8,
+   "e": 15.36
+  },
+  {
+   "w": "Third,",
+   "s": 15.68,
+   "e": 16.48
+  },
+  {
+   "w": "none",
+   "s": 16.56,
+   "e": 16.72
+  },
+  {
+   "w": "of",
+   "s": 16.76,
+   "e": 16.8
+  },
+  {
+   "w": "the",
+   "s": 16.88,
+   "e": 16.96
+  },
+  {
+   "w": "first",
+   "s": 17.04,
+   "e": 17.36
+  },
+  {
+   "w": "i",
+   "s": 17.44,
+   "e": 17.6
+  },
+  {
+   "w": "elements",
+   "s": 17.68,
+   "e": 18.08
+  },
+  {
+   "w": "is",
+   "s": 18.24,
+   "e": 18.32
+  },
+  {
+   "w": "zero.",
+   "s": 18.4,
+   "e": 18.88
+  },
+  {
+   "w": "At",
+   "s": 19.44,
+   "e": 19.6
+  },
+  {
+   "w": "the",
+   "s": 19.64,
+   "e": 19.68
+  },
+  {
+   "w": "start,",
+   "s": 19.76,
+   "e": 20.4
+  },
+  {
+   "w": "i",
+   "s": 20.48,
+   "e": 20.64
+  },
+  {
+   "w": "is",
+   "s": 20.72,
+   "e": 20.8
+  },
+  {
+   "w": "zero",
+   "s": 20.88,
+   "e": 21.28
+  },
+  {
+   "w": "and",
+   "s": 21.44,
+   "e": 21.52
+  },
+  {
+   "w": "s",
+   "s": 21.68,
+   "e": 21.84
+  },
+  {
+   "w": "is",
+   "s": 21.92,
+   "e": 22
+  },
+  {
+   "w": "l,",
+   "s": 22.16,
+   "e": 22.64
+  },
+  {
+   "w": "so",
+   "s": 22.72,
+   "e": 22.8
+  },
+  {
+   "w": "all",
+   "s": 22.88,
+   "e": 23.04
+  },
+  {
+   "w": "three",
+   "s": 23.2,
+   "e": 23.44
+  },
+  {
+   "w": "hold;",
+   "s": 23.52,
+   "e": 24.4
+  },
+  {
+   "w": "each",
+   "s": 24.52,
+   "e": 24.64
+  },
+  {
+   "w": "pass",
+   "s": 24.72,
+   "e": 25.04
+  },
+  {
+   "w": "moves",
+   "s": 25.12,
+   "e": 25.36
+  },
+  {
+   "w": "one",
+   "s": 25.44,
+   "e": 25.68
+  },
+  {
+   "w": "non-zero",
+   "s": 25.76,
+   "e": 26.32
+  },
+  {
+   "w": "element",
+   "s": 26.4,
+   "e": 26.72
+  },
+  {
+   "w": "into",
+   "s": 26.8,
+   "e": 26.96
+  },
+  {
+   "w": "the",
+   "s": 27.04,
+   "e": 27.12
+  },
+  {
+   "w": "checked",
+   "s": 27.2,
+   "e": 27.44
+  },
+  {
+   "w": "part.",
+   "s": 27.52,
+   "e": 27.84
+  },
+  {
+   "w": "When",
+   "s": 28.32,
+   "e": 28.4
+  },
+  {
+   "w": "it",
+   "s": 28.48,
+   "e": 28.56
+  },
+  {
+   "w": "stops,",
+   "s": 28.64,
+   "e": 29.36
+  },
+  {
+   "w": "either",
+   "s": 29.44,
+   "e": 29.68
+  },
+  {
+   "w": "s",
+   "s": 29.76,
+   "e": 29.92
+  },
+  {
+   "w": "is",
+   "s": 30,
+   "e": 30.08
+  },
+  {
+   "w": "empty",
+   "s": 30.16,
+   "e": 30.48
+  },
+  {
+   "w": "and",
+   "s": 30.56,
+   "e": 30.64
+  },
+  {
+   "w": "there's",
+   "s": 30.72,
+   "e": 30.88
+  },
+  {
+   "w": "no",
+   "s": 30.96,
+   "e": 31.04
+  },
+  {
+   "w": "zero,",
+   "s": 31.2,
+   "e": 31.92
+  },
+  {
+   "w": "or",
+   "s": 32,
+   "e": 32.08
+  },
+  {
+   "w": "its",
+   "s": 32.16,
+   "e": 32.24
+  },
+  {
+   "w": "head",
+   "s": 32.32,
+   "e": 32.56
+  },
+  {
+   "w": "is",
+   "s": 32.64,
+   "e": 32.72
+  },
+  {
+   "w": "the",
+   "s": 32.8,
+   "e": 32.88
+  },
+  {
+   "w": "zero",
+   "s": 32.96,
+   "e": 33.2
+  },
+  {
+   "w": "at",
+   "s": 33.28,
+   "e": 33.36
+  },
+  {
+   "w": "index",
+   "s": 33.56,
+   "e": 33.76
+  },
+  {
+   "w": "i:",
+   "s": 33.84,
+   "e": 34.48
+  },
+  {
+   "w": "the",
+   "s": 34.56,
+   "e": 34.6
+  },
+  {
+   "w": "postcondition.",
+   "s": 34.64,
+   "e": 35.72
+  },
+  {
+   "w": "This",
+   "s": 36,
+   "e": 36.16
+  },
+  {
+   "w": "invariant",
+   "s": 36.24,
+   "e": 36.8
+  },
+  {
+   "w": "is",
+   "s": 36.88,
+   "e": 37.04
+  },
+  {
+   "w": "ours,",
+   "s": 37.12,
+   "e": 37.84
+  },
+  {
+   "w": "checked",
+   "s": 37.92,
+   "e": 38.16
+  },
+  {
+   "w": "by",
+   "s": 38.24,
+   "e": 38.4
+  },
+  {
+   "w": "running",
+   "s": 38.52,
+   "e": 38.64
+  },
+  {
+   "w": "the",
+   "s": 38.72,
+   "e": 38.76
+  },
+  {
+   "w": "loop",
+   "s": 38.8,
+   "e": 39.04
+  },
+  {
+   "w": "on",
+   "s": 39.16,
+   "e": 39.28
+  },
+  {
+   "w": "twenty",
+   "s": 39.44,
+   "e": 39.6
+  },
+  {
+   "w": "thousand",
+   "s": 39.76,
+   "e": 40.08
+  },
+  {
+   "w": "random",
+   "s": 40.16,
+   "e": 40.56
+  },
+  {
+   "w": "lists,",
+   "s": 40.64,
+   "e": 41.36
+  },
+  {
+   "w": "not",
+   "s": 41.48,
+   "e": 41.6
+  },
+  {
+   "w": "with",
+   "s": 41.68,
+   "e": 41.84
+  },
+  {
+   "w": "Why3.",
+   "s": 41.96,
+   "e": 42.8
+  }
+ ]
+}

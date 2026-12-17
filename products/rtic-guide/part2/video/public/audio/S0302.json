@@ -1,0 +1,430 @@
+{
+ "id": "S0302",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "6bf6ef21ef4807b2",
+ "duration": 31.12,
+ "cues": {
+  "list": 0,
+  "foo": 3.52,
+  "bar": 13.24,
+  "two": 24.4,
+  "nolock": 28.16
+ },
+ "gaps": [],
+ "text": "Each local is listed by exactly one task. Foo asks for local to foo, with priority one, and adds one to it. Idle asks for local to idle. Inside foo, the counter for bar simply isn't there: the commented-out line would fail to compile, with no field local to bar in foo's local resources. The same holds the other way round. Giving one local to two tasks is also a build error. No lock is needed, because nobody else can reach it.",
+ "script": "Each local is listed by exactly one task. Foo asks for local to foo, with priority one, and adds one to it. Idle asks for local to idle. Inside foo, the counter for bar simply isn't there: the commented-out line would fail to compile, with no field local to bar in foo's local resources. The same holds the other way round. Giving one local to two tasks is also a build error. No lock is needed, because nobody else can reach it.",
+ "words": [
+  {
+   "w": "Each",
+   "s": 0,
+   "e": 0.21
+  },
+  {
+   "w": "local",
+   "s": 0.24,
+   "e": 0.576
+  },
+  {
+   "w": "is",
+   "s": 0.64,
+   "e": 0.76
+  },
+  {
+   "w": "listed",
+   "s": 0.8,
+   "e": 1.2
+  },
+  {
+   "w": "by",
+   "s": 1.28,
+   "e": 1.36
+  },
+  {
+   "w": "exactly",
+   "s": 1.48,
+   "e": 2
+  },
+  {
+   "w": "one",
+   "s": 2.16,
+   "e": 2.32
+  },
+  {
+   "w": "task.",
+   "s": 2.48,
+   "e": 3.04
+  },
+  {
+   "w": "Foo",
+   "s": 3.52,
+   "e": 3.84
+  },
+  {
+   "w": "asks",
+   "s": 4,
+   "e": 4.32
+  },
+  {
+   "w": "for",
+   "s": 4.4,
+   "e": 4.56
+  },
+  {
+   "w": "local",
+   "s": 4.88,
+   "e": 5.28
+  },
+  {
+   "w": "to",
+   "s": 5.36,
+   "e": 5.52
+  },
+  {
+   "w": "foo,",
+   "s": 5.6,
+   "e": 6.04
+  },
+  {
+   "w": "with",
+   "s": 6.16,
+   "e": 6.24
+  },
+  {
+   "w": "priority",
+   "s": 6.32,
+   "e": 6.8
+  },
+  {
+   "w": "one,",
+   "s": 6.88,
+   "e": 7.32
+  },
+  {
+   "w": "and",
+   "s": 7.44,
+   "e": 7.52
+  },
+  {
+   "w": "adds",
+   "s": 7.6,
+   "e": 7.84
+  },
+  {
+   "w": "one",
+   "s": 7.92,
+   "e": 8.08
+  },
+  {
+   "w": "to",
+   "s": 8.16,
+   "e": 8.24
+  },
+  {
+   "w": "it.",
+   "s": 8.32,
+   "e": 8.76
+  },
+  {
+   "w": "Idle",
+   "s": 9.04,
+   "e": 9.44
+  },
+  {
+   "w": "asks",
+   "s": 9.52,
+   "e": 9.84
+  },
+  {
+   "w": "for",
+   "s": 9.92,
+   "e": 10.08
+  },
+  {
+   "w": "local",
+   "s": 10.4,
+   "e": 10.8
+  },
+  {
+   "w": "to",
+   "s": 10.88,
+   "e": 11.04
+  },
+  {
+   "w": "idle.",
+   "s": 11.12,
+   "e": 11.52
+  },
+  {
+   "w": "Inside",
+   "s": 12.08,
+   "e": 12.48
+  },
+  {
+   "w": "foo,",
+   "s": 12.64,
+   "e": 13.2
+  },
+  {
+   "w": "the",
+   "s": 13.24,
+   "e": 13.28
+  },
+  {
+   "w": "counter",
+   "s": 13.36,
+   "e": 13.68
+  },
+  {
+   "w": "for",
+   "s": 13.72,
+   "e": 13.76
+  },
+  {
+   "w": "bar",
+   "s": 13.92,
+   "e": 14.24
+  },
+  {
+   "w": "simply",
+   "s": 14.32,
+   "e": 14.64
+  },
+  {
+   "w": "isn't",
+   "s": 14.72,
+   "e": 14.88
+  },
+  {
+   "w": "there:",
+   "s": 15.08,
+   "e": 15.68
+  },
+  {
+   "w": "the",
+   "s": 15.76,
+   "e": 15.84
+  },
+  {
+   "w": "commented-out",
+   "s": 16,
+   "e": 16.48
+  },
+  {
+   "w": "line",
+   "s": 16.56,
+   "e": 16.88
+  },
+  {
+   "w": "would",
+   "s": 17,
+   "e": 17.12
+  },
+  {
+   "w": "fail",
+   "s": 17.24,
+   "e": 17.36
+  },
+  {
+   "w": "to",
+   "s": 17.44,
+   "e": 17.52
+  },
+  {
+   "w": "compile,",
+   "s": 17.8,
+   "e": 18.32
+  },
+  {
+   "w": "with",
+   "s": 18.4,
+   "e": 18.48
+  },
+  {
+   "w": "no",
+   "s": 18.56,
+   "e": 18.72
+  },
+  {
+   "w": "field",
+   "s": 18.8,
+   "e": 19.12
+  },
+  {
+   "w": "local",
+   "s": 19.28,
+   "e": 19.6
+  },
+  {
+   "w": "to",
+   "s": 19.68,
+   "e": 19.76
+  },
+  {
+   "w": "bar",
+   "s": 19.84,
+   "e": 20.16
+  },
+  {
+   "w": "in",
+   "s": 20.24,
+   "e": 20.4
+  },
+  {
+   "w": "foo's",
+   "s": 20.48,
+   "e": 20.8
+  },
+  {
+   "w": "local",
+   "s": 20.96,
+   "e": 21.12
+  },
+  {
+   "w": "resources.",
+   "s": 21.2,
+   "e": 21.84
+  },
+  {
+   "w": "The",
+   "s": 22.32,
+   "e": 22.4
+  },
+  {
+   "w": "same",
+   "s": 22.52,
+   "e": 22.64
+  },
+  {
+   "w": "holds",
+   "s": 22.8,
+   "e": 22.96
+  },
+  {
+   "w": "the",
+   "s": 23,
+   "e": 23.04
+  },
+  {
+   "w": "other",
+   "s": 23.12,
+   "e": 23.28
+  },
+  {
+   "w": "way",
+   "s": 23.36,
+   "e": 23.44
+  },
+  {
+   "w": "round.",
+   "s": 23.52,
+   "e": 24
+  },
+  {
+   "w": "Giving",
+   "s": 24.4,
+   "e": 24.72
+  },
+  {
+   "w": "one",
+   "s": 24.8,
+   "e": 24.96
+  },
+  {
+   "w": "local",
+   "s": 25.04,
+   "e": 25.36
+  },
+  {
+   "w": "to",
+   "s": 25.48,
+   "e": 25.6
+  },
+  {
+   "w": "two",
+   "s": 25.68,
+   "e": 25.76
+  },
+  {
+   "w": "tasks",
+   "s": 25.84,
+   "e": 26.4
+  },
+  {
+   "w": "is",
+   "s": 26.48,
+   "e": 26.56
+  },
+  {
+   "w": "also",
+   "s": 26.64,
+   "e": 26.96
+  },
+  {
+   "w": "a",
+   "s": 27,
+   "e": 27.04
+  },
+  {
+   "w": "build",
+   "s": 27.12,
+   "e": 27.36
+  },
+  {
+   "w": "error.",
+   "s": 27.44,
+   "e": 27.92
+  },
+  {
+   "w": "No",
+   "s": 28.16,
+   "e": 28.32
+  },
+  {
+   "w": "lock",
+   "s": 28.4,
+   "e": 28.56
+  },
+  {
+   "w": "is",
+   "s": 28.64,
+   "e": 28.72
+  },
+  {
+   "w": "needed,",
+   "s": 28.8,
+   "e": 29.36
+  },
+  {
+   "w": "because",
+   "s": 29.48,
+   "e": 29.6
+  },
+  {
+   "w": "nobody",
+   "s": 29.68,
+   "e": 29.92
+  },
+  {
+   "w": "else",
+   "s": 30,
+   "e": 30.16
+  },
+  {
+   "w": "can",
+   "s": 30.24,
+   "e": 30.4
+  },
+  {
+   "w": "reach",
+   "s": 30.52,
+   "e": 30.64
+  },
+  {
+   "w": "it.",
+   "s": 30.72,
+   "e": 31.12
+  }
+ ]
+}

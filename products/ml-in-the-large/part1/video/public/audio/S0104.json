@@ -1,0 +1,611 @@
+{
+ "id": "S0104",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "42ff8770eeb8b980",
+ "duration": 42.96,
+ "cues": {
+  "code": 0,
+  "init3": 6.24,
+  "let": 12.8,
+  "scope": 20.24,
+  "raise": 29.32,
+  "init0": 38.96
+ },
+ "gaps": [],
+ "text": "Init heap n builds a heap of depth n, with the initial item, zero, at every node. Init heap three: the recursion reaches the leaves first, and the zeros settle from the bottom up. The let expression evaluates init heap of n minus one, binds it to t, then evaluates the body. The scope of this t is just the body; it has nothing to do with the heap we bound to t earlier. A depth below one makes no sense, so then the function raises an exception. Raise stops the current evaluation. A handle expression can catch the exception; if nothing does, it reaches the top level. Init heap zero raises Init Heap, and nothing catches it.",
+ "script": "Init heap n builds a heap of depth n, with the initial item, zero, at every node. Init heap three: the recursion reaches the leaves first, and the zeros settle from the bottom up. The let expression evaluates init heap of n minus one, binds it to t, then evaluates the body. The scope of this t is just the body; it has nothing to do with the heap we bound to t earlier. A depth below one makes no sense, so then the function raises an exception. Raise stops the current evaluation. A handle expression can catch the exception; if nothing does, it reaches the top level. Init heap zero raises Init Heap, and nothing catches it.",
+ "words": [
+  {
+   "w": "Init",
+   "s": 0,
+   "e": 0.28
+  },
+  {
+   "w": "heap",
+   "s": 0.32,
+   "e": 0.6
+  },
+  {
+   "w": "n",
+   "s": 0.64,
+   "e": 0.8
+  },
+  {
+   "w": "builds",
+   "s": 0.88,
+   "e": 1.24
+  },
+  {
+   "w": "a",
+   "s": 1.28,
+   "e": 1.36
+  },
+  {
+   "w": "heap",
+   "s": 1.44,
+   "e": 1.6
+  },
+  {
+   "w": "of",
+   "s": 1.68,
+   "e": 1.76
+  },
+  {
+   "w": "depth",
+   "s": 1.84,
+   "e": 2.16
+  },
+  {
+   "w": "n,",
+   "s": 2.24,
+   "e": 2.64
+  },
+  {
+   "w": "with",
+   "s": 2.72,
+   "e": 2.8
+  },
+  {
+   "w": "the",
+   "s": 2.84,
+   "e": 2.88
+  },
+  {
+   "w": "initial",
+   "s": 2.96,
+   "e": 3.28
+  },
+  {
+   "w": "item,",
+   "s": 3.36,
+   "e": 3.92
+  },
+  {
+   "w": "zero,",
+   "s": 4,
+   "e": 4.56
+  },
+  {
+   "w": "at",
+   "s": 4.64,
+   "e": 4.72
+  },
+  {
+   "w": "every",
+   "s": 4.8,
+   "e": 5.04
+  },
+  {
+   "w": "node.",
+   "s": 5.12,
+   "e": 5.88
+  },
+  {
+   "w": "Init",
+   "s": 6.24,
+   "e": 6.48
+  },
+  {
+   "w": "heap",
+   "s": 6.56,
+   "e": 6.8
+  },
+  {
+   "w": "three:",
+   "s": 6.96,
+   "e": 7.84
+  },
+  {
+   "w": "the",
+   "s": 7.88,
+   "e": 7.92
+  },
+  {
+   "w": "recursion",
+   "s": 8.04,
+   "e": 8.48
+  },
+  {
+   "w": "reaches",
+   "s": 8.56,
+   "e": 8.88
+  },
+  {
+   "w": "the",
+   "s": 8.92,
+   "e": 8.96
+  },
+  {
+   "w": "leaves",
+   "s": 9.04,
+   "e": 9.44
+  },
+  {
+   "w": "first,",
+   "s": 9.52,
+   "e": 10.08
+  },
+  {
+   "w": "and",
+   "s": 10.16,
+   "e": 10.24
+  },
+  {
+   "w": "the",
+   "s": 10.28,
+   "e": 10.32
+  },
+  {
+   "w": "zeros",
+   "s": 10.4,
+   "e": 10.88
+  },
+  {
+   "w": "settle",
+   "s": 10.96,
+   "e": 11.28
+  },
+  {
+   "w": "from",
+   "s": 11.36,
+   "e": 11.44
+  },
+  {
+   "w": "the",
+   "s": 11.48,
+   "e": 11.52
+  },
+  {
+   "w": "bottom",
+   "s": 11.6,
+   "e": 11.84
+  },
+  {
+   "w": "up.",
+   "s": 12,
+   "e": 12.52
+  },
+  {
+   "w": "The",
+   "s": 12.8,
+   "e": 12.88
+  },
+  {
+   "w": "let",
+   "s": 12.96,
+   "e": 13.2
+  },
+  {
+   "w": "expression",
+   "s": 13.52,
+   "e": 13.84
+  },
+  {
+   "w": "evaluates",
+   "s": 13.92,
+   "e": 14.56
+  },
+  {
+   "w": "init",
+   "s": 14.64,
+   "e": 14.88
+  },
+  {
+   "w": "heap",
+   "s": 14.96,
+   "e": 15.2
+  },
+  {
+   "w": "of",
+   "s": 15.28,
+   "e": 15.36
+  },
+  {
+   "w": "n",
+   "s": 15.44,
+   "e": 15.6
+  },
+  {
+   "w": "minus",
+   "s": 15.68,
+   "e": 16
+  },
+  {
+   "w": "one,",
+   "s": 16.08,
+   "e": 16.72
+  },
+  {
+   "w": "binds",
+   "s": 16.8,
+   "e": 17.08
+  },
+  {
+   "w": "it",
+   "s": 17.12,
+   "e": 17.2
+  },
+  {
+   "w": "to",
+   "s": 17.24,
+   "e": 17.28
+  },
+  {
+   "w": "t,",
+   "s": 17.44,
+   "e": 18
+  },
+  {
+   "w": "then",
+   "s": 18.08,
+   "e": 18.24
+  },
+  {
+   "w": "evaluates",
+   "s": 18.32,
+   "e": 18.88
+  },
+  {
+   "w": "the",
+   "s": 18.96,
+   "e": 19
+  },
+  {
+   "w": "body.",
+   "s": 19.04,
+   "e": 19.72
+  },
+  {
+   "w": "The",
+   "s": 20,
+   "e": 20.08
+  },
+  {
+   "w": "scope",
+   "s": 20.24,
+   "e": 20.4
+  },
+  {
+   "w": "of",
+   "s": 20.44,
+   "e": 20.48
+  },
+  {
+   "w": "this",
+   "s": 20.56,
+   "e": 20.72
+  },
+  {
+   "w": "t",
+   "s": 20.8,
+   "e": 21.12
+  },
+  {
+   "w": "is",
+   "s": 21.2,
+   "e": 21.28
+  },
+  {
+   "w": "just",
+   "s": 21.44,
+   "e": 21.6
+  },
+  {
+   "w": "the",
+   "s": 21.68,
+   "e": 21.76
+  },
+  {
+   "w": "body;",
+   "s": 21.96,
+   "e": 22.4
+  },
+  {
+   "w": "it",
+   "s": 22.48,
+   "e": 22.56
+  },
+  {
+   "w": "has",
+   "s": 22.64,
+   "e": 22.72
+  },
+  {
+   "w": "nothing",
+   "s": 22.8,
+   "e": 23.04
+  },
+  {
+   "w": "to",
+   "s": 23.12,
+   "e": 23.2
+  },
+  {
+   "w": "do",
+   "s": 23.28,
+   "e": 23.36
+  },
+  {
+   "w": "with",
+   "s": 23.44,
+   "e": 23.52
+  },
+  {
+   "w": "the",
+   "s": 23.56,
+   "e": 23.6
+  },
+  {
+   "w": "heap",
+   "s": 23.68,
+   "e": 23.92
+  },
+  {
+   "w": "we",
+   "s": 24,
+   "e": 24.08
+  },
+  {
+   "w": "bound",
+   "s": 24.2,
+   "e": 24.32
+  },
+  {
+   "w": "to",
+   "s": 24.4,
+   "e": 24.48
+  },
+  {
+   "w": "t",
+   "s": 24.56,
+   "e": 24.8
+  },
+  {
+   "w": "earlier.",
+   "s": 24.88,
+   "e": 25.56
+  },
+  {
+   "w": "A",
+   "s": 25.84,
+   "e": 25.92
+  },
+  {
+   "w": "depth",
+   "s": 26,
+   "e": 26.24
+  },
+  {
+   "w": "below",
+   "s": 26.32,
+   "e": 26.56
+  },
+  {
+   "w": "one",
+   "s": 26.72,
+   "e": 26.96
+  },
+  {
+   "w": "makes",
+   "s": 27.04,
+   "e": 27.28
+  },
+  {
+   "w": "no",
+   "s": 27.36,
+   "e": 27.44
+  },
+  {
+   "w": "sense,",
+   "s": 27.6,
+   "e": 28.24
+  },
+  {
+   "w": "so",
+   "s": 28.32,
+   "e": 28.4
+  },
+  {
+   "w": "then",
+   "s": 28.48,
+   "e": 28.56
+  },
+  {
+   "w": "the",
+   "s": 28.6,
+   "e": 28.64
+  },
+  {
+   "w": "function",
+   "s": 28.72,
+   "e": 29.12
+  },
+  {
+   "w": "raises",
+   "s": 29.32,
+   "e": 29.52
+  },
+  {
+   "w": "an",
+   "s": 29.56,
+   "e": 29.6
+  },
+  {
+   "w": "exception.",
+   "s": 29.92,
+   "e": 30.32
+  },
+  {
+   "w": "Raise",
+   "s": 30.8,
+   "e": 31.28
+  },
+  {
+   "w": "stops",
+   "s": 31.36,
+   "e": 31.68
+  },
+  {
+   "w": "the",
+   "s": 31.76,
+   "e": 31.84
+  },
+  {
+   "w": "current",
+   "s": 31.96,
+   "e": 32.08
+  },
+  {
+   "w": "evaluation.",
+   "s": 32.16,
+   "e": 32.96
+  },
+  {
+   "w": "A",
+   "s": 33.44,
+   "e": 33.52
+  },
+  {
+   "w": "handle",
+   "s": 33.6,
+   "e": 33.92
+  },
+  {
+   "w": "expression",
+   "s": 34.2,
+   "e": 34.48
+  },
+  {
+   "w": "can",
+   "s": 34.56,
+   "e": 34.72
+  },
+  {
+   "w": "catch",
+   "s": 34.8,
+   "e": 35.04
+  },
+  {
+   "w": "the",
+   "s": 35.08,
+   "e": 35.12
+  },
+  {
+   "w": "exception;",
+   "s": 35.2,
+   "e": 36.08
+  },
+  {
+   "w": "if",
+   "s": 36.16,
+   "e": 36.24
+  },
+  {
+   "w": "nothing",
+   "s": 36.32,
+   "e": 36.56
+  },
+  {
+   "w": "does,",
+   "s": 36.64,
+   "e": 37.2
+  },
+  {
+   "w": "it",
+   "s": 37.28,
+   "e": 37.36
+  },
+  {
+   "w": "reaches",
+   "s": 37.4,
+   "e": 37.68
+  },
+  {
+   "w": "the",
+   "s": 37.76,
+   "e": 37.8
+  },
+  {
+   "w": "top",
+   "s": 37.84,
+   "e": 38.08
+  },
+  {
+   "w": "level.",
+   "s": 38.16,
+   "e": 38.48
+  },
+  {
+   "w": "Init",
+   "s": 38.96,
+   "e": 39.2
+  },
+  {
+   "w": "heap",
+   "s": 39.28,
+   "e": 39.52
+  },
+  {
+   "w": "zero",
+   "s": 39.6,
+   "e": 40.08
+  },
+  {
+   "w": "raises",
+   "s": 40.24,
+   "e": 40.72
+  },
+  {
+   "w": "Init",
+   "s": 40.8,
+   "e": 41.04
+  },
+  {
+   "w": "Heap,",
+   "s": 41.2,
+   "e": 41.6
+  },
+  {
+   "w": "and",
+   "s": 41.68,
+   "e": 41.76
+  },
+  {
+   "w": "nothing",
+   "s": 41.84,
+   "e": 42.08
+  },
+  {
+   "w": "catches",
+   "s": 42.16,
+   "e": 42.48
+  },
+  {
+   "w": "it.",
+   "s": 42.56,
+   "e": 42.96
+  }
+ ]
+}

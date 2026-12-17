@@ -1,0 +1,727 @@
+{
+ "id": "S0103",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "f90a79fecc2939c5",
+ "duration": 51.52,
+ "cues": {
+  "marks": 0,
+  "edge": 12.88,
+  "out": 19.12,
+  "sum": 22.72,
+  "kernel": 32.32,
+  "gauss": 38.92,
+  "nu": 44.8
+ },
+ "gaps": [],
+ "text": "Solve the dual, and there's a pair of multipliers per example, one for each side. Points inside the tube have both at zero: they're fitted well enough. The support vectors are the rest, of two kinds. Points on the tube's edge have a multiplier between zero and C, and they're used to find the bias. Points outside it have a multiplier equal to C. The fit is a weighted sum over the support vectors: each one's two multipliers, subtracted, times its dot product with x, plus the bias. Swap the dot product for a kernel, and the tube bends. A polynomial kernel fits a polynomial; a Gaussian one fits a smooth curve, like a smoother that keeps only a subset of the data. There's a nu version too: fix the fraction of support vectors instead of epsilon. C is still needed.",
+ "script": "Solve the dual, and there's a pair of multipliers per example, one for each side. Points inside the tube have both at zero: they're fitted well enough. The support vectors are the rest, of two kinds. Points on the tube's edge have a multiplier between zero and C, and they're used to find the bias. Points outside it have a multiplier equal to C. The fit is a weighted sum over the support vectors: each one's two multipliers, subtracted, times its dot product with x, plus the bias. Swap the dot product for a kernel, and the tube bends. A polynomial kernel fits a polynomial; a Gaussian one fits a smooth curve, like a smoother that keeps only a subset of the data. There's a nu version too: fix the fraction of support vectors instead of epsilon. C is still needed.",
+ "words": [
+  {
+   "w": "Solve",
+   "s": 0,
+   "e": 0.4
+  },
+  {
+   "w": "the",
+   "s": 0.44,
+   "e": 0.48
+  },
+  {
+   "w": "dual,",
+   "s": 0.56,
+   "e": 1.2
+  },
+  {
+   "w": "and",
+   "s": 1.24,
+   "e": 1.28
+  },
+  {
+   "w": "there's",
+   "s": 1.36,
+   "e": 1.48
+  },
+  {
+   "w": "a",
+   "s": 1.52,
+   "e": 1.6
+  },
+  {
+   "w": "pair",
+   "s": 1.72,
+   "e": 1.84
+  },
+  {
+   "w": "of",
+   "s": 1.88,
+   "e": 1.92
+  },
+  {
+   "w": "multipliers",
+   "s": 2,
+   "e": 2.64
+  },
+  {
+   "w": "per",
+   "s": 2.72,
+   "e": 2.88
+  },
+  {
+   "w": "example,",
+   "s": 3.16,
+   "e": 3.76
+  },
+  {
+   "w": "one",
+   "s": 3.84,
+   "e": 4
+  },
+  {
+   "w": "for",
+   "s": 4.08,
+   "e": 4.24
+  },
+  {
+   "w": "each",
+   "s": 4.36,
+   "e": 4.48
+  },
+  {
+   "w": "side.",
+   "s": 4.56,
+   "e": 5.2
+  },
+  {
+   "w": "Points",
+   "s": 5.44,
+   "e": 5.76
+  },
+  {
+   "w": "inside",
+   "s": 5.96,
+   "e": 6.16
+  },
+  {
+   "w": "the",
+   "s": 6.24,
+   "e": 6.32
+  },
+  {
+   "w": "tube",
+   "s": 6.4,
+   "e": 6.64
+  },
+  {
+   "w": "have",
+   "s": 6.72,
+   "e": 6.96
+  },
+  {
+   "w": "both",
+   "s": 7.12,
+   "e": 7.28
+  },
+  {
+   "w": "at",
+   "s": 7.36,
+   "e": 7.44
+  },
+  {
+   "w": "zero:",
+   "s": 7.52,
+   "e": 8.24
+  },
+  {
+   "w": "they're",
+   "s": 8.28,
+   "e": 8.48
+  },
+  {
+   "w": "fitted",
+   "s": 8.56,
+   "e": 8.72
+  },
+  {
+   "w": "well",
+   "s": 8.8,
+   "e": 8.88
+  },
+  {
+   "w": "enough.",
+   "s": 8.96,
+   "e": 9.52
+  },
+  {
+   "w": "The",
+   "s": 9.76,
+   "e": 9.84
+  },
+  {
+   "w": "support",
+   "s": 10.04,
+   "e": 10.24
+  },
+  {
+   "w": "vectors",
+   "s": 10.32,
+   "e": 10.72
+  },
+  {
+   "w": "are",
+   "s": 10.76,
+   "e": 10.8
+  },
+  {
+   "w": "the",
+   "s": 10.84,
+   "e": 10.88
+  },
+  {
+   "w": "rest,",
+   "s": 10.96,
+   "e": 11.52
+  },
+  {
+   "w": "of",
+   "s": 11.56,
+   "e": 11.6
+  },
+  {
+   "w": "two",
+   "s": 11.68,
+   "e": 11.84
+  },
+  {
+   "w": "kinds.",
+   "s": 11.92,
+   "e": 12.4
+  },
+  {
+   "w": "Points",
+   "s": 12.88,
+   "e": 13.12
+  },
+  {
+   "w": "on",
+   "s": 13.2,
+   "e": 13.28
+  },
+  {
+   "w": "the",
+   "s": 13.32,
+   "e": 13.36
+  },
+  {
+   "w": "tube's",
+   "s": 13.44,
+   "e": 13.84
+  },
+  {
+   "w": "edge",
+   "s": 13.92,
+   "e": 14.24
+  },
+  {
+   "w": "have",
+   "s": 14.32,
+   "e": 14.4
+  },
+  {
+   "w": "a",
+   "s": 14.48,
+   "e": 14.56
+  },
+  {
+   "w": "multiplier",
+   "s": 14.68,
+   "e": 15.2
+  },
+  {
+   "w": "between",
+   "s": 15.4,
+   "e": 15.6
+  },
+  {
+   "w": "zero",
+   "s": 15.68,
+   "e": 16.08
+  },
+  {
+   "w": "and",
+   "s": 16.16,
+   "e": 16.24
+  },
+  {
+   "w": "C,",
+   "s": 16.4,
+   "e": 16.96
+  },
+  {
+   "w": "and",
+   "s": 17.04,
+   "e": 17.12
+  },
+  {
+   "w": "they're",
+   "s": 17.2,
+   "e": 17.36
+  },
+  {
+   "w": "used",
+   "s": 17.44,
+   "e": 17.68
+  },
+  {
+   "w": "to",
+   "s": 17.76,
+   "e": 17.84
+  },
+  {
+   "w": "find",
+   "s": 17.92,
+   "e": 18
+  },
+  {
+   "w": "the",
+   "s": 18.08,
+   "e": 18.12
+  },
+  {
+   "w": "bias.",
+   "s": 18.16,
+   "e": 18.88
+  },
+  {
+   "w": "Points",
+   "s": 19.12,
+   "e": 19.44
+  },
+  {
+   "w": "outside",
+   "s": 19.52,
+   "e": 20
+  },
+  {
+   "w": "it",
+   "s": 20.08,
+   "e": 20.16
+  },
+  {
+   "w": "have",
+   "s": 20.32,
+   "e": 20.4
+  },
+  {
+   "w": "a",
+   "s": 20.48,
+   "e": 20.56
+  },
+  {
+   "w": "multiplier",
+   "s": 20.68,
+   "e": 21.2
+  },
+  {
+   "w": "equal",
+   "s": 21.28,
+   "e": 21.6
+  },
+  {
+   "w": "to",
+   "s": 21.68,
+   "e": 21.76
+  },
+  {
+   "w": "C.",
+   "s": 21.84,
+   "e": 22.16
+  },
+  {
+   "w": "The",
+   "s": 22.72,
+   "e": 22.8
+  },
+  {
+   "w": "fit",
+   "s": 22.88,
+   "e": 23.2
+  },
+  {
+   "w": "is",
+   "s": 23.36,
+   "e": 23.44
+  },
+  {
+   "w": "a",
+   "s": 23.52,
+   "e": 23.6
+  },
+  {
+   "w": "weighted",
+   "s": 23.8,
+   "e": 24
+  },
+  {
+   "w": "sum",
+   "s": 24.08,
+   "e": 24.32
+  },
+  {
+   "w": "over",
+   "s": 24.4,
+   "e": 24.56
+  },
+  {
+   "w": "the",
+   "s": 24.6,
+   "e": 24.64
+  },
+  {
+   "w": "support",
+   "s": 24.72,
+   "e": 25.12
+  },
+  {
+   "w": "vectors:",
+   "s": 25.16,
+   "e": 26.08
+  },
+  {
+   "w": "each",
+   "s": 26.2,
+   "e": 26.32
+  },
+  {
+   "w": "one's",
+   "s": 26.4,
+   "e": 26.72
+  },
+  {
+   "w": "two",
+   "s": 26.8,
+   "e": 26.96
+  },
+  {
+   "w": "multipliers,",
+   "s": 27.04,
+   "e": 27.84
+  },
+  {
+   "w": "subtracted,",
+   "s": 27.92,
+   "e": 28.8
+  },
+  {
+   "w": "times",
+   "s": 28.88,
+   "e": 29.12
+  },
+  {
+   "w": "its",
+   "s": 29.2,
+   "e": 29.36
+  },
+  {
+   "w": "dot",
+   "s": 29.44,
+   "e": 29.6
+  },
+  {
+   "w": "product",
+   "s": 29.68,
+   "e": 30
+  },
+  {
+   "w": "with",
+   "s": 30.08,
+   "e": 30.16
+  },
+  {
+   "w": "x,",
+   "s": 30.4,
+   "e": 30.88
+  },
+  {
+   "w": "plus",
+   "s": 31,
+   "e": 31.12
+  },
+  {
+   "w": "the",
+   "s": 31.2,
+   "e": 31.24
+  },
+  {
+   "w": "bias.",
+   "s": 31.28,
+   "e": 32.04
+  },
+  {
+   "w": "Swap",
+   "s": 32.32,
+   "e": 32.64
+  },
+  {
+   "w": "the",
+   "s": 32.68,
+   "e": 32.72
+  },
+  {
+   "w": "dot",
+   "s": 32.8,
+   "e": 32.96
+  },
+  {
+   "w": "product",
+   "s": 33.04,
+   "e": 33.36
+  },
+  {
+   "w": "for",
+   "s": 33.4,
+   "e": 33.44
+  },
+  {
+   "w": "a",
+   "s": 33.52,
+   "e": 33.6
+  },
+  {
+   "w": "kernel,",
+   "s": 33.68,
+   "e": 34.32
+  },
+  {
+   "w": "and",
+   "s": 34.36,
+   "e": 34.4
+  },
+  {
+   "w": "the",
+   "s": 34.48,
+   "e": 34.56
+  },
+  {
+   "w": "tube",
+   "s": 34.64,
+   "e": 34.96
+  },
+  {
+   "w": "bends.",
+   "s": 35.04,
+   "e": 35.8
+  },
+  {
+   "w": "A",
+   "s": 36.08,
+   "e": 36.24
+  },
+  {
+   "w": "polynomial",
+   "s": 36.32,
+   "e": 36.88
+  },
+  {
+   "w": "kernel",
+   "s": 36.96,
+   "e": 37.28
+  },
+  {
+   "w": "fits",
+   "s": 37.44,
+   "e": 37.68
+  },
+  {
+   "w": "a",
+   "s": 37.72,
+   "e": 37.76
+  },
+  {
+   "w": "polynomial;",
+   "s": 37.84,
+   "e": 38.88
+  },
+  {
+   "w": "a",
+   "s": 38.92,
+   "e": 38.96
+  },
+  {
+   "w": "Gaussian",
+   "s": 39.04,
+   "e": 39.52
+  },
+  {
+   "w": "one",
+   "s": 39.6,
+   "e": 39.76
+  },
+  {
+   "w": "fits",
+   "s": 39.92,
+   "e": 40.08
+  },
+  {
+   "w": "a",
+   "s": 40.16,
+   "e": 40.2
+  },
+  {
+   "w": "smooth",
+   "s": 40.24,
+   "e": 40.64
+  },
+  {
+   "w": "curve,",
+   "s": 40.72,
+   "e": 41.44
+  },
+  {
+   "w": "like",
+   "s": 41.52,
+   "e": 41.6
+  },
+  {
+   "w": "a",
+   "s": 41.64,
+   "e": 41.68
+  },
+  {
+   "w": "smoother",
+   "s": 41.76,
+   "e": 42.24
+  },
+  {
+   "w": "that",
+   "s": 42.32,
+   "e": 42.48
+  },
+  {
+   "w": "keeps",
+   "s": 42.52,
+   "e": 42.72
+  },
+  {
+   "w": "only",
+   "s": 42.8,
+   "e": 42.96
+  },
+  {
+   "w": "a",
+   "s": 43.04,
+   "e": 43.12
+  },
+  {
+   "w": "subset",
+   "s": 43.32,
+   "e": 43.52
+  },
+  {
+   "w": "of",
+   "s": 43.6,
+   "e": 43.68
+  },
+  {
+   "w": "the",
+   "s": 43.72,
+   "e": 43.76
+  },
+  {
+   "w": "data.",
+   "s": 43.84,
+   "e": 44.72
+  },
+  {
+   "w": "There's",
+   "s": 44.8,
+   "e": 44.92
+  },
+  {
+   "w": "a",
+   "s": 44.96,
+   "e": 45.04
+  },
+  {
+   "w": "nu",
+   "s": 45.12,
+   "e": 45.28
+  },
+  {
+   "w": "version",
+   "s": 45.36,
+   "e": 45.76
+  },
+  {
+   "w": "too:",
+   "s": 45.84,
+   "e": 46.56
+  },
+  {
+   "w": "fix",
+   "s": 46.64,
+   "e": 46.88
+  },
+  {
+   "w": "the",
+   "s": 46.96,
+   "e": 47.04
+  },
+  {
+   "w": "fraction",
+   "s": 47.2,
+   "e": 47.36
+  },
+  {
+   "w": "of",
+   "s": 47.44,
+   "e": 47.48
+  },
+  {
+   "w": "support",
+   "s": 47.52,
+   "e": 47.92
+  },
+  {
+   "w": "vectors",
+   "s": 47.96,
+   "e": 48.4
+  },
+  {
+   "w": "instead",
+   "s": 48.48,
+   "e": 48.8
+  },
+  {
+   "w": "of",
+   "s": 48.84,
+   "e": 48.88
+  },
+  {
+   "w": "epsilon.",
+   "s": 48.96,
+   "e": 50
+  },
+  {
+   "w": "C",
+   "s": 50.2,
+   "e": 50.4
+  },
+  {
+   "w": "is",
+   "s": 50.48,
+   "e": 50.56
+  },
+  {
+   "w": "still",
+   "s": 50.68,
+   "e": 50.8
+  },
+  {
+   "w": "needed.",
+   "s": 50.88,
+   "e": 51.52
+  }
+ ]
+}

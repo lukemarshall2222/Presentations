@@ -1,0 +1,479 @@
+{
+ "id": "S0201",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "e6f84834ab4254f3",
+ "duration": 34.88,
+ "cues": {
+  "disp": 10.12,
+  "choose": 17.84,
+  "list": 20.4,
+  "each": 28
+ },
+ "gaps": [],
+ "text": "So where does a software task actually run? On a borrowed interrupt. All the software tasks at one priority share a single interrupt handler, called a dispatcher, which works as an async executor for that level: whenever one of its tasks is ready, it runs it. You choose which interrupts to borrow. The app attribute takes a list, dispatchers, equals, naming free interrupts that nothing else in the app is using. Each one is given to exactly one priority level, so the list has to cover every level your software tasks use.",
+ "script": "So where does a software task actually run? On a borrowed interrupt. All the software tasks at one priority share a single interrupt handler, called a dispatcher, which works as an async executor for that level: whenever one of its tasks is ready, it runs it. You choose which interrupts to borrow. The app attribute takes a list, dispatchers, equals, naming free interrupts that nothing else in the app is using. Each one is given to exactly one priority level, so the list has to cover every level your software tasks use.",
+ "words": [
+  {
+   "w": "So",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "where",
+   "s": 0.48,
+   "e": 0.64
+  },
+  {
+   "w": "does",
+   "s": 0.72,
+   "e": 0.8
+  },
+  {
+   "w": "a",
+   "s": 0.88,
+   "e": 0.96
+  },
+  {
+   "w": "software",
+   "s": 1.04,
+   "e": 1.44
+  },
+  {
+   "w": "task",
+   "s": 1.52,
+   "e": 1.92
+  },
+  {
+   "w": "actually",
+   "s": 2.08,
+   "e": 2.48
+  },
+  {
+   "w": "run?",
+   "s": 2.56,
+   "e": 3.24
+  },
+  {
+   "w": "On",
+   "s": 3.52,
+   "e": 3.6
+  },
+  {
+   "w": "a",
+   "s": 3.68,
+   "e": 3.76
+  },
+  {
+   "w": "borrowed",
+   "s": 3.84,
+   "e": 4.32
+  },
+  {
+   "w": "interrupt.",
+   "s": 4.4,
+   "e": 5.04
+  },
+  {
+   "w": "All",
+   "s": 5.6,
+   "e": 5.76
+  },
+  {
+   "w": "the",
+   "s": 5.8,
+   "e": 5.84
+  },
+  {
+   "w": "software",
+   "s": 5.92,
+   "e": 6.32
+  },
+  {
+   "w": "tasks",
+   "s": 6.4,
+   "e": 6.8
+  },
+  {
+   "w": "at",
+   "s": 6.88,
+   "e": 6.96
+  },
+  {
+   "w": "one",
+   "s": 7.04,
+   "e": 7.2
+  },
+  {
+   "w": "priority",
+   "s": 7.28,
+   "e": 7.84
+  },
+  {
+   "w": "share",
+   "s": 8.08,
+   "e": 8.24
+  },
+  {
+   "w": "a",
+   "s": 8.32,
+   "e": 8.4
+  },
+  {
+   "w": "single",
+   "s": 8.48,
+   "e": 8.8
+  },
+  {
+   "w": "interrupt",
+   "s": 8.88,
+   "e": 9.36
+  },
+  {
+   "w": "handler,",
+   "s": 9.56,
+   "e": 10
+  },
+  {
+   "w": "called",
+   "s": 10.12,
+   "e": 10.24
+  },
+  {
+   "w": "a",
+   "s": 10.28,
+   "e": 10.32
+  },
+  {
+   "w": "dispatcher,",
+   "s": 10.4,
+   "e": 11.44
+  },
+  {
+   "w": "which",
+   "s": 11.52,
+   "e": 11.68
+  },
+  {
+   "w": "works",
+   "s": 11.84,
+   "e": 12
+  },
+  {
+   "w": "as",
+   "s": 12.04,
+   "e": 12.08
+  },
+  {
+   "w": "an",
+   "s": 12.16,
+   "e": 12.32
+  },
+  {
+   "w": "async",
+   "s": 12.52,
+   "e": 12.72
+  },
+  {
+   "w": "executor",
+   "s": 12.8,
+   "e": 13.36
+  },
+  {
+   "w": "for",
+   "s": 13.44,
+   "e": 13.52
+  },
+  {
+   "w": "that",
+   "s": 13.6,
+   "e": 13.76
+  },
+  {
+   "w": "level:",
+   "s": 13.84,
+   "e": 14.64
+  },
+  {
+   "w": "whenever",
+   "s": 14.68,
+   "e": 14.96
+  },
+  {
+   "w": "one",
+   "s": 15.04,
+   "e": 15.12
+  },
+  {
+   "w": "of",
+   "s": 15.16,
+   "e": 15.2
+  },
+  {
+   "w": "its",
+   "s": 15.32,
+   "e": 15.44
+  },
+  {
+   "w": "tasks",
+   "s": 15.52,
+   "e": 15.84
+  },
+  {
+   "w": "is",
+   "s": 15.92,
+   "e": 16
+  },
+  {
+   "w": "ready,",
+   "s": 16.08,
+   "e": 16.64
+  },
+  {
+   "w": "it",
+   "s": 16.72,
+   "e": 16.8
+  },
+  {
+   "w": "runs",
+   "s": 16.88,
+   "e": 17.12
+  },
+  {
+   "w": "it.",
+   "s": 17.2,
+   "e": 17.36
+  },
+  {
+   "w": "You",
+   "s": 17.84,
+   "e": 18
+  },
+  {
+   "w": "choose",
+   "s": 18.08,
+   "e": 18.4
+  },
+  {
+   "w": "which",
+   "s": 18.48,
+   "e": 18.72
+  },
+  {
+   "w": "interrupts",
+   "s": 18.8,
+   "e": 19.28
+  },
+  {
+   "w": "to",
+   "s": 19.36,
+   "e": 19.44
+  },
+  {
+   "w": "borrow.",
+   "s": 19.64,
+   "e": 19.92
+  },
+  {
+   "w": "The",
+   "s": 20.4,
+   "e": 20.48
+  },
+  {
+   "w": "app",
+   "s": 20.56,
+   "e": 20.72
+  },
+  {
+   "w": "attribute",
+   "s": 20.8,
+   "e": 21.28
+  },
+  {
+   "w": "takes",
+   "s": 21.36,
+   "e": 21.52
+  },
+  {
+   "w": "a",
+   "s": 21.6,
+   "e": 21.64
+  },
+  {
+   "w": "list,",
+   "s": 21.68,
+   "e": 22.4
+  },
+  {
+   "w": "dispatchers,",
+   "s": 22.64,
+   "e": 23.44
+  },
+  {
+   "w": "equals,",
+   "s": 23.68,
+   "e": 24
+  },
+  {
+   "w": "naming",
+   "s": 24.4,
+   "e": 24.72
+  },
+  {
+   "w": "free",
+   "s": 24.8,
+   "e": 25.04
+  },
+  {
+   "w": "interrupts",
+   "s": 25.28,
+   "e": 25.6
+  },
+  {
+   "w": "that",
+   "s": 25.68,
+   "e": 25.76
+  },
+  {
+   "w": "nothing",
+   "s": 25.92,
+   "e": 26.16
+  },
+  {
+   "w": "else",
+   "s": 26.24,
+   "e": 26.4
+  },
+  {
+   "w": "in",
+   "s": 26.44,
+   "e": 26.48
+  },
+  {
+   "w": "the",
+   "s": 26.56,
+   "e": 26.64
+  },
+  {
+   "w": "app",
+   "s": 26.76,
+   "e": 26.88
+  },
+  {
+   "w": "is",
+   "s": 26.96,
+   "e": 27.04
+  },
+  {
+   "w": "using.",
+   "s": 27.12,
+   "e": 27.52
+  },
+  {
+   "w": "Each",
+   "s": 28,
+   "e": 28.16
+  },
+  {
+   "w": "one",
+   "s": 28.24,
+   "e": 28.4
+  },
+  {
+   "w": "is",
+   "s": 28.48,
+   "e": 28.56
+  },
+  {
+   "w": "given",
+   "s": 28.68,
+   "e": 28.8
+  },
+  {
+   "w": "to",
+   "s": 28.88,
+   "e": 28.96
+  },
+  {
+   "w": "exactly",
+   "s": 29.08,
+   "e": 29.52
+  },
+  {
+   "w": "one",
+   "s": 29.68,
+   "e": 29.84
+  },
+  {
+   "w": "priority",
+   "s": 29.92,
+   "e": 30.4
+  },
+  {
+   "w": "level,",
+   "s": 30.48,
+   "e": 31.12
+  },
+  {
+   "w": "so",
+   "s": 31.2,
+   "e": 31.28
+  },
+  {
+   "w": "the",
+   "s": 31.32,
+   "e": 31.36
+  },
+  {
+   "w": "list",
+   "s": 31.44,
+   "e": 31.68
+  },
+  {
+   "w": "has",
+   "s": 31.76,
+   "e": 31.84
+  },
+  {
+   "w": "to",
+   "s": 31.92,
+   "e": 32
+  },
+  {
+   "w": "cover",
+   "s": 32.16,
+   "e": 32.32
+  },
+  {
+   "w": "every",
+   "s": 32.4,
+   "e": 32.64
+  },
+  {
+   "w": "level",
+   "s": 32.72,
+   "e": 32.96
+  },
+  {
+   "w": "your",
+   "s": 33.04,
+   "e": 33.2
+  },
+  {
+   "w": "software",
+   "s": 33.28,
+   "e": 33.6
+  },
+  {
+   "w": "tasks",
+   "s": 33.68,
+   "e": 34.16
+  },
+  {
+   "w": "use.",
+   "s": 34.24,
+   "e": 34.88
+  }
+ ]
+}

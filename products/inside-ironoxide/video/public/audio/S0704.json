@@ -1,0 +1,722 @@
+{
+ "id": "S0704",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "296ad9727e39271c",
+ "duration": 50.64,
+ "cues": {
+  "types": 4.28,
+  "s0": 11.04,
+  "s1": 17.76,
+  "err": 22.24,
+  "slot": 25.92,
+  "viol": 34.72,
+  "eff": 42.24
+ },
+ "gaps": [],
+ "text": "The generator turns each role's view into a typestate interface: one Rust type per Protocol state, where each operation consumes the current state value and returns the next. In state zero, role A's value has a send-request method and a send-stop method, and nothing else. Send-request returns a state-one value, which has only a receive. Calling receive in state zero is a compile error. Between Jobs, the state value lives in a slot in the Task's context. A Job takes it out, performs its steps, and stores the result back. Forgetting to store it, or receiving a message the state does not expect, is a run-time Protocol violation that the kernel logs. So a Task cannot send the wrong message at the wrong time, and the checker has already shown that the right messages at the right times never deadlock.",
+ "script": "The generator turns each role's view into a typestate interface: one Rust type per Protocol state, where each operation consumes the current state value and returns the next. In state zero, role A's value has a send-request method and a send-stop method, and nothing else. Send-request returns a state-one value, which has only a receive. Calling receive in state zero is a compile error. Between Jobs, the state value lives in a slot in the Task's context. A Job takes it out, performs its steps, and stores the result back. Forgetting to store it, or receiving a message the state does not expect, is a run-time Protocol violation that the kernel logs. So a Task cannot send the wrong message at the wrong time, and the checker has already shown that the right messages at the right times never deadlock.",
+ "words": [
+  {
+   "w": "The",
+   "s": 0,
+   "e": 0.08
+  },
+  {
+   "w": "generator",
+   "s": 0.16,
+   "e": 0.64
+  },
+  {
+   "w": "turns",
+   "s": 0.72,
+   "e": 1.12
+  },
+  {
+   "w": "each",
+   "s": 1.24,
+   "e": 1.36
+  },
+  {
+   "w": "role's",
+   "s": 1.48,
+   "e": 1.68
+  },
+  {
+   "w": "view",
+   "s": 1.76,
+   "e": 2.08
+  },
+  {
+   "w": "into",
+   "s": 2.16,
+   "e": 2.32
+  },
+  {
+   "w": "a",
+   "s": 2.36,
+   "e": 2.4
+  },
+  {
+   "w": "typestate",
+   "s": 2.48,
+   "e": 3.04
+  },
+  {
+   "w": "interface:",
+   "s": 3.36,
+   "e": 4.16
+  },
+  {
+   "w": "one",
+   "s": 4.28,
+   "e": 4.4
+  },
+  {
+   "w": "Rust",
+   "s": 4.44,
+   "e": 4.72
+  },
+  {
+   "w": "type",
+   "s": 4.88,
+   "e": 5.04
+  },
+  {
+   "w": "per",
+   "s": 5.12,
+   "e": 5.2
+  },
+  {
+   "w": "Protocol",
+   "s": 5.28,
+   "e": 5.68
+  },
+  {
+   "w": "state,",
+   "s": 5.76,
+   "e": 6.32
+  },
+  {
+   "w": "where",
+   "s": 6.44,
+   "e": 6.56
+  },
+  {
+   "w": "each",
+   "s": 6.64,
+   "e": 6.72
+  },
+  {
+   "w": "operation",
+   "s": 6.8,
+   "e": 7.36
+  },
+  {
+   "w": "consumes",
+   "s": 7.44,
+   "e": 8
+  },
+  {
+   "w": "the",
+   "s": 8.08,
+   "e": 8.16
+  },
+  {
+   "w": "current",
+   "s": 8.28,
+   "e": 8.4
+  },
+  {
+   "w": "state",
+   "s": 8.48,
+   "e": 8.72
+  },
+  {
+   "w": "value",
+   "s": 8.8,
+   "e": 9.2
+  },
+  {
+   "w": "and",
+   "s": 9.36,
+   "e": 9.44
+  },
+  {
+   "w": "returns",
+   "s": 9.68,
+   "e": 9.92
+  },
+  {
+   "w": "the",
+   "s": 9.96,
+   "e": 10
+  },
+  {
+   "w": "next.",
+   "s": 10.08,
+   "e": 10.76
+  },
+  {
+   "w": "In",
+   "s": 11.04,
+   "e": 11.12
+  },
+  {
+   "w": "state",
+   "s": 11.2,
+   "e": 11.44
+  },
+  {
+   "w": "zero,",
+   "s": 11.6,
+   "e": 12.24
+  },
+  {
+   "w": "role",
+   "s": 12.32,
+   "e": 12.56
+  },
+  {
+   "w": "A's",
+   "s": 12.64,
+   "e": 12.88
+  },
+  {
+   "w": "value",
+   "s": 13.08,
+   "e": 13.28
+  },
+  {
+   "w": "has",
+   "s": 13.36,
+   "e": 13.44
+  },
+  {
+   "w": "a",
+   "s": 13.48,
+   "e": 13.52
+  },
+  {
+   "w": "send-request",
+   "s": 13.6,
+   "e": 14.32
+  },
+  {
+   "w": "method",
+   "s": 14.4,
+   "e": 14.72
+  },
+  {
+   "w": "and",
+   "s": 14.88,
+   "e": 14.96
+  },
+  {
+   "w": "a",
+   "s": 15,
+   "e": 15.04
+  },
+  {
+   "w": "send-stop",
+   "s": 15.12,
+   "e": 15.76
+  },
+  {
+   "w": "method,",
+   "s": 15.84,
+   "e": 16.32
+  },
+  {
+   "w": "and",
+   "s": 16.4,
+   "e": 16.48
+  },
+  {
+   "w": "nothing",
+   "s": 16.56,
+   "e": 16.8
+  },
+  {
+   "w": "else.",
+   "s": 16.88,
+   "e": 17.2
+  },
+  {
+   "w": "Send-request",
+   "s": 17.76,
+   "e": 18.48
+  },
+  {
+   "w": "returns",
+   "s": 18.56,
+   "e": 18.96
+  },
+  {
+   "w": "a",
+   "s": 19,
+   "e": 19.04
+  },
+  {
+   "w": "state-one",
+   "s": 19.12,
+   "e": 19.68
+  },
+  {
+   "w": "value,",
+   "s": 19.76,
+   "e": 20.32
+  },
+  {
+   "w": "which",
+   "s": 20.4,
+   "e": 20.48
+  },
+  {
+   "w": "has",
+   "s": 20.56,
+   "e": 20.64
+  },
+  {
+   "w": "only",
+   "s": 20.72,
+   "e": 21.04
+  },
+  {
+   "w": "a",
+   "s": 21.08,
+   "e": 21.12
+  },
+  {
+   "w": "receive.",
+   "s": 21.44,
+   "e": 21.84
+  },
+  {
+   "w": "Calling",
+   "s": 22.24,
+   "e": 22.56
+  },
+  {
+   "w": "receive",
+   "s": 22.84,
+   "e": 23.12
+  },
+  {
+   "w": "in",
+   "s": 23.16,
+   "e": 23.2
+  },
+  {
+   "w": "state",
+   "s": 23.28,
+   "e": 23.6
+  },
+  {
+   "w": "zero",
+   "s": 23.68,
+   "e": 24.08
+  },
+  {
+   "w": "is",
+   "s": 24.24,
+   "e": 24.32
+  },
+  {
+   "w": "a",
+   "s": 24.4,
+   "e": 24.44
+  },
+  {
+   "w": "compile",
+   "s": 24.48,
+   "e": 24.96
+  },
+  {
+   "w": "error.",
+   "s": 25.04,
+   "e": 25.36
+  },
+  {
+   "w": "Between",
+   "s": 25.92,
+   "e": 26.24
+  },
+  {
+   "w": "Jobs,",
+   "s": 26.32,
+   "e": 26.88
+  },
+  {
+   "w": "the",
+   "s": 26.92,
+   "e": 26.96
+  },
+  {
+   "w": "state",
+   "s": 27.04,
+   "e": 27.28
+  },
+  {
+   "w": "value",
+   "s": 27.36,
+   "e": 27.68
+  },
+  {
+   "w": "lives",
+   "s": 27.76,
+   "e": 27.92
+  },
+  {
+   "w": "in",
+   "s": 27.96,
+   "e": 28
+  },
+  {
+   "w": "a",
+   "s": 28.08,
+   "e": 28.16
+  },
+  {
+   "w": "slot",
+   "s": 28.24,
+   "e": 28.56
+  },
+  {
+   "w": "in",
+   "s": 28.6,
+   "e": 28.64
+  },
+  {
+   "w": "the",
+   "s": 28.68,
+   "e": 28.72
+  },
+  {
+   "w": "Task's",
+   "s": 28.8,
+   "e": 29.2
+  },
+  {
+   "w": "context.",
+   "s": 29.28,
+   "e": 29.92
+  },
+  {
+   "w": "A",
+   "s": 30.32,
+   "e": 30.4
+  },
+  {
+   "w": "Job",
+   "s": 30.48,
+   "e": 30.72
+  },
+  {
+   "w": "takes",
+   "s": 30.8,
+   "e": 30.96
+  },
+  {
+   "w": "it",
+   "s": 31.04,
+   "e": 31.12
+  },
+  {
+   "w": "out,",
+   "s": 31.24,
+   "e": 31.6
+  },
+  {
+   "w": "performs",
+   "s": 31.68,
+   "e": 32
+  },
+  {
+   "w": "its",
+   "s": 32.08,
+   "e": 32.16
+  },
+  {
+   "w": "steps,",
+   "s": 32.24,
+   "e": 32.8
+  },
+  {
+   "w": "and",
+   "s": 32.84,
+   "e": 32.88
+  },
+  {
+   "w": "stores",
+   "s": 32.96,
+   "e": 33.28
+  },
+  {
+   "w": "the",
+   "s": 33.36,
+   "e": 33.4
+  },
+  {
+   "w": "result",
+   "s": 33.44,
+   "e": 33.76
+  },
+  {
+   "w": "back.",
+   "s": 33.84,
+   "e": 34.24
+  },
+  {
+   "w": "Forgetting",
+   "s": 34.72,
+   "e": 35.12
+  },
+  {
+   "w": "to",
+   "s": 35.16,
+   "e": 35.2
+  },
+  {
+   "w": "store",
+   "s": 35.28,
+   "e": 35.52
+  },
+  {
+   "w": "it,",
+   "s": 35.6,
+   "e": 35.92
+  },
+  {
+   "w": "or",
+   "s": 35.96,
+   "e": 36
+  },
+  {
+   "w": "receiving",
+   "s": 36.08,
+   "e": 36.48
+  },
+  {
+   "w": "a",
+   "s": 36.56,
+   "e": 36.6
+  },
+  {
+   "w": "message",
+   "s": 36.64,
+   "e": 36.96
+  },
+  {
+   "w": "the",
+   "s": 37.04,
+   "e": 37.12
+  },
+  {
+   "w": "state",
+   "s": 37.2,
+   "e": 37.44
+  },
+  {
+   "w": "does",
+   "s": 37.52,
+   "e": 37.6
+  },
+  {
+   "w": "not",
+   "s": 37.68,
+   "e": 37.76
+  },
+  {
+   "w": "expect,",
+   "s": 37.84,
+   "e": 38.56
+  },
+  {
+   "w": "is",
+   "s": 38.6,
+   "e": 38.64
+  },
+  {
+   "w": "a",
+   "s": 38.72,
+   "e": 38.8
+  },
+  {
+   "w": "run-time",
+   "s": 38.88,
+   "e": 39.36
+  },
+  {
+   "w": "Protocol",
+   "s": 39.44,
+   "e": 39.84
+  },
+  {
+   "w": "violation",
+   "s": 39.92,
+   "e": 40.48
+  },
+  {
+   "w": "that",
+   "s": 40.56,
+   "e": 40.72
+  },
+  {
+   "w": "the",
+   "s": 40.76,
+   "e": 40.8
+  },
+  {
+   "w": "kernel",
+   "s": 40.88,
+   "e": 41.2
+  },
+  {
+   "w": "logs.",
+   "s": 41.28,
+   "e": 41.76
+  },
+  {
+   "w": "So",
+   "s": 42.24,
+   "e": 42.32
+  },
+  {
+   "w": "a",
+   "s": 42.36,
+   "e": 42.4
+  },
+  {
+   "w": "Task",
+   "s": 42.48,
+   "e": 42.88
+  },
+  {
+   "w": "cannot",
+   "s": 42.96,
+   "e": 43.36
+  },
+  {
+   "w": "send",
+   "s": 43.44,
+   "e": 43.6
+  },
+  {
+   "w": "the",
+   "s": 43.68,
+   "e": 43.76
+  },
+  {
+   "w": "wrong",
+   "s": 43.84,
+   "e": 44
+  },
+  {
+   "w": "message",
+   "s": 44.08,
+   "e": 44.48
+  },
+  {
+   "w": "at",
+   "s": 44.52,
+   "e": 44.56
+  },
+  {
+   "w": "the",
+   "s": 44.64,
+   "e": 44.68
+  },
+  {
+   "w": "wrong",
+   "s": 44.72,
+   "e": 44.96
+  },
+  {
+   "w": "time,",
+   "s": 45.04,
+   "e": 45.76
+  },
+  {
+   "w": "and",
+   "s": 45.8,
+   "e": 45.84
+  },
+  {
+   "w": "the",
+   "s": 45.92,
+   "e": 46
+  },
+  {
+   "w": "checker",
+   "s": 46.08,
+   "e": 46.4
+  },
+  {
+   "w": "has",
+   "s": 46.48,
+   "e": 46.56
+  },
+  {
+   "w": "already",
+   "s": 46.76,
+   "e": 46.96
+  },
+  {
+   "w": "shown",
+   "s": 47.04,
+   "e": 47.36
+  },
+  {
+   "w": "that",
+   "s": 47.44,
+   "e": 47.52
+  },
+  {
+   "w": "the",
+   "s": 47.56,
+   "e": 47.6
+  },
+  {
+   "w": "right",
+   "s": 47.68,
+   "e": 47.92
+  },
+  {
+   "w": "messages",
+   "s": 48.16,
+   "e": 48.4
+  },
+  {
+   "w": "at",
+   "s": 48.48,
+   "e": 48.56
+  },
+  {
+   "w": "the",
+   "s": 48.6,
+   "e": 48.64
+  },
+  {
+   "w": "right",
+   "s": 48.72,
+   "e": 48.88
+  },
+  {
+   "w": "times",
+   "s": 48.96,
+   "e": 49.44
+  },
+  {
+   "w": "never",
+   "s": 49.6,
+   "e": 49.84
+  },
+  {
+   "w": "deadlock.",
+   "s": 49.92,
+   "e": 50.64
+  }
+ ]
+}

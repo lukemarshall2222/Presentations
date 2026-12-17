@@ -1,0 +1,549 @@
+{
+ "id": "S0402",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "880943121f8fdddf",
+ "duration": 37.84,
+ "cues": {
+  "env": 0,
+  "text": 6.72,
+  "ellipse": 12,
+  "arc": 21.12
+ },
+ "gaps": [],
+ "text": "An object decides how to respond to a message. Every class in the hierarchy has its own draw. A text object centers its string on the previous shape, and returns the previous shape. An ellipse works out its center relative to the previous shape, lays itself out, and returns itself, so it becomes the previous shape for the next one. That keeps design decisions local, and it makes some changes easy. A new subclass, Arc, can be added without touching the code for any other shape. And the old code for drawing diagrams handles arcs too, because a diagram just asks each shape to draw itself.",
+ "script": "An object decides how to respond to a message. Every class in the hierarchy has its own draw. A text object centers its string on the previous shape, and returns the previous shape. An ellipse works out its center relative to the previous shape, lays itself out, and returns itself, so it becomes the previous shape for the next one. That keeps design decisions local, and it makes some changes easy. A new subclass, Arc, can be added without touching the code for any other shape. And the old code for drawing diagrams handles arcs too, because a diagram just asks each shape to draw itself.",
+ "words": [
+  {
+   "w": "An",
+   "s": 0,
+   "e": 0.16
+  },
+  {
+   "w": "object",
+   "s": 0.24,
+   "e": 0.64
+  },
+  {
+   "w": "decides",
+   "s": 0.76,
+   "e": 1.12
+  },
+  {
+   "w": "how",
+   "s": 1.28,
+   "e": 1.44
+  },
+  {
+   "w": "to",
+   "s": 1.52,
+   "e": 1.56
+  },
+  {
+   "w": "respond",
+   "s": 1.6,
+   "e": 2.08
+  },
+  {
+   "w": "to",
+   "s": 2.16,
+   "e": 2.24
+  },
+  {
+   "w": "a",
+   "s": 2.28,
+   "e": 2.32
+  },
+  {
+   "w": "message.",
+   "s": 2.4,
+   "e": 2.96
+  },
+  {
+   "w": "Every",
+   "s": 3.44,
+   "e": 3.68
+  },
+  {
+   "w": "class",
+   "s": 3.76,
+   "e": 4.08
+  },
+  {
+   "w": "in",
+   "s": 4.12,
+   "e": 4.16
+  },
+  {
+   "w": "the",
+   "s": 4.24,
+   "e": 4.28
+  },
+  {
+   "w": "hierarchy",
+   "s": 4.32,
+   "e": 4.96
+  },
+  {
+   "w": "has",
+   "s": 5.04,
+   "e": 5.2
+  },
+  {
+   "w": "its",
+   "s": 5.32,
+   "e": 5.44
+  },
+  {
+   "w": "own",
+   "s": 5.56,
+   "e": 5.68
+  },
+  {
+   "w": "draw.",
+   "s": 5.76,
+   "e": 6.44
+  },
+  {
+   "w": "A",
+   "s": 6.72,
+   "e": 6.8
+  },
+  {
+   "w": "text",
+   "s": 6.88,
+   "e": 7.2
+  },
+  {
+   "w": "object",
+   "s": 7.44,
+   "e": 7.68
+  },
+  {
+   "w": "centers",
+   "s": 7.76,
+   "e": 8.08
+  },
+  {
+   "w": "its",
+   "s": 8.16,
+   "e": 8.24
+  },
+  {
+   "w": "string",
+   "s": 8.32,
+   "e": 8.64
+  },
+  {
+   "w": "on",
+   "s": 8.68,
+   "e": 8.72
+  },
+  {
+   "w": "the",
+   "s": 8.8,
+   "e": 8.88
+  },
+  {
+   "w": "previous",
+   "s": 8.96,
+   "e": 9.36
+  },
+  {
+   "w": "shape,",
+   "s": 9.44,
+   "e": 9.92
+  },
+  {
+   "w": "and",
+   "s": 9.96,
+   "e": 10
+  },
+  {
+   "w": "returns",
+   "s": 10.08,
+   "e": 10.56
+  },
+  {
+   "w": "the",
+   "s": 10.6,
+   "e": 10.64
+  },
+  {
+   "w": "previous",
+   "s": 10.72,
+   "e": 11.12
+  },
+  {
+   "w": "shape.",
+   "s": 11.28,
+   "e": 11.52
+  },
+  {
+   "w": "An",
+   "s": 12,
+   "e": 12.08
+  },
+  {
+   "w": "ellipse",
+   "s": 12.32,
+   "e": 12.56
+  },
+  {
+   "w": "works",
+   "s": 12.64,
+   "e": 12.88
+  },
+  {
+   "w": "out",
+   "s": 12.96,
+   "e": 13.04
+  },
+  {
+   "w": "its",
+   "s": 13.12,
+   "e": 13.28
+  },
+  {
+   "w": "center",
+   "s": 13.48,
+   "e": 13.68
+  },
+  {
+   "w": "relative",
+   "s": 13.76,
+   "e": 14.24
+  },
+  {
+   "w": "to",
+   "s": 14.32,
+   "e": 14.4
+  },
+  {
+   "w": "the",
+   "s": 14.44,
+   "e": 14.48
+  },
+  {
+   "w": "previous",
+   "s": 14.56,
+   "e": 14.88
+  },
+  {
+   "w": "shape,",
+   "s": 14.96,
+   "e": 15.6
+  },
+  {
+   "w": "lays",
+   "s": 15.68,
+   "e": 15.84
+  },
+  {
+   "w": "itself",
+   "s": 15.92,
+   "e": 16.32
+  },
+  {
+   "w": "out,",
+   "s": 16.44,
+   "e": 16.8
+  },
+  {
+   "w": "and",
+   "s": 16.88,
+   "e": 16.96
+  },
+  {
+   "w": "returns",
+   "s": 17.16,
+   "e": 17.36
+  },
+  {
+   "w": "itself,",
+   "s": 17.44,
+   "e": 18.16
+  },
+  {
+   "w": "so",
+   "s": 18.24,
+   "e": 18.32
+  },
+  {
+   "w": "it",
+   "s": 18.36,
+   "e": 18.4
+  },
+  {
+   "w": "becomes",
+   "s": 18.48,
+   "e": 18.88
+  },
+  {
+   "w": "the",
+   "s": 18.92,
+   "e": 18.96
+  },
+  {
+   "w": "previous",
+   "s": 19.04,
+   "e": 19.36
+  },
+  {
+   "w": "shape",
+   "s": 19.44,
+   "e": 19.68
+  },
+  {
+   "w": "for",
+   "s": 19.76,
+   "e": 19.84
+  },
+  {
+   "w": "the",
+   "s": 19.88,
+   "e": 19.92
+  },
+  {
+   "w": "next",
+   "s": 20,
+   "e": 20.24
+  },
+  {
+   "w": "one.",
+   "s": 20.36,
+   "e": 20.8
+  },
+  {
+   "w": "That",
+   "s": 21.12,
+   "e": 21.28
+  },
+  {
+   "w": "keeps",
+   "s": 21.36,
+   "e": 21.52
+  },
+  {
+   "w": "design",
+   "s": 21.6,
+   "e": 21.92
+  },
+  {
+   "w": "decisions",
+   "s": 22,
+   "e": 22.48
+  },
+  {
+   "w": "local,",
+   "s": 22.64,
+   "e": 23.36
+  },
+  {
+   "w": "and",
+   "s": 23.4,
+   "e": 23.44
+  },
+  {
+   "w": "it",
+   "s": 23.52,
+   "e": 23.56
+  },
+  {
+   "w": "makes",
+   "s": 23.6,
+   "e": 23.84
+  },
+  {
+   "w": "some",
+   "s": 23.92,
+   "e": 24
+  },
+  {
+   "w": "changes",
+   "s": 24.08,
+   "e": 24.48
+  },
+  {
+   "w": "easy.",
+   "s": 24.56,
+   "e": 25.04
+  },
+  {
+   "w": "A",
+   "s": 25.52,
+   "e": 25.6
+  },
+  {
+   "w": "new",
+   "s": 25.68,
+   "e": 25.84
+  },
+  {
+   "w": "subclass,",
+   "s": 25.92,
+   "e": 26.8
+  },
+  {
+   "w": "Arc,",
+   "s": 26.88,
+   "e": 27.44
+  },
+  {
+   "w": "can",
+   "s": 27.52,
+   "e": 27.6
+  },
+  {
+   "w": "be",
+   "s": 27.68,
+   "e": 27.76
+  },
+  {
+   "w": "added",
+   "s": 27.84,
+   "e": 28.08
+  },
+  {
+   "w": "without",
+   "s": 28.16,
+   "e": 28.48
+  },
+  {
+   "w": "touching",
+   "s": 28.6,
+   "e": 28.8
+  },
+  {
+   "w": "the",
+   "s": 28.88,
+   "e": 28.96
+  },
+  {
+   "w": "code",
+   "s": 29.04,
+   "e": 29.28
+  },
+  {
+   "w": "for",
+   "s": 29.4,
+   "e": 29.52
+  },
+  {
+   "w": "any",
+   "s": 29.6,
+   "e": 29.76
+  },
+  {
+   "w": "other",
+   "s": 29.84,
+   "e": 30
+  },
+  {
+   "w": "shape.",
+   "s": 30.08,
+   "e": 30.8
+  },
+  {
+   "w": "And",
+   "s": 30.84,
+   "e": 30.88
+  },
+  {
+   "w": "the",
+   "s": 30.96,
+   "e": 31.04
+  },
+  {
+   "w": "old",
+   "s": 31.12,
+   "e": 31.28
+  },
+  {
+   "w": "code",
+   "s": 31.36,
+   "e": 31.6
+  },
+  {
+   "w": "for",
+   "s": 31.68,
+   "e": 31.72
+  },
+  {
+   "w": "drawing",
+   "s": 31.76,
+   "e": 32.08
+  },
+  {
+   "w": "diagrams",
+   "s": 32.16,
+   "e": 32.8
+  },
+  {
+   "w": "handles",
+   "s": 33,
+   "e": 33.2
+  },
+  {
+   "w": "arcs",
+   "s": 33.28,
+   "e": 33.68
+  },
+  {
+   "w": "too,",
+   "s": 33.84,
+   "e": 34.32
+  },
+  {
+   "w": "because",
+   "s": 34.4,
+   "e": 34.56
+  },
+  {
+   "w": "a",
+   "s": 34.64,
+   "e": 34.72
+  },
+  {
+   "w": "diagram",
+   "s": 34.8,
+   "e": 35.28
+  },
+  {
+   "w": "just",
+   "s": 35.44,
+   "e": 35.68
+  },
+  {
+   "w": "asks",
+   "s": 35.76,
+   "e": 36.16
+  },
+  {
+   "w": "each",
+   "s": 36.28,
+   "e": 36.4
+  },
+  {
+   "w": "shape",
+   "s": 36.56,
+   "e": 36.72
+  },
+  {
+   "w": "to",
+   "s": 36.8,
+   "e": 36.88
+  },
+  {
+   "w": "draw",
+   "s": 36.96,
+   "e": 37.04
+  },
+  {
+   "w": "itself.",
+   "s": 37.12,
+   "e": 37.84
+  }
+ ]
+}

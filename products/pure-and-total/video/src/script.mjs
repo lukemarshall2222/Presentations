@@ -1,0 +1,43 @@
+// Pure and Total: narration, one scene per slide of OUTLINE.md (slide x-y in `slide`).
+// Written forms here; src/spoken.mjs gives the voice its spellings. {cue} marks an animation beat;
+// <gap N> is a silent countdown (pause and predict).
+// Scene ids: S<chapter><nn>.
+export const CHAPTERS = ['Cold open', 'What logic means', 'Recursion', 'Who sees the body', 'Prophetic', 'Lemmas', 'Laws', 'Close'];
+
+export const SCENES = [
+  // 0 · Cold open
+  { id: 'S0001', ch: 0, slide: '1-1', vo: `{three} Here are three contracts. Each one says the same thing: every element of some sequence is one. And each one says it in full, with the same long for-all line. {seal} Specs repeat themselves. In code, you'd write a function. In specs, you write a logic function. {fly} Say it once, give it a name, and every contract gets shorter. {card} Here it is: all_ones, a function that only proofs ever call.` },
+  { id: 'S0002', ch: 0, slide: '1-2', vo: `{title} Logic functions in Creusot. {stops} What they are, when their recursion ends, who gets to see their bodies, and the two things they turn into: lemmas and laws.` },
+
+  // 1 · What logic means
+  { id: 'S0101', ch: 1, slide: '2-1', vo: `{left} A logic function is marked with the logic attribute. logic_add adds two Ints. {wash} It exists only for proofs: it's never compiled into the program, which is why it can take and return mathematical integers and sequences. {right} add_one is ordinary code. {thread} Its ensures uses logic_add to say what it computes. {pair} The same pattern again: all_ones is the logic function, written with a pearlite! block, and make_ones is the code its contract describes.` },
+  { id: 'S0102', ch: 1, slide: '2-2', vo: `{fork} In exchange, a logic function must be pure and total. {pure} Pure: it has no effects. The same arguments always give the same answer. {total} Total: every call has an answer. There's no input it fails on, and no call that runs forever. That second rule is what recursion has to respect.` },
+  { id: 'S0103', ch: 1, slide: '3-1', vo: `{fields} Calls stay on their own side. A logic function calls only logic functions, and program code calls only program code. {snap1} Ask a logic function to call a vector's len, and Creusot refuses: ordinary code could loop, panic or write. {snap2} Call a logic function from ordinary code, and it refuses again: a logic function has no compiled form to call.` },
+
+  // 2 · Recursion
+  { id: 'S0201', ch: 2, slide: '4-1', vo: `{card} A logic function is a definition. Here's one that promises false, and defines itself as itself. {tunnel} A definition that never finishes could stand for anything, including a proof of false. {q} Does Creusot accept it? <gap 4> {err} It's rejected before any prover sees it: a recursive logic function needs a variant, or an argument that gets structurally smaller.` },
+  { id: 'S0202', ch: 2, slide: '4-2', vo: `{list} The structural way: match on a value, and recurse only on a part of it. length takes a list of Cons cells. {calls} Each call peels off one Cons and passes the rest on, adding one each time. {nil} At Nil it returns zero, and the sum comes back up. Creusot checks that every call gets a strictly smaller part of the same argument.` },
+  { id: 'S0203', ch: 2, slide: '4-3', vo: `{fn} When the argument doesn't shrink structurally, give a variant: an expression that strictly decreases with every call and can't decrease forever. {press} In variant_int, x drops by one each call, and the precondition keeps it at zero or more. {shut} At zero, it stops. {pos} num_of_pos is the realistic case: it counts the positive elements of a slice between i and j, and its variant is j-i.` },
+
+  // 3 · Who sees the body
+  { id: 'S0301', ch: 3, slide: '5-1', vo: `{mod} Inside its module, the prover can unfold a logic function's body. {blur} Outside the module, by default, it can't: it sees only the contract. adds_one_closed keeps working out here, because its ensures says what it returns. {open} adds_one_open has no contract, but it's marked open, so outsiders see the body itself. {rings} open can take an argument, like pub: open crate, or open super, to say how far the body is shared.` },
+  { id: 'S0302', ch: 3, slide: '5-2', vo: `{q} Outside the module, which of these lets a proof show that f of two is three? adds_one_closed, adds_one_open, or adds_one_bare, with no contract and no open? <gap 4> {ans} The first two. adds_one_bare is just a name out here: nothing is known about it beyond its module.` },
+  { id: 'S0303', ch: 3, slide: '6-1', vo: `{dead} opaque goes further: the body is hidden from everyone, even the rest of the module. With no body at all, written as dead, generate_int is some integer, and nothing more. {lemma} With a contract, an opaque function is still useful: {dark} the body is hidden from every caller, {lamp} and used only to prove the function's own ensures. {fix} So an opaque function can have a contract. That's how lemmas are usually written.` },
+
+  // 4 · Prophetic
+  { id: 'S0401', ch: 4, slide: '7-1', vo: `{two} A borrow you can write through carries a final value: the last value it will hold, read with the caret. {sight} A contract talks about the whole call, so it can read that future value safely. {warp} A snapshot can't: a snapshot captures a value now, and the final value isn't there yet.` },
+  { id: 'S0402', ch: 4, slide: '7-2', vo: `{err} So a logic function that uses the caret has to say so. Without the modifier, Creusot rejects it: it called a prophetic function in a plain logic context. {tag} Mark it logic prophetic, and it compiles. {who} Contracts can call it, and so can other prophetic functions. Snapshots and ordinary logic functions can't.` },
+
+  // 5 · Lemmas
+  { id: 'S0501', ch: 5, slide: '8-1', vo: `{boards} A lemma is a logic function you keep for its contract, not its value. add_gt_zero returns nothing. Its precondition is x plus y greater than zero, and its postcondition is that x or y is positive. {joint} Wherever you call it with arguments that meet the precondition, the postcondition becomes known for them. This one proves with an empty body. {hint} A body can also guide the prover: here, it splits the cases.` },
+  { id: 'S0502', ch: 5, slide: '8-2', vo: `{loop} From program code, you call a lemma inside snapshot!, where it costs nothing at run time. {call} Here, the lemma says the count of positive elements goes up by one at a positive element. {assert} The next proof_assert! can now use that fact.` },
+  { id: 'S0503', ch: 5, slide: '9-1', vo: `{card} Some facts need induction, and provers don't do induction on their own. A recursive lemma is an induction proof, written as a function. {grow} This one says the count of positive elements never decreases as the range grows. Each recursive call is one step: from j to j plus one. {top} When j reaches k, the base case holds, and the facts come back down, step by step. {variant} The variant, k minus j, is what makes it a proof and not a loop. And because it's opaque, callers see only its ensures.` },
+  { id: 'S0504', ch: 5, slide: '10-1', vo: `{trait} Traits often promise more than their types can say. A lemma inside a trait writes the promise down. {turn} Commutative has an operation, op, and a lemma: op of a and b equals op of b and a. {impls} Every implementation then owes a proof of that lemma.` },
+
+  // 6 · Laws
+  { id: 'S0601', ch: 6, slide: '11-1', vo: `{q} Here, commutative is an ordinary lemma. This function computes x op y, then asserts that it equals y op x. Does the assertion prove? <gap 4> {ans} Not on its own. The lemma has to be called first, to bring the fact into the proof. {fix} With the call, it proves.` },
+  { id: 'S0602', ch: 6, slide: '11-2', vo: `{tag} Mark the lemma as a law instead. {shadow} Now, whenever op is used, the law comes along with it, and the assertion proves with no call at all. {rules} Three rules. A law takes no generic parameters of its own. An implementation may repeat the law attribute or leave it off, and leaving it off stops the autoloading for that implementation. And an implementation can't add a law the trait doesn't have.` },
+
+  // 7 · Close
+  { id: 'S0701', ch: 7, slide: '12-1', vo: `{tags} So, the modifiers. With none, a body is visible in its module. open shares it further. opaque hides it from everyone, except the proof of its own contract. prophetic may read final values, but not from a snapshot. And law marks a trait lemma that loads itself. {more} Three more exist for special cases: sealed, inline and indirect. {close} A logic function is a definition: pure, total, and only as visible as you make it. Give it a contract and no interesting value, and it's a lemma.` },
+];

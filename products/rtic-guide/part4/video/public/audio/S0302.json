@@ -1,0 +1,542 @@
+{
+ "id": "S0302",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "0d4bf8cdf701b03e",
+ "duration": 38.16,
+ "cues": {
+  "t0": 0,
+  "ceil": 6.08,
+  "raise": 11.16,
+  "none": 20.16,
+  "free": 25.16,
+  "drop": 26.96,
+  "icpp": 31.4
+ },
+ "gaps": [],
+ "text": "How lock keeps the others out is the clever part. Every shared resource has a ceiling: the highest priority among the tasks that use it. When a task takes the lock, its own priority is raised, right then, to that ceiling. Every task that might touch the resource is now no higher than the one holding it, so none of them can start. Tasks above the ceiling don't use the resource, so they still interrupt freely. And when the closure ends, the priority drops back. This is called the Immediate Ceiling Priority Protocol, and it fits the stack resource policy that R-T-I-C schedules with.",
+ "script": "How lock keeps the others out is the clever part. Every shared resource has a ceiling: the highest priority among the tasks that use it. When a task takes the lock, its own priority is raised, right then, to that ceiling. Every task that might touch the resource is now no higher than the one holding it, so none of them can start. Tasks above the ceiling don't use the resource, so they still interrupt freely. And when the closure ends, the priority drops back. This is called the Immediate Ceiling Priority Protocol, and it fits the stack resource policy that R-T-I-C schedules with.",
+ "words": [
+  {
+   "w": "How",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "lock",
+   "s": 0.32,
+   "e": 0.56
+  },
+  {
+   "w": "keeps",
+   "s": 0.6,
+   "e": 0.8
+  },
+  {
+   "w": "the",
+   "s": 0.88,
+   "e": 0.96
+  },
+  {
+   "w": "others",
+   "s": 1.04,
+   "e": 1.36
+  },
+  {
+   "w": "out",
+   "s": 1.44,
+   "e": 1.68
+  },
+  {
+   "w": "is",
+   "s": 1.84,
+   "e": 1.92
+  },
+  {
+   "w": "the",
+   "s": 2,
+   "e": 2.08
+  },
+  {
+   "w": "clever",
+   "s": 2.16,
+   "e": 2.4
+  },
+  {
+   "w": "part.",
+   "s": 2.48,
+   "e": 3.12
+  },
+  {
+   "w": "Every",
+   "s": 3.44,
+   "e": 3.76
+  },
+  {
+   "w": "shared",
+   "s": 3.84,
+   "e": 4.16
+  },
+  {
+   "w": "resource",
+   "s": 4.24,
+   "e": 4.72
+  },
+  {
+   "w": "has",
+   "s": 4.8,
+   "e": 4.88
+  },
+  {
+   "w": "a",
+   "s": 4.96,
+   "e": 5.04
+  },
+  {
+   "w": "ceiling:",
+   "s": 5.12,
+   "e": 6
+  },
+  {
+   "w": "the",
+   "s": 6.08,
+   "e": 6.16
+  },
+  {
+   "w": "highest",
+   "s": 6.32,
+   "e": 6.48
+  },
+  {
+   "w": "priority",
+   "s": 6.56,
+   "e": 7.12
+  },
+  {
+   "w": "among",
+   "s": 7.24,
+   "e": 7.36
+  },
+  {
+   "w": "the",
+   "s": 7.4,
+   "e": 7.44
+  },
+  {
+   "w": "tasks",
+   "s": 7.52,
+   "e": 8
+  },
+  {
+   "w": "that",
+   "s": 8.08,
+   "e": 8.16
+  },
+  {
+   "w": "use",
+   "s": 8.24,
+   "e": 8.4
+  },
+  {
+   "w": "it.",
+   "s": 8.48,
+   "e": 8.96
+  },
+  {
+   "w": "When",
+   "s": 9.28,
+   "e": 9.44
+  },
+  {
+   "w": "a",
+   "s": 9.48,
+   "e": 9.52
+  },
+  {
+   "w": "task",
+   "s": 9.6,
+   "e": 9.92
+  },
+  {
+   "w": "takes",
+   "s": 10,
+   "e": 10.32
+  },
+  {
+   "w": "the",
+   "s": 10.36,
+   "e": 10.4
+  },
+  {
+   "w": "lock,",
+   "s": 10.48,
+   "e": 11.04
+  },
+  {
+   "w": "its",
+   "s": 11.16,
+   "e": 11.28
+  },
+  {
+   "w": "own",
+   "s": 11.36,
+   "e": 11.52
+  },
+  {
+   "w": "priority",
+   "s": 11.6,
+   "e": 12.08
+  },
+  {
+   "w": "is",
+   "s": 12.16,
+   "e": 12.24
+  },
+  {
+   "w": "raised,",
+   "s": 12.32,
+   "e": 12.88
+  },
+  {
+   "w": "right",
+   "s": 13,
+   "e": 13.12
+  },
+  {
+   "w": "then,",
+   "s": 13.2,
+   "e": 13.6
+  },
+  {
+   "w": "to",
+   "s": 13.64,
+   "e": 13.68
+  },
+  {
+   "w": "that",
+   "s": 13.76,
+   "e": 13.92
+  },
+  {
+   "w": "ceiling.",
+   "s": 14,
+   "e": 14.48
+  },
+  {
+   "w": "Every",
+   "s": 15.12,
+   "e": 15.36
+  },
+  {
+   "w": "task",
+   "s": 15.44,
+   "e": 15.76
+  },
+  {
+   "w": "that",
+   "s": 15.84,
+   "e": 15.92
+  },
+  {
+   "w": "might",
+   "s": 16,
+   "e": 16.24
+  },
+  {
+   "w": "touch",
+   "s": 16.32,
+   "e": 16.56
+  },
+  {
+   "w": "the",
+   "s": 16.64,
+   "e": 16.68
+  },
+  {
+   "w": "resource",
+   "s": 16.72,
+   "e": 17.2
+  },
+  {
+   "w": "is",
+   "s": 17.44,
+   "e": 17.52
+  },
+  {
+   "w": "now",
+   "s": 17.6,
+   "e": 17.76
+  },
+  {
+   "w": "no",
+   "s": 17.92,
+   "e": 18.08
+  },
+  {
+   "w": "higher",
+   "s": 18.16,
+   "e": 18.4
+  },
+  {
+   "w": "than",
+   "s": 18.48,
+   "e": 18.64
+  },
+  {
+   "w": "the",
+   "s": 18.68,
+   "e": 18.72
+  },
+  {
+   "w": "one",
+   "s": 18.8,
+   "e": 18.96
+  },
+  {
+   "w": "holding",
+   "s": 19.04,
+   "e": 19.36
+  },
+  {
+   "w": "it,",
+   "s": 19.44,
+   "e": 19.92
+  },
+  {
+   "w": "so",
+   "s": 20,
+   "e": 20.08
+  },
+  {
+   "w": "none",
+   "s": 20.16,
+   "e": 20.32
+  },
+  {
+   "w": "of",
+   "s": 20.36,
+   "e": 20.4
+  },
+  {
+   "w": "them",
+   "s": 20.48,
+   "e": 20.56
+  },
+  {
+   "w": "can",
+   "s": 20.64,
+   "e": 20.8
+  },
+  {
+   "w": "start.",
+   "s": 21,
+   "e": 21.28
+  },
+  {
+   "w": "Tasks",
+   "s": 21.92,
+   "e": 22.32
+  },
+  {
+   "w": "above",
+   "s": 22.48,
+   "e": 22.64
+  },
+  {
+   "w": "the",
+   "s": 22.72,
+   "e": 22.8
+  },
+  {
+   "w": "ceiling",
+   "s": 22.88,
+   "e": 23.2
+  },
+  {
+   "w": "don't",
+   "s": 23.28,
+   "e": 23.52
+  },
+  {
+   "w": "use",
+   "s": 23.6,
+   "e": 23.76
+  },
+  {
+   "w": "the",
+   "s": 23.84,
+   "e": 23.88
+  },
+  {
+   "w": "resource,",
+   "s": 23.92,
+   "e": 24.64
+  },
+  {
+   "w": "so",
+   "s": 24.72,
+   "e": 24.8
+  },
+  {
+   "w": "they",
+   "s": 24.88,
+   "e": 25.04
+  },
+  {
+   "w": "still",
+   "s": 25.16,
+   "e": 25.28
+  },
+  {
+   "w": "interrupt",
+   "s": 25.36,
+   "e": 25.76
+  },
+  {
+   "w": "freely.",
+   "s": 25.84,
+   "e": 26.52
+  },
+  {
+   "w": "And",
+   "s": 26.8,
+   "e": 26.88
+  },
+  {
+   "w": "when",
+   "s": 26.96,
+   "e": 27.04
+  },
+  {
+   "w": "the",
+   "s": 27.08,
+   "e": 27.12
+  },
+  {
+   "w": "closure",
+   "s": 27.32,
+   "e": 27.52
+  },
+  {
+   "w": "ends,",
+   "s": 27.6,
+   "e": 28.24
+  },
+  {
+   "w": "the",
+   "s": 28.28,
+   "e": 28.32
+  },
+  {
+   "w": "priority",
+   "s": 28.4,
+   "e": 28.88
+  },
+  {
+   "w": "drops",
+   "s": 28.96,
+   "e": 29.2
+  },
+  {
+   "w": "back.",
+   "s": 29.28,
+   "e": 29.92
+  },
+  {
+   "w": "This",
+   "s": 30.24,
+   "e": 30.32
+  },
+  {
+   "w": "is",
+   "s": 30.4,
+   "e": 30.56
+  },
+  {
+   "w": "called",
+   "s": 30.72,
+   "e": 30.88
+  },
+  {
+   "w": "the",
+   "s": 31.04,
+   "e": 31.12
+  },
+  {
+   "w": "Immediate",
+   "s": 31.4,
+   "e": 31.68
+  },
+  {
+   "w": "Ceiling",
+   "s": 31.84,
+   "e": 32.08
+  },
+  {
+   "w": "Priority",
+   "s": 32.24,
+   "e": 32.72
+  },
+  {
+   "w": "Protocol,",
+   "s": 32.8,
+   "e": 33.68
+  },
+  {
+   "w": "and",
+   "s": 33.72,
+   "e": 33.76
+  },
+  {
+   "w": "it",
+   "s": 33.84,
+   "e": 33.92
+  },
+  {
+   "w": "fits",
+   "s": 34,
+   "e": 34.24
+  },
+  {
+   "w": "the",
+   "s": 34.28,
+   "e": 34.32
+  },
+  {
+   "w": "stack",
+   "s": 34.48,
+   "e": 34.72
+  },
+  {
+   "w": "resource",
+   "s": 34.8,
+   "e": 35.2
+  },
+  {
+   "w": "policy",
+   "s": 35.28,
+   "e": 35.68
+  },
+  {
+   "w": "that",
+   "s": 35.8,
+   "e": 35.92
+  },
+  {
+   "w": "R-T-I-C",
+   "s": 36,
+   "e": 37.04
+  },
+  {
+   "w": "schedules",
+   "s": 37.2,
+   "e": 37.68
+  },
+  {
+   "w": "with.",
+   "s": 37.8,
+   "e": 38.16
+  }
+ ]
+}

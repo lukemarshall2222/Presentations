@@ -1,0 +1,775 @@
+{
+ "id": "S0301",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "03bf6eeec06576e3",
+ "duration": 54.56,
+ "cues": {
+  "band": 0,
+  "thread": 8.08,
+  "bisect": 23.28,
+  "sv": 28.12,
+  "solve": 39.36
+ },
+ "gaps": [],
+ "text": "Here's a shortcut for finding support vectors by hand. Stretch a rubber band round each class: its convex hull. When the classes are separable, the widest-margin boundary is the perpendicular bisector of the two closest points of the hulls. They can be two corners, or a corner and the middle of an edge. Here, they're the corners two-two and four-four, so the boundary runs through three-three, at right angles to the line joining them. The support vectors are the examples on the two margins: here, just those two corners. When a hull's closest point is mid-edge, both ends of that edge are support vectors. To get the weights and bias, write the output along the direction joining the closest points, and solve for plus one at one support vector and minus one at the other. Here, the weights are minus a half and minus a half, and the bias is three.",
+ "script": "Here's a shortcut for finding support vectors by hand. Stretch a rubber band round each class: its convex hull. When the classes are separable, the widest-margin boundary is the perpendicular bisector of the two closest points of the hulls. They can be two corners, or a corner and the middle of an edge. Here, they're the corners two-two and four-four, so the boundary runs through three-three, at right angles to the line joining them. The support vectors are the examples on the two margins: here, just those two corners. When a hull's closest point is mid-edge, both ends of that edge are support vectors. To get the weights and bias, write the output along the direction joining the closest points, and solve for plus one at one support vector and minus one at the other. Here, the weights are minus a half and minus a half, and the bias is three.",
+ "words": [
+  {
+   "w": "Here's",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "a",
+   "s": 0.32,
+   "e": 0.4
+  },
+  {
+   "w": "shortcut",
+   "s": 0.64,
+   "e": 0.88
+  },
+  {
+   "w": "for",
+   "s": 0.96,
+   "e": 1.04
+  },
+  {
+   "w": "finding",
+   "s": 1.12,
+   "e": 1.44
+  },
+  {
+   "w": "support",
+   "s": 1.64,
+   "e": 1.84
+  },
+  {
+   "w": "vectors",
+   "s": 1.92,
+   "e": 2.32
+  },
+  {
+   "w": "by",
+   "s": 2.4,
+   "e": 2.48
+  },
+  {
+   "w": "hand.",
+   "s": 2.64,
+   "e": 3.36
+  },
+  {
+   "w": "Stretch",
+   "s": 3.68,
+   "e": 4
+  },
+  {
+   "w": "a",
+   "s": 4.04,
+   "e": 4.08
+  },
+  {
+   "w": "rubber",
+   "s": 4.16,
+   "e": 4.4
+  },
+  {
+   "w": "band",
+   "s": 4.48,
+   "e": 4.8
+  },
+  {
+   "w": "round",
+   "s": 4.96,
+   "e": 5.12
+  },
+  {
+   "w": "each",
+   "s": 5.2,
+   "e": 5.36
+  },
+  {
+   "w": "class:",
+   "s": 5.44,
+   "e": 6.24
+  },
+  {
+   "w": "its",
+   "s": 6.36,
+   "e": 6.48
+  },
+  {
+   "w": "convex",
+   "s": 6.64,
+   "e": 7.04
+  },
+  {
+   "w": "hull.",
+   "s": 7.08,
+   "e": 7.44
+  },
+  {
+   "w": "When",
+   "s": 8.08,
+   "e": 8.16
+  },
+  {
+   "w": "the",
+   "s": 8.24,
+   "e": 8.32
+  },
+  {
+   "w": "classes",
+   "s": 8.52,
+   "e": 8.72
+  },
+  {
+   "w": "are",
+   "s": 8.8,
+   "e": 8.88
+  },
+  {
+   "w": "separable,",
+   "s": 8.96,
+   "e": 9.76
+  },
+  {
+   "w": "the",
+   "s": 9.84,
+   "e": 9.92
+  },
+  {
+   "w": "widest-margin",
+   "s": 10,
+   "e": 10.8
+  },
+  {
+   "w": "boundary",
+   "s": 10.88,
+   "e": 11.36
+  },
+  {
+   "w": "is",
+   "s": 11.44,
+   "e": 11.52
+  },
+  {
+   "w": "the",
+   "s": 11.6,
+   "e": 11.68
+  },
+  {
+   "w": "perpendicular",
+   "s": 11.76,
+   "e": 12.4
+  },
+  {
+   "w": "bisector",
+   "s": 12.48,
+   "e": 13.12
+  },
+  {
+   "w": "of",
+   "s": 13.2,
+   "e": 13.28
+  },
+  {
+   "w": "the",
+   "s": 13.36,
+   "e": 13.44
+  },
+  {
+   "w": "two",
+   "s": 13.52,
+   "e": 13.6
+  },
+  {
+   "w": "closest",
+   "s": 13.76,
+   "e": 14.24
+  },
+  {
+   "w": "points",
+   "s": 14.32,
+   "e": 14.56
+  },
+  {
+   "w": "of",
+   "s": 14.64,
+   "e": 14.68
+  },
+  {
+   "w": "the",
+   "s": 14.72,
+   "e": 14.8
+  },
+  {
+   "w": "hulls.",
+   "s": 14.84,
+   "e": 15.56
+  },
+  {
+   "w": "They",
+   "s": 15.84,
+   "e": 16
+  },
+  {
+   "w": "can",
+   "s": 16.08,
+   "e": 16.16
+  },
+  {
+   "w": "be",
+   "s": 16.28,
+   "e": 16.4
+  },
+  {
+   "w": "two",
+   "s": 16.48,
+   "e": 16.56
+  },
+  {
+   "w": "corners,",
+   "s": 16.64,
+   "e": 17.28
+  },
+  {
+   "w": "or",
+   "s": 17.4,
+   "e": 17.52
+  },
+  {
+   "w": "a",
+   "s": 17.6,
+   "e": 17.68
+  },
+  {
+   "w": "corner",
+   "s": 17.76,
+   "e": 18.08
+  },
+  {
+   "w": "and",
+   "s": 18.16,
+   "e": 18.24
+  },
+  {
+   "w": "the",
+   "s": 18.28,
+   "e": 18.32
+  },
+  {
+   "w": "middle",
+   "s": 18.4,
+   "e": 18.56
+  },
+  {
+   "w": "of",
+   "s": 18.64,
+   "e": 18.72
+  },
+  {
+   "w": "an",
+   "s": 18.76,
+   "e": 18.8
+  },
+  {
+   "w": "edge.",
+   "s": 18.88,
+   "e": 19.48
+  },
+  {
+   "w": "Here,",
+   "s": 19.76,
+   "e": 20.32
+  },
+  {
+   "w": "they're",
+   "s": 20.36,
+   "e": 20.48
+  },
+  {
+   "w": "the",
+   "s": 20.52,
+   "e": 20.56
+  },
+  {
+   "w": "corners",
+   "s": 20.64,
+   "e": 21.04
+  },
+  {
+   "w": "two-two",
+   "s": 21.12,
+   "e": 21.84
+  },
+  {
+   "w": "and",
+   "s": 21.96,
+   "e": 22.08
+  },
+  {
+   "w": "four-four,",
+   "s": 22.24,
+   "e": 23.2
+  },
+  {
+   "w": "so",
+   "s": 23.28,
+   "e": 23.36
+  },
+  {
+   "w": "the",
+   "s": 23.4,
+   "e": 23.44
+  },
+  {
+   "w": "boundary",
+   "s": 23.52,
+   "e": 23.92
+  },
+  {
+   "w": "runs",
+   "s": 24,
+   "e": 24.32
+  },
+  {
+   "w": "through",
+   "s": 24.48,
+   "e": 24.64
+  },
+  {
+   "w": "three-three,",
+   "s": 24.72,
+   "e": 25.6
+  },
+  {
+   "w": "at",
+   "s": 25.68,
+   "e": 25.76
+  },
+  {
+   "w": "right",
+   "s": 25.84,
+   "e": 26
+  },
+  {
+   "w": "angles",
+   "s": 26.08,
+   "e": 26.4
+  },
+  {
+   "w": "to",
+   "s": 26.48,
+   "e": 26.56
+  },
+  {
+   "w": "the",
+   "s": 26.6,
+   "e": 26.64
+  },
+  {
+   "w": "line",
+   "s": 26.72,
+   "e": 26.96
+  },
+  {
+   "w": "joining",
+   "s": 27.04,
+   "e": 27.36
+  },
+  {
+   "w": "them.",
+   "s": 27.44,
+   "e": 28.08
+  },
+  {
+   "w": "The",
+   "s": 28.12,
+   "e": 28.16
+  },
+  {
+   "w": "support",
+   "s": 28.24,
+   "e": 28.56
+  },
+  {
+   "w": "vectors",
+   "s": 28.64,
+   "e": 29.12
+  },
+  {
+   "w": "are",
+   "s": 29.16,
+   "e": 29.2
+  },
+  {
+   "w": "the",
+   "s": 29.28,
+   "e": 29.32
+  },
+  {
+   "w": "examples",
+   "s": 29.36,
+   "e": 29.92
+  },
+  {
+   "w": "on",
+   "s": 29.96,
+   "e": 30
+  },
+  {
+   "w": "the",
+   "s": 30.08,
+   "e": 30.16
+  },
+  {
+   "w": "two",
+   "s": 30.24,
+   "e": 30.32
+  },
+  {
+   "w": "margins:",
+   "s": 30.48,
+   "e": 31.44
+  },
+  {
+   "w": "here,",
+   "s": 31.6,
+   "e": 32
+  },
+  {
+   "w": "just",
+   "s": 32.08,
+   "e": 32.32
+  },
+  {
+   "w": "those",
+   "s": 32.4,
+   "e": 32.56
+  },
+  {
+   "w": "two",
+   "s": 32.64,
+   "e": 32.72
+  },
+  {
+   "w": "corners.",
+   "s": 32.88,
+   "e": 33.92
+  },
+  {
+   "w": "When",
+   "s": 34,
+   "e": 34.08
+  },
+  {
+   "w": "a",
+   "s": 34.12,
+   "e": 34.16
+  },
+  {
+   "w": "hull's",
+   "s": 34.2,
+   "e": 34.56
+  },
+  {
+   "w": "closest",
+   "s": 34.8,
+   "e": 35.04
+  },
+  {
+   "w": "point",
+   "s": 35.16,
+   "e": 35.28
+  },
+  {
+   "w": "is",
+   "s": 35.36,
+   "e": 35.52
+  },
+  {
+   "w": "mid-edge,",
+   "s": 35.6,
+   "e": 36.56
+  },
+  {
+   "w": "both",
+   "s": 36.68,
+   "e": 36.8
+  },
+  {
+   "w": "ends",
+   "s": 36.88,
+   "e": 37.04
+  },
+  {
+   "w": "of",
+   "s": 37.12,
+   "e": 37.16
+  },
+  {
+   "w": "that",
+   "s": 37.2,
+   "e": 37.36
+  },
+  {
+   "w": "edge",
+   "s": 37.52,
+   "e": 37.68
+  },
+  {
+   "w": "are",
+   "s": 37.76,
+   "e": 37.84
+  },
+  {
+   "w": "support",
+   "s": 38.04,
+   "e": 38.24
+  },
+  {
+   "w": "vectors.",
+   "s": 38.28,
+   "e": 39.28
+  },
+  {
+   "w": "To",
+   "s": 39.36,
+   "e": 39.44
+  },
+  {
+   "w": "get",
+   "s": 39.52,
+   "e": 39.6
+  },
+  {
+   "w": "the",
+   "s": 39.64,
+   "e": 39.68
+  },
+  {
+   "w": "weights",
+   "s": 39.76,
+   "e": 40.08
+  },
+  {
+   "w": "and",
+   "s": 40.12,
+   "e": 40.16
+  },
+  {
+   "w": "bias,",
+   "s": 40.24,
+   "e": 41.04
+  },
+  {
+   "w": "write",
+   "s": 41.12,
+   "e": 41.28
+  },
+  {
+   "w": "the",
+   "s": 41.36,
+   "e": 41.44
+  },
+  {
+   "w": "output",
+   "s": 41.64,
+   "e": 41.84
+  },
+  {
+   "w": "along",
+   "s": 42,
+   "e": 42.16
+  },
+  {
+   "w": "the",
+   "s": 42.2,
+   "e": 42.24
+  },
+  {
+   "w": "direction",
+   "s": 42.52,
+   "e": 42.8
+  },
+  {
+   "w": "joining",
+   "s": 42.88,
+   "e": 43.2
+  },
+  {
+   "w": "the",
+   "s": 43.28,
+   "e": 43.36
+  },
+  {
+   "w": "closest",
+   "s": 43.6,
+   "e": 43.84
+  },
+  {
+   "w": "points,",
+   "s": 44.04,
+   "e": 44.56
+  },
+  {
+   "w": "and",
+   "s": 44.68,
+   "e": 44.8
+  },
+  {
+   "w": "solve",
+   "s": 44.96,
+   "e": 45.12
+  },
+  {
+   "w": "for",
+   "s": 45.24,
+   "e": 45.36
+  },
+  {
+   "w": "plus",
+   "s": 45.48,
+   "e": 45.6
+  },
+  {
+   "w": "one",
+   "s": 45.76,
+   "e": 45.92
+  },
+  {
+   "w": "at",
+   "s": 46,
+   "e": 46.08
+  },
+  {
+   "w": "one",
+   "s": 46.16,
+   "e": 46.32
+  },
+  {
+   "w": "support",
+   "s": 46.52,
+   "e": 46.72
+  },
+  {
+   "w": "vector",
+   "s": 46.92,
+   "e": 47.12
+  },
+  {
+   "w": "and",
+   "s": 47.44,
+   "e": 47.6
+  },
+  {
+   "w": "minus",
+   "s": 47.68,
+   "e": 48
+  },
+  {
+   "w": "one",
+   "s": 48.08,
+   "e": 48.24
+  },
+  {
+   "w": "at",
+   "s": 48.32,
+   "e": 48.4
+  },
+  {
+   "w": "the",
+   "s": 48.48,
+   "e": 48.52
+  },
+  {
+   "w": "other.",
+   "s": 48.56,
+   "e": 49.44
+  },
+  {
+   "w": "Here,",
+   "s": 49.6,
+   "e": 50
+  },
+  {
+   "w": "the",
+   "s": 50.08,
+   "e": 50.12
+  },
+  {
+   "w": "weights",
+   "s": 50.16,
+   "e": 50.48
+  },
+  {
+   "w": "are",
+   "s": 50.6,
+   "e": 50.72
+  },
+  {
+   "w": "minus",
+   "s": 50.88,
+   "e": 51.04
+  },
+  {
+   "w": "a",
+   "s": 51.12,
+   "e": 51.16
+  },
+  {
+   "w": "half",
+   "s": 51.2,
+   "e": 51.52
+  },
+  {
+   "w": "and",
+   "s": 51.68,
+   "e": 51.84
+  },
+  {
+   "w": "minus",
+   "s": 52,
+   "e": 52.16
+  },
+  {
+   "w": "a",
+   "s": 52.24,
+   "e": 52.28
+  },
+  {
+   "w": "half,",
+   "s": 52.32,
+   "e": 52.88
+  },
+  {
+   "w": "and",
+   "s": 52.92,
+   "e": 52.96
+  },
+  {
+   "w": "the",
+   "s": 53.04,
+   "e": 53.12
+  },
+  {
+   "w": "bias",
+   "s": 53.36,
+   "e": 53.6
+  },
+  {
+   "w": "is",
+   "s": 53.76,
+   "e": 53.84
+  },
+  {
+   "w": "three.",
+   "s": 53.92,
+   "e": 54.56
+  }
+ ]
+}

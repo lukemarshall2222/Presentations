@@ -1,0 +1,662 @@
+{
+ "id": "S0101",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "6f374cd1dc47947b",
+ "duration": 51.247,
+ "cues": {
+  "code": 0,
+  "slot": 6.56,
+  "gauge": 11.84,
+  "q": 24.32,
+  "ans": 33.567,
+  "burn": 43.567,
+  "note": 49.567
+ },
+ "gaps": [
+  {
+   "at": 29.571,
+   "d": 3.997
+  }
+ ],
+ "text": "Start with push, on a vec. Its contract promises that the new element ends up on the end. And it asks nothing in return: no precondition, and no bound on the length. For an ordinary type, that's reasonable. Every element takes memory, so memory runs out long before the length could overflow. And running out of memory is something Creu-zoh doesn't rule out anyway. Now take a vec of unit, and a proved function that pushes onto it. Can it panic? It can. A unit value takes no memory at all, so a vec of unit can reach the largest length a u size can hold without allocating anything. The next push overflows the capacity, and panics. Nothing in the contract stopped it. That's the first footnote.",
+ "script": "Start with push, on a vec. Its contract promises that the new element ends up on the end. And it asks nothing in return: no precondition, and no bound on the length. For an ordinary type, that's reasonable. Every element takes memory, so memory runs out long before the length could overflow. And running out of memory is something Creu-zoh doesn't rule out anyway. Now take a vec of unit, and a proved function that pushes onto it. Can it panic? It can. A unit value takes no memory at all, so a vec of unit can reach the largest length a u size can hold without allocating anything. The next push overflows the capacity, and panics. Nothing in the contract stopped it. That's the first footnote.",
+ "words": [
+  {
+   "w": "Start",
+   "s": 0,
+   "e": 0.32
+  },
+  {
+   "w": "with",
+   "s": 0.4,
+   "e": 0.56
+  },
+  {
+   "w": "push,",
+   "s": 0.72,
+   "e": 1.44
+  },
+  {
+   "w": "on",
+   "s": 1.52,
+   "e": 1.6
+  },
+  {
+   "w": "a",
+   "s": 1.64,
+   "e": 1.68
+  },
+  {
+   "w": "vec.",
+   "s": 1.76,
+   "e": 2.16
+  },
+  {
+   "w": "Its",
+   "s": 2.64,
+   "e": 2.8
+  },
+  {
+   "w": "contract",
+   "s": 2.88,
+   "e": 3.36
+  },
+  {
+   "w": "promises",
+   "s": 3.44,
+   "e": 3.92
+  },
+  {
+   "w": "that",
+   "s": 4,
+   "e": 4.08
+  },
+  {
+   "w": "the",
+   "s": 4.16,
+   "e": 4.24
+  },
+  {
+   "w": "new",
+   "s": 4.32,
+   "e": 4.48
+  },
+  {
+   "w": "element",
+   "s": 4.56,
+   "e": 4.96
+  },
+  {
+   "w": "ends",
+   "s": 5.04,
+   "e": 5.28
+  },
+  {
+   "w": "up",
+   "s": 5.36,
+   "e": 5.44
+  },
+  {
+   "w": "on",
+   "s": 5.48,
+   "e": 5.52
+  },
+  {
+   "w": "the",
+   "s": 5.6,
+   "e": 5.68
+  },
+  {
+   "w": "end.",
+   "s": 5.76,
+   "e": 6.32
+  },
+  {
+   "w": "And",
+   "s": 6.56,
+   "e": 6.64
+  },
+  {
+   "w": "it",
+   "s": 6.72,
+   "e": 6.8
+  },
+  {
+   "w": "asks",
+   "s": 6.88,
+   "e": 7.2
+  },
+  {
+   "w": "nothing",
+   "s": 7.28,
+   "e": 7.6
+  },
+  {
+   "w": "in",
+   "s": 7.64,
+   "e": 7.68
+  },
+  {
+   "w": "return:",
+   "s": 7.76,
+   "e": 8.64
+  },
+  {
+   "w": "no",
+   "s": 8.72,
+   "e": 8.8
+  },
+  {
+   "w": "precondition,",
+   "s": 8.88,
+   "e": 9.76
+  },
+  {
+   "w": "and",
+   "s": 9.84,
+   "e": 9.92
+  },
+  {
+   "w": "no",
+   "s": 10,
+   "e": 10.08
+  },
+  {
+   "w": "bound",
+   "s": 10.24,
+   "e": 10.56
+  },
+  {
+   "w": "on",
+   "s": 10.6,
+   "e": 10.64
+  },
+  {
+   "w": "the",
+   "s": 10.72,
+   "e": 10.76
+  },
+  {
+   "w": "length.",
+   "s": 10.8,
+   "e": 11.52
+  },
+  {
+   "w": "For",
+   "s": 11.84,
+   "e": 11.92
+  },
+  {
+   "w": "an",
+   "s": 12,
+   "e": 12.08
+  },
+  {
+   "w": "ordinary",
+   "s": 12.28,
+   "e": 12.48
+  },
+  {
+   "w": "type,",
+   "s": 12.56,
+   "e": 13.04
+  },
+  {
+   "w": "that's",
+   "s": 13.12,
+   "e": 13.28
+  },
+  {
+   "w": "reasonable.",
+   "s": 13.56,
+   "e": 14.12
+  },
+  {
+   "w": "Every",
+   "s": 14.4,
+   "e": 14.72
+  },
+  {
+   "w": "element",
+   "s": 14.92,
+   "e": 15.12
+  },
+  {
+   "w": "takes",
+   "s": 15.28,
+   "e": 15.44
+  },
+  {
+   "w": "memory,",
+   "s": 15.52,
+   "e": 16.16
+  },
+  {
+   "w": "so",
+   "s": 16.28,
+   "e": 16.4
+  },
+  {
+   "w": "memory",
+   "s": 16.48,
+   "e": 16.8
+  },
+  {
+   "w": "runs",
+   "s": 16.88,
+   "e": 17.12
+  },
+  {
+   "w": "out",
+   "s": 17.24,
+   "e": 17.36
+  },
+  {
+   "w": "long",
+   "s": 17.44,
+   "e": 17.68
+  },
+  {
+   "w": "before",
+   "s": 17.84,
+   "e": 18
+  },
+  {
+   "w": "the",
+   "s": 18.04,
+   "e": 18.08
+  },
+  {
+   "w": "length",
+   "s": 18.16,
+   "e": 18.4
+  },
+  {
+   "w": "could",
+   "s": 18.48,
+   "e": 18.56
+  },
+  {
+   "w": "overflow.",
+   "s": 18.64,
+   "e": 19.28
+  },
+  {
+   "w": "And",
+   "s": 19.76,
+   "e": 19.92
+  },
+  {
+   "w": "running",
+   "s": 20.04,
+   "e": 20.16
+  },
+  {
+   "w": "out",
+   "s": 20.24,
+   "e": 20.32
+  },
+  {
+   "w": "of",
+   "s": 20.4,
+   "e": 20.48
+  },
+  {
+   "w": "memory",
+   "s": 20.56,
+   "e": 20.96
+  },
+  {
+   "w": "is",
+   "s": 21.04,
+   "e": 21.12
+  },
+  {
+   "w": "something",
+   "s": 21.32,
+   "e": 21.52
+  },
+  {
+   "w": "Creu-zoh",
+   "s": 21.6,
+   "e": 22.16
+  },
+  {
+   "w": "doesn't",
+   "s": 22.24,
+   "e": 22.48
+  },
+  {
+   "w": "rule",
+   "s": 22.56,
+   "e": 22.72
+  },
+  {
+   "w": "out",
+   "s": 22.8,
+   "e": 22.96
+  },
+  {
+   "w": "anyway.",
+   "s": 23.08,
+   "e": 23.88
+  },
+  {
+   "w": "Now",
+   "s": 24.32,
+   "e": 24.48
+  },
+  {
+   "w": "take",
+   "s": 24.56,
+   "e": 24.72
+  },
+  {
+   "w": "a",
+   "s": 24.76,
+   "e": 24.8
+  },
+  {
+   "w": "vec",
+   "s": 24.92,
+   "e": 25.04
+  },
+  {
+   "w": "of",
+   "s": 25.12,
+   "e": 25.2
+  },
+  {
+   "w": "unit,",
+   "s": 25.36,
+   "e": 26
+  },
+  {
+   "w": "and",
+   "s": 26.04,
+   "e": 26.08
+  },
+  {
+   "w": "a",
+   "s": 26.16,
+   "e": 26.2
+  },
+  {
+   "w": "proved",
+   "s": 26.24,
+   "e": 26.56
+  },
+  {
+   "w": "function",
+   "s": 26.64,
+   "e": 27.04
+  },
+  {
+   "w": "that",
+   "s": 27.12,
+   "e": 27.2
+  },
+  {
+   "w": "pushes",
+   "s": 27.28,
+   "e": 27.6
+  },
+  {
+   "w": "onto",
+   "s": 27.76,
+   "e": 27.92
+  },
+  {
+   "w": "it.",
+   "s": 28,
+   "e": 28.16
+  },
+  {
+   "w": "Can",
+   "s": 28.64,
+   "e": 28.72
+  },
+  {
+   "w": "it",
+   "s": 28.8,
+   "e": 28.88
+  },
+  {
+   "w": "panic?",
+   "s": 28.96,
+   "e": 29.52
+  },
+  {
+   "w": "It",
+   "s": 33.567,
+   "e": 33.727
+  },
+  {
+   "w": "can.",
+   "s": 33.807,
+   "e": 34.687
+  },
+  {
+   "w": "A",
+   "s": 34.767,
+   "e": 34.847
+  },
+  {
+   "w": "unit",
+   "s": 34.927,
+   "e": 35.167
+  },
+  {
+   "w": "value",
+   "s": 35.247,
+   "e": 35.647
+  },
+  {
+   "w": "takes",
+   "s": 35.807,
+   "e": 35.967
+  },
+  {
+   "w": "no",
+   "s": 36.047,
+   "e": 36.127
+  },
+  {
+   "w": "memory",
+   "s": 36.207,
+   "e": 36.527
+  },
+  {
+   "w": "at",
+   "s": 36.607,
+   "e": 36.687
+  },
+  {
+   "w": "all,",
+   "s": 36.767,
+   "e": 37.367
+  },
+  {
+   "w": "so",
+   "s": 37.407,
+   "e": 37.487
+  },
+  {
+   "w": "a",
+   "s": 37.567,
+   "e": 37.647
+  },
+  {
+   "w": "vec",
+   "s": 37.767,
+   "e": 37.887
+  },
+  {
+   "w": "of",
+   "s": 37.967,
+   "e": 38.047
+  },
+  {
+   "w": "unit",
+   "s": 38.127,
+   "e": 38.447
+  },
+  {
+   "w": "can",
+   "s": 38.527,
+   "e": 38.687
+  },
+  {
+   "w": "reach",
+   "s": 38.807,
+   "e": 38.927
+  },
+  {
+   "w": "the",
+   "s": 39.007,
+   "e": 39.167
+  },
+  {
+   "w": "largest",
+   "s": 39.287,
+   "e": 39.647
+  },
+  {
+   "w": "length",
+   "s": 39.727,
+   "e": 39.967
+  },
+  {
+   "w": "a",
+   "s": 40.047,
+   "e": 40.127
+  },
+  {
+   "w": "u",
+   "s": 40.207,
+   "e": 40.287
+  },
+  {
+   "w": "size",
+   "s": 40.367,
+   "e": 40.607
+  },
+  {
+   "w": "can",
+   "s": 40.687,
+   "e": 40.847
+  },
+  {
+   "w": "hold",
+   "s": 40.927,
+   "e": 41.487
+  },
+  {
+   "w": "without",
+   "s": 41.567,
+   "e": 41.887
+  },
+  {
+   "w": "allocating",
+   "s": 41.967,
+   "e": 42.527
+  },
+  {
+   "w": "anything.",
+   "s": 42.607,
+   "e": 43.527
+  },
+  {
+   "w": "The",
+   "s": 43.567,
+   "e": 43.647
+  },
+  {
+   "w": "next",
+   "s": 43.727,
+   "e": 43.967
+  },
+  {
+   "w": "push",
+   "s": 44.047,
+   "e": 44.367
+  },
+  {
+   "w": "overflows",
+   "s": 44.447,
+   "e": 45.007
+  },
+  {
+   "w": "the",
+   "s": 45.047,
+   "e": 45.087
+  },
+  {
+   "w": "capacity,",
+   "s": 45.167,
+   "e": 46.1
+  },
+  {
+   "w": "and",
+   "s": 46.154,
+   "e": 46.207
+  },
+  {
+   "w": "panics.",
+   "s": 46.287,
+   "e": 47.287
+  },
+  {
+   "w": "Nothing",
+   "s": 47.327,
+   "e": 47.567
+  },
+  {
+   "w": "in",
+   "s": 47.647,
+   "e": 47.687
+  },
+  {
+   "w": "the",
+   "s": 47.727,
+   "e": 47.807
+  },
+  {
+   "w": "contract",
+   "s": 47.887,
+   "e": 48.367
+  },
+  {
+   "w": "stopped",
+   "s": 48.447,
+   "e": 48.767
+  },
+  {
+   "w": "it.",
+   "s": 48.847,
+   "e": 49.527
+  },
+  {
+   "w": "That's",
+   "s": 49.567,
+   "e": 49.807
+  },
+  {
+   "w": "the",
+   "s": 49.887,
+   "e": 49.967
+  },
+  {
+   "w": "first",
+   "s": 50.127,
+   "e": 50.287
+  },
+  {
+   "w": "footnote.",
+   "s": 50.407,
+   "e": 51.247
+  }
+ ]
+}

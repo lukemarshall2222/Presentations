@@ -1,0 +1,448 @@
+{
+ "id": "S0203",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "bad1c391b4dd73dd",
+ "duration": 31.12,
+ "cues": {
+  "rear": 0,
+  "sleeves": 16.32,
+  "ghost": 24.16
+ },
+ "gaps": [],
+ "text": "Functions in a derived class can't touch the private members of their base class. Rear is out of reach of both Queue and Stack. That follows from the privacy principle: the private members of a class are accessible only to its own member functions. Queue makes the protected get and add usable from outside, by wrapping them in new public functions, get and put. If a derived class could reach private members, the same trick would expose them to everyone, and the principle would mean nothing.",
+ "script": "Functions in a derived class can't touch the private members of their base class. Rear is out of reach of both Queue and Stack. That follows from the privacy principle: the private members of a class are accessible only to its own member functions. Queue makes the protected get and add usable from outside, by wrapping them in new public functions, get and put. If a derived class could reach private members, the same trick would expose them to everyone, and the principle would mean nothing.",
+ "words": [
+  {
+   "w": "Functions",
+   "s": 0,
+   "e": 0.56
+  },
+  {
+   "w": "in",
+   "s": 0.6,
+   "e": 0.64
+  },
+  {
+   "w": "a",
+   "s": 0.72,
+   "e": 0.76
+  },
+  {
+   "w": "derived",
+   "s": 0.8,
+   "e": 1.2
+  },
+  {
+   "w": "class",
+   "s": 1.28,
+   "e": 1.68
+  },
+  {
+   "w": "can't",
+   "s": 1.84,
+   "e": 2.16
+  },
+  {
+   "w": "touch",
+   "s": 2.32,
+   "e": 2.48
+  },
+  {
+   "w": "the",
+   "s": 2.56,
+   "e": 2.64
+  },
+  {
+   "w": "private",
+   "s": 2.84,
+   "e": 3.04
+  },
+  {
+   "w": "members",
+   "s": 3.12,
+   "e": 3.44
+  },
+  {
+   "w": "of",
+   "s": 3.48,
+   "e": 3.52
+  },
+  {
+   "w": "their",
+   "s": 3.6,
+   "e": 3.76
+  },
+  {
+   "w": "base",
+   "s": 3.84,
+   "e": 4.08
+  },
+  {
+   "w": "class.",
+   "s": 4.16,
+   "e": 4.88
+  },
+  {
+   "w": "Rear",
+   "s": 5.2,
+   "e": 5.52
+  },
+  {
+   "w": "is",
+   "s": 5.6,
+   "e": 5.76
+  },
+  {
+   "w": "out",
+   "s": 5.84,
+   "e": 6
+  },
+  {
+   "w": "of",
+   "s": 6.04,
+   "e": 6.08
+  },
+  {
+   "w": "reach",
+   "s": 6.16,
+   "e": 6.4
+  },
+  {
+   "w": "of",
+   "s": 6.48,
+   "e": 6.56
+  },
+  {
+   "w": "both",
+   "s": 6.68,
+   "e": 6.8
+  },
+  {
+   "w": "Queue",
+   "s": 6.88,
+   "e": 7.28
+  },
+  {
+   "w": "and",
+   "s": 7.36,
+   "e": 7.52
+  },
+  {
+   "w": "Stack.",
+   "s": 7.68,
+   "e": 8.16
+  },
+  {
+   "w": "That",
+   "s": 8.64,
+   "e": 8.8
+  },
+  {
+   "w": "follows",
+   "s": 8.88,
+   "e": 9.24
+  },
+  {
+   "w": "from",
+   "s": 9.28,
+   "e": 9.36
+  },
+  {
+   "w": "the",
+   "s": 9.4,
+   "e": 9.44
+  },
+  {
+   "w": "privacy",
+   "s": 9.6,
+   "e": 10
+  },
+  {
+   "w": "principle:",
+   "s": 10.08,
+   "e": 11.04
+  },
+  {
+   "w": "the",
+   "s": 11.12,
+   "e": 11.2
+  },
+  {
+   "w": "private",
+   "s": 11.36,
+   "e": 11.52
+  },
+  {
+   "w": "members",
+   "s": 11.6,
+   "e": 11.84
+  },
+  {
+   "w": "of",
+   "s": 11.92,
+   "e": 11.96
+  },
+  {
+   "w": "a",
+   "s": 12,
+   "e": 12.04
+  },
+  {
+   "w": "class",
+   "s": 12.08,
+   "e": 12.48
+  },
+  {
+   "w": "are",
+   "s": 12.56,
+   "e": 12.64
+  },
+  {
+   "w": "accessible",
+   "s": 12.96,
+   "e": 13.28
+  },
+  {
+   "w": "only",
+   "s": 13.36,
+   "e": 13.68
+  },
+  {
+   "w": "to",
+   "s": 13.76,
+   "e": 13.84
+  },
+  {
+   "w": "its",
+   "s": 13.96,
+   "e": 14.08
+  },
+  {
+   "w": "own",
+   "s": 14.16,
+   "e": 14.32
+  },
+  {
+   "w": "member",
+   "s": 14.4,
+   "e": 14.64
+  },
+  {
+   "w": "functions.",
+   "s": 14.72,
+   "e": 15.36
+  },
+  {
+   "w": "Queue",
+   "s": 16.32,
+   "e": 16.4
+  },
+  {
+   "w": "makes",
+   "s": 16.56,
+   "e": 16.64
+  },
+  {
+   "w": "the",
+   "s": 16.68,
+   "e": 16.72
+  },
+  {
+   "w": "protected",
+   "s": 17.28,
+   "e": 17.36
+  },
+  {
+   "w": "get",
+   "s": 17.68,
+   "e": 17.76
+  },
+  {
+   "w": "and",
+   "s": 17.84,
+   "e": 17.92
+  },
+  {
+   "w": "add",
+   "s": 18.24,
+   "e": 18.4
+  },
+  {
+   "w": "usable",
+   "s": 18.8,
+   "e": 18.88
+  },
+  {
+   "w": "from",
+   "s": 19.04,
+   "e": 19.36
+  },
+  {
+   "w": "outside,",
+   "s": 19.68,
+   "e": 20
+  },
+  {
+   "w": "by",
+   "s": 20.08,
+   "e": 20.16
+  },
+  {
+   "w": "wrapping",
+   "s": 20.24,
+   "e": 20.56
+  },
+  {
+   "w": "them",
+   "s": 20.64,
+   "e": 20.72
+  },
+  {
+   "w": "in",
+   "s": 20.88,
+   "e": 20.96
+  },
+  {
+   "w": "new",
+   "s": 21.12,
+   "e": 21.28
+  },
+  {
+   "w": "public",
+   "s": 21.6,
+   "e": 21.68
+  },
+  {
+   "w": "functions,",
+   "s": 22.16,
+   "e": 22.48
+  },
+  {
+   "w": "get",
+   "s": 22.8,
+   "e": 22.88
+  },
+  {
+   "w": "and",
+   "s": 22.96,
+   "e": 23.04
+  },
+  {
+   "w": "put.",
+   "s": 23.36,
+   "e": 24
+  },
+  {
+   "w": "If",
+   "s": 24.16,
+   "e": 24.2
+  },
+  {
+   "w": "a",
+   "s": 24.24,
+   "e": 24.48
+  },
+  {
+   "w": "derived",
+   "s": 24.72,
+   "e": 24.88
+  },
+  {
+   "w": "class",
+   "s": 25.04,
+   "e": 25.2
+  },
+  {
+   "w": "could",
+   "s": 25.44,
+   "e": 25.56
+  },
+  {
+   "w": "reach",
+   "s": 25.68,
+   "e": 25.76
+  },
+  {
+   "w": "private",
+   "s": 26.08,
+   "e": 26.16
+  },
+  {
+   "w": "members,",
+   "s": 26.56,
+   "e": 26.88
+  },
+  {
+   "w": "the",
+   "s": 26.96,
+   "e": 27.08
+  },
+  {
+   "w": "same",
+   "s": 27.2,
+   "e": 27.28
+  },
+  {
+   "w": "trick",
+   "s": 27.36,
+   "e": 27.56
+  },
+  {
+   "w": "would",
+   "s": 27.6,
+   "e": 27.68
+  },
+  {
+   "w": "expose",
+   "s": 27.84,
+   "e": 28.16
+  },
+  {
+   "w": "them",
+   "s": 28.24,
+   "e": 28.32
+  },
+  {
+   "w": "to",
+   "s": 28.4,
+   "e": 28.48
+  },
+  {
+   "w": "everyone,",
+   "s": 28.96,
+   "e": 29.24
+  },
+  {
+   "w": "and",
+   "s": 29.28,
+   "e": 29.36
+  },
+  {
+   "w": "the",
+   "s": 29.4,
+   "e": 29.44
+  },
+  {
+   "w": "principle",
+   "s": 29.52,
+   "e": 30
+  },
+  {
+   "w": "would",
+   "s": 30.08,
+   "e": 30.16
+  },
+  {
+   "w": "mean",
+   "s": 30.32,
+   "e": 30.4
+  },
+  {
+   "w": "nothing.",
+   "s": 30.8,
+   "e": 31.12
+  }
+ ]
+}

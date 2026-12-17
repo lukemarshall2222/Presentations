@@ -1,0 +1,471 @@
+{
+ "id": "S1804",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "f7cacc188e26f060",
+ "duration": 34.16,
+ "cues": {
+  "loop": 8.08,
+  "late": 11.44,
+  "unexp": 14.64,
+  "exit": 18.8,
+  "bound": 22.36,
+  "clean": 25.04
+ },
+ "gaps": [],
+ "text": "When the run ends, the safe state can read the kernel's event log. Each event has a kind, a Task and a Partition. This safe state walks the log through the kernel handle. It counts overruns and deadline misses as late, and anything other than the two normal closing events as unexpected, then exits zero only if both counts are zero. The loop's bound is the log capacity. A clean run ends with exactly two events: kind ten, the operating duration ended, and kind eighteen, the safe state was entered.",
+ "script": "When the run ends, the safe state can read the kernel's event log. Each event has a kind, a Task and a Partition. This safe state walks the log through the kernel handle. It counts overruns and deadline misses as late, and anything other than the two normal closing events as unexpected, then exits zero only if both counts are zero. The loop's bound is the log capacity. A clean run ends with exactly two events: kind ten, the operating duration ended, and kind eighteen, the safe state was entered.",
+ "words": [
+  {
+   "w": "When",
+   "s": 0,
+   "e": 0.16
+  },
+  {
+   "w": "the",
+   "s": 0.2,
+   "e": 0.24
+  },
+  {
+   "w": "run",
+   "s": 0.32,
+   "e": 0.56
+  },
+  {
+   "w": "ends,",
+   "s": 0.64,
+   "e": 1.28
+  },
+  {
+   "w": "the",
+   "s": 1.32,
+   "e": 1.36
+  },
+  {
+   "w": "safe",
+   "s": 1.44,
+   "e": 1.68
+  },
+  {
+   "w": "state",
+   "s": 1.76,
+   "e": 2
+  },
+  {
+   "w": "can",
+   "s": 2.08,
+   "e": 2.24
+  },
+  {
+   "w": "read",
+   "s": 2.36,
+   "e": 2.48
+  },
+  {
+   "w": "the",
+   "s": 2.52,
+   "e": 2.56
+  },
+  {
+   "w": "kernel's",
+   "s": 2.64,
+   "e": 2.96
+  },
+  {
+   "w": "event",
+   "s": 3.04,
+   "e": 3.28
+  },
+  {
+   "w": "log.",
+   "s": 3.36,
+   "e": 3.96
+  },
+  {
+   "w": "Each",
+   "s": 4.24,
+   "e": 4.4
+  },
+  {
+   "w": "event",
+   "s": 4.48,
+   "e": 4.8
+  },
+  {
+   "w": "has",
+   "s": 4.88,
+   "e": 4.96
+  },
+  {
+   "w": "a",
+   "s": 5.04,
+   "e": 5.12
+  },
+  {
+   "w": "kind,",
+   "s": 5.2,
+   "e": 5.84
+  },
+  {
+   "w": "a",
+   "s": 5.88,
+   "e": 5.92
+  },
+  {
+   "w": "Task",
+   "s": 6,
+   "e": 6.48
+  },
+  {
+   "w": "and",
+   "s": 6.64,
+   "e": 6.72
+  },
+  {
+   "w": "a",
+   "s": 6.8,
+   "e": 6.84
+  },
+  {
+   "w": "Partition.",
+   "s": 6.88,
+   "e": 7.8
+  },
+  {
+   "w": "This",
+   "s": 8.08,
+   "e": 8.24
+  },
+  {
+   "w": "safe",
+   "s": 8.32,
+   "e": 8.56
+  },
+  {
+   "w": "state",
+   "s": 8.64,
+   "e": 8.96
+  },
+  {
+   "w": "walks",
+   "s": 9.04,
+   "e": 9.36
+  },
+  {
+   "w": "the",
+   "s": 9.4,
+   "e": 9.44
+  },
+  {
+   "w": "log",
+   "s": 9.52,
+   "e": 9.76
+  },
+  {
+   "w": "through",
+   "s": 9.84,
+   "e": 10
+  },
+  {
+   "w": "the",
+   "s": 10.04,
+   "e": 10.08
+  },
+  {
+   "w": "kernel",
+   "s": 10.16,
+   "e": 10.48
+  },
+  {
+   "w": "handle.",
+   "s": 10.56,
+   "e": 10.96
+  },
+  {
+   "w": "It",
+   "s": 11.44,
+   "e": 11.52
+  },
+  {
+   "w": "counts",
+   "s": 11.6,
+   "e": 11.92
+  },
+  {
+   "w": "overruns",
+   "s": 12,
+   "e": 12.56
+  },
+  {
+   "w": "and",
+   "s": 12.64,
+   "e": 12.72
+  },
+  {
+   "w": "deadline",
+   "s": 12.8,
+   "e": 13.2
+  },
+  {
+   "w": "misses",
+   "s": 13.32,
+   "e": 13.6
+  },
+  {
+   "w": "as",
+   "s": 13.68,
+   "e": 13.84
+  },
+  {
+   "w": "late,",
+   "s": 13.92,
+   "e": 14.56
+  },
+  {
+   "w": "and",
+   "s": 14.64,
+   "e": 14.8
+  },
+  {
+   "w": "anything",
+   "s": 15,
+   "e": 15.2
+  },
+  {
+   "w": "other",
+   "s": 15.32,
+   "e": 15.44
+  },
+  {
+   "w": "than",
+   "s": 15.52,
+   "e": 15.6
+  },
+  {
+   "w": "the",
+   "s": 15.64,
+   "e": 15.68
+  },
+  {
+   "w": "two",
+   "s": 15.76,
+   "e": 15.92
+  },
+  {
+   "w": "normal",
+   "s": 16.08,
+   "e": 16.32
+  },
+  {
+   "w": "closing",
+   "s": 16.4,
+   "e": 16.72
+  },
+  {
+   "w": "events",
+   "s": 16.8,
+   "e": 17.2
+  },
+  {
+   "w": "as",
+   "s": 17.36,
+   "e": 17.44
+  },
+  {
+   "w": "unexpected,",
+   "s": 17.6,
+   "e": 18.72
+  },
+  {
+   "w": "then",
+   "s": 18.8,
+   "e": 19.04
+  },
+  {
+   "w": "exits",
+   "s": 19.12,
+   "e": 19.44
+  },
+  {
+   "w": "zero",
+   "s": 19.52,
+   "e": 19.92
+  },
+  {
+   "w": "only",
+   "s": 20.16,
+   "e": 20.4
+  },
+  {
+   "w": "if",
+   "s": 20.52,
+   "e": 20.64
+  },
+  {
+   "w": "both",
+   "s": 20.76,
+   "e": 20.88
+  },
+  {
+   "w": "counts",
+   "s": 20.96,
+   "e": 21.2
+  },
+  {
+   "w": "are",
+   "s": 21.28,
+   "e": 21.36
+  },
+  {
+   "w": "zero.",
+   "s": 21.44,
+   "e": 22.32
+  },
+  {
+   "w": "The",
+   "s": 22.36,
+   "e": 22.4
+  },
+  {
+   "w": "loop's",
+   "s": 22.52,
+   "e": 22.72
+  },
+  {
+   "w": "bound",
+   "s": 22.8,
+   "e": 23.2
+  },
+  {
+   "w": "is",
+   "s": 23.28,
+   "e": 23.36
+  },
+  {
+   "w": "the",
+   "s": 23.44,
+   "e": 23.52
+  },
+  {
+   "w": "log",
+   "s": 23.6,
+   "e": 23.76
+  },
+  {
+   "w": "capacity.",
+   "s": 23.84,
+   "e": 24.96
+  },
+  {
+   "w": "A",
+   "s": 25.04,
+   "e": 25.12
+  },
+  {
+   "w": "clean",
+   "s": 25.24,
+   "e": 25.36
+  },
+  {
+   "w": "run",
+   "s": 25.44,
+   "e": 25.76
+  },
+  {
+   "w": "ends",
+   "s": 25.84,
+   "e": 26
+  },
+  {
+   "w": "with",
+   "s": 26.08,
+   "e": 26.16
+  },
+  {
+   "w": "exactly",
+   "s": 26.24,
+   "e": 26.8
+  },
+  {
+   "w": "two",
+   "s": 26.88,
+   "e": 26.96
+  },
+  {
+   "w": "events:",
+   "s": 27.04,
+   "e": 27.92
+  },
+  {
+   "w": "kind",
+   "s": 28,
+   "e": 28.32
+  },
+  {
+   "w": "ten,",
+   "s": 28.4,
+   "e": 29.12
+  },
+  {
+   "w": "the",
+   "s": 29.16,
+   "e": 29.2
+  },
+  {
+   "w": "operating",
+   "s": 29.28,
+   "e": 29.76
+  },
+  {
+   "w": "duration",
+   "s": 29.84,
+   "e": 30.24
+  },
+  {
+   "w": "ended,",
+   "s": 30.32,
+   "e": 31.04
+  },
+  {
+   "w": "and",
+   "s": 31.12,
+   "e": 31.28
+  },
+  {
+   "w": "kind",
+   "s": 31.36,
+   "e": 31.6
+  },
+  {
+   "w": "eighteen,",
+   "s": 31.68,
+   "e": 32.56
+  },
+  {
+   "w": "the",
+   "s": 32.64,
+   "e": 32.72
+  },
+  {
+   "w": "safe",
+   "s": 32.8,
+   "e": 32.96
+  },
+  {
+   "w": "state",
+   "s": 33.04,
+   "e": 33.36
+  },
+  {
+   "w": "was",
+   "s": 33.44,
+   "e": 33.52
+  },
+  {
+   "w": "entered.",
+   "s": 33.72,
+   "e": 34.16
+  }
+ ]
+}

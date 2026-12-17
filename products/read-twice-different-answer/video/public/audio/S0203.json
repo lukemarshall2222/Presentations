@@ -1,0 +1,748 @@
+{
+ "id": "S0203",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "e5bf3803d608cff2",
+ "duration": 64.447,
+ "cues": {
+  "code": 0,
+  "modify": 5.84,
+  "get": 8.72,
+  "seq": 10.64,
+  "q": 17.92,
+  "ans": 31.007,
+  "once": 44.287,
+  "time": 52.927
+ },
+ "gaps": [
+  {
+   "at": 27.011,
+   "d": 3.997
+  }
+ ],
+ "text": "Three procedures on a shared variable, P. set to writes it without looking at it. Modify updates it from itself. Get reads it. Now this sequence: set to ten, Modify, set to twenty, set to thirty, then Get. In ordinary Spark, the first three statements would only be flagged as ineffective, because their results are overwritten. Why is this sequence illegal here? Because they aren't ineffective any more. Another task can read the ten before it becomes twenty, or the twenty before it becomes thirty. Each blind write is a value the rest of the program might see. So Raven spark allows one blind write per sequence: work things out in local variables, then write the shared variable once. And time doesn't enter into it. The analysis assumes every task eventually runs, and every interrupt eventually arrives. Delays and waits change when, never what.",
+ "script": "Three procedures on a shared variable, P. set to writes it without looking at it. Modify updates it from itself. Get reads it. Now this sequence: set to ten, Modify, set to twenty, set to thirty, then Get. In ordinary Spark, the first three statements would only be flagged as ineffective, because their results are overwritten. Why is this sequence illegal here? Because they aren't ineffective any more. Another task can read the ten before it becomes twenty, or the twenty before it becomes thirty. Each blind write is a value the rest of the program might see. So Raven spark allows one blind write per sequence: work things out in local variables, then write the shared variable once. And time doesn't enter into it. The analysis assumes every task eventually runs, and every interrupt eventually arrives. Delays and waits change when, never what.",
+ "words": [
+  {
+   "w": "Three",
+   "s": 0,
+   "e": 0.32
+  },
+  {
+   "w": "procedures",
+   "s": 0.4,
+   "e": 0.96
+  },
+  {
+   "w": "on",
+   "s": 1.04,
+   "e": 1.12
+  },
+  {
+   "w": "a",
+   "s": 1.2,
+   "e": 1.28
+  },
+  {
+   "w": "shared",
+   "s": 1.36,
+   "e": 1.6
+  },
+  {
+   "w": "variable,",
+   "s": 1.68,
+   "e": 2.8
+  },
+  {
+   "w": "P.",
+   "s": 2.92,
+   "e": 3.12
+  },
+  {
+   "w": "set",
+   "s": 3.2,
+   "e": 3.28
+  },
+  {
+   "w": "to",
+   "s": 3.36,
+   "e": 3.44
+  },
+  {
+   "w": "writes",
+   "s": 3.52,
+   "e": 3.92
+  },
+  {
+   "w": "it",
+   "s": 4,
+   "e": 4.16
+  },
+  {
+   "w": "without",
+   "s": 4.24,
+   "e": 4.56
+  },
+  {
+   "w": "looking",
+   "s": 4.64,
+   "e": 4.88
+  },
+  {
+   "w": "at",
+   "s": 4.96,
+   "e": 5.04
+  },
+  {
+   "w": "it.",
+   "s": 5.12,
+   "e": 5.28
+  },
+  {
+   "w": "Modify",
+   "s": 5.84,
+   "e": 6.4
+  },
+  {
+   "w": "updates",
+   "s": 6.64,
+   "e": 7.12
+  },
+  {
+   "w": "it",
+   "s": 7.2,
+   "e": 7.28
+  },
+  {
+   "w": "from",
+   "s": 7.36,
+   "e": 7.44
+  },
+  {
+   "w": "itself.",
+   "s": 7.52,
+   "e": 8.16
+  },
+  {
+   "w": "Get",
+   "s": 8.72,
+   "e": 8.96
+  },
+  {
+   "w": "reads",
+   "s": 9.36,
+   "e": 9.68
+  },
+  {
+   "w": "it.",
+   "s": 9.76,
+   "e": 9.92
+  },
+  {
+   "w": "Now",
+   "s": 10.64,
+   "e": 10.8
+  },
+  {
+   "w": "this",
+   "s": 10.88,
+   "e": 11.04
+  },
+  {
+   "w": "sequence:",
+   "s": 11.32,
+   "e": 11.68
+  },
+  {
+   "w": "set",
+   "s": 12.16,
+   "e": 12.32
+  },
+  {
+   "w": "to",
+   "s": 12.4,
+   "e": 12.48
+  },
+  {
+   "w": "ten,",
+   "s": 12.64,
+   "e": 13.2
+  },
+  {
+   "w": "Modify,",
+   "s": 13.28,
+   "e": 14.24
+  },
+  {
+   "w": "set",
+   "s": 14.32,
+   "e": 14.48
+  },
+  {
+   "w": "to",
+   "s": 14.52,
+   "e": 14.56
+  },
+  {
+   "w": "twenty,",
+   "s": 14.64,
+   "e": 15.36
+  },
+  {
+   "w": "set",
+   "s": 15.44,
+   "e": 15.6
+  },
+  {
+   "w": "to",
+   "s": 15.68,
+   "e": 15.76
+  },
+  {
+   "w": "thirty,",
+   "s": 15.84,
+   "e": 16.48
+  },
+  {
+   "w": "then",
+   "s": 16.56,
+   "e": 16.72
+  },
+  {
+   "w": "Get.",
+   "s": 16.88,
+   "e": 17.2
+  },
+  {
+   "w": "In",
+   "s": 17.92,
+   "e": 18
+  },
+  {
+   "w": "ordinary",
+   "s": 18.08,
+   "e": 18.48
+  },
+  {
+   "w": "Spark,",
+   "s": 18.56,
+   "e": 19.12
+  },
+  {
+   "w": "the",
+   "s": 19.2,
+   "e": 19.28
+  },
+  {
+   "w": "first",
+   "s": 19.4,
+   "e": 19.52
+  },
+  {
+   "w": "three",
+   "s": 19.6,
+   "e": 19.76
+  },
+  {
+   "w": "statements",
+   "s": 19.84,
+   "e": 20.32
+  },
+  {
+   "w": "would",
+   "s": 20.4,
+   "e": 20.48
+  },
+  {
+   "w": "only",
+   "s": 20.56,
+   "e": 20.72
+  },
+  {
+   "w": "be",
+   "s": 20.76,
+   "e": 20.8
+  },
+  {
+   "w": "flagged",
+   "s": 20.88,
+   "e": 21.2
+  },
+  {
+   "w": "as",
+   "s": 21.28,
+   "e": 21.36
+  },
+  {
+   "w": "ineffective,",
+   "s": 21.44,
+   "e": 22.24
+  },
+  {
+   "w": "because",
+   "s": 22.48,
+   "e": 22.72
+  },
+  {
+   "w": "their",
+   "s": 22.8,
+   "e": 22.88
+  },
+  {
+   "w": "results",
+   "s": 23.12,
+   "e": 23.36
+  },
+  {
+   "w": "are",
+   "s": 23.44,
+   "e": 23.52
+  },
+  {
+   "w": "overwritten.",
+   "s": 23.64,
+   "e": 24.16
+  },
+  {
+   "w": "Why",
+   "s": 24.8,
+   "e": 24.96
+  },
+  {
+   "w": "is",
+   "s": 25.04,
+   "e": 25.12
+  },
+  {
+   "w": "this",
+   "s": 25.2,
+   "e": 25.28
+  },
+  {
+   "w": "sequence",
+   "s": 25.36,
+   "e": 25.76
+  },
+  {
+   "w": "illegal",
+   "s": 25.84,
+   "e": 26.32
+  },
+  {
+   "w": "here?",
+   "s": 26.4,
+   "e": 26.96
+  },
+  {
+   "w": "Because",
+   "s": 31.007,
+   "e": 31.327
+  },
+  {
+   "w": "they",
+   "s": 31.447,
+   "e": 31.567
+  },
+  {
+   "w": "aren't",
+   "s": 31.647,
+   "e": 31.887
+  },
+  {
+   "w": "ineffective",
+   "s": 31.967,
+   "e": 32.527
+  },
+  {
+   "w": "any",
+   "s": 32.607,
+   "e": 32.767
+  },
+  {
+   "w": "more.",
+   "s": 32.927,
+   "e": 33.647
+  },
+  {
+   "w": "Another",
+   "s": 33.727,
+   "e": 34.047
+  },
+  {
+   "w": "task",
+   "s": 34.127,
+   "e": 34.527
+  },
+  {
+   "w": "can",
+   "s": 34.607,
+   "e": 34.767
+  },
+  {
+   "w": "read",
+   "s": 34.847,
+   "e": 35.007
+  },
+  {
+   "w": "the",
+   "s": 35.087,
+   "e": 35.167
+  },
+  {
+   "w": "ten",
+   "s": 35.247,
+   "e": 35.647
+  },
+  {
+   "w": "before",
+   "s": 35.847,
+   "e": 36.047
+  },
+  {
+   "w": "it",
+   "s": 36.127,
+   "e": 36.207
+  },
+  {
+   "w": "becomes",
+   "s": 36.287,
+   "e": 36.607
+  },
+  {
+   "w": "twenty,",
+   "s": 36.687,
+   "e": 37.367
+  },
+  {
+   "w": "or",
+   "s": 37.407,
+   "e": 37.567
+  },
+  {
+   "w": "the",
+   "s": 37.607,
+   "e": 37.647
+  },
+  {
+   "w": "twenty",
+   "s": 37.727,
+   "e": 38.127
+  },
+  {
+   "w": "before",
+   "s": 38.207,
+   "e": 38.447
+  },
+  {
+   "w": "it",
+   "s": 38.487,
+   "e": 38.527
+  },
+  {
+   "w": "becomes",
+   "s": 38.607,
+   "e": 39.007
+  },
+  {
+   "w": "thirty.",
+   "s": 39.047,
+   "e": 40.074
+  },
+  {
+   "w": "Each",
+   "s": 40.18,
+   "e": 40.287
+  },
+  {
+   "w": "blind",
+   "s": 40.487,
+   "e": 40.687
+  },
+  {
+   "w": "write",
+   "s": 40.887,
+   "e": 41.087
+  },
+  {
+   "w": "is",
+   "s": 41.167,
+   "e": 41.247
+  },
+  {
+   "w": "a",
+   "s": 41.407,
+   "e": 41.54
+  },
+  {
+   "w": "value",
+   "s": 41.674,
+   "e": 41.807
+  },
+  {
+   "w": "the",
+   "s": 41.887,
+   "e": 41.967
+  },
+  {
+   "w": "rest",
+   "s": 42.087,
+   "e": 42.207
+  },
+  {
+   "w": "of",
+   "s": 42.287,
+   "e": 42.327
+  },
+  {
+   "w": "the",
+   "s": 42.367,
+   "e": 42.447
+  },
+  {
+   "w": "program",
+   "s": 42.687,
+   "e": 42.927
+  },
+  {
+   "w": "might",
+   "s": 43.007,
+   "e": 43.247
+  },
+  {
+   "w": "see.",
+   "s": 43.327,
+   "e": 44.247
+  },
+  {
+   "w": "So",
+   "s": 44.287,
+   "e": 44.607
+  },
+  {
+   "w": "Raven",
+   "s": 44.687,
+   "e": 45.007
+  },
+  {
+   "w": "spark",
+   "s": 45.087,
+   "e": 45.407
+  },
+  {
+   "w": "allows",
+   "s": 45.487,
+   "e": 45.887
+  },
+  {
+   "w": "one",
+   "s": 45.967,
+   "e": 46.207
+  },
+  {
+   "w": "blind",
+   "s": 46.367,
+   "e": 46.527
+  },
+  {
+   "w": "write",
+   "s": 46.607,
+   "e": 46.847
+  },
+  {
+   "w": "per",
+   "s": 46.967,
+   "e": 47.087
+  },
+  {
+   "w": "sequence:",
+   "s": 47.567,
+   "e": 48.127
+  },
+  {
+   "w": "work",
+   "s": 48.207,
+   "e": 48.287
+  },
+  {
+   "w": "things",
+   "s": 48.407,
+   "e": 48.527
+  },
+  {
+   "w": "out",
+   "s": 48.607,
+   "e": 48.767
+  },
+  {
+   "w": "in",
+   "s": 48.847,
+   "e": 48.927
+  },
+  {
+   "w": "local",
+   "s": 49.087,
+   "e": 49.247
+  },
+  {
+   "w": "variables,",
+   "s": 49.327,
+   "e": 50.167
+  },
+  {
+   "w": "then",
+   "s": 50.207,
+   "e": 50.367
+  },
+  {
+   "w": "write",
+   "s": 50.447,
+   "e": 50.607
+  },
+  {
+   "w": "the",
+   "s": 50.687,
+   "e": 50.767
+  },
+  {
+   "w": "shared",
+   "s": 50.847,
+   "e": 51.087
+  },
+  {
+   "w": "variable",
+   "s": 51.167,
+   "e": 51.727
+  },
+  {
+   "w": "once.",
+   "s": 51.807,
+   "e": 52.847
+  },
+  {
+   "w": "And",
+   "s": 52.927,
+   "e": 53.007
+  },
+  {
+   "w": "time",
+   "s": 53.087,
+   "e": 53.487
+  },
+  {
+   "w": "doesn't",
+   "s": 53.567,
+   "e": 53.807
+  },
+  {
+   "w": "enter",
+   "s": 53.927,
+   "e": 54.047
+  },
+  {
+   "w": "into",
+   "s": 54.127,
+   "e": 54.367
+  },
+  {
+   "w": "it.",
+   "s": 54.647,
+   "e": 55.007
+  },
+  {
+   "w": "The",
+   "s": 55.047,
+   "e": 55.087
+  },
+  {
+   "w": "analysis",
+   "s": 55.367,
+   "e": 55.647
+  },
+  {
+   "w": "assumes",
+   "s": 55.767,
+   "e": 56.207
+  },
+  {
+   "w": "every",
+   "s": 56.287,
+   "e": 56.527
+  },
+  {
+   "w": "task",
+   "s": 56.607,
+   "e": 56.927
+  },
+  {
+   "w": "eventually",
+   "s": 57.007,
+   "e": 57.647
+  },
+  {
+   "w": "runs,",
+   "s": 57.967,
+   "e": 58.327
+  },
+  {
+   "w": "and",
+   "s": 58.367,
+   "e": 58.527
+  },
+  {
+   "w": "every",
+   "s": 58.607,
+   "e": 58.847
+  },
+  {
+   "w": "interrupt",
+   "s": 59.087,
+   "e": 59.327
+  },
+  {
+   "w": "eventually",
+   "s": 59.487,
+   "e": 60.047
+  },
+  {
+   "w": "arrives.",
+   "s": 60.167,
+   "e": 61.047
+  },
+  {
+   "w": "Delays",
+   "s": 61.087,
+   "e": 61.567
+  },
+  {
+   "w": "and",
+   "s": 61.647,
+   "e": 61.727
+  },
+  {
+   "w": "waits",
+   "s": 61.807,
+   "e": 62.207
+  },
+  {
+   "w": "change",
+   "s": 62.407,
+   "e": 62.607
+  },
+  {
+   "w": "when,",
+   "s": 62.687,
+   "e": 63.367
+  },
+  {
+   "w": "never",
+   "s": 63.407,
+   "e": 63.727
+  },
+  {
+   "w": "what.",
+   "s": 63.807,
+   "e": 64.447
+  }
+ ]
+}

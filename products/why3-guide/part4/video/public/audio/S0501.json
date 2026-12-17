@@ -1,0 +1,502 @@
+{
+ "id": "S0501",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "0bdb16cbf235726e",
+ "duration": 35.28,
+ "cues": {
+  "way": 8.84,
+  "built": 11.52,
+  "brk": 13.76,
+  "ret": 16.08,
+  "decl": 21.72,
+  "incons": 28.88,
+  "wit": 31.44
+ },
+ "gaps": [],
+ "text": "A record type can carry an invariant: a property every value of the type must have. Why3 assumes it for every parameter on the way in, and checks it whenever a value is built. In between, it may break for a moment, but it's checked again when the function returns, or hands the value to another function. One more goal comes from the type declaration itself: does any value satisfy the invariant at all? If none did, the logic would be inconsistent. A by clause gives a witness, an example value, which makes that goal easy.",
+ "script": "A record type can carry an invariant: a property every value of the type must have. Why3 assumes it for every parameter on the way in, and checks it whenever a value is built. In between, it may break for a moment, but it's checked again when the function returns, or hands the value to another function. One more goal comes from the type declaration itself: does any value satisfy the invariant at all? If none did, the logic would be inconsistent. A by clause gives a witness, an example value, which makes that goal easy.",
+ "words": [
+  {
+   "w": "A",
+   "s": 0,
+   "e": 0.08
+  },
+  {
+   "w": "record",
+   "s": 0.16,
+   "e": 0.48
+  },
+  {
+   "w": "type",
+   "s": 0.56,
+   "e": 0.8
+  },
+  {
+   "w": "can",
+   "s": 0.96,
+   "e": 1.12
+  },
+  {
+   "w": "carry",
+   "s": 1.28,
+   "e": 1.44
+  },
+  {
+   "w": "an",
+   "s": 1.52,
+   "e": 1.6
+  },
+  {
+   "w": "invariant:",
+   "s": 1.72,
+   "e": 2.72
+  },
+  {
+   "w": "a",
+   "s": 2.8,
+   "e": 2.88
+  },
+  {
+   "w": "property",
+   "s": 3.12,
+   "e": 3.36
+  },
+  {
+   "w": "every",
+   "s": 3.44,
+   "e": 3.76
+  },
+  {
+   "w": "value",
+   "s": 3.84,
+   "e": 4.16
+  },
+  {
+   "w": "of",
+   "s": 4.2,
+   "e": 4.24
+  },
+  {
+   "w": "the",
+   "s": 4.32,
+   "e": 4.36
+  },
+  {
+   "w": "type",
+   "s": 4.4,
+   "e": 4.72
+  },
+  {
+   "w": "must",
+   "s": 4.88,
+   "e": 5.12
+  },
+  {
+   "w": "have.",
+   "s": 5.2,
+   "e": 5.92
+  },
+  {
+   "w": "Why3",
+   "s": 6.24,
+   "e": 6.96
+  },
+  {
+   "w": "assumes",
+   "s": 7.04,
+   "e": 7.52
+  },
+  {
+   "w": "it",
+   "s": 7.6,
+   "e": 7.68
+  },
+  {
+   "w": "for",
+   "s": 7.76,
+   "e": 7.84
+  },
+  {
+   "w": "every",
+   "s": 8,
+   "e": 8.16
+  },
+  {
+   "w": "parameter",
+   "s": 8.24,
+   "e": 8.8
+  },
+  {
+   "w": "on",
+   "s": 8.84,
+   "e": 8.88
+  },
+  {
+   "w": "the",
+   "s": 8.96,
+   "e": 9
+  },
+  {
+   "w": "way",
+   "s": 9.04,
+   "e": 9.2
+  },
+  {
+   "w": "in,",
+   "s": 9.36,
+   "e": 9.84
+  },
+  {
+   "w": "and",
+   "s": 9.92,
+   "e": 10
+  },
+  {
+   "w": "checks",
+   "s": 10.08,
+   "e": 10.4
+  },
+  {
+   "w": "it",
+   "s": 10.48,
+   "e": 10.56
+  },
+  {
+   "w": "whenever",
+   "s": 10.64,
+   "e": 10.96
+  },
+  {
+   "w": "a",
+   "s": 11,
+   "e": 11.04
+  },
+  {
+   "w": "value",
+   "s": 11.12,
+   "e": 11.44
+  },
+  {
+   "w": "is",
+   "s": 11.52,
+   "e": 11.6
+  },
+  {
+   "w": "built.",
+   "s": 11.8,
+   "e": 12.28
+  },
+  {
+   "w": "In",
+   "s": 12.56,
+   "e": 12.6
+  },
+  {
+   "w": "between,",
+   "s": 12.64,
+   "e": 13.28
+  },
+  {
+   "w": "it",
+   "s": 13.36,
+   "e": 13.44
+  },
+  {
+   "w": "may",
+   "s": 13.52,
+   "e": 13.6
+  },
+  {
+   "w": "break",
+   "s": 13.76,
+   "e": 14
+  },
+  {
+   "w": "for",
+   "s": 14.08,
+   "e": 14.16
+  },
+  {
+   "w": "a",
+   "s": 14.2,
+   "e": 14.24
+  },
+  {
+   "w": "moment,",
+   "s": 14.32,
+   "e": 14.96
+  },
+  {
+   "w": "but",
+   "s": 15.04,
+   "e": 15.12
+  },
+  {
+   "w": "it's",
+   "s": 15.16,
+   "e": 15.36
+  },
+  {
+   "w": "checked",
+   "s": 15.48,
+   "e": 15.6
+  },
+  {
+   "w": "again",
+   "s": 15.8,
+   "e": 16
+  },
+  {
+   "w": "when",
+   "s": 16.08,
+   "e": 16.16
+  },
+  {
+   "w": "the",
+   "s": 16.2,
+   "e": 16.24
+  },
+  {
+   "w": "function",
+   "s": 16.32,
+   "e": 16.64
+  },
+  {
+   "w": "returns,",
+   "s": 16.72,
+   "e": 17.52
+  },
+  {
+   "w": "or",
+   "s": 17.64,
+   "e": 17.76
+  },
+  {
+   "w": "hands",
+   "s": 17.84,
+   "e": 18.08
+  },
+  {
+   "w": "the",
+   "s": 18.12,
+   "e": 18.16
+  },
+  {
+   "w": "value",
+   "s": 18.24,
+   "e": 18.56
+  },
+  {
+   "w": "to",
+   "s": 18.6,
+   "e": 18.64
+  },
+  {
+   "w": "another",
+   "s": 18.72,
+   "e": 18.96
+  },
+  {
+   "w": "function.",
+   "s": 19.04,
+   "e": 19.52
+  },
+  {
+   "w": "One",
+   "s": 20.4,
+   "e": 20.56
+  },
+  {
+   "w": "more",
+   "s": 20.64,
+   "e": 20.8
+  },
+  {
+   "w": "goal",
+   "s": 20.88,
+   "e": 21.2
+  },
+  {
+   "w": "comes",
+   "s": 21.28,
+   "e": 21.52
+  },
+  {
+   "w": "from",
+   "s": 21.6,
+   "e": 21.68
+  },
+  {
+   "w": "the",
+   "s": 21.72,
+   "e": 21.76
+  },
+  {
+   "w": "type",
+   "s": 21.84,
+   "e": 22.08
+  },
+  {
+   "w": "declaration",
+   "s": 22.16,
+   "e": 22.72
+  },
+  {
+   "w": "itself:",
+   "s": 22.84,
+   "e": 23.84
+  },
+  {
+   "w": "does",
+   "s": 23.96,
+   "e": 24.08
+  },
+  {
+   "w": "any",
+   "s": 24.16,
+   "e": 24.4
+  },
+  {
+   "w": "value",
+   "s": 24.48,
+   "e": 24.8
+  },
+  {
+   "w": "satisfy",
+   "s": 24.88,
+   "e": 25.36
+  },
+  {
+   "w": "the",
+   "s": 25.44,
+   "e": 25.52
+  },
+  {
+   "w": "invariant",
+   "s": 25.6,
+   "e": 26.08
+  },
+  {
+   "w": "at",
+   "s": 26.16,
+   "e": 26.24
+  },
+  {
+   "w": "all?",
+   "s": 26.4,
+   "e": 26.64
+  },
+  {
+   "w": "If",
+   "s": 27.12,
+   "e": 27.2
+  },
+  {
+   "w": "none",
+   "s": 27.28,
+   "e": 27.52
+  },
+  {
+   "w": "did,",
+   "s": 27.6,
+   "e": 28
+  },
+  {
+   "w": "the",
+   "s": 28.08,
+   "e": 28.16
+  },
+  {
+   "w": "logic",
+   "s": 28.36,
+   "e": 28.56
+  },
+  {
+   "w": "would",
+   "s": 28.64,
+   "e": 28.72
+  },
+  {
+   "w": "be",
+   "s": 28.76,
+   "e": 28.8
+  },
+  {
+   "w": "inconsistent.",
+   "s": 28.88,
+   "e": 29.76
+  },
+  {
+   "w": "A",
+   "s": 30.24,
+   "e": 30.4
+  },
+  {
+   "w": "by",
+   "s": 30.52,
+   "e": 30.64
+  },
+  {
+   "w": "clause",
+   "s": 30.72,
+   "e": 31.2
+  },
+  {
+   "w": "gives",
+   "s": 31.253,
+   "e": 31.36
+  },
+  {
+   "w": "a",
+   "s": 31.44,
+   "e": 31.48
+  },
+  {
+   "w": "witness,",
+   "s": 31.52,
+   "e": 32.24
+  },
+  {
+   "w": "an",
+   "s": 32.28,
+   "e": 32.32
+  },
+  {
+   "w": "example",
+   "s": 32.4,
+   "e": 32.88
+  },
+  {
+   "w": "value,",
+   "s": 32.96,
+   "e": 33.6
+  },
+  {
+   "w": "which",
+   "s": 33.72,
+   "e": 33.84
+  },
+  {
+   "w": "makes",
+   "s": 33.96,
+   "e": 34.08
+  },
+  {
+   "w": "that",
+   "s": 34.16,
+   "e": 34.24
+  },
+  {
+   "w": "goal",
+   "s": 34.32,
+   "e": 34.56
+  },
+  {
+   "w": "easy.",
+   "s": 34.64,
+   "e": 35.28
+  }
+ ]
+}

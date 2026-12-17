@@ -1,0 +1,156 @@
+{
+ "outputs": {
+  "hardware": [
+   "init",
+   "UART0 called 1 time",
+   "idle",
+   "UART0 called 2 times"
+  ],
+  "locals": [
+   "bar: local_to_bar = 1",
+   "foo: local_to_foo = 1",
+   "idle: local_to_idle = 1"
+  ],
+  "idle": [
+   "init",
+   "idle"
+  ],
+  "idle-wfi": [
+   "init",
+   "idle"
+  ],
+  "init": [
+   "init"
+  ]
+ },
+ "commands": {
+  "locals": "$ cargo xtask qemu --verbose --example locals",
+  "init": "$ cargo xtask qemu --verbose --example init",
+  "idle": "$ cargo xtask qemu --verbose --example idle",
+  "idle-wfi": "$ cargo xtask qemu --verbose --example idle-wfi",
+  "hardware": "$ cargo xtask qemu --verbose --example hardware",
+  "plain_locals": "$ cargo xtask qemu --example locals",
+  "size": "$ cargo xtask size --example smallest --backend thumbv7"
+ },
+ "allOk": "INFO  xtask::results > 🚀🚀🚀 All tasks succeeded 🚀🚀🚀",
+ "log": [
+  "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s",
+  "     Running `target/debug/xtask qemu --verbose --example locals`",
+  " DEBUG xtask > Stderr of child processes is inherited: false",
+  " DEBUG xtask > Partial features: false",
+  " INFO  xtask::run > QEMU run for platform: Lm3s6965, backend: Thumbv7",
+  " INFO  xtask::run > 👟 Build example locals (thumbv7m-none-eabi, release, ",
+  "\"thumbv7-backend\", in examples/lm3s6965)",
+  " INFO  xtask::run > ✅ Success.",
+  " INFO  xtask::run > 👟 Run example locals in QEMU (thumbv7m-none-eabi, release, ",
+  "\"thumbv7-backend\", in examples/lm3s6965)",
+  " INFO  xtask::run > ✅ Success.",
+  " INFO  xtask::results > ✅ Success: Build example locals (thumbv7m-none-eabi, ",
+  "release, \"thumbv7-backend\", in examples/lm3s6965)",
+  "    cd examples/lm3s6965 && cargo build --target thumbv7m-none-eabi --features ",
+  "thumbv7-backend --release --example locals",
+  " DEBUG xtask::results >",
+  "cd examples/lm3s6965 && cargo build --target thumbv7m-none-eabi --features ",
+  "thumbv7-backend --release --example locals",
+  "Stderr:",
+  "    Finished `release` profile [optimized] target(s) in 0.03s",
+  " INFO  xtask::results > ✅ Success: Run example locals in QEMU (thumbv7m-none-",
+  "eabi, release, \"thumbv7-backend\", in examples/lm3s6965)",
+  "    cd examples/lm3s6965 && cargo run --target thumbv7m-none-eabi --features ",
+  "thumbv7-backend --release --example locals",
+  " DEBUG xtask::results >",
+  "cd examples/lm3s6965 && cargo run --target thumbv7m-none-eabi --features thumbv7-",
+  "backend --release --example locals",
+  "Stdout:",
+  "bar: local_to_bar = 1",
+  "foo: local_to_foo = 1",
+  "idle: local_to_idle = 1",
+  "Stderr:",
+  "    Finished `release` profile [optimized] target(s) in 0.03s",
+  "     Running `qemu-system-arm -cpu cortex-m3 -machine lm3s6965evb -nographic -",
+  "semihosting-config enable=on,target=native -kernel target/thumbv7m-none-",
+  "eabi/release/examples/locals`",
+  "Timer with period zero, disabling",
+  " INFO  xtask::results > 🚀🚀🚀 All tasks succeeded 🚀🚀🚀"
+ ],
+ "size": {
+  "text": 604,
+  "data": 0,
+  "bss": 4,
+  "dec": 608,
+  "hex": "260",
+  "flashLimit": 1024
+ },
+ "priority": {
+  "software": 0,
+  "hardware": 1,
+  "idle": 0,
+  "hardwareZero": "build error"
+ },
+ "trace": {
+  "segments": [
+   [
+    "init",
+    0,
+    2,
+    0
+   ],
+   [
+    "uart0",
+    2,
+    3,
+    1
+   ],
+   [
+    "idle",
+    3,
+    4,
+    0
+   ],
+   [
+    "uart0",
+    4,
+    5,
+    1
+   ],
+   [
+    "idle",
+    5,
+    6,
+    0
+   ]
+  ],
+  "flag": [
+   [
+    1,
+    2
+   ],
+   [
+    4,
+    4
+   ]
+  ],
+  "end": 6
+ },
+ "listings": {
+  "run_locals": "$ cargo xtask qemu --example locals",
+  "stdout_locals": "Stdout:\nbar: local_to_bar = 1\nfoo: local_to_foo = 1\nidle: local_to_idle = 1",
+  "app_attr": "#[rtic::app(device = lm3s6965)]",
+  "common_head": "#[rtic::app(device = lm3s6965, dispatchers = [UART0, UART1])]\nmod app {\n    use cortex_m_semihosting::{debug, hprintln};\n    #[shared]\n    struct Shared {}\n    #[local]\n    struct Local {\n        local_to_foo: i64,\n        local_to_bar: i64,\n        local_to_idle: i64,\n    }",
+  "common_init": "    #[init]\n    fn init(_: init::Context) -> (Shared, Local) {\n        foo::spawn().unwrap();\n        bar::spawn().unwrap();\n        (\n            Shared {},\n            // initial values for the `#[local]` resources\n            Local {\n                local_to_foo: 0,\n                local_to_bar: 0,\n                local_to_idle: 0,\n            },\n        )\n    }",
+  "common_foo": "    // `local_to_foo` can only be accessed from this context\n    #[task(local = [local_to_foo], priority = 1)]\n    async fn foo(cx: foo::Context) {\n        let local_to_foo = cx.local.local_to_foo;\n        *local_to_foo += 1;\n        // error: no `local_to_bar` field in `foo::LocalResources`\n        // cx.local.local_to_bar += 1;\n        hprintln!(\"foo: local_to_foo = {}\", local_to_foo);\n    }",
+  "out_locals": "bar: local_to_bar = 1\nfoo: local_to_foo = 1\nidle: local_to_idle = 1",
+  "init_attr": "#[rtic::app(device = lm3s6965, peripherals = true)]",
+  "init_body": "    #[init(local = [x: u32 = 0])]\n    fn init(cx: init::Context) -> (Shared, Local) {\n        // Cortex-M peripherals\n        let _core: cortex_m::Peripherals = cx.core;\n        // Device specific peripherals\n        let _device: lm3s6965::Peripherals = cx.device;\n        // Locals in `init` have 'static lifetime\n        let _x: &'static mut u32 = cx.local.x;\n        // Access to the critical section token,\n        // to indicate that this is a critical section\n        let _cs_token: rtic::export::CriticalSection = cx.cs;\n        hprintln!(\"init\");",
+  "idle_body": "    #[idle(local = [x: u32 = 0])]\n    fn idle(cx: idle::Context) -> ! {\n        // Locals in idle have lifetime 'static\n        let _x: &'static mut u32 = cx.local.x;\n        hprintln!(\"idle\");\n        debug::exit(debug::EXIT_SUCCESS); // Exit QEMU simulator\n        loop {\n            cortex_m::asm::nop();\n        }\n    }",
+  "sleeponexit": "        cx.core.SCB.set_sleeponexit();",
+  "wfi": "            rtic::export::wfi()",
+  "binds": "    #[task(binds = UART0, local = [times: u32 = 0])]",
+  "hw_init_idle": "    #[init]\n    fn init(_: init::Context) -> (Shared, Local) {\n        // Pends the UART0 interrupt but its handler won't run until *after*\n        // `init` returns because interrupts are disabled\n        rtic::pend(Interrupt::UART0); // equivalent to NVIC::pend\n        hprintln!(\"init\");\n        (Shared {}, Local {})\n    }\n    #[idle]\n    fn idle(_: idle::Context) -> ! {\n        // interrupts are enabled again; the `UART0` handler runs at this point\n        hprintln!(\"idle\");\n        // Some backends provide a manual way of pending an\n        // interrupt.\n        rtic::pend(Interrupt::UART0);",
+  "hw_task": "    #[task(binds = UART0, local = [times: u32 = 0])]\n    fn uart0(cx: uart0::Context) {\n        // Safe access to local `static mut` variable\n        *cx.local.times += 1;\n        hprintln!(\n            \"UART0 called {} time{}\",\n            *cx.local.times,\n            if *cx.local.times > 1 { \"s\" } else { \"\" }\n        );\n    }",
+  "out_hardware": "$ cargo xtask qemu --verbose --example hardware\ninit\nUART0 called 1 time\nidle\nUART0 called 2 times",
+  "smallest": "#[app(device = lm3s6965)]\nmod app {\n    use super::*;\n    #[shared]\n    struct Shared {}\n    #[local]\n    struct Local {}\n    #[init]\n    fn init(_: init::Context) -> (Shared, Local) {\n        debug::exit(debug::EXIT_SUCCESS); // Exit QEMU simulator\n        (Shared {}, Local {})\n    }\n}",
+  "size": "$ cargo xtask size --example smallest --backend thumbv7\n   text   data    bss    dec    hex filename\n    604      0      4    608    260 smallest"
+ },
+ "checks": 79
+}

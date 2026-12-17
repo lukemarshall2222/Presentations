@@ -1,0 +1,386 @@
+{
+ "id": "S0206",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "c45749571e3267c2",
+ "duration": 30.56,
+ "cues": {
+  "count": 0,
+  "c55": 8.96,
+  "k55": 14.16,
+  "rev": 15.88,
+  "moved": 20.56,
+  "alg": 28.08
+ },
+ "gaps": [],
+ "text": "Count the work. The CPS reverse still calls append once per element, and each append copies everything reversed so far: fifty-five cons cells for ten elements, plus a closure for every pending step, another fifty-five. Rev builds each cell once, ten in all, and makes no closures. CPS made the calls tail calls without removing any work; it moved what the stack held into closures on the heap. The accumulator changed the algorithm.",
+ "script": "Count the work. The CPS reverse still calls append once per element, and each append copies everything reversed so far: fifty-five cons cells for ten elements, plus a closure for every pending step, another fifty-five. Rev builds each cell once, ten in all, and makes no closures. CPS made the calls tail calls without removing any work; it moved what the stack held into closures on the heap. The accumulator changed the algorithm.",
+ "words": [
+  {
+   "w": "Count",
+   "s": 0,
+   "e": 0.32
+  },
+  {
+   "w": "the",
+   "s": 0.36,
+   "e": 0.4
+  },
+  {
+   "w": "work.",
+   "s": 0.48,
+   "e": 0.96
+  },
+  {
+   "w": "The",
+   "s": 1.52,
+   "e": 1.6
+  },
+  {
+   "w": "CPS",
+   "s": 1.68,
+   "e": 2.16
+  },
+  {
+   "w": "reverse",
+   "s": 2.4,
+   "e": 2.64
+  },
+  {
+   "w": "still",
+   "s": 2.8,
+   "e": 3.04
+  },
+  {
+   "w": "calls",
+   "s": 3.12,
+   "e": 3.36
+  },
+  {
+   "w": "append",
+   "s": 3.64,
+   "e": 3.92
+  },
+  {
+   "w": "once",
+   "s": 4.08,
+   "e": 4.32
+  },
+  {
+   "w": "per",
+   "s": 4.4,
+   "e": 4.48
+  },
+  {
+   "w": "element,",
+   "s": 4.56,
+   "e": 5.36
+  },
+  {
+   "w": "and",
+   "s": 5.44,
+   "e": 5.52
+  },
+  {
+   "w": "each",
+   "s": 5.6,
+   "e": 5.68
+  },
+  {
+   "w": "append",
+   "s": 5.76,
+   "e": 6.16
+  },
+  {
+   "w": "copies",
+   "s": 6.24,
+   "e": 6.56
+  },
+  {
+   "w": "everything",
+   "s": 6.72,
+   "e": 7.12
+  },
+  {
+   "w": "reversed",
+   "s": 7.2,
+   "e": 7.68
+  },
+  {
+   "w": "so",
+   "s": 7.76,
+   "e": 7.92
+  },
+  {
+   "w": "far:",
+   "s": 8,
+   "e": 8.88
+  },
+  {
+   "w": "fifty-five",
+   "s": 8.96,
+   "e": 9.52
+  },
+  {
+   "w": "cons",
+   "s": 9.6,
+   "e": 9.92
+  },
+  {
+   "w": "cells",
+   "s": 10.08,
+   "e": 10.24
+  },
+  {
+   "w": "for",
+   "s": 10.32,
+   "e": 10.48
+  },
+  {
+   "w": "ten",
+   "s": 10.6,
+   "e": 10.72
+  },
+  {
+   "w": "elements,",
+   "s": 10.8,
+   "e": 11.6
+  },
+  {
+   "w": "plus",
+   "s": 11.68,
+   "e": 11.76
+  },
+  {
+   "w": "a",
+   "s": 11.84,
+   "e": 11.88
+  },
+  {
+   "w": "closure",
+   "s": 11.92,
+   "e": 12.32
+  },
+  {
+   "w": "for",
+   "s": 12.4,
+   "e": 12.56
+  },
+  {
+   "w": "every",
+   "s": 12.64,
+   "e": 12.88
+  },
+  {
+   "w": "pending",
+   "s": 12.96,
+   "e": 13.28
+  },
+  {
+   "w": "step,",
+   "s": 13.36,
+   "e": 14
+  },
+  {
+   "w": "another",
+   "s": 14.16,
+   "e": 14.32
+  },
+  {
+   "w": "fifty-five.",
+   "s": 14.4,
+   "e": 15.68
+  },
+  {
+   "w": "Rev",
+   "s": 15.88,
+   "e": 16.08
+  },
+  {
+   "w": "builds",
+   "s": 16.16,
+   "e": 16.48
+  },
+  {
+   "w": "each",
+   "s": 16.56,
+   "e": 16.72
+  },
+  {
+   "w": "cell",
+   "s": 16.8,
+   "e": 17.04
+  },
+  {
+   "w": "once,",
+   "s": 17.2,
+   "e": 17.84
+  },
+  {
+   "w": "ten",
+   "s": 17.96,
+   "e": 18.08
+  },
+  {
+   "w": "in",
+   "s": 18.12,
+   "e": 18.16
+  },
+  {
+   "w": "all,",
+   "s": 18.24,
+   "e": 18.64
+  },
+  {
+   "w": "and",
+   "s": 18.72,
+   "e": 18.8
+  },
+  {
+   "w": "makes",
+   "s": 18.92,
+   "e": 19.04
+  },
+  {
+   "w": "no",
+   "s": 19.12,
+   "e": 19.28
+  },
+  {
+   "w": "closures.",
+   "s": 19.36,
+   "e": 20.24
+  },
+  {
+   "w": "CPS",
+   "s": 20.56,
+   "e": 21.04
+  },
+  {
+   "w": "made",
+   "s": 21.12,
+   "e": 21.28
+  },
+  {
+   "w": "the",
+   "s": 21.32,
+   "e": 21.36
+  },
+  {
+   "w": "calls",
+   "s": 21.44,
+   "e": 21.76
+  },
+  {
+   "w": "tail",
+   "s": 21.84,
+   "e": 22.16
+  },
+  {
+   "w": "calls",
+   "s": 22.24,
+   "e": 22.64
+  },
+  {
+   "w": "without",
+   "s": 22.72,
+   "e": 23.04
+  },
+  {
+   "w": "removing",
+   "s": 23.16,
+   "e": 23.52
+  },
+  {
+   "w": "any",
+   "s": 23.6,
+   "e": 23.76
+  },
+  {
+   "w": "work;",
+   "s": 23.92,
+   "e": 24.64
+  },
+  {
+   "w": "it",
+   "s": 24.72,
+   "e": 24.8
+  },
+  {
+   "w": "moved",
+   "s": 24.88,
+   "e": 25.2
+  },
+  {
+   "w": "what",
+   "s": 25.28,
+   "e": 25.36
+  },
+  {
+   "w": "the",
+   "s": 25.4,
+   "e": 25.44
+  },
+  {
+   "w": "stack",
+   "s": 25.52,
+   "e": 25.84
+  },
+  {
+   "w": "held",
+   "s": 26,
+   "e": 26.16
+  },
+  {
+   "w": "into",
+   "s": 26.24,
+   "e": 26.48
+  },
+  {
+   "w": "closures",
+   "s": 26.52,
+   "e": 27.04
+  },
+  {
+   "w": "on",
+   "s": 27.08,
+   "e": 27.12
+  },
+  {
+   "w": "the",
+   "s": 27.2,
+   "e": 27.24
+  },
+  {
+   "w": "heap.",
+   "s": 27.28,
+   "e": 27.68
+  },
+  {
+   "w": "The",
+   "s": 28.08,
+   "e": 28.16
+  },
+  {
+   "w": "accumulator",
+   "s": 28.24,
+   "e": 28.96
+  },
+  {
+   "w": "changed",
+   "s": 29.12,
+   "e": 29.52
+  },
+  {
+   "w": "the",
+   "s": 29.56,
+   "e": 29.6
+  },
+  {
+   "w": "algorithm.",
+   "s": 29.68,
+   "e": 30.56
+  }
+ ]
+}

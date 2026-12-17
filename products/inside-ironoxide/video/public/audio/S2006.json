@@ -1,0 +1,928 @@
+{
+ "id": "S2006",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "1049fbacc2d774f7",
+ "duration": 70.72,
+ "cues": {
+  "decl": 3.2,
+  "ops": 11.52,
+  "send": 21.52,
+  "recv": 31.36,
+  "cap": 34.48,
+  "two": 44.72,
+  "peer": 54.4,
+  "val": 60.96
+ },
+ "gaps": [],
+ "text": "A plain Endpoint, from the demonstration. It is named telemetry, and carries a thirty-two-bit integer between control, in the first Partition, and log, in the second. Ops is how many operations a Job may perform per release. Capacity is the queue length in each direction. Payload is the bytes per message. Control sends its count. Either the send succeeds; or the peer Partition has restarted or stopped; or the channel is full, and control counts that. Log drains at most four messages per Job. Control sends every ten milliseconds and log drains every forty, so four messages accumulate between drains, and a capacity of four is exactly enough. Set the capacity to two, and two sends are refused in every forty milliseconds. The sender is never delayed. It just learns the message was not taken. The peer-changed error exists so that stale state on one side is never mistaken for fresh messages. And because a channel from level C to level A exists here, the level-A role names a validation function: a total function from a message to true or false.",
+ "script": "A plain Endpoint, from the demonstration. It is named telemetry, and carries a thirty-two-bit integer between control, in the first Partition, and log, in the second. Ops is how many operations a Job may perform per release. Capacity is the queue length in each direction. Payload is the bytes per message. Control sends its count. Either the send succeeds; or the peer Partition has restarted or stopped; or the channel is full, and control counts that. Log drains at most four messages per Job. Control sends every ten milliseconds and log drains every forty, so four messages accumulate between drains, and a capacity of four is exactly enough. Set the capacity to two, and two sends are refused in every forty milliseconds. The sender is never delayed. It just learns the message was not taken. The peer-changed error exists so that stale state on one side is never mistaken for fresh messages. And because a channel from level C to level A exists here, the level-A role names a validation function: a total function from a message to true or false.",
+ "words": [
+  {
+   "w": "A",
+   "s": 0,
+   "e": 0.08
+  },
+  {
+   "w": "plain",
+   "s": 0.16,
+   "e": 0.448
+  },
+  {
+   "w": "Endpoint,",
+   "s": 0.48,
+   "e": 1.52
+  },
+  {
+   "w": "from",
+   "s": 1.6,
+   "e": 1.68
+  },
+  {
+   "w": "the",
+   "s": 1.76,
+   "e": 1.8
+  },
+  {
+   "w": "demonstration.",
+   "s": 1.84,
+   "e": 2.92
+  },
+  {
+   "w": "It",
+   "s": 3.2,
+   "e": 3.28
+  },
+  {
+   "w": "is",
+   "s": 3.36,
+   "e": 3.44
+  },
+  {
+   "w": "named",
+   "s": 3.6,
+   "e": 3.76
+  },
+  {
+   "w": "telemetry,",
+   "s": 3.92,
+   "e": 4.88
+  },
+  {
+   "w": "and",
+   "s": 4.96,
+   "e": 5.04
+  },
+  {
+   "w": "carries",
+   "s": 5.12,
+   "e": 5.36
+  },
+  {
+   "w": "a",
+   "s": 5.44,
+   "e": 5.52
+  },
+  {
+   "w": "thirty-two-bit",
+   "s": 5.6,
+   "e": 6.24
+  },
+  {
+   "w": "integer",
+   "s": 6.32,
+   "e": 6.72
+  },
+  {
+   "w": "between",
+   "s": 6.8,
+   "e": 7.12
+  },
+  {
+   "w": "control,",
+   "s": 7.2,
+   "e": 8
+  },
+  {
+   "w": "in",
+   "s": 8.04,
+   "e": 8.08
+  },
+  {
+   "w": "the",
+   "s": 8.16,
+   "e": 8.24
+  },
+  {
+   "w": "first",
+   "s": 8.36,
+   "e": 8.48
+  },
+  {
+   "w": "Partition,",
+   "s": 8.72,
+   "e": 9.36
+  },
+  {
+   "w": "and",
+   "s": 9.44,
+   "e": 9.52
+  },
+  {
+   "w": "log,",
+   "s": 9.6,
+   "e": 10.16
+  },
+  {
+   "w": "in",
+   "s": 10.2,
+   "e": 10.24
+  },
+  {
+   "w": "the",
+   "s": 10.32,
+   "e": 10.36
+  },
+  {
+   "w": "second.",
+   "s": 10.4,
+   "e": 10.88
+  },
+  {
+   "w": "Ops",
+   "s": 11.52,
+   "e": 11.92
+  },
+  {
+   "w": "is",
+   "s": 12.08,
+   "e": 12.24
+  },
+  {
+   "w": "how",
+   "s": 12.32,
+   "e": 12.4
+  },
+  {
+   "w": "many",
+   "s": 12.48,
+   "e": 12.56
+  },
+  {
+   "w": "operations",
+   "s": 12.64,
+   "e": 13.28
+  },
+  {
+   "w": "a",
+   "s": 13.32,
+   "e": 13.36
+  },
+  {
+   "w": "Job",
+   "s": 13.44,
+   "e": 13.68
+  },
+  {
+   "w": "may",
+   "s": 13.76,
+   "e": 13.84
+  },
+  {
+   "w": "perform",
+   "s": 13.92,
+   "e": 14.4
+  },
+  {
+   "w": "per",
+   "s": 14.48,
+   "e": 14.64
+  },
+  {
+   "w": "release.",
+   "s": 14.72,
+   "e": 15.28
+  },
+  {
+   "w": "Capacity",
+   "s": 15.76,
+   "e": 16.4
+  },
+  {
+   "w": "is",
+   "s": 16.56,
+   "e": 16.64
+  },
+  {
+   "w": "the",
+   "s": 16.72,
+   "e": 16.8
+  },
+  {
+   "w": "queue",
+   "s": 16.88,
+   "e": 17.04
+  },
+  {
+   "w": "length",
+   "s": 17.12,
+   "e": 17.36
+  },
+  {
+   "w": "in",
+   "s": 17.44,
+   "e": 17.52
+  },
+  {
+   "w": "each",
+   "s": 17.6,
+   "e": 17.68
+  },
+  {
+   "w": "direction.",
+   "s": 17.76,
+   "e": 18.4
+  },
+  {
+   "w": "Payload",
+   "s": 18.8,
+   "e": 19.36
+  },
+  {
+   "w": "is",
+   "s": 19.52,
+   "e": 19.6
+  },
+  {
+   "w": "the",
+   "s": 19.68,
+   "e": 19.72
+  },
+  {
+   "w": "bytes",
+   "s": 19.76,
+   "e": 20.08
+  },
+  {
+   "w": "per",
+   "s": 20.16,
+   "e": 20.32
+  },
+  {
+   "w": "message.",
+   "s": 20.4,
+   "e": 21.2
+  },
+  {
+   "w": "Control",
+   "s": 21.52,
+   "e": 22
+  },
+  {
+   "w": "sends",
+   "s": 22.16,
+   "e": 22.4
+  },
+  {
+   "w": "its",
+   "s": 22.48,
+   "e": 22.56
+  },
+  {
+   "w": "count.",
+   "s": 22.64,
+   "e": 23.24
+  },
+  {
+   "w": "Either",
+   "s": 23.44,
+   "e": 23.68
+  },
+  {
+   "w": "the",
+   "s": 23.76,
+   "e": 23.84
+  },
+  {
+   "w": "send",
+   "s": 23.92,
+   "e": 24.16
+  },
+  {
+   "w": "succeeds;",
+   "s": 24.2,
+   "e": 25.12
+  },
+  {
+   "w": "or",
+   "s": 25.2,
+   "e": 25.28
+  },
+  {
+   "w": "the",
+   "s": 25.32,
+   "e": 25.36
+  },
+  {
+   "w": "peer",
+   "s": 25.44,
+   "e": 25.6
+  },
+  {
+   "w": "Partition",
+   "s": 25.68,
+   "e": 26.16
+  },
+  {
+   "w": "has",
+   "s": 26.24,
+   "e": 26.32
+  },
+  {
+   "w": "restarted",
+   "s": 26.4,
+   "e": 27.04
+  },
+  {
+   "w": "or",
+   "s": 27.12,
+   "e": 27.2
+  },
+  {
+   "w": "stopped;",
+   "s": 27.28,
+   "e": 28.08
+  },
+  {
+   "w": "or",
+   "s": 28.16,
+   "e": 28.24
+  },
+  {
+   "w": "the",
+   "s": 28.28,
+   "e": 28.32
+  },
+  {
+   "w": "channel",
+   "s": 28.4,
+   "e": 28.64
+  },
+  {
+   "w": "is",
+   "s": 28.72,
+   "e": 28.8
+  },
+  {
+   "w": "full,",
+   "s": 28.88,
+   "e": 29.36
+  },
+  {
+   "w": "and",
+   "s": 29.44,
+   "e": 29.52
+  },
+  {
+   "w": "control",
+   "s": 29.72,
+   "e": 29.92
+  },
+  {
+   "w": "counts",
+   "s": 30,
+   "e": 30.32
+  },
+  {
+   "w": "that.",
+   "s": 30.48,
+   "e": 31
+  },
+  {
+   "w": "Log",
+   "s": 31.36,
+   "e": 31.68
+  },
+  {
+   "w": "drains",
+   "s": 31.76,
+   "e": 32.08
+  },
+  {
+   "w": "at",
+   "s": 32.16,
+   "e": 32.24
+  },
+  {
+   "w": "most",
+   "s": 32.32,
+   "e": 32.56
+  },
+  {
+   "w": "four",
+   "s": 32.72,
+   "e": 32.88
+  },
+  {
+   "w": "messages",
+   "s": 32.96,
+   "e": 33.36
+  },
+  {
+   "w": "per",
+   "s": 33.44,
+   "e": 33.6
+  },
+  {
+   "w": "Job.",
+   "s": 33.68,
+   "e": 34.08
+  },
+  {
+   "w": "Control",
+   "s": 34.48,
+   "e": 34.96
+  },
+  {
+   "w": "sends",
+   "s": 35.04,
+   "e": 35.36
+  },
+  {
+   "w": "every",
+   "s": 35.44,
+   "e": 35.68
+  },
+  {
+   "w": "ten",
+   "s": 35.76,
+   "e": 35.92
+  },
+  {
+   "w": "milliseconds",
+   "s": 36,
+   "e": 36.64
+  },
+  {
+   "w": "and",
+   "s": 36.88,
+   "e": 36.96
+  },
+  {
+   "w": "log",
+   "s": 37.04,
+   "e": 37.28
+  },
+  {
+   "w": "drains",
+   "s": 37.36,
+   "e": 37.68
+  },
+  {
+   "w": "every",
+   "s": 37.8,
+   "e": 37.92
+  },
+  {
+   "w": "forty,",
+   "s": 38.08,
+   "e": 38.8
+  },
+  {
+   "w": "so",
+   "s": 38.88,
+   "e": 39.04
+  },
+  {
+   "w": "four",
+   "s": 39.2,
+   "e": 39.36
+  },
+  {
+   "w": "messages",
+   "s": 39.44,
+   "e": 39.84
+  },
+  {
+   "w": "accumulate",
+   "s": 39.92,
+   "e": 40.48
+  },
+  {
+   "w": "between",
+   "s": 40.56,
+   "e": 40.88
+  },
+  {
+   "w": "drains,",
+   "s": 40.96,
+   "e": 41.68
+  },
+  {
+   "w": "and",
+   "s": 41.72,
+   "e": 41.76
+  },
+  {
+   "w": "a",
+   "s": 41.8,
+   "e": 41.84
+  },
+  {
+   "w": "capacity",
+   "s": 42.08,
+   "e": 42.32
+  },
+  {
+   "w": "of",
+   "s": 42.4,
+   "e": 42.56
+  },
+  {
+   "w": "four",
+   "s": 42.72,
+   "e": 42.88
+  },
+  {
+   "w": "is",
+   "s": 43.04,
+   "e": 43.12
+  },
+  {
+   "w": "exactly",
+   "s": 43.2,
+   "e": 43.68
+  },
+  {
+   "w": "enough.",
+   "s": 43.76,
+   "e": 44.4
+  },
+  {
+   "w": "Set",
+   "s": 44.72,
+   "e": 44.88
+  },
+  {
+   "w": "the",
+   "s": 44.92,
+   "e": 44.96
+  },
+  {
+   "w": "capacity",
+   "s": 45.04,
+   "e": 45.52
+  },
+  {
+   "w": "to",
+   "s": 45.64,
+   "e": 45.76
+  },
+  {
+   "w": "two,",
+   "s": 45.84,
+   "e": 46.4
+  },
+  {
+   "w": "and",
+   "s": 46.52,
+   "e": 46.64
+  },
+  {
+   "w": "two",
+   "s": 46.72,
+   "e": 46.88
+  },
+  {
+   "w": "sends",
+   "s": 46.96,
+   "e": 47.28
+  },
+  {
+   "w": "are",
+   "s": 47.32,
+   "e": 47.36
+  },
+  {
+   "w": "refused",
+   "s": 47.48,
+   "e": 47.84
+  },
+  {
+   "w": "in",
+   "s": 47.92,
+   "e": 48
+  },
+  {
+   "w": "every",
+   "s": 48.08,
+   "e": 48.4
+  },
+  {
+   "w": "forty",
+   "s": 48.52,
+   "e": 48.68
+  },
+  {
+   "w": "milliseconds.",
+   "s": 48.72,
+   "e": 49.84
+  },
+  {
+   "w": "The",
+   "s": 49.88,
+   "e": 49.92
+  },
+  {
+   "w": "sender",
+   "s": 50,
+   "e": 50.4
+  },
+  {
+   "w": "is",
+   "s": 50.48,
+   "e": 50.72
+  },
+  {
+   "w": "never",
+   "s": 50.84,
+   "e": 50.96
+  },
+  {
+   "w": "delayed.",
+   "s": 51.12,
+   "e": 51.76
+  },
+  {
+   "w": "It",
+   "s": 51.8,
+   "e": 51.84
+  },
+  {
+   "w": "just",
+   "s": 51.92,
+   "e": 52.08
+  },
+  {
+   "w": "learns",
+   "s": 52.16,
+   "e": 52.48
+  },
+  {
+   "w": "the",
+   "s": 52.52,
+   "e": 52.56
+  },
+  {
+   "w": "message",
+   "s": 52.64,
+   "e": 52.96
+  },
+  {
+   "w": "was",
+   "s": 53.04,
+   "e": 53.12
+  },
+  {
+   "w": "not",
+   "s": 53.24,
+   "e": 53.36
+  },
+  {
+   "w": "taken.",
+   "s": 53.56,
+   "e": 54.32
+  },
+  {
+   "w": "The",
+   "s": 54.4,
+   "e": 54.48
+  },
+  {
+   "w": "peer-changed",
+   "s": 54.56,
+   "e": 55.2
+  },
+  {
+   "w": "error",
+   "s": 55.36,
+   "e": 55.68
+  },
+  {
+   "w": "exists",
+   "s": 56,
+   "e": 56.32
+  },
+  {
+   "w": "so",
+   "s": 56.4,
+   "e": 56.48
+  },
+  {
+   "w": "that",
+   "s": 56.56,
+   "e": 56.64
+  },
+  {
+   "w": "stale",
+   "s": 56.72,
+   "e": 57.04
+  },
+  {
+   "w": "state",
+   "s": 57.12,
+   "e": 57.36
+  },
+  {
+   "w": "on",
+   "s": 57.44,
+   "e": 57.6
+  },
+  {
+   "w": "one",
+   "s": 57.68,
+   "e": 57.76
+  },
+  {
+   "w": "side",
+   "s": 57.84,
+   "e": 58.32
+  },
+  {
+   "w": "is",
+   "s": 58.44,
+   "e": 58.56
+  },
+  {
+   "w": "never",
+   "s": 58.64,
+   "e": 58.72
+  },
+  {
+   "w": "mistaken",
+   "s": 58.8,
+   "e": 59.28
+  },
+  {
+   "w": "for",
+   "s": 59.36,
+   "e": 59.52
+  },
+  {
+   "w": "fresh",
+   "s": 59.64,
+   "e": 59.76
+  },
+  {
+   "w": "messages.",
+   "s": 59.84,
+   "e": 60.88
+  },
+  {
+   "w": "And",
+   "s": 60.96,
+   "e": 61.04
+  },
+  {
+   "w": "because",
+   "s": 61.16,
+   "e": 61.28
+  },
+  {
+   "w": "a",
+   "s": 61.36,
+   "e": 61.44
+  },
+  {
+   "w": "channel",
+   "s": 61.6,
+   "e": 61.76
+  },
+  {
+   "w": "from",
+   "s": 61.84,
+   "e": 62
+  },
+  {
+   "w": "level",
+   "s": 62.16,
+   "e": 62.32
+  },
+  {
+   "w": "C",
+   "s": 62.4,
+   "e": 62.64
+  },
+  {
+   "w": "to",
+   "s": 62.72,
+   "e": 62.76
+  },
+  {
+   "w": "level",
+   "s": 62.8,
+   "e": 63.04
+  },
+  {
+   "w": "A",
+   "s": 63.2,
+   "e": 63.36
+  },
+  {
+   "w": "exists",
+   "s": 63.64,
+   "e": 63.92
+  },
+  {
+   "w": "here,",
+   "s": 64.04,
+   "e": 64.48
+  },
+  {
+   "w": "the",
+   "s": 64.56,
+   "e": 64.64
+  },
+  {
+   "w": "level-A",
+   "s": 64.8,
+   "e": 65.2
+  },
+  {
+   "w": "role",
+   "s": 65.28,
+   "e": 65.52
+  },
+  {
+   "w": "names",
+   "s": 65.6,
+   "e": 65.84
+  },
+  {
+   "w": "a",
+   "s": 65.92,
+   "e": 66
+  },
+  {
+   "w": "validation",
+   "s": 66.28,
+   "e": 66.56
+  },
+  {
+   "w": "function:",
+   "s": 66.72,
+   "e": 67.44
+  },
+  {
+   "w": "a",
+   "s": 67.52,
+   "e": 67.6
+  },
+  {
+   "w": "total",
+   "s": 67.76,
+   "e": 67.92
+  },
+  {
+   "w": "function",
+   "s": 68,
+   "e": 68.4
+  },
+  {
+   "w": "from",
+   "s": 68.48,
+   "e": 68.56
+  },
+  {
+   "w": "a",
+   "s": 68.64,
+   "e": 68.72
+  },
+  {
+   "w": "message",
+   "s": 68.96,
+   "e": 69.2
+  },
+  {
+   "w": "to",
+   "s": 69.24,
+   "e": 69.28
+  },
+  {
+   "w": "true",
+   "s": 69.44,
+   "e": 69.76
+  },
+  {
+   "w": "or",
+   "s": 69.8,
+   "e": 69.84
+  },
+  {
+   "w": "false.",
+   "s": 70,
+   "e": 70.72
+  }
+ ]
+}

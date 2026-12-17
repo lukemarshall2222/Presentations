@@ -1,0 +1,501 @@
+{
+ "id": "S0704",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "2a73d9b2df134836",
+ "duration": 47.233,
+ "cues": {
+  "loose": 0,
+  "q": 11,
+  "ans": 29.153,
+  "swing": 36.913,
+  "garbage": 40.273,
+  "fix": 44.593
+ },
+ "gaps": [
+  {
+   "at": 25.156,
+   "d": 3.997
+  }
+ ],
+ "text": "The imitation leaks in two places. First, initialization is explicit. Until new-stack is called, s and t are dangling references. Second, equality and assignment follow the rules for pointers. Try it. s gets new-stack, t gets new-stack, and ten is pushed onto each. Is s equal to t? And after s is assigned t? False, then true. Equals compares pointers, not contents, and these are two different records. After the assignment, both names point to t's stack, and s's old stack can't be reached any more. It's garbage. Classes are designed to remove both limits.",
+ "script": "The imitation leaks in two places. First, initialization is explicit. Until new-stack is called, s and t are dangling references. Second, equality and assignment follow the rules for pointers. Try it. s gets new-stack, t gets new-stack, and ten is pushed onto each. Is s equal to t? And after s is assigned t? False, then true. Equals compares pointers, not contents, and these are two different records. After the assignment, both names point to t's stack, and s's old stack can't be reached any more. It's garbage. Classes are designed to remove both limits.",
+ "words": [
+  {
+   "w": "The",
+   "s": 0,
+   "e": 0.16
+  },
+  {
+   "w": "imitation",
+   "s": 0.32,
+   "e": 0.72
+  },
+  {
+   "w": "leaks",
+   "s": 0.88,
+   "e": 1.2
+  },
+  {
+   "w": "in",
+   "s": 1.28,
+   "e": 1.44
+  },
+  {
+   "w": "two",
+   "s": 1.56,
+   "e": 1.68
+  },
+  {
+   "w": "places.",
+   "s": 1.76,
+   "e": 2.8
+  },
+  {
+   "w": "First,",
+   "s": 2.88,
+   "e": 3.6
+  },
+  {
+   "w": "initialization",
+   "s": 3.8,
+   "e": 4.56
+  },
+  {
+   "w": "is",
+   "s": 4.64,
+   "e": 4.72
+  },
+  {
+   "w": "explicit.",
+   "s": 4.8,
+   "e": 5.92
+  },
+  {
+   "w": "Until",
+   "s": 6.08,
+   "e": 6.24
+  },
+  {
+   "w": "new-stack",
+   "s": 6.32,
+   "e": 6.8
+  },
+  {
+   "w": "is",
+   "s": 6.88,
+   "e": 6.96
+  },
+  {
+   "w": "called,",
+   "s": 7.04,
+   "e": 7.76
+  },
+  {
+   "w": "s",
+   "s": 7.84,
+   "e": 8.08
+  },
+  {
+   "w": "and",
+   "s": 8.16,
+   "e": 8.32
+  },
+  {
+   "w": "t",
+   "s": 8.4,
+   "e": 8.72
+  },
+  {
+   "w": "are",
+   "s": 8.84,
+   "e": 8.96
+  },
+  {
+   "w": "dangling",
+   "s": 9,
+   "e": 9.44
+  },
+  {
+   "w": "references.",
+   "s": 9.52,
+   "e": 10.8
+  },
+  {
+   "w": "Second,",
+   "s": 11,
+   "e": 11.6
+  },
+  {
+   "w": "equality",
+   "s": 11.88,
+   "e": 12.16
+  },
+  {
+   "w": "and",
+   "s": 12.24,
+   "e": 12.32
+  },
+  {
+   "w": "assignment",
+   "s": 12.64,
+   "e": 12.96
+  },
+  {
+   "w": "follow",
+   "s": 13.12,
+   "e": 13.36
+  },
+  {
+   "w": "the",
+   "s": 13.4,
+   "e": 13.44
+  },
+  {
+   "w": "rules",
+   "s": 13.52,
+   "e": 13.84
+  },
+  {
+   "w": "for",
+   "s": 13.92,
+   "e": 14
+  },
+  {
+   "w": "pointers.",
+   "s": 14.08,
+   "e": 15.12
+  },
+  {
+   "w": "Try",
+   "s": 15.24,
+   "e": 15.36
+  },
+  {
+   "w": "it.",
+   "s": 15.44,
+   "e": 16
+  },
+  {
+   "w": "s",
+   "s": 16.12,
+   "e": 16.24
+  },
+  {
+   "w": "gets",
+   "s": 16.32,
+   "e": 16.56
+  },
+  {
+   "w": "new-stack,",
+   "s": 16.64,
+   "e": 17.52
+  },
+  {
+   "w": "t",
+   "s": 17.6,
+   "e": 17.84
+  },
+  {
+   "w": "gets",
+   "s": 17.96,
+   "e": 18.08
+  },
+  {
+   "w": "new-stack,",
+   "s": 18.16,
+   "e": 19.04
+  },
+  {
+   "w": "and",
+   "s": 19.12,
+   "e": 19.2
+  },
+  {
+   "w": "ten",
+   "s": 19.28,
+   "e": 19.6
+  },
+  {
+   "w": "is",
+   "s": 19.68,
+   "e": 19.84
+  },
+  {
+   "w": "pushed",
+   "s": 19.92,
+   "e": 20.08
+  },
+  {
+   "w": "onto",
+   "s": 20.16,
+   "e": 20.4
+  },
+  {
+   "w": "each.",
+   "s": 20.56,
+   "e": 21.2
+  },
+  {
+   "w": "Is",
+   "s": 21.32,
+   "e": 21.44
+  },
+  {
+   "w": "s",
+   "s": 21.6,
+   "e": 21.84
+  },
+  {
+   "w": "equal",
+   "s": 21.92,
+   "e": 22.16
+  },
+  {
+   "w": "to",
+   "s": 22.24,
+   "e": 22.32
+  },
+  {
+   "w": "t?",
+   "s": 22.4,
+   "e": 23.12
+  },
+  {
+   "w": "And",
+   "s": 23.2,
+   "e": 23.28
+  },
+  {
+   "w": "after",
+   "s": 23.36,
+   "e": 23.6
+  },
+  {
+   "w": "s",
+   "s": 23.68,
+   "e": 23.84
+  },
+  {
+   "w": "is",
+   "s": 23.92,
+   "e": 24
+  },
+  {
+   "w": "assigned",
+   "s": 24.08,
+   "e": 24.56
+  },
+  {
+   "w": "t?",
+   "s": 24.64,
+   "e": 25.12
+  },
+  {
+   "w": "False,",
+   "s": 29.153,
+   "e": 30.033
+  },
+  {
+   "w": "then",
+   "s": 30.113,
+   "e": 30.273
+  },
+  {
+   "w": "true.",
+   "s": 30.353,
+   "e": 31.313
+  },
+  {
+   "w": "Equals",
+   "s": 31.393,
+   "e": 31.793
+  },
+  {
+   "w": "compares",
+   "s": 31.873,
+   "e": 32.353
+  },
+  {
+   "w": "pointers,",
+   "s": 32.433,
+   "e": 33.153
+  },
+  {
+   "w": "not",
+   "s": 33.233,
+   "e": 33.393
+  },
+  {
+   "w": "contents,",
+   "s": 33.473,
+   "e": 34.353
+  },
+  {
+   "w": "and",
+   "s": 34.433,
+   "e": 34.513
+  },
+  {
+   "w": "these",
+   "s": 34.593,
+   "e": 34.753
+  },
+  {
+   "w": "are",
+   "s": 34.833,
+   "e": 34.993
+  },
+  {
+   "w": "two",
+   "s": 35.073,
+   "e": 35.153
+  },
+  {
+   "w": "different",
+   "s": 35.233,
+   "e": 35.473
+  },
+  {
+   "w": "records.",
+   "s": 35.553,
+   "e": 36.753
+  },
+  {
+   "w": "After",
+   "s": 36.913,
+   "e": 37.073
+  },
+  {
+   "w": "the",
+   "s": 37.113,
+   "e": 37.153
+  },
+  {
+   "w": "assignment,",
+   "s": 37.473,
+   "e": 38.033
+  },
+  {
+   "w": "both",
+   "s": 38.153,
+   "e": 38.273
+  },
+  {
+   "w": "names",
+   "s": 38.353,
+   "e": 38.673
+  },
+  {
+   "w": "point",
+   "s": 38.753,
+   "e": 38.993
+  },
+  {
+   "w": "to",
+   "s": 39.073,
+   "e": 39.153
+  },
+  {
+   "w": "t's",
+   "s": 39.233,
+   "e": 39.553
+  },
+  {
+   "w": "stack,",
+   "s": 39.633,
+   "e": 40.193
+  },
+  {
+   "w": "and",
+   "s": 40.273,
+   "e": 40.433
+  },
+  {
+   "w": "s's",
+   "s": 40.513,
+   "e": 40.833
+  },
+  {
+   "w": "old",
+   "s": 40.913,
+   "e": 41.073
+  },
+  {
+   "w": "stack",
+   "s": 41.153,
+   "e": 41.473
+  },
+  {
+   "w": "can't",
+   "s": 41.553,
+   "e": 41.713
+  },
+  {
+   "w": "be",
+   "s": 41.793,
+   "e": 41.873
+  },
+  {
+   "w": "reached",
+   "s": 41.913,
+   "e": 42.113
+  },
+  {
+   "w": "any",
+   "s": 42.193,
+   "e": 42.353
+  },
+  {
+   "w": "more.",
+   "s": 42.433,
+   "e": 43.033
+  },
+  {
+   "w": "It's",
+   "s": 43.073,
+   "e": 43.233
+  },
+  {
+   "w": "garbage.",
+   "s": 43.313,
+   "e": 44.353
+  },
+  {
+   "w": "Classes",
+   "s": 44.593,
+   "e": 44.833
+  },
+  {
+   "w": "are",
+   "s": 44.913,
+   "e": 44.993
+  },
+  {
+   "w": "designed",
+   "s": 45.113,
+   "e": 45.473
+  },
+  {
+   "w": "to",
+   "s": 45.513,
+   "e": 45.553
+  },
+  {
+   "w": "remove",
+   "s": 45.633,
+   "e": 46.113
+  },
+  {
+   "w": "both",
+   "s": 46.193,
+   "e": 46.433
+  },
+  {
+   "w": "limits.",
+   "s": 46.513,
+   "e": 47.233
+  }
+ ]
+}

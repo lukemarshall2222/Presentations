@@ -1,0 +1,549 @@
+{
+ "id": "S0301",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "831b445b8a12e30f",
+ "duration": 43.2,
+ "cues": {
+  "ll": 0,
+  "masks": 15.6,
+  "gears": 30.56,
+  "plot": 38.64
+ },
+ "gaps": [],
+ "text": "Now a probabilistic view: find the proportions and components that make the data most likely. The mixture's log likelihood is a sum, over the inputs, of the log of a sum over the components, and it has no closed-form maximum. The expectation-maximization algorithm, or E-M, handles this. Imagine a hidden variable for each input: which component it came from. If we knew it, fitting would be easy. We don't, so we alternate. The E-step estimates the hidden variables from the current parameters. The M-step re-estimates the parameters from those estimates. And each round, the likelihood of the data can only go up, or stay the same.",
+ "script": "Now a probabilistic view: find the proportions and components that make the data most likely. The mixture's log likelihood is a sum, over the inputs, of the log of a sum over the components, and it has no closed-form maximum. The expectation-maximization algorithm, or E-M, handles this. Imagine a hidden variable for each input: which component it came from. If we knew it, fitting would be easy. We don't, so we alternate. The E-step estimates the hidden variables from the current parameters. The M-step re-estimates the parameters from those estimates. And each round, the likelihood of the data can only go up, or stay the same.",
+ "words": [
+  {
+   "w": "Now",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "a",
+   "s": 0.4,
+   "e": 0.48
+  },
+  {
+   "w": "probabilistic",
+   "s": 0.56,
+   "e": 1.28
+  },
+  {
+   "w": "view:",
+   "s": 1.36,
+   "e": 2.24
+  },
+  {
+   "w": "find",
+   "s": 2.32,
+   "e": 2.48
+  },
+  {
+   "w": "the",
+   "s": 2.56,
+   "e": 2.6
+  },
+  {
+   "w": "proportions",
+   "s": 2.64,
+   "e": 3.28
+  },
+  {
+   "w": "and",
+   "s": 3.32,
+   "e": 3.36
+  },
+  {
+   "w": "components",
+   "s": 3.44,
+   "e": 4.08
+  },
+  {
+   "w": "that",
+   "s": 4.16,
+   "e": 4.32
+  },
+  {
+   "w": "make",
+   "s": 4.4,
+   "e": 4.56
+  },
+  {
+   "w": "the",
+   "s": 4.6,
+   "e": 4.64
+  },
+  {
+   "w": "data",
+   "s": 4.72,
+   "e": 5.04
+  },
+  {
+   "w": "most",
+   "s": 5.12,
+   "e": 5.36
+  },
+  {
+   "w": "likely.",
+   "s": 5.44,
+   "e": 5.92
+  },
+  {
+   "w": "The",
+   "s": 6.56,
+   "e": 6.6
+  },
+  {
+   "w": "mixture's",
+   "s": 6.64,
+   "e": 7.12
+  },
+  {
+   "w": "log",
+   "s": 7.2,
+   "e": 7.44
+  },
+  {
+   "w": "likelihood",
+   "s": 7.52,
+   "e": 8.08
+  },
+  {
+   "w": "is",
+   "s": 8.24,
+   "e": 8.32
+  },
+  {
+   "w": "a",
+   "s": 8.4,
+   "e": 8.48
+  },
+  {
+   "w": "sum,",
+   "s": 8.56,
+   "e": 9.12
+  },
+  {
+   "w": "over",
+   "s": 9.2,
+   "e": 9.28
+  },
+  {
+   "w": "the",
+   "s": 9.36,
+   "e": 9.44
+  },
+  {
+   "w": "inputs,",
+   "s": 9.52,
+   "e": 10.24
+  },
+  {
+   "w": "of",
+   "s": 10.32,
+   "e": 10.4
+  },
+  {
+   "w": "the",
+   "s": 10.48,
+   "e": 10.56
+  },
+  {
+   "w": "log",
+   "s": 10.64,
+   "e": 10.8
+  },
+  {
+   "w": "of",
+   "s": 10.88,
+   "e": 10.92
+  },
+  {
+   "w": "a",
+   "s": 10.96,
+   "e": 11.04
+  },
+  {
+   "w": "sum",
+   "s": 11.12,
+   "e": 11.44
+  },
+  {
+   "w": "over",
+   "s": 11.52,
+   "e": 11.68
+  },
+  {
+   "w": "the",
+   "s": 11.76,
+   "e": 11.8
+  },
+  {
+   "w": "components,",
+   "s": 11.84,
+   "e": 12.88
+  },
+  {
+   "w": "and",
+   "s": 12.92,
+   "e": 12.96
+  },
+  {
+   "w": "it",
+   "s": 13.04,
+   "e": 13.12
+  },
+  {
+   "w": "has",
+   "s": 13.2,
+   "e": 13.36
+  },
+  {
+   "w": "no",
+   "s": 13.44,
+   "e": 13.6
+  },
+  {
+   "w": "closed-form",
+   "s": 13.76,
+   "e": 14.4
+  },
+  {
+   "w": "maximum.",
+   "s": 14.48,
+   "e": 15.04
+  },
+  {
+   "w": "The",
+   "s": 15.6,
+   "e": 15.68
+  },
+  {
+   "w": "expectation-maximization",
+   "s": 15.76,
+   "e": 17.36
+  },
+  {
+   "w": "algorithm,",
+   "s": 17.44,
+   "e": 18.16
+  },
+  {
+   "w": "or",
+   "s": 18.24,
+   "e": 18.32
+  },
+  {
+   "w": "E-M,",
+   "s": 18.56,
+   "e": 19.2
+  },
+  {
+   "w": "handles",
+   "s": 19.28,
+   "e": 19.68
+  },
+  {
+   "w": "this.",
+   "s": 19.84,
+   "e": 20.36
+  },
+  {
+   "w": "Imagine",
+   "s": 20.72,
+   "e": 21.12
+  },
+  {
+   "w": "a",
+   "s": 21.2,
+   "e": 21.28
+  },
+  {
+   "w": "hidden",
+   "s": 21.44,
+   "e": 21.6
+  },
+  {
+   "w": "variable",
+   "s": 21.68,
+   "e": 22.24
+  },
+  {
+   "w": "for",
+   "s": 22.32,
+   "e": 22.4
+  },
+  {
+   "w": "each",
+   "s": 22.48,
+   "e": 22.64
+  },
+  {
+   "w": "input:",
+   "s": 22.72,
+   "e": 23.52
+  },
+  {
+   "w": "which",
+   "s": 23.64,
+   "e": 23.76
+  },
+  {
+   "w": "component",
+   "s": 23.84,
+   "e": 24.32
+  },
+  {
+   "w": "it",
+   "s": 24.4,
+   "e": 24.48
+  },
+  {
+   "w": "came",
+   "s": 24.56,
+   "e": 24.72
+  },
+  {
+   "w": "from.",
+   "s": 24.8,
+   "e": 25.68
+  },
+  {
+   "w": "If",
+   "s": 25.72,
+   "e": 25.76
+  },
+  {
+   "w": "we",
+   "s": 25.84,
+   "e": 26
+  },
+  {
+   "w": "knew",
+   "s": 26.053,
+   "e": 26.16
+  },
+  {
+   "w": "it,",
+   "s": 26.24,
+   "e": 26.56
+  },
+  {
+   "w": "fitting",
+   "s": 26.64,
+   "e": 26.96
+  },
+  {
+   "w": "would",
+   "s": 27.04,
+   "e": 27.12
+  },
+  {
+   "w": "be",
+   "s": 27.2,
+   "e": 27.28
+  },
+  {
+   "w": "easy.",
+   "s": 27.36,
+   "e": 28.24
+  },
+  {
+   "w": "We",
+   "s": 28.32,
+   "e": 28.4
+  },
+  {
+   "w": "don't,",
+   "s": 28.48,
+   "e": 29.04
+  },
+  {
+   "w": "so",
+   "s": 29.12,
+   "e": 29.28
+  },
+  {
+   "w": "we",
+   "s": 29.32,
+   "e": 29.36
+  },
+  {
+   "w": "alternate.",
+   "s": 29.44,
+   "e": 30.48
+  },
+  {
+   "w": "The",
+   "s": 30.56,
+   "e": 30.64
+  },
+  {
+   "w": "E-step",
+   "s": 30.72,
+   "e": 31.28
+  },
+  {
+   "w": "estimates",
+   "s": 31.36,
+   "e": 31.84
+  },
+  {
+   "w": "the",
+   "s": 31.92,
+   "e": 32
+  },
+  {
+   "w": "hidden",
+   "s": 32.12,
+   "e": 32.24
+  },
+  {
+   "w": "variables",
+   "s": 32.32,
+   "e": 32.88
+  },
+  {
+   "w": "from",
+   "s": 32.96,
+   "e": 33.04
+  },
+  {
+   "w": "the",
+   "s": 33.12,
+   "e": 33.2
+  },
+  {
+   "w": "current",
+   "s": 33.36,
+   "e": 33.52
+  },
+  {
+   "w": "parameters.",
+   "s": 33.84,
+   "e": 34.64
+  },
+  {
+   "w": "The",
+   "s": 34.76,
+   "e": 34.88
+  },
+  {
+   "w": "M-step",
+   "s": 34.96,
+   "e": 35.52
+  },
+  {
+   "w": "re-estimates",
+   "s": 35.6,
+   "e": 36.32
+  },
+  {
+   "w": "the",
+   "s": 36.36,
+   "e": 36.4
+  },
+  {
+   "w": "parameters",
+   "s": 36.48,
+   "e": 37.04
+  },
+  {
+   "w": "from",
+   "s": 37.12,
+   "e": 37.2
+  },
+  {
+   "w": "those",
+   "s": 37.28,
+   "e": 37.44
+  },
+  {
+   "w": "estimates.",
+   "s": 37.52,
+   "e": 38.56
+  },
+  {
+   "w": "And",
+   "s": 38.64,
+   "e": 38.72
+  },
+  {
+   "w": "each",
+   "s": 38.8,
+   "e": 38.96
+  },
+  {
+   "w": "round,",
+   "s": 39.16,
+   "e": 39.52
+  },
+  {
+   "w": "the",
+   "s": 39.56,
+   "e": 39.6
+  },
+  {
+   "w": "likelihood",
+   "s": 39.68,
+   "e": 40.08
+  },
+  {
+   "w": "of",
+   "s": 40.16,
+   "e": 40.24
+  },
+  {
+   "w": "the",
+   "s": 40.28,
+   "e": 40.32
+  },
+  {
+   "w": "data",
+   "s": 40.52,
+   "e": 40.72
+  },
+  {
+   "w": "can",
+   "s": 40.8,
+   "e": 40.96
+  },
+  {
+   "w": "only",
+   "s": 41.08,
+   "e": 41.2
+  },
+  {
+   "w": "go",
+   "s": 41.28,
+   "e": 41.44
+  },
+  {
+   "w": "up,",
+   "s": 41.52,
+   "e": 41.92
+  },
+  {
+   "w": "or",
+   "s": 42,
+   "e": 42.08
+  },
+  {
+   "w": "stay",
+   "s": 42.16,
+   "e": 42.32
+  },
+  {
+   "w": "the",
+   "s": 42.4,
+   "e": 42.48
+  },
+  {
+   "w": "same.",
+   "s": 42.56,
+   "e": 43.2
+  }
+ ]
+}

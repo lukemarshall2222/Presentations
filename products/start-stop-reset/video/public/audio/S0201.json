@@ -1,0 +1,516 @@
+{
+ "id": "S0201",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "ae49a52a05d872b0",
+ "duration": 39.12,
+ "cues": {
+  "code": 0,
+  "attach": 5.12,
+  "names": 13.2,
+  "flag": 27.2,
+  "reset": 31.12,
+  "priv": 33.76
+ },
+ "gaps": [],
+ "text": "Each button is an interrupt handler: a protected procedure with no parameters, attached to an interrupt number. Handlers run at interrupt priority, so the type says interrupt priority, thirty one. The own variable tells the checker three things up front: Buttons is protected, it holds interrupt handlers, and each handler gets a name for where its interrupts come from: start button, stop button, reset button. Start and Stop each set a flag in the timer, from nothing. Reset changes the display's state. The type is in the private part. Nobody outside needs it, and the checker reads it anyway.",
+ "script": "Each button is an interrupt handler: a protected procedure with no parameters, attached to an interrupt number. Handlers run at interrupt priority, so the type says interrupt priority, thirty one. The own variable tells the checker three things up front: Buttons is protected, it holds interrupt handlers, and each handler gets a name for where its interrupts come from: start button, stop button, reset button. Start and Stop each set a flag in the timer, from nothing. Reset changes the display's state. The type is in the private part. Nobody outside needs it, and the checker reads it anyway.",
+ "words": [
+  {
+   "w": "Each",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "button",
+   "s": 0.32,
+   "e": 0.64
+  },
+  {
+   "w": "is",
+   "s": 0.72,
+   "e": 0.8
+  },
+  {
+   "w": "an",
+   "s": 0.88,
+   "e": 1.04
+  },
+  {
+   "w": "interrupt",
+   "s": 1.28,
+   "e": 1.52
+  },
+  {
+   "w": "handler:",
+   "s": 1.76,
+   "e": 2.4
+  },
+  {
+   "w": "a",
+   "s": 2.44,
+   "e": 2.48
+  },
+  {
+   "w": "protected",
+   "s": 2.72,
+   "e": 2.96
+  },
+  {
+   "w": "procedure",
+   "s": 3.24,
+   "e": 3.52
+  },
+  {
+   "w": "with",
+   "s": 3.6,
+   "e": 3.68
+  },
+  {
+   "w": "no",
+   "s": 3.76,
+   "e": 3.92
+  },
+  {
+   "w": "parameters,",
+   "s": 4,
+   "e": 4.88
+  },
+  {
+   "w": "attached",
+   "s": 5.12,
+   "e": 5.36
+  },
+  {
+   "w": "to",
+   "s": 5.52,
+   "e": 5.56
+  },
+  {
+   "w": "an",
+   "s": 5.6,
+   "e": 5.68
+  },
+  {
+   "w": "interrupt",
+   "s": 5.76,
+   "e": 6.16
+  },
+  {
+   "w": "number.",
+   "s": 6.24,
+   "e": 6.84
+  },
+  {
+   "w": "Handlers",
+   "s": 7.12,
+   "e": 7.6
+  },
+  {
+   "w": "run",
+   "s": 7.72,
+   "e": 7.84
+  },
+  {
+   "w": "at",
+   "s": 7.92,
+   "e": 8
+  },
+  {
+   "w": "interrupt",
+   "s": 8.2,
+   "e": 8.4
+  },
+  {
+   "w": "priority,",
+   "s": 8.48,
+   "e": 9.36
+  },
+  {
+   "w": "so",
+   "s": 9.44,
+   "e": 9.52
+  },
+  {
+   "w": "the",
+   "s": 9.6,
+   "e": 9.68
+  },
+  {
+   "w": "type",
+   "s": 9.84,
+   "e": 10
+  },
+  {
+   "w": "says",
+   "s": 10.16,
+   "e": 10.32
+  },
+  {
+   "w": "interrupt",
+   "s": 10.56,
+   "e": 10.96
+  },
+  {
+   "w": "priority,",
+   "s": 11.12,
+   "e": 11.92
+  },
+  {
+   "w": "thirty",
+   "s": 11.96,
+   "e": 12.16
+  },
+  {
+   "w": "one.",
+   "s": 12.32,
+   "e": 12.64
+  },
+  {
+   "w": "The",
+   "s": 13.2,
+   "e": 13.28
+  },
+  {
+   "w": "own",
+   "s": 13.36,
+   "e": 13.52
+  },
+  {
+   "w": "variable",
+   "s": 13.6,
+   "e": 14.08
+  },
+  {
+   "w": "tells",
+   "s": 14.16,
+   "e": 14.4
+  },
+  {
+   "w": "the",
+   "s": 14.48,
+   "e": 14.52
+  },
+  {
+   "w": "checker",
+   "s": 14.56,
+   "e": 14.96
+  },
+  {
+   "w": "three",
+   "s": 15.08,
+   "e": 15.2
+  },
+  {
+   "w": "things",
+   "s": 15.28,
+   "e": 15.6
+  },
+  {
+   "w": "up",
+   "s": 15.68,
+   "e": 15.76
+  },
+  {
+   "w": "front:",
+   "s": 15.84,
+   "e": 16.64
+  },
+  {
+   "w": "Buttons",
+   "s": 16.72,
+   "e": 17.12
+  },
+  {
+   "w": "is",
+   "s": 17.2,
+   "e": 17.28
+  },
+  {
+   "w": "protected,",
+   "s": 17.6,
+   "e": 18.24
+  },
+  {
+   "w": "it",
+   "s": 18.32,
+   "e": 18.4
+  },
+  {
+   "w": "holds",
+   "s": 18.48,
+   "e": 18.72
+  },
+  {
+   "w": "interrupt",
+   "s": 18.8,
+   "e": 19.2
+  },
+  {
+   "w": "handlers,",
+   "s": 19.28,
+   "e": 20.08
+  },
+  {
+   "w": "and",
+   "s": 20.16,
+   "e": 20.24
+  },
+  {
+   "w": "each",
+   "s": 20.32,
+   "e": 20.48
+  },
+  {
+   "w": "handler",
+   "s": 20.56,
+   "e": 20.88
+  },
+  {
+   "w": "gets",
+   "s": 20.96,
+   "e": 21.12
+  },
+  {
+   "w": "a",
+   "s": 21.2,
+   "e": 21.24
+  },
+  {
+   "w": "name",
+   "s": 21.28,
+   "e": 21.6
+  },
+  {
+   "w": "for",
+   "s": 21.68,
+   "e": 21.76
+  },
+  {
+   "w": "where",
+   "s": 21.84,
+   "e": 22
+  },
+  {
+   "w": "its",
+   "s": 22.08,
+   "e": 22.16
+  },
+  {
+   "w": "interrupts",
+   "s": 22.24,
+   "e": 22.68
+  },
+  {
+   "w": "come",
+   "s": 22.72,
+   "e": 22.96
+  },
+  {
+   "w": "from:",
+   "s": 23.08,
+   "e": 23.68
+  },
+  {
+   "w": "start",
+   "s": 23.76,
+   "e": 24
+  },
+  {
+   "w": "button,",
+   "s": 24.08,
+   "e": 24.64
+  },
+  {
+   "w": "stop",
+   "s": 24.72,
+   "e": 25.04
+  },
+  {
+   "w": "button,",
+   "s": 25.2,
+   "e": 25.68
+  },
+  {
+   "w": "reset",
+   "s": 25.76,
+   "e": 26.16
+  },
+  {
+   "w": "button.",
+   "s": 26.24,
+   "e": 26.88
+  },
+  {
+   "w": "Start",
+   "s": 27.2,
+   "e": 27.52
+  },
+  {
+   "w": "and",
+   "s": 27.56,
+   "e": 27.6
+  },
+  {
+   "w": "Stop",
+   "s": 27.76,
+   "e": 28.08
+  },
+  {
+   "w": "each",
+   "s": 28.24,
+   "e": 28.4
+  },
+  {
+   "w": "set",
+   "s": 28.48,
+   "e": 28.64
+  },
+  {
+   "w": "a",
+   "s": 28.68,
+   "e": 28.72
+  },
+  {
+   "w": "flag",
+   "s": 28.8,
+   "e": 29.12
+  },
+  {
+   "w": "in",
+   "s": 29.16,
+   "e": 29.2
+  },
+  {
+   "w": "the",
+   "s": 29.24,
+   "e": 29.28
+  },
+  {
+   "w": "timer,",
+   "s": 29.36,
+   "e": 29.92
+  },
+  {
+   "w": "from",
+   "s": 30,
+   "e": 30.08
+  },
+  {
+   "w": "nothing.",
+   "s": 30.16,
+   "e": 30.84
+  },
+  {
+   "w": "Reset",
+   "s": 31.12,
+   "e": 31.6
+  },
+  {
+   "w": "changes",
+   "s": 31.76,
+   "e": 32.16
+  },
+  {
+   "w": "the",
+   "s": 32.2,
+   "e": 32.24
+  },
+  {
+   "w": "display's",
+   "s": 32.48,
+   "e": 32.8
+  },
+  {
+   "w": "state.",
+   "s": 33,
+   "e": 33.28
+  },
+  {
+   "w": "The",
+   "s": 33.76,
+   "e": 33.84
+  },
+  {
+   "w": "type",
+   "s": 34,
+   "e": 34.16
+  },
+  {
+   "w": "is",
+   "s": 34.24,
+   "e": 34.32
+  },
+  {
+   "w": "in",
+   "s": 34.36,
+   "e": 34.4
+  },
+  {
+   "w": "the",
+   "s": 34.48,
+   "e": 34.56
+  },
+  {
+   "w": "private",
+   "s": 34.64,
+   "e": 34.96
+  },
+  {
+   "w": "part.",
+   "s": 35.04,
+   "e": 35.36
+  },
+  {
+   "w": "Nobody",
+   "s": 35.76,
+   "e": 36.08
+  },
+  {
+   "w": "outside",
+   "s": 36.36,
+   "e": 36.64
+  },
+  {
+   "w": "needs",
+   "s": 36.72,
+   "e": 36.96
+  },
+  {
+   "w": "it,",
+   "s": 37.04,
+   "e": 37.36
+  },
+  {
+   "w": "and",
+   "s": 37.4,
+   "e": 37.44
+  },
+  {
+   "w": "the",
+   "s": 37.52,
+   "e": 37.56
+  },
+  {
+   "w": "checker",
+   "s": 37.6,
+   "e": 37.92
+  },
+  {
+   "w": "reads",
+   "s": 38,
+   "e": 38.24
+  },
+  {
+   "w": "it",
+   "s": 38.28,
+   "e": 38.32
+  },
+  {
+   "w": "anyway.",
+   "s": 38.4,
+   "e": 39.12
+  }
+ ]
+}

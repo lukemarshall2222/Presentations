@@ -1,0 +1,411 @@
+{
+ "id": "S0605",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "03f8b255416d3ad4",
+ "duration": 34.48,
+ "cues": {
+  "paper": 0,
+  "init": 2.48,
+  "ret": 9.6,
+  "idle": 16.24,
+  "pend": 18.8,
+  "rules": 28.72
+ },
+ "gaps": [],
+ "text": "Put the run on one line of time. While init runs, interrupts are masked: the pend sets the waiting flag, and nothing else happens. The moment init returns, interrupts come on, and the waiting handler runs before anything else. Idle starts at priority zero. When it pends UART zero, the handler's priority, one, beats idle's zero, so it runs at once and idle continues afterwards. Masking during init, and preemption by priority: those two rules decide the order.",
+ "script": "Put the run on one line of time. While init runs, interrupts are masked: the pend sets the waiting flag, and nothing else happens. The moment init returns, interrupts come on, and the waiting handler runs before anything else. Idle starts at priority zero. When it pends UART zero, the handler's priority, one, beats idle's zero, so it runs at once and idle continues afterwards. Masking during init, and preemption by priority: those two rules decide the order.",
+ "words": [
+  {
+   "w": "Put",
+   "s": 0,
+   "e": 0.2
+  },
+  {
+   "w": "the",
+   "s": 0.24,
+   "e": 0.307
+  },
+  {
+   "w": "run",
+   "s": 0.32,
+   "e": 0.613
+  },
+  {
+   "w": "on",
+   "s": 0.72,
+   "e": 0.88
+  },
+  {
+   "w": "one",
+   "s": 0.96,
+   "e": 1.227
+  },
+  {
+   "w": "line",
+   "s": 1.28,
+   "e": 1.48
+  },
+  {
+   "w": "of",
+   "s": 1.52,
+   "e": 1.64
+  },
+  {
+   "w": "time.",
+   "s": 1.68,
+   "e": 2.16
+  },
+  {
+   "w": "While",
+   "s": 2.48,
+   "e": 2.992
+  },
+  {
+   "w": "init",
+   "s": 3.04,
+   "e": 3.38
+  },
+  {
+   "w": "runs,",
+   "s": 3.44,
+   "e": 3.92
+  },
+  {
+   "w": "interrupts",
+   "s": 4.08,
+   "e": 4.64
+  },
+  {
+   "w": "are",
+   "s": 4.68,
+   "e": 4.773
+  },
+  {
+   "w": "masked:",
+   "s": 4.8,
+   "e": 5.76
+  },
+  {
+   "w": "the",
+   "s": 5.84,
+   "e": 5.88
+  },
+  {
+   "w": "pend",
+   "s": 5.92,
+   "e": 6.32
+  },
+  {
+   "w": "sets",
+   "s": 6.4,
+   "e": 6.64
+  },
+  {
+   "w": "the",
+   "s": 6.68,
+   "e": 6.72
+  },
+  {
+   "w": "waiting",
+   "s": 6.8,
+   "e": 7.12
+  },
+  {
+   "w": "flag,",
+   "s": 7.2,
+   "e": 7.68
+  },
+  {
+   "w": "and",
+   "s": 7.76,
+   "e": 7.84
+  },
+  {
+   "w": "nothing",
+   "s": 7.92,
+   "e": 8.16
+  },
+  {
+   "w": "else",
+   "s": 8.24,
+   "e": 8.4
+  },
+  {
+   "w": "happens.",
+   "s": 8.48,
+   "e": 9.28
+  },
+  {
+   "w": "The",
+   "s": 9.6,
+   "e": 9.68
+  },
+  {
+   "w": "moment",
+   "s": 9.76,
+   "e": 10.08
+  },
+  {
+   "w": "init",
+   "s": 10.24,
+   "e": 10.4
+  },
+  {
+   "w": "returns,",
+   "s": 10.76,
+   "e": 11.36
+  },
+  {
+   "w": "interrupts",
+   "s": 11.6,
+   "e": 11.92
+  },
+  {
+   "w": "come",
+   "s": 12,
+   "e": 12.16
+  },
+  {
+   "w": "on,",
+   "s": 12.28,
+   "e": 12.72
+  },
+  {
+   "w": "and",
+   "s": 12.76,
+   "e": 12.8
+  },
+  {
+   "w": "the",
+   "s": 12.88,
+   "e": 12.92
+  },
+  {
+   "w": "waiting",
+   "s": 12.96,
+   "e": 13.28
+  },
+  {
+   "w": "handler",
+   "s": 13.36,
+   "e": 13.68
+  },
+  {
+   "w": "runs",
+   "s": 13.84,
+   "e": 14.16
+  },
+  {
+   "w": "before",
+   "s": 14.24,
+   "e": 14.56
+  },
+  {
+   "w": "anything",
+   "s": 14.64,
+   "e": 14.96
+  },
+  {
+   "w": "else.",
+   "s": 15.04,
+   "e": 15.8
+  },
+  {
+   "w": "Idle",
+   "s": 16.24,
+   "e": 16.64
+  },
+  {
+   "w": "starts",
+   "s": 16.72,
+   "e": 17.04
+  },
+  {
+   "w": "at",
+   "s": 17.12,
+   "e": 17.2
+  },
+  {
+   "w": "priority",
+   "s": 17.48,
+   "e": 17.76
+  },
+  {
+   "w": "zero.",
+   "s": 17.84,
+   "e": 18.32
+  },
+  {
+   "w": "When",
+   "s": 18.8,
+   "e": 18.88
+  },
+  {
+   "w": "it",
+   "s": 18.96,
+   "e": 19.04
+  },
+  {
+   "w": "pends",
+   "s": 19.12,
+   "e": 19.52
+  },
+  {
+   "w": "UART",
+   "s": 19.68,
+   "e": 20.48
+  },
+  {
+   "w": "zero,",
+   "s": 20.64,
+   "e": 21.28
+  },
+  {
+   "w": "the",
+   "s": 21.36,
+   "e": 21.4
+  },
+  {
+   "w": "handler's",
+   "s": 21.44,
+   "e": 21.84
+  },
+  {
+   "w": "priority,",
+   "s": 21.92,
+   "e": 22.64
+  },
+  {
+   "w": "one,",
+   "s": 22.72,
+   "e": 23.28
+  },
+  {
+   "w": "beats",
+   "s": 23.36,
+   "e": 23.68
+  },
+  {
+   "w": "idle's",
+   "s": 23.76,
+   "e": 24.16
+  },
+  {
+   "w": "zero,",
+   "s": 24.36,
+   "e": 24.88
+  },
+  {
+   "w": "so",
+   "s": 24.96,
+   "e": 25.04
+  },
+  {
+   "w": "it",
+   "s": 25.12,
+   "e": 25.2
+  },
+  {
+   "w": "runs",
+   "s": 25.32,
+   "e": 25.44
+  },
+  {
+   "w": "at",
+   "s": 25.52,
+   "e": 25.6
+  },
+  {
+   "w": "once",
+   "s": 25.76,
+   "e": 25.92
+  },
+  {
+   "w": "and",
+   "s": 26.08,
+   "e": 26.24
+  },
+  {
+   "w": "idle",
+   "s": 26.32,
+   "e": 26.64
+  },
+  {
+   "w": "continues",
+   "s": 26.8,
+   "e": 27.2
+  },
+  {
+   "w": "afterwards.",
+   "s": 27.28,
+   "e": 28.24
+  },
+  {
+   "w": "Masking",
+   "s": 28.72,
+   "e": 29.2
+  },
+  {
+   "w": "during",
+   "s": 29.28,
+   "e": 29.52
+  },
+  {
+   "w": "init,",
+   "s": 29.6,
+   "e": 30.16
+  },
+  {
+   "w": "and",
+   "s": 30.28,
+   "e": 30.4
+  },
+  {
+   "w": "preemption",
+   "s": 30.48,
+   "e": 30.96
+  },
+  {
+   "w": "by",
+   "s": 31.04,
+   "e": 31.12
+  },
+  {
+   "w": "priority:",
+   "s": 31.2,
+   "e": 32.24
+  },
+  {
+   "w": "those",
+   "s": 32.32,
+   "e": 32.56
+  },
+  {
+   "w": "two",
+   "s": 32.64,
+   "e": 32.72
+  },
+  {
+   "w": "rules",
+   "s": 32.8,
+   "e": 33.2
+  },
+  {
+   "w": "decide",
+   "s": 33.28,
+   "e": 33.6
+  },
+  {
+   "w": "the",
+   "s": 33.68,
+   "e": 33.76
+  },
+  {
+   "w": "order.",
+   "s": 33.84,
+   "e": 34.48
+  }
+ ]
+}

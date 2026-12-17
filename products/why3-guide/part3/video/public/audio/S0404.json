@@ -1,0 +1,401 @@
+{
+ "id": "S0404",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "2998ca731814700a",
+ "duration": 31.44,
+ "cues": {
+  "body": 0,
+  "try": 6.72,
+  "rec": 13.6,
+  "inv": 15.76,
+  "old": 18.16,
+  "left": 25.24
+ },
+ "gaps": [],
+ "text": "The body is short. If pos equals n, every row is filled: raise Solution. Otherwise, try every column i for row pos: place the queen, check it, and if it's consistent, recurse on the next row. The loop invariant has two parts. The prefix is unchanged: inside a loop, old still means the function's entry, which is what's wanted here. And no solution puts row pos's queen left of column i: every column tried led nowhere.",
+ "script": "The body is short. If pos equals n, every row is filled: raise Solution. Otherwise, try every column i for row pos: place the queen, check it, and if it's consistent, recurse on the next row. The loop invariant has two parts. The prefix is unchanged: inside a loop, old still means the function's entry, which is what's wanted here. And no solution puts row pos's queen left of column i: every column tried led nowhere.",
+ "words": [
+  {
+   "w": "The",
+   "s": 0,
+   "e": 0.16
+  },
+  {
+   "w": "body",
+   "s": 0.24,
+   "e": 0.56
+  },
+  {
+   "w": "is",
+   "s": 0.64,
+   "e": 0.8
+  },
+  {
+   "w": "short.",
+   "s": 0.88,
+   "e": 1.56
+  },
+  {
+   "w": "If",
+   "s": 1.84,
+   "e": 2
+  },
+  {
+   "w": "pos",
+   "s": 2.08,
+   "e": 2.4
+  },
+  {
+   "w": "equals",
+   "s": 2.48,
+   "e": 2.8
+  },
+  {
+   "w": "n,",
+   "s": 2.96,
+   "e": 3.6
+  },
+  {
+   "w": "every",
+   "s": 3.76,
+   "e": 3.92
+  },
+  {
+   "w": "row",
+   "s": 4,
+   "e": 4.24
+  },
+  {
+   "w": "is",
+   "s": 4.32,
+   "e": 4.4
+  },
+  {
+   "w": "filled:",
+   "s": 4.48,
+   "e": 5.28
+  },
+  {
+   "w": "raise",
+   "s": 5.44,
+   "e": 5.6
+  },
+  {
+   "w": "Solution.",
+   "s": 5.68,
+   "e": 6.48
+  },
+  {
+   "w": "Otherwise,",
+   "s": 6.72,
+   "e": 7.6
+  },
+  {
+   "w": "try",
+   "s": 7.76,
+   "e": 7.92
+  },
+  {
+   "w": "every",
+   "s": 8.08,
+   "e": 8.24
+  },
+  {
+   "w": "column",
+   "s": 8.4,
+   "e": 8.56
+  },
+  {
+   "w": "i",
+   "s": 8.72,
+   "e": 8.96
+  },
+  {
+   "w": "for",
+   "s": 9.04,
+   "e": 9.2
+  },
+  {
+   "w": "row",
+   "s": 9.28,
+   "e": 9.44
+  },
+  {
+   "w": "pos:",
+   "s": 9.52,
+   "e": 10.4
+  },
+  {
+   "w": "place",
+   "s": 10.56,
+   "e": 10.72
+  },
+  {
+   "w": "the",
+   "s": 10.76,
+   "e": 10.8
+  },
+  {
+   "w": "queen,",
+   "s": 10.88,
+   "e": 11.52
+  },
+  {
+   "w": "check",
+   "s": 11.64,
+   "e": 11.76
+  },
+  {
+   "w": "it,",
+   "s": 11.84,
+   "e": 12.24
+  },
+  {
+   "w": "and",
+   "s": 12.28,
+   "e": 12.32
+  },
+  {
+   "w": "if",
+   "s": 12.4,
+   "e": 12.48
+  },
+  {
+   "w": "it's",
+   "s": 12.52,
+   "e": 12.64
+  },
+  {
+   "w": "consistent,",
+   "s": 12.96,
+   "e": 13.52
+  },
+  {
+   "w": "recurse",
+   "s": 13.6,
+   "e": 14.08
+  },
+  {
+   "w": "on",
+   "s": 14.12,
+   "e": 14.16
+  },
+  {
+   "w": "the",
+   "s": 14.2,
+   "e": 14.24
+  },
+  {
+   "w": "next",
+   "s": 14.32,
+   "e": 14.56
+  },
+  {
+   "w": "row.",
+   "s": 14.64,
+   "e": 15.32
+  },
+  {
+   "w": "The",
+   "s": 15.76,
+   "e": 15.84
+  },
+  {
+   "w": "loop",
+   "s": 15.96,
+   "e": 16.08
+  },
+  {
+   "w": "invariant",
+   "s": 16.16,
+   "e": 16.72
+  },
+  {
+   "w": "has",
+   "s": 16.84,
+   "e": 16.96
+  },
+  {
+   "w": "two",
+   "s": 17.04,
+   "e": 17.2
+  },
+  {
+   "w": "parts.",
+   "s": 17.28,
+   "e": 17.92
+  },
+  {
+   "w": "The",
+   "s": 18.16,
+   "e": 18.32
+  },
+  {
+   "w": "prefix",
+   "s": 18.56,
+   "e": 18.8
+  },
+  {
+   "w": "is",
+   "s": 18.88,
+   "e": 18.96
+  },
+  {
+   "w": "unchanged:",
+   "s": 19.16,
+   "e": 20.16
+  },
+  {
+   "w": "inside",
+   "s": 20.36,
+   "e": 20.56
+  },
+  {
+   "w": "a",
+   "s": 20.64,
+   "e": 20.72
+  },
+  {
+   "w": "loop,",
+   "s": 20.84,
+   "e": 21.2
+  },
+  {
+   "w": "old",
+   "s": 21.28,
+   "e": 21.6
+  },
+  {
+   "w": "still",
+   "s": 21.76,
+   "e": 22
+  },
+  {
+   "w": "means",
+   "s": 22.12,
+   "e": 22.24
+  },
+  {
+   "w": "the",
+   "s": 22.32,
+   "e": 22.4
+  },
+  {
+   "w": "function's",
+   "s": 22.56,
+   "e": 22.88
+  },
+  {
+   "w": "entry,",
+   "s": 23.08,
+   "e": 23.52
+  },
+  {
+   "w": "which",
+   "s": 23.6,
+   "e": 23.68
+  },
+  {
+   "w": "is",
+   "s": 23.72,
+   "e": 23.76
+  },
+  {
+   "w": "what's",
+   "s": 23.84,
+   "e": 24
+  },
+  {
+   "w": "wanted",
+   "s": 24.16,
+   "e": 24.32
+  },
+  {
+   "w": "here.",
+   "s": 24.4,
+   "e": 25.12
+  },
+  {
+   "w": "And",
+   "s": 25.24,
+   "e": 25.36
+  },
+  {
+   "w": "no",
+   "s": 25.44,
+   "e": 25.52
+  },
+  {
+   "w": "solution",
+   "s": 25.6,
+   "e": 26.08
+  },
+  {
+   "w": "puts",
+   "s": 26.16,
+   "e": 26.32
+  },
+  {
+   "w": "row",
+   "s": 26.4,
+   "e": 26.64
+  },
+  {
+   "w": "pos's",
+   "s": 26.76,
+   "e": 27.04
+  },
+  {
+   "w": "queen",
+   "s": 27.12,
+   "e": 27.52
+  },
+  {
+   "w": "left",
+   "s": 27.6,
+   "e": 27.84
+  },
+  {
+   "w": "of",
+   "s": 27.92,
+   "e": 28
+  },
+  {
+   "w": "column",
+   "s": 28.08,
+   "e": 28.32
+  },
+  {
+   "w": "i:",
+   "s": 28.48,
+   "e": 29.2
+  },
+  {
+   "w": "every",
+   "s": 29.28,
+   "e": 29.52
+  },
+  {
+   "w": "column",
+   "s": 29.6,
+   "e": 29.84
+  },
+  {
+   "w": "tried",
+   "s": 29.92,
+   "e": 30.32
+  },
+  {
+   "w": "led",
+   "s": 30.4,
+   "e": 30.56
+  },
+  {
+   "w": "nowhere.",
+   "s": 30.72,
+   "e": 31.44
+  }
+ ]
+}

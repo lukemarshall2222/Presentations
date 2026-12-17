@@ -1,0 +1,854 @@
+{
+ "id": "S0501",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "d89f43d049e8b163",
+ "duration": 61.44,
+ "cues": {
+  "v4": 0,
+  "te": 3.36,
+  "int": 13.6,
+  "bool": 18.4,
+  "let": 22,
+  "s1": 31.04,
+  "s2": 34.4,
+  "s3": 39.04,
+  "fresh": 54.88
+ },
+ "gaps": [],
+ "text": "Version four adds variables and let. T C now takes two arguments: a type environment, T E, and an expression. T E maps the variables free in the expression to type schemes. If T E maps x and y to int, x plus y is an int. If it maps y to bool, that is a type error. Variables can be bound to expressions whose types contain type variables. To check let x equal the empty list in four cons x: check the empty list, and get alpha one list. Bind x to the type scheme for all alpha one, alpha one list. Then, at each lookup of x, instantiate the bound variables with fresh ones. Four cons x gives x the type alpha two list, and unifying int list with alpha two list binds alpha two to int. The type is int list. A fresh instance at every lookup lets x be an int list in one place, and an int list list in another.",
+ "script": "Version four adds variables and let. T C now takes two arguments: a type environment, T E, and an expression. T E maps the variables free in the expression to type schemes. If T E maps x and y to int, x plus y is an int. If it maps y to bool, that is a type error. Variables can be bound to expressions whose types contain type variables. To check let x equal the empty list in four cons x: check the empty list, and get alpha one list. Bind x to the type scheme for all alpha one, alpha one list. Then, at each lookup of x, instantiate the bound variables with fresh ones. Four cons x gives x the type alpha two list, and unifying int list with alpha two list binds alpha two to int. The type is int list. A fresh instance at every lookup lets x be an int list in one place, and an int list list in another.",
+ "words": [
+  {
+   "w": "Version",
+   "s": 0,
+   "e": 0.4
+  },
+  {
+   "w": "four",
+   "s": 0.56,
+   "e": 0.88
+  },
+  {
+   "w": "adds",
+   "s": 1.04,
+   "e": 1.28
+  },
+  {
+   "w": "variables",
+   "s": 1.36,
+   "e": 2.08
+  },
+  {
+   "w": "and",
+   "s": 2.16,
+   "e": 2.32
+  },
+  {
+   "w": "let.",
+   "s": 2.4,
+   "e": 2.8
+  },
+  {
+   "w": "T",
+   "s": 3.36,
+   "e": 3.44
+  },
+  {
+   "w": "C",
+   "s": 3.52,
+   "e": 3.76
+  },
+  {
+   "w": "now",
+   "s": 3.84,
+   "e": 4
+  },
+  {
+   "w": "takes",
+   "s": 4.08,
+   "e": 4.4
+  },
+  {
+   "w": "two",
+   "s": 4.48,
+   "e": 4.56
+  },
+  {
+   "w": "arguments:",
+   "s": 4.64,
+   "e": 5.6
+  },
+  {
+   "w": "a",
+   "s": 5.64,
+   "e": 5.68
+  },
+  {
+   "w": "type",
+   "s": 5.76,
+   "e": 6
+  },
+  {
+   "w": "environment,",
+   "s": 6.32,
+   "e": 6.88
+  },
+  {
+   "w": "T",
+   "s": 7,
+   "e": 7.12
+  },
+  {
+   "w": "E,",
+   "s": 7.2,
+   "e": 7.52
+  },
+  {
+   "w": "and",
+   "s": 7.84,
+   "e": 8
+  },
+  {
+   "w": "an",
+   "s": 8.04,
+   "e": 8.08
+  },
+  {
+   "w": "expression.",
+   "s": 8.16,
+   "e": 8.8
+  },
+  {
+   "w": "T",
+   "s": 9.36,
+   "e": 9.52
+  },
+  {
+   "w": "E",
+   "s": 9.6,
+   "e": 9.84
+  },
+  {
+   "w": "maps",
+   "s": 9.92,
+   "e": 10.16
+  },
+  {
+   "w": "the",
+   "s": 10.24,
+   "e": 10.28
+  },
+  {
+   "w": "variables",
+   "s": 10.32,
+   "e": 10.88
+  },
+  {
+   "w": "free",
+   "s": 11.04,
+   "e": 11.28
+  },
+  {
+   "w": "in",
+   "s": 11.32,
+   "e": 11.36
+  },
+  {
+   "w": "the",
+   "s": 11.44,
+   "e": 11.48
+  },
+  {
+   "w": "expression",
+   "s": 11.52,
+   "e": 12.08
+  },
+  {
+   "w": "to",
+   "s": 12.16,
+   "e": 12.24
+  },
+  {
+   "w": "type",
+   "s": 12.32,
+   "e": 12.56
+  },
+  {
+   "w": "schemes.",
+   "s": 12.6,
+   "e": 13.12
+  },
+  {
+   "w": "If",
+   "s": 13.6,
+   "e": 13.68
+  },
+  {
+   "w": "T",
+   "s": 13.76,
+   "e": 14
+  },
+  {
+   "w": "E",
+   "s": 14.08,
+   "e": 14.16
+  },
+  {
+   "w": "maps",
+   "s": 14.24,
+   "e": 14.56
+  },
+  {
+   "w": "x",
+   "s": 14.64,
+   "e": 14.88
+  },
+  {
+   "w": "and",
+   "s": 14.92,
+   "e": 14.96
+  },
+  {
+   "w": "y",
+   "s": 15.12,
+   "e": 15.28
+  },
+  {
+   "w": "to",
+   "s": 15.36,
+   "e": 15.52
+  },
+  {
+   "w": "int,",
+   "s": 15.68,
+   "e": 16.16
+  },
+  {
+   "w": "x",
+   "s": 16.32,
+   "e": 16.48
+  },
+  {
+   "w": "plus",
+   "s": 16.56,
+   "e": 16.72
+  },
+  {
+   "w": "y",
+   "s": 16.88,
+   "e": 17.12
+  },
+  {
+   "w": "is",
+   "s": 17.28,
+   "e": 17.36
+  },
+  {
+   "w": "an",
+   "s": 17.4,
+   "e": 17.44
+  },
+  {
+   "w": "int.",
+   "s": 17.52,
+   "e": 18.12
+  },
+  {
+   "w": "If",
+   "s": 18.4,
+   "e": 18.48
+  },
+  {
+   "w": "it",
+   "s": 18.52,
+   "e": 18.56
+  },
+  {
+   "w": "maps",
+   "s": 18.64,
+   "e": 18.88
+  },
+  {
+   "w": "y",
+   "s": 18.96,
+   "e": 19.12
+  },
+  {
+   "w": "to",
+   "s": 19.2,
+   "e": 19.28
+  },
+  {
+   "w": "bool,",
+   "s": 19.44,
+   "e": 20.16
+  },
+  {
+   "w": "that",
+   "s": 20.24,
+   "e": 20.48
+  },
+  {
+   "w": "is",
+   "s": 20.56,
+   "e": 20.64
+  },
+  {
+   "w": "a",
+   "s": 20.68,
+   "e": 20.72
+  },
+  {
+   "w": "type",
+   "s": 20.8,
+   "e": 21.04
+  },
+  {
+   "w": "error.",
+   "s": 21.12,
+   "e": 21.68
+  },
+  {
+   "w": "Variables",
+   "s": 22,
+   "e": 22.48
+  },
+  {
+   "w": "can",
+   "s": 22.56,
+   "e": 22.64
+  },
+  {
+   "w": "be",
+   "s": 22.68,
+   "e": 22.72
+  },
+  {
+   "w": "bound",
+   "s": 22.8,
+   "e": 23.12
+  },
+  {
+   "w": "to",
+   "s": 23.16,
+   "e": 23.2
+  },
+  {
+   "w": "expressions",
+   "s": 23.44,
+   "e": 23.92
+  },
+  {
+   "w": "whose",
+   "s": 24,
+   "e": 24.16
+  },
+  {
+   "w": "types",
+   "s": 24.24,
+   "e": 24.56
+  },
+  {
+   "w": "contain",
+   "s": 24.64,
+   "e": 25.04
+  },
+  {
+   "w": "type",
+   "s": 25.12,
+   "e": 25.36
+  },
+  {
+   "w": "variables.",
+   "s": 25.44,
+   "e": 26.08
+  },
+  {
+   "w": "To",
+   "s": 26.64,
+   "e": 26.8
+  },
+  {
+   "w": "check",
+   "s": 26.92,
+   "e": 27.04
+  },
+  {
+   "w": "let",
+   "s": 27.28,
+   "e": 27.52
+  },
+  {
+   "w": "x",
+   "s": 27.68,
+   "e": 27.92
+  },
+  {
+   "w": "equal",
+   "s": 28,
+   "e": 28.24
+  },
+  {
+   "w": "the",
+   "s": 28.28,
+   "e": 28.32
+  },
+  {
+   "w": "empty",
+   "s": 28.48,
+   "e": 28.72
+  },
+  {
+   "w": "list",
+   "s": 28.8,
+   "e": 29.12
+  },
+  {
+   "w": "in",
+   "s": 29.2,
+   "e": 29.36
+  },
+  {
+   "w": "four",
+   "s": 29.44,
+   "e": 29.68
+  },
+  {
+   "w": "cons",
+   "s": 29.76,
+   "e": 30.08
+  },
+  {
+   "w": "x:",
+   "s": 30.16,
+   "e": 30.96
+  },
+  {
+   "w": "check",
+   "s": 31.04,
+   "e": 31.2
+  },
+  {
+   "w": "the",
+   "s": 31.28,
+   "e": 31.36
+  },
+  {
+   "w": "empty",
+   "s": 31.48,
+   "e": 31.6
+  },
+  {
+   "w": "list,",
+   "s": 31.68,
+   "e": 32.16
+  },
+  {
+   "w": "and",
+   "s": 32.24,
+   "e": 32.32
+  },
+  {
+   "w": "get",
+   "s": 32.44,
+   "e": 32.56
+  },
+  {
+   "w": "alpha",
+   "s": 32.72,
+   "e": 33.04
+  },
+  {
+   "w": "one",
+   "s": 33.12,
+   "e": 33.36
+  },
+  {
+   "w": "list.",
+   "s": 33.44,
+   "e": 34.08
+  },
+  {
+   "w": "Bind",
+   "s": 34.4,
+   "e": 34.72
+  },
+  {
+   "w": "x",
+   "s": 34.88,
+   "e": 35.12
+  },
+  {
+   "w": "to",
+   "s": 35.16,
+   "e": 35.2
+  },
+  {
+   "w": "the",
+   "s": 35.28,
+   "e": 35.36
+  },
+  {
+   "w": "type",
+   "s": 35.44,
+   "e": 35.6
+  },
+  {
+   "w": "scheme",
+   "s": 35.68,
+   "e": 36
+  },
+  {
+   "w": "for",
+   "s": 36.08,
+   "e": 36.16
+  },
+  {
+   "w": "all",
+   "s": 36.32,
+   "e": 36.56
+  },
+  {
+   "w": "alpha",
+   "s": 36.64,
+   "e": 37.04
+  },
+  {
+   "w": "one,",
+   "s": 37.2,
+   "e": 37.52
+  },
+  {
+   "w": "alpha",
+   "s": 37.68,
+   "e": 37.84
+  },
+  {
+   "w": "one",
+   "s": 37.92,
+   "e": 38.08
+  },
+  {
+   "w": "list.",
+   "s": 38.16,
+   "e": 38.76
+  },
+  {
+   "w": "Then,",
+   "s": 39.04,
+   "e": 39.52
+  },
+  {
+   "w": "at",
+   "s": 39.6,
+   "e": 39.68
+  },
+  {
+   "w": "each",
+   "s": 39.8,
+   "e": 39.92
+  },
+  {
+   "w": "lookup",
+   "s": 40,
+   "e": 40.24
+  },
+  {
+   "w": "of",
+   "s": 40.32,
+   "e": 40.4
+  },
+  {
+   "w": "x,",
+   "s": 40.48,
+   "e": 40.96
+  },
+  {
+   "w": "instantiate",
+   "s": 41.04,
+   "e": 41.76
+  },
+  {
+   "w": "the",
+   "s": 41.8,
+   "e": 41.84
+  },
+  {
+   "w": "bound",
+   "s": 41.92,
+   "e": 42.16
+  },
+  {
+   "w": "variables",
+   "s": 42.24,
+   "e": 42.8
+  },
+  {
+   "w": "with",
+   "s": 42.88,
+   "e": 42.96
+  },
+  {
+   "w": "fresh",
+   "s": 43.04,
+   "e": 43.28
+  },
+  {
+   "w": "ones.",
+   "s": 43.36,
+   "e": 44
+  },
+  {
+   "w": "Four",
+   "s": 44.32,
+   "e": 44.48
+  },
+  {
+   "w": "cons",
+   "s": 44.56,
+   "e": 44.88
+  },
+  {
+   "w": "x",
+   "s": 45.04,
+   "e": 45.36
+  },
+  {
+   "w": "gives",
+   "s": 45.44,
+   "e": 45.6
+  },
+  {
+   "w": "x",
+   "s": 45.76,
+   "e": 46
+  },
+  {
+   "w": "the",
+   "s": 46.04,
+   "e": 46.08
+  },
+  {
+   "w": "type",
+   "s": 46.16,
+   "e": 46.4
+  },
+  {
+   "w": "alpha",
+   "s": 46.56,
+   "e": 46.88
+  },
+  {
+   "w": "two",
+   "s": 46.96,
+   "e": 47.12
+  },
+  {
+   "w": "list,",
+   "s": 47.2,
+   "e": 47.84
+  },
+  {
+   "w": "and",
+   "s": 47.92,
+   "e": 48
+  },
+  {
+   "w": "unifying",
+   "s": 48.08,
+   "e": 48.56
+  },
+  {
+   "w": "int",
+   "s": 48.72,
+   "e": 48.88
+  },
+  {
+   "w": "list",
+   "s": 48.96,
+   "e": 49.2
+  },
+  {
+   "w": "with",
+   "s": 49.28,
+   "e": 49.44
+  },
+  {
+   "w": "alpha",
+   "s": 49.6,
+   "e": 49.76
+  },
+  {
+   "w": "two",
+   "s": 49.84,
+   "e": 50
+  },
+  {
+   "w": "list",
+   "s": 50.08,
+   "e": 50.32
+  },
+  {
+   "w": "binds",
+   "s": 50.64,
+   "e": 50.96
+  },
+  {
+   "w": "alpha",
+   "s": 51.04,
+   "e": 51.28
+  },
+  {
+   "w": "two",
+   "s": 51.44,
+   "e": 51.6
+  },
+  {
+   "w": "to",
+   "s": 51.76,
+   "e": 51.92
+  },
+  {
+   "w": "int.",
+   "s": 52.08,
+   "e": 52.52
+  },
+  {
+   "w": "The",
+   "s": 52.8,
+   "e": 52.88
+  },
+  {
+   "w": "type",
+   "s": 53.04,
+   "e": 53.2
+  },
+  {
+   "w": "is",
+   "s": 53.44,
+   "e": 53.52
+  },
+  {
+   "w": "int",
+   "s": 53.68,
+   "e": 53.84
+  },
+  {
+   "w": "list.",
+   "s": 53.92,
+   "e": 54.32
+  },
+  {
+   "w": "A",
+   "s": 54.88,
+   "e": 54.96
+  },
+  {
+   "w": "fresh",
+   "s": 55.04,
+   "e": 55.28
+  },
+  {
+   "w": "instance",
+   "s": 55.36,
+   "e": 55.76
+  },
+  {
+   "w": "at",
+   "s": 55.84,
+   "e": 55.92
+  },
+  {
+   "w": "every",
+   "s": 56,
+   "e": 56.24
+  },
+  {
+   "w": "lookup",
+   "s": 56.32,
+   "e": 56.72
+  },
+  {
+   "w": "lets",
+   "s": 56.8,
+   "e": 57.04
+  },
+  {
+   "w": "x",
+   "s": 57.12,
+   "e": 57.36
+  },
+  {
+   "w": "be",
+   "s": 57.44,
+   "e": 57.52
+  },
+  {
+   "w": "an",
+   "s": 57.6,
+   "e": 57.68
+  },
+  {
+   "w": "int",
+   "s": 57.8,
+   "e": 57.92
+  },
+  {
+   "w": "list",
+   "s": 58.04,
+   "e": 58.16
+  },
+  {
+   "w": "in",
+   "s": 58.24,
+   "e": 58.32
+  },
+  {
+   "w": "one",
+   "s": 58.4,
+   "e": 58.48
+  },
+  {
+   "w": "place,",
+   "s": 58.64,
+   "e": 59.2
+  },
+  {
+   "w": "and",
+   "s": 59.24,
+   "e": 59.28
+  },
+  {
+   "w": "an",
+   "s": 59.36,
+   "e": 59.44
+  },
+  {
+   "w": "int",
+   "s": 59.52,
+   "e": 59.68
+  },
+  {
+   "w": "list",
+   "s": 59.76,
+   "e": 60
+  },
+  {
+   "w": "list",
+   "s": 60.08,
+   "e": 60.48
+  },
+  {
+   "w": "in",
+   "s": 60.64,
+   "e": 60.72
+  },
+  {
+   "w": "another.",
+   "s": 60.92,
+   "e": 61.44
+  }
+ ]
+}

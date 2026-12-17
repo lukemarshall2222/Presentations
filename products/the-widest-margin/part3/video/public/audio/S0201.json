@@ -1,0 +1,796 @@
+{
+ "id": "S0201",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "d9dadd519bff1f49",
+ "duration": 58.72,
+ "cues": {
+  "card": 0,
+  "pairs": 2.96,
+  "margin": 12.4,
+  "count": 26.56,
+  "diff": 31.04,
+  "sv": 45.28
+ },
+ "gaps": [],
+ "text": "In ranking, the slack is per pair. The data are pairs: u should come before v, so u's score must be higher than v's. Treat each such pair as one example. Require a margin: w transpose x u must beat w transpose x v by at least one, minus a slack, and minimize one half the squared length of w, plus C times the slacks. There's a constraint for every ordered pair, so up to N squared of them. Rewrite it as w transpose, times the difference x u minus x v, at least one minus the slack: classify the difference vectors. Any two-class kernel machine can rank, though faster methods exist. Pairs that are satisfied have alpha zero. Pairs in the right order but inside the margin, and pairs in the wrong order, are the support vectors. And a new x is scored by a weighted sum of its dot products with the differences.",
+ "script": "In ranking, the slack is per pair. The data are pairs: u should come before v, so u's score must be higher than v's. Treat each such pair as one example. Require a margin: w transpose x u must beat w transpose x v by at least one, minus a slack, and minimize one half the squared length of w, plus C times the slacks. There's a constraint for every ordered pair, so up to N squared of them. Rewrite it as w transpose, times the difference x u minus x v, at least one minus the slack: classify the difference vectors. Any two-class kernel machine can rank, though faster methods exist. Pairs that are satisfied have alpha zero. Pairs in the right order but inside the margin, and pairs in the wrong order, are the support vectors. And a new x is scored by a weighted sum of its dot products with the differences.",
+ "words": [
+  {
+   "w": "In",
+   "s": 0,
+   "e": 0.16
+  },
+  {
+   "w": "ranking,",
+   "s": 0.24,
+   "e": 0.88
+  },
+  {
+   "w": "the",
+   "s": 0.96,
+   "e": 1.04
+  },
+  {
+   "w": "slack",
+   "s": 1.12,
+   "e": 1.44
+  },
+  {
+   "w": "is",
+   "s": 1.52,
+   "e": 1.68
+  },
+  {
+   "w": "per",
+   "s": 1.76,
+   "e": 1.92
+  },
+  {
+   "w": "pair.",
+   "s": 2,
+   "e": 2.48
+  },
+  {
+   "w": "The",
+   "s": 2.96,
+   "e": 3.04
+  },
+  {
+   "w": "data",
+   "s": 3.12,
+   "e": 3.44
+  },
+  {
+   "w": "are",
+   "s": 3.52,
+   "e": 3.68
+  },
+  {
+   "w": "pairs:",
+   "s": 3.96,
+   "e": 4.72
+  },
+  {
+   "w": "u",
+   "s": 4.8,
+   "e": 5.04
+  },
+  {
+   "w": "should",
+   "s": 5.12,
+   "e": 5.28
+  },
+  {
+   "w": "come",
+   "s": 5.36,
+   "e": 5.52
+  },
+  {
+   "w": "before",
+   "s": 5.72,
+   "e": 5.92
+  },
+  {
+   "w": "v,",
+   "s": 6.08,
+   "e": 6.64
+  },
+  {
+   "w": "so",
+   "s": 6.72,
+   "e": 6.88
+  },
+  {
+   "w": "u's",
+   "s": 7.04,
+   "e": 7.28
+  },
+  {
+   "w": "score",
+   "s": 7.36,
+   "e": 7.68
+  },
+  {
+   "w": "must",
+   "s": 7.76,
+   "e": 7.92
+  },
+  {
+   "w": "be",
+   "s": 8,
+   "e": 8.16
+  },
+  {
+   "w": "higher",
+   "s": 8.28,
+   "e": 8.4
+  },
+  {
+   "w": "than",
+   "s": 8.48,
+   "e": 8.64
+  },
+  {
+   "w": "v's.",
+   "s": 8.72,
+   "e": 9.4
+  },
+  {
+   "w": "Treat",
+   "s": 9.68,
+   "e": 9.92
+  },
+  {
+   "w": "each",
+   "s": 10,
+   "e": 10.16
+  },
+  {
+   "w": "such",
+   "s": 10.24,
+   "e": 10.48
+  },
+  {
+   "w": "pair",
+   "s": 10.56,
+   "e": 10.8
+  },
+  {
+   "w": "as",
+   "s": 10.92,
+   "e": 11.04
+  },
+  {
+   "w": "one",
+   "s": 11.12,
+   "e": 11.2
+  },
+  {
+   "w": "example.",
+   "s": 11.28,
+   "e": 12.12
+  },
+  {
+   "w": "Require",
+   "s": 12.4,
+   "e": 12.88
+  },
+  {
+   "w": "a",
+   "s": 12.96,
+   "e": 13.04
+  },
+  {
+   "w": "margin:",
+   "s": 13.12,
+   "e": 14.08
+  },
+  {
+   "w": "w",
+   "s": 14.16,
+   "e": 14.48
+  },
+  {
+   "w": "transpose",
+   "s": 14.56,
+   "e": 15.12
+  },
+  {
+   "w": "x",
+   "s": 15.28,
+   "e": 15.52
+  },
+  {
+   "w": "u",
+   "s": 15.6,
+   "e": 15.92
+  },
+  {
+   "w": "must",
+   "s": 16.08,
+   "e": 16.32
+  },
+  {
+   "w": "beat",
+   "s": 16.4,
+   "e": 16.64
+  },
+  {
+   "w": "w",
+   "s": 16.8,
+   "e": 17.12
+  },
+  {
+   "w": "transpose",
+   "s": 17.2,
+   "e": 17.76
+  },
+  {
+   "w": "x",
+   "s": 17.92,
+   "e": 18.08
+  },
+  {
+   "w": "v",
+   "s": 18.16,
+   "e": 18.48
+  },
+  {
+   "w": "by",
+   "s": 18.64,
+   "e": 18.72
+  },
+  {
+   "w": "at",
+   "s": 18.8,
+   "e": 18.88
+  },
+  {
+   "w": "least",
+   "s": 18.96,
+   "e": 19.2
+  },
+  {
+   "w": "one,",
+   "s": 19.36,
+   "e": 20
+  },
+  {
+   "w": "minus",
+   "s": 20.08,
+   "e": 20.32
+  },
+  {
+   "w": "a",
+   "s": 20.4,
+   "e": 20.48
+  },
+  {
+   "w": "slack,",
+   "s": 20.56,
+   "e": 21.28
+  },
+  {
+   "w": "and",
+   "s": 21.36,
+   "e": 21.44
+  },
+  {
+   "w": "minimize",
+   "s": 21.52,
+   "e": 22
+  },
+  {
+   "w": "one",
+   "s": 22.16,
+   "e": 22.32
+  },
+  {
+   "w": "half",
+   "s": 22.4,
+   "e": 22.64
+  },
+  {
+   "w": "the",
+   "s": 22.68,
+   "e": 22.72
+  },
+  {
+   "w": "squared",
+   "s": 22.8,
+   "e": 23.2
+  },
+  {
+   "w": "length",
+   "s": 23.28,
+   "e": 23.44
+  },
+  {
+   "w": "of",
+   "s": 23.52,
+   "e": 23.6
+  },
+  {
+   "w": "w,",
+   "s": 23.68,
+   "e": 24.32
+  },
+  {
+   "w": "plus",
+   "s": 24.44,
+   "e": 24.56
+  },
+  {
+   "w": "C",
+   "s": 24.72,
+   "e": 24.96
+  },
+  {
+   "w": "times",
+   "s": 25.04,
+   "e": 25.36
+  },
+  {
+   "w": "the",
+   "s": 25.44,
+   "e": 25.48
+  },
+  {
+   "w": "slacks.",
+   "s": 25.52,
+   "e": 26.08
+  },
+  {
+   "w": "There's",
+   "s": 26.56,
+   "e": 26.72
+  },
+  {
+   "w": "a",
+   "s": 26.76,
+   "e": 26.8
+  },
+  {
+   "w": "constraint",
+   "s": 27.08,
+   "e": 27.36
+  },
+  {
+   "w": "for",
+   "s": 27.44,
+   "e": 27.52
+  },
+  {
+   "w": "every",
+   "s": 27.6,
+   "e": 27.84
+  },
+  {
+   "w": "ordered",
+   "s": 27.92,
+   "e": 28.24
+  },
+  {
+   "w": "pair,",
+   "s": 28.32,
+   "e": 28.88
+  },
+  {
+   "w": "so",
+   "s": 29,
+   "e": 29.12
+  },
+  {
+   "w": "up",
+   "s": 29.2,
+   "e": 29.36
+  },
+  {
+   "w": "to",
+   "s": 29.44,
+   "e": 29.52
+  },
+  {
+   "w": "N",
+   "s": 29.6,
+   "e": 29.76
+  },
+  {
+   "w": "squared",
+   "s": 29.84,
+   "e": 30.16
+  },
+  {
+   "w": "of",
+   "s": 30.2,
+   "e": 30.24
+  },
+  {
+   "w": "them.",
+   "s": 30.32,
+   "e": 30.56
+  },
+  {
+   "w": "Rewrite",
+   "s": 31.04,
+   "e": 31.52
+  },
+  {
+   "w": "it",
+   "s": 31.6,
+   "e": 31.68
+  },
+  {
+   "w": "as",
+   "s": 31.76,
+   "e": 31.92
+  },
+  {
+   "w": "w",
+   "s": 32.08,
+   "e": 32.32
+  },
+  {
+   "w": "transpose,",
+   "s": 32.4,
+   "e": 33.2
+  },
+  {
+   "w": "times",
+   "s": 33.36,
+   "e": 33.6
+  },
+  {
+   "w": "the",
+   "s": 33.68,
+   "e": 33.76
+  },
+  {
+   "w": "difference",
+   "s": 33.84,
+   "e": 34.24
+  },
+  {
+   "w": "x",
+   "s": 34.4,
+   "e": 34.64
+  },
+  {
+   "w": "u",
+   "s": 34.72,
+   "e": 34.88
+  },
+  {
+   "w": "minus",
+   "s": 34.96,
+   "e": 35.2
+  },
+  {
+   "w": "x",
+   "s": 35.36,
+   "e": 35.6
+  },
+  {
+   "w": "v,",
+   "s": 35.68,
+   "e": 36.24
+  },
+  {
+   "w": "at",
+   "s": 36.32,
+   "e": 36.4
+  },
+  {
+   "w": "least",
+   "s": 36.48,
+   "e": 36.72
+  },
+  {
+   "w": "one",
+   "s": 36.88,
+   "e": 37.04
+  },
+  {
+   "w": "minus",
+   "s": 37.2,
+   "e": 37.44
+  },
+  {
+   "w": "the",
+   "s": 37.52,
+   "e": 37.6
+  },
+  {
+   "w": "slack:",
+   "s": 37.68,
+   "e": 38.48
+  },
+  {
+   "w": "classify",
+   "s": 38.56,
+   "e": 39.04
+  },
+  {
+   "w": "the",
+   "s": 39.12,
+   "e": 39.2
+  },
+  {
+   "w": "difference",
+   "s": 39.28,
+   "e": 39.6
+  },
+  {
+   "w": "vectors.",
+   "s": 39.68,
+   "e": 40.48
+  },
+  {
+   "w": "Any",
+   "s": 40.8,
+   "e": 41.04
+  },
+  {
+   "w": "two-class",
+   "s": 41.12,
+   "e": 41.68
+  },
+  {
+   "w": "kernel",
+   "s": 41.76,
+   "e": 42
+  },
+  {
+   "w": "machine",
+   "s": 42.08,
+   "e": 42.48
+  },
+  {
+   "w": "can",
+   "s": 42.56,
+   "e": 42.64
+  },
+  {
+   "w": "rank,",
+   "s": 42.72,
+   "e": 43.28
+  },
+  {
+   "w": "though",
+   "s": 43.4,
+   "e": 43.52
+  },
+  {
+   "w": "faster",
+   "s": 43.6,
+   "e": 43.92
+  },
+  {
+   "w": "methods",
+   "s": 44,
+   "e": 44.32
+  },
+  {
+   "w": "exist.",
+   "s": 44.56,
+   "e": 44.88
+  },
+  {
+   "w": "Pairs",
+   "s": 45.28,
+   "e": 45.52
+  },
+  {
+   "w": "that",
+   "s": 45.6,
+   "e": 45.68
+  },
+  {
+   "w": "are",
+   "s": 45.72,
+   "e": 45.76
+  },
+  {
+   "w": "satisfied",
+   "s": 45.84,
+   "e": 46.48
+  },
+  {
+   "w": "have",
+   "s": 46.56,
+   "e": 46.8
+  },
+  {
+   "w": "alpha",
+   "s": 46.88,
+   "e": 47.2
+  },
+  {
+   "w": "zero.",
+   "s": 47.28,
+   "e": 47.76
+  },
+  {
+   "w": "Pairs",
+   "s": 48.16,
+   "e": 48.4
+  },
+  {
+   "w": "in",
+   "s": 48.44,
+   "e": 48.48
+  },
+  {
+   "w": "the",
+   "s": 48.56,
+   "e": 48.64
+  },
+  {
+   "w": "right",
+   "s": 48.72,
+   "e": 48.88
+  },
+  {
+   "w": "order",
+   "s": 48.96,
+   "e": 49.2
+  },
+  {
+   "w": "but",
+   "s": 49.28,
+   "e": 49.44
+  },
+  {
+   "w": "inside",
+   "s": 49.52,
+   "e": 50
+  },
+  {
+   "w": "the",
+   "s": 50.04,
+   "e": 50.08
+  },
+  {
+   "w": "margin,",
+   "s": 50.16,
+   "e": 50.8
+  },
+  {
+   "w": "and",
+   "s": 50.92,
+   "e": 51.04
+  },
+  {
+   "w": "pairs",
+   "s": 51.12,
+   "e": 51.36
+  },
+  {
+   "w": "in",
+   "s": 51.44,
+   "e": 51.48
+  },
+  {
+   "w": "the",
+   "s": 51.52,
+   "e": 51.6
+  },
+  {
+   "w": "wrong",
+   "s": 51.68,
+   "e": 51.84
+  },
+  {
+   "w": "order,",
+   "s": 51.92,
+   "e": 52.4
+  },
+  {
+   "w": "are",
+   "s": 52.48,
+   "e": 52.56
+  },
+  {
+   "w": "the",
+   "s": 52.6,
+   "e": 52.64
+  },
+  {
+   "w": "support",
+   "s": 52.72,
+   "e": 53.12
+  },
+  {
+   "w": "vectors.",
+   "s": 53.2,
+   "e": 53.68
+  },
+  {
+   "w": "And",
+   "s": 54.08,
+   "e": 54.16
+  },
+  {
+   "w": "a",
+   "s": 54.24,
+   "e": 54.32
+  },
+  {
+   "w": "new",
+   "s": 54.4,
+   "e": 54.56
+  },
+  {
+   "w": "x",
+   "s": 54.72,
+   "e": 54.96
+  },
+  {
+   "w": "is",
+   "s": 55.04,
+   "e": 55.12
+  },
+  {
+   "w": "scored",
+   "s": 55.28,
+   "e": 55.52
+  },
+  {
+   "w": "by",
+   "s": 55.6,
+   "e": 55.68
+  },
+  {
+   "w": "a",
+   "s": 55.72,
+   "e": 55.76
+  },
+  {
+   "w": "weighted",
+   "s": 55.84,
+   "e": 56.16
+  },
+  {
+   "w": "sum",
+   "s": 56.24,
+   "e": 56.48
+  },
+  {
+   "w": "of",
+   "s": 56.52,
+   "e": 56.56
+  },
+  {
+   "w": "its",
+   "s": 56.64,
+   "e": 56.72
+  },
+  {
+   "w": "dot",
+   "s": 56.8,
+   "e": 57.04
+  },
+  {
+   "w": "products",
+   "s": 57.28,
+   "e": 57.52
+  },
+  {
+   "w": "with",
+   "s": 57.6,
+   "e": 57.68
+  },
+  {
+   "w": "the",
+   "s": 57.72,
+   "e": 57.76
+  },
+  {
+   "w": "differences.",
+   "s": 57.84,
+   "e": 58.72
+  }
+ ]
+}

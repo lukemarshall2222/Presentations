@@ -1,0 +1,688 @@
+{
+ "id": "S0207",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "016aa6a15c45a335",
+ "duration": 50.72,
+ "cues": {
+  "done": 0,
+  "result": 4.8,
+  "back": 8.4,
+  "store": 20.56,
+  "hop": 26.08,
+  "again": 30.88,
+  "w": 37.88,
+  "tw": 42.56
+ },
+ "gaps": [],
+ "text": "When Q1 finally finishes, after everything in the next three parts, it leaves its value in the result slot. The frame pointer goes back along the control link to P1, the stack top drops back to the end of P1's record, and control jumps to the return address. Q1's links and its x are gone with it. Now the store. X is one hop, slot zero: from P1, follow one access link to M, and write into M's x. Then w gets Q makes the same call again: a fresh Q record, linked to P1, and when it returns, w is zero hops, slot zero: P1's own w. A call into a procedure declared right inside the caller links to the caller; the store then counts towlines from wherever the code is running.",
+ "script": "When Q1 finally finishes, after everything in the next three parts, it leaves its value in the result slot. The frame pointer goes back along the control link to P1, the stack top drops back to the end of P1's record, and control jumps to the return address. Q1's links and its x are gone with it. Now the store. X is one hop, slot zero: from P1, follow one access link to M, and write into M's x. Then w gets Q makes the same call again: a fresh Q record, linked to P1, and when it returns, w is zero hops, slot zero: P1's own w. A call into a procedure declared right inside the caller links to the caller; the store then counts towlines from wherever the code is running.",
+ "words": [
+  {
+   "w": "When",
+   "s": 0,
+   "e": 0.16
+  },
+  {
+   "w": "Q1",
+   "s": 0.32,
+   "e": 0.88
+  },
+  {
+   "w": "finally",
+   "s": 0.88,
+   "e": 1.2
+  },
+  {
+   "w": "finishes,",
+   "s": 1.28,
+   "e": 2.08
+  },
+  {
+   "w": "after",
+   "s": 2.16,
+   "e": 2.4
+  },
+  {
+   "w": "everything",
+   "s": 2.56,
+   "e": 2.96
+  },
+  {
+   "w": "in",
+   "s": 3.04,
+   "e": 3.12
+  },
+  {
+   "w": "the",
+   "s": 3.147,
+   "e": 3.173
+  },
+  {
+   "w": "next",
+   "s": 3.2,
+   "e": 3.44
+  },
+  {
+   "w": "three",
+   "s": 3.52,
+   "e": 3.68
+  },
+  {
+   "w": "parts,",
+   "s": 3.76,
+   "e": 4.56
+  },
+  {
+   "w": "it",
+   "s": 4.64,
+   "e": 4.72
+  },
+  {
+   "w": "leaves",
+   "s": 4.8,
+   "e": 5.04
+  },
+  {
+   "w": "its",
+   "s": 5.12,
+   "e": 5.2
+  },
+  {
+   "w": "value",
+   "s": 5.28,
+   "e": 5.68
+  },
+  {
+   "w": "in",
+   "s": 5.76,
+   "e": 5.84
+  },
+  {
+   "w": "the",
+   "s": 5.88,
+   "e": 5.92
+  },
+  {
+   "w": "result",
+   "s": 6.12,
+   "e": 6.32
+  },
+  {
+   "w": "slot.",
+   "s": 6.4,
+   "e": 7
+  },
+  {
+   "w": "The",
+   "s": 7.28,
+   "e": 7.36
+  },
+  {
+   "w": "frame",
+   "s": 7.44,
+   "e": 7.68
+  },
+  {
+   "w": "pointer",
+   "s": 7.76,
+   "e": 8.08
+  },
+  {
+   "w": "goes",
+   "s": 8.16,
+   "e": 8.32
+  },
+  {
+   "w": "back",
+   "s": 8.4,
+   "e": 8.64
+  },
+  {
+   "w": "along",
+   "s": 8.76,
+   "e": 8.88
+  },
+  {
+   "w": "the",
+   "s": 8.92,
+   "e": 8.96
+  },
+  {
+   "w": "control",
+   "s": 9.04,
+   "e": 9.44
+  },
+  {
+   "w": "link",
+   "s": 9.56,
+   "e": 9.68
+  },
+  {
+   "w": "to",
+   "s": 9.76,
+   "e": 9.84
+  },
+  {
+   "w": "P1,",
+   "s": 9.92,
+   "e": 10.88
+  },
+  {
+   "w": "the",
+   "s": 10.96,
+   "e": 11
+  },
+  {
+   "w": "stack",
+   "s": 11.04,
+   "e": 11.36
+  },
+  {
+   "w": "top",
+   "s": 11.44,
+   "e": 11.68
+  },
+  {
+   "w": "drops",
+   "s": 11.76,
+   "e": 12.08
+  },
+  {
+   "w": "back",
+   "s": 12.16,
+   "e": 12.24
+  },
+  {
+   "w": "to",
+   "s": 12.32,
+   "e": 12.4
+  },
+  {
+   "w": "the",
+   "s": 12.44,
+   "e": 12.48
+  },
+  {
+   "w": "end",
+   "s": 12.56,
+   "e": 12.8
+  },
+  {
+   "w": "of",
+   "s": 12.84,
+   "e": 12.88
+  },
+  {
+   "w": "P1's",
+   "s": 12.96,
+   "e": 13.36
+  },
+  {
+   "w": "record,",
+   "s": 13.44,
+   "e": 14.16
+  },
+  {
+   "w": "and",
+   "s": 14.24,
+   "e": 14.32
+  },
+  {
+   "w": "control",
+   "s": 14.4,
+   "e": 14.88
+  },
+  {
+   "w": "jumps",
+   "s": 15.04,
+   "e": 15.28
+  },
+  {
+   "w": "to",
+   "s": 15.36,
+   "e": 15.4
+  },
+  {
+   "w": "the",
+   "s": 15.44,
+   "e": 15.48
+  },
+  {
+   "w": "return",
+   "s": 15.52,
+   "e": 15.84
+  },
+  {
+   "w": "address.",
+   "s": 15.92,
+   "e": 16.4
+  },
+  {
+   "w": "Q1's",
+   "s": 16.96,
+   "e": 17.44
+  },
+  {
+   "w": "links",
+   "s": 17.52,
+   "e": 17.84
+  },
+  {
+   "w": "and",
+   "s": 17.92,
+   "e": 18
+  },
+  {
+   "w": "its",
+   "s": 18.08,
+   "e": 18.24
+  },
+  {
+   "w": "x",
+   "s": 18.32,
+   "e": 18.64
+  },
+  {
+   "w": "are",
+   "s": 18.8,
+   "e": 18.96
+  },
+  {
+   "w": "gone",
+   "s": 19.08,
+   "e": 19.2
+  },
+  {
+   "w": "with",
+   "s": 19.28,
+   "e": 19.36
+  },
+  {
+   "w": "it.",
+   "s": 19.44,
+   "e": 20.08
+  },
+  {
+   "w": "Now",
+   "s": 20.56,
+   "e": 20.8
+  },
+  {
+   "w": "the",
+   "s": 20.88,
+   "e": 20.96
+  },
+  {
+   "w": "store.",
+   "s": 21.04,
+   "e": 21.52
+  },
+  {
+   "w": "X",
+   "s": 22.16,
+   "e": 22.48
+  },
+  {
+   "w": "is",
+   "s": 22.56,
+   "e": 22.72
+  },
+  {
+   "w": "one",
+   "s": 22.8,
+   "e": 22.96
+  },
+  {
+   "w": "hop,",
+   "s": 23.04,
+   "e": 23.6
+  },
+  {
+   "w": "slot",
+   "s": 23.68,
+   "e": 23.92
+  },
+  {
+   "w": "zero:",
+   "s": 24,
+   "e": 24.96
+  },
+  {
+   "w": "from",
+   "s": 25.04,
+   "e": 25.12
+  },
+  {
+   "w": "P1,",
+   "s": 25.2,
+   "e": 26
+  },
+  {
+   "w": "follow",
+   "s": 26.08,
+   "e": 26.32
+  },
+  {
+   "w": "one",
+   "s": 26.48,
+   "e": 26.64
+  },
+  {
+   "w": "access",
+   "s": 26.72,
+   "e": 27.12
+  },
+  {
+   "w": "link",
+   "s": 27.2,
+   "e": 27.36
+  },
+  {
+   "w": "to",
+   "s": 27.44,
+   "e": 27.52
+  },
+  {
+   "w": "M,",
+   "s": 27.6,
+   "e": 28.16
+  },
+  {
+   "w": "and",
+   "s": 28.24,
+   "e": 28.32
+  },
+  {
+   "w": "write",
+   "s": 28.4,
+   "e": 28.64
+  },
+  {
+   "w": "into",
+   "s": 28.72,
+   "e": 28.96
+  },
+  {
+   "w": "M's",
+   "s": 29.04,
+   "e": 29.36
+  },
+  {
+   "w": "x.",
+   "s": 29.44,
+   "e": 29.84
+  },
+  {
+   "w": "Then",
+   "s": 30.32,
+   "e": 30.56
+  },
+  {
+   "w": "w",
+   "s": 30.88,
+   "e": 31.2
+  },
+  {
+   "w": "gets",
+   "s": 31.28,
+   "e": 31.52
+  },
+  {
+   "w": "Q",
+   "s": 31.6,
+   "e": 31.92
+  },
+  {
+   "w": "makes",
+   "s": 32,
+   "e": 32.24
+  },
+  {
+   "w": "the",
+   "s": 32.28,
+   "e": 32.32
+  },
+  {
+   "w": "same",
+   "s": 32.4,
+   "e": 32.64
+  },
+  {
+   "w": "call",
+   "s": 32.72,
+   "e": 32.88
+  },
+  {
+   "w": "again:",
+   "s": 32.96,
+   "e": 33.76
+  },
+  {
+   "w": "a",
+   "s": 33.84,
+   "e": 33.92
+  },
+  {
+   "w": "fresh",
+   "s": 34,
+   "e": 34.24
+  },
+  {
+   "w": "Q",
+   "s": 34.32,
+   "e": 34.48
+  },
+  {
+   "w": "record,",
+   "s": 34.56,
+   "e": 35.12
+  },
+  {
+   "w": "linked",
+   "s": 35.24,
+   "e": 35.36
+  },
+  {
+   "w": "to",
+   "s": 35.4,
+   "e": 35.44
+  },
+  {
+   "w": "P1,",
+   "s": 35.52,
+   "e": 36.4
+  },
+  {
+   "w": "and",
+   "s": 36.48,
+   "e": 36.56
+  },
+  {
+   "w": "when",
+   "s": 36.64,
+   "e": 36.72
+  },
+  {
+   "w": "it",
+   "s": 36.76,
+   "e": 36.8
+  },
+  {
+   "w": "returns,",
+   "s": 36.88,
+   "e": 37.68
+  },
+  {
+   "w": "w",
+   "s": 37.88,
+   "e": 38.08
+  },
+  {
+   "w": "is",
+   "s": 38.16,
+   "e": 38.32
+  },
+  {
+   "w": "zero",
+   "s": 38.4,
+   "e": 38.64
+  },
+  {
+   "w": "hops,",
+   "s": 38.72,
+   "e": 39.28
+  },
+  {
+   "w": "slot",
+   "s": 39.36,
+   "e": 39.6
+  },
+  {
+   "w": "zero:",
+   "s": 39.68,
+   "e": 40.48
+  },
+  {
+   "w": "P1's",
+   "s": 40.56,
+   "e": 41.12
+  },
+  {
+   "w": "own",
+   "s": 41.2,
+   "e": 41.44
+  },
+  {
+   "w": "w.",
+   "s": 41.52,
+   "e": 42.24
+  },
+  {
+   "w": "A",
+   "s": 42.56,
+   "e": 42.64
+  },
+  {
+   "w": "call",
+   "s": 42.76,
+   "e": 42.88
+  },
+  {
+   "w": "into",
+   "s": 43,
+   "e": 43.12
+  },
+  {
+   "w": "a",
+   "s": 43.16,
+   "e": 43.2
+  },
+  {
+   "w": "procedure",
+   "s": 43.28,
+   "e": 43.76
+  },
+  {
+   "w": "declared",
+   "s": 43.88,
+   "e": 44.24
+  },
+  {
+   "w": "right",
+   "s": 44.36,
+   "e": 44.48
+  },
+  {
+   "w": "inside",
+   "s": 44.68,
+   "e": 44.88
+  },
+  {
+   "w": "the",
+   "s": 44.96,
+   "e": 45.04
+  },
+  {
+   "w": "caller",
+   "s": 45.24,
+   "e": 45.44
+  },
+  {
+   "w": "links",
+   "s": 45.6,
+   "e": 45.92
+  },
+  {
+   "w": "to",
+   "s": 45.96,
+   "e": 46
+  },
+  {
+   "w": "the",
+   "s": 46.08,
+   "e": 46.16
+  },
+  {
+   "w": "caller;",
+   "s": 46.24,
+   "e": 47.12
+  },
+  {
+   "w": "the",
+   "s": 47.16,
+   "e": 47.2
+  },
+  {
+   "w": "store",
+   "s": 47.28,
+   "e": 47.68
+  },
+  {
+   "w": "then",
+   "s": 47.8,
+   "e": 47.92
+  },
+  {
+   "w": "counts",
+   "s": 48.08,
+   "e": 48.24
+  },
+  {
+   "w": "towlines",
+   "s": 48.32,
+   "e": 48.88
+  },
+  {
+   "w": "from",
+   "s": 48.96,
+   "e": 49.04
+  },
+  {
+   "w": "wherever",
+   "s": 49.12,
+   "e": 49.52
+  },
+  {
+   "w": "the",
+   "s": 49.56,
+   "e": 49.6
+  },
+  {
+   "w": "code",
+   "s": 49.68,
+   "e": 49.84
+  },
+  {
+   "w": "is",
+   "s": 49.92,
+   "e": 50
+  },
+  {
+   "w": "running.",
+   "s": 50.08,
+   "e": 50.72
+  }
+ ]
+}

@@ -1,0 +1,447 @@
+{
+ "id": "S0101",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "9e9d3f7392e499c7",
+ "duration": 31.28,
+ "cues": {
+  "wire": 0,
+  "five": 15.8,
+  "static": 17.92,
+  "ends": 22.52,
+  "hands": 23.6,
+  "clone": 27.04,
+  "one": 29.88
+ },
+ "gaps": [],
+ "text": "A channel is a wait queue between tasks. Any number of tasks may send into it, and exactly one receives. You make it in init, with make channel, giving the type of the values and the capacity: here, thirty-two-bit numbers, five at a time. Its memory is set aside when the program is built, not taken from a heap. You get back two ends, and init hands them to the tasks it spawns. The sender can be cloned, one per sending task; the receiver can't.",
+ "script": "A channel is a wait queue between tasks. Any number of tasks may send into it, and exactly one receives. You make it in init, with make channel, giving the type of the values and the capacity: here, thirty-two-bit numbers, five at a time. Its memory is set aside when the program is built, not taken from a heap. You get back two ends, and init hands them to the tasks it spawns. The sender can be cloned, one per sending task; the receiver can't.",
+ "words": [
+  {
+   "w": "A",
+   "s": 0,
+   "e": 0.08
+  },
+  {
+   "w": "channel",
+   "s": 0.16,
+   "e": 0.531
+  },
+  {
+   "w": "is",
+   "s": 0.56,
+   "e": 0.76
+  },
+  {
+   "w": "a",
+   "s": 0.8,
+   "e": 0.88
+  },
+  {
+   "w": "wait",
+   "s": 0.92,
+   "e": 1.2
+  },
+  {
+   "w": "queue",
+   "s": 1.28,
+   "e": 1.52
+  },
+  {
+   "w": "between",
+   "s": 1.6,
+   "e": 1.92
+  },
+  {
+   "w": "tasks.",
+   "s": 2,
+   "e": 2.8
+  },
+  {
+   "w": "Any",
+   "s": 3.04,
+   "e": 3.2
+  },
+  {
+   "w": "number",
+   "s": 3.28,
+   "e": 3.52
+  },
+  {
+   "w": "of",
+   "s": 3.6,
+   "e": 3.68
+  },
+  {
+   "w": "tasks",
+   "s": 3.76,
+   "e": 4.16
+  },
+  {
+   "w": "may",
+   "s": 4.24,
+   "e": 4.4
+  },
+  {
+   "w": "send",
+   "s": 4.48,
+   "e": 4.72
+  },
+  {
+   "w": "into",
+   "s": 4.84,
+   "e": 4.96
+  },
+  {
+   "w": "it,",
+   "s": 5.04,
+   "e": 5.36
+  },
+  {
+   "w": "and",
+   "s": 5.44,
+   "e": 5.52
+  },
+  {
+   "w": "exactly",
+   "s": 5.64,
+   "e": 6.08
+  },
+  {
+   "w": "one",
+   "s": 6.24,
+   "e": 6.48
+  },
+  {
+   "w": "receives.",
+   "s": 6.56,
+   "e": 7.48
+  },
+  {
+   "w": "You",
+   "s": 7.76,
+   "e": 7.92
+  },
+  {
+   "w": "make",
+   "s": 8,
+   "e": 8.08
+  },
+  {
+   "w": "it",
+   "s": 8.16,
+   "e": 8.24
+  },
+  {
+   "w": "in",
+   "s": 8.32,
+   "e": 8.48
+  },
+  {
+   "w": "init,",
+   "s": 8.56,
+   "e": 9.28
+  },
+  {
+   "w": "with",
+   "s": 9.4,
+   "e": 9.52
+  },
+  {
+   "w": "make",
+   "s": 9.76,
+   "e": 10
+  },
+  {
+   "w": "channel,",
+   "s": 10.08,
+   "e": 10.8
+  },
+  {
+   "w": "giving",
+   "s": 10.84,
+   "e": 11.04
+  },
+  {
+   "w": "the",
+   "s": 11.08,
+   "e": 11.12
+  },
+  {
+   "w": "type",
+   "s": 11.2,
+   "e": 11.44
+  },
+  {
+   "w": "of",
+   "s": 11.48,
+   "e": 11.52
+  },
+  {
+   "w": "the",
+   "s": 11.56,
+   "e": 11.6
+  },
+  {
+   "w": "values",
+   "s": 11.68,
+   "e": 12.16
+  },
+  {
+   "w": "and",
+   "s": 12.24,
+   "e": 12.32
+  },
+  {
+   "w": "the",
+   "s": 12.36,
+   "e": 12.4
+  },
+  {
+   "w": "capacity:",
+   "s": 12.72,
+   "e": 13.52
+  },
+  {
+   "w": "here,",
+   "s": 13.68,
+   "e": 14.16
+  },
+  {
+   "w": "thirty-two-bit",
+   "s": 14.24,
+   "e": 14.96
+  },
+  {
+   "w": "numbers,",
+   "s": 15.04,
+   "e": 15.68
+  },
+  {
+   "w": "five",
+   "s": 15.8,
+   "e": 15.92
+  },
+  {
+   "w": "at",
+   "s": 15.96,
+   "e": 16
+  },
+  {
+   "w": "a",
+   "s": 16.08,
+   "e": 16.12
+  },
+  {
+   "w": "time.",
+   "s": 16.16,
+   "e": 16.84
+  },
+  {
+   "w": "Its",
+   "s": 17.12,
+   "e": 17.28
+  },
+  {
+   "w": "memory",
+   "s": 17.36,
+   "e": 17.68
+  },
+  {
+   "w": "is",
+   "s": 17.76,
+   "e": 17.84
+  },
+  {
+   "w": "set",
+   "s": 17.92,
+   "e": 18
+  },
+  {
+   "w": "aside",
+   "s": 18.08,
+   "e": 18.48
+  },
+  {
+   "w": "when",
+   "s": 18.56,
+   "e": 18.64
+  },
+  {
+   "w": "the",
+   "s": 18.72,
+   "e": 18.76
+  },
+  {
+   "w": "program",
+   "s": 18.8,
+   "e": 19.2
+  },
+  {
+   "w": "is",
+   "s": 19.28,
+   "e": 19.36
+  },
+  {
+   "w": "built,",
+   "s": 19.44,
+   "e": 20
+  },
+  {
+   "w": "not",
+   "s": 20.08,
+   "e": 20.24
+  },
+  {
+   "w": "taken",
+   "s": 20.32,
+   "e": 20.64
+  },
+  {
+   "w": "from",
+   "s": 20.72,
+   "e": 20.8
+  },
+  {
+   "w": "a",
+   "s": 20.88,
+   "e": 20.92
+  },
+  {
+   "w": "heap.",
+   "s": 20.96,
+   "e": 21.52
+  },
+  {
+   "w": "You",
+   "s": 21.76,
+   "e": 21.84
+  },
+  {
+   "w": "get",
+   "s": 21.92,
+   "e": 22.08
+  },
+  {
+   "w": "back",
+   "s": 22.24,
+   "e": 22.4
+  },
+  {
+   "w": "two",
+   "s": 22.52,
+   "e": 22.64
+  },
+  {
+   "w": "ends,",
+   "s": 22.72,
+   "e": 23.36
+  },
+  {
+   "w": "and",
+   "s": 23.44,
+   "e": 23.52
+  },
+  {
+   "w": "init",
+   "s": 23.6,
+   "e": 23.92
+  },
+  {
+   "w": "hands",
+   "s": 24.08,
+   "e": 24.32
+  },
+  {
+   "w": "them",
+   "s": 24.4,
+   "e": 24.48
+  },
+  {
+   "w": "to",
+   "s": 24.56,
+   "e": 24.64
+  },
+  {
+   "w": "the",
+   "s": 24.72,
+   "e": 24.76
+  },
+  {
+   "w": "tasks",
+   "s": 24.8,
+   "e": 25.2
+  },
+  {
+   "w": "it",
+   "s": 25.28,
+   "e": 25.36
+  },
+  {
+   "w": "spawns.",
+   "s": 25.44,
+   "e": 26
+  },
+  {
+   "w": "The",
+   "s": 26.48,
+   "e": 26.52
+  },
+  {
+   "w": "sender",
+   "s": 26.56,
+   "e": 26.96
+  },
+  {
+   "w": "can",
+   "s": 27.04,
+   "e": 27.12
+  },
+  {
+   "w": "be",
+   "s": 27.2,
+   "e": 27.28
+  },
+  {
+   "w": "cloned,",
+   "s": 27.36,
+   "e": 28.08
+  },
+  {
+   "w": "one",
+   "s": 28.16,
+   "e": 28.32
+  },
+  {
+   "w": "per",
+   "s": 28.4,
+   "e": 28.56
+  },
+  {
+   "w": "sending",
+   "s": 28.64,
+   "e": 28.96
+  },
+  {
+   "w": "task;",
+   "s": 29.04,
+   "e": 29.84
+  },
+  {
+   "w": "the",
+   "s": 29.88,
+   "e": 29.92
+  },
+  {
+   "w": "receiver",
+   "s": 30.2,
+   "e": 30.48
+  },
+  {
+   "w": "can't.",
+   "s": 30.64,
+   "e": 31.28
+  }
+ ]
+}

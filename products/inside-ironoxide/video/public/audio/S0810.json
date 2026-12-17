@@ -1,0 +1,443 @@
+{
+ "id": "S0810",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "59ff56e819d376bf",
+ "duration": 30.72,
+ "cues": {
+  "lock": 3.36,
+  "kept": 13.6,
+  "end": 19.6
+ },
+ "gaps": [],
+ "text": "A Resource's data never leaves its Partition. Locking raises the system ceiling to the Resource's Ceiling, so no Task that could touch the Resource starts. Unlocking restores the ceiling that was there before. The data stays in the Partition's RAM. The kernel keeps only the lock stack and the ceiling. If the Health Monitor ends a Job inside a Critical Section, the kernel releases the lock, and logs one event with the number of Resources released. The data is left as the Job left it.",
+ "script": "A Resource's data never leaves its Partition. Locking raises the system ceiling to the Resource's Ceiling, so no Task that could touch the Resource starts. Unlocking restores the ceiling that was there before. The data stays in the Partition's RAM. The kernel keeps only the lock stack and the ceiling. If the Health Monitor ends a Job inside a Critical Section, the kernel releases the lock, and logs one event with the number of Resources released. The data is left as the Job left it.",
+ "words": [
+  {
+   "w": "A",
+   "s": 0,
+   "e": 0.08
+  },
+  {
+   "w": "Resource's",
+   "s": 0.16,
+   "e": 0.72
+  },
+  {
+   "w": "data",
+   "s": 0.8,
+   "e": 1.28
+  },
+  {
+   "w": "never",
+   "s": 1.36,
+   "e": 1.6
+  },
+  {
+   "w": "leaves",
+   "s": 1.68,
+   "e": 1.92
+  },
+  {
+   "w": "its",
+   "s": 2,
+   "e": 2.16
+  },
+  {
+   "w": "Partition.",
+   "s": 2.48,
+   "e": 3.08
+  },
+  {
+   "w": "Locking",
+   "s": 3.36,
+   "e": 3.84
+  },
+  {
+   "w": "raises",
+   "s": 4,
+   "e": 4.32
+  },
+  {
+   "w": "the",
+   "s": 4.4,
+   "e": 4.48
+  },
+  {
+   "w": "system",
+   "s": 4.68,
+   "e": 4.88
+  },
+  {
+   "w": "ceiling",
+   "s": 4.96,
+   "e": 5.36
+  },
+  {
+   "w": "to",
+   "s": 5.44,
+   "e": 5.52
+  },
+  {
+   "w": "the",
+   "s": 5.56,
+   "e": 5.6
+  },
+  {
+   "w": "Resource's",
+   "s": 5.68,
+   "e": 6.24
+  },
+  {
+   "w": "Ceiling,",
+   "s": 6.32,
+   "e": 7.04
+  },
+  {
+   "w": "so",
+   "s": 7.16,
+   "e": 7.28
+  },
+  {
+   "w": "no",
+   "s": 7.36,
+   "e": 7.44
+  },
+  {
+   "w": "Task",
+   "s": 7.52,
+   "e": 7.92
+  },
+  {
+   "w": "that",
+   "s": 8,
+   "e": 8.08
+  },
+  {
+   "w": "could",
+   "s": 8.16,
+   "e": 8.32
+  },
+  {
+   "w": "touch",
+   "s": 8.44,
+   "e": 8.56
+  },
+  {
+   "w": "the",
+   "s": 8.64,
+   "e": 8.68
+  },
+  {
+   "w": "Resource",
+   "s": 8.72,
+   "e": 9.2
+  },
+  {
+   "w": "starts.",
+   "s": 9.28,
+   "e": 10.12
+  },
+  {
+   "w": "Unlocking",
+   "s": 10.4,
+   "e": 11.04
+  },
+  {
+   "w": "restores",
+   "s": 11.2,
+   "e": 11.6
+  },
+  {
+   "w": "the",
+   "s": 11.64,
+   "e": 11.68
+  },
+  {
+   "w": "ceiling",
+   "s": 11.76,
+   "e": 12.08
+  },
+  {
+   "w": "that",
+   "s": 12.16,
+   "e": 12.24
+  },
+  {
+   "w": "was",
+   "s": 12.32,
+   "e": 12.4
+  },
+  {
+   "w": "there",
+   "s": 12.48,
+   "e": 12.56
+  },
+  {
+   "w": "before.",
+   "s": 12.64,
+   "e": 13.36
+  },
+  {
+   "w": "The",
+   "s": 13.6,
+   "e": 13.76
+  },
+  {
+   "w": "data",
+   "s": 13.96,
+   "e": 14.16
+  },
+  {
+   "w": "stays",
+   "s": 14.24,
+   "e": 14.56
+  },
+  {
+   "w": "in",
+   "s": 14.64,
+   "e": 14.68
+  },
+  {
+   "w": "the",
+   "s": 14.72,
+   "e": 14.76
+  },
+  {
+   "w": "Partition's",
+   "s": 14.8,
+   "e": 15.36
+  },
+  {
+   "w": "RAM.",
+   "s": 15.44,
+   "e": 16.04
+  },
+  {
+   "w": "The",
+   "s": 16.24,
+   "e": 16.32
+  },
+  {
+   "w": "kernel",
+   "s": 16.52,
+   "e": 16.72
+  },
+  {
+   "w": "keeps",
+   "s": 16.8,
+   "e": 17.12
+  },
+  {
+   "w": "only",
+   "s": 17.2,
+   "e": 17.36
+  },
+  {
+   "w": "the",
+   "s": 17.44,
+   "e": 17.52
+  },
+  {
+   "w": "lock",
+   "s": 17.64,
+   "e": 17.76
+  },
+  {
+   "w": "stack",
+   "s": 17.84,
+   "e": 18.16
+  },
+  {
+   "w": "and",
+   "s": 18.24,
+   "e": 18.4
+  },
+  {
+   "w": "the",
+   "s": 18.44,
+   "e": 18.48
+  },
+  {
+   "w": "ceiling.",
+   "s": 18.56,
+   "e": 19.04
+  },
+  {
+   "w": "If",
+   "s": 19.6,
+   "e": 19.68
+  },
+  {
+   "w": "the",
+   "s": 19.72,
+   "e": 19.76
+  },
+  {
+   "w": "Health",
+   "s": 19.84,
+   "e": 20.08
+  },
+  {
+   "w": "Monitor",
+   "s": 20.16,
+   "e": 20.48
+  },
+  {
+   "w": "ends",
+   "s": 20.64,
+   "e": 20.8
+  },
+  {
+   "w": "a",
+   "s": 20.88,
+   "e": 20.96
+  },
+  {
+   "w": "Job",
+   "s": 21.04,
+   "e": 21.28
+  },
+  {
+   "w": "inside",
+   "s": 21.36,
+   "e": 21.76
+  },
+  {
+   "w": "a",
+   "s": 21.84,
+   "e": 21.88
+  },
+  {
+   "w": "Critical",
+   "s": 21.92,
+   "e": 22.24
+  },
+  {
+   "w": "Section,",
+   "s": 22.32,
+   "e": 23.2
+  },
+  {
+   "w": "the",
+   "s": 23.24,
+   "e": 23.28
+  },
+  {
+   "w": "kernel",
+   "s": 23.36,
+   "e": 23.68
+  },
+  {
+   "w": "releases",
+   "s": 23.76,
+   "e": 24.24
+  },
+  {
+   "w": "the",
+   "s": 24.28,
+   "e": 24.32
+  },
+  {
+   "w": "lock,",
+   "s": 24.4,
+   "e": 24.88
+  },
+  {
+   "w": "and",
+   "s": 24.92,
+   "e": 24.96
+  },
+  {
+   "w": "logs",
+   "s": 25.04,
+   "e": 25.36
+  },
+  {
+   "w": "one",
+   "s": 25.44,
+   "e": 25.52
+  },
+  {
+   "w": "event",
+   "s": 25.6,
+   "e": 25.92
+  },
+  {
+   "w": "with",
+   "s": 26,
+   "e": 26.08
+  },
+  {
+   "w": "the",
+   "s": 26.16,
+   "e": 26.2
+  },
+  {
+   "w": "number",
+   "s": 26.24,
+   "e": 26.48
+  },
+  {
+   "w": "of",
+   "s": 26.56,
+   "e": 26.64
+  },
+  {
+   "w": "Resources",
+   "s": 26.72,
+   "e": 27.2
+  },
+  {
+   "w": "released.",
+   "s": 27.28,
+   "e": 27.84
+  },
+  {
+   "w": "The",
+   "s": 28.32,
+   "e": 28.4
+  },
+  {
+   "w": "data",
+   "s": 28.6,
+   "e": 28.8
+  },
+  {
+   "w": "is",
+   "s": 28.88,
+   "e": 29.04
+  },
+  {
+   "w": "left",
+   "s": 29.12,
+   "e": 29.36
+  },
+  {
+   "w": "as",
+   "s": 29.44,
+   "e": 29.52
+  },
+  {
+   "w": "the",
+   "s": 29.6,
+   "e": 29.68
+  },
+  {
+   "w": "Job",
+   "s": 29.76,
+   "e": 30
+  },
+  {
+   "w": "left",
+   "s": 30.12,
+   "e": 30.24
+  },
+  {
+   "w": "it.",
+   "s": 30.32,
+   "e": 30.72
+  }
+ ]
+}

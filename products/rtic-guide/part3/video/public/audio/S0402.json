@@ -1,0 +1,450 @@
+{
+ "id": "S0402",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "de0ae01524f5cafc",
+ "duration": 32,
+ "cues": {
+  "rule": 2.24,
+  "cold": 9.44,
+  "after": 17.2,
+  "spot": 20.64,
+  "match": 27.44
+ },
+ "gaps": [],
+ "text": "Foo hadn't even started. Spawning a task whose future isn't complete is an error, and spawned-but-not-started counts as not complete. The message comes out before foo's line because nothing at all can run while init does. Init runs with every interrupt disabled, and foo's chance only comes after init returns. And the error isn't saved for later: spawn reports it on the spot, as a result you can check and handle. Here, the program handles it with a match, and prints its message instead of crashing.",
+ "script": "Foo hadn't even started. Spawning a task whose future isn't complete is an error, and spawned-but-not-started counts as not complete. The message comes out before foo's line because nothing at all can run while init does. Init runs with every interrupt disabled, and foo's chance only comes after init returns. And the error isn't saved for later: spawn reports it on the spot, as a result you can check and handle. Here, the program handles it with a match, and prints its message instead of crashing.",
+ "words": [
+  {
+   "w": "Foo",
+   "s": 0,
+   "e": 0.32
+  },
+  {
+   "w": "hadn't",
+   "s": 0.4,
+   "e": 0.64
+  },
+  {
+   "w": "even",
+   "s": 0.72,
+   "e": 0.88
+  },
+  {
+   "w": "started.",
+   "s": 1.04,
+   "e": 1.92
+  },
+  {
+   "w": "Spawning",
+   "s": 2.24,
+   "e": 2.64
+  },
+  {
+   "w": "a",
+   "s": 2.693,
+   "e": 2.747
+  },
+  {
+   "w": "task",
+   "s": 2.8,
+   "e": 3.12
+  },
+  {
+   "w": "whose",
+   "s": 3.24,
+   "e": 3.36
+  },
+  {
+   "w": "future",
+   "s": 3.44,
+   "e": 3.76
+  },
+  {
+   "w": "isn't",
+   "s": 3.84,
+   "e": 4.08
+  },
+  {
+   "w": "complete",
+   "s": 4.16,
+   "e": 4.64
+  },
+  {
+   "w": "is",
+   "s": 4.72,
+   "e": 4.8
+  },
+  {
+   "w": "an",
+   "s": 4.88,
+   "e": 5.04
+  },
+  {
+   "w": "error,",
+   "s": 5.24,
+   "e": 5.76
+  },
+  {
+   "w": "and",
+   "s": 5.84,
+   "e": 5.92
+  },
+  {
+   "w": "spawned-but-not-started",
+   "s": 6,
+   "e": 7.44
+  },
+  {
+   "w": "counts",
+   "s": 7.6,
+   "e": 7.84
+  },
+  {
+   "w": "as",
+   "s": 7.92,
+   "e": 8
+  },
+  {
+   "w": "not",
+   "s": 8.08,
+   "e": 8.24
+  },
+  {
+   "w": "complete.",
+   "s": 8.32,
+   "e": 9.12
+  },
+  {
+   "w": "The",
+   "s": 9.44,
+   "e": 9.48
+  },
+  {
+   "w": "message",
+   "s": 9.52,
+   "e": 9.84
+  },
+  {
+   "w": "comes",
+   "s": 9.92,
+   "e": 10.08
+  },
+  {
+   "w": "out",
+   "s": 10.16,
+   "e": 10.32
+  },
+  {
+   "w": "before",
+   "s": 10.4,
+   "e": 10.72
+  },
+  {
+   "w": "foo's",
+   "s": 10.8,
+   "e": 11.12
+  },
+  {
+   "w": "line",
+   "s": 11.2,
+   "e": 11.52
+  },
+  {
+   "w": "because",
+   "s": 11.6,
+   "e": 11.84
+  },
+  {
+   "w": "nothing",
+   "s": 11.92,
+   "e": 12.16
+  },
+  {
+   "w": "at",
+   "s": 12.24,
+   "e": 12.32
+  },
+  {
+   "w": "all",
+   "s": 12.44,
+   "e": 12.56
+  },
+  {
+   "w": "can",
+   "s": 12.68,
+   "e": 12.8
+  },
+  {
+   "w": "run",
+   "s": 12.92,
+   "e": 13.04
+  },
+  {
+   "w": "while",
+   "s": 13.16,
+   "e": 13.28
+  },
+  {
+   "w": "init",
+   "s": 13.36,
+   "e": 13.68
+  },
+  {
+   "w": "does.",
+   "s": 13.88,
+   "e": 14.36
+  },
+  {
+   "w": "Init",
+   "s": 14.64,
+   "e": 14.88
+  },
+  {
+   "w": "runs",
+   "s": 14.96,
+   "e": 15.2
+  },
+  {
+   "w": "with",
+   "s": 15.28,
+   "e": 15.44
+  },
+  {
+   "w": "every",
+   "s": 15.52,
+   "e": 15.76
+  },
+  {
+   "w": "interrupt",
+   "s": 15.84,
+   "e": 16.24
+  },
+  {
+   "w": "disabled,",
+   "s": 16.56,
+   "e": 17.12
+  },
+  {
+   "w": "and",
+   "s": 17.2,
+   "e": 17.28
+  },
+  {
+   "w": "foo's",
+   "s": 17.36,
+   "e": 17.68
+  },
+  {
+   "w": "chance",
+   "s": 17.72,
+   "e": 18.08
+  },
+  {
+   "w": "only",
+   "s": 18.24,
+   "e": 18.4
+  },
+  {
+   "w": "comes",
+   "s": 18.56,
+   "e": 18.72
+  },
+  {
+   "w": "after",
+   "s": 18.8,
+   "e": 19.04
+  },
+  {
+   "w": "init",
+   "s": 19.12,
+   "e": 19.36
+  },
+  {
+   "w": "returns.",
+   "s": 19.68,
+   "e": 20.32
+  },
+  {
+   "w": "And",
+   "s": 20.64,
+   "e": 20.8
+  },
+  {
+   "w": "the",
+   "s": 20.84,
+   "e": 20.88
+  },
+  {
+   "w": "error",
+   "s": 20.96,
+   "e": 21.2
+  },
+  {
+   "w": "isn't",
+   "s": 21.28,
+   "e": 21.52
+  },
+  {
+   "w": "saved",
+   "s": 21.6,
+   "e": 21.84
+  },
+  {
+   "w": "for",
+   "s": 21.88,
+   "e": 21.92
+  },
+  {
+   "w": "later:",
+   "s": 22,
+   "e": 22.8
+  },
+  {
+   "w": "spawn",
+   "s": 23,
+   "e": 23.2
+  },
+  {
+   "w": "reports",
+   "s": 23.4,
+   "e": 23.6
+  },
+  {
+   "w": "it",
+   "s": 23.68,
+   "e": 23.76
+  },
+  {
+   "w": "on",
+   "s": 23.84,
+   "e": 23.92
+  },
+  {
+   "w": "the",
+   "s": 23.96,
+   "e": 24
+  },
+  {
+   "w": "spot,",
+   "s": 24.08,
+   "e": 24.72
+  },
+  {
+   "w": "as",
+   "s": 24.8,
+   "e": 24.88
+  },
+  {
+   "w": "a",
+   "s": 24.92,
+   "e": 24.96
+  },
+  {
+   "w": "result",
+   "s": 25.2,
+   "e": 25.44
+  },
+  {
+   "w": "you",
+   "s": 25.52,
+   "e": 25.6
+  },
+  {
+   "w": "can",
+   "s": 25.72,
+   "e": 25.84
+  },
+  {
+   "w": "check",
+   "s": 25.96,
+   "e": 26.08
+  },
+  {
+   "w": "and",
+   "s": 26.16,
+   "e": 26.24
+  },
+  {
+   "w": "handle.",
+   "s": 26.44,
+   "e": 27.2
+  },
+  {
+   "w": "Here,",
+   "s": 27.44,
+   "e": 27.707
+  },
+  {
+   "w": "the",
+   "s": 27.733,
+   "e": 27.76
+  },
+  {
+   "w": "program",
+   "s": 27.84,
+   "e": 28.24
+  },
+  {
+   "w": "handles",
+   "s": 28.4,
+   "e": 28.56
+  },
+  {
+   "w": "it",
+   "s": 28.64,
+   "e": 28.72
+  },
+  {
+   "w": "with",
+   "s": 28.8,
+   "e": 28.88
+  },
+  {
+   "w": "a",
+   "s": 28.933,
+   "e": 28.987
+  },
+  {
+   "w": "match,",
+   "s": 29.04,
+   "e": 29.653
+  },
+  {
+   "w": "and",
+   "s": 29.707,
+   "e": 29.76
+  },
+  {
+   "w": "prints",
+   "s": 29.88,
+   "e": 30
+  },
+  {
+   "w": "its",
+   "s": 30.08,
+   "e": 30.16
+  },
+  {
+   "w": "message",
+   "s": 30.24,
+   "e": 30.64
+  },
+  {
+   "w": "instead",
+   "s": 30.72,
+   "e": 31.04
+  },
+  {
+   "w": "of",
+   "s": 31.12,
+   "e": 31.2
+  },
+  {
+   "w": "crashing.",
+   "s": 31.24,
+   "e": 32
+  }
+ ]
+}

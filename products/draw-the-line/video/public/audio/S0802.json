@@ -1,0 +1,634 @@
+{
+ "id": "S0802",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "ef6cc4f9c6336f00",
+ "duration": 43.68,
+ "cues": {
+  "field": 0,
+  "update": 12.12,
+  "passes": 20.84,
+  "margin": 37.28
+ },
+ "gaps": [],
+ "text": "Learn a score, a weighted sum of the inputs, with no threshold, since only the order matters. Whenever a pair comes out in the wrong order, the error grows by how wrong it is. The update is simple: for each wrongly ordered pair, move the weights by the step size, times the first item's features minus the second's. The weight vector becomes a direction, and the items' order along it is the ranking. Here, six movies start with six of the fifteen pairs in the wrong order. After seven passes, none are, and the learned direction lies within two degrees of the hidden one. For confident rankings, ask for a margin: the first item should score at least one more than the second.",
+ "script": "Learn a score, a weighted sum of the inputs, with no threshold, since only the order matters. Whenever a pair comes out in the wrong order, the error grows by how wrong it is. The update is simple: for each wrongly ordered pair, move the weights by the step size, times the first item's features minus the second's. The weight vector becomes a direction, and the items' order along it is the ranking. Here, six movies start with six of the fifteen pairs in the wrong order. After seven passes, none are, and the learned direction lies within two degrees of the hidden one. For confident rankings, ask for a margin: the first item should score at least one more than the second.",
+ "words": [
+  {
+   "w": "Learn",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "a",
+   "s": 0.32,
+   "e": 0.4
+  },
+  {
+   "w": "score,",
+   "s": 0.48,
+   "e": 1.28
+  },
+  {
+   "w": "a",
+   "s": 1.36,
+   "e": 1.4
+  },
+  {
+   "w": "weighted",
+   "s": 1.44,
+   "e": 1.84
+  },
+  {
+   "w": "sum",
+   "s": 2,
+   "e": 2.24
+  },
+  {
+   "w": "of",
+   "s": 2.32,
+   "e": 2.4
+  },
+  {
+   "w": "the",
+   "s": 2.44,
+   "e": 2.48
+  },
+  {
+   "w": "inputs,",
+   "s": 2.56,
+   "e": 3.28
+  },
+  {
+   "w": "with",
+   "s": 3.36,
+   "e": 3.44
+  },
+  {
+   "w": "no",
+   "s": 3.52,
+   "e": 3.68
+  },
+  {
+   "w": "threshold,",
+   "s": 3.76,
+   "e": 4.56
+  },
+  {
+   "w": "since",
+   "s": 4.72,
+   "e": 4.88
+  },
+  {
+   "w": "only",
+   "s": 4.96,
+   "e": 5.12
+  },
+  {
+   "w": "the",
+   "s": 5.2,
+   "e": 5.28
+  },
+  {
+   "w": "order",
+   "s": 5.44,
+   "e": 5.68
+  },
+  {
+   "w": "matters.",
+   "s": 5.76,
+   "e": 6.56
+  },
+  {
+   "w": "Whenever",
+   "s": 6.88,
+   "e": 7.2
+  },
+  {
+   "w": "a",
+   "s": 7.28,
+   "e": 7.44
+  },
+  {
+   "w": "pair",
+   "s": 7.6,
+   "e": 7.76
+  },
+  {
+   "w": "comes",
+   "s": 7.84,
+   "e": 8
+  },
+  {
+   "w": "out",
+   "s": 8.08,
+   "e": 8.24
+  },
+  {
+   "w": "in",
+   "s": 8.28,
+   "e": 8.32
+  },
+  {
+   "w": "the",
+   "s": 8.4,
+   "e": 8.48
+  },
+  {
+   "w": "wrong",
+   "s": 8.6,
+   "e": 8.72
+  },
+  {
+   "w": "order,",
+   "s": 8.8,
+   "e": 9.36
+  },
+  {
+   "w": "the",
+   "s": 9.44,
+   "e": 9.52
+  },
+  {
+   "w": "error",
+   "s": 9.6,
+   "e": 9.84
+  },
+  {
+   "w": "grows",
+   "s": 9.92,
+   "e": 10.24
+  },
+  {
+   "w": "by",
+   "s": 10.32,
+   "e": 10.48
+  },
+  {
+   "w": "how",
+   "s": 10.6,
+   "e": 10.72
+  },
+  {
+   "w": "wrong",
+   "s": 10.8,
+   "e": 10.96
+  },
+  {
+   "w": "it",
+   "s": 11.04,
+   "e": 11.12
+  },
+  {
+   "w": "is.",
+   "s": 11.2,
+   "e": 12.08
+  },
+  {
+   "w": "The",
+   "s": 12.12,
+   "e": 12.16
+  },
+  {
+   "w": "update",
+   "s": 12.24,
+   "e": 12.56
+  },
+  {
+   "w": "is",
+   "s": 12.64,
+   "e": 12.72
+  },
+  {
+   "w": "simple:",
+   "s": 12.92,
+   "e": 13.52
+  },
+  {
+   "w": "for",
+   "s": 13.6,
+   "e": 13.76
+  },
+  {
+   "w": "each",
+   "s": 13.88,
+   "e": 14
+  },
+  {
+   "w": "wrongly",
+   "s": 14.08,
+   "e": 14.4
+  },
+  {
+   "w": "ordered",
+   "s": 14.48,
+   "e": 14.8
+  },
+  {
+   "w": "pair,",
+   "s": 14.96,
+   "e": 15.44
+  },
+  {
+   "w": "move",
+   "s": 15.52,
+   "e": 15.76
+  },
+  {
+   "w": "the",
+   "s": 15.8,
+   "e": 15.84
+  },
+  {
+   "w": "weights",
+   "s": 15.92,
+   "e": 16.24
+  },
+  {
+   "w": "by",
+   "s": 16.28,
+   "e": 16.32
+  },
+  {
+   "w": "the",
+   "s": 16.4,
+   "e": 16.48
+  },
+  {
+   "w": "step",
+   "s": 16.56,
+   "e": 16.8
+  },
+  {
+   "w": "size,",
+   "s": 16.88,
+   "e": 17.52
+  },
+  {
+   "w": "times",
+   "s": 17.68,
+   "e": 17.84
+  },
+  {
+   "w": "the",
+   "s": 17.92,
+   "e": 18
+  },
+  {
+   "w": "first",
+   "s": 18.12,
+   "e": 18.24
+  },
+  {
+   "w": "item's",
+   "s": 18.32,
+   "e": 18.64
+  },
+  {
+   "w": "features",
+   "s": 18.92,
+   "e": 19.2
+  },
+  {
+   "w": "minus",
+   "s": 19.28,
+   "e": 19.6
+  },
+  {
+   "w": "the",
+   "s": 19.64,
+   "e": 19.68
+  },
+  {
+   "w": "second's.",
+   "s": 19.76,
+   "e": 20.8
+  },
+  {
+   "w": "The",
+   "s": 20.84,
+   "e": 20.88
+  },
+  {
+   "w": "weight",
+   "s": 20.96,
+   "e": 21.2
+  },
+  {
+   "w": "vector",
+   "s": 21.4,
+   "e": 21.6
+  },
+  {
+   "w": "becomes",
+   "s": 21.68,
+   "e": 21.92
+  },
+  {
+   "w": "a",
+   "s": 22,
+   "e": 22.08
+  },
+  {
+   "w": "direction,",
+   "s": 22.4,
+   "e": 22.96
+  },
+  {
+   "w": "and",
+   "s": 23,
+   "e": 23.04
+  },
+  {
+   "w": "the",
+   "s": 23.12,
+   "e": 23.2
+  },
+  {
+   "w": "items'",
+   "s": 23.28,
+   "e": 23.64
+  },
+  {
+   "w": "order",
+   "s": 23.68,
+   "e": 23.92
+  },
+  {
+   "w": "along",
+   "s": 24,
+   "e": 24.32
+  },
+  {
+   "w": "it",
+   "s": 24.48,
+   "e": 24.64
+  },
+  {
+   "w": "is",
+   "s": 24.72,
+   "e": 24.8
+  },
+  {
+   "w": "the",
+   "s": 24.84,
+   "e": 24.88
+  },
+  {
+   "w": "ranking.",
+   "s": 24.96,
+   "e": 26.16
+  },
+  {
+   "w": "Here,",
+   "s": 26.44,
+   "e": 26.76
+  },
+  {
+   "w": "six",
+   "s": 26.8,
+   "e": 27.04
+  },
+  {
+   "w": "movies",
+   "s": 27.12,
+   "e": 27.52
+  },
+  {
+   "w": "start",
+   "s": 27.68,
+   "e": 27.84
+  },
+  {
+   "w": "with",
+   "s": 27.96,
+   "e": 28.08
+  },
+  {
+   "w": "six",
+   "s": 28.16,
+   "e": 28.32
+  },
+  {
+   "w": "of",
+   "s": 28.4,
+   "e": 28.48
+  },
+  {
+   "w": "the",
+   "s": 28.56,
+   "e": 28.64
+  },
+  {
+   "w": "fifteen",
+   "s": 28.693,
+   "e": 28.96
+  },
+  {
+   "w": "pairs",
+   "s": 29.12,
+   "e": 29.44
+  },
+  {
+   "w": "in",
+   "s": 29.48,
+   "e": 29.52
+  },
+  {
+   "w": "the",
+   "s": 29.6,
+   "e": 29.68
+  },
+  {
+   "w": "wrong",
+   "s": 29.8,
+   "e": 29.92
+  },
+  {
+   "w": "order.",
+   "s": 30,
+   "e": 30.88
+  },
+  {
+   "w": "After",
+   "s": 31.08,
+   "e": 31.28
+  },
+  {
+   "w": "seven",
+   "s": 31.4,
+   "e": 31.52
+  },
+  {
+   "w": "passes,",
+   "s": 31.6,
+   "e": 32.32
+  },
+  {
+   "w": "none",
+   "s": 32.4,
+   "e": 32.64
+  },
+  {
+   "w": "are,",
+   "s": 32.76,
+   "e": 33.2
+  },
+  {
+   "w": "and",
+   "s": 33.24,
+   "e": 33.28
+  },
+  {
+   "w": "the",
+   "s": 33.36,
+   "e": 33.4
+  },
+  {
+   "w": "learned",
+   "s": 33.44,
+   "e": 33.72
+  },
+  {
+   "w": "direction",
+   "s": 33.76,
+   "e": 34.32
+  },
+  {
+   "w": "lies",
+   "s": 34.48,
+   "e": 34.64
+  },
+  {
+   "w": "within",
+   "s": 34.84,
+   "e": 35.04
+  },
+  {
+   "w": "two",
+   "s": 35.12,
+   "e": 35.2
+  },
+  {
+   "w": "degrees",
+   "s": 35.28,
+   "e": 35.76
+  },
+  {
+   "w": "of",
+   "s": 35.8,
+   "e": 35.84
+  },
+  {
+   "w": "the",
+   "s": 35.88,
+   "e": 35.92
+  },
+  {
+   "w": "hidden",
+   "s": 36,
+   "e": 36.24
+  },
+  {
+   "w": "one.",
+   "s": 36.32,
+   "e": 36.56
+  },
+  {
+   "w": "For",
+   "s": 37.28,
+   "e": 37.44
+  },
+  {
+   "w": "confident",
+   "s": 37.56,
+   "e": 37.92
+  },
+  {
+   "w": "rankings,",
+   "s": 38.04,
+   "e": 38.72
+  },
+  {
+   "w": "ask",
+   "s": 38.8,
+   "e": 38.96
+  },
+  {
+   "w": "for",
+   "s": 39.04,
+   "e": 39.12
+  },
+  {
+   "w": "a",
+   "s": 39.2,
+   "e": 39.24
+  },
+  {
+   "w": "margin:",
+   "s": 39.28,
+   "e": 40.24
+  },
+  {
+   "w": "the",
+   "s": 40.32,
+   "e": 40.4
+  },
+  {
+   "w": "first",
+   "s": 40.52,
+   "e": 40.64
+  },
+  {
+   "w": "item",
+   "s": 40.72,
+   "e": 41.04
+  },
+  {
+   "w": "should",
+   "s": 41.16,
+   "e": 41.28
+  },
+  {
+   "w": "score",
+   "s": 41.36,
+   "e": 41.6
+  },
+  {
+   "w": "at",
+   "s": 41.68,
+   "e": 41.76
+  },
+  {
+   "w": "least",
+   "s": 41.92,
+   "e": 42.08
+  },
+  {
+   "w": "one",
+   "s": 42.16,
+   "e": 42.32
+  },
+  {
+   "w": "more",
+   "s": 42.4,
+   "e": 42.64
+  },
+  {
+   "w": "than",
+   "s": 42.72,
+   "e": 42.8
+  },
+  {
+   "w": "the",
+   "s": 42.88,
+   "e": 42.92
+  },
+  {
+   "w": "second.",
+   "s": 42.96,
+   "e": 43.68
+  }
+ ]
+}

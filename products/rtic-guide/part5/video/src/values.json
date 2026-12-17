@@ -1,0 +1,223 @@
+{
+ "outputs": {
+  "async-channel": [
+   "Sender 1 sending: 1",
+   "Sender 2 sending: 2",
+   "Sender 3 sending: 3",
+   "Receiver got: 1",
+   "Receiver got: 2",
+   "Receiver got: 3"
+  ],
+  "async-channel-done": [
+   "Sender 1 sending: 1",
+   "Sender 1 done",
+   "Sender 2 sending: 2",
+   "Sender 3 sending: 3",
+   "Receiver got: 1",
+   "Sender 2 done",
+   "Receiver got: 2",
+   "Sender 3 done",
+   "Receiver got: 3"
+  ],
+  "async-channel-no-sender": [
+   "Receiver got: Err(NoSender)"
+  ],
+  "async-channel-no-receiver": [
+   "Sender 1 sending: 1 Err(NoReceiver(1))"
+  ],
+  "async-channel-try": [
+   "Sender 1 sending: 1",
+   "Sender 1 try sending: 2 Err(Full(2))"
+  ]
+ },
+ "cap1_before_first_receive": [
+  "Sender 1 sending: 1",
+  "Sender 1 done",
+  "Sender 2 sending: 2",
+  "Sender 3 sending: 3"
+ ],
+ "select": {
+  "short": [
+   "timeout",
+   200
+  ],
+  "long": [
+   "hal",
+   450
+  ]
+ },
+ "loop": [
+  {
+   "n": 0,
+   "instant": 1000,
+   "timeout": 1500,
+   "hal_ms": 350,
+   "result": "ok",
+   "at": 1350
+  },
+  {
+   "n": 1,
+   "instant": 2000,
+   "timeout": 2500,
+   "hal_ms": 450,
+   "result": "ok",
+   "at": 2450
+  },
+  {
+   "n": 2,
+   "instant": 3000,
+   "timeout": 3500,
+   "hal_ms": 550,
+   "result": "timeout",
+   "at": 3500
+  }
+ ],
+ "drift": {
+  "work_ms": 50,
+  "relative": [
+   1000,
+   2050,
+   3100,
+   4150
+  ],
+  "absolute": [
+   1000,
+   2000,
+   3000,
+   4000
+  ],
+  "drift_ms": 150
+ },
+ "timer_queue": {
+  "arrivals": [
+   [
+    1000,
+    "blink"
+   ],
+   [
+    1500,
+    "timeout"
+   ],
+   [
+    1200,
+    "sensor"
+   ]
+  ],
+  "order": [
+   1000,
+   1200,
+   1500
+  ],
+  "compares": [
+   1000,
+   1200,
+   1500
+  ]
+ },
+ "wraps": {
+  "16bit_ms": 65.536,
+  "32bit_min": 71.6,
+  "64bit_years": 584542
+ },
+ "race": {
+  "bits": 16,
+  "true_us": 262150,
+  "overflows_read": 3,
+  "counter_read": 6,
+  "naive_us": 196614,
+  "error_us": 65536,
+  "half_periods_read": 7,
+  "fixed_us": 262150
+ },
+ "copies": {
+  "buffer_bytes": 128,
+  "copies": 2,
+  "bytes_by_value": 256,
+  "pointer_bytes": 4,
+  "bytes_by_pointer": 8
+ },
+ "pool": {
+  "capacity": 512,
+  "block": "u8",
+  "allocs": 2
+ },
+ "listings": 17,
+ "console_blocks": 5,
+ "vo_chars": 12457,
+ "beats": 32,
+ "pauses": 3,
+ "runtime_s": 954,
+ "code": {
+  "s1_init": "...\nconst CAPACITY: usize = 5;\n#[init]\n    fn init(_: init::Context) -> (Shared, Local) {\n        let (s, r) = make_channel!(u32, CAPACITY);\n        receiver::spawn(r).unwrap();\n        sender1::spawn(s.clone()).unwrap();\n        sender2::spawn(s.clone()).unwrap();\n        ...",
+  "s1_sender1": "#[task]\nasync fn sender1(_c: sender1::Context, mut sender: Sender<'static, u32, CAPACITY>)\n{\n    hprintln!(\"Sender 1 sending: 1\");\n    sender.send(1).await.unwrap();\n}",
+  "s1_receiver": "#[task]\nasync fn receiver(_c: receiver::Context, mut receiver: Receiver<'static, u32,\nCAPACITY>) {\n    while let Ok(val) = receiver.recv().await {\n        hprintln!(\"Receiver got: {}\", val);\n        ...\n    }\n}",
+  "s2_capacity": "    const CAPACITY: usize = 1;",
+  "s2_sender1": "    async fn sender1(_c: sender1::Context, mut sender: Sender<'static, u32,\nCAPACITY>) {\n        hprintln!(\"Sender 1 sending: 1\");\n        sender.send(1).await.unwrap();\n        hprintln!(\"Sender 1 done\");\n    }",
+  "s3_init": "    fn init(_: init::Context) -> (Shared, Local) {\n        let (_s, r) = make_channel!(u32, CAPACITY);\n        receiver::spawn(r).unwrap();\n        (Shared {}, Local {})\n    }",
+  "s3_recv": "        hprintln!(\"Receiver got: {:?}\", receiver.recv().await);",
+  "s3b_init": "        let (s, _r) = make_channel!(u32, CAPACITY);\n        sender1::spawn(s.clone()).unwrap();",
+  "s3b_send": "        hprintln!(\"Sender 1 sending: 1 {:?}\", sender.send(1).await);",
+  "s4_sender1": "        hprintln!(\"Sender 1 sending: 1\");\n        sender.send(1).await.unwrap();\n        hprintln!(\"Sender 1 try sending: 2 {:?}\", sender.try_send(2));",
+  "s4_hw_task": "    #[task(binds = GPIOA, local = [sender])]\n    fn hw_task(cx: hw_task::Context) {\n        cx.local.sender.try_send(3).ok();\n    }",
+  "s5_init": "...\n    #[init]\n    fn init(cx: init::Context) -> (Shared, Local) {\n        hprintln!(\"init\");\n        Mono::start(cx.core.SYST, 12_000_000);\n        ...",
+  "s5_foo": "#[task]\nasync fn foo(_cx: foo::Context) {\n    ...\n    Mono::delay(100.millis()).await;\n    ...\n}",
+  "s6_select": "        // Call hal with short relative timeout using `select_biased`\n        select_biased! {\n            v = hal_get(1).fuse() => hprintln!(\"hal returned {}\", v),\n            _ = Mono::delay(200.millis()).fuse() =>  hprintln!(\"timeout\", ), // this will finish first\n        }",
+  "s6_loop": "        // get the current time instance\n        let mut instant = Mono::now();\n        // do this 3 times\n        for n in 0..3 {\n            // absolute point in time without drift\n            instant += 1000.millis();\n            Mono::delay_until(instant).await;\n            // absolute point in time for timeout\n            let timeout = instant + 500.millis();\n            hprintln!(\"now is {:?}, timeout at {:?}\", Mono::now(), timeout);\n            match Mono::timeout_at(timeout, hal_get(n)).await {\n                Ok(v) => hprintln!(\"hal returned {} at time {:?}\", v,\nMono::now()),\n                _ => hprintln!(\"timeout\"),\n            }\n        }",
+  "s8_pool": "        // Declare a pool containing 8-byte memory blocks\n        box_pool!(P: u8);\n        const POOL_CAPACITY: usize = 512;",
+  "s8_init": "            #[init(local = [memory: [BoxBlock<u8>; POOL_CAPACITY] = [BLOCK; POOL_CAPACITY]])]\n            fn init(cx: init::Context) -> (Shared, Local) {\n                for block in cx.local.memory {\n                    // Give the 'static memory to the pool\n                    P.manage(block);\n                }\n                rtic::pend(Interrupt::I2C0);\n                (Shared {}, Local {})\n            }\n            #[task(binds = I2C0, priority = 2)]\n            fn i2c0(_: i2c0::Context) {\n                // Claim 128 u8 blocks\n                let x = P.alloc(128).unwrap();\n                // .. send it to the `foo` task\n                foo::spawn(x).ok().unwrap();\n                // send another 128 u8 blocks to the task `bar`\n                bar::spawn(P.alloc(128).unwrap()).ok().unwrap();\n            }\n            #[task]\n            async fn foo(_: foo::Context, _x: Box<P>) {\n                // explicitly return the block to the pool\n                drop(_x);\n                debug::exit(debug::EXIT_SUCCESS); // Exit QEMU simulator\n            }",
+  "async_channel_rs": "//! examples/async-channel.rs\n#![no_main]\n#![no_std]\n#![deny(warnings)]\n#![deny(unsafe_code)]\n#![deny(missing_docs)]\nuse panic_semihosting as _;\n#[rtic::app(device = lm3s6965, dispatchers = [SSI0])]\nmod app {\n    use cortex_m_semihosting::{debug, hprintln};\n    use rtic_sync::{channel::*, make_channel};\n    #[shared]\n    struct Shared {}\n    #[local]\n    struct Local {}\n    const CAPACITY: usize = 5;\n    #[init]\n    fn init(_: init::Context) -> (Shared, Local) {\n        let (s, r) = make_channel!(u32, CAPACITY);\n        receiver::spawn(r).unwrap();\n        sender1::spawn(s.clone()).unwrap();\n        sender2::spawn(s.clone()).unwrap();\n        sender3::spawn(s).unwrap();\n        (Shared {}, Local {})\n    }\n    #[task]\n    async fn receiver(_c: receiver::Context, mut receiver: Receiver<'static, u32,\nCAPACITY>) {\n        while let Ok(val) = receiver.recv().await {\n            hprintln!(\"Receiver got: {}\", val);\n            if val == 3 {\n                debug::exit(debug::EXIT_SUCCESS); // Exit QEMU simulator\n            }\n        }\n    }\n    #[task]\n    async fn sender1(_c: sender1::Context, mut sender: Sender<'static, u32,\nCAPACITY>) {\n        hprintln!(\"Sender 1 sending: 1\");\n        sender.send(1).await.unwrap();\n    }\n    #[task]\n    async fn sender2(_c: sender2::Context, mut sender: Sender<'static, u32,\nCAPACITY>) {\n        hprintln!(\"Sender 2 sending: 2\");\n        sender.send(2).await.unwrap();\n    }\n    #[task]\n    async fn sender3(_c: sender3::Context, mut sender: Sender<'static, u32,\nCAPACITY>) {\n        hprintln!(\"Sender 3 sending: 3\");\n        sender.send(3).await.unwrap();\n    }\n}"
+ },
+ "console": {
+  "async-channel": [
+   "$ cargo xtask qemu --verbose --example async-channel",
+   "Sender 1 sending: 1",
+   "Sender 2 sending: 2",
+   "Sender 3 sending: 3",
+   "Receiver got: 1",
+   "Receiver got: 2",
+   "Receiver got: 3"
+  ],
+  "async-channel-done": [
+   "$ cargo xtask qemu --verbose --example async-channel-done",
+   "Sender 1 sending: 1",
+   "Sender 1 done",
+   "Sender 2 sending: 2",
+   "Sender 3 sending: 3",
+   "Receiver got: 1",
+   "Sender 2 done",
+   "Receiver got: 2",
+   "Sender 3 done",
+   "Receiver got: 3"
+  ],
+  "async-channel-no-sender": [
+   "$ cargo xtask qemu --verbose --example async-channel-no-sender",
+   "Receiver got: Err(NoSender)"
+  ],
+  "async-channel-no-receiver": [
+   "$ cargo xtask qemu --verbose --example async-channel-no-receiver",
+   "Sender 1 sending: 1 Err(NoReceiver(1))"
+  ],
+  "async-channel-try": [
+   "$ cargo xtask qemu --verbose --example async-channel-try",
+   "Sender 1 sending: 1",
+   "Sender 1 try sending: 2 Err(Full(2))"
+  ]
+ },
+ "exit_line": "debug::exit(debug::EXIT_SUCCESS); // Exit QEMU simulator",
+ "consts": {
+  "capacity_s1": 5,
+  "capacity_s2": 1,
+  "mono_hz": 12000000,
+  "delay_ms": 100,
+  "select_limits": [
+   200,
+   1000
+  ],
+  "period_ms": 1000,
+  "window_ms": 500,
+  "tick_hz": 1000000,
+  "prescaler": 8,
+  "third_wait": 2000,
+  "start_ms": 40
+ }
+}

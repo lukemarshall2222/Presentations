@@ -1,0 +1,703 @@
+{
+ "id": "S0403",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "4488291e6b3ffd5e",
+ "duration": 61.727,
+ "cues": {
+  "set": 0,
+  "hide": 10.16,
+  "inst": 20.4,
+  "question": 25.04,
+  "lists": 34.847,
+  "sets": 39.207,
+  "owner": 44.127,
+  "nest": 48.98
+ },
+ "gaps": [
+  {
+   "at": 30.851,
+   "d": 3.997
+  }
+ ],
+ "text": "Data Set a, equals make set of a list of a, defines a new type constructor, Set, and a value constructor, make set. If a module exports Set but hides make set, nobody outside can see the representation. That is how Haskell defines abstract data types. Two sets are equal if every member of each is a member of the other. As lists, is one, two equal to two, one, one? And as sets? As lists: false. Order and length matter. As sets: true. Every member of each is a member of the other. The set's owner, not the representation, decides what equal means. And because set equality uses member, which uses overloaded equality, it works on sets of integers, sets of lists, even sets of sets. Neither Standard ML nor Miranda can do this.",
+ "script": "Data Set a, equals make set of a list of a, defines a new type constructor, Set, and a value constructor, make set. If a module exports Set but hides make set, nobody outside can see the representation. That is how Haskell defines abstract data types. Two sets are equal if every member of each is a member of the other. As lists, is one, two equal to two, one, one? And as sets? As lists: false. Order and length matter. As sets: true. Every member of each is a member of the other. The set's owner, not the representation, decides what equal means. And because set equality uses member, which uses overloaded equality, it works on sets of integers, sets of lists, even sets of sets. Neither Standard ML nor Miranda can do this.",
+ "words": [
+  {
+   "w": "Data",
+   "s": 0,
+   "e": 0.28
+  },
+  {
+   "w": "Set",
+   "s": 0.32,
+   "e": 0.56
+  },
+  {
+   "w": "a,",
+   "s": 0.64,
+   "e": 1.04
+  },
+  {
+   "w": "equals",
+   "s": 1.12,
+   "e": 1.92
+  },
+  {
+   "w": "make",
+   "s": 2,
+   "e": 2.66
+  },
+  {
+   "w": "set",
+   "s": 2.72,
+   "e": 2.96
+  },
+  {
+   "w": "of",
+   "s": 3.04,
+   "e": 3.16
+  },
+  {
+   "w": "a",
+   "s": 3.2,
+   "e": 3.28
+  },
+  {
+   "w": "list",
+   "s": 3.32,
+   "e": 3.6
+  },
+  {
+   "w": "of",
+   "s": 3.68,
+   "e": 3.74
+  },
+  {
+   "w": "a,",
+   "s": 3.76,
+   "e": 4.08
+  },
+  {
+   "w": "defines",
+   "s": 4.36,
+   "e": 4.983
+  },
+  {
+   "w": "a",
+   "s": 5.04,
+   "e": 5.12
+  },
+  {
+   "w": "new",
+   "s": 5.2,
+   "e": 5.36
+  },
+  {
+   "w": "type",
+   "s": 5.52,
+   "e": 5.68
+  },
+  {
+   "w": "constructor,",
+   "s": 5.76,
+   "e": 6.64
+  },
+  {
+   "w": "Set,",
+   "s": 6.72,
+   "e": 7.36
+  },
+  {
+   "w": "and",
+   "s": 7.4,
+   "e": 7.44
+  },
+  {
+   "w": "a",
+   "s": 7.52,
+   "e": 7.6
+  },
+  {
+   "w": "value",
+   "s": 7.68,
+   "e": 7.92
+  },
+  {
+   "w": "constructor,",
+   "s": 8,
+   "e": 8.88
+  },
+  {
+   "w": "make",
+   "s": 8.96,
+   "e": 9.12
+  },
+  {
+   "w": "set.",
+   "s": 9.2,
+   "e": 9.6
+  },
+  {
+   "w": "If",
+   "s": 10.16,
+   "e": 10.24
+  },
+  {
+   "w": "a",
+   "s": 10.28,
+   "e": 10.32
+  },
+  {
+   "w": "module",
+   "s": 10.4,
+   "e": 10.72
+  },
+  {
+   "w": "exports",
+   "s": 10.8,
+   "e": 11.36
+  },
+  {
+   "w": "Set",
+   "s": 11.44,
+   "e": 11.76
+  },
+  {
+   "w": "but",
+   "s": 11.92,
+   "e": 12
+  },
+  {
+   "w": "hides",
+   "s": 12.16,
+   "e": 12.56
+  },
+  {
+   "w": "make",
+   "s": 12.64,
+   "e": 12.88
+  },
+  {
+   "w": "set,",
+   "s": 13,
+   "e": 13.6
+  },
+  {
+   "w": "nobody",
+   "s": 13.68,
+   "e": 14
+  },
+  {
+   "w": "outside",
+   "s": 14.08,
+   "e": 14.56
+  },
+  {
+   "w": "can",
+   "s": 14.64,
+   "e": 14.72
+  },
+  {
+   "w": "see",
+   "s": 14.88,
+   "e": 15.04
+  },
+  {
+   "w": "the",
+   "s": 15.08,
+   "e": 15.12
+  },
+  {
+   "w": "representation.",
+   "s": 15.52,
+   "e": 16
+  },
+  {
+   "w": "That",
+   "s": 16.64,
+   "e": 16.8
+  },
+  {
+   "w": "is",
+   "s": 16.88,
+   "e": 16.96
+  },
+  {
+   "w": "how",
+   "s": 17.04,
+   "e": 17.12
+  },
+  {
+   "w": "Haskell",
+   "s": 17.2,
+   "e": 17.6
+  },
+  {
+   "w": "defines",
+   "s": 17.84,
+   "e": 18.08
+  },
+  {
+   "w": "abstract",
+   "s": 18.16,
+   "e": 18.64
+  },
+  {
+   "w": "data",
+   "s": 18.72,
+   "e": 18.96
+  },
+  {
+   "w": "types.",
+   "s": 19.04,
+   "e": 19.92
+  },
+  {
+   "w": "Two",
+   "s": 20.4,
+   "e": 20.56
+  },
+  {
+   "w": "sets",
+   "s": 20.64,
+   "e": 20.88
+  },
+  {
+   "w": "are",
+   "s": 20.96,
+   "e": 21.04
+  },
+  {
+   "w": "equal",
+   "s": 21.12,
+   "e": 21.52
+  },
+  {
+   "w": "if",
+   "s": 21.68,
+   "e": 21.92
+  },
+  {
+   "w": "every",
+   "s": 22.04,
+   "e": 22.16
+  },
+  {
+   "w": "member",
+   "s": 22.24,
+   "e": 22.48
+  },
+  {
+   "w": "of",
+   "s": 22.56,
+   "e": 22.64
+  },
+  {
+   "w": "each",
+   "s": 22.72,
+   "e": 23.04
+  },
+  {
+   "w": "is",
+   "s": 23.2,
+   "e": 23.28
+  },
+  {
+   "w": "a",
+   "s": 23.36,
+   "e": 23.4
+  },
+  {
+   "w": "member",
+   "s": 23.44,
+   "e": 23.68
+  },
+  {
+   "w": "of",
+   "s": 23.76,
+   "e": 23.84
+  },
+  {
+   "w": "the",
+   "s": 23.88,
+   "e": 23.92
+  },
+  {
+   "w": "other.",
+   "s": 24,
+   "e": 24.32
+  },
+  {
+   "w": "As",
+   "s": 25.04,
+   "e": 25.2
+  },
+  {
+   "w": "lists,",
+   "s": 25.28,
+   "e": 25.84
+  },
+  {
+   "w": "is",
+   "s": 26.16,
+   "e": 26.4
+  },
+  {
+   "w": "one,",
+   "s": 26.64,
+   "e": 26.96
+  },
+  {
+   "w": "two",
+   "s": 27.04,
+   "e": 27.36
+  },
+  {
+   "w": "equal",
+   "s": 27.52,
+   "e": 27.76
+  },
+  {
+   "w": "to",
+   "s": 27.84,
+   "e": 27.92
+  },
+  {
+   "w": "two,",
+   "s": 28.08,
+   "e": 28.48
+  },
+  {
+   "w": "one,",
+   "s": 28.6,
+   "e": 28.8
+  },
+  {
+   "w": "one?",
+   "s": 28.92,
+   "e": 29.12
+  },
+  {
+   "w": "And",
+   "s": 29.68,
+   "e": 29.92
+  },
+  {
+   "w": "as",
+   "s": 30,
+   "e": 30.16
+  },
+  {
+   "w": "sets?",
+   "s": 30.36,
+   "e": 30.8
+  },
+  {
+   "w": "As",
+   "s": 34.847,
+   "e": 35.087
+  },
+  {
+   "w": "lists:",
+   "s": 35.327,
+   "e": 36.047
+  },
+  {
+   "w": "false.",
+   "s": 36.287,
+   "e": 37.007
+  },
+  {
+   "w": "Order",
+   "s": 37.207,
+   "e": 37.407
+  },
+  {
+   "w": "and",
+   "s": 37.487,
+   "e": 37.567
+  },
+  {
+   "w": "length",
+   "s": 37.647,
+   "e": 38.047
+  },
+  {
+   "w": "matter.",
+   "s": 38.127,
+   "e": 39.087
+  },
+  {
+   "w": "As",
+   "s": 39.207,
+   "e": 39.327
+  },
+  {
+   "w": "sets:",
+   "s": 39.567,
+   "e": 40.207
+  },
+  {
+   "w": "true.",
+   "s": 40.407,
+   "e": 41.087
+  },
+  {
+   "w": "Every",
+   "s": 41.167,
+   "e": 41.407
+  },
+  {
+   "w": "member",
+   "s": 41.567,
+   "e": 41.727
+  },
+  {
+   "w": "of",
+   "s": 41.807,
+   "e": 41.887
+  },
+  {
+   "w": "each",
+   "s": 41.967,
+   "e": 42.287
+  },
+  {
+   "w": "is",
+   "s": 42.367,
+   "e": 42.447
+  },
+  {
+   "w": "a",
+   "s": 42.487,
+   "e": 42.527
+  },
+  {
+   "w": "member",
+   "s": 42.607,
+   "e": 42.847
+  },
+  {
+   "w": "of",
+   "s": 42.927,
+   "e": 43.007
+  },
+  {
+   "w": "the",
+   "s": 43.087,
+   "e": 43.167
+  },
+  {
+   "w": "other.",
+   "s": 43.327,
+   "e": 44.047
+  },
+  {
+   "w": "The",
+   "s": 44.127,
+   "e": 44.207
+  },
+  {
+   "w": "set's",
+   "s": 44.287,
+   "e": 44.527
+  },
+  {
+   "w": "owner,",
+   "s": 44.607,
+   "e": 45.207
+  },
+  {
+   "w": "not",
+   "s": 45.247,
+   "e": 45.407
+  },
+  {
+   "w": "the",
+   "s": 45.447,
+   "e": 45.487
+  },
+  {
+   "w": "representation,",
+   "s": 45.567,
+   "e": 46.847
+  },
+  {
+   "w": "decides",
+   "s": 46.927,
+   "e": 47.247
+  },
+  {
+   "w": "what",
+   "s": 47.367,
+   "e": 47.487
+  },
+  {
+   "w": "equal",
+   "s": 47.567,
+   "e": 47.967
+  },
+  {
+   "w": "means.",
+   "s": 48.047,
+   "e": 48.954
+  },
+  {
+   "w": "And",
+   "s": 48.98,
+   "e": 49.007
+  },
+  {
+   "w": "because",
+   "s": 49.087,
+   "e": 49.407
+  },
+  {
+   "w": "set",
+   "s": 49.487,
+   "e": 49.647
+  },
+  {
+   "w": "equality",
+   "s": 49.927,
+   "e": 50.207
+  },
+  {
+   "w": "uses",
+   "s": 50.287,
+   "e": 50.607
+  },
+  {
+   "w": "member,",
+   "s": 50.687,
+   "e": 51.38
+  },
+  {
+   "w": "which",
+   "s": 51.434,
+   "e": 51.487
+  },
+  {
+   "w": "uses",
+   "s": 51.567,
+   "e": 51.887
+  },
+  {
+   "w": "overloaded",
+   "s": 51.967,
+   "e": 52.447
+  },
+  {
+   "w": "equality,",
+   "s": 52.967,
+   "e": 53.527
+  },
+  {
+   "w": "it",
+   "s": 53.567,
+   "e": 53.647
+  },
+  {
+   "w": "works",
+   "s": 53.727,
+   "e": 53.967
+  },
+  {
+   "w": "on",
+   "s": 54.047,
+   "e": 54.207
+  },
+  {
+   "w": "sets",
+   "s": 54.327,
+   "e": 54.447
+  },
+  {
+   "w": "of",
+   "s": 54.527,
+   "e": 54.607
+  },
+  {
+   "w": "integers,",
+   "s": 54.687,
+   "e": 55.487
+  },
+  {
+   "w": "sets",
+   "s": 55.567,
+   "e": 55.647
+  },
+  {
+   "w": "of",
+   "s": 55.727,
+   "e": 55.807
+  },
+  {
+   "w": "lists,",
+   "s": 56.167,
+   "e": 56.66
+  },
+  {
+   "w": "even",
+   "s": 56.794,
+   "e": 56.927
+  },
+  {
+   "w": "sets",
+   "s": 57.047,
+   "e": 57.167
+  },
+  {
+   "w": "of",
+   "s": 57.247,
+   "e": 57.407
+  },
+  {
+   "w": "sets.",
+   "s": 57.887,
+   "e": 58.407
+  },
+  {
+   "w": "Neither",
+   "s": 58.447,
+   "e": 58.687
+  },
+  {
+   "w": "Standard",
+   "s": 58.847,
+   "e": 59.167
+  },
+  {
+   "w": "ML",
+   "s": 59.327,
+   "e": 59.727
+  },
+  {
+   "w": "nor",
+   "s": 59.807,
+   "e": 59.967
+  },
+  {
+   "w": "Miranda",
+   "s": 60.047,
+   "e": 60.607
+  },
+  {
+   "w": "can",
+   "s": 60.687,
+   "e": 60.767
+  },
+  {
+   "w": "do",
+   "s": 60.847,
+   "e": 61.007
+  },
+  {
+   "w": "this.",
+   "s": 61.087,
+   "e": 61.727
+  }
+ ]
+}

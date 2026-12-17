@@ -1,0 +1,751 @@
+{
+ "id": "S0602",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "70912fa38b923429",
+ "duration": 57.84,
+ "cues": {
+  "endjob": 2.72,
+  "restart": 16.64,
+  "stop": 28.4,
+  "safe": 34,
+  "rec": 41.84,
+  "rac": 49.2
+ },
+ "gaps": [],
+ "text": "The responses form a closed set. End the Job: it is ended on the spot, and the Task's next Release follows the normal schedule. If the Job held a Resource, this escalates to a Partition restart, so no other Job sees half-updated data. Restart the Partition: every Job of it is ended, its RAM is re-initialised, its message roles are reset, and its peers are told. Releases resume at the next grid points. Stop the Partition: like a restart, then no further Release until reset. Safe state: the whole system enters its declared safe state. This is always the answer to a fault in the kernel itself. Record only: the event is logged and the Job continues. That is allowed for deadline misses only. Record and continue: the overrun is logged once and the Job completes. That is allowed only for overruns in the highest-criticality Partition.",
+ "script": "The responses form a closed set. End the Job: it is ended on the spot, and the Task's next Release follows the normal schedule. If the Job held a Resource, this escalates to a Partition restart, so no other Job sees half-updated data. Restart the Partition: every Job of it is ended, its RAM is re-initialised, its message roles are reset, and its peers are told. Releases resume at the next grid points. Stop the Partition: like a restart, then no further Release until reset. Safe state: the whole system enters its declared safe state. This is always the answer to a fault in the kernel itself. Record only: the event is logged and the Job continues. That is allowed for deadline misses only. Record and continue: the overrun is logged once and the Job completes. That is allowed only for overruns in the highest-criticality Partition.",
+ "words": [
+  {
+   "w": "The",
+   "s": 0,
+   "e": 0.08
+  },
+  {
+   "w": "responses",
+   "s": 0.4,
+   "e": 0.72
+  },
+  {
+   "w": "form",
+   "s": 0.88,
+   "e": 1.04
+  },
+  {
+   "w": "a",
+   "s": 1.12,
+   "e": 1.2
+  },
+  {
+   "w": "closed",
+   "s": 1.28,
+   "e": 1.68
+  },
+  {
+   "w": "set.",
+   "s": 1.76,
+   "e": 2.4
+  },
+  {
+   "w": "End",
+   "s": 2.72,
+   "e": 2.96
+  },
+  {
+   "w": "the",
+   "s": 3.04,
+   "e": 3.12
+  },
+  {
+   "w": "Job:",
+   "s": 3.2,
+   "e": 3.6
+  },
+  {
+   "w": "it",
+   "s": 4.08,
+   "e": 4.16
+  },
+  {
+   "w": "is",
+   "s": 4.24,
+   "e": 4.32
+  },
+  {
+   "w": "ended",
+   "s": 4.4,
+   "e": 4.72
+  },
+  {
+   "w": "on",
+   "s": 4.8,
+   "e": 4.88
+  },
+  {
+   "w": "the",
+   "s": 4.96,
+   "e": 5.04
+  },
+  {
+   "w": "spot,",
+   "s": 5.12,
+   "e": 5.76
+  },
+  {
+   "w": "and",
+   "s": 5.8,
+   "e": 5.84
+  },
+  {
+   "w": "the",
+   "s": 5.92,
+   "e": 5.96
+  },
+  {
+   "w": "Task's",
+   "s": 6,
+   "e": 6.48
+  },
+  {
+   "w": "next",
+   "s": 6.56,
+   "e": 6.8
+  },
+  {
+   "w": "Release",
+   "s": 7,
+   "e": 7.2
+  },
+  {
+   "w": "follows",
+   "s": 7.28,
+   "e": 7.6
+  },
+  {
+   "w": "the",
+   "s": 7.64,
+   "e": 7.68
+  },
+  {
+   "w": "normal",
+   "s": 7.76,
+   "e": 8
+  },
+  {
+   "w": "schedule.",
+   "s": 8.08,
+   "e": 8.88
+  },
+  {
+   "w": "If",
+   "s": 9.2,
+   "e": 9.36
+  },
+  {
+   "w": "the",
+   "s": 9.4,
+   "e": 9.44
+  },
+  {
+   "w": "Job",
+   "s": 9.52,
+   "e": 9.76
+  },
+  {
+   "w": "held",
+   "s": 9.84,
+   "e": 10
+  },
+  {
+   "w": "a",
+   "s": 10.04,
+   "e": 10.08
+  },
+  {
+   "w": "Resource,",
+   "s": 10.16,
+   "e": 10.96
+  },
+  {
+   "w": "this",
+   "s": 11.08,
+   "e": 11.2
+  },
+  {
+   "w": "escalates",
+   "s": 11.36,
+   "e": 11.76
+  },
+  {
+   "w": "to",
+   "s": 11.8,
+   "e": 11.84
+  },
+  {
+   "w": "a",
+   "s": 11.92,
+   "e": 12
+  },
+  {
+   "w": "Partition",
+   "s": 12.28,
+   "e": 12.56
+  },
+  {
+   "w": "restart,",
+   "s": 12.64,
+   "e": 13.36
+  },
+  {
+   "w": "so",
+   "s": 13.48,
+   "e": 13.6
+  },
+  {
+   "w": "no",
+   "s": 13.68,
+   "e": 13.76
+  },
+  {
+   "w": "other",
+   "s": 13.88,
+   "e": 14
+  },
+  {
+   "w": "Job",
+   "s": 14.16,
+   "e": 14.32
+  },
+  {
+   "w": "sees",
+   "s": 14.4,
+   "e": 14.64
+  },
+  {
+   "w": "half-updated",
+   "s": 14.72,
+   "e": 15.44
+  },
+  {
+   "w": "data.",
+   "s": 15.52,
+   "e": 16.28
+  },
+  {
+   "w": "Restart",
+   "s": 16.64,
+   "e": 17.12
+  },
+  {
+   "w": "the",
+   "s": 17.16,
+   "e": 17.2
+  },
+  {
+   "w": "Partition:",
+   "s": 17.28,
+   "e": 18.4
+  },
+  {
+   "w": "every",
+   "s": 18.48,
+   "e": 18.72
+  },
+  {
+   "w": "Job",
+   "s": 18.8,
+   "e": 18.96
+  },
+  {
+   "w": "of",
+   "s": 19.04,
+   "e": 19.08
+  },
+  {
+   "w": "it",
+   "s": 19.12,
+   "e": 19.2
+  },
+  {
+   "w": "is",
+   "s": 19.28,
+   "e": 19.36
+  },
+  {
+   "w": "ended,",
+   "s": 19.44,
+   "e": 20.08
+  },
+  {
+   "w": "its",
+   "s": 20.2,
+   "e": 20.32
+  },
+  {
+   "w": "RAM",
+   "s": 20.48,
+   "e": 20.64
+  },
+  {
+   "w": "is",
+   "s": 20.72,
+   "e": 20.8
+  },
+  {
+   "w": "re-initialised,",
+   "s": 20.88,
+   "e": 21.84
+  },
+  {
+   "w": "its",
+   "s": 21.92,
+   "e": 22.08
+  },
+  {
+   "w": "message",
+   "s": 22.16,
+   "e": 22.48
+  },
+  {
+   "w": "roles",
+   "s": 22.6,
+   "e": 22.72
+  },
+  {
+   "w": "are",
+   "s": 22.8,
+   "e": 22.88
+  },
+  {
+   "w": "reset,",
+   "s": 23.12,
+   "e": 23.6
+  },
+  {
+   "w": "and",
+   "s": 23.68,
+   "e": 23.76
+  },
+  {
+   "w": "its",
+   "s": 23.84,
+   "e": 23.92
+  },
+  {
+   "w": "peers",
+   "s": 24,
+   "e": 24.32
+  },
+  {
+   "w": "are",
+   "s": 24.4,
+   "e": 24.48
+  },
+  {
+   "w": "told.",
+   "s": 24.52,
+   "e": 24.96
+  },
+  {
+   "w": "Releases",
+   "s": 25.44,
+   "e": 25.92
+  },
+  {
+   "w": "resume",
+   "s": 26.16,
+   "e": 26.4
+  },
+  {
+   "w": "at",
+   "s": 26.44,
+   "e": 26.48
+  },
+  {
+   "w": "the",
+   "s": 26.56,
+   "e": 26.6
+  },
+  {
+   "w": "next",
+   "s": 26.64,
+   "e": 26.88
+  },
+  {
+   "w": "grid",
+   "s": 26.96,
+   "e": 27.2
+  },
+  {
+   "w": "points.",
+   "s": 27.28,
+   "e": 27.68
+  },
+  {
+   "w": "Stop",
+   "s": 28.4,
+   "e": 28.64
+  },
+  {
+   "w": "the",
+   "s": 28.72,
+   "e": 28.8
+  },
+  {
+   "w": "Partition:",
+   "s": 28.88,
+   "e": 29.92
+  },
+  {
+   "w": "like",
+   "s": 30,
+   "e": 30.16
+  },
+  {
+   "w": "a",
+   "s": 30.2,
+   "e": 30.24
+  },
+  {
+   "w": "restart,",
+   "s": 30.52,
+   "e": 31.04
+  },
+  {
+   "w": "then",
+   "s": 31.16,
+   "e": 31.28
+  },
+  {
+   "w": "no",
+   "s": 31.36,
+   "e": 31.52
+  },
+  {
+   "w": "further",
+   "s": 31.6,
+   "e": 31.84
+  },
+  {
+   "w": "Release",
+   "s": 31.92,
+   "e": 32.32
+  },
+  {
+   "w": "until",
+   "s": 32.4,
+   "e": 32.64
+  },
+  {
+   "w": "reset.",
+   "s": 32.72,
+   "e": 33.28
+  },
+  {
+   "w": "Safe",
+   "s": 34,
+   "e": 34.24
+  },
+  {
+   "w": "state:",
+   "s": 34.32,
+   "e": 35.12
+  },
+  {
+   "w": "the",
+   "s": 35.2,
+   "e": 35.28
+  },
+  {
+   "w": "whole",
+   "s": 35.36,
+   "e": 35.44
+  },
+  {
+   "w": "system",
+   "s": 35.6,
+   "e": 35.92
+  },
+  {
+   "w": "enters",
+   "s": 36,
+   "e": 36.32
+  },
+  {
+   "w": "its",
+   "s": 36.4,
+   "e": 36.48
+  },
+  {
+   "w": "declared",
+   "s": 36.56,
+   "e": 37.12
+  },
+  {
+   "w": "safe",
+   "s": 37.2,
+   "e": 37.44
+  },
+  {
+   "w": "state.",
+   "s": 37.52,
+   "e": 38.04
+  },
+  {
+   "w": "This",
+   "s": 38.24,
+   "e": 38.4
+  },
+  {
+   "w": "is",
+   "s": 38.48,
+   "e": 38.56
+  },
+  {
+   "w": "always",
+   "s": 38.64,
+   "e": 38.96
+  },
+  {
+   "w": "the",
+   "s": 39.04,
+   "e": 39.12
+  },
+  {
+   "w": "answer",
+   "s": 39.2,
+   "e": 39.44
+  },
+  {
+   "w": "to",
+   "s": 39.52,
+   "e": 39.6
+  },
+  {
+   "w": "a",
+   "s": 39.68,
+   "e": 39.76
+  },
+  {
+   "w": "fault",
+   "s": 39.92,
+   "e": 40.08
+  },
+  {
+   "w": "in",
+   "s": 40.12,
+   "e": 40.16
+  },
+  {
+   "w": "the",
+   "s": 40.2,
+   "e": 40.24
+  },
+  {
+   "w": "kernel",
+   "s": 40.32,
+   "e": 40.56
+  },
+  {
+   "w": "itself.",
+   "s": 40.64,
+   "e": 41.52
+  },
+  {
+   "w": "Record",
+   "s": 41.84,
+   "e": 42.32
+  },
+  {
+   "w": "only:",
+   "s": 42.4,
+   "e": 43.28
+  },
+  {
+   "w": "the",
+   "s": 43.36,
+   "e": 43.4
+  },
+  {
+   "w": "event",
+   "s": 43.44,
+   "e": 43.68
+  },
+  {
+   "w": "is",
+   "s": 43.76,
+   "e": 43.84
+  },
+  {
+   "w": "logged",
+   "s": 43.92,
+   "e": 44.32
+  },
+  {
+   "w": "and",
+   "s": 44.4,
+   "e": 44.48
+  },
+  {
+   "w": "the",
+   "s": 44.52,
+   "e": 44.56
+  },
+  {
+   "w": "Job",
+   "s": 44.64,
+   "e": 44.88
+  },
+  {
+   "w": "continues.",
+   "s": 44.96,
+   "e": 45.8
+  },
+  {
+   "w": "That",
+   "s": 46,
+   "e": 46.16
+  },
+  {
+   "w": "is",
+   "s": 46.24,
+   "e": 46.32
+  },
+  {
+   "w": "allowed",
+   "s": 46.48,
+   "e": 46.64
+  },
+  {
+   "w": "for",
+   "s": 46.72,
+   "e": 46.8
+  },
+  {
+   "w": "deadline",
+   "s": 46.88,
+   "e": 47.28
+  },
+  {
+   "w": "misses",
+   "s": 47.36,
+   "e": 47.68
+  },
+  {
+   "w": "only.",
+   "s": 47.76,
+   "e": 48.68
+  },
+  {
+   "w": "Record",
+   "s": 49.2,
+   "e": 49.36
+  },
+  {
+   "w": "and",
+   "s": 49.44,
+   "e": 49.52
+  },
+  {
+   "w": "continue:",
+   "s": 50.08,
+   "e": 50.64
+  },
+  {
+   "w": "the",
+   "s": 50.72,
+   "e": 50.8
+  },
+  {
+   "w": "overrun",
+   "s": 51.04,
+   "e": 51.28
+  },
+  {
+   "w": "is",
+   "s": 51.36,
+   "e": 51.44
+  },
+  {
+   "w": "logged",
+   "s": 51.68,
+   "e": 51.76
+  },
+  {
+   "w": "once",
+   "s": 52.08,
+   "e": 52.16
+  },
+  {
+   "w": "and",
+   "s": 52.24,
+   "e": 52.32
+  },
+  {
+   "w": "the",
+   "s": 52.36,
+   "e": 52.4
+  },
+  {
+   "w": "Job",
+   "s": 52.64,
+   "e": 52.72
+  },
+  {
+   "w": "completes.",
+   "s": 52.88,
+   "e": 53.76
+  },
+  {
+   "w": "That",
+   "s": 53.84,
+   "e": 53.92
+  },
+  {
+   "w": "is",
+   "s": 54,
+   "e": 54.08
+  },
+  {
+   "w": "allowed",
+   "s": 54.4,
+   "e": 54.48
+  },
+  {
+   "w": "only",
+   "s": 54.72,
+   "e": 54.8
+  },
+  {
+   "w": "for",
+   "s": 54.88,
+   "e": 54.96
+  },
+  {
+   "w": "overruns",
+   "s": 55.2,
+   "e": 55.52
+  },
+  {
+   "w": "in",
+   "s": 55.6,
+   "e": 55.68
+  },
+  {
+   "w": "the",
+   "s": 55.76,
+   "e": 55.84
+  },
+  {
+   "w": "highest-criticality",
+   "s": 56.16,
+   "e": 56.96
+  },
+  {
+   "w": "Partition.",
+   "s": 57.52,
+   "e": 57.84
+  }
+ ]
+}

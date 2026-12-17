@@ -1,0 +1,506 @@
+{
+ "id": "S0201",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "38cfe2d12ee5a477",
+ "duration": 35.68,
+ "cues": {
+  "q": 0,
+  "code": 7.92,
+  "own": 12.24,
+  "inside": 17.28,
+  "out": 24.96,
+  "fixed": 28.64
+ },
+ "gaps": [],
+ "text": "A protected object's own data can't be pinned to a hardware address. So how do you share a device register safely? You declare it as an ordinary variable, outside the protected type, and give one protected object sole ownership of it, with the protects property. From then on it behaves exactly as if it were inside: only that object's body can see it, and only through its lock. Everyone else sees the object, never the variable. Keep data inside the type when you can. Use protects when you can't, as with a register at a fixed address.",
+ "script": "A protected object's own data can't be pinned to a hardware address. So how do you share a device register safely? You declare it as an ordinary variable, outside the protected type, and give one protected object sole ownership of it, with the protects property. From then on it behaves exactly as if it were inside: only that object's body can see it, and only through its lock. Everyone else sees the object, never the variable. Keep data inside the type when you can. Use protects when you can't, as with a register at a fixed address.",
+ "words": [
+  {
+   "w": "A",
+   "s": 0,
+   "e": 0.08
+  },
+  {
+   "w": "protected",
+   "s": 0.16,
+   "e": 0.56
+  },
+  {
+   "w": "object's",
+   "s": 0.72,
+   "e": 1.2
+  },
+  {
+   "w": "own",
+   "s": 1.32,
+   "e": 1.44
+  },
+  {
+   "w": "data",
+   "s": 1.52,
+   "e": 1.92
+  },
+  {
+   "w": "can't",
+   "s": 2,
+   "e": 2.24
+  },
+  {
+   "w": "be",
+   "s": 2.32,
+   "e": 2.48
+  },
+  {
+   "w": "pinned",
+   "s": 2.52,
+   "e": 2.8
+  },
+  {
+   "w": "to",
+   "s": 2.84,
+   "e": 2.88
+  },
+  {
+   "w": "a",
+   "s": 2.96,
+   "e": 3.04
+  },
+  {
+   "w": "hardware",
+   "s": 3.24,
+   "e": 3.44
+  },
+  {
+   "w": "address.",
+   "s": 3.52,
+   "e": 4.28
+  },
+  {
+   "w": "So",
+   "s": 4.56,
+   "e": 4.72
+  },
+  {
+   "w": "how",
+   "s": 4.96,
+   "e": 5.12
+  },
+  {
+   "w": "do",
+   "s": 5.16,
+   "e": 5.2
+  },
+  {
+   "w": "you",
+   "s": 5.28,
+   "e": 5.44
+  },
+  {
+   "w": "share",
+   "s": 5.56,
+   "e": 5.68
+  },
+  {
+   "w": "a",
+   "s": 5.72,
+   "e": 5.76
+  },
+  {
+   "w": "device",
+   "s": 5.96,
+   "e": 6.16
+  },
+  {
+   "w": "register",
+   "s": 6.24,
+   "e": 6.72
+  },
+  {
+   "w": "safely?",
+   "s": 6.76,
+   "e": 7.6
+  },
+  {
+   "w": "You",
+   "s": 7.92,
+   "e": 8
+  },
+  {
+   "w": "declare",
+   "s": 8.2,
+   "e": 8.4
+  },
+  {
+   "w": "it",
+   "s": 8.48,
+   "e": 8.56
+  },
+  {
+   "w": "as",
+   "s": 8.64,
+   "e": 8.72
+  },
+  {
+   "w": "an",
+   "s": 8.84,
+   "e": 8.96
+  },
+  {
+   "w": "ordinary",
+   "s": 9.04,
+   "e": 9.44
+  },
+  {
+   "w": "variable,",
+   "s": 9.52,
+   "e": 10.32
+  },
+  {
+   "w": "outside",
+   "s": 10.6,
+   "e": 10.88
+  },
+  {
+   "w": "the",
+   "s": 10.96,
+   "e": 11
+  },
+  {
+   "w": "protected",
+   "s": 11.04,
+   "e": 11.52
+  },
+  {
+   "w": "type,",
+   "s": 11.6,
+   "e": 12.16
+  },
+  {
+   "w": "and",
+   "s": 12.24,
+   "e": 12.32
+  },
+  {
+   "w": "give",
+   "s": 12.44,
+   "e": 12.56
+  },
+  {
+   "w": "one",
+   "s": 12.64,
+   "e": 12.8
+  },
+  {
+   "w": "protected",
+   "s": 12.88,
+   "e": 13.28
+  },
+  {
+   "w": "object",
+   "s": 13.36,
+   "e": 13.68
+  },
+  {
+   "w": "sole",
+   "s": 13.84,
+   "e": 14.16
+  },
+  {
+   "w": "ownership",
+   "s": 14.24,
+   "e": 14.72
+  },
+  {
+   "w": "of",
+   "s": 14.76,
+   "e": 14.8
+  },
+  {
+   "w": "it,",
+   "s": 14.88,
+   "e": 15.28
+  },
+  {
+   "w": "with",
+   "s": 15.36,
+   "e": 15.44
+  },
+  {
+   "w": "the",
+   "s": 15.48,
+   "e": 15.52
+  },
+  {
+   "w": "protects",
+   "s": 15.6,
+   "e": 16.16
+  },
+  {
+   "w": "property.",
+   "s": 16.24,
+   "e": 17
+  },
+  {
+   "w": "From",
+   "s": 17.28,
+   "e": 17.44
+  },
+  {
+   "w": "then",
+   "s": 17.56,
+   "e": 17.68
+  },
+  {
+   "w": "on",
+   "s": 17.76,
+   "e": 17.92
+  },
+  {
+   "w": "it",
+   "s": 18.08,
+   "e": 18.16
+  },
+  {
+   "w": "behaves",
+   "s": 18.24,
+   "e": 18.56
+  },
+  {
+   "w": "exactly",
+   "s": 18.64,
+   "e": 19.12
+  },
+  {
+   "w": "as",
+   "s": 19.2,
+   "e": 19.28
+  },
+  {
+   "w": "if",
+   "s": 19.36,
+   "e": 19.44
+  },
+  {
+   "w": "it",
+   "s": 19.48,
+   "e": 19.52
+  },
+  {
+   "w": "were",
+   "s": 19.6,
+   "e": 19.68
+  },
+  {
+   "w": "inside:",
+   "s": 19.76,
+   "e": 20.72
+  },
+  {
+   "w": "only",
+   "s": 20.8,
+   "e": 21.04
+  },
+  {
+   "w": "that",
+   "s": 21.12,
+   "e": 21.28
+  },
+  {
+   "w": "object's",
+   "s": 21.36,
+   "e": 21.84
+  },
+  {
+   "w": "body",
+   "s": 22,
+   "e": 22.16
+  },
+  {
+   "w": "can",
+   "s": 22.24,
+   "e": 22.4
+  },
+  {
+   "w": "see",
+   "s": 22.48,
+   "e": 22.64
+  },
+  {
+   "w": "it,",
+   "s": 22.72,
+   "e": 23.04
+  },
+  {
+   "w": "and",
+   "s": 23.12,
+   "e": 23.28
+  },
+  {
+   "w": "only",
+   "s": 23.36,
+   "e": 23.68
+  },
+  {
+   "w": "through",
+   "s": 23.76,
+   "e": 23.92
+  },
+  {
+   "w": "its",
+   "s": 24,
+   "e": 24.08
+  },
+  {
+   "w": "lock.",
+   "s": 24.16,
+   "e": 24.72
+  },
+  {
+   "w": "Everyone",
+   "s": 24.96,
+   "e": 25.28
+  },
+  {
+   "w": "else",
+   "s": 25.36,
+   "e": 25.6
+  },
+  {
+   "w": "sees",
+   "s": 25.64,
+   "e": 25.84
+  },
+  {
+   "w": "the",
+   "s": 25.92,
+   "e": 26
+  },
+  {
+   "w": "object,",
+   "s": 26.08,
+   "e": 26.8
+  },
+  {
+   "w": "never",
+   "s": 26.96,
+   "e": 27.2
+  },
+  {
+   "w": "the",
+   "s": 27.28,
+   "e": 27.36
+  },
+  {
+   "w": "variable.",
+   "s": 27.44,
+   "e": 28
+  },
+  {
+   "w": "Keep",
+   "s": 28.64,
+   "e": 28.8
+  },
+  {
+   "w": "data",
+   "s": 28.88,
+   "e": 29.2
+  },
+  {
+   "w": "inside",
+   "s": 29.36,
+   "e": 29.84
+  },
+  {
+   "w": "the",
+   "s": 29.88,
+   "e": 29.92
+  },
+  {
+   "w": "type",
+   "s": 30,
+   "e": 30.32
+  },
+  {
+   "w": "when",
+   "s": 30.4,
+   "e": 30.48
+  },
+  {
+   "w": "you",
+   "s": 30.56,
+   "e": 30.64
+  },
+  {
+   "w": "can.",
+   "s": 30.84,
+   "e": 31.28
+  },
+  {
+   "w": "Use",
+   "s": 31.52,
+   "e": 31.68
+  },
+  {
+   "w": "protects",
+   "s": 31.76,
+   "e": 32.32
+  },
+  {
+   "w": "when",
+   "s": 32.4,
+   "e": 32.48
+  },
+  {
+   "w": "you",
+   "s": 32.56,
+   "e": 32.64
+  },
+  {
+   "w": "can't,",
+   "s": 32.72,
+   "e": 33.36
+  },
+  {
+   "w": "as",
+   "s": 33.44,
+   "e": 33.52
+  },
+  {
+   "w": "with",
+   "s": 33.6,
+   "e": 33.68
+  },
+  {
+   "w": "a",
+   "s": 33.72,
+   "e": 33.76
+  },
+  {
+   "w": "register",
+   "s": 33.84,
+   "e": 34.32
+  },
+  {
+   "w": "at",
+   "s": 34.36,
+   "e": 34.4
+  },
+  {
+   "w": "a",
+   "s": 34.48,
+   "e": 34.56
+  },
+  {
+   "w": "fixed",
+   "s": 34.64,
+   "e": 34.88
+  },
+  {
+   "w": "address.",
+   "s": 35.12,
+   "e": 35.68
+  }
+ ]
+}

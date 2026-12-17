@@ -1,0 +1,761 @@
+{
+ "id": "S1702",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "4e105949816f6961",
+ "duration": 55.6,
+ "cues": {
+  "pt": 2.56,
+  "now": 15.68,
+  "dbg": 31.28,
+  "mmio": 35.68,
+  "spin": 42.4,
+  "none": 45.28
+ },
+ "gaps": [],
+ "text": "The interface itself is small. Per-Task state has get, set, and with. It needs no lock, because only this Task's Jobs touch it, and at most one Job of a Task runs at a time, which is one of the proven kernel properties. Now returns the monotone time base, in ticks. The tick rate depends on the board, twenty-five megahertz under emulation and sixteen on the N-R-F chip, so always convert through the target module's helpers, and never write a raw tick count. Debug writes to the host console, and is silent in quiet builds. Memory-mapped reads and writes reach the peripheral windows the Partition declared. Any other address is a fault. Spin burns a fixed number of iterations. And there is no sleep, no wait, no timer you can set, and no wall clock. Periodic behaviour is expressed by declaring a periodic Task, and by nothing else.",
+ "script": "The interface itself is small. Per-Task state has get, set, and with. It needs no lock, because only this Task's Jobs touch it, and at most one Job of a Task runs at a time, which is one of the proven kernel properties. Now returns the monotone time base, in ticks. The tick rate depends on the board, twenty-five megahertz under emulation and sixteen on the N-R-F chip, so always convert through the target module's helpers, and never write a raw tick count. Debug writes to the host console, and is silent in quiet builds. Memory-mapped reads and writes reach the peripheral windows the Partition declared. Any other address is a fault. Spin burns a fixed number of iterations. And there is no sleep, no wait, no timer you can set, and no wall clock. Periodic behaviour is expressed by declaring a periodic Task, and by nothing else.",
+ "words": [
+  {
+   "w": "The",
+   "s": 0,
+   "e": 0.08
+  },
+  {
+   "w": "interface",
+   "s": 0.16,
+   "e": 0.64
+  },
+  {
+   "w": "itself",
+   "s": 0.76,
+   "e": 1.28
+  },
+  {
+   "w": "is",
+   "s": 1.36,
+   "e": 1.52
+  },
+  {
+   "w": "small.",
+   "s": 1.76,
+   "e": 2.28
+  },
+  {
+   "w": "Per-Task",
+   "s": 2.56,
+   "e": 3.12
+  },
+  {
+   "w": "state",
+   "s": 3.2,
+   "e": 3.6
+  },
+  {
+   "w": "has",
+   "s": 3.72,
+   "e": 3.84
+  },
+  {
+   "w": "get,",
+   "s": 4,
+   "e": 4.56
+  },
+  {
+   "w": "set,",
+   "s": 4.68,
+   "e": 5.04
+  },
+  {
+   "w": "and",
+   "s": 5.12,
+   "e": 5.2
+  },
+  {
+   "w": "with.",
+   "s": 5.28,
+   "e": 5.68
+  },
+  {
+   "w": "It",
+   "s": 6.16,
+   "e": 6.24
+  },
+  {
+   "w": "needs",
+   "s": 6.32,
+   "e": 6.48
+  },
+  {
+   "w": "no",
+   "s": 6.56,
+   "e": 6.72
+  },
+  {
+   "w": "lock,",
+   "s": 6.8,
+   "e": 7.28
+  },
+  {
+   "w": "because",
+   "s": 7.44,
+   "e": 7.6
+  },
+  {
+   "w": "only",
+   "s": 7.68,
+   "e": 7.92
+  },
+  {
+   "w": "this",
+   "s": 8,
+   "e": 8.16
+  },
+  {
+   "w": "Task's",
+   "s": 8.24,
+   "e": 8.72
+  },
+  {
+   "w": "Jobs",
+   "s": 8.8,
+   "e": 9.12
+  },
+  {
+   "w": "touch",
+   "s": 9.2,
+   "e": 9.44
+  },
+  {
+   "w": "it,",
+   "s": 9.52,
+   "e": 9.92
+  },
+  {
+   "w": "and",
+   "s": 9.96,
+   "e": 10
+  },
+  {
+   "w": "at",
+   "s": 10.08,
+   "e": 10.16
+  },
+  {
+   "w": "most",
+   "s": 10.24,
+   "e": 10.56
+  },
+  {
+   "w": "one",
+   "s": 10.72,
+   "e": 10.88
+  },
+  {
+   "w": "Job",
+   "s": 10.96,
+   "e": 11.12
+  },
+  {
+   "w": "of",
+   "s": 11.2,
+   "e": 11.24
+  },
+  {
+   "w": "a",
+   "s": 11.28,
+   "e": 11.32
+  },
+  {
+   "w": "Task",
+   "s": 11.36,
+   "e": 11.76
+  },
+  {
+   "w": "runs",
+   "s": 11.88,
+   "e": 12
+  },
+  {
+   "w": "at",
+   "s": 12.04,
+   "e": 12.08
+  },
+  {
+   "w": "a",
+   "s": 12.16,
+   "e": 12.24
+  },
+  {
+   "w": "time,",
+   "s": 12.44,
+   "e": 12.96
+  },
+  {
+   "w": "which",
+   "s": 13.04,
+   "e": 13.12
+  },
+  {
+   "w": "is",
+   "s": 13.16,
+   "e": 13.2
+  },
+  {
+   "w": "one",
+   "s": 13.28,
+   "e": 13.36
+  },
+  {
+   "w": "of",
+   "s": 13.4,
+   "e": 13.44
+  },
+  {
+   "w": "the",
+   "s": 13.52,
+   "e": 13.6
+  },
+  {
+   "w": "proven",
+   "s": 13.68,
+   "e": 14
+  },
+  {
+   "w": "kernel",
+   "s": 14.08,
+   "e": 14.32
+  },
+  {
+   "w": "properties.",
+   "s": 14.4,
+   "e": 15.32
+  },
+  {
+   "w": "Now",
+   "s": 15.68,
+   "e": 16
+  },
+  {
+   "w": "returns",
+   "s": 16.08,
+   "e": 16.56
+  },
+  {
+   "w": "the",
+   "s": 16.6,
+   "e": 16.64
+  },
+  {
+   "w": "monotone",
+   "s": 16.72,
+   "e": 17.2
+  },
+  {
+   "w": "time",
+   "s": 17.28,
+   "e": 17.6
+  },
+  {
+   "w": "base,",
+   "s": 17.68,
+   "e": 18.16
+  },
+  {
+   "w": "in",
+   "s": 18.24,
+   "e": 18.32
+  },
+  {
+   "w": "ticks.",
+   "s": 18.4,
+   "e": 18.88
+  },
+  {
+   "w": "The",
+   "s": 19.36,
+   "e": 19.4
+  },
+  {
+   "w": "tick",
+   "s": 19.44,
+   "e": 19.68
+  },
+  {
+   "w": "rate",
+   "s": 19.8,
+   "e": 19.92
+  },
+  {
+   "w": "depends",
+   "s": 20,
+   "e": 20.32
+  },
+  {
+   "w": "on",
+   "s": 20.4,
+   "e": 20.48
+  },
+  {
+   "w": "the",
+   "s": 20.52,
+   "e": 20.56
+  },
+  {
+   "w": "board,",
+   "s": 20.64,
+   "e": 21.36
+  },
+  {
+   "w": "twenty-five",
+   "s": 21.44,
+   "e": 21.84
+  },
+  {
+   "w": "megahertz",
+   "s": 22,
+   "e": 22.48
+  },
+  {
+   "w": "under",
+   "s": 22.6,
+   "e": 22.72
+  },
+  {
+   "w": "emulation",
+   "s": 22.8,
+   "e": 23.36
+  },
+  {
+   "w": "and",
+   "s": 23.6,
+   "e": 23.68
+  },
+  {
+   "w": "sixteen",
+   "s": 23.84,
+   "e": 24.32
+  },
+  {
+   "w": "on",
+   "s": 24.4,
+   "e": 24.48
+  },
+  {
+   "w": "the",
+   "s": 24.52,
+   "e": 24.56
+  },
+  {
+   "w": "N-R-F",
+   "s": 24.64,
+   "e": 25.12
+  },
+  {
+   "w": "chip,",
+   "s": 25.2,
+   "e": 25.76
+  },
+  {
+   "w": "so",
+   "s": 25.84,
+   "e": 26
+  },
+  {
+   "w": "always",
+   "s": 26.08,
+   "e": 26.48
+  },
+  {
+   "w": "convert",
+   "s": 26.68,
+   "e": 26.88
+  },
+  {
+   "w": "through",
+   "s": 26.96,
+   "e": 27.12
+  },
+  {
+   "w": "the",
+   "s": 27.16,
+   "e": 27.2
+  },
+  {
+   "w": "target",
+   "s": 27.28,
+   "e": 27.6
+  },
+  {
+   "w": "module's",
+   "s": 27.68,
+   "e": 28.08
+  },
+  {
+   "w": "helpers,",
+   "s": 28.32,
+   "e": 28.72
+  },
+  {
+   "w": "and",
+   "s": 28.8,
+   "e": 28.96
+  },
+  {
+   "w": "never",
+   "s": 29.04,
+   "e": 29.28
+  },
+  {
+   "w": "write",
+   "s": 29.36,
+   "e": 29.6
+  },
+  {
+   "w": "a",
+   "s": 29.64,
+   "e": 29.68
+  },
+  {
+   "w": "raw",
+   "s": 29.76,
+   "e": 30
+  },
+  {
+   "w": "tick",
+   "s": 30.08,
+   "e": 30.24
+  },
+  {
+   "w": "count.",
+   "s": 30.32,
+   "e": 30.96
+  },
+  {
+   "w": "Debug",
+   "s": 31.28,
+   "e": 31.76
+  },
+  {
+   "w": "writes",
+   "s": 31.92,
+   "e": 32.08
+  },
+  {
+   "w": "to",
+   "s": 32.12,
+   "e": 32.16
+  },
+  {
+   "w": "the",
+   "s": 32.24,
+   "e": 32.28
+  },
+  {
+   "w": "host",
+   "s": 32.32,
+   "e": 32.56
+  },
+  {
+   "w": "console,",
+   "s": 32.64,
+   "e": 33.28
+  },
+  {
+   "w": "and",
+   "s": 33.32,
+   "e": 33.36
+  },
+  {
+   "w": "is",
+   "s": 33.44,
+   "e": 33.6
+  },
+  {
+   "w": "silent",
+   "s": 33.84,
+   "e": 34.08
+  },
+  {
+   "w": "in",
+   "s": 34.12,
+   "e": 34.16
+  },
+  {
+   "w": "quiet",
+   "s": 34.24,
+   "e": 34.56
+  },
+  {
+   "w": "builds.",
+   "s": 34.64,
+   "e": 35.12
+  },
+  {
+   "w": "Memory-mapped",
+   "s": 35.68,
+   "e": 36.32
+  },
+  {
+   "w": "reads",
+   "s": 36.4,
+   "e": 36.64
+  },
+  {
+   "w": "and",
+   "s": 36.68,
+   "e": 36.72
+  },
+  {
+   "w": "writes",
+   "s": 36.8,
+   "e": 37.2
+  },
+  {
+   "w": "reach",
+   "s": 37.28,
+   "e": 37.44
+  },
+  {
+   "w": "the",
+   "s": 37.52,
+   "e": 37.56
+  },
+  {
+   "w": "peripheral",
+   "s": 37.6,
+   "e": 38.08
+  },
+  {
+   "w": "windows",
+   "s": 38.16,
+   "e": 38.56
+  },
+  {
+   "w": "the",
+   "s": 38.64,
+   "e": 38.68
+  },
+  {
+   "w": "Partition",
+   "s": 38.72,
+   "e": 39.2
+  },
+  {
+   "w": "declared.",
+   "s": 39.36,
+   "e": 39.84
+  },
+  {
+   "w": "Any",
+   "s": 40.24,
+   "e": 40.4
+  },
+  {
+   "w": "other",
+   "s": 40.48,
+   "e": 40.64
+  },
+  {
+   "w": "address",
+   "s": 40.88,
+   "e": 41.12
+  },
+  {
+   "w": "is",
+   "s": 41.2,
+   "e": 41.28
+  },
+  {
+   "w": "a",
+   "s": 41.36,
+   "e": 41.44
+  },
+  {
+   "w": "fault.",
+   "s": 41.52,
+   "e": 42.12
+  },
+  {
+   "w": "Spin",
+   "s": 42.4,
+   "e": 42.8
+  },
+  {
+   "w": "burns",
+   "s": 42.88,
+   "e": 43.16
+  },
+  {
+   "w": "a",
+   "s": 43.2,
+   "e": 43.28
+  },
+  {
+   "w": "fixed",
+   "s": 43.36,
+   "e": 43.6
+  },
+  {
+   "w": "number",
+   "s": 43.68,
+   "e": 43.92
+  },
+  {
+   "w": "of",
+   "s": 43.96,
+   "e": 44
+  },
+  {
+   "w": "iterations.",
+   "s": 44.08,
+   "e": 45.04
+  },
+  {
+   "w": "And",
+   "s": 45.28,
+   "e": 45.36
+  },
+  {
+   "w": "there",
+   "s": 45.4,
+   "e": 45.44
+  },
+  {
+   "w": "is",
+   "s": 45.52,
+   "e": 45.6
+  },
+  {
+   "w": "no",
+   "s": 45.68,
+   "e": 45.84
+  },
+  {
+   "w": "sleep,",
+   "s": 45.92,
+   "e": 46.56
+  },
+  {
+   "w": "no",
+   "s": 46.64,
+   "e": 46.72
+  },
+  {
+   "w": "wait,",
+   "s": 46.8,
+   "e": 47.36
+  },
+  {
+   "w": "no",
+   "s": 47.44,
+   "e": 47.52
+  },
+  {
+   "w": "timer",
+   "s": 47.6,
+   "e": 48
+  },
+  {
+   "w": "you",
+   "s": 48.04,
+   "e": 48.08
+  },
+  {
+   "w": "can",
+   "s": 48.16,
+   "e": 48.24
+  },
+  {
+   "w": "set,",
+   "s": 48.32,
+   "e": 48.8
+  },
+  {
+   "w": "and",
+   "s": 48.88,
+   "e": 48.96
+  },
+  {
+   "w": "no",
+   "s": 49.04,
+   "e": 49.2
+  },
+  {
+   "w": "wall",
+   "s": 49.28,
+   "e": 49.44
+  },
+  {
+   "w": "clock.",
+   "s": 49.52,
+   "e": 49.92
+  },
+  {
+   "w": "Periodic",
+   "s": 50.4,
+   "e": 50.88
+  },
+  {
+   "w": "behaviour",
+   "s": 50.96,
+   "e": 51.44
+  },
+  {
+   "w": "is",
+   "s": 51.52,
+   "e": 51.6
+  },
+  {
+   "w": "expressed",
+   "s": 51.8,
+   "e": 52.08
+  },
+  {
+   "w": "by",
+   "s": 52.16,
+   "e": 52.24
+  },
+  {
+   "w": "declaring",
+   "s": 52.32,
+   "e": 52.72
+  },
+  {
+   "w": "a",
+   "s": 52.8,
+   "e": 52.88
+  },
+  {
+   "w": "periodic",
+   "s": 52.96,
+   "e": 53.44
+  },
+  {
+   "w": "Task,",
+   "s": 53.52,
+   "e": 54.24
+  },
+  {
+   "w": "and",
+   "s": 54.28,
+   "e": 54.32
+  },
+  {
+   "w": "by",
+   "s": 54.4,
+   "e": 54.48
+  },
+  {
+   "w": "nothing",
+   "s": 54.64,
+   "e": 54.88
+  },
+  {
+   "w": "else.",
+   "s": 54.96,
+   "e": 55.6
+  }
+ ]
+}

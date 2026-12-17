@@ -1,0 +1,731 @@
+{
+ "id": "S0304",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "996a16d4476e0215",
+ "duration": 51.68,
+ "cues": {
+  "chain": 0,
+  "h1": 7.68,
+  "h2": 11.2,
+  "h3": 14.48,
+  "close": 20.32,
+  "last": 22.6,
+  "calc": 24.8,
+  "lemma": 29.12,
+  "extract": 34.8,
+  "n": 45.44,
+  "there": 49.6
+ },
+ "gaps": [],
+ "text": "Arithmetic with several steps, like modulo, division, or shifts, goes best as a chain of small facts. a times b is below two to the thirty-two. a times b, over q, is below q. And a times b mod q is a times b, minus q times the quotient. Each one is closed by simp scalar, and a last rewrite finishes. When it's one equation after another, write a calc block instead. If a step won't close, give simp scalar the lemma it needs, or prove that lemma first. If a piece of arithmetic is hard, especially in the middle of a long run of steps, move it into its own lemma. There its context is small, and the main proof stays clean. And step star n runs exactly n steps, and stops, so you can work at that exact point.",
+ "script": "Arithmetic with several steps, like modulo, division, or shifts, goes best as a chain of small facts. a times b is below two to the thirty-two. a times b, over q, is below q. And a times b mod q is a times b, minus q times the quotient. Each one is closed by simp scalar, and a last rewrite finishes. When it's one equation after another, write a calc block instead. If a step won't close, give simp scalar the lemma it needs, or prove that lemma first. If a piece of arithmetic is hard, especially in the middle of a long run of steps, move it into its own lemma. There its context is small, and the main proof stays clean. And step star n runs exactly n steps, and stops, so you can work at that exact point.",
+ "words": [
+  {
+   "w": "Arithmetic",
+   "s": 0,
+   "e": 0.64
+  },
+  {
+   "w": "with",
+   "s": 0.72,
+   "e": 0.8
+  },
+  {
+   "w": "several",
+   "s": 0.88,
+   "e": 1.2
+  },
+  {
+   "w": "steps,",
+   "s": 1.28,
+   "e": 1.92
+  },
+  {
+   "w": "like",
+   "s": 2,
+   "e": 2.24
+  },
+  {
+   "w": "modulo,",
+   "s": 2.4,
+   "e": 3.04
+  },
+  {
+   "w": "division,",
+   "s": 3.12,
+   "e": 3.64
+  },
+  {
+   "w": "or",
+   "s": 3.68,
+   "e": 3.76
+  },
+  {
+   "w": "shifts,",
+   "s": 3.92,
+   "e": 4.72
+  },
+  {
+   "w": "goes",
+   "s": 4.76,
+   "e": 4.96
+  },
+  {
+   "w": "best",
+   "s": 5.04,
+   "e": 5.28
+  },
+  {
+   "w": "as",
+   "s": 5.36,
+   "e": 5.44
+  },
+  {
+   "w": "a",
+   "s": 5.52,
+   "e": 5.6
+  },
+  {
+   "w": "chain",
+   "s": 5.68,
+   "e": 5.92
+  },
+  {
+   "w": "of",
+   "s": 5.96,
+   "e": 6
+  },
+  {
+   "w": "small",
+   "s": 6.16,
+   "e": 6.4
+  },
+  {
+   "w": "facts.",
+   "s": 6.56,
+   "e": 7.04
+  },
+  {
+   "w": "a",
+   "s": 7.68,
+   "e": 7.84
+  },
+  {
+   "w": "times",
+   "s": 7.92,
+   "e": 8.24
+  },
+  {
+   "w": "b",
+   "s": 8.32,
+   "e": 8.64
+  },
+  {
+   "w": "is",
+   "s": 8.8,
+   "e": 8.88
+  },
+  {
+   "w": "below",
+   "s": 8.96,
+   "e": 9.2
+  },
+  {
+   "w": "two",
+   "s": 9.36,
+   "e": 9.6
+  },
+  {
+   "w": "to",
+   "s": 9.68,
+   "e": 9.76
+  },
+  {
+   "w": "the",
+   "s": 9.84,
+   "e": 9.92
+  },
+  {
+   "w": "thirty-two.",
+   "s": 10,
+   "e": 10.64
+  },
+  {
+   "w": "a",
+   "s": 11.2,
+   "e": 11.36
+  },
+  {
+   "w": "times",
+   "s": 11.44,
+   "e": 11.68
+  },
+  {
+   "w": "b,",
+   "s": 11.84,
+   "e": 12.08
+  },
+  {
+   "w": "over",
+   "s": 12.2,
+   "e": 12.32
+  },
+  {
+   "w": "q,",
+   "s": 12.48,
+   "e": 12.96
+  },
+  {
+   "w": "is",
+   "s": 13.04,
+   "e": 13.12
+  },
+  {
+   "w": "below",
+   "s": 13.2,
+   "e": 13.44
+  },
+  {
+   "w": "q.",
+   "s": 13.6,
+   "e": 14
+  },
+  {
+   "w": "And",
+   "s": 14.48,
+   "e": 14.72
+  },
+  {
+   "w": "a",
+   "s": 14.88,
+   "e": 15.04
+  },
+  {
+   "w": "times",
+   "s": 15.12,
+   "e": 15.36
+  },
+  {
+   "w": "b",
+   "s": 15.52,
+   "e": 15.68
+  },
+  {
+   "w": "mod",
+   "s": 15.84,
+   "e": 16
+  },
+  {
+   "w": "q",
+   "s": 16.16,
+   "e": 16.4
+  },
+  {
+   "w": "is",
+   "s": 16.72,
+   "e": 16.88
+  },
+  {
+   "w": "a",
+   "s": 17.04,
+   "e": 17.2
+  },
+  {
+   "w": "times",
+   "s": 17.28,
+   "e": 17.52
+  },
+  {
+   "w": "b,",
+   "s": 17.6,
+   "e": 18.08
+  },
+  {
+   "w": "minus",
+   "s": 18.16,
+   "e": 18.4
+  },
+  {
+   "w": "q",
+   "s": 18.56,
+   "e": 18.8
+  },
+  {
+   "w": "times",
+   "s": 18.88,
+   "e": 19.12
+  },
+  {
+   "w": "the",
+   "s": 19.2,
+   "e": 19.24
+  },
+  {
+   "w": "quotient.",
+   "s": 19.28,
+   "e": 19.84
+  },
+  {
+   "w": "Each",
+   "s": 20.32,
+   "e": 20.48
+  },
+  {
+   "w": "one",
+   "s": 20.56,
+   "e": 20.72
+  },
+  {
+   "w": "is",
+   "s": 20.8,
+   "e": 20.88
+  },
+  {
+   "w": "closed",
+   "s": 20.96,
+   "e": 21.28
+  },
+  {
+   "w": "by",
+   "s": 21.36,
+   "e": 21.44
+  },
+  {
+   "w": "simp",
+   "s": 21.6,
+   "e": 21.84
+  },
+  {
+   "w": "scalar,",
+   "s": 21.92,
+   "e": 22.56
+  },
+  {
+   "w": "and",
+   "s": 22.6,
+   "e": 22.64
+  },
+  {
+   "w": "a",
+   "s": 22.72,
+   "e": 22.8
+  },
+  {
+   "w": "last",
+   "s": 22.96,
+   "e": 23.12
+  },
+  {
+   "w": "rewrite",
+   "s": 23.2,
+   "e": 23.6
+  },
+  {
+   "w": "finishes.",
+   "s": 23.68,
+   "e": 24.24
+  },
+  {
+   "w": "When",
+   "s": 24.8,
+   "e": 24.88
+  },
+  {
+   "w": "it's",
+   "s": 24.96,
+   "e": 25.2
+  },
+  {
+   "w": "one",
+   "s": 25.28,
+   "e": 25.36
+  },
+  {
+   "w": "equation",
+   "s": 25.48,
+   "e": 25.84
+  },
+  {
+   "w": "after",
+   "s": 25.92,
+   "e": 26.16
+  },
+  {
+   "w": "another,",
+   "s": 26.4,
+   "e": 26.96
+  },
+  {
+   "w": "write",
+   "s": 27.08,
+   "e": 27.2
+  },
+  {
+   "w": "a",
+   "s": 27.24,
+   "e": 27.28
+  },
+  {
+   "w": "calc",
+   "s": 27.36,
+   "e": 27.6
+  },
+  {
+   "w": "block",
+   "s": 27.68,
+   "e": 27.92
+  },
+  {
+   "w": "instead.",
+   "s": 28,
+   "e": 28.8
+  },
+  {
+   "w": "If",
+   "s": 29.12,
+   "e": 29.2
+  },
+  {
+   "w": "a",
+   "s": 29.24,
+   "e": 29.28
+  },
+  {
+   "w": "step",
+   "s": 29.36,
+   "e": 29.6
+  },
+  {
+   "w": "won't",
+   "s": 29.68,
+   "e": 29.84
+  },
+  {
+   "w": "close,",
+   "s": 29.92,
+   "e": 30.64
+  },
+  {
+   "w": "give",
+   "s": 30.72,
+   "e": 30.8
+  },
+  {
+   "w": "simp",
+   "s": 30.88,
+   "e": 31.12
+  },
+  {
+   "w": "scalar",
+   "s": 31.2,
+   "e": 31.52
+  },
+  {
+   "w": "the",
+   "s": 31.6,
+   "e": 31.68
+  },
+  {
+   "w": "lemma",
+   "s": 31.84,
+   "e": 32
+  },
+  {
+   "w": "it",
+   "s": 32.08,
+   "e": 32.16
+  },
+  {
+   "w": "needs,",
+   "s": 32.36,
+   "e": 32.72
+  },
+  {
+   "w": "or",
+   "s": 32.8,
+   "e": 32.88
+  },
+  {
+   "w": "prove",
+   "s": 33.04,
+   "e": 33.28
+  },
+  {
+   "w": "that",
+   "s": 33.36,
+   "e": 33.44
+  },
+  {
+   "w": "lemma",
+   "s": 33.52,
+   "e": 33.76
+  },
+  {
+   "w": "first.",
+   "s": 33.84,
+   "e": 34.52
+  },
+  {
+   "w": "If",
+   "s": 34.8,
+   "e": 34.88
+  },
+  {
+   "w": "a",
+   "s": 34.96,
+   "e": 35.04
+  },
+  {
+   "w": "piece",
+   "s": 35.12,
+   "e": 35.2
+  },
+  {
+   "w": "of",
+   "s": 35.28,
+   "e": 35.32
+  },
+  {
+   "w": "arithmetic",
+   "s": 35.36,
+   "e": 35.92
+  },
+  {
+   "w": "is",
+   "s": 36,
+   "e": 36.08
+  },
+  {
+   "w": "hard,",
+   "s": 36.16,
+   "e": 36.8
+  },
+  {
+   "w": "especially",
+   "s": 37.04,
+   "e": 37.28
+  },
+  {
+   "w": "in",
+   "s": 37.32,
+   "e": 37.36
+  },
+  {
+   "w": "the",
+   "s": 37.4,
+   "e": 37.44
+  },
+  {
+   "w": "middle",
+   "s": 37.52,
+   "e": 37.68
+  },
+  {
+   "w": "of",
+   "s": 37.72,
+   "e": 37.76
+  },
+  {
+   "w": "a",
+   "s": 37.84,
+   "e": 37.92
+  },
+  {
+   "w": "long",
+   "s": 38.04,
+   "e": 38.16
+  },
+  {
+   "w": "run",
+   "s": 38.24,
+   "e": 38.32
+  },
+  {
+   "w": "of",
+   "s": 38.4,
+   "e": 38.48
+  },
+  {
+   "w": "steps,",
+   "s": 38.56,
+   "e": 39.36
+  },
+  {
+   "w": "move",
+   "s": 39.44,
+   "e": 39.6
+  },
+  {
+   "w": "it",
+   "s": 39.68,
+   "e": 39.76
+  },
+  {
+   "w": "into",
+   "s": 39.88,
+   "e": 40
+  },
+  {
+   "w": "its",
+   "s": 40.12,
+   "e": 40.24
+  },
+  {
+   "w": "own",
+   "s": 40.32,
+   "e": 40.48
+  },
+  {
+   "w": "lemma.",
+   "s": 40.56,
+   "e": 41.36
+  },
+  {
+   "w": "There",
+   "s": 41.56,
+   "e": 41.76
+  },
+  {
+   "w": "its",
+   "s": 41.84,
+   "e": 42
+  },
+  {
+   "w": "context",
+   "s": 42.24,
+   "e": 42.48
+  },
+  {
+   "w": "is",
+   "s": 42.56,
+   "e": 42.64
+  },
+  {
+   "w": "small,",
+   "s": 42.84,
+   "e": 43.28
+  },
+  {
+   "w": "and",
+   "s": 43.32,
+   "e": 43.36
+  },
+  {
+   "w": "the",
+   "s": 43.44,
+   "e": 43.52
+  },
+  {
+   "w": "main",
+   "s": 43.6,
+   "e": 43.68
+  },
+  {
+   "w": "proof",
+   "s": 43.84,
+   "e": 44.08
+  },
+  {
+   "w": "stays",
+   "s": 44.16,
+   "e": 44.48
+  },
+  {
+   "w": "clean.",
+   "s": 44.56,
+   "e": 45.36
+  },
+  {
+   "w": "And",
+   "s": 45.44,
+   "e": 45.52
+  },
+  {
+   "w": "step",
+   "s": 45.6,
+   "e": 45.84
+  },
+  {
+   "w": "star",
+   "s": 45.92,
+   "e": 46.24
+  },
+  {
+   "w": "n",
+   "s": 46.4,
+   "e": 46.64
+  },
+  {
+   "w": "runs",
+   "s": 46.8,
+   "e": 46.96
+  },
+  {
+   "w": "exactly",
+   "s": 47.08,
+   "e": 47.6
+  },
+  {
+   "w": "n",
+   "s": 47.68,
+   "e": 47.92
+  },
+  {
+   "w": "steps,",
+   "s": 48,
+   "e": 48.56
+  },
+  {
+   "w": "and",
+   "s": 48.64,
+   "e": 48.72
+  },
+  {
+   "w": "stops,",
+   "s": 48.8,
+   "e": 49.52
+  },
+  {
+   "w": "so",
+   "s": 49.6,
+   "e": 49.68
+  },
+  {
+   "w": "you",
+   "s": 49.72,
+   "e": 49.76
+  },
+  {
+   "w": "can",
+   "s": 49.84,
+   "e": 50
+  },
+  {
+   "w": "work",
+   "s": 50.12,
+   "e": 50.24
+  },
+  {
+   "w": "at",
+   "s": 50.32,
+   "e": 50.4
+  },
+  {
+   "w": "that",
+   "s": 50.48,
+   "e": 50.56
+  },
+  {
+   "w": "exact",
+   "s": 50.8,
+   "e": 51.04
+  },
+  {
+   "w": "point.",
+   "s": 51.12,
+   "e": 51.68
+  }
+ ]
+}

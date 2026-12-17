@@ -1,0 +1,41 @@
+// Written, Never Run: narration, one scene per slide of OUTLINE.md (slide x-y in `slide`).
+// Written forms here; src/spoken.mjs gives the voice its spellings. {cue} marks an animation beat;
+// <gap N> is a silent countdown (pause and predict).
+// Scene ids: S<chapter><nn>.
+export const CHAPTERS = ['Cold open', 'Where it lives', 'The Rust it keeps', 'Numbers and equality', 'Implication and quantifiers', 'Final and view', 'Close'];
+
+export const SCENES = [
+  // 0 · Cold open
+  { id: 'S0001', ch: 0, slide: '1-1', vo: `{code} Here's a precondition on a function that takes a slice of i32. It says: for every integer i between zero and the slice's length, the element at i, as a number, is zero. {inf} It looks like Rust. It isn't quite. For all integers i: there are infinitely many of them, and no computer could run this line. {erase} It doesn't need to. It's never run. The prover reads it, and when you build the program, the compiler throws it away.` },
+  { id: 'S0002', ch: 0, slide: '1-2', vo: `{title} This is Pearlite, the language every Creusot specification is written in. If you've written a requires or an ensures, you've written Pearlite already. {stops} We'll look at where it lives, the Rust it keeps, how it treats numbers and equality, and the words it adds that Rust doesn't have.` },
+
+  // 1 · Where it lives
+  { id: 'S0101', ch: 1, slide: '2-1', vo: `{file} Pearlite turns up in five places. {p1} In contracts: requires and ensures. {p2} In loop invariants and variants. {p3} In proof_assert!, an assertion that only the prover checks. {p4} In snapshot!, which records a value for later proofs. {p5} And in the body of a logic function: a function that exists only for proofs.` },
+  { id: 'S0102', ch: 1, slide: '2-2', vo: `{attr} In an attribute or an assertion macro, you get all of Pearlite for free: the contract is already read as Pearlite. {body} A logic function's body is different. There, you're writing ordinary Rust, {clamp} so to use the extra syntax, like for all, you wrap it in pearlite!. {erased} Wherever it's written, none of it ends up in the compiled program.` },
+
+  // 2 · The Rust it keeps
+  { id: 'S0201', ch: 2, slide: '3-1', vo: `{keep} Pearlite keeps the parts of Rust that compute a value: match, if, let, function calls, operators, field access, tuples and struct literals, and a star to look through a reference. {lose} It drops anything that changes something: no loops, no assignment, no writing through a mutable borrow, no early return, no question mark. {lid} And no println! or vec!: the only macros are Pearlite's own. A specification describes. It doesn't do.` },
+  { id: 'S0202', ch: 2, slide: '4-1', vo: `{slot} One more rule decides which functions you can call. From Pearlite, you may call logic functions, and nothing else. {ok} Creusot's library supplies plenty, and some methods stand in for one: the length of a sequence works in a spec. {jam} But ordinary functions are off limits, even harmless-looking ones like a vector's len. Ordinary code might loop, panic or write, so the compiler stops it.` },
+  { id: 'S0203', ch: 2, slide: '4-2', vo: `{q} Here's a logic function that takes a vector and returns v.len()@. Does it compile? <gap 4> {ans} No. Vec::len is ordinary code, and this is the error. The logic way is v@.len(): take the vector's view, a sequence, and ask for its length, which is already an integer. {back} It works the other way round, too: ordinary code can't call a logic function.` },
+
+  // 3 · Numbers and equality
+  { id: 'S0301', ch: 3, slide: '5-1', vo: `{road} Numbers are where Pearlite surprises people. In Pearlite, a plain five is an Int: a mathematical integer, with no maximum. {track} Five u32, with a suffix, is a u32, and arithmetic stays in its type. x plus one u32, for a u32 x, is thirty-two-bit addition. Past the top, it wraps around to zero.` },
+  { id: 'S0302', ch: 3, slide: '5-2', vo: `{mix} And x plus one doesn't type-check at all: that's a u32 plus an Int, two different types. {ramp} The habit is to lift first. x@, the view of a u32, is an Int, so x@ plus one is ordinary arithmetic, with no overflow to worry about.` },
+  { id: 'S0303', ch: 3, slide: '6-1', vo: `{q} So: is this true in Pearlite? For every u32 x, x plus one u32 is greater than x. <gap 4> {ans} No. At the largest u32, adding one wraps around to zero. {fix} The version that's true lifts first: for every x, x@ plus one is greater than x@. {back} That's also why the precondition at the start takes the view of each element. Without it, the two sides of the equals sign would have different types.` },
+  { id: 'S0304', ch: 3, slide: '7-1', vo: `{two} Equality is different too. In ordinary code, == calls the type's PartialEq, which its author can define however they like. {aside} In Pearlite, == means the same value. It doesn't call PartialEq at all, {merge} and it works for any type, with or without PartialEq.` },
+  { id: 'S0305', ch: 3, slide: '7-2', vo: `{row} Comparisons like less-than are another matter. {order} They need the type to have a logical order. Numbers, Int and the standard types have one. A type of your own gets one by deriving or implementing PartialOrdLogic, the logical counterpart of PartialOrd.` },
+
+  // 4 · Implication and quantifiers
+  { id: 'S0401', ch: 4, slide: '8-1', vo: `{intro} Rust already uses the fat arrow in match arms, so Pearlite writes implication as ==>. a implies b means: if a, then b. {r1} True implies true holds. {r2} False implies true holds. {r3} False implies false holds too. {r4} The only false case is true implies false.` },
+  { id: 'S0402', ch: 4, slide: '8-2', vo: `{line} Implication binds more loosely than and, and or. {br1} So "i is at least zero, and i is below n, implies P" reads as: if i is in range, then P. That's what you want. {chain} A chain of implications groups to the right: {br2} a implies b implies c means a implies the whole of "b implies c".` },
+  { id: 'S0403', ch: 4, slide: '8-3', vo: `{q} Now, with v empty, is this true? For all integers i, if i is between zero and the length of v's view, then the element at i is greater than zero. <gap 4> {ans} Yes. No i gets past the guard, because nothing lies between zero and zero, so the right side is never checked. It's true because there's nothing to check.` },
+  { id: 'S0404', ch: 4, slide: '9-1', vo: `{rain} forall, followed by a variable and its type, says a property holds for every value: here, every integer, and there are infinitely many. No loop could check them all, which is the clearest reason Pearlite is never run. {exists} exists says it holds for at least one. You can bind several variables at once, and leave out a type when it's clear.` },
+  { id: 'S0405', ch: 4, slide: '9-2', vo: `{two} There are two spellings. The angle-bracket form is Pearlite's own. {closure} The closure form, forall of a closure, is plain Rust, so it works in a logic function's body without pearlite!. {trigger} A quantifier can also carry a trigger: a hint that tells the prover when to use it. You'll rarely need one.` },
+
+  // 5 · Final and view
+  { id: 'S0501', ch: 5, slide: '10-1', vo: `{code} Two operators exist only for specs. {now} When x is a borrow you can write through, star x is its value now. {later} Caret x is its final value: the last value it will hold, the one handed back when the borrow ends. Here, the final value is the current one plus one. Only a spec can talk about the future.` },
+  { id: 'S0502', ch: 5, slide: '10-2', vo: `{tiles} The other is the view, an at sign after a value. {grow} It's the value's mathematical version: a u32's view is an Int, and a slice's or a vector's view is a Seq. Most specs are written about views.` },
+
+  // 6 · Close
+  { id: 'S0601', ch: 6, slide: '11-1', vo: `{kept} So Pearlite keeps Rust's pure expressions: match, if, let, operators, fields, and calls to logic functions. {added} And it adds the words of logic: for all, exists, implies, logical equality, Int, the final value, and the view. {h1} Three habits. Lift numbers with the view before doing arithmetic. {h2} Ask a vector's view for its length, not the vector. {h3} And guard every for all with an implication. {close} A spec is written in Rust's vocabulary, but it's never run, and that's what lets it say more than code can.` },
+];

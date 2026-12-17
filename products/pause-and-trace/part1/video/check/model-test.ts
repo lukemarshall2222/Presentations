@@ -1,0 +1,21 @@
+// Checks src/model.ts against the results check/semantics_check.py and check/ml/answers.ml assert.
+import {runP1, showProgram, mlG2, frames, adder, swapTrace, reachable, HEAP} from '../src/model';
+let pass = 0, fail = 0;
+const ok = (name: string, c: boolean, got?: unknown) => { if (c) pass++; else { fail++; console.log('FAIL', name, JSON.stringify(got)); } };
+const fin = (m: any) => [m.final.a[1], m.final.a[2]];
+ok('I value 10 20', JSON.stringify(fin(runP1('value'))) === '[10,20]', fin(runP1('value')));
+ok('I reference 0 20', JSON.stringify(fin(runP1('reference'))) === '[0,20]', fin(runP1('reference')));
+ok('I name 10 0', JSON.stringify(fin(runP1('name'))) === '[10,0]', fin(runP1('name')));
+ok('IV.1 static 1', showProgram(false) === 1); ok('IV.1 dynamic 2', showProgram(true) === 2);
+ok('IV.2 renamed static 1', showProgram(false, true) === 1); ok('IV.2 renamed dynamic 1', showProgram(true, true) === 1);
+ok('IV.3 ML g 2 = 1', mlG2(false) === 1); ok('IV.3 dynamic would be 2', mlG2(true) === 2);
+const F = frames(['main', 'q', 'p']);
+ok('IV.4 p control -> q', F[2].control === 1 && F[1].proc === 'q'); ok('IV.4 p access -> main', F[2].access === 0);
+const R = frames(['main', 'q', 'p', 'p', 'p', 'p']);
+ok('IV.4 recursion: control steps, access all main', R.slice(3).every(f => f.control === f.i - 1 && f.access === 0), R);
+ok('V.2 add5 3 = 8', adder(5).apply(3) === 8);
+const sab = swapTrace({a: 3, b: 5}, 'a', 'b'); ok('VII.2 swap(a,b)', sab[2].a === 5 && sab[2].b === 3, sab);
+const saa = swapTrace({a: 3}, 'a', 'a'); ok('VII.2 swap(a,a) 6 0 0', saa.map(s => s.a).join() === '6,0,0', saa);
+ok('heap: c5 unreachable', reachable().join() === 'c1,c2,c3,c4');
+ok('heap: c4 has two reachable referrers', HEAP.edges.filter(([a, b]) => b === 'c4' && reachable().includes(a)).length === 2);
+console.log(`${pass}/${pass + fail} pass`); console.log(JSON.stringify({R, sab, saa}));

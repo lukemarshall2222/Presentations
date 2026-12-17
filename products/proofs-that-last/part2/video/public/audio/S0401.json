@@ -1,0 +1,544 @@
+{
+ "id": "S0401",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "b60fdf1a088946ac",
+ "duration": 41.84,
+ "cues": {
+  "div": 0,
+  "mont": 4.88,
+  "mul": 6.8,
+  "mask": 7.88,
+  "shift": 8.6,
+  "price": 17.52,
+  "consts": 25.28,
+  "pallet": 31.68,
+  "rinv": 38.32
+ },
+ "gaps": [],
+ "text": "Reducing mod q needs a division, and division is slow. Montgomery reduction replaces it with a multiply, a mask, and a shift by sixteen. With R a power of two, taking a number mod R is a mask, and dividing by R is a shift. The price: what comes out is a, times the inverse of R, mod q, where R is two to the sixteen. Two constants make it work. Negative q inverse, mod R, is thirty-three twenty-seven, because thirty-three twenty-nine times thirty-three twenty-seven is one less than a multiple of two to the sixteen. And R's inverse, mod q, is one sixty-nine.",
+ "script": "Reducing mod q needs a division, and division is slow. Montgomery reduction replaces it with a multiply, a mask, and a shift by sixteen. With R a power of two, taking a number mod R is a mask, and dividing by R is a shift. The price: what comes out is a, times the inverse of R, mod q, where R is two to the sixteen. Two constants make it work. Negative q inverse, mod R, is thirty-three twenty-seven, because thirty-three twenty-nine times thirty-three twenty-seven is one less than a multiple of two to the sixteen. And R's inverse, mod q, is one sixty-nine.",
+ "words": [
+  {
+   "w": "Reducing",
+   "s": 0,
+   "e": 0.507
+  },
+  {
+   "w": "mod",
+   "s": 0.56,
+   "e": 0.8
+  },
+  {
+   "w": "q",
+   "s": 0.88,
+   "e": 0.96
+  },
+  {
+   "w": "needs",
+   "s": 1.28,
+   "e": 1.552
+  },
+  {
+   "w": "a",
+   "s": 1.6,
+   "e": 1.64
+  },
+  {
+   "w": "division,",
+   "s": 1.68,
+   "e": 2.24
+  },
+  {
+   "w": "and",
+   "s": 2.56,
+   "e": 2.747
+  },
+  {
+   "w": "division",
+   "s": 2.8,
+   "e": 3.44
+  },
+  {
+   "w": "is",
+   "s": 3.52,
+   "e": 3.68
+  },
+  {
+   "w": "slow.",
+   "s": 3.76,
+   "e": 4.24
+  },
+  {
+   "w": "Montgomery",
+   "s": 4.88,
+   "e": 5.44
+  },
+  {
+   "w": "reduction",
+   "s": 5.52,
+   "e": 6
+  },
+  {
+   "w": "replaces",
+   "s": 6.08,
+   "e": 6.56
+  },
+  {
+   "w": "it",
+   "s": 6.64,
+   "e": 6.72
+  },
+  {
+   "w": "with",
+   "s": 6.8,
+   "e": 6.88
+  },
+  {
+   "w": "a",
+   "s": 6.92,
+   "e": 6.96
+  },
+  {
+   "w": "multiply,",
+   "s": 7.04,
+   "e": 7.84
+  },
+  {
+   "w": "a",
+   "s": 7.88,
+   "e": 7.92
+  },
+  {
+   "w": "mask,",
+   "s": 8,
+   "e": 8.56
+  },
+  {
+   "w": "and",
+   "s": 8.6,
+   "e": 8.64
+  },
+  {
+   "w": "a",
+   "s": 8.72,
+   "e": 8.8
+  },
+  {
+   "w": "shift",
+   "s": 8.88,
+   "e": 9.12
+  },
+  {
+   "w": "by",
+   "s": 9.2,
+   "e": 9.28
+  },
+  {
+   "w": "sixteen.",
+   "s": 9.44,
+   "e": 10.08
+  },
+  {
+   "w": "With",
+   "s": 10.72,
+   "e": 10.88
+  },
+  {
+   "w": "R",
+   "s": 10.96,
+   "e": 11.2
+  },
+  {
+   "w": "a",
+   "s": 11.28,
+   "e": 11.36
+  },
+  {
+   "w": "power",
+   "s": 11.48,
+   "e": 11.6
+  },
+  {
+   "w": "of",
+   "s": 11.68,
+   "e": 11.76
+  },
+  {
+   "w": "two,",
+   "s": 11.92,
+   "e": 12.56
+  },
+  {
+   "w": "taking",
+   "s": 12.72,
+   "e": 12.88
+  },
+  {
+   "w": "a",
+   "s": 12.92,
+   "e": 12.96
+  },
+  {
+   "w": "number",
+   "s": 13.04,
+   "e": 13.28
+  },
+  {
+   "w": "mod",
+   "s": 13.44,
+   "e": 13.68
+  },
+  {
+   "w": "R",
+   "s": 13.76,
+   "e": 14
+  },
+  {
+   "w": "is",
+   "s": 14.08,
+   "e": 14.16
+  },
+  {
+   "w": "a",
+   "s": 14.24,
+   "e": 14.28
+  },
+  {
+   "w": "mask,",
+   "s": 14.32,
+   "e": 14.96
+  },
+  {
+   "w": "and",
+   "s": 15.04,
+   "e": 15.12
+  },
+  {
+   "w": "dividing",
+   "s": 15.24,
+   "e": 15.6
+  },
+  {
+   "w": "by",
+   "s": 15.68,
+   "e": 15.84
+  },
+  {
+   "w": "R",
+   "s": 15.92,
+   "e": 16.16
+  },
+  {
+   "w": "is",
+   "s": 16.32,
+   "e": 16.4
+  },
+  {
+   "w": "a",
+   "s": 16.44,
+   "e": 16.48
+  },
+  {
+   "w": "shift.",
+   "s": 16.56,
+   "e": 17.04
+  },
+  {
+   "w": "The",
+   "s": 17.52,
+   "e": 17.6
+  },
+  {
+   "w": "price:",
+   "s": 17.68,
+   "e": 18.36
+  },
+  {
+   "w": "what",
+   "s": 18.64,
+   "e": 18.72
+  },
+  {
+   "w": "comes",
+   "s": 18.8,
+   "e": 19.04
+  },
+  {
+   "w": "out",
+   "s": 19.12,
+   "e": 19.36
+  },
+  {
+   "w": "is",
+   "s": 19.44,
+   "e": 19.6
+  },
+  {
+   "w": "a,",
+   "s": 19.68,
+   "e": 20.12
+  },
+  {
+   "w": "times",
+   "s": 20.24,
+   "e": 20.48
+  },
+  {
+   "w": "the",
+   "s": 20.52,
+   "e": 20.56
+  },
+  {
+   "w": "inverse",
+   "s": 20.64,
+   "e": 21.04
+  },
+  {
+   "w": "of",
+   "s": 21.12,
+   "e": 21.2
+  },
+  {
+   "w": "R,",
+   "s": 21.28,
+   "e": 21.6
+  },
+  {
+   "w": "mod",
+   "s": 21.76,
+   "e": 21.92
+  },
+  {
+   "w": "q,",
+   "s": 22.08,
+   "e": 22.72
+  },
+  {
+   "w": "where",
+   "s": 22.8,
+   "e": 22.96
+  },
+  {
+   "w": "R",
+   "s": 23.04,
+   "e": 23.28
+  },
+  {
+   "w": "is",
+   "s": 23.36,
+   "e": 23.52
+  },
+  {
+   "w": "two",
+   "s": 23.6,
+   "e": 23.76
+  },
+  {
+   "w": "to",
+   "s": 23.84,
+   "e": 23.92
+  },
+  {
+   "w": "the",
+   "s": 23.96,
+   "e": 24
+  },
+  {
+   "w": "sixteen.",
+   "s": 24.08,
+   "e": 24.72
+  },
+  {
+   "w": "Two",
+   "s": 25.28,
+   "e": 25.36
+  },
+  {
+   "w": "constants",
+   "s": 25.52,
+   "e": 26
+  },
+  {
+   "w": "make",
+   "s": 26.08,
+   "e": 26.16
+  },
+  {
+   "w": "it",
+   "s": 26.24,
+   "e": 26.32
+  },
+  {
+   "w": "work.",
+   "s": 26.4,
+   "e": 26.8
+  },
+  {
+   "w": "Negative",
+   "s": 27.28,
+   "e": 27.68
+  },
+  {
+   "w": "q",
+   "s": 27.84,
+   "e": 28
+  },
+  {
+   "w": "inverse,",
+   "s": 28.08,
+   "e": 28.72
+  },
+  {
+   "w": "mod",
+   "s": 28.8,
+   "e": 29.04
+  },
+  {
+   "w": "R,",
+   "s": 29.12,
+   "e": 29.6
+  },
+  {
+   "w": "is",
+   "s": 29.68,
+   "e": 29.76
+  },
+  {
+   "w": "thirty-three",
+   "s": 29.92,
+   "e": 30.32
+  },
+  {
+   "w": "twenty-seven,",
+   "s": 30.48,
+   "e": 31.52
+  },
+  {
+   "w": "because",
+   "s": 31.68,
+   "e": 31.84
+  },
+  {
+   "w": "thirty-three",
+   "s": 31.92,
+   "e": 32.32
+  },
+  {
+   "w": "twenty-nine",
+   "s": 32.48,
+   "e": 33.04
+  },
+  {
+   "w": "times",
+   "s": 33.2,
+   "e": 33.6
+  },
+  {
+   "w": "thirty-three",
+   "s": 33.64,
+   "e": 34
+  },
+  {
+   "w": "twenty-seven",
+   "s": 34.08,
+   "e": 34.72
+  },
+  {
+   "w": "is",
+   "s": 35.12,
+   "e": 35.28
+  },
+  {
+   "w": "one",
+   "s": 35.36,
+   "e": 35.52
+  },
+  {
+   "w": "less",
+   "s": 35.6,
+   "e": 35.84
+  },
+  {
+   "w": "than",
+   "s": 35.92,
+   "e": 36
+  },
+  {
+   "w": "a",
+   "s": 36.04,
+   "e": 36.08
+  },
+  {
+   "w": "multiple",
+   "s": 36.16,
+   "e": 36.56
+  },
+  {
+   "w": "of",
+   "s": 36.6,
+   "e": 36.64
+  },
+  {
+   "w": "two",
+   "s": 36.8,
+   "e": 36.88
+  },
+  {
+   "w": "to",
+   "s": 36.96,
+   "e": 37.04
+  },
+  {
+   "w": "the",
+   "s": 37.08,
+   "e": 37.12
+  },
+  {
+   "w": "sixteen.",
+   "s": 37.2,
+   "e": 37.84
+  },
+  {
+   "w": "And",
+   "s": 38.32,
+   "e": 38.48
+  },
+  {
+   "w": "R's",
+   "s": 38.56,
+   "e": 38.88
+  },
+  {
+   "w": "inverse,",
+   "s": 39.16,
+   "e": 39.52
+  },
+  {
+   "w": "mod",
+   "s": 39.6,
+   "e": 39.76
+  },
+  {
+   "w": "q,",
+   "s": 39.92,
+   "e": 40.4
+  },
+  {
+   "w": "is",
+   "s": 40.48,
+   "e": 40.56
+  },
+  {
+   "w": "one",
+   "s": 40.64,
+   "e": 40.8
+  },
+  {
+   "w": "sixty-nine.",
+   "s": 40.88,
+   "e": 41.84
+  }
+ ]
+}

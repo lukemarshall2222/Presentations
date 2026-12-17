@@ -1,0 +1,642 @@
+{
+ "id": "S0803",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "5516fa45aac8235d",
+ "duration": 43.92,
+ "cues": {
+  "two": 0,
+  "bang": 6.64,
+  "today": 12.08,
+  "tut": 19.36,
+  "attr": 25.04,
+  "on": 31.8,
+  "safe": 36.08
+ },
+ "gaps": [],
+ "text": "Lean has two ways to read a list at i. L at i needs a proof that i is in bounds. L at i, bang, doesn't, and returns a default value out of bounds. Today's simplification sets turn l at i, bang, into l at i, whenever i is known to be in bounds. The tutorial's spec reads the plain form, with the bounds proof coming from its precondition. The lemmas a tactic uses can be switched per file: one attribute line turns the default cast spec off, and another turns on a simpler one, for casts that can't overflow. And adding many local lemmas to simp scalar and simp lists is safe: they rewrite locally, and don't search the way a solver does.",
+ "script": "Lean has two ways to read a list at i. L at i needs a proof that i is in bounds. L at i, bang, doesn't, and returns a default value out of bounds. Today's simplification sets turn l at i, bang, into l at i, whenever i is known to be in bounds. The tutorial's spec reads the plain form, with the bounds proof coming from its precondition. The lemmas a tactic uses can be switched per file: one attribute line turns the default cast spec off, and another turns on a simpler one, for casts that can't overflow. And adding many local lemmas to simp scalar and simp lists is safe: they rewrite locally, and don't search the way a solver does.",
+ "words": [
+  {
+   "w": "Lean",
+   "s": 0,
+   "e": 0.32
+  },
+  {
+   "w": "has",
+   "s": 0.4,
+   "e": 0.64
+  },
+  {
+   "w": "two",
+   "s": 0.72,
+   "e": 0.8
+  },
+  {
+   "w": "ways",
+   "s": 0.88,
+   "e": 1.2
+  },
+  {
+   "w": "to",
+   "s": 1.28,
+   "e": 1.32
+  },
+  {
+   "w": "read",
+   "s": 1.36,
+   "e": 1.52
+  },
+  {
+   "w": "a",
+   "s": 1.56,
+   "e": 1.6
+  },
+  {
+   "w": "list",
+   "s": 1.76,
+   "e": 1.92
+  },
+  {
+   "w": "at",
+   "s": 2.04,
+   "e": 2.16
+  },
+  {
+   "w": "i.",
+   "s": 2.24,
+   "e": 2.56
+  },
+  {
+   "w": "L",
+   "s": 3.2,
+   "e": 3.36
+  },
+  {
+   "w": "at",
+   "s": 3.44,
+   "e": 3.52
+  },
+  {
+   "w": "i",
+   "s": 3.64,
+   "e": 3.76
+  },
+  {
+   "w": "needs",
+   "s": 3.92,
+   "e": 4.08
+  },
+  {
+   "w": "a",
+   "s": 4.16,
+   "e": 4.24
+  },
+  {
+   "w": "proof",
+   "s": 4.32,
+   "e": 4.64
+  },
+  {
+   "w": "that",
+   "s": 4.76,
+   "e": 4.88
+  },
+  {
+   "w": "i",
+   "s": 4.96,
+   "e": 5.12
+  },
+  {
+   "w": "is",
+   "s": 5.2,
+   "e": 5.28
+  },
+  {
+   "w": "in",
+   "s": 5.36,
+   "e": 5.44
+  },
+  {
+   "w": "bounds.",
+   "s": 5.52,
+   "e": 6.32
+  },
+  {
+   "w": "L",
+   "s": 6.64,
+   "e": 6.72
+  },
+  {
+   "w": "at",
+   "s": 6.8,
+   "e": 6.88
+  },
+  {
+   "w": "i,",
+   "s": 6.96,
+   "e": 7.36
+  },
+  {
+   "w": "bang,",
+   "s": 7.52,
+   "e": 7.92
+  },
+  {
+   "w": "doesn't,",
+   "s": 8.16,
+   "e": 8.8
+  },
+  {
+   "w": "and",
+   "s": 8.84,
+   "e": 8.88
+  },
+  {
+   "w": "returns",
+   "s": 9.08,
+   "e": 9.28
+  },
+  {
+   "w": "a",
+   "s": 9.32,
+   "e": 9.36
+  },
+  {
+   "w": "default",
+   "s": 9.44,
+   "e": 9.84
+  },
+  {
+   "w": "value",
+   "s": 9.92,
+   "e": 10.24
+  },
+  {
+   "w": "out",
+   "s": 10.4,
+   "e": 10.48
+  },
+  {
+   "w": "of",
+   "s": 10.56,
+   "e": 10.64
+  },
+  {
+   "w": "bounds.",
+   "s": 10.72,
+   "e": 11.6
+  },
+  {
+   "w": "Today's",
+   "s": 12.08,
+   "e": 12.4
+  },
+  {
+   "w": "simplification",
+   "s": 12.44,
+   "e": 13.28
+  },
+  {
+   "w": "sets",
+   "s": 13.36,
+   "e": 13.6
+  },
+  {
+   "w": "turn",
+   "s": 13.68,
+   "e": 13.92
+  },
+  {
+   "w": "l",
+   "s": 14.08,
+   "e": 14.16
+  },
+  {
+   "w": "at",
+   "s": 14.24,
+   "e": 14.32
+  },
+  {
+   "w": "i,",
+   "s": 14.4,
+   "e": 14.72
+  },
+  {
+   "w": "bang,",
+   "s": 14.8,
+   "e": 15.36
+  },
+  {
+   "w": "into",
+   "s": 15.52,
+   "e": 15.68
+  },
+  {
+   "w": "l",
+   "s": 15.92,
+   "e": 16
+  },
+  {
+   "w": "at",
+   "s": 16.08,
+   "e": 16.16
+  },
+  {
+   "w": "i,",
+   "s": 16.24,
+   "e": 16.72
+  },
+  {
+   "w": "whenever",
+   "s": 16.76,
+   "e": 17.12
+  },
+  {
+   "w": "i",
+   "s": 17.2,
+   "e": 17.36
+  },
+  {
+   "w": "is",
+   "s": 17.44,
+   "e": 17.52
+  },
+  {
+   "w": "known",
+   "s": 17.6,
+   "e": 17.76
+  },
+  {
+   "w": "to",
+   "s": 17.84,
+   "e": 17.92
+  },
+  {
+   "w": "be",
+   "s": 17.96,
+   "e": 18
+  },
+  {
+   "w": "in",
+   "s": 18.08,
+   "e": 18.16
+  },
+  {
+   "w": "bounds.",
+   "s": 18.24,
+   "e": 19.04
+  },
+  {
+   "w": "The",
+   "s": 19.36,
+   "e": 19.44
+  },
+  {
+   "w": "tutorial's",
+   "s": 19.68,
+   "e": 20.08
+  },
+  {
+   "w": "spec",
+   "s": 20.28,
+   "e": 20.48
+  },
+  {
+   "w": "reads",
+   "s": 20.56,
+   "e": 20.8
+  },
+  {
+   "w": "the",
+   "s": 20.88,
+   "e": 20.96
+  },
+  {
+   "w": "plain",
+   "s": 21.12,
+   "e": 21.28
+  },
+  {
+   "w": "form,",
+   "s": 21.36,
+   "e": 21.92
+  },
+  {
+   "w": "with",
+   "s": 22,
+   "e": 22.08
+  },
+  {
+   "w": "the",
+   "s": 22.12,
+   "e": 22.16
+  },
+  {
+   "w": "bounds",
+   "s": 22.32,
+   "e": 22.48
+  },
+  {
+   "w": "proof",
+   "s": 22.56,
+   "e": 22.8
+  },
+  {
+   "w": "coming",
+   "s": 22.88,
+   "e": 23.12
+  },
+  {
+   "w": "from",
+   "s": 23.2,
+   "e": 23.28
+  },
+  {
+   "w": "its",
+   "s": 23.36,
+   "e": 23.44
+  },
+  {
+   "w": "precondition.",
+   "s": 23.52,
+   "e": 24.6
+  },
+  {
+   "w": "The",
+   "s": 25.04,
+   "e": 25.12
+  },
+  {
+   "w": "lemmas",
+   "s": 25.2,
+   "e": 25.52
+  },
+  {
+   "w": "a",
+   "s": 25.56,
+   "e": 25.6
+  },
+  {
+   "w": "tactic",
+   "s": 25.64,
+   "e": 26
+  },
+  {
+   "w": "uses",
+   "s": 26.08,
+   "e": 26.4
+  },
+  {
+   "w": "can",
+   "s": 26.48,
+   "e": 26.56
+  },
+  {
+   "w": "be",
+   "s": 26.64,
+   "e": 26.72
+  },
+  {
+   "w": "switched",
+   "s": 26.8,
+   "e": 27.12
+  },
+  {
+   "w": "per",
+   "s": 27.2,
+   "e": 27.36
+  },
+  {
+   "w": "file:",
+   "s": 27.44,
+   "e": 28.4
+  },
+  {
+   "w": "one",
+   "s": 28.48,
+   "e": 28.56
+  },
+  {
+   "w": "attribute",
+   "s": 28.8,
+   "e": 29.04
+  },
+  {
+   "w": "line",
+   "s": 29.2,
+   "e": 29.36
+  },
+  {
+   "w": "turns",
+   "s": 29.44,
+   "e": 29.68
+  },
+  {
+   "w": "the",
+   "s": 29.72,
+   "e": 29.76
+  },
+  {
+   "w": "default",
+   "s": 29.84,
+   "e": 30.24
+  },
+  {
+   "w": "cast",
+   "s": 30.32,
+   "e": 30.64
+  },
+  {
+   "w": "spec",
+   "s": 30.72,
+   "e": 31.04
+  },
+  {
+   "w": "off,",
+   "s": 31.12,
+   "e": 31.76
+  },
+  {
+   "w": "and",
+   "s": 31.8,
+   "e": 31.84
+  },
+  {
+   "w": "another",
+   "s": 31.92,
+   "e": 32.24
+  },
+  {
+   "w": "turns",
+   "s": 32.32,
+   "e": 32.6
+  },
+  {
+   "w": "on",
+   "s": 32.64,
+   "e": 32.72
+  },
+  {
+   "w": "a",
+   "s": 32.76,
+   "e": 32.8
+  },
+  {
+   "w": "simpler",
+   "s": 32.88,
+   "e": 33.2
+  },
+  {
+   "w": "one,",
+   "s": 33.28,
+   "e": 33.68
+  },
+  {
+   "w": "for",
+   "s": 33.72,
+   "e": 33.76
+  },
+  {
+   "w": "casts",
+   "s": 33.84,
+   "e": 34.24
+  },
+  {
+   "w": "that",
+   "s": 34.32,
+   "e": 34.4
+  },
+  {
+   "w": "can't",
+   "s": 34.48,
+   "e": 34.72
+  },
+  {
+   "w": "overflow.",
+   "s": 34.8,
+   "e": 35.72
+  },
+  {
+   "w": "And",
+   "s": 36.08,
+   "e": 36.16
+  },
+  {
+   "w": "adding",
+   "s": 36.24,
+   "e": 36.48
+  },
+  {
+   "w": "many",
+   "s": 36.56,
+   "e": 36.8
+  },
+  {
+   "w": "local",
+   "s": 36.88,
+   "e": 37.2
+  },
+  {
+   "w": "lemmas",
+   "s": 37.28,
+   "e": 37.6
+  },
+  {
+   "w": "to",
+   "s": 37.68,
+   "e": 37.76
+  },
+  {
+   "w": "simp",
+   "s": 37.84,
+   "e": 38.08
+  },
+  {
+   "w": "scalar",
+   "s": 38.16,
+   "e": 38.56
+  },
+  {
+   "w": "and",
+   "s": 38.64,
+   "e": 38.72
+  },
+  {
+   "w": "simp",
+   "s": 38.8,
+   "e": 39.04
+  },
+  {
+   "w": "lists",
+   "s": 39.12,
+   "e": 39.52
+  },
+  {
+   "w": "is",
+   "s": 39.6,
+   "e": 39.68
+  },
+  {
+   "w": "safe:",
+   "s": 39.76,
+   "e": 40.48
+  },
+  {
+   "w": "they",
+   "s": 40.56,
+   "e": 40.64
+  },
+  {
+   "w": "rewrite",
+   "s": 40.72,
+   "e": 41.12
+  },
+  {
+   "w": "locally,",
+   "s": 41.2,
+   "e": 41.76
+  },
+  {
+   "w": "and",
+   "s": 41.84,
+   "e": 41.92
+  },
+  {
+   "w": "don't",
+   "s": 41.96,
+   "e": 42.16
+  },
+  {
+   "w": "search",
+   "s": 42.24,
+   "e": 42.56
+  },
+  {
+   "w": "the",
+   "s": 42.6,
+   "e": 42.64
+  },
+  {
+   "w": "way",
+   "s": 42.72,
+   "e": 42.8
+  },
+  {
+   "w": "a",
+   "s": 42.84,
+   "e": 42.88
+  },
+  {
+   "w": "solver",
+   "s": 42.96,
+   "e": 43.28
+  },
+  {
+   "w": "does.",
+   "s": 43.44,
+   "e": 43.92
+  }
+ ]
+}

@@ -1,0 +1,674 @@
+{
+ "id": "S0501",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "2b99091476d5d24c",
+ "duration": 44.96,
+ "cues": {
+  "code": 0,
+  "zero": 4,
+  "wait": 8.32,
+  "rearm": 14.72,
+  "clock": 18.56,
+  "delay": 21.52,
+  "add": 23.04,
+  "simple": 25.28,
+  "drift": 33.76
+ },
+ "gaps": [],
+ "text": "start clock and stop clock set the catch up or down. The task puts zero on the screen once, then loops forever. Each lap, it waits on the catch. Waiting takes the catch down again as it lets the task through, so the task puts it straight back up, to keep itself running. Then it reads the clock and adds one second, waits until that time, and adds a second to the display. Reading the clock is a simple assignment on its own line, because a function that reads shared state may only appear directly in an assignment. One thing to notice: each second is measured from when the task read the clock, so small delays add up over a long run. Here, that buys a clean restart after Stop.",
+ "script": "start clock and stop clock set the catch up or down. The task puts zero on the screen once, then loops forever. Each lap, it waits on the catch. Waiting takes the catch down again as it lets the task through, so the task puts it straight back up, to keep itself running. Then it reads the clock and adds one second, waits until that time, and adds a second to the display. Reading the clock is a simple assignment on its own line, because a function that reads shared state may only appear directly in an assignment. One thing to notice: each second is measured from when the task read the clock, so small delays add up over a long run. Here, that buys a clean restart after Stop.",
+ "words": [
+  {
+   "w": "start",
+   "s": 0,
+   "e": 0.288
+  },
+  {
+   "w": "clock",
+   "s": 0.32,
+   "e": 0.656
+  },
+  {
+   "w": "and",
+   "s": 0.72,
+   "e": 0.853
+  },
+  {
+   "w": "stop",
+   "s": 0.88,
+   "e": 1.22
+  },
+  {
+   "w": "clock",
+   "s": 1.28,
+   "e": 1.616
+  },
+  {
+   "w": "set",
+   "s": 1.68,
+   "e": 1.947
+  },
+  {
+   "w": "the",
+   "s": 2,
+   "e": 2.067
+  },
+  {
+   "w": "catch",
+   "s": 2.08,
+   "e": 2.48
+  },
+  {
+   "w": "up",
+   "s": 2.56,
+   "e": 2.8
+  },
+  {
+   "w": "or",
+   "s": 2.88,
+   "e": 2.96
+  },
+  {
+   "w": "down.",
+   "s": 3.04,
+   "e": 3.72
+  },
+  {
+   "w": "The",
+   "s": 4,
+   "e": 4.08
+  },
+  {
+   "w": "task",
+   "s": 4.16,
+   "e": 4.48
+  },
+  {
+   "w": "puts",
+   "s": 4.56,
+   "e": 4.72
+  },
+  {
+   "w": "zero",
+   "s": 4.88,
+   "e": 5.2
+  },
+  {
+   "w": "on",
+   "s": 5.28,
+   "e": 5.36
+  },
+  {
+   "w": "the",
+   "s": 5.4,
+   "e": 5.44
+  },
+  {
+   "w": "screen",
+   "s": 5.52,
+   "e": 5.84
+  },
+  {
+   "w": "once,",
+   "s": 5.92,
+   "e": 6.56
+  },
+  {
+   "w": "then",
+   "s": 6.64,
+   "e": 6.88
+  },
+  {
+   "w": "loops",
+   "s": 6.96,
+   "e": 7.28
+  },
+  {
+   "w": "forever.",
+   "s": 7.36,
+   "e": 7.84
+  },
+  {
+   "w": "Each",
+   "s": 8.32,
+   "e": 8.56
+  },
+  {
+   "w": "lap,",
+   "s": 8.64,
+   "e": 9.04
+  },
+  {
+   "w": "it",
+   "s": 9.12,
+   "e": 9.2
+  },
+  {
+   "w": "waits",
+   "s": 9.28,
+   "e": 9.52
+  },
+  {
+   "w": "on",
+   "s": 9.6,
+   "e": 9.68
+  },
+  {
+   "w": "the",
+   "s": 9.72,
+   "e": 9.76
+  },
+  {
+   "w": "catch.",
+   "s": 9.84,
+   "e": 10.56
+  },
+  {
+   "w": "Waiting",
+   "s": 10.88,
+   "e": 11.36
+  },
+  {
+   "w": "takes",
+   "s": 11.48,
+   "e": 11.6
+  },
+  {
+   "w": "the",
+   "s": 11.68,
+   "e": 11.72
+  },
+  {
+   "w": "catch",
+   "s": 11.76,
+   "e": 12.08
+  },
+  {
+   "w": "down",
+   "s": 12.16,
+   "e": 12.32
+  },
+  {
+   "w": "again",
+   "s": 12.4,
+   "e": 12.72
+  },
+  {
+   "w": "as",
+   "s": 12.8,
+   "e": 12.88
+  },
+  {
+   "w": "it",
+   "s": 12.96,
+   "e": 13.04
+  },
+  {
+   "w": "lets",
+   "s": 13.16,
+   "e": 13.28
+  },
+  {
+   "w": "the",
+   "s": 13.36,
+   "e": 13.44
+  },
+  {
+   "w": "task",
+   "s": 13.52,
+   "e": 13.84
+  },
+  {
+   "w": "through,",
+   "s": 13.92,
+   "e": 14.64
+  },
+  {
+   "w": "so",
+   "s": 14.72,
+   "e": 14.88
+  },
+  {
+   "w": "the",
+   "s": 14.96,
+   "e": 15.04
+  },
+  {
+   "w": "task",
+   "s": 15.12,
+   "e": 15.36
+  },
+  {
+   "w": "puts",
+   "s": 15.44,
+   "e": 15.68
+  },
+  {
+   "w": "it",
+   "s": 15.76,
+   "e": 15.84
+  },
+  {
+   "w": "straight",
+   "s": 16,
+   "e": 16.16
+  },
+  {
+   "w": "back",
+   "s": 16.24,
+   "e": 16.4
+  },
+  {
+   "w": "up,",
+   "s": 16.48,
+   "e": 16.88
+  },
+  {
+   "w": "to",
+   "s": 16.92,
+   "e": 16.96
+  },
+  {
+   "w": "keep",
+   "s": 17.04,
+   "e": 17.12
+  },
+  {
+   "w": "itself",
+   "s": 17.2,
+   "e": 17.52
+  },
+  {
+   "w": "running.",
+   "s": 17.6,
+   "e": 18
+  },
+  {
+   "w": "Then",
+   "s": 18.56,
+   "e": 18.64
+  },
+  {
+   "w": "it",
+   "s": 18.72,
+   "e": 18.8
+  },
+  {
+   "w": "reads",
+   "s": 18.88,
+   "e": 19.12
+  },
+  {
+   "w": "the",
+   "s": 19.16,
+   "e": 19.2
+  },
+  {
+   "w": "clock",
+   "s": 19.28,
+   "e": 19.68
+  },
+  {
+   "w": "and",
+   "s": 19.76,
+   "e": 19.92
+  },
+  {
+   "w": "adds",
+   "s": 20,
+   "e": 20.24
+  },
+  {
+   "w": "one",
+   "s": 20.4,
+   "e": 20.56
+  },
+  {
+   "w": "second,",
+   "s": 20.64,
+   "e": 21.44
+  },
+  {
+   "w": "waits",
+   "s": 21.52,
+   "e": 21.76
+  },
+  {
+   "w": "until",
+   "s": 21.92,
+   "e": 22.08
+  },
+  {
+   "w": "that",
+   "s": 22.2,
+   "e": 22.32
+  },
+  {
+   "w": "time,",
+   "s": 22.48,
+   "e": 22.96
+  },
+  {
+   "w": "and",
+   "s": 23.04,
+   "e": 23.12
+  },
+  {
+   "w": "adds",
+   "s": 23.24,
+   "e": 23.36
+  },
+  {
+   "w": "a",
+   "s": 23.4,
+   "e": 23.44
+  },
+  {
+   "w": "second",
+   "s": 23.52,
+   "e": 23.84
+  },
+  {
+   "w": "to",
+   "s": 23.92,
+   "e": 24
+  },
+  {
+   "w": "the",
+   "s": 24.08,
+   "e": 24.12
+  },
+  {
+   "w": "display.",
+   "s": 24.16,
+   "e": 24.72
+  },
+  {
+   "w": "Reading",
+   "s": 25.28,
+   "e": 25.6
+  },
+  {
+   "w": "the",
+   "s": 25.64,
+   "e": 25.68
+  },
+  {
+   "w": "clock",
+   "s": 25.76,
+   "e": 26.08
+  },
+  {
+   "w": "is",
+   "s": 26.12,
+   "e": 26.16
+  },
+  {
+   "w": "a",
+   "s": 26.24,
+   "e": 26.32
+  },
+  {
+   "w": "simple",
+   "s": 26.4,
+   "e": 26.64
+  },
+  {
+   "w": "assignment",
+   "s": 26.72,
+   "e": 27.2
+  },
+  {
+   "w": "on",
+   "s": 27.24,
+   "e": 27.28
+  },
+  {
+   "w": "its",
+   "s": 27.36,
+   "e": 27.52
+  },
+  {
+   "w": "own",
+   "s": 27.6,
+   "e": 27.68
+  },
+  {
+   "w": "line,",
+   "s": 27.76,
+   "e": 28.4
+  },
+  {
+   "w": "because",
+   "s": 28.52,
+   "e": 28.64
+  },
+  {
+   "w": "a",
+   "s": 28.68,
+   "e": 28.72
+  },
+  {
+   "w": "function",
+   "s": 28.8,
+   "e": 29.12
+  },
+  {
+   "w": "that",
+   "s": 29.2,
+   "e": 29.28
+  },
+  {
+   "w": "reads",
+   "s": 29.36,
+   "e": 29.68
+  },
+  {
+   "w": "shared",
+   "s": 29.76,
+   "e": 30.08
+  },
+  {
+   "w": "state",
+   "s": 30.16,
+   "e": 30.48
+  },
+  {
+   "w": "may",
+   "s": 30.8,
+   "e": 30.96
+  },
+  {
+   "w": "only",
+   "s": 31.08,
+   "e": 31.2
+  },
+  {
+   "w": "appear",
+   "s": 31.4,
+   "e": 31.6
+  },
+  {
+   "w": "directly",
+   "s": 31.8,
+   "e": 32.24
+  },
+  {
+   "w": "in",
+   "s": 32.28,
+   "e": 32.32
+  },
+  {
+   "w": "an",
+   "s": 32.4,
+   "e": 32.48
+  },
+  {
+   "w": "assignment.",
+   "s": 32.8,
+   "e": 33.44
+  },
+  {
+   "w": "One",
+   "s": 33.76,
+   "e": 33.84
+  },
+  {
+   "w": "thing",
+   "s": 33.92,
+   "e": 34.08
+  },
+  {
+   "w": "to",
+   "s": 34.12,
+   "e": 34.16
+  },
+  {
+   "w": "notice:",
+   "s": 34.24,
+   "e": 35.12
+  },
+  {
+   "w": "each",
+   "s": 35.24,
+   "e": 35.36
+  },
+  {
+   "w": "second",
+   "s": 35.44,
+   "e": 35.84
+  },
+  {
+   "w": "is",
+   "s": 35.92,
+   "e": 36
+  },
+  {
+   "w": "measured",
+   "s": 36.08,
+   "e": 36.4
+  },
+  {
+   "w": "from",
+   "s": 36.48,
+   "e": 36.56
+  },
+  {
+   "w": "when",
+   "s": 36.64,
+   "e": 36.72
+  },
+  {
+   "w": "the",
+   "s": 36.76,
+   "e": 36.8
+  },
+  {
+   "w": "task",
+   "s": 36.88,
+   "e": 37.28
+  },
+  {
+   "w": "read",
+   "s": 37.36,
+   "e": 37.52
+  },
+  {
+   "w": "the",
+   "s": 37.6,
+   "e": 37.68
+  },
+  {
+   "w": "clock,",
+   "s": 37.76,
+   "e": 38.48
+  },
+  {
+   "w": "so",
+   "s": 38.56,
+   "e": 38.72
+  },
+  {
+   "w": "small",
+   "s": 38.8,
+   "e": 39.12
+  },
+  {
+   "w": "delays",
+   "s": 39.2,
+   "e": 39.68
+  },
+  {
+   "w": "add",
+   "s": 39.76,
+   "e": 39.92
+  },
+  {
+   "w": "up",
+   "s": 40,
+   "e": 40.24
+  },
+  {
+   "w": "over",
+   "s": 40.36,
+   "e": 40.48
+  },
+  {
+   "w": "a",
+   "s": 40.52,
+   "e": 40.56
+  },
+  {
+   "w": "long",
+   "s": 40.64,
+   "e": 40.88
+  },
+  {
+   "w": "run.",
+   "s": 40.96,
+   "e": 41.28
+  },
+  {
+   "w": "Here,",
+   "s": 41.76,
+   "e": 42.24
+  },
+  {
+   "w": "that",
+   "s": 42.32,
+   "e": 42.48
+  },
+  {
+   "w": "buys",
+   "s": 42.56,
+   "e": 42.8
+  },
+  {
+   "w": "a",
+   "s": 42.84,
+   "e": 42.88
+  },
+  {
+   "w": "clean",
+   "s": 42.96,
+   "e": 43.28
+  },
+  {
+   "w": "restart",
+   "s": 43.36,
+   "e": 43.92
+  },
+  {
+   "w": "after",
+   "s": 44,
+   "e": 44.24
+  },
+  {
+   "w": "Stop.",
+   "s": 44.32,
+   "e": 44.96
+  }
+ ]
+}

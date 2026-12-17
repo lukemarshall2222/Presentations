@@ -1,0 +1,516 @@
+{
+ "lock": {
+  "output": [
+   "A",
+   "B - shared = 1",
+   "C",
+   "D - shared = 2",
+   "E"
+  ],
+  "ceiling": 2,
+  "priorities": {
+   "foo": 0,
+   "bar": 2,
+   "baz": 3
+  },
+  "trace": [
+   [
+    "spawn",
+    "foo"
+   ],
+   [
+    "start",
+    "foo"
+   ],
+   [
+    "print",
+    "A"
+   ],
+   [
+    "lock",
+    "shared",
+    2
+   ],
+   [
+    "spawn",
+    "bar"
+   ],
+   [
+    "print",
+    "B - shared = 1"
+   ],
+   [
+    "spawn",
+    "baz"
+   ],
+   [
+    "start",
+    "baz"
+   ],
+   [
+    "print",
+    "C"
+   ],
+   [
+    "end",
+    "baz"
+   ],
+   [
+    "unlock",
+    "shared",
+    0
+   ],
+   [
+    "start",
+    "bar"
+   ],
+   [
+    "lock",
+    "shared",
+    2
+   ],
+   [
+    "unlock",
+    "shared",
+    2
+   ],
+   [
+    "print",
+    "D - shared = 2"
+   ],
+   [
+    "end",
+    "bar"
+   ],
+   [
+    "print",
+    "E"
+   ]
+  ],
+  "strip": [
+   {
+    "task": "foo",
+    "level": 0,
+    "events": [
+     [
+      "print",
+      "A"
+     ]
+    ],
+    "instant": false
+   },
+   {
+    "task": "foo",
+    "level": 2,
+    "events": [
+     [
+      "lock",
+      "shared"
+     ],
+     [
+      "spawn",
+      "bar"
+     ],
+     [
+      "print",
+      "B - shared = 1"
+     ],
+     [
+      "spawn",
+      "baz"
+     ]
+    ],
+    "instant": false
+   },
+   {
+    "task": "baz",
+    "level": 3,
+    "events": [
+     [
+      "print",
+      "C"
+     ]
+    ],
+    "instant": false
+   },
+   {
+    "task": "foo",
+    "level": 2,
+    "events": [],
+    "instant": false
+   },
+   {
+    "task": "foo",
+    "level": 0,
+    "events": [
+     [
+      "unlock",
+      "shared"
+     ]
+    ],
+    "instant": true
+   },
+   {
+    "task": "bar",
+    "level": 2,
+    "events": [
+     [
+      "lock",
+      "shared"
+     ],
+     [
+      "unlock",
+      "shared"
+     ],
+     [
+      "print",
+      "D - shared = 2"
+     ]
+    ],
+    "instant": false
+   },
+   {
+    "task": "foo",
+    "level": 0,
+    "events": [
+     [
+      "print",
+      "E"
+     ]
+    ],
+    "instant": false
+   }
+  ]
+ },
+ "multilock": {
+  "output": [
+   "Multiple locks, s1: 1, s2: 1, s3: 1"
+  ],
+  "after": [
+   1,
+   1,
+   1
+  ],
+  "before": [
+   0,
+   0,
+   0
+  ]
+ },
+ "only-shared-access": {
+  "output": [
+   "bar(key = 0xdeadbeef)",
+   "foo(key = 0xdeadbeef)"
+  ],
+  "key": "0xdeadbeef"
+ },
+ "lock-free": {
+  "output": [
+   "  foo = 1",
+   "  bar = 2"
+  ],
+  "counts": [
+   1,
+   2
+  ]
+ },
+ "locals": {
+  "output": [
+   "bar: local_to_bar = 1",
+   "foo: local_to_foo = 1",
+   "idle: local_to_idle = 1"
+  ],
+  "initial": {
+   "local_to_foo": 0,
+   "local_to_bar": 0,
+   "local_to_idle": 0
+  },
+  "final": {
+   "local_to_bar": 1,
+   "local_to_foo": 1,
+   "local_to_idle": 1
+  }
+ },
+ "destructure": {
+  "output": [
+   "bar: a = 0, b = 1, c = 2",
+   "foo: a = 0, b = 1, c = 2"
+  ],
+  "abc": [
+   0,
+   1,
+   2
+  ]
+ },
+ "static-resources-in-init": {
+  "output": [
+   "received message: 1",
+   "received message: 2",
+   "received message: 3"
+  ],
+  "messages": [
+   1,
+   2,
+   3
+  ]
+ },
+ "ceilings": {
+  "lock.shared": 2,
+  "multilock": 0,
+  "lock-free.counter": 1
+ },
+ "refused": {
+  "local in two tasks": [
+   "local local_to_foo assigned to more than one task"
+  ],
+  "& and &mut mixed": [
+   "key: & and &mut requested by different tasks"
+  ],
+  "lock_free across priorities": [
+   "counter: lock_free across priorities"
+  ],
+  "lock_free, one software task": [
+   "counter: lock_free used by a single software task: use #[local]"
+  ],
+  "lock_free, two software tasks at one priority": [
+   "counter: lock_free shared by two software tasks at one priority"
+  ]
+ },
+ "lost_update": {
+  "start": 5,
+  "lost": 4,
+  "right": 3,
+  "plates": 2,
+  "cooks": [
+   1,
+   2
+  ],
+  "ceiling": 2
+ },
+ "pauses": {
+  "S3.4": [
+   "A",
+   "B - shared = 1",
+   "C",
+   "D - shared = 2",
+   "E"
+  ],
+  "S4.2": [
+   "bar(key = 0xdeadbeef)",
+   "foo(key = 0xdeadbeef)"
+  ],
+  "S5.3": [
+   "received message: 1",
+   "received message: 2",
+   "received message: 3"
+  ]
+ },
+ "narration": {
+  "chars": 12040,
+  "beats": 26,
+  "pauses": 3,
+  "seconds": 920
+ },
+ "listings": {
+  "S1.1": {
+   "file": "locals.rs",
+   "text": "//! examples/locals.rs\n\u22ee\n    #[shared]\n    struct Shared {}\n    #[local]\n    struct Local {\n        local_to_foo: i64,\n        local_to_bar: i64,\n        local_to_idle: i64,\n    }\n\u22ee\n    #[init]\n    fn init(_: init::Context) -> (Shared, Local) {"
+  },
+  "S1.2": {
+   "file": "locals.rs",
+   "text": "//! examples/locals.rs\n\u22ee\n    // `local_to_foo` can only be accessed from this context\n    #[task(local = [local_to_foo], priority = 1)]\n    async fn foo(cx: foo::Context) {\n        let local_to_foo = cx.local.local_to_foo;\n        *local_to_foo += 1;\n        // error: no `local_to_bar` field in `foo::LocalResources`\n        // cx.local.local_to_bar += 1;"
+  },
+  "S2.2": {
+   "file": "locals.rs",
+   "text": "//! examples/locals.rs\n\u22ee\n    // `#[init]` cannot access locals from the `#[local]` struct as they are initialized here.\n    #[init]\n    fn init(_: init::Context) -> (Shared, Local) {\n        foo::spawn().unwrap();\n        bar::spawn().unwrap();\n        (\n            Shared {},\n            // initial values for the `#[local]` resources\n            Local {\n                local_to_foo: 0,\n                local_to_bar: 0,\n                local_to_idle: 0,\n            },\n        )\n    }\n    // `local_to_idle` can only be accessed from this context\n    #[idle(local = [local_to_idle])]\n    fn idle(cx: idle::Context) -> ! {\n        let local_to_idle = cx.local.local_to_idle;\n        *local_to_idle += 1;\n        hprintln!(\"idle: local_to_idle = {}\", local_to_idle);\n        debug::exit(debug::EXIT_SUCCESS); // Exit QEMU simulator\n        // error: no `local_to_foo` field in `idle::LocalResources`\n        // _cx.local.local_to_foo += 1;\n        // error: no `local_to_bar` field in `idle::LocalResources`\n        // _cx.local.local_to_bar += 1;\n        loop {\n            cortex_m::asm::nop();\n        }\n    }\n    // `local_to_foo` can only be accessed from this context\n    #[task(local = [local_to_foo], priority = 1)]\n    async fn foo(cx: foo::Context) {\n        let local_to_foo = cx.local.local_to_foo;\n        *local_to_foo += 1;\n        // error: no `local_to_bar` field in `foo::LocalResources`\n        // cx.local.local_to_bar += 1;\n        hprintln!(\"foo: local_to_foo = {}\", local_to_foo);\n    }\n    // `local_to_bar` can only be accessed from this context\n    #[task(local = [local_to_bar], priority = 1)]\n    async fn bar(cx: bar::Context) {\n        let local_to_bar = cx.local.local_to_bar;\n        *local_to_bar += 1;\n        // error: no `local_to_foo` field in `bar::LocalResources`\n        // cx.local.local_to_foo += 1;\n        hprintln!(\"bar: local_to_bar = {}\", local_to_bar);\n    }\n}"
+  },
+  "S2.3": {
+   "file": "declared_locals.rs",
+   "text": "//! examples/declared_locals.rs\n\u22ee\n    #[init(local = [a: u32 = 0])]\n    fn init(cx: init::Context) -> (Shared, Local) {\n        // Locals in `#[init]` have 'static lifetime\n        let _a: &'static mut u32 = cx.local.a;\n\u22ee\n    #[idle(local = [a: u32 = 0])]\n    fn idle(cx: idle::Context) -> ! {\n        // Locals in `#[idle]` have 'static lifetime\n        let _a: &'static mut u32 = cx.local.a;\n        loop {}\n    }\n    #[task(binds = UART0, local = [a: u32 = 0])]\n    fn foo(cx: foo::Context) {\n        // Locals in `#[task]`s have a local lifetime\n        let _a: &mut u32 = cx.local.a;\n        // error: explicit lifetime required in the type of `cx`\n        // let _a: &'static mut u32 = cx.local.a;\n    }"
+  },
+  "S3.3": {
+   "file": "lock.rs",
+   "text": "//! examples/lock.rs\n\u22ee\n#[rtic::app(device = lm3s6965, dispatchers = [GPIOA, GPIOB, GPIOC])]\nmod app {\n    use cortex_m_semihosting::{debug, hprintln};\n    #[shared]\n    struct Shared {\n        shared: u32,\n    }\n    #[local]\n    struct Local {}\n    #[init]\n    fn init(_: init::Context) -> (Shared, Local) {\n        foo::spawn().unwrap();\n        (Shared { shared: 0 }, Local {})\n    }\n    // when omitted priority is assumed to be `1`\n    #[task(shared = [shared])]\n    async fn foo(mut c: foo::Context) {\n        hprintln!(\"A\");\n        // the lower priority task requires a critical section to access the data\n        c.shared.shared.lock(|shared| {\n            // data can only be modified within this critical section (closure)\n            *shared += 1;\n            // bar will *not* run right now due to the critical section\n            bar::spawn().unwrap();\n            hprintln!(\"B - shared = {}\", *shared);\n            // baz does not contend for `shared` so it's allowed to run now\n            baz::spawn().unwrap();\n        });\n        // critical section is over: bar can now start\n        hprintln!(\"E\");\n        debug::exit(debug::EXIT_SUCCESS); // Exit QEMU simulator\n    }\n    #[task(priority = 2, shared = [shared])]\n    async fn bar(mut c: bar::Context) {\n        // the higher priority task does still need a critical section\n        let shared = c.shared.shared.lock(|shared| {\n            *shared += 1;\n            *shared\n        });\n        hprintln!(\"D - shared = {}\", shared);\n    }\n    #[task(priority = 3)]\n    async fn baz(_: baz::Context) {\n        hprintln!(\"C\");\n    }\n}"
+  },
+  "S3.7": {
+   "file": "mutlilock.rs",
+   "text": "//! examples/mutlilock.rs\n\u22ee\n    // when omitted priority is assumed to be `1`\n    #[task(shared = [shared1, shared2, shared3])]\n    async fn locks(c: locks::Context) {\n        let s1 = c.shared.shared1;\n        let s2 = c.shared.shared2;\n        let s3 = c.shared.shared3;\n        (s1, s2, s3).lock(|s1, s2, s3| {\n            *s1 += 1;\n            *s2 += 1;\n            *s3 += 1;\n            hprintln!(\"Multiple locks, s1: {}, s2: {}, s3: {}\", *s1, *s2, *s3);\n        });\n        debug::exit(debug::EXIT_SUCCESS); // Exit QEMU simulator\n    }"
+  },
+  "S4.2": {
+   "file": "only-shared-access.rs",
+   "text": "//! examples/only-shared-access.rs\n\u22ee\n#[rtic::app(device = lm3s6965, dispatchers = [UART0, UART1])]\nmod app {\n    use cortex_m_semihosting::{debug, hprintln};\n    #[shared]\n    struct Shared {\n        key: u32,\n    }\n    #[local]\n    struct Local {}\n    #[init]\n    fn init(_: init::Context) -> (Shared, Local) {\n        foo::spawn().unwrap();\n        bar::spawn().unwrap();\n        (Shared { key: 0xdeadbeef }, Local {})\n    }\n    #[task(shared = [&key])]\n    async fn foo(cx: foo::Context) {\n        let key: &u32 = cx.shared.key;\n        hprintln!(\"foo(key = {:#x})\", key);\n        debug::exit(debug::EXIT_SUCCESS); // Exit QEMU simulator\n    }\n    #[task(priority = 2, shared = [&key])]\n    async fn bar(cx: bar::Context) {\n        hprintln!(\"bar(key = {:#x})\", cx.shared.key);\n    }\n}"
+  },
+  "S4.3": {
+   "file": "lock-free.rs",
+   "text": "//! examples/lock-free.rs\n\u22ee\n#[rtic::app(device = lm3s6965)]\nmod app {\n    use cortex_m_semihosting::{debug, hprintln};\n    use lm3s6965::Interrupt;\n    #[shared]\n    struct Shared {\n        #[lock_free] // <- lock-free shared resource\n        counter: u64,\n    }\n    #[local]\n    struct Local {}\n    #[init]\n    fn init(_: init::Context) -> (Shared, Local) {\n        rtic::pend(Interrupt::UART0);\n        (Shared { counter: 0 }, Local {})\n    }\n    #[task(binds = UART0, shared = [counter])] // <- same priority\n    fn foo(c: foo::Context) {\n        rtic::pend(Interrupt::UART1);\n        *c.shared.counter += 1; // <- no lock API required\n        let counter = *c.shared.counter;\n        hprintln!(\"  foo = {}\", counter);\n    }\n    #[task(binds = UART1, shared = [counter])] // <- same priority\n    fn bar(c: bar::Context) {\n        rtic::pend(Interrupt::UART0);\n        *c.shared.counter += 1; // <- no lock API required\n        let counter = *c.shared.counter;\n        hprintln!(\"  bar = {}\", counter);\n        debug::exit(debug::EXIT_SUCCESS); // Exit QEMU simulator\n    }\n}"
+  },
+  "S5.1": {
+   "file": "destructure.rs",
+   "text": "//! examples/destructure.rs\n\u22ee\n    // Direct destructure\n    #[task(shared = [&a, &b, &c], priority = 1)]\n    async fn foo(cx: foo::Context) {\n        let a = cx.shared.a;\n        let b = cx.shared.b;\n        let c = cx.shared.c;\n        hprintln!(\"foo: a = {}, b = {}, c = {}\", a, b, c);\n    }\n    // De-structure-ing syntax\n    #[task(shared = [&a, &b, &c], priority = 1)]\n    async fn bar(cx: bar::Context) {\n        let bar::SharedResources { a, b, c, .. } = cx.shared;\n        hprintln!(\"bar: a = {}, b = {}, c = {}\", a, b, c);\n    }\n}"
+  },
+  "S5.3": {
+   "file": "static-resources-in-init.rs",
+   "text": "//! examples/static-resources-in-init.rs\n\u22ee\n#[rtic::app(device = lm3s6965, dispatchers = [UART0])]\nmod app {\n    use cortex_m_semihosting::{debug, hprintln};\n    use heapless::spsc::{Consumer, Producer, Queue};\n    #[shared]\n    struct Shared {}\n    #[local]\n    struct Local {\n        p: Producer<'static, u32>,\n        c: Consumer<'static, u32>,\n    }\n    #[init(local = [q: Queue<u32, 5> = Queue::new()])]\n    fn init(cx: init::Context) -> (Shared, Local) {\n        // q has 'static life-time so after the split and return of `init`\n        // it will continue to exist and be allocated\n        let (p, c) = cx.local.q.split();\n        foo::spawn().unwrap();\n        (Shared {}, Local { p, c })\n    }\n    #[idle(local = [c])]\n    fn idle(c: idle::Context) -> ! {\n        loop {\n            // Lock-free access to the same underlying queue!\n            if let Some(data) = c.local.c.dequeue() {\n                hprintln!(\"received message: {}\", data);\n                // Run foo until data\n                if data == 3 {\n                    debug::exit(debug::EXIT_SUCCESS); // Exit QEMU simulator\n                } else {\n                    foo::spawn().unwrap();\n                }\n            }\n        }\n    }\n    #[task(local = [p, state: u32 = 0], priority = 1)]\n    async fn foo(c: foo::Context) {\n        *c.local.state += 1;\n        // Lock-free access to the same underlying queue!\n        c.local.p.enqueue(*c.local.state).unwrap();\n    }\n}"
+  }
+ },
+ "consoles": {
+  "S2.2": {
+   "cmd": "$ cargo xtask qemu --verbose --example locals",
+   "example": "locals",
+   "lines": [
+    "bar: local_to_bar = 1",
+    "foo: local_to_foo = 1",
+    "idle: local_to_idle = 1"
+   ]
+  },
+  "S3.4": {
+   "cmd": "$ cargo xtask qemu --verbose --example lock",
+   "example": "lock",
+   "lines": [
+    "A",
+    "B - shared = 1",
+    "C",
+    "D - shared = 2",
+    "E"
+   ]
+  },
+  "S3.7": {
+   "cmd": "$ cargo xtask qemu --verbose --example multilock",
+   "example": "multilock",
+   "lines": [
+    "Multiple locks, s1: 1, s2: 1, s3: 1"
+   ]
+  },
+  "S4.2": {
+   "cmd": "$ cargo xtask qemu --verbose --example only-shared-access",
+   "example": "only-shared-access",
+   "lines": [
+    "bar(key = 0xdeadbeef)",
+    "foo(key = 0xdeadbeef)"
+   ]
+  },
+  "S4.3": {
+   "cmd": "$ cargo xtask qemu --verbose --example lock-free",
+   "example": "lock-free",
+   "lines": [
+    "  foo = 1",
+    "  bar = 2"
+   ]
+  },
+  "S5.1": {
+   "cmd": "$ cargo xtask qemu --verbose --example destructure",
+   "example": "destructure",
+   "lines": [
+    "bar: a = 0, b = 1, c = 2",
+    "foo: a = 0, b = 1, c = 2"
+   ]
+  },
+  "S5.3": {
+   "cmd": "$ cargo xtask qemu --verbose --example static-resources-in-init",
+   "example": "static-resources-in-init",
+   "lines": [
+    "received message: 1",
+    "received message: 2",
+    "received message: 3"
+   ]
+  }
+ },
+ "priorities": {
+  "lock": {
+   "foo": 0,
+   "bar": 2,
+   "baz": 3
+  },
+  "multilock": {
+   "locks": 0
+  },
+  "only-shared-access": {
+   "foo": 0,
+   "bar": 2
+  },
+  "lock-free": {
+   "foo": 1,
+   "bar": 1
+  },
+  "locals": {
+   "idle": 0,
+   "foo": 1,
+   "bar": 1
+  },
+  "destructure": {
+   "foo": 1,
+   "bar": 1
+  },
+  "static-resources-in-init": {
+   "idle": 0,
+   "foo": 1
+  }
+ },
+ "defaults": {
+  "software": 0,
+  "hardware": 1,
+  "idle": 0
+ },
+ "refused_shown": [
+  {
+   "title": "a local claimed by two tasks",
+   "lines": [
+    {
+     "task": "foo",
+     "code": "#[task(local = [local_to_foo], priority = 1)]"
+    },
+    {
+     "task": "bar",
+     "code": "#[task(local = [local_to_foo], priority = 1)]"
+    }
+   ],
+   "error": "local local_to_foo assigned to more than one task"
+  },
+  {
+   "title": "&key in one task, key in another",
+   "lines": [
+    {
+     "task": "foo",
+     "code": "#[task(shared = [&key])]"
+    },
+    {
+     "task": "bar",
+     "code": "#[task(priority = 2, shared = [key])]"
+    }
+   ],
+   "error": "key: & and &mut requested by different tasks"
+  },
+  {
+   "title": "a #[lock_free] resource used at priorities 1 and 2",
+   "lines": [
+    {
+     "task": "",
+     "code": "#[lock_free] counter: u64,"
+    },
+    {
+     "task": "foo",
+     "code": "#[task(binds = UART0, shared = [counter])]"
+    },
+    {
+     "task": "bar",
+     "code": "#[task(binds = UART1, priority = 2, shared = [counter])]"
+    }
+   ],
+   "error": "counter: lock_free across priorities"
+  },
+  {
+   "title": "a #[lock_free] resource used by one software task (use #[local])",
+   "lines": [
+    {
+     "task": "",
+     "code": "#[lock_free] counter: u64,"
+    },
+    {
+     "task": "foo",
+     "code": "#[task(shared = [counter])]"
+    }
+   ],
+   "error": "counter: lock_free used by a single software task: use #[local]"
+  }
+ ]
+}

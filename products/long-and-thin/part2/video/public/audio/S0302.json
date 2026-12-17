@@ -1,0 +1,509 @@
+{
+ "id": "S0302",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "ed502e619d206340",
+ "duration": 38.56,
+ "cues": {
+  "loop": 0,
+  "unfold": 11.44,
+  "fade": 23.2,
+  "grow": 34.08
+ },
+ "gaps": [],
+ "text": "A recurrent network adds connections that feed a unit's past values back in. Its hidden state at each step combines the current input with a compressed memory of everything before. To train it, unfold it in time: one copy of the network per step, the copies sharing their weights, and backpropagate. That's backpropagation through time. But the unfolded network is deep, and the same recurrent weight multiplies the error once per step. Over twenty steps, a weight of point five leaves about one millionth. A weight of one point five makes it three thousand three hundred times bigger.",
+ "script": "A recurrent network adds connections that feed a unit's past values back in. Its hidden state at each step combines the current input with a compressed memory of everything before. To train it, unfold it in time: one copy of the network per step, the copies sharing their weights, and backpropagate. That's backpropagation through time. But the unfolded network is deep, and the same recurrent weight multiplies the error once per step. Over twenty steps, a weight of point five leaves about one millionth. A weight of one point five makes it three thousand three hundred times bigger.",
+ "words": [
+  {
+   "w": "A",
+   "s": 0,
+   "e": 0.08
+  },
+  {
+   "w": "recurrent",
+   "s": 0.16,
+   "e": 0.6
+  },
+  {
+   "w": "network",
+   "s": 0.64,
+   "e": 1.2
+  },
+  {
+   "w": "adds",
+   "s": 1.28,
+   "e": 1.52
+  },
+  {
+   "w": "connections",
+   "s": 1.6,
+   "e": 2.16
+  },
+  {
+   "w": "that",
+   "s": 2.24,
+   "e": 2.32
+  },
+  {
+   "w": "feed",
+   "s": 2.4,
+   "e": 2.64
+  },
+  {
+   "w": "a",
+   "s": 2.68,
+   "e": 2.72
+  },
+  {
+   "w": "unit's",
+   "s": 2.8,
+   "e": 3.12
+  },
+  {
+   "w": "past",
+   "s": 3.2,
+   "e": 3.44
+  },
+  {
+   "w": "values",
+   "s": 3.52,
+   "e": 4
+  },
+  {
+   "w": "back",
+   "s": 4.12,
+   "e": 4.24
+  },
+  {
+   "w": "in.",
+   "s": 4.32,
+   "e": 4.64
+  },
+  {
+   "w": "Its",
+   "s": 5.2,
+   "e": 5.36
+  },
+  {
+   "w": "hidden",
+   "s": 5.44,
+   "e": 5.68
+  },
+  {
+   "w": "state",
+   "s": 5.76,
+   "e": 6.08
+  },
+  {
+   "w": "at",
+   "s": 6.12,
+   "e": 6.16
+  },
+  {
+   "w": "each",
+   "s": 6.24,
+   "e": 6.4
+  },
+  {
+   "w": "step",
+   "s": 6.48,
+   "e": 6.8
+  },
+  {
+   "w": "combines",
+   "s": 6.96,
+   "e": 7.44
+  },
+  {
+   "w": "the",
+   "s": 7.52,
+   "e": 7.6
+  },
+  {
+   "w": "current",
+   "s": 7.68,
+   "e": 7.92
+  },
+  {
+   "w": "input",
+   "s": 8,
+   "e": 8.4
+  },
+  {
+   "w": "with",
+   "s": 8.48,
+   "e": 8.56
+  },
+  {
+   "w": "a",
+   "s": 8.6,
+   "e": 8.64
+  },
+  {
+   "w": "compressed",
+   "s": 8.72,
+   "e": 9.2
+  },
+  {
+   "w": "memory",
+   "s": 9.28,
+   "e": 9.6
+  },
+  {
+   "w": "of",
+   "s": 9.68,
+   "e": 9.76
+  },
+  {
+   "w": "everything",
+   "s": 9.84,
+   "e": 10.24
+  },
+  {
+   "w": "before.",
+   "s": 10.32,
+   "e": 10.88
+  },
+  {
+   "w": "To",
+   "s": 11.44,
+   "e": 11.6
+  },
+  {
+   "w": "train",
+   "s": 11.76,
+   "e": 11.92
+  },
+  {
+   "w": "it,",
+   "s": 12,
+   "e": 12.4
+  },
+  {
+   "w": "unfold",
+   "s": 12.68,
+   "e": 12.96
+  },
+  {
+   "w": "it",
+   "s": 13,
+   "e": 13.04
+  },
+  {
+   "w": "in",
+   "s": 13.12,
+   "e": 13.28
+  },
+  {
+   "w": "time:",
+   "s": 13.36,
+   "e": 14.32
+  },
+  {
+   "w": "one",
+   "s": 14.4,
+   "e": 14.48
+  },
+  {
+   "w": "copy",
+   "s": 14.56,
+   "e": 14.8
+  },
+  {
+   "w": "of",
+   "s": 14.88,
+   "e": 14.96
+  },
+  {
+   "w": "the",
+   "s": 15,
+   "e": 15.04
+  },
+  {
+   "w": "network",
+   "s": 15.12,
+   "e": 15.52
+  },
+  {
+   "w": "per",
+   "s": 15.6,
+   "e": 15.76
+  },
+  {
+   "w": "step,",
+   "s": 15.84,
+   "e": 16.56
+  },
+  {
+   "w": "the",
+   "s": 16.6,
+   "e": 16.64
+  },
+  {
+   "w": "copies",
+   "s": 16.72,
+   "e": 17.12
+  },
+  {
+   "w": "sharing",
+   "s": 17.2,
+   "e": 17.52
+  },
+  {
+   "w": "their",
+   "s": 17.6,
+   "e": 17.68
+  },
+  {
+   "w": "weights,",
+   "s": 17.76,
+   "e": 18.56
+  },
+  {
+   "w": "and",
+   "s": 18.72,
+   "e": 18.88
+  },
+  {
+   "w": "backpropagate.",
+   "s": 19.12,
+   "e": 20
+  },
+  {
+   "w": "That's",
+   "s": 20.48,
+   "e": 20.8
+  },
+  {
+   "w": "backpropagation",
+   "s": 20.96,
+   "e": 21.84
+  },
+  {
+   "w": "through",
+   "s": 21.92,
+   "e": 22.08
+  },
+  {
+   "w": "time.",
+   "s": 22.16,
+   "e": 22.92
+  },
+  {
+   "w": "But",
+   "s": 23.2,
+   "e": 23.28
+  },
+  {
+   "w": "the",
+   "s": 23.36,
+   "e": 23.4
+  },
+  {
+   "w": "unfolded",
+   "s": 23.44,
+   "e": 24
+  },
+  {
+   "w": "network",
+   "s": 24.08,
+   "e": 24.48
+  },
+  {
+   "w": "is",
+   "s": 24.56,
+   "e": 24.64
+  },
+  {
+   "w": "deep,",
+   "s": 24.8,
+   "e": 25.36
+  },
+  {
+   "w": "and",
+   "s": 25.4,
+   "e": 25.44
+  },
+  {
+   "w": "the",
+   "s": 25.52,
+   "e": 25.6
+  },
+  {
+   "w": "same",
+   "s": 25.68,
+   "e": 25.92
+  },
+  {
+   "w": "recurrent",
+   "s": 26.04,
+   "e": 26.4
+  },
+  {
+   "w": "weight",
+   "s": 26.48,
+   "e": 26.8
+  },
+  {
+   "w": "multiplies",
+   "s": 26.88,
+   "e": 27.44
+  },
+  {
+   "w": "the",
+   "s": 27.52,
+   "e": 27.6
+  },
+  {
+   "w": "error",
+   "s": 27.76,
+   "e": 27.92
+  },
+  {
+   "w": "once",
+   "s": 28,
+   "e": 28.24
+  },
+  {
+   "w": "per",
+   "s": 28.32,
+   "e": 28.4
+  },
+  {
+   "w": "step.",
+   "s": 28.48,
+   "e": 29.16
+  },
+  {
+   "w": "Over",
+   "s": 29.44,
+   "e": 29.68
+  },
+  {
+   "w": "twenty",
+   "s": 29.76,
+   "e": 30
+  },
+  {
+   "w": "steps,",
+   "s": 30.08,
+   "e": 30.72
+  },
+  {
+   "w": "a",
+   "s": 30.76,
+   "e": 30.8
+  },
+  {
+   "w": "weight",
+   "s": 30.92,
+   "e": 31.04
+  },
+  {
+   "w": "of",
+   "s": 31.12,
+   "e": 31.2
+  },
+  {
+   "w": "point",
+   "s": 31.28,
+   "e": 31.44
+  },
+  {
+   "w": "five",
+   "s": 31.6,
+   "e": 31.92
+  },
+  {
+   "w": "leaves",
+   "s": 32.08,
+   "e": 32.32
+  },
+  {
+   "w": "about",
+   "s": 32.48,
+   "e": 32.64
+  },
+  {
+   "w": "one",
+   "s": 32.8,
+   "e": 32.88
+  },
+  {
+   "w": "millionth.",
+   "s": 33.04,
+   "e": 33.6
+  },
+  {
+   "w": "A",
+   "s": 34.08,
+   "e": 34.16
+  },
+  {
+   "w": "weight",
+   "s": 34.24,
+   "e": 34.32
+  },
+  {
+   "w": "of",
+   "s": 34.4,
+   "e": 34.48
+  },
+  {
+   "w": "one",
+   "s": 34.56,
+   "e": 34.72
+  },
+  {
+   "w": "point",
+   "s": 34.8,
+   "e": 35.04
+  },
+  {
+   "w": "five",
+   "s": 35.12,
+   "e": 35.44
+  },
+  {
+   "w": "makes",
+   "s": 35.6,
+   "e": 35.76
+  },
+  {
+   "w": "it",
+   "s": 35.84,
+   "e": 35.92
+  },
+  {
+   "w": "three",
+   "s": 36.08,
+   "e": 36.24
+  },
+  {
+   "w": "thousand",
+   "s": 36.4,
+   "e": 36.8
+  },
+  {
+   "w": "three",
+   "s": 36.88,
+   "e": 37.04
+  },
+  {
+   "w": "hundred",
+   "s": 37.2,
+   "e": 37.52
+  },
+  {
+   "w": "times",
+   "s": 37.6,
+   "e": 37.92
+  },
+  {
+   "w": "bigger.",
+   "s": 38,
+   "e": 38.56
+  }
+ ]
+}

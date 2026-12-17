@@ -1,0 +1,555 @@
+{
+ "id": "S0401",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "8a987448fccf332b",
+ "duration": 38.16,
+ "cues": {
+  "t0": 0,
+  "amp": 3.36,
+  "nocs": 10.56,
+  "ty": 22.08,
+  "ex": 34.24
+ },
+ "gaps": [],
+ "text": "Sometimes a task only needs to read. Put an ampersand in front of the name in the shared list, and the task gets a plain shared reference instead of a lock. There's no critical section at all, even when the tasks run at different priorities, because nobody can change the value underneath them. That suits data fixed at start-up, like a key, and also types that safely guard themselves inside, with atomic operations or locks of their own. The catch: if one task asks for shared access to a resource, no other task may ask for exclusive access to it. Mixing the two is a compile error.",
+ "script": "Sometimes a task only needs to read. Put an ampersand in front of the name in the shared list, and the task gets a plain shared reference instead of a lock. There's no critical section at all, even when the tasks run at different priorities, because nobody can change the value underneath them. That suits data fixed at start-up, like a key, and also types that safely guard themselves inside, with atomic operations or locks of their own. The catch: if one task asks for shared access to a resource, no other task may ask for exclusive access to it. Mixing the two is a compile error.",
+ "words": [
+  {
+   "w": "Sometimes",
+   "s": 0,
+   "e": 0.64
+  },
+  {
+   "w": "a",
+   "s": 0.8,
+   "e": 0.88
+  },
+  {
+   "w": "task",
+   "s": 0.96,
+   "e": 1.36
+  },
+  {
+   "w": "only",
+   "s": 1.44,
+   "e": 1.68
+  },
+  {
+   "w": "needs",
+   "s": 1.76,
+   "e": 2
+  },
+  {
+   "w": "to",
+   "s": 2.08,
+   "e": 2.16
+  },
+  {
+   "w": "read.",
+   "s": 2.24,
+   "e": 2.72
+  },
+  {
+   "w": "Put",
+   "s": 3.36,
+   "e": 3.52
+  },
+  {
+   "w": "an",
+   "s": 3.6,
+   "e": 3.68
+  },
+  {
+   "w": "ampersand",
+   "s": 3.76,
+   "e": 4.4
+  },
+  {
+   "w": "in",
+   "s": 4.48,
+   "e": 4.56
+  },
+  {
+   "w": "front",
+   "s": 4.64,
+   "e": 4.8
+  },
+  {
+   "w": "of",
+   "s": 4.84,
+   "e": 4.88
+  },
+  {
+   "w": "the",
+   "s": 4.96,
+   "e": 5
+  },
+  {
+   "w": "name",
+   "s": 5.04,
+   "e": 5.28
+  },
+  {
+   "w": "in",
+   "s": 5.32,
+   "e": 5.36
+  },
+  {
+   "w": "the",
+   "s": 5.44,
+   "e": 5.52
+  },
+  {
+   "w": "shared",
+   "s": 5.6,
+   "e": 5.84
+  },
+  {
+   "w": "list,",
+   "s": 5.92,
+   "e": 6.4
+  },
+  {
+   "w": "and",
+   "s": 6.44,
+   "e": 6.48
+  },
+  {
+   "w": "the",
+   "s": 6.56,
+   "e": 6.6
+  },
+  {
+   "w": "task",
+   "s": 6.64,
+   "e": 7.04
+  },
+  {
+   "w": "gets",
+   "s": 7.12,
+   "e": 7.28
+  },
+  {
+   "w": "a",
+   "s": 7.36,
+   "e": 7.44
+  },
+  {
+   "w": "plain",
+   "s": 7.64,
+   "e": 7.84
+  },
+  {
+   "w": "shared",
+   "s": 7.92,
+   "e": 8.24
+  },
+  {
+   "w": "reference",
+   "s": 8.32,
+   "e": 8.72
+  },
+  {
+   "w": "instead",
+   "s": 8.88,
+   "e": 9.2
+  },
+  {
+   "w": "of",
+   "s": 9.24,
+   "e": 9.28
+  },
+  {
+   "w": "a",
+   "s": 9.32,
+   "e": 9.36
+  },
+  {
+   "w": "lock.",
+   "s": 9.44,
+   "e": 10.04
+  },
+  {
+   "w": "There's",
+   "s": 10.32,
+   "e": 10.48
+  },
+  {
+   "w": "no",
+   "s": 10.56,
+   "e": 10.64
+  },
+  {
+   "w": "critical",
+   "s": 10.72,
+   "e": 11.12
+  },
+  {
+   "w": "section",
+   "s": 11.2,
+   "e": 11.52
+  },
+  {
+   "w": "at",
+   "s": 11.6,
+   "e": 11.68
+  },
+  {
+   "w": "all,",
+   "s": 11.84,
+   "e": 12.32
+  },
+  {
+   "w": "even",
+   "s": 12.44,
+   "e": 12.56
+  },
+  {
+   "w": "when",
+   "s": 12.64,
+   "e": 12.72
+  },
+  {
+   "w": "the",
+   "s": 12.76,
+   "e": 12.8
+  },
+  {
+   "w": "tasks",
+   "s": 12.88,
+   "e": 13.28
+  },
+  {
+   "w": "run",
+   "s": 13.36,
+   "e": 13.52
+  },
+  {
+   "w": "at",
+   "s": 13.6,
+   "e": 13.68
+  },
+  {
+   "w": "different",
+   "s": 13.84,
+   "e": 14
+  },
+  {
+   "w": "priorities,",
+   "s": 14.08,
+   "e": 15.12
+  },
+  {
+   "w": "because",
+   "s": 15.2,
+   "e": 15.44
+  },
+  {
+   "w": "nobody",
+   "s": 15.52,
+   "e": 15.84
+  },
+  {
+   "w": "can",
+   "s": 15.92,
+   "e": 16.08
+  },
+  {
+   "w": "change",
+   "s": 16.24,
+   "e": 16.4
+  },
+  {
+   "w": "the",
+   "s": 16.44,
+   "e": 16.48
+  },
+  {
+   "w": "value",
+   "s": 16.56,
+   "e": 16.88
+  },
+  {
+   "w": "underneath",
+   "s": 17.04,
+   "e": 17.36
+  },
+  {
+   "w": "them.",
+   "s": 17.44,
+   "e": 17.68
+  },
+  {
+   "w": "That",
+   "s": 18.32,
+   "e": 18.48
+  },
+  {
+   "w": "suits",
+   "s": 18.56,
+   "e": 18.8
+  },
+  {
+   "w": "data",
+   "s": 18.88,
+   "e": 19.2
+  },
+  {
+   "w": "fixed",
+   "s": 19.28,
+   "e": 19.6
+  },
+  {
+   "w": "at",
+   "s": 19.64,
+   "e": 19.68
+  },
+  {
+   "w": "start-up,",
+   "s": 19.76,
+   "e": 20.48
+  },
+  {
+   "w": "like",
+   "s": 20.56,
+   "e": 20.64
+  },
+  {
+   "w": "a",
+   "s": 20.68,
+   "e": 20.72
+  },
+  {
+   "w": "key,",
+   "s": 20.8,
+   "e": 21.52
+  },
+  {
+   "w": "and",
+   "s": 21.56,
+   "e": 21.6
+  },
+  {
+   "w": "also",
+   "s": 21.68,
+   "e": 22
+  },
+  {
+   "w": "types",
+   "s": 22.08,
+   "e": 22.4
+  },
+  {
+   "w": "that",
+   "s": 22.48,
+   "e": 22.64
+  },
+  {
+   "w": "safely",
+   "s": 22.72,
+   "e": 23.04
+  },
+  {
+   "w": "guard",
+   "s": 23.12,
+   "e": 23.36
+  },
+  {
+   "w": "themselves",
+   "s": 23.4,
+   "e": 23.84
+  },
+  {
+   "w": "inside,",
+   "s": 24.16,
+   "e": 24.72
+  },
+  {
+   "w": "with",
+   "s": 24.8,
+   "e": 24.88
+  },
+  {
+   "w": "atomic",
+   "s": 25.08,
+   "e": 25.28
+  },
+  {
+   "w": "operations",
+   "s": 25.36,
+   "e": 26
+  },
+  {
+   "w": "or",
+   "s": 26.16,
+   "e": 26.24
+  },
+  {
+   "w": "locks",
+   "s": 26.32,
+   "e": 26.56
+  },
+  {
+   "w": "of",
+   "s": 26.6,
+   "e": 26.64
+  },
+  {
+   "w": "their",
+   "s": 26.72,
+   "e": 26.88
+  },
+  {
+   "w": "own.",
+   "s": 27,
+   "e": 27.2
+  },
+  {
+   "w": "The",
+   "s": 27.84,
+   "e": 27.92
+  },
+  {
+   "w": "catch:",
+   "s": 28,
+   "e": 28.48
+  },
+  {
+   "w": "if",
+   "s": 28.96,
+   "e": 29.12
+  },
+  {
+   "w": "one",
+   "s": 29.2,
+   "e": 29.36
+  },
+  {
+   "w": "task",
+   "s": 29.44,
+   "e": 29.84
+  },
+  {
+   "w": "asks",
+   "s": 29.92,
+   "e": 30.24
+  },
+  {
+   "w": "for",
+   "s": 30.28,
+   "e": 30.32
+  },
+  {
+   "w": "shared",
+   "s": 30.48,
+   "e": 30.72
+  },
+  {
+   "w": "access",
+   "s": 30.8,
+   "e": 31.12
+  },
+  {
+   "w": "to",
+   "s": 31.2,
+   "e": 31.28
+  },
+  {
+   "w": "a",
+   "s": 31.36,
+   "e": 31.4
+  },
+  {
+   "w": "resource,",
+   "s": 31.44,
+   "e": 32.32
+  },
+  {
+   "w": "no",
+   "s": 32.4,
+   "e": 32.56
+  },
+  {
+   "w": "other",
+   "s": 32.64,
+   "e": 32.88
+  },
+  {
+   "w": "task",
+   "s": 32.96,
+   "e": 33.28
+  },
+  {
+   "w": "may",
+   "s": 33.36,
+   "e": 33.44
+  },
+  {
+   "w": "ask",
+   "s": 33.52,
+   "e": 33.76
+  },
+  {
+   "w": "for",
+   "s": 33.84,
+   "e": 33.92
+  },
+  {
+   "w": "exclusive",
+   "s": 34.24,
+   "e": 34.56
+  },
+  {
+   "w": "access",
+   "s": 34.76,
+   "e": 34.96
+  },
+  {
+   "w": "to",
+   "s": 35.04,
+   "e": 35.12
+  },
+  {
+   "w": "it.",
+   "s": 35.2,
+   "e": 35.36
+  },
+  {
+   "w": "Mixing",
+   "s": 35.84,
+   "e": 36.16
+  },
+  {
+   "w": "the",
+   "s": 36.24,
+   "e": 36.32
+  },
+  {
+   "w": "two",
+   "s": 36.4,
+   "e": 36.64
+  },
+  {
+   "w": "is",
+   "s": 36.8,
+   "e": 36.88
+  },
+  {
+   "w": "a",
+   "s": 36.907,
+   "e": 36.933
+  },
+  {
+   "w": "compile",
+   "s": 36.96,
+   "e": 37.52
+  },
+  {
+   "w": "error.",
+   "s": 37.6,
+   "e": 38.16
+  }
+ ]
+}

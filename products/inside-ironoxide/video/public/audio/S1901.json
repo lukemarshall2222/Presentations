@@ -1,0 +1,483 @@
+{
+ "id": "S1901",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "2e6ec5e79693a893",
+ "duration": 33.92,
+ "cues": {
+  "ceil": 8.8,
+  "lock": 14.44,
+  "nev": 27.44
+ },
+ "gaps": [],
+ "text": "Tasks of one Partition share state only through a declared Resource, and only the Tasks that list it get a handle for it in their context. The generator computes each Resource's Ceiling as the highest priority among its accessors, and the kernel runs every lock under the Stack Resource Policy. A Job that holds a Resource cannot be preempted by a Job at or below the Ceiling, so a higher-priority release lands after the unlock. Deadlock and priority inversion are ruled out by construction, and a Job never blocks waiting for a lock.",
+ "script": "Tasks of one Partition share state only through a declared Resource, and only the Tasks that list it get a handle for it in their context. The generator computes each Resource's Ceiling as the highest priority among its accessors, and the kernel runs every lock under the Stack Resource Policy. A Job that holds a Resource cannot be preempted by a Job at or below the Ceiling, so a higher-priority release lands after the unlock. Deadlock and priority inversion are ruled out by construction, and a Job never blocks waiting for a lock.",
+ "words": [
+  {
+   "w": "Tasks",
+   "s": 0,
+   "e": 0.432
+  },
+  {
+   "w": "of",
+   "s": 0.48,
+   "e": 0.54
+  },
+  {
+   "w": "one",
+   "s": 0.56,
+   "e": 0.827
+  },
+  {
+   "w": "Partition",
+   "s": 0.88,
+   "e": 1.52
+  },
+  {
+   "w": "share",
+   "s": 1.6,
+   "e": 1.84
+  },
+  {
+   "w": "state",
+   "s": 1.92,
+   "e": 2.24
+  },
+  {
+   "w": "only",
+   "s": 2.32,
+   "e": 2.64
+  },
+  {
+   "w": "through",
+   "s": 2.72,
+   "e": 2.88
+  },
+  {
+   "w": "a",
+   "s": 2.92,
+   "e": 2.96
+  },
+  {
+   "w": "declared",
+   "s": 3.12,
+   "e": 3.44
+  },
+  {
+   "w": "Resource,",
+   "s": 3.52,
+   "e": 4.48
+  },
+  {
+   "w": "and",
+   "s": 4.56,
+   "e": 4.64
+  },
+  {
+   "w": "only",
+   "s": 4.72,
+   "e": 4.96
+  },
+  {
+   "w": "the",
+   "s": 5,
+   "e": 5.04
+  },
+  {
+   "w": "Tasks",
+   "s": 5.12,
+   "e": 5.52
+  },
+  {
+   "w": "that",
+   "s": 5.6,
+   "e": 5.76
+  },
+  {
+   "w": "list",
+   "s": 5.84,
+   "e": 6.08
+  },
+  {
+   "w": "it",
+   "s": 6.16,
+   "e": 6.24
+  },
+  {
+   "w": "get",
+   "s": 6.4,
+   "e": 6.48
+  },
+  {
+   "w": "a",
+   "s": 6.56,
+   "e": 6.6
+  },
+  {
+   "w": "handle",
+   "s": 6.64,
+   "e": 6.96
+  },
+  {
+   "w": "for",
+   "s": 7.04,
+   "e": 7.12
+  },
+  {
+   "w": "it",
+   "s": 7.2,
+   "e": 7.28
+  },
+  {
+   "w": "in",
+   "s": 7.32,
+   "e": 7.36
+  },
+  {
+   "w": "their",
+   "s": 7.44,
+   "e": 7.6
+  },
+  {
+   "w": "context.",
+   "s": 7.92,
+   "e": 8.52
+  },
+  {
+   "w": "The",
+   "s": 8.8,
+   "e": 8.88
+  },
+  {
+   "w": "generator",
+   "s": 9.16,
+   "e": 9.44
+  },
+  {
+   "w": "computes",
+   "s": 9.52,
+   "e": 10.08
+  },
+  {
+   "w": "each",
+   "s": 10.2,
+   "e": 10.32
+  },
+  {
+   "w": "Resource's",
+   "s": 10.4,
+   "e": 10.96
+  },
+  {
+   "w": "Ceiling",
+   "s": 11.04,
+   "e": 11.52
+  },
+  {
+   "w": "as",
+   "s": 11.6,
+   "e": 11.68
+  },
+  {
+   "w": "the",
+   "s": 11.76,
+   "e": 11.84
+  },
+  {
+   "w": "highest",
+   "s": 11.92,
+   "e": 12.24
+  },
+  {
+   "w": "priority",
+   "s": 12.32,
+   "e": 12.88
+  },
+  {
+   "w": "among",
+   "s": 13,
+   "e": 13.12
+  },
+  {
+   "w": "its",
+   "s": 13.2,
+   "e": 13.28
+  },
+  {
+   "w": "accessors,",
+   "s": 13.36,
+   "e": 14.4
+  },
+  {
+   "w": "and",
+   "s": 14.44,
+   "e": 14.48
+  },
+  {
+   "w": "the",
+   "s": 14.56,
+   "e": 14.64
+  },
+  {
+   "w": "kernel",
+   "s": 14.72,
+   "e": 15.04
+  },
+  {
+   "w": "runs",
+   "s": 15.12,
+   "e": 15.44
+  },
+  {
+   "w": "every",
+   "s": 15.52,
+   "e": 15.76
+  },
+  {
+   "w": "lock",
+   "s": 15.84,
+   "e": 16.08
+  },
+  {
+   "w": "under",
+   "s": 16.16,
+   "e": 16.32
+  },
+  {
+   "w": "the",
+   "s": 16.4,
+   "e": 16.48
+  },
+  {
+   "w": "Stack",
+   "s": 16.56,
+   "e": 16.88
+  },
+  {
+   "w": "Resource",
+   "s": 16.96,
+   "e": 17.28
+  },
+  {
+   "w": "Policy.",
+   "s": 17.36,
+   "e": 18.16
+  },
+  {
+   "w": "A",
+   "s": 18.48,
+   "e": 18.56
+  },
+  {
+   "w": "Job",
+   "s": 18.64,
+   "e": 18.88
+  },
+  {
+   "w": "that",
+   "s": 18.92,
+   "e": 18.96
+  },
+  {
+   "w": "holds",
+   "s": 19.04,
+   "e": 19.28
+  },
+  {
+   "w": "a",
+   "s": 19.36,
+   "e": 19.4
+  },
+  {
+   "w": "Resource",
+   "s": 19.44,
+   "e": 20
+  },
+  {
+   "w": "cannot",
+   "s": 20.16,
+   "e": 20.48
+  },
+  {
+   "w": "be",
+   "s": 20.56,
+   "e": 20.64
+  },
+  {
+   "w": "preempted",
+   "s": 20.72,
+   "e": 21.28
+  },
+  {
+   "w": "by",
+   "s": 21.36,
+   "e": 21.44
+  },
+  {
+   "w": "a",
+   "s": 21.48,
+   "e": 21.52
+  },
+  {
+   "w": "Job",
+   "s": 21.6,
+   "e": 21.84
+  },
+  {
+   "w": "at",
+   "s": 21.92,
+   "e": 22.16
+  },
+  {
+   "w": "or",
+   "s": 22.24,
+   "e": 22.32
+  },
+  {
+   "w": "below",
+   "s": 22.4,
+   "e": 22.72
+  },
+  {
+   "w": "the",
+   "s": 22.8,
+   "e": 22.88
+  },
+  {
+   "w": "Ceiling,",
+   "s": 22.96,
+   "e": 23.76
+  },
+  {
+   "w": "so",
+   "s": 23.84,
+   "e": 23.92
+  },
+  {
+   "w": "a",
+   "s": 24,
+   "e": 24.08
+  },
+  {
+   "w": "higher-priority",
+   "s": 24.2,
+   "e": 24.88
+  },
+  {
+   "w": "release",
+   "s": 24.96,
+   "e": 25.36
+  },
+  {
+   "w": "lands",
+   "s": 25.44,
+   "e": 25.84
+  },
+  {
+   "w": "after",
+   "s": 26.04,
+   "e": 26.24
+  },
+  {
+   "w": "the",
+   "s": 26.28,
+   "e": 26.32
+  },
+  {
+   "w": "unlock.",
+   "s": 26.4,
+   "e": 27.16
+  },
+  {
+   "w": "Deadlock",
+   "s": 27.44,
+   "e": 27.92
+  },
+  {
+   "w": "and",
+   "s": 27.96,
+   "e": 28
+  },
+  {
+   "w": "priority",
+   "s": 28.08,
+   "e": 28.64
+  },
+  {
+   "w": "inversion",
+   "s": 28.72,
+   "e": 29.2
+  },
+  {
+   "w": "are",
+   "s": 29.28,
+   "e": 29.44
+  },
+  {
+   "w": "ruled",
+   "s": 29.52,
+   "e": 29.68
+  },
+  {
+   "w": "out",
+   "s": 29.76,
+   "e": 29.92
+  },
+  {
+   "w": "by",
+   "s": 30,
+   "e": 30.08
+  },
+  {
+   "w": "construction,",
+   "s": 30.16,
+   "e": 31.2
+  },
+  {
+   "w": "and",
+   "s": 31.28,
+   "e": 31.36
+  },
+  {
+   "w": "a",
+   "s": 31.4,
+   "e": 31.44
+  },
+  {
+   "w": "Job",
+   "s": 31.52,
+   "e": 31.84
+  },
+  {
+   "w": "never",
+   "s": 32,
+   "e": 32.24
+  },
+  {
+   "w": "blocks",
+   "s": 32.32,
+   "e": 32.72
+  },
+  {
+   "w": "waiting",
+   "s": 32.8,
+   "e": 33.12
+  },
+  {
+   "w": "for",
+   "s": 33.2,
+   "e": 33.28
+  },
+  {
+   "w": "a",
+   "s": 33.32,
+   "e": 33.36
+  },
+  {
+   "w": "lock.",
+   "s": 33.44,
+   "e": 33.92
+  }
+ ]
+}

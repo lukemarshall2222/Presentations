@@ -1,0 +1,469 @@
+{
+ "id": "S0704",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "f3da22bbd14a2a57",
+ "duration": 41.471,
+ "cues": {
+  "q": 0,
+  "leak": 15.151,
+  "disp": 20.351,
+  "fence": 26.511
+ },
+ "gaps": [
+  {
+   "at": 11.154,
+   "d": 3.997
+  }
+ ],
+ "text": "Your turn. p and q each point to their own cell. Then: p gets q, and dispose of p. Which cell is garbage, and which pointers dangle? p gets q abandons p's own cell: that's a leak. Dispose of p frees the cell that both of them point to, so p and q both dangle. Pascal's defence is to confine pointers to the heap. A pointer can never point into a variable, so only dispose can make one dangle. Pascal stresses safety; C stresses flexibility, and trusts the programmer.",
+ "script": "Your turn. p and q each point to their own cell. Then: p gets q, and dispose of p. Which cell is garbage, and which pointers dangle? p gets q abandons p's own cell: that's a leak. Dispose of p frees the cell that both of them point to, so p and q both dangle. Pascal's defence is to confine pointers to the heap. A pointer can never point into a variable, so only dispose can make one dangle. Pascal stresses safety; C stresses flexibility, and trusts the programmer.",
+ "words": [
+  {
+   "w": "Your",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "turn.",
+   "s": 0.4,
+   "e": 0.64
+  },
+  {
+   "w": "p",
+   "s": 1.12,
+   "e": 1.36
+  },
+  {
+   "w": "and",
+   "s": 1.48,
+   "e": 1.6
+  },
+  {
+   "w": "q",
+   "s": 1.68,
+   "e": 2
+  },
+  {
+   "w": "each",
+   "s": 2.16,
+   "e": 2.4
+  },
+  {
+   "w": "point",
+   "s": 2.48,
+   "e": 2.72
+  },
+  {
+   "w": "to",
+   "s": 2.76,
+   "e": 2.8
+  },
+  {
+   "w": "their",
+   "s": 2.88,
+   "e": 3.04
+  },
+  {
+   "w": "own",
+   "s": 3.12,
+   "e": 3.2
+  },
+  {
+   "w": "cell.",
+   "s": 3.36,
+   "e": 3.76
+  },
+  {
+   "w": "Then:",
+   "s": 4.32,
+   "e": 4.64
+  },
+  {
+   "w": "p",
+   "s": 5.12,
+   "e": 5.36
+  },
+  {
+   "w": "gets",
+   "s": 5.52,
+   "e": 5.68
+  },
+  {
+   "w": "q,",
+   "s": 5.76,
+   "e": 6.24
+  },
+  {
+   "w": "and",
+   "s": 6.28,
+   "e": 6.32
+  },
+  {
+   "w": "dispose",
+   "s": 6.4,
+   "e": 6.88
+  },
+  {
+   "w": "of",
+   "s": 6.96,
+   "e": 7.04
+  },
+  {
+   "w": "p.",
+   "s": 7.12,
+   "e": 7.72
+  },
+  {
+   "w": "Which",
+   "s": 8,
+   "e": 8.24
+  },
+  {
+   "w": "cell",
+   "s": 8.32,
+   "e": 8.48
+  },
+  {
+   "w": "is",
+   "s": 8.56,
+   "e": 8.64
+  },
+  {
+   "w": "garbage,",
+   "s": 8.72,
+   "e": 9.44
+  },
+  {
+   "w": "and",
+   "s": 9.52,
+   "e": 9.6
+  },
+  {
+   "w": "which",
+   "s": 9.72,
+   "e": 9.84
+  },
+  {
+   "w": "pointers",
+   "s": 9.92,
+   "e": 10.4
+  },
+  {
+   "w": "dangle?",
+   "s": 10.48,
+   "e": 11.12
+  },
+  {
+   "w": "p",
+   "s": 15.151,
+   "e": 15.391
+  },
+  {
+   "w": "gets",
+   "s": 15.471,
+   "e": 15.711
+  },
+  {
+   "w": "q",
+   "s": 15.871,
+   "e": 16.511
+  },
+  {
+   "w": "abandons",
+   "s": 16.591,
+   "e": 17.231
+  },
+  {
+   "w": "p's",
+   "s": 17.311,
+   "e": 17.631
+  },
+  {
+   "w": "own",
+   "s": 17.711,
+   "e": 17.951
+  },
+  {
+   "w": "cell:",
+   "s": 18.031,
+   "e": 18.831
+  },
+  {
+   "w": "that's",
+   "s": 18.911,
+   "e": 19.071
+  },
+  {
+   "w": "a",
+   "s": 19.111,
+   "e": 19.151
+  },
+  {
+   "w": "leak.",
+   "s": 19.231,
+   "e": 20.111
+  },
+  {
+   "w": "Dispose",
+   "s": 20.351,
+   "e": 20.591
+  },
+  {
+   "w": "of",
+   "s": 20.671,
+   "e": 20.751
+  },
+  {
+   "w": "p",
+   "s": 20.831,
+   "e": 21.231
+  },
+  {
+   "w": "frees",
+   "s": 21.311,
+   "e": 21.551
+  },
+  {
+   "w": "the",
+   "s": 21.631,
+   "e": 21.791
+  },
+  {
+   "w": "cell",
+   "s": 21.911,
+   "e": 22.031
+  },
+  {
+   "w": "that",
+   "s": 22.111,
+   "e": 22.271
+  },
+  {
+   "w": "both",
+   "s": 22.391,
+   "e": 22.511
+  },
+  {
+   "w": "of",
+   "s": 22.551,
+   "e": 22.591
+  },
+  {
+   "w": "them",
+   "s": 22.671,
+   "e": 22.831
+  },
+  {
+   "w": "point",
+   "s": 22.951,
+   "e": 23.071
+  },
+  {
+   "w": "to,",
+   "s": 23.151,
+   "e": 23.751
+  },
+  {
+   "w": "so",
+   "s": 23.791,
+   "e": 24.031
+  },
+  {
+   "w": "p",
+   "s": 24.191,
+   "e": 24.351
+  },
+  {
+   "w": "and",
+   "s": 24.471,
+   "e": 24.591
+  },
+  {
+   "w": "q",
+   "s": 24.751,
+   "e": 24.991
+  },
+  {
+   "w": "both",
+   "s": 25.071,
+   "e": 25.311
+  },
+  {
+   "w": "dangle.",
+   "s": 25.391,
+   "e": 26.471
+  },
+  {
+   "w": "Pascal's",
+   "s": 26.511,
+   "e": 26.991
+  },
+  {
+   "w": "defence",
+   "s": 27.071,
+   "e": 27.631
+  },
+  {
+   "w": "is",
+   "s": 27.711,
+   "e": 27.791
+  },
+  {
+   "w": "to",
+   "s": 27.871,
+   "e": 27.951
+  },
+  {
+   "w": "confine",
+   "s": 28.111,
+   "e": 28.511
+  },
+  {
+   "w": "pointers",
+   "s": 28.591,
+   "e": 28.991
+  },
+  {
+   "w": "to",
+   "s": 29.071,
+   "e": 29.151
+  },
+  {
+   "w": "the",
+   "s": 29.231,
+   "e": 29.311
+  },
+  {
+   "w": "heap.",
+   "s": 29.751,
+   "e": 30.231
+  },
+  {
+   "w": "A",
+   "s": 30.271,
+   "e": 30.351
+  },
+  {
+   "w": "pointer",
+   "s": 30.551,
+   "e": 30.751
+  },
+  {
+   "w": "can",
+   "s": 30.871,
+   "e": 30.991
+  },
+  {
+   "w": "never",
+   "s": 31.151,
+   "e": 31.311
+  },
+  {
+   "w": "point",
+   "s": 31.431,
+   "e": 31.551
+  },
+  {
+   "w": "into",
+   "s": 31.631,
+   "e": 31.791
+  },
+  {
+   "w": "a",
+   "s": 31.951,
+   "e": 32.244
+  },
+  {
+   "w": "variable,",
+   "s": 32.538,
+   "e": 32.871
+  },
+  {
+   "w": "so",
+   "s": 32.911,
+   "e": 33.071
+  },
+  {
+   "w": "only",
+   "s": 33.151,
+   "e": 33.391
+  },
+  {
+   "w": "dispose",
+   "s": 33.711,
+   "e": 34.031
+  },
+  {
+   "w": "can",
+   "s": 34.111,
+   "e": 34.271
+  },
+  {
+   "w": "make",
+   "s": 34.351,
+   "e": 34.431
+  },
+  {
+   "w": "one",
+   "s": 34.511,
+   "e": 34.671
+  },
+  {
+   "w": "dangle.",
+   "s": 34.751,
+   "e": 35.831
+  },
+  {
+   "w": "Pascal",
+   "s": 35.871,
+   "e": 36.351
+  },
+  {
+   "w": "stresses",
+   "s": 36.431,
+   "e": 36.911
+  },
+  {
+   "w": "safety;",
+   "s": 36.951,
+   "e": 37.911
+  },
+  {
+   "w": "C",
+   "s": 37.951,
+   "e": 38.271
+  },
+  {
+   "w": "stresses",
+   "s": 38.431,
+   "e": 38.831
+  },
+  {
+   "w": "flexibility,",
+   "s": 38.951,
+   "e": 39.924
+  },
+  {
+   "w": "and",
+   "s": 39.978,
+   "e": 40.031
+  },
+  {
+   "w": "trusts",
+   "s": 40.111,
+   "e": 40.511
+  },
+  {
+   "w": "the",
+   "s": 40.551,
+   "e": 40.591
+  },
+  {
+   "w": "programmer.",
+   "s": 40.671,
+   "e": 41.471
+  }
+ ]
+}

@@ -1,0 +1,553 @@
+{
+ "id": "S0501",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "bd0a18a7bca765c7",
+ "duration": 44.48,
+ "cues": {
+  "rules": 0,
+  "route": 27.36,
+  "form": 32.72
+ },
+ "gaps": [],
+ "text": "Simplification makes such results readable: remove zeros from sums and ones from products, and flatten nested sums and products. Plus a, plus b c, d becomes plus a b c d. The list representation adds two more rules: plus of nothing is zero, and times of nothing is one. In general, simplification is a hard problem, and this is a small simplifier. Simplify hands sums and products to their own routines, and leaves everything else alone. The rules are symmetric: zero is to sums what one is to products. So both routines call one function, simple, with the right test, the right maker and the right identity.",
+ "script": "Simplification makes such results readable: remove zeros from sums and ones from products, and flatten nested sums and products. Plus a, plus b c, d becomes plus a b c d. The list representation adds two more rules: plus of nothing is zero, and times of nothing is one. In general, simplification is a hard problem, and this is a small simplifier. Simplify hands sums and products to their own routines, and leaves everything else alone. The rules are symmetric: zero is to sums what one is to products. So both routines call one function, simple, with the right test, the right maker and the right identity.",
+ "words": [
+  {
+   "w": "Simplification",
+   "s": 0,
+   "e": 0.88
+  },
+  {
+   "w": "makes",
+   "s": 0.96,
+   "e": 1.2
+  },
+  {
+   "w": "such",
+   "s": 1.28,
+   "e": 1.44
+  },
+  {
+   "w": "results",
+   "s": 1.52,
+   "e": 1.92
+  },
+  {
+   "w": "readable:",
+   "s": 2,
+   "e": 2.96
+  },
+  {
+   "w": "remove",
+   "s": 3.16,
+   "e": 3.36
+  },
+  {
+   "w": "zeros",
+   "s": 3.44,
+   "e": 3.84
+  },
+  {
+   "w": "from",
+   "s": 3.92,
+   "e": 4
+  },
+  {
+   "w": "sums",
+   "s": 4.08,
+   "e": 4.56
+  },
+  {
+   "w": "and",
+   "s": 4.64,
+   "e": 4.72
+  },
+  {
+   "w": "ones",
+   "s": 4.88,
+   "e": 5.12
+  },
+  {
+   "w": "from",
+   "s": 5.2,
+   "e": 5.28
+  },
+  {
+   "w": "products,",
+   "s": 5.36,
+   "e": 6.16
+  },
+  {
+   "w": "and",
+   "s": 6.24,
+   "e": 6.32
+  },
+  {
+   "w": "flatten",
+   "s": 6.4,
+   "e": 6.8
+  },
+  {
+   "w": "nested",
+   "s": 6.88,
+   "e": 7.28
+  },
+  {
+   "w": "sums",
+   "s": 7.36,
+   "e": 7.68
+  },
+  {
+   "w": "and",
+   "s": 7.72,
+   "e": 7.76
+  },
+  {
+   "w": "products.",
+   "s": 7.84,
+   "e": 8.4
+  },
+  {
+   "w": "Plus",
+   "s": 8.88,
+   "e": 9.12
+  },
+  {
+   "w": "a,",
+   "s": 9.28,
+   "e": 9.68
+  },
+  {
+   "w": "plus",
+   "s": 9.8,
+   "e": 9.92
+  },
+  {
+   "w": "b",
+   "s": 10.08,
+   "e": 10.24
+  },
+  {
+   "w": "c,",
+   "s": 10.4,
+   "e": 10.6
+  },
+  {
+   "w": "d",
+   "s": 10.64,
+   "e": 10.96
+  },
+  {
+   "w": "becomes",
+   "s": 11.2,
+   "e": 11.6
+  },
+  {
+   "w": "plus",
+   "s": 11.92,
+   "e": 12.16
+  },
+  {
+   "w": "a",
+   "s": 12.4,
+   "e": 12.48
+  },
+  {
+   "w": "b",
+   "s": 12.56,
+   "e": 12.72
+  },
+  {
+   "w": "c",
+   "s": 12.8,
+   "e": 12.96
+  },
+  {
+   "w": "d.",
+   "s": 13.04,
+   "e": 13.36
+  },
+  {
+   "w": "The",
+   "s": 14,
+   "e": 14.04
+  },
+  {
+   "w": "list",
+   "s": 14.08,
+   "e": 14.24
+  },
+  {
+   "w": "representation",
+   "s": 14.32,
+   "e": 15.12
+  },
+  {
+   "w": "adds",
+   "s": 15.2,
+   "e": 15.44
+  },
+  {
+   "w": "two",
+   "s": 15.6,
+   "e": 15.76
+  },
+  {
+   "w": "more",
+   "s": 15.84,
+   "e": 16
+  },
+  {
+   "w": "rules:",
+   "s": 16.08,
+   "e": 16.96
+  },
+  {
+   "w": "plus",
+   "s": 17.04,
+   "e": 17.28
+  },
+  {
+   "w": "of",
+   "s": 17.32,
+   "e": 17.36
+  },
+  {
+   "w": "nothing",
+   "s": 17.52,
+   "e": 17.92
+  },
+  {
+   "w": "is",
+   "s": 18,
+   "e": 18.08
+  },
+  {
+   "w": "zero,",
+   "s": 18.16,
+   "e": 18.88
+  },
+  {
+   "w": "and",
+   "s": 19,
+   "e": 19.12
+  },
+  {
+   "w": "times",
+   "s": 19.28,
+   "e": 19.6
+  },
+  {
+   "w": "of",
+   "s": 19.64,
+   "e": 19.68
+  },
+  {
+   "w": "nothing",
+   "s": 19.76,
+   "e": 20.16
+  },
+  {
+   "w": "is",
+   "s": 20.32,
+   "e": 20.4
+  },
+  {
+   "w": "one.",
+   "s": 20.56,
+   "e": 20.88
+  },
+  {
+   "w": "In",
+   "s": 21.6,
+   "e": 21.68
+  },
+  {
+   "w": "general,",
+   "s": 21.76,
+   "e": 22.4
+  },
+  {
+   "w": "simplification",
+   "s": 22.48,
+   "e": 23.28
+  },
+  {
+   "w": "is",
+   "s": 23.36,
+   "e": 23.44
+  },
+  {
+   "w": "a",
+   "s": 23.48,
+   "e": 23.52
+  },
+  {
+   "w": "hard",
+   "s": 23.68,
+   "e": 23.92
+  },
+  {
+   "w": "problem,",
+   "s": 24,
+   "e": 24.8
+  },
+  {
+   "w": "and",
+   "s": 24.88,
+   "e": 24.96
+  },
+  {
+   "w": "this",
+   "s": 25.04,
+   "e": 25.28
+  },
+  {
+   "w": "is",
+   "s": 25.44,
+   "e": 25.52
+  },
+  {
+   "w": "a",
+   "s": 25.56,
+   "e": 25.6
+  },
+  {
+   "w": "small",
+   "s": 25.68,
+   "e": 26
+  },
+  {
+   "w": "simplifier.",
+   "s": 26.08,
+   "e": 26.8
+  },
+  {
+   "w": "Simplify",
+   "s": 27.36,
+   "e": 27.84
+  },
+  {
+   "w": "hands",
+   "s": 27.92,
+   "e": 28.24
+  },
+  {
+   "w": "sums",
+   "s": 28.32,
+   "e": 28.64
+  },
+  {
+   "w": "and",
+   "s": 28.68,
+   "e": 28.72
+  },
+  {
+   "w": "products",
+   "s": 28.8,
+   "e": 29.28
+  },
+  {
+   "w": "to",
+   "s": 29.36,
+   "e": 29.44
+  },
+  {
+   "w": "their",
+   "s": 29.52,
+   "e": 29.6
+  },
+  {
+   "w": "own",
+   "s": 29.68,
+   "e": 29.84
+  },
+  {
+   "w": "routines,",
+   "s": 29.92,
+   "e": 30.72
+  },
+  {
+   "w": "and",
+   "s": 30.76,
+   "e": 30.8
+  },
+  {
+   "w": "leaves",
+   "s": 30.84,
+   "e": 31.04
+  },
+  {
+   "w": "everything",
+   "s": 31.12,
+   "e": 31.44
+  },
+  {
+   "w": "else",
+   "s": 31.52,
+   "e": 31.68
+  },
+  {
+   "w": "alone.",
+   "s": 31.76,
+   "e": 32.44
+  },
+  {
+   "w": "The",
+   "s": 32.72,
+   "e": 32.8
+  },
+  {
+   "w": "rules",
+   "s": 32.88,
+   "e": 33.2
+  },
+  {
+   "w": "are",
+   "s": 33.28,
+   "e": 33.36
+  },
+  {
+   "w": "symmetric:",
+   "s": 33.44,
+   "e": 34.48
+  },
+  {
+   "w": "zero",
+   "s": 34.56,
+   "e": 34.88
+  },
+  {
+   "w": "is",
+   "s": 34.96,
+   "e": 35.04
+  },
+  {
+   "w": "to",
+   "s": 35.12,
+   "e": 35.2
+  },
+  {
+   "w": "sums",
+   "s": 35.28,
+   "e": 35.76
+  },
+  {
+   "w": "what",
+   "s": 35.84,
+   "e": 36.08
+  },
+  {
+   "w": "one",
+   "s": 36.16,
+   "e": 36.4
+  },
+  {
+   "w": "is",
+   "s": 36.48,
+   "e": 36.64
+  },
+  {
+   "w": "to",
+   "s": 36.68,
+   "e": 36.72
+  },
+  {
+   "w": "products.",
+   "s": 36.8,
+   "e": 37.36
+  },
+  {
+   "w": "So",
+   "s": 37.84,
+   "e": 37.92
+  },
+  {
+   "w": "both",
+   "s": 38,
+   "e": 38.16
+  },
+  {
+   "w": "routines",
+   "s": 38.24,
+   "e": 38.72
+  },
+  {
+   "w": "call",
+   "s": 38.8,
+   "e": 39.04
+  },
+  {
+   "w": "one",
+   "s": 39.12,
+   "e": 39.36
+  },
+  {
+   "w": "function,",
+   "s": 39.44,
+   "e": 40.24
+  },
+  {
+   "w": "simple,",
+   "s": 40.32,
+   "e": 41.04
+  },
+  {
+   "w": "with",
+   "s": 41.12,
+   "e": 41.2
+  },
+  {
+   "w": "the",
+   "s": 41.24,
+   "e": 41.28
+  },
+  {
+   "w": "right",
+   "s": 41.36,
+   "e": 41.52
+  },
+  {
+   "w": "test,",
+   "s": 41.6,
+   "e": 42.16
+  },
+  {
+   "w": "the",
+   "s": 42.2,
+   "e": 42.24
+  },
+  {
+   "w": "right",
+   "s": 42.32,
+   "e": 42.48
+  },
+  {
+   "w": "maker",
+   "s": 42.56,
+   "e": 42.88
+  },
+  {
+   "w": "and",
+   "s": 43.12,
+   "e": 43.2
+  },
+  {
+   "w": "the",
+   "s": 43.24,
+   "e": 43.28
+  },
+  {
+   "w": "right",
+   "s": 43.36,
+   "e": 43.52
+  },
+  {
+   "w": "identity.",
+   "s": 43.6,
+   "e": 44.48
+  }
+ ]
+}

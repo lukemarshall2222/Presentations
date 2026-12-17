@@ -1,0 +1,565 @@
+{
+ "id": "S0404",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "2098a664b8dd9ddd",
+ "duration": 42.24,
+ "cues": {
+  "never": 12.24,
+  "again": 22.64,
+  "stack": 32.08,
+  "param": 34.96,
+  "built": 40.12
+ },
+ "gaps": [],
+ "text": "There's a tempting shortcut: a while loop is if test, then body followed by the loop again, else nothing. Written with if stat and seq, it looks exactly right, and it never stops. ML evaluates arguments before calling a function. So to build while stat of test and statement, it first builds the argument, which contains while stat of test and statement again, which needs its own argument, and so on: copies of itself, before it has seen a single state, until the stack runs out. The fix is one more parameter, the state. Now the recursive call waits for its state, and is only built when one arrives.",
+ "script": "There's a tempting shortcut: a while loop is if test, then body followed by the loop again, else nothing. Written with if stat and seq, it looks exactly right, and it never stops. ML evaluates arguments before calling a function. So to build while stat of test and statement, it first builds the argument, which contains while stat of test and statement again, which needs its own argument, and so on: copies of itself, before it has seen a single state, until the stack runs out. The fix is one more parameter, the state. Now the recursive call waits for its state, and is only built when one arrives.",
+ "words": [
+  {
+   "w": "There's",
+   "s": 0,
+   "e": 0.2
+  },
+  {
+   "w": "a",
+   "s": 0.24,
+   "e": 0.32
+  },
+  {
+   "w": "tempting",
+   "s": 0.48,
+   "e": 0.72
+  },
+  {
+   "w": "shortcut:",
+   "s": 0.88,
+   "e": 1.92
+  },
+  {
+   "w": "a",
+   "s": 1.96,
+   "e": 2
+  },
+  {
+   "w": "while",
+   "s": 2.08,
+   "e": 2.4
+  },
+  {
+   "w": "loop",
+   "s": 2.56,
+   "e": 2.72
+  },
+  {
+   "w": "is",
+   "s": 2.88,
+   "e": 3.04
+  },
+  {
+   "w": "if",
+   "s": 3.44,
+   "e": 3.6
+  },
+  {
+   "w": "test,",
+   "s": 3.68,
+   "e": 4.32
+  },
+  {
+   "w": "then",
+   "s": 4.44,
+   "e": 4.56
+  },
+  {
+   "w": "body",
+   "s": 4.64,
+   "e": 5.04
+  },
+  {
+   "w": "followed",
+   "s": 5.28,
+   "e": 5.52
+  },
+  {
+   "w": "by",
+   "s": 5.6,
+   "e": 5.68
+  },
+  {
+   "w": "the",
+   "s": 5.76,
+   "e": 5.8
+  },
+  {
+   "w": "loop",
+   "s": 5.84,
+   "e": 6
+  },
+  {
+   "w": "again,",
+   "s": 6.08,
+   "e": 6.72
+  },
+  {
+   "w": "else",
+   "s": 6.92,
+   "e": 7.12
+  },
+  {
+   "w": "nothing.",
+   "s": 7.2,
+   "e": 7.88
+  },
+  {
+   "w": "Written",
+   "s": 8.16,
+   "e": 8.48
+  },
+  {
+   "w": "with",
+   "s": 8.6,
+   "e": 8.72
+  },
+  {
+   "w": "if",
+   "s": 8.88,
+   "e": 9.04
+  },
+  {
+   "w": "stat",
+   "s": 9.12,
+   "e": 9.44
+  },
+  {
+   "w": "and",
+   "s": 9.52,
+   "e": 9.6
+  },
+  {
+   "w": "seq,",
+   "s": 9.76,
+   "e": 10.24
+  },
+  {
+   "w": "it",
+   "s": 10.32,
+   "e": 10.4
+  },
+  {
+   "w": "looks",
+   "s": 10.52,
+   "e": 10.64
+  },
+  {
+   "w": "exactly",
+   "s": 10.72,
+   "e": 11.2
+  },
+  {
+   "w": "right,",
+   "s": 11.28,
+   "e": 12
+  },
+  {
+   "w": "and",
+   "s": 12.08,
+   "e": 12.16
+  },
+  {
+   "w": "it",
+   "s": 12.24,
+   "e": 12.32
+  },
+  {
+   "w": "never",
+   "s": 12.48,
+   "e": 12.72
+  },
+  {
+   "w": "stops.",
+   "s": 12.8,
+   "e": 13.76
+  },
+  {
+   "w": "ML",
+   "s": 14.24,
+   "e": 14.64
+  },
+  {
+   "w": "evaluates",
+   "s": 14.8,
+   "e": 15.28
+  },
+  {
+   "w": "arguments",
+   "s": 15.56,
+   "e": 15.84
+  },
+  {
+   "w": "before",
+   "s": 15.92,
+   "e": 16.32
+  },
+  {
+   "w": "calling",
+   "s": 16.4,
+   "e": 16.64
+  },
+  {
+   "w": "a",
+   "s": 16.72,
+   "e": 16.8
+  },
+  {
+   "w": "function.",
+   "s": 17.04,
+   "e": 17.36
+  },
+  {
+   "w": "So",
+   "s": 17.76,
+   "e": 17.92
+  },
+  {
+   "w": "to",
+   "s": 18.08,
+   "e": 18.16
+  },
+  {
+   "w": "build",
+   "s": 18.24,
+   "e": 18.48
+  },
+  {
+   "w": "while",
+   "s": 18.64,
+   "e": 18.88
+  },
+  {
+   "w": "stat",
+   "s": 18.96,
+   "e": 19.28
+  },
+  {
+   "w": "of",
+   "s": 19.36,
+   "e": 19.44
+  },
+  {
+   "w": "test",
+   "s": 19.52,
+   "e": 19.84
+  },
+  {
+   "w": "and",
+   "s": 19.92,
+   "e": 20
+  },
+  {
+   "w": "statement,",
+   "s": 20.08,
+   "e": 20.88
+  },
+  {
+   "w": "it",
+   "s": 20.96,
+   "e": 21.04
+  },
+  {
+   "w": "first",
+   "s": 21.12,
+   "e": 21.36
+  },
+  {
+   "w": "builds",
+   "s": 21.52,
+   "e": 21.8
+  },
+  {
+   "w": "the",
+   "s": 21.84,
+   "e": 21.92
+  },
+  {
+   "w": "argument,",
+   "s": 22,
+   "e": 22.56
+  },
+  {
+   "w": "which",
+   "s": 22.64,
+   "e": 22.8
+  },
+  {
+   "w": "contains",
+   "s": 22.88,
+   "e": 23.36
+  },
+  {
+   "w": "while",
+   "s": 23.52,
+   "e": 23.76
+  },
+  {
+   "w": "stat",
+   "s": 23.84,
+   "e": 24.16
+  },
+  {
+   "w": "of",
+   "s": 24.24,
+   "e": 24.32
+  },
+  {
+   "w": "test",
+   "s": 24.4,
+   "e": 24.72
+  },
+  {
+   "w": "and",
+   "s": 24.76,
+   "e": 24.8
+  },
+  {
+   "w": "statement",
+   "s": 24.88,
+   "e": 25.28
+  },
+  {
+   "w": "again,",
+   "s": 25.48,
+   "e": 26.08
+  },
+  {
+   "w": "which",
+   "s": 26.16,
+   "e": 26.24
+  },
+  {
+   "w": "needs",
+   "s": 26.32,
+   "e": 26.48
+  },
+  {
+   "w": "its",
+   "s": 26.56,
+   "e": 26.64
+  },
+  {
+   "w": "own",
+   "s": 26.72,
+   "e": 26.88
+  },
+  {
+   "w": "argument,",
+   "s": 27.12,
+   "e": 27.52
+  },
+  {
+   "w": "and",
+   "s": 27.56,
+   "e": 27.6
+  },
+  {
+   "w": "so",
+   "s": 27.68,
+   "e": 27.84
+  },
+  {
+   "w": "on:",
+   "s": 27.92,
+   "e": 28.48
+  },
+  {
+   "w": "copies",
+   "s": 28.56,
+   "e": 28.88
+  },
+  {
+   "w": "of",
+   "s": 28.92,
+   "e": 28.96
+  },
+  {
+   "w": "itself,",
+   "s": 29.04,
+   "e": 29.76
+  },
+  {
+   "w": "before",
+   "s": 29.92,
+   "e": 30.08
+  },
+  {
+   "w": "it",
+   "s": 30.12,
+   "e": 30.16
+  },
+  {
+   "w": "has",
+   "s": 30.24,
+   "e": 30.32
+  },
+  {
+   "w": "seen",
+   "s": 30.4,
+   "e": 30.56
+  },
+  {
+   "w": "a",
+   "s": 30.64,
+   "e": 30.72
+  },
+  {
+   "w": "single",
+   "s": 30.88,
+   "e": 31.2
+  },
+  {
+   "w": "state,",
+   "s": 31.28,
+   "e": 31.92
+  },
+  {
+   "w": "until",
+   "s": 32.08,
+   "e": 32.24
+  },
+  {
+   "w": "the",
+   "s": 32.28,
+   "e": 32.32
+  },
+  {
+   "w": "stack",
+   "s": 32.4,
+   "e": 32.72
+  },
+  {
+   "w": "runs",
+   "s": 32.8,
+   "e": 33.04
+  },
+  {
+   "w": "out.",
+   "s": 33.12,
+   "e": 33.72
+  },
+  {
+   "w": "The",
+   "s": 34.08,
+   "e": 34.16
+  },
+  {
+   "w": "fix",
+   "s": 34.24,
+   "e": 34.64
+  },
+  {
+   "w": "is",
+   "s": 34.72,
+   "e": 34.88
+  },
+  {
+   "w": "one",
+   "s": 34.96,
+   "e": 35.12
+  },
+  {
+   "w": "more",
+   "s": 35.2,
+   "e": 35.36
+  },
+  {
+   "w": "parameter,",
+   "s": 35.44,
+   "e": 36.32
+  },
+  {
+   "w": "the",
+   "s": 36.4,
+   "e": 36.48
+  },
+  {
+   "w": "state.",
+   "s": 36.56,
+   "e": 37.24
+  },
+  {
+   "w": "Now",
+   "s": 37.52,
+   "e": 37.84
+  },
+  {
+   "w": "the",
+   "s": 37.92,
+   "e": 38
+  },
+  {
+   "w": "recursive",
+   "s": 38.28,
+   "e": 38.56
+  },
+  {
+   "w": "call",
+   "s": 38.72,
+   "e": 38.88
+  },
+  {
+   "w": "waits",
+   "s": 38.96,
+   "e": 39.2
+  },
+  {
+   "w": "for",
+   "s": 39.28,
+   "e": 39.36
+  },
+  {
+   "w": "its",
+   "s": 39.44,
+   "e": 39.52
+  },
+  {
+   "w": "state,",
+   "s": 39.6,
+   "e": 40.08
+  },
+  {
+   "w": "and",
+   "s": 40.12,
+   "e": 40.16
+  },
+  {
+   "w": "is",
+   "s": 40.24,
+   "e": 40.32
+  },
+  {
+   "w": "only",
+   "s": 40.4,
+   "e": 40.56
+  },
+  {
+   "w": "built",
+   "s": 40.72,
+   "e": 40.96
+  },
+  {
+   "w": "when",
+   "s": 41.04,
+   "e": 41.2
+  },
+  {
+   "w": "one",
+   "s": 41.28,
+   "e": 41.36
+  },
+  {
+   "w": "arrives.",
+   "s": 41.48,
+   "e": 42.24
+  }
+ ]
+}

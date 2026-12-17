@@ -1,0 +1,759 @@
+{
+ "id": "S0603",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "4c8ff6e5d71ceb43",
+ "duration": 51.36,
+ "cues": {
+  "free": 0,
+  "short": 19.68,
+  "eager": 32.64,
+  "lazy": 45
+ },
+ "gaps": [],
+ "text": "Cells that are no longer in use must be recovered, or memory runs out, and a cell is no longer in use when nothing points to it. Free cells are kept on a free list, used as a stack: pop a cell to allocate it, push it back to free it. Garbage collection returns cells to the free list automatically. Cons short-lived onto the empty list: once the reply is printed, nothing points to that cell. Define x as cons saved onto the empty list, and the cell stays reachable through x. When should cells be collected? The eager way frees each cell as soon as it's no longer needed, typically by keeping a reference count in each cell. When the count drops to zero, the cell goes back. The lazy way waits until memory runs out, and only then collects, halting all other work while it runs.",
+ "script": "Cells that are no longer in use must be recovered, or memory runs out, and a cell is no longer in use when nothing points to it. Free cells are kept on a free list, used as a stack: pop a cell to allocate it, push it back to free it. Garbage collection returns cells to the free list automatically. Cons short-lived onto the empty list: once the reply is printed, nothing points to that cell. Define x as cons saved onto the empty list, and the cell stays reachable through x. When should cells be collected? The eager way frees each cell as soon as it's no longer needed, typically by keeping a reference count in each cell. When the count drops to zero, the cell goes back. The lazy way waits until memory runs out, and only then collects, halting all other work while it runs.",
+ "words": [
+  {
+   "w": "Cells",
+   "s": 0,
+   "e": 0.48
+  },
+  {
+   "w": "that",
+   "s": 0.52,
+   "e": 0.56
+  },
+  {
+   "w": "are",
+   "s": 0.64,
+   "e": 0.72
+  },
+  {
+   "w": "no",
+   "s": 0.8,
+   "e": 0.88
+  },
+  {
+   "w": "longer",
+   "s": 0.96,
+   "e": 1.2
+  },
+  {
+   "w": "in",
+   "s": 1.28,
+   "e": 1.36
+  },
+  {
+   "w": "use",
+   "s": 1.52,
+   "e": 1.84
+  },
+  {
+   "w": "must",
+   "s": 1.92,
+   "e": 2.08
+  },
+  {
+   "w": "be",
+   "s": 2.16,
+   "e": 2.24
+  },
+  {
+   "w": "recovered,",
+   "s": 2.32,
+   "e": 3.04
+  },
+  {
+   "w": "or",
+   "s": 3.12,
+   "e": 3.28
+  },
+  {
+   "w": "memory",
+   "s": 3.36,
+   "e": 3.68
+  },
+  {
+   "w": "runs",
+   "s": 3.76,
+   "e": 4
+  },
+  {
+   "w": "out,",
+   "s": 4.08,
+   "e": 4.72
+  },
+  {
+   "w": "and",
+   "s": 4.8,
+   "e": 4.88
+  },
+  {
+   "w": "a",
+   "s": 4.92,
+   "e": 4.96
+  },
+  {
+   "w": "cell",
+   "s": 5.04,
+   "e": 5.2
+  },
+  {
+   "w": "is",
+   "s": 5.28,
+   "e": 5.36
+  },
+  {
+   "w": "no",
+   "s": 5.44,
+   "e": 5.52
+  },
+  {
+   "w": "longer",
+   "s": 5.6,
+   "e": 5.84
+  },
+  {
+   "w": "in",
+   "s": 5.92,
+   "e": 6.08
+  },
+  {
+   "w": "use",
+   "s": 6.16,
+   "e": 6.48
+  },
+  {
+   "w": "when",
+   "s": 6.56,
+   "e": 6.72
+  },
+  {
+   "w": "nothing",
+   "s": 6.8,
+   "e": 7.12
+  },
+  {
+   "w": "points",
+   "s": 7.2,
+   "e": 7.52
+  },
+  {
+   "w": "to",
+   "s": 7.56,
+   "e": 7.6
+  },
+  {
+   "w": "it.",
+   "s": 7.68,
+   "e": 8.2
+  },
+  {
+   "w": "Free",
+   "s": 8.56,
+   "e": 8.72
+  },
+  {
+   "w": "cells",
+   "s": 8.8,
+   "e": 9.2
+  },
+  {
+   "w": "are",
+   "s": 9.24,
+   "e": 9.28
+  },
+  {
+   "w": "kept",
+   "s": 9.36,
+   "e": 9.6
+  },
+  {
+   "w": "on",
+   "s": 9.64,
+   "e": 9.68
+  },
+  {
+   "w": "a",
+   "s": 9.76,
+   "e": 9.84
+  },
+  {
+   "w": "free",
+   "s": 9.92,
+   "e": 10.08
+  },
+  {
+   "w": "list,",
+   "s": 10.16,
+   "e": 10.72
+  },
+  {
+   "w": "used",
+   "s": 10.8,
+   "e": 11.04
+  },
+  {
+   "w": "as",
+   "s": 11.08,
+   "e": 11.12
+  },
+  {
+   "w": "a",
+   "s": 11.2,
+   "e": 11.28
+  },
+  {
+   "w": "stack:",
+   "s": 11.36,
+   "e": 12.24
+  },
+  {
+   "w": "pop",
+   "s": 12.36,
+   "e": 12.48
+  },
+  {
+   "w": "a",
+   "s": 12.52,
+   "e": 12.56
+  },
+  {
+   "w": "cell",
+   "s": 12.68,
+   "e": 12.8
+  },
+  {
+   "w": "to",
+   "s": 12.88,
+   "e": 12.96
+  },
+  {
+   "w": "allocate",
+   "s": 13.2,
+   "e": 13.44
+  },
+  {
+   "w": "it,",
+   "s": 13.48,
+   "e": 13.84
+  },
+  {
+   "w": "push",
+   "s": 13.92,
+   "e": 14.08
+  },
+  {
+   "w": "it",
+   "s": 14.12,
+   "e": 14.16
+  },
+  {
+   "w": "back",
+   "s": 14.24,
+   "e": 14.48
+  },
+  {
+   "w": "to",
+   "s": 14.56,
+   "e": 14.6
+  },
+  {
+   "w": "free",
+   "s": 14.64,
+   "e": 14.88
+  },
+  {
+   "w": "it.",
+   "s": 14.96,
+   "e": 15.12
+  },
+  {
+   "w": "Garbage",
+   "s": 15.68,
+   "e": 16
+  },
+  {
+   "w": "collection",
+   "s": 16.08,
+   "e": 16.48
+  },
+  {
+   "w": "returns",
+   "s": 16.56,
+   "e": 17.04
+  },
+  {
+   "w": "cells",
+   "s": 17.2,
+   "e": 17.36
+  },
+  {
+   "w": "to",
+   "s": 17.44,
+   "e": 17.52
+  },
+  {
+   "w": "the",
+   "s": 17.56,
+   "e": 17.6
+  },
+  {
+   "w": "free",
+   "s": 17.68,
+   "e": 17.84
+  },
+  {
+   "w": "list",
+   "s": 17.92,
+   "e": 18.24
+  },
+  {
+   "w": "automatically.",
+   "s": 18.32,
+   "e": 19.12
+  },
+  {
+   "w": "Cons",
+   "s": 19.68,
+   "e": 20.08
+  },
+  {
+   "w": "short-lived",
+   "s": 20.24,
+   "e": 20.88
+  },
+  {
+   "w": "onto",
+   "s": 20.96,
+   "e": 21.12
+  },
+  {
+   "w": "the",
+   "s": 21.2,
+   "e": 21.28
+  },
+  {
+   "w": "empty",
+   "s": 21.36,
+   "e": 21.6
+  },
+  {
+   "w": "list:",
+   "s": 21.68,
+   "e": 22.48
+  },
+  {
+   "w": "once",
+   "s": 22.6,
+   "e": 22.72
+  },
+  {
+   "w": "the",
+   "s": 22.76,
+   "e": 22.8
+  },
+  {
+   "w": "reply",
+   "s": 23,
+   "e": 23.2
+  },
+  {
+   "w": "is",
+   "s": 23.28,
+   "e": 23.36
+  },
+  {
+   "w": "printed,",
+   "s": 23.44,
+   "e": 24.08
+  },
+  {
+   "w": "nothing",
+   "s": 24.16,
+   "e": 24.48
+  },
+  {
+   "w": "points",
+   "s": 24.56,
+   "e": 24.8
+  },
+  {
+   "w": "to",
+   "s": 24.88,
+   "e": 24.96
+  },
+  {
+   "w": "that",
+   "s": 25.04,
+   "e": 25.12
+  },
+  {
+   "w": "cell.",
+   "s": 25.2,
+   "e": 25.6
+  },
+  {
+   "w": "Define",
+   "s": 26.16,
+   "e": 26.56
+  },
+  {
+   "w": "x",
+   "s": 26.64,
+   "e": 27.04
+  },
+  {
+   "w": "as",
+   "s": 27.12,
+   "e": 27.28
+  },
+  {
+   "w": "cons",
+   "s": 27.44,
+   "e": 27.84
+  },
+  {
+   "w": "saved",
+   "s": 27.92,
+   "e": 28.24
+  },
+  {
+   "w": "onto",
+   "s": 28.36,
+   "e": 28.48
+  },
+  {
+   "w": "the",
+   "s": 28.52,
+   "e": 28.56
+  },
+  {
+   "w": "empty",
+   "s": 28.64,
+   "e": 28.88
+  },
+  {
+   "w": "list,",
+   "s": 28.96,
+   "e": 29.52
+  },
+  {
+   "w": "and",
+   "s": 29.56,
+   "e": 29.6
+  },
+  {
+   "w": "the",
+   "s": 29.68,
+   "e": 29.76
+  },
+  {
+   "w": "cell",
+   "s": 29.84,
+   "e": 30.08
+  },
+  {
+   "w": "stays",
+   "s": 30.16,
+   "e": 30.4
+  },
+  {
+   "w": "reachable",
+   "s": 30.48,
+   "e": 30.96
+  },
+  {
+   "w": "through",
+   "s": 31.04,
+   "e": 31.28
+  },
+  {
+   "w": "x.",
+   "s": 31.44,
+   "e": 32.2
+  },
+  {
+   "w": "When",
+   "s": 32.64,
+   "e": 32.8
+  },
+  {
+   "w": "should",
+   "s": 32.88,
+   "e": 33.04
+  },
+  {
+   "w": "cells",
+   "s": 33.12,
+   "e": 33.36
+  },
+  {
+   "w": "be",
+   "s": 33.44,
+   "e": 33.52
+  },
+  {
+   "w": "collected?",
+   "s": 33.6,
+   "e": 34.48
+  },
+  {
+   "w": "The",
+   "s": 34.8,
+   "e": 34.96
+  },
+  {
+   "w": "eager",
+   "s": 35,
+   "e": 35.28
+  },
+  {
+   "w": "way",
+   "s": 35.36,
+   "e": 35.68
+  },
+  {
+   "w": "frees",
+   "s": 35.76,
+   "e": 36.08
+  },
+  {
+   "w": "each",
+   "s": 36.16,
+   "e": 36.32
+  },
+  {
+   "w": "cell",
+   "s": 36.4,
+   "e": 36.64
+  },
+  {
+   "w": "as",
+   "s": 36.72,
+   "e": 36.8
+  },
+  {
+   "w": "soon",
+   "s": 36.88,
+   "e": 37.04
+  },
+  {
+   "w": "as",
+   "s": 37.08,
+   "e": 37.12
+  },
+  {
+   "w": "it's",
+   "s": 37.2,
+   "e": 37.36
+  },
+  {
+   "w": "no",
+   "s": 37.44,
+   "e": 37.52
+  },
+  {
+   "w": "longer",
+   "s": 37.6,
+   "e": 37.84
+  },
+  {
+   "w": "needed,",
+   "s": 37.92,
+   "e": 38.64
+  },
+  {
+   "w": "typically",
+   "s": 38.88,
+   "e": 39.12
+  },
+  {
+   "w": "by",
+   "s": 39.24,
+   "e": 39.36
+  },
+  {
+   "w": "keeping",
+   "s": 39.48,
+   "e": 39.6
+  },
+  {
+   "w": "a",
+   "s": 39.68,
+   "e": 39.76
+  },
+  {
+   "w": "reference",
+   "s": 39.96,
+   "e": 40.16
+  },
+  {
+   "w": "count",
+   "s": 40.24,
+   "e": 40.48
+  },
+  {
+   "w": "in",
+   "s": 40.52,
+   "e": 40.56
+  },
+  {
+   "w": "each",
+   "s": 40.68,
+   "e": 40.8
+  },
+  {
+   "w": "cell.",
+   "s": 40.96,
+   "e": 41.68
+  },
+  {
+   "w": "When",
+   "s": 41.72,
+   "e": 41.76
+  },
+  {
+   "w": "the",
+   "s": 41.84,
+   "e": 41.92
+  },
+  {
+   "w": "count",
+   "s": 42.04,
+   "e": 42.16
+  },
+  {
+   "w": "drops",
+   "s": 42.24,
+   "e": 42.48
+  },
+  {
+   "w": "to",
+   "s": 42.56,
+   "e": 42.64
+  },
+  {
+   "w": "zero,",
+   "s": 42.72,
+   "e": 43.28
+  },
+  {
+   "w": "the",
+   "s": 43.36,
+   "e": 43.44
+  },
+  {
+   "w": "cell",
+   "s": 43.52,
+   "e": 43.68
+  },
+  {
+   "w": "goes",
+   "s": 43.76,
+   "e": 44
+  },
+  {
+   "w": "back.",
+   "s": 44.16,
+   "e": 44.96
+  },
+  {
+   "w": "The",
+   "s": 45,
+   "e": 45.04
+  },
+  {
+   "w": "lazy",
+   "s": 45.12,
+   "e": 45.44
+  },
+  {
+   "w": "way",
+   "s": 45.52,
+   "e": 45.84
+  },
+  {
+   "w": "waits",
+   "s": 45.88,
+   "e": 46.08
+  },
+  {
+   "w": "until",
+   "s": 46.16,
+   "e": 46.48
+  },
+  {
+   "w": "memory",
+   "s": 46.64,
+   "e": 46.8
+  },
+  {
+   "w": "runs",
+   "s": 46.88,
+   "e": 47.12
+  },
+  {
+   "w": "out,",
+   "s": 47.2,
+   "e": 47.6
+  },
+  {
+   "w": "and",
+   "s": 47.68,
+   "e": 47.76
+  },
+  {
+   "w": "only",
+   "s": 47.92,
+   "e": 48.08
+  },
+  {
+   "w": "then",
+   "s": 48.2,
+   "e": 48.32
+  },
+  {
+   "w": "collects,",
+   "s": 48.4,
+   "e": 49.12
+  },
+  {
+   "w": "halting",
+   "s": 49.2,
+   "e": 49.6
+  },
+  {
+   "w": "all",
+   "s": 49.72,
+   "e": 49.84
+  },
+  {
+   "w": "other",
+   "s": 49.96,
+   "e": 50.08
+  },
+  {
+   "w": "work",
+   "s": 50.24,
+   "e": 50.4
+  },
+  {
+   "w": "while",
+   "s": 50.48,
+   "e": 50.56
+  },
+  {
+   "w": "it",
+   "s": 50.64,
+   "e": 50.72
+  },
+  {
+   "w": "runs.",
+   "s": 50.8,
+   "e": 51.36
+  }
+ ]
+}

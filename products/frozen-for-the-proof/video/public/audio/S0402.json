@@ -1,0 +1,534 @@
+{
+ "id": "S0402",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "29c3efc903c9375d",
+ "duration": 39.718,
+ "cues": {
+  "q": 0,
+  "a": 7.158,
+  "borrow": 15.078,
+  "test": 25.478
+ },
+ "gaps": [
+  {
+   "at": 3.161,
+   "d": 3.997
+  }
+ ],
+ "text": "Can you take a snapshot of the final value of x? That isn't allowed. A snapshot captures what's known now, and the final value of x isn't known until the borrow ends. But you can snapshot the borrow itself. Later, a contract or an assertion can ask that borrow for its final value, once it's legitimate to talk about the future. Creu-zoh's own tests do this. Here, snap remembers a borrow of the inner value. The code then swaps in a different borrow and writes through it, and the assertion at the end still proves that r is the borrow snap remembered.",
+ "script": "Can you take a snapshot of the final value of x? That isn't allowed. A snapshot captures what's known now, and the final value of x isn't known until the borrow ends. But you can snapshot the borrow itself. Later, a contract or an assertion can ask that borrow for its final value, once it's legitimate to talk about the future. Creu-zoh's own tests do this. Here, snap remembers a borrow of the inner value. The code then swaps in a different borrow and writes through it, and the assertion at the end still proves that r is the borrow snap remembered.",
+ "words": [
+  {
+   "w": "Can",
+   "s": 0,
+   "e": 0.16
+  },
+  {
+   "w": "you",
+   "s": 0.24,
+   "e": 0.32
+  },
+  {
+   "w": "take",
+   "s": 0.4,
+   "e": 0.48
+  },
+  {
+   "w": "a",
+   "s": 0.56,
+   "e": 0.64
+  },
+  {
+   "w": "snapshot",
+   "s": 0.96,
+   "e": 1.28
+  },
+  {
+   "w": "of",
+   "s": 1.32,
+   "e": 1.36
+  },
+  {
+   "w": "the",
+   "s": 1.4,
+   "e": 1.44
+  },
+  {
+   "w": "final",
+   "s": 1.6,
+   "e": 1.92
+  },
+  {
+   "w": "value",
+   "s": 2,
+   "e": 2.32
+  },
+  {
+   "w": "of",
+   "s": 2.36,
+   "e": 2.4
+  },
+  {
+   "w": "x?",
+   "s": 2.56,
+   "e": 3.12
+  },
+  {
+   "w": "That",
+   "s": 7.158,
+   "e": 7.318
+  },
+  {
+   "w": "isn't",
+   "s": 7.398,
+   "e": 7.638
+  },
+  {
+   "w": "allowed.",
+   "s": 7.918,
+   "e": 8.598
+  },
+  {
+   "w": "A",
+   "s": 8.678,
+   "e": 8.758
+  },
+  {
+   "w": "snapshot",
+   "s": 9.038,
+   "e": 9.318
+  },
+  {
+   "w": "captures",
+   "s": 9.398,
+   "e": 9.798
+  },
+  {
+   "w": "what's",
+   "s": 9.878,
+   "e": 10.118
+  },
+  {
+   "w": "known",
+   "s": 10.238,
+   "e": 10.358
+  },
+  {
+   "w": "now,",
+   "s": 10.438,
+   "e": 11.131
+  },
+  {
+   "w": "and",
+   "s": 11.185,
+   "e": 11.238
+  },
+  {
+   "w": "the",
+   "s": 11.318,
+   "e": 11.398
+  },
+  {
+   "w": "final",
+   "s": 11.558,
+   "e": 11.718
+  },
+  {
+   "w": "value",
+   "s": 11.798,
+   "e": 12.038
+  },
+  {
+   "w": "of",
+   "s": 12.118,
+   "e": 12.198
+  },
+  {
+   "w": "x",
+   "s": 12.598,
+   "e": 12.678
+  },
+  {
+   "w": "isn't",
+   "s": 12.758,
+   "e": 12.998
+  },
+  {
+   "w": "known",
+   "s": 13.118,
+   "e": 13.238
+  },
+  {
+   "w": "until",
+   "s": 13.398,
+   "e": 13.558
+  },
+  {
+   "w": "the",
+   "s": 13.638,
+   "e": 13.718
+  },
+  {
+   "w": "borrow",
+   "s": 13.878,
+   "e": 14.038
+  },
+  {
+   "w": "ends.",
+   "s": 14.198,
+   "e": 15.038
+  },
+  {
+   "w": "But",
+   "s": 15.078,
+   "e": 15.318
+  },
+  {
+   "w": "you",
+   "s": 15.398,
+   "e": 15.478
+  },
+  {
+   "w": "can",
+   "s": 15.638,
+   "e": 15.798
+  },
+  {
+   "w": "snapshot",
+   "s": 15.878,
+   "e": 16.358
+  },
+  {
+   "w": "the",
+   "s": 16.438,
+   "e": 16.518
+  },
+  {
+   "w": "borrow",
+   "s": 16.638,
+   "e": 16.758
+  },
+  {
+   "w": "itself.",
+   "s": 16.878,
+   "e": 17.918
+  },
+  {
+   "w": "Later,",
+   "s": 17.958,
+   "e": 18.478
+  },
+  {
+   "w": "a",
+   "s": 18.518,
+   "e": 18.598
+  },
+  {
+   "w": "contract",
+   "s": 18.678,
+   "e": 19.238
+  },
+  {
+   "w": "or",
+   "s": 19.318,
+   "e": 19.398
+  },
+  {
+   "w": "an",
+   "s": 19.438,
+   "e": 19.478
+  },
+  {
+   "w": "assertion",
+   "s": 19.558,
+   "e": 20.198
+  },
+  {
+   "w": "can",
+   "s": 20.278,
+   "e": 20.438
+  },
+  {
+   "w": "ask",
+   "s": 20.518,
+   "e": 20.758
+  },
+  {
+   "w": "that",
+   "s": 20.838,
+   "e": 20.998
+  },
+  {
+   "w": "borrow",
+   "s": 21.158,
+   "e": 21.318
+  },
+  {
+   "w": "for",
+   "s": 21.358,
+   "e": 21.398
+  },
+  {
+   "w": "its",
+   "s": 21.478,
+   "e": 21.638
+  },
+  {
+   "w": "final",
+   "s": 21.718,
+   "e": 22.038
+  },
+  {
+   "w": "value,",
+   "s": 22.398,
+   "e": 22.798
+  },
+  {
+   "w": "once",
+   "s": 22.838,
+   "e": 22.998
+  },
+  {
+   "w": "it's",
+   "s": 23.038,
+   "e": 23.158
+  },
+  {
+   "w": "legitimate",
+   "s": 23.238,
+   "e": 23.718
+  },
+  {
+   "w": "to",
+   "s": 23.798,
+   "e": 23.878
+  },
+  {
+   "w": "talk",
+   "s": 23.958,
+   "e": 24.118
+  },
+  {
+   "w": "about",
+   "s": 24.238,
+   "e": 24.358
+  },
+  {
+   "w": "the",
+   "s": 24.398,
+   "e": 24.438
+  },
+  {
+   "w": "future.",
+   "s": 24.518,
+   "e": 25.438
+  },
+  {
+   "w": "Creu-zoh's",
+   "s": 25.478,
+   "e": 25.958
+  },
+  {
+   "w": "own",
+   "s": 26.038,
+   "e": 26.278
+  },
+  {
+   "w": "tests",
+   "s": 26.518,
+   "e": 26.758
+  },
+  {
+   "w": "do",
+   "s": 26.838,
+   "e": 26.918
+  },
+  {
+   "w": "this.",
+   "s": 26.998,
+   "e": 27.838
+  },
+  {
+   "w": "Here,",
+   "s": 27.878,
+   "e": 28.518
+  },
+  {
+   "w": "snap",
+   "s": 28.598,
+   "e": 28.838
+  },
+  {
+   "w": "remembers",
+   "s": 28.918,
+   "e": 29.318
+  },
+  {
+   "w": "a",
+   "s": 29.398,
+   "e": 29.478
+  },
+  {
+   "w": "borrow",
+   "s": 29.638,
+   "e": 29.798
+  },
+  {
+   "w": "of",
+   "s": 29.878,
+   "e": 29.958
+  },
+  {
+   "w": "the",
+   "s": 30.038,
+   "e": 30.118
+  },
+  {
+   "w": "inner",
+   "s": 30.198,
+   "e": 30.438
+  },
+  {
+   "w": "value.",
+   "s": 30.878,
+   "e": 31.358
+  },
+  {
+   "w": "The",
+   "s": 31.398,
+   "e": 31.478
+  },
+  {
+   "w": "code",
+   "s": 31.558,
+   "e": 31.878
+  },
+  {
+   "w": "then",
+   "s": 31.998,
+   "e": 32.118
+  },
+  {
+   "w": "swaps",
+   "s": 32.198,
+   "e": 32.438
+  },
+  {
+   "w": "in",
+   "s": 32.518,
+   "e": 32.598
+  },
+  {
+   "w": "a",
+   "s": 32.758,
+   "e": 32.891
+  },
+  {
+   "w": "different",
+   "s": 33.025,
+   "e": 33.158
+  },
+  {
+   "w": "borrow",
+   "s": 33.358,
+   "e": 33.558
+  },
+  {
+   "w": "and",
+   "s": 33.638,
+   "e": 33.798
+  },
+  {
+   "w": "writes",
+   "s": 33.958,
+   "e": 34.118
+  },
+  {
+   "w": "through",
+   "s": 34.198,
+   "e": 34.358
+  },
+  {
+   "w": "it,",
+   "s": 34.438,
+   "e": 34.945
+  },
+  {
+   "w": "and",
+   "s": 34.971,
+   "e": 34.998
+  },
+  {
+   "w": "the",
+   "s": 35.078,
+   "e": 35.158
+  },
+  {
+   "w": "assertion",
+   "s": 35.318,
+   "e": 35.558
+  },
+  {
+   "w": "at",
+   "s": 35.638,
+   "e": 35.718
+  },
+  {
+   "w": "the",
+   "s": 35.798,
+   "e": 35.878
+  },
+  {
+   "w": "end",
+   "s": 35.958,
+   "e": 36.278
+  },
+  {
+   "w": "still",
+   "s": 36.358,
+   "e": 36.598
+  },
+  {
+   "w": "proves",
+   "s": 36.678,
+   "e": 36.998
+  },
+  {
+   "w": "that",
+   "s": 37.078,
+   "e": 37.318
+  },
+  {
+   "w": "r",
+   "s": 37.558,
+   "e": 37.718
+  },
+  {
+   "w": "is",
+   "s": 37.798,
+   "e": 37.878
+  },
+  {
+   "w": "the",
+   "s": 37.958,
+   "e": 38.038
+  },
+  {
+   "w": "borrow",
+   "s": 38.198,
+   "e": 38.358
+  },
+  {
+   "w": "snap",
+   "s": 38.438,
+   "e": 38.758
+  },
+  {
+   "w": "remembered.",
+   "s": 38.958,
+   "e": 39.718
+  }
+ ]
+}

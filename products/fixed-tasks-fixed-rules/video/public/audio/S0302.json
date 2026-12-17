@@ -1,0 +1,756 @@
+{
+ "id": "S0302",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "9bb1e82638b2ef90",
+ "duration": 62.519,
+ "cues": {
+  "rig": 0,
+  "code": 10.4,
+  "q": 22.24,
+  "ans": 27.559,
+  "policy": 34.359,
+  "rules": 46.999
+ },
+ "gaps": [
+  {
+   "at": 23.562,
+   "d": 3.997
+  }
+ ],
+ "text": "Tasks start running as their packages elaborate, one package after another. So a task can begin before some other package has finished setting up its data. For example: package Counters sets Count to zero in its body, while it elaborates. A task in package Monitor, which elaborates first, reads Count as soon as it starts. Is that read safe? It isn't. The task may run before Counters has elaborated, and read a value that was never set. Ada has a pragma that holds every task back until elaboration has finished: partition elaboration policy, set to sequential. It has been part of the language since Ada two thousand and five. Raven spark closes the gap with its own rule, whatever the policy. A task that uses unshared data must initialise that data itself. And shared, protected data must be initialised where it's declared, before any task exists.",
+ "script": "Tasks start running as their packages elaborate, one package after another. So a task can begin before some other package has finished setting up its data. For example: package Counters sets Count to zero in its body, while it elaborates. A task in package Monitor, which elaborates first, reads Count as soon as it starts. Is that read safe? It isn't. The task may run before Counters has elaborated, and read a value that was never set. Ada has a pragma that holds every task back until elaboration has finished: partition elaboration policy, set to sequential. It has been part of the language since Ada two thousand and five. Raven spark closes the gap with its own rule, whatever the policy. A task that uses unshared data must initialise that data itself. And shared, protected data must be initialised where it's declared, before any task exists.",
+ "words": [
+  {
+   "w": "Tasks",
+   "s": 0,
+   "e": 0.56
+  },
+  {
+   "w": "start",
+   "s": 0.72,
+   "e": 0.88
+  },
+  {
+   "w": "running",
+   "s": 0.96,
+   "e": 1.28
+  },
+  {
+   "w": "as",
+   "s": 1.36,
+   "e": 1.44
+  },
+  {
+   "w": "their",
+   "s": 1.52,
+   "e": 1.68
+  },
+  {
+   "w": "packages",
+   "s": 1.92,
+   "e": 2.16
+  },
+  {
+   "w": "elaborate,",
+   "s": 2.24,
+   "e": 3.12
+  },
+  {
+   "w": "one",
+   "s": 3.2,
+   "e": 3.36
+  },
+  {
+   "w": "package",
+   "s": 3.44,
+   "e": 3.92
+  },
+  {
+   "w": "after",
+   "s": 4,
+   "e": 4.24
+  },
+  {
+   "w": "another.",
+   "s": 4.32,
+   "e": 4.8
+  },
+  {
+   "w": "So",
+   "s": 5.44,
+   "e": 5.52
+  },
+  {
+   "w": "a",
+   "s": 5.56,
+   "e": 5.6
+  },
+  {
+   "w": "task",
+   "s": 5.68,
+   "e": 6.08
+  },
+  {
+   "w": "can",
+   "s": 6.16,
+   "e": 6.24
+  },
+  {
+   "w": "begin",
+   "s": 6.32,
+   "e": 6.8
+  },
+  {
+   "w": "before",
+   "s": 6.88,
+   "e": 7.2
+  },
+  {
+   "w": "some",
+   "s": 7.28,
+   "e": 7.44
+  },
+  {
+   "w": "other",
+   "s": 7.52,
+   "e": 7.68
+  },
+  {
+   "w": "package",
+   "s": 7.76,
+   "e": 8.16
+  },
+  {
+   "w": "has",
+   "s": 8.24,
+   "e": 8.32
+  },
+  {
+   "w": "finished",
+   "s": 8.4,
+   "e": 8.72
+  },
+  {
+   "w": "setting",
+   "s": 8.8,
+   "e": 9.04
+  },
+  {
+   "w": "up",
+   "s": 9.12,
+   "e": 9.2
+  },
+  {
+   "w": "its",
+   "s": 9.28,
+   "e": 9.36
+  },
+  {
+   "w": "data.",
+   "s": 9.44,
+   "e": 10.12
+  },
+  {
+   "w": "For",
+   "s": 10.4,
+   "e": 10.48
+  },
+  {
+   "w": "example:",
+   "s": 10.76,
+   "e": 11.32
+  },
+  {
+   "w": "package",
+   "s": 11.6,
+   "e": 11.92
+  },
+  {
+   "w": "Counters",
+   "s": 12,
+   "e": 12.56
+  },
+  {
+   "w": "sets",
+   "s": 12.72,
+   "e": 12.96
+  },
+  {
+   "w": "Count",
+   "s": 13.04,
+   "e": 13.36
+  },
+  {
+   "w": "to",
+   "s": 13.44,
+   "e": 13.52
+  },
+  {
+   "w": "zero",
+   "s": 13.68,
+   "e": 14
+  },
+  {
+   "w": "in",
+   "s": 14.08,
+   "e": 14.12
+  },
+  {
+   "w": "its",
+   "s": 14.16,
+   "e": 14.32
+  },
+  {
+   "w": "body,",
+   "s": 14.4,
+   "e": 14.88
+  },
+  {
+   "w": "while",
+   "s": 14.96,
+   "e": 15.04
+  },
+  {
+   "w": "it",
+   "s": 15.08,
+   "e": 15.12
+  },
+  {
+   "w": "elaborates.",
+   "s": 15.2,
+   "e": 16.16
+  },
+  {
+   "w": "A",
+   "s": 16.4,
+   "e": 16.48
+  },
+  {
+   "w": "task",
+   "s": 16.56,
+   "e": 16.88
+  },
+  {
+   "w": "in",
+   "s": 16.96,
+   "e": 17.04
+  },
+  {
+   "w": "package",
+   "s": 17.12,
+   "e": 17.44
+  },
+  {
+   "w": "Monitor,",
+   "s": 17.52,
+   "e": 18.16
+  },
+  {
+   "w": "which",
+   "s": 18.24,
+   "e": 18.32
+  },
+  {
+   "w": "elaborates",
+   "s": 18.4,
+   "e": 18.88
+  },
+  {
+   "w": "first,",
+   "s": 18.96,
+   "e": 19.68
+  },
+  {
+   "w": "reads",
+   "s": 19.84,
+   "e": 20
+  },
+  {
+   "w": "Count",
+   "s": 20.08,
+   "e": 20.4
+  },
+  {
+   "w": "as",
+   "s": 20.48,
+   "e": 20.64
+  },
+  {
+   "w": "soon",
+   "s": 20.72,
+   "e": 20.8
+  },
+  {
+   "w": "as",
+   "s": 20.88,
+   "e": 20.92
+  },
+  {
+   "w": "it",
+   "s": 20.96,
+   "e": 21.04
+  },
+  {
+   "w": "starts.",
+   "s": 21.12,
+   "e": 21.68
+  },
+  {
+   "w": "Is",
+   "s": 22.24,
+   "e": 22.32
+  },
+  {
+   "w": "that",
+   "s": 22.4,
+   "e": 22.56
+  },
+  {
+   "w": "read",
+   "s": 22.68,
+   "e": 22.8
+  },
+  {
+   "w": "safe?",
+   "s": 22.96,
+   "e": 23.52
+  },
+  {
+   "w": "It",
+   "s": 27.559,
+   "e": 27.719
+  },
+  {
+   "w": "isn't.",
+   "s": 27.799,
+   "e": 28.599
+  },
+  {
+   "w": "The",
+   "s": 28.679,
+   "e": 28.759
+  },
+  {
+   "w": "task",
+   "s": 28.919,
+   "e": 29.079
+  },
+  {
+   "w": "may",
+   "s": 29.159,
+   "e": 29.319
+  },
+  {
+   "w": "run",
+   "s": 29.399,
+   "e": 29.639
+  },
+  {
+   "w": "before",
+   "s": 29.839,
+   "e": 30.039
+  },
+  {
+   "w": "Counters",
+   "s": 30.159,
+   "e": 30.439
+  },
+  {
+   "w": "has",
+   "s": 30.519,
+   "e": 30.599
+  },
+  {
+   "w": "elaborated,",
+   "s": 30.679,
+   "e": 31.679
+  },
+  {
+   "w": "and",
+   "s": 31.719,
+   "e": 31.799
+  },
+  {
+   "w": "read",
+   "s": 31.879,
+   "e": 32.039
+  },
+  {
+   "w": "a",
+   "s": 32.079,
+   "e": 32.119
+  },
+  {
+   "w": "value",
+   "s": 32.199,
+   "e": 32.599
+  },
+  {
+   "w": "that",
+   "s": 32.679,
+   "e": 32.759
+  },
+  {
+   "w": "was",
+   "s": 32.839,
+   "e": 32.999
+  },
+  {
+   "w": "never",
+   "s": 33.119,
+   "e": 33.239
+  },
+  {
+   "w": "set.",
+   "s": 33.319,
+   "e": 34.319
+  },
+  {
+   "w": "Ada",
+   "s": 34.359,
+   "e": 34.599
+  },
+  {
+   "w": "has",
+   "s": 34.679,
+   "e": 34.759
+  },
+  {
+   "w": "a",
+   "s": 34.919,
+   "e": 35.079
+  },
+  {
+   "w": "pragma",
+   "s": 35.239,
+   "e": 35.399
+  },
+  {
+   "w": "that",
+   "s": 35.479,
+   "e": 35.639
+  },
+  {
+   "w": "holds",
+   "s": 35.799,
+   "e": 35.959
+  },
+  {
+   "w": "every",
+   "s": 36.039,
+   "e": 36.279
+  },
+  {
+   "w": "task",
+   "s": 36.359,
+   "e": 36.679
+  },
+  {
+   "w": "back",
+   "s": 36.759,
+   "e": 37.159
+  },
+  {
+   "w": "until",
+   "s": 37.239,
+   "e": 37.479
+  },
+  {
+   "w": "elaboration",
+   "s": 37.559,
+   "e": 38.119
+  },
+  {
+   "w": "has",
+   "s": 38.199,
+   "e": 38.359
+  },
+  {
+   "w": "finished:",
+   "s": 38.439,
+   "e": 39.359
+  },
+  {
+   "w": "partition",
+   "s": 39.399,
+   "e": 39.879
+  },
+  {
+   "w": "elaboration",
+   "s": 39.959,
+   "e": 40.599
+  },
+  {
+   "w": "policy,",
+   "s": 40.679,
+   "e": 41.439
+  },
+  {
+   "w": "set",
+   "s": 41.479,
+   "e": 41.719
+  },
+  {
+   "w": "to",
+   "s": 41.799,
+   "e": 41.879
+  },
+  {
+   "w": "sequential.",
+   "s": 42.479,
+   "e": 43.119
+  },
+  {
+   "w": "It",
+   "s": 43.159,
+   "e": 43.239
+  },
+  {
+   "w": "has",
+   "s": 43.279,
+   "e": 43.319
+  },
+  {
+   "w": "been",
+   "s": 43.399,
+   "e": 43.559
+  },
+  {
+   "w": "part",
+   "s": 43.639,
+   "e": 43.719
+  },
+  {
+   "w": "of",
+   "s": 43.799,
+   "e": 43.879
+  },
+  {
+   "w": "the",
+   "s": 43.919,
+   "e": 43.959
+  },
+  {
+   "w": "language",
+   "s": 44.039,
+   "e": 44.439
+  },
+  {
+   "w": "since",
+   "s": 44.519,
+   "e": 44.759
+  },
+  {
+   "w": "Ada",
+   "s": 44.839,
+   "e": 45.079
+  },
+  {
+   "w": "two",
+   "s": 45.159,
+   "e": 45.239
+  },
+  {
+   "w": "thousand",
+   "s": 45.319,
+   "e": 45.559
+  },
+  {
+   "w": "and",
+   "s": 45.639,
+   "e": 45.799
+  },
+  {
+   "w": "five.",
+   "s": 45.879,
+   "e": 46.959
+  },
+  {
+   "w": "Raven",
+   "s": 46.999,
+   "e": 47.319
+  },
+  {
+   "w": "spark",
+   "s": 47.399,
+   "e": 47.799
+  },
+  {
+   "w": "closes",
+   "s": 47.839,
+   "e": 48.199
+  },
+  {
+   "w": "the",
+   "s": 48.279,
+   "e": 48.359
+  },
+  {
+   "w": "gap",
+   "s": 48.479,
+   "e": 48.599
+  },
+  {
+   "w": "with",
+   "s": 48.679,
+   "e": 48.759
+  },
+  {
+   "w": "its",
+   "s": 48.839,
+   "e": 48.999
+  },
+  {
+   "w": "own",
+   "s": 49.079,
+   "e": 49.239
+  },
+  {
+   "w": "rule,",
+   "s": 49.319,
+   "e": 49.839
+  },
+  {
+   "w": "whatever",
+   "s": 49.879,
+   "e": 50.199
+  },
+  {
+   "w": "the",
+   "s": 50.239,
+   "e": 50.279
+  },
+  {
+   "w": "policy.",
+   "s": 50.359,
+   "e": 51.359
+  },
+  {
+   "w": "A",
+   "s": 51.399,
+   "e": 51.479
+  },
+  {
+   "w": "task",
+   "s": 51.679,
+   "e": 51.879
+  },
+  {
+   "w": "that",
+   "s": 51.959,
+   "e": 52.039
+  },
+  {
+   "w": "uses",
+   "s": 52.119,
+   "e": 52.439
+  },
+  {
+   "w": "unshared",
+   "s": 52.519,
+   "e": 53.079
+  },
+  {
+   "w": "data",
+   "s": 53.359,
+   "e": 53.639
+  },
+  {
+   "w": "must",
+   "s": 53.719,
+   "e": 53.879
+  },
+  {
+   "w": "initialise",
+   "s": 54.119,
+   "e": 54.519
+  },
+  {
+   "w": "that",
+   "s": 54.599,
+   "e": 54.759
+  },
+  {
+   "w": "data",
+   "s": 54.919,
+   "e": 55.079
+  },
+  {
+   "w": "itself.",
+   "s": 55.199,
+   "e": 56.239
+  },
+  {
+   "w": "And",
+   "s": 56.279,
+   "e": 56.439
+  },
+  {
+   "w": "shared,",
+   "s": 56.519,
+   "e": 57.079
+  },
+  {
+   "w": "protected",
+   "s": 57.359,
+   "e": 57.639
+  },
+  {
+   "w": "data",
+   "s": 57.919,
+   "e": 58.199
+  },
+  {
+   "w": "must",
+   "s": 58.279,
+   "e": 58.519
+  },
+  {
+   "w": "be",
+   "s": 58.559,
+   "e": 58.599
+  },
+  {
+   "w": "initialised",
+   "s": 58.679,
+   "e": 59.319
+  },
+  {
+   "w": "where",
+   "s": 59.399,
+   "e": 59.479
+  },
+  {
+   "w": "it's",
+   "s": 59.559,
+   "e": 59.719
+  },
+  {
+   "w": "declared,",
+   "s": 59.879,
+   "e": 60.652
+  },
+  {
+   "w": "before",
+   "s": 60.786,
+   "e": 60.919
+  },
+  {
+   "w": "any",
+   "s": 60.999,
+   "e": 61.239
+  },
+  {
+   "w": "task",
+   "s": 61.319,
+   "e": 61.639
+  },
+  {
+   "w": "exists.",
+   "s": 61.959,
+   "e": 62.519
+  }
+ ]
+}

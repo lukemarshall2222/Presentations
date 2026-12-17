@@ -1,0 +1,587 @@
+{
+ "id": "S0203",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "78774bdd8835730c",
+ "duration": 40.24,
+ "cues": {
+  "t0": 0,
+  "decl": 3.36,
+  "st": 24.4,
+  "brw": 29.76,
+  "again": 33.08,
+  "err": 34.4,
+  "none": 39.04
+ },
+ "gaps": [],
+ "text": "There's a shorter way to give a task a private variable. Declare it right in the attribute, with a name, a type and a starting value: a, a u thirty-two, equals zero. It's never sent between contexts, so its type needs to be neither Send nor Sync. How long it lives depends on where it's declared. In init and in idle, which each run exactly once, it has a static lifetime: it lasts as long as the program. In an ordinary task, it's a borrow for one run only, since the task can run again and again, and asking for more is an error. This example only has to build. It prints nothing.",
+ "script": "There's a shorter way to give a task a private variable. Declare it right in the attribute, with a name, a type and a starting value: a, a u thirty-two, equals zero. It's never sent between contexts, so its type needs to be neither Send nor Sync. How long it lives depends on where it's declared. In init and in idle, which each run exactly once, it has a static lifetime: it lasts as long as the program. In an ordinary task, it's a borrow for one run only, since the task can run again and again, and asking for more is an error. This example only has to build. It prints nothing.",
+ "words": [
+  {
+   "w": "There's",
+   "s": 0,
+   "e": 0.2
+  },
+  {
+   "w": "a",
+   "s": 0.24,
+   "e": 0.32
+  },
+  {
+   "w": "shorter",
+   "s": 0.4,
+   "e": 0.72
+  },
+  {
+   "w": "way",
+   "s": 0.84,
+   "e": 0.96
+  },
+  {
+   "w": "to",
+   "s": 1.04,
+   "e": 1.12
+  },
+  {
+   "w": "give",
+   "s": 1.2,
+   "e": 1.28
+  },
+  {
+   "w": "a",
+   "s": 1.32,
+   "e": 1.36
+  },
+  {
+   "w": "task",
+   "s": 1.52,
+   "e": 1.68
+  },
+  {
+   "w": "a",
+   "s": 1.76,
+   "e": 1.84
+  },
+  {
+   "w": "private",
+   "s": 2.04,
+   "e": 2.24
+  },
+  {
+   "w": "variable.",
+   "s": 2.32,
+   "e": 3.08
+  },
+  {
+   "w": "Declare",
+   "s": 3.36,
+   "e": 3.68
+  },
+  {
+   "w": "it",
+   "s": 3.76,
+   "e": 3.92
+  },
+  {
+   "w": "right",
+   "s": 4,
+   "e": 4.16
+  },
+  {
+   "w": "in",
+   "s": 4.24,
+   "e": 4.32
+  },
+  {
+   "w": "the",
+   "s": 4.36,
+   "e": 4.4
+  },
+  {
+   "w": "attribute,",
+   "s": 4.48,
+   "e": 5.2
+  },
+  {
+   "w": "with",
+   "s": 5.28,
+   "e": 5.36
+  },
+  {
+   "w": "a",
+   "s": 5.413,
+   "e": 5.467
+  },
+  {
+   "w": "name,",
+   "s": 5.52,
+   "e": 6
+  },
+  {
+   "w": "a",
+   "s": 6.04,
+   "e": 6.08
+  },
+  {
+   "w": "type",
+   "s": 6.16,
+   "e": 6.48
+  },
+  {
+   "w": "and",
+   "s": 6.64,
+   "e": 6.72
+  },
+  {
+   "w": "a",
+   "s": 6.76,
+   "e": 6.8
+  },
+  {
+   "w": "starting",
+   "s": 6.88,
+   "e": 7.28
+  },
+  {
+   "w": "value:",
+   "s": 7.48,
+   "e": 8.16
+  },
+  {
+   "w": "a,",
+   "s": 8.24,
+   "e": 8.88
+  },
+  {
+   "w": "a",
+   "s": 8.92,
+   "e": 8.96
+  },
+  {
+   "w": "u",
+   "s": 9.12,
+   "e": 9.28
+  },
+  {
+   "w": "thirty-two,",
+   "s": 9.36,
+   "e": 10.24
+  },
+  {
+   "w": "equals",
+   "s": 10.32,
+   "e": 10.72
+  },
+  {
+   "w": "zero.",
+   "s": 10.92,
+   "e": 11.68
+  },
+  {
+   "w": "It's",
+   "s": 11.76,
+   "e": 11.92
+  },
+  {
+   "w": "never",
+   "s": 12.04,
+   "e": 12.16
+  },
+  {
+   "w": "sent",
+   "s": 12.24,
+   "e": 12.48
+  },
+  {
+   "w": "between",
+   "s": 12.68,
+   "e": 12.88
+  },
+  {
+   "w": "contexts,",
+   "s": 13.24,
+   "e": 13.76
+  },
+  {
+   "w": "so",
+   "s": 13.84,
+   "e": 13.92
+  },
+  {
+   "w": "its",
+   "s": 14.04,
+   "e": 14.16
+  },
+  {
+   "w": "type",
+   "s": 14.32,
+   "e": 14.48
+  },
+  {
+   "w": "needs",
+   "s": 14.56,
+   "e": 14.72
+  },
+  {
+   "w": "to",
+   "s": 14.8,
+   "e": 14.88
+  },
+  {
+   "w": "be",
+   "s": 14.96,
+   "e": 15.04
+  },
+  {
+   "w": "neither",
+   "s": 15.08,
+   "e": 15.28
+  },
+  {
+   "w": "Send",
+   "s": 15.44,
+   "e": 15.84
+  },
+  {
+   "w": "nor",
+   "s": 16,
+   "e": 16.16
+  },
+  {
+   "w": "Sync.",
+   "s": 16.32,
+   "e": 17
+  },
+  {
+   "w": "How",
+   "s": 17.36,
+   "e": 17.52
+  },
+  {
+   "w": "long",
+   "s": 17.6,
+   "e": 17.68
+  },
+  {
+   "w": "it",
+   "s": 17.76,
+   "e": 17.92
+  },
+  {
+   "w": "lives",
+   "s": 18.053,
+   "e": 18.32
+  },
+  {
+   "w": "depends",
+   "s": 18.52,
+   "e": 18.72
+  },
+  {
+   "w": "on",
+   "s": 18.8,
+   "e": 18.88
+  },
+  {
+   "w": "where",
+   "s": 18.96,
+   "e": 19.12
+  },
+  {
+   "w": "it's",
+   "s": 19.16,
+   "e": 19.28
+  },
+  {
+   "w": "declared.",
+   "s": 19.36,
+   "e": 20.4
+  },
+  {
+   "w": "In",
+   "s": 20.52,
+   "e": 20.64
+  },
+  {
+   "w": "init",
+   "s": 20.88,
+   "e": 21.12
+  },
+  {
+   "w": "and",
+   "s": 21.2,
+   "e": 21.28
+  },
+  {
+   "w": "in",
+   "s": 21.36,
+   "e": 21.44
+  },
+  {
+   "w": "idle,",
+   "s": 21.52,
+   "e": 22.08
+  },
+  {
+   "w": "which",
+   "s": 22.24,
+   "e": 22.4
+  },
+  {
+   "w": "each",
+   "s": 22.52,
+   "e": 22.64
+  },
+  {
+   "w": "run",
+   "s": 22.72,
+   "e": 22.8
+  },
+  {
+   "w": "exactly",
+   "s": 22.88,
+   "e": 23.28
+  },
+  {
+   "w": "once,",
+   "s": 23.44,
+   "e": 24.08
+  },
+  {
+   "w": "it",
+   "s": 24.12,
+   "e": 24.16
+  },
+  {
+   "w": "has",
+   "s": 24.24,
+   "e": 24.32
+  },
+  {
+   "w": "a",
+   "s": 24.4,
+   "e": 24.48
+  },
+  {
+   "w": "static",
+   "s": 24.68,
+   "e": 24.88
+  },
+  {
+   "w": "lifetime:",
+   "s": 24.96,
+   "e": 25.84
+  },
+  {
+   "w": "it",
+   "s": 25.92,
+   "e": 26
+  },
+  {
+   "w": "lasts",
+   "s": 26.08,
+   "e": 26.56
+  },
+  {
+   "w": "as",
+   "s": 26.64,
+   "e": 26.72
+  },
+  {
+   "w": "long",
+   "s": 26.8,
+   "e": 26.88
+  },
+  {
+   "w": "as",
+   "s": 26.96,
+   "e": 27.04
+  },
+  {
+   "w": "the",
+   "s": 27.12,
+   "e": 27.2
+  },
+  {
+   "w": "program.",
+   "s": 27.44,
+   "e": 28.24
+  },
+  {
+   "w": "In",
+   "s": 28.28,
+   "e": 28.32
+  },
+  {
+   "w": "an",
+   "s": 28.4,
+   "e": 28.48
+  },
+  {
+   "w": "ordinary",
+   "s": 28.56,
+   "e": 28.96
+  },
+  {
+   "w": "task,",
+   "s": 29.16,
+   "e": 29.52
+  },
+  {
+   "w": "it's",
+   "s": 29.6,
+   "e": 29.72
+  },
+  {
+   "w": "a",
+   "s": 29.76,
+   "e": 29.84
+  },
+  {
+   "w": "borrow",
+   "s": 29.92,
+   "e": 30.32
+  },
+  {
+   "w": "for",
+   "s": 30.4,
+   "e": 30.56
+  },
+  {
+   "w": "one",
+   "s": 30.64,
+   "e": 30.8
+  },
+  {
+   "w": "run",
+   "s": 30.92,
+   "e": 31.04
+  },
+  {
+   "w": "only,",
+   "s": 31.12,
+   "e": 31.84
+  },
+  {
+   "w": "since",
+   "s": 31.92,
+   "e": 32.08
+  },
+  {
+   "w": "the",
+   "s": 32.16,
+   "e": 32.24
+  },
+  {
+   "w": "task",
+   "s": 32.4,
+   "e": 32.56
+  },
+  {
+   "w": "can",
+   "s": 32.64,
+   "e": 32.72
+  },
+  {
+   "w": "run",
+   "s": 32.8,
+   "e": 32.88
+  },
+  {
+   "w": "again",
+   "s": 33.08,
+   "e": 33.28
+  },
+  {
+   "w": "and",
+   "s": 33.36,
+   "e": 33.44
+  },
+  {
+   "w": "again,",
+   "s": 33.64,
+   "e": 34.16
+  },
+  {
+   "w": "and",
+   "s": 34.24,
+   "e": 34.32
+  },
+  {
+   "w": "asking",
+   "s": 34.4,
+   "e": 34.72
+  },
+  {
+   "w": "for",
+   "s": 34.8,
+   "e": 34.88
+  },
+  {
+   "w": "more",
+   "s": 34.96,
+   "e": 35.28
+  },
+  {
+   "w": "is",
+   "s": 35.44,
+   "e": 35.52
+  },
+  {
+   "w": "an",
+   "s": 35.6,
+   "e": 35.68
+  },
+  {
+   "w": "error.",
+   "s": 35.76,
+   "e": 36.32
+  },
+  {
+   "w": "This",
+   "s": 36.64,
+   "e": 36.8
+  },
+  {
+   "w": "example",
+   "s": 36.88,
+   "e": 37.36
+  },
+  {
+   "w": "only",
+   "s": 37.52,
+   "e": 37.76
+  },
+  {
+   "w": "has",
+   "s": 37.84,
+   "e": 38
+  },
+  {
+   "w": "to",
+   "s": 38.04,
+   "e": 38.08
+  },
+  {
+   "w": "build.",
+   "s": 38.24,
+   "e": 38.96
+  },
+  {
+   "w": "It",
+   "s": 39.04,
+   "e": 39.12
+  },
+  {
+   "w": "prints",
+   "s": 39.2,
+   "e": 39.52
+  },
+  {
+   "w": "nothing.",
+   "s": 39.6,
+   "e": 40.24
+  }
+ ]
+}

@@ -1,0 +1,625 @@
+{
+ "id": "S0602",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "0e0a06e358f192fa",
+ "duration": 51.28,
+ "cues": {
+  "one": 0,
+  "ambig": 8.4,
+  "three": 16.32,
+  "coerce": 20.64,
+  "noimp": 41.04
+ },
+ "gaps": [],
+ "text": "Overloaded constants, like zero and one, are possible, but unrestricted, they can leave the overloading unresolvable: one times one means nothing until the context says Int or Float. So constants here are not overloaded: three is an Int, and three point one four a Float. A class may also constrain more than one type variable: class Coerce a b has a method from a to b, with an instance from Int to Float. Coerce a b reads like: a is a subtype of b. So classes look like bounded quantification, limiting the types a variable ranges over, but with no implicit coercions. And a class looks like an abstract data type: operations and their types, with many implementations, one per instance.",
+ "script": "Overloaded constants, like zero and one, are possible, but unrestricted, they can leave the overloading unresolvable: one times one means nothing until the context says Int or Float. So constants here are not overloaded: three is an Int, and three point one four a Float. A class may also constrain more than one type variable: class Coerce a b has a method from a to b, with an instance from Int to Float. Coerce a b reads like: a is a subtype of b. So classes look like bounded quantification, limiting the types a variable ranges over, but with no implicit coercions. And a class looks like an abstract data type: operations and their types, with many implementations, one per instance.",
+ "words": [
+  {
+   "w": "Overloaded",
+   "s": 0,
+   "e": 0.64
+  },
+  {
+   "w": "constants,",
+   "s": 0.72,
+   "e": 1.52
+  },
+  {
+   "w": "like",
+   "s": 1.64,
+   "e": 1.76
+  },
+  {
+   "w": "zero",
+   "s": 1.92,
+   "e": 2.24
+  },
+  {
+   "w": "and",
+   "s": 2.32,
+   "e": 2.48
+  },
+  {
+   "w": "one,",
+   "s": 2.56,
+   "e": 3.04
+  },
+  {
+   "w": "are",
+   "s": 3.12,
+   "e": 3.2
+  },
+  {
+   "w": "possible,",
+   "s": 3.28,
+   "e": 4.24
+  },
+  {
+   "w": "but",
+   "s": 4.36,
+   "e": 4.48
+  },
+  {
+   "w": "unrestricted,",
+   "s": 4.56,
+   "e": 5.6
+  },
+  {
+   "w": "they",
+   "s": 5.68,
+   "e": 5.76
+  },
+  {
+   "w": "can",
+   "s": 5.84,
+   "e": 5.92
+  },
+  {
+   "w": "leave",
+   "s": 6,
+   "e": 6.16
+  },
+  {
+   "w": "the",
+   "s": 6.2,
+   "e": 6.24
+  },
+  {
+   "w": "overloading",
+   "s": 6.32,
+   "e": 6.96
+  },
+  {
+   "w": "unresolvable:",
+   "s": 7.04,
+   "e": 8.32
+  },
+  {
+   "w": "one",
+   "s": 8.4,
+   "e": 8.56
+  },
+  {
+   "w": "times",
+   "s": 8.64,
+   "e": 8.96
+  },
+  {
+   "w": "one",
+   "s": 9.04,
+   "e": 9.36
+  },
+  {
+   "w": "means",
+   "s": 9.44,
+   "e": 9.68
+  },
+  {
+   "w": "nothing",
+   "s": 9.84,
+   "e": 10.32
+  },
+  {
+   "w": "until",
+   "s": 10.44,
+   "e": 10.56
+  },
+  {
+   "w": "the",
+   "s": 10.64,
+   "e": 10.72
+  },
+  {
+   "w": "context",
+   "s": 11.04,
+   "e": 11.36
+  },
+  {
+   "w": "says",
+   "s": 11.52,
+   "e": 11.68
+  },
+  {
+   "w": "Int",
+   "s": 11.84,
+   "e": 12.16
+  },
+  {
+   "w": "or",
+   "s": 12.32,
+   "e": 12.4
+  },
+  {
+   "w": "Float.",
+   "s": 12.56,
+   "e": 13.44
+  },
+  {
+   "w": "So",
+   "s": 13.52,
+   "e": 13.68
+  },
+  {
+   "w": "constants",
+   "s": 13.96,
+   "e": 14.24
+  },
+  {
+   "w": "here",
+   "s": 14.4,
+   "e": 14.56
+  },
+  {
+   "w": "are",
+   "s": 14.64,
+   "e": 14.72
+  },
+  {
+   "w": "not",
+   "s": 14.8,
+   "e": 15.04
+  },
+  {
+   "w": "overloaded:",
+   "s": 15.12,
+   "e": 16.24
+  },
+  {
+   "w": "three",
+   "s": 16.32,
+   "e": 16.72
+  },
+  {
+   "w": "is",
+   "s": 16.8,
+   "e": 16.88
+  },
+  {
+   "w": "an",
+   "s": 16.96,
+   "e": 17.04
+  },
+  {
+   "w": "Int,",
+   "s": 17.2,
+   "e": 17.6
+  },
+  {
+   "w": "and",
+   "s": 17.72,
+   "e": 17.84
+  },
+  {
+   "w": "three",
+   "s": 17.92,
+   "e": 18
+  },
+  {
+   "w": "point",
+   "s": 18.16,
+   "e": 18.32
+  },
+  {
+   "w": "one",
+   "s": 18.4,
+   "e": 18.48
+  },
+  {
+   "w": "four",
+   "s": 18.64,
+   "e": 18.96
+  },
+  {
+   "w": "a",
+   "s": 19.2,
+   "e": 19.28
+  },
+  {
+   "w": "Float.",
+   "s": 19.36,
+   "e": 20.16
+  },
+  {
+   "w": "A",
+   "s": 20.64,
+   "e": 20.72
+  },
+  {
+   "w": "class",
+   "s": 20.8,
+   "e": 21.12
+  },
+  {
+   "w": "may",
+   "s": 21.2,
+   "e": 21.28
+  },
+  {
+   "w": "also",
+   "s": 21.44,
+   "e": 21.6
+  },
+  {
+   "w": "constrain",
+   "s": 21.68,
+   "e": 22.24
+  },
+  {
+   "w": "more",
+   "s": 22.32,
+   "e": 22.4
+  },
+  {
+   "w": "than",
+   "s": 22.48,
+   "e": 22.64
+  },
+  {
+   "w": "one",
+   "s": 22.72,
+   "e": 22.88
+  },
+  {
+   "w": "type",
+   "s": 22.96,
+   "e": 23.2
+  },
+  {
+   "w": "variable:",
+   "s": 23.28,
+   "e": 24.32
+  },
+  {
+   "w": "class",
+   "s": 24.4,
+   "e": 24.72
+  },
+  {
+   "w": "Coerce",
+   "s": 24.8,
+   "e": 25.28
+  },
+  {
+   "w": "a",
+   "s": 25.36,
+   "e": 25.52
+  },
+  {
+   "w": "b",
+   "s": 25.68,
+   "e": 26
+  },
+  {
+   "w": "has",
+   "s": 26.16,
+   "e": 26.32
+  },
+  {
+   "w": "a",
+   "s": 26.36,
+   "e": 26.4
+  },
+  {
+   "w": "method",
+   "s": 26.48,
+   "e": 26.8
+  },
+  {
+   "w": "from",
+   "s": 26.88,
+   "e": 27.04
+  },
+  {
+   "w": "a",
+   "s": 27.2,
+   "e": 27.36
+  },
+  {
+   "w": "to",
+   "s": 27.44,
+   "e": 27.52
+  },
+  {
+   "w": "b,",
+   "s": 27.6,
+   "e": 28.16
+  },
+  {
+   "w": "with",
+   "s": 28.24,
+   "e": 28.32
+  },
+  {
+   "w": "an",
+   "s": 28.36,
+   "e": 28.4
+  },
+  {
+   "w": "instance",
+   "s": 28.48,
+   "e": 28.96
+  },
+  {
+   "w": "from",
+   "s": 29.08,
+   "e": 29.2
+  },
+  {
+   "w": "Int",
+   "s": 29.28,
+   "e": 29.68
+  },
+  {
+   "w": "to",
+   "s": 29.72,
+   "e": 29.76
+  },
+  {
+   "w": "Float.",
+   "s": 29.84,
+   "e": 30.24
+  },
+  {
+   "w": "Coerce",
+   "s": 30.72,
+   "e": 31.2
+  },
+  {
+   "w": "a",
+   "s": 31.28,
+   "e": 31.44
+  },
+  {
+   "w": "b",
+   "s": 31.52,
+   "e": 31.84
+  },
+  {
+   "w": "reads",
+   "s": 31.92,
+   "e": 32.24
+  },
+  {
+   "w": "like:",
+   "s": 32.36,
+   "e": 32.56
+  },
+  {
+   "w": "a",
+   "s": 32.96,
+   "e": 33.2
+  },
+  {
+   "w": "is",
+   "s": 33.36,
+   "e": 33.44
+  },
+  {
+   "w": "a",
+   "s": 33.52,
+   "e": 33.6
+  },
+  {
+   "w": "subtype",
+   "s": 33.68,
+   "e": 34.16
+  },
+  {
+   "w": "of",
+   "s": 34.24,
+   "e": 34.32
+  },
+  {
+   "w": "b.",
+   "s": 34.4,
+   "e": 35.12
+  },
+  {
+   "w": "So",
+   "s": 35.6,
+   "e": 35.68
+  },
+  {
+   "w": "classes",
+   "s": 35.76,
+   "e": 36.24
+  },
+  {
+   "w": "look",
+   "s": 36.32,
+   "e": 36.48
+  },
+  {
+   "w": "like",
+   "s": 36.56,
+   "e": 36.72
+  },
+  {
+   "w": "bounded",
+   "s": 36.8,
+   "e": 37.2
+  },
+  {
+   "w": "quantification,",
+   "s": 37.28,
+   "e": 38.4
+  },
+  {
+   "w": "limiting",
+   "s": 38.56,
+   "e": 38.8
+  },
+  {
+   "w": "the",
+   "s": 38.88,
+   "e": 38.96
+  },
+  {
+   "w": "types",
+   "s": 39.04,
+   "e": 39.28
+  },
+  {
+   "w": "a",
+   "s": 39.36,
+   "e": 39.44
+  },
+  {
+   "w": "variable",
+   "s": 39.64,
+   "e": 39.84
+  },
+  {
+   "w": "ranges",
+   "s": 39.92,
+   "e": 40.32
+  },
+  {
+   "w": "over,",
+   "s": 40.4,
+   "e": 40.96
+  },
+  {
+   "w": "but",
+   "s": 41.04,
+   "e": 41.12
+  },
+  {
+   "w": "with",
+   "s": 41.2,
+   "e": 41.28
+  },
+  {
+   "w": "no",
+   "s": 41.44,
+   "e": 41.6
+  },
+  {
+   "w": "implicit",
+   "s": 41.68,
+   "e": 42.24
+  },
+  {
+   "w": "coercions.",
+   "s": 42.32,
+   "e": 43.32
+  },
+  {
+   "w": "And",
+   "s": 43.6,
+   "e": 43.68
+  },
+  {
+   "w": "a",
+   "s": 43.72,
+   "e": 43.76
+  },
+  {
+   "w": "class",
+   "s": 43.84,
+   "e": 44.24
+  },
+  {
+   "w": "looks",
+   "s": 44.32,
+   "e": 44.56
+  },
+  {
+   "w": "like",
+   "s": 44.64,
+   "e": 44.72
+  },
+  {
+   "w": "an",
+   "s": 44.8,
+   "e": 44.88
+  },
+  {
+   "w": "abstract",
+   "s": 44.96,
+   "e": 45.36
+  },
+  {
+   "w": "data",
+   "s": 45.44,
+   "e": 45.68
+  },
+  {
+   "w": "type:",
+   "s": 45.76,
+   "e": 46.4
+  },
+  {
+   "w": "operations",
+   "s": 46.48,
+   "e": 47.2
+  },
+  {
+   "w": "and",
+   "s": 47.28,
+   "e": 47.36
+  },
+  {
+   "w": "their",
+   "s": 47.44,
+   "e": 47.52
+  },
+  {
+   "w": "types,",
+   "s": 47.6,
+   "e": 48.16
+  },
+  {
+   "w": "with",
+   "s": 48.24,
+   "e": 48.32
+  },
+  {
+   "w": "many",
+   "s": 48.4,
+   "e": 48.64
+  },
+  {
+   "w": "implementations,",
+   "s": 48.72,
+   "e": 49.92
+  },
+  {
+   "w": "one",
+   "s": 50,
+   "e": 50.24
+  },
+  {
+   "w": "per",
+   "s": 50.32,
+   "e": 50.4
+  },
+  {
+   "w": "instance.",
+   "s": 50.48,
+   "e": 51.28
+  }
+ ]
+}

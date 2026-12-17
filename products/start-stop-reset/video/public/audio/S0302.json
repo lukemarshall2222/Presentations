@@ -1,0 +1,621 @@
+{
+ "id": "S0302",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "529b5aa5dfebb58a",
+ "duration": 46.748,
+ "cues": {
+  "dim": 0,
+  "q": 2.48,
+  "ans": 12.748,
+  "ceil": 20.935,
+  "up": 32.268,
+  "none": 37.148
+ },
+ "gaps": [
+  {
+   "at": 8.751,
+   "d": 3.997
+  }
+ ],
+ "text": "Display has no interrupt handler, yet its protected object sits at thirty one, the very top. Why does it need a ceiling that high? Because an interrupt handler calls it. reset clock runs at thirty one, and it calls Initialize, which calls into State. The ceiling rule says a protected call may only go to an object whose ceiling is the same or higher. So State's ceiling must be at least thirty one, and thirty one is the top. The timer calls in too, at fifteen. Going up is always fine. Start and Stop are interrupt handlers as well, but they only touch the catch. A suspension object has no priority at all, so there's no ceiling to break.",
+ "script": "Display has no interrupt handler, yet its protected object sits at thirty one, the very top. Why does it need a ceiling that high? Because an interrupt handler calls it. reset clock runs at thirty one, and it calls Initialize, which calls into State. The ceiling rule says a protected call may only go to an object whose ceiling is the same or higher. So State's ceiling must be at least thirty one, and thirty one is the top. The timer calls in too, at fifteen. Going up is always fine. Start and Stop are interrupt handlers as well, but they only touch the catch. A suspension object has no priority at all, so there's no ceiling to break.",
+ "words": [
+  {
+   "w": "Display",
+   "s": 0,
+   "e": 0.56
+  },
+  {
+   "w": "has",
+   "s": 0.68,
+   "e": 0.8
+  },
+  {
+   "w": "no",
+   "s": 0.88,
+   "e": 1.04
+  },
+  {
+   "w": "interrupt",
+   "s": 1.12,
+   "e": 1.6
+  },
+  {
+   "w": "handler,",
+   "s": 1.84,
+   "e": 2.4
+  },
+  {
+   "w": "yet",
+   "s": 2.48,
+   "e": 2.56
+  },
+  {
+   "w": "its",
+   "s": 2.64,
+   "e": 2.72
+  },
+  {
+   "w": "protected",
+   "s": 2.8,
+   "e": 3.28
+  },
+  {
+   "w": "object",
+   "s": 3.36,
+   "e": 3.84
+  },
+  {
+   "w": "sits",
+   "s": 3.92,
+   "e": 4.08
+  },
+  {
+   "w": "at",
+   "s": 4.16,
+   "e": 4.24
+  },
+  {
+   "w": "thirty",
+   "s": 4.32,
+   "e": 4.56
+  },
+  {
+   "w": "one,",
+   "s": 4.72,
+   "e": 5.28
+  },
+  {
+   "w": "the",
+   "s": 5.32,
+   "e": 5.36
+  },
+  {
+   "w": "very",
+   "s": 5.44,
+   "e": 5.6
+  },
+  {
+   "w": "top.",
+   "s": 5.76,
+   "e": 6.16
+  },
+  {
+   "w": "Why",
+   "s": 6.8,
+   "e": 6.88
+  },
+  {
+   "w": "does",
+   "s": 6.96,
+   "e": 7.04
+  },
+  {
+   "w": "it",
+   "s": 7.12,
+   "e": 7.2
+  },
+  {
+   "w": "need",
+   "s": 7.28,
+   "e": 7.36
+  },
+  {
+   "w": "a",
+   "s": 7.44,
+   "e": 7.52
+  },
+  {
+   "w": "ceiling",
+   "s": 7.6,
+   "e": 7.92
+  },
+  {
+   "w": "that",
+   "s": 8,
+   "e": 8.08
+  },
+  {
+   "w": "high?",
+   "s": 8.16,
+   "e": 8.72
+  },
+  {
+   "w": "Because",
+   "s": 12.748,
+   "e": 13.068
+  },
+  {
+   "w": "an",
+   "s": 13.148,
+   "e": 13.228
+  },
+  {
+   "w": "interrupt",
+   "s": 13.308,
+   "e": 13.788
+  },
+  {
+   "w": "handler",
+   "s": 13.988,
+   "e": 14.188
+  },
+  {
+   "w": "calls",
+   "s": 14.268,
+   "e": 14.588
+  },
+  {
+   "w": "it.",
+   "s": 14.908,
+   "e": 15.268
+  },
+  {
+   "w": "reset",
+   "s": 15.308,
+   "e": 15.708
+  },
+  {
+   "w": "clock",
+   "s": 15.788,
+   "e": 16.108
+  },
+  {
+   "w": "runs",
+   "s": 16.188,
+   "e": 16.428
+  },
+  {
+   "w": "at",
+   "s": 16.508,
+   "e": 16.668
+  },
+  {
+   "w": "thirty",
+   "s": 16.708,
+   "e": 16.988
+  },
+  {
+   "w": "one,",
+   "s": 17.068,
+   "e": 17.575
+  },
+  {
+   "w": "and",
+   "s": 17.601,
+   "e": 17.628
+  },
+  {
+   "w": "it",
+   "s": 17.708,
+   "e": 17.788
+  },
+  {
+   "w": "calls",
+   "s": 17.868,
+   "e": 18.188
+  },
+  {
+   "w": "Initialize,",
+   "s": 18.268,
+   "e": 19.228
+  },
+  {
+   "w": "which",
+   "s": 19.308,
+   "e": 19.388
+  },
+  {
+   "w": "calls",
+   "s": 19.508,
+   "e": 19.628
+  },
+  {
+   "w": "into",
+   "s": 19.708,
+   "e": 19.948
+  },
+  {
+   "w": "State.",
+   "s": 20.028,
+   "e": 20.881
+  },
+  {
+   "w": "The",
+   "s": 20.935,
+   "e": 20.988
+  },
+  {
+   "w": "ceiling",
+   "s": 21.028,
+   "e": 21.308
+  },
+  {
+   "w": "rule",
+   "s": 21.388,
+   "e": 21.708
+  },
+  {
+   "w": "says",
+   "s": 21.788,
+   "e": 21.948
+  },
+  {
+   "w": "a",
+   "s": 22.028,
+   "e": 22.068
+  },
+  {
+   "w": "protected",
+   "s": 22.108,
+   "e": 22.668
+  },
+  {
+   "w": "call",
+   "s": 22.828,
+   "e": 22.988
+  },
+  {
+   "w": "may",
+   "s": 23.068,
+   "e": 23.228
+  },
+  {
+   "w": "only",
+   "s": 23.308,
+   "e": 23.548
+  },
+  {
+   "w": "go",
+   "s": 23.628,
+   "e": 23.788
+  },
+  {
+   "w": "to",
+   "s": 23.828,
+   "e": 23.868
+  },
+  {
+   "w": "an",
+   "s": 23.948,
+   "e": 24.028
+  },
+  {
+   "w": "object",
+   "s": 24.108,
+   "e": 24.588
+  },
+  {
+   "w": "whose",
+   "s": 24.668,
+   "e": 24.828
+  },
+  {
+   "w": "ceiling",
+   "s": 24.908,
+   "e": 25.228
+  },
+  {
+   "w": "is",
+   "s": 25.308,
+   "e": 25.388
+  },
+  {
+   "w": "the",
+   "s": 25.468,
+   "e": 25.548
+  },
+  {
+   "w": "same",
+   "s": 25.628,
+   "e": 26.028
+  },
+  {
+   "w": "or",
+   "s": 26.108,
+   "e": 26.188
+  },
+  {
+   "w": "higher.",
+   "s": 26.268,
+   "e": 27.308
+  },
+  {
+   "w": "So",
+   "s": 27.388,
+   "e": 27.468
+  },
+  {
+   "w": "State's",
+   "s": 27.548,
+   "e": 27.868
+  },
+  {
+   "w": "ceiling",
+   "s": 27.908,
+   "e": 28.268
+  },
+  {
+   "w": "must",
+   "s": 28.388,
+   "e": 28.508
+  },
+  {
+   "w": "be",
+   "s": 28.548,
+   "e": 28.588
+  },
+  {
+   "w": "at",
+   "s": 28.668,
+   "e": 28.748
+  },
+  {
+   "w": "least",
+   "s": 28.828,
+   "e": 29.148
+  },
+  {
+   "w": "thirty",
+   "s": 29.228,
+   "e": 29.468
+  },
+  {
+   "w": "one,",
+   "s": 29.548,
+   "e": 30.188
+  },
+  {
+   "w": "and",
+   "s": 30.268,
+   "e": 30.348
+  },
+  {
+   "w": "thirty",
+   "s": 30.428,
+   "e": 30.668
+  },
+  {
+   "w": "one",
+   "s": 30.748,
+   "e": 30.988
+  },
+  {
+   "w": "is",
+   "s": 31.068,
+   "e": 31.148
+  },
+  {
+   "w": "the",
+   "s": 31.228,
+   "e": 31.308
+  },
+  {
+   "w": "top.",
+   "s": 31.748,
+   "e": 32.228
+  },
+  {
+   "w": "The",
+   "s": 32.268,
+   "e": 32.348
+  },
+  {
+   "w": "timer",
+   "s": 32.508,
+   "e": 32.668
+  },
+  {
+   "w": "calls",
+   "s": 32.748,
+   "e": 32.988
+  },
+  {
+   "w": "in",
+   "s": 33.068,
+   "e": 33.228
+  },
+  {
+   "w": "too,",
+   "s": 33.308,
+   "e": 33.761
+  },
+  {
+   "w": "at",
+   "s": 33.815,
+   "e": 33.868
+  },
+  {
+   "w": "fifteen.",
+   "s": 33.948,
+   "e": 34.868
+  },
+  {
+   "w": "Going",
+   "s": 34.908,
+   "e": 35.148
+  },
+  {
+   "w": "up",
+   "s": 35.228,
+   "e": 35.468
+  },
+  {
+   "w": "is",
+   "s": 35.548,
+   "e": 35.708
+  },
+  {
+   "w": "always",
+   "s": 35.788,
+   "e": 36.108
+  },
+  {
+   "w": "fine.",
+   "s": 36.188,
+   "e": 37.068
+  },
+  {
+   "w": "Start",
+   "s": 37.148,
+   "e": 37.468
+  },
+  {
+   "w": "and",
+   "s": 37.548,
+   "e": 37.628
+  },
+  {
+   "w": "Stop",
+   "s": 37.708,
+   "e": 38.028
+  },
+  {
+   "w": "are",
+   "s": 38.108,
+   "e": 38.268
+  },
+  {
+   "w": "interrupt",
+   "s": 38.348,
+   "e": 38.748
+  },
+  {
+   "w": "handlers",
+   "s": 38.948,
+   "e": 39.148
+  },
+  {
+   "w": "as",
+   "s": 39.228,
+   "e": 39.388
+  },
+  {
+   "w": "well,",
+   "s": 39.668,
+   "e": 40.001
+  },
+  {
+   "w": "but",
+   "s": 40.055,
+   "e": 40.108
+  },
+  {
+   "w": "they",
+   "s": 40.188,
+   "e": 40.268
+  },
+  {
+   "w": "only",
+   "s": 40.348,
+   "e": 40.588
+  },
+  {
+   "w": "touch",
+   "s": 40.708,
+   "e": 40.828
+  },
+  {
+   "w": "the",
+   "s": 40.908,
+   "e": 40.988
+  },
+  {
+   "w": "catch.",
+   "s": 41.428,
+   "e": 41.908
+  },
+  {
+   "w": "A",
+   "s": 41.948,
+   "e": 42.028
+  },
+  {
+   "w": "suspension",
+   "s": 42.068,
+   "e": 42.588
+  },
+  {
+   "w": "object",
+   "s": 42.668,
+   "e": 43.068
+  },
+  {
+   "w": "has",
+   "s": 43.148,
+   "e": 43.388
+  },
+  {
+   "w": "no",
+   "s": 43.468,
+   "e": 43.548
+  },
+  {
+   "w": "priority",
+   "s": 43.628,
+   "e": 44.108
+  },
+  {
+   "w": "at",
+   "s": 44.188,
+   "e": 44.268
+  },
+  {
+   "w": "all,",
+   "s": 44.348,
+   "e": 44.868
+  },
+  {
+   "w": "so",
+   "s": 44.908,
+   "e": 45.148
+  },
+  {
+   "w": "there's",
+   "s": 45.188,
+   "e": 45.308
+  },
+  {
+   "w": "no",
+   "s": 45.388,
+   "e": 45.548
+  },
+  {
+   "w": "ceiling",
+   "s": 45.628,
+   "e": 45.868
+  },
+  {
+   "w": "to",
+   "s": 45.948,
+   "e": 46.028
+  },
+  {
+   "w": "break.",
+   "s": 46.348,
+   "e": 46.748
+  }
+ ]
+}

@@ -1,0 +1,410 @@
+{
+ "id": "S0402",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "d4217833cb2e49f9",
+ "duration": 34.753,
+ "cues": {
+  "t0": 0,
+  "bars": 18.913,
+  "hi": 23.033,
+  "foo": 28.753,
+  "nl": 33.313
+ },
+ "gaps": [
+  {
+   "at": 14.916,
+   "d": 3.997
+  }
+ ],
+ "text": "Here a key is set to hex dead beef. Init spawns foo, which has no priority given, and then bar, at priority two. Each task prints the key, and foo then ends the program. Which line comes first? Bar's. Both are ready the moment init returns, and the higher priority starts first, even though foo was spawned first. Bar prints, then foo prints and ends the program. Both see the same value, and neither took a lock.",
+ "script": "Here a key is set to hex dead beef. Init spawns foo, which has no priority given, and then bar, at priority two. Each task prints the key, and foo then ends the program. Which line comes first? Bar's. Both are ready the moment init returns, and the higher priority starts first, even though foo was spawned first. Bar prints, then foo prints and ends the program. Both see the same value, and neither took a lock.",
+ "words": [
+  {
+   "w": "Here",
+   "s": 0,
+   "e": 0.32
+  },
+  {
+   "w": "a",
+   "s": 0.4,
+   "e": 0.56
+  },
+  {
+   "w": "key",
+   "s": 0.64,
+   "e": 0.88
+  },
+  {
+   "w": "is",
+   "s": 0.96,
+   "e": 1.12
+  },
+  {
+   "w": "set",
+   "s": 1.24,
+   "e": 1.36
+  },
+  {
+   "w": "to",
+   "s": 1.44,
+   "e": 1.52
+  },
+  {
+   "w": "hex",
+   "s": 1.68,
+   "e": 1.84
+  },
+  {
+   "w": "dead",
+   "s": 1.92,
+   "e": 2.16
+  },
+  {
+   "w": "beef.",
+   "s": 2.32,
+   "e": 3
+  },
+  {
+   "w": "Init",
+   "s": 3.28,
+   "e": 3.6
+  },
+  {
+   "w": "spawns",
+   "s": 3.68,
+   "e": 4.08
+  },
+  {
+   "w": "foo,",
+   "s": 4.24,
+   "e": 4.8
+  },
+  {
+   "w": "which",
+   "s": 4.88,
+   "e": 4.96
+  },
+  {
+   "w": "has",
+   "s": 5.04,
+   "e": 5.12
+  },
+  {
+   "w": "no",
+   "s": 5.2,
+   "e": 5.36
+  },
+  {
+   "w": "priority",
+   "s": 5.44,
+   "e": 5.92
+  },
+  {
+   "w": "given,",
+   "s": 6.08,
+   "e": 6.56
+  },
+  {
+   "w": "and",
+   "s": 6.64,
+   "e": 6.72
+  },
+  {
+   "w": "then",
+   "s": 6.8,
+   "e": 6.88
+  },
+  {
+   "w": "bar,",
+   "s": 7.04,
+   "e": 7.6
+  },
+  {
+   "w": "at",
+   "s": 7.68,
+   "e": 7.76
+  },
+  {
+   "w": "priority",
+   "s": 8,
+   "e": 8.24
+  },
+  {
+   "w": "two.",
+   "s": 8.4,
+   "e": 8.96
+  },
+  {
+   "w": "Each",
+   "s": 9.28,
+   "e": 9.52
+  },
+  {
+   "w": "task",
+   "s": 9.6,
+   "e": 9.92
+  },
+  {
+   "w": "prints",
+   "s": 10,
+   "e": 10.32
+  },
+  {
+   "w": "the",
+   "s": 10.4,
+   "e": 10.48
+  },
+  {
+   "w": "key,",
+   "s": 10.64,
+   "e": 10.96
+  },
+  {
+   "w": "and",
+   "s": 11.04,
+   "e": 11.12
+  },
+  {
+   "w": "foo",
+   "s": 11.2,
+   "e": 11.52
+  },
+  {
+   "w": "then",
+   "s": 11.6,
+   "e": 11.84
+  },
+  {
+   "w": "ends",
+   "s": 11.96,
+   "e": 12.08
+  },
+  {
+   "w": "the",
+   "s": 12.16,
+   "e": 12.24
+  },
+  {
+   "w": "program.",
+   "s": 12.52,
+   "e": 13.12
+  },
+  {
+   "w": "Which",
+   "s": 13.44,
+   "e": 13.6
+  },
+  {
+   "w": "line",
+   "s": 13.68,
+   "e": 13.92
+  },
+  {
+   "w": "comes",
+   "s": 14.04,
+   "e": 14.16
+  },
+  {
+   "w": "first?",
+   "s": 14.24,
+   "e": 14.88
+  },
+  {
+   "w": "Bar's.",
+   "s": 18.913,
+   "e": 20.193
+  },
+  {
+   "w": "Both",
+   "s": 20.273,
+   "e": 20.433
+  },
+  {
+   "w": "are",
+   "s": 20.513,
+   "e": 20.593
+  },
+  {
+   "w": "ready",
+   "s": 20.673,
+   "e": 20.913
+  },
+  {
+   "w": "the",
+   "s": 20.993,
+   "e": 21.073
+  },
+  {
+   "w": "moment",
+   "s": 21.153,
+   "e": 21.473
+  },
+  {
+   "w": "init",
+   "s": 21.553,
+   "e": 21.793
+  },
+  {
+   "w": "returns,",
+   "s": 21.873,
+   "e": 22.873
+  },
+  {
+   "w": "and",
+   "s": 22.913,
+   "e": 22.993
+  },
+  {
+   "w": "the",
+   "s": 23.033,
+   "e": 23.073
+  },
+  {
+   "w": "higher",
+   "s": 23.153,
+   "e": 23.393
+  },
+  {
+   "w": "priority",
+   "s": 23.473,
+   "e": 24.033
+  },
+  {
+   "w": "starts",
+   "s": 24.113,
+   "e": 24.433
+  },
+  {
+   "w": "first,",
+   "s": 24.513,
+   "e": 25.193
+  },
+  {
+   "w": "even",
+   "s": 25.233,
+   "e": 25.473
+  },
+  {
+   "w": "though",
+   "s": 25.593,
+   "e": 25.713
+  },
+  {
+   "w": "foo",
+   "s": 25.793,
+   "e": 26.033
+  },
+  {
+   "w": "was",
+   "s": 26.113,
+   "e": 26.273
+  },
+  {
+   "w": "spawned",
+   "s": 26.353,
+   "e": 26.673
+  },
+  {
+   "w": "first.",
+   "s": 26.753,
+   "e": 27.793
+  },
+  {
+   "w": "Bar",
+   "s": 27.873,
+   "e": 27.953
+  },
+  {
+   "w": "prints,",
+   "s": 28.033,
+   "e": 28.713
+  },
+  {
+   "w": "then",
+   "s": 28.753,
+   "e": 28.993
+  },
+  {
+   "w": "foo",
+   "s": 29.073,
+   "e": 29.233
+  },
+  {
+   "w": "prints",
+   "s": 29.313,
+   "e": 29.713
+  },
+  {
+   "w": "and",
+   "s": 29.793,
+   "e": 29.953
+  },
+  {
+   "w": "ends",
+   "s": 30.033,
+   "e": 30.193
+  },
+  {
+   "w": "the",
+   "s": 30.273,
+   "e": 30.353
+  },
+  {
+   "w": "program.",
+   "s": 30.873,
+   "e": 31.433
+  },
+  {
+   "w": "Both",
+   "s": 31.473,
+   "e": 31.713
+  },
+  {
+   "w": "see",
+   "s": 31.793,
+   "e": 31.873
+  },
+  {
+   "w": "the",
+   "s": 31.953,
+   "e": 32.113
+  },
+  {
+   "w": "same",
+   "s": 32.273,
+   "e": 32.433
+  },
+  {
+   "w": "value,",
+   "s": 32.753,
+   "e": 33.126
+  },
+  {
+   "w": "and",
+   "s": 33.18,
+   "e": 33.233
+  },
+  {
+   "w": "neither",
+   "s": 33.313,
+   "e": 33.633
+  },
+  {
+   "w": "took",
+   "s": 33.713,
+   "e": 33.793
+  },
+  {
+   "w": "a",
+   "s": 33.873,
+   "e": 33.953
+  },
+  {
+   "w": "lock.",
+   "s": 34.113,
+   "e": 34.753
+  }
+ ]
+}

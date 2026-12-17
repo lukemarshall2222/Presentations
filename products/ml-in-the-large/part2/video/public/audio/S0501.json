@@ -1,0 +1,823 @@
+{
+ "id": "S0501",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "ee73a32f7dd94aa4",
+ "duration": 62.038,
+ "cues": {
+  "lex": 0,
+  "parse": 19.68,
+  "q": 28.32,
+  "ans": 35.318,
+  "m1": 36.678,
+  "m2": 41.318,
+  "any": 49.425,
+  "rej": 59.478
+ },
+ "gaps": [
+  {
+   "at": 31.321,
+   "d": 3.997
+  }
+ ],
+ "text": "A lexical analyser reads characters and assembles them into symbols, such as reserved words and identifiers. Its signature, Lex sig, has a Sym substructure, because a lexer needs to know about symbols; to declare Lex sig before any particular Sym exists, we are forced to include it. A first attempt at the parser takes a symbol table and a lexer. It gets the next symbol from the lexer, and records it in the table as declared. Your turn. Why is this not type correct? Next has the type Lex dot Sym dot sym, but update's second argument must be a Sym table dot Sym dot sym. We said that each depends on a Sym structure, never that they depend on the same one. And the type checker won't identify the two types, because the functor must work for any arguments that satisfy its parameters, not only for ones that happen to share more. So the parser functor is rejected.",
+ "script": "A lexical analyser reads characters and assembles them into symbols, such as reserved words and identifiers. Its signature, Lex sig, has a Sym substructure, because a lexer needs to know about symbols; to declare Lex sig before any particular Sym exists, we are forced to include it. A first attempt at the parser takes a symbol table and a lexer. It gets the next symbol from the lexer, and records it in the table as declared. Your turn. Why is this not type correct? Next has the type Lex dot Sym dot sym, but update's second argument must be a Sym table dot Sym dot sym. We said that each depends on a Sym structure, never that they depend on the same one. And the type checker won't identify the two types, because the functor must work for any arguments that satisfy its parameters, not only for ones that happen to share more. So the parser functor is rejected.",
+ "words": [
+  {
+   "w": "A",
+   "s": 0,
+   "e": 0.16
+  },
+  {
+   "w": "lexical",
+   "s": 0.4,
+   "e": 0.64
+  },
+  {
+   "w": "analyser",
+   "s": 0.72,
+   "e": 1.36
+  },
+  {
+   "w": "reads",
+   "s": 1.44,
+   "e": 1.76
+  },
+  {
+   "w": "characters",
+   "s": 1.84,
+   "e": 2.4
+  },
+  {
+   "w": "and",
+   "s": 2.56,
+   "e": 2.64
+  },
+  {
+   "w": "assembles",
+   "s": 2.72,
+   "e": 3.2
+  },
+  {
+   "w": "them",
+   "s": 3.28,
+   "e": 3.36
+  },
+  {
+   "w": "into",
+   "s": 3.48,
+   "e": 3.6
+  },
+  {
+   "w": "symbols,",
+   "s": 3.68,
+   "e": 4.4
+  },
+  {
+   "w": "such",
+   "s": 4.52,
+   "e": 4.64
+  },
+  {
+   "w": "as",
+   "s": 4.72,
+   "e": 4.8
+  },
+  {
+   "w": "reserved",
+   "s": 4.88,
+   "e": 5.36
+  },
+  {
+   "w": "words",
+   "s": 5.44,
+   "e": 5.76
+  },
+  {
+   "w": "and",
+   "s": 5.84,
+   "e": 5.92
+  },
+  {
+   "w": "identifiers.",
+   "s": 6,
+   "e": 6.88
+  },
+  {
+   "w": "Its",
+   "s": 7.44,
+   "e": 7.6
+  },
+  {
+   "w": "signature,",
+   "s": 7.88,
+   "e": 8.48
+  },
+  {
+   "w": "Lex",
+   "s": 8.56,
+   "e": 8.88
+  },
+  {
+   "w": "sig,",
+   "s": 9.04,
+   "e": 9.44
+  },
+  {
+   "w": "has",
+   "s": 9.52,
+   "e": 9.6
+  },
+  {
+   "w": "a",
+   "s": 9.68,
+   "e": 9.76
+  },
+  {
+   "w": "Sym",
+   "s": 9.84,
+   "e": 10.16
+  },
+  {
+   "w": "substructure,",
+   "s": 10.24,
+   "e": 11.28
+  },
+  {
+   "w": "because",
+   "s": 11.4,
+   "e": 11.52
+  },
+  {
+   "w": "a",
+   "s": 11.56,
+   "e": 11.6
+  },
+  {
+   "w": "lexer",
+   "s": 11.68,
+   "e": 12.08
+  },
+  {
+   "w": "needs",
+   "s": 12.2,
+   "e": 12.32
+  },
+  {
+   "w": "to",
+   "s": 12.36,
+   "e": 12.4
+  },
+  {
+   "w": "know",
+   "s": 12.48,
+   "e": 12.64
+  },
+  {
+   "w": "about",
+   "s": 12.72,
+   "e": 12.96
+  },
+  {
+   "w": "symbols;",
+   "s": 13.04,
+   "e": 14
+  },
+  {
+   "w": "to",
+   "s": 14.08,
+   "e": 14.16
+  },
+  {
+   "w": "declare",
+   "s": 14.36,
+   "e": 14.56
+  },
+  {
+   "w": "Lex",
+   "s": 14.64,
+   "e": 14.96
+  },
+  {
+   "w": "sig",
+   "s": 15.08,
+   "e": 15.2
+  },
+  {
+   "w": "before",
+   "s": 15.36,
+   "e": 15.52
+  },
+  {
+   "w": "any",
+   "s": 15.6,
+   "e": 15.76
+  },
+  {
+   "w": "particular",
+   "s": 15.84,
+   "e": 16.32
+  },
+  {
+   "w": "Sym",
+   "s": 16.4,
+   "e": 16.64
+  },
+  {
+   "w": "exists,",
+   "s": 16.72,
+   "e": 17.6
+  },
+  {
+   "w": "we",
+   "s": 17.64,
+   "e": 17.68
+  },
+  {
+   "w": "are",
+   "s": 17.76,
+   "e": 17.84
+  },
+  {
+   "w": "forced",
+   "s": 17.92,
+   "e": 18.24
+  },
+  {
+   "w": "to",
+   "s": 18.28,
+   "e": 18.32
+  },
+  {
+   "w": "include",
+   "s": 18.4,
+   "e": 18.72
+  },
+  {
+   "w": "it.",
+   "s": 18.8,
+   "e": 18.96
+  },
+  {
+   "w": "A",
+   "s": 19.68,
+   "e": 19.76
+  },
+  {
+   "w": "first",
+   "s": 19.84,
+   "e": 20.08
+  },
+  {
+   "w": "attempt",
+   "s": 20.24,
+   "e": 20.4
+  },
+  {
+   "w": "at",
+   "s": 20.44,
+   "e": 20.48
+  },
+  {
+   "w": "the",
+   "s": 20.56,
+   "e": 20.6
+  },
+  {
+   "w": "parser",
+   "s": 20.64,
+   "e": 21.12
+  },
+  {
+   "w": "takes",
+   "s": 21.24,
+   "e": 21.36
+  },
+  {
+   "w": "a",
+   "s": 21.4,
+   "e": 21.44
+  },
+  {
+   "w": "symbol",
+   "s": 21.52,
+   "e": 21.76
+  },
+  {
+   "w": "table",
+   "s": 21.92,
+   "e": 22.24
+  },
+  {
+   "w": "and",
+   "s": 22.32,
+   "e": 22.4
+  },
+  {
+   "w": "a",
+   "s": 22.48,
+   "e": 22.52
+  },
+  {
+   "w": "lexer.",
+   "s": 22.56,
+   "e": 23.04
+  },
+  {
+   "w": "It",
+   "s": 23.52,
+   "e": 23.6
+  },
+  {
+   "w": "gets",
+   "s": 23.68,
+   "e": 23.84
+  },
+  {
+   "w": "the",
+   "s": 23.92,
+   "e": 24
+  },
+  {
+   "w": "next",
+   "s": 24.08,
+   "e": 24.24
+  },
+  {
+   "w": "symbol",
+   "s": 24.32,
+   "e": 24.56
+  },
+  {
+   "w": "from",
+   "s": 24.64,
+   "e": 24.8
+  },
+  {
+   "w": "the",
+   "s": 24.84,
+   "e": 24.88
+  },
+  {
+   "w": "lexer,",
+   "s": 25.12,
+   "e": 25.52
+  },
+  {
+   "w": "and",
+   "s": 25.56,
+   "e": 25.6
+  },
+  {
+   "w": "records",
+   "s": 25.68,
+   "e": 26.08
+  },
+  {
+   "w": "it",
+   "s": 26.16,
+   "e": 26.24
+  },
+  {
+   "w": "in",
+   "s": 26.28,
+   "e": 26.32
+  },
+  {
+   "w": "the",
+   "s": 26.36,
+   "e": 26.4
+  },
+  {
+   "w": "table",
+   "s": 26.48,
+   "e": 26.8
+  },
+  {
+   "w": "as",
+   "s": 26.88,
+   "e": 26.96
+  },
+  {
+   "w": "declared.",
+   "s": 27.12,
+   "e": 27.6
+  },
+  {
+   "w": "Your",
+   "s": 28.32,
+   "e": 28.48
+  },
+  {
+   "w": "turn.",
+   "s": 28.56,
+   "e": 28.88
+  },
+  {
+   "w": "Why",
+   "s": 29.44,
+   "e": 29.6
+  },
+  {
+   "w": "is",
+   "s": 29.68,
+   "e": 29.76
+  },
+  {
+   "w": "this",
+   "s": 29.84,
+   "e": 30
+  },
+  {
+   "w": "not",
+   "s": 30.08,
+   "e": 30.32
+  },
+  {
+   "w": "type",
+   "s": 30.4,
+   "e": 30.64
+  },
+  {
+   "w": "correct?",
+   "s": 30.72,
+   "e": 31.28
+  },
+  {
+   "w": "Next",
+   "s": 35.318,
+   "e": 35.798
+  },
+  {
+   "w": "has",
+   "s": 35.878,
+   "e": 36.038
+  },
+  {
+   "w": "the",
+   "s": 36.078,
+   "e": 36.118
+  },
+  {
+   "w": "type",
+   "s": 36.198,
+   "e": 36.518
+  },
+  {
+   "w": "Lex",
+   "s": 36.678,
+   "e": 37.078
+  },
+  {
+   "w": "dot",
+   "s": 37.198,
+   "e": 37.318
+  },
+  {
+   "w": "Sym",
+   "s": 37.478,
+   "e": 37.798
+  },
+  {
+   "w": "dot",
+   "s": 37.878,
+   "e": 38.118
+  },
+  {
+   "w": "sym,",
+   "s": 38.198,
+   "e": 39.078
+  },
+  {
+   "w": "but",
+   "s": 39.158,
+   "e": 39.238
+  },
+  {
+   "w": "update's",
+   "s": 39.318,
+   "e": 39.798
+  },
+  {
+   "w": "second",
+   "s": 39.958,
+   "e": 40.118
+  },
+  {
+   "w": "argument",
+   "s": 40.198,
+   "e": 40.678
+  },
+  {
+   "w": "must",
+   "s": 40.758,
+   "e": 40.998
+  },
+  {
+   "w": "be",
+   "s": 41.038,
+   "e": 41.078
+  },
+  {
+   "w": "a",
+   "s": 41.158,
+   "e": 41.238
+  },
+  {
+   "w": "Sym",
+   "s": 41.318,
+   "e": 41.558
+  },
+  {
+   "w": "table",
+   "s": 41.638,
+   "e": 41.958
+  },
+  {
+   "w": "dot",
+   "s": 42.038,
+   "e": 42.278
+  },
+  {
+   "w": "Sym",
+   "s": 42.358,
+   "e": 42.598
+  },
+  {
+   "w": "dot",
+   "s": 42.678,
+   "e": 42.918
+  },
+  {
+   "w": "sym.",
+   "s": 43.078,
+   "e": 44.118
+  },
+  {
+   "w": "We",
+   "s": 44.198,
+   "e": 44.278
+  },
+  {
+   "w": "said",
+   "s": 44.358,
+   "e": 44.438
+  },
+  {
+   "w": "that",
+   "s": 44.518,
+   "e": 44.678
+  },
+  {
+   "w": "each",
+   "s": 44.758,
+   "e": 44.918
+  },
+  {
+   "w": "depends",
+   "s": 44.998,
+   "e": 45.398
+  },
+  {
+   "w": "on",
+   "s": 45.478,
+   "e": 45.558
+  },
+  {
+   "w": "a",
+   "s": 45.638,
+   "e": 45.718
+  },
+  {
+   "w": "Sym",
+   "s": 45.838,
+   "e": 45.958
+  },
+  {
+   "w": "structure,",
+   "s": 46.038,
+   "e": 46.878
+  },
+  {
+   "w": "never",
+   "s": 46.918,
+   "e": 47.158
+  },
+  {
+   "w": "that",
+   "s": 47.238,
+   "e": 47.318
+  },
+  {
+   "w": "they",
+   "s": 47.358,
+   "e": 47.398
+  },
+  {
+   "w": "depend",
+   "s": 47.478,
+   "e": 47.798
+  },
+  {
+   "w": "on",
+   "s": 47.838,
+   "e": 47.878
+  },
+  {
+   "w": "the",
+   "s": 47.958,
+   "e": 48.118
+  },
+  {
+   "w": "same",
+   "s": 48.278,
+   "e": 48.438
+  },
+  {
+   "w": "one.",
+   "s": 48.518,
+   "e": 49.371
+  },
+  {
+   "w": "And",
+   "s": 49.425,
+   "e": 49.478
+  },
+  {
+   "w": "the",
+   "s": 49.518,
+   "e": 49.558
+  },
+  {
+   "w": "type",
+   "s": 49.638,
+   "e": 49.878
+  },
+  {
+   "w": "checker",
+   "s": 50.038,
+   "e": 50.198
+  },
+  {
+   "w": "won't",
+   "s": 50.278,
+   "e": 50.438
+  },
+  {
+   "w": "identify",
+   "s": 50.518,
+   "e": 51.078
+  },
+  {
+   "w": "the",
+   "s": 51.158,
+   "e": 51.238
+  },
+  {
+   "w": "two",
+   "s": 51.318,
+   "e": 51.478
+  },
+  {
+   "w": "types,",
+   "s": 51.798,
+   "e": 52.158
+  },
+  {
+   "w": "because",
+   "s": 52.198,
+   "e": 52.438
+  },
+  {
+   "w": "the",
+   "s": 52.518,
+   "e": 52.598
+  },
+  {
+   "w": "functor",
+   "s": 52.678,
+   "e": 52.998
+  },
+  {
+   "w": "must",
+   "s": 53.078,
+   "e": 53.318
+  },
+  {
+   "w": "work",
+   "s": 53.438,
+   "e": 53.558
+  },
+  {
+   "w": "for",
+   "s": 53.638,
+   "e": 53.718
+  },
+  {
+   "w": "any",
+   "s": 53.798,
+   "e": 54.038
+  },
+  {
+   "w": "arguments",
+   "s": 54.118,
+   "e": 54.598
+  },
+  {
+   "w": "that",
+   "s": 54.678,
+   "e": 54.758
+  },
+  {
+   "w": "satisfy",
+   "s": 54.838,
+   "e": 55.238
+  },
+  {
+   "w": "its",
+   "s": 55.318,
+   "e": 55.398
+  },
+  {
+   "w": "parameters,",
+   "s": 55.478,
+   "e": 56.478
+  },
+  {
+   "w": "not",
+   "s": 56.518,
+   "e": 56.678
+  },
+  {
+   "w": "only",
+   "s": 56.758,
+   "e": 56.998
+  },
+  {
+   "w": "for",
+   "s": 57.078,
+   "e": 57.158
+  },
+  {
+   "w": "ones",
+   "s": 57.278,
+   "e": 57.398
+  },
+  {
+   "w": "that",
+   "s": 57.478,
+   "e": 57.558
+  },
+  {
+   "w": "happen",
+   "s": 57.638,
+   "e": 57.798
+  },
+  {
+   "w": "to",
+   "s": 57.878,
+   "e": 57.958
+  },
+  {
+   "w": "share",
+   "s": 58.038,
+   "e": 58.278
+  },
+  {
+   "w": "more.",
+   "s": 58.358,
+   "e": 59.318
+  },
+  {
+   "w": "So",
+   "s": 59.478,
+   "e": 59.638
+  },
+  {
+   "w": "the",
+   "s": 59.718,
+   "e": 59.798
+  },
+  {
+   "w": "parser",
+   "s": 59.878,
+   "e": 60.198
+  },
+  {
+   "w": "functor",
+   "s": 60.278,
+   "e": 60.678
+  },
+  {
+   "w": "is",
+   "s": 60.758,
+   "e": 60.838
+  },
+  {
+   "w": "rejected.",
+   "s": 60.918,
+   "e": 62.038
+  }
+ ]
+}

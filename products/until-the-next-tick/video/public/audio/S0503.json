@@ -1,0 +1,489 @@
+{
+ "id": "S0503",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "34a2c45dd194f250",
+ "duration": 39.401,
+ "cues": {
+  "code": 0,
+  "q": 10.64,
+  "ans": 19.801,
+  "tally": 35.081
+ },
+ "gaps": [
+  {
+   "at": 15.804,
+   "d": 3.997
+  }
+ ],
+ "text": "Here's the pattern in one package: start task raises the flag, and the task's loop waits on it. Right now the task is busy, and the flag is down. set true is called twice while it's busy. How many more times does it run? Once. A suspension object holds true or false, not a count. The first call raises the flag, and the second changes nothing. When the task comes round, it finds the flag up, runs once more, and lowers it. If every signal matters, a suspension object is the wrong tool.",
+ "script": "Here's the pattern in one package: start task raises the flag, and the task's loop waits on it. Right now the task is busy, and the flag is down. set true is called twice while it's busy. How many more times does it run? Once. A suspension object holds true or false, not a count. The first call raises the flag, and the second changes nothing. When the task comes round, it finds the flag up, runs once more, and lowers it. If every signal matters, a suspension object is the wrong tool.",
+ "words": [
+  {
+   "w": "Here's",
+   "s": 0,
+   "e": 0.32
+  },
+  {
+   "w": "the",
+   "s": 0.36,
+   "e": 0.4
+  },
+  {
+   "w": "pattern",
+   "s": 0.48,
+   "e": 0.8
+  },
+  {
+   "w": "in",
+   "s": 0.88,
+   "e": 1.04
+  },
+  {
+   "w": "one",
+   "s": 1.12,
+   "e": 1.28
+  },
+  {
+   "w": "package:",
+   "s": 1.36,
+   "e": 2.4
+  },
+  {
+   "w": "start",
+   "s": 2.48,
+   "e": 2.8
+  },
+  {
+   "w": "task",
+   "s": 3.04,
+   "e": 3.28
+  },
+  {
+   "w": "raises",
+   "s": 3.44,
+   "e": 3.84
+  },
+  {
+   "w": "the",
+   "s": 3.893,
+   "e": 3.947
+  },
+  {
+   "w": "flag,",
+   "s": 4,
+   "e": 4.64
+  },
+  {
+   "w": "and",
+   "s": 4.68,
+   "e": 4.72
+  },
+  {
+   "w": "the",
+   "s": 4.8,
+   "e": 4.88
+  },
+  {
+   "w": "task's",
+   "s": 4.96,
+   "e": 5.36
+  },
+  {
+   "w": "loop",
+   "s": 5.44,
+   "e": 5.76
+  },
+  {
+   "w": "waits",
+   "s": 5.84,
+   "e": 6.08
+  },
+  {
+   "w": "on",
+   "s": 6.16,
+   "e": 6.24
+  },
+  {
+   "w": "it.",
+   "s": 6.32,
+   "e": 6.48
+  },
+  {
+   "w": "Right",
+   "s": 7.12,
+   "e": 7.28
+  },
+  {
+   "w": "now",
+   "s": 7.36,
+   "e": 7.6
+  },
+  {
+   "w": "the",
+   "s": 7.64,
+   "e": 7.68
+  },
+  {
+   "w": "task",
+   "s": 7.76,
+   "e": 8.08
+  },
+  {
+   "w": "is",
+   "s": 8.12,
+   "e": 8.16
+  },
+  {
+   "w": "busy,",
+   "s": 8.32,
+   "e": 8.8
+  },
+  {
+   "w": "and",
+   "s": 8.84,
+   "e": 8.88
+  },
+  {
+   "w": "the",
+   "s": 8.96,
+   "e": 9
+  },
+  {
+   "w": "flag",
+   "s": 9.04,
+   "e": 9.36
+  },
+  {
+   "w": "is",
+   "s": 9.44,
+   "e": 9.52
+  },
+  {
+   "w": "down.",
+   "s": 9.6,
+   "e": 10
+  },
+  {
+   "w": "set",
+   "s": 10.64,
+   "e": 10.88
+  },
+  {
+   "w": "true",
+   "s": 10.96,
+   "e": 11.28
+  },
+  {
+   "w": "is",
+   "s": 11.36,
+   "e": 11.52
+  },
+  {
+   "w": "called",
+   "s": 11.68,
+   "e": 11.84
+  },
+  {
+   "w": "twice",
+   "s": 11.92,
+   "e": 12.32
+  },
+  {
+   "w": "while",
+   "s": 12.4,
+   "e": 12.56
+  },
+  {
+   "w": "it's",
+   "s": 12.6,
+   "e": 12.72
+  },
+  {
+   "w": "busy.",
+   "s": 12.8,
+   "e": 13.2
+  },
+  {
+   "w": "How",
+   "s": 13.84,
+   "e": 13.92
+  },
+  {
+   "w": "many",
+   "s": 14,
+   "e": 14.16
+  },
+  {
+   "w": "more",
+   "s": 14.24,
+   "e": 14.4
+  },
+  {
+   "w": "times",
+   "s": 14.48,
+   "e": 14.8
+  },
+  {
+   "w": "does",
+   "s": 14.88,
+   "e": 14.96
+  },
+  {
+   "w": "it",
+   "s": 15.04,
+   "e": 15.12
+  },
+  {
+   "w": "run?",
+   "s": 15.2,
+   "e": 15.76
+  },
+  {
+   "w": "Once.",
+   "s": 19.801,
+   "e": 20.761
+  },
+  {
+   "w": "A",
+   "s": 20.801,
+   "e": 20.841
+  },
+  {
+   "w": "suspension",
+   "s": 20.881,
+   "e": 21.481
+  },
+  {
+   "w": "object",
+   "s": 21.721,
+   "e": 21.961
+  },
+  {
+   "w": "holds",
+   "s": 22.161,
+   "e": 22.361
+  },
+  {
+   "w": "true",
+   "s": 22.441,
+   "e": 22.761
+  },
+  {
+   "w": "or",
+   "s": 22.881,
+   "e": 23.001
+  },
+  {
+   "w": "false,",
+   "s": 23.321,
+   "e": 23.681
+  },
+  {
+   "w": "not",
+   "s": 23.721,
+   "e": 23.801
+  },
+  {
+   "w": "a",
+   "s": 23.881,
+   "e": 23.961
+  },
+  {
+   "w": "count.",
+   "s": 24.441,
+   "e": 24.974
+  },
+  {
+   "w": "The",
+   "s": 25.028,
+   "e": 25.081
+  },
+  {
+   "w": "first",
+   "s": 25.241,
+   "e": 25.401
+  },
+  {
+   "w": "call",
+   "s": 25.481,
+   "e": 25.801
+  },
+  {
+   "w": "raises",
+   "s": 26.001,
+   "e": 26.201
+  },
+  {
+   "w": "the",
+   "s": 26.281,
+   "e": 26.361
+  },
+  {
+   "w": "flag,",
+   "s": 26.721,
+   "e": 27.108
+  },
+  {
+   "w": "and",
+   "s": 27.134,
+   "e": 27.161
+  },
+  {
+   "w": "the",
+   "s": 27.241,
+   "e": 27.321
+  },
+  {
+   "w": "second",
+   "s": 27.401,
+   "e": 27.881
+  },
+  {
+   "w": "changes",
+   "s": 27.961,
+   "e": 28.361
+  },
+  {
+   "w": "nothing.",
+   "s": 28.801,
+   "e": 29.281
+  },
+  {
+   "w": "When",
+   "s": 29.321,
+   "e": 29.401
+  },
+  {
+   "w": "the",
+   "s": 29.481,
+   "e": 29.561
+  },
+  {
+   "w": "task",
+   "s": 29.761,
+   "e": 29.961
+  },
+  {
+   "w": "comes",
+   "s": 30.041,
+   "e": 30.281
+  },
+  {
+   "w": "round,",
+   "s": 30.361,
+   "e": 30.961
+  },
+  {
+   "w": "it",
+   "s": 31.001,
+   "e": 31.081
+  },
+  {
+   "w": "finds",
+   "s": 31.161,
+   "e": 31.441
+  },
+  {
+   "w": "the",
+   "s": 31.481,
+   "e": 31.561
+  },
+  {
+   "w": "flag",
+   "s": 31.721,
+   "e": 31.881
+  },
+  {
+   "w": "up,",
+   "s": 32.041,
+   "e": 32.641
+  },
+  {
+   "w": "runs",
+   "s": 32.681,
+   "e": 32.921
+  },
+  {
+   "w": "once",
+   "s": 33.001,
+   "e": 33.241
+  },
+  {
+   "w": "more,",
+   "s": 33.321,
+   "e": 33.841
+  },
+  {
+   "w": "and",
+   "s": 33.881,
+   "e": 33.961
+  },
+  {
+   "w": "lowers",
+   "s": 34.041,
+   "e": 34.361
+  },
+  {
+   "w": "it.",
+   "s": 34.441,
+   "e": 35.041
+  },
+  {
+   "w": "If",
+   "s": 35.081,
+   "e": 35.241
+  },
+  {
+   "w": "every",
+   "s": 35.321,
+   "e": 35.561
+  },
+  {
+   "w": "signal",
+   "s": 35.641,
+   "e": 35.961
+  },
+  {
+   "w": "matters,",
+   "s": 36.041,
+   "e": 36.788
+  },
+  {
+   "w": "a",
+   "s": 36.814,
+   "e": 36.841
+  },
+  {
+   "w": "suspension",
+   "s": 36.881,
+   "e": 37.481
+  },
+  {
+   "w": "object",
+   "s": 37.561,
+   "e": 37.961
+  },
+  {
+   "w": "is",
+   "s": 38.041,
+   "e": 38.121
+  },
+  {
+   "w": "the",
+   "s": 38.201,
+   "e": 38.281
+  },
+  {
+   "w": "wrong",
+   "s": 38.441,
+   "e": 38.601
+  },
+  {
+   "w": "tool.",
+   "s": 38.801,
+   "e": 39.401
+  }
+ ]
+}

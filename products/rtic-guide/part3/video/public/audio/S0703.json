@@ -1,0 +1,419 @@
+{
+ "id": "S0703",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "68e1fe414e629282",
+ "duration": 29.6,
+ "cues": {
+  "idle": 2.4,
+  "never": 11.52,
+  "choose": 17.04,
+  "safe": 22.12
+ },
+ "gaps": [],
+ "text": "One rule follows from all this. A priority-zero task can't share an app with idle. Idle also runs at priority zero, as a function that never returns, so it would never hand the main thread to anything else, and the tasks waiting at zero would never run. You choose one or the other. And one safety promise holds at every level: the executor never polls a task whose future has already completed. That's exactly what async Rust requires of it.",
+ "script": "One rule follows from all this. A priority-zero task can't share an app with idle. Idle also runs at priority zero, as a function that never returns, so it would never hand the main thread to anything else, and the tasks waiting at zero would never run. You choose one or the other. And one safety promise holds at every level: the executor never polls a task whose future has already completed. That's exactly what async Rust requires of it.",
+ "words": [
+  {
+   "w": "One",
+   "s": 0,
+   "e": 0.32
+  },
+  {
+   "w": "rule",
+   "s": 0.4,
+   "e": 0.72
+  },
+  {
+   "w": "follows",
+   "s": 0.8,
+   "e": 1.12
+  },
+  {
+   "w": "from",
+   "s": 1.2,
+   "e": 1.28
+  },
+  {
+   "w": "all",
+   "s": 1.36,
+   "e": 1.44
+  },
+  {
+   "w": "this.",
+   "s": 1.52,
+   "e": 2.12
+  },
+  {
+   "w": "A",
+   "s": 2.4,
+   "e": 2.48
+  },
+  {
+   "w": "priority-zero",
+   "s": 2.76,
+   "e": 3.44
+  },
+  {
+   "w": "task",
+   "s": 3.52,
+   "e": 4
+  },
+  {
+   "w": "can't",
+   "s": 4.08,
+   "e": 4.32
+  },
+  {
+   "w": "share",
+   "s": 4.4,
+   "e": 4.64
+  },
+  {
+   "w": "an",
+   "s": 4.72,
+   "e": 4.8
+  },
+  {
+   "w": "app",
+   "s": 4.88,
+   "e": 5.04
+  },
+  {
+   "w": "with",
+   "s": 5.12,
+   "e": 5.2
+  },
+  {
+   "w": "idle.",
+   "s": 5.36,
+   "e": 6.24
+  },
+  {
+   "w": "Idle",
+   "s": 6.48,
+   "e": 6.72
+  },
+  {
+   "w": "also",
+   "s": 6.92,
+   "e": 7.12
+  },
+  {
+   "w": "runs",
+   "s": 7.2,
+   "e": 7.36
+  },
+  {
+   "w": "at",
+   "s": 7.44,
+   "e": 7.52
+  },
+  {
+   "w": "priority",
+   "s": 7.6,
+   "e": 8
+  },
+  {
+   "w": "zero,",
+   "s": 8.16,
+   "e": 8.72
+  },
+  {
+   "w": "as",
+   "s": 8.76,
+   "e": 8.8
+  },
+  {
+   "w": "a",
+   "s": 8.88,
+   "e": 8.96
+  },
+  {
+   "w": "function",
+   "s": 9.16,
+   "e": 9.36
+  },
+  {
+   "w": "that",
+   "s": 9.48,
+   "e": 9.6
+  },
+  {
+   "w": "never",
+   "s": 9.72,
+   "e": 9.84
+  },
+  {
+   "w": "returns,",
+   "s": 10.16,
+   "e": 10.96
+  },
+  {
+   "w": "so",
+   "s": 11.04,
+   "e": 11.12
+  },
+  {
+   "w": "it",
+   "s": 11.16,
+   "e": 11.2
+  },
+  {
+   "w": "would",
+   "s": 11.28,
+   "e": 11.44
+  },
+  {
+   "w": "never",
+   "s": 11.52,
+   "e": 11.76
+  },
+  {
+   "w": "hand",
+   "s": 11.88,
+   "e": 12
+  },
+  {
+   "w": "the",
+   "s": 12.08,
+   "e": 12.16
+  },
+  {
+   "w": "main",
+   "s": 12.28,
+   "e": 12.4
+  },
+  {
+   "w": "thread",
+   "s": 12.48,
+   "e": 12.72
+  },
+  {
+   "w": "to",
+   "s": 12.8,
+   "e": 12.88
+  },
+  {
+   "w": "anything",
+   "s": 13.04,
+   "e": 13.2
+  },
+  {
+   "w": "else,",
+   "s": 13.28,
+   "e": 13.92
+  },
+  {
+   "w": "and",
+   "s": 13.96,
+   "e": 14
+  },
+  {
+   "w": "the",
+   "s": 14.08,
+   "e": 14.16
+  },
+  {
+   "w": "tasks",
+   "s": 14.36,
+   "e": 14.56
+  },
+  {
+   "w": "waiting",
+   "s": 14.64,
+   "e": 14.88
+  },
+  {
+   "w": "at",
+   "s": 14.96,
+   "e": 15.04
+  },
+  {
+   "w": "zero",
+   "s": 15.24,
+   "e": 15.44
+  },
+  {
+   "w": "would",
+   "s": 15.6,
+   "e": 15.76
+  },
+  {
+   "w": "never",
+   "s": 15.84,
+   "e": 16.08
+  },
+  {
+   "w": "run.",
+   "s": 16.24,
+   "e": 16.96
+  },
+  {
+   "w": "You",
+   "s": 17.04,
+   "e": 17.12
+  },
+  {
+   "w": "choose",
+   "s": 17.2,
+   "e": 17.52
+  },
+  {
+   "w": "one",
+   "s": 17.72,
+   "e": 17.92
+  },
+  {
+   "w": "or",
+   "s": 17.96,
+   "e": 18
+  },
+  {
+   "w": "the",
+   "s": 18.08,
+   "e": 18.16
+  },
+  {
+   "w": "other.",
+   "s": 18.24,
+   "e": 19.12
+  },
+  {
+   "w": "And",
+   "s": 19.2,
+   "e": 19.28
+  },
+  {
+   "w": "one",
+   "s": 19.36,
+   "e": 19.52
+  },
+  {
+   "w": "safety",
+   "s": 19.6,
+   "e": 20
+  },
+  {
+   "w": "promise",
+   "s": 20.2,
+   "e": 20.4
+  },
+  {
+   "w": "holds",
+   "s": 20.56,
+   "e": 20.72
+  },
+  {
+   "w": "at",
+   "s": 20.84,
+   "e": 20.96
+  },
+  {
+   "w": "every",
+   "s": 21.12,
+   "e": 21.28
+  },
+  {
+   "w": "level:",
+   "s": 21.44,
+   "e": 22.08
+  },
+  {
+   "w": "the",
+   "s": 22.12,
+   "e": 22.16
+  },
+  {
+   "w": "executor",
+   "s": 22.24,
+   "e": 22.88
+  },
+  {
+   "w": "never",
+   "s": 22.96,
+   "e": 23.2
+  },
+  {
+   "w": "polls",
+   "s": 23.28,
+   "e": 23.52
+  },
+  {
+   "w": "a",
+   "s": 23.6,
+   "e": 23.68
+  },
+  {
+   "w": "task",
+   "s": 23.88,
+   "e": 24.08
+  },
+  {
+   "w": "whose",
+   "s": 24.2,
+   "e": 24.32
+  },
+  {
+   "w": "future",
+   "s": 24.4,
+   "e": 24.8
+  },
+  {
+   "w": "has",
+   "s": 24.92,
+   "e": 25.04
+  },
+  {
+   "w": "already",
+   "s": 25.24,
+   "e": 25.44
+  },
+  {
+   "w": "completed.",
+   "s": 25.72,
+   "e": 26.56
+  },
+  {
+   "w": "That's",
+   "s": 26.64,
+   "e": 26.8
+  },
+  {
+   "w": "exactly",
+   "s": 26.96,
+   "e": 27.44
+  },
+  {
+   "w": "what",
+   "s": 27.56,
+   "e": 27.68
+  },
+  {
+   "w": "async",
+   "s": 27.88,
+   "e": 28.08
+  },
+  {
+   "w": "Rust",
+   "s": 28.16,
+   "e": 28.48
+  },
+  {
+   "w": "requires",
+   "s": 28.72,
+   "e": 28.96
+  },
+  {
+   "w": "of",
+   "s": 29.04,
+   "e": 29.12
+  },
+  {
+   "w": "it.",
+   "s": 29.2,
+   "e": 29.6
+  }
+ ]
+}

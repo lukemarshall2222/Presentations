@@ -1,0 +1,676 @@
+{
+ "id": "S0303",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "dffb47343daf351a",
+ "duration": 49.166,
+ "cues": {
+  "rope": 0,
+  "lamp": 4.56,
+  "q": 18.08,
+  "a": 32.366,
+  "fin": 37.486,
+  "push": 41.926
+ },
+ "gaps": [
+  {
+   "at": 28.369,
+   "d": 3.997
+  }
+ ],
+ "text": "What about references? There's no view for a reference itself. But the at sign is written as a method call, and Rust follows references for method calls automatically. So on a shared reference to a slice, or a borrow of a vec, the view is the view of what it points at. Here's v, a borrow you can write through, pointing at a vec of u-thirty-twos. What is v's view, and how would you write the vector as it is when the borrow ends? v's view is the current contents, a sequence of u-thirty-twos. The contents at the end are the view of the final value of v. vec's own push uses both: the view of the final value is the current view, with one element added at the end.",
+ "script": "What about references? There's no view for a reference itself. But the at sign is written as a method call, and Rust follows references for method calls automatically. So on a shared reference to a slice, or a borrow of a vec, the view is the view of what it points at. Here's v, a borrow you can write through, pointing at a vec of u-thirty-twos. What is v's view, and how would you write the vector as it is when the borrow ends? v's view is the current contents, a sequence of u-thirty-twos. The contents at the end are the view of the final value of v. vec's own push uses both: the view of the final value is the current view, with one element added at the end.",
+ "words": [
+  {
+   "w": "What",
+   "s": 0,
+   "e": 0.16
+  },
+  {
+   "w": "about",
+   "s": 0.28,
+   "e": 0.4
+  },
+  {
+   "w": "references?",
+   "s": 0.56,
+   "e": 1.56
+  },
+  {
+   "w": "There's",
+   "s": 1.76,
+   "e": 2
+  },
+  {
+   "w": "no",
+   "s": 2.08,
+   "e": 2.16
+  },
+  {
+   "w": "view",
+   "s": 2.32,
+   "e": 2.64
+  },
+  {
+   "w": "for",
+   "s": 2.72,
+   "e": 2.8
+  },
+  {
+   "w": "a",
+   "s": 2.88,
+   "e": 2.92
+  },
+  {
+   "w": "reference",
+   "s": 2.96,
+   "e": 3.36
+  },
+  {
+   "w": "itself.",
+   "s": 3.48,
+   "e": 4.28
+  },
+  {
+   "w": "But",
+   "s": 4.56,
+   "e": 4.64
+  },
+  {
+   "w": "the",
+   "s": 4.68,
+   "e": 4.72
+  },
+  {
+   "w": "at",
+   "s": 4.88,
+   "e": 5.04
+  },
+  {
+   "w": "sign",
+   "s": 5.12,
+   "e": 5.44
+  },
+  {
+   "w": "is",
+   "s": 5.52,
+   "e": 5.6
+  },
+  {
+   "w": "written",
+   "s": 5.76,
+   "e": 5.92
+  },
+  {
+   "w": "as",
+   "s": 6,
+   "e": 6.08
+  },
+  {
+   "w": "a",
+   "s": 6.12,
+   "e": 6.16
+  },
+  {
+   "w": "method",
+   "s": 6.24,
+   "e": 6.56
+  },
+  {
+   "w": "call,",
+   "s": 6.64,
+   "e": 7.2
+  },
+  {
+   "w": "and",
+   "s": 7.28,
+   "e": 7.36
+  },
+  {
+   "w": "Rust",
+   "s": 7.44,
+   "e": 7.76
+  },
+  {
+   "w": "follows",
+   "s": 7.84,
+   "e": 8.16
+  },
+  {
+   "w": "references",
+   "s": 8.44,
+   "e": 8.72
+  },
+  {
+   "w": "for",
+   "s": 8.8,
+   "e": 8.88
+  },
+  {
+   "w": "method",
+   "s": 8.96,
+   "e": 9.2
+  },
+  {
+   "w": "calls",
+   "s": 9.28,
+   "e": 9.6
+  },
+  {
+   "w": "automatically.",
+   "s": 9.68,
+   "e": 10.48
+  },
+  {
+   "w": "So",
+   "s": 10.96,
+   "e": 11.2
+  },
+  {
+   "w": "on",
+   "s": 11.28,
+   "e": 11.36
+  },
+  {
+   "w": "a",
+   "s": 11.44,
+   "e": 11.52
+  },
+  {
+   "w": "shared",
+   "s": 11.6,
+   "e": 11.84
+  },
+  {
+   "w": "reference",
+   "s": 11.92,
+   "e": 12.32
+  },
+  {
+   "w": "to",
+   "s": 12.36,
+   "e": 12.4
+  },
+  {
+   "w": "a",
+   "s": 12.48,
+   "e": 12.56
+  },
+  {
+   "w": "slice,",
+   "s": 12.64,
+   "e": 13.2
+  },
+  {
+   "w": "or",
+   "s": 13.28,
+   "e": 13.36
+  },
+  {
+   "w": "a",
+   "s": 13.4,
+   "e": 13.44
+  },
+  {
+   "w": "borrow",
+   "s": 13.6,
+   "e": 13.92
+  },
+  {
+   "w": "of",
+   "s": 14,
+   "e": 14.08
+  },
+  {
+   "w": "a",
+   "s": 14.12,
+   "e": 14.16
+  },
+  {
+   "w": "vec,",
+   "s": 14.24,
+   "e": 14.88
+  },
+  {
+   "w": "the",
+   "s": 14.96,
+   "e": 15.04
+  },
+  {
+   "w": "view",
+   "s": 15.12,
+   "e": 15.44
+  },
+  {
+   "w": "is",
+   "s": 15.6,
+   "e": 15.76
+  },
+  {
+   "w": "the",
+   "s": 15.8,
+   "e": 15.84
+  },
+  {
+   "w": "view",
+   "s": 15.92,
+   "e": 16.08
+  },
+  {
+   "w": "of",
+   "s": 16.16,
+   "e": 16.24
+  },
+  {
+   "w": "what",
+   "s": 16.32,
+   "e": 16.4
+  },
+  {
+   "w": "it",
+   "s": 16.48,
+   "e": 16.64
+  },
+  {
+   "w": "points",
+   "s": 16.8,
+   "e": 16.96
+  },
+  {
+   "w": "at.",
+   "s": 17.04,
+   "e": 17.64
+  },
+  {
+   "w": "Here's",
+   "s": 18.08,
+   "e": 18.4
+  },
+  {
+   "w": "v,",
+   "s": 18.48,
+   "e": 19.12
+  },
+  {
+   "w": "a",
+   "s": 19.2,
+   "e": 19.28
+  },
+  {
+   "w": "borrow",
+   "s": 19.48,
+   "e": 19.68
+  },
+  {
+   "w": "you",
+   "s": 19.76,
+   "e": 19.84
+  },
+  {
+   "w": "can",
+   "s": 19.92,
+   "e": 20
+  },
+  {
+   "w": "write",
+   "s": 20.12,
+   "e": 20.24
+  },
+  {
+   "w": "through,",
+   "s": 20.32,
+   "e": 20.8
+  },
+  {
+   "w": "pointing",
+   "s": 20.92,
+   "e": 21.12
+  },
+  {
+   "w": "at",
+   "s": 21.16,
+   "e": 21.2
+  },
+  {
+   "w": "a",
+   "s": 21.28,
+   "e": 21.32
+  },
+  {
+   "w": "vec",
+   "s": 21.36,
+   "e": 21.68
+  },
+  {
+   "w": "of",
+   "s": 21.76,
+   "e": 21.84
+  },
+  {
+   "w": "u-thirty-twos.",
+   "s": 21.92,
+   "e": 22.88
+  },
+  {
+   "w": "What",
+   "s": 23.52,
+   "e": 23.6
+  },
+  {
+   "w": "is",
+   "s": 23.68,
+   "e": 23.84
+  },
+  {
+   "w": "v's",
+   "s": 23.92,
+   "e": 24.32
+  },
+  {
+   "w": "view,",
+   "s": 24.4,
+   "e": 25.04
+  },
+  {
+   "w": "and",
+   "s": 25.12,
+   "e": 25.2
+  },
+  {
+   "w": "how",
+   "s": 25.28,
+   "e": 25.36
+  },
+  {
+   "w": "would",
+   "s": 25.44,
+   "e": 25.52
+  },
+  {
+   "w": "you",
+   "s": 25.6,
+   "e": 25.68
+  },
+  {
+   "w": "write",
+   "s": 25.8,
+   "e": 25.92
+  },
+  {
+   "w": "the",
+   "s": 25.96,
+   "e": 26
+  },
+  {
+   "w": "vector",
+   "s": 26.08,
+   "e": 26.4
+  },
+  {
+   "w": "as",
+   "s": 26.48,
+   "e": 26.56
+  },
+  {
+   "w": "it",
+   "s": 26.6,
+   "e": 26.64
+  },
+  {
+   "w": "is",
+   "s": 26.72,
+   "e": 26.96
+  },
+  {
+   "w": "when",
+   "s": 27.04,
+   "e": 27.12
+  },
+  {
+   "w": "the",
+   "s": 27.16,
+   "e": 27.2
+  },
+  {
+   "w": "borrow",
+   "s": 27.28,
+   "e": 27.6
+  },
+  {
+   "w": "ends?",
+   "s": 27.68,
+   "e": 28.32
+  },
+  {
+   "w": "v's",
+   "s": 32.366,
+   "e": 32.766
+  },
+  {
+   "w": "view",
+   "s": 32.966,
+   "e": 33.166
+  },
+  {
+   "w": "is",
+   "s": 33.246,
+   "e": 33.326
+  },
+  {
+   "w": "the",
+   "s": 33.406,
+   "e": 33.486
+  },
+  {
+   "w": "current",
+   "s": 33.566,
+   "e": 33.886
+  },
+  {
+   "w": "contents,",
+   "s": 33.966,
+   "e": 34.926
+  },
+  {
+   "w": "a",
+   "s": 35.006,
+   "e": 35.086
+  },
+  {
+   "w": "sequence",
+   "s": 35.326,
+   "e": 35.566
+  },
+  {
+   "w": "of",
+   "s": 35.646,
+   "e": 35.726
+  },
+  {
+   "w": "u-thirty-twos.",
+   "s": 35.806,
+   "e": 37.406
+  },
+  {
+   "w": "The",
+   "s": 37.486,
+   "e": 37.566
+  },
+  {
+   "w": "contents",
+   "s": 37.766,
+   "e": 37.966
+  },
+  {
+   "w": "at",
+   "s": 38.046,
+   "e": 38.126
+  },
+  {
+   "w": "the",
+   "s": 38.206,
+   "e": 38.286
+  },
+  {
+   "w": "end",
+   "s": 38.366,
+   "e": 38.766
+  },
+  {
+   "w": "are",
+   "s": 38.846,
+   "e": 38.926
+  },
+  {
+   "w": "the",
+   "s": 39.006,
+   "e": 39.086
+  },
+  {
+   "w": "view",
+   "s": 39.206,
+   "e": 39.326
+  },
+  {
+   "w": "of",
+   "s": 39.406,
+   "e": 39.486
+  },
+  {
+   "w": "the",
+   "s": 39.566,
+   "e": 39.646
+  },
+  {
+   "w": "final",
+   "s": 39.726,
+   "e": 40.046
+  },
+  {
+   "w": "value",
+   "s": 40.126,
+   "e": 40.446
+  },
+  {
+   "w": "of",
+   "s": 40.526,
+   "e": 40.606
+  },
+  {
+   "w": "v.",
+   "s": 40.686,
+   "e": 41.806
+  },
+  {
+   "w": "vec's",
+   "s": 41.926,
+   "e": 42.206
+  },
+  {
+   "w": "own",
+   "s": 42.286,
+   "e": 42.526
+  },
+  {
+   "w": "push",
+   "s": 42.726,
+   "e": 42.926
+  },
+  {
+   "w": "uses",
+   "s": 43.006,
+   "e": 43.326
+  },
+  {
+   "w": "both:",
+   "s": 43.406,
+   "e": 44.179
+  },
+  {
+   "w": "the",
+   "s": 44.233,
+   "e": 44.286
+  },
+  {
+   "w": "view",
+   "s": 44.406,
+   "e": 44.526
+  },
+  {
+   "w": "of",
+   "s": 44.566,
+   "e": 44.606
+  },
+  {
+   "w": "the",
+   "s": 44.686,
+   "e": 44.766
+  },
+  {
+   "w": "final",
+   "s": 44.846,
+   "e": 45.166
+  },
+  {
+   "w": "value",
+   "s": 45.246,
+   "e": 45.646
+  },
+  {
+   "w": "is",
+   "s": 45.726,
+   "e": 45.806
+  },
+  {
+   "w": "the",
+   "s": 45.886,
+   "e": 45.966
+  },
+  {
+   "w": "current",
+   "s": 46.046,
+   "e": 46.366
+  },
+  {
+   "w": "view,",
+   "s": 46.646,
+   "e": 46.979
+  },
+  {
+   "w": "with",
+   "s": 47.033,
+   "e": 47.086
+  },
+  {
+   "w": "one",
+   "s": 47.166,
+   "e": 47.326
+  },
+  {
+   "w": "element",
+   "s": 47.406,
+   "e": 47.806
+  },
+  {
+   "w": "added",
+   "s": 47.886,
+   "e": 48.046
+  },
+  {
+   "w": "at",
+   "s": 48.126,
+   "e": 48.206
+  },
+  {
+   "w": "the",
+   "s": 48.286,
+   "e": 48.366
+  },
+  {
+   "w": "end.",
+   "s": 48.446,
+   "e": 49.166
+  }
+ ]
+}

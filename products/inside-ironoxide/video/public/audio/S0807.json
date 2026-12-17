@@ -1,0 +1,879 @@
+{
+ "id": "S0807",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "236e4bec45fae7c2",
+ "duration": 64.16,
+ "cues": {
+  "pack": 8.16,
+  "lock": 18.72,
+  "now": 22.88,
+  "raise": 24.8,
+  "sr": 29.12,
+  "dma": 35.12,
+  "ret": 42.96,
+  "panic": 45.36,
+  "data": 49.12
+ },
+ "gaps": [],
+ "text": "Task code reaches the kernel in exactly one way: the Partition interface, the library a Task body is written against. Each operation packs a request word and issues a supervisor call, which the kernel checks before acting. Then it turns the kernel's reply into a typed result. Lock and unlock a Resource the Task is declared to access. Read the current instant. Raise a Signal it is declared to raise, releasing another Task. Send to, or receive from, an Endpoint role it owns; the kernel copies the message. Ask for a direct-memory transfer, or a register write, on a channel of its Partition; the kernel validates the buffer first. Return, which ends the Job. And a panic is reported as a fault of its Partition. Its inputs are the typed handles generated for the Partition. It keeps nothing in the kernel. And what goes out is a request word, with up to three arguments in registers. For a message, that is the address of a buffer in the Partition's own RAM.",
+ "script": "Task code reaches the kernel in exactly one way: the Partition interface, the library a Task body is written against. Each operation packs a request word and issues a supervisor call, which the kernel checks before acting. Then it turns the kernel's reply into a typed result. Lock and unlock a Resource the Task is declared to access. Read the current instant. Raise a Signal it is declared to raise, releasing another Task. Send to, or receive from, an Endpoint role it owns; the kernel copies the message. Ask for a direct-memory transfer, or a register write, on a channel of its Partition; the kernel validates the buffer first. Return, which ends the Job. And a panic is reported as a fault of its Partition. Its inputs are the typed handles generated for the Partition. It keeps nothing in the kernel. And what goes out is a request word, with up to three arguments in registers. For a message, that is the address of a buffer in the Partition's own RAM.",
+ "words": [
+  {
+   "w": "Task",
+   "s": 0,
+   "e": 0.32
+  },
+  {
+   "w": "code",
+   "s": 0.4,
+   "e": 0.64
+  },
+  {
+   "w": "reaches",
+   "s": 0.72,
+   "e": 1.04
+  },
+  {
+   "w": "the",
+   "s": 1.12,
+   "e": 1.2
+  },
+  {
+   "w": "kernel",
+   "s": 1.28,
+   "e": 1.6
+  },
+  {
+   "w": "in",
+   "s": 1.68,
+   "e": 1.76
+  },
+  {
+   "w": "exactly",
+   "s": 1.84,
+   "e": 2.32
+  },
+  {
+   "w": "one",
+   "s": 2.56,
+   "e": 2.72
+  },
+  {
+   "w": "way:",
+   "s": 2.8,
+   "e": 3.6
+  },
+  {
+   "w": "the",
+   "s": 3.64,
+   "e": 3.68
+  },
+  {
+   "w": "Partition",
+   "s": 3.76,
+   "e": 4.32
+  },
+  {
+   "w": "interface,",
+   "s": 4.4,
+   "e": 5.28
+  },
+  {
+   "w": "the",
+   "s": 5.36,
+   "e": 5.4
+  },
+  {
+   "w": "library",
+   "s": 5.44,
+   "e": 5.92
+  },
+  {
+   "w": "a",
+   "s": 5.96,
+   "e": 6
+  },
+  {
+   "w": "Task",
+   "s": 6.08,
+   "e": 6.4
+  },
+  {
+   "w": "body",
+   "s": 6.56,
+   "e": 6.72
+  },
+  {
+   "w": "is",
+   "s": 6.8,
+   "e": 6.88
+  },
+  {
+   "w": "written",
+   "s": 7,
+   "e": 7.12
+  },
+  {
+   "w": "against.",
+   "s": 7.2,
+   "e": 7.92
+  },
+  {
+   "w": "Each",
+   "s": 8.16,
+   "e": 8.4
+  },
+  {
+   "w": "operation",
+   "s": 8.72,
+   "e": 9.04
+  },
+  {
+   "w": "packs",
+   "s": 9.12,
+   "e": 9.36
+  },
+  {
+   "w": "a",
+   "s": 9.4,
+   "e": 9.44
+  },
+  {
+   "w": "request",
+   "s": 9.52,
+   "e": 9.92
+  },
+  {
+   "w": "word",
+   "s": 10,
+   "e": 10.32
+  },
+  {
+   "w": "and",
+   "s": 10.48,
+   "e": 10.64
+  },
+  {
+   "w": "issues",
+   "s": 10.84,
+   "e": 11.04
+  },
+  {
+   "w": "a",
+   "s": 11.08,
+   "e": 11.12
+  },
+  {
+   "w": "supervisor",
+   "s": 11.2,
+   "e": 11.76
+  },
+  {
+   "w": "call,",
+   "s": 11.84,
+   "e": 12.32
+  },
+  {
+   "w": "which",
+   "s": 12.4,
+   "e": 12.48
+  },
+  {
+   "w": "the",
+   "s": 12.56,
+   "e": 12.64
+  },
+  {
+   "w": "kernel",
+   "s": 12.72,
+   "e": 13.04
+  },
+  {
+   "w": "checks",
+   "s": 13.12,
+   "e": 13.44
+  },
+  {
+   "w": "before",
+   "s": 13.52,
+   "e": 13.84
+  },
+  {
+   "w": "acting.",
+   "s": 13.92,
+   "e": 14.56
+  },
+  {
+   "w": "Then",
+   "s": 14.8,
+   "e": 15.12
+  },
+  {
+   "w": "it",
+   "s": 15.28,
+   "e": 15.36
+  },
+  {
+   "w": "turns",
+   "s": 15.44,
+   "e": 15.72
+  },
+  {
+   "w": "the",
+   "s": 15.76,
+   "e": 15.8
+  },
+  {
+   "w": "kernel's",
+   "s": 15.84,
+   "e": 16.16
+  },
+  {
+   "w": "reply",
+   "s": 16.24,
+   "e": 16.8
+  },
+  {
+   "w": "into",
+   "s": 16.88,
+   "e": 17.04
+  },
+  {
+   "w": "a",
+   "s": 17.12,
+   "e": 17.2
+  },
+  {
+   "w": "typed",
+   "s": 17.28,
+   "e": 17.52
+  },
+  {
+   "w": "result.",
+   "s": 17.6,
+   "e": 18.08
+  },
+  {
+   "w": "Lock",
+   "s": 18.72,
+   "e": 19.04
+  },
+  {
+   "w": "and",
+   "s": 19.12,
+   "e": 19.28
+  },
+  {
+   "w": "unlock",
+   "s": 19.36,
+   "e": 19.84
+  },
+  {
+   "w": "a",
+   "s": 19.88,
+   "e": 19.92
+  },
+  {
+   "w": "Resource",
+   "s": 20,
+   "e": 20.48
+  },
+  {
+   "w": "the",
+   "s": 20.56,
+   "e": 20.64
+  },
+  {
+   "w": "Task",
+   "s": 20.72,
+   "e": 20.96
+  },
+  {
+   "w": "is",
+   "s": 21.04,
+   "e": 21.12
+  },
+  {
+   "w": "declared",
+   "s": 21.2,
+   "e": 21.52
+  },
+  {
+   "w": "to",
+   "s": 21.6,
+   "e": 21.68
+  },
+  {
+   "w": "access.",
+   "s": 21.76,
+   "e": 22.32
+  },
+  {
+   "w": "Read",
+   "s": 22.88,
+   "e": 23.12
+  },
+  {
+   "w": "the",
+   "s": 23.2,
+   "e": 23.28
+  },
+  {
+   "w": "current",
+   "s": 23.36,
+   "e": 23.6
+  },
+  {
+   "w": "instant.",
+   "s": 23.76,
+   "e": 24.52
+  },
+  {
+   "w": "Raise",
+   "s": 24.8,
+   "e": 25.04
+  },
+  {
+   "w": "a",
+   "s": 25.08,
+   "e": 25.12
+  },
+  {
+   "w": "Signal",
+   "s": 25.2,
+   "e": 25.6
+  },
+  {
+   "w": "it",
+   "s": 25.68,
+   "e": 25.76
+  },
+  {
+   "w": "is",
+   "s": 25.84,
+   "e": 25.92
+  },
+  {
+   "w": "declared",
+   "s": 26.04,
+   "e": 26.32
+  },
+  {
+   "w": "to",
+   "s": 26.4,
+   "e": 26.44
+  },
+  {
+   "w": "raise,",
+   "s": 26.48,
+   "e": 27.12
+  },
+  {
+   "w": "releasing",
+   "s": 27.2,
+   "e": 27.6
+  },
+  {
+   "w": "another",
+   "s": 27.68,
+   "e": 28
+  },
+  {
+   "w": "Task.",
+   "s": 28.08,
+   "e": 28.56
+  },
+  {
+   "w": "Send",
+   "s": 29.12,
+   "e": 29.36
+  },
+  {
+   "w": "to,",
+   "s": 29.44,
+   "e": 29.92
+  },
+  {
+   "w": "or",
+   "s": 30,
+   "e": 30.08
+  },
+  {
+   "w": "receive",
+   "s": 30.32,
+   "e": 30.56
+  },
+  {
+   "w": "from,",
+   "s": 30.64,
+   "e": 31.12
+  },
+  {
+   "w": "an",
+   "s": 31.2,
+   "e": 31.28
+  },
+  {
+   "w": "Endpoint",
+   "s": 31.36,
+   "e": 31.84
+  },
+  {
+   "w": "role",
+   "s": 31.92,
+   "e": 32.16
+  },
+  {
+   "w": "it",
+   "s": 32.24,
+   "e": 32.32
+  },
+  {
+   "w": "owns;",
+   "s": 32.52,
+   "e": 33.04
+  },
+  {
+   "w": "the",
+   "s": 33.08,
+   "e": 33.12
+  },
+  {
+   "w": "kernel",
+   "s": 33.2,
+   "e": 33.52
+  },
+  {
+   "w": "copies",
+   "s": 33.68,
+   "e": 34
+  },
+  {
+   "w": "the",
+   "s": 34.04,
+   "e": 34.08
+  },
+  {
+   "w": "message.",
+   "s": 34.16,
+   "e": 34.64
+  },
+  {
+   "w": "Ask",
+   "s": 35.12,
+   "e": 35.44
+  },
+  {
+   "w": "for",
+   "s": 35.48,
+   "e": 35.52
+  },
+  {
+   "w": "a",
+   "s": 35.6,
+   "e": 35.64
+  },
+  {
+   "w": "direct-memory",
+   "s": 35.68,
+   "e": 36.4
+  },
+  {
+   "w": "transfer,",
+   "s": 36.56,
+   "e": 37.2
+  },
+  {
+   "w": "or",
+   "s": 37.28,
+   "e": 37.36
+  },
+  {
+   "w": "a",
+   "s": 37.44,
+   "e": 37.48
+  },
+  {
+   "w": "register",
+   "s": 37.52,
+   "e": 37.92
+  },
+  {
+   "w": "write,",
+   "s": 38,
+   "e": 38.48
+  },
+  {
+   "w": "on",
+   "s": 38.52,
+   "e": 38.56
+  },
+  {
+   "w": "a",
+   "s": 38.64,
+   "e": 38.68
+  },
+  {
+   "w": "channel",
+   "s": 38.72,
+   "e": 39.04
+  },
+  {
+   "w": "of",
+   "s": 39.08,
+   "e": 39.12
+  },
+  {
+   "w": "its",
+   "s": 39.2,
+   "e": 39.28
+  },
+  {
+   "w": "Partition;",
+   "s": 39.36,
+   "e": 40.32
+  },
+  {
+   "w": "the",
+   "s": 40.36,
+   "e": 40.4
+  },
+  {
+   "w": "kernel",
+   "s": 40.48,
+   "e": 40.8
+  },
+  {
+   "w": "validates",
+   "s": 40.96,
+   "e": 41.44
+  },
+  {
+   "w": "the",
+   "s": 41.48,
+   "e": 41.52
+  },
+  {
+   "w": "buffer",
+   "s": 41.6,
+   "e": 41.84
+  },
+  {
+   "w": "first.",
+   "s": 41.92,
+   "e": 42.4
+  },
+  {
+   "w": "Return,",
+   "s": 42.96,
+   "e": 43.76
+  },
+  {
+   "w": "which",
+   "s": 43.88,
+   "e": 44
+  },
+  {
+   "w": "ends",
+   "s": 44.08,
+   "e": 44.32
+  },
+  {
+   "w": "the",
+   "s": 44.4,
+   "e": 44.44
+  },
+  {
+   "w": "Job.",
+   "s": 44.48,
+   "e": 44.88
+  },
+  {
+   "w": "And",
+   "s": 45.36,
+   "e": 45.6
+  },
+  {
+   "w": "a",
+   "s": 45.76,
+   "e": 45.84
+  },
+  {
+   "w": "panic",
+   "s": 45.92,
+   "e": 46.32
+  },
+  {
+   "w": "is",
+   "s": 46.4,
+   "e": 46.48
+  },
+  {
+   "w": "reported",
+   "s": 46.56,
+   "e": 47.04
+  },
+  {
+   "w": "as",
+   "s": 47.08,
+   "e": 47.12
+  },
+  {
+   "w": "a",
+   "s": 47.2,
+   "e": 47.28
+  },
+  {
+   "w": "fault",
+   "s": 47.36,
+   "e": 47.6
+  },
+  {
+   "w": "of",
+   "s": 47.68,
+   "e": 47.76
+  },
+  {
+   "w": "its",
+   "s": 47.84,
+   "e": 47.92
+  },
+  {
+   "w": "Partition.",
+   "s": 48,
+   "e": 48.56
+  },
+  {
+   "w": "Its",
+   "s": 49.12,
+   "e": 49.28
+  },
+  {
+   "w": "inputs",
+   "s": 49.36,
+   "e": 49.84
+  },
+  {
+   "w": "are",
+   "s": 49.92,
+   "e": 50
+  },
+  {
+   "w": "the",
+   "s": 50.08,
+   "e": 50.16
+  },
+  {
+   "w": "typed",
+   "s": 50.32,
+   "e": 50.48
+  },
+  {
+   "w": "handles",
+   "s": 50.56,
+   "e": 50.96
+  },
+  {
+   "w": "generated",
+   "s": 51.04,
+   "e": 51.6
+  },
+  {
+   "w": "for",
+   "s": 51.64,
+   "e": 51.68
+  },
+  {
+   "w": "the",
+   "s": 51.76,
+   "e": 51.8
+  },
+  {
+   "w": "Partition.",
+   "s": 51.84,
+   "e": 52.48
+  },
+  {
+   "w": "It",
+   "s": 52.8,
+   "e": 52.88
+  },
+  {
+   "w": "keeps",
+   "s": 52.96,
+   "e": 53.2
+  },
+  {
+   "w": "nothing",
+   "s": 53.28,
+   "e": 53.68
+  },
+  {
+   "w": "in",
+   "s": 53.72,
+   "e": 53.76
+  },
+  {
+   "w": "the",
+   "s": 53.84,
+   "e": 53.88
+  },
+  {
+   "w": "kernel.",
+   "s": 53.92,
+   "e": 54.56
+  },
+  {
+   "w": "And",
+   "s": 54.8,
+   "e": 54.88
+  },
+  {
+   "w": "what",
+   "s": 54.96,
+   "e": 55.04
+  },
+  {
+   "w": "goes",
+   "s": 55.12,
+   "e": 55.28
+  },
+  {
+   "w": "out",
+   "s": 55.36,
+   "e": 55.68
+  },
+  {
+   "w": "is",
+   "s": 55.84,
+   "e": 55.92
+  },
+  {
+   "w": "a",
+   "s": 56,
+   "e": 56.04
+  },
+  {
+   "w": "request",
+   "s": 56.08,
+   "e": 56.48
+  },
+  {
+   "w": "word,",
+   "s": 56.56,
+   "e": 57.04
+  },
+  {
+   "w": "with",
+   "s": 57.12,
+   "e": 57.2
+  },
+  {
+   "w": "up",
+   "s": 57.28,
+   "e": 57.36
+  },
+  {
+   "w": "to",
+   "s": 57.44,
+   "e": 57.52
+  },
+  {
+   "w": "three",
+   "s": 57.6,
+   "e": 57.76
+  },
+  {
+   "w": "arguments",
+   "s": 57.84,
+   "e": 58.4
+  },
+  {
+   "w": "in",
+   "s": 58.48,
+   "e": 58.56
+  },
+  {
+   "w": "registers.",
+   "s": 58.88,
+   "e": 59.4
+  },
+  {
+   "w": "For",
+   "s": 59.6,
+   "e": 59.68
+  },
+  {
+   "w": "a",
+   "s": 59.76,
+   "e": 59.8
+  },
+  {
+   "w": "message,",
+   "s": 59.84,
+   "e": 60.56
+  },
+  {
+   "w": "that",
+   "s": 60.64,
+   "e": 60.8
+  },
+  {
+   "w": "is",
+   "s": 60.88,
+   "e": 60.96
+  },
+  {
+   "w": "the",
+   "s": 61.12,
+   "e": 61.2
+  },
+  {
+   "w": "address",
+   "s": 61.44,
+   "e": 61.68
+  },
+  {
+   "w": "of",
+   "s": 61.72,
+   "e": 61.76
+  },
+  {
+   "w": "a",
+   "s": 61.84,
+   "e": 61.88
+  },
+  {
+   "w": "buffer",
+   "s": 61.92,
+   "e": 62.32
+  },
+  {
+   "w": "in",
+   "s": 62.36,
+   "e": 62.4
+  },
+  {
+   "w": "the",
+   "s": 62.48,
+   "e": 62.52
+  },
+  {
+   "w": "Partition's",
+   "s": 62.56,
+   "e": 63.28
+  },
+  {
+   "w": "own",
+   "s": 63.4,
+   "e": 63.52
+  },
+  {
+   "w": "RAM.",
+   "s": 63.6,
+   "e": 64.16
+  }
+ ]
+}

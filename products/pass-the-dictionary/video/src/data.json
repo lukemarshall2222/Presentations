@@ -1,0 +1,303 @@
+{
+ "check": "62 passed, 0 failed",
+ "type": {
+  "square": "Num a => a -> a",
+  "squares": "Num a, Num b, Num c => (a,b,c) -> (a,b,c)",
+  "member": "Eq a => [a] -> a -> Bool",
+  "memsq": "Eq a, Num a => [a] -> a -> Bool",
+  "memsqSub": "Num a => [a] -> a -> Bool",
+  "setEq": "Eq a => Set a -> Set a -> Bool",
+  "length": "[a] -> Int"
+ },
+ "def": {
+  "square": "square' numDa x = mul numDa x x",
+  "squares": "squares' (numDa, numDb, numDc) (x, y, z) = (square' numDa x, square' numDb y, square' numDc z)",
+  "member": [
+   "member' eqDa [] y = False",
+   "member' eqDa (x:xs) y = eq eqDa x y \\/ member' eqDa xs y"
+  ]
+ },
+ "term": {
+  "3*3": {
+   "type": "Int",
+   "tr": "mul numDInt 3 3"
+  },
+  "3.14*3.14": {
+   "type": "Float",
+   "tr": "mul numDFloat 3.14 3.14"
+  },
+  "square 3": {
+   "type": "Int",
+   "tr": "square' numDInt 3"
+  },
+  "square 3.14": {
+   "type": "Float",
+   "tr": "square' numDFloat 3.14"
+  },
+  "squares (1, 2, 3.14)": {
+   "type": "(Int,Int,Float)",
+   "tr": "squares' (numDInt, numDInt, numDFloat) (1, 2, 3.14)"
+  },
+  "x+y": {
+   "type": "Int",
+   "tr": "add numDInt x y"
+  },
+  "member [1,2,3] 2": {
+   "type": "Bool",
+   "tr": "member' eqDInt [1,2,3] 2"
+  },
+  "member \"Haskell\" 'k'": {
+   "type": "Bool",
+   "tr": "member' eqDChar \"Haskell\" 'k'"
+  },
+  "3*4 == 12": {
+   "type": "Bool",
+   "tr": "eq eqDInt (mul numDInt 3 4) 12"
+  },
+  "\"hello\" == \"goodbye\"": {
+   "type": "Bool",
+   "tr": "eq (eqDList eqDChar) \"hello\" \"goodbye\""
+  },
+  "[[1,2,3],[4,5,6]] == []": {
+   "type": "Bool",
+   "tr": "eq (eqDList (eqDList eqDInt)) [[1,2,3],[4,5,6]] []"
+  },
+  "member [\"Haskell\",\"Alonzo\"] \"Moses\"": {
+   "type": "Bool",
+   "tr": "member' (eqDList eqDChar) [\"Haskell\",\"Alonzo\"] \"Moses\""
+  },
+  "(1,'a') == (2,'b')": {
+   "type": "Bool",
+   "tr": "eq (eqDPair (eqDInt, eqDChar)) (1,'a') (2,'b')"
+  },
+  "setOfSets": {
+   "dict": "eq (eqDSet (eqDSet eqDInt))"
+  },
+  "mono square 3": {
+   "type": "Int",
+   "tr": "square 3"
+  }
+ },
+ "error": {
+  "square 'x'": "no instance Num Char",
+  "square == square": "no instance Eq a -> a",
+  "one * one": "ambiguous: Num a unresolved",
+  "mono square 3.14": "cannot unify Int with Float"
+ },
+ "instances": {
+  "Num": [
+   "Int",
+   "Float"
+  ],
+  "Eq": [
+   "Int",
+   "Char"
+  ]
+ },
+ "method": {
+  "+@Int": "Int -> Int -> Int",
+  "*@Int": "Int -> Int -> Int",
+  "negate@Int": "Int -> Int",
+  "+@Float": "Float -> Float -> Float",
+  "*@Float": "Float -> Float -> Float",
+  "negate@Float": "Float -> Float",
+  "==@Char": "Char -> Char -> Bool",
+  "==@Int": "Int -> Int -> Bool",
+  "*@a": "a -> a -> a",
+  "negate@a": "a -> a"
+ },
+ "resolve": {
+  "[Char]": {
+   "ask": "Eq [Char]",
+   "dict": "eqDList",
+   "sub": [
+    {
+     "ask": "Eq Char",
+     "dict": "eqDChar",
+     "sub": []
+    }
+   ]
+  },
+  "[[Int]]": {
+   "ask": "Eq [[Int]]",
+   "dict": "eqDList",
+   "sub": [
+    {
+     "ask": "Eq [Int]",
+     "dict": "eqDList",
+     "sub": [
+      {
+       "ask": "Eq Int",
+       "dict": "eqDInt",
+       "sub": []
+      }
+     ]
+    }
+   ]
+  },
+  "(Int,Char)": {
+   "ask": "Eq (Int,Char)",
+   "dict": "eqDPair",
+   "sub": [
+    {
+     "ask": "Eq Int",
+     "dict": "eqDInt",
+     "sub": []
+    },
+    {
+     "ask": "Eq Char",
+     "dict": "eqDChar",
+     "sub": []
+    }
+   ]
+  }
+ },
+ "versions": [
+  [
+   "Int",
+   "Int",
+   "Int"
+  ],
+  [
+   "Int",
+   "Int",
+   "Float"
+  ],
+  [
+   "Int",
+   "Float",
+   "Int"
+  ],
+  [
+   "Int",
+   "Float",
+   "Float"
+  ],
+  [
+   "Float",
+   "Int",
+   "Int"
+  ],
+  [
+   "Float",
+   "Int",
+   "Float"
+  ],
+  [
+   "Float",
+   "Float",
+   "Int"
+  ],
+  [
+   "Float",
+   "Float",
+   "Float"
+  ]
+ ],
+ "versions4": 16,
+ "admits": [
+  {
+   "t": "Int",
+   "ok": true
+  },
+  {
+   "t": "Char",
+   "ok": true
+  },
+  {
+   "t": "[Int]",
+   "ok": true
+  },
+  {
+   "t": "(Int,Char)",
+   "ok": true
+  },
+  {
+   "t": "Int -> Int",
+   "ok": false
+  },
+  {
+   "t": "Set Int",
+   "ok": false
+  }
+ ],
+ "value": {
+  "3*3": 9,
+  "3.14*3.14": 9.8596,
+  "square 3": 9,
+  "square 3.14": 9.8596,
+  "squares (1, 2, 3.14)": [
+   1,
+   4,
+   9.8596
+  ],
+  "squares types": [
+   "int",
+   "int",
+   "float"
+  ],
+  "3*4 == 12": true,
+  "member [1,2,3] 2": true,
+  "member \"Haskell\" 'k'": true,
+  "\"hello\" == \"goodbye\"": false,
+  "[[1,2,3],[4,5,6]] == []": false,
+  "member [\"Haskell\",\"Alonzo\"] \"Moses\"": false,
+  "(1,'a') == (2,'b')": false,
+  "list [1,2] == [2,1,1]": false,
+  "set [1,2] == [2,1,1]": true,
+  "setOfSets": true,
+  "rep [1,2] == [2,1]": false,
+  "set [1,2] == [2,1]": true,
+  "length [1,2,3]": 3,
+  "length [1.5,2.5]": 2,
+  "list pairs": [
+   [
+    1,
+    2,
+    false
+   ],
+   [
+    2,
+    1,
+    false
+   ]
+  ],
+  "set matches": {
+   "ab": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "ba": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  "formal pair": false
+ },
+ "principal": {
+  "IntVsChar": "cannot unify Int with Char",
+  "EqInt": "Int -> Int -> Bool",
+  "EqChar": "Char -> Char -> Bool",
+  "coversInt": true
+ },
+ "memberAt": {
+  "Int": "[Int] -> Int -> Bool",
+  "Char": "[Char] -> Char -> Bool"
+ }
+}

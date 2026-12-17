@@ -1,0 +1,626 @@
+{
+ "id": "S0201",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "06dd30e6ccdee7d5",
+ "duration": 49.84,
+ "cues": {
+  "class": 0,
+  "reads": 7.04,
+  "inst": 16.56,
+  "verify": 26.64,
+  "float": 38.48,
+  "naming": 43.44
+ },
+ "gaps": [],
+ "text": "To overload plus, times and negate on Int and Float, declare a type class, Num. It reads: a type a belongs to class Num if there are functions named plus, times and negate, of these types, defined on it. Then come instance declarations. Instance Num Int binds plus to add Int, times to mul Int, and negate to neg Int. The instance justifies its claim with bindings, and the type checker verifies them: at Int, the class's times has type Int to Int to Int, so mul Int must have that type. Float gets the same, with add Float, mul Float and neg Float. Classes and type constructors start with a capital letter; type variables, like a, with a small one.",
+ "script": "To overload plus, times and negate on Int and Float, declare a type class, Num. It reads: a type a belongs to class Num if there are functions named plus, times and negate, of these types, defined on it. Then come instance declarations. Instance Num Int binds plus to add Int, times to mul Int, and negate to neg Int. The instance justifies its claim with bindings, and the type checker verifies them: at Int, the class's times has type Int to Int to Int, so mul Int must have that type. Float gets the same, with add Float, mul Float and neg Float. Classes and type constructors start with a capital letter; type variables, like a, with a small one.",
+ "words": [
+  {
+   "w": "To",
+   "s": 0,
+   "e": 0.16
+  },
+  {
+   "w": "overload",
+   "s": 0.24,
+   "e": 0.72
+  },
+  {
+   "w": "plus,",
+   "s": 0.8,
+   "e": 1.52
+  },
+  {
+   "w": "times",
+   "s": 1.76,
+   "e": 2
+  },
+  {
+   "w": "and",
+   "s": 2.08,
+   "e": 2.24
+  },
+  {
+   "w": "negate",
+   "s": 2.36,
+   "e": 2.72
+  },
+  {
+   "w": "on",
+   "s": 2.88,
+   "e": 3.04
+  },
+  {
+   "w": "Int",
+   "s": 3.2,
+   "e": 3.52
+  },
+  {
+   "w": "and",
+   "s": 3.6,
+   "e": 3.68
+  },
+  {
+   "w": "Float,",
+   "s": 3.84,
+   "e": 4.56
+  },
+  {
+   "w": "declare",
+   "s": 4.64,
+   "e": 4.96
+  },
+  {
+   "w": "a",
+   "s": 5.04,
+   "e": 5.08
+  },
+  {
+   "w": "type",
+   "s": 5.12,
+   "e": 5.36
+  },
+  {
+   "w": "class,",
+   "s": 5.44,
+   "e": 6.08
+  },
+  {
+   "w": "Num.",
+   "s": 6.16,
+   "e": 6.56
+  },
+  {
+   "w": "It",
+   "s": 7.04,
+   "e": 7.12
+  },
+  {
+   "w": "reads:",
+   "s": 7.2,
+   "e": 7.68
+  },
+  {
+   "w": "a",
+   "s": 8.08,
+   "e": 8.12
+  },
+  {
+   "w": "type",
+   "s": 8.16,
+   "e": 8.48
+  },
+  {
+   "w": "a",
+   "s": 8.64,
+   "e": 8.96
+  },
+  {
+   "w": "belongs",
+   "s": 9.12,
+   "e": 9.52
+  },
+  {
+   "w": "to",
+   "s": 9.56,
+   "e": 9.6
+  },
+  {
+   "w": "class",
+   "s": 9.68,
+   "e": 10
+  },
+  {
+   "w": "Num",
+   "s": 10.16,
+   "e": 10.48
+  },
+  {
+   "w": "if",
+   "s": 10.72,
+   "e": 10.8
+  },
+  {
+   "w": "there",
+   "s": 10.88,
+   "e": 10.96
+  },
+  {
+   "w": "are",
+   "s": 11.04,
+   "e": 11.12
+  },
+  {
+   "w": "functions",
+   "s": 11.2,
+   "e": 11.68
+  },
+  {
+   "w": "named",
+   "s": 11.84,
+   "e": 12
+  },
+  {
+   "w": "plus,",
+   "s": 12.16,
+   "e": 12.68
+  },
+  {
+   "w": "times",
+   "s": 12.8,
+   "e": 13.28
+  },
+  {
+   "w": "and",
+   "s": 13.36,
+   "e": 13.44
+  },
+  {
+   "w": "negate,",
+   "s": 13.52,
+   "e": 14.16
+  },
+  {
+   "w": "of",
+   "s": 14.24,
+   "e": 14.32
+  },
+  {
+   "w": "these",
+   "s": 14.4,
+   "e": 14.56
+  },
+  {
+   "w": "types,",
+   "s": 14.64,
+   "e": 15.2
+  },
+  {
+   "w": "defined",
+   "s": 15.44,
+   "e": 15.68
+  },
+  {
+   "w": "on",
+   "s": 15.72,
+   "e": 15.76
+  },
+  {
+   "w": "it.",
+   "s": 15.84,
+   "e": 16
+  },
+  {
+   "w": "Then",
+   "s": 16.56,
+   "e": 16.72
+  },
+  {
+   "w": "come",
+   "s": 16.8,
+   "e": 17.04
+  },
+  {
+   "w": "instance",
+   "s": 17.12,
+   "e": 17.52
+  },
+  {
+   "w": "declarations.",
+   "s": 17.6,
+   "e": 18.48
+  },
+  {
+   "w": "Instance",
+   "s": 18.96,
+   "e": 19.52
+  },
+  {
+   "w": "Num",
+   "s": 19.68,
+   "e": 19.92
+  },
+  {
+   "w": "Int",
+   "s": 20.08,
+   "e": 20.32
+  },
+  {
+   "w": "binds",
+   "s": 20.56,
+   "e": 20.96
+  },
+  {
+   "w": "plus",
+   "s": 21.04,
+   "e": 21.44
+  },
+  {
+   "w": "to",
+   "s": 21.52,
+   "e": 21.68
+  },
+  {
+   "w": "add",
+   "s": 21.84,
+   "e": 22.08
+  },
+  {
+   "w": "Int,",
+   "s": 22.16,
+   "e": 22.48
+  },
+  {
+   "w": "times",
+   "s": 22.8,
+   "e": 23.28
+  },
+  {
+   "w": "to",
+   "s": 23.36,
+   "e": 23.44
+  },
+  {
+   "w": "mul",
+   "s": 23.52,
+   "e": 23.76
+  },
+  {
+   "w": "Int,",
+   "s": 23.84,
+   "e": 24.4
+  },
+  {
+   "w": "and",
+   "s": 24.48,
+   "e": 24.56
+  },
+  {
+   "w": "negate",
+   "s": 24.64,
+   "e": 25.12
+  },
+  {
+   "w": "to",
+   "s": 25.28,
+   "e": 25.36
+  },
+  {
+   "w": "neg",
+   "s": 25.44,
+   "e": 25.68
+  },
+  {
+   "w": "Int.",
+   "s": 25.76,
+   "e": 26.36
+  },
+  {
+   "w": "The",
+   "s": 26.64,
+   "e": 26.68
+  },
+  {
+   "w": "instance",
+   "s": 26.72,
+   "e": 27.2
+  },
+  {
+   "w": "justifies",
+   "s": 27.28,
+   "e": 27.84
+  },
+  {
+   "w": "its",
+   "s": 27.92,
+   "e": 28
+  },
+  {
+   "w": "claim",
+   "s": 28.08,
+   "e": 28.32
+  },
+  {
+   "w": "with",
+   "s": 28.4,
+   "e": 28.48
+  },
+  {
+   "w": "bindings,",
+   "s": 28.56,
+   "e": 29.36
+  },
+  {
+   "w": "and",
+   "s": 29.4,
+   "e": 29.44
+  },
+  {
+   "w": "the",
+   "s": 29.52,
+   "e": 29.56
+  },
+  {
+   "w": "type",
+   "s": 29.6,
+   "e": 29.84
+  },
+  {
+   "w": "checker",
+   "s": 29.92,
+   "e": 30.24
+  },
+  {
+   "w": "verifies",
+   "s": 30.32,
+   "e": 30.8
+  },
+  {
+   "w": "them:",
+   "s": 30.88,
+   "e": 31.52
+  },
+  {
+   "w": "at",
+   "s": 31.6,
+   "e": 31.76
+  },
+  {
+   "w": "Int,",
+   "s": 31.92,
+   "e": 32.4
+  },
+  {
+   "w": "the",
+   "s": 32.48,
+   "e": 32.52
+  },
+  {
+   "w": "class's",
+   "s": 32.56,
+   "e": 33.04
+  },
+  {
+   "w": "times",
+   "s": 33.28,
+   "e": 33.52
+  },
+  {
+   "w": "has",
+   "s": 33.6,
+   "e": 33.76
+  },
+  {
+   "w": "type",
+   "s": 33.84,
+   "e": 34.08
+  },
+  {
+   "w": "Int",
+   "s": 34.24,
+   "e": 34.48
+  },
+  {
+   "w": "to",
+   "s": 34.64,
+   "e": 34.72
+  },
+  {
+   "w": "Int",
+   "s": 34.8,
+   "e": 35.04
+  },
+  {
+   "w": "to",
+   "s": 35.12,
+   "e": 35.2
+  },
+  {
+   "w": "Int,",
+   "s": 35.28,
+   "e": 35.92
+  },
+  {
+   "w": "so",
+   "s": 36,
+   "e": 36.16
+  },
+  {
+   "w": "mul",
+   "s": 36.32,
+   "e": 36.56
+  },
+  {
+   "w": "Int",
+   "s": 36.64,
+   "e": 36.88
+  },
+  {
+   "w": "must",
+   "s": 37.04,
+   "e": 37.28
+  },
+  {
+   "w": "have",
+   "s": 37.36,
+   "e": 37.44
+  },
+  {
+   "w": "that",
+   "s": 37.52,
+   "e": 37.6
+  },
+  {
+   "w": "type.",
+   "s": 37.68,
+   "e": 38
+  },
+  {
+   "w": "Float",
+   "s": 38.48,
+   "e": 38.8
+  },
+  {
+   "w": "gets",
+   "s": 38.88,
+   "e": 39.04
+  },
+  {
+   "w": "the",
+   "s": 39.12,
+   "e": 39.2
+  },
+  {
+   "w": "same,",
+   "s": 39.28,
+   "e": 39.84
+  },
+  {
+   "w": "with",
+   "s": 39.96,
+   "e": 40.08
+  },
+  {
+   "w": "add",
+   "s": 40.24,
+   "e": 40.4
+  },
+  {
+   "w": "Float,",
+   "s": 40.48,
+   "e": 41.04
+  },
+  {
+   "w": "mul",
+   "s": 41.12,
+   "e": 41.36
+  },
+  {
+   "w": "Float",
+   "s": 41.44,
+   "e": 41.76
+  },
+  {
+   "w": "and",
+   "s": 42,
+   "e": 42.08
+  },
+  {
+   "w": "neg",
+   "s": 42.16,
+   "e": 42.4
+  },
+  {
+   "w": "Float.",
+   "s": 42.48,
+   "e": 43.12
+  },
+  {
+   "w": "Classes",
+   "s": 43.44,
+   "e": 43.84
+  },
+  {
+   "w": "and",
+   "s": 43.88,
+   "e": 43.92
+  },
+  {
+   "w": "type",
+   "s": 44.08,
+   "e": 44.24
+  },
+  {
+   "w": "constructors",
+   "s": 44.32,
+   "e": 44.96
+  },
+  {
+   "w": "start",
+   "s": 45.12,
+   "e": 45.28
+  },
+  {
+   "w": "with",
+   "s": 45.36,
+   "e": 45.44
+  },
+  {
+   "w": "a",
+   "s": 45.48,
+   "e": 45.52
+  },
+  {
+   "w": "capital",
+   "s": 45.6,
+   "e": 45.92
+  },
+  {
+   "w": "letter;",
+   "s": 46,
+   "e": 46.72
+  },
+  {
+   "w": "type",
+   "s": 46.8,
+   "e": 47.04
+  },
+  {
+   "w": "variables,",
+   "s": 47.36,
+   "e": 47.72
+  },
+  {
+   "w": "like",
+   "s": 47.76,
+   "e": 48
+  },
+  {
+   "w": "a,",
+   "s": 48.08,
+   "e": 48.4
+  },
+  {
+   "w": "with",
+   "s": 48.64,
+   "e": 48.72
+  },
+  {
+   "w": "a",
+   "s": 48.8,
+   "e": 48.88
+  },
+  {
+   "w": "small",
+   "s": 48.96,
+   "e": 49.2
+  },
+  {
+   "w": "one.",
+   "s": 49.28,
+   "e": 49.84
+  }
+ ]
+}

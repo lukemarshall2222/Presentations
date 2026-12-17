@@ -1,0 +1,559 @@
+{
+ "id": "S0201",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "267ff1a13b795141",
+ "duration": 36.96,
+ "cues": {
+  "kit": 0,
+  "rec": 2.08,
+  "res": 5.76,
+  "links": 7.2,
+  "saved": 8.24,
+  "params": 11,
+  "locals": 12,
+  "ctl": 13.12,
+  "caller": 14.44,
+  "acc": 18.32,
+  "encl": 22.04,
+  "ptrs": 27.92,
+  "fp": 31.52,
+  "top": 34.32
+ },
+ "gaps": [],
+ "text": "Next, the machinery. Every call gets an activation record. It holds a slot for the function's result, two links, saved state such as the return address, then the parameters and the locals. The control link points to the caller's record; it's how a return finds its way back. The access link points to the most recent record of the procedure that encloses this one in the program text; it's how the code reaches variables that aren't its own. And the run-time system keeps two pointers into the stack: the frame pointer, at the record that's running, and the stack top, where the next record will go.",
+ "script": "Next, the machinery. Every call gets an activation record. It holds a slot for the function's result, two links, saved state such as the return address, then the parameters and the locals. The control link points to the caller's record; it's how a return finds its way back. The access link points to the most recent record of the procedure that encloses this one in the program text; it's how the code reaches variables that aren't its own. And the run-time system keeps two pointers into the stack: the frame pointer, at the record that's running, and the stack top, where the next record will go.",
+ "words": [
+  {
+   "w": "Next,",
+   "s": 0,
+   "e": 0.64
+  },
+  {
+   "w": "the",
+   "s": 0.72,
+   "e": 0.76
+  },
+  {
+   "w": "machinery.",
+   "s": 0.8,
+   "e": 1.52
+  },
+  {
+   "w": "Every",
+   "s": 2.08,
+   "e": 2.32
+  },
+  {
+   "w": "call",
+   "s": 2.4,
+   "e": 2.64
+  },
+  {
+   "w": "gets",
+   "s": 2.72,
+   "e": 2.88
+  },
+  {
+   "w": "an",
+   "s": 2.96,
+   "e": 3.04
+  },
+  {
+   "w": "activation",
+   "s": 3.12,
+   "e": 3.76
+  },
+  {
+   "w": "record.",
+   "s": 3.84,
+   "e": 4.32
+  },
+  {
+   "w": "It",
+   "s": 4.72,
+   "e": 4.8
+  },
+  {
+   "w": "holds",
+   "s": 4.88,
+   "e": 5.12
+  },
+  {
+   "w": "a",
+   "s": 5.16,
+   "e": 5.2
+  },
+  {
+   "w": "slot",
+   "s": 5.28,
+   "e": 5.6
+  },
+  {
+   "w": "for",
+   "s": 5.64,
+   "e": 5.68
+  },
+  {
+   "w": "the",
+   "s": 5.76,
+   "e": 5.8
+  },
+  {
+   "w": "function's",
+   "s": 5.84,
+   "e": 6.32
+  },
+  {
+   "w": "result,",
+   "s": 6.56,
+   "e": 7.12
+  },
+  {
+   "w": "two",
+   "s": 7.2,
+   "e": 7.36
+  },
+  {
+   "w": "links,",
+   "s": 7.44,
+   "e": 7.84
+  },
+  {
+   "w": "saved",
+   "s": 8.24,
+   "e": 8.56
+  },
+  {
+   "w": "state",
+   "s": 8.64,
+   "e": 8.96
+  },
+  {
+   "w": "such",
+   "s": 9.04,
+   "e": 9.2
+  },
+  {
+   "w": "as",
+   "s": 9.28,
+   "e": 9.36
+  },
+  {
+   "w": "the",
+   "s": 9.44,
+   "e": 9.48
+  },
+  {
+   "w": "return",
+   "s": 9.52,
+   "e": 9.84
+  },
+  {
+   "w": "address,",
+   "s": 9.92,
+   "e": 10.72
+  },
+  {
+   "w": "then",
+   "s": 10.8,
+   "e": 10.96
+  },
+  {
+   "w": "the",
+   "s": 11,
+   "e": 11.04
+  },
+  {
+   "w": "parameters",
+   "s": 11.12,
+   "e": 11.76
+  },
+  {
+   "w": "and",
+   "s": 11.84,
+   "e": 11.92
+  },
+  {
+   "w": "the",
+   "s": 12,
+   "e": 12.04
+  },
+  {
+   "w": "locals.",
+   "s": 12.08,
+   "e": 12.88
+  },
+  {
+   "w": "The",
+   "s": 13.12,
+   "e": 13.2
+  },
+  {
+   "w": "control",
+   "s": 13.4,
+   "e": 13.6
+  },
+  {
+   "w": "link",
+   "s": 13.68,
+   "e": 13.92
+  },
+  {
+   "w": "points",
+   "s": 14,
+   "e": 14.32
+  },
+  {
+   "w": "to",
+   "s": 14.36,
+   "e": 14.4
+  },
+  {
+   "w": "the",
+   "s": 14.44,
+   "e": 14.48
+  },
+  {
+   "w": "caller's",
+   "s": 14.56,
+   "e": 14.96
+  },
+  {
+   "w": "record;",
+   "s": 15.04,
+   "e": 15.84
+  },
+  {
+   "w": "it's",
+   "s": 15.92,
+   "e": 16.053
+  },
+  {
+   "w": "how",
+   "s": 16.107,
+   "e": 16.16
+  },
+  {
+   "w": "a",
+   "s": 16.2,
+   "e": 16.24
+  },
+  {
+   "w": "return",
+   "s": 16.32,
+   "e": 16.8
+  },
+  {
+   "w": "finds",
+   "s": 16.88,
+   "e": 17.08
+  },
+  {
+   "w": "its",
+   "s": 17.12,
+   "e": 17.2
+  },
+  {
+   "w": "way",
+   "s": 17.28,
+   "e": 17.44
+  },
+  {
+   "w": "back.",
+   "s": 17.52,
+   "e": 18.08
+  },
+  {
+   "w": "The",
+   "s": 18.32,
+   "e": 18.48
+  },
+  {
+   "w": "access",
+   "s": 18.72,
+   "e": 18.96
+  },
+  {
+   "w": "link",
+   "s": 19.04,
+   "e": 19.28
+  },
+  {
+   "w": "points",
+   "s": 19.36,
+   "e": 19.6
+  },
+  {
+   "w": "to",
+   "s": 19.68,
+   "e": 19.76
+  },
+  {
+   "w": "the",
+   "s": 19.8,
+   "e": 19.84
+  },
+  {
+   "w": "most",
+   "s": 19.92,
+   "e": 20.08
+  },
+  {
+   "w": "recent",
+   "s": 20.24,
+   "e": 20.56
+  },
+  {
+   "w": "record",
+   "s": 20.64,
+   "e": 20.88
+  },
+  {
+   "w": "of",
+   "s": 20.96,
+   "e": 21.04
+  },
+  {
+   "w": "the",
+   "s": 21.08,
+   "e": 21.12
+  },
+  {
+   "w": "procedure",
+   "s": 21.2,
+   "e": 21.76
+  },
+  {
+   "w": "that",
+   "s": 21.84,
+   "e": 21.92
+  },
+  {
+   "w": "encloses",
+   "s": 22.04,
+   "e": 22.56
+  },
+  {
+   "w": "this",
+   "s": 22.64,
+   "e": 22.72
+  },
+  {
+   "w": "one",
+   "s": 22.8,
+   "e": 22.96
+  },
+  {
+   "w": "in",
+   "s": 23,
+   "e": 23.04
+  },
+  {
+   "w": "the",
+   "s": 23.12,
+   "e": 23.16
+  },
+  {
+   "w": "program",
+   "s": 23.2,
+   "e": 23.6
+  },
+  {
+   "w": "text;",
+   "s": 23.68,
+   "e": 24.56
+  },
+  {
+   "w": "it's",
+   "s": 24.64,
+   "e": 24.76
+  },
+  {
+   "w": "how",
+   "s": 24.8,
+   "e": 24.88
+  },
+  {
+   "w": "the",
+   "s": 24.96,
+   "e": 25.04
+  },
+  {
+   "w": "code",
+   "s": 25.12,
+   "e": 25.36
+  },
+  {
+   "w": "reaches",
+   "s": 25.44,
+   "e": 25.76
+  },
+  {
+   "w": "variables",
+   "s": 25.84,
+   "e": 26.4
+  },
+  {
+   "w": "that",
+   "s": 26.48,
+   "e": 26.64
+  },
+  {
+   "w": "aren't",
+   "s": 26.72,
+   "e": 26.88
+  },
+  {
+   "w": "its",
+   "s": 26.96,
+   "e": 27.12
+  },
+  {
+   "w": "own.",
+   "s": 27.2,
+   "e": 27.68
+  },
+  {
+   "w": "And",
+   "s": 27.92,
+   "e": 28
+  },
+  {
+   "w": "the",
+   "s": 28.08,
+   "e": 28.12
+  },
+  {
+   "w": "run-time",
+   "s": 28.16,
+   "e": 28.64
+  },
+  {
+   "w": "system",
+   "s": 28.72,
+   "e": 29.04
+  },
+  {
+   "w": "keeps",
+   "s": 29.2,
+   "e": 29.44
+  },
+  {
+   "w": "two",
+   "s": 29.52,
+   "e": 29.68
+  },
+  {
+   "w": "pointers",
+   "s": 29.84,
+   "e": 30.24
+  },
+  {
+   "w": "into",
+   "s": 30.32,
+   "e": 30.4
+  },
+  {
+   "w": "the",
+   "s": 30.48,
+   "e": 30.56
+  },
+  {
+   "w": "stack:",
+   "s": 30.64,
+   "e": 31.44
+  },
+  {
+   "w": "the",
+   "s": 31.52,
+   "e": 31.56
+  },
+  {
+   "w": "frame",
+   "s": 31.6,
+   "e": 31.92
+  },
+  {
+   "w": "pointer,",
+   "s": 32,
+   "e": 32.56
+  },
+  {
+   "w": "at",
+   "s": 32.64,
+   "e": 32.72
+  },
+  {
+   "w": "the",
+   "s": 32.76,
+   "e": 32.8
+  },
+  {
+   "w": "record",
+   "s": 32.88,
+   "e": 33.12
+  },
+  {
+   "w": "that's",
+   "s": 33.2,
+   "e": 33.36
+  },
+  {
+   "w": "running,",
+   "s": 33.44,
+   "e": 34.16
+  },
+  {
+   "w": "and",
+   "s": 34.2,
+   "e": 34.24
+  },
+  {
+   "w": "the",
+   "s": 34.32,
+   "e": 34.36
+  },
+  {
+   "w": "stack",
+   "s": 34.4,
+   "e": 34.72
+  },
+  {
+   "w": "top,",
+   "s": 34.8,
+   "e": 35.28
+  },
+  {
+   "w": "where",
+   "s": 35.36,
+   "e": 35.44
+  },
+  {
+   "w": "the",
+   "s": 35.48,
+   "e": 35.52
+  },
+  {
+   "w": "next",
+   "s": 35.6,
+   "e": 35.84
+  },
+  {
+   "w": "record",
+   "s": 36,
+   "e": 36.16
+  },
+  {
+   "w": "will",
+   "s": 36.24,
+   "e": 36.4
+  },
+  {
+   "w": "go.",
+   "s": 36.52,
+   "e": 36.96
+  }
+ ]
+}

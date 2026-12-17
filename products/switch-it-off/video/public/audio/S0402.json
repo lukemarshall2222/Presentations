@@ -1,0 +1,495 @@
+{
+ "id": "S0402",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "2004e3b5788b27e4",
+ "duration": 39.063,
+ "cues": {
+  "loop": 0,
+  "ask": 11.76,
+  "a1": 19.383,
+  "a2": 22.983,
+  "a3": 30.05
+ },
+ "gaps": [
+  {
+   "at": 15.386,
+   "d": 3.997
+  }
+ ],
+ "text": "Count up counts i up to n. Its loop has two invariants, i at most n, and i at least zero, and a decreases clause, n minus i. Which of the three does the spec need, and which does safety need? I at most n is needed for the postcondition. I at least zero is needed by neither: an unsigned number is never negative, and Z3 knows it. And the decreases clause is unused for the spec, but necessary for safety: it's what proves the loop ends. That's why the two are kept apart.",
+ "script": "Count up counts i up to n. Its loop has two invariants, i at most n, and i at least zero, and a decreases clause, n minus i. Which of the three does the spec need, and which does safety need? I at most n is needed for the postcondition. I at least zero is needed by neither: an unsigned number is never negative, and Z3 knows it. And the decreases clause is unused for the spec, but necessary for safety: it's what proves the loop ends. That's why the two are kept apart.",
+ "words": [
+  {
+   "w": "Count",
+   "s": 0,
+   "e": 0.32
+  },
+  {
+   "w": "up",
+   "s": 0.4,
+   "e": 0.48
+  },
+  {
+   "w": "counts",
+   "s": 0.56,
+   "e": 0.96
+  },
+  {
+   "w": "i",
+   "s": 1.2,
+   "e": 1.36
+  },
+  {
+   "w": "up",
+   "s": 1.44,
+   "e": 1.6
+  },
+  {
+   "w": "to",
+   "s": 1.68,
+   "e": 1.76
+  },
+  {
+   "w": "n.",
+   "s": 1.92,
+   "e": 2.52
+  },
+  {
+   "w": "Its",
+   "s": 2.8,
+   "e": 2.96
+  },
+  {
+   "w": "loop",
+   "s": 3.04,
+   "e": 3.28
+  },
+  {
+   "w": "has",
+   "s": 3.4,
+   "e": 3.52
+  },
+  {
+   "w": "two",
+   "s": 3.6,
+   "e": 3.76
+  },
+  {
+   "w": "invariants,",
+   "s": 3.84,
+   "e": 4.88
+  },
+  {
+   "w": "i",
+   "s": 4.96,
+   "e": 5.2
+  },
+  {
+   "w": "at",
+   "s": 5.28,
+   "e": 5.36
+  },
+  {
+   "w": "most",
+   "s": 5.44,
+   "e": 5.68
+  },
+  {
+   "w": "n,",
+   "s": 5.76,
+   "e": 6.24
+  },
+  {
+   "w": "and",
+   "s": 6.32,
+   "e": 6.48
+  },
+  {
+   "w": "i",
+   "s": 6.64,
+   "e": 6.88
+  },
+  {
+   "w": "at",
+   "s": 6.96,
+   "e": 7.12
+  },
+  {
+   "w": "least",
+   "s": 7.2,
+   "e": 7.44
+  },
+  {
+   "w": "zero,",
+   "s": 7.52,
+   "e": 8.32
+  },
+  {
+   "w": "and",
+   "s": 8.4,
+   "e": 8.48
+  },
+  {
+   "w": "a",
+   "s": 8.52,
+   "e": 8.56
+  },
+  {
+   "w": "decreases",
+   "s": 8.64,
+   "e": 9.2
+  },
+  {
+   "w": "clause,",
+   "s": 9.28,
+   "e": 10
+  },
+  {
+   "w": "n",
+   "s": 10.08,
+   "e": 10.24
+  },
+  {
+   "w": "minus",
+   "s": 10.32,
+   "e": 10.64
+  },
+  {
+   "w": "i.",
+   "s": 10.8,
+   "e": 11.12
+  },
+  {
+   "w": "Which",
+   "s": 11.76,
+   "e": 11.84
+  },
+  {
+   "w": "of",
+   "s": 11.92,
+   "e": 12
+  },
+  {
+   "w": "the",
+   "s": 12.04,
+   "e": 12.08
+  },
+  {
+   "w": "three",
+   "s": 12.24,
+   "e": 12.48
+  },
+  {
+   "w": "does",
+   "s": 12.56,
+   "e": 12.72
+  },
+  {
+   "w": "the",
+   "s": 12.76,
+   "e": 12.8
+  },
+  {
+   "w": "spec",
+   "s": 12.88,
+   "e": 13.2
+  },
+  {
+   "w": "need,",
+   "s": 13.28,
+   "e": 13.84
+  },
+  {
+   "w": "and",
+   "s": 13.92,
+   "e": 14
+  },
+  {
+   "w": "which",
+   "s": 14.08,
+   "e": 14.16
+  },
+  {
+   "w": "does",
+   "s": 14.24,
+   "e": 14.4
+  },
+  {
+   "w": "safety",
+   "s": 14.48,
+   "e": 14.88
+  },
+  {
+   "w": "need?",
+   "s": 15,
+   "e": 15.36
+  },
+  {
+   "w": "I",
+   "s": 19.383,
+   "e": 19.623
+  },
+  {
+   "w": "at",
+   "s": 19.703,
+   "e": 19.783
+  },
+  {
+   "w": "most",
+   "s": 19.863,
+   "e": 20.103
+  },
+  {
+   "w": "n",
+   "s": 20.263,
+   "e": 20.583
+  },
+  {
+   "w": "is",
+   "s": 20.663,
+   "e": 20.823
+  },
+  {
+   "w": "needed",
+   "s": 20.903,
+   "e": 21.143
+  },
+  {
+   "w": "for",
+   "s": 21.183,
+   "e": 21.223
+  },
+  {
+   "w": "the",
+   "s": 21.303,
+   "e": 21.383
+  },
+  {
+   "w": "postcondition.",
+   "s": 21.463,
+   "e": 22.903
+  },
+  {
+   "w": "I",
+   "s": 22.983,
+   "e": 23.063
+  },
+  {
+   "w": "at",
+   "s": 23.143,
+   "e": 23.223
+  },
+  {
+   "w": "least",
+   "s": 23.303,
+   "e": 23.543
+  },
+  {
+   "w": "zero",
+   "s": 23.623,
+   "e": 24.103
+  },
+  {
+   "w": "is",
+   "s": 24.183,
+   "e": 24.343
+  },
+  {
+   "w": "needed",
+   "s": 24.503,
+   "e": 24.663
+  },
+  {
+   "w": "by",
+   "s": 24.743,
+   "e": 24.823
+  },
+  {
+   "w": "neither:",
+   "s": 24.903,
+   "e": 25.756
+  },
+  {
+   "w": "an",
+   "s": 25.81,
+   "e": 25.863
+  },
+  {
+   "w": "unsigned",
+   "s": 25.943,
+   "e": 26.343
+  },
+  {
+   "w": "number",
+   "s": 26.423,
+   "e": 26.743
+  },
+  {
+   "w": "is",
+   "s": 26.863,
+   "e": 26.983
+  },
+  {
+   "w": "never",
+   "s": 27.103,
+   "e": 27.223
+  },
+  {
+   "w": "negative,",
+   "s": 27.303,
+   "e": 28.076
+  },
+  {
+   "w": "and",
+   "s": 28.13,
+   "e": 28.183
+  },
+  {
+   "w": "Z3",
+   "s": 28.263,
+   "e": 28.743
+  },
+  {
+   "w": "knows",
+   "s": 28.823,
+   "e": 29.103
+  },
+  {
+   "w": "it.",
+   "s": 29.143,
+   "e": 29.996
+  },
+  {
+   "w": "And",
+   "s": 30.05,
+   "e": 30.103
+  },
+  {
+   "w": "the",
+   "s": 30.183,
+   "e": 30.263
+  },
+  {
+   "w": "decreases",
+   "s": 30.343,
+   "e": 30.903
+  },
+  {
+   "w": "clause",
+   "s": 31.103,
+   "e": 31.303
+  },
+  {
+   "w": "is",
+   "s": 31.423,
+   "e": 31.543
+  },
+  {
+   "w": "unused",
+   "s": 31.623,
+   "e": 32.023
+  },
+  {
+   "w": "for",
+   "s": 32.103,
+   "e": 32.183
+  },
+  {
+   "w": "the",
+   "s": 32.263,
+   "e": 32.343
+  },
+  {
+   "w": "spec,",
+   "s": 32.423,
+   "e": 33.063
+  },
+  {
+   "w": "but",
+   "s": 33.143,
+   "e": 33.223
+  },
+  {
+   "w": "necessary",
+   "s": 33.503,
+   "e": 33.783
+  },
+  {
+   "w": "for",
+   "s": 33.863,
+   "e": 33.943
+  },
+  {
+   "w": "safety:",
+   "s": 34.023,
+   "e": 34.863
+  },
+  {
+   "w": "it's",
+   "s": 34.903,
+   "e": 35.023
+  },
+  {
+   "w": "what",
+   "s": 35.063,
+   "e": 35.223
+  },
+  {
+   "w": "proves",
+   "s": 35.303,
+   "e": 35.623
+  },
+  {
+   "w": "the",
+   "s": 35.703,
+   "e": 35.783
+  },
+  {
+   "w": "loop",
+   "s": 35.943,
+   "e": 36.103
+  },
+  {
+   "w": "ends.",
+   "s": 36.183,
+   "e": 36.943
+  },
+  {
+   "w": "That's",
+   "s": 36.983,
+   "e": 37.223
+  },
+  {
+   "w": "why",
+   "s": 37.303,
+   "e": 37.383
+  },
+  {
+   "w": "the",
+   "s": 37.463,
+   "e": 37.543
+  },
+  {
+   "w": "two",
+   "s": 37.623,
+   "e": 37.703
+  },
+  {
+   "w": "are",
+   "s": 37.783,
+   "e": 37.863
+  },
+  {
+   "w": "kept",
+   "s": 37.983,
+   "e": 38.103
+  },
+  {
+   "w": "apart.",
+   "s": 38.223,
+   "e": 39.063
+  }
+ ]
+}

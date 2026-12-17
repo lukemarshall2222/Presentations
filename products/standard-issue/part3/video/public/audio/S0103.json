@@ -1,0 +1,665 @@
+{
+ "id": "S0103",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "c0683a42c514b7a4",
+ "duration": 49.04,
+ "cues": {
+  "decl": 0,
+  "amount": 16.32,
+  "same": 21.36,
+  "check": 36.16,
+  "eq": 41.6
+ },
+ "gaps": [],
+ "text": "Constructors can take arguments. Here's money: no money, a coin of so many pence, a note of so many pounds, or a check, on a bank, for so many pence. Coin has type int to money: give it an int, and it builds money. Amount has one clause per constructor, and each pattern pulls out the parts. Two values of a datatype are equal if they're built the same way: the same constructor outside, and equal parts inside. Coin of five equals coin of three plus two. The constructors match, and three plus two is five. Two checks for five hundred pence, on different banks, are not equal: the banks differ. So a datatype admits equality if every constructor's argument type does. Money does, because int and string do.",
+ "script": "Constructors can take arguments. Here's money: no money, a coin of so many pence, a note of so many pounds, or a check, on a bank, for so many pence. Coin has type int to money: give it an int, and it builds money. Amount has one clause per constructor, and each pattern pulls out the parts. Two values of a datatype are equal if they're built the same way: the same constructor outside, and equal parts inside. Coin of five equals coin of three plus two. The constructors match, and three plus two is five. Two checks for five hundred pence, on different banks, are not equal: the banks differ. So a datatype admits equality if every constructor's argument type does. Money does, because int and string do.",
+ "words": [
+  {
+   "w": "Constructors",
+   "s": 0,
+   "e": 0.64
+  },
+  {
+   "w": "can",
+   "s": 0.72,
+   "e": 0.88
+  },
+  {
+   "w": "take",
+   "s": 0.96,
+   "e": 1.2
+  },
+  {
+   "w": "arguments.",
+   "s": 1.28,
+   "e": 1.92
+  },
+  {
+   "w": "Here's",
+   "s": 2.4,
+   "e": 2.64
+  },
+  {
+   "w": "money:",
+   "s": 2.72,
+   "e": 3.44
+  },
+  {
+   "w": "no",
+   "s": 3.52,
+   "e": 3.68
+  },
+  {
+   "w": "money,",
+   "s": 3.76,
+   "e": 4.4
+  },
+  {
+   "w": "a",
+   "s": 4.48,
+   "e": 4.52
+  },
+  {
+   "w": "coin",
+   "s": 4.56,
+   "e": 4.88
+  },
+  {
+   "w": "of",
+   "s": 4.96,
+   "e": 5.04
+  },
+  {
+   "w": "so",
+   "s": 5.12,
+   "e": 5.28
+  },
+  {
+   "w": "many",
+   "s": 5.36,
+   "e": 5.44
+  },
+  {
+   "w": "pence,",
+   "s": 5.6,
+   "e": 6.32
+  },
+  {
+   "w": "a",
+   "s": 6.36,
+   "e": 6.4
+  },
+  {
+   "w": "note",
+   "s": 6.48,
+   "e": 6.72
+  },
+  {
+   "w": "of",
+   "s": 6.8,
+   "e": 6.88
+  },
+  {
+   "w": "so",
+   "s": 6.96,
+   "e": 7.12
+  },
+  {
+   "w": "many",
+   "s": 7.2,
+   "e": 7.28
+  },
+  {
+   "w": "pounds,",
+   "s": 7.44,
+   "e": 8.16
+  },
+  {
+   "w": "or",
+   "s": 8.24,
+   "e": 8.32
+  },
+  {
+   "w": "a",
+   "s": 8.36,
+   "e": 8.4
+  },
+  {
+   "w": "check,",
+   "s": 8.48,
+   "e": 9.04
+  },
+  {
+   "w": "on",
+   "s": 9.08,
+   "e": 9.12
+  },
+  {
+   "w": "a",
+   "s": 9.2,
+   "e": 9.24
+  },
+  {
+   "w": "bank,",
+   "s": 9.28,
+   "e": 9.84
+  },
+  {
+   "w": "for",
+   "s": 9.92,
+   "e": 10
+  },
+  {
+   "w": "so",
+   "s": 10.08,
+   "e": 10.16
+  },
+  {
+   "w": "many",
+   "s": 10.24,
+   "e": 10.4
+  },
+  {
+   "w": "pence.",
+   "s": 10.48,
+   "e": 10.96
+  },
+  {
+   "w": "Coin",
+   "s": 11.52,
+   "e": 11.84
+  },
+  {
+   "w": "has",
+   "s": 11.92,
+   "e": 12.08
+  },
+  {
+   "w": "type",
+   "s": 12.16,
+   "e": 12.48
+  },
+  {
+   "w": "int",
+   "s": 12.64,
+   "e": 12.88
+  },
+  {
+   "w": "to",
+   "s": 12.96,
+   "e": 13.12
+  },
+  {
+   "w": "money:",
+   "s": 13.28,
+   "e": 13.84
+  },
+  {
+   "w": "give",
+   "s": 13.92,
+   "e": 14
+  },
+  {
+   "w": "it",
+   "s": 14.04,
+   "e": 14.08
+  },
+  {
+   "w": "an",
+   "s": 14.16,
+   "e": 14.24
+  },
+  {
+   "w": "int,",
+   "s": 14.32,
+   "e": 14.8
+  },
+  {
+   "w": "and",
+   "s": 14.84,
+   "e": 14.88
+  },
+  {
+   "w": "it",
+   "s": 14.96,
+   "e": 15.04
+  },
+  {
+   "w": "builds",
+   "s": 15.12,
+   "e": 15.4
+  },
+  {
+   "w": "money.",
+   "s": 15.44,
+   "e": 16.04
+  },
+  {
+   "w": "Amount",
+   "s": 16.32,
+   "e": 16.72
+  },
+  {
+   "w": "has",
+   "s": 16.84,
+   "e": 16.96
+  },
+  {
+   "w": "one",
+   "s": 17.04,
+   "e": 17.2
+  },
+  {
+   "w": "clause",
+   "s": 17.28,
+   "e": 17.6
+  },
+  {
+   "w": "per",
+   "s": 17.68,
+   "e": 17.84
+  },
+  {
+   "w": "constructor,",
+   "s": 17.92,
+   "e": 18.8
+  },
+  {
+   "w": "and",
+   "s": 18.88,
+   "e": 18.96
+  },
+  {
+   "w": "each",
+   "s": 19.04,
+   "e": 19.2
+  },
+  {
+   "w": "pattern",
+   "s": 19.28,
+   "e": 19.6
+  },
+  {
+   "w": "pulls",
+   "s": 19.68,
+   "e": 19.96
+  },
+  {
+   "w": "out",
+   "s": 20,
+   "e": 20.16
+  },
+  {
+   "w": "the",
+   "s": 20.2,
+   "e": 20.24
+  },
+  {
+   "w": "parts.",
+   "s": 20.32,
+   "e": 20.8
+  },
+  {
+   "w": "Two",
+   "s": 21.36,
+   "e": 21.52
+  },
+  {
+   "w": "values",
+   "s": 21.6,
+   "e": 22
+  },
+  {
+   "w": "of",
+   "s": 22.04,
+   "e": 22.08
+  },
+  {
+   "w": "a",
+   "s": 22.16,
+   "e": 22.2
+  },
+  {
+   "w": "datatype",
+   "s": 22.24,
+   "e": 22.8
+  },
+  {
+   "w": "are",
+   "s": 22.88,
+   "e": 22.96
+  },
+  {
+   "w": "equal",
+   "s": 23.04,
+   "e": 23.44
+  },
+  {
+   "w": "if",
+   "s": 23.52,
+   "e": 23.6
+  },
+  {
+   "w": "they're",
+   "s": 23.68,
+   "e": 23.84
+  },
+  {
+   "w": "built",
+   "s": 23.96,
+   "e": 24.08
+  },
+  {
+   "w": "the",
+   "s": 24.16,
+   "e": 24.24
+  },
+  {
+   "w": "same",
+   "s": 24.36,
+   "e": 24.48
+  },
+  {
+   "w": "way:",
+   "s": 24.56,
+   "e": 25.28
+  },
+  {
+   "w": "the",
+   "s": 25.36,
+   "e": 25.44
+  },
+  {
+   "w": "same",
+   "s": 25.56,
+   "e": 25.68
+  },
+  {
+   "w": "constructor",
+   "s": 25.76,
+   "e": 26.24
+  },
+  {
+   "w": "outside,",
+   "s": 26.32,
+   "e": 27.04
+  },
+  {
+   "w": "and",
+   "s": 27.12,
+   "e": 27.2
+  },
+  {
+   "w": "equal",
+   "s": 27.36,
+   "e": 27.6
+  },
+  {
+   "w": "parts",
+   "s": 27.68,
+   "e": 28
+  },
+  {
+   "w": "inside.",
+   "s": 28.08,
+   "e": 28.72
+  },
+  {
+   "w": "Coin",
+   "s": 29.2,
+   "e": 29.44
+  },
+  {
+   "w": "of",
+   "s": 29.52,
+   "e": 29.6
+  },
+  {
+   "w": "five",
+   "s": 29.68,
+   "e": 30.08
+  },
+  {
+   "w": "equals",
+   "s": 30.16,
+   "e": 30.56
+  },
+  {
+   "w": "coin",
+   "s": 30.72,
+   "e": 30.96
+  },
+  {
+   "w": "of",
+   "s": 31.04,
+   "e": 31.12
+  },
+  {
+   "w": "three",
+   "s": 31.2,
+   "e": 31.44
+  },
+  {
+   "w": "plus",
+   "s": 31.52,
+   "e": 31.76
+  },
+  {
+   "w": "two.",
+   "s": 31.84,
+   "e": 32.16
+  },
+  {
+   "w": "The",
+   "s": 32.56,
+   "e": 32.64
+  },
+  {
+   "w": "constructors",
+   "s": 32.88,
+   "e": 33.28
+  },
+  {
+   "w": "match,",
+   "s": 33.36,
+   "e": 33.84
+  },
+  {
+   "w": "and",
+   "s": 33.92,
+   "e": 34
+  },
+  {
+   "w": "three",
+   "s": 34.08,
+   "e": 34.24
+  },
+  {
+   "w": "plus",
+   "s": 34.32,
+   "e": 34.56
+  },
+  {
+   "w": "two",
+   "s": 34.64,
+   "e": 34.8
+  },
+  {
+   "w": "is",
+   "s": 34.96,
+   "e": 35.04
+  },
+  {
+   "w": "five.",
+   "s": 35.2,
+   "e": 36.08
+  },
+  {
+   "w": "Two",
+   "s": 36.16,
+   "e": 36.24
+  },
+  {
+   "w": "checks",
+   "s": 36.32,
+   "e": 36.64
+  },
+  {
+   "w": "for",
+   "s": 36.72,
+   "e": 36.8
+  },
+  {
+   "w": "five",
+   "s": 36.88,
+   "e": 37.04
+  },
+  {
+   "w": "hundred",
+   "s": 37.12,
+   "e": 37.28
+  },
+  {
+   "w": "pence,",
+   "s": 37.44,
+   "e": 37.92
+  },
+  {
+   "w": "on",
+   "s": 38,
+   "e": 38.08
+  },
+  {
+   "w": "different",
+   "s": 38.16,
+   "e": 38.48
+  },
+  {
+   "w": "banks,",
+   "s": 38.56,
+   "e": 39.04
+  },
+  {
+   "w": "are",
+   "s": 39.12,
+   "e": 39.2
+  },
+  {
+   "w": "not",
+   "s": 39.28,
+   "e": 39.44
+  },
+  {
+   "w": "equal:",
+   "s": 39.52,
+   "e": 40.16
+  },
+  {
+   "w": "the",
+   "s": 40.2,
+   "e": 40.24
+  },
+  {
+   "w": "banks",
+   "s": 40.32,
+   "e": 40.64
+  },
+  {
+   "w": "differ.",
+   "s": 40.72,
+   "e": 41.32
+  },
+  {
+   "w": "So",
+   "s": 41.6,
+   "e": 41.84
+  },
+  {
+   "w": "a",
+   "s": 41.92,
+   "e": 42
+  },
+  {
+   "w": "datatype",
+   "s": 42.08,
+   "e": 42.56
+  },
+  {
+   "w": "admits",
+   "s": 42.64,
+   "e": 42.96
+  },
+  {
+   "w": "equality",
+   "s": 43.28,
+   "e": 43.6
+  },
+  {
+   "w": "if",
+   "s": 43.72,
+   "e": 43.84
+  },
+  {
+   "w": "every",
+   "s": 43.92,
+   "e": 44.16
+  },
+  {
+   "w": "constructor's",
+   "s": 44.44,
+   "e": 44.8
+  },
+  {
+   "w": "argument",
+   "s": 44.88,
+   "e": 45.28
+  },
+  {
+   "w": "type",
+   "s": 45.36,
+   "e": 45.6
+  },
+  {
+   "w": "does.",
+   "s": 45.68,
+   "e": 46.24
+  },
+  {
+   "w": "Money",
+   "s": 46.48,
+   "e": 46.72
+  },
+  {
+   "w": "does,",
+   "s": 46.8,
+   "e": 47.28
+  },
+  {
+   "w": "because",
+   "s": 47.44,
+   "e": 47.6
+  },
+  {
+   "w": "int",
+   "s": 47.68,
+   "e": 47.92
+  },
+  {
+   "w": "and",
+   "s": 48,
+   "e": 48.08
+  },
+  {
+   "w": "string",
+   "s": 48.16,
+   "e": 48.48
+  },
+  {
+   "w": "do.",
+   "s": 48.56,
+   "e": 49.04
+  }
+ ]
+}

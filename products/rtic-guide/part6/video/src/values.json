@@ -1,0 +1,760 @@
+{
+ "table1": [
+  {
+   "processor": "Cortex-M0",
+   "architecture": "ARMv6-M",
+   "method": "source masking"
+  },
+  {
+   "processor": "Cortex-M0+",
+   "architecture": "ARMv6-M",
+   "method": "source masking"
+  },
+  {
+   "processor": "Cortex-M3",
+   "architecture": "ARMv7-M",
+   "method": "priority ceiling"
+  },
+  {
+   "processor": "Cortex-M4",
+   "architecture": "ARMv7-M",
+   "method": "priority ceiling"
+  },
+  {
+   "processor": "Cortex-M7",
+   "architecture": "ARMv7-M",
+   "method": "priority ceiling"
+  },
+  {
+   "processor": "Cortex-M23",
+   "architecture": "ARMv8-M-base",
+   "method": "source masking"
+  },
+  {
+   "processor": "Cortex-M33",
+   "architecture": "ARMv8-M-main",
+   "method": "priority ceiling"
+  }
+ ],
+ "table1_counts": {
+  "rows": 7,
+  "masking": 3,
+  "ceiling": 4
+ },
+ "priority_levels": {
+  "lowest": 0,
+  "highest": 255,
+  "count": 256
+ },
+ "backends": [
+  {
+   "name": "riscv-esp32c3-backend",
+   "targets": "ESP32-C3 only",
+   "config": false,
+   "hardware_tasks": true,
+   "software_tasks": true,
+   "bounded": true
+  },
+  {
+   "name": "riscv-mecall-backend",
+   "targets": "Any RISC-V device",
+   "config": false,
+   "hardware_tasks": false,
+   "software_tasks": true,
+   "bounded": false
+  },
+  {
+   "name": "riscv-clint-backend",
+   "targets": "Devices with CLINT peripheral",
+   "config": true,
+   "hardware_tasks": false,
+   "software_tasks": true,
+   "bounded": false
+  }
+ ],
+ "backends_p8": [
+  "riscv-esp32c3-backend",
+  "riscv-esp32c6-backend",
+  "riscv-mecall-backend",
+  "riscv-clint-backend"
+ ],
+ "figure": {
+  "priorities": {
+   "idle": 0,
+   "B": 1,
+   "A": 2
+  },
+  "ceiling_R": 2,
+  "masking": [
+   {
+    "t": 0,
+    "e": "B pending"
+   },
+   {
+    "t": 0,
+    "e": "B starts"
+   },
+   {
+    "t": 1,
+    "e": "B locks R: disables A"
+   },
+   {
+    "t": 2,
+    "e": "A pending"
+   },
+   {
+    "t": 3,
+    "e": "B unlocks R: re-enables"
+   },
+   {
+    "t": 3,
+    "e": "A starts, preempting B"
+   },
+   {
+    "t": 4,
+    "e": "A completes, B resumes"
+   },
+   {
+    "t": 5,
+    "e": "B completes, idle resumes"
+   }
+  ],
+  "basepri": [
+   {
+    "t": 0,
+    "e": "B pending"
+   },
+   {
+    "t": 0,
+    "e": "B starts"
+   },
+   {
+    "t": 1,
+    "e": "B locks R: BASEPRI = 2"
+   },
+   {
+    "t": 2,
+    "e": "A pending"
+   },
+   {
+    "t": 3,
+    "e": "B unlocks R: BASEPRI = 0"
+   },
+   {
+    "t": 3,
+    "e": "A starts, preempting B"
+   },
+   {
+    "t": 4,
+    "e": "A completes, B resumes"
+   },
+   {
+    "t": 5,
+    "e": "B completes, idle resumes"
+   }
+  ]
+ },
+ "pause1": {
+  "C": 3,
+  "ceiling": 2,
+  "starts": true,
+  "masked": [
+   "A"
+  ],
+  "masking": [
+   {
+    "t": 0,
+    "e": "B pending"
+   },
+   {
+    "t": 0,
+    "e": "B starts"
+   },
+   {
+    "t": 1,
+    "e": "B locks R: disables A"
+   },
+   {
+    "t": 2,
+    "e": "C pending"
+   },
+   {
+    "t": 2,
+    "e": "C starts, preempting B"
+   },
+   {
+    "t": 2,
+    "e": "C completes, B resumes"
+   },
+   {
+    "t": 3,
+    "e": "B unlocks R: re-enables"
+   },
+   {
+    "t": 4,
+    "e": "B completes, idle resumes"
+   }
+  ],
+  "basepri": [
+   {
+    "t": 0,
+    "e": "B pending"
+   },
+   {
+    "t": 0,
+    "e": "B starts"
+   },
+   {
+    "t": 1,
+    "e": "B locks R: BASEPRI = 2"
+   },
+   {
+    "t": 2,
+    "e": "C pending"
+   },
+   {
+    "t": 2,
+    "e": "C starts, preempting B"
+   },
+   {
+    "t": 2,
+    "e": "C completes, B resumes"
+   },
+   {
+    "t": 3,
+    "e": "B unlocks R: BASEPRI = 0"
+   },
+   {
+    "t": 4,
+    "e": "B completes, idle resumes"
+   }
+  ]
+ },
+ "same_level_nonsharer": {
+  "D": 2,
+  "waits": true,
+  "masking": [
+   {
+    "t": 0,
+    "e": "B pending"
+   },
+   {
+    "t": 0,
+    "e": "B starts"
+   },
+   {
+    "t": 1,
+    "e": "B locks R: disables A, D"
+   },
+   {
+    "t": 2,
+    "e": "D pending"
+   },
+   {
+    "t": 3,
+    "e": "B unlocks R: re-enables"
+   },
+   {
+    "t": 3,
+    "e": "D starts, preempting B"
+   },
+   {
+    "t": 4,
+    "e": "D completes, B resumes"
+   },
+   {
+    "t": 5,
+    "e": "B completes, idle resumes"
+   }
+  ],
+  "basepri": [
+   {
+    "t": 0,
+    "e": "B pending"
+   },
+   {
+    "t": 0,
+    "e": "B starts"
+   },
+   {
+    "t": 1,
+    "e": "B locks R: BASEPRI = 2"
+   },
+   {
+    "t": 2,
+    "e": "D pending"
+   },
+   {
+    "t": 3,
+    "e": "B unlocks R: BASEPRI = 0"
+   },
+   {
+    "t": 3,
+    "e": "D starts, preempting B"
+   },
+   {
+    "t": 4,
+    "e": "D completes, B resumes"
+   },
+   {
+    "t": 5,
+    "e": "B completes, idle resumes"
+   }
+  ]
+ },
+ "wording": {
+  "per_resource_masks": [
+   "A"
+  ],
+  "literal_masks": [
+   "A",
+   "C"
+  ]
+ },
+ "exhaustive_runs": 1296,
+ "exceptions": [
+  "HardFault",
+  "SVCall",
+  "PendSV",
+  "SysTick"
+ ],
+ "scr": {
+  "expr": "1 << 1",
+  "value": 2,
+  "binary": "10",
+  "bit": 1,
+  "name": "SLEEPONEXIT"
+ },
+ "expansion_lines": 15,
+ "diff": {
+  "removed": [
+   "use systick_monotonic::{fugit::Duration, Systick};",
+   "    #[monotonic(binds = SysTick, default = true)]",
+   "    type MonoTimer = Systick<1000>;",
+   "    fn init(cx: init::Context) -> (Shared, Local, init::Monotonics) {",
+   "        let mono = Systick::new(cx.core.SYST, 36_000_000);",
+   "        blink::spawn_after(Duration::<u64, 1, 1000>::from_ticks(1000)).unwrap();",
+   "        (",
+   "            Shared {},",
+   "            Local { led, state: false },",
+   "            init::Monotonics(mono),",
+   "        )",
+   "    fn blink(cx: blink::Context) {",
+   "        rprintln!(\"blink\");",
+   "        if *cx.local.state {",
+   "            cx.local.led.set_high().unwrap();",
+   "            *cx.local.state = false;",
+   "        } else {",
+   "            cx.local.led.set_low().unwrap();",
+   "            *cx.local.state = true;",
+   "        blink::spawn_after(Duration::<u64, 1, 1000>::from_ticks(1000)).unwrap();"
+  ],
+  "added": [
+   "use rtic_monotonics::systick::prelude::*;",
+   "systick_monotonic!(Mono, 1000);",
+   "    fn init(cx: init::Context) -> (Shared, Local) {",
+   "        // Initialize the systick interrupt & obtain the token to prove that we did",
+   "        Mono::start(cx.core.SYST, 36_000_000); // default STM32F303 clock-rate is 36MHz",
+   "        blink::spawn().ok();",
+   "        (Shared {}, Local { led, state: false })",
+   "    async fn blink(cx: blink::Context) {",
+   "        loop {",
+   "            rprintln!(\"blink\");",
+   "            if *cx.local.state {",
+   "                cx.local.led.set_high().unwrap();",
+   "                *cx.local.state = false;",
+   "            } else {",
+   "                cx.local.led.set_low().unwrap();",
+   "                *cx.local.state = true;",
+   "            }",
+   "            Mono::delay(1000.millis()).await;"
+  ],
+  "n_removed": 20,
+  "n_added": 18
+ },
+ "published_diff_mismatches": [
+  "use rtic_monotonics::Systick;",
+  "let mono_token = rtic_monotonics::create_systick_token!();",
+  "let mono = Systick::start(cx.core.SYST, 36_000_000, mono_token);",
+  "blink::spawn().unwrap();",
+  "SysTick::delay(1000.millis()).await;",
+  "init keeps init::Monotonics",
+  "else's closing brace missing from the removed lines",
+  "delay placed before rprintln",
+  "imports Systick, calls SysTick"
+ ],
+ "blinks": {
+  "v1": [
+   [
+    1.0,
+    "low"
+   ],
+   [
+    2.0,
+    "high"
+   ],
+   [
+    3.0,
+    "low"
+   ],
+   [
+    4.0,
+    "high"
+   ]
+  ],
+  "v2": [
+   [
+    0.0,
+    "low"
+   ],
+   [
+    1.0,
+    "high"
+   ],
+   [
+    2.0,
+    "low"
+   ],
+   [
+    3.0,
+    "high"
+   ]
+  ],
+  "published": [
+   [
+    1.0,
+    "low"
+   ],
+   [
+    2.0,
+    "high"
+   ],
+   [
+    3.0,
+    "low"
+   ],
+   [
+    4.0,
+    "high"
+   ]
+  ],
+  "init_led": "high"
+ },
+ "rust_stable": "1.75",
+ "outline": {
+  "beats": 28,
+  "pauses": 2,
+  "vo_chars": 11623,
+  "runtime_s": 886,
+  "runtime": "14:45",
+  "listings": 5
+ },
+ "listings": {
+  "expansion": [
+   "#[doc = r\" Implementation details\"]",
+   "mod app {",
+   "    #[doc = r\" Always include the device crate which contains the vector table\"]",
+   "    use lm3s6965 as _;",
+   "    #[no_mangle]",
+   "    unsafe extern \"C\" fn main() -> ! {",
+   "        rtic::export::interrupt::disable();",
+   "        let mut core: rtic::export::Peripherals = core::mem::transmute(());",
+   "        core.SCB.scr.modify(|r| r | 1 << 1);",
+   "        rtic::export::interrupt::enable();",
+   "        loop {",
+   "            rtic::export::wfi()",
+   "        }",
+   "    }",
+   "}"
+  ],
+  "clint": [
+   "#[rtic::app(device = e310x, backend = H0)]",
+   "mod app {",
+   "  // your application here",
+   "}"
+  ],
+  "run_forever": [
+   "#[task(local = [ my_channel ] )]",
+   "async fn my_task_that_runs_forever(cx: my_task_that_runs_forever::Context) {",
+   "    loop {",
+   "        let value = cx.local.my_channel.recv().await;",
+   "        do_something_with_value(value);",
+   "    }",
+   "}"
+  ],
+  "v1": [
+   "use systick_monotonic::{fugit::Duration, Systick};",
+   "    #[monotonic(binds = SysTick, default = true)]",
+   "    type MonoTimer = Systick<1000>;",
+   "    #[init]",
+   "    fn init(cx: init::Context) -> (Shared, Local, init::Monotonics) {",
+   "        let mono = Systick::new(cx.core.SYST, 36_000_000);",
+   "        led.set_high().unwrap();",
+   "        // Schedule the blinking task",
+   "        blink::spawn_after(Duration::<u64, 1, 1000>::from_ticks(1000)).unwrap();",
+   "    #[task(local = [led, state])]",
+   "    fn blink(cx: blink::Context) {",
+   "        rprintln!(\"blink\");",
+   "        blink::spawn_after(Duration::<u64, 1, 1000>::from_ticks(1000)).unwrap();",
+   "    }"
+  ],
+  "v2": [
+   "use rtic_monotonics::systick::prelude::*;",
+   "systick_monotonic!(Mono, 1000);",
+   "    #[init]",
+   "    fn init(cx: init::Context) -> (Shared, Local) {",
+   "        Mono::start(cx.core.SYST, 36_000_000); // default STM32F303 clock-rate is 36MHz",
+   "        led.set_high().unwrap();",
+   "        // Schedule the blinking task",
+   "        blink::spawn().ok();",
+   "        (Shared {}, Local { led, state: false })",
+   "    }",
+   "    #[task(local = [led, state])]",
+   "    async fn blink(cx: blink::Context) {",
+   "        loop {",
+   "            rprintln!(\"blink\");",
+   "            Mono::delay(1000.millis()).await;",
+   "        }",
+   "    }"
+  ]
+ },
+ "full": {
+  "v1": [
+   "#![deny(unsafe_code)]",
+   "#![deny(warnings)]",
+   "#![no_main]",
+   "#![no_std]",
+   "use panic_rtt_target as _;",
+   "use rtic::app;",
+   "use rtt_target::{rprintln, rtt_init_print};",
+   "use stm32f3xx_hal::gpio::{Output, PushPull, PA5};",
+   "use stm32f3xx_hal::prelude::*;",
+   "use systick_monotonic::{fugit::Duration, Systick};",
+   "#[app(device = stm32f3xx_hal::pac, peripherals = true, dispatchers = [SPI1])]",
+   "mod app {",
+   "    use super::*;",
+   "    #[shared]",
+   "    struct Shared {}",
+   "    #[local]",
+   "    struct Local {",
+   "        led: PA5<Output<PushPull>>,",
+   "        state: bool,",
+   "    }",
+   "    #[monotonic(binds = SysTick, default = true)]",
+   "    type MonoTimer = Systick<1000>;",
+   "    #[init]",
+   "    fn init(cx: init::Context) -> (Shared, Local, init::Monotonics) {",
+   "        // Setup clocks",
+   "        let mut flash = cx.device.FLASH.constrain();",
+   "        let mut rcc = cx.device.RCC.constrain();",
+   "        let mono = Systick::new(cx.core.SYST, 36_000_000);",
+   "        rtt_init_print!();",
+   "        rprintln!(\"init\");",
+   "        let _clocks = rcc",
+   "            .cfgr",
+   "            .use_hse(8.MHz())",
+   "            .sysclk(36.MHz())",
+   "            .pclk1(36.MHz())",
+   "            .freeze(&mut flash.acr);",
+   "        // Setup LED",
+   "        let mut gpioa = cx.device.GPIOA.split(&mut rcc.ahb);",
+   "        let mut led = gpioa",
+   "            .pa5",
+   "            .into_push_pull_output(&mut gpioa.moder, &mut gpioa.otyper);",
+   "        led.set_high().unwrap();",
+   "        // Schedule the blinking task",
+   "        blink::spawn_after(Duration::<u64, 1, 1000>::from_ticks(1000)).unwrap();",
+   "        (",
+   "            Shared {},",
+   "            Local { led, state: false },",
+   "            init::Monotonics(mono),",
+   "        )",
+   "    }",
+   "    #[task(local = [led, state])]",
+   "    fn blink(cx: blink::Context) {",
+   "        rprintln!(\"blink\");",
+   "        if *cx.local.state {",
+   "            cx.local.led.set_high().unwrap();",
+   "            *cx.local.state = false;",
+   "        } else {",
+   "            cx.local.led.set_low().unwrap();",
+   "            *cx.local.state = true;",
+   "        }",
+   "        blink::spawn_after(Duration::<u64, 1, 1000>::from_ticks(1000)).unwrap();",
+   "    }",
+   "}"
+  ],
+  "v2": [
+   "#![deny(unsafe_code)]",
+   "#![deny(warnings)]",
+   "#![no_main]",
+   "#![no_std]",
+   "use panic_rtt_target as _;",
+   "use rtic::app;",
+   "use rtic_monotonics::systick::prelude::*;",
+   "use rtt_target::{rprintln, rtt_init_print};",
+   "use stm32f3xx_hal::gpio::{Output, PushPull, PA5};",
+   "use stm32f3xx_hal::prelude::*;",
+   "systick_monotonic!(Mono, 1000);",
+   "#[app(device = stm32f3xx_hal::pac, peripherals = true, dispatchers = [SPI1])]",
+   "mod app {",
+   "    use super::*;",
+   "    #[shared]",
+   "    struct Shared {}",
+   "    #[local]",
+   "    struct Local {",
+   "        led: PA5<Output<PushPull>>,",
+   "        state: bool,",
+   "    }",
+   "    #[init]",
+   "    fn init(cx: init::Context) -> (Shared, Local) {",
+   "        // Setup clocks",
+   "        let mut flash = cx.device.FLASH.constrain();",
+   "        let mut rcc = cx.device.RCC.constrain();",
+   "        // Initialize the systick interrupt & obtain the token to prove that we did",
+   "        Mono::start(cx.core.SYST, 36_000_000); // default STM32F303 clock-rate is 36MHz",
+   "        rtt_init_print!();",
+   "        rprintln!(\"init\");",
+   "        let _clocks = rcc",
+   "            .cfgr",
+   "            .use_hse(8.MHz())",
+   "            .sysclk(36.MHz())",
+   "            .pclk1(36.MHz())",
+   "            .freeze(&mut flash.acr);",
+   "        // Setup LED",
+   "        let mut gpioa = cx.device.GPIOA.split(&mut rcc.ahb);",
+   "        let mut led = gpioa",
+   "            .pa5",
+   "            .into_push_pull_output(&mut gpioa.moder, &mut gpioa.otyper);",
+   "        led.set_high().unwrap();",
+   "        // Schedule the blinking task",
+   "        blink::spawn().ok();",
+   "        (Shared {}, Local { led, state: false })",
+   "    }",
+   "    #[task(local = [led, state])]",
+   "    async fn blink(cx: blink::Context) {",
+   "        loop {",
+   "            rprintln!(\"blink\");",
+   "            if *cx.local.state {",
+   "                cx.local.led.set_high().unwrap();",
+   "                *cx.local.state = false;",
+   "            } else {",
+   "                cx.local.led.set_low().unwrap();",
+   "                *cx.local.state = true;",
+   "            }",
+   "            Mono::delay(1000.millis()).await;",
+   "        }",
+   "    }",
+   "}"
+  ]
+ },
+ "published_diff": {
+  "lines": [
+   " #![no_main]",
+   " #![no_std]",
+   "",
+   " use panic_rtt_target as _;",
+   " use rtic::app;",
+   " use stm32f3xx_hal::gpio::{Output, PushPull, PA5};",
+   " use stm32f3xx_hal::prelude::*;",
+   "-use systick_monotonic::{fugit::Duration, Systick};",
+   "+use rtic_monotonics::Systick;",
+   "",
+   " #[app(device = stm32f3xx_hal::pac, peripherals = true, dispatchers = [SPI1])]",
+   " mod app {",
+   "@@ -20,16 +21,14 @@ mod app {",
+   "         state: bool,",
+   "     }",
+   "",
+   "-    #[monotonic(binds = SysTick, default = true)]",
+   "-    type MonoTimer = Systick<1000>;",
+   "-",
+   "     #[init]",
+   "     fn init(cx: init::Context) -> (Shared, Local, init::Monotonics) {",
+   "         // Setup clocks",
+   "         let mut flash = cx.device.FLASH.constrain();",
+   "         let mut rcc = cx.device.RCC.constrain();",
+   "",
+   "-        let mono = Systick::new(cx.core.SYST, 36_000_000);",
+   "+        let mono_token = rtic_monotonics::create_systick_token!();",
+   "+        let mono = Systick::start(cx.core.SYST, 36_000_000, mono_token);",
+   "",
+   "         let _clocks = rcc",
+   "             .cfgr",
+   "@@ -46,7 +45,7 @@ mod app {",
+   "         led.set_high().unwrap();",
+   "",
+   "         // Schedule the blinking task",
+   "-        blink::spawn_after(Duration::<u64, 1, 1000>::from_ticks(1000)).unwrap();",
+   "+        blink::spawn().unwrap();",
+   "",
+   "         (",
+   "             Shared {},",
+   "@@ -56,14 +55,18 @@ mod app {",
+   "     }",
+   "",
+   "     #[task(local = [led, state])]",
+   "-    fn blink(cx: blink::Context) {",
+   "-        rprintln!(\"blink\");",
+   "-        if *cx.local.state {",
+   "-            cx.local.led.set_high().unwrap();",
+   "-            *cx.local.state = false;",
+   "-        } else {",
+   "-            cx.local.led.set_low().unwrap();",
+   "-            *cx.local.state = true;",
+   "-        blink::spawn_after(Duration::<u64, 1, 1000>::from_ticks(1000)).unwrap();",
+   "-    }",
+   "+    async fn blink(cx: blink::Context) {",
+   "+        loop {",
+   "+            // A task is now allowed to run forever, provided that",
+   "+            // there is an `await` somewhere in the loop.",
+   "+            SysTick::delay(1000.millis()).await;",
+   "+            rprintln!(\"blink\");",
+   "+            if *cx.local.state {",
+   "+                cx.local.led.set_high().unwrap();",
+   "+                *cx.local.state = false;",
+   "+            } else {",
+   "+                cx.local.led.set_low().unwrap();",
+   "+                *cx.local.state = true;",
+   "+            }",
+   "+        }",
+   "+    }",
+   " }"
+  ],
+  "marks": {
+   "systick": 8,
+   "token": 26,
+   "monotonics": 20,
+   "delay": 58,
+   "brace_after": 51
+  },
+  "n_removed": 16,
+  "n_added": 19,
+  "note": "Note: This diff may not be 100% accurate, but it displays the important changes."
+ },
+ "quotes": {
+  "sel4": [
+   "An OS kernel, verified or not, does not automatically make a system secure.",
+   "In fact, any system, no matter how secure, can be used in insecure ways."
+  ],
+  "sel4_by": "seL4 FAQ"
+ },
+ "commands": {
+  "file": "target/rtic-expansion.rs",
+  "rustfmt": "$ rustfmt target/rtic-expansion.rs",
+  "expand": "cargo expand --example smallest | tail"
+ },
+ "blinky": {
+  "hz": 1000,
+  "ticks": 1000,
+  "clock": 36000000,
+  "delay_ms": 1000,
+  "first_v1": 1.0,
+  "first_v2": 0.0
+ },
+ "table2_ticks": [
+  3,
+  1,
+  2
+ ]
+}

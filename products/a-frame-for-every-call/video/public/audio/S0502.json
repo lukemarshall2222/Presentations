@@ -1,0 +1,428 @@
+{
+ "id": "S0502",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "555f9bac675ae2c8",
+ "duration": 40.201,
+ "cues": {
+  "code": 0,
+  "lex": 26.201,
+  "dyn": 33.081
+ },
+ "gaps": [
+  {
+   "at": 22.204,
+   "d": 3.997
+  }
+ ],
+ "text": "Your turn. Program L declares n. Procedure W writes n, but declares none. Procedure D declares its own n, sets it to D, and calls W. The main program sets its n to L, calls W, and then calls D. What does it print under lexical scope, and under dynamic scope? Lexically, W's n is the one around W in the text, so it prints L, L. Dynamically, the second call comes from inside D, and finds D's n. L, D.",
+ "script": "Your turn. Program L declares n. Procedure W writes n, but declares none. Procedure D declares its own n, sets it to D, and calls W. The main program sets its n to L, calls W, and then calls D. What does it print under lexical scope, and under dynamic scope? Lexically, W's n is the one around W in the text, so it prints L, L. Dynamically, the second call comes from inside D, and finds D's n. L, D.",
+ "words": [
+  {
+   "w": "Your",
+   "s": 0,
+   "e": 0.21
+  },
+  {
+   "w": "turn.",
+   "s": 0.24,
+   "e": 0.64
+  },
+  {
+   "w": "Program",
+   "s": 0.92,
+   "e": 1.611
+  },
+  {
+   "w": "L",
+   "s": 1.68,
+   "e": 1.84
+  },
+  {
+   "w": "declares",
+   "s": 2.08,
+   "e": 2.58
+  },
+  {
+   "w": "n.",
+   "s": 2.64,
+   "e": 3.12
+  },
+  {
+   "w": "Procedure",
+   "s": 3.2,
+   "e": 4.107
+  },
+  {
+   "w": "W",
+   "s": 4.16,
+   "e": 4.32
+  },
+  {
+   "w": "writes",
+   "s": 4.72,
+   "e": 5.147
+  },
+  {
+   "w": "n,",
+   "s": 5.2,
+   "e": 5.76
+  },
+  {
+   "w": "but",
+   "s": 5.84,
+   "e": 5.92
+  },
+  {
+   "w": "declares",
+   "s": 6,
+   "e": 6.48
+  },
+  {
+   "w": "none.",
+   "s": 6.56,
+   "e": 6.96
+  },
+  {
+   "w": "Procedure",
+   "s": 7.52,
+   "e": 8
+  },
+  {
+   "w": "D",
+   "s": 8.08,
+   "e": 8.4
+  },
+  {
+   "w": "declares",
+   "s": 8.48,
+   "e": 8.88
+  },
+  {
+   "w": "its",
+   "s": 8.96,
+   "e": 9.12
+  },
+  {
+   "w": "own",
+   "s": 9.2,
+   "e": 9.36
+  },
+  {
+   "w": "n,",
+   "s": 9.52,
+   "e": 10
+  },
+  {
+   "w": "sets",
+   "s": 10.08,
+   "e": 10.32
+  },
+  {
+   "w": "it",
+   "s": 10.36,
+   "e": 10.4
+  },
+  {
+   "w": "to",
+   "s": 10.48,
+   "e": 10.56
+  },
+  {
+   "w": "D,",
+   "s": 10.64,
+   "e": 11.12
+  },
+  {
+   "w": "and",
+   "s": 11.16,
+   "e": 11.2
+  },
+  {
+   "w": "calls",
+   "s": 11.28,
+   "e": 11.6
+  },
+  {
+   "w": "W.",
+   "s": 11.68,
+   "e": 12.24
+  },
+  {
+   "w": "The",
+   "s": 12.72,
+   "e": 12.8
+  },
+  {
+   "w": "main",
+   "s": 12.88,
+   "e": 13.04
+  },
+  {
+   "w": "program",
+   "s": 13.12,
+   "e": 13.6
+  },
+  {
+   "w": "sets",
+   "s": 13.68,
+   "e": 13.92
+  },
+  {
+   "w": "its",
+   "s": 14,
+   "e": 14.24
+  },
+  {
+   "w": "n",
+   "s": 14.32,
+   "e": 14.56
+  },
+  {
+   "w": "to",
+   "s": 14.64,
+   "e": 14.72
+  },
+  {
+   "w": "L,",
+   "s": 14.8,
+   "e": 15.36
+  },
+  {
+   "w": "calls",
+   "s": 15.44,
+   "e": 15.68
+  },
+  {
+   "w": "W,",
+   "s": 15.76,
+   "e": 16.4
+  },
+  {
+   "w": "and",
+   "s": 16.48,
+   "e": 16.56
+  },
+  {
+   "w": "then",
+   "s": 16.64,
+   "e": 16.8
+  },
+  {
+   "w": "calls",
+   "s": 16.88,
+   "e": 17.12
+  },
+  {
+   "w": "D.",
+   "s": 17.28,
+   "e": 17.6
+  },
+  {
+   "w": "What",
+   "s": 18.24,
+   "e": 18.32
+  },
+  {
+   "w": "does",
+   "s": 18.4,
+   "e": 18.48
+  },
+  {
+   "w": "it",
+   "s": 18.56,
+   "e": 18.64
+  },
+  {
+   "w": "print",
+   "s": 18.72,
+   "e": 18.96
+  },
+  {
+   "w": "under",
+   "s": 19.04,
+   "e": 19.28
+  },
+  {
+   "w": "lexical",
+   "s": 19.36,
+   "e": 19.76
+  },
+  {
+   "w": "scope,",
+   "s": 19.84,
+   "e": 20.4
+  },
+  {
+   "w": "and",
+   "s": 20.48,
+   "e": 20.72
+  },
+  {
+   "w": "under",
+   "s": 20.8,
+   "e": 21.04
+  },
+  {
+   "w": "dynamic",
+   "s": 21.12,
+   "e": 21.6
+  },
+  {
+   "w": "scope?",
+   "s": 21.68,
+   "e": 22.16
+  },
+  {
+   "w": "Lexically,",
+   "s": 26.201,
+   "e": 27.161
+  },
+  {
+   "w": "W's",
+   "s": 27.321,
+   "e": 27.721
+  },
+  {
+   "w": "n",
+   "s": 27.881,
+   "e": 28.201
+  },
+  {
+   "w": "is",
+   "s": 28.281,
+   "e": 28.361
+  },
+  {
+   "w": "the",
+   "s": 28.441,
+   "e": 28.521
+  },
+  {
+   "w": "one",
+   "s": 28.601,
+   "e": 28.681
+  },
+  {
+   "w": "around",
+   "s": 28.761,
+   "e": 29.081
+  },
+  {
+   "w": "W",
+   "s": 29.401,
+   "e": 29.481
+  },
+  {
+   "w": "in",
+   "s": 29.561,
+   "e": 29.641
+  },
+  {
+   "w": "the",
+   "s": 29.721,
+   "e": 29.801
+  },
+  {
+   "w": "text,",
+   "s": 30.001,
+   "e": 30.521
+  },
+  {
+   "w": "so",
+   "s": 30.601,
+   "e": 30.681
+  },
+  {
+   "w": "it",
+   "s": 30.761,
+   "e": 30.841
+  },
+  {
+   "w": "prints",
+   "s": 30.921,
+   "e": 31.401
+  },
+  {
+   "w": "L,",
+   "s": 31.641,
+   "e": 31.961
+  },
+  {
+   "w": "L.",
+   "s": 32.041,
+   "e": 33.001
+  },
+  {
+   "w": "Dynamically,",
+   "s": 33.081,
+   "e": 34.094
+  },
+  {
+   "w": "the",
+   "s": 34.148,
+   "e": 34.201
+  },
+  {
+   "w": "second",
+   "s": 34.401,
+   "e": 34.601
+  },
+  {
+   "w": "call",
+   "s": 34.761,
+   "e": 34.921
+  },
+  {
+   "w": "comes",
+   "s": 35.041,
+   "e": 35.161
+  },
+  {
+   "w": "from",
+   "s": 35.241,
+   "e": 35.481
+  },
+  {
+   "w": "inside",
+   "s": 35.561,
+   "e": 36.121
+  },
+  {
+   "w": "D,",
+   "s": 36.201,
+   "e": 36.734
+  },
+  {
+   "w": "and",
+   "s": 36.788,
+   "e": 36.841
+  },
+  {
+   "w": "finds",
+   "s": 36.921,
+   "e": 37.321
+  },
+  {
+   "w": "D's",
+   "s": 37.401,
+   "e": 37.721
+  },
+  {
+   "w": "n.",
+   "s": 37.881,
+   "e": 38.801
+  },
+  {
+   "w": "L,",
+   "s": 38.921,
+   "e": 39.361
+  },
+  {
+   "w": "D.",
+   "s": 39.401,
+   "e": 40.201
+  }
+ ]
+}

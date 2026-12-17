@@ -1,0 +1,573 @@
+{
+ "id": "S0202",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "346efff45dbd33a7",
+ "duration": 39.92,
+ "cues": {
+  "t0": 0,
+  "spawn": 8,
+  "err": 13.8,
+  "out": 18.08,
+  "o2": 19.64,
+  "o3": 20.52,
+  "np": 27.28,
+  "init": 38.64
+ },
+ "gaps": [],
+ "text": "Here, three tasks each own one counter: foo, bar and idle. Init starts all three at zero and spawns foo, then bar. Each task adds one to its own counter and prints it, and the commented-out lines show the errors you'd get for reaching into a neighbour's. The output is bar, then foo, then idle, each with a count of one. Foo and bar sit at the same priority, and the order between those two is not something the framework promises; this run happens to start the later spawn first. Idle comes last, as it always does. And init can't use these locals itself, because it's the one creating them.",
+ "script": "Here, three tasks each own one counter: foo, bar and idle. Init starts all three at zero and spawns foo, then bar. Each task adds one to its own counter and prints it, and the commented-out lines show the errors you'd get for reaching into a neighbour's. The output is bar, then foo, then idle, each with a count of one. Foo and bar sit at the same priority, and the order between those two is not something the framework promises; this run happens to start the later spawn first. Idle comes last, as it always does. And init can't use these locals itself, because it's the one creating them.",
+ "words": [
+  {
+   "w": "Here,",
+   "s": 0,
+   "e": 0.4
+  },
+  {
+   "w": "three",
+   "s": 0.72,
+   "e": 0.928
+  },
+  {
+   "w": "tasks",
+   "s": 0.96,
+   "e": 1.424
+  },
+  {
+   "w": "each",
+   "s": 1.52,
+   "e": 1.8
+  },
+  {
+   "w": "own",
+   "s": 1.84,
+   "e": 2.08
+  },
+  {
+   "w": "one",
+   "s": 2.16,
+   "e": 2.347
+  },
+  {
+   "w": "counter:",
+   "s": 2.4,
+   "e": 2.96
+  },
+  {
+   "w": "foo,",
+   "s": 3.36,
+   "e": 3.68
+  },
+  {
+   "w": "bar",
+   "s": 4,
+   "e": 4.293
+  },
+  {
+   "w": "and",
+   "s": 4.4,
+   "e": 4.667
+  },
+  {
+   "w": "idle.",
+   "s": 4.72,
+   "e": 5.2
+  },
+  {
+   "w": "Init",
+   "s": 5.84,
+   "e": 6.16
+  },
+  {
+   "w": "starts",
+   "s": 6.24,
+   "e": 6.56
+  },
+  {
+   "w": "all",
+   "s": 6.64,
+   "e": 6.8
+  },
+  {
+   "w": "three",
+   "s": 6.88,
+   "e": 7.04
+  },
+  {
+   "w": "at",
+   "s": 7.12,
+   "e": 7.2
+  },
+  {
+   "w": "zero",
+   "s": 7.28,
+   "e": 7.68
+  },
+  {
+   "w": "and",
+   "s": 7.84,
+   "e": 7.92
+  },
+  {
+   "w": "spawns",
+   "s": 8,
+   "e": 8.4
+  },
+  {
+   "w": "foo,",
+   "s": 8.48,
+   "e": 9.04
+  },
+  {
+   "w": "then",
+   "s": 9.16,
+   "e": 9.28
+  },
+  {
+   "w": "bar.",
+   "s": 9.36,
+   "e": 9.76
+  },
+  {
+   "w": "Each",
+   "s": 10.32,
+   "e": 10.48
+  },
+  {
+   "w": "task",
+   "s": 10.56,
+   "e": 10.96
+  },
+  {
+   "w": "adds",
+   "s": 11.08,
+   "e": 11.2
+  },
+  {
+   "w": "one",
+   "s": 11.28,
+   "e": 11.52
+  },
+  {
+   "w": "to",
+   "s": 11.6,
+   "e": 11.68
+  },
+  {
+   "w": "its",
+   "s": 11.76,
+   "e": 11.84
+  },
+  {
+   "w": "own",
+   "s": 11.92,
+   "e": 12.08
+  },
+  {
+   "w": "counter",
+   "s": 12.16,
+   "e": 12.56
+  },
+  {
+   "w": "and",
+   "s": 12.64,
+   "e": 12.72
+  },
+  {
+   "w": "prints",
+   "s": 12.8,
+   "e": 13.04
+  },
+  {
+   "w": "it,",
+   "s": 13.12,
+   "e": 13.6
+  },
+  {
+   "w": "and",
+   "s": 13.68,
+   "e": 13.76
+  },
+  {
+   "w": "the",
+   "s": 13.8,
+   "e": 13.84
+  },
+  {
+   "w": "commented-out",
+   "s": 13.92,
+   "e": 14.48
+  },
+  {
+   "w": "lines",
+   "s": 14.56,
+   "e": 14.96
+  },
+  {
+   "w": "show",
+   "s": 15.08,
+   "e": 15.2
+  },
+  {
+   "w": "the",
+   "s": 15.24,
+   "e": 15.28
+  },
+  {
+   "w": "errors",
+   "s": 15.36,
+   "e": 15.68
+  },
+  {
+   "w": "you'd",
+   "s": 15.72,
+   "e": 15.84
+  },
+  {
+   "w": "get",
+   "s": 15.92,
+   "e": 16.08
+  },
+  {
+   "w": "for",
+   "s": 16.16,
+   "e": 16.24
+  },
+  {
+   "w": "reaching",
+   "s": 16.32,
+   "e": 16.56
+  },
+  {
+   "w": "into",
+   "s": 16.64,
+   "e": 16.8
+  },
+  {
+   "w": "a",
+   "s": 16.88,
+   "e": 16.92
+  },
+  {
+   "w": "neighbour's.",
+   "s": 16.96,
+   "e": 17.52
+  },
+  {
+   "w": "The",
+   "s": 18.08,
+   "e": 18.16
+  },
+  {
+   "w": "output",
+   "s": 18.24,
+   "e": 18.64
+  },
+  {
+   "w": "is",
+   "s": 18.72,
+   "e": 18.8
+  },
+  {
+   "w": "bar,",
+   "s": 18.96,
+   "e": 19.52
+  },
+  {
+   "w": "then",
+   "s": 19.64,
+   "e": 19.76
+  },
+  {
+   "w": "foo,",
+   "s": 19.84,
+   "e": 20.4
+  },
+  {
+   "w": "then",
+   "s": 20.52,
+   "e": 20.64
+  },
+  {
+   "w": "idle,",
+   "s": 20.72,
+   "e": 21.36
+  },
+  {
+   "w": "each",
+   "s": 21.48,
+   "e": 21.6
+  },
+  {
+   "w": "with",
+   "s": 21.68,
+   "e": 21.76
+  },
+  {
+   "w": "a",
+   "s": 21.8,
+   "e": 21.84
+  },
+  {
+   "w": "count",
+   "s": 21.92,
+   "e": 22.16
+  },
+  {
+   "w": "of",
+   "s": 22.2,
+   "e": 22.24
+  },
+  {
+   "w": "one.",
+   "s": 22.4,
+   "e": 22.72
+  },
+  {
+   "w": "Foo",
+   "s": 23.36,
+   "e": 23.52
+  },
+  {
+   "w": "and",
+   "s": 23.6,
+   "e": 23.68
+  },
+  {
+   "w": "bar",
+   "s": 23.76,
+   "e": 24.08
+  },
+  {
+   "w": "sit",
+   "s": 24.16,
+   "e": 24.24
+  },
+  {
+   "w": "at",
+   "s": 24.32,
+   "e": 24.4
+  },
+  {
+   "w": "the",
+   "s": 24.48,
+   "e": 24.56
+  },
+  {
+   "w": "same",
+   "s": 24.68,
+   "e": 24.8
+  },
+  {
+   "w": "priority,",
+   "s": 24.88,
+   "e": 25.68
+  },
+  {
+   "w": "and",
+   "s": 25.72,
+   "e": 25.76
+  },
+  {
+   "w": "the",
+   "s": 25.84,
+   "e": 25.88
+  },
+  {
+   "w": "order",
+   "s": 25.92,
+   "e": 26.16
+  },
+  {
+   "w": "between",
+   "s": 26.36,
+   "e": 26.56
+  },
+  {
+   "w": "those",
+   "s": 26.68,
+   "e": 26.8
+  },
+  {
+   "w": "two",
+   "s": 26.88,
+   "e": 27.04
+  },
+  {
+   "w": "is",
+   "s": 27.12,
+   "e": 27.2
+  },
+  {
+   "w": "not",
+   "s": 27.28,
+   "e": 27.44
+  },
+  {
+   "w": "something",
+   "s": 27.52,
+   "e": 27.76
+  },
+  {
+   "w": "the",
+   "s": 27.84,
+   "e": 27.92
+  },
+  {
+   "w": "framework",
+   "s": 28,
+   "e": 28.4
+  },
+  {
+   "w": "promises;",
+   "s": 28.48,
+   "e": 29.52
+  },
+  {
+   "w": "this",
+   "s": 29.64,
+   "e": 29.76
+  },
+  {
+   "w": "run",
+   "s": 29.88,
+   "e": 30
+  },
+  {
+   "w": "happens",
+   "s": 30.08,
+   "e": 30.4
+  },
+  {
+   "w": "to",
+   "s": 30.48,
+   "e": 30.56
+  },
+  {
+   "w": "start",
+   "s": 30.68,
+   "e": 30.8
+  },
+  {
+   "w": "the",
+   "s": 30.88,
+   "e": 30.96
+  },
+  {
+   "w": "later",
+   "s": 31.04,
+   "e": 31.28
+  },
+  {
+   "w": "spawn",
+   "s": 31.36,
+   "e": 31.68
+  },
+  {
+   "w": "first.",
+   "s": 31.76,
+   "e": 32.48
+  },
+  {
+   "w": "Idle",
+   "s": 32.72,
+   "e": 33.04
+  },
+  {
+   "w": "comes",
+   "s": 33.12,
+   "e": 33.36
+  },
+  {
+   "w": "last,",
+   "s": 33.44,
+   "e": 34
+  },
+  {
+   "w": "as",
+   "s": 34.08,
+   "e": 34.16
+  },
+  {
+   "w": "it",
+   "s": 34.2,
+   "e": 34.24
+  },
+  {
+   "w": "always",
+   "s": 34.32,
+   "e": 34.64
+  },
+  {
+   "w": "does.",
+   "s": 34.72,
+   "e": 35.04
+  },
+  {
+   "w": "And",
+   "s": 35.6,
+   "e": 35.68
+  },
+  {
+   "w": "init",
+   "s": 35.76,
+   "e": 36.08
+  },
+  {
+   "w": "can't",
+   "s": 36.16,
+   "e": 36.4
+  },
+  {
+   "w": "use",
+   "s": 36.48,
+   "e": 36.64
+  },
+  {
+   "w": "these",
+   "s": 36.72,
+   "e": 36.88
+  },
+  {
+   "w": "locals",
+   "s": 36.96,
+   "e": 37.28
+  },
+  {
+   "w": "itself,",
+   "s": 37.4,
+   "e": 38
+  },
+  {
+   "w": "because",
+   "s": 38.08,
+   "e": 38.32
+  },
+  {
+   "w": "it's",
+   "s": 38.4,
+   "e": 38.56
+  },
+  {
+   "w": "the",
+   "s": 38.64,
+   "e": 38.68
+  },
+  {
+   "w": "one",
+   "s": 38.72,
+   "e": 38.88
+  },
+  {
+   "w": "creating",
+   "s": 38.96,
+   "e": 39.36
+  },
+  {
+   "w": "them.",
+   "s": 39.44,
+   "e": 39.92
+  }
+ ]
+}

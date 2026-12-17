@@ -1,0 +1,629 @@
+{
+ "id": "S0101",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "e30b0f3e502687af",
+ "duration": 43.36,
+ "cues": {
+  "code": 0,
+  "call": 4.88,
+  "hw": 11.44,
+  "three": 14.72,
+  "p1": 16.48,
+  "p2": 18.8,
+  "p3": 23.36,
+  "scale": 25.92,
+  "two": 32.48
+ },
+ "gaps": [],
+ "text": "An interrupt handler is a procedure in a protected type, with no parameters. Your code never calls it. Calling it yourself is ruled out, because what that would do is up to the compiler. The hardware calls it, when interrupt seven arrives. Three things are required. The procedure takes no parameters. Attach handler comes straight after it, naming the procedure and the interrupt. And the type has an interrupt priority, above every ordinary task's priority, because the handler must be able to run whenever the hardware fires. One thing is left to you: never attach two handlers to the same interrupt. The checker can't see that across the whole program, so it warns you at every object that holds a handler.",
+ "script": "An interrupt handler is a procedure in a protected type, with no parameters. Your code never calls it. Calling it yourself is ruled out, because what that would do is up to the compiler. The hardware calls it, when interrupt seven arrives. Three things are required. The procedure takes no parameters. Attach handler comes straight after it, naming the procedure and the interrupt. And the type has an interrupt priority, above every ordinary task's priority, because the handler must be able to run whenever the hardware fires. One thing is left to you: never attach two handlers to the same interrupt. The checker can't see that across the whole program, so it warns you at every object that holds a handler.",
+ "words": [
+  {
+   "w": "An",
+   "s": 0,
+   "e": 0.16
+  },
+  {
+   "w": "interrupt",
+   "s": 0.24,
+   "e": 0.64
+  },
+  {
+   "w": "handler",
+   "s": 0.72,
+   "e": 1.12
+  },
+  {
+   "w": "is",
+   "s": 1.2,
+   "e": 1.28
+  },
+  {
+   "w": "a",
+   "s": 1.36,
+   "e": 1.44
+  },
+  {
+   "w": "procedure",
+   "s": 1.72,
+   "e": 2
+  },
+  {
+   "w": "in",
+   "s": 2.04,
+   "e": 2.08
+  },
+  {
+   "w": "a",
+   "s": 2.16,
+   "e": 2.2
+  },
+  {
+   "w": "protected",
+   "s": 2.24,
+   "e": 2.8
+  },
+  {
+   "w": "type,",
+   "s": 2.88,
+   "e": 3.36
+  },
+  {
+   "w": "with",
+   "s": 3.44,
+   "e": 3.52
+  },
+  {
+   "w": "no",
+   "s": 3.6,
+   "e": 3.76
+  },
+  {
+   "w": "parameters.",
+   "s": 3.84,
+   "e": 4.68
+  },
+  {
+   "w": "Your",
+   "s": 4.88,
+   "e": 5.04
+  },
+  {
+   "w": "code",
+   "s": 5.2,
+   "e": 5.36
+  },
+  {
+   "w": "never",
+   "s": 5.52,
+   "e": 5.76
+  },
+  {
+   "w": "calls",
+   "s": 5.84,
+   "e": 6.08
+  },
+  {
+   "w": "it.",
+   "s": 6.16,
+   "e": 6.56
+  },
+  {
+   "w": "Calling",
+   "s": 6.8,
+   "e": 7.04
+  },
+  {
+   "w": "it",
+   "s": 7.08,
+   "e": 7.12
+  },
+  {
+   "w": "yourself",
+   "s": 7.2,
+   "e": 7.76
+  },
+  {
+   "w": "is",
+   "s": 7.84,
+   "e": 7.92
+  },
+  {
+   "w": "ruled",
+   "s": 8,
+   "e": 8.16
+  },
+  {
+   "w": "out,",
+   "s": 8.24,
+   "e": 8.64
+  },
+  {
+   "w": "because",
+   "s": 8.8,
+   "e": 8.96
+  },
+  {
+   "w": "what",
+   "s": 9.04,
+   "e": 9.2
+  },
+  {
+   "w": "that",
+   "s": 9.28,
+   "e": 9.44
+  },
+  {
+   "w": "would",
+   "s": 9.52,
+   "e": 9.6
+  },
+  {
+   "w": "do",
+   "s": 9.68,
+   "e": 9.84
+  },
+  {
+   "w": "is",
+   "s": 9.92,
+   "e": 10
+  },
+  {
+   "w": "up",
+   "s": 10.08,
+   "e": 10.16
+  },
+  {
+   "w": "to",
+   "s": 10.2,
+   "e": 10.24
+  },
+  {
+   "w": "the",
+   "s": 10.28,
+   "e": 10.32
+  },
+  {
+   "w": "compiler.",
+   "s": 10.4,
+   "e": 11.2
+  },
+  {
+   "w": "The",
+   "s": 11.44,
+   "e": 11.52
+  },
+  {
+   "w": "hardware",
+   "s": 11.76,
+   "e": 12
+  },
+  {
+   "w": "calls",
+   "s": 12.08,
+   "e": 12.32
+  },
+  {
+   "w": "it,",
+   "s": 12.4,
+   "e": 12.64
+  },
+  {
+   "w": "when",
+   "s": 12.72,
+   "e": 12.8
+  },
+  {
+   "w": "interrupt",
+   "s": 12.88,
+   "e": 13.28
+  },
+  {
+   "w": "seven",
+   "s": 13.36,
+   "e": 13.6
+  },
+  {
+   "w": "arrives.",
+   "s": 13.68,
+   "e": 14.44
+  },
+  {
+   "w": "Three",
+   "s": 14.72,
+   "e": 14.88
+  },
+  {
+   "w": "things",
+   "s": 14.96,
+   "e": 15.28
+  },
+  {
+   "w": "are",
+   "s": 15.32,
+   "e": 15.36
+  },
+  {
+   "w": "required.",
+   "s": 15.44,
+   "e": 16.08
+  },
+  {
+   "w": "The",
+   "s": 16.48,
+   "e": 16.52
+  },
+  {
+   "w": "procedure",
+   "s": 16.56,
+   "e": 17.12
+  },
+  {
+   "w": "takes",
+   "s": 17.28,
+   "e": 17.44
+  },
+  {
+   "w": "no",
+   "s": 17.52,
+   "e": 17.6
+  },
+  {
+   "w": "parameters.",
+   "s": 17.68,
+   "e": 18.4
+  },
+  {
+   "w": "Attach",
+   "s": 18.8,
+   "e": 19.2
+  },
+  {
+   "w": "handler",
+   "s": 19.4,
+   "e": 19.6
+  },
+  {
+   "w": "comes",
+   "s": 19.68,
+   "e": 19.92
+  },
+  {
+   "w": "straight",
+   "s": 20.08,
+   "e": 20.24
+  },
+  {
+   "w": "after",
+   "s": 20.32,
+   "e": 20.56
+  },
+  {
+   "w": "it,",
+   "s": 20.64,
+   "e": 20.96
+  },
+  {
+   "w": "naming",
+   "s": 21.04,
+   "e": 21.28
+  },
+  {
+   "w": "the",
+   "s": 21.36,
+   "e": 21.4
+  },
+  {
+   "w": "procedure",
+   "s": 21.44,
+   "e": 22
+  },
+  {
+   "w": "and",
+   "s": 22.08,
+   "e": 22.24
+  },
+  {
+   "w": "the",
+   "s": 22.28,
+   "e": 22.32
+  },
+  {
+   "w": "interrupt.",
+   "s": 22.4,
+   "e": 22.96
+  },
+  {
+   "w": "And",
+   "s": 23.36,
+   "e": 23.44
+  },
+  {
+   "w": "the",
+   "s": 23.48,
+   "e": 23.52
+  },
+  {
+   "w": "type",
+   "s": 23.6,
+   "e": 23.92
+  },
+  {
+   "w": "has",
+   "s": 24,
+   "e": 24.16
+  },
+  {
+   "w": "an",
+   "s": 24.24,
+   "e": 24.32
+  },
+  {
+   "w": "interrupt",
+   "s": 24.56,
+   "e": 24.8
+  },
+  {
+   "w": "priority,",
+   "s": 24.88,
+   "e": 25.76
+  },
+  {
+   "w": "above",
+   "s": 25.92,
+   "e": 26.08
+  },
+  {
+   "w": "every",
+   "s": 26.16,
+   "e": 26.48
+  },
+  {
+   "w": "ordinary",
+   "s": 26.56,
+   "e": 26.96
+  },
+  {
+   "w": "task's",
+   "s": 27.12,
+   "e": 27.36
+  },
+  {
+   "w": "priority,",
+   "s": 27.44,
+   "e": 28.24
+  },
+  {
+   "w": "because",
+   "s": 28.32,
+   "e": 28.56
+  },
+  {
+   "w": "the",
+   "s": 28.6,
+   "e": 28.64
+  },
+  {
+   "w": "handler",
+   "s": 28.72,
+   "e": 29.04
+  },
+  {
+   "w": "must",
+   "s": 29.2,
+   "e": 29.36
+  },
+  {
+   "w": "be",
+   "s": 29.44,
+   "e": 29.52
+  },
+  {
+   "w": "able",
+   "s": 29.6,
+   "e": 29.76
+  },
+  {
+   "w": "to",
+   "s": 29.84,
+   "e": 29.92
+  },
+  {
+   "w": "run",
+   "s": 30.04,
+   "e": 30.16
+  },
+  {
+   "w": "whenever",
+   "s": 30.24,
+   "e": 30.56
+  },
+  {
+   "w": "the",
+   "s": 30.64,
+   "e": 30.72
+  },
+  {
+   "w": "hardware",
+   "s": 30.92,
+   "e": 31.12
+  },
+  {
+   "w": "fires.",
+   "s": 31.28,
+   "e": 31.76
+  },
+  {
+   "w": "One",
+   "s": 32.48,
+   "e": 32.64
+  },
+  {
+   "w": "thing",
+   "s": 32.72,
+   "e": 33.04
+  },
+  {
+   "w": "is",
+   "s": 33.12,
+   "e": 33.2
+  },
+  {
+   "w": "left",
+   "s": 33.28,
+   "e": 33.44
+  },
+  {
+   "w": "to",
+   "s": 33.52,
+   "e": 33.6
+  },
+  {
+   "w": "you:",
+   "s": 33.68,
+   "e": 34.4
+  },
+  {
+   "w": "never",
+   "s": 34.56,
+   "e": 34.8
+  },
+  {
+   "w": "attach",
+   "s": 35.04,
+   "e": 35.28
+  },
+  {
+   "w": "two",
+   "s": 35.36,
+   "e": 35.52
+  },
+  {
+   "w": "handlers",
+   "s": 35.6,
+   "e": 36.08
+  },
+  {
+   "w": "to",
+   "s": 36.12,
+   "e": 36.16
+  },
+  {
+   "w": "the",
+   "s": 36.24,
+   "e": 36.32
+  },
+  {
+   "w": "same",
+   "s": 36.4,
+   "e": 36.64
+  },
+  {
+   "w": "interrupt.",
+   "s": 36.92,
+   "e": 37.4
+  },
+  {
+   "w": "The",
+   "s": 37.6,
+   "e": 37.68
+  },
+  {
+   "w": "checker",
+   "s": 37.88,
+   "e": 38.08
+  },
+  {
+   "w": "can't",
+   "s": 38.16,
+   "e": 38.4
+  },
+  {
+   "w": "see",
+   "s": 38.48,
+   "e": 38.64
+  },
+  {
+   "w": "that",
+   "s": 38.72,
+   "e": 38.8
+  },
+  {
+   "w": "across",
+   "s": 38.88,
+   "e": 39.12
+  },
+  {
+   "w": "the",
+   "s": 39.2,
+   "e": 39.28
+  },
+  {
+   "w": "whole",
+   "s": 39.4,
+   "e": 39.52
+  },
+  {
+   "w": "program,",
+   "s": 39.76,
+   "e": 40.32
+  },
+  {
+   "w": "so",
+   "s": 40.36,
+   "e": 40.4
+  },
+  {
+   "w": "it",
+   "s": 40.48,
+   "e": 40.64
+  },
+  {
+   "w": "warns",
+   "s": 40.76,
+   "e": 40.96
+  },
+  {
+   "w": "you",
+   "s": 41,
+   "e": 41.04
+  },
+  {
+   "w": "at",
+   "s": 41.12,
+   "e": 41.28
+  },
+  {
+   "w": "every",
+   "s": 41.36,
+   "e": 41.6
+  },
+  {
+   "w": "object",
+   "s": 41.68,
+   "e": 42.08
+  },
+  {
+   "w": "that",
+   "s": 42.16,
+   "e": 42.24
+  },
+  {
+   "w": "holds",
+   "s": 42.32,
+   "e": 42.56
+  },
+  {
+   "w": "a",
+   "s": 42.6,
+   "e": 42.64
+  },
+  {
+   "w": "handler.",
+   "s": 42.84,
+   "e": 43.36
+  }
+ ]
+}

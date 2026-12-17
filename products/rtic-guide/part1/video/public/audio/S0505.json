@@ -1,0 +1,461 @@
+{
+ "id": "S0505",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "8ee0d4f958e51544",
+ "duration": 32.4,
+ "cues": {
+  "rails": 0,
+  "p1": 3.6,
+  "p2": 8.4,
+  "p3": 16.96,
+  "dl": 26.72,
+  "dr": 31.28
+ },
+ "gaps": [],
+ "text": "Here's why no task ever waits for a lock. A task can only start when its priority is above the system ceiling. If any resource it uses were held, that resource's ceiling, and so the system ceiling, would be at least the task's own priority. So by the time it starts, everything it might lock is already free. No task waits inside a lock, so no two can wait on each other: no deadlock. And no two can be inside the same resource at once: no data race.",
+ "script": "Here's why no task ever waits for a lock. A task can only start when its priority is above the system ceiling. If any resource it uses were held, that resource's ceiling, and so the system ceiling, would be at least the task's own priority. So by the time it starts, everything it might lock is already free. No task waits inside a lock, so no two can wait on each other: no deadlock. And no two can be inside the same resource at once: no data race.",
+ "words": [
+  {
+   "w": "Here's",
+   "s": 0,
+   "e": 0.32
+  },
+  {
+   "w": "why",
+   "s": 0.44,
+   "e": 0.56
+  },
+  {
+   "w": "no",
+   "s": 0.64,
+   "e": 0.8
+  },
+  {
+   "w": "task",
+   "s": 0.96,
+   "e": 1.36
+  },
+  {
+   "w": "ever",
+   "s": 1.52,
+   "e": 1.76
+  },
+  {
+   "w": "waits",
+   "s": 1.84,
+   "e": 2.08
+  },
+  {
+   "w": "for",
+   "s": 2.16,
+   "e": 2.24
+  },
+  {
+   "w": "a",
+   "s": 2.32,
+   "e": 2.4
+  },
+  {
+   "w": "lock.",
+   "s": 2.48,
+   "e": 2.88
+  },
+  {
+   "w": "A",
+   "s": 3.6,
+   "e": 3.68
+  },
+  {
+   "w": "task",
+   "s": 3.88,
+   "e": 4.08
+  },
+  {
+   "w": "can",
+   "s": 4.16,
+   "e": 4.4
+  },
+  {
+   "w": "only",
+   "s": 4.56,
+   "e": 4.72
+  },
+  {
+   "w": "start",
+   "s": 4.8,
+   "e": 5.2
+  },
+  {
+   "w": "when",
+   "s": 5.28,
+   "e": 5.36
+  },
+  {
+   "w": "its",
+   "s": 5.44,
+   "e": 5.52
+  },
+  {
+   "w": "priority",
+   "s": 5.6,
+   "e": 6.16
+  },
+  {
+   "w": "is",
+   "s": 6.24,
+   "e": 6.32
+  },
+  {
+   "w": "above",
+   "s": 6.4,
+   "e": 6.8
+  },
+  {
+   "w": "the",
+   "s": 6.84,
+   "e": 6.88
+  },
+  {
+   "w": "system",
+   "s": 6.96,
+   "e": 7.28
+  },
+  {
+   "w": "ceiling.",
+   "s": 7.44,
+   "e": 7.92
+  },
+  {
+   "w": "If",
+   "s": 8.4,
+   "e": 8.56
+  },
+  {
+   "w": "any",
+   "s": 8.68,
+   "e": 8.8
+  },
+  {
+   "w": "resource",
+   "s": 9.04,
+   "e": 9.28
+  },
+  {
+   "w": "it",
+   "s": 9.32,
+   "e": 9.36
+  },
+  {
+   "w": "uses",
+   "s": 9.44,
+   "e": 9.76
+  },
+  {
+   "w": "were",
+   "s": 9.88,
+   "e": 10
+  },
+  {
+   "w": "held,",
+   "s": 10.2,
+   "e": 10.8
+  },
+  {
+   "w": "that",
+   "s": 10.88,
+   "e": 11.04
+  },
+  {
+   "w": "resource's",
+   "s": 11.12,
+   "e": 11.6
+  },
+  {
+   "w": "ceiling,",
+   "s": 11.68,
+   "e": 12.24
+  },
+  {
+   "w": "and",
+   "s": 12.32,
+   "e": 12.4
+  },
+  {
+   "w": "so",
+   "s": 12.48,
+   "e": 12.64
+  },
+  {
+   "w": "the",
+   "s": 12.68,
+   "e": 12.72
+  },
+  {
+   "w": "system",
+   "s": 12.8,
+   "e": 13.12
+  },
+  {
+   "w": "ceiling,",
+   "s": 13.2,
+   "e": 13.92
+  },
+  {
+   "w": "would",
+   "s": 14,
+   "e": 14.08
+  },
+  {
+   "w": "be",
+   "s": 14.12,
+   "e": 14.16
+  },
+  {
+   "w": "at",
+   "s": 14.24,
+   "e": 14.4
+  },
+  {
+   "w": "least",
+   "s": 14.48,
+   "e": 14.8
+  },
+  {
+   "w": "the",
+   "s": 14.84,
+   "e": 14.88
+  },
+  {
+   "w": "task's",
+   "s": 14.96,
+   "e": 15.44
+  },
+  {
+   "w": "own",
+   "s": 15.56,
+   "e": 15.68
+  },
+  {
+   "w": "priority.",
+   "s": 15.76,
+   "e": 16.4
+  },
+  {
+   "w": "So",
+   "s": 16.96,
+   "e": 17.12
+  },
+  {
+   "w": "by",
+   "s": 17.28,
+   "e": 17.36
+  },
+  {
+   "w": "the",
+   "s": 17.44,
+   "e": 17.52
+  },
+  {
+   "w": "time",
+   "s": 17.6,
+   "e": 17.68
+  },
+  {
+   "w": "it",
+   "s": 17.76,
+   "e": 17.84
+  },
+  {
+   "w": "starts,",
+   "s": 17.92,
+   "e": 18.72
+  },
+  {
+   "w": "everything",
+   "s": 18.8,
+   "e": 19.2
+  },
+  {
+   "w": "it",
+   "s": 19.24,
+   "e": 19.28
+  },
+  {
+   "w": "might",
+   "s": 19.36,
+   "e": 19.52
+  },
+  {
+   "w": "lock",
+   "s": 19.6,
+   "e": 19.92
+  },
+  {
+   "w": "is",
+   "s": 20.08,
+   "e": 20.24
+  },
+  {
+   "w": "already",
+   "s": 20.44,
+   "e": 20.64
+  },
+  {
+   "w": "free.",
+   "s": 20.72,
+   "e": 21.52
+  },
+  {
+   "w": "No",
+   "s": 22,
+   "e": 22.08
+  },
+  {
+   "w": "task",
+   "s": 22.48,
+   "e": 22.56
+  },
+  {
+   "w": "waits",
+   "s": 22.64,
+   "e": 23.08
+  },
+  {
+   "w": "inside",
+   "s": 23.28,
+   "e": 23.32
+  },
+  {
+   "w": "a",
+   "s": 23.36,
+   "e": 23.44
+  },
+  {
+   "w": "lock,",
+   "s": 23.68,
+   "e": 24.16
+  },
+  {
+   "w": "so",
+   "s": 24.32,
+   "e": 24.48
+  },
+  {
+   "w": "no",
+   "s": 24.64,
+   "e": 24.72
+  },
+  {
+   "w": "two",
+   "s": 24.96,
+   "e": 25.04
+  },
+  {
+   "w": "can",
+   "s": 25.2,
+   "e": 25.28
+  },
+  {
+   "w": "wait",
+   "s": 25.44,
+   "e": 25.52
+  },
+  {
+   "w": "on",
+   "s": 25.56,
+   "e": 25.6
+  },
+  {
+   "w": "each",
+   "s": 25.76,
+   "e": 25.88
+  },
+  {
+   "w": "other:",
+   "s": 26,
+   "e": 26.56
+  },
+  {
+   "w": "no",
+   "s": 26.72,
+   "e": 26.8
+  },
+  {
+   "w": "deadlock.",
+   "s": 27.04,
+   "e": 27.92
+  },
+  {
+   "w": "And",
+   "s": 28,
+   "e": 28.08
+  },
+  {
+   "w": "no",
+   "s": 28.16,
+   "e": 28.24
+  },
+  {
+   "w": "two",
+   "s": 28.48,
+   "e": 28.56
+  },
+  {
+   "w": "can",
+   "s": 28.64,
+   "e": 28.72
+  },
+  {
+   "w": "be",
+   "s": 28.8,
+   "e": 29
+  },
+  {
+   "w": "inside",
+   "s": 29.2,
+   "e": 29.28
+  },
+  {
+   "w": "the",
+   "s": 29.36,
+   "e": 29.48
+  },
+  {
+   "w": "same",
+   "s": 29.6,
+   "e": 29.68
+  },
+  {
+   "w": "resource",
+   "s": 30.08,
+   "e": 30.16
+  },
+  {
+   "w": "at",
+   "s": 30.24,
+   "e": 30.32
+  },
+  {
+   "w": "once:",
+   "s": 30.64,
+   "e": 31.2
+  },
+  {
+   "w": "no",
+   "s": 31.28,
+   "e": 31.44
+  },
+  {
+   "w": "data",
+   "s": 31.68,
+   "e": 31.76
+  },
+  {
+   "w": "race.",
+   "s": 32.08,
+   "e": 32.4
+  }
+ ]
+}

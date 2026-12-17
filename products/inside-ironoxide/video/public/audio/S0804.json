@@ -1,0 +1,875 @@
+{
+ "id": "S0804",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "1081bda7eac10448",
+ "duration": 70.64,
+ "cues": {
+  "logic": 2.8,
+  "does": 18.8,
+  "in": 33.6,
+  "kept": 43.6,
+  "out": 65.2
+ },
+ "gaps": [],
+ "text": "The kernel itself is split in two. The Kernel logic is the part that decides. It is plain Rust with no hardware access: the scheduler, the time base's bookkeeping, the Budget accounts, the sporadic intake rules, the Endpoint index state, the event log, and the Health Monitor's decisions. Given an event, whether a timer tick, an interrupt, a supervisor call or a fault, it updates the kernel's state and answers what must happen next: which Task to dispatch, which timer instant to arm, which response to apply. In: the constant configuration; the current instant, and the cycles since the last charge point; and the already-checked arguments of a supervisor call. Kept: one state structure in kernel RAM. Per Task, whether a Release is pending, deferred or in progress. The stack of preempted Jobs. The lock stack and the system ceiling. Each Job's Budget account. The timer slots. Each Endpoint's read and write positions. The event log, and the safe-state flag. Out: decisions only. It writes no register and no Partition memory.",
+ "script": "The kernel itself is split in two. The Kernel logic is the part that decides. It is plain Rust with no hardware access: the scheduler, the time base's bookkeeping, the Budget accounts, the sporadic intake rules, the Endpoint index state, the event log, and the Health Monitor's decisions. Given an event, whether a timer tick, an interrupt, a supervisor call or a fault, it updates the kernel's state and answers what must happen next: which Task to dispatch, which timer instant to arm, which response to apply. In: the constant configuration; the current instant, and the cycles since the last charge point; and the already-checked arguments of a supervisor call. Kept: one state structure in kernel RAM. Per Task, whether a Release is pending, deferred or in progress. The stack of preempted Jobs. The lock stack and the system ceiling. Each Job's Budget account. The timer slots. Each Endpoint's read and write positions. The event log, and the safe-state flag. Out: decisions only. It writes no register and no Partition memory.",
+ "words": [
+  {
+   "w": "The",
+   "s": 0,
+   "e": 0.16
+  },
+  {
+   "w": "kernel",
+   "s": 0.32,
+   "e": 0.48
+  },
+  {
+   "w": "itself",
+   "s": 0.6,
+   "e": 1.12
+  },
+  {
+   "w": "is",
+   "s": 1.2,
+   "e": 1.36
+  },
+  {
+   "w": "split",
+   "s": 1.52,
+   "e": 1.68
+  },
+  {
+   "w": "in",
+   "s": 1.72,
+   "e": 1.76
+  },
+  {
+   "w": "two.",
+   "s": 1.92,
+   "e": 2.32
+  },
+  {
+   "w": "The",
+   "s": 2.8,
+   "e": 2.84
+  },
+  {
+   "w": "Kernel",
+   "s": 2.88,
+   "e": 3.2
+  },
+  {
+   "w": "logic",
+   "s": 3.28,
+   "e": 3.68
+  },
+  {
+   "w": "is",
+   "s": 3.76,
+   "e": 3.84
+  },
+  {
+   "w": "the",
+   "s": 3.92,
+   "e": 4
+  },
+  {
+   "w": "part",
+   "s": 4.08,
+   "e": 4.24
+  },
+  {
+   "w": "that",
+   "s": 4.32,
+   "e": 4.4
+  },
+  {
+   "w": "decides.",
+   "s": 4.48,
+   "e": 5.44
+  },
+  {
+   "w": "It",
+   "s": 5.68,
+   "e": 5.76
+  },
+  {
+   "w": "is",
+   "s": 5.84,
+   "e": 5.92
+  },
+  {
+   "w": "plain",
+   "s": 6.08,
+   "e": 6.24
+  },
+  {
+   "w": "Rust",
+   "s": 6.32,
+   "e": 6.64
+  },
+  {
+   "w": "with",
+   "s": 6.72,
+   "e": 6.88
+  },
+  {
+   "w": "no",
+   "s": 6.96,
+   "e": 7.12
+  },
+  {
+   "w": "hardware",
+   "s": 7.2,
+   "e": 7.6
+  },
+  {
+   "w": "access:",
+   "s": 7.68,
+   "e": 8.56
+  },
+  {
+   "w": "the",
+   "s": 8.6,
+   "e": 8.64
+  },
+  {
+   "w": "scheduler,",
+   "s": 8.92,
+   "e": 9.44
+  },
+  {
+   "w": "the",
+   "s": 9.48,
+   "e": 9.52
+  },
+  {
+   "w": "time",
+   "s": 9.6,
+   "e": 9.84
+  },
+  {
+   "w": "base's",
+   "s": 9.96,
+   "e": 10.24
+  },
+  {
+   "w": "bookkeeping,",
+   "s": 10.36,
+   "e": 11.12
+  },
+  {
+   "w": "the",
+   "s": 11.2,
+   "e": 11.24
+  },
+  {
+   "w": "Budget",
+   "s": 11.28,
+   "e": 11.52
+  },
+  {
+   "w": "accounts,",
+   "s": 11.6,
+   "e": 12.24
+  },
+  {
+   "w": "the",
+   "s": 12.28,
+   "e": 12.32
+  },
+  {
+   "w": "sporadic",
+   "s": 12.4,
+   "e": 12.88
+  },
+  {
+   "w": "intake",
+   "s": 12.96,
+   "e": 13.28
+  },
+  {
+   "w": "rules,",
+   "s": 13.36,
+   "e": 14
+  },
+  {
+   "w": "the",
+   "s": 14.04,
+   "e": 14.08
+  },
+  {
+   "w": "Endpoint",
+   "s": 14.16,
+   "e": 14.56
+  },
+  {
+   "w": "index",
+   "s": 14.64,
+   "e": 14.96
+  },
+  {
+   "w": "state,",
+   "s": 15.04,
+   "e": 15.6
+  },
+  {
+   "w": "the",
+   "s": 15.64,
+   "e": 15.68
+  },
+  {
+   "w": "event",
+   "s": 15.76,
+   "e": 16
+  },
+  {
+   "w": "log,",
+   "s": 16.08,
+   "e": 16.64
+  },
+  {
+   "w": "and",
+   "s": 16.68,
+   "e": 16.72
+  },
+  {
+   "w": "the",
+   "s": 16.8,
+   "e": 16.84
+  },
+  {
+   "w": "Health",
+   "s": 16.88,
+   "e": 17.12
+  },
+  {
+   "w": "Monitor's",
+   "s": 17.2,
+   "e": 17.6
+  },
+  {
+   "w": "decisions.",
+   "s": 17.68,
+   "e": 18.52
+  },
+  {
+   "w": "Given",
+   "s": 18.8,
+   "e": 18.96
+  },
+  {
+   "w": "an",
+   "s": 19.04,
+   "e": 19.12
+  },
+  {
+   "w": "event,",
+   "s": 19.32,
+   "e": 19.84
+  },
+  {
+   "w": "whether",
+   "s": 19.96,
+   "e": 20.08
+  },
+  {
+   "w": "a",
+   "s": 20.12,
+   "e": 20.16
+  },
+  {
+   "w": "timer",
+   "s": 20.24,
+   "e": 20.56
+  },
+  {
+   "w": "tick,",
+   "s": 20.64,
+   "e": 21.04
+  },
+  {
+   "w": "an",
+   "s": 21.08,
+   "e": 21.12
+  },
+  {
+   "w": "interrupt,",
+   "s": 21.2,
+   "e": 21.92
+  },
+  {
+   "w": "a",
+   "s": 21.96,
+   "e": 22
+  },
+  {
+   "w": "supervisor",
+   "s": 22.08,
+   "e": 22.64
+  },
+  {
+   "w": "call",
+   "s": 22.72,
+   "e": 22.96
+  },
+  {
+   "w": "or",
+   "s": 23.04,
+   "e": 23.12
+  },
+  {
+   "w": "a",
+   "s": 23.2,
+   "e": 23.28
+  },
+  {
+   "w": "fault,",
+   "s": 23.36,
+   "e": 24.08
+  },
+  {
+   "w": "it",
+   "s": 24.16,
+   "e": 24.24
+  },
+  {
+   "w": "updates",
+   "s": 24.32,
+   "e": 24.72
+  },
+  {
+   "w": "the",
+   "s": 24.76,
+   "e": 24.8
+  },
+  {
+   "w": "kernel's",
+   "s": 24.88,
+   "e": 25.28
+  },
+  {
+   "w": "state",
+   "s": 25.48,
+   "e": 25.68
+  },
+  {
+   "w": "and",
+   "s": 25.84,
+   "e": 26
+  },
+  {
+   "w": "answers",
+   "s": 26.2,
+   "e": 26.4
+  },
+  {
+   "w": "what",
+   "s": 26.48,
+   "e": 26.64
+  },
+  {
+   "w": "must",
+   "s": 26.72,
+   "e": 26.88
+  },
+  {
+   "w": "happen",
+   "s": 26.96,
+   "e": 27.2
+  },
+  {
+   "w": "next:",
+   "s": 27.28,
+   "e": 28.08
+  },
+  {
+   "w": "which",
+   "s": 28.2,
+   "e": 28.32
+  },
+  {
+   "w": "Task",
+   "s": 28.4,
+   "e": 28.72
+  },
+  {
+   "w": "to",
+   "s": 28.8,
+   "e": 28.84
+  },
+  {
+   "w": "dispatch,",
+   "s": 28.88,
+   "e": 29.76
+  },
+  {
+   "w": "which",
+   "s": 29.84,
+   "e": 29.92
+  },
+  {
+   "w": "timer",
+   "s": 30,
+   "e": 30.32
+  },
+  {
+   "w": "instant",
+   "s": 30.4,
+   "e": 30.72
+  },
+  {
+   "w": "to",
+   "s": 30.8,
+   "e": 30.88
+  },
+  {
+   "w": "arm,",
+   "s": 30.96,
+   "e": 31.52
+  },
+  {
+   "w": "which",
+   "s": 31.64,
+   "e": 31.76
+  },
+  {
+   "w": "response",
+   "s": 32.04,
+   "e": 32.32
+  },
+  {
+   "w": "to",
+   "s": 32.4,
+   "e": 32.44
+  },
+  {
+   "w": "apply.",
+   "s": 32.48,
+   "e": 33.28
+  },
+  {
+   "w": "In:",
+   "s": 33.6,
+   "e": 34.16
+  },
+  {
+   "w": "the",
+   "s": 34.4,
+   "e": 34.48
+  },
+  {
+   "w": "constant",
+   "s": 34.56,
+   "e": 34.96
+  },
+  {
+   "w": "configuration;",
+   "s": 35.4,
+   "e": 36.24
+  },
+  {
+   "w": "the",
+   "s": 36.293,
+   "e": 36.347
+  },
+  {
+   "w": "current",
+   "s": 36.4,
+   "e": 36.64
+  },
+  {
+   "w": "instant,",
+   "s": 36.72,
+   "e": 37.44
+  },
+  {
+   "w": "and",
+   "s": 37.48,
+   "e": 37.52
+  },
+  {
+   "w": "the",
+   "s": 37.6,
+   "e": 37.68
+  },
+  {
+   "w": "cycles",
+   "s": 37.76,
+   "e": 38.16
+  },
+  {
+   "w": "since",
+   "s": 38.24,
+   "e": 38.4
+  },
+  {
+   "w": "the",
+   "s": 38.48,
+   "e": 38.56
+  },
+  {
+   "w": "last",
+   "s": 38.64,
+   "e": 38.88
+  },
+  {
+   "w": "charge",
+   "s": 38.96,
+   "e": 39.2
+  },
+  {
+   "w": "point;",
+   "s": 39.28,
+   "e": 39.92
+  },
+  {
+   "w": "and",
+   "s": 40.08,
+   "e": 40.24
+  },
+  {
+   "w": "the",
+   "s": 40.32,
+   "e": 40.4
+  },
+  {
+   "w": "already-checked",
+   "s": 40.48,
+   "e": 41.12
+  },
+  {
+   "w": "arguments",
+   "s": 41.2,
+   "e": 41.76
+  },
+  {
+   "w": "of",
+   "s": 41.8,
+   "e": 41.84
+  },
+  {
+   "w": "a",
+   "s": 41.92,
+   "e": 41.96
+  },
+  {
+   "w": "supervisor",
+   "s": 42,
+   "e": 42.56
+  },
+  {
+   "w": "call.",
+   "s": 42.64,
+   "e": 43.28
+  },
+  {
+   "w": "Kept:",
+   "s": 43.6,
+   "e": 44.48
+  },
+  {
+   "w": "one",
+   "s": 44.56,
+   "e": 44.72
+  },
+  {
+   "w": "state",
+   "s": 44.8,
+   "e": 45.04
+  },
+  {
+   "w": "structure",
+   "s": 45.12,
+   "e": 45.6
+  },
+  {
+   "w": "in",
+   "s": 45.68,
+   "e": 45.76
+  },
+  {
+   "w": "kernel",
+   "s": 45.84,
+   "e": 46.16
+  },
+  {
+   "w": "RAM.",
+   "s": 46.24,
+   "e": 46.88
+  },
+  {
+   "w": "Per",
+   "s": 47.12,
+   "e": 47.28
+  },
+  {
+   "w": "Task,",
+   "s": 47.36,
+   "e": 48.08
+  },
+  {
+   "w": "whether",
+   "s": 48.2,
+   "e": 48.32
+  },
+  {
+   "w": "a",
+   "s": 48.4,
+   "e": 48.44
+  },
+  {
+   "w": "Release",
+   "s": 48.48,
+   "e": 48.88
+  },
+  {
+   "w": "is",
+   "s": 48.92,
+   "e": 48.96
+  },
+  {
+   "w": "pending,",
+   "s": 49.12,
+   "e": 49.68
+  },
+  {
+   "w": "deferred",
+   "s": 49.88,
+   "e": 50.32
+  },
+  {
+   "w": "or",
+   "s": 50.4,
+   "e": 50.48
+  },
+  {
+   "w": "in",
+   "s": 50.56,
+   "e": 50.64
+  },
+  {
+   "w": "progress.",
+   "s": 50.72,
+   "e": 51.48
+  },
+  {
+   "w": "The",
+   "s": 51.68,
+   "e": 51.76
+  },
+  {
+   "w": "stack",
+   "s": 51.84,
+   "e": 52.16
+  },
+  {
+   "w": "of",
+   "s": 52.24,
+   "e": 52.32
+  },
+  {
+   "w": "preempted",
+   "s": 52.4,
+   "e": 52.88
+  },
+  {
+   "w": "Jobs.",
+   "s": 52.96,
+   "e": 53.64
+  },
+  {
+   "w": "The",
+   "s": 53.84,
+   "e": 53.92
+  },
+  {
+   "w": "lock",
+   "s": 54,
+   "e": 54.24
+  },
+  {
+   "w": "stack",
+   "s": 54.44,
+   "e": 54.64
+  },
+  {
+   "w": "and",
+   "s": 54.72,
+   "e": 54.8
+  },
+  {
+   "w": "the",
+   "s": 54.88,
+   "e": 54.96
+  },
+  {
+   "w": "system",
+   "s": 55.16,
+   "e": 55.36
+  },
+  {
+   "w": "ceiling.",
+   "s": 55.44,
+   "e": 55.92
+  },
+  {
+   "w": "Each",
+   "s": 56.32,
+   "e": 56.56
+  },
+  {
+   "w": "Job's",
+   "s": 56.64,
+   "e": 56.96
+  },
+  {
+   "w": "Budget",
+   "s": 57.04,
+   "e": 57.28
+  },
+  {
+   "w": "account.",
+   "s": 57.36,
+   "e": 57.84
+  },
+  {
+   "w": "The",
+   "s": 58.24,
+   "e": 58.28
+  },
+  {
+   "w": "timer",
+   "s": 58.32,
+   "e": 58.64
+  },
+  {
+   "w": "slots.",
+   "s": 58.72,
+   "e": 59.4
+  },
+  {
+   "w": "Each",
+   "s": 59.6,
+   "e": 59.84
+  },
+  {
+   "w": "Endpoint's",
+   "s": 59.92,
+   "e": 60.48
+  },
+  {
+   "w": "read",
+   "s": 60.56,
+   "e": 60.8
+  },
+  {
+   "w": "and",
+   "s": 60.88,
+   "e": 60.96
+  },
+  {
+   "w": "write",
+   "s": 61.04,
+   "e": 61.28
+  },
+  {
+   "w": "positions.",
+   "s": 61.6,
+   "e": 62.12
+  },
+  {
+   "w": "The",
+   "s": 62.32,
+   "e": 62.4
+  },
+  {
+   "w": "event",
+   "s": 62.48,
+   "e": 62.72
+  },
+  {
+   "w": "log,",
+   "s": 62.8,
+   "e": 63.28
+  },
+  {
+   "w": "and",
+   "s": 63.32,
+   "e": 63.36
+  },
+  {
+   "w": "the",
+   "s": 63.44,
+   "e": 63.48
+  },
+  {
+   "w": "safe-state",
+   "s": 63.52,
+   "e": 64.08
+  },
+  {
+   "w": "flag.",
+   "s": 64.16,
+   "e": 64.56
+  },
+  {
+   "w": "Out:",
+   "s": 65.2,
+   "e": 65.76
+  },
+  {
+   "w": "decisions",
+   "s": 66,
+   "e": 66.56
+  },
+  {
+   "w": "only.",
+   "s": 66.72,
+   "e": 67.32
+  },
+  {
+   "w": "It",
+   "s": 67.52,
+   "e": 67.68
+  },
+  {
+   "w": "writes",
+   "s": 67.84,
+   "e": 68
+  },
+  {
+   "w": "no",
+   "s": 68.08,
+   "e": 68.16
+  },
+  {
+   "w": "register",
+   "s": 68.24,
+   "e": 68.8
+  },
+  {
+   "w": "and",
+   "s": 68.96,
+   "e": 69.12
+  },
+  {
+   "w": "no",
+   "s": 69.2,
+   "e": 69.36
+  },
+  {
+   "w": "Partition",
+   "s": 69.44,
+   "e": 69.92
+  },
+  {
+   "w": "memory.",
+   "s": 70,
+   "e": 70.64
+  }
+ ]
+}

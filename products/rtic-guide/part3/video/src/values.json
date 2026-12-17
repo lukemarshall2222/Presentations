@@ -1,0 +1,135 @@
+{
+ "listings": {
+  "hw_attr": "    #[task(binds = UART0, local = [times: u32 = 0])]\n    fn uart0(cx: uart0::Context) {",
+  "sw_attr": "    #[task]\n    async fn foo(_: foo::Context) {",
+  "dispatchers": "dispatchers = [FreeInterrupt1, FreeInterrupt2, ...]",
+  "spawn": "//! examples/spawn.rs\n⋯ prelude\n#[rtic::app(device = lm3s6965, dispatchers = [SSI0])]\nmod app {\n    use cortex_m_semihosting::{debug, hprintln};\n    #[shared]\n    struct Shared {}\n    #[local]\n    struct Local {}\n    #[init]\n    fn init(_: init::Context) -> (Shared, Local) {\n        hprintln!(\"init\");\n        foo::spawn().unwrap();\n        (Shared {}, Local {})\n    }\n    #[task]\n    async fn foo(_: foo::Context) {\n        hprintln!(\"foo\");\n        debug::exit(debug::EXIT_SUCCESS); // Exit QEMU simulator\n    }\n}",
+  "spawn_loop": "//! examples/spawn_loop.rs\n⋯ prelude\n#[rtic::app(device = lm3s6965, dispatchers = [SSI0])]\nmod app {\n    use cortex_m_semihosting::{debug, hprintln};\n    #[shared]\n    struct Shared {}\n    #[local]\n    struct Local {}\n    #[init]\n    fn init(_: init::Context) -> (Shared, Local) {\n        hprintln!(\"init\");\n        (Shared {}, Local {})\n    }\n    #[idle]\n    fn idle(_: idle::Context) -> ! {\n        for _ in 0..3 {\n            foo::spawn().unwrap();\n            hprintln!(\"idle\");\n        }\n        debug::exit(debug::EXIT_SUCCESS); // Exit QEMU simulator\n        loop {}\n    }\n    #[task(priority = 1)]\n    async fn foo(_: foo::Context) {\n        hprintln!(\"foo\");\n    }\n}",
+  "spawn_err": "//! examples/spawn_err.rs\n⋯ prelude\n#[rtic::app(device = lm3s6965, dispatchers = [SSI0])]\nmod app {\n    use cortex_m_semihosting::{debug, hprintln};\n    #[shared]\n    struct Shared {}\n    #[local]\n    struct Local {}\n    #[init]\n    fn init(_: init::Context) -> (Shared, Local) {\n        hprintln!(\"init\");\n        foo::spawn().unwrap();\n        match foo::spawn() {\n            Ok(_) => {}\n            Err(()) => hprintln!(\"Cannot spawn a spawned (running) task!\"),\n        }\n        (Shared {}, Local {})\n    }\n    #[task]\n    async fn foo(_: foo::Context) {\n        hprintln!(\"foo\");\n        debug::exit(debug::EXIT_SUCCESS); // Exit QEMU simulator\n    }\n}",
+  "spawn_arguments": "//! examples/spawn_arguments.rs\n⋯ prelude\n#[rtic::app(device = lm3s6965, dispatchers = [SSI0])]\nmod app {\n    use cortex_m_semihosting::{debug, hprintln};\n    #[shared]\n    struct Shared {}\n    #[local]\n    struct Local {}\n    #[init]\n    fn init(_: init::Context) -> (Shared, Local) {\n        foo::spawn(1, 1).unwrap();\n        assert!(foo::spawn(1, 4).is_err()); // The capacity of `foo` is reached\n        (Shared {}, Local {})\n    }\n    #[task]\n    async fn foo(_c: foo::Context, x: i32, y: u32) {\n        hprintln!(\"foo {}, {}\", x, y);\n        debug::exit(debug::EXIT_SUCCESS); // Exit QEMU simulator\n    }\n}",
+  "divergent": "async fn({name}::Context, ..) -> !",
+  "zero_prio": "//! examples/zero-prio-task.rs\n⋯ prelude\nuse core::marker::PhantomData;\nuse panic_semihosting as _;\n/// Does not impl send\npub struct NotSend {\n    _0: PhantomData<*const ()>,\n}\n#[rtic::app(device = lm3s6965, peripherals = true)]\nmod app {\n    use super::NotSend;\n    use core::marker::PhantomData;\n    use cortex_m_semihosting::{debug, hprintln};\n    #[shared]\n    struct Shared {\n        x: NotSend,\n    }\n    #[local]\n    struct Local {\n        y: NotSend,\n    }\n    #[init]\n    fn init(_cx: init::Context) -> (Shared, Local) {\n        hprintln!(\"init\");\n        async_task::spawn().unwrap();\n        async_task2::spawn().unwrap();\n        (\n            Shared {\n                x: NotSend { _0: PhantomData },\n            },\n            Local {\n                y: NotSend { _0: PhantomData },\n            },\n        )\n    }\n    #[task(priority = 0, shared = [x], local = [y])]\n    async fn async_task(_: async_task::Context) {\n        hprintln!(\"hello from async\");\n    }\n    #[task(priority = 0, shared = [x])]\n    async fn async_task2(_: async_task2::Context) {\n        hprintln!(\"hello from async2\");\n        debug::exit(debug::EXIT_SUCCESS); // Exit QEMU simulator\n    }\n}",
+  "spawn_local": "//! examples/spawn_local.rs\n⋯ prelude\n#[rtic::app(device = lm3s6965, dispatchers = [SSI0])]\nmod app {\n    use cortex_m_semihosting::{debug, hprintln};\n    use super::*;\n    #[shared]\n    struct Shared {}\n    #[local]\n    struct Local {}\n    #[init]\n    fn init(_cx: init::Context) -> (Shared, Local) {\n        task1::spawn().unwrap();\n        //task2::spawn(Default::default()).ok(); <--- This is rejected since it is a local task\n        (Shared {}, Local {})\n    }\n    #[task(priority = 1)]\n    async fn task1(cx: task1::Context) {\n        hprintln!(\"Hello from task1!\");\n        cx.local_spawner.task2(Default::default()).unwrap();\n    }\n    #[task(local_task = true, priority = 1)]\n    async fn task2(_cx: task2::Context, _nsns: NotSendNotSync) {\n        hprintln!(\"Hello from task2!\");\n        debug::exit(debug::EXIT_SUCCESS); // Exit QEMU simulator\n    }\n}\n/// A type that cannot cross thread boundaries.\n#[derive(Default, Debug)]\nstruct NotSendNotSync(core::marker::PhantomData<*mut u8>);"
+ },
+ "out": {
+  "spawn": [
+   "init",
+   "foo"
+  ],
+  "spawn_loop": [
+   "init",
+   "foo",
+   "idle",
+   "foo",
+   "idle",
+   "foo",
+   "idle"
+  ],
+  "spawn_err": [
+   "init",
+   "Cannot spawn a spawned (running) task!",
+   "foo"
+  ],
+  "spawn_arguments": [
+   "foo 1, 1"
+  ],
+  "zero_prio": [
+   "init",
+   "hello from async",
+   "hello from async2"
+  ],
+  "spawn_local": [
+   "Hello from task1!",
+   "Hello from task2!"
+  ]
+ },
+ "cmd": {
+  "spawn": "$ cargo xtask qemu --verbose --example spawn",
+  "spawn_loop": "$ cargo xtask qemu --verbose --example spawn_loop",
+  "spawn_err": "$ cargo xtask qemu --verbose --example spawn_err",
+  "spawn_arguments": "$ cargo xtask qemu --verbose --example spawn_arguments",
+  "zero_prio": "$ cargo xtask qemu --verbose --example zero-prio-task",
+  "spawn_local": "$ cargo xtask qemu --verbose --example spawn_local"
+ },
+ "results": {
+  "spawn_err": [
+   "Ok",
+   "Err"
+  ],
+  "spawn_arguments": [
+   "Ok",
+   "Err"
+  ]
+ },
+ "args": [
+  [
+   1,
+   1
+  ],
+  [
+   1,
+   4
+  ]
+ ],
+ "foo_runs": 3,
+ "local_static_spawn_rejected": true,
+ "pause": {
+  "prios": [
+   1,
+   1,
+   2,
+   3
+  ],
+  "need": 3,
+  "zero_need": 0
+ },
+ "lanes": [
+  "UART0",
+  "UART1",
+  "SSI0",
+  "GPIOA",
+  "GPIOB",
+  "GPIOC"
+ ],
+ "example": {
+  "dispatchers": [
+   "GPIOA",
+   "GPIOB",
+   "GPIOC"
+  ],
+  "levels": [
+   1,
+   2,
+   3
+  ]
+ },
+ "too_few": {
+  "dispatchers": [
+   "GPIOA",
+   "GPIOB"
+  ],
+  "levels": [
+   1,
+   2,
+   3
+  ],
+  "need": 3,
+  "error": "too few dispatchers: 2 for 3 levels"
+ },
+ "clash": {
+  "interrupt": "UART0",
+  "error": "dispatcher clashes with a bound interrupt"
+ },
+ "defaults": {
+  "software": 0,
+  "hardware": 1
+ },
+ "spare": {
+  "spawn.rs": 1,
+  "spawn_loop.rs": 0,
+  "spawn_err.rs": 1,
+  "spawn_arguments.rs": 1,
+  "zero-prio-task.rs": 0,
+  "spawn_local.rs": 0
+ }
+}

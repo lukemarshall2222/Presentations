@@ -1,0 +1,455 @@
+{
+ "id": "S0404",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "9ac244b30701d3a4",
+ "duration": 32.24,
+ "cues": {
+  "t0": 0,
+  "many": 4.72,
+  "one": 6.84,
+  "both": 8.88,
+  "nb": 22.52
+ },
+ "gaps": [],
+ "text": "Why only at one priority? Rust's aliasing rule allows many shared references to a value, or a single mutable one, but never both at once. A higher-priority task could interrupt the lower one halfway through its update, and two mutable references to the same counter would be alive together. So put one of those tasks at a different priority, and the app no longer builds. Taking the lock is what prevents that, so lock free is allowed only where no task using the resource can interrupt another.",
+ "script": "Why only at one priority? Rust's aliasing rule allows many shared references to a value, or a single mutable one, but never both at once. A higher-priority task could interrupt the lower one halfway through its update, and two mutable references to the same counter would be alive together. So put one of those tasks at a different priority, and the app no longer builds. Taking the lock is what prevents that, so lock free is allowed only where no task using the resource can interrupt another.",
+ "words": [
+  {
+   "w": "Why",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "only",
+   "s": 0.32,
+   "e": 0.56
+  },
+  {
+   "w": "at",
+   "s": 0.64,
+   "e": 0.72
+  },
+  {
+   "w": "one",
+   "s": 0.88,
+   "e": 1.04
+  },
+  {
+   "w": "priority?",
+   "s": 1.12,
+   "e": 1.76
+  },
+  {
+   "w": "Rust's",
+   "s": 2.48,
+   "e": 3.16
+  },
+  {
+   "w": "aliasing",
+   "s": 3.36,
+   "e": 3.6
+  },
+  {
+   "w": "rule",
+   "s": 3.92,
+   "e": 4
+  },
+  {
+   "w": "allows",
+   "s": 4.32,
+   "e": 4.48
+  },
+  {
+   "w": "many",
+   "s": 4.72,
+   "e": 4.8
+  },
+  {
+   "w": "shared",
+   "s": 5.04,
+   "e": 5.32
+  },
+  {
+   "w": "references",
+   "s": 5.6,
+   "e": 5.68
+  },
+  {
+   "w": "to",
+   "s": 5.72,
+   "e": 5.76
+  },
+  {
+   "w": "a",
+   "s": 5.84,
+   "e": 6.04
+  },
+  {
+   "w": "value,",
+   "s": 6.24,
+   "e": 6.6
+  },
+  {
+   "w": "or",
+   "s": 6.72,
+   "e": 6.8
+  },
+  {
+   "w": "a",
+   "s": 6.84,
+   "e": 6.88
+  },
+  {
+   "w": "single",
+   "s": 7.2,
+   "e": 7.28
+  },
+  {
+   "w": "mutable",
+   "s": 7.6,
+   "e": 7.68
+  },
+  {
+   "w": "one,",
+   "s": 7.92,
+   "e": 8.32
+  },
+  {
+   "w": "but",
+   "s": 8.48,
+   "e": 8.56
+  },
+  {
+   "w": "never",
+   "s": 8.88,
+   "e": 9.04
+  },
+  {
+   "w": "both",
+   "s": 9.2,
+   "e": 9.28
+  },
+  {
+   "w": "at",
+   "s": 9.36,
+   "e": 9.44
+  },
+  {
+   "w": "once.",
+   "s": 9.84,
+   "e": 10.48
+  },
+  {
+   "w": "A",
+   "s": 10.64,
+   "e": 10.76
+  },
+  {
+   "w": "higher-priority",
+   "s": 10.88,
+   "e": 11.52
+  },
+  {
+   "w": "task",
+   "s": 11.92,
+   "e": 12.04
+  },
+  {
+   "w": "could",
+   "s": 12.16,
+   "e": 12.4
+  },
+  {
+   "w": "interrupt",
+   "s": 12.64,
+   "e": 12.68
+  },
+  {
+   "w": "the",
+   "s": 12.72,
+   "e": 12.8
+  },
+  {
+   "w": "lower",
+   "s": 13.04,
+   "e": 13.12
+  },
+  {
+   "w": "one",
+   "s": 13.36,
+   "e": 13.48
+  },
+  {
+   "w": "halfway",
+   "s": 13.6,
+   "e": 13.84
+  },
+  {
+   "w": "through",
+   "s": 13.92,
+   "e": 14
+  },
+  {
+   "w": "its",
+   "s": 14.08,
+   "e": 14.16
+  },
+  {
+   "w": "update,",
+   "s": 14.56,
+   "e": 15.08
+  },
+  {
+   "w": "and",
+   "s": 15.2,
+   "e": 15.28
+  },
+  {
+   "w": "two",
+   "s": 15.36,
+   "e": 15.44
+  },
+  {
+   "w": "mutable",
+   "s": 15.84,
+   "e": 15.92
+  },
+  {
+   "w": "references",
+   "s": 16.4,
+   "e": 16.48
+  },
+  {
+   "w": "to",
+   "s": 16.56,
+   "e": 16.64
+  },
+  {
+   "w": "the",
+   "s": 16.72,
+   "e": 16.84
+  },
+  {
+   "w": "same",
+   "s": 16.96,
+   "e": 17.04
+  },
+  {
+   "w": "counter",
+   "s": 17.44,
+   "e": 17.52
+  },
+  {
+   "w": "would",
+   "s": 17.6,
+   "e": 17.64
+  },
+  {
+   "w": "be",
+   "s": 17.68,
+   "e": 17.88
+  },
+  {
+   "w": "alive",
+   "s": 18.08,
+   "e": 18.16
+  },
+  {
+   "w": "together.",
+   "s": 18.24,
+   "e": 19.2
+  },
+  {
+   "w": "So",
+   "s": 19.44,
+   "e": 19.6
+  },
+  {
+   "w": "put",
+   "s": 19.76,
+   "e": 19.92
+  },
+  {
+   "w": "one",
+   "s": 20,
+   "e": 20.04
+  },
+  {
+   "w": "of",
+   "s": 20.08,
+   "e": 20.16
+  },
+  {
+   "w": "those",
+   "s": 20.32,
+   "e": 20.4
+  },
+  {
+   "w": "tasks",
+   "s": 20.8,
+   "e": 20.88
+  },
+  {
+   "w": "at",
+   "s": 20.96,
+   "e": 21
+  },
+  {
+   "w": "a",
+   "s": 21.04,
+   "e": 21.12
+  },
+  {
+   "w": "different",
+   "s": 21.36,
+   "e": 21.44
+  },
+  {
+   "w": "priority,",
+   "s": 22,
+   "e": 22.36
+  },
+  {
+   "w": "and",
+   "s": 22.4,
+   "e": 22.48
+  },
+  {
+   "w": "the",
+   "s": 22.52,
+   "e": 22.56
+  },
+  {
+   "w": "app",
+   "s": 22.8,
+   "e": 22.88
+  },
+  {
+   "w": "no",
+   "s": 22.96,
+   "e": 23.04
+  },
+  {
+   "w": "longer",
+   "s": 23.12,
+   "e": 23.48
+  },
+  {
+   "w": "builds.",
+   "s": 23.68,
+   "e": 24.48
+  },
+  {
+   "w": "Taking",
+   "s": 24.72,
+   "e": 24.8
+  },
+  {
+   "w": "the",
+   "s": 24.88,
+   "e": 24.96
+  },
+  {
+   "w": "lock",
+   "s": 25.36,
+   "e": 25.44
+  },
+  {
+   "w": "is",
+   "s": 25.52,
+   "e": 25.64
+  },
+  {
+   "w": "what",
+   "s": 25.76,
+   "e": 25.84
+  },
+  {
+   "w": "prevents",
+   "s": 25.92,
+   "e": 26.24
+  },
+  {
+   "w": "that,",
+   "s": 26.48,
+   "e": 26.96
+  },
+  {
+   "w": "so",
+   "s": 27.12,
+   "e": 27.28
+  },
+  {
+   "w": "lock",
+   "s": 27.52,
+   "e": 27.6
+  },
+  {
+   "w": "free",
+   "s": 27.92,
+   "e": 28
+  },
+  {
+   "w": "is",
+   "s": 28.08,
+   "e": 28.16
+  },
+  {
+   "w": "allowed",
+   "s": 28.48,
+   "e": 28.56
+  },
+  {
+   "w": "only",
+   "s": 28.88,
+   "e": 29
+  },
+  {
+   "w": "where",
+   "s": 29.12,
+   "e": 29.2
+  },
+  {
+   "w": "no",
+   "s": 29.36,
+   "e": 29.52
+  },
+  {
+   "w": "task",
+   "s": 29.84,
+   "e": 29.92
+  },
+  {
+   "w": "using",
+   "s": 30.16,
+   "e": 30.2
+  },
+  {
+   "w": "the",
+   "s": 30.24,
+   "e": 30.32
+  },
+  {
+   "w": "resource",
+   "s": 30.8,
+   "e": 30.88
+  },
+  {
+   "w": "can",
+   "s": 30.96,
+   "e": 31.04
+  },
+  {
+   "w": "interrupt",
+   "s": 31.52,
+   "e": 31.72
+  },
+  {
+   "w": "another.",
+   "s": 31.92,
+   "e": 32.24
+  }
+ ]
+}

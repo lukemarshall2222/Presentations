@@ -1,0 +1,551 @@
+{
+ "id": "S0407",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "07345f7e3d81f94f",
+ "duration": 44.96,
+ "cues": {
+  "rep": 6.76,
+  "climb": 14.16,
+  "back": 19.52,
+  "type": 27.04,
+  "dummy": 38.72,
+  "ann": 42.96
+ },
+ "gaps": [],
+ "text": "Program two: the integer square root, with a repeat. Set y to zero; repeat adding one to y until y squared is bigger than x; then step back one. For seventeen, y climbs to five, since twenty-five is the first square past seventeen, then steps back to four. Sixteen gives four too, and zero gives zero. One ML detail: write the type. The starting y is overwritten unread, so ML can't tell its type, and since this val is a function call's result, ML won't make it polymorphic. It gets a dummy type, and the call on seventeen, zero is rejected. With the annotation, it runs.",
+ "script": "Program two: the integer square root, with a repeat. Set y to zero; repeat adding one to y until y squared is bigger than x; then step back one. For seventeen, y climbs to five, since twenty-five is the first square past seventeen, then steps back to four. Sixteen gives four too, and zero gives zero. One ML detail: write the type. The starting y is overwritten unread, so ML can't tell its type, and since this val is a function call's result, ML won't make it polymorphic. It gets a dummy type, and the call on seventeen, zero is rejected. With the annotation, it runs.",
+ "words": [
+  {
+   "w": "Program",
+   "s": 0,
+   "e": 0.48
+  },
+  {
+   "w": "two:",
+   "s": 0.64,
+   "e": 1.36
+  },
+  {
+   "w": "the",
+   "s": 1.44,
+   "e": 1.52
+  },
+  {
+   "w": "integer",
+   "s": 1.6,
+   "e": 2
+  },
+  {
+   "w": "square",
+   "s": 2.08,
+   "e": 2.4
+  },
+  {
+   "w": "root,",
+   "s": 2.48,
+   "e": 2.96
+  },
+  {
+   "w": "with",
+   "s": 3.12,
+   "e": 3.28
+  },
+  {
+   "w": "a",
+   "s": 3.307,
+   "e": 3.333
+  },
+  {
+   "w": "repeat.",
+   "s": 3.36,
+   "e": 4.28
+  },
+  {
+   "w": "Set",
+   "s": 4.72,
+   "e": 4.96
+  },
+  {
+   "w": "y",
+   "s": 5.12,
+   "e": 5.36
+  },
+  {
+   "w": "to",
+   "s": 5.44,
+   "e": 5.52
+  },
+  {
+   "w": "zero;",
+   "s": 5.6,
+   "e": 6.56
+  },
+  {
+   "w": "repeat",
+   "s": 6.76,
+   "e": 6.96
+  },
+  {
+   "w": "adding",
+   "s": 7.04,
+   "e": 7.36
+  },
+  {
+   "w": "one",
+   "s": 7.44,
+   "e": 7.6
+  },
+  {
+   "w": "to",
+   "s": 7.68,
+   "e": 7.76
+  },
+  {
+   "w": "y",
+   "s": 7.84,
+   "e": 8.16
+  },
+  {
+   "w": "until",
+   "s": 8.32,
+   "e": 8.64
+  },
+  {
+   "w": "y",
+   "s": 8.8,
+   "e": 8.96
+  },
+  {
+   "w": "squared",
+   "s": 9.04,
+   "e": 9.44
+  },
+  {
+   "w": "is",
+   "s": 9.52,
+   "e": 9.6
+  },
+  {
+   "w": "bigger",
+   "s": 9.76,
+   "e": 9.92
+  },
+  {
+   "w": "than",
+   "s": 10,
+   "e": 10.08
+  },
+  {
+   "w": "x;",
+   "s": 10.32,
+   "e": 10.96
+  },
+  {
+   "w": "then",
+   "s": 11.04,
+   "e": 11.28
+  },
+  {
+   "w": "step",
+   "s": 11.52,
+   "e": 11.76
+  },
+  {
+   "w": "back",
+   "s": 11.84,
+   "e": 12
+  },
+  {
+   "w": "one.",
+   "s": 12.08,
+   "e": 12.64
+  },
+  {
+   "w": "For",
+   "s": 12.96,
+   "e": 13.04
+  },
+  {
+   "w": "seventeen,",
+   "s": 13.12,
+   "e": 14.08
+  },
+  {
+   "w": "y",
+   "s": 14.16,
+   "e": 14.4
+  },
+  {
+   "w": "climbs",
+   "s": 14.48,
+   "e": 14.8
+  },
+  {
+   "w": "to",
+   "s": 14.84,
+   "e": 14.88
+  },
+  {
+   "w": "five,",
+   "s": 15.04,
+   "e": 15.68
+  },
+  {
+   "w": "since",
+   "s": 15.8,
+   "e": 15.92
+  },
+  {
+   "w": "twenty-five",
+   "s": 16,
+   "e": 16.64
+  },
+  {
+   "w": "is",
+   "s": 16.72,
+   "e": 16.8
+  },
+  {
+   "w": "the",
+   "s": 16.88,
+   "e": 16.96
+  },
+  {
+   "w": "first",
+   "s": 17.08,
+   "e": 17.2
+  },
+  {
+   "w": "square",
+   "s": 17.28,
+   "e": 17.6
+  },
+  {
+   "w": "past",
+   "s": 17.68,
+   "e": 18
+  },
+  {
+   "w": "seventeen,",
+   "s": 18.08,
+   "e": 19.12
+  },
+  {
+   "w": "then",
+   "s": 19.2,
+   "e": 19.44
+  },
+  {
+   "w": "steps",
+   "s": 19.52,
+   "e": 19.84
+  },
+  {
+   "w": "back",
+   "s": 19.96,
+   "e": 20.08
+  },
+  {
+   "w": "to",
+   "s": 20.16,
+   "e": 20.24
+  },
+  {
+   "w": "four.",
+   "s": 20.4,
+   "e": 21.12
+  },
+  {
+   "w": "Sixteen",
+   "s": 21.2,
+   "e": 21.68
+  },
+  {
+   "w": "gives",
+   "s": 21.76,
+   "e": 21.92
+  },
+  {
+   "w": "four",
+   "s": 22.08,
+   "e": 22.24
+  },
+  {
+   "w": "too,",
+   "s": 22.32,
+   "e": 22.96
+  },
+  {
+   "w": "and",
+   "s": 23.04,
+   "e": 23.12
+  },
+  {
+   "w": "zero",
+   "s": 23.2,
+   "e": 23.6
+  },
+  {
+   "w": "gives",
+   "s": 23.76,
+   "e": 23.92
+  },
+  {
+   "w": "zero.",
+   "s": 24,
+   "e": 24.88
+  },
+  {
+   "w": "One",
+   "s": 25.36,
+   "e": 25.52
+  },
+  {
+   "w": "ML",
+   "s": 25.6,
+   "e": 25.92
+  },
+  {
+   "w": "detail:",
+   "s": 26,
+   "e": 26.96
+  },
+  {
+   "w": "write",
+   "s": 27.04,
+   "e": 27.28
+  },
+  {
+   "w": "the",
+   "s": 27.32,
+   "e": 27.36
+  },
+  {
+   "w": "type.",
+   "s": 27.44,
+   "e": 28.12
+  },
+  {
+   "w": "The",
+   "s": 28.4,
+   "e": 28.44
+  },
+  {
+   "w": "starting",
+   "s": 28.48,
+   "e": 28.88
+  },
+  {
+   "w": "y",
+   "s": 29.04,
+   "e": 29.28
+  },
+  {
+   "w": "is",
+   "s": 29.36,
+   "e": 29.52
+  },
+  {
+   "w": "overwritten",
+   "s": 29.6,
+   "e": 30.16
+  },
+  {
+   "w": "unread,",
+   "s": 30.24,
+   "e": 31.04
+  },
+  {
+   "w": "so",
+   "s": 31.12,
+   "e": 31.28
+  },
+  {
+   "w": "ML",
+   "s": 31.36,
+   "e": 31.68
+  },
+  {
+   "w": "can't",
+   "s": 31.76,
+   "e": 32.08
+  },
+  {
+   "w": "tell",
+   "s": 32.16,
+   "e": 32.24
+  },
+  {
+   "w": "its",
+   "s": 32.32,
+   "e": 32.48
+  },
+  {
+   "w": "type,",
+   "s": 32.64,
+   "e": 33.2
+  },
+  {
+   "w": "and",
+   "s": 33.28,
+   "e": 33.36
+  },
+  {
+   "w": "since",
+   "s": 33.44,
+   "e": 33.6
+  },
+  {
+   "w": "this",
+   "s": 33.68,
+   "e": 33.76
+  },
+  {
+   "w": "val",
+   "s": 33.84,
+   "e": 34.16
+  },
+  {
+   "w": "is",
+   "s": 34.2,
+   "e": 34.24
+  },
+  {
+   "w": "a",
+   "s": 34.32,
+   "e": 34.4
+  },
+  {
+   "w": "function",
+   "s": 34.48,
+   "e": 34.8
+  },
+  {
+   "w": "call's",
+   "s": 34.88,
+   "e": 35.12
+  },
+  {
+   "w": "result,",
+   "s": 35.2,
+   "e": 36
+  },
+  {
+   "w": "ML",
+   "s": 36.08,
+   "e": 36.4
+  },
+  {
+   "w": "won't",
+   "s": 36.48,
+   "e": 36.64
+  },
+  {
+   "w": "make",
+   "s": 36.72,
+   "e": 36.8
+  },
+  {
+   "w": "it",
+   "s": 36.88,
+   "e": 36.96
+  },
+  {
+   "w": "polymorphic.",
+   "s": 37.04,
+   "e": 38
+  },
+  {
+   "w": "It",
+   "s": 38.24,
+   "e": 38.32
+  },
+  {
+   "w": "gets",
+   "s": 38.4,
+   "e": 38.56
+  },
+  {
+   "w": "a",
+   "s": 38.6,
+   "e": 38.64
+  },
+  {
+   "w": "dummy",
+   "s": 38.72,
+   "e": 38.96
+  },
+  {
+   "w": "type,",
+   "s": 39.04,
+   "e": 39.52
+  },
+  {
+   "w": "and",
+   "s": 39.56,
+   "e": 39.6
+  },
+  {
+   "w": "the",
+   "s": 39.68,
+   "e": 39.76
+  },
+  {
+   "w": "call",
+   "s": 39.88,
+   "e": 40
+  },
+  {
+   "w": "on",
+   "s": 40.08,
+   "e": 40.16
+  },
+  {
+   "w": "seventeen,",
+   "s": 40.24,
+   "e": 41.2
+  },
+  {
+   "w": "zero",
+   "s": 41.4,
+   "e": 41.6
+  },
+  {
+   "w": "is",
+   "s": 41.76,
+   "e": 41.84
+  },
+  {
+   "w": "rejected.",
+   "s": 42.12,
+   "e": 42.88
+  },
+  {
+   "w": "With",
+   "s": 42.96,
+   "e": 43.04
+  },
+  {
+   "w": "the",
+   "s": 43.08,
+   "e": 43.12
+  },
+  {
+   "w": "annotation,",
+   "s": 43.2,
+   "e": 44.08
+  },
+  {
+   "w": "it",
+   "s": 44.16,
+   "e": 44.24
+  },
+  {
+   "w": "runs.",
+   "s": 44.44,
+   "e": 44.96
+  }
+ ]
+}

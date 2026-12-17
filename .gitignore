@@ -2,8 +2,9 @@
 material/
 skills-lock.json
 
-# Only what's needed to watch the videos is tracked: the viewer app, each built deck,
-# and each project's outline and storyboard. Everything else is ignored.
+# Tracked: the viewer app, and per project the outline, the storyboard page, the player page
+# and the video's source code. Everything else is ignored: what a script can draw again
+# (stills, rendered MP4s) and the narration audio, which is too big and needs its own backup.
 
 # top level: only the viewer and the projects
 /*
@@ -17,13 +18,16 @@ skills-lock.json
 __pycache__/
 *.pyc
 
-# projects: keep OUTLINE.md, storyboard/ and deck/ (also one level down, in part folders)
+# projects: keep OUTLINE.md, storyboard/, deck/ and the video source (also one level down, in part folders)
 /products/*/*
 !/products/*/OUTLINE.md
 !/products/*/storyboard/
 !/products/*/deck/
 # a project's rendered-video player page (remake/deck)
 !/products/*/remake/
+# a project's video source: Remotion (video/) or Manim (manim/)
+!/products/*/video/
+!/products/*/manim/
 !/products/*/part*/
 /products/*/part*/*
 !/products/*/part*/OUTLINE.md
@@ -31,6 +35,8 @@ __pycache__/
 !/products/*/part*/deck/
 # a part's rendered-video player page (a second deck beside the reveal one)
 !/products/*/part*/remake/
+!/products/*/part*/video/
+!/products/*/part*/manim/
 
 # inside decks: build notes and caches are not needed to play them
 /products/**/deck/BUILDING.md
@@ -39,9 +45,29 @@ __pycache__/
 # rendered videos are over GitHub's 100 MB file limit: rebuild with `ln -f out/<name>.mp4 deck/video.mp4`
 /products/**/deck/video.mp4
 
+# storyboard pictures: draw them again with `node tools/stills.mjs` in video/ (or tools/stills.py in manim/)
+/products/**/stills/
+
+# inside video/ and manim/: no narration audio (the small sound effects in sfx/ are kept),
+# and nothing a render writes
+/products/**/audio/**/*.mp3
+/products/**/audio/**/*.wav
+/products/**/audio/**/*.stt.txt
+/products/**/manim/media/
+/products/**/manim/out/
+/products/**/manim/logs/
+/products/**/video/out/
+/products/**/video/build/
+
 # anywhere
 .DS_Store
-node_modules/
+# no trailing slash: most projects' node_modules is a link to a shared folder
+node_modules
+.cache/
+*.log
+# API keys
+.env
+.env.*
 
 # upload credentials and tokens
 /tools/youtube-upload/client_secret*.json

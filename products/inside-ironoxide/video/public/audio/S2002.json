@@ -1,0 +1,460 @@
+{
+ "id": "S2002",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "1ccc03834b549001",
+ "duration": 33.44,
+ "cues": {
+  "take": 5.12,
+  "ts": 8.84,
+  "job": 15.2,
+  "unmask": 19.68,
+  "ack": 27.68
+ },
+ "gaps": [],
+ "text": "A sporadic Task bound to a peripheral is released by that peripheral's interrupt. The interrupt is taken at the kernel's level by the intake handler, which timestamps it, masks the line, checks the spacing, and pends the Task's dispatch vector. The Job runs, acknowledges the event in the peripheral, and returns. The line is unmasked at the later of two moments: one minimum inter-arrival time after the event, and the Job's end. The Job must acknowledge the event itself, because the kernel knows nothing about the peripheral's registers.",
+ "script": "A sporadic Task bound to a peripheral is released by that peripheral's interrupt. The interrupt is taken at the kernel's level by the intake handler, which timestamps it, masks the line, checks the spacing, and pends the Task's dispatch vector. The Job runs, acknowledges the event in the peripheral, and returns. The line is unmasked at the later of two moments: one minimum inter-arrival time after the event, and the Job's end. The Job must acknowledge the event itself, because the kernel knows nothing about the peripheral's registers.",
+ "words": [
+  {
+   "w": "A",
+   "s": 0,
+   "e": 0.08
+  },
+  {
+   "w": "sporadic",
+   "s": 0.16,
+   "e": 0.64
+  },
+  {
+   "w": "Task",
+   "s": 0.84,
+   "e": 1.04
+  },
+  {
+   "w": "bound",
+   "s": 1.2,
+   "e": 1.44
+  },
+  {
+   "w": "to",
+   "s": 1.52,
+   "e": 1.6
+  },
+  {
+   "w": "a",
+   "s": 1.64,
+   "e": 1.68
+  },
+  {
+   "w": "peripheral",
+   "s": 1.76,
+   "e": 2.32
+  },
+  {
+   "w": "is",
+   "s": 2.4,
+   "e": 2.56
+  },
+  {
+   "w": "released",
+   "s": 2.64,
+   "e": 3.04
+  },
+  {
+   "w": "by",
+   "s": 3.12,
+   "e": 3.2
+  },
+  {
+   "w": "that",
+   "s": 3.28,
+   "e": 3.36
+  },
+  {
+   "w": "peripheral's",
+   "s": 3.44,
+   "e": 4
+  },
+  {
+   "w": "interrupt.",
+   "s": 4.08,
+   "e": 4.88
+  },
+  {
+   "w": "The",
+   "s": 5.12,
+   "e": 5.2
+  },
+  {
+   "w": "interrupt",
+   "s": 5.28,
+   "e": 5.68
+  },
+  {
+   "w": "is",
+   "s": 5.76,
+   "e": 5.92
+  },
+  {
+   "w": "taken",
+   "s": 6.08,
+   "e": 6.24
+  },
+  {
+   "w": "at",
+   "s": 6.28,
+   "e": 6.32
+  },
+  {
+   "w": "the",
+   "s": 6.4,
+   "e": 6.48
+  },
+  {
+   "w": "kernel's",
+   "s": 6.56,
+   "e": 6.96
+  },
+  {
+   "w": "level",
+   "s": 7.04,
+   "e": 7.28
+  },
+  {
+   "w": "by",
+   "s": 7.36,
+   "e": 7.44
+  },
+  {
+   "w": "the",
+   "s": 7.52,
+   "e": 7.6
+  },
+  {
+   "w": "intake",
+   "s": 7.68,
+   "e": 8.08
+  },
+  {
+   "w": "handler,",
+   "s": 8.16,
+   "e": 8.72
+  },
+  {
+   "w": "which",
+   "s": 8.84,
+   "e": 8.96
+  },
+  {
+   "w": "timestamps",
+   "s": 9.04,
+   "e": 9.68
+  },
+  {
+   "w": "it,",
+   "s": 9.72,
+   "e": 10.08
+  },
+  {
+   "w": "masks",
+   "s": 10.16,
+   "e": 10.56
+  },
+  {
+   "w": "the",
+   "s": 10.6,
+   "e": 10.64
+  },
+  {
+   "w": "line,",
+   "s": 10.72,
+   "e": 11.28
+  },
+  {
+   "w": "checks",
+   "s": 11.44,
+   "e": 11.6
+  },
+  {
+   "w": "the",
+   "s": 11.64,
+   "e": 11.68
+  },
+  {
+   "w": "spacing,",
+   "s": 11.96,
+   "e": 12.56
+  },
+  {
+   "w": "and",
+   "s": 12.6,
+   "e": 12.64
+  },
+  {
+   "w": "pends",
+   "s": 12.8,
+   "e": 13.12
+  },
+  {
+   "w": "the",
+   "s": 13.16,
+   "e": 13.2
+  },
+  {
+   "w": "Task's",
+   "s": 13.28,
+   "e": 13.76
+  },
+  {
+   "w": "dispatch",
+   "s": 14,
+   "e": 14.24
+  },
+  {
+   "w": "vector.",
+   "s": 14.32,
+   "e": 14.72
+  },
+  {
+   "w": "The",
+   "s": 15.2,
+   "e": 15.28
+  },
+  {
+   "w": "Job",
+   "s": 15.36,
+   "e": 15.6
+  },
+  {
+   "w": "runs,",
+   "s": 15.84,
+   "e": 16.32
+  },
+  {
+   "w": "acknowledges",
+   "s": 16.44,
+   "e": 16.96
+  },
+  {
+   "w": "the",
+   "s": 17,
+   "e": 17.04
+  },
+  {
+   "w": "event",
+   "s": 17.2,
+   "e": 17.36
+  },
+  {
+   "w": "in",
+   "s": 17.4,
+   "e": 17.44
+  },
+  {
+   "w": "the",
+   "s": 17.52,
+   "e": 17.56
+  },
+  {
+   "w": "peripheral,",
+   "s": 17.6,
+   "e": 18.32
+  },
+  {
+   "w": "and",
+   "s": 18.4,
+   "e": 18.48
+  },
+  {
+   "w": "returns.",
+   "s": 18.8,
+   "e": 19.2
+  },
+  {
+   "w": "The",
+   "s": 19.68,
+   "e": 19.76
+  },
+  {
+   "w": "line",
+   "s": 19.84,
+   "e": 20.08
+  },
+  {
+   "w": "is",
+   "s": 20.16,
+   "e": 20.24
+  },
+  {
+   "w": "unmasked",
+   "s": 20.32,
+   "e": 20.88
+  },
+  {
+   "w": "at",
+   "s": 20.96,
+   "e": 21.04
+  },
+  {
+   "w": "the",
+   "s": 21.08,
+   "e": 21.12
+  },
+  {
+   "w": "later",
+   "s": 21.2,
+   "e": 21.52
+  },
+  {
+   "w": "of",
+   "s": 21.56,
+   "e": 21.6
+  },
+  {
+   "w": "two",
+   "s": 21.68,
+   "e": 21.84
+  },
+  {
+   "w": "moments:",
+   "s": 21.92,
+   "e": 22.88
+  },
+  {
+   "w": "one",
+   "s": 22.96,
+   "e": 23.2
+  },
+  {
+   "w": "minimum",
+   "s": 23.36,
+   "e": 23.76
+  },
+  {
+   "w": "inter-arrival",
+   "s": 23.84,
+   "e": 24.56
+  },
+  {
+   "w": "time",
+   "s": 24.64,
+   "e": 24.88
+  },
+  {
+   "w": "after",
+   "s": 24.96,
+   "e": 25.2
+  },
+  {
+   "w": "the",
+   "s": 25.28,
+   "e": 25.32
+  },
+  {
+   "w": "event,",
+   "s": 25.36,
+   "e": 26.08
+  },
+  {
+   "w": "and",
+   "s": 26.16,
+   "e": 26.24
+  },
+  {
+   "w": "the",
+   "s": 26.28,
+   "e": 26.32
+  },
+  {
+   "w": "Job's",
+   "s": 26.4,
+   "e": 26.72
+  },
+  {
+   "w": "end.",
+   "s": 26.8,
+   "e": 27.2
+  },
+  {
+   "w": "The",
+   "s": 27.68,
+   "e": 27.76
+  },
+  {
+   "w": "Job",
+   "s": 27.84,
+   "e": 28.08
+  },
+  {
+   "w": "must",
+   "s": 28.2,
+   "e": 28.32
+  },
+  {
+   "w": "acknowledge",
+   "s": 28.44,
+   "e": 28.88
+  },
+  {
+   "w": "the",
+   "s": 28.92,
+   "e": 28.96
+  },
+  {
+   "w": "event",
+   "s": 29.12,
+   "e": 29.28
+  },
+  {
+   "w": "itself,",
+   "s": 29.4,
+   "e": 30.08
+  },
+  {
+   "w": "because",
+   "s": 30.2,
+   "e": 30.32
+  },
+  {
+   "w": "the",
+   "s": 30.36,
+   "e": 30.4
+  },
+  {
+   "w": "kernel",
+   "s": 30.48,
+   "e": 30.8
+  },
+  {
+   "w": "knows",
+   "s": 30.88,
+   "e": 31.12
+  },
+  {
+   "w": "nothing",
+   "s": 31.28,
+   "e": 31.52
+  },
+  {
+   "w": "about",
+   "s": 31.6,
+   "e": 31.76
+  },
+  {
+   "w": "the",
+   "s": 31.84,
+   "e": 31.92
+  },
+  {
+   "w": "peripheral's",
+   "s": 32,
+   "e": 32.48
+  },
+  {
+   "w": "registers.",
+   "s": 32.56,
+   "e": 33.44
+  }
+ ]
+}

@@ -1,0 +1,250 @@
+// Chapters 7 and 8: memory and frames; ownership and foundations (S0702, S0801, S0802, S0803).
+import React from 'react';
+import {C, FONT, MONO, H, rgba, useS, Svg, Arrow} from '../kit';
+import {Lab, Src, Illus, lerp, paintAda} from '../motifs';
+import {P, monoStack} from '../palette';
+
+const FR = C.blue;   // Frama-C
+const SP = C.brass;  // SPARK
+const typed = (s: string, p: number) => s.slice(0, Math.round(s.length * p));
+
+// ================================================================ S0702 Pointers, frames, ownership
+export const S0702: React.FC = () => {
+  const S = useS();
+  const PY = 250, PH = 470, PW = 820;
+  const panels = [{x: 100, c: FR, t: 'Frama-C: general C pointers'}, {x: 1000, c: SP, t: 'SPARK: ownership'}];
+  const CW = 104, CY = PY + 220;
+  const cellX = (px: number, i: number) => px + 150 + i * (CW + 10);
+  const fence = S.ease('sep', 18);
+  const hand = S.ease('own', 22, 6);
+  return (
+    <>
+      <H at={0} sub="the sharpest difference is memory">Pointers, frames, ownership</H>
+      {panels.map((p, k) => (
+        <div key={k} style={{position: 'absolute', left: p.x, top: PY, width: PW, height: PH, opacity: S.lin('frama', 12, k * 10), borderRadius: 20, background: P.panel, border: `2px solid ${rgba(p.c, 0.5)}`}}>
+          <div style={{position: 'absolute', left: 24, top: 16, fontFamily: FONT, fontSize: 28, fontWeight: 800, color: p.c}}>{p.t}</div>
+        </div>
+      ))}
+      {/* memory rows */}
+      {panels.map((p, k) => [0, 1, 2, 3, 4].map(i => (
+        <div key={`${k}${i}`} style={{position: 'absolute', left: cellX(p.x, i), top: CY, width: CW, height: 70, opacity: S.lin('frama', 12, 10 + k * 10), borderRadius: 8, background: C.panel2, border: `2px solid ${C.line}`}} />
+      )))}
+      <Lab x={cellX(100, 0)} y={CY + 82} s={19} c={C.dim} o={S.lin('frama', 10, 20)}>memory</Lab>
+      <Svg>
+        {/* Frama-C: p and q point at neighbouring cells: could they meet? */}
+        <Arrow x1={cellX(100, 1) + 52} y1={PY + 130} x2={cellX(100, 1) + 52} y2={CY - 6} at="frama" d={20} color={FR} w={4} bend={-20} />
+        <Arrow x1={cellX(100, 2) + 52} y1={PY + 130} x2={cellX(100, 2) + 52} y2={CY - 6} at="frama" d={28} color={FR} w={4} bend={20} />
+        {fence > 0 ? <line x1={cellX(100, 2) - 5} y1={CY - 120 + 100 * fence - 100} x2={cellX(100, 2) - 5} y2={CY + 80 * fence} stroke={C.amber} strokeWidth={6} strokeDasharray="14 6" /> : null}
+        {/* SPARK: X owns cell 1, Y owns cell 3; X hands its cell to Z */}
+        <Arrow x1={lerp(cellX(1000, 1) + 52, cellX(1000, 0) + 52, hand)} y1={PY + 130} x2={cellX(1000, 1) + 52} y2={CY - 6} at="frama" d={30} color={SP} w={4} />
+        <Arrow x1={cellX(1000, 3) + 52} y1={PY + 130} x2={cellX(1000, 3) + 52} y2={CY - 6} at="frama" d={36} color={SP} w={4} />
+      </Svg>
+      {[{n: 'p', x: cellX(100, 1) + 52, c: FR, d: 20}, {n: 'q', x: cellX(100, 2) + 52, c: FR, d: 28}, {n: 'X', x: cellX(1000, 1) + 52, c: SP, d: 30}, {n: 'Y', x: cellX(1000, 3) + 52, c: SP, d: 36}].map((v, i) => (
+        <div key={i} style={{position: 'absolute', left: v.x - 30, top: PY + 72, width: 60, textAlign: 'center', fontFamily: monoStack(MONO), fontSize: 40, fontWeight: 700, color: v.n === 'X' ? rgba(C.dim, 1 - 0.6 * hand) : v.c, opacity: S.lin('frama', 10, v.d)}}>{v.n}</div>
+      ))}
+      {S.on('own') ? <div style={{position: 'absolute', left: cellX(1000, 0) + 22, top: PY + 72, width: 60, textAlign: 'center', fontFamily: monoStack(MONO), fontSize: 40, fontWeight: 700, color: SP, opacity: S.lin('own', 10)}}>Z</div> : null}
+      <Lab x={cellX(100, 3) - 20} y={CY - 70} s={24} c={C.amber} mono o={fence}>\separated(p, q)</Lab>
+      <Lab x={cellX(1000, 0)} y={CY + 90} s={22} c={C.text} o={S.lin('own', 12, 24)}>one owner at a time: distinct variables, distinct objects</Lab>
+      {/* frames: assigns by hand vs Global generated */}
+      {S.on('global') ? (
+        <>
+          <div style={{position: 'absolute', left: 130, top: PY + PH - 54, fontFamily: monoStack(MONO), fontSize: 26, color: C.text, whiteSpace: 'pre'}}>
+            <span style={{color: C.dim}}>/*@ </span>{typed('assigns *p, *q;', S.lin('global', 40, 4))}<span style={{color: C.dim}}>{S.lin('global', 40, 4) >= 1 ? ' */' : '▍'}</span>
+          </div>
+          <Lab x={640} y={PY + PH - 50} s={20} c={C.dim} o={S.lin('global', 10, 30)}>typed by hand</Lab>
+          <div style={{position: 'absolute', left: 1030, top: PY + PH - 58, fontFamily: monoStack(MONO), fontSize: 26, whiteSpace: 'pre'}}>{paintAda('procedure Swap')}</div>
+          <div style={{position: 'absolute', left: 1280, top: PY + PH - 62, padding: '4px 12px', borderRadius: 8, background: rgba(SP, 0.15), border: `2px solid ${SP}`, fontFamily: monoStack(MONO), fontSize: 22, color: SP, opacity: S.lin('global', 10, 10), transform: `scale(${0.6 + 0.4 * S.ease('global', 14, 10)})`, transformOrigin: '0 50%'}}>Global =&gt; (In_Out =&gt; …)</div>
+          <Lab x={1290} y={PY + PH - 92} s={20} c={C.dim} o={S.lin('global', 10, 20)}>generated by the tool</Lab>
+        </>
+      ) : null}
+      <Lab x={1030} y={PY + PH + 24} s={22} c={C.dim} o={S.lin('global', 10, 60)}>plus subtype predicates and type invariants</Lab>
+      {/* Frama-C's advantages */}
+      {[{t: 'pointer-heavy C', s: 'Kanig, 2021'}, {t: 'annotations work with any C compiler', s: 'Kanig, 2021'}, {t: 'open plug-in platform', s: 'Kosmatov et al., 2016'}].map((a, i) => (
+        <div key={i} style={{position: 'absolute', left: 120, top: PY + PH + 24 + i * 50, display: 'flex', alignItems: 'baseline', gap: 14, opacity: S.lin('adv', 12, i * 12), transform: `translateY(${(1 - S.ease('adv', 14, i * 12)) * 16}px)`}}>
+          <span style={{fontFamily: FONT, fontSize: 28, fontWeight: 800, color: FR}}>+ {a.t}</span>
+          <span style={{fontFamily: FONT, fontSize: 17, fontWeight: 600, fontStyle: 'italic', color: C.dim}}>{a.s}</span>
+        </div>
+      ))}
+      <Illus x={1700} y={PY + 20} o={S.lin('frama', 10, 20)} />
+    </>
+  );
+};
+
+// ================================================================ S0801 Borrowed from Rust
+const Desk: React.FC<{x: number; y: number; w: number; t: string; c: string; o: number}> = ({x, y, w, t, c, o}) => (
+  <div style={{position: 'absolute', left: x, top: y, width: w, opacity: o}}>
+    <div style={{height: 18, borderRadius: 6, background: `linear-gradient(180deg, ${rgba(c, 0.85)}, ${rgba(c, 0.45)})`}} />
+    <div style={{display: 'flex', justifyContent: 'space-between', padding: '0 30px'}}>
+      <div style={{width: 14, height: 90, background: rgba(c, 0.35)}} /><div style={{width: 14, height: 90, background: rgba(c, 0.35)}} />
+    </div>
+    <div style={{position: 'absolute', left: 0, top: 30, width: w, textAlign: 'center', fontFamily: FONT, fontSize: 26, fontWeight: 800, color: c}}>{t}</div>
+  </div>
+);
+const Slip: React.FC<{x: number; y: number; t: string; c?: string; o?: number; rot?: number; chip?: number}> = ({x, y, t, c = C.text, o = 1, rot = 0, chip = 0}) => (
+  <div style={{position: 'absolute', left: x, top: y, opacity: o, transform: `rotate(${rot}deg)`, padding: '8px 16px', borderRadius: lerp(4, 14, chip), background: chip > 0.5 ? rgba(C.teal, 0.18) : '#e9e2d0', border: `2px solid ${chip > 0.5 ? C.teal : '#b8ad92'}`, fontFamily: FONT, fontSize: 22, fontWeight: 800, color: chip > 0.5 ? C.teal : '#3a3226', whiteSpace: 'nowrap'}}>{chip > 0.5 ? 'VC: not null' : t}</div>
+);
+const Swap: React.FC<{x: number; y: number; p: number; ok: number; unsafe: number}> = ({x, y, p, ok, unsafe}) => {
+  // two cells whose contents trade places along arcs
+  const a = {x: x + 40, y: y + 50}, b = {x: x + 220, y: y + 50};
+  const arc = Math.sin(Math.PI * p) * 50;
+  return (
+    <>
+      {unsafe > 0 ? <div style={{position: 'absolute', left: x - 80, top: y + 100, width: 420, height: 40, borderRadius: 8, background: rgba(C.amber, 0.25 * unsafe), border: `2px solid ${rgba(C.amber, unsafe)}`, fontFamily: monoStack(MONO), fontSize: 20, color: C.amber, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>unsafe {'{'} … {'}'} inside the library</div> : null}
+      {[0, 1].map(i => <div key={i} style={{position: 'absolute', left: (i ? b : a).x - 40, top: y + 10, width: 80, height: 80, borderRadius: 10, border: `2px solid ${C.line}`, background: C.panel2}} />)}
+      <div style={{position: 'absolute', left: lerp(a.x, b.x, p) - 20, top: a.y - 22 - arc, width: 40, textAlign: 'center', fontFamily: monoStack(MONO), fontSize: 34, fontWeight: 700, color: C.blue}}>a</div>
+      <div style={{position: 'absolute', left: lerp(b.x, a.x, p) - 20, top: b.y - 22 + arc, width: 40, textAlign: 'center', fontFamily: monoStack(MONO), fontSize: 34, fontWeight: 700, color: C.violet}}>b</div>
+      {ok > 0 ? <div style={{position: 'absolute', left: x - 10, top: y + 104, width: 280 * ok, height: 6, borderRadius: 3, background: C.green}} /> : null}
+      {ok > 0 ? <div style={{position: 'absolute', left: x + 300, top: y + 88, fontFamily: FONT, fontSize: 22, fontWeight: 800, color: C.green, opacity: ok}}>verified</div> : null}
+    </>
+  );
+};
+export const S0801: React.FC = () => {
+  const S = useS();
+  const slide = S.ease('hand', 30, 6);
+  const chip = S.ease('hand', 12, 34);
+  const sw = S.ease('swap', 26, 6);
+  // the slip slides from the analysis desk down to the prover desk
+  const sx = lerp(1180, 1450, slide), sy = lerp(592, 792, slide) - Math.sin(Math.PI * slide) * 40;
+  return (
+    <>
+      <H at={0} sub="SPARK's pointers came from Rust; the two split the checks differently">Borrowed from Rust</H>
+      <Lab x={100} y={262} s={26} c={C.text} o={S.lin('rust', 12)}>2018 · Jaloyan, Moy & Paskevich: <span style={{color: C.brass}}>permission-based alias analysis, inspired by Rust's borrow checker</span></Lab>
+      {/* Rust side */}
+      <Desk x={200} y={640} w={620} t="Rust: borrow checker" c={C.copper} o={S.lin('split', 12)} />
+      <Slip x={410} y={588} t="null check" o={S.lin('split', 10, 10)} rot={-3} />
+      {S.on('split', 20) ? <div style={{position: 'absolute', left: 560, top: 576, padding: '2px 10px', border: `3px solid ${C.red}`, borderRadius: 8, fontFamily: FONT, fontSize: 20, fontWeight: 800, color: C.red, transform: `rotate(-10deg) scale(${1.6 - 0.6 * S.ease('split', 8, 20)})`, opacity: S.lin('split', 6, 20)}}>CHECKED HERE</div> : null}
+      {/* SPARK side */}
+      <Desk x={1040} y={640} w={500} t="SPARK: flow analysis + compiler" c={C.slate} o={S.lin('split', 12, 6)} />
+      <Desk x={1330} y={840} w={460} t="SPARK: provers" c={C.teal} o={S.lin('hand', 12)} />
+      <Slip x={1060} y={588} t="aliasing" o={S.lin('hand', 10, 4)} rot={2} />
+      <Slip x={1310} y={592} t="init" o={S.lin('hand', 10, 8)} rot={-2} />
+      {S.on('hand') ? <Slip x={sx} y={sy} t="null check" rot={lerp(-4, 0, slide)} chip={chip} /> : null}
+      <Svg>{S.on('hand', 30) ? <path d="M1300,640 Q1330,740 1450,790" stroke={rgba(C.teal, 0.6)} strokeWidth={3} strokeDasharray="8 8" fill="none" opacity={S.lin('hand', 10, 30)} /> : null}</Svg>
+      {/* swaps */}
+      {S.on('swap') ? (
+        <>
+          <Lab x={250} y={330} s={22} c={C.dim} o={S.lin('swap', 10)}>Rust: std's swap</Lab>
+          <div style={{opacity: S.lin('swap', 10)}}><Swap x={290} y={366} p={sw} ok={0} unsafe={S.ease('swap', 14, 30)} /></div>
+          <Lab x={1080} y={330} s={22} c={C.dim} o={S.lin('swap', 10)}>SPARK: a pointer swap</Lab>
+          <div style={{opacity: S.lin('swap', 10)}}><Swap x={1120} y={366} p={sw} ok={S.ease('swap', 14, 30)} unsafe={0} /></div>
+        </>
+      ) : null}
+      <Src at="rust">Jaloyan, Moy & Paskevich 2018 · ownership in SPARK, compared with Rust</Src>
+    </>
+  );
+};
+
+// ================================================================ S0802 Pledges, then prophecies
+export const S0802: React.FC = () => {
+  const S = useS();
+  const away = S.ease('map', 22);
+  const proph = S.ease('proph', 18);
+  const ST = {gnat: {y: 470, t: 'GNATprove', c: C.brass}, creu: {y: 330, t: 'Creusot', c: C.teal}, prusti: {y: 610, t: 'Prusti', c: C.violet}, verus: {y: 750, t: 'Verus', c: C.blue}};
+  const OX = 420, DX = 1420;
+  const DEST = [{t: 'Why3 → SMT', y: 400}, {t: 'Viper', y: 610}, {t: 'SMT direct', y: 750}];
+  const draw = (k: string, d = 0) => S.ease(k, 26, d);
+  const Track: React.FC<{d: string; p: number; c: string; w?: number; dash?: boolean}> = ({d, p, c, w = 10, dash}) =>
+    p > 0 ? <path d={d} pathLength={1} stroke={c} strokeWidth={w} fill="none" strokeLinecap="round" strokeDasharray={dash ? '0.02 0.015' : '1 1'} strokeDashoffset={dash ? 0 : 1 - p} opacity={dash ? p : 1} /> : null;
+  return (
+    <>
+      <H at={0} sub="talking about a borrow that will be given back">Pledges, then prophecies</H>
+      {/* the linked list and its borrowed node */}
+      {away < 1 ? (
+        <div style={{position: 'absolute', inset: 0, opacity: 1 - away, transform: `translateX(${-900 * away}px)`}}>
+          {[0, 1, 2, 3].map(i => (
+            <div key={i} style={{position: 'absolute', left: 360 + i * 300, top: 330, width: 140, height: 80, borderRadius: 12, background: C.panel2, border: `3px solid ${i === 2 ? rgba(C.dim, 0.4) : C.slate}`, opacity: S.lin('borrow', 10, i * 5)}}>
+              {i < 3 ? <div style={{position: 'absolute', left: 140, top: 37, width: 160, height: 4, background: C.slate}} /> : null}
+            </div>
+          ))}
+          <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0}}>
+            <path d="M1030,410 C1040,470 1010,520 1030,580" stroke={C.dim} strokeWidth={3} strokeDasharray="6 8" fill="none" opacity={S.lin('borrow', 10, 20)} />
+          </svg>
+          <div style={{position: 'absolute', left: 960, top: 580, width: 140, height: 80, borderRadius: 12, background: C.panel2, border: `3px solid ${C.copper}`, opacity: S.lin('borrow', 10, 20), fontFamily: FONT, fontSize: 20, fontWeight: 800, color: C.copper, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>borrowed</div>
+          {S.on('pledge') ? (
+            <div style={{position: 'absolute', left: 1080, top: 470, transform: `rotate(-4deg) rotateX(${proph < 0.5 ? proph * 180 : (1 - proph) * 180}deg)`, padding: '10px 18px', borderRadius: 10, background: proph < 0.5 ? '#efe6c8' : rgba(C.teal, 0.2), border: `2px solid ${proph < 0.5 ? '#bba86e' : C.teal}`, fontFamily: FONT, fontSize: 24, fontWeight: 800, color: proph < 0.5 ? '#3a3226' : C.teal, opacity: S.lin('pledge', 10), whiteSpace: 'nowrap'}}>
+              {proph < 0.5 ? 'pledge: what holds when it’s returned' : 'prophecy: the value it will have at the end'}
+            </div>
+          ) : null}
+          <Lab x={1100} y={420} s={22} c={C.dim} o={S.lin('pledge', 10, 10) * (1 - proph)}>2020 · Dross & Kanig</Lab>
+          {S.on('proph', 12) ? <div style={{position: 'absolute', left: 1100, top: 560, padding: '4px 14px', borderRadius: 8, background: rgba(C.teal, 0.15), border: `2px solid ${C.teal}`, fontFamily: FONT, fontSize: 24, fontWeight: 800, color: C.teal, opacity: S.lin('proph', 10, 12)}}>as in Creusot</div> : null}
+          <Lab x={1100} y={620} s={20} c={C.dim} wt={600} o={S.lin('proph', 10, 24)}>according to Creusot’s authors</Lab>
+        </div>
+      ) : null}
+      {/* the route map */}
+      {S.on('map') ? (
+        <>
+          {/* unsafe Rust region, reached by the Gillian-Rust spur */}
+          <div style={{position: 'absolute', left: 900, top: 170, width: 360, height: 86, borderRadius: 16, background: `repeating-linear-gradient(135deg, ${rgba(C.amber, 0.14)} 0 12px, transparent 12px 24px)`, border: `2px dashed ${rgba(C.amber, 0.8)}`, opacity: S.lin('gillian', 12), fontFamily: FONT, fontSize: 26, fontWeight: 800, color: C.amber, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>unsafe Rust</div>
+          <Svg>
+            <Track d={`M${OX},${ST.gnat.y} L900,${ST.gnat.y} Q980,${ST.gnat.y} 1030,${DEST[0].y + 6} L${DX},${DEST[0].y + 6}`} p={draw('why3')} c={ST.gnat.c} />
+            <Track d={`M${OX},${ST.creu.y} L900,${ST.creu.y} Q980,${ST.creu.y} 1030,${DEST[0].y - 6} L${DX},${DEST[0].y - 6}`} p={draw('why3', 10)} c={ST.creu.c} />
+            <Track d={`M${OX},${ST.prusti.y} L${DX},${DEST[1].y}`} p={draw('prusti')} c={ST.prusti.c} />
+            <Track d={`M${OX},${ST.verus.y} L${DX},${DEST[2].y}`} p={draw('verus')} c={ST.verus.c} />
+            <Track d={`M640,${ST.creu.y} Q700,${ST.creu.y} 730,280 Q760,214 900,214`} p={draw('gillian', 4)} c={C.amber} w={7} />
+          </Svg>
+          {/* the Coma gate on Creusot's track */}
+          <div style={{position: 'absolute', left: 760, top: ST.creu.y - 34, width: 92, height: 68, borderRadius: 8, border: `3px solid ${C.teal}`, background: C.bg, opacity: S.lin('why3', 10, 20), fontFamily: FONT, fontSize: 20, fontWeight: 800, color: C.teal, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>Coma</div>
+          {Object.values(ST).map((s, i) => (
+            <div key={i} style={{position: 'absolute', left: OX - 300, top: s.y - 34, width: 290, height: 68, borderRadius: 34, background: P.panel, border: `4px solid ${s.c}`, opacity: S.lin('map', 10, i * 5), fontFamily: FONT, fontSize: 28, fontWeight: 800, color: s.c, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{s.t}</div>
+          ))}
+          {DEST.map((d, i) => (
+            <div key={i} style={{position: 'absolute', left: DX, top: d.y - 38, width: 330, height: 76, borderRadius: 12, background: C.panel2, border: `3px solid ${C.silver}`, opacity: S.lin(['why3', 'prusti', 'verus'][i], 10, 16), fontFamily: FONT, fontSize: 30, fontWeight: 800, color: C.text, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{d.t}</div>
+          ))}
+          <Lab x={DX} y={DEST[1].y + 44} s={20} c={C.dim} wt={600} o={S.lin('prusti', 10, 24)}>separation-logic engine</Lab>
+          <Lab x={DX} y={DEST[2].y + 44} s={20} c={C.dim} wt={600} o={S.lin('verus', 10, 24)}>+ linear ghost permissions</Lab>
+          <Lab x={1290} y={196} s={22} c={C.amber} o={S.lin('gillian', 10, 20)}>Gillian-Rust, paired with Creusot</Lab>
+          <Lab x={DX - 300} y={850} s={22} c={C.dim} wt={600} o={S.lin('gillian', 10, 34)}>most Rust verifiers leave unsafe code unverified</Lab>
+        </>
+      ) : null}
+      <Src at="borrow">Dross & Kanig 2020 · Creusot’s authors on SPARK and Rust verifiers</Src>
+    </>
+  );
+};
+
+// ================================================================ S0803 Proved sound, or qualified
+export const S0803: React.FC = () => {
+  const S = useS();
+  const G = 640; // ground line
+  const rise = S.ease('two', 24);
+  const B = [{x: 220, w: 600, t: 'Rust verifiers', c: C.copper}, {x: 1100, w: 600, t: 'SPARK', c: C.brass}];
+  const PILE_H = 210;
+  const Pile: React.FC<{x: number; p: number; lab?: boolean}> = ({x, p, lab}) => (
+    <div style={{position: 'absolute', left: x, top: G + 4 - PILE_H * (1 - p), width: 40, height: PILE_H, opacity: p > 0 ? 1 : 0, background: `linear-gradient(90deg, #5a6170, #8c95a6, #5a6170)`, clipPath: 'polygon(0 0, 100% 0, 100% 88%, 50% 100%, 0 88%)'}}>
+      {lab ? <div style={{position: 'absolute', top: 70, left: 0, width: 40, textAlign: 'center', fontFamily: FONT, fontSize: 15, fontWeight: 800, color: '#1b1e24', writingMode: 'vertical-rl', transform: 'translateX(9px)'}}>Coq</div> : null}
+    </div>
+  );
+  return (
+    <>
+      <H at={0} sub="strong in different ways">Proved sound, or qualified</H>
+      {/* ground */}
+      <div style={{position: 'absolute', left: 80, top: G, width: 1760, height: 250, background: 'linear-gradient(180deg, #2a2620, #17150f)', opacity: S.lin('two', 10)}} />
+      <div style={{position: 'absolute', left: 80, top: G, width: 1760, height: 4, background: '#6b5e45', opacity: S.lin('two', 10)}} />
+      {B.map((b, i) => (
+        <div key={i} style={{position: 'absolute', left: b.x, top: G - 300, width: b.w, height: 300, transform: `scaleY(${rise})`, transformOrigin: '50% 100%'}}>
+          <div style={{position: 'absolute', inset: 0, background: `linear-gradient(180deg, ${C.panel2}, ${C.panel})`, border: `3px solid ${rgba(b.c, 0.7)}`, borderBottom: 'none', borderRadius: '10px 10px 0 0'}} />
+          {[0, 1, 2, 3].map(k => <div key={k} style={{position: 'absolute', left: 50 + k * 140, top: 120, width: 80, height: 60, borderRadius: 4, background: rgba(b.c, 0.12), border: `2px solid ${rgba(b.c, 0.35)}`}} />)}
+          <div style={{position: 'absolute', left: b.w / 2 - 50, top: 200, width: 100, height: 100, borderRadius: '50px 50px 0 0', background: rgba(b.c, 0.2), border: `2px solid ${rgba(b.c, 0.5)}`, borderBottom: 'none'}} />
+          <div style={{position: 'absolute', left: 0, top: 30, width: b.w, textAlign: 'center', fontFamily: FONT, fontSize: 34, fontWeight: 800, color: b.c}}>{b.t}</div>
+        </div>
+      ))}
+      {/* Rust: piles under the whole footprint */}
+      {Array.from({length: 8}, (_, k) => <Pile key={k} x={240 + k * 76} p={S.ease('rhb', 12, 6 + k * 4)} lab />)}
+      {S.on('rhb') ? <div style={{position: 'absolute', left: 420, top: G - 350, padding: '8px 22px', borderRadius: 10, background: C.copper, fontFamily: FONT, fontSize: 28, fontWeight: 800, color: C.bg, opacity: S.lin('rhb', 10), transform: `translateY(${(1 - S.ease('rhb', 14)) * -30}px)`}}>RustHornBelt</div> : null}
+      <Lab x={220} y={G + 272} w={600} center s={22} c={C.text} o={S.lin('rhb', 10, 40)}>theory: a machine-checked Coq soundness proof, unsafe code included</Lab>
+      {/* SPARK: the certificate, a small core of piles, a paper footing */}
+      {S.on('cert') ? (
+        <div style={{position: 'absolute', left: 1490, top: G - 112 + 30 * (1 - S.ease('cert', 14)), width: 170, padding: '6px 8px', borderRadius: 6, background: '#f3ead2', border: `6px double ${C.gold}`, textAlign: 'center', fontFamily: FONT, fontSize: 20, fontWeight: 800, color: '#3a3226', opacity: S.lin('cert', 10), boxShadow: '0 10px 24px rgba(0,0,0,0.5)'}}>DO-178C<div style={{fontSize: 17, fontWeight: 700}}>level A or B</div><div style={{fontSize: 14, fontWeight: 600, color: '#6b5e45'}}>in place of testing</div></div>
+      ) : null}
+      {[0, 1, 2].map(k => <Pile key={k} x={1330 + k * 60} p={S.ease('core', 12, 4 + k * 4)} lab />)}
+      <Lab x={1260} y={G + 222} w={300} center s={19} c={C.silver} o={S.lin('core', 10, 20)}>Coq: a small core of SPARK 2014</Lab>
+      {S.on('paper') ? [0, 1].map(k => (
+        <div key={k} style={{position: 'absolute', left: k === 0 ? 1100 : 1530, top: G + 8, width: 170, height: 120 * S.ease('paper', 16, k * 6), overflow: 'hidden', background: '#efe6cf', clipPath: 'polygon(0 0, 100% 0, 100% 80%, 84% 100%, 0 100%)', boxShadow: '0 4px 12px rgba(0,0,0,0.4)'}}>
+          {[0, 1, 2, 3, 4].map(l => <div key={l} style={{position: 'absolute', left: 14, top: 16 + l * 20, width: 120 - (l % 2) * 30, height: 3, background: '#b9ab88'}} />)}
+        </div>
+      )) : null}
+      <Lab x={1100} y={G + 136} w={200} s={19} c={'#efe6cf'} o={S.lin('paper', 10, 20)}>ownership: proved on paper, for a mini-SPARK</Lab>
+      <Lab x={1100} y={G + 272} w={600} center s={22} c={C.text} o={S.lin('paper', 10, 40)}>tool: qualified for industry</Lab>
+      <Src at="rhb">RustHornBelt (Matsushita et al.) · GNATprove qualification · SPARK formal semantics</Src>
+    </>
+  );
+};

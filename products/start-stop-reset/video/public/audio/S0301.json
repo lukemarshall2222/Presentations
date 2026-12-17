@@ -1,0 +1,374 @@
+{
+ "id": "S0301",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "2009ad35ea6614eb",
+ "duration": 29.76,
+ "cues": {
+  "code": 0,
+  "port": 6.56,
+  "protects": 10.4,
+  "procs": 21.84
+ },
+ "gaps": [],
+ "text": "Display keeps the count inside a protected object, State, with one counter starting at zero. It also owns an output port: the wire to the screen. The port is an ordinary variable, but protects says State is its only user. The port behaves as if it were inside State, so only State's operations can write it. Outside, Display offers two plain procedures: Initialize and add second. Each simply calls into State.",
+ "script": "Display keeps the count inside a protected object, State, with one counter starting at zero. It also owns an output port: the wire to the screen. The port is an ordinary variable, but protects says State is its only user. The port behaves as if it were inside State, so only State's operations can write it. Outside, Display offers two plain procedures: Initialize and add second. Each simply calls into State.",
+ "words": [
+  {
+   "w": "Display",
+   "s": 0,
+   "e": 0.48
+  },
+  {
+   "w": "keeps",
+   "s": 0.56,
+   "e": 0.8
+  },
+  {
+   "w": "the",
+   "s": 0.84,
+   "e": 0.96
+  },
+  {
+   "w": "count",
+   "s": 0.96,
+   "e": 1.28
+  },
+  {
+   "w": "inside",
+   "s": 1.48,
+   "e": 1.68
+  },
+  {
+   "w": "a",
+   "s": 1.72,
+   "e": 1.76
+  },
+  {
+   "w": "protected",
+   "s": 2.04,
+   "e": 2.32
+  },
+  {
+   "w": "object,",
+   "s": 2.4,
+   "e": 3.12
+  },
+  {
+   "w": "State,",
+   "s": 3.2,
+   "e": 3.92
+  },
+  {
+   "w": "with",
+   "s": 4,
+   "e": 4.16
+  },
+  {
+   "w": "one",
+   "s": 4.24,
+   "e": 4.4
+  },
+  {
+   "w": "counter",
+   "s": 4.48,
+   "e": 4.88
+  },
+  {
+   "w": "starting",
+   "s": 4.96,
+   "e": 5.28
+  },
+  {
+   "w": "at",
+   "s": 5.36,
+   "e": 5.44
+  },
+  {
+   "w": "zero.",
+   "s": 5.52,
+   "e": 6
+  },
+  {
+   "w": "It",
+   "s": 6.56,
+   "e": 6.6
+  },
+  {
+   "w": "also",
+   "s": 6.64,
+   "e": 6.96
+  },
+  {
+   "w": "owns",
+   "s": 7.04,
+   "e": 7.28
+  },
+  {
+   "w": "an",
+   "s": 7.36,
+   "e": 7.44
+  },
+  {
+   "w": "output",
+   "s": 7.52,
+   "e": 7.84
+  },
+  {
+   "w": "port:",
+   "s": 7.92,
+   "e": 8.56
+  },
+  {
+   "w": "the",
+   "s": 8.64,
+   "e": 8.68
+  },
+  {
+   "w": "wire",
+   "s": 8.72,
+   "e": 9.04
+  },
+  {
+   "w": "to",
+   "s": 9.12,
+   "e": 9.2
+  },
+  {
+   "w": "the",
+   "s": 9.24,
+   "e": 9.28
+  },
+  {
+   "w": "screen.",
+   "s": 9.36,
+   "e": 10.12
+  },
+  {
+   "w": "The",
+   "s": 10.4,
+   "e": 10.48
+  },
+  {
+   "w": "port",
+   "s": 10.56,
+   "e": 10.8
+  },
+  {
+   "w": "is",
+   "s": 10.88,
+   "e": 10.96
+  },
+  {
+   "w": "an",
+   "s": 11.04,
+   "e": 11.12
+  },
+  {
+   "w": "ordinary",
+   "s": 11.2,
+   "e": 11.6
+  },
+  {
+   "w": "variable,",
+   "s": 11.68,
+   "e": 12.48
+  },
+  {
+   "w": "but",
+   "s": 12.56,
+   "e": 12.64
+  },
+  {
+   "w": "protects",
+   "s": 12.88,
+   "e": 13.2
+  },
+  {
+   "w": "says",
+   "s": 13.44,
+   "e": 13.68
+  },
+  {
+   "w": "State",
+   "s": 13.92,
+   "e": 14.16
+  },
+  {
+   "w": "is",
+   "s": 14.24,
+   "e": 14.4
+  },
+  {
+   "w": "its",
+   "s": 14.52,
+   "e": 14.64
+  },
+  {
+   "w": "only",
+   "s": 14.72,
+   "e": 14.96
+  },
+  {
+   "w": "user.",
+   "s": 15.04,
+   "e": 15.72
+  },
+  {
+   "w": "The",
+   "s": 16,
+   "e": 16.08
+  },
+  {
+   "w": "port",
+   "s": 16.16,
+   "e": 16.32
+  },
+  {
+   "w": "behaves",
+   "s": 16.4,
+   "e": 16.8
+  },
+  {
+   "w": "as",
+   "s": 16.88,
+   "e": 16.96
+  },
+  {
+   "w": "if",
+   "s": 17,
+   "e": 17.04
+  },
+  {
+   "w": "it",
+   "s": 17.12,
+   "e": 17.2
+  },
+  {
+   "w": "were",
+   "s": 17.32,
+   "e": 17.44
+  },
+  {
+   "w": "inside",
+   "s": 17.52,
+   "e": 18.08
+  },
+  {
+   "w": "State,",
+   "s": 18.16,
+   "e": 18.72
+  },
+  {
+   "w": "so",
+   "s": 18.8,
+   "e": 18.96
+  },
+  {
+   "w": "only",
+   "s": 19.08,
+   "e": 19.2
+  },
+  {
+   "w": "State's",
+   "s": 19.36,
+   "e": 19.68
+  },
+  {
+   "w": "operations",
+   "s": 20,
+   "e": 20.32
+  },
+  {
+   "w": "can",
+   "s": 20.4,
+   "e": 20.48
+  },
+  {
+   "w": "write",
+   "s": 20.56,
+   "e": 20.8
+  },
+  {
+   "w": "it.",
+   "s": 20.88,
+   "e": 21.4
+  },
+  {
+   "w": "Outside,",
+   "s": 21.84,
+   "e": 22.64
+  },
+  {
+   "w": "Display",
+   "s": 22.88,
+   "e": 23.12
+  },
+  {
+   "w": "offers",
+   "s": 23.2,
+   "e": 23.52
+  },
+  {
+   "w": "two",
+   "s": 23.6,
+   "e": 23.76
+  },
+  {
+   "w": "plain",
+   "s": 23.92,
+   "e": 24.16
+  },
+  {
+   "w": "procedures:",
+   "s": 24.24,
+   "e": 25.2
+  },
+  {
+   "w": "Initialize",
+   "s": 25.28,
+   "e": 26
+  },
+  {
+   "w": "and",
+   "s": 26.24,
+   "e": 26.4
+  },
+  {
+   "w": "add",
+   "s": 26.48,
+   "e": 26.72
+  },
+  {
+   "w": "second.",
+   "s": 26.8,
+   "e": 27.52
+  },
+  {
+   "w": "Each",
+   "s": 27.76,
+   "e": 28.08
+  },
+  {
+   "w": "simply",
+   "s": 28.16,
+   "e": 28.48
+  },
+  {
+   "w": "calls",
+   "s": 28.56,
+   "e": 28.88
+  },
+  {
+   "w": "into",
+   "s": 29,
+   "e": 29.12
+  },
+  {
+   "w": "State.",
+   "s": 29.2,
+   "e": 29.76
+  }
+ ]
+}

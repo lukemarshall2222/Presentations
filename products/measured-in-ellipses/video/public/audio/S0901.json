@@ -1,0 +1,599 @@
+{
+ "id": "S0901",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "3cfeefecf7063b1b",
+ "duration": 45.76,
+ "cues": {
+  "sum": 0,
+  "squares": 13.36,
+  "drawers": 19.2,
+  "two": 34.24
+ },
+ "gaps": [],
+ "text": "To predict a number from several inputs, model it as a weighted sum of the inputs, plus a constant, plus normal noise. For example, the price a customer pays for a car, from their age and income. As with one input, the most likely weights are the ones with the smallest sum of squared errors. Setting the derivatives to zero gives the normal equations, one per weight, which stack into a single matrix equation: X transpose X, times w, equals X transpose r. Solve it, and you have the weights. Statisticians call this multiple regression, and save the word multivariate for several outputs. Several outputs are just several separate regressions: the weights come out the same.",
+ "script": "To predict a number from several inputs, model it as a weighted sum of the inputs, plus a constant, plus normal noise. For example, the price a customer pays for a car, from their age and income. As with one input, the most likely weights are the ones with the smallest sum of squared errors. Setting the derivatives to zero gives the normal equations, one per weight, which stack into a single matrix equation: X transpose X, times w, equals X transpose r. Solve it, and you have the weights. Statisticians call this multiple regression, and save the word multivariate for several outputs. Several outputs are just several separate regressions: the weights come out the same.",
+ "words": [
+  {
+   "w": "To",
+   "s": 0,
+   "e": 0.16
+  },
+  {
+   "w": "predict",
+   "s": 0.32,
+   "e": 0.48
+  },
+  {
+   "w": "a",
+   "s": 0.52,
+   "e": 0.56
+  },
+  {
+   "w": "number",
+   "s": 0.64,
+   "e": 0.96
+  },
+  {
+   "w": "from",
+   "s": 1.04,
+   "e": 1.2
+  },
+  {
+   "w": "several",
+   "s": 1.36,
+   "e": 1.68
+  },
+  {
+   "w": "inputs,",
+   "s": 1.96,
+   "e": 2.48
+  },
+  {
+   "w": "model",
+   "s": 2.56,
+   "e": 2.8
+  },
+  {
+   "w": "it",
+   "s": 2.88,
+   "e": 3.04
+  },
+  {
+   "w": "as",
+   "s": 3.12,
+   "e": 3.2
+  },
+  {
+   "w": "a",
+   "s": 3.24,
+   "e": 3.28
+  },
+  {
+   "w": "weighted",
+   "s": 3.36,
+   "e": 3.76
+  },
+  {
+   "w": "sum",
+   "s": 3.84,
+   "e": 4.08
+  },
+  {
+   "w": "of",
+   "s": 4.12,
+   "e": 4.16
+  },
+  {
+   "w": "the",
+   "s": 4.24,
+   "e": 4.28
+  },
+  {
+   "w": "inputs,",
+   "s": 4.32,
+   "e": 4.96
+  },
+  {
+   "w": "plus",
+   "s": 5.04,
+   "e": 5.12
+  },
+  {
+   "w": "a",
+   "s": 5.2,
+   "e": 5.28
+  },
+  {
+   "w": "constant,",
+   "s": 5.56,
+   "e": 6.08
+  },
+  {
+   "w": "plus",
+   "s": 6.2,
+   "e": 6.32
+  },
+  {
+   "w": "normal",
+   "s": 6.48,
+   "e": 6.8
+  },
+  {
+   "w": "noise.",
+   "s": 6.88,
+   "e": 7.64
+  },
+  {
+   "w": "For",
+   "s": 7.92,
+   "e": 8
+  },
+  {
+   "w": "example,",
+   "s": 8.08,
+   "e": 8.96
+  },
+  {
+   "w": "the",
+   "s": 9.04,
+   "e": 9.12
+  },
+  {
+   "w": "price",
+   "s": 9.24,
+   "e": 9.36
+  },
+  {
+   "w": "a",
+   "s": 9.44,
+   "e": 9.52
+  },
+  {
+   "w": "customer",
+   "s": 9.72,
+   "e": 9.92
+  },
+  {
+   "w": "pays",
+   "s": 10,
+   "e": 10.32
+  },
+  {
+   "w": "for",
+   "s": 10.36,
+   "e": 10.4
+  },
+  {
+   "w": "a",
+   "s": 10.48,
+   "e": 10.56
+  },
+  {
+   "w": "car,",
+   "s": 10.64,
+   "e": 11.2
+  },
+  {
+   "w": "from",
+   "s": 11.28,
+   "e": 11.36
+  },
+  {
+   "w": "their",
+   "s": 11.48,
+   "e": 11.6
+  },
+  {
+   "w": "age",
+   "s": 11.68,
+   "e": 12
+  },
+  {
+   "w": "and",
+   "s": 12.08,
+   "e": 12.24
+  },
+  {
+   "w": "income.",
+   "s": 12.48,
+   "e": 13.04
+  },
+  {
+   "w": "As",
+   "s": 13.36,
+   "e": 13.52
+  },
+  {
+   "w": "with",
+   "s": 13.6,
+   "e": 13.68
+  },
+  {
+   "w": "one",
+   "s": 13.76,
+   "e": 13.92
+  },
+  {
+   "w": "input,",
+   "s": 14.16,
+   "e": 14.64
+  },
+  {
+   "w": "the",
+   "s": 14.68,
+   "e": 14.72
+  },
+  {
+   "w": "most",
+   "s": 14.8,
+   "e": 14.96
+  },
+  {
+   "w": "likely",
+   "s": 15.04,
+   "e": 15.36
+  },
+  {
+   "w": "weights",
+   "s": 15.44,
+   "e": 15.76
+  },
+  {
+   "w": "are",
+   "s": 15.8,
+   "e": 15.84
+  },
+  {
+   "w": "the",
+   "s": 15.92,
+   "e": 16
+  },
+  {
+   "w": "ones",
+   "s": 16.12,
+   "e": 16.24
+  },
+  {
+   "w": "with",
+   "s": 16.32,
+   "e": 16.4
+  },
+  {
+   "w": "the",
+   "s": 16.44,
+   "e": 16.48
+  },
+  {
+   "w": "smallest",
+   "s": 16.64,
+   "e": 17.12
+  },
+  {
+   "w": "sum",
+   "s": 17.2,
+   "e": 17.44
+  },
+  {
+   "w": "of",
+   "s": 17.48,
+   "e": 17.52
+  },
+  {
+   "w": "squared",
+   "s": 17.68,
+   "e": 18
+  },
+  {
+   "w": "errors.",
+   "s": 18.16,
+   "e": 18.88
+  },
+  {
+   "w": "Setting",
+   "s": 19.2,
+   "e": 19.44
+  },
+  {
+   "w": "the",
+   "s": 19.52,
+   "e": 19.56
+  },
+  {
+   "w": "derivatives",
+   "s": 19.6,
+   "e": 20.16
+  },
+  {
+   "w": "to",
+   "s": 20.24,
+   "e": 20.32
+  },
+  {
+   "w": "zero",
+   "s": 20.4,
+   "e": 20.88
+  },
+  {
+   "w": "gives",
+   "s": 21.04,
+   "e": 21.2
+  },
+  {
+   "w": "the",
+   "s": 21.28,
+   "e": 21.36
+  },
+  {
+   "w": "normal",
+   "s": 21.44,
+   "e": 21.68
+  },
+  {
+   "w": "equations,",
+   "s": 21.76,
+   "e": 22.64
+  },
+  {
+   "w": "one",
+   "s": 22.72,
+   "e": 22.88
+  },
+  {
+   "w": "per",
+   "s": 22.96,
+   "e": 23.12
+  },
+  {
+   "w": "weight,",
+   "s": 23.2,
+   "e": 23.68
+  },
+  {
+   "w": "which",
+   "s": 23.76,
+   "e": 23.92
+  },
+  {
+   "w": "stack",
+   "s": 24,
+   "e": 24.32
+  },
+  {
+   "w": "into",
+   "s": 24.4,
+   "e": 24.56
+  },
+  {
+   "w": "a",
+   "s": 24.64,
+   "e": 24.72
+  },
+  {
+   "w": "single",
+   "s": 24.8,
+   "e": 25.12
+  },
+  {
+   "w": "matrix",
+   "s": 25.2,
+   "e": 25.6
+  },
+  {
+   "w": "equation:",
+   "s": 25.72,
+   "e": 26.64
+  },
+  {
+   "w": "X",
+   "s": 26.72,
+   "e": 26.96
+  },
+  {
+   "w": "transpose",
+   "s": 27.04,
+   "e": 27.6
+  },
+  {
+   "w": "X,",
+   "s": 27.76,
+   "e": 28.24
+  },
+  {
+   "w": "times",
+   "s": 28.4,
+   "e": 28.56
+  },
+  {
+   "w": "w,",
+   "s": 28.64,
+   "e": 29.2
+  },
+  {
+   "w": "equals",
+   "s": 29.36,
+   "e": 29.68
+  },
+  {
+   "w": "X",
+   "s": 29.84,
+   "e": 30.08
+  },
+  {
+   "w": "transpose",
+   "s": 30.4,
+   "e": 30.72
+  },
+  {
+   "w": "r.",
+   "s": 30.88,
+   "e": 31.2
+  },
+  {
+   "w": "Solve",
+   "s": 31.84,
+   "e": 32.08
+  },
+  {
+   "w": "it,",
+   "s": 32.16,
+   "e": 32.56
+  },
+  {
+   "w": "and",
+   "s": 32.6,
+   "e": 32.64
+  },
+  {
+   "w": "you",
+   "s": 32.72,
+   "e": 32.8
+  },
+  {
+   "w": "have",
+   "s": 32.88,
+   "e": 32.96
+  },
+  {
+   "w": "the",
+   "s": 33.04,
+   "e": 33.08
+  },
+  {
+   "w": "weights.",
+   "s": 33.12,
+   "e": 33.6
+  },
+  {
+   "w": "Statisticians",
+   "s": 34.24,
+   "e": 35.04
+  },
+  {
+   "w": "call",
+   "s": 35.12,
+   "e": 35.28
+  },
+  {
+   "w": "this",
+   "s": 35.36,
+   "e": 35.52
+  },
+  {
+   "w": "multiple",
+   "s": 35.68,
+   "e": 36.16
+  },
+  {
+   "w": "regression,",
+   "s": 36.28,
+   "e": 37.12
+  },
+  {
+   "w": "and",
+   "s": 37.2,
+   "e": 37.28
+  },
+  {
+   "w": "save",
+   "s": 37.36,
+   "e": 37.52
+  },
+  {
+   "w": "the",
+   "s": 37.6,
+   "e": 37.64
+  },
+  {
+   "w": "word",
+   "s": 37.68,
+   "e": 37.92
+  },
+  {
+   "w": "multivariate",
+   "s": 38.08,
+   "e": 38.96
+  },
+  {
+   "w": "for",
+   "s": 39.04,
+   "e": 39.12
+  },
+  {
+   "w": "several",
+   "s": 39.28,
+   "e": 39.6
+  },
+  {
+   "w": "outputs.",
+   "s": 39.88,
+   "e": 40.48
+  },
+  {
+   "w": "Several",
+   "s": 40.8,
+   "e": 41.12
+  },
+  {
+   "w": "outputs",
+   "s": 41.2,
+   "e": 41.68
+  },
+  {
+   "w": "are",
+   "s": 41.76,
+   "e": 41.84
+  },
+  {
+   "w": "just",
+   "s": 41.92,
+   "e": 42.16
+  },
+  {
+   "w": "several",
+   "s": 42.24,
+   "e": 42.64
+  },
+  {
+   "w": "separate",
+   "s": 42.72,
+   "e": 43.12
+  },
+  {
+   "w": "regressions:",
+   "s": 43.2,
+   "e": 44.24
+  },
+  {
+   "w": "the",
+   "s": 44.28,
+   "e": 44.32
+  },
+  {
+   "w": "weights",
+   "s": 44.48,
+   "e": 44.64
+  },
+  {
+   "w": "come",
+   "s": 44.72,
+   "e": 44.8
+  },
+  {
+   "w": "out",
+   "s": 44.88,
+   "e": 44.96
+  },
+  {
+   "w": "the",
+   "s": 45.04,
+   "e": 45.12
+  },
+  {
+   "w": "same.",
+   "s": 45.2,
+   "e": 45.76
+  }
+ ]
+}

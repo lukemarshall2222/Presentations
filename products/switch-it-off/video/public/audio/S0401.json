@@ -1,0 +1,455 @@
+{
+ "id": "S0401",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "946d01b2cf06c32b",
+ "duration": 33.12,
+ "cues": {
+  "assert": 0,
+  "lemma": 8.32,
+  "clamp": 17.52,
+  "probe": 21.84,
+  "grey": 26.96
+ },
+ "gaps": [],
+ "text": "In square, the assert on line twenty-six is unused. Every goal in square was proved without it, so it can go. The lemma call on line twenty-four is necessary: without it, neither the overflow check of v times v nor the postcondition can be proved. In clamp, requires hi greater than zero is unused. Try hi equal to zero: the body still returns something no bigger than hi. So drop the clause, and callers have one thing less to prove, or keep it as a deliberate restriction.",
+ "script": "In square, the assert on line twenty-six is unused. Every goal in square was proved without it, so it can go. The lemma call on line twenty-four is necessary: without it, neither the overflow check of v times v nor the postcondition can be proved. In clamp, requires hi greater than zero is unused. Try hi equal to zero: the body still returns something no bigger than hi. So drop the clause, and callers have one thing less to prove, or keep it as a deliberate restriction.",
+ "words": [
+  {
+   "w": "In",
+   "s": 0,
+   "e": 0.12
+  },
+  {
+   "w": "square,",
+   "s": 0.16,
+   "e": 0.72
+  },
+  {
+   "w": "the",
+   "s": 0.96,
+   "e": 1.093
+  },
+  {
+   "w": "assert",
+   "s": 1.12,
+   "e": 1.56
+  },
+  {
+   "w": "on",
+   "s": 1.6,
+   "e": 1.66
+  },
+  {
+   "w": "line",
+   "s": 1.68,
+   "e": 1.88
+  },
+  {
+   "w": "twenty-six",
+   "s": 1.92,
+   "e": 2.6
+  },
+  {
+   "w": "is",
+   "s": 2.72,
+   "e": 2.84
+  },
+  {
+   "w": "unused.",
+   "s": 2.88,
+   "e": 4.08
+  },
+  {
+   "w": "Every",
+   "s": 4.24,
+   "e": 4.4
+  },
+  {
+   "w": "goal",
+   "s": 4.48,
+   "e": 4.64
+  },
+  {
+   "w": "in",
+   "s": 4.72,
+   "e": 4.8
+  },
+  {
+   "w": "square",
+   "s": 4.88,
+   "e": 5.28
+  },
+  {
+   "w": "was",
+   "s": 5.4,
+   "e": 5.52
+  },
+  {
+   "w": "proved",
+   "s": 5.68,
+   "e": 5.84
+  },
+  {
+   "w": "without",
+   "s": 6.04,
+   "e": 6.24
+  },
+  {
+   "w": "it,",
+   "s": 6.32,
+   "e": 6.64
+  },
+  {
+   "w": "so",
+   "s": 6.76,
+   "e": 6.88
+  },
+  {
+   "w": "it",
+   "s": 7.04,
+   "e": 7.2
+  },
+  {
+   "w": "can",
+   "s": 7.28,
+   "e": 7.36
+  },
+  {
+   "w": "go.",
+   "s": 7.44,
+   "e": 7.68
+  },
+  {
+   "w": "The",
+   "s": 8.32,
+   "e": 8.4
+  },
+  {
+   "w": "lemma",
+   "s": 8.56,
+   "e": 8.72
+  },
+  {
+   "w": "call",
+   "s": 8.88,
+   "e": 9.04
+  },
+  {
+   "w": "on",
+   "s": 9.12,
+   "e": 9.2
+  },
+  {
+   "w": "line",
+   "s": 9.32,
+   "e": 9.44
+  },
+  {
+   "w": "twenty-four",
+   "s": 9.52,
+   "e": 10.16
+  },
+  {
+   "w": "is",
+   "s": 10.24,
+   "e": 10.32
+  },
+  {
+   "w": "necessary:",
+   "s": 10.4,
+   "e": 11.44
+  },
+  {
+   "w": "without",
+   "s": 11.52,
+   "e": 11.84
+  },
+  {
+   "w": "it,",
+   "s": 11.92,
+   "e": 12.24
+  },
+  {
+   "w": "neither",
+   "s": 12.32,
+   "e": 12.56
+  },
+  {
+   "w": "the",
+   "s": 12.6,
+   "e": 12.64
+  },
+  {
+   "w": "overflow",
+   "s": 12.8,
+   "e": 13.2
+  },
+  {
+   "w": "check",
+   "s": 13.28,
+   "e": 13.52
+  },
+  {
+   "w": "of",
+   "s": 13.6,
+   "e": 13.68
+  },
+  {
+   "w": "v",
+   "s": 13.76,
+   "e": 13.92
+  },
+  {
+   "w": "times",
+   "s": 14,
+   "e": 14.32
+  },
+  {
+   "w": "v",
+   "s": 14.4,
+   "e": 14.64
+  },
+  {
+   "w": "nor",
+   "s": 14.96,
+   "e": 15.12
+  },
+  {
+   "w": "the",
+   "s": 15.16,
+   "e": 15.2
+  },
+  {
+   "w": "postcondition",
+   "s": 15.28,
+   "e": 16.08
+  },
+  {
+   "w": "can",
+   "s": 16.16,
+   "e": 16.24
+  },
+  {
+   "w": "be",
+   "s": 16.28,
+   "e": 16.32
+  },
+  {
+   "w": "proved.",
+   "s": 16.4,
+   "e": 16.88
+  },
+  {
+   "w": "In",
+   "s": 17.52,
+   "e": 17.68
+  },
+  {
+   "w": "clamp,",
+   "s": 17.76,
+   "e": 18.48
+  },
+  {
+   "w": "requires",
+   "s": 18.76,
+   "e": 19.04
+  },
+  {
+   "w": "hi",
+   "s": 19.12,
+   "e": 19.36
+  },
+  {
+   "w": "greater",
+   "s": 19.44,
+   "e": 19.68
+  },
+  {
+   "w": "than",
+   "s": 19.76,
+   "e": 19.84
+  },
+  {
+   "w": "zero",
+   "s": 20,
+   "e": 20.32
+  },
+  {
+   "w": "is",
+   "s": 20.4,
+   "e": 20.48
+  },
+  {
+   "w": "unused.",
+   "s": 20.56,
+   "e": 21.68
+  },
+  {
+   "w": "Try",
+   "s": 21.84,
+   "e": 22
+  },
+  {
+   "w": "hi",
+   "s": 22.08,
+   "e": 22.32
+  },
+  {
+   "w": "equal",
+   "s": 22.48,
+   "e": 22.72
+  },
+  {
+   "w": "to",
+   "s": 22.8,
+   "e": 22.88
+  },
+  {
+   "w": "zero:",
+   "s": 22.96,
+   "e": 23.76
+  },
+  {
+   "w": "the",
+   "s": 23.84,
+   "e": 23.88
+  },
+  {
+   "w": "body",
+   "s": 23.92,
+   "e": 24.16
+  },
+  {
+   "w": "still",
+   "s": 24.24,
+   "e": 24.4
+  },
+  {
+   "w": "returns",
+   "s": 24.48,
+   "e": 24.88
+  },
+  {
+   "w": "something",
+   "s": 25.08,
+   "e": 25.28
+  },
+  {
+   "w": "no",
+   "s": 25.36,
+   "e": 25.52
+  },
+  {
+   "w": "bigger",
+   "s": 25.6,
+   "e": 25.84
+  },
+  {
+   "w": "than",
+   "s": 25.92,
+   "e": 26
+  },
+  {
+   "w": "hi.",
+   "s": 26.08,
+   "e": 26.48
+  },
+  {
+   "w": "So",
+   "s": 26.96,
+   "e": 27.12
+  },
+  {
+   "w": "drop",
+   "s": 27.28,
+   "e": 27.52
+  },
+  {
+   "w": "the",
+   "s": 27.56,
+   "e": 27.6
+  },
+  {
+   "w": "clause,",
+   "s": 27.68,
+   "e": 28.24
+  },
+  {
+   "w": "and",
+   "s": 28.32,
+   "e": 28.4
+  },
+  {
+   "w": "callers",
+   "s": 28.48,
+   "e": 28.8
+  },
+  {
+   "w": "have",
+   "s": 28.88,
+   "e": 29.04
+  },
+  {
+   "w": "one",
+   "s": 29.12,
+   "e": 29.28
+  },
+  {
+   "w": "thing",
+   "s": 29.36,
+   "e": 29.52
+  },
+  {
+   "w": "less",
+   "s": 29.6,
+   "e": 29.76
+  },
+  {
+   "w": "to",
+   "s": 29.84,
+   "e": 29.92
+  },
+  {
+   "w": "prove,",
+   "s": 30,
+   "e": 30.72
+  },
+  {
+   "w": "or",
+   "s": 30.84,
+   "e": 30.96
+  },
+  {
+   "w": "keep",
+   "s": 31.2,
+   "e": 31.36
+  },
+  {
+   "w": "it",
+   "s": 31.4,
+   "e": 31.44
+  },
+  {
+   "w": "as",
+   "s": 31.52,
+   "e": 31.6
+  },
+  {
+   "w": "a",
+   "s": 31.64,
+   "e": 31.68
+  },
+  {
+   "w": "deliberate",
+   "s": 31.76,
+   "e": 32.16
+  },
+  {
+   "w": "restriction.",
+   "s": 32.48,
+   "e": 33.12
+  }
+ ]
+}

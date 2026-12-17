@@ -1,0 +1,455 @@
+{
+ "id": "S0702",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "4d52a50719d12b2d",
+ "duration": 34.32,
+ "cues": {
+  "xy": 4.64,
+  "spawns": 10,
+  "first": 13.2,
+  "second": 17.36,
+  "nodisp": 28.28
+ },
+ "gaps": [],
+ "text": "Here, a type called Not Send deliberately isn't Send. One shared resource, x, and one local resource, y, are both of that type. Init spawns two tasks at priority zero. The first uses x and y, and prints hello from async. The second uses x, prints hello from async two, and ends the run. The output is init, then the two greetings. And notice what's missing from the app attribute: there's no dispatchers list. Priority zero runs in the main thread, so it doesn't borrow an interrupt.",
+ "script": "Here, a type called Not Send deliberately isn't Send. One shared resource, x, and one local resource, y, are both of that type. Init spawns two tasks at priority zero. The first uses x and y, and prints hello from async. The second uses x, prints hello from async two, and ends the run. The output is init, then the two greetings. And notice what's missing from the app attribute: there's no dispatchers list. Priority zero runs in the main thread, so it doesn't borrow an interrupt.",
+ "words": [
+  {
+   "w": "Here,",
+   "s": 0,
+   "e": 0.4
+  },
+  {
+   "w": "a",
+   "s": 0.56,
+   "e": 0.64
+  },
+  {
+   "w": "type",
+   "s": 0.72,
+   "e": 0.93
+  },
+  {
+   "w": "called",
+   "s": 0.96,
+   "e": 1.28
+  },
+  {
+   "w": "Not",
+   "s": 1.44,
+   "e": 1.68
+  },
+  {
+   "w": "Send",
+   "s": 1.76,
+   "e": 2.16
+  },
+  {
+   "w": "deliberately",
+   "s": 2.24,
+   "e": 2.96
+  },
+  {
+   "w": "isn't",
+   "s": 3.12,
+   "e": 3.52
+  },
+  {
+   "w": "Send.",
+   "s": 3.6,
+   "e": 4.08
+  },
+  {
+   "w": "One",
+   "s": 4.64,
+   "e": 4.8
+  },
+  {
+   "w": "shared",
+   "s": 4.88,
+   "e": 5.12
+  },
+  {
+   "w": "resource,",
+   "s": 5.2,
+   "e": 5.76
+  },
+  {
+   "w": "x,",
+   "s": 5.84,
+   "e": 6.4
+  },
+  {
+   "w": "and",
+   "s": 6.48,
+   "e": 6.56
+  },
+  {
+   "w": "one",
+   "s": 6.64,
+   "e": 6.8
+  },
+  {
+   "w": "local",
+   "s": 6.88,
+   "e": 7.12
+  },
+  {
+   "w": "resource,",
+   "s": 7.2,
+   "e": 7.76
+  },
+  {
+   "w": "y,",
+   "s": 7.84,
+   "e": 8.4
+  },
+  {
+   "w": "are",
+   "s": 8.48,
+   "e": 8.56
+  },
+  {
+   "w": "both",
+   "s": 8.68,
+   "e": 8.8
+  },
+  {
+   "w": "of",
+   "s": 8.84,
+   "e": 8.88
+  },
+  {
+   "w": "that",
+   "s": 8.96,
+   "e": 9.12
+  },
+  {
+   "w": "type.",
+   "s": 9.2,
+   "e": 9.6
+  },
+  {
+   "w": "Init",
+   "s": 10,
+   "e": 10.32
+  },
+  {
+   "w": "spawns",
+   "s": 10.4,
+   "e": 10.8
+  },
+  {
+   "w": "two",
+   "s": 10.88,
+   "e": 11.04
+  },
+  {
+   "w": "tasks",
+   "s": 11.12,
+   "e": 11.6
+  },
+  {
+   "w": "at",
+   "s": 11.64,
+   "e": 11.68
+  },
+  {
+   "w": "priority",
+   "s": 11.76,
+   "e": 12.24
+  },
+  {
+   "w": "zero.",
+   "s": 12.4,
+   "e": 12.8
+  },
+  {
+   "w": "The",
+   "s": 13.2,
+   "e": 13.28
+  },
+  {
+   "w": "first",
+   "s": 13.36,
+   "e": 13.68
+  },
+  {
+   "w": "uses",
+   "s": 13.76,
+   "e": 14.08
+  },
+  {
+   "w": "x",
+   "s": 14.16,
+   "e": 14.4
+  },
+  {
+   "w": "and",
+   "s": 14.48,
+   "e": 14.56
+  },
+  {
+   "w": "y,",
+   "s": 14.64,
+   "e": 15.04
+  },
+  {
+   "w": "and",
+   "s": 15.12,
+   "e": 15.2
+  },
+  {
+   "w": "prints",
+   "s": 15.28,
+   "e": 15.52
+  },
+  {
+   "w": "hello",
+   "s": 15.68,
+   "e": 16.08
+  },
+  {
+   "w": "from",
+   "s": 16.16,
+   "e": 16.32
+  },
+  {
+   "w": "async.",
+   "s": 16.4,
+   "e": 16.96
+  },
+  {
+   "w": "The",
+   "s": 17.36,
+   "e": 17.44
+  },
+  {
+   "w": "second",
+   "s": 17.52,
+   "e": 17.92
+  },
+  {
+   "w": "uses",
+   "s": 18,
+   "e": 18.32
+  },
+  {
+   "w": "x,",
+   "s": 18.4,
+   "e": 19.04
+  },
+  {
+   "w": "prints",
+   "s": 19.2,
+   "e": 19.36
+  },
+  {
+   "w": "hello",
+   "s": 19.44,
+   "e": 19.76
+  },
+  {
+   "w": "from",
+   "s": 19.84,
+   "e": 19.92
+  },
+  {
+   "w": "async",
+   "s": 20,
+   "e": 20.4
+  },
+  {
+   "w": "two,",
+   "s": 20.48,
+   "e": 20.88
+  },
+  {
+   "w": "and",
+   "s": 21.12,
+   "e": 21.2
+  },
+  {
+   "w": "ends",
+   "s": 21.28,
+   "e": 21.52
+  },
+  {
+   "w": "the",
+   "s": 21.56,
+   "e": 21.6
+  },
+  {
+   "w": "run.",
+   "s": 21.68,
+   "e": 22
+  },
+  {
+   "w": "The",
+   "s": 22.48,
+   "e": 22.56
+  },
+  {
+   "w": "output",
+   "s": 22.64,
+   "e": 23.04
+  },
+  {
+   "w": "is",
+   "s": 23.12,
+   "e": 23.28
+  },
+  {
+   "w": "init,",
+   "s": 23.36,
+   "e": 24
+  },
+  {
+   "w": "then",
+   "s": 24.08,
+   "e": 24.24
+  },
+  {
+   "w": "the",
+   "s": 24.28,
+   "e": 24.32
+  },
+  {
+   "w": "two",
+   "s": 24.4,
+   "e": 24.56
+  },
+  {
+   "w": "greetings.",
+   "s": 24.64,
+   "e": 25.2
+  },
+  {
+   "w": "And",
+   "s": 25.6,
+   "e": 25.68
+  },
+  {
+   "w": "notice",
+   "s": 25.76,
+   "e": 26
+  },
+  {
+   "w": "what's",
+   "s": 26.08,
+   "e": 26.32
+  },
+  {
+   "w": "missing",
+   "s": 26.4,
+   "e": 26.72
+  },
+  {
+   "w": "from",
+   "s": 26.8,
+   "e": 26.88
+  },
+  {
+   "w": "the",
+   "s": 26.96,
+   "e": 27.04
+  },
+  {
+   "w": "app",
+   "s": 27.12,
+   "e": 27.28
+  },
+  {
+   "w": "attribute:",
+   "s": 27.36,
+   "e": 28.24
+  },
+  {
+   "w": "there's",
+   "s": 28.28,
+   "e": 28.4
+  },
+  {
+   "w": "no",
+   "s": 28.48,
+   "e": 28.56
+  },
+  {
+   "w": "dispatchers",
+   "s": 28.64,
+   "e": 29.28
+  },
+  {
+   "w": "list.",
+   "s": 29.36,
+   "e": 29.92
+  },
+  {
+   "w": "Priority",
+   "s": 30.16,
+   "e": 30.64
+  },
+  {
+   "w": "zero",
+   "s": 30.72,
+   "e": 31.12
+  },
+  {
+   "w": "runs",
+   "s": 31.2,
+   "e": 31.44
+  },
+  {
+   "w": "in",
+   "s": 31.48,
+   "e": 31.52
+  },
+  {
+   "w": "the",
+   "s": 31.56,
+   "e": 31.6
+  },
+  {
+   "w": "main",
+   "s": 31.68,
+   "e": 31.92
+  },
+  {
+   "w": "thread,",
+   "s": 32,
+   "e": 32.56
+  },
+  {
+   "w": "so",
+   "s": 32.6,
+   "e": 32.64
+  },
+  {
+   "w": "it",
+   "s": 32.72,
+   "e": 32.8
+  },
+  {
+   "w": "doesn't",
+   "s": 32.88,
+   "e": 33.12
+  },
+  {
+   "w": "borrow",
+   "s": 33.24,
+   "e": 33.36
+  },
+  {
+   "w": "an",
+   "s": 33.44,
+   "e": 33.52
+  },
+  {
+   "w": "interrupt.",
+   "s": 33.8,
+   "e": 34.32
+  }
+ ]
+}

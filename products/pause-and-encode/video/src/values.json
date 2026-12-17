@@ -1,0 +1,1091 @@
+{
+ "p1": {
+  "nums": [
+   [
+    [
+     null,
+     1,
+     null
+    ],
+    3,
+    [
+     null,
+     4,
+     null
+    ]
+   ],
+   5,
+   [
+    [
+     null,
+     7,
+     null
+    ],
+    8,
+    [
+     null,
+     9,
+     null
+    ]
+   ]
+  ],
+  "numsPrint": "1 3 4 5 7 8 9",
+  "fruit": [
+   [
+    [
+     null,
+     "apple",
+     null
+    ],
+    "fig",
+    [
+     null,
+     "kiwi",
+     null
+    ]
+   ],
+   "pear",
+   [
+    null,
+    "plum",
+    null
+   ]
+  ],
+  "fruitPrint": "apple fig kiwi pear plum",
+  "inorder": [
+   1,
+   3,
+   4,
+   5,
+   7,
+   8,
+   9
+  ],
+  "member7": true,
+  "member6": false,
+  "path7": [
+   "5>",
+   "8<",
+   "7="
+  ],
+  "path6": [
+   "5>",
+   "8<",
+   "7<",
+   "empty"
+  ],
+  "kiwi": true,
+  "grape": false,
+  "small": [
+   [
+    [
+     null,
+     1,
+     null
+    ],
+    3,
+    [
+     null,
+     4,
+     null
+    ]
+   ],
+   5,
+   [
+    null,
+    8,
+    null
+   ]
+  ],
+  "small7": [
+   [
+    [
+     null,
+     1,
+     null
+    ],
+    3,
+    [
+     null,
+     4,
+     null
+    ]
+   ],
+   5,
+   [
+    [
+     null,
+     7,
+     null
+    ],
+    8,
+    null
+   ]
+  ],
+  "rebuilt": [
+   5,
+   8,
+   7
+  ],
+  "shared": [
+   3,
+   1,
+   4
+  ]
+ },
+ "p3": {
+  "evalFT": true,
+  "evalTT": false,
+  "unbound": "q",
+  "probeFT": {
+   "log": [
+    [
+     "OR",
+     true
+    ],
+    [
+     "NOT",
+     true
+    ],
+    [
+     "AND",
+     true
+    ]
+   ],
+   "value": true
+  },
+  "probeTT": {
+   "log": [
+    [
+     "OR",
+     true
+    ],
+    [
+     "NOT",
+     false
+    ],
+    [
+     "AND",
+     false
+    ]
+   ],
+   "value": false
+  },
+  "vars1": [
+   "p",
+   "q"
+  ],
+  "vars2": [
+   "q",
+   "p",
+   "r"
+  ],
+  "occ2": [
+   {
+    "v": "q",
+    "added": true
+   },
+   {
+    "v": "p",
+    "added": true
+   },
+   {
+    "v": "q",
+    "added": false
+   },
+   {
+    "v": "r",
+    "added": true
+   }
+  ],
+  "taut": [
+   {
+    "e": "e1",
+    "taut": false,
+    "trials": [
+     "TT"
+    ]
+   },
+   {
+    "e": "p or not p",
+    "taut": true,
+    "trials": [
+     "T",
+     "F"
+    ]
+   },
+   {
+    "e": "not (p and q) or p",
+    "taut": true,
+    "trials": [
+     "TT",
+     "TF",
+     "FT",
+     "FF"
+    ]
+   },
+   {
+    "e": "p or q",
+    "taut": false,
+    "trials": [
+     "TT",
+     "TF",
+     "FT",
+     "FF"
+    ]
+   },
+   {
+    "e": "not p or (not q or p)",
+    "taut": true,
+    "trials": [
+     "TT",
+     "TF",
+     "FT",
+     "FF"
+    ]
+   }
+  ],
+  "counter": [
+   {
+    "v": "q",
+    "b": true
+   },
+   {
+    "v": "p",
+    "b": true
+   }
+  ]
+ },
+ "p4": {
+  "gcd": [
+   {
+    "in": [
+     48,
+     18
+    ],
+    "out": [
+     6,
+     6
+    ]
+   },
+   {
+    "in": [
+     17,
+     5
+    ],
+    "out": [
+     1,
+     1
+    ]
+   },
+   {
+    "in": [
+     7,
+     7
+    ],
+    "out": [
+     7,
+     7
+    ]
+   }
+  ],
+  "gcdTrace": [
+   [
+    30,
+    18
+   ],
+   [
+    12,
+    18
+   ],
+   [
+    12,
+    6
+   ],
+   [
+    6,
+    6
+   ]
+  ],
+  "isqrt": [
+   {
+    "in": [
+     17,
+     0
+    ],
+    "out": [
+     17,
+     4
+    ]
+   },
+   {
+    "in": [
+     16,
+     99
+    ],
+    "out": [
+     16,
+     4
+    ]
+   },
+   {
+    "in": [
+     0,
+     0
+    ],
+    "out": [
+     0,
+     0
+    ]
+   }
+  ],
+  "isqrtYs": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "repeatOnce": [
+   1,
+   0
+  ],
+  "whileZero": [
+   0,
+   0
+  ],
+  "fixFrom": [
+   3,
+   9
+  ],
+  "fixTo": [
+   0,
+   9
+  ],
+  "badOverflows": true
+ },
+ "d": {
+  "fact5": 120,
+  "facttr5": 120,
+  "factcc5": 120,
+  "steps": [
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    4,
+    24
+   ],
+   [
+    5,
+    120
+   ]
+  ]
+ },
+ "p5": {
+  "fib11": 89,
+  "fibcc11": 89,
+  "fibcc3": 2,
+  "str10": "55",
+  "calls11fib": 287,
+  "calls11cc": 287,
+  "calls3": 5,
+  "events3": [
+   [
+    "call",
+    3
+   ],
+   [
+    "call",
+    2
+   ],
+   [
+    "call",
+    1
+   ],
+   [
+    "k",
+    1
+   ],
+   [
+    "call",
+    0
+   ],
+   [
+    "k",
+    0
+   ],
+   [
+    "k",
+    1
+   ],
+   [
+    "call",
+    1
+   ],
+   [
+    "k",
+    1
+   ],
+   [
+    "id",
+    2
+   ]
+  ],
+  "calls11n": [
+   11,
+   10,
+   9,
+   8,
+   7,
+   6,
+   5,
+   4,
+   3,
+   2,
+   1,
+   0,
+   1,
+   2,
+   1,
+   0,
+   3,
+   2,
+   1,
+   0,
+   1,
+   4,
+   3,
+   2,
+   1,
+   0,
+   1,
+   2,
+   1,
+   0,
+   5,
+   4,
+   3,
+   2,
+   1,
+   0,
+   1,
+   2,
+   1,
+   0,
+   3,
+   2,
+   1,
+   0,
+   1,
+   6,
+   5,
+   4,
+   3,
+   2,
+   1,
+   0,
+   1,
+   2,
+   1,
+   0,
+   3,
+   2,
+   1,
+   0,
+   1,
+   4,
+   3,
+   2,
+   1,
+   0,
+   1,
+   2,
+   1,
+   0,
+   7,
+   6,
+   5,
+   4,
+   3,
+   2,
+   1,
+   0,
+   1,
+   2,
+   1,
+   0,
+   3,
+   2,
+   1,
+   0,
+   1,
+   4,
+   3,
+   2,
+   1,
+   0,
+   1,
+   2,
+   1,
+   0,
+   5,
+   4,
+   3,
+   2,
+   1,
+   0,
+   1,
+   2,
+   1,
+   0,
+   3,
+   2,
+   1,
+   0,
+   1,
+   8,
+   7,
+   6,
+   5,
+   4,
+   3,
+   2,
+   1,
+   0,
+   1,
+   2,
+   1,
+   0,
+   3,
+   2,
+   1,
+   0,
+   1,
+   4,
+   3,
+   2,
+   1,
+   0,
+   1,
+   2,
+   1,
+   0,
+   5,
+   4,
+   3,
+   2,
+   1,
+   0,
+   1,
+   2,
+   1,
+   0,
+   3,
+   2,
+   1,
+   0,
+   1,
+   6,
+   5,
+   4,
+   3,
+   2,
+   1,
+   0,
+   1,
+   2,
+   1,
+   0,
+   3,
+   2,
+   1,
+   0,
+   1,
+   4,
+   3,
+   2,
+   1,
+   0,
+   1,
+   2,
+   1,
+   0,
+   9,
+   8,
+   7,
+   6,
+   5,
+   4,
+   3,
+   2,
+   1,
+   0,
+   1,
+   2,
+   1,
+   0,
+   3,
+   2,
+   1,
+   0,
+   1,
+   4,
+   3,
+   2,
+   1,
+   0,
+   1,
+   2,
+   1,
+   0,
+   5,
+   4,
+   3,
+   2,
+   1,
+   0,
+   1,
+   2,
+   1,
+   0,
+   3,
+   2,
+   1,
+   0,
+   1,
+   6,
+   5,
+   4,
+   3,
+   2,
+   1,
+   0,
+   1,
+   2,
+   1,
+   0,
+   3,
+   2,
+   1,
+   0,
+   1,
+   4,
+   3,
+   2,
+   1,
+   0,
+   1,
+   2,
+   1,
+   0,
+   7,
+   6,
+   5,
+   4,
+   3,
+   2,
+   1,
+   0,
+   1,
+   2,
+   1,
+   0,
+   3,
+   2,
+   1,
+   0,
+   1,
+   4,
+   3,
+   2,
+   1,
+   0,
+   1,
+   2,
+   1,
+   0,
+   5,
+   4,
+   3,
+   2,
+   1,
+   0,
+   1,
+   2,
+   1,
+   0,
+   3,
+   2,
+   1,
+   0,
+   1
+  ],
+  "pending11": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   10,
+   9,
+   8,
+   9,
+   9,
+   7,
+   8,
+   9,
+   9,
+   8,
+   6,
+   7,
+   8,
+   9,
+   9,
+   8,
+   7,
+   8,
+   8,
+   5,
+   6,
+   7,
+   8,
+   9,
+   9,
+   8,
+   7,
+   8,
+   8,
+   6,
+   7,
+   8,
+   8,
+   7,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   9,
+   8,
+   7,
+   8,
+   8,
+   6,
+   7,
+   8,
+   8,
+   7,
+   5,
+   6,
+   7,
+   8,
+   8,
+   7,
+   6,
+   7,
+   7,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   9,
+   8,
+   7,
+   8,
+   8,
+   6,
+   7,
+   8,
+   8,
+   7,
+   5,
+   6,
+   7,
+   8,
+   8,
+   7,
+   6,
+   7,
+   7,
+   4,
+   5,
+   6,
+   7,
+   8,
+   8,
+   7,
+   6,
+   7,
+   7,
+   5,
+   6,
+   7,
+   7,
+   6,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   9,
+   8,
+   7,
+   8,
+   8,
+   6,
+   7,
+   8,
+   8,
+   7,
+   5,
+   6,
+   7,
+   8,
+   8,
+   7,
+   6,
+   7,
+   7,
+   4,
+   5,
+   6,
+   7,
+   8,
+   8,
+   7,
+   6,
+   7,
+   7,
+   5,
+   6,
+   7,
+   7,
+   6,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   8,
+   7,
+   6,
+   7,
+   7,
+   5,
+   6,
+   7,
+   7,
+   6,
+   4,
+   5,
+   6,
+   7,
+   7,
+   6,
+   5,
+   6,
+   6,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   9,
+   8,
+   7,
+   8,
+   8,
+   6,
+   7,
+   8,
+   8,
+   7,
+   5,
+   6,
+   7,
+   8,
+   8,
+   7,
+   6,
+   7,
+   7,
+   4,
+   5,
+   6,
+   7,
+   8,
+   8,
+   7,
+   6,
+   7,
+   7,
+   5,
+   6,
+   7,
+   7,
+   6,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   8,
+   7,
+   6,
+   7,
+   7,
+   5,
+   6,
+   7,
+   7,
+   6,
+   4,
+   5,
+   6,
+   7,
+   7,
+   6,
+   5,
+   6,
+   6,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   8,
+   7,
+   6,
+   7,
+   7,
+   5,
+   6,
+   7,
+   7,
+   6,
+   4,
+   5,
+   6,
+   7,
+   7,
+   6,
+   5,
+   6,
+   6,
+   3,
+   4,
+   5,
+   6,
+   7,
+   7,
+   6,
+   5,
+   6,
+   6,
+   4,
+   5,
+   6,
+   6,
+   5
+  ]
+ },
+ "p6": {
+  "intPrint": "20 30 40 50 60 70 80",
+  "strPrint": "Fig apple fig pear plum",
+  "m50": true,
+  "m60": true,
+  "m55": false,
+  "mEmpty": false,
+  "emptyPrint": "",
+  "fig": true,
+  "FIG": false
+ },
+ "types": {
+  "member": "('a * 'b -> bool) -> ('a * 'b -> bool) -> 'a -> 'b tree -> bool",
+  "insert": "('a * 'a -> bool) -> ('a * 'a -> bool) -> 'a -> 'a tree -> 'a tree",
+  "printtree": "('a -> 'b) -> 'a tree -> unit",
+  "whilestat": "('a -> bool) -> ('a -> 'a) -> 'a -> 'a",
+  "repeatstat": "('a -> 'a) -> ('a -> bool) -> 'a -> 'a",
+  "seq": "('a -> 'b) -> ('b -> 'c) -> 'a -> 'c",
+  "gcd": "int * int -> int * int",
+  "fibcc": "int -> (int -> 'a) -> 'a",
+  "eval": "exp -> (string * bool) list -> bool",
+  "varsInExp": "exp -> string list",
+  "isTaut": "exp -> bool"
+ },
+ "c": {
+  "right": "1",
+  "wrong": "0",
+  "warnings": ""
+ },
+ "listings": {
+  "tree": "datatype 'a tree = Empty\n                 | Node of 'a tree * 'a * 'a tree",
+  "member": "fun member lt eq x Empty = false\n  | member lt eq x (Node (l, v, r)) =\n      if eq (x, v) then true\n      else if lt (x, v) then member lt eq x l\n      else member lt eq x r\n\nfun intLt (a : int, b) = a < b      fun intEq (a : int, b) = a = b\nfun strLt (a : string, b) = a < b   fun strEq (a : string, b) = a = b",
+  "pane_member": "- member intLt intEq 7 nums;     val it = true : bool\n- member intLt intEq 6 nums;     val it = false : bool",
+  "insert": "fun insert lt eq x Empty = Node (Empty, x, Empty)\n  | insert lt eq x (t as Node (l, v, r)) =\n      if eq (x, v) then t\n      else if lt (x, v) then Node (insert lt eq x l, v, r)\n      else Node (l, v, insert lt eq x r)",
+  "printtree": "fun printtree pr Empty = ()\n  | printtree pr (Node (l, v, r)) = (printtree pr l; pr v; printtree pr r)\n\nval nums  = foldl (fn (x, t) => insert intLt intEq x t) Empty [5,3,8,1,4,7,9,3]\nval fruit = foldl (fn (x, t) => insert strLt strEq x t) Empty [\"pear\",\"fig\",\"apple\",\"plum\",\"kiwi\"]",
+  "pane_print": "- printtree (fn n => print (Int.toString n ^ \" \")) nums;\n1 3 4 5 7 8 9\n- printtree (fn s => print (s ^ \" \")) fruit;\napple fig kiwi pear plum\n- member strLt strEq \"kiwi\" fruit;   val it = true : bool\n- member strLt strEq \"grape\" fruit;  val it = false : bool\n- insert intLt intEq \"kiwi\" nums;\n  (* rejected: \"kiwi\" is a string, nums holds ints *)",
+  "types": "val insert : ('a * 'a -> bool) -> ('a * 'a -> bool) -> 'a -> 'a tree -> 'a tree\nval member : ('a * 'b -> bool) -> ('a * 'b -> bool) -> 'a -> 'b tree -> bool\nval printtree : ('a -> 'b) -> 'a tree -> unit",
+  "c_tree": "typedef struct node { void *item; struct node *left, *right; } node;\ntypedef int (*rel)(void *, void *);\n\nint   member(node *t, void *x, rel lt, rel eq);\nnode *insert(node *t, void *x, rel lt, rel eq);\n\nint intLt(void *a, void *b) { return *(int *)a < *(int *)b; }\nint strLt(void *a, void *b) { return strcmp((char *)a, (char *)b) < 0; }",
+  "c_calls": "member(t, &v[1], intLt, intEq)    /* 1: 3 is there */\nmember(t, \"kiwi\", strLt, strEq)   /* int tree, string relations */",
+  "c_term": "$ clang -std=c11 -Wall -Wextra mixup.c     (no warnings)\n$ ./a.out\n1\n0",
+  "exp": "datatype exp = Var of string\n             | And of exp * exp\n             | Or  of exp * exp\n             | Not of exp\n\nval e1 = And (Or (Var \"p\", Var \"q\"), Not (Var \"p\"))   (* and(or(p,q),not(p)) *)\n\n(* an assignment: a list of (variable, value) pairs *)\nval l = [(\"p\", false), (\"q\", true)]",
+  "eval": "exception Unbound of string\nfun lookup x [] = raise Unbound x\n  | lookup x ((y, v) :: rest) = if x = y then v else lookup x rest\n\nfun eval (Var x) l = lookup x l\n  | eval (And (a, b)) l = eval a l andalso eval b l\n  | eval (Or (a, b)) l = eval a l orelse eval b l\n  | eval (Not a) l = not (eval a l)",
+  "pane_eval": "- eval e1 [(\"p\", false), (\"q\", true)];   val it = true : bool\n- eval e1 [(\"p\", true), (\"q\", true)];    val it = false : bool\n- eval e1 [(\"p\", false)];\nuncaught exception Unbound",
+  "vars": "fun addVar x vs = if List.exists (fn y => y = x) vs then vs else vs @ [x]\n\nfun vars (Var x) vs = addVar x vs\n  | vars (And (a, b)) vs = vars b (vars a vs)\n  | vars (Or (a, b)) vs = vars b (vars a vs)\n  | vars (Not a) vs = vars a vs\n\nfun varsInExp e = vars e []",
+  "pane_vars": "- varsInExp e1;\nval it = [\"p\",\"q\"] : string list\n- varsInExp (And (Or (Var \"q\", Var \"p\"), Or (Not (Var \"q\"), Var \"r\")));\nval it = [\"q\",\"p\",\"r\"] : string list",
+  "falsify": "exception Fail\n\nfun falsify e [] l = if eval e l then raise Fail else l\n  | falsify e (x :: xs) l =\n      falsify e xs ((x, true) :: l)\n      handle Fail => falsify e xs ((x, false) :: l)\n\nfun isTaut e = (falsify e (varsInExp e) []; false) handle Fail => true",
+  "assignx": "fun assignx exp state = let val (x, y) = state in ((exp state), y) end\n(* x := x + y   becomes   assignx (fn (x, y) => x + y) *)",
+  "seq_ifstat": "fun seq stmt1 stmt2 = (fn x => (stmt2 (stmt1 x)))\nfun ifstat test stmt1 stmt2 = (fn x => if (test x) then (stmt1 x) else (stmt2 x))",
+  "whilestat": "fun whilestat test stmt = fn x => if test x then whilestat test stmt (stmt x) else x\n\nfun repeatstat stmt test = seq stmt (whilestat (fn x => not (test x)) stmt)",
+  "pane_while": "val whilestat = fn : ('a -> bool) -> ('a -> 'a) -> 'a -> 'a\nval repeatstat = fn : ('a -> 'a) -> ('a -> bool) -> 'a -> 'a",
+  "while_bad": "fun whilestat test stmt = ifstat test (seq stmt (whilestat test stmt)) (fn x => x)",
+  "while_fix": "fun whilestat test stmt x = ifstat test (seq stmt (whilestat test stmt)) (fn x => x) x",
+  "gcd_pseudo": "while x <> y do\n    if x > y then x := x - y else y := y - x",
+  "gcd": "fun assigny exp state = let val (x, y) = state in (x, (exp state)) end\n\nval gcd = whilestat (fn (x, y) => x <> y)\n            (ifstat (fn (x, y) => x > y)\n                    (assignx (fn (x, y) => x - y))\n                    (assigny (fn (x, y) => y - x)))",
+  "pane_gcd": "- gcd (48, 18);   val it = (6,6) : int * int\n- gcd (17, 5);    val it = (1,1) : int * int\n- gcd (7, 7);     val it = (7,7) : int * int",
+  "isqrt_pseudo": "y := 0;\nrepeat y := y + 1 until y * y > x;\ny := y - 1",
+  "isqrt": "val isqrt : int * int -> int * int =\n  seq (assigny (fn _ => 0))\n      (seq (repeatstat (assigny (fn (x, y) => y + 1)) (fn (x, y) => y * y > x))\n           (assigny (fn (x, y) => y - 1)))",
+  "pane_isqrt": "- isqrt (17, 0);    val it = (17,4) : int * int\n- isqrt (16, 99);   val it = (16,4) : int * int\n- isqrt (0, 0);     val it = (0,0) : int * int",
+  "fact": "fun fact 0 = 1\n  | fact n = n * (fact (n - 1))\n\nfun facttr 0 acc = acc\n  | facttr n acc = facttr (n-1) (n * acc)\n\nfun factcc 0 c = (c 1)\n  | factcc n c = factcc (n-1) (fn x => c (n * x))",
+  "fib": "fun fib 0 = 0\n  | fib 1 = 1\n  | fib n = (fib (n-1)) + (fib (n-2))",
+  "pane_fib_q": "- fib 11;               val it = 89 : int\n- fibcc 11 (fn x => x); val it = 89 : int",
+  "fibcc": "fun fibcc 0 c = c 0\n  | fibcc 1 c = c 1\n  | fibcc n c = fibcc (n-1) (fn a => fibcc (n-2) (fn b => c (a + b)))",
+  "pane_fibcc": "val fibcc = fn : int -> (int -> 'a) -> 'a\n- fibcc 11 (fn x => x);   val it = 89 : int",
+  "fibcc_trace": "fibcc 3 id\n→ fibcc 2 k1        k1 = fn a  => fibcc 1 (fn b  => id (a + b))\n→ fibcc 1 k2        k2 = fn a' => fibcc 0 (fn b' => k1 (a' + b'))\n→ k2 1  → fibcc 0 (fn b' => k1 (1 + b'))  → k1 1\n→ fibcc 1 (fn b => id (1 + b))  → id 2  =  2",
+  "sigs": "signature ITEM =\nsig\n  type item\n  val lt : item * item -> bool\n  val eq : item * item -> bool\n  val toString : item -> string\nend\n\nsignature BTREE =\nsig\n  type item\n  type tree\n  val initTree : tree\n  val insert : item * tree -> tree\n  val member : item * tree -> bool\n  val print : tree -> unit\nend",
+  "functor": "functor BTree (I : ITEM) :> BTREE where type item = I.item =\nstruct\n  type item = I.item\n  datatype tree = Empty | Node of tree * item * tree\n  val initTree = Empty\n  fun insert (x, Empty) = Node (Empty, x, Empty)\n    | insert (x, t as Node (l, v, r)) =\n        if I.eq (x, v) then t\n        else if I.lt (x, v) then Node (insert (x, l), v, r)\n        else Node (l, v, insert (x, r))\n  fun member (x, Empty) = false\n    | member (x, Node (l, v, r)) =\n        I.eq (x, v) orelse (if I.lt (x, v) then member (x, l) else member (x, r))\n  fun print Empty = ()\n    | print (Node (l, v, r)) = (print l; TextIO.print (I.toString v ^ \" \"); print r)\nend",
+  "items": "structure IntItem : ITEM =\n  struct type item = int     fun lt (a : int, b) = a < b\n                             fun eq (a : int, b) = a = b      val toString = Int.toString end\nstructure StringItem : ITEM =\n  struct type item = string  fun lt (a : string, b) = a < b\n                             fun eq (a : string, b) = a = b   fun toString s = s end\n\nstructure IntTree    = BTree (IntItem)\nstructure StringTree = BTree (StringItem)\n\nval t = foldl IntTree.insert IntTree.initTree [50,30,70,20,40,60,80,30]\nval s = foldl StringTree.insert StringTree.initTree [\"pear\",\"Fig\",\"apple\",\"plum\",\"fig\"]"
+ }
+}

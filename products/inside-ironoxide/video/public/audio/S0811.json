@@ -1,0 +1,480 @@
+{
+ "id": "S0811",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "347a863d17df31fe",
+ "duration": 35.28,
+ "cues": {
+  "send": 6.08,
+  "store": 12.72,
+  "recv": 20.4,
+  "rel": 26.16,
+  "peer": 29.36
+ },
+ "gaps": [],
+ "text": "An Endpoint is a bounded, one-way queue of fixed-size messages between two Tasks. A send copies the bytes out of the sender's buffer, which the kernel has checked lies in the sender's Partition, into storage inside kernel RAM that no Partition can write. The kernel keeps each Endpoint's positions and count. A receive copies the oldest message into a buffer checked to lie in the receiver's Partition. A send can also release the receiving Task. And when either Partition is stopped or restarted, its channels are emptied, and the peer is told.",
+ "script": "An Endpoint is a bounded, one-way queue of fixed-size messages between two Tasks. A send copies the bytes out of the sender's buffer, which the kernel has checked lies in the sender's Partition, into storage inside kernel RAM that no Partition can write. The kernel keeps each Endpoint's positions and count. A receive copies the oldest message into a buffer checked to lie in the receiver's Partition. A send can also release the receiving Task. And when either Partition is stopped or restarted, its channels are emptied, and the peer is told.",
+ "words": [
+  {
+   "w": "An",
+   "s": 0,
+   "e": 0.16
+  },
+  {
+   "w": "Endpoint",
+   "s": 0.24,
+   "e": 0.8
+  },
+  {
+   "w": "is",
+   "s": 0.96,
+   "e": 1.04
+  },
+  {
+   "w": "a",
+   "s": 1.12,
+   "e": 1.2
+  },
+  {
+   "w": "bounded,",
+   "s": 1.44,
+   "e": 1.92
+  },
+  {
+   "w": "one-way",
+   "s": 2,
+   "e": 2.4
+  },
+  {
+   "w": "queue",
+   "s": 2.48,
+   "e": 2.72
+  },
+  {
+   "w": "of",
+   "s": 2.84,
+   "e": 2.96
+  },
+  {
+   "w": "fixed-size",
+   "s": 3.04,
+   "e": 3.68
+  },
+  {
+   "w": "messages",
+   "s": 3.76,
+   "e": 4.32
+  },
+  {
+   "w": "between",
+   "s": 4.52,
+   "e": 4.72
+  },
+  {
+   "w": "two",
+   "s": 4.8,
+   "e": 4.88
+  },
+  {
+   "w": "Tasks.",
+   "s": 5.04,
+   "e": 5.84
+  },
+  {
+   "w": "A",
+   "s": 6.08,
+   "e": 6.24
+  },
+  {
+   "w": "send",
+   "s": 6.48,
+   "e": 6.72
+  },
+  {
+   "w": "copies",
+   "s": 6.88,
+   "e": 7.28
+  },
+  {
+   "w": "the",
+   "s": 7.32,
+   "e": 7.36
+  },
+  {
+   "w": "bytes",
+   "s": 7.44,
+   "e": 7.76
+  },
+  {
+   "w": "out",
+   "s": 7.84,
+   "e": 8
+  },
+  {
+   "w": "of",
+   "s": 8.04,
+   "e": 8.08
+  },
+  {
+   "w": "the",
+   "s": 8.12,
+   "e": 8.16
+  },
+  {
+   "w": "sender's",
+   "s": 8.24,
+   "e": 8.64
+  },
+  {
+   "w": "buffer,",
+   "s": 8.84,
+   "e": 9.28
+  },
+  {
+   "w": "which",
+   "s": 9.4,
+   "e": 9.52
+  },
+  {
+   "w": "the",
+   "s": 9.56,
+   "e": 9.6
+  },
+  {
+   "w": "kernel",
+   "s": 9.68,
+   "e": 9.92
+  },
+  {
+   "w": "has",
+   "s": 10,
+   "e": 10.16
+  },
+  {
+   "w": "checked",
+   "s": 10.24,
+   "e": 10.56
+  },
+  {
+   "w": "lies",
+   "s": 10.64,
+   "e": 10.96
+  },
+  {
+   "w": "in",
+   "s": 11,
+   "e": 11.04
+  },
+  {
+   "w": "the",
+   "s": 11.08,
+   "e": 11.12
+  },
+  {
+   "w": "sender's",
+   "s": 11.2,
+   "e": 11.6
+  },
+  {
+   "w": "Partition,",
+   "s": 11.88,
+   "e": 12.64
+  },
+  {
+   "w": "into",
+   "s": 12.72,
+   "e": 12.96
+  },
+  {
+   "w": "storage",
+   "s": 13.2,
+   "e": 13.44
+  },
+  {
+   "w": "inside",
+   "s": 13.52,
+   "e": 14
+  },
+  {
+   "w": "kernel",
+   "s": 14.08,
+   "e": 14.4
+  },
+  {
+   "w": "RAM",
+   "s": 14.48,
+   "e": 14.8
+  },
+  {
+   "w": "that",
+   "s": 14.88,
+   "e": 15.04
+  },
+  {
+   "w": "no",
+   "s": 15.12,
+   "e": 15.28
+  },
+  {
+   "w": "Partition",
+   "s": 15.36,
+   "e": 15.84
+  },
+  {
+   "w": "can",
+   "s": 15.92,
+   "e": 16.08
+  },
+  {
+   "w": "write.",
+   "s": 16.24,
+   "e": 16.64
+  },
+  {
+   "w": "The",
+   "s": 16.88,
+   "e": 16.96
+  },
+  {
+   "w": "kernel",
+   "s": 17.16,
+   "e": 17.36
+  },
+  {
+   "w": "keeps",
+   "s": 17.44,
+   "e": 17.68
+  },
+  {
+   "w": "each",
+   "s": 17.76,
+   "e": 17.92
+  },
+  {
+   "w": "Endpoint's",
+   "s": 18,
+   "e": 18.56
+  },
+  {
+   "w": "positions",
+   "s": 18.88,
+   "e": 19.2
+  },
+  {
+   "w": "and",
+   "s": 19.28,
+   "e": 19.36
+  },
+  {
+   "w": "count.",
+   "s": 19.44,
+   "e": 19.84
+  },
+  {
+   "w": "A",
+   "s": 20.4,
+   "e": 20.48
+  },
+  {
+   "w": "receive",
+   "s": 20.8,
+   "e": 21.12
+  },
+  {
+   "w": "copies",
+   "s": 21.28,
+   "e": 21.6
+  },
+  {
+   "w": "the",
+   "s": 21.68,
+   "e": 21.84
+  },
+  {
+   "w": "oldest",
+   "s": 21.92,
+   "e": 22.24
+  },
+  {
+   "w": "message",
+   "s": 22.44,
+   "e": 22.64
+  },
+  {
+   "w": "into",
+   "s": 22.72,
+   "e": 22.88
+  },
+  {
+   "w": "a",
+   "s": 22.96,
+   "e": 23.04
+  },
+  {
+   "w": "buffer",
+   "s": 23.12,
+   "e": 23.44
+  },
+  {
+   "w": "checked",
+   "s": 23.6,
+   "e": 23.92
+  },
+  {
+   "w": "to",
+   "s": 24,
+   "e": 24.08
+  },
+  {
+   "w": "lie",
+   "s": 24.16,
+   "e": 24.32
+  },
+  {
+   "w": "in",
+   "s": 24.36,
+   "e": 24.4
+  },
+  {
+   "w": "the",
+   "s": 24.48,
+   "e": 24.64
+  },
+  {
+   "w": "receiver's",
+   "s": 24.8,
+   "e": 25.04
+  },
+  {
+   "w": "Partition.",
+   "s": 25.12,
+   "e": 25.92
+  },
+  {
+   "w": "A",
+   "s": 26.16,
+   "e": 26.24
+  },
+  {
+   "w": "send",
+   "s": 26.32,
+   "e": 26.72
+  },
+  {
+   "w": "can",
+   "s": 26.8,
+   "e": 26.88
+  },
+  {
+   "w": "also",
+   "s": 26.96,
+   "e": 27.2
+  },
+  {
+   "w": "release",
+   "s": 27.28,
+   "e": 27.76
+  },
+  {
+   "w": "the",
+   "s": 27.8,
+   "e": 27.84
+  },
+  {
+   "w": "receiving",
+   "s": 27.92,
+   "e": 28.32
+  },
+  {
+   "w": "Task.",
+   "s": 28.48,
+   "e": 28.96
+  },
+  {
+   "w": "And",
+   "s": 29.36,
+   "e": 29.44
+  },
+  {
+   "w": "when",
+   "s": 29.56,
+   "e": 29.68
+  },
+  {
+   "w": "either",
+   "s": 29.76,
+   "e": 29.92
+  },
+  {
+   "w": "Partition",
+   "s": 30,
+   "e": 30.48
+  },
+  {
+   "w": "is",
+   "s": 30.56,
+   "e": 30.64
+  },
+  {
+   "w": "stopped",
+   "s": 30.72,
+   "e": 31.12
+  },
+  {
+   "w": "or",
+   "s": 31.2,
+   "e": 31.28
+  },
+  {
+   "w": "restarted,",
+   "s": 31.36,
+   "e": 32.4
+  },
+  {
+   "w": "its",
+   "s": 32.48,
+   "e": 32.64
+  },
+  {
+   "w": "channels",
+   "s": 32.72,
+   "e": 33.04
+  },
+  {
+   "w": "are",
+   "s": 33.12,
+   "e": 33.2
+  },
+  {
+   "w": "emptied,",
+   "s": 33.32,
+   "e": 33.84
+  },
+  {
+   "w": "and",
+   "s": 33.88,
+   "e": 33.92
+  },
+  {
+   "w": "the",
+   "s": 34,
+   "e": 34.08
+  },
+  {
+   "w": "peer",
+   "s": 34.16,
+   "e": 34.4
+  },
+  {
+   "w": "is",
+   "s": 34.48,
+   "e": 34.56
+  },
+  {
+   "w": "told.",
+   "s": 34.64,
+   "e": 35.28
+  }
+ ]
+}

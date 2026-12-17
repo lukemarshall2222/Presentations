@@ -1,0 +1,14 @@
+import React from 'react';
+import * as a from './a';
+import * as b from './b';
+import * as c from './c';
+import * as d from "./d";
+import * as e from "./e";
+import * as f from "./f";
+import * as g from "./g";
+import * as h from "./h";
+import * as i from "./i";
+import * as j from "./j";
+const mods: Record<string, any>[] = [a, b, c, d, e, f, g, h, i, j];
+const pick = (m: Record<string, any>) => Object.fromEntries(Object.entries(m).filter(([k]) => /^S\d{4}$/.test(k)));
+export const SCENE_MAP: Record<string, React.FC> = Object.assign({}, ...mods.map(pick)) as any;

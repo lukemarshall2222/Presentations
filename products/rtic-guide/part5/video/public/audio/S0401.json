@@ -1,0 +1,494 @@
+{
+ "id": "S0401",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "097183ccbd4ef391",
+ "duration": 34.4,
+ "cues": {
+  "slot": 10.36,
+  "one": 21,
+  "two": 24,
+  "hw": 29.52
+ },
+ "gaps": [],
+ "text": "Sometimes waiting isn't allowed. A hardware task is a plain function, so it can't await at all. For that, the channel has a try version of each call: try send and try receive. They never wait. They do the job now if they can, and otherwise return an error saying why. Here a software task sends one into a queue of capacity one, then tries to send two at once, and gets full, holding two: the value comes back again. The hardware task below holds a sender of its own and uses only try send.",
+ "script": "Sometimes waiting isn't allowed. A hardware task is a plain function, so it can't await at all. For that, the channel has a try version of each call: try send and try receive. They never wait. They do the job now if they can, and otherwise return an error saying why. Here a software task sends one into a queue of capacity one, then tries to send two at once, and gets full, holding two: the value comes back again. The hardware task below holds a sender of its own and uses only try send.",
+ "words": [
+  {
+   "w": "Sometimes",
+   "s": 0,
+   "e": 0.64
+  },
+  {
+   "w": "waiting",
+   "s": 0.88,
+   "e": 1.28
+  },
+  {
+   "w": "isn't",
+   "s": 1.36,
+   "e": 1.6
+  },
+  {
+   "w": "allowed.",
+   "s": 1.88,
+   "e": 2.4
+  },
+  {
+   "w": "A",
+   "s": 2.64,
+   "e": 2.72
+  },
+  {
+   "w": "hardware",
+   "s": 2.92,
+   "e": 3.12
+  },
+  {
+   "w": "task",
+   "s": 3.2,
+   "e": 3.6
+  },
+  {
+   "w": "is",
+   "s": 3.64,
+   "e": 3.68
+  },
+  {
+   "w": "a",
+   "s": 3.76,
+   "e": 3.84
+  },
+  {
+   "w": "plain",
+   "s": 4,
+   "e": 4.16
+  },
+  {
+   "w": "function,",
+   "s": 4.24,
+   "e": 4.88
+  },
+  {
+   "w": "so",
+   "s": 5,
+   "e": 5.12
+  },
+  {
+   "w": "it",
+   "s": 5.2,
+   "e": 5.28
+  },
+  {
+   "w": "can't",
+   "s": 5.36,
+   "e": 5.52
+  },
+  {
+   "w": "await",
+   "s": 5.6,
+   "e": 5.84
+  },
+  {
+   "w": "at",
+   "s": 5.92,
+   "e": 6
+  },
+  {
+   "w": "all.",
+   "s": 6.16,
+   "e": 6.64
+  },
+  {
+   "w": "For",
+   "s": 6.96,
+   "e": 7.04
+  },
+  {
+   "w": "that,",
+   "s": 7.12,
+   "e": 7.6
+  },
+  {
+   "w": "the",
+   "s": 7.64,
+   "e": 7.68
+  },
+  {
+   "w": "channel",
+   "s": 7.76,
+   "e": 8
+  },
+  {
+   "w": "has",
+   "s": 8.08,
+   "e": 8.16
+  },
+  {
+   "w": "a",
+   "s": 8.24,
+   "e": 8.32
+  },
+  {
+   "w": "try",
+   "s": 8.4,
+   "e": 8.72
+  },
+  {
+   "w": "version",
+   "s": 8.8,
+   "e": 9.12
+  },
+  {
+   "w": "of",
+   "s": 9.16,
+   "e": 9.2
+  },
+  {
+   "w": "each",
+   "s": 9.28,
+   "e": 9.44
+  },
+  {
+   "w": "call:",
+   "s": 9.52,
+   "e": 10.24
+  },
+  {
+   "w": "try",
+   "s": 10.36,
+   "e": 10.48
+  },
+  {
+   "w": "send",
+   "s": 10.56,
+   "e": 10.96
+  },
+  {
+   "w": "and",
+   "s": 11.12,
+   "e": 11.28
+  },
+  {
+   "w": "try",
+   "s": 11.4,
+   "e": 11.52
+  },
+  {
+   "w": "receive.",
+   "s": 11.6,
+   "e": 12.4
+  },
+  {
+   "w": "They",
+   "s": 12.64,
+   "e": 12.8
+  },
+  {
+   "w": "never",
+   "s": 12.96,
+   "e": 13.2
+  },
+  {
+   "w": "wait.",
+   "s": 13.36,
+   "e": 13.6
+  },
+  {
+   "w": "They",
+   "s": 14,
+   "e": 14.08
+  },
+  {
+   "w": "do",
+   "s": 14.16,
+   "e": 14.24
+  },
+  {
+   "w": "the",
+   "s": 14.28,
+   "e": 14.32
+  },
+  {
+   "w": "job",
+   "s": 14.4,
+   "e": 14.64
+  },
+  {
+   "w": "now",
+   "s": 14.72,
+   "e": 14.96
+  },
+  {
+   "w": "if",
+   "s": 15.04,
+   "e": 15.12
+  },
+  {
+   "w": "they",
+   "s": 15.2,
+   "e": 15.28
+  },
+  {
+   "w": "can,",
+   "s": 15.36,
+   "e": 15.84
+  },
+  {
+   "w": "and",
+   "s": 15.96,
+   "e": 16.08
+  },
+  {
+   "w": "otherwise",
+   "s": 16.16,
+   "e": 16.64
+  },
+  {
+   "w": "return",
+   "s": 16.8,
+   "e": 17.12
+  },
+  {
+   "w": "an",
+   "s": 17.2,
+   "e": 17.28
+  },
+  {
+   "w": "error",
+   "s": 17.36,
+   "e": 17.68
+  },
+  {
+   "w": "saying",
+   "s": 17.76,
+   "e": 18.08
+  },
+  {
+   "w": "why.",
+   "s": 18.16,
+   "e": 19
+  },
+  {
+   "w": "Here",
+   "s": 19.52,
+   "e": 19.76
+  },
+  {
+   "w": "a",
+   "s": 19.92,
+   "e": 20.12
+  },
+  {
+   "w": "software",
+   "s": 20.32,
+   "e": 20.4
+  },
+  {
+   "w": "task",
+   "s": 20.8,
+   "e": 20.88
+  },
+  {
+   "w": "sends",
+   "s": 21,
+   "e": 21.2
+  },
+  {
+   "w": "one",
+   "s": 21.28,
+   "e": 21.4
+  },
+  {
+   "w": "into",
+   "s": 21.52,
+   "e": 21.6
+  },
+  {
+   "w": "a",
+   "s": 21.68,
+   "e": 21.8
+  },
+  {
+   "w": "queue",
+   "s": 21.92,
+   "e": 21.96
+  },
+  {
+   "w": "of",
+   "s": 22,
+   "e": 22.08
+  },
+  {
+   "w": "capacity",
+   "s": 22.64,
+   "e": 22.72
+  },
+  {
+   "w": "one,",
+   "s": 23.04,
+   "e": 23.44
+  },
+  {
+   "w": "then",
+   "s": 23.68,
+   "e": 23.76
+  },
+  {
+   "w": "tries",
+   "s": 24,
+   "e": 24.08
+  },
+  {
+   "w": "to",
+   "s": 24.16,
+   "e": 24.28
+  },
+  {
+   "w": "send",
+   "s": 24.4,
+   "e": 24.48
+  },
+  {
+   "w": "two",
+   "s": 24.64,
+   "e": 24.72
+  },
+  {
+   "w": "at",
+   "s": 24.8,
+   "e": 24.88
+  },
+  {
+   "w": "once,",
+   "s": 25.2,
+   "e": 25.4
+  },
+  {
+   "w": "and",
+   "s": 25.44,
+   "e": 25.52
+  },
+  {
+   "w": "gets",
+   "s": 25.68,
+   "e": 25.84
+  },
+  {
+   "w": "full,",
+   "s": 26.08,
+   "e": 26.56
+  },
+  {
+   "w": "holding",
+   "s": 26.8,
+   "e": 26.96
+  },
+  {
+   "w": "two:",
+   "s": 27.12,
+   "e": 27.6
+  },
+  {
+   "w": "the",
+   "s": 27.64,
+   "e": 27.68
+  },
+  {
+   "w": "value",
+   "s": 28,
+   "e": 28.08
+  },
+  {
+   "w": "comes",
+   "s": 28.32,
+   "e": 28.4
+  },
+  {
+   "w": "back",
+   "s": 28.48,
+   "e": 28.56
+  },
+  {
+   "w": "again.",
+   "s": 28.88,
+   "e": 29.44
+  },
+  {
+   "w": "The",
+   "s": 29.52,
+   "e": 29.72
+  },
+  {
+   "w": "hardware",
+   "s": 29.92,
+   "e": 30
+  },
+  {
+   "w": "task",
+   "s": 30.24,
+   "e": 30.32
+  },
+  {
+   "w": "below",
+   "s": 30.8,
+   "e": 30.88
+  },
+  {
+   "w": "holds",
+   "s": 31.12,
+   "e": 31.16
+  },
+  {
+   "w": "a",
+   "s": 31.2,
+   "e": 31.28
+  },
+  {
+   "w": "sender",
+   "s": 31.52,
+   "e": 31.56
+  },
+  {
+   "w": "of",
+   "s": 31.6,
+   "e": 31.72
+  },
+  {
+   "w": "its",
+   "s": 31.84,
+   "e": 31.92
+  },
+  {
+   "w": "own",
+   "s": 32.16,
+   "e": 32.32
+  },
+  {
+   "w": "and",
+   "s": 32.48,
+   "e": 32.56
+  },
+  {
+   "w": "uses",
+   "s": 32.88,
+   "e": 32.96
+  },
+  {
+   "w": "only",
+   "s": 33.28,
+   "e": 33.44
+  },
+  {
+   "w": "try",
+   "s": 33.68,
+   "e": 33.76
+  },
+  {
+   "w": "send.",
+   "s": 34.16,
+   "e": 34.4
+  }
+ ]
+}

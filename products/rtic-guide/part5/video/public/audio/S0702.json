@@ -1,0 +1,429 @@
+{
+ "id": "S0702",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "56f0f803f520d5fa",
+ "duration": 28.32,
+ "cues": {
+  "clip": 6.36,
+  "thread": 13.72,
+  "room": 17.52,
+  "cs": 24.56
+ },
+ "gaps": [],
+ "text": "Where does that list keep its entries? Not in a table of fixed size, and not on a heap. Each entry lives inside the future that's waiting: the task's own suspended state carries its place in the list, and the list just links those places together. So the timer queue can't run out of room while the program runs. Its size is settled when the program is built. Like a channel, it's protected by a short global critical section that you provide.",
+ "script": "Where does that list keep its entries? Not in a table of fixed size, and not on a heap. Each entry lives inside the future that's waiting: the task's own suspended state carries its place in the list, and the list just links those places together. So the timer queue can't run out of room while the program runs. Its size is settled when the program is built. Like a channel, it's protected by a short global critical section that you provide.",
+ "words": [
+  {
+   "w": "Where",
+   "s": 0,
+   "e": 0.216
+  },
+  {
+   "w": "does",
+   "s": 0.24,
+   "e": 0.38
+  },
+  {
+   "w": "that",
+   "s": 0.4,
+   "e": 0.6
+  },
+  {
+   "w": "list",
+   "s": 0.64,
+   "e": 0.9
+  },
+  {
+   "w": "keep",
+   "s": 0.96,
+   "e": 1.16
+  },
+  {
+   "w": "its",
+   "s": 1.2,
+   "e": 1.333
+  },
+  {
+   "w": "entries?",
+   "s": 1.36,
+   "e": 2
+  },
+  {
+   "w": "Not",
+   "s": 2.48,
+   "e": 2.64
+  },
+  {
+   "w": "in",
+   "s": 2.68,
+   "e": 2.72
+  },
+  {
+   "w": "a",
+   "s": 2.8,
+   "e": 2.88
+  },
+  {
+   "w": "table",
+   "s": 3.04,
+   "e": 3.2
+  },
+  {
+   "w": "of",
+   "s": 3.28,
+   "e": 3.36
+  },
+  {
+   "w": "fixed",
+   "s": 3.56,
+   "e": 3.76
+  },
+  {
+   "w": "size,",
+   "s": 3.84,
+   "e": 4.56
+  },
+  {
+   "w": "and",
+   "s": 4.72,
+   "e": 4.88
+  },
+  {
+   "w": "not",
+   "s": 4.96,
+   "e": 5.12
+  },
+  {
+   "w": "on",
+   "s": 5.16,
+   "e": 5.2
+  },
+  {
+   "w": "a",
+   "s": 5.28,
+   "e": 5.32
+  },
+  {
+   "w": "heap.",
+   "s": 5.36,
+   "e": 6.24
+  },
+  {
+   "w": "Each",
+   "s": 6.36,
+   "e": 6.48
+  },
+  {
+   "w": "entry",
+   "s": 6.56,
+   "e": 6.96
+  },
+  {
+   "w": "lives",
+   "s": 7.04,
+   "e": 7.2
+  },
+  {
+   "w": "inside",
+   "s": 7.28,
+   "e": 7.68
+  },
+  {
+   "w": "the",
+   "s": 7.76,
+   "e": 7.84
+  },
+  {
+   "w": "future",
+   "s": 8.04,
+   "e": 8.24
+  },
+  {
+   "w": "that's",
+   "s": 8.32,
+   "e": 8.56
+  },
+  {
+   "w": "waiting:",
+   "s": 8.8,
+   "e": 9.44
+  },
+  {
+   "w": "the",
+   "s": 9.52,
+   "e": 9.6
+  },
+  {
+   "w": "task's",
+   "s": 9.76,
+   "e": 10.08
+  },
+  {
+   "w": "own",
+   "s": 10.16,
+   "e": 10.4
+  },
+  {
+   "w": "suspended",
+   "s": 10.44,
+   "e": 11.04
+  },
+  {
+   "w": "state",
+   "s": 11.12,
+   "e": 11.52
+  },
+  {
+   "w": "carries",
+   "s": 11.6,
+   "e": 11.92
+  },
+  {
+   "w": "its",
+   "s": 12,
+   "e": 12.16
+  },
+  {
+   "w": "place",
+   "s": 12.24,
+   "e": 12.48
+  },
+  {
+   "w": "in",
+   "s": 12.52,
+   "e": 12.56
+  },
+  {
+   "w": "the",
+   "s": 12.64,
+   "e": 12.72
+  },
+  {
+   "w": "list,",
+   "s": 12.8,
+   "e": 13.52
+  },
+  {
+   "w": "and",
+   "s": 13.6,
+   "e": 13.68
+  },
+  {
+   "w": "the",
+   "s": 13.72,
+   "e": 13.76
+  },
+  {
+   "w": "list",
+   "s": 13.84,
+   "e": 14.16
+  },
+  {
+   "w": "just",
+   "s": 14.32,
+   "e": 14.56
+  },
+  {
+   "w": "links",
+   "s": 14.64,
+   "e": 14.88
+  },
+  {
+   "w": "those",
+   "s": 15,
+   "e": 15.12
+  },
+  {
+   "w": "places",
+   "s": 15.32,
+   "e": 15.52
+  },
+  {
+   "w": "together.",
+   "s": 15.56,
+   "e": 16.48
+  },
+  {
+   "w": "So",
+   "s": 16.56,
+   "e": 16.64
+  },
+  {
+   "w": "the",
+   "s": 16.68,
+   "e": 16.72
+  },
+  {
+   "w": "timer",
+   "s": 16.8,
+   "e": 17.12
+  },
+  {
+   "w": "queue",
+   "s": 17.28,
+   "e": 17.44
+  },
+  {
+   "w": "can't",
+   "s": 17.52,
+   "e": 17.76
+  },
+  {
+   "w": "run",
+   "s": 17.84,
+   "e": 17.92
+  },
+  {
+   "w": "out",
+   "s": 18,
+   "e": 18.08
+  },
+  {
+   "w": "of",
+   "s": 18.16,
+   "e": 18.24
+  },
+  {
+   "w": "room",
+   "s": 18.32,
+   "e": 18.64
+  },
+  {
+   "w": "while",
+   "s": 18.72,
+   "e": 18.8
+  },
+  {
+   "w": "the",
+   "s": 18.88,
+   "e": 18.96
+  },
+  {
+   "w": "program",
+   "s": 19.2,
+   "e": 19.44
+  },
+  {
+   "w": "runs.",
+   "s": 19.68,
+   "e": 20.32
+  },
+  {
+   "w": "Its",
+   "s": 20.4,
+   "e": 20.56
+  },
+  {
+   "w": "size",
+   "s": 20.64,
+   "e": 20.96
+  },
+  {
+   "w": "is",
+   "s": 21.04,
+   "e": 21.12
+  },
+  {
+   "w": "settled",
+   "s": 21.24,
+   "e": 21.52
+  },
+  {
+   "w": "when",
+   "s": 21.6,
+   "e": 21.68
+  },
+  {
+   "w": "the",
+   "s": 21.76,
+   "e": 21.84
+  },
+  {
+   "w": "program",
+   "s": 22.04,
+   "e": 22.24
+  },
+  {
+   "w": "is",
+   "s": 22.36,
+   "e": 22.48
+  },
+  {
+   "w": "built.",
+   "s": 22.64,
+   "e": 23.36
+  },
+  {
+   "w": "Like",
+   "s": 23.44,
+   "e": 23.52
+  },
+  {
+   "w": "a",
+   "s": 23.6,
+   "e": 23.68
+  },
+  {
+   "w": "channel,",
+   "s": 23.76,
+   "e": 24.32
+  },
+  {
+   "w": "it's",
+   "s": 24.36,
+   "e": 24.48
+  },
+  {
+   "w": "protected",
+   "s": 24.56,
+   "e": 25.04
+  },
+  {
+   "w": "by",
+   "s": 25.12,
+   "e": 25.2
+  },
+  {
+   "w": "a",
+   "s": 25.28,
+   "e": 25.36
+  },
+  {
+   "w": "short",
+   "s": 25.52,
+   "e": 25.68
+  },
+  {
+   "w": "global",
+   "s": 25.84,
+   "e": 26.16
+  },
+  {
+   "w": "critical",
+   "s": 26.24,
+   "e": 26.56
+  },
+  {
+   "w": "section",
+   "s": 26.72,
+   "e": 27.12
+  },
+  {
+   "w": "that",
+   "s": 27.24,
+   "e": 27.36
+  },
+  {
+   "w": "you",
+   "s": 27.44,
+   "e": 27.52
+  },
+  {
+   "w": "provide.",
+   "s": 27.6,
+   "e": 28.32
+  }
+ ]
+}

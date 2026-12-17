@@ -1,0 +1,607 @@
+{
+ "id": "S0101",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "27ff9df16eba1b7c",
+ "duration": 44.8,
+ "cues": {
+  "code": 0,
+  "prio": 3.76,
+  "ops": 5.68,
+  "data": 7.04,
+  "curtain": 22.32,
+  "this": 26.4,
+  "rules": 39.64
+ },
+ "gaps": [],
+ "text": "A protected type is declared in a package specification. Its priority comes first, then its operations, then, after private, its data. Each piece of data is initialised right where it's declared. Protected data is how tasks talk, so it must be ready before any task starts. Leaving it to start up code would be a race. Only the object's own body ever sees that private part. Now look at the annotations: global Store. Store is the type's own name, and here it means the particular object this operation is called on. One word, instead of a new keyword for \"this\". And there must be at least one operation: a protected type you can't call would be useless.",
+ "script": "A protected type is declared in a package specification. Its priority comes first, then its operations, then, after private, its data. Each piece of data is initialised right where it's declared. Protected data is how tasks talk, so it must be ready before any task starts. Leaving it to start up code would be a race. Only the object's own body ever sees that private part. Now look at the annotations: global Store. Store is the type's own name, and here it means the particular object this operation is called on. One word, instead of a new keyword for \"this\". And there must be at least one operation: a protected type you can't call would be useless.",
+ "words": [
+  {
+   "w": "A",
+   "s": 0,
+   "e": 0.16
+  },
+  {
+   "w": "protected",
+   "s": 0.4,
+   "e": 0.64
+  },
+  {
+   "w": "type",
+   "s": 0.72,
+   "e": 1.04
+  },
+  {
+   "w": "is",
+   "s": 1.12,
+   "e": 1.2
+  },
+  {
+   "w": "declared",
+   "s": 1.32,
+   "e": 1.6
+  },
+  {
+   "w": "in",
+   "s": 1.68,
+   "e": 1.76
+  },
+  {
+   "w": "a",
+   "s": 1.84,
+   "e": 1.92
+  },
+  {
+   "w": "package",
+   "s": 2.12,
+   "e": 2.32
+  },
+  {
+   "w": "specification.",
+   "s": 2.44,
+   "e": 3.28
+  },
+  {
+   "w": "Its",
+   "s": 3.76,
+   "e": 3.92
+  },
+  {
+   "w": "priority",
+   "s": 4,
+   "e": 4.48
+  },
+  {
+   "w": "comes",
+   "s": 4.64,
+   "e": 4.8
+  },
+  {
+   "w": "first,",
+   "s": 4.88,
+   "e": 5.6
+  },
+  {
+   "w": "then",
+   "s": 5.68,
+   "e": 5.84
+  },
+  {
+   "w": "its",
+   "s": 5.92,
+   "e": 6
+  },
+  {
+   "w": "operations,",
+   "s": 6.36,
+   "e": 6.96
+  },
+  {
+   "w": "then,",
+   "s": 7.04,
+   "e": 7.52
+  },
+  {
+   "w": "after",
+   "s": 7.68,
+   "e": 7.84
+  },
+  {
+   "w": "private,",
+   "s": 7.92,
+   "e": 8.56
+  },
+  {
+   "w": "its",
+   "s": 8.64,
+   "e": 8.8
+  },
+  {
+   "w": "data.",
+   "s": 8.88,
+   "e": 9.28
+  },
+  {
+   "w": "Each",
+   "s": 9.92,
+   "e": 10.08
+  },
+  {
+   "w": "piece",
+   "s": 10.16,
+   "e": 10.32
+  },
+  {
+   "w": "of",
+   "s": 10.4,
+   "e": 10.48
+  },
+  {
+   "w": "data",
+   "s": 10.64,
+   "e": 10.8
+  },
+  {
+   "w": "is",
+   "s": 10.88,
+   "e": 10.96
+  },
+  {
+   "w": "initialised",
+   "s": 11.04,
+   "e": 11.76
+  },
+  {
+   "w": "right",
+   "s": 11.88,
+   "e": 12
+  },
+  {
+   "w": "where",
+   "s": 12.08,
+   "e": 12.16
+  },
+  {
+   "w": "it's",
+   "s": 12.24,
+   "e": 12.4
+  },
+  {
+   "w": "declared.",
+   "s": 12.52,
+   "e": 13.24
+  },
+  {
+   "w": "Protected",
+   "s": 13.52,
+   "e": 14
+  },
+  {
+   "w": "data",
+   "s": 14.08,
+   "e": 14.4
+  },
+  {
+   "w": "is",
+   "s": 14.48,
+   "e": 14.56
+  },
+  {
+   "w": "how",
+   "s": 14.64,
+   "e": 14.72
+  },
+  {
+   "w": "tasks",
+   "s": 14.8,
+   "e": 15.36
+  },
+  {
+   "w": "talk,",
+   "s": 15.44,
+   "e": 16.16
+  },
+  {
+   "w": "so",
+   "s": 16.24,
+   "e": 16.32
+  },
+  {
+   "w": "it",
+   "s": 16.36,
+   "e": 16.4
+  },
+  {
+   "w": "must",
+   "s": 16.56,
+   "e": 16.72
+  },
+  {
+   "w": "be",
+   "s": 16.8,
+   "e": 16.88
+  },
+  {
+   "w": "ready",
+   "s": 16.96,
+   "e": 17.2
+  },
+  {
+   "w": "before",
+   "s": 17.4,
+   "e": 17.6
+  },
+  {
+   "w": "any",
+   "s": 17.72,
+   "e": 17.84
+  },
+  {
+   "w": "task",
+   "s": 17.92,
+   "e": 18.24
+  },
+  {
+   "w": "starts.",
+   "s": 18.32,
+   "e": 19.16
+  },
+  {
+   "w": "Leaving",
+   "s": 19.44,
+   "e": 19.68
+  },
+  {
+   "w": "it",
+   "s": 19.72,
+   "e": 19.76
+  },
+  {
+   "w": "to",
+   "s": 19.84,
+   "e": 19.92
+  },
+  {
+   "w": "start",
+   "s": 20,
+   "e": 20.24
+  },
+  {
+   "w": "up",
+   "s": 20.32,
+   "e": 20.48
+  },
+  {
+   "w": "code",
+   "s": 20.64,
+   "e": 20.8
+  },
+  {
+   "w": "would",
+   "s": 20.88,
+   "e": 20.96
+  },
+  {
+   "w": "be",
+   "s": 21,
+   "e": 21.04
+  },
+  {
+   "w": "a",
+   "s": 21.12,
+   "e": 21.16
+  },
+  {
+   "w": "race.",
+   "s": 21.2,
+   "e": 22.16
+  },
+  {
+   "w": "Only",
+   "s": 22.32,
+   "e": 22.48
+  },
+  {
+   "w": "the",
+   "s": 22.52,
+   "e": 22.56
+  },
+  {
+   "w": "object's",
+   "s": 22.64,
+   "e": 23.12
+  },
+  {
+   "w": "own",
+   "s": 23.2,
+   "e": 23.36
+  },
+  {
+   "w": "body",
+   "s": 23.44,
+   "e": 23.84
+  },
+  {
+   "w": "ever",
+   "s": 23.92,
+   "e": 24.08
+  },
+  {
+   "w": "sees",
+   "s": 24.24,
+   "e": 24.48
+  },
+  {
+   "w": "that",
+   "s": 24.56,
+   "e": 24.72
+  },
+  {
+   "w": "private",
+   "s": 24.8,
+   "e": 25.12
+  },
+  {
+   "w": "part.",
+   "s": 25.2,
+   "e": 25.52
+  },
+  {
+   "w": "Now",
+   "s": 26.4,
+   "e": 26.48
+  },
+  {
+   "w": "look",
+   "s": 26.56,
+   "e": 26.6
+  },
+  {
+   "w": "at",
+   "s": 26.64,
+   "e": 26.68
+  },
+  {
+   "w": "the",
+   "s": 26.72,
+   "e": 27.12
+  },
+  {
+   "w": "annotations:",
+   "s": 27.52,
+   "e": 28.16
+  },
+  {
+   "w": "global",
+   "s": 28.56,
+   "e": 28.72
+  },
+  {
+   "w": "Store.",
+   "s": 29.2,
+   "e": 29.92
+  },
+  {
+   "w": "Store",
+   "s": 30.32,
+   "e": 30.4
+  },
+  {
+   "w": "is",
+   "s": 30.48,
+   "e": 30.56
+  },
+  {
+   "w": "the",
+   "s": 30.6,
+   "e": 30.64
+  },
+  {
+   "w": "type's",
+   "s": 30.88,
+   "e": 31.16
+  },
+  {
+   "w": "own",
+   "s": 31.28,
+   "e": 31.36
+  },
+  {
+   "w": "name,",
+   "s": 31.68,
+   "e": 32.08
+  },
+  {
+   "w": "and",
+   "s": 32.16,
+   "e": 32.32
+  },
+  {
+   "w": "here",
+   "s": 32.48,
+   "e": 32.56
+  },
+  {
+   "w": "it",
+   "s": 32.64,
+   "e": 32.72
+  },
+  {
+   "w": "means",
+   "s": 32.96,
+   "e": 33
+  },
+  {
+   "w": "the",
+   "s": 33.04,
+   "e": 33.16
+  },
+  {
+   "w": "particular",
+   "s": 33.28,
+   "e": 33.68
+  },
+  {
+   "w": "object",
+   "s": 34.08,
+   "e": 34.16
+  },
+  {
+   "w": "this",
+   "s": 34.24,
+   "e": 34.32
+  },
+  {
+   "w": "operation",
+   "s": 34.8,
+   "e": 34.88
+  },
+  {
+   "w": "is",
+   "s": 34.96,
+   "e": 35.12
+  },
+  {
+   "w": "called",
+   "s": 35.28,
+   "e": 35.4
+  },
+  {
+   "w": "on.",
+   "s": 35.52,
+   "e": 36.08
+  },
+  {
+   "w": "One",
+   "s": 36.24,
+   "e": 36.32
+  },
+  {
+   "w": "word,",
+   "s": 36.72,
+   "e": 36.96
+  },
+  {
+   "w": "instead",
+   "s": 37.28,
+   "e": 37.32
+  },
+  {
+   "w": "of",
+   "s": 37.36,
+   "e": 37.4
+  },
+  {
+   "w": "a",
+   "s": 37.44,
+   "e": 37.52
+  },
+  {
+   "w": "new",
+   "s": 37.6,
+   "e": 37.76
+  },
+  {
+   "w": "keyword",
+   "s": 38.24,
+   "e": 38.32
+  },
+  {
+   "w": "for",
+   "s": 38.4,
+   "e": 38.64
+  },
+  {
+   "w": "\"this\".",
+   "s": 38.8,
+   "e": 39.6
+  },
+  {
+   "w": "And",
+   "s": 39.64,
+   "e": 39.68
+  },
+  {
+   "w": "there",
+   "s": 39.76,
+   "e": 39.84
+  },
+  {
+   "w": "must",
+   "s": 40,
+   "e": 40.04
+  },
+  {
+   "w": "be",
+   "s": 40.08,
+   "e": 40.16
+  },
+  {
+   "w": "at",
+   "s": 40.24,
+   "e": 40.32
+  },
+  {
+   "w": "least",
+   "s": 40.56,
+   "e": 40.72
+  },
+  {
+   "w": "one",
+   "s": 40.88,
+   "e": 41.2
+  },
+  {
+   "w": "operation:",
+   "s": 41.52,
+   "e": 41.96
+  },
+  {
+   "w": "a",
+   "s": 42,
+   "e": 42.24
+  },
+  {
+   "w": "protected",
+   "s": 42.48,
+   "e": 42.6
+  },
+  {
+   "w": "type",
+   "s": 42.72,
+   "e": 42.8
+  },
+  {
+   "w": "you",
+   "s": 42.88,
+   "e": 42.96
+  },
+  {
+   "w": "can't",
+   "s": 43.04,
+   "e": 43.28
+  },
+  {
+   "w": "call",
+   "s": 43.6,
+   "e": 43.68
+  },
+  {
+   "w": "would",
+   "s": 43.76,
+   "e": 43.84
+  },
+  {
+   "w": "be",
+   "s": 43.92,
+   "e": 44
+  },
+  {
+   "w": "useless.",
+   "s": 44.16,
+   "e": 44.8
+  }
+ ]
+}

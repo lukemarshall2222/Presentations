@@ -1,0 +1,420 @@
+{
+ "id": "S0103",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "1b3b98c198a100d4",
+ "duration": 27.28,
+ "cues": {
+  "code": 0,
+  "push": 2.32,
+  "nums": 8,
+  "burn": 13.72,
+  "fix": 19.6
+ },
+ "gaps": [],
+ "text": "A handler can do real work. This one pushes a one onto a shared stack, which might wake a task that was waiting to pop. But look at the numbers. The handler runs at thirty one. The stack's ceiling is one. A protected call must never go down in priority, so as written, this is rejected. The fix is to raise the stack's ceiling to at least thirty one. Anything a handler touches has to live at interrupt priority too.",
+ "script": "A handler can do real work. This one pushes a one onto a shared stack, which might wake a task that was waiting to pop. But look at the numbers. The handler runs at thirty one. The stack's ceiling is one. A protected call must never go down in priority, so as written, this is rejected. The fix is to raise the stack's ceiling to at least thirty one. Anything a handler touches has to live at interrupt priority too.",
+ "words": [
+  {
+   "w": "A",
+   "s": 0,
+   "e": 0.16
+  },
+  {
+   "w": "handler",
+   "s": 0.36,
+   "e": 0.56
+  },
+  {
+   "w": "can",
+   "s": 0.64,
+   "e": 0.8
+  },
+  {
+   "w": "do",
+   "s": 0.88,
+   "e": 0.96
+  },
+  {
+   "w": "real",
+   "s": 1.12,
+   "e": 1.36
+  },
+  {
+   "w": "work.",
+   "s": 1.44,
+   "e": 2.08
+  },
+  {
+   "w": "This",
+   "s": 2.32,
+   "e": 2.48
+  },
+  {
+   "w": "one",
+   "s": 2.56,
+   "e": 2.8
+  },
+  {
+   "w": "pushes",
+   "s": 2.88,
+   "e": 3.12
+  },
+  {
+   "w": "a",
+   "s": 3.2,
+   "e": 3.28
+  },
+  {
+   "w": "one",
+   "s": 3.36,
+   "e": 3.6
+  },
+  {
+   "w": "onto",
+   "s": 3.68,
+   "e": 3.92
+  },
+  {
+   "w": "a",
+   "s": 4,
+   "e": 4.08
+  },
+  {
+   "w": "shared",
+   "s": 4.24,
+   "e": 4.4
+  },
+  {
+   "w": "stack,",
+   "s": 4.48,
+   "e": 5.12
+  },
+  {
+   "w": "which",
+   "s": 5.24,
+   "e": 5.36
+  },
+  {
+   "w": "might",
+   "s": 5.52,
+   "e": 5.68
+  },
+  {
+   "w": "wake",
+   "s": 5.8,
+   "e": 5.92
+  },
+  {
+   "w": "a",
+   "s": 5.96,
+   "e": 6
+  },
+  {
+   "w": "task",
+   "s": 6.2,
+   "e": 6.4
+  },
+  {
+   "w": "that",
+   "s": 6.44,
+   "e": 6.48
+  },
+  {
+   "w": "was",
+   "s": 6.56,
+   "e": 6.64
+  },
+  {
+   "w": "waiting",
+   "s": 6.72,
+   "e": 6.96
+  },
+  {
+   "w": "to",
+   "s": 7.04,
+   "e": 7.12
+  },
+  {
+   "w": "pop.",
+   "s": 7.28,
+   "e": 7.72
+  },
+  {
+   "w": "But",
+   "s": 8,
+   "e": 8.08
+  },
+  {
+   "w": "look",
+   "s": 8.16,
+   "e": 8.24
+  },
+  {
+   "w": "at",
+   "s": 8.28,
+   "e": 8.32
+  },
+  {
+   "w": "the",
+   "s": 8.4,
+   "e": 8.48
+  },
+  {
+   "w": "numbers.",
+   "s": 8.56,
+   "e": 9.28
+  },
+  {
+   "w": "The",
+   "s": 9.52,
+   "e": 9.6
+  },
+  {
+   "w": "handler",
+   "s": 9.68,
+   "e": 10.08
+  },
+  {
+   "w": "runs",
+   "s": 10.2,
+   "e": 10.32
+  },
+  {
+   "w": "at",
+   "s": 10.4,
+   "e": 10.48
+  },
+  {
+   "w": "thirty",
+   "s": 10.56,
+   "e": 10.88
+  },
+  {
+   "w": "one.",
+   "s": 10.96,
+   "e": 11.6
+  },
+  {
+   "w": "The",
+   "s": 11.64,
+   "e": 11.68
+  },
+  {
+   "w": "stack's",
+   "s": 11.76,
+   "e": 12.16
+  },
+  {
+   "w": "ceiling",
+   "s": 12.24,
+   "e": 12.64
+  },
+  {
+   "w": "is",
+   "s": 12.72,
+   "e": 12.8
+  },
+  {
+   "w": "one.",
+   "s": 12.96,
+   "e": 13.68
+  },
+  {
+   "w": "A",
+   "s": 13.72,
+   "e": 13.76
+  },
+  {
+   "w": "protected",
+   "s": 14,
+   "e": 14.24
+  },
+  {
+   "w": "call",
+   "s": 14.32,
+   "e": 14.64
+  },
+  {
+   "w": "must",
+   "s": 14.8,
+   "e": 14.96
+  },
+  {
+   "w": "never",
+   "s": 15.04,
+   "e": 15.28
+  },
+  {
+   "w": "go",
+   "s": 15.36,
+   "e": 15.44
+  },
+  {
+   "w": "down",
+   "s": 15.52,
+   "e": 15.76
+  },
+  {
+   "w": "in",
+   "s": 15.84,
+   "e": 15.92
+  },
+  {
+   "w": "priority,",
+   "s": 16.24,
+   "e": 16.8
+  },
+  {
+   "w": "so",
+   "s": 16.88,
+   "e": 17.2
+  },
+  {
+   "w": "as",
+   "s": 17.28,
+   "e": 17.36
+  },
+  {
+   "w": "written,",
+   "s": 17.44,
+   "e": 18.12
+  },
+  {
+   "w": "this",
+   "s": 18.16,
+   "e": 18.24
+  },
+  {
+   "w": "is",
+   "s": 18.32,
+   "e": 18.4
+  },
+  {
+   "w": "rejected.",
+   "s": 18.48,
+   "e": 19.52
+  },
+  {
+   "w": "The",
+   "s": 19.6,
+   "e": 19.68
+  },
+  {
+   "w": "fix",
+   "s": 19.76,
+   "e": 20.08
+  },
+  {
+   "w": "is",
+   "s": 20.16,
+   "e": 20.24
+  },
+  {
+   "w": "to",
+   "s": 20.32,
+   "e": 20.48
+  },
+  {
+   "w": "raise",
+   "s": 20.6,
+   "e": 20.72
+  },
+  {
+   "w": "the",
+   "s": 20.8,
+   "e": 20.84
+  },
+  {
+   "w": "stack's",
+   "s": 20.88,
+   "e": 21.2
+  },
+  {
+   "w": "ceiling",
+   "s": 21.28,
+   "e": 21.68
+  },
+  {
+   "w": "to",
+   "s": 21.72,
+   "e": 21.76
+  },
+  {
+   "w": "at",
+   "s": 21.84,
+   "e": 21.92
+  },
+  {
+   "w": "least",
+   "s": 22,
+   "e": 22.32
+  },
+  {
+   "w": "thirty",
+   "s": 22.4,
+   "e": 22.64
+  },
+  {
+   "w": "one.",
+   "s": 22.72,
+   "e": 23.44
+  },
+  {
+   "w": "Anything",
+   "s": 23.64,
+   "e": 23.84
+  },
+  {
+   "w": "a",
+   "s": 23.88,
+   "e": 23.92
+  },
+  {
+   "w": "handler",
+   "s": 24,
+   "e": 24.32
+  },
+  {
+   "w": "touches",
+   "s": 24.56,
+   "e": 24.8
+  },
+  {
+   "w": "has",
+   "s": 24.96,
+   "e": 25.2
+  },
+  {
+   "w": "to",
+   "s": 25.24,
+   "e": 25.28
+  },
+  {
+   "w": "live",
+   "s": 25.36,
+   "e": 25.44
+  },
+  {
+   "w": "at",
+   "s": 25.52,
+   "e": 25.6
+  },
+  {
+   "w": "interrupt",
+   "s": 25.68,
+   "e": 26.08
+  },
+  {
+   "w": "priority",
+   "s": 26.36,
+   "e": 26.64
+  },
+  {
+   "w": "too.",
+   "s": 26.72,
+   "e": 27.28
+  }
+ ]
+}

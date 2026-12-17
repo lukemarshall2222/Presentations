@@ -1,0 +1,580 @@
+{
+ "id": "S0607",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "254b9eb27c6e308b",
+ "duration": 48.24,
+ "cues": {
+  "load": 9.2,
+  "view": 13.76,
+  "unpriv": 23.12,
+  "faults": 28.24,
+  "attr": 42.96
+ },
+ "gaps": [],
+ "text": "The Cortex M4's memory protection unit has eight regions, each a power-of-two-sized, aligned block of addresses with access permissions. When the kernel starts a Job, it loads that Partition's view. Shared read-only code: the core library and the Task interface. The Partition's own code. Its own RAM. Its own peripherals. The Job runs unprivileged, so it cannot change the view or mask interrupts. Everything else faults: the kernel's code, data and stack; other Partitions' code and RAM; the kernel's peripherals, meaning the timer, the clock, the watchdog and the interrupt controller; and anything below its own stack. The kernel attributes the fault to the Partition, and answers with its declared fault response.",
+ "script": "The Cortex M4's memory protection unit has eight regions, each a power-of-two-sized, aligned block of addresses with access permissions. When the kernel starts a Job, it loads that Partition's view. Shared read-only code: the core library and the Task interface. The Partition's own code. Its own RAM. Its own peripherals. The Job runs unprivileged, so it cannot change the view or mask interrupts. Everything else faults: the kernel's code, data and stack; other Partitions' code and RAM; the kernel's peripherals, meaning the timer, the clock, the watchdog and the interrupt controller; and anything below its own stack. The kernel attributes the fault to the Partition, and answers with its declared fault response.",
+ "words": [
+  {
+   "w": "The",
+   "s": 0,
+   "e": 0.08
+  },
+  {
+   "w": "Cortex",
+   "s": 0.16,
+   "e": 0.64
+  },
+  {
+   "w": "M4's",
+   "s": 0.72,
+   "e": 1.2
+  },
+  {
+   "w": "memory",
+   "s": 1.28,
+   "e": 1.52
+  },
+  {
+   "w": "protection",
+   "s": 1.6,
+   "e": 2.08
+  },
+  {
+   "w": "unit",
+   "s": 2.16,
+   "e": 2.4
+  },
+  {
+   "w": "has",
+   "s": 2.48,
+   "e": 2.8
+  },
+  {
+   "w": "eight",
+   "s": 2.92,
+   "e": 3.04
+  },
+  {
+   "w": "regions,",
+   "s": 3.12,
+   "e": 4.08
+  },
+  {
+   "w": "each",
+   "s": 4.16,
+   "e": 4.4
+  },
+  {
+   "w": "a",
+   "s": 4.56,
+   "e": 4.64
+  },
+  {
+   "w": "power-of-two-sized,",
+   "s": 4.72,
+   "e": 5.92
+  },
+  {
+   "w": "aligned",
+   "s": 6,
+   "e": 6.4
+  },
+  {
+   "w": "block",
+   "s": 6.48,
+   "e": 6.64
+  },
+  {
+   "w": "of",
+   "s": 6.72,
+   "e": 6.76
+  },
+  {
+   "w": "addresses",
+   "s": 6.8,
+   "e": 7.36
+  },
+  {
+   "w": "with",
+   "s": 7.44,
+   "e": 7.6
+  },
+  {
+   "w": "access",
+   "s": 7.68,
+   "e": 8
+  },
+  {
+   "w": "permissions.",
+   "s": 8.08,
+   "e": 8.92
+  },
+  {
+   "w": "When",
+   "s": 9.2,
+   "e": 9.36
+  },
+  {
+   "w": "the",
+   "s": 9.4,
+   "e": 9.44
+  },
+  {
+   "w": "kernel",
+   "s": 9.52,
+   "e": 9.84
+  },
+  {
+   "w": "starts",
+   "s": 9.92,
+   "e": 10.24
+  },
+  {
+   "w": "a",
+   "s": 10.28,
+   "e": 10.32
+  },
+  {
+   "w": "Job,",
+   "s": 10.4,
+   "e": 11.04
+  },
+  {
+   "w": "it",
+   "s": 11.12,
+   "e": 11.2
+  },
+  {
+   "w": "loads",
+   "s": 11.28,
+   "e": 11.6
+  },
+  {
+   "w": "that",
+   "s": 11.68,
+   "e": 11.76
+  },
+  {
+   "w": "Partition's",
+   "s": 11.84,
+   "e": 12.4
+  },
+  {
+   "w": "view.",
+   "s": 12.48,
+   "e": 13.28
+  },
+  {
+   "w": "Shared",
+   "s": 13.76,
+   "e": 14.08
+  },
+  {
+   "w": "read-only",
+   "s": 14.24,
+   "e": 14.72
+  },
+  {
+   "w": "code:",
+   "s": 14.8,
+   "e": 15.6
+  },
+  {
+   "w": "the",
+   "s": 15.653,
+   "e": 15.707
+  },
+  {
+   "w": "core",
+   "s": 15.76,
+   "e": 15.92
+  },
+  {
+   "w": "library",
+   "s": 16,
+   "e": 16.56
+  },
+  {
+   "w": "and",
+   "s": 16.6,
+   "e": 16.64
+  },
+  {
+   "w": "the",
+   "s": 16.72,
+   "e": 16.8
+  },
+  {
+   "w": "Task",
+   "s": 16.88,
+   "e": 17.2
+  },
+  {
+   "w": "interface.",
+   "s": 17.52,
+   "e": 18.16
+  },
+  {
+   "w": "The",
+   "s": 18.48,
+   "e": 18.52
+  },
+  {
+   "w": "Partition's",
+   "s": 18.56,
+   "e": 19.2
+  },
+  {
+   "w": "own",
+   "s": 19.28,
+   "e": 19.44
+  },
+  {
+   "w": "code.",
+   "s": 19.52,
+   "e": 20.08
+  },
+  {
+   "w": "Its",
+   "s": 20.24,
+   "e": 20.4
+  },
+  {
+   "w": "own",
+   "s": 20.48,
+   "e": 20.64
+  },
+  {
+   "w": "RAM.",
+   "s": 20.72,
+   "e": 21.12
+  },
+  {
+   "w": "Its",
+   "s": 21.36,
+   "e": 21.52
+  },
+  {
+   "w": "own",
+   "s": 21.6,
+   "e": 21.68
+  },
+  {
+   "w": "peripherals.",
+   "s": 21.76,
+   "e": 22.48
+  },
+  {
+   "w": "The",
+   "s": 23.12,
+   "e": 23.16
+  },
+  {
+   "w": "Job",
+   "s": 23.2,
+   "e": 23.44
+  },
+  {
+   "w": "runs",
+   "s": 23.52,
+   "e": 23.76
+  },
+  {
+   "w": "unprivileged,",
+   "s": 23.92,
+   "e": 24.96
+  },
+  {
+   "w": "so",
+   "s": 25,
+   "e": 25.04
+  },
+  {
+   "w": "it",
+   "s": 25.12,
+   "e": 25.2
+  },
+  {
+   "w": "cannot",
+   "s": 25.28,
+   "e": 25.52
+  },
+  {
+   "w": "change",
+   "s": 25.6,
+   "e": 25.92
+  },
+  {
+   "w": "the",
+   "s": 25.96,
+   "e": 26
+  },
+  {
+   "w": "view",
+   "s": 26.08,
+   "e": 26.4
+  },
+  {
+   "w": "or",
+   "s": 26.48,
+   "e": 26.64
+  },
+  {
+   "w": "mask",
+   "s": 26.72,
+   "e": 27.04
+  },
+  {
+   "w": "interrupts.",
+   "s": 27.32,
+   "e": 27.96
+  },
+  {
+   "w": "Everything",
+   "s": 28.24,
+   "e": 28.56
+  },
+  {
+   "w": "else",
+   "s": 28.64,
+   "e": 28.88
+  },
+  {
+   "w": "faults:",
+   "s": 28.96,
+   "e": 29.84
+  },
+  {
+   "w": "the",
+   "s": 29.92,
+   "e": 29.96
+  },
+  {
+   "w": "kernel's",
+   "s": 30,
+   "e": 30.4
+  },
+  {
+   "w": "code,",
+   "s": 30.48,
+   "e": 31.12
+  },
+  {
+   "w": "data",
+   "s": 31.32,
+   "e": 31.52
+  },
+  {
+   "w": "and",
+   "s": 31.6,
+   "e": 31.68
+  },
+  {
+   "w": "stack;",
+   "s": 31.76,
+   "e": 32.64
+  },
+  {
+   "w": "other",
+   "s": 32.72,
+   "e": 32.88
+  },
+  {
+   "w": "Partitions'",
+   "s": 32.96,
+   "e": 33.56
+  },
+  {
+   "w": "code",
+   "s": 33.6,
+   "e": 33.84
+  },
+  {
+   "w": "and",
+   "s": 33.92,
+   "e": 34
+  },
+  {
+   "w": "RAM;",
+   "s": 34.08,
+   "e": 34.88
+  },
+  {
+   "w": "the",
+   "s": 34.96,
+   "e": 35
+  },
+  {
+   "w": "kernel's",
+   "s": 35.04,
+   "e": 35.44
+  },
+  {
+   "w": "peripherals,",
+   "s": 35.52,
+   "e": 36.32
+  },
+  {
+   "w": "meaning",
+   "s": 36.4,
+   "e": 36.64
+  },
+  {
+   "w": "the",
+   "s": 36.72,
+   "e": 36.8
+  },
+  {
+   "w": "timer,",
+   "s": 36.88,
+   "e": 37.36
+  },
+  {
+   "w": "the",
+   "s": 37.44,
+   "e": 37.52
+  },
+  {
+   "w": "clock,",
+   "s": 37.6,
+   "e": 38.08
+  },
+  {
+   "w": "the",
+   "s": 38.12,
+   "e": 38.16
+  },
+  {
+   "w": "watchdog",
+   "s": 38.32,
+   "e": 38.72
+  },
+  {
+   "w": "and",
+   "s": 38.8,
+   "e": 38.88
+  },
+  {
+   "w": "the",
+   "s": 38.92,
+   "e": 38.96
+  },
+  {
+   "w": "interrupt",
+   "s": 39.04,
+   "e": 39.44
+  },
+  {
+   "w": "controller;",
+   "s": 39.52,
+   "e": 40.48
+  },
+  {
+   "w": "and",
+   "s": 40.56,
+   "e": 40.64
+  },
+  {
+   "w": "anything",
+   "s": 40.72,
+   "e": 41.12
+  },
+  {
+   "w": "below",
+   "s": 41.2,
+   "e": 41.44
+  },
+  {
+   "w": "its",
+   "s": 41.52,
+   "e": 41.6
+  },
+  {
+   "w": "own",
+   "s": 41.68,
+   "e": 41.84
+  },
+  {
+   "w": "stack.",
+   "s": 41.92,
+   "e": 42.64
+  },
+  {
+   "w": "The",
+   "s": 42.96,
+   "e": 43.04
+  },
+  {
+   "w": "kernel",
+   "s": 43.12,
+   "e": 43.44
+  },
+  {
+   "w": "attributes",
+   "s": 43.72,
+   "e": 44
+  },
+  {
+   "w": "the",
+   "s": 44.04,
+   "e": 44.08
+  },
+  {
+   "w": "fault",
+   "s": 44.16,
+   "e": 44.4
+  },
+  {
+   "w": "to",
+   "s": 44.44,
+   "e": 44.48
+  },
+  {
+   "w": "the",
+   "s": 44.52,
+   "e": 44.56
+  },
+  {
+   "w": "Partition,",
+   "s": 44.64,
+   "e": 45.52
+  },
+  {
+   "w": "and",
+   "s": 45.6,
+   "e": 45.68
+  },
+  {
+   "w": "answers",
+   "s": 45.92,
+   "e": 46.16
+  },
+  {
+   "w": "with",
+   "s": 46.24,
+   "e": 46.32
+  },
+  {
+   "w": "its",
+   "s": 46.4,
+   "e": 46.48
+  },
+  {
+   "w": "declared",
+   "s": 46.56,
+   "e": 46.96
+  },
+  {
+   "w": "fault",
+   "s": 47.12,
+   "e": 47.28
+  },
+  {
+   "w": "response.",
+   "s": 47.36,
+   "e": 48.24
+  }
+ ]
+}

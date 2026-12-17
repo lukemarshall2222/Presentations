@@ -1,0 +1,531 @@
+{
+ "id": "S0303",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "38dd0092ed80600f",
+ "duration": 39.68,
+ "cues": {
+  "t0": 0,
+  "dd": 7.52,
+  "ceil": 14.8,
+  "baz": 16.4,
+  "i": 18.56,
+  "a": 20.72,
+  "lk": 21.76,
+  "inc": 22.88,
+  "sb": 25.36,
+  "b": 26.64,
+  "sz": 28.16,
+  "e": 30.88,
+  "ex": 31.84,
+  "bl": 33.6,
+  "d": 36,
+  "c": 38.72
+ },
+ "gaps": [],
+ "text": "Here's the classic example. Three software tasks. Foo has no priority given, so it runs at zero, whatever its comment says. Bar is at two, and baz at three. Foo and bar both list shared, so its ceiling is two. Baz doesn't use it at all. Init spawns foo. Foo prints A, takes the lock, and adds one. Inside the closure it spawns bar, prints B with the value, and spawns baz. After the closure, it prints E, and ends the program. Bar takes the lock too, adds one, and prints D with what it got. Baz just prints C.",
+ "script": "Here's the classic example. Three software tasks. Foo has no priority given, so it runs at zero, whatever its comment says. Bar is at two, and baz at three. Foo and bar both list shared, so its ceiling is two. Baz doesn't use it at all. Init spawns foo. Foo prints A, takes the lock, and adds one. Inside the closure it spawns bar, prints B with the value, and spawns baz. After the closure, it prints E, and ends the program. Bar takes the lock too, adds one, and prints D with what it got. Baz just prints C.",
+ "words": [
+  {
+   "w": "Here's",
+   "s": 0,
+   "e": 0.28
+  },
+  {
+   "w": "the",
+   "s": 0.32,
+   "e": 0.4
+  },
+  {
+   "w": "classic",
+   "s": 0.48,
+   "e": 0.8
+  },
+  {
+   "w": "example.",
+   "s": 0.88,
+   "e": 1.44
+  },
+  {
+   "w": "Three",
+   "s": 2,
+   "e": 2.24
+  },
+  {
+   "w": "software",
+   "s": 2.4,
+   "e": 2.8
+  },
+  {
+   "w": "tasks.",
+   "s": 2.88,
+   "e": 3.72
+  },
+  {
+   "w": "Foo",
+   "s": 4,
+   "e": 4.32
+  },
+  {
+   "w": "has",
+   "s": 4.4,
+   "e": 4.56
+  },
+  {
+   "w": "no",
+   "s": 4.72,
+   "e": 4.8
+  },
+  {
+   "w": "priority",
+   "s": 4.96,
+   "e": 5.44
+  },
+  {
+   "w": "given,",
+   "s": 5.52,
+   "e": 6
+  },
+  {
+   "w": "so",
+   "s": 6.08,
+   "e": 6.16
+  },
+  {
+   "w": "it",
+   "s": 6.24,
+   "e": 6.32
+  },
+  {
+   "w": "runs",
+   "s": 6.4,
+   "e": 6.56
+  },
+  {
+   "w": "at",
+   "s": 6.64,
+   "e": 6.72
+  },
+  {
+   "w": "zero,",
+   "s": 6.8,
+   "e": 7.36
+  },
+  {
+   "w": "whatever",
+   "s": 7.52,
+   "e": 7.68
+  },
+  {
+   "w": "its",
+   "s": 7.76,
+   "e": 7.84
+  },
+  {
+   "w": "comment",
+   "s": 7.92,
+   "e": 8.24
+  },
+  {
+   "w": "says.",
+   "s": 8.32,
+   "e": 8.72
+  },
+  {
+   "w": "Bar",
+   "s": 9.28,
+   "e": 9.6
+  },
+  {
+   "w": "is",
+   "s": 9.68,
+   "e": 9.76
+  },
+  {
+   "w": "at",
+   "s": 9.88,
+   "e": 10
+  },
+  {
+   "w": "two,",
+   "s": 10.08,
+   "e": 10.52
+  },
+  {
+   "w": "and",
+   "s": 10.64,
+   "e": 10.72
+  },
+  {
+   "w": "baz",
+   "s": 10.88,
+   "e": 11.2
+  },
+  {
+   "w": "at",
+   "s": 11.28,
+   "e": 11.44
+  },
+  {
+   "w": "three.",
+   "s": 11.52,
+   "e": 12.4
+  },
+  {
+   "w": "Foo",
+   "s": 12.48,
+   "e": 12.64
+  },
+  {
+   "w": "and",
+   "s": 12.72,
+   "e": 12.8
+  },
+  {
+   "w": "bar",
+   "s": 12.88,
+   "e": 13.2
+  },
+  {
+   "w": "both",
+   "s": 13.28,
+   "e": 13.52
+  },
+  {
+   "w": "list",
+   "s": 13.6,
+   "e": 13.84
+  },
+  {
+   "w": "shared,",
+   "s": 14,
+   "e": 14.56
+  },
+  {
+   "w": "so",
+   "s": 14.64,
+   "e": 14.72
+  },
+  {
+   "w": "its",
+   "s": 14.8,
+   "e": 14.96
+  },
+  {
+   "w": "ceiling",
+   "s": 15.04,
+   "e": 15.28
+  },
+  {
+   "w": "is",
+   "s": 15.36,
+   "e": 15.44
+  },
+  {
+   "w": "two.",
+   "s": 15.6,
+   "e": 15.92
+  },
+  {
+   "w": "Baz",
+   "s": 16.4,
+   "e": 16.8
+  },
+  {
+   "w": "doesn't",
+   "s": 16.88,
+   "e": 17.12
+  },
+  {
+   "w": "use",
+   "s": 17.2,
+   "e": 17.28
+  },
+  {
+   "w": "it",
+   "s": 17.36,
+   "e": 17.44
+  },
+  {
+   "w": "at",
+   "s": 17.52,
+   "e": 17.6
+  },
+  {
+   "w": "all.",
+   "s": 17.68,
+   "e": 18
+  },
+  {
+   "w": "Init",
+   "s": 18.56,
+   "e": 18.88
+  },
+  {
+   "w": "spawns",
+   "s": 18.96,
+   "e": 19.44
+  },
+  {
+   "w": "foo.",
+   "s": 19.52,
+   "e": 20.32
+  },
+  {
+   "w": "Foo",
+   "s": 20.4,
+   "e": 20.64
+  },
+  {
+   "w": "prints",
+   "s": 20.72,
+   "e": 21.04
+  },
+  {
+   "w": "A,",
+   "s": 21.2,
+   "e": 21.52
+  },
+  {
+   "w": "takes",
+   "s": 21.76,
+   "e": 22
+  },
+  {
+   "w": "the",
+   "s": 22.08,
+   "e": 22.16
+  },
+  {
+   "w": "lock,",
+   "s": 22.32,
+   "e": 22.64
+  },
+  {
+   "w": "and",
+   "s": 22.72,
+   "e": 22.8
+  },
+  {
+   "w": "adds",
+   "s": 22.88,
+   "e": 23.12
+  },
+  {
+   "w": "one.",
+   "s": 23.2,
+   "e": 23.8
+  },
+  {
+   "w": "Inside",
+   "s": 24.08,
+   "e": 24.48
+  },
+  {
+   "w": "the",
+   "s": 24.52,
+   "e": 24.56
+  },
+  {
+   "w": "closure",
+   "s": 24.64,
+   "e": 25.04
+  },
+  {
+   "w": "it",
+   "s": 25.12,
+   "e": 25.28
+  },
+  {
+   "w": "spawns",
+   "s": 25.36,
+   "e": 25.68
+  },
+  {
+   "w": "bar,",
+   "s": 25.84,
+   "e": 26.48
+  },
+  {
+   "w": "prints",
+   "s": 26.64,
+   "e": 26.8
+  },
+  {
+   "w": "B",
+   "s": 26.88,
+   "e": 27.12
+  },
+  {
+   "w": "with",
+   "s": 27.2,
+   "e": 27.28
+  },
+  {
+   "w": "the",
+   "s": 27.32,
+   "e": 27.36
+  },
+  {
+   "w": "value,",
+   "s": 27.44,
+   "e": 28
+  },
+  {
+   "w": "and",
+   "s": 28.04,
+   "e": 28.08
+  },
+  {
+   "w": "spawns",
+   "s": 28.16,
+   "e": 28.56
+  },
+  {
+   "w": "baz.",
+   "s": 28.64,
+   "e": 29.12
+  },
+  {
+   "w": "After",
+   "s": 29.6,
+   "e": 29.84
+  },
+  {
+   "w": "the",
+   "s": 29.92,
+   "e": 29.96
+  },
+  {
+   "w": "closure,",
+   "s": 30,
+   "e": 30.56
+  },
+  {
+   "w": "it",
+   "s": 30.64,
+   "e": 30.72
+  },
+  {
+   "w": "prints",
+   "s": 30.88,
+   "e": 31.04
+  },
+  {
+   "w": "E,",
+   "s": 31.2,
+   "e": 31.6
+  },
+  {
+   "w": "and",
+   "s": 31.68,
+   "e": 31.76
+  },
+  {
+   "w": "ends",
+   "s": 31.84,
+   "e": 32.08
+  },
+  {
+   "w": "the",
+   "s": 32.12,
+   "e": 32.16
+  },
+  {
+   "w": "program.",
+   "s": 32.24,
+   "e": 33
+  },
+  {
+   "w": "Bar",
+   "s": 33.28,
+   "e": 33.52
+  },
+  {
+   "w": "takes",
+   "s": 33.6,
+   "e": 33.84
+  },
+  {
+   "w": "the",
+   "s": 33.88,
+   "e": 33.92
+  },
+  {
+   "w": "lock",
+   "s": 34.08,
+   "e": 34.24
+  },
+  {
+   "w": "too,",
+   "s": 34.32,
+   "e": 34.88
+  },
+  {
+   "w": "adds",
+   "s": 34.96,
+   "e": 35.2
+  },
+  {
+   "w": "one,",
+   "s": 35.28,
+   "e": 35.76
+  },
+  {
+   "w": "and",
+   "s": 35.8,
+   "e": 35.84
+  },
+  {
+   "w": "prints",
+   "s": 36,
+   "e": 36.24
+  },
+  {
+   "w": "D",
+   "s": 36.4,
+   "e": 36.64
+  },
+  {
+   "w": "with",
+   "s": 36.72,
+   "e": 36.8
+  },
+  {
+   "w": "what",
+   "s": 36.88,
+   "e": 36.96
+  },
+  {
+   "w": "it",
+   "s": 37.04,
+   "e": 37.12
+  },
+  {
+   "w": "got.",
+   "s": 37.2,
+   "e": 37.92
+  },
+  {
+   "w": "Baz",
+   "s": 38,
+   "e": 38.32
+  },
+  {
+   "w": "just",
+   "s": 38.48,
+   "e": 38.64
+  },
+  {
+   "w": "prints",
+   "s": 38.72,
+   "e": 39.04
+  },
+  {
+   "w": "C.",
+   "s": 39.12,
+   "e": 39.68
+  }
+ ]
+}

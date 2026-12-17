@@ -1,0 +1,569 @@
+{
+ "id": "S0202",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "1c1f7da6cb6254f8",
+ "duration": 46.48,
+ "cues": {
+  "chars": 0,
+  "scan": 5.12,
+  "parse": 18.48,
+  "floor": 29.28
+ },
+ "gaps": [],
+ "text": "Here's a running example: a program that evaluates expressions like this one. The job splits in two. Scanning groups characters into tokens: a left parenthesis, a number, minus, a number, a right parenthesis, times, a number, and a semicolon. Parsing uses the structure of the tokens to compute the value. Five hundred twelve minus four hundred eighty-seven is twenty-five, and twenty-five times two is fifty. So the design starts with two procedures: scan, which forms the next token, and expr, which parses and evaluates an expression. That helps. But scan and expr also work on data, the characters and the tokens, and the data is still out in the open.",
+ "script": "Here's a running example: a program that evaluates expressions like this one. The job splits in two. Scanning groups characters into tokens: a left parenthesis, a number, minus, a number, a right parenthesis, times, a number, and a semicolon. Parsing uses the structure of the tokens to compute the value. Five hundred twelve minus four hundred eighty-seven is twenty-five, and twenty-five times two is fifty. So the design starts with two procedures: scan, which forms the next token, and expr, which parses and evaluates an expression. That helps. But scan and expr also work on data, the characters and the tokens, and the data is still out in the open.",
+ "words": [
+  {
+   "w": "Here's",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "a",
+   "s": 0.28,
+   "e": 0.32
+  },
+  {
+   "w": "running",
+   "s": 0.4,
+   "e": 0.64
+  },
+  {
+   "w": "example:",
+   "s": 0.92,
+   "e": 1.28
+  },
+  {
+   "w": "a",
+   "s": 1.76,
+   "e": 1.84
+  },
+  {
+   "w": "program",
+   "s": 1.92,
+   "e": 2.32
+  },
+  {
+   "w": "that",
+   "s": 2.4,
+   "e": 2.48
+  },
+  {
+   "w": "evaluates",
+   "s": 2.64,
+   "e": 3.12
+  },
+  {
+   "w": "expressions",
+   "s": 3.32,
+   "e": 3.76
+  },
+  {
+   "w": "like",
+   "s": 3.84,
+   "e": 4
+  },
+  {
+   "w": "this",
+   "s": 4.08,
+   "e": 4.24
+  },
+  {
+   "w": "one.",
+   "s": 4.32,
+   "e": 4.56
+  },
+  {
+   "w": "The",
+   "s": 5.12,
+   "e": 5.2
+  },
+  {
+   "w": "job",
+   "s": 5.28,
+   "e": 5.52
+  },
+  {
+   "w": "splits",
+   "s": 5.6,
+   "e": 6
+  },
+  {
+   "w": "in",
+   "s": 6.08,
+   "e": 6.16
+  },
+  {
+   "w": "two.",
+   "s": 6.24,
+   "e": 6.64
+  },
+  {
+   "w": "Scanning",
+   "s": 7.28,
+   "e": 7.68
+  },
+  {
+   "w": "groups",
+   "s": 7.84,
+   "e": 8
+  },
+  {
+   "w": "characters",
+   "s": 8.08,
+   "e": 8.56
+  },
+  {
+   "w": "into",
+   "s": 8.64,
+   "e": 8.88
+  },
+  {
+   "w": "tokens:",
+   "s": 8.96,
+   "e": 9.92
+  },
+  {
+   "w": "a",
+   "s": 9.96,
+   "e": 10
+  },
+  {
+   "w": "left",
+   "s": 10.12,
+   "e": 10.24
+  },
+  {
+   "w": "parenthesis,",
+   "s": 10.32,
+   "e": 11.2
+  },
+  {
+   "w": "a",
+   "s": 11.28,
+   "e": 11.32
+  },
+  {
+   "w": "number,",
+   "s": 11.36,
+   "e": 12.08
+  },
+  {
+   "w": "minus,",
+   "s": 12.16,
+   "e": 12.88
+  },
+  {
+   "w": "a",
+   "s": 12.96,
+   "e": 13
+  },
+  {
+   "w": "number,",
+   "s": 13.04,
+   "e": 13.84
+  },
+  {
+   "w": "a",
+   "s": 13.92,
+   "e": 13.96
+  },
+  {
+   "w": "right",
+   "s": 14,
+   "e": 14.24
+  },
+  {
+   "w": "parenthesis,",
+   "s": 14.36,
+   "e": 15.28
+  },
+  {
+   "w": "times,",
+   "s": 15.56,
+   "e": 16.08
+  },
+  {
+   "w": "a",
+   "s": 16.16,
+   "e": 16.2
+  },
+  {
+   "w": "number,",
+   "s": 16.24,
+   "e": 16.88
+  },
+  {
+   "w": "and",
+   "s": 16.96,
+   "e": 17.04
+  },
+  {
+   "w": "a",
+   "s": 17.08,
+   "e": 17.12
+  },
+  {
+   "w": "semicolon.",
+   "s": 17.2,
+   "e": 18.16
+  },
+  {
+   "w": "Parsing",
+   "s": 18.48,
+   "e": 18.96
+  },
+  {
+   "w": "uses",
+   "s": 19.04,
+   "e": 19.36
+  },
+  {
+   "w": "the",
+   "s": 19.44,
+   "e": 19.48
+  },
+  {
+   "w": "structure",
+   "s": 19.52,
+   "e": 19.92
+  },
+  {
+   "w": "of",
+   "s": 20,
+   "e": 20.08
+  },
+  {
+   "w": "the",
+   "s": 20.12,
+   "e": 20.16
+  },
+  {
+   "w": "tokens",
+   "s": 20.24,
+   "e": 20.64
+  },
+  {
+   "w": "to",
+   "s": 20.72,
+   "e": 20.76
+  },
+  {
+   "w": "compute",
+   "s": 20.8,
+   "e": 21.2
+  },
+  {
+   "w": "the",
+   "s": 21.24,
+   "e": 21.28
+  },
+  {
+   "w": "value.",
+   "s": 21.36,
+   "e": 21.84
+  },
+  {
+   "w": "Five",
+   "s": 22.32,
+   "e": 22.48
+  },
+  {
+   "w": "hundred",
+   "s": 22.56,
+   "e": 22.72
+  },
+  {
+   "w": "twelve",
+   "s": 22.88,
+   "e": 23.2
+  },
+  {
+   "w": "minus",
+   "s": 23.36,
+   "e": 23.68
+  },
+  {
+   "w": "four",
+   "s": 23.76,
+   "e": 23.84
+  },
+  {
+   "w": "hundred",
+   "s": 23.92,
+   "e": 24.08
+  },
+  {
+   "w": "eighty-seven",
+   "s": 24.24,
+   "e": 24.8
+  },
+  {
+   "w": "is",
+   "s": 25.04,
+   "e": 25.2
+  },
+  {
+   "w": "twenty-five,",
+   "s": 25.32,
+   "e": 26.32
+  },
+  {
+   "w": "and",
+   "s": 26.4,
+   "e": 26.48
+  },
+  {
+   "w": "twenty-five",
+   "s": 26.6,
+   "e": 27.04
+  },
+  {
+   "w": "times",
+   "s": 27.12,
+   "e": 27.52
+  },
+  {
+   "w": "two",
+   "s": 27.68,
+   "e": 27.84
+  },
+  {
+   "w": "is",
+   "s": 28,
+   "e": 28.16
+  },
+  {
+   "w": "fifty.",
+   "s": 28.2,
+   "e": 29.2
+  },
+  {
+   "w": "So",
+   "s": 29.28,
+   "e": 29.36
+  },
+  {
+   "w": "the",
+   "s": 29.52,
+   "e": 29.56
+  },
+  {
+   "w": "design",
+   "s": 29.6,
+   "e": 30
+  },
+  {
+   "w": "starts",
+   "s": 30.08,
+   "e": 30.4
+  },
+  {
+   "w": "with",
+   "s": 30.48,
+   "e": 30.64
+  },
+  {
+   "w": "two",
+   "s": 30.72,
+   "e": 30.88
+  },
+  {
+   "w": "procedures:",
+   "s": 30.96,
+   "e": 32
+  },
+  {
+   "w": "scan,",
+   "s": 32.08,
+   "e": 32.72
+  },
+  {
+   "w": "which",
+   "s": 32.84,
+   "e": 32.96
+  },
+  {
+   "w": "forms",
+   "s": 33.04,
+   "e": 33.28
+  },
+  {
+   "w": "the",
+   "s": 33.36,
+   "e": 33.4
+  },
+  {
+   "w": "next",
+   "s": 33.44,
+   "e": 33.68
+  },
+  {
+   "w": "token,",
+   "s": 33.76,
+   "e": 34.4
+  },
+  {
+   "w": "and",
+   "s": 34.48,
+   "e": 34.64
+  },
+  {
+   "w": "expr,",
+   "s": 34.8,
+   "e": 35.52
+  },
+  {
+   "w": "which",
+   "s": 35.64,
+   "e": 35.76
+  },
+  {
+   "w": "parses",
+   "s": 35.92,
+   "e": 36.24
+  },
+  {
+   "w": "and",
+   "s": 36.32,
+   "e": 36.4
+  },
+  {
+   "w": "evaluates",
+   "s": 36.48,
+   "e": 37.04
+  },
+  {
+   "w": "an",
+   "s": 37.08,
+   "e": 37.12
+  },
+  {
+   "w": "expression.",
+   "s": 37.4,
+   "e": 37.76
+  },
+  {
+   "w": "That",
+   "s": 38.16,
+   "e": 38.32
+  },
+  {
+   "w": "helps.",
+   "s": 38.48,
+   "e": 38.8
+  },
+  {
+   "w": "But",
+   "s": 39.36,
+   "e": 39.44
+  },
+  {
+   "w": "scan",
+   "s": 39.52,
+   "e": 39.92
+  },
+  {
+   "w": "and",
+   "s": 40,
+   "e": 40.08
+  },
+  {
+   "w": "expr",
+   "s": 40.16,
+   "e": 40.64
+  },
+  {
+   "w": "also",
+   "s": 40.72,
+   "e": 41.04
+  },
+  {
+   "w": "work",
+   "s": 41.2,
+   "e": 41.36
+  },
+  {
+   "w": "on",
+   "s": 41.44,
+   "e": 41.52
+  },
+  {
+   "w": "data,",
+   "s": 41.6,
+   "e": 42.32
+  },
+  {
+   "w": "the",
+   "s": 42.36,
+   "e": 42.4
+  },
+  {
+   "w": "characters",
+   "s": 42.48,
+   "e": 42.96
+  },
+  {
+   "w": "and",
+   "s": 43.04,
+   "e": 43.12
+  },
+  {
+   "w": "the",
+   "s": 43.16,
+   "e": 43.2
+  },
+  {
+   "w": "tokens,",
+   "s": 43.28,
+   "e": 44.16
+  },
+  {
+   "w": "and",
+   "s": 44.24,
+   "e": 44.32
+  },
+  {
+   "w": "the",
+   "s": 44.36,
+   "e": 44.4
+  },
+  {
+   "w": "data",
+   "s": 44.48,
+   "e": 44.8
+  },
+  {
+   "w": "is",
+   "s": 44.96,
+   "e": 45.12
+  },
+  {
+   "w": "still",
+   "s": 45.24,
+   "e": 45.36
+  },
+  {
+   "w": "out",
+   "s": 45.44,
+   "e": 45.52
+  },
+  {
+   "w": "in",
+   "s": 45.6,
+   "e": 45.68
+  },
+  {
+   "w": "the",
+   "s": 45.72,
+   "e": 45.76
+  },
+  {
+   "w": "open.",
+   "s": 45.84,
+   "e": 46.48
+  }
+ ]
+}

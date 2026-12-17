@@ -1,0 +1,691 @@
+{
+ "id": "S0601",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "98847785d7dc8c43",
+ "duration": 51.12,
+ "cues": {
+  "env": 0,
+  "chute": 5.6,
+  "chips": 14.48,
+  "meter": 33.84,
+  "l0": 41.36,
+  "l1": 45.92
+ },
+ "gaps": [],
+ "text": "A digit reader on postal codes that misreads a digit sends the envelope to the wrong city. So if it's unsure, a person should read the code instead. A person is slower and costs more, but is more likely to be right. So add an action: reject, also called doubt. Right answers cost zero, errors cost one, and a reject costs lambda, somewhere between zero and one. The risk of rejecting is lambda, whatever the class. The risk of choosing a class is one minus its posterior. So: choose the most probable class if its posterior is above one minus lambda. Otherwise, reject. If lambda were zero, rejecting would be free, and we'd always reject. If it were one or more, a reject would cost as much as an error, and we'd never reject.",
+ "script": "A digit reader on postal codes that misreads a digit sends the envelope to the wrong city. So if it's unsure, a person should read the code instead. A person is slower and costs more, but is more likely to be right. So add an action: reject, also called doubt. Right answers cost zero, errors cost one, and a reject costs lambda, somewhere between zero and one. The risk of rejecting is lambda, whatever the class. The risk of choosing a class is one minus its posterior. So: choose the most probable class if its posterior is above one minus lambda. Otherwise, reject. If lambda were zero, rejecting would be free, and we'd always reject. If it were one or more, a reject would cost as much as an error, and we'd never reject.",
+ "words": [
+  {
+   "w": "A",
+   "s": 0,
+   "e": 0.08
+  },
+  {
+   "w": "digit",
+   "s": 0.16,
+   "e": 0.448
+  },
+  {
+   "w": "reader",
+   "s": 0.48,
+   "e": 0.76
+  },
+  {
+   "w": "on",
+   "s": 0.8,
+   "e": 0.92
+  },
+  {
+   "w": "postal",
+   "s": 0.96,
+   "e": 1.44
+  },
+  {
+   "w": "codes",
+   "s": 1.52,
+   "e": 1.84
+  },
+  {
+   "w": "that",
+   "s": 1.92,
+   "e": 2.08
+  },
+  {
+   "w": "misreads",
+   "s": 2.16,
+   "e": 2.56
+  },
+  {
+   "w": "a",
+   "s": 2.6,
+   "e": 2.64
+  },
+  {
+   "w": "digit",
+   "s": 2.72,
+   "e": 3.12
+  },
+  {
+   "w": "sends",
+   "s": 3.28,
+   "e": 3.52
+  },
+  {
+   "w": "the",
+   "s": 3.56,
+   "e": 3.6
+  },
+  {
+   "w": "envelope",
+   "s": 3.68,
+   "e": 4.08
+  },
+  {
+   "w": "to",
+   "s": 4.12,
+   "e": 4.16
+  },
+  {
+   "w": "the",
+   "s": 4.24,
+   "e": 4.28
+  },
+  {
+   "w": "wrong",
+   "s": 4.32,
+   "e": 4.56
+  },
+  {
+   "w": "city.",
+   "s": 4.64,
+   "e": 5.32
+  },
+  {
+   "w": "So",
+   "s": 5.6,
+   "e": 5.84
+  },
+  {
+   "w": "if",
+   "s": 6,
+   "e": 6.16
+  },
+  {
+   "w": "it's",
+   "s": 6.2,
+   "e": 6.32
+  },
+  {
+   "w": "unsure,",
+   "s": 6.48,
+   "e": 7.2
+  },
+  {
+   "w": "a",
+   "s": 7.28,
+   "e": 7.36
+  },
+  {
+   "w": "person",
+   "s": 7.52,
+   "e": 7.68
+  },
+  {
+   "w": "should",
+   "s": 7.8,
+   "e": 7.92
+  },
+  {
+   "w": "read",
+   "s": 8,
+   "e": 8.24
+  },
+  {
+   "w": "the",
+   "s": 8.28,
+   "e": 8.32
+  },
+  {
+   "w": "code",
+   "s": 8.4,
+   "e": 8.64
+  },
+  {
+   "w": "instead.",
+   "s": 8.92,
+   "e": 9.48
+  },
+  {
+   "w": "A",
+   "s": 9.76,
+   "e": 9.84
+  },
+  {
+   "w": "person",
+   "s": 9.92,
+   "e": 10.16
+  },
+  {
+   "w": "is",
+   "s": 10.24,
+   "e": 10.32
+  },
+  {
+   "w": "slower",
+   "s": 10.4,
+   "e": 10.8
+  },
+  {
+   "w": "and",
+   "s": 10.96,
+   "e": 11.2
+  },
+  {
+   "w": "costs",
+   "s": 11.28,
+   "e": 11.68
+  },
+  {
+   "w": "more,",
+   "s": 11.8,
+   "e": 12.24
+  },
+  {
+   "w": "but",
+   "s": 12.36,
+   "e": 12.48
+  },
+  {
+   "w": "is",
+   "s": 12.56,
+   "e": 12.72
+  },
+  {
+   "w": "more",
+   "s": 12.8,
+   "e": 12.88
+  },
+  {
+   "w": "likely",
+   "s": 12.96,
+   "e": 13.28
+  },
+  {
+   "w": "to",
+   "s": 13.32,
+   "e": 13.36
+  },
+  {
+   "w": "be",
+   "s": 13.4,
+   "e": 13.44
+  },
+  {
+   "w": "right.",
+   "s": 13.6,
+   "e": 13.92
+  },
+  {
+   "w": "So",
+   "s": 14.48,
+   "e": 14.64
+  },
+  {
+   "w": "add",
+   "s": 14.88,
+   "e": 15.04
+  },
+  {
+   "w": "an",
+   "s": 15.08,
+   "e": 15.12
+  },
+  {
+   "w": "action:",
+   "s": 15.2,
+   "e": 16
+  },
+  {
+   "w": "reject,",
+   "s": 16.28,
+   "e": 16.88
+  },
+  {
+   "w": "also",
+   "s": 16.96,
+   "e": 17.2
+  },
+  {
+   "w": "called",
+   "s": 17.28,
+   "e": 17.6
+  },
+  {
+   "w": "doubt.",
+   "s": 17.84,
+   "e": 18.56
+  },
+  {
+   "w": "Right",
+   "s": 18.88,
+   "e": 19.12
+  },
+  {
+   "w": "answers",
+   "s": 19.2,
+   "e": 19.52
+  },
+  {
+   "w": "cost",
+   "s": 19.6,
+   "e": 19.92
+  },
+  {
+   "w": "zero,",
+   "s": 20,
+   "e": 20.8
+  },
+  {
+   "w": "errors",
+   "s": 21,
+   "e": 21.2
+  },
+  {
+   "w": "cost",
+   "s": 21.28,
+   "e": 21.52
+  },
+  {
+   "w": "one,",
+   "s": 21.6,
+   "e": 22.24
+  },
+  {
+   "w": "and",
+   "s": 22.32,
+   "e": 22.4
+  },
+  {
+   "w": "a",
+   "s": 22.44,
+   "e": 22.48
+  },
+  {
+   "w": "reject",
+   "s": 22.56,
+   "e": 23.04
+  },
+  {
+   "w": "costs",
+   "s": 23.12,
+   "e": 23.52
+  },
+  {
+   "w": "lambda,",
+   "s": 23.6,
+   "e": 24.24
+  },
+  {
+   "w": "somewhere",
+   "s": 24.4,
+   "e": 24.72
+  },
+  {
+   "w": "between",
+   "s": 24.96,
+   "e": 25.2
+  },
+  {
+   "w": "zero",
+   "s": 25.28,
+   "e": 25.52
+  },
+  {
+   "w": "and",
+   "s": 25.6,
+   "e": 25.76
+  },
+  {
+   "w": "one.",
+   "s": 25.88,
+   "e": 26.08
+  },
+  {
+   "w": "The",
+   "s": 26.56,
+   "e": 26.64
+  },
+  {
+   "w": "risk",
+   "s": 26.72,
+   "e": 26.96
+  },
+  {
+   "w": "of",
+   "s": 27,
+   "e": 27.04
+  },
+  {
+   "w": "rejecting",
+   "s": 27.28,
+   "e": 27.68
+  },
+  {
+   "w": "is",
+   "s": 27.76,
+   "e": 27.92
+  },
+  {
+   "w": "lambda,",
+   "s": 28,
+   "e": 28.56
+  },
+  {
+   "w": "whatever",
+   "s": 28.72,
+   "e": 28.88
+  },
+  {
+   "w": "the",
+   "s": 28.92,
+   "e": 28.96
+  },
+  {
+   "w": "class.",
+   "s": 29.04,
+   "e": 29.72
+  },
+  {
+   "w": "The",
+   "s": 29.92,
+   "e": 30
+  },
+  {
+   "w": "risk",
+   "s": 30.12,
+   "e": 30.24
+  },
+  {
+   "w": "of",
+   "s": 30.32,
+   "e": 30.4
+  },
+  {
+   "w": "choosing",
+   "s": 30.48,
+   "e": 30.8
+  },
+  {
+   "w": "a",
+   "s": 30.84,
+   "e": 30.88
+  },
+  {
+   "w": "class",
+   "s": 30.96,
+   "e": 31.28
+  },
+  {
+   "w": "is",
+   "s": 31.44,
+   "e": 31.6
+  },
+  {
+   "w": "one",
+   "s": 31.68,
+   "e": 31.92
+  },
+  {
+   "w": "minus",
+   "s": 32,
+   "e": 32.32
+  },
+  {
+   "w": "its",
+   "s": 32.4,
+   "e": 32.48
+  },
+  {
+   "w": "posterior.",
+   "s": 32.64,
+   "e": 33.52
+  },
+  {
+   "w": "So:",
+   "s": 33.84,
+   "e": 34.36
+  },
+  {
+   "w": "choose",
+   "s": 34.64,
+   "e": 34.88
+  },
+  {
+   "w": "the",
+   "s": 34.96,
+   "e": 35
+  },
+  {
+   "w": "most",
+   "s": 35.04,
+   "e": 35.2
+  },
+  {
+   "w": "probable",
+   "s": 35.36,
+   "e": 35.68
+  },
+  {
+   "w": "class",
+   "s": 35.76,
+   "e": 36.16
+  },
+  {
+   "w": "if",
+   "s": 36.24,
+   "e": 36.32
+  },
+  {
+   "w": "its",
+   "s": 36.4,
+   "e": 36.48
+  },
+  {
+   "w": "posterior",
+   "s": 36.56,
+   "e": 37.2
+  },
+  {
+   "w": "is",
+   "s": 37.28,
+   "e": 37.36
+  },
+  {
+   "w": "above",
+   "s": 37.44,
+   "e": 37.84
+  },
+  {
+   "w": "one",
+   "s": 38,
+   "e": 38.16
+  },
+  {
+   "w": "minus",
+   "s": 38.24,
+   "e": 38.48
+  },
+  {
+   "w": "lambda.",
+   "s": 38.56,
+   "e": 39.04
+  },
+  {
+   "w": "Otherwise,",
+   "s": 39.44,
+   "e": 40.04
+  },
+  {
+   "w": "reject.",
+   "s": 40.16,
+   "e": 40.72
+  },
+  {
+   "w": "If",
+   "s": 41.36,
+   "e": 41.52
+  },
+  {
+   "w": "lambda",
+   "s": 41.68,
+   "e": 41.84
+  },
+  {
+   "w": "were",
+   "s": 41.92,
+   "e": 42
+  },
+  {
+   "w": "zero,",
+   "s": 42.08,
+   "e": 42.72
+  },
+  {
+   "w": "rejecting",
+   "s": 42.92,
+   "e": 43.28
+  },
+  {
+   "w": "would",
+   "s": 43.36,
+   "e": 43.44
+  },
+  {
+   "w": "be",
+   "s": 43.48,
+   "e": 43.52
+  },
+  {
+   "w": "free,",
+   "s": 43.68,
+   "e": 44.16
+  },
+  {
+   "w": "and",
+   "s": 44.24,
+   "e": 44.32
+  },
+  {
+   "w": "we'd",
+   "s": 44.36,
+   "e": 44.56
+  },
+  {
+   "w": "always",
+   "s": 44.76,
+   "e": 44.96
+  },
+  {
+   "w": "reject.",
+   "s": 45.2,
+   "e": 45.68
+  },
+  {
+   "w": "If",
+   "s": 45.92,
+   "e": 46
+  },
+  {
+   "w": "it",
+   "s": 46.08,
+   "e": 46.16
+  },
+  {
+   "w": "were",
+   "s": 46.24,
+   "e": 46.32
+  },
+  {
+   "w": "one",
+   "s": 46.4,
+   "e": 46.56
+  },
+  {
+   "w": "or",
+   "s": 46.6,
+   "e": 46.64
+  },
+  {
+   "w": "more,",
+   "s": 46.8,
+   "e": 47.36
+  },
+  {
+   "w": "a",
+   "s": 47.44,
+   "e": 47.52
+  },
+  {
+   "w": "reject",
+   "s": 47.72,
+   "e": 47.92
+  },
+  {
+   "w": "would",
+   "s": 48,
+   "e": 48.16
+  },
+  {
+   "w": "cost",
+   "s": 48.28,
+   "e": 48.4
+  },
+  {
+   "w": "as",
+   "s": 48.48,
+   "e": 48.56
+  },
+  {
+   "w": "much",
+   "s": 48.64,
+   "e": 48.8
+  },
+  {
+   "w": "as",
+   "s": 48.88,
+   "e": 48.96
+  },
+  {
+   "w": "an",
+   "s": 49.04,
+   "e": 49.12
+  },
+  {
+   "w": "error,",
+   "s": 49.2,
+   "e": 49.68
+  },
+  {
+   "w": "and",
+   "s": 49.76,
+   "e": 49.84
+  },
+  {
+   "w": "we'd",
+   "s": 49.88,
+   "e": 50.08
+  },
+  {
+   "w": "never",
+   "s": 50.16,
+   "e": 50.32
+  },
+  {
+   "w": "reject.",
+   "s": 50.4,
+   "e": 51.12
+  }
+ ]
+}

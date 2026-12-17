@@ -1,0 +1,381 @@
+{
+ "id": "S0904",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "ecb14144a6b3e0b2",
+ "duration": 32.08,
+ "cues": {
+  "a": 2.08,
+  "t": 5.68,
+  "k": 9.067,
+  "pv": 13.467,
+  "stub": 16.16,
+  "sb": 20.48,
+  "bx": 21.92,
+  "br": 23,
+  "un": 25.36,
+  "rs": 27.72,
+  "ra": 30.8
+ },
+ "gaps": [],
+ "text": "A preemption, step by step. Job A, low priority, is executing. The timer fires: B's Release is due. The kernel marks B pending, and charges A's Budget so far. It pends B's vector. The dispatch stub saves A's registers and loads B's memory view, then starts B. B executes, and returns, which ends the Job. The kernel unwinds B's level. The stub restores A's registers and memory view, and A resumes.",
+ "script": "A preemption, step by step. Job A, low priority, is executing. The timer fires: B's Release is due. The kernel marks B pending, and charges A's Budget so far. It pends B's vector. The dispatch stub saves A's registers and loads B's memory view, then starts B. B executes, and returns, which ends the Job. The kernel unwinds B's level. The stub restores A's registers and memory view, and A resumes.",
+ "words": [
+  {
+   "w": "A",
+   "s": 0,
+   "e": 0.08
+  },
+  {
+   "w": "preemption,",
+   "s": 0.16,
+   "e": 0.88
+  },
+  {
+   "w": "step",
+   "s": 1.2,
+   "e": 1.28
+  },
+  {
+   "w": "by",
+   "s": 1.28,
+   "e": 1.28
+  },
+  {
+   "w": "step.",
+   "s": 1.28,
+   "e": 2
+  },
+  {
+   "w": "Job",
+   "s": 2.08,
+   "e": 2.32
+  },
+  {
+   "w": "A,",
+   "s": 2.88,
+   "e": 3.04
+  },
+  {
+   "w": "low",
+   "s": 3.12,
+   "e": 3.6
+  },
+  {
+   "w": "priority,",
+   "s": 3.92,
+   "e": 4.51
+  },
+  {
+   "w": "is",
+   "s": 4.58,
+   "e": 4.72
+  },
+  {
+   "w": "executing.",
+   "s": 4.96,
+   "e": 5.6
+  },
+  {
+   "w": "The",
+   "s": 5.68,
+   "e": 6.08
+  },
+  {
+   "w": "timer",
+   "s": 6.32,
+   "e": 6.464
+  },
+  {
+   "w": "fires:",
+   "s": 6.528,
+   "e": 7.072
+  },
+  {
+   "w": "B's",
+   "s": 7.168,
+   "e": 7.76
+  },
+  {
+   "w": "Release",
+   "s": 7.84,
+   "e": 8.411
+  },
+  {
+   "w": "is",
+   "s": 8.469,
+   "e": 8.583
+  },
+  {
+   "w": "due.",
+   "s": 8.64,
+   "e": 8.96
+  },
+  {
+   "w": "The",
+   "s": 9.067,
+   "e": 9.52
+  },
+  {
+   "w": "kernel",
+   "s": 9.76,
+   "e": 10.027
+  },
+  {
+   "w": "marks",
+   "s": 10.08,
+   "e": 10.384
+  },
+  {
+   "w": "B",
+   "s": 10.448,
+   "e": 10.512
+  },
+  {
+   "w": "pending,",
+   "s": 10.576,
+   "e": 11.314
+  },
+  {
+   "w": "and",
+   "s": 11.383,
+   "e": 11.68
+  },
+  {
+   "w": "charges",
+   "s": 11.76,
+   "e": 12.091
+  },
+  {
+   "w": "A's",
+   "s": 12.149,
+   "e": 12.32
+  },
+  {
+   "w": "Budget",
+   "s": 12.4,
+   "e": 12.827
+  },
+  {
+   "w": "so",
+   "s": 12.88,
+   "e": 12.987
+  },
+  {
+   "w": "far.",
+   "s": 13.04,
+   "e": 13.36
+  },
+  {
+   "w": "It",
+   "s": 13.467,
+   "e": 13.68
+  },
+  {
+   "w": "pends",
+   "s": 13.76,
+   "e": 14.48
+  },
+  {
+   "w": "B's",
+   "s": 14.56,
+   "e": 14.8
+  },
+  {
+   "w": "vector.",
+   "s": 14.88,
+   "e": 15.92
+  },
+  {
+   "w": "The",
+   "s": 16.16,
+   "e": 16.24
+  },
+  {
+   "w": "dispatch",
+   "s": 16.32,
+   "e": 16.72
+  },
+  {
+   "w": "stub",
+   "s": 16.8,
+   "e": 17.12
+  },
+  {
+   "w": "saves",
+   "s": 17.2,
+   "e": 17.6
+  },
+  {
+   "w": "A's",
+   "s": 17.68,
+   "e": 17.92
+  },
+  {
+   "w": "registers",
+   "s": 18.24,
+   "e": 18.56
+  },
+  {
+   "w": "and",
+   "s": 18.64,
+   "e": 18.8
+  },
+  {
+   "w": "loads",
+   "s": 18.96,
+   "e": 19.12
+  },
+  {
+   "w": "B's",
+   "s": 19.2,
+   "e": 19.52
+  },
+  {
+   "w": "memory",
+   "s": 19.68,
+   "e": 19.84
+  },
+  {
+   "w": "view,",
+   "s": 19.92,
+   "e": 20.4
+  },
+  {
+   "w": "then",
+   "s": 20.48,
+   "e": 20.64
+  },
+  {
+   "w": "starts",
+   "s": 20.72,
+   "e": 21.04
+  },
+  {
+   "w": "B.",
+   "s": 21.12,
+   "e": 21.44
+  },
+  {
+   "w": "B",
+   "s": 21.92,
+   "e": 22.16
+  },
+  {
+   "w": "executes,",
+   "s": 22.24,
+   "e": 22.96
+  },
+  {
+   "w": "and",
+   "s": 23,
+   "e": 23.04
+  },
+  {
+   "w": "returns,",
+   "s": 23.12,
+   "e": 23.84
+  },
+  {
+   "w": "which",
+   "s": 23.96,
+   "e": 24.08
+  },
+  {
+   "w": "ends",
+   "s": 24.2,
+   "e": 24.32
+  },
+  {
+   "w": "the",
+   "s": 24.4,
+   "e": 24.48
+  },
+  {
+   "w": "Job.",
+   "s": 24.56,
+   "e": 25.28
+  },
+  {
+   "w": "The",
+   "s": 25.36,
+   "e": 25.44
+  },
+  {
+   "w": "kernel",
+   "s": 25.64,
+   "e": 25.84
+  },
+  {
+   "w": "unwinds",
+   "s": 25.92,
+   "e": 26.48
+  },
+  {
+   "w": "B's",
+   "s": 26.56,
+   "e": 26.88
+  },
+  {
+   "w": "level.",
+   "s": 26.96,
+   "e": 27.68
+  },
+  {
+   "w": "The",
+   "s": 27.72,
+   "e": 27.76
+  },
+  {
+   "w": "stub",
+   "s": 27.84,
+   "e": 28.16
+  },
+  {
+   "w": "restores",
+   "s": 28.24,
+   "e": 28.72
+  },
+  {
+   "w": "A's",
+   "s": 28.8,
+   "e": 29.04
+  },
+  {
+   "w": "registers",
+   "s": 29.12,
+   "e": 29.68
+  },
+  {
+   "w": "and",
+   "s": 29.76,
+   "e": 29.84
+  },
+  {
+   "w": "memory",
+   "s": 30,
+   "e": 30.16
+  },
+  {
+   "w": "view,",
+   "s": 30.24,
+   "e": 30.72
+  },
+  {
+   "w": "and",
+   "s": 30.8,
+   "e": 30.88
+  },
+  {
+   "w": "A",
+   "s": 30.96,
+   "e": 31.12
+  },
+  {
+   "w": "resumes.",
+   "s": 31.2,
+   "e": 32.08
+  }
+ ]
+}

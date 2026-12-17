@@ -1,0 +1,466 @@
+{
+ "id": "S0301",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "20b54e5647525452",
+ "duration": 35.92,
+ "cues": {
+  "init": 2.08,
+  "spawn": 3.52,
+  "foo": 5.28,
+  "ret": 15.04,
+  "zero": 26.88,
+  "unused": 34.88
+ },
+ "gaps": [],
+ "text": "Here's the smallest spawn. Init prints init, then spawns foo. Foo prints foo, and ends the run. The spawn inside init can't start foo straight away, because interrupts are still off. The request simply waits until init returns. Then foo runs, and the output is init, then foo. One detail the listing doesn't show: foo gives no priority, and a software task without one gets priority zero. So here foo runs in the program's main thread, once init is done, and the dispatcher on its list is never used.",
+ "script": "Here's the smallest spawn. Init prints init, then spawns foo. Foo prints foo, and ends the run. The spawn inside init can't start foo straight away, because interrupts are still off. The request simply waits until init returns. Then foo runs, and the output is init, then foo. One detail the listing doesn't show: foo gives no priority, and a software task without one gets priority zero. So here foo runs in the program's main thread, once init is done, and the dispatcher on its list is never used.",
+ "words": [
+  {
+   "w": "Here's",
+   "s": 0,
+   "e": 0.32
+  },
+  {
+   "w": "the",
+   "s": 0.36,
+   "e": 0.4
+  },
+  {
+   "w": "smallest",
+   "s": 0.48,
+   "e": 0.96
+  },
+  {
+   "w": "spawn.",
+   "s": 1.04,
+   "e": 1.6
+  },
+  {
+   "w": "Init",
+   "s": 2.08,
+   "e": 2.4
+  },
+  {
+   "w": "prints",
+   "s": 2.48,
+   "e": 2.8
+  },
+  {
+   "w": "init,",
+   "s": 2.88,
+   "e": 3.44
+  },
+  {
+   "w": "then",
+   "s": 3.52,
+   "e": 3.68
+  },
+  {
+   "w": "spawns",
+   "s": 3.76,
+   "e": 4.24
+  },
+  {
+   "w": "foo.",
+   "s": 4.32,
+   "e": 4.72
+  },
+  {
+   "w": "Foo",
+   "s": 5.28,
+   "e": 5.52
+  },
+  {
+   "w": "prints",
+   "s": 5.6,
+   "e": 5.92
+  },
+  {
+   "w": "foo,",
+   "s": 6,
+   "e": 6.48
+  },
+  {
+   "w": "and",
+   "s": 6.56,
+   "e": 6.64
+  },
+  {
+   "w": "ends",
+   "s": 6.72,
+   "e": 6.96
+  },
+  {
+   "w": "the",
+   "s": 7,
+   "e": 7.04
+  },
+  {
+   "w": "run.",
+   "s": 7.12,
+   "e": 7.52
+  },
+  {
+   "w": "The",
+   "s": 8,
+   "e": 8.08
+  },
+  {
+   "w": "spawn",
+   "s": 8.28,
+   "e": 8.48
+  },
+  {
+   "w": "inside",
+   "s": 8.72,
+   "e": 8.96
+  },
+  {
+   "w": "init",
+   "s": 9.04,
+   "e": 9.36
+  },
+  {
+   "w": "can't",
+   "s": 9.44,
+   "e": 9.68
+  },
+  {
+   "w": "start",
+   "s": 9.76,
+   "e": 10.08
+  },
+  {
+   "w": "foo",
+   "s": 10.16,
+   "e": 10.4
+  },
+  {
+   "w": "straight",
+   "s": 10.56,
+   "e": 10.72
+  },
+  {
+   "w": "away,",
+   "s": 10.92,
+   "e": 11.2
+  },
+  {
+   "w": "because",
+   "s": 11.36,
+   "e": 11.6
+  },
+  {
+   "w": "interrupts",
+   "s": 11.68,
+   "e": 12.24
+  },
+  {
+   "w": "are",
+   "s": 12.28,
+   "e": 12.32
+  },
+  {
+   "w": "still",
+   "s": 12.4,
+   "e": 12.56
+  },
+  {
+   "w": "off.",
+   "s": 12.64,
+   "e": 13.2
+  },
+  {
+   "w": "The",
+   "s": 13.44,
+   "e": 13.52
+  },
+  {
+   "w": "request",
+   "s": 13.8,
+   "e": 14.08
+  },
+  {
+   "w": "simply",
+   "s": 14.16,
+   "e": 14.4
+  },
+  {
+   "w": "waits",
+   "s": 14.48,
+   "e": 14.88
+  },
+  {
+   "w": "until",
+   "s": 15.04,
+   "e": 15.2
+  },
+  {
+   "w": "init",
+   "s": 15.28,
+   "e": 15.52
+  },
+  {
+   "w": "returns.",
+   "s": 15.84,
+   "e": 16.24
+  },
+  {
+   "w": "Then",
+   "s": 16.72,
+   "e": 16.96
+  },
+  {
+   "w": "foo",
+   "s": 17.12,
+   "e": 17.36
+  },
+  {
+   "w": "runs,",
+   "s": 17.44,
+   "e": 18
+  },
+  {
+   "w": "and",
+   "s": 18.04,
+   "e": 18.08
+  },
+  {
+   "w": "the",
+   "s": 18.16,
+   "e": 18.24
+  },
+  {
+   "w": "output",
+   "s": 18.32,
+   "e": 18.72
+  },
+  {
+   "w": "is",
+   "s": 18.8,
+   "e": 18.96
+  },
+  {
+   "w": "init,",
+   "s": 19.04,
+   "e": 19.6
+  },
+  {
+   "w": "then",
+   "s": 19.72,
+   "e": 19.84
+  },
+  {
+   "w": "foo.",
+   "s": 19.92,
+   "e": 20.32
+  },
+  {
+   "w": "One",
+   "s": 20.88,
+   "e": 21.04
+  },
+  {
+   "w": "detail",
+   "s": 21.24,
+   "e": 21.44
+  },
+  {
+   "w": "the",
+   "s": 21.48,
+   "e": 21.52
+  },
+  {
+   "w": "listing",
+   "s": 21.6,
+   "e": 21.92
+  },
+  {
+   "w": "doesn't",
+   "s": 22,
+   "e": 22.32
+  },
+  {
+   "w": "show:",
+   "s": 22.4,
+   "e": 23.12
+  },
+  {
+   "w": "foo",
+   "s": 23.28,
+   "e": 23.52
+  },
+  {
+   "w": "gives",
+   "s": 23.6,
+   "e": 23.84
+  },
+  {
+   "w": "no",
+   "s": 23.92,
+   "e": 24.08
+  },
+  {
+   "w": "priority,",
+   "s": 24.24,
+   "e": 25.12
+  },
+  {
+   "w": "and",
+   "s": 25.16,
+   "e": 25.2
+  },
+  {
+   "w": "a",
+   "s": 25.28,
+   "e": 25.32
+  },
+  {
+   "w": "software",
+   "s": 25.36,
+   "e": 25.76
+  },
+  {
+   "w": "task",
+   "s": 25.84,
+   "e": 26.16
+  },
+  {
+   "w": "without",
+   "s": 26.32,
+   "e": 26.48
+  },
+  {
+   "w": "one",
+   "s": 26.56,
+   "e": 26.8
+  },
+  {
+   "w": "gets",
+   "s": 26.88,
+   "e": 27.04
+  },
+  {
+   "w": "priority",
+   "s": 27.12,
+   "e": 27.68
+  },
+  {
+   "w": "zero.",
+   "s": 27.76,
+   "e": 28.24
+  },
+  {
+   "w": "So",
+   "s": 28.8,
+   "e": 28.88
+  },
+  {
+   "w": "here",
+   "s": 28.96,
+   "e": 29.28
+  },
+  {
+   "w": "foo",
+   "s": 29.44,
+   "e": 29.68
+  },
+  {
+   "w": "runs",
+   "s": 29.76,
+   "e": 30
+  },
+  {
+   "w": "in",
+   "s": 30.04,
+   "e": 30.08
+  },
+  {
+   "w": "the",
+   "s": 30.12,
+   "e": 30.16
+  },
+  {
+   "w": "program's",
+   "s": 30.24,
+   "e": 30.8
+  },
+  {
+   "w": "main",
+   "s": 30.92,
+   "e": 31.04
+  },
+  {
+   "w": "thread,",
+   "s": 31.2,
+   "e": 31.76
+  },
+  {
+   "w": "once",
+   "s": 31.84,
+   "e": 32
+  },
+  {
+   "w": "init",
+   "s": 32.08,
+   "e": 32.32
+  },
+  {
+   "w": "is",
+   "s": 32.4,
+   "e": 32.48
+  },
+  {
+   "w": "done,",
+   "s": 32.56,
+   "e": 33.2
+  },
+  {
+   "w": "and",
+   "s": 33.24,
+   "e": 33.28
+  },
+  {
+   "w": "the",
+   "s": 33.32,
+   "e": 33.36
+  },
+  {
+   "w": "dispatcher",
+   "s": 33.44,
+   "e": 33.92
+  },
+  {
+   "w": "on",
+   "s": 33.96,
+   "e": 34
+  },
+  {
+   "w": "its",
+   "s": 34.08,
+   "e": 34.24
+  },
+  {
+   "w": "list",
+   "s": 34.4,
+   "e": 34.56
+  },
+  {
+   "w": "is",
+   "s": 34.64,
+   "e": 34.8
+  },
+  {
+   "w": "never",
+   "s": 34.88,
+   "e": 35.12
+  },
+  {
+   "w": "used.",
+   "s": 35.28,
+   "e": 35.92
+  }
+ ]
+}

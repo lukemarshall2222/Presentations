@@ -1,0 +1,2 @@
+# F08 · W: (a), one neighbour swap at a time
+Here's three two four one, with an arc for each out-of-order pair. {s1} Swap two neighbours. That changes the order of just one pair, so the count goes up or down by exactly one. {s2} In the product of differences, it flips the sign of exactly one factor, and the others only trade places. So the signature flips too. {s3} Now sort the permutation, one neighbour swap at a time. Each swap removes one arc and flips the sign, and the sorted list has signature plus one. {s4} So the signature is minus one, to the power of the count.

@@ -1,0 +1,548 @@
+{
+ "id": "S0403",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "f40ae8c107489461",
+ "duration": 39.36,
+ "cues": {
+  "t0": 0,
+  "same": 5.52,
+  "hw": 18.44,
+  "pf": 23.36,
+  "pb": 25.6,
+  "f1": 32.24,
+  "bar": 35.6,
+  "b2": 38
+ },
+ "gaps": [],
+ "text": "There's one more way to skip the lock. If every task that uses a shared resource runs at the same priority, none of them can interrupt another, so a lock would guard against nothing. Mark the field lock free, and those tasks use it directly. In this example, foo and bar are hardware tasks on two interrupts, both at the default priority of one. Init pends foo's interrupt. Foo pends bar's, but bar is at the same level, so it has to wait. Foo adds one and prints foo equals one. Only when foo returns does bar run, add one, and print bar equals two.",
+ "script": "There's one more way to skip the lock. If every task that uses a shared resource runs at the same priority, none of them can interrupt another, so a lock would guard against nothing. Mark the field lock free, and those tasks use it directly. In this example, foo and bar are hardware tasks on two interrupts, both at the default priority of one. Init pends foo's interrupt. Foo pends bar's, but bar is at the same level, so it has to wait. Foo adds one and prints foo equals one. Only when foo returns does bar run, add one, and print bar equals two.",
+ "words": [
+  {
+   "w": "There's",
+   "s": 0,
+   "e": 0.32
+  },
+  {
+   "w": "one",
+   "s": 0.4,
+   "e": 0.48
+  },
+  {
+   "w": "more",
+   "s": 0.64,
+   "e": 0.8
+  },
+  {
+   "w": "way",
+   "s": 0.88,
+   "e": 1.12
+  },
+  {
+   "w": "to",
+   "s": 1.2,
+   "e": 1.24
+  },
+  {
+   "w": "skip",
+   "s": 1.28,
+   "e": 1.52
+  },
+  {
+   "w": "the",
+   "s": 1.6,
+   "e": 1.64
+  },
+  {
+   "w": "lock.",
+   "s": 1.68,
+   "e": 2.08
+  },
+  {
+   "w": "If",
+   "s": 2.64,
+   "e": 2.8
+  },
+  {
+   "w": "every",
+   "s": 2.88,
+   "e": 3.12
+  },
+  {
+   "w": "task",
+   "s": 3.32,
+   "e": 3.52
+  },
+  {
+   "w": "that",
+   "s": 3.6,
+   "e": 3.68
+  },
+  {
+   "w": "uses",
+   "s": 3.76,
+   "e": 4
+  },
+  {
+   "w": "a",
+   "s": 4.08,
+   "e": 4.16
+  },
+  {
+   "w": "shared",
+   "s": 4.24,
+   "e": 4.48
+  },
+  {
+   "w": "resource",
+   "s": 4.56,
+   "e": 5.04
+  },
+  {
+   "w": "runs",
+   "s": 5.12,
+   "e": 5.36
+  },
+  {
+   "w": "at",
+   "s": 5.4,
+   "e": 5.44
+  },
+  {
+   "w": "the",
+   "s": 5.52,
+   "e": 5.6
+  },
+  {
+   "w": "same",
+   "s": 5.68,
+   "e": 5.92
+  },
+  {
+   "w": "priority,",
+   "s": 6,
+   "e": 6.96
+  },
+  {
+   "w": "none",
+   "s": 7.04,
+   "e": 7.2
+  },
+  {
+   "w": "of",
+   "s": 7.28,
+   "e": 7.36
+  },
+  {
+   "w": "them",
+   "s": 7.44,
+   "e": 7.52
+  },
+  {
+   "w": "can",
+   "s": 7.6,
+   "e": 7.76
+  },
+  {
+   "w": "interrupt",
+   "s": 7.96,
+   "e": 8.16
+  },
+  {
+   "w": "another,",
+   "s": 8.24,
+   "e": 9.04
+  },
+  {
+   "w": "so",
+   "s": 9.12,
+   "e": 9.2
+  },
+  {
+   "w": "a",
+   "s": 9.24,
+   "e": 9.28
+  },
+  {
+   "w": "lock",
+   "s": 9.36,
+   "e": 9.68
+  },
+  {
+   "w": "would",
+   "s": 9.76,
+   "e": 9.84
+  },
+  {
+   "w": "guard",
+   "s": 9.92,
+   "e": 10.08
+  },
+  {
+   "w": "against",
+   "s": 10.16,
+   "e": 10.48
+  },
+  {
+   "w": "nothing.",
+   "s": 10.56,
+   "e": 11.28
+  },
+  {
+   "w": "Mark",
+   "s": 11.6,
+   "e": 11.84
+  },
+  {
+   "w": "the",
+   "s": 11.92,
+   "e": 12
+  },
+  {
+   "w": "field",
+   "s": 12.08,
+   "e": 12.32
+  },
+  {
+   "w": "lock",
+   "s": 12.4,
+   "e": 12.64
+  },
+  {
+   "w": "free,",
+   "s": 12.72,
+   "e": 13.28
+  },
+  {
+   "w": "and",
+   "s": 13.36,
+   "e": 13.44
+  },
+  {
+   "w": "those",
+   "s": 13.52,
+   "e": 13.68
+  },
+  {
+   "w": "tasks",
+   "s": 13.76,
+   "e": 14.24
+  },
+  {
+   "w": "use",
+   "s": 14.32,
+   "e": 14.4
+  },
+  {
+   "w": "it",
+   "s": 14.48,
+   "e": 14.56
+  },
+  {
+   "w": "directly.",
+   "s": 14.76,
+   "e": 15.2
+  },
+  {
+   "w": "In",
+   "s": 15.84,
+   "e": 15.92
+  },
+  {
+   "w": "this",
+   "s": 16,
+   "e": 16.08
+  },
+  {
+   "w": "example,",
+   "s": 16.16,
+   "e": 16.96
+  },
+  {
+   "w": "foo",
+   "s": 17.04,
+   "e": 17.36
+  },
+  {
+   "w": "and",
+   "s": 17.44,
+   "e": 17.52
+  },
+  {
+   "w": "bar",
+   "s": 17.6,
+   "e": 18
+  },
+  {
+   "w": "are",
+   "s": 18.08,
+   "e": 18.24
+  },
+  {
+   "w": "hardware",
+   "s": 18.44,
+   "e": 18.64
+  },
+  {
+   "w": "tasks",
+   "s": 18.72,
+   "e": 19.2
+  },
+  {
+   "w": "on",
+   "s": 19.32,
+   "e": 19.44
+  },
+  {
+   "w": "two",
+   "s": 19.52,
+   "e": 19.6
+  },
+  {
+   "w": "interrupts,",
+   "s": 19.68,
+   "e": 20.56
+  },
+  {
+   "w": "both",
+   "s": 20.68,
+   "e": 20.8
+  },
+  {
+   "w": "at",
+   "s": 20.88,
+   "e": 20.96
+  },
+  {
+   "w": "the",
+   "s": 21.04,
+   "e": 21.08
+  },
+  {
+   "w": "default",
+   "s": 21.12,
+   "e": 21.44
+  },
+  {
+   "w": "priority",
+   "s": 21.52,
+   "e": 22.08
+  },
+  {
+   "w": "of",
+   "s": 22.16,
+   "e": 22.24
+  },
+  {
+   "w": "one.",
+   "s": 22.4,
+   "e": 22.72
+  },
+  {
+   "w": "Init",
+   "s": 23.36,
+   "e": 23.76
+  },
+  {
+   "w": "pends",
+   "s": 23.84,
+   "e": 24.16
+  },
+  {
+   "w": "foo's",
+   "s": 24.24,
+   "e": 24.56
+  },
+  {
+   "w": "interrupt.",
+   "s": 24.84,
+   "e": 25.36
+  },
+  {
+   "w": "Foo",
+   "s": 25.6,
+   "e": 25.92
+  },
+  {
+   "w": "pends",
+   "s": 26,
+   "e": 26.32
+  },
+  {
+   "w": "bar's,",
+   "s": 26.4,
+   "e": 27.12
+  },
+  {
+   "w": "but",
+   "s": 27.2,
+   "e": 27.28
+  },
+  {
+   "w": "bar",
+   "s": 27.36,
+   "e": 27.6
+  },
+  {
+   "w": "is",
+   "s": 27.68,
+   "e": 27.76
+  },
+  {
+   "w": "at",
+   "s": 27.8,
+   "e": 27.84
+  },
+  {
+   "w": "the",
+   "s": 27.92,
+   "e": 28
+  },
+  {
+   "w": "same",
+   "s": 28.12,
+   "e": 28.24
+  },
+  {
+   "w": "level,",
+   "s": 28.32,
+   "e": 28.72
+  },
+  {
+   "w": "so",
+   "s": 28.8,
+   "e": 28.88
+  },
+  {
+   "w": "it",
+   "s": 28.96,
+   "e": 29.04
+  },
+  {
+   "w": "has",
+   "s": 29.12,
+   "e": 29.2
+  },
+  {
+   "w": "to",
+   "s": 29.28,
+   "e": 29.36
+  },
+  {
+   "w": "wait.",
+   "s": 29.44,
+   "e": 29.76
+  },
+  {
+   "w": "Foo",
+   "s": 30.32,
+   "e": 30.64
+  },
+  {
+   "w": "adds",
+   "s": 30.72,
+   "e": 30.96
+  },
+  {
+   "w": "one",
+   "s": 31.04,
+   "e": 31.36
+  },
+  {
+   "w": "and",
+   "s": 31.52,
+   "e": 31.6
+  },
+  {
+   "w": "prints",
+   "s": 31.68,
+   "e": 32
+  },
+  {
+   "w": "foo",
+   "s": 32.24,
+   "e": 32.48
+  },
+  {
+   "w": "equals",
+   "s": 32.64,
+   "e": 32.96
+  },
+  {
+   "w": "one.",
+   "s": 33.12,
+   "e": 33.64
+  },
+  {
+   "w": "Only",
+   "s": 33.92,
+   "e": 34.16
+  },
+  {
+   "w": "when",
+   "s": 34.24,
+   "e": 34.32
+  },
+  {
+   "w": "foo",
+   "s": 34.48,
+   "e": 34.64
+  },
+  {
+   "w": "returns",
+   "s": 34.96,
+   "e": 35.28
+  },
+  {
+   "w": "does",
+   "s": 35.36,
+   "e": 35.52
+  },
+  {
+   "w": "bar",
+   "s": 35.6,
+   "e": 35.84
+  },
+  {
+   "w": "run,",
+   "s": 35.92,
+   "e": 36.48
+  },
+  {
+   "w": "add",
+   "s": 36.6,
+   "e": 36.72
+  },
+  {
+   "w": "one,",
+   "s": 36.8,
+   "e": 37.28
+  },
+  {
+   "w": "and",
+   "s": 37.36,
+   "e": 37.44
+  },
+  {
+   "w": "print",
+   "s": 37.52,
+   "e": 37.76
+  },
+  {
+   "w": "bar",
+   "s": 38,
+   "e": 38.24
+  },
+  {
+   "w": "equals",
+   "s": 38.32,
+   "e": 38.72
+  },
+  {
+   "w": "two.",
+   "s": 38.8,
+   "e": 39.36
+  }
+ ]
+}

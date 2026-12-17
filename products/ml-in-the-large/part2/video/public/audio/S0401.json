@@ -1,0 +1,541 @@
+{
+ "id": "S0401",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "8e70ad31782d4ce3",
+ "duration": 42.8,
+ "cues": {
+  "dep": 0,
+  "explicit": 12.4,
+  "contains": 14.76,
+  "bound": 18.32,
+  "body": 32.4,
+  "bind": 35.92
+ },
+ "gaps": [],
+ "text": "My table's signature depends on the actual arguments, so no one signature describes every table the functor can make. How, then, could we write a parser functor that works with any of them? Make the dependency explicit: a symbol table contains its Val and its Sym. In Sym table sig, the specifications of Val and Sym no longer refer to structures outside the signature; Val and Sym are bound in it. Structures can contain other structures, called substructures. To make the functor's result match, declare them in the body, binding them to the formal parameters: structure Val equals Val, and structure Sym equals Sym.",
+ "script": "My table's signature depends on the actual arguments, so no one signature describes every table the functor can make. How, then, could we write a parser functor that works with any of them? Make the dependency explicit: a symbol table contains its Val and its Sym. In Sym table sig, the specifications of Val and Sym no longer refer to structures outside the signature; Val and Sym are bound in it. Structures can contain other structures, called substructures. To make the functor's result match, declare them in the body, binding them to the formal parameters: structure Val equals Val, and structure Sym equals Sym.",
+ "words": [
+  {
+   "w": "My",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "table's",
+   "s": 0.4,
+   "e": 0.64
+  },
+  {
+   "w": "signature",
+   "s": 0.72,
+   "e": 1.2
+  },
+  {
+   "w": "depends",
+   "s": 1.28,
+   "e": 1.68
+  },
+  {
+   "w": "on",
+   "s": 1.72,
+   "e": 1.76
+  },
+  {
+   "w": "the",
+   "s": 1.84,
+   "e": 1.92
+  },
+  {
+   "w": "actual",
+   "s": 2,
+   "e": 2.4
+  },
+  {
+   "w": "arguments,",
+   "s": 2.48,
+   "e": 3.36
+  },
+  {
+   "w": "so",
+   "s": 3.44,
+   "e": 3.68
+  },
+  {
+   "w": "no",
+   "s": 3.84,
+   "e": 4
+  },
+  {
+   "w": "one",
+   "s": 4.08,
+   "e": 4.32
+  },
+  {
+   "w": "signature",
+   "s": 4.4,
+   "e": 4.88
+  },
+  {
+   "w": "describes",
+   "s": 4.96,
+   "e": 5.44
+  },
+  {
+   "w": "every",
+   "s": 5.6,
+   "e": 5.76
+  },
+  {
+   "w": "table",
+   "s": 5.84,
+   "e": 6.08
+  },
+  {
+   "w": "the",
+   "s": 6.16,
+   "e": 6.24
+  },
+  {
+   "w": "functor",
+   "s": 6.32,
+   "e": 6.64
+  },
+  {
+   "w": "can",
+   "s": 6.72,
+   "e": 6.8
+  },
+  {
+   "w": "make.",
+   "s": 6.96,
+   "e": 7.2
+  },
+  {
+   "w": "How,",
+   "s": 7.84,
+   "e": 8.12
+  },
+  {
+   "w": "then,",
+   "s": 8.16,
+   "e": 8.48
+  },
+  {
+   "w": "could",
+   "s": 8.56,
+   "e": 8.64
+  },
+  {
+   "w": "we",
+   "s": 8.72,
+   "e": 8.8
+  },
+  {
+   "w": "write",
+   "s": 8.92,
+   "e": 9.04
+  },
+  {
+   "w": "a",
+   "s": 9.12,
+   "e": 9.2
+  },
+  {
+   "w": "parser",
+   "s": 9.4,
+   "e": 9.6
+  },
+  {
+   "w": "functor",
+   "s": 9.68,
+   "e": 10.08
+  },
+  {
+   "w": "that",
+   "s": 10.16,
+   "e": 10.24
+  },
+  {
+   "w": "works",
+   "s": 10.32,
+   "e": 10.56
+  },
+  {
+   "w": "with",
+   "s": 10.68,
+   "e": 10.8
+  },
+  {
+   "w": "any",
+   "s": 10.88,
+   "e": 11.04
+  },
+  {
+   "w": "of",
+   "s": 11.12,
+   "e": 11.2
+  },
+  {
+   "w": "them?",
+   "s": 11.28,
+   "e": 11.52
+  },
+  {
+   "w": "Make",
+   "s": 12.4,
+   "e": 12.56
+  },
+  {
+   "w": "the",
+   "s": 12.64,
+   "e": 12.72
+  },
+  {
+   "w": "dependency",
+   "s": 13.08,
+   "e": 13.44
+  },
+  {
+   "w": "explicit:",
+   "s": 13.52,
+   "e": 14.72
+  },
+  {
+   "w": "a",
+   "s": 14.76,
+   "e": 14.8
+  },
+  {
+   "w": "symbol",
+   "s": 14.88,
+   "e": 15.12
+  },
+  {
+   "w": "table",
+   "s": 15.2,
+   "e": 15.52
+  },
+  {
+   "w": "contains",
+   "s": 15.6,
+   "e": 16.08
+  },
+  {
+   "w": "its",
+   "s": 16.16,
+   "e": 16.24
+  },
+  {
+   "w": "Val",
+   "s": 16.32,
+   "e": 16.72
+  },
+  {
+   "w": "and",
+   "s": 16.88,
+   "e": 17.04
+  },
+  {
+   "w": "its",
+   "s": 17.12,
+   "e": 17.28
+  },
+  {
+   "w": "Sym.",
+   "s": 17.36,
+   "e": 17.76
+  },
+  {
+   "w": "In",
+   "s": 18.32,
+   "e": 18.48
+  },
+  {
+   "w": "Sym",
+   "s": 18.56,
+   "e": 18.8
+  },
+  {
+   "w": "table",
+   "s": 18.88,
+   "e": 19.2
+  },
+  {
+   "w": "sig,",
+   "s": 19.28,
+   "e": 19.84
+  },
+  {
+   "w": "the",
+   "s": 19.92,
+   "e": 19.96
+  },
+  {
+   "w": "specifications",
+   "s": 20,
+   "e": 20.88
+  },
+  {
+   "w": "of",
+   "s": 20.96,
+   "e": 21.04
+  },
+  {
+   "w": "Val",
+   "s": 21.12,
+   "e": 21.44
+  },
+  {
+   "w": "and",
+   "s": 21.52,
+   "e": 21.6
+  },
+  {
+   "w": "Sym",
+   "s": 21.68,
+   "e": 22
+  },
+  {
+   "w": "no",
+   "s": 22.32,
+   "e": 22.4
+  },
+  {
+   "w": "longer",
+   "s": 22.48,
+   "e": 22.72
+  },
+  {
+   "w": "refer",
+   "s": 22.88,
+   "e": 23.04
+  },
+  {
+   "w": "to",
+   "s": 23.12,
+   "e": 23.2
+  },
+  {
+   "w": "structures",
+   "s": 23.48,
+   "e": 23.76
+  },
+  {
+   "w": "outside",
+   "s": 24.04,
+   "e": 24.32
+  },
+  {
+   "w": "the",
+   "s": 24.36,
+   "e": 24.4
+  },
+  {
+   "w": "signature;",
+   "s": 24.48,
+   "e": 25.44
+  },
+  {
+   "w": "Val",
+   "s": 25.52,
+   "e": 25.84
+  },
+  {
+   "w": "and",
+   "s": 25.92,
+   "e": 26
+  },
+  {
+   "w": "Sym",
+   "s": 26.08,
+   "e": 26.4
+  },
+  {
+   "w": "are",
+   "s": 26.56,
+   "e": 26.72
+  },
+  {
+   "w": "bound",
+   "s": 26.92,
+   "e": 27.12
+  },
+  {
+   "w": "in",
+   "s": 27.28,
+   "e": 27.36
+  },
+  {
+   "w": "it.",
+   "s": 27.48,
+   "e": 28
+  },
+  {
+   "w": "Structures",
+   "s": 28.4,
+   "e": 28.88
+  },
+  {
+   "w": "can",
+   "s": 28.96,
+   "e": 29.12
+  },
+  {
+   "w": "contain",
+   "s": 29.32,
+   "e": 29.52
+  },
+  {
+   "w": "other",
+   "s": 29.68,
+   "e": 29.84
+  },
+  {
+   "w": "structures,",
+   "s": 29.92,
+   "e": 30.64
+  },
+  {
+   "w": "called",
+   "s": 30.8,
+   "e": 30.96
+  },
+  {
+   "w": "substructures.",
+   "s": 31.04,
+   "e": 32.12
+  },
+  {
+   "w": "To",
+   "s": 32.4,
+   "e": 32.44
+  },
+  {
+   "w": "make",
+   "s": 32.48,
+   "e": 32.64
+  },
+  {
+   "w": "the",
+   "s": 32.68,
+   "e": 32.72
+  },
+  {
+   "w": "functor's",
+   "s": 32.8,
+   "e": 33.2
+  },
+  {
+   "w": "result",
+   "s": 33.4,
+   "e": 33.6
+  },
+  {
+   "w": "match,",
+   "s": 33.68,
+   "e": 34.32
+  },
+  {
+   "w": "declare",
+   "s": 34.4,
+   "e": 34.72
+  },
+  {
+   "w": "them",
+   "s": 34.8,
+   "e": 34.88
+  },
+  {
+   "w": "in",
+   "s": 34.96,
+   "e": 35.04
+  },
+  {
+   "w": "the",
+   "s": 35.12,
+   "e": 35.16
+  },
+  {
+   "w": "body,",
+   "s": 35.2,
+   "e": 35.84
+  },
+  {
+   "w": "binding",
+   "s": 35.92,
+   "e": 36.24
+  },
+  {
+   "w": "them",
+   "s": 36.32,
+   "e": 36.48
+  },
+  {
+   "w": "to",
+   "s": 36.52,
+   "e": 36.56
+  },
+  {
+   "w": "the",
+   "s": 36.64,
+   "e": 36.72
+  },
+  {
+   "w": "formal",
+   "s": 36.8,
+   "e": 37.12
+  },
+  {
+   "w": "parameters:",
+   "s": 37.2,
+   "e": 38.24
+  },
+  {
+   "w": "structure",
+   "s": 38.32,
+   "e": 38.72
+  },
+  {
+   "w": "Val",
+   "s": 38.8,
+   "e": 39.2
+  },
+  {
+   "w": "equals",
+   "s": 39.36,
+   "e": 39.68
+  },
+  {
+   "w": "Val,",
+   "s": 39.76,
+   "e": 40.4
+  },
+  {
+   "w": "and",
+   "s": 40.48,
+   "e": 40.56
+  },
+  {
+   "w": "structure",
+   "s": 40.64,
+   "e": 41.04
+  },
+  {
+   "w": "Sym",
+   "s": 41.12,
+   "e": 41.44
+  },
+  {
+   "w": "equals",
+   "s": 41.68,
+   "e": 42.08
+  },
+  {
+   "w": "Sym.",
+   "s": 42.16,
+   "e": 42.8
+  }
+ ]
+}

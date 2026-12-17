@@ -1,0 +1,450 @@
+{
+ "id": "S0504",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "0817b824f0b92e91",
+ "duration": 35.28,
+ "cues": {
+  "init": 0,
+  "thread": 12.4,
+  "snap": 20.32,
+  "hatch": 21.92,
+  "board": 32
+ },
+ "gaps": [],
+ "text": "Private data can't be set up from outside, so initialization belongs inside the object. It's best done automatically, or the private data may be used before its invariant holds. Public variables are a risk too. Look-ahead is meant to be the next token. But it's public, so the parser could change it, and then it isn't. The alternative is to keep a variable, v, private, and export two operations: get-v, which reads it, and set-v, which changes it. Export get-v alone, and the access is read-only.",
+ "script": "Private data can't be set up from outside, so initialization belongs inside the object. It's best done automatically, or the private data may be used before its invariant holds. Public variables are a risk too. Look-ahead is meant to be the next token. But it's public, so the parser could change it, and then it isn't. The alternative is to keep a variable, v, private, and export two operations: get-v, which reads it, and set-v, which changes it. Export get-v alone, and the access is read-only.",
+ "words": [
+  {
+   "w": "Private",
+   "s": 0,
+   "e": 0.4
+  },
+  {
+   "w": "data",
+   "s": 0.48,
+   "e": 0.8
+  },
+  {
+   "w": "can't",
+   "s": 0.96,
+   "e": 1.12
+  },
+  {
+   "w": "be",
+   "s": 1.2,
+   "e": 1.28
+  },
+  {
+   "w": "set",
+   "s": 1.36,
+   "e": 1.52
+  },
+  {
+   "w": "up",
+   "s": 1.6,
+   "e": 1.68
+  },
+  {
+   "w": "from",
+   "s": 1.76,
+   "e": 1.84
+  },
+  {
+   "w": "outside,",
+   "s": 1.92,
+   "e": 2.88
+  },
+  {
+   "w": "so",
+   "s": 3,
+   "e": 3.12
+  },
+  {
+   "w": "initialization",
+   "s": 3.2,
+   "e": 4.08
+  },
+  {
+   "w": "belongs",
+   "s": 4.16,
+   "e": 4.64
+  },
+  {
+   "w": "inside",
+   "s": 4.72,
+   "e": 5.2
+  },
+  {
+   "w": "the",
+   "s": 5.24,
+   "e": 5.28
+  },
+  {
+   "w": "object.",
+   "s": 5.36,
+   "e": 6.08
+  },
+  {
+   "w": "It's",
+   "s": 6.32,
+   "e": 6.48
+  },
+  {
+   "w": "best",
+   "s": 6.6,
+   "e": 6.72
+  },
+  {
+   "w": "done",
+   "s": 6.8,
+   "e": 6.96
+  },
+  {
+   "w": "automatically,",
+   "s": 7.04,
+   "e": 8
+  },
+  {
+   "w": "or",
+   "s": 8.08,
+   "e": 8.24
+  },
+  {
+   "w": "the",
+   "s": 8.32,
+   "e": 8.4
+  },
+  {
+   "w": "private",
+   "s": 8.56,
+   "e": 8.72
+  },
+  {
+   "w": "data",
+   "s": 8.8,
+   "e": 9.12
+  },
+  {
+   "w": "may",
+   "s": 9.2,
+   "e": 9.28
+  },
+  {
+   "w": "be",
+   "s": 9.36,
+   "e": 9.44
+  },
+  {
+   "w": "used",
+   "s": 9.52,
+   "e": 9.76
+  },
+  {
+   "w": "before",
+   "s": 9.96,
+   "e": 10.16
+  },
+  {
+   "w": "its",
+   "s": 10.24,
+   "e": 10.4
+  },
+  {
+   "w": "invariant",
+   "s": 10.48,
+   "e": 10.96
+  },
+  {
+   "w": "holds.",
+   "s": 11.24,
+   "e": 11.96
+  },
+  {
+   "w": "Public",
+   "s": 12.4,
+   "e": 12.72
+  },
+  {
+   "w": "variables",
+   "s": 12.8,
+   "e": 13.28
+  },
+  {
+   "w": "are",
+   "s": 13.36,
+   "e": 13.44
+  },
+  {
+   "w": "a",
+   "s": 13.52,
+   "e": 13.56
+  },
+  {
+   "w": "risk",
+   "s": 13.6,
+   "e": 13.92
+  },
+  {
+   "w": "too.",
+   "s": 14.12,
+   "e": 14.64
+  },
+  {
+   "w": "Look-ahead",
+   "s": 14.96,
+   "e": 15.52
+  },
+  {
+   "w": "is",
+   "s": 15.6,
+   "e": 15.68
+  },
+  {
+   "w": "meant",
+   "s": 15.72,
+   "e": 15.84
+  },
+  {
+   "w": "to",
+   "s": 15.92,
+   "e": 16
+  },
+  {
+   "w": "be",
+   "s": 16.08,
+   "e": 16.16
+  },
+  {
+   "w": "the",
+   "s": 16.2,
+   "e": 16.24
+  },
+  {
+   "w": "next",
+   "s": 16.32,
+   "e": 16.64
+  },
+  {
+   "w": "token.",
+   "s": 16.88,
+   "e": 17.36
+  },
+  {
+   "w": "But",
+   "s": 17.6,
+   "e": 17.68
+  },
+  {
+   "w": "it's",
+   "s": 17.72,
+   "e": 17.92
+  },
+  {
+   "w": "public,",
+   "s": 18.12,
+   "e": 18.56
+  },
+  {
+   "w": "so",
+   "s": 18.64,
+   "e": 18.72
+  },
+  {
+   "w": "the",
+   "s": 18.8,
+   "e": 18.88
+  },
+  {
+   "w": "parser",
+   "s": 19.08,
+   "e": 19.28
+  },
+  {
+   "w": "could",
+   "s": 19.4,
+   "e": 19.52
+  },
+  {
+   "w": "change",
+   "s": 19.68,
+   "e": 19.84
+  },
+  {
+   "w": "it,",
+   "s": 19.92,
+   "e": 20.24
+  },
+  {
+   "w": "and",
+   "s": 20.32,
+   "e": 20.4
+  },
+  {
+   "w": "then",
+   "s": 20.48,
+   "e": 20.56
+  },
+  {
+   "w": "it",
+   "s": 20.6,
+   "e": 20.64
+  },
+  {
+   "w": "isn't.",
+   "s": 20.72,
+   "e": 21.48
+  },
+  {
+   "w": "The",
+   "s": 21.92,
+   "e": 22
+  },
+  {
+   "w": "alternative",
+   "s": 22.32,
+   "e": 22.64
+  },
+  {
+   "w": "is",
+   "s": 22.72,
+   "e": 22.8
+  },
+  {
+   "w": "to",
+   "s": 22.88,
+   "e": 22.96
+  },
+  {
+   "w": "keep",
+   "s": 23.04,
+   "e": 23.12
+  },
+  {
+   "w": "a",
+   "s": 23.2,
+   "e": 23.24
+  },
+  {
+   "w": "variable,",
+   "s": 23.28,
+   "e": 24
+  },
+  {
+   "w": "v,",
+   "s": 24.08,
+   "e": 24.56
+  },
+  {
+   "w": "private,",
+   "s": 24.64,
+   "e": 25.28
+  },
+  {
+   "w": "and",
+   "s": 25.36,
+   "e": 25.44
+  },
+  {
+   "w": "export",
+   "s": 25.52,
+   "e": 26
+  },
+  {
+   "w": "two",
+   "s": 26.08,
+   "e": 26.16
+  },
+  {
+   "w": "operations:",
+   "s": 26.24,
+   "e": 27.36
+  },
+  {
+   "w": "get-v,",
+   "s": 27.44,
+   "e": 28.24
+  },
+  {
+   "w": "which",
+   "s": 28.36,
+   "e": 28.48
+  },
+  {
+   "w": "reads",
+   "s": 28.6,
+   "e": 28.72
+  },
+  {
+   "w": "it,",
+   "s": 28.8,
+   "e": 29.2
+  },
+  {
+   "w": "and",
+   "s": 29.32,
+   "e": 29.44
+  },
+  {
+   "w": "set-v,",
+   "s": 29.6,
+   "e": 30.32
+  },
+  {
+   "w": "which",
+   "s": 30.44,
+   "e": 30.56
+  },
+  {
+   "w": "changes",
+   "s": 30.76,
+   "e": 30.96
+  },
+  {
+   "w": "it.",
+   "s": 31.04,
+   "e": 31.76
+  },
+  {
+   "w": "Export",
+   "s": 32,
+   "e": 32.24
+  },
+  {
+   "w": "get-v",
+   "s": 32.32,
+   "e": 32.72
+  },
+  {
+   "w": "alone,",
+   "s": 32.96,
+   "e": 33.36
+  },
+  {
+   "w": "and",
+   "s": 33.44,
+   "e": 33.52
+  },
+  {
+   "w": "the",
+   "s": 33.56,
+   "e": 33.6
+  },
+  {
+   "w": "access",
+   "s": 33.84,
+   "e": 34.08
+  },
+  {
+   "w": "is",
+   "s": 34.16,
+   "e": 34.32
+  },
+  {
+   "w": "read-only.",
+   "s": 34.4,
+   "e": 35.28
+  }
+ ]
+}

@@ -1,0 +1,437 @@
+{
+ "id": "S0209",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "cc13f189aad8ae32",
+ "duration": 31.44,
+ "cues": {
+  "prog": 0,
+  "calls": 5.28,
+  "control": 8.48,
+  "access": 14,
+  "neither": 20.56,
+  "rec": 24.4,
+  "sheaf": 29.44
+ },
+ "gaps": [],
+ "text": "Main has a variable x and two nested procedures, p and q. Main calls q, and q calls p. P's control link points to q's frame: where to go back to when p returns. P's access link points to main's frame, because p is written inside main, where p's x lives. Different frames, so neither link can stand in for the other. If p called itself, each p frame would link to the previous p for control, and straight to main for access.",
+ "script": "Main has a variable x and two nested procedures, p and q. Main calls q, and q calls p. P's control link points to q's frame: where to go back to when p returns. P's access link points to main's frame, because p is written inside main, where p's x lives. Different frames, so neither link can stand in for the other. If p called itself, each p frame would link to the previous p for control, and straight to main for access.",
+ "words": [
+  {
+   "w": "Main",
+   "s": 0,
+   "e": 0.35
+  },
+  {
+   "w": "has",
+   "s": 0.4,
+   "e": 0.533
+  },
+  {
+   "w": "a",
+   "s": 0.56,
+   "e": 0.6
+  },
+  {
+   "w": "variable",
+   "s": 0.64,
+   "e": 1.2
+  },
+  {
+   "w": "x",
+   "s": 1.36,
+   "e": 1.68
+  },
+  {
+   "w": "and",
+   "s": 1.84,
+   "e": 2
+  },
+  {
+   "w": "two",
+   "s": 2.16,
+   "e": 2.32
+  },
+  {
+   "w": "nested",
+   "s": 2.4,
+   "e": 2.72
+  },
+  {
+   "w": "procedures,",
+   "s": 2.84,
+   "e": 3.68
+  },
+  {
+   "w": "p",
+   "s": 3.84,
+   "e": 4
+  },
+  {
+   "w": "and",
+   "s": 4.08,
+   "e": 4.24
+  },
+  {
+   "w": "q.",
+   "s": 4.32,
+   "e": 4.72
+  },
+  {
+   "w": "Main",
+   "s": 5.28,
+   "e": 5.52
+  },
+  {
+   "w": "calls",
+   "s": 5.6,
+   "e": 5.84
+  },
+  {
+   "w": "q,",
+   "s": 6,
+   "e": 6.56
+  },
+  {
+   "w": "and",
+   "s": 6.64,
+   "e": 6.72
+  },
+  {
+   "w": "q",
+   "s": 6.88,
+   "e": 7.12
+  },
+  {
+   "w": "calls",
+   "s": 7.2,
+   "e": 7.44
+  },
+  {
+   "w": "p.",
+   "s": 7.6,
+   "e": 8.2
+  },
+  {
+   "w": "P's",
+   "s": 8.48,
+   "e": 8.72
+  },
+  {
+   "w": "control",
+   "s": 8.8,
+   "e": 9.2
+  },
+  {
+   "w": "link",
+   "s": 9.28,
+   "e": 9.52
+  },
+  {
+   "w": "points",
+   "s": 9.6,
+   "e": 9.92
+  },
+  {
+   "w": "to",
+   "s": 10,
+   "e": 10.08
+  },
+  {
+   "w": "q's",
+   "s": 10.16,
+   "e": 10.48
+  },
+  {
+   "w": "frame:",
+   "s": 10.56,
+   "e": 11.28
+  },
+  {
+   "w": "where",
+   "s": 11.36,
+   "e": 11.44
+  },
+  {
+   "w": "to",
+   "s": 11.52,
+   "e": 11.56
+  },
+  {
+   "w": "go",
+   "s": 11.6,
+   "e": 11.68
+  },
+  {
+   "w": "back",
+   "s": 11.76,
+   "e": 12
+  },
+  {
+   "w": "to",
+   "s": 12.08,
+   "e": 12.24
+  },
+  {
+   "w": "when",
+   "s": 12.32,
+   "e": 12.48
+  },
+  {
+   "w": "p",
+   "s": 12.56,
+   "e": 12.72
+  },
+  {
+   "w": "returns.",
+   "s": 13.04,
+   "e": 13.44
+  },
+  {
+   "w": "P's",
+   "s": 14,
+   "e": 14.32
+  },
+  {
+   "w": "access",
+   "s": 14.4,
+   "e": 14.8
+  },
+  {
+   "w": "link",
+   "s": 14.88,
+   "e": 15.12
+  },
+  {
+   "w": "points",
+   "s": 15.28,
+   "e": 15.52
+  },
+  {
+   "w": "to",
+   "s": 15.6,
+   "e": 15.68
+  },
+  {
+   "w": "main's",
+   "s": 15.76,
+   "e": 16.08
+  },
+  {
+   "w": "frame,",
+   "s": 16.16,
+   "e": 16.64
+  },
+  {
+   "w": "because",
+   "s": 16.72,
+   "e": 16.96
+  },
+  {
+   "w": "p",
+   "s": 17.04,
+   "e": 17.2
+  },
+  {
+   "w": "is",
+   "s": 17.28,
+   "e": 17.36
+  },
+  {
+   "w": "written",
+   "s": 17.44,
+   "e": 17.68
+  },
+  {
+   "w": "inside",
+   "s": 17.76,
+   "e": 18.24
+  },
+  {
+   "w": "main,",
+   "s": 18.32,
+   "e": 18.8
+  },
+  {
+   "w": "where",
+   "s": 18.88,
+   "e": 18.96
+  },
+  {
+   "w": "p's",
+   "s": 19.04,
+   "e": 19.36
+  },
+  {
+   "w": "x",
+   "s": 19.44,
+   "e": 19.6
+  },
+  {
+   "w": "lives.",
+   "s": 19.68,
+   "e": 20.08
+  },
+  {
+   "w": "Different",
+   "s": 20.56,
+   "e": 20.8
+  },
+  {
+   "w": "frames,",
+   "s": 20.96,
+   "e": 21.68
+  },
+  {
+   "w": "so",
+   "s": 21.76,
+   "e": 21.92
+  },
+  {
+   "w": "neither",
+   "s": 22,
+   "e": 22.24
+  },
+  {
+   "w": "link",
+   "s": 22.32,
+   "e": 22.56
+  },
+  {
+   "w": "can",
+   "s": 22.64,
+   "e": 22.8
+  },
+  {
+   "w": "stand",
+   "s": 22.88,
+   "e": 23.12
+  },
+  {
+   "w": "in",
+   "s": 23.2,
+   "e": 23.28
+  },
+  {
+   "w": "for",
+   "s": 23.36,
+   "e": 23.44
+  },
+  {
+   "w": "the",
+   "s": 23.48,
+   "e": 23.52
+  },
+  {
+   "w": "other.",
+   "s": 23.6,
+   "e": 23.92
+  },
+  {
+   "w": "If",
+   "s": 24.4,
+   "e": 24.56
+  },
+  {
+   "w": "p",
+   "s": 24.64,
+   "e": 24.8
+  },
+  {
+   "w": "called",
+   "s": 24.88,
+   "e": 25.12
+  },
+  {
+   "w": "itself,",
+   "s": 25.24,
+   "e": 26.08
+  },
+  {
+   "w": "each",
+   "s": 26.2,
+   "e": 26.32
+  },
+  {
+   "w": "p",
+   "s": 26.4,
+   "e": 26.64
+  },
+  {
+   "w": "frame",
+   "s": 26.72,
+   "e": 27.04
+  },
+  {
+   "w": "would",
+   "s": 27.12,
+   "e": 27.2
+  },
+  {
+   "w": "link",
+   "s": 27.32,
+   "e": 27.44
+  },
+  {
+   "w": "to",
+   "s": 27.48,
+   "e": 27.52
+  },
+  {
+   "w": "the",
+   "s": 27.6,
+   "e": 27.68
+  },
+  {
+   "w": "previous",
+   "s": 27.76,
+   "e": 28.16
+  },
+  {
+   "w": "p",
+   "s": 28.24,
+   "e": 28.48
+  },
+  {
+   "w": "for",
+   "s": 28.52,
+   "e": 28.56
+  },
+  {
+   "w": "control,",
+   "s": 28.64,
+   "e": 29.36
+  },
+  {
+   "w": "and",
+   "s": 29.44,
+   "e": 29.52
+  },
+  {
+   "w": "straight",
+   "s": 29.6,
+   "e": 29.84
+  },
+  {
+   "w": "to",
+   "s": 29.92,
+   "e": 30
+  },
+  {
+   "w": "main",
+   "s": 30.08,
+   "e": 30.4
+  },
+  {
+   "w": "for",
+   "s": 30.48,
+   "e": 30.56
+  },
+  {
+   "w": "access.",
+   "s": 30.64,
+   "e": 31.44
+  }
+ ]
+}

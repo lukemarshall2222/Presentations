@@ -1,0 +1,742 @@
+{
+ "id": "S0502",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "071bc066f7f6ed1d",
+ "duration": 55.406,
+ "cues": {
+  "here": 0,
+  "q": 4.56,
+  "ans": 11.886,
+  "lost": 16.926,
+  "admit": 20.126,
+  "blind": 28.606,
+  "fix": 37.646
+ },
+ "gaps": [
+  {
+   "at": 7.889,
+   "d": 3.997
+  }
+ ],
+ "text": "The task waits on the catch, then sets it again to keep running. What happens if Stop is pressed between those two lines? Stop sets the catch down, and a moment later the task sets it back up. The press is lost, and the clock keeps running. The code's own comment admits it: this is a race with the stop button, and it's exactly the kind of race set false is warned against. The checker can't see it. Every annotation here is true: the race is about timing, not about which values flow where. One fix, as a sketch: replace the catch with a small protected object holding a running flag, with an entry that only lets the task through while running is true. Start and Stop set the flag, and the task never resets anything itself, so a Stop can't be overwritten.",
+ "script": "The task waits on the catch, then sets it again to keep running. What happens if Stop is pressed between those two lines? Stop sets the catch down, and a moment later the task sets it back up. The press is lost, and the clock keeps running. The code's own comment admits it: this is a race with the stop button, and it's exactly the kind of race set false is warned against. The checker can't see it. Every annotation here is true: the race is about timing, not about which values flow where. One fix, as a sketch: replace the catch with a small protected object holding a running flag, with an entry that only lets the task through while running is true. Start and Stop set the flag, and the task never resets anything itself, so a Stop can't be overwritten.",
+ "words": [
+  {
+   "w": "The",
+   "s": 0,
+   "e": 0.16
+  },
+  {
+   "w": "task",
+   "s": 0.24,
+   "e": 0.56
+  },
+  {
+   "w": "waits",
+   "s": 0.64,
+   "e": 0.88
+  },
+  {
+   "w": "on",
+   "s": 0.96,
+   "e": 1.04
+  },
+  {
+   "w": "the",
+   "s": 1.08,
+   "e": 1.12
+  },
+  {
+   "w": "catch,",
+   "s": 1.2,
+   "e": 1.92
+  },
+  {
+   "w": "then",
+   "s": 2,
+   "e": 2.24
+  },
+  {
+   "w": "sets",
+   "s": 2.32,
+   "e": 2.56
+  },
+  {
+   "w": "it",
+   "s": 2.6,
+   "e": 2.64
+  },
+  {
+   "w": "again",
+   "s": 2.72,
+   "e": 3.04
+  },
+  {
+   "w": "to",
+   "s": 3.12,
+   "e": 3.2
+  },
+  {
+   "w": "keep",
+   "s": 3.28,
+   "e": 3.36
+  },
+  {
+   "w": "running.",
+   "s": 3.44,
+   "e": 3.84
+  },
+  {
+   "w": "What",
+   "s": 4.56,
+   "e": 4.64
+  },
+  {
+   "w": "happens",
+   "s": 4.72,
+   "e": 5.04
+  },
+  {
+   "w": "if",
+   "s": 5.12,
+   "e": 5.2
+  },
+  {
+   "w": "Stop",
+   "s": 5.36,
+   "e": 5.76
+  },
+  {
+   "w": "is",
+   "s": 5.88,
+   "e": 6
+  },
+  {
+   "w": "pressed",
+   "s": 6.16,
+   "e": 6.32
+  },
+  {
+   "w": "between",
+   "s": 6.56,
+   "e": 6.8
+  },
+  {
+   "w": "those",
+   "s": 6.92,
+   "e": 7.04
+  },
+  {
+   "w": "two",
+   "s": 7.12,
+   "e": 7.2
+  },
+  {
+   "w": "lines?",
+   "s": 7.28,
+   "e": 7.84
+  },
+  {
+   "w": "Stop",
+   "s": 11.886,
+   "e": 12.206
+  },
+  {
+   "w": "sets",
+   "s": 12.286,
+   "e": 12.526
+  },
+  {
+   "w": "the",
+   "s": 12.606,
+   "e": 12.686
+  },
+  {
+   "w": "catch",
+   "s": 12.766,
+   "e": 13.006
+  },
+  {
+   "w": "down,",
+   "s": 13.086,
+   "e": 13.646
+  },
+  {
+   "w": "and",
+   "s": 13.726,
+   "e": 13.806
+  },
+  {
+   "w": "a",
+   "s": 13.846,
+   "e": 13.886
+  },
+  {
+   "w": "moment",
+   "s": 13.966,
+   "e": 14.206
+  },
+  {
+   "w": "later",
+   "s": 14.286,
+   "e": 14.606
+  },
+  {
+   "w": "the",
+   "s": 14.766,
+   "e": 14.846
+  },
+  {
+   "w": "task",
+   "s": 14.926,
+   "e": 15.326
+  },
+  {
+   "w": "sets",
+   "s": 15.406,
+   "e": 15.566
+  },
+  {
+   "w": "it",
+   "s": 15.646,
+   "e": 15.726
+  },
+  {
+   "w": "back",
+   "s": 15.806,
+   "e": 15.966
+  },
+  {
+   "w": "up.",
+   "s": 16.046,
+   "e": 16.606
+  },
+  {
+   "w": "The",
+   "s": 16.926,
+   "e": 17.006
+  },
+  {
+   "w": "press",
+   "s": 17.086,
+   "e": 17.326
+  },
+  {
+   "w": "is",
+   "s": 17.406,
+   "e": 17.486
+  },
+  {
+   "w": "lost,",
+   "s": 17.566,
+   "e": 18.126
+  },
+  {
+   "w": "and",
+   "s": 18.166,
+   "e": 18.206
+  },
+  {
+   "w": "the",
+   "s": 18.286,
+   "e": 18.366
+  },
+  {
+   "w": "clock",
+   "s": 18.446,
+   "e": 18.686
+  },
+  {
+   "w": "keeps",
+   "s": 18.766,
+   "e": 19.006
+  },
+  {
+   "w": "running.",
+   "s": 19.086,
+   "e": 19.486
+  },
+  {
+   "w": "The",
+   "s": 20.126,
+   "e": 20.206
+  },
+  {
+   "w": "code's",
+   "s": 20.326,
+   "e": 20.606
+  },
+  {
+   "w": "own",
+   "s": 20.726,
+   "e": 20.846
+  },
+  {
+   "w": "comment",
+   "s": 20.926,
+   "e": 21.326
+  },
+  {
+   "w": "admits",
+   "s": 21.406,
+   "e": 21.726
+  },
+  {
+   "w": "it:",
+   "s": 21.806,
+   "e": 22.446
+  },
+  {
+   "w": "this",
+   "s": 22.526,
+   "e": 22.606
+  },
+  {
+   "w": "is",
+   "s": 22.686,
+   "e": 22.766
+  },
+  {
+   "w": "a",
+   "s": 22.846,
+   "e": 22.926
+  },
+  {
+   "w": "race",
+   "s": 23.006,
+   "e": 23.326
+  },
+  {
+   "w": "with",
+   "s": 23.406,
+   "e": 23.486
+  },
+  {
+   "w": "the",
+   "s": 23.526,
+   "e": 23.566
+  },
+  {
+   "w": "stop",
+   "s": 23.646,
+   "e": 23.886
+  },
+  {
+   "w": "button,",
+   "s": 23.966,
+   "e": 24.606
+  },
+  {
+   "w": "and",
+   "s": 24.646,
+   "e": 24.686
+  },
+  {
+   "w": "it's",
+   "s": 24.766,
+   "e": 24.926
+  },
+  {
+   "w": "exactly",
+   "s": 25.046,
+   "e": 25.486
+  },
+  {
+   "w": "the",
+   "s": 25.566,
+   "e": 25.606
+  },
+  {
+   "w": "kind",
+   "s": 25.646,
+   "e": 25.886
+  },
+  {
+   "w": "of",
+   "s": 25.926,
+   "e": 25.966
+  },
+  {
+   "w": "race",
+   "s": 26.046,
+   "e": 26.286
+  },
+  {
+   "w": "set",
+   "s": 26.366,
+   "e": 26.606
+  },
+  {
+   "w": "false",
+   "s": 26.686,
+   "e": 27.006
+  },
+  {
+   "w": "is",
+   "s": 27.086,
+   "e": 27.166
+  },
+  {
+   "w": "warned",
+   "s": 27.286,
+   "e": 27.486
+  },
+  {
+   "w": "against.",
+   "s": 27.726,
+   "e": 28.046
+  },
+  {
+   "w": "The",
+   "s": 28.606,
+   "e": 28.686
+  },
+  {
+   "w": "checker",
+   "s": 28.766,
+   "e": 29.166
+  },
+  {
+   "w": "can't",
+   "s": 29.246,
+   "e": 29.486
+  },
+  {
+   "w": "see",
+   "s": 29.566,
+   "e": 29.646
+  },
+  {
+   "w": "it.",
+   "s": 29.726,
+   "e": 30.286
+  },
+  {
+   "w": "Every",
+   "s": 30.686,
+   "e": 30.926
+  },
+  {
+   "w": "annotation",
+   "s": 31.246,
+   "e": 31.566
+  },
+  {
+   "w": "here",
+   "s": 31.686,
+   "e": 31.806
+  },
+  {
+   "w": "is",
+   "s": 31.886,
+   "e": 31.966
+  },
+  {
+   "w": "true:",
+   "s": 32.046,
+   "e": 32.846
+  },
+  {
+   "w": "the",
+   "s": 32.886,
+   "e": 32.926
+  },
+  {
+   "w": "race",
+   "s": 33.006,
+   "e": 33.326
+  },
+  {
+   "w": "is",
+   "s": 33.406,
+   "e": 33.486
+  },
+  {
+   "w": "about",
+   "s": 33.606,
+   "e": 33.726
+  },
+  {
+   "w": "timing,",
+   "s": 33.886,
+   "e": 34.686
+  },
+  {
+   "w": "not",
+   "s": 34.766,
+   "e": 34.846
+  },
+  {
+   "w": "about",
+   "s": 34.966,
+   "e": 35.086
+  },
+  {
+   "w": "which",
+   "s": 35.166,
+   "e": 35.406
+  },
+  {
+   "w": "values",
+   "s": 35.486,
+   "e": 35.966
+  },
+  {
+   "w": "flow",
+   "s": 36.046,
+   "e": 36.286
+  },
+  {
+   "w": "where.",
+   "s": 36.366,
+   "e": 37.206
+  },
+  {
+   "w": "One",
+   "s": 37.646,
+   "e": 37.806
+  },
+  {
+   "w": "fix,",
+   "s": 37.886,
+   "e": 38.446
+  },
+  {
+   "w": "as",
+   "s": 38.526,
+   "e": 38.606
+  },
+  {
+   "w": "a",
+   "s": 38.646,
+   "e": 38.686
+  },
+  {
+   "w": "sketch:",
+   "s": 38.766,
+   "e": 39.726
+  },
+  {
+   "w": "replace",
+   "s": 39.806,
+   "e": 40.206
+  },
+  {
+   "w": "the",
+   "s": 40.246,
+   "e": 40.286
+  },
+  {
+   "w": "catch",
+   "s": 40.366,
+   "e": 40.766
+  },
+  {
+   "w": "with",
+   "s": 40.846,
+   "e": 40.926
+  },
+  {
+   "w": "a",
+   "s": 41.006,
+   "e": 41.086
+  },
+  {
+   "w": "small",
+   "s": 41.166,
+   "e": 41.406
+  },
+  {
+   "w": "protected",
+   "s": 41.486,
+   "e": 41.966
+  },
+  {
+   "w": "object",
+   "s": 42.046,
+   "e": 42.526
+  },
+  {
+   "w": "holding",
+   "s": 42.606,
+   "e": 42.846
+  },
+  {
+   "w": "a",
+   "s": 42.926,
+   "e": 42.966
+  },
+  {
+   "w": "running",
+   "s": 43.006,
+   "e": 43.326
+  },
+  {
+   "w": "flag,",
+   "s": 43.406,
+   "e": 44.126
+  },
+  {
+   "w": "with",
+   "s": 44.206,
+   "e": 44.286
+  },
+  {
+   "w": "an",
+   "s": 44.326,
+   "e": 44.366
+  },
+  {
+   "w": "entry",
+   "s": 44.446,
+   "e": 44.766
+  },
+  {
+   "w": "that",
+   "s": 44.886,
+   "e": 45.006
+  },
+  {
+   "w": "only",
+   "s": 45.086,
+   "e": 45.246
+  },
+  {
+   "w": "lets",
+   "s": 45.326,
+   "e": 45.486
+  },
+  {
+   "w": "the",
+   "s": 45.566,
+   "e": 45.646
+  },
+  {
+   "w": "task",
+   "s": 45.726,
+   "e": 46.046
+  },
+  {
+   "w": "through",
+   "s": 46.126,
+   "e": 46.446
+  },
+  {
+   "w": "while",
+   "s": 46.606,
+   "e": 46.766
+  },
+  {
+   "w": "running",
+   "s": 46.846,
+   "e": 47.166
+  },
+  {
+   "w": "is",
+   "s": 47.246,
+   "e": 47.326
+  },
+  {
+   "w": "true.",
+   "s": 47.406,
+   "e": 47.806
+  },
+  {
+   "w": "Start",
+   "s": 48.446,
+   "e": 48.766
+  },
+  {
+   "w": "and",
+   "s": 48.846,
+   "e": 48.926
+  },
+  {
+   "w": "Stop",
+   "s": 49.006,
+   "e": 49.326
+  },
+  {
+   "w": "set",
+   "s": 49.406,
+   "e": 49.566
+  },
+  {
+   "w": "the",
+   "s": 49.646,
+   "e": 49.686
+  },
+  {
+   "w": "flag,",
+   "s": 49.726,
+   "e": 50.446
+  },
+  {
+   "w": "and",
+   "s": 50.486,
+   "e": 50.526
+  },
+  {
+   "w": "the",
+   "s": 50.606,
+   "e": 50.646
+  },
+  {
+   "w": "task",
+   "s": 50.686,
+   "e": 51.086
+  },
+  {
+   "w": "never",
+   "s": 51.246,
+   "e": 51.406
+  },
+  {
+   "w": "resets",
+   "s": 51.486,
+   "e": 51.966
+  },
+  {
+   "w": "anything",
+   "s": 52.046,
+   "e": 52.366
+  },
+  {
+   "w": "itself,",
+   "s": 52.486,
+   "e": 53.246
+  },
+  {
+   "w": "so",
+   "s": 53.326,
+   "e": 53.406
+  },
+  {
+   "w": "a",
+   "s": 53.486,
+   "e": 53.566
+  },
+  {
+   "w": "Stop",
+   "s": 53.766,
+   "e": 53.966
+  },
+  {
+   "w": "can't",
+   "s": 54.126,
+   "e": 54.366
+  },
+  {
+   "w": "be",
+   "s": 54.406,
+   "e": 54.446
+  },
+  {
+   "w": "overwritten.",
+   "s": 54.526,
+   "e": 55.406
+  }
+ ]
+}

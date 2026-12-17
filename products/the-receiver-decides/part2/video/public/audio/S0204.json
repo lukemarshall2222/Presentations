@@ -1,0 +1,644 @@
+{
+ "id": "S0204",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "d14e29b09e8d7585",
+ "duration": 56.271,
+ "cues": {
+  "table": 0,
+  "stack": 18.88,
+  "q": 29.44,
+  "ans": 45.871
+ },
+ "gaps": [
+  {
+   "at": 41.874,
+   "d": 3.997
+  }
+ ],
+ "text": "Here's everything in a queue. Public: Queue, get and put, which it added, and empty, which it inherited. Protected: add, push, and List's get. And rear, reachable only by List's own functions. Constructors aren't inherited. In Stack, naming empty makes it public again. But naming can't raise access, so Stack can't just make List's push public. It declares a push of its own. Try it. From outside code, which of these does the compiler accept: s dot empty; s dot add, of four; or passing the address of s where a pointer to a List is expected? Only s dot empty. Add became private in Stack. And a private base class gives no is-a relation, so a stack can't be passed as a list.",
+ "script": "Here's everything in a queue. Public: Queue, get and put, which it added, and empty, which it inherited. Protected: add, push, and List's get. And rear, reachable only by List's own functions. Constructors aren't inherited. In Stack, naming empty makes it public again. But naming can't raise access, so Stack can't just make List's push public. It declares a push of its own. Try it. From outside code, which of these does the compiler accept: s dot empty; s dot add, of four; or passing the address of s where a pointer to a List is expected? Only s dot empty. Add became private in Stack. And a private base class gives no is-a relation, so a stack can't be passed as a list.",
+ "words": [
+  {
+   "w": "Here's",
+   "s": 0,
+   "e": 0.4
+  },
+  {
+   "w": "everything",
+   "s": 0.48,
+   "e": 0.96
+  },
+  {
+   "w": "in",
+   "s": 1.04,
+   "e": 1.12
+  },
+  {
+   "w": "a",
+   "s": 1.16,
+   "e": 1.2
+  },
+  {
+   "w": "queue.",
+   "s": 1.28,
+   "e": 1.76
+  },
+  {
+   "w": "Public:",
+   "s": 2.32,
+   "e": 3.28
+  },
+  {
+   "w": "Queue,",
+   "s": 3.48,
+   "e": 3.76
+  },
+  {
+   "w": "get",
+   "s": 4.16,
+   "e": 4.4
+  },
+  {
+   "w": "and",
+   "s": 4.56,
+   "e": 4.72
+  },
+  {
+   "w": "put,",
+   "s": 4.8,
+   "e": 5.2
+  },
+  {
+   "w": "which",
+   "s": 5.44,
+   "e": 5.6
+  },
+  {
+   "w": "it",
+   "s": 5.64,
+   "e": 5.68
+  },
+  {
+   "w": "added,",
+   "s": 5.76,
+   "e": 6.4
+  },
+  {
+   "w": "and",
+   "s": 6.48,
+   "e": 6.64
+  },
+  {
+   "w": "empty,",
+   "s": 6.72,
+   "e": 7.36
+  },
+  {
+   "w": "which",
+   "s": 7.44,
+   "e": 7.52
+  },
+  {
+   "w": "it",
+   "s": 7.56,
+   "e": 7.6
+  },
+  {
+   "w": "inherited.",
+   "s": 7.68,
+   "e": 8.32
+  },
+  {
+   "w": "Protected:",
+   "s": 8.88,
+   "e": 9.92
+  },
+  {
+   "w": "add,",
+   "s": 10,
+   "e": 10.56
+  },
+  {
+   "w": "push,",
+   "s": 10.76,
+   "e": 11.2
+  },
+  {
+   "w": "and",
+   "s": 11.28,
+   "e": 11.36
+  },
+  {
+   "w": "List's",
+   "s": 11.44,
+   "e": 11.84
+  },
+  {
+   "w": "get.",
+   "s": 11.92,
+   "e": 12.48
+  },
+  {
+   "w": "And",
+   "s": 12.72,
+   "e": 12.88
+  },
+  {
+   "w": "rear,",
+   "s": 12.96,
+   "e": 13.44
+  },
+  {
+   "w": "reachable",
+   "s": 13.76,
+   "e": 14.16
+  },
+  {
+   "w": "only",
+   "s": 14.32,
+   "e": 14.56
+  },
+  {
+   "w": "by",
+   "s": 14.64,
+   "e": 14.72
+  },
+  {
+   "w": "List's",
+   "s": 14.8,
+   "e": 15.28
+  },
+  {
+   "w": "own",
+   "s": 15.4,
+   "e": 15.52
+  },
+  {
+   "w": "functions.",
+   "s": 15.6,
+   "e": 16.36
+  },
+  {
+   "w": "Constructors",
+   "s": 16.56,
+   "e": 17.2
+  },
+  {
+   "w": "aren't",
+   "s": 17.28,
+   "e": 17.52
+  },
+  {
+   "w": "inherited.",
+   "s": 17.6,
+   "e": 18.52
+  },
+  {
+   "w": "In",
+   "s": 18.88,
+   "e": 19.04
+  },
+  {
+   "w": "Stack,",
+   "s": 19.12,
+   "e": 19.76
+  },
+  {
+   "w": "naming",
+   "s": 19.84,
+   "e": 20.16
+  },
+  {
+   "w": "empty",
+   "s": 20.24,
+   "e": 20.72
+  },
+  {
+   "w": "makes",
+   "s": 20.8,
+   "e": 20.96
+  },
+  {
+   "w": "it",
+   "s": 21.04,
+   "e": 21.12
+  },
+  {
+   "w": "public",
+   "s": 21.2,
+   "e": 21.44
+  },
+  {
+   "w": "again.",
+   "s": 21.52,
+   "e": 21.92
+  },
+  {
+   "w": "But",
+   "s": 22.32,
+   "e": 22.4
+  },
+  {
+   "w": "naming",
+   "s": 22.48,
+   "e": 22.88
+  },
+  {
+   "w": "can't",
+   "s": 22.96,
+   "e": 23.2
+  },
+  {
+   "w": "raise",
+   "s": 23.28,
+   "e": 23.52
+  },
+  {
+   "w": "access,",
+   "s": 23.6,
+   "e": 24.4
+  },
+  {
+   "w": "so",
+   "s": 24.48,
+   "e": 24.56
+  },
+  {
+   "w": "Stack",
+   "s": 24.64,
+   "e": 24.96
+  },
+  {
+   "w": "can't",
+   "s": 25.04,
+   "e": 25.2
+  },
+  {
+   "w": "just",
+   "s": 25.28,
+   "e": 25.44
+  },
+  {
+   "w": "make",
+   "s": 25.52,
+   "e": 25.68
+  },
+  {
+   "w": "List's",
+   "s": 25.76,
+   "e": 26.16
+  },
+  {
+   "w": "push",
+   "s": 26.24,
+   "e": 26.48
+  },
+  {
+   "w": "public.",
+   "s": 26.56,
+   "e": 27.24
+  },
+  {
+   "w": "It",
+   "s": 27.44,
+   "e": 27.52
+  },
+  {
+   "w": "declares",
+   "s": 27.64,
+   "e": 27.92
+  },
+  {
+   "w": "a",
+   "s": 28,
+   "e": 28.08
+  },
+  {
+   "w": "push",
+   "s": 28.2,
+   "e": 28.32
+  },
+  {
+   "w": "of",
+   "s": 28.36,
+   "e": 28.4
+  },
+  {
+   "w": "its",
+   "s": 28.48,
+   "e": 28.56
+  },
+  {
+   "w": "own.",
+   "s": 28.64,
+   "e": 28.96
+  },
+  {
+   "w": "Try",
+   "s": 29.44,
+   "e": 29.68
+  },
+  {
+   "w": "it.",
+   "s": 29.76,
+   "e": 29.92
+  },
+  {
+   "w": "From",
+   "s": 30.32,
+   "e": 30.48
+  },
+  {
+   "w": "outside",
+   "s": 30.72,
+   "e": 30.96
+  },
+  {
+   "w": "code,",
+   "s": 31.04,
+   "e": 31.68
+  },
+  {
+   "w": "which",
+   "s": 31.76,
+   "e": 31.92
+  },
+  {
+   "w": "of",
+   "s": 32,
+   "e": 32.08
+  },
+  {
+   "w": "these",
+   "s": 32.2,
+   "e": 32.32
+  },
+  {
+   "w": "does",
+   "s": 32.4,
+   "e": 32.56
+  },
+  {
+   "w": "the",
+   "s": 32.6,
+   "e": 32.64
+  },
+  {
+   "w": "compiler",
+   "s": 32.92,
+   "e": 33.2
+  },
+  {
+   "w": "accept:",
+   "s": 33.48,
+   "e": 34.24
+  },
+  {
+   "w": "s",
+   "s": 34.32,
+   "e": 34.56
+  },
+  {
+   "w": "dot",
+   "s": 34.64,
+   "e": 34.8
+  },
+  {
+   "w": "empty;",
+   "s": 34.88,
+   "e": 35.76
+  },
+  {
+   "w": "s",
+   "s": 35.84,
+   "e": 36
+  },
+  {
+   "w": "dot",
+   "s": 36.08,
+   "e": 36.24
+  },
+  {
+   "w": "add,",
+   "s": 36.4,
+   "e": 36.96
+  },
+  {
+   "w": "of",
+   "s": 37.04,
+   "e": 37.12
+  },
+  {
+   "w": "four;",
+   "s": 37.2,
+   "e": 37.92
+  },
+  {
+   "w": "or",
+   "s": 38.04,
+   "e": 38.16
+  },
+  {
+   "w": "passing",
+   "s": 38.32,
+   "e": 38.64
+  },
+  {
+   "w": "the",
+   "s": 38.72,
+   "e": 38.76
+  },
+  {
+   "w": "address",
+   "s": 38.8,
+   "e": 39.2
+  },
+  {
+   "w": "of",
+   "s": 39.24,
+   "e": 39.28
+  },
+  {
+   "w": "s",
+   "s": 39.36,
+   "e": 39.68
+  },
+  {
+   "w": "where",
+   "s": 39.76,
+   "e": 39.84
+  },
+  {
+   "w": "a",
+   "s": 39.92,
+   "e": 40
+  },
+  {
+   "w": "pointer",
+   "s": 40.16,
+   "e": 40.32
+  },
+  {
+   "w": "to",
+   "s": 40.4,
+   "e": 40.48
+  },
+  {
+   "w": "a",
+   "s": 40.52,
+   "e": 40.56
+  },
+  {
+   "w": "List",
+   "s": 40.64,
+   "e": 40.88
+  },
+  {
+   "w": "is",
+   "s": 40.92,
+   "e": 40.96
+  },
+  {
+   "w": "expected?",
+   "s": 41.04,
+   "e": 41.84
+  },
+  {
+   "w": "Only",
+   "s": 45.871,
+   "e": 46.271
+  },
+  {
+   "w": "s",
+   "s": 46.431,
+   "e": 46.591
+  },
+  {
+   "w": "dot",
+   "s": 46.671,
+   "e": 46.831
+  },
+  {
+   "w": "empty.",
+   "s": 46.991,
+   "e": 47.951
+  },
+  {
+   "w": "Add",
+   "s": 48.111,
+   "e": 48.271
+  },
+  {
+   "w": "became",
+   "s": 48.351,
+   "e": 48.751
+  },
+  {
+   "w": "private",
+   "s": 48.991,
+   "e": 49.231
+  },
+  {
+   "w": "in",
+   "s": 49.311,
+   "e": 49.391
+  },
+  {
+   "w": "Stack.",
+   "s": 49.471,
+   "e": 50.271
+  },
+  {
+   "w": "And",
+   "s": 50.351,
+   "e": 50.431
+  },
+  {
+   "w": "a",
+   "s": 50.471,
+   "e": 50.511
+  },
+  {
+   "w": "private",
+   "s": 50.591,
+   "e": 50.991
+  },
+  {
+   "w": "base",
+   "s": 51.071,
+   "e": 51.231
+  },
+  {
+   "w": "class",
+   "s": 51.311,
+   "e": 51.711
+  },
+  {
+   "w": "gives",
+   "s": 51.791,
+   "e": 52.031
+  },
+  {
+   "w": "no",
+   "s": 52.191,
+   "e": 52.351
+  },
+  {
+   "w": "is-a",
+   "s": 52.431,
+   "e": 52.831
+  },
+  {
+   "w": "relation,",
+   "s": 53.311,
+   "e": 53.818
+  },
+  {
+   "w": "so",
+   "s": 53.844,
+   "e": 53.871
+  },
+  {
+   "w": "a",
+   "s": 53.951,
+   "e": 54.031
+  },
+  {
+   "w": "stack",
+   "s": 54.111,
+   "e": 54.511
+  },
+  {
+   "w": "can't",
+   "s": 54.591,
+   "e": 54.751
+  },
+  {
+   "w": "be",
+   "s": 54.831,
+   "e": 54.911
+  },
+  {
+   "w": "passed",
+   "s": 54.991,
+   "e": 55.311
+  },
+  {
+   "w": "as",
+   "s": 55.391,
+   "e": 55.471
+  },
+  {
+   "w": "a",
+   "s": 55.551,
+   "e": 55.591
+  },
+  {
+   "w": "list.",
+   "s": 55.631,
+   "e": 56.271
+  }
+ ]
+}

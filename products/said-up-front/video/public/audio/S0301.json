@@ -1,0 +1,677 @@
+{
+ "id": "S0301",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "d43b82c9de7939b0",
+ "duration": 56.271,
+ "cues": {
+  "float": 0,
+  "raise": 3.92,
+  "lower": 5.76,
+  "park": 7.64,
+  "q": 11.8,
+  "ans": 24.111,
+  "output": 46.591
+ },
+ "gaps": [
+  {
+   "at": 20.114,
+   "d": 3.997
+  }
+ ],
+ "text": "A suspension object is a flag a task can wait on. set true raises it, set false lowers it, and suspend until true parks a task until it's raised. set true takes its flag in out. But the annotation says S derives from nothing. Why not S from S? The Ada run-time does read the flag, to decide which task to wake. But that's inside the run-time, outside the code being analysed. As far as your program's information flow goes, set true always gives the flag a new value that depends on nothing. The annotation describes what happens, rather than matching the parameter mode. So within a task, a suspension object only ever appears as an output. It only appears as an input when the whole program is analysed together.",
+ "script": "A suspension object is a flag a task can wait on. set true raises it, set false lowers it, and suspend until true parks a task until it's raised. set true takes its flag in out. But the annotation says S derives from nothing. Why not S from S? The Ada run-time does read the flag, to decide which task to wake. But that's inside the run-time, outside the code being analysed. As far as your program's information flow goes, set true always gives the flag a new value that depends on nothing. The annotation describes what happens, rather than matching the parameter mode. So within a task, a suspension object only ever appears as an output. It only appears as an input when the whole program is analysed together.",
+ "words": [
+  {
+   "w": "A",
+   "s": 0,
+   "e": 0.16
+  },
+  {
+   "w": "suspension",
+   "s": 0.24,
+   "e": 0.72
+  },
+  {
+   "w": "object",
+   "s": 0.8,
+   "e": 1.28
+  },
+  {
+   "w": "is",
+   "s": 1.36,
+   "e": 1.44
+  },
+  {
+   "w": "a",
+   "s": 1.52,
+   "e": 1.6
+  },
+  {
+   "w": "flag",
+   "s": 1.8,
+   "e": 2
+  },
+  {
+   "w": "a",
+   "s": 2.08,
+   "e": 2.16
+  },
+  {
+   "w": "task",
+   "s": 2.36,
+   "e": 2.56
+  },
+  {
+   "w": "can",
+   "s": 2.64,
+   "e": 2.72
+  },
+  {
+   "w": "wait",
+   "s": 2.8,
+   "e": 3.04
+  },
+  {
+   "w": "on.",
+   "s": 3.16,
+   "e": 3.84
+  },
+  {
+   "w": "set",
+   "s": 3.92,
+   "e": 4.16
+  },
+  {
+   "w": "true",
+   "s": 4.24,
+   "e": 4.56
+  },
+  {
+   "w": "raises",
+   "s": 4.72,
+   "e": 5.12
+  },
+  {
+   "w": "it,",
+   "s": 5.2,
+   "e": 5.68
+  },
+  {
+   "w": "set",
+   "s": 5.76,
+   "e": 6
+  },
+  {
+   "w": "false",
+   "s": 6.08,
+   "e": 6.48
+  },
+  {
+   "w": "lowers",
+   "s": 6.64,
+   "e": 6.96
+  },
+  {
+   "w": "it,",
+   "s": 7.04,
+   "e": 7.52
+  },
+  {
+   "w": "and",
+   "s": 7.64,
+   "e": 7.76
+  },
+  {
+   "w": "suspend",
+   "s": 7.84,
+   "e": 8.32
+  },
+  {
+   "w": "until",
+   "s": 8.52,
+   "e": 8.72
+  },
+  {
+   "w": "true",
+   "s": 8.8,
+   "e": 9.12
+  },
+  {
+   "w": "parks",
+   "s": 9.36,
+   "e": 9.6
+  },
+  {
+   "w": "a",
+   "s": 9.68,
+   "e": 9.76
+  },
+  {
+   "w": "task",
+   "s": 9.96,
+   "e": 10.16
+  },
+  {
+   "w": "until",
+   "s": 10.28,
+   "e": 10.4
+  },
+  {
+   "w": "it's",
+   "s": 10.44,
+   "e": 10.64
+  },
+  {
+   "w": "raised.",
+   "s": 10.88,
+   "e": 11.68
+  },
+  {
+   "w": "set",
+   "s": 11.8,
+   "e": 11.92
+  },
+  {
+   "w": "true",
+   "s": 12,
+   "e": 12.32
+  },
+  {
+   "w": "takes",
+   "s": 12.48,
+   "e": 12.72
+  },
+  {
+   "w": "its",
+   "s": 12.8,
+   "e": 12.88
+  },
+  {
+   "w": "flag",
+   "s": 12.96,
+   "e": 13.28
+  },
+  {
+   "w": "in",
+   "s": 13.36,
+   "e": 13.44
+  },
+  {
+   "w": "out.",
+   "s": 13.6,
+   "e": 14
+  },
+  {
+   "w": "But",
+   "s": 14.72,
+   "e": 14.8
+  },
+  {
+   "w": "the",
+   "s": 14.88,
+   "e": 14.92
+  },
+  {
+   "w": "annotation",
+   "s": 14.96,
+   "e": 15.6
+  },
+  {
+   "w": "says",
+   "s": 15.68,
+   "e": 16
+  },
+  {
+   "w": "S",
+   "s": 16.24,
+   "e": 16.56
+  },
+  {
+   "w": "derives",
+   "s": 16.64,
+   "e": 17.12
+  },
+  {
+   "w": "from",
+   "s": 17.2,
+   "e": 17.28
+  },
+  {
+   "w": "nothing.",
+   "s": 17.36,
+   "e": 18.12
+  },
+  {
+   "w": "Why",
+   "s": 18.4,
+   "e": 18.56
+  },
+  {
+   "w": "not",
+   "s": 18.64,
+   "e": 18.8
+  },
+  {
+   "w": "S",
+   "s": 18.96,
+   "e": 19.2
+  },
+  {
+   "w": "from",
+   "s": 19.28,
+   "e": 19.44
+  },
+  {
+   "w": "S?",
+   "s": 19.6,
+   "e": 20.08
+  },
+  {
+   "w": "The",
+   "s": 24.111,
+   "e": 24.191
+  },
+  {
+   "w": "Ada",
+   "s": 24.351,
+   "e": 24.591
+  },
+  {
+   "w": "run-time",
+   "s": 24.671,
+   "e": 25.231
+  },
+  {
+   "w": "does",
+   "s": 25.391,
+   "e": 25.631
+  },
+  {
+   "w": "read",
+   "s": 25.711,
+   "e": 25.951
+  },
+  {
+   "w": "the",
+   "s": 26.031,
+   "e": 26.111
+  },
+  {
+   "w": "flag,",
+   "s": 26.351,
+   "e": 26.831
+  },
+  {
+   "w": "to",
+   "s": 26.871,
+   "e": 26.911
+  },
+  {
+   "w": "decide",
+   "s": 26.991,
+   "e": 27.391
+  },
+  {
+   "w": "which",
+   "s": 27.471,
+   "e": 27.711
+  },
+  {
+   "w": "task",
+   "s": 27.911,
+   "e": 28.111
+  },
+  {
+   "w": "to",
+   "s": 28.191,
+   "e": 28.271
+  },
+  {
+   "w": "wake.",
+   "s": 28.431,
+   "e": 29.151
+  },
+  {
+   "w": "But",
+   "s": 29.231,
+   "e": 29.311
+  },
+  {
+   "w": "that's",
+   "s": 29.391,
+   "e": 29.631
+  },
+  {
+   "w": "inside",
+   "s": 29.711,
+   "e": 30.191
+  },
+  {
+   "w": "the",
+   "s": 30.271,
+   "e": 30.351
+  },
+  {
+   "w": "run-time,",
+   "s": 30.471,
+   "e": 31.191
+  },
+  {
+   "w": "outside",
+   "s": 31.231,
+   "e": 31.711
+  },
+  {
+   "w": "the",
+   "s": 31.791,
+   "e": 31.871
+  },
+  {
+   "w": "code",
+   "s": 31.991,
+   "e": 32.111
+  },
+  {
+   "w": "being",
+   "s": 32.191,
+   "e": 32.351
+  },
+  {
+   "w": "analysed.",
+   "s": 32.431,
+   "e": 33.751
+  },
+  {
+   "w": "As",
+   "s": 33.791,
+   "e": 33.871
+  },
+  {
+   "w": "far",
+   "s": 33.951,
+   "e": 34.031
+  },
+  {
+   "w": "as",
+   "s": 34.111,
+   "e": 34.191
+  },
+  {
+   "w": "your",
+   "s": 34.271,
+   "e": 34.431
+  },
+  {
+   "w": "program's",
+   "s": 34.631,
+   "e": 34.991
+  },
+  {
+   "w": "information",
+   "s": 35.311,
+   "e": 35.631
+  },
+  {
+   "w": "flow",
+   "s": 35.711,
+   "e": 35.951
+  },
+  {
+   "w": "goes,",
+   "s": 36.031,
+   "e": 36.711
+  },
+  {
+   "w": "set",
+   "s": 36.751,
+   "e": 36.991
+  },
+  {
+   "w": "true",
+   "s": 37.071,
+   "e": 37.471
+  },
+  {
+   "w": "always",
+   "s": 37.631,
+   "e": 37.951
+  },
+  {
+   "w": "gives",
+   "s": 38.031,
+   "e": 38.191
+  },
+  {
+   "w": "the",
+   "s": 38.271,
+   "e": 38.351
+  },
+  {
+   "w": "flag",
+   "s": 38.511,
+   "e": 38.671
+  },
+  {
+   "w": "a",
+   "s": 38.751,
+   "e": 38.911
+  },
+  {
+   "w": "new",
+   "s": 39.031,
+   "e": 39.151
+  },
+  {
+   "w": "value",
+   "s": 39.431,
+   "e": 39.711
+  },
+  {
+   "w": "that",
+   "s": 39.791,
+   "e": 39.871
+  },
+  {
+   "w": "depends",
+   "s": 40.111,
+   "e": 40.351
+  },
+  {
+   "w": "on",
+   "s": 40.431,
+   "e": 40.591
+  },
+  {
+   "w": "nothing.",
+   "s": 41.191,
+   "e": 41.831
+  },
+  {
+   "w": "The",
+   "s": 41.871,
+   "e": 41.911
+  },
+  {
+   "w": "annotation",
+   "s": 41.951,
+   "e": 42.511
+  },
+  {
+   "w": "describes",
+   "s": 42.631,
+   "e": 43.071
+  },
+  {
+   "w": "what",
+   "s": 43.191,
+   "e": 43.311
+  },
+  {
+   "w": "happens,",
+   "s": 43.391,
+   "e": 44.071
+  },
+  {
+   "w": "rather",
+   "s": 44.111,
+   "e": 44.351
+  },
+  {
+   "w": "than",
+   "s": 44.471,
+   "e": 44.591
+  },
+  {
+   "w": "matching",
+   "s": 44.791,
+   "e": 44.991
+  },
+  {
+   "w": "the",
+   "s": 45.031,
+   "e": 45.071
+  },
+  {
+   "w": "parameter",
+   "s": 45.151,
+   "e": 45.631
+  },
+  {
+   "w": "mode.",
+   "s": 46.071,
+   "e": 46.551
+  },
+  {
+   "w": "So",
+   "s": 46.591,
+   "e": 46.831
+  },
+  {
+   "w": "within",
+   "s": 46.951,
+   "e": 47.071
+  },
+  {
+   "w": "a",
+   "s": 47.151,
+   "e": 47.231
+  },
+  {
+   "w": "task,",
+   "s": 47.311,
+   "e": 47.978
+  },
+  {
+   "w": "a",
+   "s": 48.004,
+   "e": 48.031
+  },
+  {
+   "w": "suspension",
+   "s": 48.071,
+   "e": 48.591
+  },
+  {
+   "w": "object",
+   "s": 48.671,
+   "e": 49.151
+  },
+  {
+   "w": "only",
+   "s": 49.231,
+   "e": 49.551
+  },
+  {
+   "w": "ever",
+   "s": 49.631,
+   "e": 49.791
+  },
+  {
+   "w": "appears",
+   "s": 49.911,
+   "e": 50.351
+  },
+  {
+   "w": "as",
+   "s": 50.391,
+   "e": 50.431
+  },
+  {
+   "w": "an",
+   "s": 50.511,
+   "e": 50.671
+  },
+  {
+   "w": "output.",
+   "s": 51.191,
+   "e": 51.751
+  },
+  {
+   "w": "It",
+   "s": 51.791,
+   "e": 51.871
+  },
+  {
+   "w": "only",
+   "s": 51.991,
+   "e": 52.111
+  },
+  {
+   "w": "appears",
+   "s": 52.231,
+   "e": 52.511
+  },
+  {
+   "w": "as",
+   "s": 52.591,
+   "e": 52.671
+  },
+  {
+   "w": "an",
+   "s": 52.751,
+   "e": 52.831
+  },
+  {
+   "w": "input",
+   "s": 52.911,
+   "e": 53.471
+  },
+  {
+   "w": "when",
+   "s": 53.511,
+   "e": 53.551
+  },
+  {
+   "w": "the",
+   "s": 53.631,
+   "e": 53.711
+  },
+  {
+   "w": "whole",
+   "s": 53.791,
+   "e": 54.031
+  },
+  {
+   "w": "program",
+   "s": 54.271,
+   "e": 54.511
+  },
+  {
+   "w": "is",
+   "s": 54.591,
+   "e": 54.751
+  },
+  {
+   "w": "analysed",
+   "s": 54.831,
+   "e": 55.311
+  },
+  {
+   "w": "together.",
+   "s": 55.391,
+   "e": 56.271
+  }
+ ]
+}

@@ -1,0 +1,771 @@
+{
+ "id": "S0401",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "b6066a0d179490c7",
+ "duration": 58.984,
+ "cues": {
+  "box": 0,
+  "early": 4.88,
+  "rule": 13.2,
+  "code": 25.92,
+  "q": 28.32,
+  "ans": 41.064
+ },
+ "gaps": [
+  {
+   "at": 37.068,
+   "d": 3.997
+  }
+ ],
+ "text": "Tasks can start running before the program has finished setting up its packages. So if a task reads a variable that package start up is meant to initialise, it might read it first, and get whatever was there. Raven spark's answer is simple. A task may use unprotected state, but only state that it alone sets up. It may not import it, and that state can't be initialised anywhere else. Here's a task that follows the rule. It reads local state every time round its loop, yet its annotation says local state is derived from nothing. Is the annotation right? It is. The body sets local state to zero before the loop, so every value it later reads was made inside the task. Nothing comes in from outside, which is exactly what the rule asks for. And since nothing else initialises it, there's no start up race to lose.",
+ "script": "Tasks can start running before the program has finished setting up its packages. So if a task reads a variable that package start up is meant to initialise, it might read it first, and get whatever was there. Raven spark's answer is simple. A task may use unprotected state, but only state that it alone sets up. It may not import it, and that state can't be initialised anywhere else. Here's a task that follows the rule. It reads local state every time round its loop, yet its annotation says local state is derived from nothing. Is the annotation right? It is. The body sets local state to zero before the loop, so every value it later reads was made inside the task. Nothing comes in from outside, which is exactly what the rule asks for. And since nothing else initialises it, there's no start up race to lose.",
+ "words": [
+  {
+   "w": "Tasks",
+   "s": 0,
+   "e": 0.432
+  },
+  {
+   "w": "can",
+   "s": 0.48,
+   "e": 0.613
+  },
+  {
+   "w": "start",
+   "s": 0.64,
+   "e": 0.912
+  },
+  {
+   "w": "running",
+   "s": 0.96,
+   "e": 1.44
+  },
+  {
+   "w": "before",
+   "s": 1.52,
+   "e": 1.84
+  },
+  {
+   "w": "the",
+   "s": 1.88,
+   "e": 1.92
+  },
+  {
+   "w": "program",
+   "s": 2,
+   "e": 2.4
+  },
+  {
+   "w": "has",
+   "s": 2.48,
+   "e": 2.56
+  },
+  {
+   "w": "finished",
+   "s": 2.64,
+   "e": 2.96
+  },
+  {
+   "w": "setting",
+   "s": 3.04,
+   "e": 3.28
+  },
+  {
+   "w": "up",
+   "s": 3.36,
+   "e": 3.44
+  },
+  {
+   "w": "its",
+   "s": 3.52,
+   "e": 3.6
+  },
+  {
+   "w": "packages.",
+   "s": 3.68,
+   "e": 4.32
+  },
+  {
+   "w": "So",
+   "s": 4.88,
+   "e": 5.04
+  },
+  {
+   "w": "if",
+   "s": 5.28,
+   "e": 5.36
+  },
+  {
+   "w": "a",
+   "s": 5.4,
+   "e": 5.44
+  },
+  {
+   "w": "task",
+   "s": 5.52,
+   "e": 5.84
+  },
+  {
+   "w": "reads",
+   "s": 5.92,
+   "e": 6.16
+  },
+  {
+   "w": "a",
+   "s": 6.2,
+   "e": 6.24
+  },
+  {
+   "w": "variable",
+   "s": 6.32,
+   "e": 6.8
+  },
+  {
+   "w": "that",
+   "s": 6.88,
+   "e": 7.04
+  },
+  {
+   "w": "package",
+   "s": 7.2,
+   "e": 7.52
+  },
+  {
+   "w": "start",
+   "s": 7.6,
+   "e": 7.84
+  },
+  {
+   "w": "up",
+   "s": 7.92,
+   "e": 8
+  },
+  {
+   "w": "is",
+   "s": 8.08,
+   "e": 8.16
+  },
+  {
+   "w": "meant",
+   "s": 8.24,
+   "e": 8.4
+  },
+  {
+   "w": "to",
+   "s": 8.44,
+   "e": 8.48
+  },
+  {
+   "w": "initialise,",
+   "s": 8.68,
+   "e": 9.6
+  },
+  {
+   "w": "it",
+   "s": 9.68,
+   "e": 9.76
+  },
+  {
+   "w": "might",
+   "s": 9.88,
+   "e": 10
+  },
+  {
+   "w": "read",
+   "s": 10.08,
+   "e": 10.24
+  },
+  {
+   "w": "it",
+   "s": 10.32,
+   "e": 10.4
+  },
+  {
+   "w": "first,",
+   "s": 10.48,
+   "e": 11.12
+  },
+  {
+   "w": "and",
+   "s": 11.2,
+   "e": 11.28
+  },
+  {
+   "w": "get",
+   "s": 11.36,
+   "e": 11.44
+  },
+  {
+   "w": "whatever",
+   "s": 11.6,
+   "e": 11.76
+  },
+  {
+   "w": "was",
+   "s": 11.88,
+   "e": 12
+  },
+  {
+   "w": "there.",
+   "s": 12.16,
+   "e": 12.4
+  },
+  {
+   "w": "Raven",
+   "s": 13.2,
+   "e": 13.52
+  },
+  {
+   "w": "spark's",
+   "s": 13.68,
+   "e": 13.92
+  },
+  {
+   "w": "answer",
+   "s": 14,
+   "e": 14.4
+  },
+  {
+   "w": "is",
+   "s": 14.48,
+   "e": 14.64
+  },
+  {
+   "w": "simple.",
+   "s": 14.72,
+   "e": 15.4
+  },
+  {
+   "w": "A",
+   "s": 15.68,
+   "e": 15.76
+  },
+  {
+   "w": "task",
+   "s": 15.84,
+   "e": 16.16
+  },
+  {
+   "w": "may",
+   "s": 16.24,
+   "e": 16.4
+  },
+  {
+   "w": "use",
+   "s": 16.48,
+   "e": 16.72
+  },
+  {
+   "w": "unprotected",
+   "s": 16.8,
+   "e": 17.44
+  },
+  {
+   "w": "state,",
+   "s": 17.6,
+   "e": 18.24
+  },
+  {
+   "w": "but",
+   "s": 18.32,
+   "e": 18.4
+  },
+  {
+   "w": "only",
+   "s": 18.48,
+   "e": 18.72
+  },
+  {
+   "w": "state",
+   "s": 18.8,
+   "e": 19.12
+  },
+  {
+   "w": "that",
+   "s": 19.24,
+   "e": 19.36
+  },
+  {
+   "w": "it",
+   "s": 19.44,
+   "e": 19.52
+  },
+  {
+   "w": "alone",
+   "s": 19.76,
+   "e": 20
+  },
+  {
+   "w": "sets",
+   "s": 20.08,
+   "e": 20.32
+  },
+  {
+   "w": "up.",
+   "s": 20.4,
+   "e": 20.92
+  },
+  {
+   "w": "It",
+   "s": 21.2,
+   "e": 21.28
+  },
+  {
+   "w": "may",
+   "s": 21.36,
+   "e": 21.44
+  },
+  {
+   "w": "not",
+   "s": 21.52,
+   "e": 21.6
+  },
+  {
+   "w": "import",
+   "s": 21.68,
+   "e": 22.08
+  },
+  {
+   "w": "it,",
+   "s": 22.16,
+   "e": 22.56
+  },
+  {
+   "w": "and",
+   "s": 22.64,
+   "e": 22.72
+  },
+  {
+   "w": "that",
+   "s": 22.8,
+   "e": 22.88
+  },
+  {
+   "w": "state",
+   "s": 22.96,
+   "e": 23.28
+  },
+  {
+   "w": "can't",
+   "s": 23.36,
+   "e": 23.52
+  },
+  {
+   "w": "be",
+   "s": 23.6,
+   "e": 23.68
+  },
+  {
+   "w": "initialised",
+   "s": 23.88,
+   "e": 24.4
+  },
+  {
+   "w": "anywhere",
+   "s": 24.52,
+   "e": 24.8
+  },
+  {
+   "w": "else.",
+   "s": 24.88,
+   "e": 25.56
+  },
+  {
+   "w": "Here's",
+   "s": 25.92,
+   "e": 26.16
+  },
+  {
+   "w": "a",
+   "s": 26.2,
+   "e": 26.24
+  },
+  {
+   "w": "task",
+   "s": 26.44,
+   "e": 26.64
+  },
+  {
+   "w": "that",
+   "s": 26.72,
+   "e": 26.8
+  },
+  {
+   "w": "follows",
+   "s": 26.88,
+   "e": 27.28
+  },
+  {
+   "w": "the",
+   "s": 27.32,
+   "e": 27.36
+  },
+  {
+   "w": "rule.",
+   "s": 27.44,
+   "e": 27.76
+  },
+  {
+   "w": "It",
+   "s": 28.32,
+   "e": 28.4
+  },
+  {
+   "w": "reads",
+   "s": 28.48,
+   "e": 28.72
+  },
+  {
+   "w": "local",
+   "s": 28.8,
+   "e": 29.12
+  },
+  {
+   "w": "state",
+   "s": 29.2,
+   "e": 29.6
+  },
+  {
+   "w": "every",
+   "s": 29.72,
+   "e": 29.84
+  },
+  {
+   "w": "time",
+   "s": 29.92,
+   "e": 30.16
+  },
+  {
+   "w": "round",
+   "s": 30.28,
+   "e": 30.4
+  },
+  {
+   "w": "its",
+   "s": 30.48,
+   "e": 30.56
+  },
+  {
+   "w": "loop,",
+   "s": 30.64,
+   "e": 31.36
+  },
+  {
+   "w": "yet",
+   "s": 31.44,
+   "e": 31.52
+  },
+  {
+   "w": "its",
+   "s": 31.6,
+   "e": 31.68
+  },
+  {
+   "w": "annotation",
+   "s": 31.76,
+   "e": 32.4
+  },
+  {
+   "w": "says",
+   "s": 32.48,
+   "e": 32.72
+  },
+  {
+   "w": "local",
+   "s": 32.96,
+   "e": 33.28
+  },
+  {
+   "w": "state",
+   "s": 33.36,
+   "e": 33.68
+  },
+  {
+   "w": "is",
+   "s": 33.76,
+   "e": 33.84
+  },
+  {
+   "w": "derived",
+   "s": 33.92,
+   "e": 34.32
+  },
+  {
+   "w": "from",
+   "s": 34.4,
+   "e": 34.56
+  },
+  {
+   "w": "nothing.",
+   "s": 34.64,
+   "e": 35.36
+  },
+  {
+   "w": "Is",
+   "s": 35.68,
+   "e": 35.84
+  },
+  {
+   "w": "the",
+   "s": 35.88,
+   "e": 35.92
+  },
+  {
+   "w": "annotation",
+   "s": 36,
+   "e": 36.48
+  },
+  {
+   "w": "right?",
+   "s": 36.56,
+   "e": 37.04
+  },
+  {
+   "w": "It",
+   "s": 41.064,
+   "e": 41.224
+  },
+  {
+   "w": "is.",
+   "s": 41.304,
+   "e": 42.184
+  },
+  {
+   "w": "The",
+   "s": 42.264,
+   "e": 42.344
+  },
+  {
+   "w": "body",
+   "s": 42.504,
+   "e": 42.664
+  },
+  {
+   "w": "sets",
+   "s": 42.744,
+   "e": 42.984
+  },
+  {
+   "w": "local",
+   "s": 43.064,
+   "e": 43.384
+  },
+  {
+   "w": "state",
+   "s": 43.464,
+   "e": 43.784
+  },
+  {
+   "w": "to",
+   "s": 43.864,
+   "e": 43.944
+  },
+  {
+   "w": "zero",
+   "s": 44.024,
+   "e": 44.424
+  },
+  {
+   "w": "before",
+   "s": 44.504,
+   "e": 44.824
+  },
+  {
+   "w": "the",
+   "s": 44.904,
+   "e": 44.984
+  },
+  {
+   "w": "loop,",
+   "s": 45.304,
+   "e": 45.664
+  },
+  {
+   "w": "so",
+   "s": 45.704,
+   "e": 45.864
+  },
+  {
+   "w": "every",
+   "s": 45.944,
+   "e": 46.184
+  },
+  {
+   "w": "value",
+   "s": 46.344,
+   "e": 46.504
+  },
+  {
+   "w": "it",
+   "s": 46.584,
+   "e": 46.664
+  },
+  {
+   "w": "later",
+   "s": 46.824,
+   "e": 46.984
+  },
+  {
+   "w": "reads",
+   "s": 47.064,
+   "e": 47.464
+  },
+  {
+   "w": "was",
+   "s": 47.544,
+   "e": 47.704
+  },
+  {
+   "w": "made",
+   "s": 47.784,
+   "e": 48.024
+  },
+  {
+   "w": "inside",
+   "s": 48.104,
+   "e": 48.664
+  },
+  {
+   "w": "the",
+   "s": 48.744,
+   "e": 48.824
+  },
+  {
+   "w": "task.",
+   "s": 49.304,
+   "e": 49.824
+  },
+  {
+   "w": "Nothing",
+   "s": 49.864,
+   "e": 50.184
+  },
+  {
+   "w": "comes",
+   "s": 50.264,
+   "e": 50.504
+  },
+  {
+   "w": "in",
+   "s": 50.584,
+   "e": 50.664
+  },
+  {
+   "w": "from",
+   "s": 50.744,
+   "e": 50.904
+  },
+  {
+   "w": "outside,",
+   "s": 50.984,
+   "e": 51.891
+  },
+  {
+   "w": "which",
+   "s": 51.917,
+   "e": 51.944
+  },
+  {
+   "w": "is",
+   "s": 52.024,
+   "e": 52.104
+  },
+  {
+   "w": "exactly",
+   "s": 52.264,
+   "e": 52.744
+  },
+  {
+   "w": "what",
+   "s": 52.824,
+   "e": 52.904
+  },
+  {
+   "w": "the",
+   "s": 52.984,
+   "e": 53.064
+  },
+  {
+   "w": "rule",
+   "s": 53.224,
+   "e": 53.384
+  },
+  {
+   "w": "asks",
+   "s": 53.464,
+   "e": 53.784
+  },
+  {
+   "w": "for.",
+   "s": 54.144,
+   "e": 54.557
+  },
+  {
+   "w": "And",
+   "s": 54.611,
+   "e": 54.664
+  },
+  {
+   "w": "since",
+   "s": 54.824,
+   "e": 54.984
+  },
+  {
+   "w": "nothing",
+   "s": 55.144,
+   "e": 55.304
+  },
+  {
+   "w": "else",
+   "s": 55.424,
+   "e": 55.544
+  },
+  {
+   "w": "initialises",
+   "s": 55.744,
+   "e": 56.264
+  },
+  {
+   "w": "it,",
+   "s": 56.344,
+   "e": 56.784
+  },
+  {
+   "w": "there's",
+   "s": 56.824,
+   "e": 56.984
+  },
+  {
+   "w": "no",
+   "s": 57.104,
+   "e": 57.224
+  },
+  {
+   "w": "start",
+   "s": 57.304,
+   "e": 57.544
+  },
+  {
+   "w": "up",
+   "s": 57.624,
+   "e": 57.704
+  },
+  {
+   "w": "race",
+   "s": 57.784,
+   "e": 58.024
+  },
+  {
+   "w": "to",
+   "s": 58.104,
+   "e": 58.184
+  },
+  {
+   "w": "lose.",
+   "s": 58.544,
+   "e": 58.984
+  }
+ ]
+}

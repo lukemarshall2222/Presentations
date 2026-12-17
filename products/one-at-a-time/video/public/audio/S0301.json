@@ -1,0 +1,550 @@
+{
+ "id": "S0301",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "f4502420b5234dc1",
+ "duration": 45.868,
+ "cues": {
+  "locked": 0,
+  "snow": 7.8,
+  "chips": 14.96,
+  "q": 21.52,
+  "ans": 31.948
+ },
+ "gaps": [
+  {
+   "at": 27.951,
+   "d": 3.997
+  }
+ ],
+ "text": "While a task is inside a protected object, the object is locked. So nothing inside may wait. No delay, because if the clerk stopped to wait, everyone in the line would wait too, and every timing guarantee would be gone. No entry call, no suspending, and no call to a procedure that admits it delays or suspends. For example: a protected function's body calls a protected procedure of the same object. Allowed? It isn't. That's Ada's own rule: a protected function may only read, never change the object. Spark could prove some such calls harmless, but then the program would no longer be legal Ada.",
+ "script": "While a task is inside a protected object, the object is locked. So nothing inside may wait. No delay, because if the clerk stopped to wait, everyone in the line would wait too, and every timing guarantee would be gone. No entry call, no suspending, and no call to a procedure that admits it delays or suspends. For example: a protected function's body calls a protected procedure of the same object. Allowed? It isn't. That's Ada's own rule: a protected function may only read, never change the object. Spark could prove some such calls harmless, but then the program would no longer be legal Ada.",
+ "words": [
+  {
+   "w": "While",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "a",
+   "s": 0.28,
+   "e": 0.32
+  },
+  {
+   "w": "task",
+   "s": 0.4,
+   "e": 0.72
+  },
+  {
+   "w": "is",
+   "s": 0.8,
+   "e": 0.88
+  },
+  {
+   "w": "inside",
+   "s": 0.96,
+   "e": 1.44
+  },
+  {
+   "w": "a",
+   "s": 1.48,
+   "e": 1.52
+  },
+  {
+   "w": "protected",
+   "s": 1.76,
+   "e": 2
+  },
+  {
+   "w": "object,",
+   "s": 2.08,
+   "e": 2.8
+  },
+  {
+   "w": "the",
+   "s": 2.88,
+   "e": 2.96
+  },
+  {
+   "w": "object",
+   "s": 3.04,
+   "e": 3.36
+  },
+  {
+   "w": "is",
+   "s": 3.44,
+   "e": 3.52
+  },
+  {
+   "w": "locked.",
+   "s": 3.6,
+   "e": 4.24
+  },
+  {
+   "w": "So",
+   "s": 4.48,
+   "e": 4.64
+  },
+  {
+   "w": "nothing",
+   "s": 4.72,
+   "e": 5.04
+  },
+  {
+   "w": "inside",
+   "s": 5.32,
+   "e": 5.6
+  },
+  {
+   "w": "may",
+   "s": 5.68,
+   "e": 5.84
+  },
+  {
+   "w": "wait.",
+   "s": 5.92,
+   "e": 6.48
+  },
+  {
+   "w": "No",
+   "s": 6.72,
+   "e": 6.8
+  },
+  {
+   "w": "delay,",
+   "s": 6.88,
+   "e": 7.68
+  },
+  {
+   "w": "because",
+   "s": 7.8,
+   "e": 7.92
+  },
+  {
+   "w": "if",
+   "s": 8,
+   "e": 8.08
+  },
+  {
+   "w": "the",
+   "s": 8.12,
+   "e": 8.16
+  },
+  {
+   "w": "clerk",
+   "s": 8.24,
+   "e": 8.56
+  },
+  {
+   "w": "stopped",
+   "s": 8.72,
+   "e": 8.88
+  },
+  {
+   "w": "to",
+   "s": 8.92,
+   "e": 8.96
+  },
+  {
+   "w": "wait,",
+   "s": 9.04,
+   "e": 9.68
+  },
+  {
+   "w": "everyone",
+   "s": 9.76,
+   "e": 10.16
+  },
+  {
+   "w": "in",
+   "s": 10.2,
+   "e": 10.24
+  },
+  {
+   "w": "the",
+   "s": 10.32,
+   "e": 10.4
+  },
+  {
+   "w": "line",
+   "s": 10.48,
+   "e": 10.72
+  },
+  {
+   "w": "would",
+   "s": 10.8,
+   "e": 10.96
+  },
+  {
+   "w": "wait",
+   "s": 11.08,
+   "e": 11.2
+  },
+  {
+   "w": "too,",
+   "s": 11.28,
+   "e": 11.92
+  },
+  {
+   "w": "and",
+   "s": 12,
+   "e": 12.08
+  },
+  {
+   "w": "every",
+   "s": 12.24,
+   "e": 12.48
+  },
+  {
+   "w": "timing",
+   "s": 12.56,
+   "e": 12.88
+  },
+  {
+   "w": "guarantee",
+   "s": 12.96,
+   "e": 13.52
+  },
+  {
+   "w": "would",
+   "s": 13.6,
+   "e": 13.68
+  },
+  {
+   "w": "be",
+   "s": 13.76,
+   "e": 13.84
+  },
+  {
+   "w": "gone.",
+   "s": 13.92,
+   "e": 14.32
+  },
+  {
+   "w": "No",
+   "s": 14.96,
+   "e": 15.04
+  },
+  {
+   "w": "entry",
+   "s": 15.2,
+   "e": 15.44
+  },
+  {
+   "w": "call,",
+   "s": 15.52,
+   "e": 16.08
+  },
+  {
+   "w": "no",
+   "s": 16.16,
+   "e": 16.24
+  },
+  {
+   "w": "suspending,",
+   "s": 16.32,
+   "e": 17.2
+  },
+  {
+   "w": "and",
+   "s": 17.28,
+   "e": 17.36
+  },
+  {
+   "w": "no",
+   "s": 17.44,
+   "e": 17.6
+  },
+  {
+   "w": "call",
+   "s": 17.68,
+   "e": 17.92
+  },
+  {
+   "w": "to",
+   "s": 18,
+   "e": 18.08
+  },
+  {
+   "w": "a",
+   "s": 18.12,
+   "e": 18.16
+  },
+  {
+   "w": "procedure",
+   "s": 18.24,
+   "e": 18.72
+  },
+  {
+   "w": "that",
+   "s": 18.8,
+   "e": 18.88
+  },
+  {
+   "w": "admits",
+   "s": 19,
+   "e": 19.36
+  },
+  {
+   "w": "it",
+   "s": 19.44,
+   "e": 19.52
+  },
+  {
+   "w": "delays",
+   "s": 19.64,
+   "e": 20
+  },
+  {
+   "w": "or",
+   "s": 20.04,
+   "e": 20.08
+  },
+  {
+   "w": "suspends.",
+   "s": 20.16,
+   "e": 21.2
+  },
+  {
+   "w": "For",
+   "s": 21.52,
+   "e": 21.6
+  },
+  {
+   "w": "example:",
+   "s": 21.68,
+   "e": 22.24
+  },
+  {
+   "w": "a",
+   "s": 22.72,
+   "e": 22.76
+  },
+  {
+   "w": "protected",
+   "s": 22.8,
+   "e": 23.28
+  },
+  {
+   "w": "function's",
+   "s": 23.36,
+   "e": 23.76
+  },
+  {
+   "w": "body",
+   "s": 23.84,
+   "e": 24.16
+  },
+  {
+   "w": "calls",
+   "s": 24.24,
+   "e": 24.48
+  },
+  {
+   "w": "a",
+   "s": 24.56,
+   "e": 24.6
+  },
+  {
+   "w": "protected",
+   "s": 24.64,
+   "e": 25.12
+  },
+  {
+   "w": "procedure",
+   "s": 25.4,
+   "e": 25.68
+  },
+  {
+   "w": "of",
+   "s": 25.76,
+   "e": 25.84
+  },
+  {
+   "w": "the",
+   "s": 25.88,
+   "e": 25.92
+  },
+  {
+   "w": "same",
+   "s": 26,
+   "e": 26.24
+  },
+  {
+   "w": "object.",
+   "s": 26.32,
+   "e": 27.04
+  },
+  {
+   "w": "Allowed?",
+   "s": 27.28,
+   "e": 27.92
+  },
+  {
+   "w": "It",
+   "s": 31.948,
+   "e": 32.108
+  },
+  {
+   "w": "isn't.",
+   "s": 32.188,
+   "e": 32.988
+  },
+  {
+   "w": "That's",
+   "s": 33.068,
+   "e": 33.388
+  },
+  {
+   "w": "Ada's",
+   "s": 33.468,
+   "e": 33.868
+  },
+  {
+   "w": "own",
+   "s": 33.948,
+   "e": 34.188
+  },
+  {
+   "w": "rule:",
+   "s": 34.268,
+   "e": 34.988
+  },
+  {
+   "w": "a",
+   "s": 35.068,
+   "e": 35.148
+  },
+  {
+   "w": "protected",
+   "s": 35.388,
+   "e": 35.628
+  },
+  {
+   "w": "function",
+   "s": 35.708,
+   "e": 36.108
+  },
+  {
+   "w": "may",
+   "s": 36.228,
+   "e": 36.348
+  },
+  {
+   "w": "only",
+   "s": 36.428,
+   "e": 36.748
+  },
+  {
+   "w": "read,",
+   "s": 36.828,
+   "e": 37.508
+  },
+  {
+   "w": "never",
+   "s": 37.548,
+   "e": 37.868
+  },
+  {
+   "w": "change",
+   "s": 38.068,
+   "e": 38.268
+  },
+  {
+   "w": "the",
+   "s": 38.348,
+   "e": 38.428
+  },
+  {
+   "w": "object.",
+   "s": 38.508,
+   "e": 39.428
+  },
+  {
+   "w": "Spark",
+   "s": 39.468,
+   "e": 39.788
+  },
+  {
+   "w": "could",
+   "s": 39.908,
+   "e": 40.028
+  },
+  {
+   "w": "prove",
+   "s": 40.188,
+   "e": 40.348
+  },
+  {
+   "w": "some",
+   "s": 40.428,
+   "e": 40.668
+  },
+  {
+   "w": "such",
+   "s": 40.788,
+   "e": 40.908
+  },
+  {
+   "w": "calls",
+   "s": 40.988,
+   "e": 41.308
+  },
+  {
+   "w": "harmless,",
+   "s": 41.388,
+   "e": 42.388
+  },
+  {
+   "w": "but",
+   "s": 42.428,
+   "e": 42.508
+  },
+  {
+   "w": "then",
+   "s": 42.588,
+   "e": 42.828
+  },
+  {
+   "w": "the",
+   "s": 42.908,
+   "e": 42.988
+  },
+  {
+   "w": "program",
+   "s": 43.228,
+   "e": 43.468
+  },
+  {
+   "w": "would",
+   "s": 43.548,
+   "e": 43.628
+  },
+  {
+   "w": "no",
+   "s": 43.708,
+   "e": 43.868
+  },
+  {
+   "w": "longer",
+   "s": 43.988,
+   "e": 44.268
+  },
+  {
+   "w": "be",
+   "s": 44.348,
+   "e": 44.508
+  },
+  {
+   "w": "legal",
+   "s": 44.588,
+   "e": 44.988
+  },
+  {
+   "w": "Ada.",
+   "s": 45.068,
+   "e": 45.868
+  }
+ ]
+}

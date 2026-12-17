@@ -1,0 +1,472 @@
+{
+ "id": "S0204",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "387a678e46ca747a",
+ "duration": 33.92,
+ "cues": {
+  "bug": 0,
+  "loop": 3.12,
+  "fix": 9.12,
+  "fibc": 14.88,
+  "ka": 22.04,
+  "kb": 26.88,
+  "ten": 31.52
+ },
+ "gaps": [],
+ "text": "Fib first needs a fix: as written, fib of n calls fib of n again, so it never finishes, whatever style you write it in. The intended definition adds fib of n minus one and fib of n minus two. Its CPS version: the base cases call k on one. Otherwise, compute fib of n minus one, with a continuation that takes that result a, computes fib of n minus two with a continuation that takes b, and hands a plus b to k. Fib of ten comes out eighty-nine.",
+ "script": "Fib first needs a fix: as written, fib of n calls fib of n again, so it never finishes, whatever style you write it in. The intended definition adds fib of n minus one and fib of n minus two. Its CPS version: the base cases call k on one. Otherwise, compute fib of n minus one, with a continuation that takes that result a, computes fib of n minus two with a continuation that takes b, and hands a plus b to k. Fib of ten comes out eighty-nine.",
+ "words": [
+  {
+   "w": "Fib",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "first",
+   "s": 0.32,
+   "e": 0.656
+  },
+  {
+   "w": "needs",
+   "s": 0.72,
+   "e": 0.936
+  },
+  {
+   "w": "a",
+   "s": 0.96,
+   "e": 1
+  },
+  {
+   "w": "fix:",
+   "s": 1.04,
+   "e": 2
+  },
+  {
+   "w": "as",
+   "s": 2.08,
+   "e": 2.24
+  },
+  {
+   "w": "written,",
+   "s": 2.44,
+   "e": 3.04
+  },
+  {
+   "w": "fib",
+   "s": 3.12,
+   "e": 3.28
+  },
+  {
+   "w": "of",
+   "s": 3.36,
+   "e": 3.44
+  },
+  {
+   "w": "n",
+   "s": 3.52,
+   "e": 3.84
+  },
+  {
+   "w": "calls",
+   "s": 3.92,
+   "e": 4.16
+  },
+  {
+   "w": "fib",
+   "s": 4.32,
+   "e": 4.48
+  },
+  {
+   "w": "of",
+   "s": 4.52,
+   "e": 4.56
+  },
+  {
+   "w": "n",
+   "s": 4.72,
+   "e": 4.88
+  },
+  {
+   "w": "again,",
+   "s": 4.96,
+   "e": 5.76
+  },
+  {
+   "w": "so",
+   "s": 5.84,
+   "e": 5.92
+  },
+  {
+   "w": "it",
+   "s": 5.96,
+   "e": 6
+  },
+  {
+   "w": "never",
+   "s": 6.16,
+   "e": 6.32
+  },
+  {
+   "w": "finishes,",
+   "s": 6.4,
+   "e": 7.12
+  },
+  {
+   "w": "whatever",
+   "s": 7.28,
+   "e": 7.44
+  },
+  {
+   "w": "style",
+   "s": 7.52,
+   "e": 7.84
+  },
+  {
+   "w": "you",
+   "s": 7.88,
+   "e": 7.92
+  },
+  {
+   "w": "write",
+   "s": 8,
+   "e": 8.16
+  },
+  {
+   "w": "it",
+   "s": 8.24,
+   "e": 8.32
+  },
+  {
+   "w": "in.",
+   "s": 8.4,
+   "e": 8.56
+  },
+  {
+   "w": "The",
+   "s": 9.12,
+   "e": 9.16
+  },
+  {
+   "w": "intended",
+   "s": 9.2,
+   "e": 9.68
+  },
+  {
+   "w": "definition",
+   "s": 10,
+   "e": 10.32
+  },
+  {
+   "w": "adds",
+   "s": 10.4,
+   "e": 10.64
+  },
+  {
+   "w": "fib",
+   "s": 10.88,
+   "e": 11.04
+  },
+  {
+   "w": "of",
+   "s": 11.12,
+   "e": 11.2
+  },
+  {
+   "w": "n",
+   "s": 11.28,
+   "e": 11.44
+  },
+  {
+   "w": "minus",
+   "s": 11.52,
+   "e": 11.76
+  },
+  {
+   "w": "one",
+   "s": 11.92,
+   "e": 12.24
+  },
+  {
+   "w": "and",
+   "s": 12.48,
+   "e": 12.72
+  },
+  {
+   "w": "fib",
+   "s": 12.88,
+   "e": 13.04
+  },
+  {
+   "w": "of",
+   "s": 13.12,
+   "e": 13.2
+  },
+  {
+   "w": "n",
+   "s": 13.28,
+   "e": 13.36
+  },
+  {
+   "w": "minus",
+   "s": 13.44,
+   "e": 13.76
+  },
+  {
+   "w": "two.",
+   "s": 13.84,
+   "e": 14.16
+  },
+  {
+   "w": "Its",
+   "s": 14.88,
+   "e": 15.04
+  },
+  {
+   "w": "CPS",
+   "s": 15.12,
+   "e": 15.6
+  },
+  {
+   "w": "version:",
+   "s": 15.68,
+   "e": 16.64
+  },
+  {
+   "w": "the",
+   "s": 16.68,
+   "e": 16.72
+  },
+  {
+   "w": "base",
+   "s": 16.8,
+   "e": 17.04
+  },
+  {
+   "w": "cases",
+   "s": 17.12,
+   "e": 17.52
+  },
+  {
+   "w": "call",
+   "s": 17.64,
+   "e": 17.76
+  },
+  {
+   "w": "k",
+   "s": 17.84,
+   "e": 18.16
+  },
+  {
+   "w": "on",
+   "s": 18.24,
+   "e": 18.4
+  },
+  {
+   "w": "one.",
+   "s": 18.48,
+   "e": 19
+  },
+  {
+   "w": "Otherwise,",
+   "s": 19.2,
+   "e": 19.92
+  },
+  {
+   "w": "compute",
+   "s": 20.12,
+   "e": 20.32
+  },
+  {
+   "w": "fib",
+   "s": 20.4,
+   "e": 20.64
+  },
+  {
+   "w": "of",
+   "s": 20.72,
+   "e": 20.8
+  },
+  {
+   "w": "n",
+   "s": 20.88,
+   "e": 20.96
+  },
+  {
+   "w": "minus",
+   "s": 21.04,
+   "e": 21.36
+  },
+  {
+   "w": "one,",
+   "s": 21.52,
+   "e": 22
+  },
+  {
+   "w": "with",
+   "s": 22.04,
+   "e": 22.08
+  },
+  {
+   "w": "a",
+   "s": 22.16,
+   "e": 22.2
+  },
+  {
+   "w": "continuation",
+   "s": 22.24,
+   "e": 23.04
+  },
+  {
+   "w": "that",
+   "s": 23.12,
+   "e": 23.2
+  },
+  {
+   "w": "takes",
+   "s": 23.28,
+   "e": 23.52
+  },
+  {
+   "w": "that",
+   "s": 23.6,
+   "e": 23.68
+  },
+  {
+   "w": "result",
+   "s": 23.76,
+   "e": 24.08
+  },
+  {
+   "w": "a,",
+   "s": 24.24,
+   "e": 24.88
+  },
+  {
+   "w": "computes",
+   "s": 25.04,
+   "e": 25.36
+  },
+  {
+   "w": "fib",
+   "s": 25.44,
+   "e": 25.6
+  },
+  {
+   "w": "of",
+   "s": 25.68,
+   "e": 25.76
+  },
+  {
+   "w": "n",
+   "s": 25.84,
+   "e": 25.92
+  },
+  {
+   "w": "minus",
+   "s": 26,
+   "e": 26.32
+  },
+  {
+   "w": "two",
+   "s": 26.4,
+   "e": 26.72
+  },
+  {
+   "w": "with",
+   "s": 26.88,
+   "e": 26.96
+  },
+  {
+   "w": "a",
+   "s": 27,
+   "e": 27.04
+  },
+  {
+   "w": "continuation",
+   "s": 27.12,
+   "e": 27.76
+  },
+  {
+   "w": "that",
+   "s": 27.84,
+   "e": 27.92
+  },
+  {
+   "w": "takes",
+   "s": 28,
+   "e": 28.24
+  },
+  {
+   "w": "b,",
+   "s": 28.4,
+   "e": 28.96
+  },
+  {
+   "w": "and",
+   "s": 29.04,
+   "e": 29.12
+  },
+  {
+   "w": "hands",
+   "s": 29.32,
+   "e": 29.52
+  },
+  {
+   "w": "a",
+   "s": 29.6,
+   "e": 29.76
+  },
+  {
+   "w": "plus",
+   "s": 29.88,
+   "e": 30
+  },
+  {
+   "w": "b",
+   "s": 30.16,
+   "e": 30.4
+  },
+  {
+   "w": "to",
+   "s": 30.48,
+   "e": 30.56
+  },
+  {
+   "w": "k.",
+   "s": 30.64,
+   "e": 30.96
+  },
+  {
+   "w": "Fib",
+   "s": 31.52,
+   "e": 31.68
+  },
+  {
+   "w": "of",
+   "s": 31.76,
+   "e": 31.84
+  },
+  {
+   "w": "ten",
+   "s": 31.92,
+   "e": 32.24
+  },
+  {
+   "w": "comes",
+   "s": 32.32,
+   "e": 32.56
+  },
+  {
+   "w": "out",
+   "s": 32.72,
+   "e": 32.88
+  },
+  {
+   "w": "eighty-nine.",
+   "s": 33,
+   "e": 33.92
+  }
+ ]
+}

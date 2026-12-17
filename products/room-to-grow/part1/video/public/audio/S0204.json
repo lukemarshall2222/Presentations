@@ -1,0 +1,462 @@
+{
+ "id": "S0204",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "478e2f8819fd8b77",
+ "duration": 32.32,
+ "cues": {
+  "full": 0,
+  "why": 4.56,
+  "bigger": 10.8,
+  "copy": 12.96,
+  "free": 14.4,
+  "rule": 20.24,
+  "measured": 23.52
+ },
+ "gaps": [],
+ "text": "A reference to the first element, refused because of a push at the end? It's because a vector keeps its values side by side, in one block. When there's no room left, a push allocates a bigger block, copies the values across, and frees the old block. Any reference into the old block would now point at freed memory. The borrowing rule prevents exactly that. Measured on this machine: the vector of five has capacity five, and after push six, its length is six and its capacity ten.",
+ "script": "A reference to the first element, refused because of a push at the end? It's because a vector keeps its values side by side, in one block. When there's no room left, a push allocates a bigger block, copies the values across, and frees the old block. Any reference into the old block would now point at freed memory. The borrowing rule prevents exactly that. Measured on this machine: the vector of five has capacity five, and after push six, its length is six and its capacity ten.",
+ "words": [
+  {
+   "w": "A",
+   "s": 0,
+   "e": 0.04
+  },
+  {
+   "w": "reference",
+   "s": 0.08,
+   "e": 0.516
+  },
+  {
+   "w": "to",
+   "s": 0.56,
+   "e": 0.62
+  },
+  {
+   "w": "the",
+   "s": 0.64,
+   "e": 0.773
+  },
+  {
+   "w": "first",
+   "s": 0.8,
+   "e": 1.2
+  },
+  {
+   "w": "element,",
+   "s": 1.28,
+   "e": 1.92
+  },
+  {
+   "w": "refused",
+   "s": 2,
+   "e": 2.56
+  },
+  {
+   "w": "because",
+   "s": 2.68,
+   "e": 2.8
+  },
+  {
+   "w": "of",
+   "s": 2.84,
+   "e": 2.88
+  },
+  {
+   "w": "a",
+   "s": 2.96,
+   "e": 3.04
+  },
+  {
+   "w": "push",
+   "s": 3.12,
+   "e": 3.36
+  },
+  {
+   "w": "at",
+   "s": 3.4,
+   "e": 3.44
+  },
+  {
+   "w": "the",
+   "s": 3.52,
+   "e": 3.6
+  },
+  {
+   "w": "end?",
+   "s": 3.68,
+   "e": 4.24
+  },
+  {
+   "w": "It's",
+   "s": 4.56,
+   "e": 4.72
+  },
+  {
+   "w": "because",
+   "s": 4.84,
+   "e": 4.96
+  },
+  {
+   "w": "a",
+   "s": 5.04,
+   "e": 5.12
+  },
+  {
+   "w": "vector",
+   "s": 5.2,
+   "e": 5.6
+  },
+  {
+   "w": "keeps",
+   "s": 5.68,
+   "e": 5.84
+  },
+  {
+   "w": "its",
+   "s": 5.92,
+   "e": 6.08
+  },
+  {
+   "w": "values",
+   "s": 6.16,
+   "e": 6.56
+  },
+  {
+   "w": "side",
+   "s": 6.72,
+   "e": 6.88
+  },
+  {
+   "w": "by",
+   "s": 6.96,
+   "e": 7.12
+  },
+  {
+   "w": "side,",
+   "s": 7.2,
+   "e": 7.76
+  },
+  {
+   "w": "in",
+   "s": 7.84,
+   "e": 7.92
+  },
+  {
+   "w": "one",
+   "s": 8,
+   "e": 8.16
+  },
+  {
+   "w": "block.",
+   "s": 8.24,
+   "e": 8.96
+  },
+  {
+   "w": "When",
+   "s": 9.28,
+   "e": 9.36
+  },
+  {
+   "w": "there's",
+   "s": 9.44,
+   "e": 9.56
+  },
+  {
+   "w": "no",
+   "s": 9.6,
+   "e": 9.76
+  },
+  {
+   "w": "room",
+   "s": 9.84,
+   "e": 10.08
+  },
+  {
+   "w": "left,",
+   "s": 10.16,
+   "e": 10.72
+  },
+  {
+   "w": "a",
+   "s": 10.8,
+   "e": 10.88
+  },
+  {
+   "w": "push",
+   "s": 11.04,
+   "e": 11.2
+  },
+  {
+   "w": "allocates",
+   "s": 11.28,
+   "e": 11.76
+  },
+  {
+   "w": "a",
+   "s": 11.8,
+   "e": 11.84
+  },
+  {
+   "w": "bigger",
+   "s": 11.92,
+   "e": 12.16
+  },
+  {
+   "w": "block,",
+   "s": 12.32,
+   "e": 12.8
+  },
+  {
+   "w": "copies",
+   "s": 12.96,
+   "e": 13.12
+  },
+  {
+   "w": "the",
+   "s": 13.2,
+   "e": 13.24
+  },
+  {
+   "w": "values",
+   "s": 13.28,
+   "e": 13.6
+  },
+  {
+   "w": "across,",
+   "s": 13.68,
+   "e": 14.32
+  },
+  {
+   "w": "and",
+   "s": 14.4,
+   "e": 14.48
+  },
+  {
+   "w": "frees",
+   "s": 14.56,
+   "e": 14.8
+  },
+  {
+   "w": "the",
+   "s": 14.88,
+   "e": 14.96
+  },
+  {
+   "w": "old",
+   "s": 15.04,
+   "e": 15.2
+  },
+  {
+   "w": "block.",
+   "s": 15.28,
+   "e": 15.6
+  },
+  {
+   "w": "Any",
+   "s": 16.24,
+   "e": 16.4
+  },
+  {
+   "w": "reference",
+   "s": 16.48,
+   "e": 16.88
+  },
+  {
+   "w": "into",
+   "s": 16.96,
+   "e": 17.04
+  },
+  {
+   "w": "the",
+   "s": 17.12,
+   "e": 17.2
+  },
+  {
+   "w": "old",
+   "s": 17.28,
+   "e": 17.52
+  },
+  {
+   "w": "block",
+   "s": 17.6,
+   "e": 17.92
+  },
+  {
+   "w": "would",
+   "s": 18,
+   "e": 18.08
+  },
+  {
+   "w": "now",
+   "s": 18.16,
+   "e": 18.32
+  },
+  {
+   "w": "point",
+   "s": 18.4,
+   "e": 18.64
+  },
+  {
+   "w": "at",
+   "s": 18.72,
+   "e": 18.8
+  },
+  {
+   "w": "freed",
+   "s": 18.88,
+   "e": 19.2
+  },
+  {
+   "w": "memory.",
+   "s": 19.28,
+   "e": 19.68
+  },
+  {
+   "w": "The",
+   "s": 20.24,
+   "e": 20.28
+  },
+  {
+   "w": "borrowing",
+   "s": 20.32,
+   "e": 20.8
+  },
+  {
+   "w": "rule",
+   "s": 20.96,
+   "e": 21.12
+  },
+  {
+   "w": "prevents",
+   "s": 21.2,
+   "e": 21.52
+  },
+  {
+   "w": "exactly",
+   "s": 21.6,
+   "e": 22.16
+  },
+  {
+   "w": "that.",
+   "s": 22.24,
+   "e": 23.04
+  },
+  {
+   "w": "Measured",
+   "s": 23.52,
+   "e": 23.6
+  },
+  {
+   "w": "on",
+   "s": 23.68,
+   "e": 23.76
+  },
+  {
+   "w": "this",
+   "s": 23.84,
+   "e": 23.92
+  },
+  {
+   "w": "machine:",
+   "s": 24.32,
+   "e": 24.96
+  },
+  {
+   "w": "the",
+   "s": 25,
+   "e": 25.04
+  },
+  {
+   "w": "vector",
+   "s": 25.36,
+   "e": 25.44
+  },
+  {
+   "w": "of",
+   "s": 25.52,
+   "e": 25.6
+  },
+  {
+   "w": "five",
+   "s": 26,
+   "e": 26.08
+  },
+  {
+   "w": "has",
+   "s": 26.16,
+   "e": 26.24
+  },
+  {
+   "w": "capacity",
+   "s": 26.8,
+   "e": 26.88
+  },
+  {
+   "w": "five,",
+   "s": 27.28,
+   "e": 27.76
+  },
+  {
+   "w": "and",
+   "s": 27.92,
+   "e": 28.08
+  },
+  {
+   "w": "after",
+   "s": 28.32,
+   "e": 28.4
+  },
+  {
+   "w": "push",
+   "s": 28.64,
+   "e": 28.72
+  },
+  {
+   "w": "six,",
+   "s": 29.04,
+   "e": 29.52
+  },
+  {
+   "w": "its",
+   "s": 29.6,
+   "e": 29.68
+  },
+  {
+   "w": "length",
+   "s": 29.92,
+   "e": 30
+  },
+  {
+   "w": "is",
+   "s": 30.08,
+   "e": 30.16
+  },
+  {
+   "w": "six",
+   "s": 30.56,
+   "e": 30.72
+  },
+  {
+   "w": "and",
+   "s": 30.8,
+   "e": 30.88
+  },
+  {
+   "w": "its",
+   "s": 30.96,
+   "e": 31.04
+  },
+  {
+   "w": "capacity",
+   "s": 31.6,
+   "e": 31.68
+  },
+  {
+   "w": "ten.",
+   "s": 32,
+   "e": 32.32
+  }
+ ]
+}

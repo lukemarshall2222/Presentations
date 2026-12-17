@@ -1,0 +1,796 @@
+{
+ "id": "S0301",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "10d15e584c3f22d6",
+ "duration": 56.48,
+ "cues": {
+  "holes": 0,
+  "drop": 2.24,
+  "patch": 11.28,
+  "jane": 21.84,
+  "reg": 36,
+  "loop": 44.44
+ },
+ "gaps": [],
+ "text": "Real tables have holes. The simplest fix is to drop every row with a hole. But that throws away the values those rows do have, and we rarely have data to spare. So we fill the holes in: imputation. Mean imputation fills a numeric hole with the column's average, and a category with its most common value. It can go wrong. Suppose most customers are men, but the most common name is Jane. Fill a missing gender and a missing name separately, each with its most common value, and you've invented a man called Jane. Imputation by regression predicts each missing value from the other values in the same row, with a model trained on the rows where it's known. If many values are missing, start from the averages, and repeat until the guesses stop changing. If the inputs are barely correlated, the other values say little, and this does no better than the average.",
+ "script": "Real tables have holes. The simplest fix is to drop every row with a hole. But that throws away the values those rows do have, and we rarely have data to spare. So we fill the holes in: imputation. Mean imputation fills a numeric hole with the column's average, and a category with its most common value. It can go wrong. Suppose most customers are men, but the most common name is Jane. Fill a missing gender and a missing name separately, each with its most common value, and you've invented a man called Jane. Imputation by regression predicts each missing value from the other values in the same row, with a model trained on the rows where it's known. If many values are missing, start from the averages, and repeat until the guesses stop changing. If the inputs are barely correlated, the other values say little, and this does no better than the average.",
+ "words": [
+  {
+   "w": "Real",
+   "s": 0,
+   "e": 0.32
+  },
+  {
+   "w": "tables",
+   "s": 0.4,
+   "e": 0.88
+  },
+  {
+   "w": "have",
+   "s": 0.96,
+   "e": 1.12
+  },
+  {
+   "w": "holes.",
+   "s": 1.2,
+   "e": 2
+  },
+  {
+   "w": "The",
+   "s": 2.24,
+   "e": 2.32
+  },
+  {
+   "w": "simplest",
+   "s": 2.48,
+   "e": 2.8
+  },
+  {
+   "w": "fix",
+   "s": 2.96,
+   "e": 3.12
+  },
+  {
+   "w": "is",
+   "s": 3.2,
+   "e": 3.36
+  },
+  {
+   "w": "to",
+   "s": 3.44,
+   "e": 3.52
+  },
+  {
+   "w": "drop",
+   "s": 3.64,
+   "e": 3.76
+  },
+  {
+   "w": "every",
+   "s": 3.84,
+   "e": 4.08
+  },
+  {
+   "w": "row",
+   "s": 4.24,
+   "e": 4.4
+  },
+  {
+   "w": "with",
+   "s": 4.48,
+   "e": 4.56
+  },
+  {
+   "w": "a",
+   "s": 4.64,
+   "e": 4.68
+  },
+  {
+   "w": "hole.",
+   "s": 4.72,
+   "e": 5.12
+  },
+  {
+   "w": "But",
+   "s": 5.68,
+   "e": 5.76
+  },
+  {
+   "w": "that",
+   "s": 5.84,
+   "e": 5.92
+  },
+  {
+   "w": "throws",
+   "s": 6,
+   "e": 6.24
+  },
+  {
+   "w": "away",
+   "s": 6.32,
+   "e": 6.48
+  },
+  {
+   "w": "the",
+   "s": 6.56,
+   "e": 6.64
+  },
+  {
+   "w": "values",
+   "s": 6.72,
+   "e": 7.2
+  },
+  {
+   "w": "those",
+   "s": 7.28,
+   "e": 7.44
+  },
+  {
+   "w": "rows",
+   "s": 7.52,
+   "e": 7.84
+  },
+  {
+   "w": "do",
+   "s": 7.92,
+   "e": 8.08
+  },
+  {
+   "w": "have,",
+   "s": 8.16,
+   "e": 8.72
+  },
+  {
+   "w": "and",
+   "s": 8.8,
+   "e": 8.88
+  },
+  {
+   "w": "we",
+   "s": 8.96,
+   "e": 9.04
+  },
+  {
+   "w": "rarely",
+   "s": 9.12,
+   "e": 9.44
+  },
+  {
+   "w": "have",
+   "s": 9.52,
+   "e": 9.6
+  },
+  {
+   "w": "data",
+   "s": 9.68,
+   "e": 10
+  },
+  {
+   "w": "to",
+   "s": 10.04,
+   "e": 10.08
+  },
+  {
+   "w": "spare.",
+   "s": 10.16,
+   "e": 10.64
+  },
+  {
+   "w": "So",
+   "s": 11.28,
+   "e": 11.52
+  },
+  {
+   "w": "we",
+   "s": 11.76,
+   "e": 11.92
+  },
+  {
+   "w": "fill",
+   "s": 12,
+   "e": 12.16
+  },
+  {
+   "w": "the",
+   "s": 12.24,
+   "e": 12.32
+  },
+  {
+   "w": "holes",
+   "s": 12.48,
+   "e": 12.64
+  },
+  {
+   "w": "in:",
+   "s": 12.72,
+   "e": 13.44
+  },
+  {
+   "w": "imputation.",
+   "s": 13.52,
+   "e": 14.4
+  },
+  {
+   "w": "Mean",
+   "s": 15.12,
+   "e": 15.36
+  },
+  {
+   "w": "imputation",
+   "s": 15.44,
+   "e": 16.16
+  },
+  {
+   "w": "fills",
+   "s": 16.24,
+   "e": 16.48
+  },
+  {
+   "w": "a",
+   "s": 16.56,
+   "e": 16.6
+  },
+  {
+   "w": "numeric",
+   "s": 16.64,
+   "e": 17.12
+  },
+  {
+   "w": "hole",
+   "s": 17.28,
+   "e": 17.44
+  },
+  {
+   "w": "with",
+   "s": 17.52,
+   "e": 17.6
+  },
+  {
+   "w": "the",
+   "s": 17.64,
+   "e": 17.68
+  },
+  {
+   "w": "column's",
+   "s": 17.76,
+   "e": 18.16
+  },
+  {
+   "w": "average,",
+   "s": 18.24,
+   "e": 18.88
+  },
+  {
+   "w": "and",
+   "s": 18.96,
+   "e": 19.04
+  },
+  {
+   "w": "a",
+   "s": 19.08,
+   "e": 19.12
+  },
+  {
+   "w": "category",
+   "s": 19.2,
+   "e": 19.68
+  },
+  {
+   "w": "with",
+   "s": 19.76,
+   "e": 19.84
+  },
+  {
+   "w": "its",
+   "s": 19.92,
+   "e": 20
+  },
+  {
+   "w": "most",
+   "s": 20.08,
+   "e": 20.32
+  },
+  {
+   "w": "common",
+   "s": 20.4,
+   "e": 20.64
+  },
+  {
+   "w": "value.",
+   "s": 20.72,
+   "e": 21.48
+  },
+  {
+   "w": "It",
+   "s": 21.84,
+   "e": 22
+  },
+  {
+   "w": "can",
+   "s": 22.08,
+   "e": 22.24
+  },
+  {
+   "w": "go",
+   "s": 22.32,
+   "e": 22.48
+  },
+  {
+   "w": "wrong.",
+   "s": 22.56,
+   "e": 23.24
+  },
+  {
+   "w": "Suppose",
+   "s": 23.52,
+   "e": 23.92
+  },
+  {
+   "w": "most",
+   "s": 24,
+   "e": 24.24
+  },
+  {
+   "w": "customers",
+   "s": 24.32,
+   "e": 24.72
+  },
+  {
+   "w": "are",
+   "s": 24.8,
+   "e": 24.88
+  },
+  {
+   "w": "men,",
+   "s": 24.96,
+   "e": 25.52
+  },
+  {
+   "w": "but",
+   "s": 25.56,
+   "e": 25.6
+  },
+  {
+   "w": "the",
+   "s": 25.68,
+   "e": 25.72
+  },
+  {
+   "w": "most",
+   "s": 25.76,
+   "e": 26
+  },
+  {
+   "w": "common",
+   "s": 26.16,
+   "e": 26.32
+  },
+  {
+   "w": "name",
+   "s": 26.48,
+   "e": 26.64
+  },
+  {
+   "w": "is",
+   "s": 26.72,
+   "e": 26.8
+  },
+  {
+   "w": "Jane.",
+   "s": 26.96,
+   "e": 27.68
+  },
+  {
+   "w": "Fill",
+   "s": 28,
+   "e": 28.16
+  },
+  {
+   "w": "a",
+   "s": 28.24,
+   "e": 28.28
+  },
+  {
+   "w": "missing",
+   "s": 28.32,
+   "e": 28.56
+  },
+  {
+   "w": "gender",
+   "s": 28.72,
+   "e": 29.12
+  },
+  {
+   "w": "and",
+   "s": 29.2,
+   "e": 29.28
+  },
+  {
+   "w": "a",
+   "s": 29.32,
+   "e": 29.36
+  },
+  {
+   "w": "missing",
+   "s": 29.44,
+   "e": 29.68
+  },
+  {
+   "w": "name",
+   "s": 29.76,
+   "e": 30.08
+  },
+  {
+   "w": "separately,",
+   "s": 30.16,
+   "e": 30.96
+  },
+  {
+   "w": "each",
+   "s": 31.08,
+   "e": 31.2
+  },
+  {
+   "w": "with",
+   "s": 31.28,
+   "e": 31.36
+  },
+  {
+   "w": "its",
+   "s": 31.44,
+   "e": 31.52
+  },
+  {
+   "w": "most",
+   "s": 31.6,
+   "e": 31.84
+  },
+  {
+   "w": "common",
+   "s": 31.96,
+   "e": 32.08
+  },
+  {
+   "w": "value,",
+   "s": 32.16,
+   "e": 32.96
+  },
+  {
+   "w": "and",
+   "s": 33.04,
+   "e": 33.12
+  },
+  {
+   "w": "you've",
+   "s": 33.2,
+   "e": 33.28
+  },
+  {
+   "w": "invented",
+   "s": 33.36,
+   "e": 33.76
+  },
+  {
+   "w": "a",
+   "s": 33.84,
+   "e": 33.92
+  },
+  {
+   "w": "man",
+   "s": 34.12,
+   "e": 34.32
+  },
+  {
+   "w": "called",
+   "s": 34.4,
+   "e": 34.64
+  },
+  {
+   "w": "Jane.",
+   "s": 34.72,
+   "e": 35.56
+  },
+  {
+   "w": "Imputation",
+   "s": 36,
+   "e": 36.64
+  },
+  {
+   "w": "by",
+   "s": 36.72,
+   "e": 36.8
+  },
+  {
+   "w": "regression",
+   "s": 36.88,
+   "e": 37.6
+  },
+  {
+   "w": "predicts",
+   "s": 37.68,
+   "e": 38.16
+  },
+  {
+   "w": "each",
+   "s": 38.28,
+   "e": 38.4
+  },
+  {
+   "w": "missing",
+   "s": 38.48,
+   "e": 38.72
+  },
+  {
+   "w": "value",
+   "s": 38.8,
+   "e": 39.2
+  },
+  {
+   "w": "from",
+   "s": 39.28,
+   "e": 39.36
+  },
+  {
+   "w": "the",
+   "s": 39.44,
+   "e": 39.52
+  },
+  {
+   "w": "other",
+   "s": 39.6,
+   "e": 39.68
+  },
+  {
+   "w": "values",
+   "s": 39.84,
+   "e": 40.16
+  },
+  {
+   "w": "in",
+   "s": 40.24,
+   "e": 40.32
+  },
+  {
+   "w": "the",
+   "s": 40.4,
+   "e": 40.48
+  },
+  {
+   "w": "same",
+   "s": 40.6,
+   "e": 40.72
+  },
+  {
+   "w": "row,",
+   "s": 40.8,
+   "e": 41.36
+  },
+  {
+   "w": "with",
+   "s": 41.44,
+   "e": 41.52
+  },
+  {
+   "w": "a",
+   "s": 41.56,
+   "e": 41.6
+  },
+  {
+   "w": "model",
+   "s": 41.68,
+   "e": 42
+  },
+  {
+   "w": "trained",
+   "s": 42.08,
+   "e": 42.32
+  },
+  {
+   "w": "on",
+   "s": 42.4,
+   "e": 42.48
+  },
+  {
+   "w": "the",
+   "s": 42.52,
+   "e": 42.56
+  },
+  {
+   "w": "rows",
+   "s": 42.64,
+   "e": 42.88
+  },
+  {
+   "w": "where",
+   "s": 42.96,
+   "e": 43.04
+  },
+  {
+   "w": "it's",
+   "s": 43.12,
+   "e": 43.28
+  },
+  {
+   "w": "known.",
+   "s": 43.36,
+   "e": 44.32
+  },
+  {
+   "w": "If",
+   "s": 44.44,
+   "e": 44.56
+  },
+  {
+   "w": "many",
+   "s": 44.68,
+   "e": 44.8
+  },
+  {
+   "w": "values",
+   "s": 44.88,
+   "e": 45.2
+  },
+  {
+   "w": "are",
+   "s": 45.24,
+   "e": 45.28
+  },
+  {
+   "w": "missing,",
+   "s": 45.36,
+   "e": 45.92
+  },
+  {
+   "w": "start",
+   "s": 46,
+   "e": 46.24
+  },
+  {
+   "w": "from",
+   "s": 46.32,
+   "e": 46.4
+  },
+  {
+   "w": "the",
+   "s": 46.48,
+   "e": 46.56
+  },
+  {
+   "w": "averages,",
+   "s": 46.68,
+   "e": 47.36
+  },
+  {
+   "w": "and",
+   "s": 47.44,
+   "e": 47.52
+  },
+  {
+   "w": "repeat",
+   "s": 47.76,
+   "e": 48
+  },
+  {
+   "w": "until",
+   "s": 48.16,
+   "e": 48.32
+  },
+  {
+   "w": "the",
+   "s": 48.36,
+   "e": 48.4
+  },
+  {
+   "w": "guesses",
+   "s": 48.48,
+   "e": 48.88
+  },
+  {
+   "w": "stop",
+   "s": 49.04,
+   "e": 49.2
+  },
+  {
+   "w": "changing.",
+   "s": 49.44,
+   "e": 50.24
+  },
+  {
+   "w": "If",
+   "s": 50.32,
+   "e": 50.4
+  },
+  {
+   "w": "the",
+   "s": 50.44,
+   "e": 50.48
+  },
+  {
+   "w": "inputs",
+   "s": 50.72,
+   "e": 50.96
+  },
+  {
+   "w": "are",
+   "s": 51.04,
+   "e": 51.12
+  },
+  {
+   "w": "barely",
+   "s": 51.24,
+   "e": 51.52
+  },
+  {
+   "w": "correlated,",
+   "s": 51.6,
+   "e": 52.48
+  },
+  {
+   "w": "the",
+   "s": 52.56,
+   "e": 52.64
+  },
+  {
+   "w": "other",
+   "s": 52.72,
+   "e": 52.8
+  },
+  {
+   "w": "values",
+   "s": 52.88,
+   "e": 53.28
+  },
+  {
+   "w": "say",
+   "s": 53.36,
+   "e": 53.52
+  },
+  {
+   "w": "little,",
+   "s": 53.6,
+   "e": 54.16
+  },
+  {
+   "w": "and",
+   "s": 54.24,
+   "e": 54.32
+  },
+  {
+   "w": "this",
+   "s": 54.4,
+   "e": 54.64
+  },
+  {
+   "w": "does",
+   "s": 54.72,
+   "e": 54.88
+  },
+  {
+   "w": "no",
+   "s": 54.96,
+   "e": 55.12
+  },
+  {
+   "w": "better",
+   "s": 55.2,
+   "e": 55.44
+  },
+  {
+   "w": "than",
+   "s": 55.52,
+   "e": 55.6
+  },
+  {
+   "w": "the",
+   "s": 55.68,
+   "e": 55.72
+  },
+  {
+   "w": "average.",
+   "s": 55.76,
+   "e": 56.48
+  }
+ ]
+}

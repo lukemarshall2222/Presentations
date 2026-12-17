@@ -1,0 +1,599 @@
+{
+ "id": "S0403",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "f5ff33e30f5b32ad",
+ "duration": 43.84,
+ "cues": {
+  "packet": 0,
+  "object": 6.56,
+  "record": 14.32,
+  "left": 26.8
+ },
+ "gaps": [],
+ "text": "The simplest shared data is an atomic variable, read and written in one indivisible step. Atomic goes on a type, never on a single object, so an object can't lose its atomicity by being passed somewhere. It's for flags and counters: a scalar type you declare, or a record with exactly one field, which is how you get an atomic Boolean or Integer. Anything bigger needs a protected object. And some things are simply left out. Asking how many tasks wait on an entry can only answer zero or one here, and the answer lives inside the run-time. Questions about a task's identity, or whether it has ended, don't fit a program whose tasks never end.",
+ "script": "The simplest shared data is an atomic variable, read and written in one indivisible step. Atomic goes on a type, never on a single object, so an object can't lose its atomicity by being passed somewhere. It's for flags and counters: a scalar type you declare, or a record with exactly one field, which is how you get an atomic Boolean or Integer. Anything bigger needs a protected object. And some things are simply left out. Asking how many tasks wait on an entry can only answer zero or one here, and the answer lives inside the run-time. Questions about a task's identity, or whether it has ended, don't fit a program whose tasks never end.",
+ "words": [
+  {
+   "w": "The",
+   "s": 0,
+   "e": 0.16
+  },
+  {
+   "w": "simplest",
+   "s": 0.32,
+   "e": 0.64
+  },
+  {
+   "w": "shared",
+   "s": 0.72,
+   "e": 1.04
+  },
+  {
+   "w": "data",
+   "s": 1.12,
+   "e": 1.52
+  },
+  {
+   "w": "is",
+   "s": 1.68,
+   "e": 1.76
+  },
+  {
+   "w": "an",
+   "s": 1.8,
+   "e": 1.84
+  },
+  {
+   "w": "atomic",
+   "s": 1.92,
+   "e": 2.32
+  },
+  {
+   "w": "variable,",
+   "s": 2.4,
+   "e": 3.36
+  },
+  {
+   "w": "read",
+   "s": 3.44,
+   "e": 3.68
+  },
+  {
+   "w": "and",
+   "s": 3.76,
+   "e": 3.84
+  },
+  {
+   "w": "written",
+   "s": 4.04,
+   "e": 4.24
+  },
+  {
+   "w": "in",
+   "s": 4.32,
+   "e": 4.48
+  },
+  {
+   "w": "one",
+   "s": 4.56,
+   "e": 4.8
+  },
+  {
+   "w": "indivisible",
+   "s": 4.96,
+   "e": 5.52
+  },
+  {
+   "w": "step.",
+   "s": 5.6,
+   "e": 6.28
+  },
+  {
+   "w": "Atomic",
+   "s": 6.56,
+   "e": 7.04
+  },
+  {
+   "w": "goes",
+   "s": 7.12,
+   "e": 7.28
+  },
+  {
+   "w": "on",
+   "s": 7.36,
+   "e": 7.4
+  },
+  {
+   "w": "a",
+   "s": 7.44,
+   "e": 7.52
+  },
+  {
+   "w": "type,",
+   "s": 7.6,
+   "e": 8.24
+  },
+  {
+   "w": "never",
+   "s": 8.32,
+   "e": 8.56
+  },
+  {
+   "w": "on",
+   "s": 8.64,
+   "e": 8.72
+  },
+  {
+   "w": "a",
+   "s": 8.8,
+   "e": 8.84
+  },
+  {
+   "w": "single",
+   "s": 8.88,
+   "e": 9.2
+  },
+  {
+   "w": "object,",
+   "s": 9.28,
+   "e": 10.08
+  },
+  {
+   "w": "so",
+   "s": 10.16,
+   "e": 10.24
+  },
+  {
+   "w": "an",
+   "s": 10.28,
+   "e": 10.32
+  },
+  {
+   "w": "object",
+   "s": 10.4,
+   "e": 10.8
+  },
+  {
+   "w": "can't",
+   "s": 10.88,
+   "e": 11.2
+  },
+  {
+   "w": "lose",
+   "s": 11.28,
+   "e": 11.44
+  },
+  {
+   "w": "its",
+   "s": 11.52,
+   "e": 11.68
+  },
+  {
+   "w": "atomicity",
+   "s": 11.88,
+   "e": 12.4
+  },
+  {
+   "w": "by",
+   "s": 12.48,
+   "e": 12.56
+  },
+  {
+   "w": "being",
+   "s": 12.64,
+   "e": 12.88
+  },
+  {
+   "w": "passed",
+   "s": 12.96,
+   "e": 13.28
+  },
+  {
+   "w": "somewhere.",
+   "s": 13.36,
+   "e": 14.08
+  },
+  {
+   "w": "It's",
+   "s": 14.32,
+   "e": 14.48
+  },
+  {
+   "w": "for",
+   "s": 14.56,
+   "e": 14.64
+  },
+  {
+   "w": "flags",
+   "s": 14.72,
+   "e": 15.12
+  },
+  {
+   "w": "and",
+   "s": 15.2,
+   "e": 15.28
+  },
+  {
+   "w": "counters:",
+   "s": 15.36,
+   "e": 16.32
+  },
+  {
+   "w": "a",
+   "s": 16.36,
+   "e": 16.4
+  },
+  {
+   "w": "scalar",
+   "s": 16.48,
+   "e": 16.88
+  },
+  {
+   "w": "type",
+   "s": 17,
+   "e": 17.12
+  },
+  {
+   "w": "you",
+   "s": 17.2,
+   "e": 17.28
+  },
+  {
+   "w": "declare,",
+   "s": 17.52,
+   "e": 18
+  },
+  {
+   "w": "or",
+   "s": 18.08,
+   "e": 18.24
+  },
+  {
+   "w": "a",
+   "s": 18.32,
+   "e": 18.4
+  },
+  {
+   "w": "record",
+   "s": 18.48,
+   "e": 18.8
+  },
+  {
+   "w": "with",
+   "s": 18.88,
+   "e": 18.96
+  },
+  {
+   "w": "exactly",
+   "s": 19.04,
+   "e": 19.52
+  },
+  {
+   "w": "one",
+   "s": 19.68,
+   "e": 19.84
+  },
+  {
+   "w": "field,",
+   "s": 19.92,
+   "e": 20.64
+  },
+  {
+   "w": "which",
+   "s": 20.72,
+   "e": 20.8
+  },
+  {
+   "w": "is",
+   "s": 20.84,
+   "e": 20.88
+  },
+  {
+   "w": "how",
+   "s": 20.96,
+   "e": 21.04
+  },
+  {
+   "w": "you",
+   "s": 21.12,
+   "e": 21.2
+  },
+  {
+   "w": "get",
+   "s": 21.32,
+   "e": 21.44
+  },
+  {
+   "w": "an",
+   "s": 21.48,
+   "e": 21.52
+  },
+  {
+   "w": "atomic",
+   "s": 21.6,
+   "e": 22
+  },
+  {
+   "w": "Boolean",
+   "s": 22.08,
+   "e": 22.56
+  },
+  {
+   "w": "or",
+   "s": 22.64,
+   "e": 22.8
+  },
+  {
+   "w": "Integer.",
+   "s": 22.88,
+   "e": 23.44
+  },
+  {
+   "w": "Anything",
+   "s": 23.84,
+   "e": 24.24
+  },
+  {
+   "w": "bigger",
+   "s": 24.32,
+   "e": 24.64
+  },
+  {
+   "w": "needs",
+   "s": 24.8,
+   "e": 24.96
+  },
+  {
+   "w": "a",
+   "s": 25,
+   "e": 25.04
+  },
+  {
+   "w": "protected",
+   "s": 25.12,
+   "e": 25.6
+  },
+  {
+   "w": "object.",
+   "s": 25.68,
+   "e": 26.48
+  },
+  {
+   "w": "And",
+   "s": 26.8,
+   "e": 26.96
+  },
+  {
+   "w": "some",
+   "s": 27.04,
+   "e": 27.2
+  },
+  {
+   "w": "things",
+   "s": 27.28,
+   "e": 27.6
+  },
+  {
+   "w": "are",
+   "s": 27.76,
+   "e": 27.84
+  },
+  {
+   "w": "simply",
+   "s": 27.92,
+   "e": 28.16
+  },
+  {
+   "w": "left",
+   "s": 28.24,
+   "e": 28.48
+  },
+  {
+   "w": "out.",
+   "s": 28.56,
+   "e": 28.88
+  },
+  {
+   "w": "Asking",
+   "s": 29.36,
+   "e": 29.76
+  },
+  {
+   "w": "how",
+   "s": 29.84,
+   "e": 29.92
+  },
+  {
+   "w": "many",
+   "s": 30,
+   "e": 30.16
+  },
+  {
+   "w": "tasks",
+   "s": 30.24,
+   "e": 30.72
+  },
+  {
+   "w": "wait",
+   "s": 30.8,
+   "e": 31.04
+  },
+  {
+   "w": "on",
+   "s": 31.08,
+   "e": 31.12
+  },
+  {
+   "w": "an",
+   "s": 31.2,
+   "e": 31.28
+  },
+  {
+   "w": "entry",
+   "s": 31.36,
+   "e": 31.76
+  },
+  {
+   "w": "can",
+   "s": 31.92,
+   "e": 32.08
+  },
+  {
+   "w": "only",
+   "s": 32.2,
+   "e": 32.32
+  },
+  {
+   "w": "answer",
+   "s": 32.4,
+   "e": 32.72
+  },
+  {
+   "w": "zero",
+   "s": 32.88,
+   "e": 33.28
+  },
+  {
+   "w": "or",
+   "s": 33.36,
+   "e": 33.52
+  },
+  {
+   "w": "one",
+   "s": 33.6,
+   "e": 33.84
+  },
+  {
+   "w": "here,",
+   "s": 34,
+   "e": 34.48
+  },
+  {
+   "w": "and",
+   "s": 34.52,
+   "e": 34.56
+  },
+  {
+   "w": "the",
+   "s": 34.64,
+   "e": 34.72
+  },
+  {
+   "w": "answer",
+   "s": 34.8,
+   "e": 35.12
+  },
+  {
+   "w": "lives",
+   "s": 35.28,
+   "e": 35.52
+  },
+  {
+   "w": "inside",
+   "s": 35.6,
+   "e": 36.08
+  },
+  {
+   "w": "the",
+   "s": 36.16,
+   "e": 36.2
+  },
+  {
+   "w": "run-time.",
+   "s": 36.24,
+   "e": 36.88
+  },
+  {
+   "w": "Questions",
+   "s": 37.36,
+   "e": 37.76
+  },
+  {
+   "w": "about",
+   "s": 37.88,
+   "e": 38
+  },
+  {
+   "w": "a",
+   "s": 38.04,
+   "e": 38.08
+  },
+  {
+   "w": "task's",
+   "s": 38.16,
+   "e": 38.56
+  },
+  {
+   "w": "identity,",
+   "s": 38.64,
+   "e": 39.44
+  },
+  {
+   "w": "or",
+   "s": 39.52,
+   "e": 39.6
+  },
+  {
+   "w": "whether",
+   "s": 39.68,
+   "e": 39.92
+  },
+  {
+   "w": "it",
+   "s": 40,
+   "e": 40.08
+  },
+  {
+   "w": "has",
+   "s": 40.16,
+   "e": 40.24
+  },
+  {
+   "w": "ended,",
+   "s": 40.32,
+   "e": 40.96
+  },
+  {
+   "w": "don't",
+   "s": 41,
+   "e": 41.2
+  },
+  {
+   "w": "fit",
+   "s": 41.28,
+   "e": 41.36
+  },
+  {
+   "w": "a",
+   "s": 41.44,
+   "e": 41.52
+  },
+  {
+   "w": "program",
+   "s": 41.76,
+   "e": 42
+  },
+  {
+   "w": "whose",
+   "s": 42.08,
+   "e": 42.24
+  },
+  {
+   "w": "tasks",
+   "s": 42.32,
+   "e": 42.8
+  },
+  {
+   "w": "never",
+   "s": 42.96,
+   "e": 43.2
+  },
+  {
+   "w": "end.",
+   "s": 43.28,
+   "e": 43.84
+  }
+ ]
+}

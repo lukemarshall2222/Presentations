@@ -1,0 +1,591 @@
+{
+ "id": "S0204",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "d513cbf6f59d72fb",
+ "duration": 43.52,
+ "cues": {
+  "split": 1.44,
+  "twice": 5.72,
+  "ans": 21.12,
+  "swap": 24.56,
+  "never": 29.76,
+  "box": 40.48
+ },
+ "gaps": [],
+ "text": "For three copies, split L into a front X and the rest Y; then ask whether Y is X followed by X. Both goals are finite: the first splits a list we know, so there are only so many splits, and by the time the second runs, X and Y are known. a b a b a b gives X equals a b, and then false. Now swap the goals. It still finds a b, but ask for another answer and it never comes back. With X unknown, append X X Y invents longer and longer lists, without end, and each one is tested and rejected. The logic is the same; the search isn't.",
+ "script": "For three copies, split L into a front X and the rest Y; then ask whether Y is X followed by X. Both goals are finite: the first splits a list we know, so there are only so many splits, and by the time the second runs, X and Y are known. a b a b a b gives X equals a b, and then false. Now swap the goals. It still finds a b, but ask for another answer and it never comes back. With X unknown, append X X Y invents longer and longer lists, without end, and each one is tested and rejected. The logic is the same; the search isn't.",
+ "words": [
+  {
+   "w": "For",
+   "s": 0,
+   "e": 0.16
+  },
+  {
+   "w": "three",
+   "s": 0.24,
+   "e": 0.4
+  },
+  {
+   "w": "copies,",
+   "s": 0.48,
+   "e": 1.28
+  },
+  {
+   "w": "split",
+   "s": 1.44,
+   "e": 1.6
+  },
+  {
+   "w": "L",
+   "s": 1.76,
+   "e": 2.08
+  },
+  {
+   "w": "into",
+   "s": 2.16,
+   "e": 2.32
+  },
+  {
+   "w": "a",
+   "s": 2.4,
+   "e": 2.48
+  },
+  {
+   "w": "front",
+   "s": 2.56,
+   "e": 2.8
+  },
+  {
+   "w": "X",
+   "s": 2.88,
+   "e": 3.28
+  },
+  {
+   "w": "and",
+   "s": 3.36,
+   "e": 3.52
+  },
+  {
+   "w": "the",
+   "s": 3.56,
+   "e": 3.6
+  },
+  {
+   "w": "rest",
+   "s": 3.76,
+   "e": 3.92
+  },
+  {
+   "w": "Y;",
+   "s": 4.16,
+   "e": 4.96
+  },
+  {
+   "w": "then",
+   "s": 5.04,
+   "e": 5.28
+  },
+  {
+   "w": "ask",
+   "s": 5.36,
+   "e": 5.6
+  },
+  {
+   "w": "whether",
+   "s": 5.72,
+   "e": 5.84
+  },
+  {
+   "w": "Y",
+   "s": 6,
+   "e": 6.32
+  },
+  {
+   "w": "is",
+   "s": 6.48,
+   "e": 6.64
+  },
+  {
+   "w": "X",
+   "s": 6.8,
+   "e": 7.12
+  },
+  {
+   "w": "followed",
+   "s": 7.36,
+   "e": 7.68
+  },
+  {
+   "w": "by",
+   "s": 7.76,
+   "e": 7.84
+  },
+  {
+   "w": "X.",
+   "s": 8.08,
+   "e": 8.72
+  },
+  {
+   "w": "Both",
+   "s": 9.04,
+   "e": 9.28
+  },
+  {
+   "w": "goals",
+   "s": 9.36,
+   "e": 9.68
+  },
+  {
+   "w": "are",
+   "s": 9.76,
+   "e": 9.84
+  },
+  {
+   "w": "finite:",
+   "s": 10,
+   "e": 10.88
+  },
+  {
+   "w": "the",
+   "s": 10.96,
+   "e": 11.04
+  },
+  {
+   "w": "first",
+   "s": 11.24,
+   "e": 11.44
+  },
+  {
+   "w": "splits",
+   "s": 11.52,
+   "e": 11.84
+  },
+  {
+   "w": "a",
+   "s": 11.88,
+   "e": 11.92
+  },
+  {
+   "w": "list",
+   "s": 12.04,
+   "e": 12.16
+  },
+  {
+   "w": "we",
+   "s": 12.24,
+   "e": 12.32
+  },
+  {
+   "w": "know,",
+   "s": 12.4,
+   "e": 12.88
+  },
+  {
+   "w": "so",
+   "s": 12.96,
+   "e": 13.12
+  },
+  {
+   "w": "there",
+   "s": 13.2,
+   "e": 13.28
+  },
+  {
+   "w": "are",
+   "s": 13.36,
+   "e": 13.44
+  },
+  {
+   "w": "only",
+   "s": 13.56,
+   "e": 13.68
+  },
+  {
+   "w": "so",
+   "s": 13.84,
+   "e": 13.92
+  },
+  {
+   "w": "many",
+   "s": 14,
+   "e": 14.16
+  },
+  {
+   "w": "splits,",
+   "s": 14.24,
+   "e": 15.12
+  },
+  {
+   "w": "and",
+   "s": 15.2,
+   "e": 15.28
+  },
+  {
+   "w": "by",
+   "s": 15.32,
+   "e": 15.36
+  },
+  {
+   "w": "the",
+   "s": 15.44,
+   "e": 15.52
+  },
+  {
+   "w": "time",
+   "s": 15.6,
+   "e": 15.68
+  },
+  {
+   "w": "the",
+   "s": 15.76,
+   "e": 15.84
+  },
+  {
+   "w": "second",
+   "s": 15.92,
+   "e": 16.24
+  },
+  {
+   "w": "runs,",
+   "s": 16.32,
+   "e": 16.8
+  },
+  {
+   "w": "X",
+   "s": 16.88,
+   "e": 17.12
+  },
+  {
+   "w": "and",
+   "s": 17.16,
+   "e": 17.2
+  },
+  {
+   "w": "Y",
+   "s": 17.36,
+   "e": 17.52
+  },
+  {
+   "w": "are",
+   "s": 17.56,
+   "e": 17.6
+  },
+  {
+   "w": "known.",
+   "s": 17.68,
+   "e": 18.32
+  },
+  {
+   "w": "a",
+   "s": 18.64,
+   "e": 18.8
+  },
+  {
+   "w": "b",
+   "s": 18.88,
+   "e": 19.12
+  },
+  {
+   "w": "a",
+   "s": 19.28,
+   "e": 19.44
+  },
+  {
+   "w": "b",
+   "s": 19.52,
+   "e": 19.76
+  },
+  {
+   "w": "a",
+   "s": 19.84,
+   "e": 20
+  },
+  {
+   "w": "b",
+   "s": 20.08,
+   "e": 20.4
+  },
+  {
+   "w": "gives",
+   "s": 20.64,
+   "e": 20.96
+  },
+  {
+   "w": "X",
+   "s": 21.12,
+   "e": 21.44
+  },
+  {
+   "w": "equals",
+   "s": 21.52,
+   "e": 21.84
+  },
+  {
+   "w": "a",
+   "s": 22,
+   "e": 22.08
+  },
+  {
+   "w": "b,",
+   "s": 22.24,
+   "e": 22.8
+  },
+  {
+   "w": "and",
+   "s": 22.88,
+   "e": 22.96
+  },
+  {
+   "w": "then",
+   "s": 23.08,
+   "e": 23.2
+  },
+  {
+   "w": "false.",
+   "s": 23.44,
+   "e": 23.92
+  },
+  {
+   "w": "Now",
+   "s": 24.56,
+   "e": 24.72
+  },
+  {
+   "w": "swap",
+   "s": 24.88,
+   "e": 25.12
+  },
+  {
+   "w": "the",
+   "s": 25.16,
+   "e": 25.2
+  },
+  {
+   "w": "goals.",
+   "s": 25.28,
+   "e": 25.96
+  },
+  {
+   "w": "It",
+   "s": 26.16,
+   "e": 26.24
+  },
+  {
+   "w": "still",
+   "s": 26.36,
+   "e": 26.48
+  },
+  {
+   "w": "finds",
+   "s": 26.56,
+   "e": 26.88
+  },
+  {
+   "w": "a",
+   "s": 26.96,
+   "e": 27.12
+  },
+  {
+   "w": "b,",
+   "s": 27.2,
+   "e": 27.84
+  },
+  {
+   "w": "but",
+   "s": 27.92,
+   "e": 28
+  },
+  {
+   "w": "ask",
+   "s": 28.08,
+   "e": 28.32
+  },
+  {
+   "w": "for",
+   "s": 28.36,
+   "e": 28.4
+  },
+  {
+   "w": "another",
+   "s": 28.48,
+   "e": 28.8
+  },
+  {
+   "w": "answer",
+   "s": 28.88,
+   "e": 29.28
+  },
+  {
+   "w": "and",
+   "s": 29.44,
+   "e": 29.52
+  },
+  {
+   "w": "it",
+   "s": 29.6,
+   "e": 29.68
+  },
+  {
+   "w": "never",
+   "s": 29.76,
+   "e": 29.92
+  },
+  {
+   "w": "comes",
+   "s": 30,
+   "e": 30.24
+  },
+  {
+   "w": "back.",
+   "s": 30.32,
+   "e": 30.96
+  },
+  {
+   "w": "With",
+   "s": 31.28,
+   "e": 31.44
+  },
+  {
+   "w": "X",
+   "s": 31.52,
+   "e": 31.76
+  },
+  {
+   "w": "unknown,",
+   "s": 32.04,
+   "e": 32.48
+  },
+  {
+   "w": "append",
+   "s": 32.72,
+   "e": 32.96
+  },
+  {
+   "w": "X",
+   "s": 33.2,
+   "e": 33.44
+  },
+  {
+   "w": "X",
+   "s": 33.6,
+   "e": 33.76
+  },
+  {
+   "w": "Y",
+   "s": 33.92,
+   "e": 34.24
+  },
+  {
+   "w": "invents",
+   "s": 34.4,
+   "e": 34.8
+  },
+  {
+   "w": "longer",
+   "s": 34.88,
+   "e": 35.28
+  },
+  {
+   "w": "and",
+   "s": 35.36,
+   "e": 35.52
+  },
+  {
+   "w": "longer",
+   "s": 35.6,
+   "e": 35.92
+  },
+  {
+   "w": "lists,",
+   "s": 36,
+   "e": 36.56
+  },
+  {
+   "w": "without",
+   "s": 36.76,
+   "e": 36.96
+  },
+  {
+   "w": "end,",
+   "s": 37.12,
+   "e": 37.68
+  },
+  {
+   "w": "and",
+   "s": 37.76,
+   "e": 37.84
+  },
+  {
+   "w": "each",
+   "s": 37.92,
+   "e": 38.08
+  },
+  {
+   "w": "one",
+   "s": 38.16,
+   "e": 38.32
+  },
+  {
+   "w": "is",
+   "s": 38.4,
+   "e": 38.48
+  },
+  {
+   "w": "tested",
+   "s": 38.56,
+   "e": 39.04
+  },
+  {
+   "w": "and",
+   "s": 39.12,
+   "e": 39.28
+  },
+  {
+   "w": "rejected.",
+   "s": 39.6,
+   "e": 40
+  },
+  {
+   "w": "The",
+   "s": 40.48,
+   "e": 40.56
+  },
+  {
+   "w": "logic",
+   "s": 40.64,
+   "e": 40.96
+  },
+  {
+   "w": "is",
+   "s": 41.04,
+   "e": 41.12
+  },
+  {
+   "w": "the",
+   "s": 41.2,
+   "e": 41.28
+  },
+  {
+   "w": "same;",
+   "s": 41.36,
+   "e": 42.08
+  },
+  {
+   "w": "the",
+   "s": 42.16,
+   "e": 42.24
+  },
+  {
+   "w": "search",
+   "s": 42.32,
+   "e": 42.72
+  },
+  {
+   "w": "isn't.",
+   "s": 42.88,
+   "e": 43.52
+  }
+ ]
+}

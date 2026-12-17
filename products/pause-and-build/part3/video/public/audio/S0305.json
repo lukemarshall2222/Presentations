@@ -1,0 +1,762 @@
+{
+ "id": "S0305",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "79bee20830162a89",
+ "duration": 55.52,
+ "cues": {
+  "before": 0,
+  "saved": 11.28,
+  "stale": 20.08,
+  "turn": 29.8,
+  "back": 35.2,
+  "z": 42.16,
+  "tw": 46.4
+ },
+ "gaps": [],
+ "text": "Before the call, the display points at Em one, P1, Q1 and R1. Calling P, at depth two: the old d two, P1, is saved inside P2's record, and d two now points at P2. D three and d four still point at Q1 and R1. They're out of date, but nothing in P ever reads them; P's code uses only d one and d two. If P2 calls Q and R, those entries are saved and replaced in turn, and put back on each return. When P2 returns, d two gets P1 back from the saved copy. So when R1 then stores z, d two plus two is P1's z, exactly where the access links took us before. A display trades walking a chain of links for keeping one small array up to date, saving one entry on every call and putting it back on every return.",
+ "script": "Before the call, the display points at Em one, P1, Q1 and R1. Calling P, at depth two: the old d two, P1, is saved inside P2's record, and d two now points at P2. D three and d four still point at Q1 and R1. They're out of date, but nothing in P ever reads them; P's code uses only d one and d two. If P2 calls Q and R, those entries are saved and replaced in turn, and put back on each return. When P2 returns, d two gets P1 back from the saved copy. So when R1 then stores z, d two plus two is P1's z, exactly where the access links took us before. A display trades walking a chain of links for keeping one small array up to date, saving one entry on every call and putting it back on every return.",
+ "words": [
+  {
+   "w": "Before",
+   "s": 0,
+   "e": 0.32
+  },
+  {
+   "w": "the",
+   "s": 0.4,
+   "e": 0.48
+  },
+  {
+   "w": "call,",
+   "s": 0.56,
+   "e": 1.12
+  },
+  {
+   "w": "the",
+   "s": 1.16,
+   "e": 1.2
+  },
+  {
+   "w": "display",
+   "s": 1.4,
+   "e": 1.6
+  },
+  {
+   "w": "points",
+   "s": 1.68,
+   "e": 1.92
+  },
+  {
+   "w": "at",
+   "s": 2,
+   "e": 2.16
+  },
+  {
+   "w": "Em",
+   "s": 2.24,
+   "e": 2.48
+  },
+  {
+   "w": "one,",
+   "s": 2.56,
+   "e": 3.04
+  },
+  {
+   "w": "P1,",
+   "s": 3.12,
+   "e": 3.92
+  },
+  {
+   "w": "Q1",
+   "s": 4,
+   "e": 4.48
+  },
+  {
+   "w": "and",
+   "s": 4.72,
+   "e": 4.8
+  },
+  {
+   "w": "R1.",
+   "s": 4.96,
+   "e": 5.76
+  },
+  {
+   "w": "Calling",
+   "s": 6.08,
+   "e": 6.4
+  },
+  {
+   "w": "P,",
+   "s": 6.56,
+   "e": 7.2
+  },
+  {
+   "w": "at",
+   "s": 7.28,
+   "e": 7.36
+  },
+  {
+   "w": "depth",
+   "s": 7.44,
+   "e": 7.76
+  },
+  {
+   "w": "two:",
+   "s": 7.84,
+   "e": 8.72
+  },
+  {
+   "w": "the",
+   "s": 8.76,
+   "e": 8.8
+  },
+  {
+   "w": "old",
+   "s": 8.88,
+   "e": 9.12
+  },
+  {
+   "w": "d",
+   "s": 9.28,
+   "e": 9.52
+  },
+  {
+   "w": "two,",
+   "s": 9.6,
+   "e": 10.16
+  },
+  {
+   "w": "P1,",
+   "s": 10.28,
+   "e": 11.04
+  },
+  {
+   "w": "is",
+   "s": 11.12,
+   "e": 11.2
+  },
+  {
+   "w": "saved",
+   "s": 11.28,
+   "e": 11.52
+  },
+  {
+   "w": "inside",
+   "s": 11.6,
+   "e": 12
+  },
+  {
+   "w": "P2's",
+   "s": 12.08,
+   "e": 12.56
+  },
+  {
+   "w": "record,",
+   "s": 12.64,
+   "e": 13.28
+  },
+  {
+   "w": "and",
+   "s": 13.36,
+   "e": 13.52
+  },
+  {
+   "w": "d",
+   "s": 13.64,
+   "e": 13.76
+  },
+  {
+   "w": "two",
+   "s": 13.88,
+   "e": 14
+  },
+  {
+   "w": "now",
+   "s": 14.08,
+   "e": 14.32
+  },
+  {
+   "w": "points",
+   "s": 14.44,
+   "e": 14.56
+  },
+  {
+   "w": "at",
+   "s": 14.64,
+   "e": 14.72
+  },
+  {
+   "w": "P2.",
+   "s": 14.8,
+   "e": 15.84
+  },
+  {
+   "w": "D",
+   "s": 15.92,
+   "e": 16.08
+  },
+  {
+   "w": "three",
+   "s": 16.16,
+   "e": 16.4
+  },
+  {
+   "w": "and",
+   "s": 16.48,
+   "e": 16.56
+  },
+  {
+   "w": "d",
+   "s": 16.64,
+   "e": 16.8
+  },
+  {
+   "w": "four",
+   "s": 16.88,
+   "e": 17.2
+  },
+  {
+   "w": "still",
+   "s": 17.28,
+   "e": 17.6
+  },
+  {
+   "w": "point",
+   "s": 17.72,
+   "e": 17.84
+  },
+  {
+   "w": "at",
+   "s": 17.92,
+   "e": 18.08
+  },
+  {
+   "w": "Q1",
+   "s": 18.2,
+   "e": 18.64
+  },
+  {
+   "w": "and",
+   "s": 18.72,
+   "e": 18.8
+  },
+  {
+   "w": "R1.",
+   "s": 18.88,
+   "e": 19.76
+  },
+  {
+   "w": "They're",
+   "s": 19.84,
+   "e": 20
+  },
+  {
+   "w": "out",
+   "s": 20.08,
+   "e": 20.16
+  },
+  {
+   "w": "of",
+   "s": 20.24,
+   "e": 20.32
+  },
+  {
+   "w": "date,",
+   "s": 20.48,
+   "e": 20.88
+  },
+  {
+   "w": "but",
+   "s": 21,
+   "e": 21.12
+  },
+  {
+   "w": "nothing",
+   "s": 21.2,
+   "e": 21.44
+  },
+  {
+   "w": "in",
+   "s": 21.56,
+   "e": 21.68
+  },
+  {
+   "w": "P",
+   "s": 21.84,
+   "e": 22
+  },
+  {
+   "w": "ever",
+   "s": 22.12,
+   "e": 22.24
+  },
+  {
+   "w": "reads",
+   "s": 22.4,
+   "e": 22.56
+  },
+  {
+   "w": "them;",
+   "s": 22.64,
+   "e": 23.12
+  },
+  {
+   "w": "P's",
+   "s": 23.2,
+   "e": 23.44
+  },
+  {
+   "w": "code",
+   "s": 23.6,
+   "e": 23.76
+  },
+  {
+   "w": "uses",
+   "s": 23.84,
+   "e": 24.16
+  },
+  {
+   "w": "only",
+   "s": 24.24,
+   "e": 24.48
+  },
+  {
+   "w": "d",
+   "s": 24.56,
+   "e": 24.72
+  },
+  {
+   "w": "one",
+   "s": 24.8,
+   "e": 25.12
+  },
+  {
+   "w": "and",
+   "s": 25.2,
+   "e": 25.28
+  },
+  {
+   "w": "d",
+   "s": 25.36,
+   "e": 25.52
+  },
+  {
+   "w": "two.",
+   "s": 25.6,
+   "e": 26.48
+  },
+  {
+   "w": "If",
+   "s": 26.6,
+   "e": 26.72
+  },
+  {
+   "w": "P2",
+   "s": 26.84,
+   "e": 27.2
+  },
+  {
+   "w": "calls",
+   "s": 27.28,
+   "e": 27.6
+  },
+  {
+   "w": "Q",
+   "s": 27.68,
+   "e": 27.92
+  },
+  {
+   "w": "and",
+   "s": 28,
+   "e": 28.08
+  },
+  {
+   "w": "R,",
+   "s": 28.16,
+   "e": 28.8
+  },
+  {
+   "w": "those",
+   "s": 28.88,
+   "e": 29.04
+  },
+  {
+   "w": "entries",
+   "s": 29.12,
+   "e": 29.44
+  },
+  {
+   "w": "are",
+   "s": 29.52,
+   "e": 29.6
+  },
+  {
+   "w": "saved",
+   "s": 29.8,
+   "e": 30
+  },
+  {
+   "w": "and",
+   "s": 30.08,
+   "e": 30.16
+  },
+  {
+   "w": "replaced",
+   "s": 30.24,
+   "e": 30.64
+  },
+  {
+   "w": "in",
+   "s": 30.72,
+   "e": 30.8
+  },
+  {
+   "w": "turn,",
+   "s": 30.88,
+   "e": 31.36
+  },
+  {
+   "w": "and",
+   "s": 31.44,
+   "e": 31.52
+  },
+  {
+   "w": "put",
+   "s": 31.6,
+   "e": 31.68
+  },
+  {
+   "w": "back",
+   "s": 31.76,
+   "e": 32.08
+  },
+  {
+   "w": "on",
+   "s": 32.16,
+   "e": 32.24
+  },
+  {
+   "w": "each",
+   "s": 32.32,
+   "e": 32.4
+  },
+  {
+   "w": "return.",
+   "s": 32.68,
+   "e": 33.24
+  },
+  {
+   "w": "When",
+   "s": 33.52,
+   "e": 33.6
+  },
+  {
+   "w": "P2",
+   "s": 33.76,
+   "e": 34.08
+  },
+  {
+   "w": "returns,",
+   "s": 34.16,
+   "e": 35.12
+  },
+  {
+   "w": "d",
+   "s": 35.2,
+   "e": 35.36
+  },
+  {
+   "w": "two",
+   "s": 35.44,
+   "e": 35.6
+  },
+  {
+   "w": "gets",
+   "s": 35.68,
+   "e": 35.92
+  },
+  {
+   "w": "P1",
+   "s": 36,
+   "e": 36.48
+  },
+  {
+   "w": "back",
+   "s": 36.6,
+   "e": 36.72
+  },
+  {
+   "w": "from",
+   "s": 36.8,
+   "e": 36.88
+  },
+  {
+   "w": "the",
+   "s": 36.92,
+   "e": 36.96
+  },
+  {
+   "w": "saved",
+   "s": 37.04,
+   "e": 37.28
+  },
+  {
+   "w": "copy.",
+   "s": 37.36,
+   "e": 38.04
+  },
+  {
+   "w": "So",
+   "s": 38.32,
+   "e": 38.4
+  },
+  {
+   "w": "when",
+   "s": 38.48,
+   "e": 38.64
+  },
+  {
+   "w": "R1",
+   "s": 38.72,
+   "e": 39.2
+  },
+  {
+   "w": "then",
+   "s": 39.32,
+   "e": 39.44
+  },
+  {
+   "w": "stores",
+   "s": 39.52,
+   "e": 39.84
+  },
+  {
+   "w": "z,",
+   "s": 39.92,
+   "e": 40.64
+  },
+  {
+   "w": "d",
+   "s": 40.72,
+   "e": 40.88
+  },
+  {
+   "w": "two",
+   "s": 40.96,
+   "e": 41.12
+  },
+  {
+   "w": "plus",
+   "s": 41.2,
+   "e": 41.44
+  },
+  {
+   "w": "two",
+   "s": 41.52,
+   "e": 41.84
+  },
+  {
+   "w": "is",
+   "s": 41.92,
+   "e": 42.08
+  },
+  {
+   "w": "P1's",
+   "s": 42.16,
+   "e": 42.64
+  },
+  {
+   "w": "z,",
+   "s": 42.72,
+   "e": 43.28
+  },
+  {
+   "w": "exactly",
+   "s": 43.44,
+   "e": 43.92
+  },
+  {
+   "w": "where",
+   "s": 44,
+   "e": 44.08
+  },
+  {
+   "w": "the",
+   "s": 44.16,
+   "e": 44.2
+  },
+  {
+   "w": "access",
+   "s": 44.24,
+   "e": 44.64
+  },
+  {
+   "w": "links",
+   "s": 44.72,
+   "e": 44.96
+  },
+  {
+   "w": "took",
+   "s": 45.04,
+   "e": 45.12
+  },
+  {
+   "w": "us",
+   "s": 45.2,
+   "e": 45.28
+  },
+  {
+   "w": "before.",
+   "s": 45.52,
+   "e": 46.08
+  },
+  {
+   "w": "A",
+   "s": 46.4,
+   "e": 46.48
+  },
+  {
+   "w": "display",
+   "s": 46.72,
+   "e": 46.96
+  },
+  {
+   "w": "trades",
+   "s": 47.04,
+   "e": 47.36
+  },
+  {
+   "w": "walking",
+   "s": 47.44,
+   "e": 47.76
+  },
+  {
+   "w": "a",
+   "s": 47.8,
+   "e": 47.84
+  },
+  {
+   "w": "chain",
+   "s": 47.92,
+   "e": 48.16
+  },
+  {
+   "w": "of",
+   "s": 48.2,
+   "e": 48.24
+  },
+  {
+   "w": "links",
+   "s": 48.32,
+   "e": 48.72
+  },
+  {
+   "w": "for",
+   "s": 48.8,
+   "e": 48.88
+  },
+  {
+   "w": "keeping",
+   "s": 48.96,
+   "e": 49.28
+  },
+  {
+   "w": "one",
+   "s": 49.36,
+   "e": 49.52
+  },
+  {
+   "w": "small",
+   "s": 49.68,
+   "e": 49.92
+  },
+  {
+   "w": "array",
+   "s": 50,
+   "e": 50.32
+  },
+  {
+   "w": "up",
+   "s": 50.4,
+   "e": 50.48
+  },
+  {
+   "w": "to",
+   "s": 50.56,
+   "e": 50.64
+  },
+  {
+   "w": "date,",
+   "s": 50.8,
+   "e": 51.28
+  },
+  {
+   "w": "saving",
+   "s": 51.48,
+   "e": 51.68
+  },
+  {
+   "w": "one",
+   "s": 51.76,
+   "e": 51.84
+  },
+  {
+   "w": "entry",
+   "s": 51.92,
+   "e": 52.24
+  },
+  {
+   "w": "on",
+   "s": 52.32,
+   "e": 52.4
+  },
+  {
+   "w": "every",
+   "s": 52.48,
+   "e": 52.64
+  },
+  {
+   "w": "call",
+   "s": 52.8,
+   "e": 53.04
+  },
+  {
+   "w": "and",
+   "s": 53.28,
+   "e": 53.44
+  },
+  {
+   "w": "putting",
+   "s": 53.52,
+   "e": 53.68
+  },
+  {
+   "w": "it",
+   "s": 53.76,
+   "e": 53.84
+  },
+  {
+   "w": "back",
+   "s": 53.92,
+   "e": 54.16
+  },
+  {
+   "w": "on",
+   "s": 54.24,
+   "e": 54.32
+  },
+  {
+   "w": "every",
+   "s": 54.4,
+   "e": 54.64
+  },
+  {
+   "w": "return.",
+   "s": 54.72,
+   "e": 55.52
+  }
+ ]
+}

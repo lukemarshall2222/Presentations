@@ -1,0 +1,580 @@
+{
+ "id": "S0503",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "2359f36739e69e2b",
+ "duration": 46.351,
+ "cues": {
+  "t0": 0,
+  "r1": 27.951,
+  "p2": 40.831,
+  "p3": 42.271,
+  "ring": 43.151
+ },
+ "gaps": [
+  {
+   "at": 23.954,
+   "d": 3.997
+  }
+ ],
+ "text": "Here, init declares a queue of u thirty-twos, and splits it into two ends: a producer, which goes to foo, and a consumer, which goes to idle. Foo counts up by one each time it runs, and puts its count in the queue. Idle loops: whenever a number comes out, it prints it, stops at three, and otherwise spawns foo again. What does it print? Received message one, two, three. Foo runs once after init, and puts in a one. Idle takes it out, prints it, and spawns foo, which interrupts idle at once and puts in a two. And so on, until idle reads the three and ends the program.",
+ "script": "Here, init declares a queue of u thirty-twos, and splits it into two ends: a producer, which goes to foo, and a consumer, which goes to idle. Foo counts up by one each time it runs, and puts its count in the queue. Idle loops: whenever a number comes out, it prints it, stops at three, and otherwise spawns foo again. What does it print? Received message one, two, three. Foo runs once after init, and puts in a one. Idle takes it out, prints it, and spawns foo, which interrupts idle at once and puts in a two. And so on, until idle reads the three and ends the program.",
+ "words": [
+  {
+   "w": "Here,",
+   "s": 0,
+   "e": 0.32
+  },
+  {
+   "w": "init",
+   "s": 0.72,
+   "e": 1.04
+  },
+  {
+   "w": "declares",
+   "s": 1.12,
+   "e": 1.52
+  },
+  {
+   "w": "a",
+   "s": 1.6,
+   "e": 1.68
+  },
+  {
+   "w": "queue",
+   "s": 1.76,
+   "e": 2
+  },
+  {
+   "w": "of",
+   "s": 2.08,
+   "e": 2.16
+  },
+  {
+   "w": "u",
+   "s": 2.32,
+   "e": 2.48
+  },
+  {
+   "w": "thirty-twos,",
+   "s": 2.56,
+   "e": 3.44
+  },
+  {
+   "w": "and",
+   "s": 3.52,
+   "e": 3.6
+  },
+  {
+   "w": "splits",
+   "s": 3.68,
+   "e": 4
+  },
+  {
+   "w": "it",
+   "s": 4.08,
+   "e": 4.16
+  },
+  {
+   "w": "into",
+   "s": 4.24,
+   "e": 4.48
+  },
+  {
+   "w": "two",
+   "s": 4.56,
+   "e": 4.72
+  },
+  {
+   "w": "ends:",
+   "s": 4.8,
+   "e": 5.68
+  },
+  {
+   "w": "a",
+   "s": 5.72,
+   "e": 5.76
+  },
+  {
+   "w": "producer,",
+   "s": 5.84,
+   "e": 6.56
+  },
+  {
+   "w": "which",
+   "s": 6.64,
+   "e": 6.72
+  },
+  {
+   "w": "goes",
+   "s": 6.8,
+   "e": 6.96
+  },
+  {
+   "w": "to",
+   "s": 7.04,
+   "e": 7.12
+  },
+  {
+   "w": "foo,",
+   "s": 7.2,
+   "e": 7.92
+  },
+  {
+   "w": "and",
+   "s": 8,
+   "e": 8.08
+  },
+  {
+   "w": "a",
+   "s": 8.12,
+   "e": 8.16
+  },
+  {
+   "w": "consumer,",
+   "s": 8.24,
+   "e": 9.04
+  },
+  {
+   "w": "which",
+   "s": 9.12,
+   "e": 9.2
+  },
+  {
+   "w": "goes",
+   "s": 9.28,
+   "e": 9.44
+  },
+  {
+   "w": "to",
+   "s": 9.52,
+   "e": 9.6
+  },
+  {
+   "w": "idle.",
+   "s": 9.68,
+   "e": 10.08
+  },
+  {
+   "w": "Foo",
+   "s": 10.72,
+   "e": 10.96
+  },
+  {
+   "w": "counts",
+   "s": 11.04,
+   "e": 11.28
+  },
+  {
+   "w": "up",
+   "s": 11.36,
+   "e": 11.44
+  },
+  {
+   "w": "by",
+   "s": 11.52,
+   "e": 11.6
+  },
+  {
+   "w": "one",
+   "s": 11.76,
+   "e": 12
+  },
+  {
+   "w": "each",
+   "s": 12.08,
+   "e": 12.32
+  },
+  {
+   "w": "time",
+   "s": 12.4,
+   "e": 12.56
+  },
+  {
+   "w": "it",
+   "s": 12.64,
+   "e": 12.72
+  },
+  {
+   "w": "runs,",
+   "s": 12.8,
+   "e": 13.36
+  },
+  {
+   "w": "and",
+   "s": 13.44,
+   "e": 13.52
+  },
+  {
+   "w": "puts",
+   "s": 13.64,
+   "e": 13.76
+  },
+  {
+   "w": "its",
+   "s": 13.84,
+   "e": 13.92
+  },
+  {
+   "w": "count",
+   "s": 14,
+   "e": 14.24
+  },
+  {
+   "w": "in",
+   "s": 14.32,
+   "e": 14.36
+  },
+  {
+   "w": "the",
+   "s": 14.4,
+   "e": 14.48
+  },
+  {
+   "w": "queue.",
+   "s": 14.56,
+   "e": 15.24
+  },
+  {
+   "w": "Idle",
+   "s": 15.6,
+   "e": 15.92
+  },
+  {
+   "w": "loops:",
+   "s": 16,
+   "e": 16.88
+  },
+  {
+   "w": "whenever",
+   "s": 16.92,
+   "e": 17.2
+  },
+  {
+   "w": "a",
+   "s": 17.28,
+   "e": 17.32
+  },
+  {
+   "w": "number",
+   "s": 17.36,
+   "e": 17.6
+  },
+  {
+   "w": "comes",
+   "s": 17.68,
+   "e": 17.92
+  },
+  {
+   "w": "out,",
+   "s": 18,
+   "e": 18.4
+  },
+  {
+   "w": "it",
+   "s": 18.48,
+   "e": 18.56
+  },
+  {
+   "w": "prints",
+   "s": 18.64,
+   "e": 18.88
+  },
+  {
+   "w": "it,",
+   "s": 18.96,
+   "e": 19.36
+  },
+  {
+   "w": "stops",
+   "s": 19.52,
+   "e": 19.68
+  },
+  {
+   "w": "at",
+   "s": 19.76,
+   "e": 19.84
+  },
+  {
+   "w": "three,",
+   "s": 20,
+   "e": 20.48
+  },
+  {
+   "w": "and",
+   "s": 20.56,
+   "e": 20.64
+  },
+  {
+   "w": "otherwise",
+   "s": 20.72,
+   "e": 21.2
+  },
+  {
+   "w": "spawns",
+   "s": 21.28,
+   "e": 21.68
+  },
+  {
+   "w": "foo",
+   "s": 21.76,
+   "e": 21.92
+  },
+  {
+   "w": "again.",
+   "s": 22.12,
+   "e": 22.64
+  },
+  {
+   "w": "What",
+   "s": 22.96,
+   "e": 23.04
+  },
+  {
+   "w": "does",
+   "s": 23.12,
+   "e": 23.2
+  },
+  {
+   "w": "it",
+   "s": 23.24,
+   "e": 23.28
+  },
+  {
+   "w": "print?",
+   "s": 23.36,
+   "e": 23.92
+  },
+  {
+   "w": "Received",
+   "s": 27.951,
+   "e": 28.431
+  },
+  {
+   "w": "message",
+   "s": 28.511,
+   "e": 28.911
+  },
+  {
+   "w": "one,",
+   "s": 29.231,
+   "e": 29.791
+  },
+  {
+   "w": "two,",
+   "s": 29.911,
+   "e": 30.351
+  },
+  {
+   "w": "three.",
+   "s": 30.551,
+   "e": 31.191
+  },
+  {
+   "w": "Foo",
+   "s": 31.631,
+   "e": 31.871
+  },
+  {
+   "w": "runs",
+   "s": 31.951,
+   "e": 32.191
+  },
+  {
+   "w": "once",
+   "s": 32.271,
+   "e": 32.591
+  },
+  {
+   "w": "after",
+   "s": 32.671,
+   "e": 32.911
+  },
+  {
+   "w": "init,",
+   "s": 33.111,
+   "e": 33.471
+  },
+  {
+   "w": "and",
+   "s": 33.551,
+   "e": 33.631
+  },
+  {
+   "w": "puts",
+   "s": 33.711,
+   "e": 33.871
+  },
+  {
+   "w": "in",
+   "s": 33.951,
+   "e": 34.031
+  },
+  {
+   "w": "a",
+   "s": 34.071,
+   "e": 34.111
+  },
+  {
+   "w": "one.",
+   "s": 34.191,
+   "e": 35.231
+  },
+  {
+   "w": "Idle",
+   "s": 35.431,
+   "e": 35.631
+  },
+  {
+   "w": "takes",
+   "s": 35.751,
+   "e": 35.871
+  },
+  {
+   "w": "it",
+   "s": 35.911,
+   "e": 35.951
+  },
+  {
+   "w": "out,",
+   "s": 36.031,
+   "e": 36.511
+  },
+  {
+   "w": "prints",
+   "s": 36.591,
+   "e": 36.831
+  },
+  {
+   "w": "it,",
+   "s": 36.911,
+   "e": 37.311
+  },
+  {
+   "w": "and",
+   "s": 37.391,
+   "e": 37.471
+  },
+  {
+   "w": "spawns",
+   "s": 37.551,
+   "e": 37.871
+  },
+  {
+   "w": "foo,",
+   "s": 38.031,
+   "e": 38.671
+  },
+  {
+   "w": "which",
+   "s": 38.751,
+   "e": 38.991
+  },
+  {
+   "w": "interrupts",
+   "s": 39.071,
+   "e": 39.551
+  },
+  {
+   "w": "idle",
+   "s": 39.631,
+   "e": 39.871
+  },
+  {
+   "w": "at",
+   "s": 39.951,
+   "e": 40.031
+  },
+  {
+   "w": "once",
+   "s": 40.111,
+   "e": 40.591
+  },
+  {
+   "w": "and",
+   "s": 40.671,
+   "e": 40.751
+  },
+  {
+   "w": "puts",
+   "s": 40.831,
+   "e": 40.911
+  },
+  {
+   "w": "in",
+   "s": 40.991,
+   "e": 41.071
+  },
+  {
+   "w": "a",
+   "s": 41.151,
+   "e": 41.231
+  },
+  {
+   "w": "two.",
+   "s": 41.311,
+   "e": 42.191
+  },
+  {
+   "w": "And",
+   "s": 42.271,
+   "e": 42.351
+  },
+  {
+   "w": "so",
+   "s": 42.431,
+   "e": 42.591
+  },
+  {
+   "w": "on,",
+   "s": 42.831,
+   "e": 43.111
+  },
+  {
+   "w": "until",
+   "s": 43.151,
+   "e": 43.471
+  },
+  {
+   "w": "idle",
+   "s": 43.551,
+   "e": 43.871
+  },
+  {
+   "w": "reads",
+   "s": 43.991,
+   "e": 44.111
+  },
+  {
+   "w": "the",
+   "s": 44.191,
+   "e": 44.271
+  },
+  {
+   "w": "three",
+   "s": 44.351,
+   "e": 44.831
+  },
+  {
+   "w": "and",
+   "s": 44.951,
+   "e": 45.071
+  },
+  {
+   "w": "ends",
+   "s": 45.191,
+   "e": 45.311
+  },
+  {
+   "w": "the",
+   "s": 45.391,
+   "e": 45.471
+  },
+  {
+   "w": "program.",
+   "s": 45.711,
+   "e": 46.351
+  }
+ ]
+}

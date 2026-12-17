@@ -1,0 +1,635 @@
+{
+ "id": "S0502",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "c9a5c18e8b3b306c",
+ "duration": 48.08,
+ "cues": {
+  "code": 0,
+  "pop": 8.8,
+  "full": 16.4,
+  "names": 23.04,
+  "roof": 40.96
+ },
+ "gaps": [],
+ "text": "Here's the stack as it's really declared: one object, State, with priority one, and suspendable, because it has an entry. Pop is an entry, and its barrier is not empty. Popping an empty stack simply waits until someone pushes. Pushing onto a full stack does nothing: the value is dropped. That's a choice, stated up front. The package exports Push, clear and push and Pop as ordinary procedures that call the object. They can't share names with the protected operations, so those are S push, S clear and push and S pop. And Pop declares that it suspends, because it calls an entry. One more choice: the stack's ceiling is priority one, so only callers at priority one or below may use it.",
+ "script": "Here's the stack as it's really declared: one object, State, with priority one, and suspendable, because it has an entry. Pop is an entry, and its barrier is not empty. Popping an empty stack simply waits until someone pushes. Pushing onto a full stack does nothing: the value is dropped. That's a choice, stated up front. The package exports Push, clear and push and Pop as ordinary procedures that call the object. They can't share names with the protected operations, so those are S push, S clear and push and S pop. And Pop declares that it suspends, because it calls an entry. One more choice: the stack's ceiling is priority one, so only callers at priority one or below may use it.",
+ "words": [
+  {
+   "w": "Here's",
+   "s": 0,
+   "e": 0.32
+  },
+  {
+   "w": "the",
+   "s": 0.36,
+   "e": 0.4
+  },
+  {
+   "w": "stack",
+   "s": 0.48,
+   "e": 0.8
+  },
+  {
+   "w": "as",
+   "s": 0.88,
+   "e": 0.96
+  },
+  {
+   "w": "it's",
+   "s": 1.04,
+   "e": 1.2
+  },
+  {
+   "w": "really",
+   "s": 1.28,
+   "e": 1.6
+  },
+  {
+   "w": "declared:",
+   "s": 1.72,
+   "e": 2.72
+  },
+  {
+   "w": "one",
+   "s": 2.8,
+   "e": 2.96
+  },
+  {
+   "w": "object,",
+   "s": 3.04,
+   "e": 3.76
+  },
+  {
+   "w": "State,",
+   "s": 3.84,
+   "e": 4.4
+  },
+  {
+   "w": "with",
+   "s": 4.48,
+   "e": 4.56
+  },
+  {
+   "w": "priority",
+   "s": 4.64,
+   "e": 5.12
+  },
+  {
+   "w": "one,",
+   "s": 5.2,
+   "e": 5.68
+  },
+  {
+   "w": "and",
+   "s": 5.76,
+   "e": 5.84
+  },
+  {
+   "w": "suspendable,",
+   "s": 5.92,
+   "e": 6.96
+  },
+  {
+   "w": "because",
+   "s": 7.08,
+   "e": 7.2
+  },
+  {
+   "w": "it",
+   "s": 7.28,
+   "e": 7.36
+  },
+  {
+   "w": "has",
+   "s": 7.44,
+   "e": 7.52
+  },
+  {
+   "w": "an",
+   "s": 7.6,
+   "e": 7.68
+  },
+  {
+   "w": "entry.",
+   "s": 7.88,
+   "e": 8.16
+  },
+  {
+   "w": "Pop",
+   "s": 8.8,
+   "e": 9.12
+  },
+  {
+   "w": "is",
+   "s": 9.28,
+   "e": 9.36
+  },
+  {
+   "w": "an",
+   "s": 9.4,
+   "e": 9.44
+  },
+  {
+   "w": "entry,",
+   "s": 9.52,
+   "e": 10.16
+  },
+  {
+   "w": "and",
+   "s": 10.2,
+   "e": 10.24
+  },
+  {
+   "w": "its",
+   "s": 10.32,
+   "e": 10.48
+  },
+  {
+   "w": "barrier",
+   "s": 10.56,
+   "e": 10.88
+  },
+  {
+   "w": "is",
+   "s": 11.04,
+   "e": 11.12
+  },
+  {
+   "w": "not",
+   "s": 11.2,
+   "e": 11.44
+  },
+  {
+   "w": "empty.",
+   "s": 11.52,
+   "e": 12.24
+  },
+  {
+   "w": "Popping",
+   "s": 12.56,
+   "e": 12.8
+  },
+  {
+   "w": "an",
+   "s": 12.88,
+   "e": 12.96
+  },
+  {
+   "w": "empty",
+   "s": 13.04,
+   "e": 13.36
+  },
+  {
+   "w": "stack",
+   "s": 13.44,
+   "e": 13.84
+  },
+  {
+   "w": "simply",
+   "s": 13.92,
+   "e": 14.24
+  },
+  {
+   "w": "waits",
+   "s": 14.32,
+   "e": 14.56
+  },
+  {
+   "w": "until",
+   "s": 14.64,
+   "e": 14.88
+  },
+  {
+   "w": "someone",
+   "s": 14.96,
+   "e": 15.28
+  },
+  {
+   "w": "pushes.",
+   "s": 15.36,
+   "e": 16.12
+  },
+  {
+   "w": "Pushing",
+   "s": 16.4,
+   "e": 16.64
+  },
+  {
+   "w": "onto",
+   "s": 16.72,
+   "e": 16.88
+  },
+  {
+   "w": "a",
+   "s": 16.96,
+   "e": 17.04
+  },
+  {
+   "w": "full",
+   "s": 17.12,
+   "e": 17.28
+  },
+  {
+   "w": "stack",
+   "s": 17.36,
+   "e": 17.68
+  },
+  {
+   "w": "does",
+   "s": 17.76,
+   "e": 17.92
+  },
+  {
+   "w": "nothing:",
+   "s": 18,
+   "e": 18.72
+  },
+  {
+   "w": "the",
+   "s": 18.76,
+   "e": 18.8
+  },
+  {
+   "w": "value",
+   "s": 18.88,
+   "e": 19.2
+  },
+  {
+   "w": "is",
+   "s": 19.24,
+   "e": 19.28
+  },
+  {
+   "w": "dropped.",
+   "s": 19.36,
+   "e": 19.84
+  },
+  {
+   "w": "That's",
+   "s": 20.32,
+   "e": 20.48
+  },
+  {
+   "w": "a",
+   "s": 20.52,
+   "e": 20.56
+  },
+  {
+   "w": "choice,",
+   "s": 20.64,
+   "e": 21.28
+  },
+  {
+   "w": "stated",
+   "s": 21.36,
+   "e": 21.68
+  },
+  {
+   "w": "up",
+   "s": 21.76,
+   "e": 22
+  },
+  {
+   "w": "front.",
+   "s": 22.16,
+   "e": 22.4
+  },
+  {
+   "w": "The",
+   "s": 23.04,
+   "e": 23.12
+  },
+  {
+   "w": "package",
+   "s": 23.2,
+   "e": 23.6
+  },
+  {
+   "w": "exports",
+   "s": 23.68,
+   "e": 24.16
+  },
+  {
+   "w": "Push,",
+   "s": 24.32,
+   "e": 24.88
+  },
+  {
+   "w": "clear",
+   "s": 24.96,
+   "e": 25.28
+  },
+  {
+   "w": "and",
+   "s": 25.36,
+   "e": 25.44
+  },
+  {
+   "w": "push",
+   "s": 25.6,
+   "e": 25.92
+  },
+  {
+   "w": "and",
+   "s": 26,
+   "e": 26.08
+  },
+  {
+   "w": "Pop",
+   "s": 26.24,
+   "e": 26.56
+  },
+  {
+   "w": "as",
+   "s": 26.72,
+   "e": 26.88
+  },
+  {
+   "w": "ordinary",
+   "s": 26.96,
+   "e": 27.36
+  },
+  {
+   "w": "procedures",
+   "s": 27.48,
+   "e": 28
+  },
+  {
+   "w": "that",
+   "s": 28.08,
+   "e": 28.16
+  },
+  {
+   "w": "call",
+   "s": 28.24,
+   "e": 28.4
+  },
+  {
+   "w": "the",
+   "s": 28.48,
+   "e": 28.56
+  },
+  {
+   "w": "object.",
+   "s": 28.64,
+   "e": 29.12
+  },
+  {
+   "w": "They",
+   "s": 29.6,
+   "e": 29.76
+  },
+  {
+   "w": "can't",
+   "s": 29.84,
+   "e": 30
+  },
+  {
+   "w": "share",
+   "s": 30.08,
+   "e": 30.32
+  },
+  {
+   "w": "names",
+   "s": 30.4,
+   "e": 30.72
+  },
+  {
+   "w": "with",
+   "s": 30.8,
+   "e": 30.88
+  },
+  {
+   "w": "the",
+   "s": 30.92,
+   "e": 30.96
+  },
+  {
+   "w": "protected",
+   "s": 31.04,
+   "e": 31.44
+  },
+  {
+   "w": "operations,",
+   "s": 31.52,
+   "e": 32.48
+  },
+  {
+   "w": "so",
+   "s": 32.56,
+   "e": 32.64
+  },
+  {
+   "w": "those",
+   "s": 32.72,
+   "e": 32.96
+  },
+  {
+   "w": "are",
+   "s": 33.04,
+   "e": 33.2
+  },
+  {
+   "w": "S",
+   "s": 33.44,
+   "e": 33.6
+  },
+  {
+   "w": "push,",
+   "s": 33.68,
+   "e": 34.24
+  },
+  {
+   "w": "S",
+   "s": 34.32,
+   "e": 34.48
+  },
+  {
+   "w": "clear",
+   "s": 34.56,
+   "e": 34.8
+  },
+  {
+   "w": "and",
+   "s": 34.88,
+   "e": 34.96
+  },
+  {
+   "w": "push",
+   "s": 35.04,
+   "e": 35.28
+  },
+  {
+   "w": "and",
+   "s": 35.6,
+   "e": 35.68
+  },
+  {
+   "w": "S",
+   "s": 35.84,
+   "e": 36
+  },
+  {
+   "w": "pop.",
+   "s": 36.08,
+   "e": 36.48
+  },
+  {
+   "w": "And",
+   "s": 36.88,
+   "e": 36.96
+  },
+  {
+   "w": "Pop",
+   "s": 37.12,
+   "e": 37.44
+  },
+  {
+   "w": "declares",
+   "s": 37.52,
+   "e": 37.92
+  },
+  {
+   "w": "that",
+   "s": 38,
+   "e": 38.08
+  },
+  {
+   "w": "it",
+   "s": 38.16,
+   "e": 38.24
+  },
+  {
+   "w": "suspends,",
+   "s": 38.28,
+   "e": 39.12
+  },
+  {
+   "w": "because",
+   "s": 39.24,
+   "e": 39.36
+  },
+  {
+   "w": "it",
+   "s": 39.4,
+   "e": 39.44
+  },
+  {
+   "w": "calls",
+   "s": 39.52,
+   "e": 39.76
+  },
+  {
+   "w": "an",
+   "s": 39.84,
+   "e": 39.92
+  },
+  {
+   "w": "entry.",
+   "s": 40.12,
+   "e": 40.4
+  },
+  {
+   "w": "One",
+   "s": 40.96,
+   "e": 41.12
+  },
+  {
+   "w": "more",
+   "s": 41.2,
+   "e": 41.28
+  },
+  {
+   "w": "choice:",
+   "s": 41.44,
+   "e": 42.24
+  },
+  {
+   "w": "the",
+   "s": 42.28,
+   "e": 42.32
+  },
+  {
+   "w": "stack's",
+   "s": 42.4,
+   "e": 42.8
+  },
+  {
+   "w": "ceiling",
+   "s": 42.88,
+   "e": 43.2
+  },
+  {
+   "w": "is",
+   "s": 43.28,
+   "e": 43.36
+  },
+  {
+   "w": "priority",
+   "s": 43.52,
+   "e": 44
+  },
+  {
+   "w": "one,",
+   "s": 44.16,
+   "e": 44.72
+  },
+  {
+   "w": "so",
+   "s": 44.8,
+   "e": 44.96
+  },
+  {
+   "w": "only",
+   "s": 45.08,
+   "e": 45.2
+  },
+  {
+   "w": "callers",
+   "s": 45.28,
+   "e": 45.68
+  },
+  {
+   "w": "at",
+   "s": 45.72,
+   "e": 45.76
+  },
+  {
+   "w": "priority",
+   "s": 45.84,
+   "e": 46.32
+  },
+  {
+   "w": "one",
+   "s": 46.4,
+   "e": 46.56
+  },
+  {
+   "w": "or",
+   "s": 46.6,
+   "e": 46.64
+  },
+  {
+   "w": "below",
+   "s": 46.72,
+   "e": 47.12
+  },
+  {
+   "w": "may",
+   "s": 47.2,
+   "e": 47.36
+  },
+  {
+   "w": "use",
+   "s": 47.44,
+   "e": 47.6
+  },
+  {
+   "w": "it.",
+   "s": 47.68,
+   "e": 48.08
+  }
+ ]
+}

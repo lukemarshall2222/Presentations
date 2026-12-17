@@ -1,0 +1,2 @@
+# F20 · Too many vectors must depend
+Here's a fact that does a lot of work: in R n, any n plus one vectors are dependent. {s1} The proof goes by induction, clearing one component at a time. Take three vectors in R two. One of them has a nonzero last component. {s2} Subtract multiples of it to clear the last component of the others. {s3} Drop the zeros, and you have two numbers in R one, and any two numbers are dependent. {s4} Undo the clearing, and you have a dependence among the originals.
