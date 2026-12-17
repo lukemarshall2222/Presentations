@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Proved here, run there","t":0},{"name":"Pointers, and a maximum in C","t":57.47},{"name":"What C extraction accepts","t":266.1},{"name":"Java: modules become classes","t":453.73},{"name":"The contract that vanished","t":660},{"name":"Close","t":807.2}];

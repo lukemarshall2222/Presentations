@@ -1,0 +1,251 @@
+{
+ "id": "S0203",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "ad3aa105e56e4800",
+ "duration": 18.08,
+ "cues": {
+  "rec": 0,
+  "byref": 4.48,
+  "tmp": 8.4,
+  "cpy": 10.52,
+  "put": 12.32,
+  "all": 14.36
+ },
+ "gaps": [],
+ "text": "Make the fields mutable, and the record becomes a pointer to a struct, passed by reference. Now swap returns nothing. It saves y in a temporary, copies x into y, and puts the temporary into x, all through the pointer, so the caller's own record changes.",
+ "script": "Make the fields mutable, and the record becomes a pointer to a struct, passed by reference. Now swap returns nothing. It saves y in a temporary, copies x into y, and puts the temporary into x, all through the pointer, so the caller's own record changes.",
+ "words": [
+  {
+   "w": "Make",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "the",
+   "s": 0.32,
+   "e": 0.4
+  },
+  {
+   "w": "fields",
+   "s": 0.48,
+   "e": 0.8
+  },
+  {
+   "w": "mutable,",
+   "s": 0.88,
+   "e": 1.68
+  },
+  {
+   "w": "and",
+   "s": 1.72,
+   "e": 1.76
+  },
+  {
+   "w": "the",
+   "s": 1.84,
+   "e": 1.88
+  },
+  {
+   "w": "record",
+   "s": 1.92,
+   "e": 2.32
+  },
+  {
+   "w": "becomes",
+   "s": 2.4,
+   "e": 2.72
+  },
+  {
+   "w": "a",
+   "s": 2.8,
+   "e": 2.88
+  },
+  {
+   "w": "pointer",
+   "s": 3.08,
+   "e": 3.28
+  },
+  {
+   "w": "to",
+   "s": 3.36,
+   "e": 3.44
+  },
+  {
+   "w": "a",
+   "s": 3.48,
+   "e": 3.52
+  },
+  {
+   "w": "struct,",
+   "s": 3.6,
+   "e": 4.32
+  },
+  {
+   "w": "passed",
+   "s": 4.48,
+   "e": 4.64
+  },
+  {
+   "w": "by",
+   "s": 4.72,
+   "e": 4.8
+  },
+  {
+   "w": "reference.",
+   "s": 4.88,
+   "e": 5.44
+  },
+  {
+   "w": "Now",
+   "s": 6.08,
+   "e": 6.32
+  },
+  {
+   "w": "swap",
+   "s": 6.4,
+   "e": 6.72
+  },
+  {
+   "w": "returns",
+   "s": 6.96,
+   "e": 7.2
+  },
+  {
+   "w": "nothing.",
+   "s": 7.28,
+   "e": 7.76
+  },
+  {
+   "w": "It",
+   "s": 8.16,
+   "e": 8.32
+  },
+  {
+   "w": "saves",
+   "s": 8.4,
+   "e": 8.72
+  },
+  {
+   "w": "y",
+   "s": 8.8,
+   "e": 9.12
+  },
+  {
+   "w": "in",
+   "s": 9.2,
+   "e": 9.28
+  },
+  {
+   "w": "a",
+   "s": 9.32,
+   "e": 9.36
+  },
+  {
+   "w": "temporary,",
+   "s": 9.44,
+   "e": 10.32
+  },
+  {
+   "w": "copies",
+   "s": 10.52,
+   "e": 10.72
+  },
+  {
+   "w": "x",
+   "s": 10.8,
+   "e": 11.12
+  },
+  {
+   "w": "into",
+   "s": 11.24,
+   "e": 11.36
+  },
+  {
+   "w": "y,",
+   "s": 11.44,
+   "e": 12.08
+  },
+  {
+   "w": "and",
+   "s": 12.16,
+   "e": 12.24
+  },
+  {
+   "w": "puts",
+   "s": 12.32,
+   "e": 12.48
+  },
+  {
+   "w": "the",
+   "s": 12.56,
+   "e": 12.64
+  },
+  {
+   "w": "temporary",
+   "s": 12.72,
+   "e": 13.2
+  },
+  {
+   "w": "into",
+   "s": 13.28,
+   "e": 13.52
+  },
+  {
+   "w": "x,",
+   "s": 13.6,
+   "e": 14.24
+  },
+  {
+   "w": "all",
+   "s": 14.36,
+   "e": 14.48
+  },
+  {
+   "w": "through",
+   "s": 14.56,
+   "e": 14.72
+  },
+  {
+   "w": "the",
+   "s": 14.76,
+   "e": 14.8
+  },
+  {
+   "w": "pointer,",
+   "s": 14.96,
+   "e": 15.68
+  },
+  {
+   "w": "so",
+   "s": 15.76,
+   "e": 15.84
+  },
+  {
+   "w": "the",
+   "s": 15.88,
+   "e": 15.92
+  },
+  {
+   "w": "caller's",
+   "s": 16,
+   "e": 16.48
+  },
+  {
+   "w": "own",
+   "s": 16.6,
+   "e": 16.72
+  },
+  {
+   "w": "record",
+   "s": 16.8,
+   "e": 17.12
+  },
+  {
+   "w": "changes.",
+   "s": 17.2,
+   "e": 18.08
+  }
+ ]
+}
