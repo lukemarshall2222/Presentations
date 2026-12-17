@@ -1,0 +1,1202 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:04.350
+Three to the power thirteen takes twelve multiplications if you go one
+
+2
+00:00:04.280 --> 00:00:05.150
+at a time.
+
+3
+00:00:05.560 --> 00:00:08.830
+By repeated squaring it takes four turns of a loop.
+
+4
+00:00:09.320 --> 00:00:12.590
+Seven times thirteen can be worked out the same way,
+
+5
+00:00:12.520 --> 00:00:15.070
+by halving one number and doubling the other.
+
+6
+00:00:15.560 --> 00:00:19.630
+These are the same algorithm, run over two different operations.
+
+7
+00:00:19.800 --> 00:00:23.150
+In Why3 you can write that algorithm once,
+
+8
+00:00:23.120 --> 00:00:26.510
+prove it once, and then make as many copies as you like,
+
+9
+00:00:26.480 --> 00:00:30.350
+each for its own operation, without proving the algorithm again.
+
+10
+00:00:30.867 --> 00:00:33.017
+Four ideas carry this video.
+
+11
+00:00:33.427 --> 00:00:38.217
+A module groups declarations, and use brings another module in.
+
+12
+00:00:38.627 --> 00:00:42.697
+A contract says what a function requires and what it ensures.
+
+13
+00:00:43.107 --> 00:00:47.017
+A loop carries an invariant, true at every turn,
+
+14
+00:00:46.987 --> 00:00:50.777
+and a variant, a number that shrinks each turn and never goes
+
+15
+00:00:50.707 --> 00:00:51.657
+below zero.
+
+16
+00:00:52.067 --> 00:00:56.057
+And a lemma function is a function whose contract is the lemma:
+
+17
+00:00:55.987 --> 00:00:58.777
+its recursive call is the induction step.
+
+18
+00:01:00.667 --> 00:01:02.657
+The module is called Exp.
+
+19
+00:01:02.907 --> 00:01:06.577
+It starts with a type t that is only declared:
+
+20
+00:01:06.507 --> 00:01:07.937
+nothing says what it is.
+
+21
+00:01:08.267 --> 00:01:12.177
+A constant one of that type, and a function mul that combines
+
+22
+00:01:12.107 --> 00:01:14.977
+two of its values, are declared with val,
+
+23
+00:01:14.947 --> 00:01:18.177
+so programs and specifications can both use them,
+
+24
+00:01:18.107 --> 00:01:20.017
+and neither has a definition.
+
+25
+00:01:20.187 --> 00:01:22.337
+Two axioms are all we know about them.
+
+26
+00:01:22.667 --> 00:01:26.657
+One is neutral: multiplying by one, on either side,
+
+27
+00:01:26.587 --> 00:01:27.937
+gives x back.
+
+28
+00:01:28.027 --> 00:01:31.137
+That axiom is a chain, so it's two equations.
+
+29
+00:01:31.467 --> 00:01:33.537
+And mul is associative.
+
+30
+00:01:34.033 --> 00:01:35.623
+Why these two laws?
+
+31
+00:01:35.953 --> 00:01:40.423
+Associativity says the brackets don't matter: x times y,
+
+32
+00:01:40.353 --> 00:01:44.783
+times z, is x times y times z grouped the other way.
+
+33
+00:01:44.913 --> 00:01:48.663
+So a long product can be regrouped however is convenient,
+
+34
+00:01:48.553 --> 00:01:51.383
+and the fast algorithm depends on exactly that.
+
+35
+00:01:51.873 --> 00:01:55.703
+A type with an associative operation and a neutral element is called
+
+36
+00:01:55.633 --> 00:01:56.503
+a monoid.
+
+37
+00:01:56.753 --> 00:01:59.223
+Integers with multiplication are one.
+
+38
+00:01:59.473 --> 00:02:01.783
+Integers with addition are another.
+
+39
+00:02:02.300 --> 00:02:07.170
+Next comes exp, defined by recursion, mostly so it can be used
+
+40
+00:02:07.100 --> 00:02:08.690
+in specifications.
+
+41
+00:02:08.860 --> 00:02:10.930
+x to the zero is one.
+
+42
+00:02:11.020 --> 00:02:14.450
+x to the n is x times x to the n minus
+
+43
+00:02:14.380 --> 00:02:14.850
+one.
+
+44
+00:02:15.180 --> 00:02:17.890
+It requires n to be at least zero,
+
+45
+00:02:17.860 --> 00:02:21.250
+and n is its variant, so the recursion stops.
+
+46
+00:02:21.340 --> 00:02:25.250
+Declared as let rec function, it can be used in code and
+
+47
+00:02:25.180 --> 00:02:26.530
+in logic alike.
+
+48
+00:02:27.033 --> 00:02:30.703
+Two lemmas come with the module, and both need induction,
+
+49
+00:02:30.633 --> 00:02:32.943
+so they're written as lemma functions.
+
+50
+00:02:33.033 --> 00:02:36.863
+The first: x to the n plus m equals x to the
+
+51
+00:02:36.793 --> 00:02:38.863
+n times x to the m.
+
+52
+00:02:39.033 --> 00:02:42.343
+The body only calls itself on n minus one.
+
+53
+00:02:42.473 --> 00:02:46.063
+That call hands the prover the same fact one step down,
+
+54
+00:02:45.993 --> 00:02:48.023
+which is the induction hypothesis.
+
+55
+00:02:48.073 --> 00:02:51.663
+The variant n makes the induction well founded.
+
+56
+00:02:51.593 --> 00:02:55.503
+The function computes nothing; it exists to be proved.
+
+57
+00:02:56.000 --> 00:03:00.310
+The second: x to the n times m is x to the
+
+58
+00:03:00.320 --> 00:03:02.950
+n, all raised to the power m.
+
+59
+00:03:03.120 --> 00:03:06.870
+Here the induction is on m, the second exponent.
+
+60
+00:03:07.040 --> 00:03:11.110
+With both lemmas in hand, the prover can reason about powers without
+
+61
+00:03:11.080 --> 00:03:13.590
+unfolding exp again and again.
+
+62
+00:03:14.100 --> 00:03:16.250
+Now the algorithm itself.
+
+63
+00:03:16.420 --> 00:03:21.210
+fast_exp takes x and n, requires n at least zero,
+
+64
+00:03:21.140 --> 00:03:23.930
+and ensures the result is exp x n.
+
+65
+00:03:24.420 --> 00:03:27.290
+So the slow definition is the specification,
+
+66
+00:03:27.180 --> 00:03:29.730
+and the code is the fast way to meet it.
+
+67
+00:03:29.860 --> 00:03:34.250
+It keeps three mutable variables, declared with let ref:
+
+68
+00:03:34.180 --> 00:03:37.050
+p starts as x, q as n,
+
+69
+00:03:36.980 --> 00:03:38.490
+and r as one.
+
+70
+00:03:39.000 --> 00:03:42.590
+While q is positive: if q is odd,
+
+71
+00:03:42.520 --> 00:03:44.270
+multiply r by p.
+
+72
+00:03:44.600 --> 00:03:48.230
+Then square p, and halve q, rounding down.
+
+73
+00:03:48.360 --> 00:03:51.390
+When q reaches zero, r is the answer.
+
+74
+00:03:51.880 --> 00:03:55.070
+The variant is q, which halves every turn.
+
+75
+00:03:55.400 --> 00:03:58.910
+The invariants say that q stays at least zero,
+
+76
+00:03:58.800 --> 00:04:02.190
+and that r times p to the q is always x to
+
+77
+00:04:02.080 --> 00:04:04.190
+the n, the answer we want.
+
+78
+00:04:04.360 --> 00:04:08.510
+Note mod and div here: they come from the integer division module
+
+79
+00:04:08.440 --> 00:04:10.190
+named at the top of Exp.
+
+80
+00:04:10.700 --> 00:04:11.730
+Your turn.
+
+81
+00:04:11.820 --> 00:04:16.210
+With x three and n thirteen, how many times does the loop
+
+82
+00:04:16.140 --> 00:04:19.410
+run, and on which turns does r change?
+
+83
+00:04:23.867 --> 00:04:24.977
+Four turns.
+
+84
+00:04:25.307 --> 00:04:30.097
+q goes thirteen, six, three, one, zero.
+
+85
+00:04:30.067 --> 00:04:33.377
+r changes on turns one, three and four:
+
+86
+00:04:33.307 --> 00:04:37.457
+just where thirteen, written in binary as one one zero one,
+
+87
+00:04:37.387 --> 00:04:39.297
+has a one, read from the right.
+
+88
+00:04:39.707 --> 00:04:45.297
+p goes three, nine, eighty-one, six thousand five hundred and sixty-one,
+
+89
+00:04:45.307 --> 00:04:47.377
+each the square of the one before.
+
+90
+00:04:47.467 --> 00:04:51.537
+And r ends at one million, five hundred and ninety-four thousand,
+
+91
+00:04:51.467 --> 00:04:55.217
+three hundred and twenty-three, which is three to the thirteenth.
+
+92
+00:04:55.700 --> 00:04:57.610
+Why is the invariant true?
+
+93
+00:04:58.020 --> 00:04:59.690
+Count in powers of x.
+
+94
+00:05:00.100 --> 00:05:02.490
+Say r is x to the a,
+
+95
+00:05:02.420 --> 00:05:04.490
+and p is x to the b.
+
+96
+00:05:04.820 --> 00:05:08.970
+Then the invariant says a plus b times q equals n.
+
+97
+00:05:09.300 --> 00:05:12.890
+At the start that's zero plus one times thirteen.
+
+98
+00:05:13.220 --> 00:05:16.330
+When q is odd, one b moves into a.
+
+99
+00:05:16.580 --> 00:05:21.250
+Then b doubles and q halves, and the total is still thirteen.
+
+100
+00:05:21.380 --> 00:05:24.170
+When q is zero, a is thirteen,
+
+101
+00:05:24.100 --> 00:05:25.850
+so r is the answer.
+
+102
+00:05:26.020 --> 00:05:29.130
+The argument used only two facts about mul:
+
+103
+00:05:29.060 --> 00:05:34.010
+associativity, so terms can be regrouped, and that one is neutral.
+
+104
+00:05:33.940 --> 00:05:36.490
+That's why the proof works for any monoid.
+
+105
+00:05:37.000 --> 00:05:40.030
+So Exp mixes two kinds of symbol.
+
+106
+00:05:40.040 --> 00:05:44.350
+t, one and mul are declared: a name and a type,
+
+107
+00:05:44.280 --> 00:05:45.270
+nothing more.
+
+108
+00:05:45.400 --> 00:05:49.350
+exp and fast_exp are defined: they have bodies.
+
+109
+00:05:49.480 --> 00:05:51.790
+The lemmas and the loop were proved once,
+
+110
+00:05:51.720 --> 00:05:55.950
+here, for any t, any one and any mul that satisfy the
+
+111
+00:05:55.880 --> 00:05:57.150
+two axioms.
+
+112
+00:05:59.067 --> 00:06:02.097
+To use Exp with integers, clone it.
+
+113
+00:06:02.267 --> 00:06:05.857
+Cloning makes a copy of the module and substitutes symbols as it
+
+114
+00:06:05.787 --> 00:06:11.137
+goes: type t becomes int, one becomes the integer one,
+
+115
+00:06:11.067 --> 00:06:16.097
+and mul becomes ordinary multiplication, written as the operator in brackets.
+
+116
+00:06:16.267 --> 00:06:18.977
+That's the whole module: four lines.
+
+117
+00:06:19.467 --> 00:06:23.857
+In val one equals one, the two ones are different names.
+
+118
+00:06:23.947 --> 00:06:26.657
+The one on the left is Exp's constant,
+
+119
+00:06:26.547 --> 00:06:28.337
+the thing being replaced.
+
+120
+00:06:28.227 --> 00:06:31.217
+The one on the right is the name as it stands here,
+
+121
+00:06:31.107 --> 00:06:35.217
+in the module doing the cloning, where use int.Int brought
+
+122
+00:06:35.107 --> 00:06:36.577
+in the integer one.
+
+123
+00:06:37.067 --> 00:06:38.177
+And the axioms?
+
+124
+00:06:38.507 --> 00:06:41.697
+A clone turns every axiom into a lemma,
+
+125
+00:06:41.627 --> 00:06:43.617
+a claim to be proved.
+
+126
+00:06:43.547 --> 00:06:48.657
+So this clone produces two goals: that one is neutral for multiplication,
+
+127
+00:06:48.547 --> 00:06:51.297
+and that multiplication is associative.
+
+128
+00:06:51.307 --> 00:06:53.057
+Both are quickly proved.
+
+129
+00:06:52.987 --> 00:06:55.697
+To keep an axiom as an axiom instead,
+
+130
+00:06:55.627 --> 00:06:59.737
+name it in the substitution, as axiom mul_assoc.
+
+131
+00:06:59.867 --> 00:07:03.137
+Why3 can't tell which axioms you meant to keep,
+
+132
+00:07:03.067 --> 00:07:06.657
+so by default it plays safe and asks for proofs of them
+
+133
+00:07:06.667 --> 00:07:07.217
+all.
+
+134
+00:07:07.733 --> 00:07:11.243
+Suppose you meant addition but left one as one.
+
+135
+00:07:11.653 --> 00:07:14.123
+Of the two goals this clone produces,
+
+136
+00:07:14.093 --> 00:07:15.483
+which one fails?
+
+137
+00:07:19.933 --> 00:07:24.403
+one_neutral fails: one plus x is never x.
+
+138
+00:07:24.813 --> 00:07:29.203
+The associativity goal still holds, because addition is associative.
+
+139
+00:07:29.533 --> 00:07:31.523
+So the slip shows up at once,
+
+140
+00:07:31.453 --> 00:07:34.243
+as a goal in the clone that can't be proved,
+
+141
+00:07:34.173 --> 00:07:36.163
+not as a wrong answer much later.
+
+142
+00:07:36.653 --> 00:07:40.563
+With this clone, exp 2 3 would come out as seven,
+
+143
+00:07:40.533 --> 00:07:41.523
+not six.
+
+144
+00:07:42.033 --> 00:07:45.663
+Everything else in Exp comes across without new proof.
+
+145
+00:07:45.793 --> 00:07:49.863
+The lemmas exp_add and exp_mul are not proved again.
+
+146
+00:07:50.193 --> 00:07:53.463
+They arrive in the new module with the substitution applied to their
+
+147
+00:07:53.393 --> 00:07:56.463
+statements, so now they're about integers.
+
+148
+00:07:56.673 --> 00:08:00.183
+exp and fast_exp aren't re-verified either:
+
+149
+00:08:00.113 --> 00:08:03.703
+their types and definitions are rewritten, and you get a fresh fast
+
+150
+00:08:03.633 --> 00:08:06.703
+exp that takes two integers and returns one.
+
+151
+00:08:06.833 --> 00:08:10.183
+You also don't have to substitute every declared symbol,
+
+152
+00:08:10.113 --> 00:08:11.703
+only the ones you want.
+
+153
+00:08:12.200 --> 00:08:15.990
+Clone again, this time with zero and addition.
+
+154
+00:08:16.280 --> 00:08:20.510
+Now exp x n adds x to itself n times,
+
+155
+00:08:20.440 --> 00:08:23.470
+which is multiplication, and the goal checks it:
+
+156
+00:08:23.800 --> 00:08:26.430
+exp 2 3 is six.
+
+157
+00:08:26.600 --> 00:08:31.470
+fast_exp becomes the old method of multiplying by halving and doubling.
+
+158
+00:08:31.400 --> 00:08:35.070
+Thirteen times seven: halve thirteen to six,
+
+159
+00:08:35.080 --> 00:08:38.830
+three, one; double seven to fourteen, twenty-eight,
+
+160
+00:08:38.760 --> 00:08:42.750
+fifty-six; strike out the rows where the halved number is even,
+
+161
+00:08:42.680 --> 00:08:47.630
+and add the rest: seven, twenty-eight and fifty-six make ninety-one.
+
+162
+00:08:47.560 --> 00:08:50.030
+The algorithm needed no new proof.
+
+163
+00:08:50.533 --> 00:08:55.083
+A clone can also substitute symbols that already have definitions,
+
+164
+00:08:55.053 --> 00:08:58.803
+but only with symbols that have exactly the same definition.
+
+165
+00:08:58.933 --> 00:09:01.643
+That works for logic functions and predicates,
+
+166
+00:09:01.613 --> 00:09:07.723
+inductive and coinductive predicates, algebraic types, immutable records without invariants,
+
+167
+00:09:07.653 --> 00:09:10.203
+range types and floating-point types.
+
+168
+00:09:10.373 --> 00:09:13.723
+Here's a module A with four such definitions:
+
+169
+00:09:13.613 --> 00:09:16.283
+a predicate, a function that uses it,
+
+170
+00:09:16.173 --> 00:09:18.203
+a list type and a record.
+
+171
+00:09:18.700 --> 00:09:21.250
+Module B repeats those definitions.
+
+172
+00:09:21.740 --> 00:09:26.010
+Logic functions and predicates must be the same symbol for symbol.
+
+173
+00:09:26.140 --> 00:09:30.370
+When abs is compared, the substitution of pos is already taken into
+
+174
+00:09:30.300 --> 00:09:34.370
+account, so B's abs, which calls B's pos,
+
+175
+00:09:34.420 --> 00:09:37.490
+matches A's abs, which calls A's pos.
+
+176
+00:09:38.000 --> 00:09:42.550
+For an algebraic type, the same definition means the same constructors in
+
+177
+00:09:42.480 --> 00:09:43.750
+the same order.
+
+178
+00:09:43.920 --> 00:09:47.310
+For a record, the same fields in the same order.
+
+179
+00:09:47.520 --> 00:09:51.190
+Then the clone names the four symbols it takes from A.
+
+180
+00:09:51.360 --> 00:09:54.550
+Swap two fields of the record and it's no longer the same
+
+181
+00:09:54.480 --> 00:09:55.590
+definition.
+
+182
+00:09:57.500 --> 00:10:00.210
+Cloning also powers module interfaces.
+
+183
+00:10:00.540 --> 00:10:03.490
+An interface is a high-level view of a module.
+
+184
+00:10:03.820 --> 00:10:07.730
+When other code is verified, only the interface is used,
+
+185
+00:10:07.660 --> 00:10:11.170
+and cloning checks that the implementation really matches it.
+
+186
+00:10:11.260 --> 00:10:13.650
+When the program is extracted to run,
+
+187
+00:10:13.580 --> 00:10:16.290
+the real implementation is what goes into it.
+
+188
+00:10:16.800 --> 00:10:19.670
+Here's the interface: sets of integers.
+
+189
+00:10:20.000 --> 00:10:23.110
+Type t is abstract, with one field,
+
+190
+00:10:23.280 --> 00:10:25.830
+contents, a finite set of integers.
+
+191
+00:10:25.920 --> 00:10:30.310
+Meta coercion function contents lets you write a value s wherever a
+
+192
+00:10:30.240 --> 00:10:34.470
+set is expected; Why3 reads it as contents s.
+
+193
+00:10:34.800 --> 00:10:39.270
+So result equals empty means the result's contents is the empty set.
+
+194
+00:10:39.600 --> 00:10:43.270
+empty, add and mem are declared with val:
+
+195
+00:10:43.240 --> 00:10:45.430
+only their contracts, no code.
+
+196
+00:10:45.933 --> 00:10:51.203
+The implementation is ListSet, and : Set after its name says
+
+197
+00:10:51.133 --> 00:10:52.883
+which interface it implements.
+
+198
+00:10:53.373 --> 00:10:56.243
+A set is a record with two fields:
+
+199
+00:10:56.133 --> 00:10:59.363
+a ghost field contents, the set it stands for,
+
+200
+00:10:59.293 --> 00:11:02.803
+used only in proofs; and an ordinary list.
+
+201
+00:11:02.973 --> 00:11:07.683
+Two type invariants tie them together: a number is in contents exactly
+
+202
+00:11:07.613 --> 00:11:10.483
+when it's in the list, and the list is sorted.
+
+203
+00:11:10.893 --> 00:11:14.403
+The by clause gives a witness, an empty set with an empty
+
+204
+00:11:14.333 --> 00:11:17.763
+list, which shows that such a record can exist.
+
+205
+00:11:18.267 --> 00:11:20.497
+empty builds the empty record.
+
+206
+00:11:20.907 --> 00:11:24.337
+add_list puts x into a sorted list:
+
+207
+00:11:24.267 --> 00:11:28.417
+it requires a sorted list, and ensures the result holds exactly the
+
+208
+00:11:28.347 --> 00:11:31.537
+old elements plus x, still sorted.
+
+209
+00:11:31.507 --> 00:11:33.457
+Its body isn't given here.
+
+210
+00:11:33.787 --> 00:11:37.537
+add updates both fields: contents gets x added,
+
+211
+00:11:37.467 --> 00:11:39.617
+and the list goes through add_list.
+
+212
+00:11:40.100 --> 00:11:42.970
+mem_list tests membership in a sorted list,
+
+213
+00:11:43.140 --> 00:11:47.850
+again with only its contract shown, and mem asks it about the
+
+214
+00:11:47.780 --> 00:11:49.170
+record's list.
+
+215
+00:11:49.460 --> 00:11:52.890
+Every one of these functions must keep the two invariants,
+
+216
+00:11:52.780 --> 00:11:56.170
+and the clone checks each against the interface's contract.
+
+217
+00:11:56.667 --> 00:11:58.417
+Main uses ListSet.
+
+218
+00:11:58.667 --> 00:12:02.897
+It adds one, two and three, then asks whether three and four
+
+219
+00:12:02.827 --> 00:12:03.697
+are members.
+
+220
+00:12:04.027 --> 00:12:06.337
+The assert says true and false.
+
+221
+00:12:06.667 --> 00:12:10.337
+To prove it, the prover sees only Set's contracts:
+
+222
+00:12:10.347 --> 00:12:14.137
+add puts x in the set, mem tests membership.
+
+223
+00:12:14.267 --> 00:12:18.497
+ListSet's invariants about sorted lists never enter these goals,
+
+224
+00:12:18.427 --> 00:12:20.137
+so the goals stay small.
+
+225
+00:12:20.267 --> 00:12:24.657
+But when Main is extracted, it's ListSet's list code that runs.
+
+226
+00:12:26.567 --> 00:12:30.797
+Why3 comes with a standard library of general-purpose modules,
+
+227
+00:12:30.687 --> 00:12:34.317
+for logic, for programs, or both, and you can browse it on
+
+228
+00:12:34.207 --> 00:12:35.597
+the Why3 website.
+
+229
+00:12:36.007 --> 00:12:38.557
+Each file holds one or more modules.
+
+230
+00:12:38.887 --> 00:12:42.477
+To use or clone module M from a file called f dot
+
+231
+00:12:42.567 --> 00:12:45.277
+m l w, write f.M.
+
+232
+00:12:45.687 --> 00:12:49.997
+That works anywhere, because the library is on Why3's default load path.
+
+233
+00:12:50.327 --> 00:12:53.837
+So use int.Int brings in the integers,
+
+234
+00:12:53.807 --> 00:12:57.437
+and use array.Array brings in arrays.
+
+235
+00:12:57.933 --> 00:13:01.443
+The integers in int.Int are mathematical:
+
+236
+00:13:01.373 --> 00:13:02.723
+they never overflow.
+
+237
+00:13:03.213 --> 00:13:05.203
+For code that runs on a machine,
+
+238
+00:13:05.133 --> 00:13:08.843
+a sub-folder called mach models machine arithmetic.
+
+239
+00:13:09.133 --> 00:13:14.003
+mach.int.Int63 gives sixty-three-bit integers,
+
+240
+00:13:13.973 --> 00:13:18.563
+and mach.array.Array63 gives arrays indexed by them.
+
+241
+00:13:19.053 --> 00:13:21.363
+When the code is extracted to OCaml,
+
+242
+00:13:21.293 --> 00:13:25.363
+their types and operations map straight onto OCaml's native ones.
+
+243
+00:13:25.867 --> 00:13:28.417
+The int library has many modules.
+
+244
+00:13:28.507 --> 00:13:30.897
+int.Int is the main one:
+
+245
+00:13:30.827 --> 00:13:33.697
+addition, multiplication and comparisons.
+
+246
+00:13:33.787 --> 00:13:37.457
+Around it are absolute value, minimum and maximum,
+
+247
+00:13:37.427 --> 00:13:42.977
+induction schemes, sums, factorial, Fibonacci, and the two division modules,
+
+248
+00:13:42.907 --> 00:13:44.897
+both built on absolute value.
+
+249
+00:13:44.987 --> 00:13:48.417
+And look at Power: it's built on Exponentiation,
+
+250
+00:13:48.347 --> 00:13:50.577
+which is built on a general monoid.
+
+251
+00:13:50.507 --> 00:13:53.377
+The library proves once and clones many,
+
+252
+00:13:53.307 --> 00:13:54.017
+too.
+
+253
+00:13:54.533 --> 00:13:56.923
+Division comes in two flavours.
+
+254
+00:13:57.013 --> 00:14:01.243
+In int.EuclideanDivision, the remainder is never negative.
+
+255
+00:14:01.413 --> 00:14:05.963
+int.ComputerDivision matches C, Java and OCaml:
+
+256
+00:14:05.853 --> 00:14:09.883
+the quotient is rounded toward zero, so the remainder takes the sign
+
+257
+00:14:09.773 --> 00:14:11.523
+of the number being divided.
+
+258
+00:14:11.653 --> 00:14:15.163
+Both satisfy x equals y times the quotient,
+
+259
+00:14:15.093 --> 00:14:19.243
+plus the remainder, with the remainder smaller than y in size.
+
+260
+00:14:19.733 --> 00:14:22.363
+Now divide minus seven by two.
+
+261
+00:14:22.693 --> 00:14:26.283
+In each flavour, what are the quotient and the remainder?
+
+262
+00:14:30.733 --> 00:14:36.563
+Euclidean: minus four, remainder one, because the remainder can't be negative.
+
+263
+00:14:36.733 --> 00:14:42.003
+Computer: minus three, remainder minus one, rounding toward zero.
+
+264
+00:14:42.093 --> 00:14:43.683
+Both make minus seven.
+
+265
+00:14:44.013 --> 00:14:48.483
+With a negative divisor, seven by minus two gives minus three and
+
+266
+00:14:48.413 --> 00:14:49.443
+one in both.
+
+267
+00:14:49.773 --> 00:14:52.883
+Minus seven by minus two gives four and one,
+
+268
+00:14:52.933 --> 00:14:54.803
+against three and minus one.
+
+269
+00:14:54.893 --> 00:14:57.763
+The two agree whenever both numbers are positive,
+
+270
+00:14:57.693 --> 00:15:01.443
+which is why fast_exp, which only ever divides a non-negative q
+
+271
+00:15:01.373 --> 00:15:04.083
+by two, doesn't care which it uses.
+
+272
+00:15:04.600 --> 00:15:06.750
+Can program code divide?
+
+273
+00:15:07.240 --> 00:15:11.310
+You may read that these two modules give no division for programs,
+
+274
+00:15:11.200 --> 00:15:14.350
+and that you need mach.int.Int instead.
+
+275
+00:15:14.840 --> 00:15:19.310
+In the library as it stands, both modules also declare program versions
+
+276
+00:15:19.240 --> 00:15:23.630
+of div and mod, each requiring a divisor that isn't zero.
+
+277
+00:15:24.040 --> 00:15:27.870
+That's how fast_exp can write div q two and mod q
+
+278
+00:15:27.840 --> 00:15:31.630
+two in its loop: the precondition, two isn't zero,
+
+279
+00:15:31.560 --> 00:15:32.350
+is trivial.
+
+280
+00:15:32.760 --> 00:15:36.670
+mach.int.Int adds the familiar infix forms,
+
+281
+00:15:36.600 --> 00:15:39.390
+x / y and x % y,
+
+282
+00:15:39.320 --> 00:15:41.070
+with the same precondition.
+
+283
+00:15:41.567 --> 00:15:46.437
+Arrays live in array.Array, built on int.Int and
+
+284
+00:15:46.367 --> 00:15:47.157
+on maps.
+
+285
+00:15:47.487 --> 00:15:51.237
+a[i] reads a cell, and a[i],
+
+286
+00:15:51.247 --> 00:15:55.237
+arrow, e writes one, each with a precondition that i is a
+
+287
+00:15:55.167 --> 00:15:56.477
+valid index.
+
+288
+00:15:56.607 --> 00:15:58.597
+a.length is the length.
+
+289
+00:15:59.007 --> 00:16:02.917
+make l v builds a fresh array of length l with every
+
+290
+00:16:02.847 --> 00:16:04.117
+cell set to v.
+
+291
+00:16:04.607 --> 00:16:07.637
+Around Array sit modules for sorted arrays,
+
+292
+00:16:07.567 --> 00:16:12.597
+swaps and permutations, equality, sums, counting, inversions,
+
+293
+00:16:12.527 --> 00:16:15.077
+and conversion to lists and sequences.
+
+294
+00:16:16.967 --> 00:16:21.157
+One module, Exp, proved once against two laws.
+
+295
+00:16:21.287 --> 00:16:24.477
+Cloned with multiplication, it computes powers.
+
+296
+00:16:24.807 --> 00:16:27.197
+Cloned with addition, it multiplies.
+
+297
+00:16:27.607 --> 00:16:30.397
+Each clone only had to check the two laws.
+
+298
+00:16:30.807 --> 00:16:34.557
+Interfaces use the same mechanism to keep proofs small,
+
+299
+00:16:34.487 --> 00:16:37.237
+and the standard library is built the same way.
+
+300
+00:16:37.367 --> 00:16:39.597
+Prove once, clone many.
+

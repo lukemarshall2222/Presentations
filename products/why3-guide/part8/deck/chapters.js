@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Opening","t":0},{"name":"A module with holes","t":59.07},{"name":"Making instances","t":357.47},{"name":"Interfaces","t":595.9},{"name":"The standard library","t":744.97},{"name":"Close","t":975.37}];
