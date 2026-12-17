@@ -1,0 +1,499 @@
+{
+ "id": "S0404",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "22a82db792d9a74b",
+ "duration": 37.2,
+ "cues": {
+  "rac": 0,
+  "tinv": 8.84,
+  "compute": 13.4,
+  "true": 15.28,
+  "false": 18.24,
+  "neither": 22.72,
+  "prover": 27.68,
+  "skip": 29.52,
+  "unless": 33.72
+ },
+ "gaps": [],
+ "text": "Add dash dash rac, and the run also checks every annotation it meets: assertions, function contracts and loop invariants, though not type invariants yet. Each annotation is first simplified by the compute transformation. If it reduces to true, the run goes on. If it reduces to false, the run stops and reports the contradiction. If it reduces to neither, and you named a prover with dash dash rac prover, that prover gets a try. An annotation nobody can decide is skipped, and the run goes on, unless you add dash dash rac fail cannot check.",
+ "script": "Add dash dash rac, and the run also checks every annotation it meets: assertions, function contracts and loop invariants, though not type invariants yet. Each annotation is first simplified by the compute transformation. If it reduces to true, the run goes on. If it reduces to false, the run stops and reports the contradiction. If it reduces to neither, and you named a prover with dash dash rac prover, that prover gets a try. An annotation nobody can decide is skipped, and the run goes on, unless you add dash dash rac fail cannot check.",
+ "words": [
+  {
+   "w": "Add",
+   "s": 0,
+   "e": 0.32
+  },
+  {
+   "w": "dash",
+   "s": 0.48,
+   "e": 0.72
+  },
+  {
+   "w": "dash",
+   "s": 0.8,
+   "e": 1.12
+  },
+  {
+   "w": "rac,",
+   "s": 1.36,
+   "e": 2
+  },
+  {
+   "w": "and",
+   "s": 2.24,
+   "e": 2.32
+  },
+  {
+   "w": "the",
+   "s": 2.36,
+   "e": 2.4
+  },
+  {
+   "w": "run",
+   "s": 2.48,
+   "e": 2.72
+  },
+  {
+   "w": "also",
+   "s": 2.8,
+   "e": 3.12
+  },
+  {
+   "w": "checks",
+   "s": 3.2,
+   "e": 3.52
+  },
+  {
+   "w": "every",
+   "s": 3.6,
+   "e": 3.84
+  },
+  {
+   "w": "annotation",
+   "s": 3.92,
+   "e": 4.48
+  },
+  {
+   "w": "it",
+   "s": 4.56,
+   "e": 4.64
+  },
+  {
+   "w": "meets:",
+   "s": 4.72,
+   "e": 5.44
+  },
+  {
+   "w": "assertions,",
+   "s": 5.64,
+   "e": 6.32
+  },
+  {
+   "w": "function",
+   "s": 6.52,
+   "e": 6.72
+  },
+  {
+   "w": "contracts",
+   "s": 6.8,
+   "e": 7.36
+  },
+  {
+   "w": "and",
+   "s": 7.44,
+   "e": 7.52
+  },
+  {
+   "w": "loop",
+   "s": 7.6,
+   "e": 7.76
+  },
+  {
+   "w": "invariants,",
+   "s": 7.84,
+   "e": 8.72
+  },
+  {
+   "w": "though",
+   "s": 8.84,
+   "e": 8.96
+  },
+  {
+   "w": "not",
+   "s": 9.04,
+   "e": 9.2
+  },
+  {
+   "w": "type",
+   "s": 9.36,
+   "e": 9.6
+  },
+  {
+   "w": "invariants",
+   "s": 9.68,
+   "e": 10.16
+  },
+  {
+   "w": "yet.",
+   "s": 10.28,
+   "e": 10.48
+  },
+  {
+   "w": "Each",
+   "s": 11.12,
+   "e": 11.28
+  },
+  {
+   "w": "annotation",
+   "s": 11.36,
+   "e": 12
+  },
+  {
+   "w": "is",
+   "s": 12.08,
+   "e": 12.16
+  },
+  {
+   "w": "first",
+   "s": 12.24,
+   "e": 12.56
+  },
+  {
+   "w": "simplified",
+   "s": 12.64,
+   "e": 13.2
+  },
+  {
+   "w": "by",
+   "s": 13.28,
+   "e": 13.36
+  },
+  {
+   "w": "the",
+   "s": 13.4,
+   "e": 13.44
+  },
+  {
+   "w": "compute",
+   "s": 13.52,
+   "e": 13.92
+  },
+  {
+   "w": "transformation.",
+   "s": 14,
+   "e": 15.04
+  },
+  {
+   "w": "If",
+   "s": 15.28,
+   "e": 15.36
+  },
+  {
+   "w": "it",
+   "s": 15.44,
+   "e": 15.48
+  },
+  {
+   "w": "reduces",
+   "s": 15.52,
+   "e": 16
+  },
+  {
+   "w": "to",
+   "s": 16.04,
+   "e": 16.08
+  },
+  {
+   "w": "true,",
+   "s": 16.24,
+   "e": 16.8
+  },
+  {
+   "w": "the",
+   "s": 16.88,
+   "e": 16.96
+  },
+  {
+   "w": "run",
+   "s": 17.08,
+   "e": 17.2
+  },
+  {
+   "w": "goes",
+   "s": 17.28,
+   "e": 17.44
+  },
+  {
+   "w": "on.",
+   "s": 17.52,
+   "e": 18
+  },
+  {
+   "w": "If",
+   "s": 18.24,
+   "e": 18.32
+  },
+  {
+   "w": "it",
+   "s": 18.4,
+   "e": 18.48
+  },
+  {
+   "w": "reduces",
+   "s": 18.56,
+   "e": 18.96
+  },
+  {
+   "w": "to",
+   "s": 19,
+   "e": 19.04
+  },
+  {
+   "w": "false,",
+   "s": 19.2,
+   "e": 19.84
+  },
+  {
+   "w": "the",
+   "s": 19.88,
+   "e": 19.92
+  },
+  {
+   "w": "run",
+   "s": 20,
+   "e": 20.24
+  },
+  {
+   "w": "stops",
+   "s": 20.48,
+   "e": 20.72
+  },
+  {
+   "w": "and",
+   "s": 20.8,
+   "e": 20.88
+  },
+  {
+   "w": "reports",
+   "s": 21.12,
+   "e": 21.36
+  },
+  {
+   "w": "the",
+   "s": 21.4,
+   "e": 21.44
+  },
+  {
+   "w": "contradiction.",
+   "s": 21.52,
+   "e": 22.44
+  },
+  {
+   "w": "If",
+   "s": 22.72,
+   "e": 22.8
+  },
+  {
+   "w": "it",
+   "s": 22.88,
+   "e": 22.92
+  },
+  {
+   "w": "reduces",
+   "s": 22.96,
+   "e": 23.44
+  },
+  {
+   "w": "to",
+   "s": 23.52,
+   "e": 23.6
+  },
+  {
+   "w": "neither,",
+   "s": 23.68,
+   "e": 24.24
+  },
+  {
+   "w": "and",
+   "s": 24.32,
+   "e": 24.4
+  },
+  {
+   "w": "you",
+   "s": 24.44,
+   "e": 24.48
+  },
+  {
+   "w": "named",
+   "s": 24.56,
+   "e": 24.72
+  },
+  {
+   "w": "a",
+   "s": 24.8,
+   "e": 24.88
+  },
+  {
+   "w": "prover",
+   "s": 24.96,
+   "e": 25.28
+  },
+  {
+   "w": "with",
+   "s": 25.4,
+   "e": 25.52
+  },
+  {
+   "w": "dash",
+   "s": 25.76,
+   "e": 26
+  },
+  {
+   "w": "dash",
+   "s": 26.08,
+   "e": 26.32
+  },
+  {
+   "w": "rac",
+   "s": 26.48,
+   "e": 26.72
+  },
+  {
+   "w": "prover,",
+   "s": 26.8,
+   "e": 27.6
+  },
+  {
+   "w": "that",
+   "s": 27.68,
+   "e": 27.84
+  },
+  {
+   "w": "prover",
+   "s": 27.92,
+   "e": 28.24
+  },
+  {
+   "w": "gets",
+   "s": 28.36,
+   "e": 28.48
+  },
+  {
+   "w": "a",
+   "s": 28.52,
+   "e": 28.56
+  },
+  {
+   "w": "try.",
+   "s": 28.64,
+   "e": 29.24
+  },
+  {
+   "w": "An",
+   "s": 29.52,
+   "e": 29.68
+  },
+  {
+   "w": "annotation",
+   "s": 30,
+   "e": 30.32
+  },
+  {
+   "w": "nobody",
+   "s": 30.4,
+   "e": 30.72
+  },
+  {
+   "w": "can",
+   "s": 30.8,
+   "e": 30.88
+  },
+  {
+   "w": "decide",
+   "s": 30.96,
+   "e": 31.44
+  },
+  {
+   "w": "is",
+   "s": 31.52,
+   "e": 31.6
+  },
+  {
+   "w": "skipped,",
+   "s": 31.68,
+   "e": 32.24
+  },
+  {
+   "w": "and",
+   "s": 32.28,
+   "e": 32.32
+  },
+  {
+   "w": "the",
+   "s": 32.4,
+   "e": 32.44
+  },
+  {
+   "w": "run",
+   "s": 32.48,
+   "e": 32.64
+  },
+  {
+   "w": "goes",
+   "s": 32.72,
+   "e": 32.88
+  },
+  {
+   "w": "on,",
+   "s": 32.96,
+   "e": 33.52
+  },
+  {
+   "w": "unless",
+   "s": 33.72,
+   "e": 33.92
+  },
+  {
+   "w": "you",
+   "s": 34,
+   "e": 34.08
+  },
+  {
+   "w": "add",
+   "s": 34.2,
+   "e": 34.32
+  },
+  {
+   "w": "dash",
+   "s": 34.56,
+   "e": 34.8
+  },
+  {
+   "w": "dash",
+   "s": 34.88,
+   "e": 35.12
+  },
+  {
+   "w": "rac",
+   "s": 35.28,
+   "e": 35.52
+  },
+  {
+   "w": "fail",
+   "s": 35.68,
+   "e": 36
+  },
+  {
+   "w": "cannot",
+   "s": 36.24,
+   "e": 36.64
+  },
+  {
+   "w": "check.",
+   "s": 36.8,
+   "e": 37.2
+  }
+ ]
+}

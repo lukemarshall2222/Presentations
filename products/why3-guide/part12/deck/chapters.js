@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Opening","t":0},{"name":"Asking for values","t":46.87},{"name":"Reading the values","t":182},{"name":"Checking the values by running them","t":325.53},{"name":"Running WhyML yourself","t":538.97},{"name":"Counterexamples as data","t":681.77},{"name":"Close","t":822.43}];
