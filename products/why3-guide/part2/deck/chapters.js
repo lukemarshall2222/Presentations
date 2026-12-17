@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Two kinds of file","t":0},{"name":"A puzzle in pure logic","t":104.23},{"name":"Sum and maximum","t":362.77},{"name":"Inverting an injection","t":659.6},{"name":"Close","t":848.6}];
