@@ -1,0 +1,1166 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.310
+Two cooks share one board on the wall that says how many
+
+2
+00:00:03.320 --> 00:00:05.430
+portions of the special are left.
+
+3
+00:00:05.560 --> 00:00:06.470
+Five.
+
+4
+00:00:06.600 --> 00:00:10.670
+The first cook reads five, and is pulled away mid-thought by something
+
+5
+00:00:10.600 --> 00:00:11.390
+more urgent.
+
+6
+00:00:11.720 --> 00:00:14.510
+The second cook reads five, plates one,
+
+7
+00:00:14.400 --> 00:00:15.550
+and writes four.
+
+8
+00:00:15.880 --> 00:00:19.390
+The first comes back, plates one, and also writes four.
+
+9
+00:00:19.880 --> 00:00:22.990
+Two plates went out, and the board still says four.
+
+10
+00:00:23.320 --> 00:00:27.070
+A portion has gone missing, and neither cook did anything wrong on
+
+11
+00:00:27.000 --> 00:00:27.630
+their own.
+
+12
+00:00:28.120 --> 00:00:32.030
+In RTIC, that board is a shared resource,
+
+13
+00:00:31.960 --> 00:00:34.750
+the cooks are tasks at different priorities,
+
+14
+00:00:34.680 --> 00:00:37.550
+and this is how the framework makes sure the board ends up
+
+15
+00:00:37.480 --> 00:00:38.670
+saying three.
+
+16
+00:00:39.167 --> 00:00:41.397
+First, the facts this rests on.
+
+17
+00:00:41.807 --> 00:00:46.597
+An RTIC app is one Rust module that declares every task in
+
+18
+00:00:46.527 --> 00:00:46.837
+it.
+
+19
+00:00:47.247 --> 00:00:51.077
+Each task has a priority, and the higher number interrupts the lower
+
+20
+00:00:51.007 --> 00:00:51.397
+one.
+
+21
+00:00:51.807 --> 00:00:54.677
+Init runs first, with interrupts switched off,
+
+22
+00:00:54.607 --> 00:00:55.877
+and sets everything up.
+
+23
+00:00:56.287 --> 00:00:58.757
+Idle, if there is one, runs last,
+
+24
+00:00:58.687 --> 00:01:01.317
+at priority zero, and never returns.
+
+25
+00:01:01.727 --> 00:01:04.357
+And when a task doesn't state its priority,
+
+26
+00:01:04.287 --> 00:01:08.197
+a software task gets zero and a hardware task gets one.
+
+27
+00:01:08.687 --> 00:01:12.437
+Hold on to that last one: an example later depends on it.
+
+28
+00:01:14.333 --> 00:01:17.603
+Data that a task keeps from one run to the next is
+
+29
+00:01:17.533 --> 00:01:18.803
+called a resource.
+
+30
+00:01:19.213 --> 00:01:23.043
+You declare resources as the fields of two structs inside the app
+
+31
+00:01:22.973 --> 00:01:26.643
+module: one marked local, and one marked shared.
+
+32
+00:01:27.053 --> 00:01:30.003
+Init builds the starting value of every field,
+
+33
+00:01:29.893 --> 00:01:32.083
+and returns both structs when it's done.
+
+34
+00:01:32.493 --> 00:01:36.163
+There are no global variables here and no unsafe code.
+
+35
+00:01:36.413 --> 00:01:39.523
+The framework owns the data, and hands it out.
+
+36
+00:01:40.033 --> 00:01:42.983
+A task asks for resources by name,
+
+37
+00:01:42.913 --> 00:01:46.823
+in its attribute: local, equals, a list,
+
+38
+00:01:46.793 --> 00:01:49.543
+and shared, equals, a list.
+
+39
+00:01:49.713 --> 00:01:52.663
+Whatever it lists arrives in its context,
+
+40
+00:01:52.673 --> 00:01:57.023
+under cx.local or cx.shared.
+
+41
+00:01:57.153 --> 00:02:00.103
+Whatever it doesn't list just isn't there:
+
+42
+00:02:00.033 --> 00:02:03.303
+reaching for it is a compile error that says there's no such
+
+43
+00:02:03.233 --> 00:02:04.103
+field.
+
+44
+00:02:04.273 --> 00:02:07.783
+Which list a resource is in decides how a task gets at
+
+45
+00:02:07.713 --> 00:02:08.303
+it.
+
+46
+00:02:08.433 --> 00:02:10.423
+Locals are handed over directly.
+
+47
+00:02:10.753 --> 00:02:13.463
+Shared resources usually go through a lock.
+
+48
+00:02:15.367 --> 00:02:18.797
+A local resource belongs to exactly one task.
+
+49
+00:02:19.127 --> 00:02:23.757
+That task uses it directly, with no lock and no critical section,
+
+50
+00:02:23.687 --> 00:02:25.717
+because nobody else can reach it.
+
+51
+00:02:25.847 --> 00:02:27.997
+It's the natural home for a driver,
+
+52
+00:02:27.927 --> 00:02:31.597
+or a large buffer, that init builds and then gives away.
+
+53
+00:02:32.007 --> 00:02:34.717
+Assign the same local to a second task,
+
+54
+00:02:34.647 --> 00:02:36.237
+and the app doesn't build.
+
+55
+00:02:36.327 --> 00:02:39.837
+And since init runs in one context and the owner runs in
+
+56
+00:02:39.767 --> 00:02:43.157
+another, the value crosses between them on the way.
+
+57
+00:02:43.287 --> 00:02:47.837
+So its type must be Send: safe to move to another context.
+
+58
+00:02:48.333 --> 00:02:51.443
+Here, three tasks each own one counter:
+
+59
+00:02:51.693 --> 00:02:53.683
+foo, bar and idle.
+
+60
+00:02:54.173 --> 00:02:57.523
+Init starts all three at zero and spawns foo,
+
+61
+00:02:57.493 --> 00:02:58.243
+then bar.
+
+62
+00:02:58.653 --> 00:03:02.083
+Each task adds one to its own counter and prints it,
+
+63
+00:03:02.013 --> 00:03:05.283
+and the commented-out lines show the errors you'd get for reaching into
+
+64
+00:03:05.213 --> 00:03:06.003
+a neighbour's.
+
+65
+00:03:06.413 --> 00:03:09.843
+The output is bar, then foo, then idle,
+
+66
+00:03:09.813 --> 00:03:11.203
+each with a count of one.
+
+67
+00:03:11.693 --> 00:03:14.163
+Foo and bar sit at the same priority,
+
+68
+00:03:14.053 --> 00:03:18.003
+and the order between those two is not something the framework promises;
+
+69
+00:03:17.973 --> 00:03:20.963
+this run happens to start the later spawn first.
+
+70
+00:03:21.053 --> 00:03:23.523
+Idle comes last, as it always does.
+
+71
+00:03:23.933 --> 00:03:26.483
+And init can't use these locals itself,
+
+72
+00:03:26.413 --> 00:03:28.403
+because it's the one creating them.
+
+73
+00:03:28.900 --> 00:03:32.130
+There's a shorter way to give a task a private variable.
+
+74
+00:03:32.260 --> 00:03:35.050
+Declare it right in the attribute, with a name,
+
+75
+00:03:34.940 --> 00:03:37.930
+a type and a starting value: a,
+
+76
+00:03:37.820 --> 00:03:40.730
+a u32, equals zero.
+
+77
+00:03:40.660 --> 00:03:44.330
+It's never sent between contexts, so its type needs to be neither
+
+78
+00:03:44.340 --> 00:03:46.050
+Send nor Sync.
+
+79
+00:03:46.260 --> 00:03:49.450
+How long it lives depends on where it's declared.
+
+80
+00:03:49.420 --> 00:03:53.130
+In init and in idle, which each run exactly once,
+
+81
+00:03:53.020 --> 00:03:57.290
+it has a static lifetime: it lasts as long as the program.
+
+82
+00:03:57.180 --> 00:04:00.890
+In an ordinary task, it's a borrow for one run only,
+
+83
+00:04:00.820 --> 00:04:03.210
+since the task can run again and again,
+
+84
+00:04:03.140 --> 00:04:05.370
+and asking for more is an error.
+
+85
+00:04:05.540 --> 00:04:08.010
+This example only has to build.
+
+86
+00:04:07.940 --> 00:04:09.290
+It prints nothing.
+
+87
+00:04:11.200 --> 00:04:13.030
+Shared resources are different.
+
+88
+00:04:13.560 --> 00:04:17.030
+Several tasks can reach them, at different priorities,
+
+89
+00:04:16.960 --> 00:04:20.310
+and that's exactly where the missing portion came from.
+
+90
+00:04:20.280 --> 00:04:23.990
+So in the context, each shared resource comes with a trait called
+
+91
+00:04:24.000 --> 00:04:25.270
+Mutex.
+
+92
+00:04:25.160 --> 00:04:27.670
+It has one method, lock.
+
+93
+00:04:27.600 --> 00:04:29.670
+You pass lock a closure.
+
+94
+00:04:29.600 --> 00:04:32.630
+The closure receives a mutable reference to the data,
+
+95
+00:04:32.560 --> 00:04:35.830
+and the code inside it runs as a critical section:
+
+96
+00:04:35.840 --> 00:04:39.030
+nothing else that touches that data can interrupt it.
+
+97
+00:04:39.120 --> 00:04:42.230
+Outside the closure, the data can't be reached at all.
+
+98
+00:04:42.733 --> 00:04:46.003
+How lock keeps the others out is the clever part.
+
+99
+00:04:46.173 --> 00:04:50.883
+Every shared resource has a ceiling: the highest priority among the tasks
+
+100
+00:04:50.813 --> 00:04:51.843
+that use it.
+
+101
+00:04:52.013 --> 00:04:55.763
+When a task takes the lock, its own priority is raised,
+
+102
+00:04:55.733 --> 00:04:57.363
+right then, to that ceiling.
+
+103
+00:04:57.853 --> 00:05:01.523
+Every task that might touch the resource is now no higher than
+
+104
+00:05:01.413 --> 00:05:04.163
+the one holding it, so none of them can start.
+
+105
+00:05:04.653 --> 00:05:07.523
+Tasks above the ceiling don't use the resource,
+
+106
+00:05:07.453 --> 00:05:09.403
+so they still interrupt freely.
+
+107
+00:05:09.533 --> 00:05:12.803
+And when the closure ends, the priority drops back.
+
+108
+00:05:12.973 --> 00:05:16.563
+This is called the Immediate Ceiling Priority Protocol,
+
+109
+00:05:16.453 --> 00:05:21.043
+and it fits the stack resource policy that RTIC schedules with.
+
+110
+00:05:21.533 --> 00:05:23.123
+Here's the classic example.
+
+111
+00:05:23.533 --> 00:05:25.403
+Three software tasks.
+
+112
+00:05:25.533 --> 00:05:29.043
+Foo has no priority given, so it runs at zero,
+
+113
+00:05:29.053 --> 00:05:30.403
+whatever its comment says.
+
+114
+00:05:30.813 --> 00:05:34.083
+Bar is at two, and baz at three.
+
+115
+00:05:34.013 --> 00:05:37.603
+Foo and bar both list shared, so its ceiling is two.
+
+116
+00:05:37.933 --> 00:05:39.683
+Baz doesn't use it at all.
+
+117
+00:05:40.093 --> 00:05:42.003
+Init spawns foo.
+
+118
+00:05:41.933 --> 00:05:45.483
+Foo prints A, takes the lock, and adds one.
+
+119
+00:05:45.613 --> 00:05:49.683
+Inside the closure it spawns bar, prints B with the value,
+
+120
+00:05:49.573 --> 00:05:50.803
+and spawns baz.
+
+121
+00:05:51.133 --> 00:05:54.683
+After the closure, it prints E, and ends the program.
+
+122
+00:05:54.813 --> 00:05:57.443
+Bar takes the lock too, adds one,
+
+123
+00:05:57.333 --> 00:05:59.603
+and prints D with what it got.
+
+124
+00:05:59.533 --> 00:06:01.363
+Baz just prints C.
+
+125
+00:06:01.867 --> 00:06:04.017
+So, what does it print?
+
+126
+00:06:03.947 --> 00:06:07.217
+Five lines, in order, with the two values.
+
+127
+00:06:11.114 --> 00:06:12.144
+A.
+
+128
+00:06:12.114 --> 00:06:15.024
+Then B, shared equals one.
+
+129
+00:06:14.994 --> 00:06:16.224
+Then C.
+
+130
+00:06:16.154 --> 00:06:18.944
+Then D, shared equals two.
+
+131
+00:06:18.874 --> 00:06:20.144
+And then E.
+
+132
+00:06:20.633 --> 00:06:21.583
+Here's why.
+
+133
+00:06:21.993 --> 00:06:24.543
+Foo prints A at priority zero.
+
+134
+00:06:24.873 --> 00:06:26.943
+Taking the lock lifts it to two.
+
+135
+00:06:27.353 --> 00:06:31.903
+Now bar is spawned at two: that's not above the raised priority,
+
+136
+00:06:31.833 --> 00:06:33.023
+so it waits.
+
+137
+00:06:33.193 --> 00:06:35.463
+B prints the count, one.
+
+138
+00:06:35.593 --> 00:06:38.543
+Baz is spawned at three, above the ceiling,
+
+139
+00:06:38.473 --> 00:06:40.863
+so it starts at once and prints C,
+
+140
+00:06:40.793 --> 00:06:42.983
+inside foo's critical section.
+
+141
+00:06:43.113 --> 00:06:46.383
+Then the closure ends, foo drops back to zero,
+
+142
+00:06:46.313 --> 00:06:49.423
+and bar, which was waiting, starts straight away.
+
+143
+00:06:49.513 --> 00:06:52.703
+It takes the lock, adds one, and prints D,
+
+144
+00:06:52.633 --> 00:06:53.343
+two.
+
+145
+00:06:53.433 --> 00:06:56.503
+Only then does foo carry on and print E.
+
+146
+00:06:56.633 --> 00:07:00.783
+Bar never saw a half-done update, and baz was never held up.
+
+147
+00:07:01.300 --> 00:07:04.090
+Notice that bar, the higher of the two,
+
+148
+00:07:04.020 --> 00:07:05.450
+still calls lock.
+
+149
+00:07:05.780 --> 00:07:09.690
+It has to: the only way to shared is through that method,
+
+150
+00:07:09.620 --> 00:07:11.690
+for every task that lists it.
+
+151
+00:07:11.860 --> 00:07:15.450
+For the task at the ceiling, the lock costs next to nothing,
+
+152
+00:07:15.460 --> 00:07:18.690
+since nothing that uses the resource can interrupt it anyway.
+
+153
+00:07:18.820 --> 00:07:22.010
+And the critical section is exactly the closure,
+
+154
+00:07:21.940 --> 00:07:23.210
+no longer.
+
+155
+00:07:23.140 --> 00:07:25.370
+The moment its closing brace is reached,
+
+156
+00:07:25.260 --> 00:07:27.290
+the priority drops back.
+
+157
+00:07:27.620 --> 00:07:32.490
+One more rule: like locals, shared resources start out in init and
+
+158
+00:07:32.420 --> 00:07:36.250
+are handed over, so their types must be Send too.
+
+159
+00:07:36.767 --> 00:07:41.237
+Locking three resources one inside another pushes the code steadily to the
+
+160
+00:07:41.167 --> 00:07:45.317
+right, a closure inside a closure inside a closure.
+
+161
+00:07:45.807 --> 00:07:49.637
+Instead, put them in a tuple and lock the tuple once.
+
+162
+00:07:49.727 --> 00:07:53.157
+The closure receives all three references side by side.
+
+163
+00:07:53.567 --> 00:07:57.477
+Here one task adds one to each of its three resources and
+
+164
+00:07:57.447 --> 00:08:01.157
+prints them all: multiple locks, s1 one,
+
+165
+00:08:01.087 --> 00:08:03.477
+s2 one, s3 one.
+
+166
+00:08:05.367 --> 00:08:08.237
+Sometimes a task only needs to read.
+
+167
+00:08:08.727 --> 00:08:11.917
+Put an ampersand in front of the name in the shared list,
+
+168
+00:08:11.807 --> 00:08:15.557
+and the task gets a plain shared reference instead of a lock.
+
+169
+00:08:15.687 --> 00:08:19.197
+There's no critical section at all, even when the tasks run at
+
+170
+00:08:19.207 --> 00:08:23.197
+different priorities, because nobody can change the value underneath them.
+
+171
+00:08:23.687 --> 00:08:27.037
+That suits data fixed at start-up, like a key,
+
+172
+00:08:26.927 --> 00:08:30.237
+and also types that safely guard themselves inside,
+
+173
+00:08:30.167 --> 00:08:32.717
+with atomic operations or locks of their own.
+
+174
+00:08:33.207 --> 00:08:37.837
+The catch: if one task asks for shared access to a resource,
+
+175
+00:08:37.767 --> 00:08:40.877
+no other task may ask for exclusive access to it.
+
+176
+00:08:41.207 --> 00:08:43.677
+Mixing the two is a compile error.
+
+177
+00:08:44.167 --> 00:08:47.317
+Here a key is set to 0xdeadbeef.
+
+178
+00:08:47.447 --> 00:08:50.877
+Init spawns foo, which has no priority given,
+
+179
+00:08:50.807 --> 00:08:53.277
+and then bar, at priority two.
+
+180
+00:08:53.447 --> 00:08:57.437
+Each task prints the key, and foo then ends the program.
+
+181
+00:08:57.607 --> 00:08:59.197
+Which line comes first?
+
+182
+00:09:03.080 --> 00:09:04.510
+Bar's.
+
+183
+00:09:04.440 --> 00:09:07.190
+Both are ready the moment init returns,
+
+184
+00:09:07.080 --> 00:09:12.110
+and the higher priority starts first, even though foo was spawned first.
+
+185
+00:09:12.040 --> 00:09:15.750
+Bar prints, then foo prints and ends the program.
+
+186
+00:09:15.640 --> 00:09:19.070
+Both see the same value, and neither took a lock.
+
+187
+00:09:19.567 --> 00:09:21.797
+There's one more way to skip the lock.
+
+188
+00:09:22.207 --> 00:09:25.637
+If every task that uses a shared resource runs at the same
+
+189
+00:09:25.567 --> 00:09:28.757
+priority, none of them can interrupt another,
+
+190
+00:09:28.687 --> 00:09:30.997
+so a lock would guard against nothing.
+
+191
+00:09:31.167 --> 00:09:34.917
+Mark the field lock free, and those tasks use it directly.
+
+192
+00:09:35.407 --> 00:09:40.277
+In this example, foo and bar are hardware tasks on two interrupts,
+
+193
+00:09:40.247 --> 00:09:42.437
+both at the default priority of one.
+
+194
+00:09:42.927 --> 00:09:45.077
+Init pends foo's interrupt.
+
+195
+00:09:45.167 --> 00:09:48.437
+Foo pends bar's, but bar is at the same level,
+
+196
+00:09:48.367 --> 00:09:49.477
+so it has to wait.
+
+197
+00:09:49.887 --> 00:09:53.357
+Foo adds one and prints foo equals one.
+
+198
+00:09:53.487 --> 00:09:56.197
+Only when foo returns does bar run,
+
+199
+00:09:56.167 --> 00:09:59.077
+add one, and print bar equals two.
+
+200
+00:09:59.567 --> 00:10:01.477
+Why only at one priority?
+
+201
+00:10:02.047 --> 00:10:06.317
+Rust's aliasing rule allows many shared references to a value,
+
+202
+00:10:06.287 --> 00:10:10.197
+or a single mutable one, but never both at once.
+
+203
+00:10:10.207 --> 00:10:14.797
+A higher-priority task could interrupt the lower one halfway through its update,
+
+204
+00:10:14.767 --> 00:10:18.917
+and two mutable references to the same counter would be alive together.
+
+205
+00:10:19.007 --> 00:10:22.077
+So put one of those tasks at a different priority,
+
+206
+00:10:21.967 --> 00:10:24.197
+and the app no longer builds.
+
+207
+00:10:24.287 --> 00:10:26.677
+Taking the lock is what prevents that,
+
+208
+00:10:26.687 --> 00:10:30.597
+so lock free is allowed only where no task using the resource
+
+209
+00:10:30.527 --> 00:10:31.957
+can interrupt another.
+
+210
+00:10:32.467 --> 00:10:34.617
+Software tasks add a twist.
+
+211
+00:10:34.547 --> 00:10:38.217
+A software task can pause at an await,
+
+212
+00:10:38.147 --> 00:10:42.857
+and while it's paused, another task at the same priority can run,
+
+213
+00:10:42.787 --> 00:10:45.337
+in the middle of the first one's work.
+
+214
+00:10:45.307 --> 00:10:49.377
+So at each priority, at most one software task may use a
+
+215
+00:10:49.267 --> 00:10:50.857
+lock-free resource.
+
+216
+00:10:51.027 --> 00:10:54.777
+But a resource with just one software task using it isn't really
+
+217
+00:10:54.787 --> 00:10:56.137
+shared at all.
+
+218
+00:10:56.107 --> 00:11:00.217
+That's the rule: the compiler refuses lock free there too,
+
+219
+00:11:00.147 --> 00:11:02.697
+and asks for a local resource instead.
+
+220
+00:11:04.600 --> 00:11:08.910
+When a task takes several resources, naming each one through C X
+
+221
+00:11:08.840 --> 00:11:10.710
+dot shared gets long.
+
+222
+00:11:10.840 --> 00:11:13.310
+You can unpack them all at once instead,
+
+223
+00:11:13.240 --> 00:11:17.710
+with one let and a pattern: the task's shared resources struct,
+
+224
+00:11:17.720 --> 00:11:22.110
+then a, b and c, and two dots for anything left over.
+
+225
+00:11:22.280 --> 00:11:25.790
+Here foo reads its three resources the long way,
+
+226
+00:11:25.720 --> 00:11:28.990
+and bar unpacks them; both print zero,
+
+227
+00:11:29.080 --> 00:11:30.270
+one, two.
+
+228
+00:11:30.160 --> 00:11:32.990
+And again the two tasks share a priority,
+
+229
+00:11:32.920 --> 00:11:35.310
+so it's bar that happens to print first.
+
+230
+00:11:35.800 --> 00:11:40.590
+Locals declared in init, in idle, or in a software task that
+
+231
+00:11:40.600 --> 00:11:44.990
+never returns have a static lifetime: they last as long as the
+
+232
+00:11:44.920 --> 00:11:45.630
+program.
+
+233
+00:11:45.960 --> 00:11:47.470
+That's a super-power.
+
+234
+00:11:47.880 --> 00:11:51.790
+A reference with a static lifetime can be handed to other tasks,
+
+235
+00:11:51.760 --> 00:11:55.390
+kept inside a driver, or split into pieces that each go their
+
+236
+00:11:55.320 --> 00:11:56.030
+own way.
+
+237
+00:11:56.440 --> 00:12:00.030
+Drivers that need memory to keep, like a USB driver,
+
+238
+00:11:59.960 --> 00:12:00.750
+rely on it.
+
+239
+00:12:01.080 --> 00:12:04.910
+And so does a queue that two tasks share without any lock.
+
+240
+00:12:05.400 --> 00:12:08.990
+Here, init declares a queue of u32s,
+
+241
+00:12:08.920 --> 00:12:12.110
+and splits it into two ends: a producer,
+
+242
+00:12:12.040 --> 00:12:14.590
+which goes to foo, and a consumer,
+
+243
+00:12:14.520 --> 00:12:15.630
+which goes to idle.
+
+244
+00:12:16.120 --> 00:12:18.910
+Foo counts up by one each time it runs,
+
+245
+00:12:18.840 --> 00:12:20.790
+and puts its count in the queue.
+
+246
+00:12:21.000 --> 00:12:23.950
+Idle loops: whenever a number comes out,
+
+247
+00:12:23.880 --> 00:12:28.190
+it prints it, stops at three, and otherwise spawns foo again.
+
+248
+00:12:28.360 --> 00:12:29.470
+What does it print?
+
+249
+00:12:33.351 --> 00:12:36.741
+Received message one, two, three.
+
+250
+00:12:37.031 --> 00:12:40.781
+Foo runs once after init, and puts in a one.
+
+251
+00:12:40.831 --> 00:12:44.221
+Idle takes it out, prints it, and spawns foo,
+
+252
+00:12:44.151 --> 00:12:47.741
+which interrupts idle at once and puts in a two.
+
+253
+00:12:47.671 --> 00:12:51.901
+And so on, until idle reads the three and ends the program.
+
+254
+00:12:52.400 --> 00:12:53.750
+Why no lock?
+
+255
+00:12:53.840 --> 00:12:56.830
+Because nothing is shared in the usual sense.
+
+256
+00:12:56.960 --> 00:13:01.670
+Foo holds only the producer end, and idle only the consumer end,
+
+257
+00:13:01.600 --> 00:13:04.110
+and each of those is an ordinary local.
+
+258
+00:13:04.240 --> 00:13:09.110
+A single-producer, single-consumer queue is built so that one writer and one
+
+259
+00:13:09.040 --> 00:13:11.350
+reader can use it at the same time,
+
+260
+00:13:11.240 --> 00:13:12.390
+safely.
+
+261
+00:13:12.280 --> 00:13:14.630
+And the queue itself is init's local,
+
+262
+00:13:14.560 --> 00:13:18.230
+with a static lifetime, so both ends can point into it long
+
+263
+00:13:18.160 --> 00:13:19.910
+after init has returned.
+
+264
+00:13:21.800 --> 00:13:26.030
+Every one of these rules is checked before the program ever runs.
+
+265
+00:13:26.200 --> 00:13:29.550
+One local claimed by two tasks: refused.
+
+266
+00:13:29.800 --> 00:13:33.870
+A resource asked for as shared by one task and as exclusive
+
+267
+00:13:33.800 --> 00:13:35.710
+by another: refused.
+
+268
+00:13:35.960 --> 00:13:39.630
+A lock-free resource used at two different priorities:
+
+269
+00:13:39.600 --> 00:13:40.550
+refused.
+
+270
+00:13:40.600 --> 00:13:44.670
+And a lock-free resource with only one software task using it:
+
+271
+00:13:44.600 --> 00:13:47.230
+refused, with a note to use a local.
+
+272
+00:13:47.640 --> 00:13:50.190
+None of these needs a test run to find.
+
+273
+00:13:50.700 --> 00:13:52.490
+So which do you pick?
+
+274
+00:13:52.620 --> 00:13:55.250
+If only one task uses the data,
+
+275
+00:13:55.180 --> 00:13:57.650
+make it local, and use it directly.
+
+276
+00:13:57.820 --> 00:14:00.850
+If several tasks read it and none write,
+
+277
+00:14:00.780 --> 00:14:03.730
+use shared access, with an ampersand.
+
+278
+00:14:03.660 --> 00:14:06.450
+If several write, all at one priority,
+
+279
+00:14:06.420 --> 00:14:09.970
+and none can pause halfway, lock free will do.
+
+280
+00:14:10.140 --> 00:14:14.370
+Everywhere else, take the lock, and let the ceiling do the work.
+
+281
+00:14:14.340 --> 00:14:18.210
+One owner, read only, one level, or the lock.
+
+282
+00:14:18.700 --> 00:14:20.570
+Back to the board on the wall.
+
+283
+00:14:20.700 --> 00:14:22.050
+Five portions.
+
+284
+00:14:22.140 --> 00:14:25.090
+The first cook takes the lock, and for the length of one
+
+285
+00:14:25.020 --> 00:14:28.610
+closure, nobody else who uses that board can step in.
+
+286
+00:14:29.020 --> 00:14:31.890
+Read five, write four, let go.
+
+287
+00:14:32.380 --> 00:14:35.010
+The second cook reads four, and writes three.
+
+288
+00:14:35.340 --> 00:14:37.690
+Two plates out, and three left.
+
+289
+00:14:37.980 --> 00:14:43.330
+That's how RTIC handles resources: you say who uses what,
+
+290
+00:14:43.260 --> 00:14:45.730
+and the framework works out who has to wait,
+
+291
+00:14:45.660 --> 00:14:47.410
+and for exactly how long.
+

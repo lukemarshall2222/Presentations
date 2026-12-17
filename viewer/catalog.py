@@ -614,6 +614,8 @@ CATEGORIES: list[Category] = [
                     [V("one-module-whole-system", "One Module, Whole System", "Starting a project, the app attribute and module, init with interrupts disabled, idle and sleeping, hardware tasks bound to interrupts with one app's output worked out, and the smallest complete app (rendered video)", "rtic-guide/part2")]),
             Chapter("part3", "Tasks", "Software tasks and dispatchers",
                     [V("spawn-and-await", "Spawn and Await", "Async software tasks, the spare interrupts that dispatch them, spawn and when it says no, arguments, tasks that never end, priority zero, and tasks spawned from their own executor (rendered video)", "rtic-guide/part3")]),
+            Chapter("part4", "Resources", "Local and shared resources",
+                    [V("lock-to-the-ceiling", "Lock to the Ceiling", "Local resources, shared resources behind a lock that raises the priority to a ceiling, a lock traced step by step, several locks at once, read-only and lock-free sharing, destructuring, and a queue split between two tasks (rendered video)", "rtic-guide/part4")]),
             # rtic: end
         ],
     ),
