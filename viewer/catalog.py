@@ -616,6 +616,8 @@ CATEGORIES: list[Category] = [
                     [V("spawn-and-await", "Spawn and Await", "Async software tasks, the spare interrupts that dispatch them, spawn and when it says no, arguments, tasks that never end, priority zero, and tasks spawned from their own executor (rendered video)", "rtic-guide/part3")]),
             Chapter("part4", "Resources", "Local and shared resources",
                     [V("lock-to-the-ceiling", "Lock to the Ceiling", "Local resources, shared resources behind a lock that raises the priority to a ceiling, a lock traced step by step, several locks at once, read-only and lock-free sharing, destructuring, and a queue split between two tasks (rendered video)", "rtic-guide/part4")]),
+            Chapter("part5", "Time", "Channels, delays and timeouts",
+                    [V("send-wait-time-out", "Send, Wait, Time Out", "Channels between tasks and what happens when they fill or close, try-send and try-receive, monotonic clocks, delays and timeouts, the timer queue and counter wrap, and memory pools for big messages (rendered video)", "rtic-guide/part5")]),
             # rtic: end
         ],
     ),

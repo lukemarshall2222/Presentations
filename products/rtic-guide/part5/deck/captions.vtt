@@ -1,0 +1,1170 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.670
+Tasks that run on their own still need two things.
+
+2
+00:00:03.800 --> 00:00:07.070
+One task produces data that another needs,
+
+3
+00:00:07.000 --> 00:00:08.910
+so they need a way to pass it on.
+
+4
+00:00:09.240 --> 00:00:11.630
+And a task often has to wait:
+
+5
+00:00:11.560 --> 00:00:14.750
+for a tenth of a second, or for a reply that might
+
+6
+00:00:14.680 --> 00:00:15.470
+never come.
+
+7
+00:00:16.040 --> 00:00:21.190
+RTIC gives you channels for the first and timekeepers for the second.
+
+8
+00:00:21.320 --> 00:00:24.270
+Here's how both work, inside and out,
+
+9
+00:00:24.200 --> 00:00:27.390
+and what to do when the data is too big to copy.
+
+10
+00:00:27.833 --> 00:00:29.343
+Four ideas first.
+
+11
+00:00:29.513 --> 00:00:33.903
+A software task is an async function that other code starts by
+
+12
+00:00:33.833 --> 00:00:35.503
+calling spawn.
+
+13
+00:00:35.593 --> 00:00:40.143
+Inside it, await means: wait here, and let other work run until
+
+14
+00:00:40.073 --> 00:00:41.503
+this is ready.
+
+15
+00:00:41.593 --> 00:00:45.023
+Init runs before everything else, with interrupts off,
+
+16
+00:00:44.993 --> 00:00:47.583
+and builds what the tasks will use.
+
+17
+00:00:47.513 --> 00:00:50.783
+And a hardware task is a plain function that runs when its
+
+18
+00:00:50.873 --> 00:00:52.303
+interrupt fires.
+
+19
+00:00:52.233 --> 00:00:54.303
+It runs to the end and returns,
+
+20
+00:00:54.233 --> 00:00:55.823
+so it never awaits.
+
+21
+00:00:57.667 --> 00:01:00.617
+A channel is a wait queue between tasks.
+
+22
+00:01:00.707 --> 00:01:03.177
+Any number of tasks may send into it,
+
+23
+00:01:03.107 --> 00:01:05.297
+and exactly one receives.
+
+24
+00:01:05.427 --> 00:01:08.617
+You make it in init, with make_channel!,
+
+25
+00:01:08.507 --> 00:01:11.337
+giving the type of the values and the capacity:
+
+26
+00:01:11.347 --> 00:01:14.657
+here, thirty-two-bit numbers, five at a time.
+
+27
+00:01:14.787 --> 00:01:17.817
+Its memory is set aside when the program is built,
+
+28
+00:01:17.747 --> 00:01:19.337
+not taken from a heap.
+
+29
+00:01:19.427 --> 00:01:23.017
+You get back two ends, and init hands them to the tasks
+
+30
+00:01:22.947 --> 00:01:23.817
+it spawns.
+
+31
+00:01:24.147 --> 00:01:27.657
+The sender can be cloned, one per sending task;
+
+32
+00:01:27.547 --> 00:01:29.097
+the receiver can't.
+
+33
+00:01:29.533 --> 00:01:33.403
+Sending is one call: send, then await.
+
+34
+00:01:33.533 --> 00:01:36.483
+If there's room in the queue, the value goes in and the
+
+35
+00:01:36.413 --> 00:01:38.323
+task carries on at once.
+
+36
+00:01:38.413 --> 00:01:41.603
+If the queue is full, the sending task waits there,
+
+37
+00:01:41.533 --> 00:01:44.083
+at the await, until a place frees up.
+
+38
+00:01:44.173 --> 00:01:47.643
+Either way, the value is never dropped on the floor.
+
+39
+00:01:48.013 --> 00:01:52.403
+Send returns a result, and here the task simply unwraps it;
+
+40
+00:01:52.293 --> 00:01:54.723
+we'll see shortly when it can be an error.
+
+41
+00:01:55.167 --> 00:01:57.317
+The receiver awaits receive.
+
+42
+00:01:57.647 --> 00:02:01.317
+If a value is waiting, it gets the oldest one straight away.
+
+43
+00:02:01.727 --> 00:02:05.157
+If the queue is empty, it waits until a sender puts something
+
+44
+00:02:05.087 --> 00:02:05.797
+in.
+
+45
+00:02:05.967 --> 00:02:10.997
+Receive also returns a result, so a while let loop keeps taking
+
+46
+00:02:10.927 --> 00:02:12.917
+values for as long as they come,
+
+47
+00:02:12.847 --> 00:02:14.837
+and stops on the first error.
+
+48
+00:02:15.007 --> 00:02:17.797
+The queue is first in, first out.
+
+49
+00:02:18.233 --> 00:02:21.983
+Put it together: init spawns the receiver first,
+
+50
+00:02:21.913 --> 00:02:26.303
+then three senders, each with its own sender and its own number.
+
+51
+00:02:26.473 --> 00:02:28.943
+None of these tasks names a priority,
+
+52
+00:02:28.873 --> 00:02:32.303
+so all four share priority zero and take turns.
+
+53
+00:02:32.713 --> 00:02:35.823
+The receiver goes first, finds the queue empty,
+
+54
+00:02:35.753 --> 00:02:36.783
+and waits.
+
+55
+00:02:36.953 --> 00:02:40.863
+Each sender then prints, sends into a queue with room to spare,
+
+56
+00:02:40.793 --> 00:02:41.663
+and finishes.
+
+57
+00:02:41.993 --> 00:02:44.863
+Only then does the receiver get its turn back,
+
+58
+00:02:44.753 --> 00:02:47.903
+and it takes one, two and three in the order they went
+
+59
+00:02:47.833 --> 00:02:48.423
+in.
+
+60
+00:02:48.553 --> 00:02:51.263
+When it gets three, it ends the program.
+
+61
+00:02:53.100 --> 00:02:55.970
+Now shrink the queue to a capacity of one,
+
+62
+00:02:55.860 --> 00:02:59.650
+and have each sender print done after its send returns.
+
+63
+00:02:59.820 --> 00:03:03.330
+With one place, the second sender finds the queue full,
+
+64
+00:03:03.220 --> 00:03:06.130
+and its send doesn't fail: it waits,
+
+65
+00:03:06.060 --> 00:03:09.410
+at the await, until the receiver takes a value out and a
+
+66
+00:03:09.340 --> 00:03:10.450
+place frees up.
+
+67
+00:03:10.860 --> 00:03:13.170
+That's how a channel protects data.
+
+68
+00:03:13.260 --> 00:03:17.250
+A sender is held back rather than allowed to overwrite anything,
+
+69
+00:03:17.180 --> 00:03:20.770
+so a fast producer slows to the pace of its consumer.
+
+70
+00:03:21.233 --> 00:03:25.063
+Same order as before: the receiver is spawned first,
+
+71
+00:03:24.993 --> 00:03:29.543
+then the three senders, and all four take turns at priority zero.
+
+72
+00:03:29.713 --> 00:03:33.303
+Which lines are printed before the first receiver got line?
+
+73
+00:03:37.700 --> 00:03:38.730
+Four lines.
+
+74
+00:03:38.900 --> 00:03:41.610
+The receiver waits on the empty queue.
+
+75
+00:03:42.020 --> 00:03:45.290
+Sender one fits its value into the single place,
+
+76
+00:03:45.220 --> 00:03:46.970
+so it's done straight away.
+
+77
+00:03:47.140 --> 00:03:50.890
+Senders two and three each print, find the queue full,
+
+78
+00:03:50.820 --> 00:03:51.770
+and wait.
+
+79
+00:03:51.940 --> 00:03:54.970
+Then the receiver gets one, which frees the place,
+
+80
+00:03:54.860 --> 00:03:56.970
+and it waits again on the empty queue.
+
+81
+00:03:57.380 --> 00:04:00.730
+Sender two finishes its send and prints done,
+
+82
+00:04:00.660 --> 00:04:03.690
+the receiver gets two, sender three finishes,
+
+83
+00:04:03.580 --> 00:04:05.050
+and the receiver gets three.
+
+84
+00:04:05.460 --> 00:04:08.090
+Every value arrives, in order.
+
+85
+00:04:08.533 --> 00:04:09.643
+One caution.
+
+86
+00:04:09.973 --> 00:04:13.483
+Tasks at the same priority run independently,
+
+87
+00:04:13.373 --> 00:04:16.443
+and the order they take turns in is not a promise.
+
+88
+00:04:16.773 --> 00:04:20.523
+That trace is how the current implementation happens to schedule them,
+
+89
+00:04:20.493 --> 00:04:21.723
+and it may change.
+
+90
+00:04:22.053 --> 00:04:25.563
+What is promised is that values come out of one channel in
+
+91
+00:04:25.493 --> 00:04:28.643
+the order they went in, and that a full channel holds the
+
+92
+00:04:28.533 --> 00:04:31.243
+sender back instead of losing the value.
+
+93
+00:04:33.100 --> 00:04:35.610
+A channel can lose one of its ends.
+
+94
+00:04:35.740 --> 00:04:40.050
+Here init makes the channel but gives the sender to nobody;
+
+95
+00:04:39.980 --> 00:04:42.450
+it's dropped as soon as init returns.
+
+96
+00:04:42.620 --> 00:04:45.650
+When every sender is gone and the queue is empty,
+
+97
+00:04:45.700 --> 00:04:50.450
+waiting would last forever, so receive returns an error instead:
+
+98
+00:04:50.380 --> 00:04:51.250
+no sender.
+
+99
+00:04:51.660 --> 00:04:55.010
+That lets a receiver notice that its producers have finished,
+
+100
+00:04:54.940 --> 00:04:56.610
+and shut down cleanly.
+
+101
+00:04:57.067 --> 00:05:01.057
+The other way round: init keeps the receiver to itself,
+
+102
+00:05:00.987 --> 00:05:03.697
+so it's dropped when init returns.
+
+103
+00:05:03.707 --> 00:05:06.097
+Now a send can never be delivered,
+
+104
+00:05:05.987 --> 00:05:09.057
+and it returns the error no receiver.
+
+105
+00:05:09.067 --> 00:05:12.657
+Notice what's inside the error: the value itself,
+
+106
+00:05:12.667 --> 00:05:13.537
+one.
+
+107
+00:05:13.427 --> 00:05:16.977
+The channel hands your data back, so the sender can keep it,
+
+108
+00:05:16.987 --> 00:05:19.377
+store it, or try again later.
+
+109
+00:05:19.307 --> 00:05:21.697
+Nothing is quietly thrown away.
+
+110
+00:05:23.533 --> 00:05:26.083
+Sometimes waiting isn't allowed.
+
+111
+00:05:26.173 --> 00:05:28.563
+A hardware task is a plain function,
+
+112
+00:05:28.533 --> 00:05:30.323
+so it can't await at all.
+
+113
+00:05:30.493 --> 00:05:33.923
+For that, the channel has a try version of each call:
+
+114
+00:05:33.893 --> 00:05:36.083
+try_send and try_recv.
+
+115
+00:05:36.173 --> 00:05:37.283
+They never wait.
+
+116
+00:05:37.533 --> 00:05:39.523
+They do the job now if they can,
+
+117
+00:05:39.493 --> 00:05:42.683
+and otherwise return an error saying why.
+
+118
+00:05:43.053 --> 00:05:47.123
+Here a software task sends one into a queue of capacity one,
+
+119
+00:05:47.213 --> 00:05:49.083
+then tries to send two at once,
+
+120
+00:05:48.973 --> 00:05:53.123
+and gets full, holding two: the value comes back again.
+
+121
+00:05:53.053 --> 00:05:56.643
+The hardware task below holds a sender of its own and uses
+
+122
+00:05:56.813 --> 00:05:58.083
+only try_send.
+
+123
+00:05:58.533 --> 00:06:01.403
+The receiver in this program was spawned first,
+
+124
+00:06:01.293 --> 00:06:03.323
+and it loops on receive.
+
+125
+00:06:03.253 --> 00:06:06.363
+So why is there no receiver got one in the output?
+
+126
+00:06:10.767 --> 00:06:13.197
+Because the program ended first.
+
+127
+00:06:13.327 --> 00:06:16.117
+The receiver ran, found the queue empty,
+
+128
+00:06:16.047 --> 00:06:17.317
+and waited.
+
+129
+00:06:17.247 --> 00:06:21.397
+Then sender one sent its value, which woke the receiver up.
+
+130
+00:06:21.327 --> 00:06:24.917
+But being woken only puts the receiver back in line.
+
+131
+00:06:24.847 --> 00:06:28.917
+Sender one still had the turn, so it tried to send two,
+
+132
+00:06:28.887 --> 00:06:31.877
+got full, and then exited the simulator.
+
+133
+00:06:31.767 --> 00:06:34.117
+The receiver never got to run again.
+
+134
+00:06:34.567 --> 00:06:38.557
+Underneath, a channel's queue is shared by every task that holds an
+
+135
+00:06:38.487 --> 00:06:41.197
+end, at whatever priority it runs.
+
+136
+00:06:41.367 --> 00:06:45.117
+So each operation on it is guarded by a short global critical
+
+137
+00:06:45.047 --> 00:06:49.277
+section: a moment in which nothing else can touch the queue.
+
+138
+00:06:49.207 --> 00:06:51.437
+The framework doesn't pick it for you.
+
+139
+00:06:51.367 --> 00:06:54.717
+You provide one, usually from a crate for your platform,
+
+140
+00:06:54.687 --> 00:06:57.757
+such as the single-core one for Cortex-M chips.
+
+141
+00:06:59.600 --> 00:07:04.630
+For waiting on time, RTIC uses monotonics.
+
+142
+00:07:04.800 --> 00:07:07.190
+Think of a monotonic as a timekeeper.
+
+143
+00:07:07.600 --> 00:07:09.910
+It counts the time since it was started,
+
+144
+00:07:09.840 --> 00:07:14.790
+usually since the program began, and its count only ever goes forward.
+
+145
+00:07:14.720 --> 00:07:16.630
+You can use it to delay a task,
+
+146
+00:07:16.560 --> 00:07:18.790
+and to measure how long something took.
+
+147
+00:07:18.960 --> 00:07:22.470
+How finely it can time depends on the implementation:
+
+148
+00:07:22.400 --> 00:07:26.070
+its resolution is the shortest delay it can tell apart.
+
+149
+00:07:26.000 --> 00:07:28.390
+Many let you set that with a prescaler,
+
+150
+00:07:28.360 --> 00:07:30.630
+which divides the hardware timer's clock.
+
+151
+00:07:31.067 --> 00:07:36.657
+Every monotonic in RTIC is built to keep counting correctly for longer
+
+152
+00:07:36.587 --> 00:07:41.057
+than the hardware will last, so in principle a task could delay
+
+153
+00:07:41.027 --> 00:07:43.577
+for years and still wake on time.
+
+154
+00:07:43.787 --> 00:07:47.937
+To give a sense of scale: a sixty-four bit count of microseconds
+
+155
+00:07:47.867 --> 00:07:52.097
+wouldn't run out for about five hundred and eighty-five thousand years.
+
+156
+00:07:52.533 --> 00:07:54.883
+Using one takes two lines.
+
+157
+00:07:55.013 --> 00:07:58.843
+In init, start the timekeeper on a hardware timer:
+
+158
+00:07:58.773 --> 00:08:01.643
+here, the core's own system tick timer,
+
+159
+00:08:01.533 --> 00:08:03.963
+told that it runs at twelve megahertz.
+
+160
+00:08:04.053 --> 00:08:07.723
+Then, in any software task, await a delay:
+
+161
+00:08:07.613 --> 00:08:08.923
+a hundred milliseconds.
+
+162
+00:08:09.173 --> 00:08:12.843
+The task steps aside, and other tasks run until the time is
+
+163
+00:08:12.773 --> 00:08:13.323
+up.
+
+164
+00:08:15.167 --> 00:08:18.597
+Waits can be combined, because futures compose.
+
+165
+00:08:19.007 --> 00:08:20.917
+Take a request with a time limit.
+
+166
+00:08:21.167 --> 00:08:25.797
+A pretend driver's get call takes three hundred and fifty milliseconds plus
+
+167
+00:08:25.687 --> 00:08:28.037
+a hundred per unit of its argument,
+
+168
+00:08:27.967 --> 00:08:31.077
+so get of one takes four hundred and fifty.
+
+169
+00:08:31.007 --> 00:08:34.277
+select_biased! waits on it and a delay at once,
+
+170
+00:08:34.207 --> 00:08:36.197
+and takes whichever finishes first.
+
+171
+00:08:36.527 --> 00:08:39.717
+Against two hundred milliseconds, the delay wins:
+
+172
+00:08:39.647 --> 00:08:40.357
+timeout.
+
+173
+00:08:40.687 --> 00:08:42.917
+Against a second, the driver wins.
+
+174
+00:08:43.407 --> 00:08:46.517
+RTIC also builds this pattern in.
+
+175
+00:08:46.967 --> 00:08:49.757
+For something that should happen once a second,
+
+176
+00:08:49.727 --> 00:08:51.597
+how you measure matters.
+
+177
+00:08:51.767 --> 00:08:54.957
+If each pass does some work and then delays a second from
+
+178
+00:08:54.887 --> 00:08:58.557
+now, the work's time is added every time round.
+
+179
+00:08:58.527 --> 00:09:02.397
+With fifty milliseconds of work, four passes leave it a hundred and
+
+180
+00:09:02.327 --> 00:09:05.597
+fifty milliseconds late, and it keeps drifting.
+
+181
+00:09:05.727 --> 00:09:10.477
+Instead, keep a point in time, add exactly one second each pass,
+
+182
+00:09:10.407 --> 00:09:12.557
+and delay_until that point.
+
+183
+00:09:12.487 --> 00:09:15.117
+The passes stay on whole seconds.
+
+184
+00:09:15.567 --> 00:09:17.397
+Here that is in code.
+
+185
+00:09:17.327 --> 00:09:19.557
+Instant starts at now.
+
+186
+00:09:19.887 --> 00:09:23.957
+Three times round, it moves forward one second and the task waits
+
+187
+00:09:23.967 --> 00:09:24.877
+until then.
+
+188
+00:09:25.007 --> 00:09:27.477
+It sets a limit half a second later,
+
+189
+00:09:27.447 --> 00:09:31.797
+and timeout_at runs get of n against that deadline:
+
+190
+00:09:31.727 --> 00:09:34.277
+the result if the driver finishes in time,
+
+191
+00:09:34.207 --> 00:09:35.837
+an error if not.
+
+192
+00:09:36.127 --> 00:09:39.397
+An instant is a point in time and a duration is a
+
+193
+00:09:39.327 --> 00:09:42.197
+span, and you add them like numbers.
+
+194
+00:09:42.207 --> 00:09:45.637
+Taking the start as zero, the passes begin at one,
+
+195
+00:09:45.607 --> 00:09:47.397
+two and three seconds.
+
+196
+00:09:47.833 --> 00:09:51.583
+On the three passes, the driver takes three hundred and fifty,
+
+197
+00:09:51.513 --> 00:09:55.503
+four hundred and fifty, and five hundred and fifty milliseconds.
+
+198
+00:09:55.433 --> 00:09:57.823
+Each pass allows five hundred.
+
+199
+00:09:57.793 --> 00:09:59.423
+Which pass times out?
+
+200
+00:10:03.833 --> 00:10:04.703
+The third.
+
+201
+00:10:05.193 --> 00:10:09.103
+The first pass finishes at one thousand three hundred and fifty,
+
+202
+00:10:09.193 --> 00:10:13.583
+inside its limit; the second at two thousand four hundred and fifty,
+
+203
+00:10:13.553 --> 00:10:14.463
+still inside.
+
+204
+00:10:14.873 --> 00:10:18.223
+The third would need five hundred and fifty milliseconds,
+
+205
+00:10:18.153 --> 00:10:21.103
+but the limit comes at three thousand five hundred,
+
+206
+00:10:21.033 --> 00:10:24.543
+so timeout_at gives up there and returns an error,
+
+207
+00:10:24.433 --> 00:10:26.503
+and the loop prints timeout.
+
+208
+00:10:26.713 --> 00:10:28.863
+The next pass, if there were one,
+
+209
+00:10:28.793 --> 00:10:31.343
+would still start on the next whole second.
+
+210
+00:10:33.200 --> 00:10:36.950
+Inside, every monotonic keeps a timer queue:
+
+211
+00:10:36.840 --> 00:10:39.750
+the moments when waiting futures should be woken,
+
+212
+00:10:39.680 --> 00:10:41.110
+earliest first.
+
+213
+00:10:41.280 --> 00:10:44.270
+The hardware timer is set to fire at the first.
+
+214
+00:10:44.400 --> 00:10:47.590
+Say three waits arrive, for one thousand,
+
+215
+00:10:47.493 --> 00:10:50.350
+fifteen hundred and twelve hundred milliseconds.
+
+216
+00:10:50.480 --> 00:10:53.030
+Twelve hundred is slotted in between the others,
+
+217
+00:10:52.920 --> 00:10:55.590
+and the timer is set for one thousand.
+
+218
+00:10:55.480 --> 00:10:58.150
+When it fires, that waiter is woken,
+
+219
+00:10:58.040 --> 00:11:00.870
+the entry comes off the list, and the timer is set for
+
+220
+00:11:00.800 --> 00:11:03.030
+the next one: twelve hundred.
+
+221
+00:11:03.467 --> 00:11:05.617
+Where does that list keep its entries?
+
+222
+00:11:05.947 --> 00:11:08.177
+Not in a table of fixed size,
+
+223
+00:11:08.187 --> 00:11:09.857
+and not on a heap.
+
+224
+00:11:09.827 --> 00:11:13.057
+Each entry lives inside the future that's waiting:
+
+225
+00:11:12.987 --> 00:11:17.137
+the task's own suspended state carries its place in the list,
+
+226
+00:11:17.067 --> 00:11:20.097
+and the list just links those places together.
+
+227
+00:11:20.027 --> 00:11:23.057
+So the timer queue can't run out of room while the program
+
+228
+00:11:23.147 --> 00:11:23.937
+runs.
+
+229
+00:11:23.867 --> 00:11:26.977
+Its size is settled when the program is built.
+
+230
+00:11:26.907 --> 00:11:30.977
+Like a channel, it's protected by a short global critical section that
+
+231
+00:11:30.907 --> 00:11:31.937
+you provide.
+
+232
+00:11:32.400 --> 00:11:35.350
+Almost any hardware timer can be a timekeeper.
+
+233
+00:11:35.680 --> 00:11:39.190
+It needs a compare match, an interrupt when its count reaches a
+
+234
+00:11:39.120 --> 00:11:42.950
+value you set, and may also offer an overflow interrupt.
+
+235
+00:11:43.280 --> 00:11:45.590
+You implement the monotonic trait for it.
+
+236
+00:11:46.080 --> 00:11:49.270
+There are references to copy: the system tick,
+
+237
+00:11:49.200 --> 00:11:52.950
+simple but at a fixed rate and only while the core runs;
+
+238
+00:11:52.840 --> 00:11:57.270
+the RP2040's timer, which can wait long with no interrupts;
+
+239
+00:11:57.200 --> 00:11:59.510
+and the nRF52.
+
+240
+00:11:59.680 --> 00:12:02.710
+A new one can go into the main repository behind a feature
+
+241
+00:12:02.640 --> 00:12:04.950
+flag, or live in your own crate.
+
+242
+00:12:05.400 --> 00:12:09.710
+Hardware counters are often only sixteen or thirty-two bits wide,
+
+243
+00:12:09.640 --> 00:12:11.230
+so they wrap round to zero.
+
+244
+00:12:11.640 --> 00:12:16.190
+At a million counts a second, a sixteen-bit counter wraps every sixty-five
+
+245
+00:12:16.120 --> 00:12:20.430
+and a half milliseconds, and a thirty-two-bit one every seventy-one and a
+
+246
+00:12:20.400 --> 00:12:21.510
+half minutes.
+
+247
+00:12:21.640 --> 00:12:26.110
+To keep time past that, the implementation counts the wraps in software,
+
+248
+00:12:26.040 --> 00:12:29.230
+with an atomic counter, and puts the two together:
+
+249
+00:12:29.160 --> 00:12:32.190
+the number of wraps, and the counter's current value.
+
+250
+00:12:32.633 --> 00:12:34.623
+Putting them together has a trap.
+
+251
+00:12:34.873 --> 00:12:37.743
+The two readings are taken one after the other,
+
+252
+00:12:37.633 --> 00:12:39.743
+and the counter can wrap in between.
+
+253
+00:12:40.233 --> 00:12:43.183
+Say you read three wraps just before the fourth,
+
+254
+00:12:43.113 --> 00:12:45.823
+then read the counter just after zero:
+
+255
+00:12:45.833 --> 00:12:46.663
+six.
+
+256
+00:12:46.793 --> 00:12:50.623
+Three wraps plus six is one whole wrap too early,
+
+257
+00:12:50.553 --> 00:12:54.063
+so time seems to jump back sixty-five milliseconds.
+
+258
+00:12:54.233 --> 00:12:56.863
+The fix is to count half periods:
+
+259
+00:12:56.793 --> 00:12:59.703
+an interrupt at zero and another halfway.
+
+260
+00:12:59.833 --> 00:13:02.943
+The half-count says which half the counter should be in,
+
+261
+00:13:02.873 --> 00:13:06.623
+and if it disagrees, you know it crossed an edge in between,
+
+262
+00:13:06.553 --> 00:13:08.063
+and which way to correct.
+
+263
+00:13:09.900 --> 00:13:13.890
+Every message is copied twice: into the channel's memory,
+
+264
+00:13:13.820 --> 00:13:15.490
+and out again to the receiver.
+
+265
+00:13:15.820 --> 00:13:18.090
+For a number, that costs nothing.
+
+266
+00:13:18.140 --> 00:13:20.690
+For a buffer of a hundred and twenty-eight bytes,
+
+267
+00:13:20.620 --> 00:13:22.930
+it's two copies of the whole buffer.
+
+268
+00:13:23.100 --> 00:13:27.730
+Instead, send an owning pointer, and only the pointer is copied:
+
+269
+00:13:27.660 --> 00:13:30.210
+four bytes on a thirty-two-bit chip.
+
+270
+00:13:30.140 --> 00:13:33.810
+It comes from a global allocator, or a memory pool set aside
+
+271
+00:13:33.700 --> 00:13:34.930
+in advance.
+
+272
+00:13:34.940 --> 00:13:38.690
+Either way you step outside RTIC's resource model,
+
+273
+00:13:38.580 --> 00:13:41.170
+and rely on that allocator being correct.
+
+274
+00:13:41.633 --> 00:13:43.383
+Here's the pool version.
+
+275
+00:13:43.553 --> 00:13:47.383
+Init hands five hundred and twelve blocks to a pool named P.
+
+276
+00:13:47.793 --> 00:13:51.783
+A hardware task takes two boxes from it and spawns two tasks
+
+277
+00:13:51.753 --> 00:13:55.143
+with them; each spawn moves only a pointer.
+
+278
+00:13:55.313 --> 00:13:58.103
+Dropping a box returns its block to the pool.
+
+279
+00:13:58.593 --> 00:14:01.463
+One thing to read closely: as written,
+
+280
+00:14:01.393 --> 00:14:05.063
+each block holds a single byte, so alloc of a hundred and
+
+281
+00:14:05.073 --> 00:14:08.423
+twenty-eight stores the number one hundred and twenty-eight,
+
+282
+00:14:08.433 --> 00:14:09.903
+whatever the comments say.
+
+283
+00:14:10.033 --> 00:14:13.783
+For real buffers, make the block type the buffer itself.
+
+284
+00:14:15.633 --> 00:14:19.783
+So: a channel is a fixed queue made at the start,
+
+285
+00:14:19.753 --> 00:14:23.223
+whose senders wait when it's full and whose ends say when the
+
+286
+00:14:23.153 --> 00:14:24.343
+other side has gone.
+
+287
+00:14:24.753 --> 00:14:27.943
+A monotonic lets a task wait for a span,
+
+288
+00:14:27.913 --> 00:14:30.503
+until an instant, or with a deadline,
+
+289
+00:14:30.433 --> 00:14:34.023
+and everything waiting on it sits in one ordered list that can't
+
+290
+00:14:33.953 --> 00:14:35.223
+overflow.
+
+291
+00:14:35.153 --> 00:14:38.263
+And when the data is big, send where it is,
+
+292
+00:14:38.193 --> 00:14:39.623
+not what it is.
+
