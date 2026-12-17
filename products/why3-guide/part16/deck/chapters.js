@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"When the sail goes slack","t":0},{"name":"Handing a goal over","t":49.13},{"name":"Realizations","t":149.67},{"name":"Inside a generated Coq script","t":345.7},{"name":"Isabelle","t":559.47},{"name":"PVS","t":688.43},{"name":"The rest of the toolbox","t":808},{"name":"Close","t":943.6}];
