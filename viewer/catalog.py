@@ -604,6 +604,15 @@ CATEGORIES: list[Category] = [
                     [V("same-clock-fewer-rules", "Same Clock, Fewer Rules", "The Jorvik tasking profile: the Ravenscar rules it lifts (entries, queues, barriers, relative delays, heap, calendar), the one it adds, what stays, and which to pick (rendered video)", "same-clock-fewer-rules")]),
         ],
     ),
+    Category(
+        "rtic", "RTIC", "",
+        "RTIC, the Rust framework that lets the interrupt controller do the scheduling: ceilings, the app module, tasks, resources, channels and time, and other chips.",
+        [
+            Chapter("part1", "Model", "How the hardware schedules",
+                    [V("the-interrupt-controller-schedules", "The Interrupt Controller Schedules", "Kernel or no kernel, resource and system ceilings, the Stack Resource Policy matched to the NVIC's own rules, BASEPRI, nested locks, one stack, and where async fits (rendered video)", "rtic-guide/part1")]),
+            # rtic: end
+        ],
+    ),
 ]
 
 

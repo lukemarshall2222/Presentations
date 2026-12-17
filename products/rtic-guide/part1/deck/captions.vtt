@@ -1,0 +1,902 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.790
+Most real-time operating systems include a kernel:
+
+2
+00:00:03.720 --> 00:00:06.990
+software that keeps deciding which task runs next.
+
+3
+00:00:07.400 --> 00:00:10.030
+RTIC has no such kernel.
+
+4
+00:00:10.120 --> 00:00:13.710
+The decision is made by hardware that's already on the chip:
+
+5
+00:00:13.640 --> 00:00:15.310
+the interrupt controller.
+
+6
+00:00:15.800 --> 00:00:18.830
+To see why that works, and why it's safe,
+
+7
+00:00:18.760 --> 00:00:23.630
+we need three things: a scheduling policy with strong guarantees,
+
+8
+00:00:23.520 --> 00:00:26.510
+the hardware's own rule for starting interrupts,
+
+9
+00:00:26.440 --> 00:00:28.430
+and a mapping from one to the other.
+
+10
+00:00:28.920 --> 00:00:32.510
+After that: what Rust's async and await add,
+
+11
+00:00:32.440 --> 00:00:35.310
+and the model a whole application is built from.
+
+12
+00:00:37.200 --> 00:00:40.710
+Is RTIC a real-time operating system?
+
+13
+00:00:41.120 --> 00:00:44.790
+Its developers call it a hardware-accelerated one:
+
+14
+00:00:44.720 --> 00:00:47.590
+the scheduling is done by the interrupt controller,
+
+15
+00:00:47.520 --> 00:00:53.270
+the NVIC on Cortex-M chips or the CLIC on RISC-V,
+
+16
+00:00:53.200 --> 00:00:54.790
+not by a software kernel.
+
+17
+00:00:55.280 --> 00:00:58.950
+Others call it a concurrency framework, because there is no kernel at
+
+18
+00:00:58.880 --> 00:01:02.710
+all, and the drivers come from separate hardware abstraction layers.
+
+19
+00:01:03.200 --> 00:01:05.910
+Both descriptions point at the same fact.
+
+20
+00:01:06.400 --> 00:01:11.670
+The ideas come from real-time systems research at Luleå University of Technology,
+
+21
+00:01:11.600 --> 00:01:15.910
+in Sweden: the concurrency model of a language called Timber,
+
+22
+00:01:15.840 --> 00:01:18.870
+a scheduler built on the Stack Resource Policy,
+
+23
+00:01:18.800 --> 00:01:23.270
+the RTFM core language, and an abstract timer design.
+
+24
+00:01:23.440 --> 00:01:25.670
+The policy is the heart of it.
+
+25
+00:01:27.567 --> 00:01:32.197
+The Stack Resource Policy schedules tasks that share resources on a single
+
+26
+00:01:32.207 --> 00:01:35.237
+core, and it gives six properties at once.
+
+27
+00:01:35.407 --> 00:01:39.677
+Scheduling is preemptive, yet free of deadlocks and data races.
+
+28
+00:01:39.727 --> 00:01:41.557
+It's efficient with resources.
+
+29
+00:01:41.967 --> 00:01:44.757
+All tasks run on one shared stack.
+
+30
+00:01:44.847 --> 00:01:49.237
+Each task runs to completion, and its access to shared resources never
+
+31
+00:01:49.167 --> 00:01:49.957
+waits.
+
+32
+00:01:50.047 --> 00:01:53.477
+A high-priority task can be held up by a lower one,
+
+33
+00:01:53.407 --> 00:01:55.957
+but only for one named critical section.
+
+34
+00:01:56.287 --> 00:01:58.917
+And it's simple enough to analyse in advance,
+
+35
+00:01:58.847 --> 00:02:01.317
+for response times and schedulability.
+
+36
+00:02:01.833 --> 00:02:05.303
+In return, it asks four things of the system.
+
+37
+00:02:05.433 --> 00:02:08.383
+Each task has a fixed, static priority.
+
+38
+00:02:08.793 --> 00:02:11.183
+Tasks run on a single core.
+
+39
+00:02:11.273 --> 00:02:13.423
+Every task runs to completion.
+
+40
+00:02:13.673 --> 00:02:16.783
+And resources are claimed and released last in,
+
+41
+00:02:16.793 --> 00:02:20.623
+first out: the last one locked is the first one released.
+
+42
+00:02:21.133 --> 00:02:24.403
+The policy needs to know, before the program runs,
+
+43
+00:02:24.333 --> 00:02:28.243
+every task's priority and which resources it uses.
+
+44
+00:02:28.213 --> 00:02:31.843
+From that, it gives each resource a static ceiling:
+
+45
+00:02:31.733 --> 00:02:34.883
+the highest priority of any task that uses it.
+
+46
+00:02:35.053 --> 00:02:38.363
+Task A, at priority two, and task B,
+
+47
+00:02:38.253 --> 00:02:41.843
+at priority four, both use resource R.
+
+48
+00:02:41.813 --> 00:02:45.443
+So R's ceiling is the larger of two and four:
+
+49
+00:02:45.453 --> 00:02:46.083
+four.
+
+50
+00:02:46.600 --> 00:02:49.670
+Before the answer: add a task C,
+
+51
+00:02:49.640 --> 00:02:52.910
+at priority three, that also uses R.
+
+52
+00:02:53.160 --> 00:02:55.070
+What is R's ceiling now?
+
+53
+00:02:58.878 --> 00:03:00.388
+Still four.
+
+54
+00:03:00.318 --> 00:03:03.588
+A ceiling is set by the highest-priority user,
+
+55
+00:03:03.518 --> 00:03:05.668
+and C is below B.
+
+56
+00:03:07.567 --> 00:03:09.157
+Now the hardware.
+
+57
+00:03:09.327 --> 00:03:13.237
+On an Arm Cortex-M chip, each entry in the interrupt vector
+
+58
+00:03:13.167 --> 00:03:16.837
+table holds four things: the function to run,
+
+59
+00:03:16.727 --> 00:03:21.077
+a static priority, an enabled bit, and a pending bit.
+
+60
+00:03:21.247 --> 00:03:24.837
+An interrupt is pending when it has been requested and hasn't run
+
+61
+00:03:24.807 --> 00:03:25.317
+yet.
+
+62
+00:03:25.833 --> 00:03:29.663
+The interrupt controller runs an interrupt when two things hold.
+
+63
+00:03:29.993 --> 00:03:35.023
+First: it's pending, it's enabled, and its priority is higher than the
+
+64
+00:03:34.953 --> 00:03:38.583
+base-priority register, if that register is in use.
+
+65
+00:03:38.793 --> 00:03:42.623
+Second: among all the interrupts that pass the first test,
+
+66
+00:03:42.553 --> 00:03:45.023
+it has the highest priority.
+
+67
+00:03:44.953 --> 00:03:48.623
+The first condition is a filter, and that filter is what lets
+
+68
+00:03:48.633 --> 00:03:52.543
+RTIC decide which tasks may start.
+
+69
+00:03:53.033 --> 00:03:54.623
+Here is the policy's rule.
+
+70
+00:03:55.033 --> 00:03:58.703
+A task runs when it has been requested and its priority is
+
+71
+00:03:58.633 --> 00:04:02.783
+higher than the current system ceiling, and it has the highest priority
+
+72
+00:04:02.753 --> 00:04:04.583
+of all such tasks.
+
+73
+00:04:04.873 --> 00:04:07.023
+Lay the two rules side by side,
+
+74
+00:04:06.913 --> 00:04:09.583
+and they line up, clause for clause.
+
+75
+00:04:09.513 --> 00:04:14.623
+That's no coincidence: the hardware was designed with real-time scheduling in mind.
+
+76
+00:04:16.533 --> 00:04:19.563
+The policy's rule needs one more number:
+
+77
+00:04:19.453 --> 00:04:21.043
+the system ceiling.
+
+78
+00:04:21.173 --> 00:04:24.683
+It's the highest ceiling among the resources held right now,
+
+79
+00:04:24.613 --> 00:04:27.763
+so it rises and falls as the program runs.
+
+80
+00:04:27.893 --> 00:04:30.523
+On an idle system, with nothing held,
+
+81
+00:04:30.453 --> 00:04:31.483
+it's zero.
+
+82
+00:04:32.000 --> 00:04:33.390
+Run the example.
+
+83
+00:04:33.520 --> 00:04:36.230
+On an idle system, A is requested.
+
+84
+00:04:36.480 --> 00:04:40.630
+Its priority, two, is above zero, so it starts at once.
+
+85
+00:04:41.120 --> 00:04:45.270
+A locks R, and the system ceiling jumps to R's ceiling:
+
+86
+00:04:45.200 --> 00:04:45.750
+four.
+
+87
+00:04:46.320 --> 00:04:47.910
+Now B is requested.
+
+88
+00:04:48.240 --> 00:04:52.230
+B's priority is four, and four is not higher than four,
+
+89
+00:04:52.160 --> 00:04:55.510
+so B can't start; it waits, pending.
+
+90
+00:04:55.680 --> 00:04:59.430
+When A releases R, the ceiling falls back to zero,
+
+91
+00:04:59.360 --> 00:05:02.230
+and B starts immediately, preempting A.
+
+92
+00:05:02.720 --> 00:05:07.110
+B uses R itself, finishes, and A carries on where it left
+
+93
+00:05:07.040 --> 00:05:07.670
+off.
+
+94
+00:05:08.167 --> 00:05:11.437
+While A holds R, a task D,
+
+95
+00:05:11.367 --> 00:05:13.597
+at priority five, is requested.
+
+96
+00:05:14.007 --> 00:05:16.077
+D uses no resources.
+
+97
+00:05:16.167 --> 00:05:17.197
+Does it start?
+
+98
+00:05:21.071 --> 00:05:22.181
+Yes.
+
+99
+00:05:22.191 --> 00:05:24.581
+Five is higher than the ceiling of four,
+
+100
+00:05:24.551 --> 00:05:26.741
+and higher than A's two.
+
+101
+00:05:26.671 --> 00:05:30.421
+D runs straight away: nothing it could touch is held.
+
+102
+00:05:30.933 --> 00:05:33.083
+The mapping to hardware is direct.
+
+103
+00:05:33.413 --> 00:05:37.803
+Each task becomes an interrupt vector: its function goes in the vector's
+
+104
+00:05:37.813 --> 00:05:41.403
+function slot, and its priority becomes the vector's priority.
+
+105
+00:05:41.813 --> 00:05:45.283
+The system ceiling becomes the base-priority register.
+
+106
+00:05:45.413 --> 00:05:49.243
+Raise that register, and every task at or below it is held
+
+107
+00:05:49.213 --> 00:05:50.843
+back by the hardware itself.
+
+108
+00:05:51.173 --> 00:05:54.043
+Which vectors to use is up to the programmer.
+
+109
+00:05:54.533 --> 00:05:57.883
+Here's the controller just after A has been made pending.
+
+110
+00:05:58.213 --> 00:06:02.123
+Row zero is A: priority two, enabled,
+
+111
+00:06:02.053 --> 00:06:02.763
+pending.
+
+112
+00:06:03.093 --> 00:06:06.923
+Row one is B: priority four, enabled,
+
+113
+00:06:06.853 --> 00:06:07.963
+not pending.
+
+114
+00:06:08.053 --> 00:06:12.523
+The base-priority register is at zero, so the hardware starts A.
+
+115
+00:06:13.033 --> 00:06:15.903
+A lock is a named critical section.
+
+116
+00:06:16.073 --> 00:06:20.783
+Save the old system ceiling; set the ceiling to the resource's ceiling;
+
+117
+00:06:20.713 --> 00:06:23.743
+run the code; put the old ceiling back.
+
+118
+00:06:23.913 --> 00:06:28.303
+With the base-priority register, that costs two machine instructions on the way
+
+119
+00:06:28.313 --> 00:06:30.543
+in, and one on the way out.
+
+120
+00:06:31.033 --> 00:06:33.503
+Some cores have no such register.
+
+121
+00:06:33.673 --> 00:06:37.343
+There, the same ceiling is made by switching off the interrupts it
+
+122
+00:06:37.273 --> 00:06:39.983
+should hold back, at their enable bits.
+
+123
+00:06:40.153 --> 00:06:45.263
+One instruction can cover thirty-two interrupts, so on a Cortex-M0,
+
+124
+00:06:45.193 --> 00:06:46.463
+one is enough.
+
+125
+00:06:46.633 --> 00:06:49.823
+Either way, the ceilings and the masks are worked out when the
+
+126
+00:06:49.753 --> 00:06:54.223
+program is compiled, so locking costs nothing extra at run time.
+
+127
+00:06:56.133 --> 00:07:00.043
+Locks can nest, as long as they're released in reverse order.
+
+128
+00:07:00.213 --> 00:07:04.123
+Take three tasks: A at one, B at three,
+
+129
+00:07:04.053 --> 00:07:05.083
+C at five.
+
+130
+00:07:05.573 --> 00:07:07.963
+R1 is used by A and B,
+
+131
+00:07:07.893 --> 00:07:09.883
+so its ceiling is three.
+
+132
+00:07:09.813 --> 00:07:12.203
+R2 is used by A and C,
+
+133
+00:07:12.133 --> 00:07:13.963
+so its ceiling is five.
+
+134
+00:07:14.133 --> 00:07:17.323
+A locks R1: the ceiling goes to three.
+
+135
+00:07:17.653 --> 00:07:19.723
+Then R2: five.
+
+136
+00:07:20.053 --> 00:07:24.443
+Releasing R2 puts back three, and releasing R1 puts back
+
+137
+00:07:24.453 --> 00:07:25.083
+zero.
+
+138
+00:07:25.413 --> 00:07:28.603
+Each lock only has to remember the level it found.
+
+139
+00:07:29.100 --> 00:07:33.490
+A holds only R1, so the system ceiling is three.
+
+140
+00:07:33.660 --> 00:07:36.770
+B, at three, and C, at five,
+
+141
+00:07:36.700 --> 00:07:37.890
+are both requested.
+
+142
+00:07:38.220 --> 00:07:39.410
+Which one runs?
+
+143
+00:07:43.284 --> 00:07:44.314
+C.
+
+144
+00:07:44.244 --> 00:07:48.154
+Five is above three; B's three is not.
+
+145
+00:07:48.084 --> 00:07:51.274
+B waits until A releases R1.
+
+146
+00:07:51.767 --> 00:07:56.637
+When B waits behind A, a lower-priority task is delaying a higher
+
+147
+00:07:56.567 --> 00:07:57.237
+one.
+
+148
+00:07:57.367 --> 00:08:01.637
+That's called priority inversion, and here it has a limit.
+
+149
+00:08:01.767 --> 00:08:05.437
+In the run we watched, B was requested at tick three and
+
+150
+00:08:05.367 --> 00:08:08.957
+started at tick five: it waited two ticks,
+
+151
+00:08:08.887 --> 00:08:11.717
+inside A's three-tick critical section.
+
+152
+00:08:11.847 --> 00:08:15.117
+A task can be held up by at most one critical section
+
+153
+00:08:15.007 --> 00:08:18.237
+of a lower task, never by a chain of them.
+
+154
+00:08:18.733 --> 00:08:23.043
+Because every task runs to completion, and can only be interrupted by
+
+155
+00:08:22.933 --> 00:08:25.283
+a higher one, tasks nest.
+
+156
+00:08:26.013 --> 00:08:31.523
+B, started on top of A, always finishes before A carries on.
+
+157
+00:08:31.693 --> 00:08:34.163
+So all of them can share one stack,
+
+158
+00:08:34.093 --> 00:08:36.963
+each new task's frame placed on the last,
+
+159
+00:08:36.893 --> 00:08:39.683
+instead of each task reserving a stack of its own,
+
+160
+00:08:39.573 --> 00:08:41.523
+sized for its worst case.
+
+161
+00:08:42.033 --> 00:08:45.063
+Here's why no task ever waits for a lock.
+
+162
+00:08:45.633 --> 00:08:49.463
+A task can only start when its priority is above the system
+
+163
+00:08:49.473 --> 00:08:50.103
+ceiling.
+
+164
+00:08:50.433 --> 00:08:52.983
+If any resource it uses were held,
+
+165
+00:08:52.913 --> 00:08:56.103
+that resource's ceiling, and so the system ceiling,
+
+166
+00:08:56.033 --> 00:08:58.583
+would be at least the task's own priority.
+
+167
+00:08:58.993 --> 00:09:02.823
+So by the time it starts, everything it might lock is already
+
+168
+00:09:02.753 --> 00:09:03.703
+free.
+
+169
+00:09:04.033 --> 00:09:07.783
+No task waits inside a lock, so no two can wait on
+
+170
+00:09:07.793 --> 00:09:10.103
+each other: no deadlock.
+
+171
+00:09:10.033 --> 00:09:13.383
+And no two can be inside the same resource at once:
+
+172
+00:09:13.313 --> 00:09:14.583
+no data race.
+
+173
+00:09:16.500 --> 00:09:21.010
+If it's this simple, why don't other real-time operating systems do it?
+
+174
+00:09:21.140 --> 00:09:23.130
+Because they're built on threads.
+
+175
+00:09:23.220 --> 00:09:27.690
+In a threaded program, which thread touches which resource is spread through
+
+176
+00:09:27.700 --> 00:09:30.170
+code that only decides at run time,
+
+177
+00:09:30.100 --> 00:09:33.450
+and there's no known way to extract it when compiling.
+
+178
+00:09:33.500 --> 00:09:36.170
+Without it, the ceilings can't be computed,
+
+179
+00:09:36.100 --> 00:09:39.450
+and last-in, first-out locking can't be guaranteed.
+
+180
+00:09:39.700 --> 00:09:43.690
+RTIC's tasks and resources are declared up front,
+
+181
+00:09:43.660 --> 00:09:45.290
+so all of it is known.
+
+182
+00:09:47.200 --> 00:09:52.710
+Rust also has async and await, built-in support for cooperative multitasking.
+
+183
+00:09:52.800 --> 00:09:57.110
+At each await, a task pauses, and the compiler generates the code
+
+184
+00:09:57.040 --> 00:10:00.350
+that keeps the local variables it will need when it resumes.
+
+185
+00:10:00.480 --> 00:10:05.270
+Collections from Rust's standard library would allocate memory for those saved contexts
+
+186
+00:10:05.200 --> 00:10:06.070
+at run time.
+
+187
+00:10:06.400 --> 00:10:09.990
+On a small real-time system that's slow and risky,
+
+188
+00:10:09.960 --> 00:10:12.230
+since running out of memory stops the program.
+
+189
+00:10:12.560 --> 00:10:15.190
+Static allocation is the better choice.
+
+190
+00:10:15.700 --> 00:10:20.850
+From the policy's point of view, async lifts the run-to-completion requirement.
+
+191
+00:10:20.980 --> 00:10:24.250
+Each stretch of code between two awaits can be treated as a
+
+192
+00:10:24.260 --> 00:10:27.050
+task of its own, which does run to completion.
+
+193
+00:10:27.620 --> 00:10:31.890
+One rule keeps this sound: the compiler rejects any await while a
+
+194
+00:10:31.780 --> 00:10:36.250
+resource is held, because pausing inside a lock would break the last-in,
+
+195
+00:10:36.260 --> 00:10:37.450
+first-out order.
+
+196
+00:10:37.967 --> 00:10:40.517
+What async brings is convenience.
+
+197
+00:10:40.847 --> 00:10:43.637
+A common task sends a sequence of requests,
+
+198
+00:10:43.567 --> 00:10:45.197
+waiting for each result.
+
+199
+00:10:45.327 --> 00:10:48.277
+Without async, you'd split it into sub-tasks,
+
+200
+00:10:48.167 --> 00:10:51.477
+and keep a state variable to know which step comes next.
+
+201
+00:10:51.567 --> 00:10:54.597
+With async, each await is a state,
+
+202
+00:10:54.487 --> 00:10:56.837
+and the compiler builds the stepping for you.
+
+203
+00:10:57.327 --> 00:11:01.237
+Futures also combine: you can wait for either of two,
+
+204
+00:11:01.167 --> 00:11:04.837
+for all, or for any, which is how timeouts are written.
+
+205
+00:11:06.733 --> 00:11:08.483
+Now the whole model.
+
+206
+00:11:08.653 --> 00:11:13.283
+An RTIC application declares a set of resources,
+
+207
+00:11:13.213 --> 00:11:16.483
+local or shared, and a set of tasks:
+
+208
+00:11:16.533 --> 00:11:20.403
+init, idle, hardware tasks and software tasks.
+
+209
+00:11:20.893 --> 00:11:24.643
+Init runs before anything else, and returns the resources.
+
+210
+00:11:25.053 --> 00:11:28.083
+Tasks preempt each other by static priority.
+
+211
+00:11:28.493 --> 00:11:31.763
+Idle has the lowest priority, for background work,
+
+212
+00:11:31.693 --> 00:11:33.683
+or to sleep until something happens.
+
+213
+00:11:34.093 --> 00:11:38.963
+Hardware tasks are bound to interrupts; software tasks are run by async
+
+214
+00:11:38.973 --> 00:11:41.843
+executors, one for each priority level.
+
+215
+00:11:42.333 --> 00:11:47.203
+At compile time, this model is analysed under the Stack Resource Policy,
+
+216
+00:11:47.133 --> 00:11:50.323
+and code is generated with the guarantees we've seen:
+
+217
+00:11:50.253 --> 00:11:54.163
+no data races, no deadlocks, one shared stack.
+
+218
+00:11:54.333 --> 00:11:57.603
+Hardware tasks are scheduled directly by the hardware;
+
+219
+00:11:57.533 --> 00:12:01.443
+software tasks, by executors generated for this application.
+
+220
+00:12:01.533 --> 00:12:06.323
+The design keeps both the policy's rules and Rust's own soundness rules,
+
+221
+00:12:06.253 --> 00:12:08.403
+so the model is correct by construction.
+
+222
+00:12:08.653 --> 00:12:12.563
+And the generated code costs no more than code written by hand.
+
+223
+00:12:13.067 --> 00:12:17.297
+So RTIC's scheduler is the interrupt controller,
+
+224
+00:12:17.227 --> 00:12:20.897
+a lock is a register write, and the guarantees come from a
+
+225
+00:12:21.027 --> 00:12:25.137
+declaration of tasks and resources that the compiler can see whole.
+
