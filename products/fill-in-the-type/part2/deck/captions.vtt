@@ -1,0 +1,694 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.870
+You're writing a program that gathers news.
+
+2
+00:00:03.000 --> 00:00:05.470
+Some of it is articles, with a headline,
+
+3
+00:00:05.400 --> 00:00:07.070
+an author and a place.
+
+4
+00:00:07.240 --> 00:00:10.110
+Some of it is short posts, with a username.
+
+5
+00:00:10.200 --> 00:00:12.670
+They have different fields and different sizes.
+
+6
+00:00:13.000 --> 00:00:16.030
+But from every one of them you want the same thing:
+
+7
+00:00:15.960 --> 00:00:17.390
+a one-line summary.
+
+8
+00:00:17.800 --> 00:00:19.630
+How do you say that in code,
+
+9
+00:00:19.560 --> 00:00:20.430
+once?
+
+10
+00:00:20.933 --> 00:00:22.283
+Can it do that?
+
+11
+00:00:22.453 --> 00:00:27.643
+Traits: naming behaviour, asking for it, and checking it before the program
+
+12
+00:00:27.573 --> 00:00:28.443
+runs.
+
+13
+00:00:30.333 --> 00:00:33.443
+What a type can do is the set of methods you can
+
+14
+00:00:33.373 --> 00:00:34.403
+call on it.
+
+15
+00:00:34.573 --> 00:00:37.523
+If you can call the same methods on several types,
+
+16
+00:00:37.493 --> 00:00:39.123
+they share that behaviour.
+
+17
+00:00:39.293 --> 00:00:42.243
+A trait gives the shared behaviour a name:
+
+18
+00:00:42.173 --> 00:00:45.363
+it groups the method signatures that some purpose needs.
+
+19
+00:00:45.773 --> 00:00:48.403
+If you know interfaces from another language,
+
+20
+00:00:48.413 --> 00:00:50.963
+traits are similar, with some differences.
+
+21
+00:00:51.467 --> 00:00:55.617
+Here's the Summary trait, in a library crate called aggregator.
+
+22
+00:00:55.947 --> 00:00:59.617
+The word trait, then a name, then the method signatures.
+
+23
+00:00:59.867 --> 00:01:02.977
+Where the body would go there's only a semicolon:
+
+24
+00:01:02.907 --> 00:01:04.657
+each type supplies its own.
+
+25
+00:01:04.907 --> 00:01:08.097
+The compiler will make sure that any type with this trait has
+
+26
+00:01:08.027 --> 00:01:10.737
+a summarize with exactly this signature.
+
+27
+00:01:10.987 --> 00:01:13.377
+pub lets other crates use the trait.
+
+28
+00:01:13.467 --> 00:01:15.857
+And a trait can have several methods,
+
+29
+00:01:15.787 --> 00:01:17.617
+one signature to a line.
+
+30
+00:01:19.533 --> 00:01:22.243
+Now each type supplies its own body.
+
+31
+00:01:22.333 --> 00:01:25.203
+It's like an ordinary impl, with the trait's name,
+
+32
+00:01:25.133 --> 00:01:26.923
+and the word `for`, added.
+
+33
+00:01:27.053 --> 00:01:30.723
+An article's summary is headline, author, place.
+
+34
+00:01:31.053 --> 00:01:34.323
+A post's is the username, then the whole text,
+
+35
+00:01:34.253 --> 00:01:35.683
+which is short already.
+
+36
+00:01:36.167 --> 00:01:38.797
+Write the impl, but forget the method,
+
+37
+00:01:38.687 --> 00:01:42.957
+and the crate doesn't compile: not all trait items implemented,
+
+38
+00:01:42.887 --> 00:01:44.477
+missing summarize.
+
+39
+00:01:44.567 --> 00:01:47.837
+A type can't claim a trait and leave part of it out.
+
+40
+00:01:48.333 --> 00:01:50.323
+Another crate uses the library.
+
+41
+00:01:50.653 --> 00:01:53.363
+It brings in SocialPost, makes a post,
+
+42
+00:01:53.333 --> 00:01:55.203
+and calls summarize.
+
+43
+00:01:55.293 --> 00:01:58.443
+And the method can't be found, even though it's there.
+
+44
+00:01:58.573 --> 00:02:01.923
+To call a trait's methods, you need the trait in scope as
+
+45
+00:02:01.853 --> 00:02:02.803
+well as the type.
+
+46
+00:02:03.053 --> 00:02:05.523
+The compiler even tells you which `use` to add.
+
+47
+00:02:05.853 --> 00:02:08.083
+Now it's called like any other method,
+
+48
+00:02:07.973 --> 00:02:11.683
+and it prints one new post, the username and the text.
+
+49
+00:02:12.167 --> 00:02:15.277
+Other crates can implement Summary for types of their own.
+
+50
+00:02:15.607 --> 00:02:18.597
+But there's a limit on who may implement what.
+
+51
+00:02:18.807 --> 00:02:22.157
+Inside aggregator, you write three implementations.
+
+52
+00:02:22.487 --> 00:02:25.837
+Display, the trait for printing, for SocialPost.
+
+53
+00:02:26.167 --> 00:02:28.077
+Summary, for Vec<T>.
+
+54
+00:02:28.407 --> 00:02:30.317
+Display, for Vec<T>.
+
+55
+00:02:30.727 --> 00:02:31.997
+One won't compile.
+
+56
+00:02:32.327 --> 00:02:32.957
+Which?
+
+57
+00:02:36.853 --> 00:02:38.203
+The third.
+
+58
+00:02:38.093 --> 00:02:41.563
+You can implement a trait for a type only if the trait,
+
+59
+00:02:41.493 --> 00:02:45.536
+or the type, or both, belong to your own crate.
+
+60
+00:02:45.520 --> 00:02:47.203
+SocialPost is yours.
+
+61
+00:02:47.093 --> 00:02:48.816
+Summary is yours.
+
+62
+00:02:48.720 --> 00:02:52.603
+But Display and Vec both come from the standard library.
+
+63
+00:02:53.100 --> 00:02:58.170
+This is called the orphan rule: the implementation's parent isn't there.
+
+64
+00:02:58.300 --> 00:03:01.010
+It's part of a property called coherence.
+
+65
+00:03:01.100 --> 00:03:05.570
+Without it, two crates could each implement Display for Vec<T>,
+
+66
+00:03:05.500 --> 00:03:09.330
+in different ways, and your program might use both crates.
+
+67
+00:03:09.340 --> 00:03:12.130
+Then Rust wouldn't know which one to use.
+
+68
+00:03:12.060 --> 00:03:15.410
+With the rule, other people's code can't break yours,
+
+69
+00:03:15.340 --> 00:03:17.490
+and yours can't break theirs.
+
+70
+00:03:19.400 --> 00:03:22.190
+A trait can supply a body itself.
+
+71
+00:03:22.120 --> 00:03:23.550
+That's the default.
+
+72
+00:03:23.480 --> 00:03:26.270
+A type that's happy with it writes an empty block,
+
+73
+00:03:26.160 --> 00:03:28.990
+and its summary is, read more.
+
+74
+00:03:29.040 --> 00:03:31.390
+SocialPost already has its own version,
+
+75
+00:03:31.280 --> 00:03:33.390
+and it needs no change at all:
+
+76
+00:03:33.320 --> 00:03:37.550
+overriding a default is written exactly like implementing a method that has
+
+77
+00:03:37.520 --> 00:03:38.110
+none.
+
+78
+00:03:38.600 --> 00:03:41.950
+A default can call other methods in the same trait,
+
+79
+00:03:41.880 --> 00:03:43.470
+even ones with no default.
+
+80
+00:03:44.040 --> 00:03:47.870
+SocialPost implements one method, summarize_author,
+
+81
+00:03:47.800 --> 00:03:50.350
+which returns an at sign and the username.
+
+82
+00:03:50.680 --> 00:03:52.590
+It doesn't implement summarize.
+
+83
+00:03:53.000 --> 00:03:55.470
+So what does post.summarize() give?
+
+84
+00:03:59.367 --> 00:04:02.317
+Read more from @horse_ebooks.
+
+85
+00:04:02.207 --> 00:04:06.077
+The default runs, and asks your method for the author.
+
+86
+00:04:05.967 --> 00:04:09.677
+The trait gives you a lot, and you write one small part.
+
+87
+00:04:10.167 --> 00:04:13.917
+One thing you can't do: from inside an override,
+
+88
+00:04:13.887 --> 00:04:15.877
+call the default you've replaced.
+
+89
+00:04:15.927 --> 00:04:17.357
+There's no syntax for it.
+
+90
+00:04:17.687 --> 00:04:21.357
+Call self.summarize() in there, and you've called yourself.
+
+91
+00:04:21.447 --> 00:04:25.837
+Rust even warns you: function cannot return without recursing.
+
+92
+00:04:27.733 --> 00:04:29.443
+Now the useful part.
+
+93
+00:04:29.573 --> 00:04:33.083
+A function can ask for a trait instead of a type.
+
+94
+00:04:33.013 --> 00:04:36.283
+`item` can be any type that implements Summary.
+
+95
+00:04:36.413 --> 00:04:39.483
+Inside, you can call the methods that trait has.
+
+96
+00:04:39.573 --> 00:04:42.523
+An article works, and so does a post.
+
+97
+00:04:42.453 --> 00:04:45.643
+A String doesn't: it doesn't implement Summary,
+
+98
+00:04:45.573 --> 00:04:47.323
+so the call won't compile.
+
+99
+00:04:47.833 --> 00:04:51.343
+Writing impl Summary in a parameter is short for this.
+
+100
+00:04:51.833 --> 00:04:54.503
+T is a type the caller fills in.
+
+101
+00:04:54.633 --> 00:04:58.143
+The colon and the trait after it are the trait bound:
+
+102
+00:04:58.193 --> 00:05:02.143
+whatever T turns out to be, it must implement Summary.
+
+103
+00:05:02.313 --> 00:05:03.983
+The two forms mean the same.
+
+104
+00:05:04.233 --> 00:05:06.423
+The short one is easier to read.
+
+105
+00:05:06.473 --> 00:05:08.383
+The long one can say more.
+
+106
+00:05:08.867 --> 00:05:10.937
+What it can say is this.
+
+107
+00:05:11.107 --> 00:05:14.617
+Two parameters, each &impl Summary,
+
+108
+00:05:14.547 --> 00:05:18.257
+can be two different types, as long as both implement it.
+
+109
+00:05:18.387 --> 00:05:21.017
+With one T, both use the same T.
+
+110
+00:05:21.427 --> 00:05:23.817
+You pass an article and a post.
+
+111
+00:05:23.747 --> 00:05:25.177
+Both implement Summary.
+
+112
+00:05:25.507 --> 00:05:26.617
+Does it compile?
+
+113
+00:05:30.496 --> 00:05:31.526
+No.
+
+114
+00:05:31.456 --> 00:05:34.206
+The article makes T a NewsArticle,
+
+115
+00:05:34.096 --> 00:05:37.166
+so the second argument has to be one too.
+
+116
+00:05:37.056 --> 00:05:39.606
+Expected a reference to a NewsArticle,
+
+117
+00:05:39.536 --> 00:05:42.206
+found a reference to a SocialPost.
+
+118
+00:05:42.096 --> 00:05:45.166
+Use this form when you want to force the two to match,
+
+119
+00:05:45.056 --> 00:05:47.766
+and impl Summary twice when you don't.
+
+120
+00:05:48.267 --> 00:05:50.897
+Ask for more than one trait with a plus.
+
+121
+00:05:51.147 --> 00:05:54.977
+Or, in the long form, with the same plus after the colon.
+
+122
+00:05:55.467 --> 00:05:59.937
+Now the body can call summarize, and it can also print `item` with
+
+123
+00:05:59.840 --> 00:06:03.377
+a pair of braces, because that's what Display is for.
+
+124
+00:06:03.867 --> 00:06:07.537
+Several parameters with several bounds crowd the signature.
+
+125
+00:06:07.947 --> 00:06:11.257
+The bounds can move below it, into a where clause.
+
+126
+00:06:11.307 --> 00:06:12.097
+Same meaning.
+
+127
+00:06:12.507 --> 00:06:16.897
+But the name, the parameters and the return type are together again,
+
+128
+00:06:16.827 --> 00:06:18.097
+where you can read them.
+
+129
+00:06:20.000 --> 00:06:22.630
+impl trait works for the return type too.
+
+130
+00:06:22.960 --> 00:06:25.110
+The body returns a SocialPost.
+
+131
+00:06:25.360 --> 00:06:29.510
+The signature says only: something that implements Summary.
+
+132
+00:06:29.600 --> 00:06:33.910
+The caller can call summarize, and nothing that belongs only to a
+
+133
+00:06:33.840 --> 00:06:34.790
+SocialPost.
+
+134
+00:06:35.120 --> 00:06:37.830
+Ask it for username, and there's no such field.
+
+135
+00:06:38.160 --> 00:06:40.870
+It's handy when the real type is long to write,
+
+136
+00:06:40.800 --> 00:06:42.950
+or when you'd rather not promise it.
+
+137
+00:06:43.467 --> 00:06:45.017
+There's one limit.
+
+138
+00:06:45.147 --> 00:06:49.297
+Behind impl Summary there must be one single type.
+
+139
+00:06:49.187 --> 00:06:52.657
+A function that returns an article in one branch and a post
+
+140
+00:06:52.547 --> 00:06:56.737
+in the other doesn't compile, though both implement the trait:
+
+141
+00:06:56.667 --> 00:07:00.017
+if and else have incompatible types.
+
+142
+00:06:59.907 --> 00:07:02.337
+The caller needn't know which type it is.
+
+143
+00:07:02.227 --> 00:07:03.857
+The compiler has to.
+
+144
+00:07:05.767 --> 00:07:09.597
+A bound on an impl block decides which types get its methods.
+
+145
+00:07:09.927 --> 00:07:11.517
+Every Pair has `new`.
+
+146
+00:07:11.847 --> 00:07:14.397
+Self there is just the type of the block,
+
+147
+00:07:14.327 --> 00:07:15.277
+Pair<T>.
+
+148
+00:07:15.527 --> 00:07:18.957
+But only a Pair whose type can be compared and printed has
+
+149
+00:07:18.887 --> 00:07:20.077
+cmp_display.
+
+150
+00:07:20.567 --> 00:07:24.717
+For three and eight: the largest member is y, 8.
+
+151
+00:07:25.047 --> 00:07:27.757
+For a pair of photos, which can do neither,
+
+152
+00:07:27.687 --> 00:07:29.117
+the method isn't there.
+
+153
+00:07:29.600 --> 00:07:33.030
+You can also implement a trait for every type that has another
+
+154
+00:07:32.960 --> 00:07:33.510
+trait.
+
+155
+00:07:33.840 --> 00:07:35.990
+The standard library does it all the time.
+
+156
+00:07:36.320 --> 00:07:37.670
+Roughly, like this.
+
+157
+00:07:38.080 --> 00:07:40.870
+Any type with Display gets to_string,
+
+158
+00:07:40.880 --> 00:07:41.830
+without writing it.
+
+159
+00:07:42.080 --> 00:07:43.990
+That's a blanket implementation.
+
+160
+00:07:44.240 --> 00:07:47.750
+It's why 3.to_string() gives you the text "3".
+
+161
+00:07:48.080 --> 00:07:53.670
+In the documentation, look for a trait's blanket implementations under Implementors.
+
+162
+00:07:54.167 --> 00:07:57.917
+In some languages, you find out that a value can't do something
+
+163
+00:07:57.847 --> 00:08:00.957
+when you call the method, while the program runs.
+
+164
+00:08:00.887 --> 00:08:03.437
+Rust finds out when you compile.
+
+165
+00:08:03.367 --> 00:08:06.797
+You have to fix it before the program can run at all.
+
+166
+00:08:06.727 --> 00:08:09.997
+And since it's already been checked, there's nothing to check again at
+
+167
+00:08:09.927 --> 00:08:13.997
+run time, so you get the flexibility without paying for it.
+
+168
+00:08:15.900 --> 00:08:18.930
+A trait names something a type can do.
+
+169
+00:08:18.860 --> 00:08:21.930
+Types implement it, or keep its defaults.
+
+170
+00:08:22.060 --> 00:08:25.650
+Functions ask for it, and don't care who answers.
+
+171
+00:08:25.540 --> 00:08:29.890
+And the compiler checks every promise before your program runs.
+
+172
+00:08:29.780 --> 00:08:31.330
+Don't ask what it is.
+
+173
+00:08:31.340 --> 00:08:32.850
+Ask what it can do.
+

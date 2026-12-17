@@ -1,0 +1,413 @@
+{
+ "id": "S0702",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "4679607319e51296",
+ "duration": 33.04,
+ "cues": {
+  "in": 0,
+  "outl": 3.6,
+  "r1": 6.8,
+  "r2": 11.84,
+  "r3": 17.44,
+  "rs": 22.48,
+  "none": 25.68,
+  "ask": 31.12
+ },
+ "gaps": [],
+ "text": "Lifetimes on parameters are called input lifetimes. On the return value, output lifetimes. Rule one: every parameter that's a reference gets its own lifetime. Rule two: if there's exactly one input lifetime, it goes to every output. Rule three: if one of the inputs is ref self, or ref mute self, the lifetime of self goes to every output. If some output still has no lifetime after all three, the compiler doesn't guess. It stops, and asks you.",
+ "script": "Lifetimes on parameters are called input lifetimes. On the return value, output lifetimes. Rule one: every parameter that's a reference gets its own lifetime. Rule two: if there's exactly one input lifetime, it goes to every output. Rule three: if one of the inputs is ref self, or ref mute self, the lifetime of self goes to every output. If some output still has no lifetime after all three, the compiler doesn't guess. It stops, and asks you.",
+ "words": [
+  {
+   "w": "Lifetimes",
+   "s": 0,
+   "e": 0.573
+  },
+  {
+   "w": "on",
+   "s": 0.64,
+   "e": 0.76
+  },
+  {
+   "w": "parameters",
+   "s": 0.8,
+   "e": 1.44
+  },
+  {
+   "w": "are",
+   "s": 1.52,
+   "e": 1.6
+  },
+  {
+   "w": "called",
+   "s": 1.72,
+   "e": 1.84
+  },
+  {
+   "w": "input",
+   "s": 2.08,
+   "e": 2.48
+  },
+  {
+   "w": "lifetimes.",
+   "s": 2.56,
+   "e": 3.4
+  },
+  {
+   "w": "On",
+   "s": 3.6,
+   "e": 3.68
+  },
+  {
+   "w": "the",
+   "s": 3.76,
+   "e": 3.893
+  },
+  {
+   "w": "return",
+   "s": 4.027,
+   "e": 4.16
+  },
+  {
+   "w": "value,",
+   "s": 4.24,
+   "e": 4.8
+  },
+  {
+   "w": "output",
+   "s": 4.96,
+   "e": 5.36
+  },
+  {
+   "w": "lifetimes.",
+   "s": 5.44,
+   "e": 6.44
+  },
+  {
+   "w": "Rule",
+   "s": 6.8,
+   "e": 7.04
+  },
+  {
+   "w": "one:",
+   "s": 7.2,
+   "e": 7.8
+  },
+  {
+   "w": "every",
+   "s": 8.08,
+   "e": 8.24
+  },
+  {
+   "w": "parameter",
+   "s": 8.32,
+   "e": 8.8
+  },
+  {
+   "w": "that's",
+   "s": 8.88,
+   "e": 9.08
+  },
+  {
+   "w": "a",
+   "s": 9.12,
+   "e": 9.16
+  },
+  {
+   "w": "reference",
+   "s": 9.2,
+   "e": 9.76
+  },
+  {
+   "w": "gets",
+   "s": 9.92,
+   "e": 10.08
+  },
+  {
+   "w": "its",
+   "s": 10.2,
+   "e": 10.32
+  },
+  {
+   "w": "own",
+   "s": 10.4,
+   "e": 10.56
+  },
+  {
+   "w": "lifetime.",
+   "s": 10.64,
+   "e": 11.28
+  },
+  {
+   "w": "Rule",
+   "s": 11.84,
+   "e": 12
+  },
+  {
+   "w": "two:",
+   "s": 12.16,
+   "e": 12.72
+  },
+  {
+   "w": "if",
+   "s": 12.96,
+   "e": 13.04
+  },
+  {
+   "w": "there's",
+   "s": 13.12,
+   "e": 13.28
+  },
+  {
+   "w": "exactly",
+   "s": 13.36,
+   "e": 13.76
+  },
+  {
+   "w": "one",
+   "s": 13.92,
+   "e": 14.08
+  },
+  {
+   "w": "input",
+   "s": 14.24,
+   "e": 14.56
+  },
+  {
+   "w": "lifetime,",
+   "s": 14.64,
+   "e": 15.36
+  },
+  {
+   "w": "it",
+   "s": 15.44,
+   "e": 15.52
+  },
+  {
+   "w": "goes",
+   "s": 15.6,
+   "e": 15.76
+  },
+  {
+   "w": "to",
+   "s": 15.84,
+   "e": 16
+  },
+  {
+   "w": "every",
+   "s": 16.08,
+   "e": 16.32
+  },
+  {
+   "w": "output.",
+   "s": 16.4,
+   "e": 17.16
+  },
+  {
+   "w": "Rule",
+   "s": 17.44,
+   "e": 17.68
+  },
+  {
+   "w": "three:",
+   "s": 17.84,
+   "e": 18.64
+  },
+  {
+   "w": "if",
+   "s": 18.72,
+   "e": 18.88
+  },
+  {
+   "w": "one",
+   "s": 18.96,
+   "e": 19.04
+  },
+  {
+   "w": "of",
+   "s": 19.08,
+   "e": 19.12
+  },
+  {
+   "w": "the",
+   "s": 19.2,
+   "e": 19.24
+  },
+  {
+   "w": "inputs",
+   "s": 19.28,
+   "e": 19.76
+  },
+  {
+   "w": "is",
+   "s": 19.84,
+   "e": 19.92
+  },
+  {
+   "w": "ref",
+   "s": 20,
+   "e": 20.24
+  },
+  {
+   "w": "self,",
+   "s": 20.32,
+   "e": 20.8
+  },
+  {
+   "w": "or",
+   "s": 20.88,
+   "e": 20.96
+  },
+  {
+   "w": "ref",
+   "s": 21.12,
+   "e": 21.36
+  },
+  {
+   "w": "mute",
+   "s": 21.44,
+   "e": 21.68
+  },
+  {
+   "w": "self,",
+   "s": 21.76,
+   "e": 22.4
+  },
+  {
+   "w": "the",
+   "s": 22.48,
+   "e": 22.52
+  },
+  {
+   "w": "lifetime",
+   "s": 22.56,
+   "e": 23.04
+  },
+  {
+   "w": "of",
+   "s": 23.08,
+   "e": 23.12
+  },
+  {
+   "w": "self",
+   "s": 23.28,
+   "e": 23.68
+  },
+  {
+   "w": "goes",
+   "s": 23.84,
+   "e": 24
+  },
+  {
+   "w": "to",
+   "s": 24.08,
+   "e": 24.24
+  },
+  {
+   "w": "every",
+   "s": 24.32,
+   "e": 24.56
+  },
+  {
+   "w": "output.",
+   "s": 24.64,
+   "e": 25.36
+  },
+  {
+   "w": "If",
+   "s": 25.68,
+   "e": 25.84
+  },
+  {
+   "w": "some",
+   "s": 25.92,
+   "e": 26
+  },
+  {
+   "w": "output",
+   "s": 26.08,
+   "e": 26.4
+  },
+  {
+   "w": "still",
+   "s": 26.48,
+   "e": 26.72
+  },
+  {
+   "w": "has",
+   "s": 26.8,
+   "e": 27.04
+  },
+  {
+   "w": "no",
+   "s": 27.12,
+   "e": 27.2
+  },
+  {
+   "w": "lifetime",
+   "s": 27.28,
+   "e": 27.84
+  },
+  {
+   "w": "after",
+   "s": 28,
+   "e": 28.16
+  },
+  {
+   "w": "all",
+   "s": 28.28,
+   "e": 28.4
+  },
+  {
+   "w": "three,",
+   "s": 28.56,
+   "e": 29.12
+  },
+  {
+   "w": "the",
+   "s": 29.2,
+   "e": 29.24
+  },
+  {
+   "w": "compiler",
+   "s": 29.28,
+   "e": 29.84
+  },
+  {
+   "w": "doesn't",
+   "s": 29.92,
+   "e": 30.24
+  },
+  {
+   "w": "guess.",
+   "s": 30.32,
+   "e": 31.04
+  },
+  {
+   "w": "It",
+   "s": 31.12,
+   "e": 31.2
+  },
+  {
+   "w": "stops,",
+   "s": 31.28,
+   "e": 31.92
+  },
+  {
+   "w": "and",
+   "s": 32,
+   "e": 32.08
+  },
+  {
+   "w": "asks",
+   "s": 32.28,
+   "e": 32.48
+  },
+  {
+   "w": "you.",
+   "s": 32.56,
+   "e": 33.04
+  }
+ ]
+}

@@ -1,0 +1,682 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.070
+Here are two functions.
+
+2
+00:00:02.200 --> 00:00:05.310
+One finds the largest number in a list of integers.
+
+3
+00:00:05.640 --> 00:00:09.070
+The other finds the largest character in a list of characters.
+
+4
+00:00:09.560 --> 00:00:11.790
+Line for line, the bodies are the same.
+
+5
+00:00:11.960 --> 00:00:13.310
+Only the types differ.
+
+6
+00:00:13.800 --> 00:00:16.190
+Surely you shouldn't have to write it twice.
+
+7
+00:00:16.700 --> 00:00:17.810
+Fill in the type.
+
+8
+00:00:18.140 --> 00:00:22.450
+Generic functions, structs, enums and methods in Rust,
+
+9
+00:00:22.420 --> 00:00:23.890
+and what they cost.
+
+10
+00:00:25.800 --> 00:00:27.550
+Start without generics.
+
+11
+00:00:28.040 --> 00:00:31.430
+This program finds the largest number in a list.
+
+12
+00:00:31.640 --> 00:00:34.790
+Largest starts as a reference to the first number.
+
+13
+00:00:34.920 --> 00:00:36.670
+Then it goes through the list.
+
+14
+00:00:37.000 --> 00:00:40.190
+If a number is greater, it points at that one instead.
+
+15
+00:00:40.520 --> 00:00:42.670
+If it isn't, it leaves things alone.
+
+16
+00:00:43.160 --> 00:00:44.670
+A hundred is greater.
+
+17
+00:00:45.000 --> 00:00:46.510
+Sixty-five isn't.
+
+18
+00:00:46.840 --> 00:00:50.110
+At the end, largest refers to one hundred.
+
+19
+00:00:50.600 --> 00:00:52.470
+Now there are two lists.
+
+20
+00:00:52.520 --> 00:00:55.030
+You could copy the code and change the numbers.
+
+21
+00:00:55.080 --> 00:00:58.910
+It works: it prints one hundred, then six thousand.
+
+22
+00:00:58.840 --> 00:01:02.190
+But copying is tedious and easy to get wrong.
+
+23
+00:01:02.080 --> 00:01:03.950
+And when you want to change the logic,
+
+24
+00:01:03.880 --> 00:01:06.750
+you have to remember every place you pasted it.
+
+25
+00:01:06.680 --> 00:01:08.270
+Every single one.
+
+26
+00:01:08.767 --> 00:01:10.517
+The cure is a function.
+
+27
+00:01:10.767 --> 00:01:12.437
+It takes three steps.
+
+28
+00:01:12.607 --> 00:01:14.277
+Find the duplicated code.
+
+29
+00:01:14.607 --> 00:01:17.797
+Move it into a function body, and put what goes in and
+
+30
+00:01:17.727 --> 00:01:19.557
+what comes out in the signature.
+
+31
+00:01:20.047 --> 00:01:22.597
+Then replace each copy with a call.
+
+32
+00:01:22.767 --> 00:01:27.317
+Here, list stands for any slice of i32 values.
+
+33
+00:01:27.247 --> 00:01:30.197
+The body no longer knows which list it has.
+
+34
+00:01:32.100 --> 00:01:33.930
+Back to the two functions.
+
+35
+00:01:34.100 --> 00:01:38.050
+largest_i32 takes a slice of i32.
+
+36
+00:01:38.180 --> 00:01:40.730
+largest_char takes a slice of char.
+
+37
+00:01:41.140 --> 00:01:43.690
+This time it isn't the values that vary,
+
+38
+00:01:43.620 --> 00:01:44.650
+it's the types.
+
+39
+00:01:45.060 --> 00:01:48.650
+The same three steps still work: find the duplicate,
+
+40
+00:01:48.780 --> 00:01:51.850
+extract it, and make what varies a parameter.
+
+41
+00:01:52.367 --> 00:01:56.357
+A value parameter needs a name, and so does a type parameter.
+
+42
+00:01:56.687 --> 00:01:57.997
+Any name will do.
+
+43
+00:01:58.127 --> 00:02:01.397
+By convention it's short, and starts with a capital,
+
+44
+00:02:01.327 --> 00:02:04.277
+and nearly everyone picks T, for type.
+
+45
+00:02:04.447 --> 00:02:07.397
+You have to declare a name before you use it.
+
+46
+00:02:07.327 --> 00:02:10.197
+A type parameter is declared in angle brackets,
+
+47
+00:02:10.207 --> 00:02:13.317
+between the function's name and its parameter list.
+
+48
+00:02:13.247 --> 00:02:18.357
+Read it aloud: the function largest is generic over some type T.
+
+49
+00:02:18.447 --> 00:02:21.157
+It takes a slice of values of type T,
+
+50
+00:02:21.087 --> 00:02:24.277
+and returns a reference to a value of that same type.
+
+51
+00:02:24.767 --> 00:02:26.517
+But it doesn't compile.
+
+52
+00:02:26.607 --> 00:02:29.357
+The compiler stops at the > sign.
+
+53
+00:02:29.487 --> 00:02:31.557
+T could be any type at all,
+
+54
+00:02:31.447 --> 00:02:33.477
+and the body uses >.
+
+55
+00:02:33.567 --> 00:02:35.837
+Not every type can be put in order.
+
+56
+00:02:35.967 --> 00:02:40.277
+Rust checks the function once, for every type T could ever be,
+
+57
+00:02:40.207 --> 00:02:42.997
+and for some of them this line makes no sense.
+
+58
+00:02:43.500 --> 00:02:46.290
+The compiler's own help has the answer:
+
+59
+00:02:46.220 --> 00:02:48.690
+restrict T with PartialOrd.
+
+60
+00:02:49.020 --> 00:02:52.330
+That's a trait, a name for something a type can do.
+
+61
+00:02:52.460 --> 00:02:55.410
+This one means its values can be put in order.
+
+62
+00:02:55.580 --> 00:02:58.210
+Now T is any type that can be ordered.
+
+63
+00:02:58.460 --> 00:03:01.090
+i32 can, and so can char,
+
+64
+00:03:01.060 --> 00:03:03.050
+because the standard library says so.
+
+65
+00:03:03.180 --> 00:03:06.050
+One function prints one hundred, and then y.
+
+66
+00:03:06.300 --> 00:03:08.690
+And if you pass a type that can't be ordered,
+
+67
+00:03:08.580 --> 00:03:11.650
+the error is at your call, not inside the function.
+
+68
+00:03:11.980 --> 00:03:16.130
+Barrel has no order, so Rust says it can't compare Barrel with
+
+69
+00:03:16.140 --> 00:03:16.850
+Barrel.
+
+70
+00:03:18.767 --> 00:03:21.277
+Structs take type parameters too.
+
+71
+00:03:21.407 --> 00:03:25.157
+The same two moves: declare T after the name,
+
+72
+00:03:25.127 --> 00:03:27.157
+then use it where a type would go.
+
+73
+00:03:27.327 --> 00:03:31.397
+One definition gives a point of integers and a point of floats.
+
+74
+00:03:31.327 --> 00:03:35.237
+There's one T here, so x and y have the same type,
+
+75
+00:03:35.167 --> 00:03:36.357
+whatever it is.
+
+76
+00:03:36.867 --> 00:03:39.097
+What if the two values differ?
+
+77
+00:03:39.267 --> 00:03:43.257
+Here's a point with x five and y four point zero.
+
+78
+00:03:43.147 --> 00:03:46.457
+There's one T, and both fields have that type.
+
+79
+00:03:46.387 --> 00:03:47.817
+Does this compile?
+
+80
+00:03:51.705 --> 00:03:52.735
+No.
+
+81
+00:03:52.665 --> 00:03:56.095
+The five goes in first, and from then on T is an
+
+82
+00:03:56.425 --> 00:03:57.095
+integer.
+
+83
+00:03:56.985 --> 00:03:59.135
+So y has to be one too,
+
+84
+00:03:59.065 --> 00:04:01.255
+and four point zero isn't.
+
+85
+00:04:01.145 --> 00:04:04.735
+Expected integer, found floating-point number.
+
+86
+00:04:05.233 --> 00:04:07.543
+If the fields should be free to differ,
+
+87
+00:04:07.473 --> 00:04:09.223
+use two type parameters.
+
+88
+00:04:09.553 --> 00:04:13.383
+Now all three work: two integers, two floats,
+
+89
+00:04:13.313 --> 00:04:14.583
+or one of each.
+
+90
+00:04:14.753 --> 00:04:17.703
+Nothing says T and U must be different,
+
+91
+00:04:17.633 --> 00:04:19.263
+only that they may be.
+
+92
+00:04:19.393 --> 00:04:21.223
+You can have as many as you like,
+
+93
+00:04:21.153 --> 00:04:24.183
+but after a few the code gets hard to read.
+
+94
+00:04:24.113 --> 00:04:25.543
+If you need a lot of them,
+
+95
+00:04:25.473 --> 00:04:28.743
+that's often a sign to break the code into smaller pieces.
+
+96
+00:04:30.633 --> 00:04:33.743
+You've used a generic enum already: Option.
+
+97
+00:04:34.153 --> 00:04:36.903
+Some holds one value of type T.
+
+98
+00:04:37.033 --> 00:04:38.703
+None holds nothing.
+
+99
+00:04:38.873 --> 00:04:42.543
+There may be a value here: that's an idea that doesn't depend
+
+100
+00:04:42.473 --> 00:04:45.183
+on what the value is, so it's written once,
+
+101
+00:04:45.113 --> 00:04:46.223
+for every type.
+
+102
+00:04:46.733 --> 00:04:48.243
+Result has two.
+
+103
+00:04:48.733 --> 00:04:51.683
+T is the type of the value if it worked,
+
+104
+00:04:51.613 --> 00:04:54.403
+and E is the type of the error if it didn't.
+
+105
+00:04:54.813 --> 00:04:57.763
+Open a file, and T is File,
+
+106
+00:04:57.693 --> 00:04:59.763
+and E is io::Error.
+
+107
+00:05:00.173 --> 00:05:03.523
+So when you see several structs or enums that differ only in
+
+108
+00:05:03.413 --> 00:05:07.203
+the types they hold, that's the same duplication again,
+
+109
+00:05:07.133 --> 00:05:08.483
+and the same cure.
+
+110
+00:05:10.400 --> 00:05:13.030
+Methods work on generic types too.
+
+111
+00:05:13.200 --> 00:05:15.390
+Look at the T after impl.
+
+112
+00:05:15.520 --> 00:05:18.950
+It declares the name, so that the T in Point<T>
+
+113
+00:05:19.200 --> 00:05:22.710
+is understood as a type parameter, and not as some real type
+
+114
+00:05:22.640 --> 00:05:23.750
+called T.
+
+115
+00:05:23.920 --> 00:05:25.910
+Leave it out, and the compiler says:
+
+116
+00:05:26.160 --> 00:05:28.830
+cannot find type T in this scope.
+
+117
+00:05:28.960 --> 00:05:31.510
+With it, every point has this method,
+
+118
+00:05:31.560 --> 00:05:32.710
+whatever its type.
+
+119
+00:05:33.200 --> 00:05:36.310
+You can also write a method for one concrete type.
+
+120
+00:05:36.640 --> 00:05:41.190
+Nothing is declared after impl, because f32 is a real type.
+
+121
+00:05:41.520 --> 00:05:44.150
+It measures the distance from zero, zero,
+
+122
+00:05:44.040 --> 00:05:46.630
+and it needs powi and sqrt,
+
+123
+00:05:46.600 --> 00:05:48.870
+which floats have and integers don't.
+
+124
+00:05:49.280 --> 00:05:51.590
+The point three, four is five away.
+
+125
+00:05:51.920 --> 00:05:54.950
+A point of integers simply doesn't have this method.
+
+126
+00:05:55.467 --> 00:05:58.097
+A method can have type parameters of its own.
+
+127
+00:05:58.587 --> 00:06:01.457
+X1 and Y1 belong to the struct,
+
+128
+00:06:01.387 --> 00:06:03.497
+so they're declared after impl.
+
+129
+00:06:03.707 --> 00:06:06.977
+X2 and Y2 matter only to this method,
+
+130
+00:06:06.907 --> 00:06:09.177
+so they're declared after its name.
+
+131
+00:06:09.467 --> 00:06:12.817
+Here p1 is five and ten point four,
+
+132
+00:06:12.707 --> 00:06:16.177
+and p2 is the text "Hello" and the character 'c'.
+
+133
+00:06:16.907 --> 00:06:20.017
+What is p1.mixup(p2),
+
+134
+00:06:19.947 --> 00:06:21.537
+and what type does it have?
+
+135
+00:06:25.429 --> 00:06:28.459
+X comes from p1, so it's five,
+
+136
+00:06:28.349 --> 00:06:29.819
+an integer.
+
+137
+00:06:29.829 --> 00:06:33.579
+Y comes from p2, so it's the character 'c'.
+
+138
+00:06:33.509 --> 00:06:38.059
+It prints both, and the type is Point<i32, char>.
+
+139
+00:06:39.967 --> 00:06:42.677
+So does all this slow your program down?
+
+140
+00:06:43.007 --> 00:06:43.477
+No.
+
+141
+00:06:43.807 --> 00:06:47.917
+Rust turns generic code into specific code when it compiles.
+
+142
+00:06:48.047 --> 00:06:50.437
+The word for it is monomorphization.
+
+143
+00:06:50.687 --> 00:06:52.757
+It's the reverse of what we did:
+
+144
+00:06:52.687 --> 00:06:55.637
+it looks at every place the generic code is used,
+
+145
+00:06:55.567 --> 00:06:58.397
+and writes out a version for each concrete type.
+
+146
+00:06:58.527 --> 00:07:01.637
+With Some(5), and Some(5.0),
+
+147
+00:07:01.567 --> 00:07:06.157
+it finds two kinds of Option, i32 and f64.
+
+148
+00:07:06.287 --> 00:07:08.277
+You can think of the result like this.
+
+149
+00:07:08.367 --> 00:07:10.837
+The real names are the compiler's own.
+
+150
+00:07:11.333 --> 00:07:14.363
+Back to largest, with the PartialOrd bound.
+
+151
+00:07:14.773 --> 00:07:19.163
+The program calls it three times: two lists of i32,
+
+152
+00:07:19.093 --> 00:07:20.523
+and one list of char.
+
+153
+00:07:21.013 --> 00:07:24.283
+How many versions of largest does the compiler write?
+
+154
+00:07:28.156 --> 00:07:29.186
+Two.
+
+155
+00:07:29.116 --> 00:07:32.466
+One for i32, and one for char.
+
+156
+00:07:32.396 --> 00:07:35.906
+The first two calls share one, because it's written once for each
+
+157
+00:07:35.836 --> 00:07:38.666
+type, not once for each call.
+
+158
+00:07:38.556 --> 00:07:42.786
+Look inside the compiled program, and there are exactly two.
+
+159
+00:07:43.300 --> 00:07:47.130
+When the program runs, there's no generic code left in it,
+
+160
+00:07:47.060 --> 00:07:49.330
+and nothing to look up or decide.
+
+161
+00:07:49.460 --> 00:07:52.650
+It runs as if you'd written each version by hand.
+
+162
+00:07:54.533 --> 00:07:57.883
+Two functions with one body are duplicated code.
+
+163
+00:07:58.213 --> 00:08:01.883
+Declare a type parameter, use it, and say what it must be
+
+164
+00:08:01.813 --> 00:08:02.683
+able to do.
+
+165
+00:08:03.093 --> 00:08:06.403
+Structs, enums and methods work the same way.
+
+166
+00:08:06.533 --> 00:08:09.323
+Then the compiler writes a version for each type,
+
+167
+00:08:09.253 --> 00:08:12.043
+so you don't have to, and it costs you nothing when the
+
+168
+00:08:11.973 --> 00:08:13.283
+program runs.
+
+169
+00:08:13.413 --> 00:08:15.203
+Write it once with a T.
+
+170
+00:08:15.253 --> 00:08:17.323
+The compiler fills in the type.
+

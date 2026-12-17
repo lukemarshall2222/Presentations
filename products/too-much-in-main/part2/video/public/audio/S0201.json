@@ -1,0 +1,388 @@
+{
+ "id": "S0201",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "0743903c36dd01a8",
+ "duration": 32.434,
+ "cues": {
+  "sig": 0,
+  "err": 4.88,
+  "borrowed": 8.72,
+  "which": 11.52,
+  "q": 13.92,
+  "ans": 25.234,
+  "pieces": 28.074,
+  "nothing": 30.114
+ },
+ "gaps": [
+  {
+   "at": 21.238,
+   "d": 3.997
+  }
+ ],
+ "text": "Look at the signature. If you leave out its lifetimes, the compiler stops with missing lifetime specifier. The return type contains borrowed strings, and the signature doesn't say which argument they're borrowed from. So: search takes a query and contents, and returns some lines. Which of the two do the results borrow from? Contents. The lines we return are pieces of the text we searched. Nothing in them points into the query.",
+ "script": "Look at the signature. If you leave out its lifetimes, the compiler stops with missing lifetime specifier. The return type contains borrowed strings, and the signature doesn't say which argument they're borrowed from. So: search takes a query and contents, and returns some lines. Which of the two do the results borrow from? Contents. The lines we return are pieces of the text we searched. Nothing in them points into the query.",
+ "words": [
+  {
+   "w": "Look",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "at",
+   "s": 0.28,
+   "e": 0.32
+  },
+  {
+   "w": "the",
+   "s": 0.36,
+   "e": 0.4
+  },
+  {
+   "w": "signature.",
+   "s": 0.48,
+   "e": 1.32
+  },
+  {
+   "w": "If",
+   "s": 1.6,
+   "e": 1.68
+  },
+  {
+   "w": "you",
+   "s": 1.76,
+   "e": 1.84
+  },
+  {
+   "w": "leave",
+   "s": 1.92,
+   "e": 2
+  },
+  {
+   "w": "out",
+   "s": 2.08,
+   "e": 2.16
+  },
+  {
+   "w": "its",
+   "s": 2.28,
+   "e": 2.4
+  },
+  {
+   "w": "lifetimes,",
+   "s": 2.48,
+   "e": 3.36
+  },
+  {
+   "w": "the",
+   "s": 3.4,
+   "e": 3.44
+  },
+  {
+   "w": "compiler",
+   "s": 3.52,
+   "e": 4
+  },
+  {
+   "w": "stops",
+   "s": 4.2,
+   "e": 4.4
+  },
+  {
+   "w": "with",
+   "s": 4.52,
+   "e": 4.64
+  },
+  {
+   "w": "missing",
+   "s": 4.88,
+   "e": 5.2
+  },
+  {
+   "w": "lifetime",
+   "s": 5.36,
+   "e": 5.84
+  },
+  {
+   "w": "specifier.",
+   "s": 5.92,
+   "e": 6.96
+  },
+  {
+   "w": "The",
+   "s": 7.28,
+   "e": 7.36
+  },
+  {
+   "w": "return",
+   "s": 7.56,
+   "e": 7.76
+  },
+  {
+   "w": "type",
+   "s": 7.84,
+   "e": 8.08
+  },
+  {
+   "w": "contains",
+   "s": 8.16,
+   "e": 8.56
+  },
+  {
+   "w": "borrowed",
+   "s": 8.72,
+   "e": 9.12
+  },
+  {
+   "w": "strings,",
+   "s": 9.2,
+   "e": 10
+  },
+  {
+   "w": "and",
+   "s": 10.08,
+   "e": 10.16
+  },
+  {
+   "w": "the",
+   "s": 10.2,
+   "e": 10.24
+  },
+  {
+   "w": "signature",
+   "s": 10.32,
+   "e": 10.8
+  },
+  {
+   "w": "doesn't",
+   "s": 10.88,
+   "e": 11.2
+  },
+  {
+   "w": "say",
+   "s": 11.32,
+   "e": 11.44
+  },
+  {
+   "w": "which",
+   "s": 11.52,
+   "e": 11.68
+  },
+  {
+   "w": "argument",
+   "s": 11.76,
+   "e": 12.24
+  },
+  {
+   "w": "they're",
+   "s": 12.28,
+   "e": 12.48
+  },
+  {
+   "w": "borrowed",
+   "s": 12.6,
+   "e": 12.8
+  },
+  {
+   "w": "from.",
+   "s": 12.88,
+   "e": 13.76
+  },
+  {
+   "w": "So:",
+   "s": 13.92,
+   "e": 14.4
+  },
+  {
+   "w": "search",
+   "s": 14.72,
+   "e": 15.04
+  },
+  {
+   "w": "takes",
+   "s": 15.12,
+   "e": 15.28
+  },
+  {
+   "w": "a",
+   "s": 15.36,
+   "e": 15.44
+  },
+  {
+   "w": "query",
+   "s": 15.52,
+   "e": 15.92
+  },
+  {
+   "w": "and",
+   "s": 16,
+   "e": 16.08
+  },
+  {
+   "w": "contents,",
+   "s": 16.16,
+   "e": 16.88
+  },
+  {
+   "w": "and",
+   "s": 16.92,
+   "e": 16.96
+  },
+  {
+   "w": "returns",
+   "s": 17.04,
+   "e": 17.52
+  },
+  {
+   "w": "some",
+   "s": 17.6,
+   "e": 17.68
+  },
+  {
+   "w": "lines.",
+   "s": 17.76,
+   "e": 18.8
+  },
+  {
+   "w": "Which",
+   "s": 18.88,
+   "e": 18.96
+  },
+  {
+   "w": "of",
+   "s": 19.04,
+   "e": 19.12
+  },
+  {
+   "w": "the",
+   "s": 19.2,
+   "e": 19.28
+  },
+  {
+   "w": "two",
+   "s": 19.4,
+   "e": 19.52
+  },
+  {
+   "w": "do",
+   "s": 19.6,
+   "e": 19.68
+  },
+  {
+   "w": "the",
+   "s": 19.72,
+   "e": 19.76
+  },
+  {
+   "w": "results",
+   "s": 20.04,
+   "e": 20.32
+  },
+  {
+   "w": "borrow",
+   "s": 20.48,
+   "e": 20.64
+  },
+  {
+   "w": "from?",
+   "s": 20.72,
+   "e": 21.2
+  },
+  {
+   "w": "Contents.",
+   "s": 25.234,
+   "e": 26.434
+  },
+  {
+   "w": "The",
+   "s": 26.514,
+   "e": 26.594
+  },
+  {
+   "w": "lines",
+   "s": 26.754,
+   "e": 26.914
+  },
+  {
+   "w": "we",
+   "s": 26.994,
+   "e": 27.074
+  },
+  {
+   "w": "return",
+   "s": 27.354,
+   "e": 27.634
+  },
+  {
+   "w": "are",
+   "s": 27.754,
+   "e": 27.874
+  },
+  {
+   "w": "pieces",
+   "s": 28.074,
+   "e": 28.274
+  },
+  {
+   "w": "of",
+   "s": 28.314,
+   "e": 28.354
+  },
+  {
+   "w": "the",
+   "s": 28.434,
+   "e": 28.514
+  },
+  {
+   "w": "text",
+   "s": 28.594,
+   "e": 28.914
+  },
+  {
+   "w": "we",
+   "s": 28.994,
+   "e": 29.074
+  },
+  {
+   "w": "searched.",
+   "s": 29.154,
+   "e": 30.034
+  },
+  {
+   "w": "Nothing",
+   "s": 30.114,
+   "e": 30.434
+  },
+  {
+   "w": "in",
+   "s": 30.514,
+   "e": 30.594
+  },
+  {
+   "w": "them",
+   "s": 30.714,
+   "e": 30.834
+  },
+  {
+   "w": "points",
+   "s": 30.914,
+   "e": 31.234
+  },
+  {
+   "w": "into",
+   "s": 31.314,
+   "e": 31.554
+  },
+  {
+   "w": "the",
+   "s": 31.594,
+   "e": 31.634
+  },
+  {
+   "w": "query.",
+   "s": 31.714,
+   "e": 32.434
+  }
+ ]
+}

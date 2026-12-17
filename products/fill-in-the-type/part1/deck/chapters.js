@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"The same code twice","t":24.2},{"name":"One function, any type","t":90.5},{"name":"Generic structs","t":197.17},{"name":"Generic enums","t":269.03},{"name":"Generic methods","t":308.8},{"name":"What it costs","t":398.37},{"name":"Close","t":472.93}];

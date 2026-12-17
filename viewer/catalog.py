@@ -532,7 +532,7 @@ CATEGORIES: list[Category] = [
     # pl-readings: end
     Category(
         "rust-book", "The Rust Programming Language", "",
-        "Rust from the first install to modules: Cargo, a first program, the core language, ownership and borrowing, structs and methods, enums and pattern matching, packages, crates and modules, common collections, and error handling.",
+        "Rust from the first install to a tested command line program: Cargo, a first program, the core language, ownership and borrowing, structs and methods, enums and pattern matching, packages, crates and modules, common collections, error handling, generics, traits and lifetimes, automated tests, and a small grep.",
         [
             Chapter("ch1", "Chapter 1", "Getting started",
                     [V("one-command-away-video", "One Command Away", "rustup, Hello world with rustc, the anatomy of a program, and Cargo: new, build, run, check, release (rendered video)", "one-command-away/part1/remake")]),
@@ -561,6 +561,16 @@ CATEGORIES: list[Category] = [
             Chapter("ch9", "Chapter 9", "Error handling",
                     [V("crash-and-burn", "Crash and Burn", "Recoverable and unrecoverable errors, panic! and backtraces, reading past the end, Result, matching on different errors, unwrap and expect (rendered video, part 1 of 2)", "crash-and-burn/part1"),
                      V("pass-it-up", "Pass It Up", "Propagating errors, the ? operator and where it works, main returning Result, when to panic, guidelines, and a type that checks itself (rendered video, part 2 of 2)", "crash-and-burn/part2")]),
+            Chapter("ch10", "Chapter 10", "Generics, traits and lifetimes",
+                    [V("fill-in-the-type", "Fill In the Type", "Removing duplication with a function, then with a type parameter; generic functions, structs, enums and methods, and monomorphization (rendered video, part 1 of 3)", "fill-in-the-type/part1"),
+                     V("can-it-do-that", "Can It Do That?", "Defining and implementing traits, the orphan rule, default methods, trait bounds and where, impl Trait, conditional and blanket implementations (rendered video, part 2 of 3)", "fill-in-the-type/part2"),
+                     V("long-enough-to-borrow", "Long Enough to Borrow", "Dangling references and the borrow checker, lifetime annotations in functions, structs and methods, the elision rules, 'static (rendered video, part 3 of 3)", "fill-in-the-type/part3")]),
+            Chapter("ch11", "Chapter 11", "Automated tests",
+                    [V("say-what-you-expect", "Say What You Expect", "The anatomy of a test, assert!, assert_eq! and assert_ne!, custom messages, should_panic, and tests that return Result (rendered video, part 1 of 2)", "say-what-you-expect/part1"),
+                     V("which-tests-and-where", "Which Tests, and Where", "Running tests in parallel or in turn, showing output, filtering and ignoring; unit tests, cfg(test), integration tests and shared helpers (rendered video, part 2 of 2)", "say-what-you-expect/part2")]),
+            Chapter("ch12", "Chapter 12", "A command line program",
+                    [V("too-much-in-main", "Too Much in Main", "minigrep: reading arguments and a file, then refactoring into Config, build, run and a library, with real error handling (rendered video, part 1 of 2)", "too-much-in-main/part1"),
+                     V("red-first", "Red First", "minigrep: writing search test-first, case-insensitive search from an environment variable, and errors on standard error (rendered video, part 2 of 2)", "too-much-in-main/part2")]),
         ],
     ),
     Category(

@@ -1,0 +1,866 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.070
+Here's a small Rust program, minigrep.
+
+2
+00:00:03.320 --> 00:00:05.070
+Give it a word and a file,
+
+3
+00:00:04.960 --> 00:00:07.390
+and it should print the lines that contain the word.
+
+4
+00:00:07.800 --> 00:00:10.670
+Main reads the arguments and builds a Config,
+
+5
+00:00:10.600 --> 00:00:12.910
+which holds the query and the file path.
+
+6
+00:00:13.000 --> 00:00:14.710
+Then it calls run.
+
+7
+00:00:14.840 --> 00:00:18.750
+Run reads the file, hands the text to a function called search,
+
+8
+00:00:18.640 --> 00:00:21.390
+in the library, and prints what comes back.
+
+9
+00:00:21.480 --> 00:00:26.310
+If anything fails, main prints the error and exits with status one.
+
+10
+00:00:26.600 --> 00:00:28.350
+One thing is missing.
+
+11
+00:00:28.280 --> 00:00:30.990
+The body of search is just unimplemented!(),
+
+12
+00:00:30.920 --> 00:00:34.270
+so running the program panics: not implemented.
+
+13
+00:00:34.767 --> 00:00:39.557
+This is Red First: a search, written test first.
+
+14
+00:00:41.467 --> 00:00:44.177
+We'll write search by test-driven development.
+
+15
+00:00:44.427 --> 00:00:46.017
+It has four steps.
+
+16
+00:00:46.187 --> 00:00:49.537
+One: write a test that fails, and run it,
+
+17
+00:00:49.427 --> 00:00:51.617
+to see it fail for the reason you expect.
+
+18
+00:00:52.027 --> 00:00:55.457
+Two: write just enough code to make it pass.
+
+19
+00:00:55.867 --> 00:01:00.977
+Three: refactor, which means tidy the code without changing what it does,
+
+20
+00:01:00.907 --> 00:01:02.817
+and make sure it still passes.
+
+21
+00:01:03.147 --> 00:01:05.577
+Four: go back to step one.
+
+22
+00:01:05.787 --> 00:01:08.217
+It's one way of many to write software.
+
+23
+00:01:08.267 --> 00:01:11.537
+But it helps shape the code, and it means nothing gets written
+
+24
+00:01:11.467 --> 00:01:12.737
+without a test.
+
+25
+00:01:13.233 --> 00:01:16.103
+The test goes in src/lib.rs,
+
+26
+00:01:16.033 --> 00:01:18.143
+in a module called tests.
+
+27
+00:01:18.273 --> 00:01:21.463
+The test attribute marks the function as a test.
+
+28
+00:01:21.553 --> 00:01:23.343
+The query is duct.
+
+29
+00:01:23.473 --> 00:01:27.143
+The text has three lines, and only one contains it,
+
+30
+00:01:27.073 --> 00:01:28.983
+inside the word productive.
+
+31
+00:01:29.073 --> 00:01:32.143
+So we expect a vector holding that one line.
+
+32
+00:01:32.273 --> 00:01:35.863
+The backslash after the quote tells Rust not to start the text
+
+33
+00:01:35.793 --> 00:01:36.983
+with a newline.
+
+34
+00:01:37.500 --> 00:01:38.330
+Run it.
+
+35
+00:01:38.380 --> 00:01:41.970
+It fails, but only because unimplemented!() panics.
+
+36
+00:01:42.060 --> 00:01:44.210
+That tells us nothing about searching.
+
+37
+00:01:44.540 --> 00:01:47.410
+So write just enough code to not panic:
+
+38
+00:01:47.500 --> 00:01:49.250
+return an empty vector.
+
+39
+00:01:49.420 --> 00:01:51.810
+Now it fails for the reason we want.
+
+40
+00:01:51.700 --> 00:01:54.450
+We expected one line, and got none.
+
+41
+00:01:56.367 --> 00:01:57.837
+Look at the signature.
+
+42
+00:01:57.967 --> 00:02:02.357
+If you leave out its lifetimes, the compiler stops with missing lifetime
+
+43
+00:02:02.287 --> 00:02:03.477
+specifier.
+
+44
+00:02:03.647 --> 00:02:08.197
+The return type contains borrowed strings, and the signature doesn't say which
+
+45
+00:02:08.127 --> 00:02:10.277
+argument they're borrowed from.
+
+46
+00:02:10.287 --> 00:02:13.397
+So: search takes a query and contents,
+
+47
+00:02:13.287 --> 00:02:15.317
+and returns some lines.
+
+48
+00:02:15.247 --> 00:02:17.717
+Which of the two do the results borrow from?
+
+49
+00:02:21.601 --> 00:02:22.951
+Contents.
+
+50
+00:02:22.881 --> 00:02:26.551
+The lines we return are pieces of the text we searched.
+
+51
+00:02:26.481 --> 00:02:28.951
+Nothing in them points into the query.
+
+52
+00:02:29.467 --> 00:02:31.817
+So we write that into the signature.
+
+53
+00:02:31.947 --> 00:02:36.657
+The same lifetime, 'a, on contents and on the result says:
+
+54
+00:02:36.987 --> 00:02:40.577
+what comes back is good for as long as contents is.
+
+55
+00:02:40.627 --> 00:02:42.177
+Query has no part in it.
+
+56
+00:02:42.507 --> 00:02:45.537
+If Rust had to guess, and guessed the query,
+
+57
+00:02:45.427 --> 00:02:47.057
+it would be checking the wrong thing.
+
+58
+00:02:47.467 --> 00:02:49.617
+Many languages never ask you for this.
+
+59
+00:02:49.867 --> 00:02:53.937
+Rust does, because a reference is only good while the data behind
+
+60
+00:02:53.867 --> 00:02:54.737
+it is.
+
+61
+00:02:55.233 --> 00:02:59.863
+The compiler offered a fix: put 'a on both arguments.
+
+62
+00:02:59.953 --> 00:03:01.143
+That compiles.
+
+63
+00:03:01.233 --> 00:03:04.343
+But it says the results borrow from the query too,
+
+64
+00:03:04.233 --> 00:03:05.343
+and they don't.
+
+65
+00:03:05.473 --> 00:03:09.543
+Here's a caller, for example, whose query goes away before the results
+
+66
+00:03:09.473 --> 00:03:10.423
+are used.
+
+67
+00:03:10.513 --> 00:03:15.543
+With the suggested signature, it's refused: query does not live long enough.
+
+68
+00:03:15.633 --> 00:03:17.503
+With ours, it runs.
+
+69
+00:03:17.633 --> 00:03:19.303
+You know what the function means.
+
+70
+00:03:19.313 --> 00:03:22.423
+The compiler only knows what the signature says.
+
+71
+00:03:24.333 --> 00:03:25.763
+Now the search.
+
+72
+00:03:25.853 --> 00:03:28.163
+Go through the text one line at a time.
+
+73
+00:03:28.413 --> 00:03:30.803
+If a line contains the query, keep it.
+
+74
+00:03:30.973 --> 00:03:32.483
+If not, do nothing.
+
+75
+00:03:32.813 --> 00:03:34.963
+At the end, return what you kept.
+
+76
+00:03:35.373 --> 00:03:38.003
+A method called lines does the first part.
+
+77
+00:03:38.253 --> 00:03:42.083
+It returns an iterator, which gives the lines one after another.
+
+78
+00:03:42.253 --> 00:03:46.323
+This won't compile yet, because the function promises a vector and returns
+
+79
+00:03:46.253 --> 00:03:47.043
+nothing.
+
+80
+00:03:47.533 --> 00:03:50.083
+Strings have a method for the next part too,
+
+81
+00:03:50.253 --> 00:03:51.203
+contains.
+
+82
+00:03:51.613 --> 00:03:54.723
+It's true if the query appears anywhere in the line,
+
+83
+00:03:54.693 --> 00:03:56.163
+even in the middle of a word.
+
+84
+00:03:56.573 --> 00:03:59.443
+Of our three lines, only one has it.
+
+85
+00:03:59.933 --> 00:04:01.723
+Now put the two together.
+
+86
+00:04:01.853 --> 00:04:04.443
+Make an empty vector before the loop.
+
+87
+00:04:04.573 --> 00:04:06.923
+Push each matching line onto it.
+
+88
+00:04:06.973 --> 00:04:08.723
+And return it at the end.
+
+89
+00:04:09.233 --> 00:04:10.183
+Run the test.
+
+90
+00:04:10.433 --> 00:04:11.543
+It passes.
+
+91
+00:04:11.633 --> 00:04:14.103
+What we described is what we got.
+
+92
+00:04:14.033 --> 00:04:16.343
+Now is the time for step three.
+
+93
+00:04:16.273 --> 00:04:18.103
+Tidy the code if you want to,
+
+94
+00:04:18.033 --> 00:04:20.183
+and the test will tell you if you break it.
+
+95
+00:04:20.700 --> 00:04:24.530
+Now the whole program, on a poem by Emily Dickinson.
+
+96
+00:04:25.260 --> 00:04:28.130
+Frog should match one line, and it does.
+
+97
+00:04:28.220 --> 00:04:32.610
+Body matches three: nobody, nobody, somebody.
+
+98
+00:04:33.020 --> 00:04:36.370
+And a word that isn't there, monomorphization,
+
+99
+00:04:36.420 --> 00:04:37.970
+prints nothing at all.
+
+100
+00:04:38.467 --> 00:04:39.897
+One thing to know.
+
+101
+00:04:40.067 --> 00:04:44.057
+Search collects every match before run prints the first one.
+
+102
+00:04:44.227 --> 00:04:47.577
+On a very large file, you'd wait for the whole search before
+
+103
+00:04:47.507 --> 00:04:48.777
+seeing anything.
+
+104
+00:04:50.667 --> 00:04:54.897
+Next, an option: search without caring about capitals.
+
+105
+00:04:55.227 --> 00:04:57.857
+It could be an argument you type every time.
+
+106
+00:04:58.187 --> 00:05:02.497
+We'll use an environment variable instead: a named setting that belongs to
+
+107
+00:05:02.427 --> 00:05:04.657
+the terminal, not to one command.
+
+108
+00:05:04.907 --> 00:05:08.457
+You set it once, and every search in that terminal session follows
+
+109
+00:05:08.347 --> 00:05:08.897
+it.
+
+110
+00:05:09.400 --> 00:05:12.670
+Same steps, so first a failing test.
+
+111
+00:05:13.080 --> 00:05:16.750
+Rename the old one case_sensitive, and give its text one more
+
+112
+00:05:16.680 --> 00:05:18.430
+line: Duct tape.
+
+113
+00:05:18.680 --> 00:05:21.390
+Its capital D must not match duct.
+
+114
+00:05:21.640 --> 00:05:23.550
+That guards what already works.
+
+115
+00:05:24.040 --> 00:05:27.390
+The new test asks for rust, in mixed capitals,
+
+116
+00:05:27.280 --> 00:05:28.990
+and expects two lines back.
+
+117
+00:05:29.240 --> 00:05:32.750
+There's no such function yet, so this doesn't even compile.
+
+118
+00:05:32.840 --> 00:05:35.310
+If you want to see it compile and fail,
+
+119
+00:05:35.360 --> 00:05:38.110
+return an empty vector first, as before.
+
+120
+00:05:38.600 --> 00:05:40.350
+It's almost the same function.
+
+121
+00:05:40.680 --> 00:05:44.030
+Lowercase the query once, lowercase each line,
+
+122
+00:05:43.960 --> 00:05:45.150
+then compare.
+
+123
+00:05:45.320 --> 00:05:47.550
+Whether you typed rust in small letters,
+
+124
+00:05:47.480 --> 00:05:50.990
+in capitals, or in a mix, it's small letters by the time
+
+125
+00:05:50.920 --> 00:05:51.710
+we look.
+
+126
+00:05:51.800 --> 00:05:53.950
+The line we push is the original,
+
+127
+00:05:53.880 --> 00:05:55.230
+capitals and all.
+
+128
+00:05:55.733 --> 00:05:57.803
+The query was borrowed text.
+
+129
+00:05:58.133 --> 00:06:00.763
+to_lowercase can't just point at part of it,
+
+130
+00:06:00.773 --> 00:06:03.323
+because the small U and T aren't there.
+
+131
+00:06:03.733 --> 00:06:05.403
+So it makes a new string.
+
+132
+00:06:05.493 --> 00:06:07.963
+The new one takes over the name query,
+
+133
+00:06:07.893 --> 00:06:09.243
+which is called shadowing.
+
+134
+00:06:09.413 --> 00:06:13.243
+And contains wants a borrowed string, so we pass a reference to
+
+135
+00:06:13.173 --> 00:06:13.483
+it.
+
+136
+00:06:13.813 --> 00:06:17.163
+Forget the ampersand, and the compiler tells you to add it.
+
+137
+00:06:17.667 --> 00:06:18.897
+Run the tests.
+
+138
+00:06:18.947 --> 00:06:21.977
+Both pass: the new one, and the old one.
+
+139
+00:06:22.627 --> 00:06:23.737
+A footnote.
+
+140
+00:06:23.907 --> 00:06:27.737
+Lowercasing handles ordinary Unicode, but it isn't perfect.
+
+141
+00:06:28.227 --> 00:06:31.257
+German can write Straße, the word for street,
+
+142
+00:06:31.187 --> 00:06:34.697
+with this letter, or, in capitals, with a double S.
+
+143
+00:06:35.267 --> 00:06:37.097
+Search for it with a double S,
+
+144
+00:06:36.987 --> 00:06:38.697
+and you find only the second.
+
+145
+00:06:39.027 --> 00:06:41.257
+A serious tool would do more.
+
+146
+00:06:43.167 --> 00:06:45.997
+The program has to know which search to use.
+
+147
+00:06:46.127 --> 00:06:48.917
+Add a field to Config, ignore_case,
+
+148
+00:06:48.847 --> 00:06:52.197
+which is true or false, and let run choose.
+
+149
+00:06:52.527 --> 00:06:54.517
+When it's false, call search.
+
+150
+00:06:54.767 --> 00:06:57.797
+When it's true, call the one that ignores case.
+
+151
+00:06:57.887 --> 00:07:00.117
+Bring both functions in with one use.
+
+152
+00:07:00.687 --> 00:07:02.157
+It won't compile yet.
+
+153
+00:07:02.207 --> 00:07:04.597
+We've added a field that nothing fills in,
+
+154
+00:07:04.527 --> 00:07:06.277
+and the compiler says so.
+
+155
+00:07:06.767 --> 00:07:09.077
+So fill it in, in Config::build.
+
+156
+00:07:09.487 --> 00:07:13.877
+env::var returns a result: the variable's value if it's set,
+
+157
+00:07:13.807 --> 00:07:15.157
+an error if it isn't.
+
+158
+00:07:15.487 --> 00:07:17.037
+We don't want the value.
+
+159
+00:07:17.007 --> 00:07:19.477
+We only want to know whether there is one,
+
+160
+00:07:19.407 --> 00:07:23.637
+and is_ok says exactly that: true if there is,
+
+161
+00:07:23.567 --> 00:07:24.997
+false if there isn't.
+
+162
+00:07:25.500 --> 00:07:26.770
+First without it.
+
+163
+00:07:26.700 --> 00:07:30.930
+The query is the word to, all in small letters:
+
+164
+00:07:30.860 --> 00:07:31.930
+two lines.
+
+165
+00:07:32.060 --> 00:07:35.250
+Then with the variable set, for this one command.
+
+166
+00:07:35.580 --> 00:07:36.730
+Four lines.
+
+167
+00:07:36.860 --> 00:07:39.650
+The two new ones begin with a capital T.
+
+168
+00:07:40.133 --> 00:07:42.843
+You run it again, with the same query,
+
+169
+00:07:42.773 --> 00:07:45.363
+but with IGNORE_CASE set to zero.
+
+170
+00:07:45.493 --> 00:07:47.163
+How many lines come back?
+
+171
+00:07:51.052 --> 00:07:52.162
+Four.
+
+172
+00:07:52.092 --> 00:07:55.282
+is_ok asks whether the variable is set,
+
+173
+00:07:55.212 --> 00:07:56.962
+not what it says.
+
+174
+00:07:56.892 --> 00:07:58.642
+Zero is set.
+
+175
+00:07:58.572 --> 00:08:00.962
+Even an empty value is set.
+
+176
+00:08:00.892 --> 00:08:04.082
+To turn the option off, unset the variable.
+
+177
+00:08:04.567 --> 00:08:07.757
+On PowerShell, you set it as a separate command,
+
+178
+00:08:07.647 --> 00:08:09.997
+and it stays set for the rest of the session,
+
+179
+00:08:10.007 --> 00:08:11.037
+until you remove it.
+
+180
+00:08:11.527 --> 00:08:14.477
+Some programs take the same option both ways:
+
+181
+00:08:14.407 --> 00:08:16.637
+as an argument and as a variable.
+
+182
+00:08:17.047 --> 00:08:20.157
+Then you have to decide which one wins when they disagree.
+
+183
+00:08:20.487 --> 00:08:22.317
+It's a good exercise to try.
+
+184
+00:08:24.233 --> 00:08:27.303
+A program has two ways to write to the terminal.
+
+185
+00:08:27.433 --> 00:08:29.743
+Standard output, for results.
+
+186
+00:08:29.833 --> 00:08:32.623
+Standard error, for error messages.
+
+187
+00:08:32.713 --> 00:08:34.703
+Usually both end up on your screen,
+
+188
+00:08:34.633 --> 00:08:36.543
+so you can't tell them apart.
+
+189
+00:08:36.473 --> 00:08:39.503
+But you can send results to a file and still see the
+
+190
+00:08:39.433 --> 00:08:42.543
+errors, if the program uses them properly.
+
+191
+00:08:42.513 --> 00:08:45.663
+println! only ever writes to standard output.
+
+192
+00:08:46.167 --> 00:08:49.597
+The greater-than sign sends standard output to a file.
+
+193
+00:08:49.927 --> 00:08:53.477
+You run this with no arguments, so the program fails.
+
+194
+00:08:53.607 --> 00:08:55.597
+Where does its error message end up?
+
+195
+00:08:59.489 --> 00:09:02.039
+In output.txt.
+
+196
+00:09:02.449 --> 00:09:04.839
+The message was printed with println!,
+
+197
+00:09:04.769 --> 00:09:06.799
+so it went where the results go.
+
+198
+00:09:06.929 --> 00:09:09.519
+Nothing on the screen says what went wrong.
+
+199
+00:09:09.569 --> 00:09:12.359
+All you see is Cargo's own lines.
+
+200
+00:09:12.867 --> 00:09:15.337
+eprintln! writes to standard error.
+
+201
+00:09:15.667 --> 00:09:19.097
+We need it in two places, and because all the error handling
+
+202
+00:09:18.987 --> 00:09:20.777
+is in main, both are there.
+
+203
+00:09:21.107 --> 00:09:22.377
+Run the same command.
+
+204
+00:09:22.707 --> 00:09:24.537
+Now the message is on the screen,
+
+205
+00:09:24.507 --> 00:09:27.337
+and output.txt is empty.
+
+206
+00:09:27.833 --> 00:09:31.623
+Run it with arguments that work, and redirect the output.
+
+207
+00:09:31.753 --> 00:09:33.823
+Nothing from our program on the screen.
+
+208
+00:09:34.153 --> 00:09:36.783
+The file holds the two matching lines.
+
+209
+00:09:36.873 --> 00:09:39.983
+Results in the file, errors on the screen:
+
+210
+00:09:39.913 --> 00:09:42.703
+that's what people expect of a command line tool.
+
+211
+00:09:44.600 --> 00:09:47.710
+Write the test first, and see it fail.
+
+212
+00:09:47.880 --> 00:09:50.430
+Write just enough to make it pass.
+
+213
+00:09:50.600 --> 00:09:53.550
+Tell the compiler where a borrowed result comes from.
+
+214
+00:09:53.880 --> 00:09:56.990
+Let the environment set options that should last.
+
+215
+00:09:57.080 --> 00:10:00.190
+And send results and errors out by different doors.
+
+216
+00:10:00.600 --> 00:10:03.790
+See it fail first, then make it pass.
+

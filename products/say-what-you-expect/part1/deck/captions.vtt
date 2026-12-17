@@ -1,0 +1,758 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.030
+add_two should add two.
+
+2
+00:00:01.960 --> 00:00:05.070
+Pass it a String, and the compiler stops you.
+
+3
+00:00:05.400 --> 00:00:07.710
+But write a + 10 in its body,
+
+4
+00:00:07.640 --> 00:00:11.110
+or a - 50, and it compiles without a word.
+
+5
+00:00:11.240 --> 00:00:12.350
+The types fit.
+
+6
+00:00:12.360 --> 00:00:14.030
+The answer is wrong.
+
+7
+00:00:14.120 --> 00:00:16.270
+The compiler can't know what you meant,
+
+8
+00:00:16.200 --> 00:00:17.390
+so you have to tell it.
+
+9
+00:00:17.720 --> 00:00:20.190
+And the way to do that is a test.
+
+10
+00:00:20.700 --> 00:00:24.610
+Say what you expect: writing tests in Rust.
+
+11
+00:00:26.500 --> 00:00:29.690
+Correct code is code that does what you meant.
+
+12
+00:00:29.780 --> 00:00:32.650
+A test can show that something is wrong.
+
+13
+00:00:32.580 --> 00:00:36.010
+No pile of tests can show that nothing is wrong:
+
+14
+00:00:35.980 --> 00:00:39.050
+each one checks a single case that you thought of.
+
+15
+00:00:38.980 --> 00:00:42.010
+That's still worth a lot, because you can run them all again
+
+16
+00:00:42.020 --> 00:00:45.930
+after every change, and find out at once if something that worked
+
+17
+00:00:45.860 --> 00:00:47.210
+has stopped working.
+
+18
+00:00:49.100 --> 00:00:52.050
+Almost every test does three things.
+
+19
+00:00:52.220 --> 00:00:54.210
+Set up what the code needs.
+
+20
+00:00:54.300 --> 00:00:55.250
+Run the code.
+
+21
+00:00:55.580 --> 00:00:58.690
+Then assert that the result is what you expect.
+
+22
+00:00:59.200 --> 00:01:04.390
+Make a new library project, with cargo new adder --lib,
+
+23
+00:01:04.280 --> 00:01:06.230
+and it already comes with a test in it.
+
+24
+00:01:06.640 --> 00:01:09.350
+What makes it a test is the line above it,
+
+25
+00:01:09.280 --> 00:01:10.630
+the #[test] attribute.
+
+26
+00:01:10.960 --> 00:01:13.990
+An attribute is a note attached to a piece of code.
+
+27
+00:01:14.400 --> 00:01:17.190
+Functions without it, even in the same module,
+
+28
+00:01:17.120 --> 00:01:18.790
+are ordinary helpers.
+
+29
+00:01:19.300 --> 00:01:22.970
+Cargo test builds a program whose whole job is to run those
+
+30
+00:01:22.900 --> 00:01:24.810
+functions, and report on each.
+
+31
+00:01:25.140 --> 00:01:26.170
+Here's the report.
+
+32
+00:01:26.500 --> 00:01:27.850
+Running one test.
+
+33
+00:01:28.100 --> 00:01:32.010
+Then the test's full name, tests::it_works:
+
+34
+00:01:31.900 --> 00:01:34.050
+the module, then the function.
+
+35
+00:01:34.100 --> 00:01:35.450
+It says ok.
+
+36
+00:01:35.700 --> 00:01:38.090
+Then one line for the whole run:
+
+37
+00:01:38.020 --> 00:01:40.330
+one passed, zero failed.
+
+38
+00:01:40.833 --> 00:01:43.303
+The zeros count things we haven't used.
+
+39
+00:01:43.633 --> 00:01:46.623
+Ignored: tests you've marked to skip.
+
+40
+00:01:46.753 --> 00:01:50.983
+Filtered out: tests left out because you asked for others by name.
+
+41
+00:01:51.393 --> 00:01:55.463
+Measured: performance tests, which need the nightly compiler.
+
+42
+00:01:55.633 --> 00:01:57.783
+And there's a second part to the report,
+
+43
+00:01:57.713 --> 00:01:59.063
+Doc-tests.
+
+44
+00:01:58.993 --> 00:02:01.943
+It runs any code examples in your documentation,
+
+45
+00:02:01.873 --> 00:02:04.503
+so the docs can't drift from the code.
+
+46
+00:02:04.433 --> 00:02:05.703
+There are none here.
+
+47
+00:02:07.600 --> 00:02:11.990
+Rename the first test exploration, and add one called another,
+
+48
+00:02:11.920 --> 00:02:13.310
+that just panics.
+
+49
+00:02:13.440 --> 00:02:15.510
+Each test gets its own thread.
+
+50
+00:02:15.760 --> 00:02:18.630
+And a test fails when something in it panics.
+
+51
+00:02:19.040 --> 00:02:22.470
+When the main thread sees that a test's thread has died,
+
+52
+00:02:22.400 --> 00:02:26.230
+it marks that test as failed, and the other tests carry on.
+
+53
+00:02:26.733 --> 00:02:29.043
+The report now has four parts.
+
+54
+00:02:29.133 --> 00:02:32.403
+A line for each test, in whatever order they finished.
+
+55
+00:02:32.733 --> 00:02:36.483
+Then the details: which test, the file and line,
+
+56
+00:02:36.373 --> 00:02:38.003
+and the message it panicked with.
+
+57
+00:02:38.333 --> 00:02:40.643
+Then just the names of the failures,
+
+58
+00:02:40.653 --> 00:02:41.843
+handy when there are many.
+
+59
+00:02:42.253 --> 00:02:44.403
+Then the summary: failed.
+
+60
+00:02:44.653 --> 00:02:46.883
+One passed, one failed.
+
+61
+00:02:48.800 --> 00:02:51.750
+Calling panic! yourself isn't much of a test.
+
+62
+00:02:52.080 --> 00:02:53.910
+assert! takes a condition.
+
+63
+00:02:54.240 --> 00:02:56.430
+If it's true, nothing happens.
+
+64
+00:02:56.480 --> 00:02:58.870
+If it's false, it panics.
+
+65
+00:02:59.200 --> 00:03:02.390
+Take a Rectangle, with a method can_hold:
+
+66
+00:03:02.320 --> 00:03:05.270
+is this one both wider and taller than that one?
+
+67
+00:03:05.680 --> 00:03:08.630
+An eight by seven should hold a five by one,
+
+68
+00:03:08.560 --> 00:03:09.910
+so assert it.
+
+69
+00:03:10.400 --> 00:03:12.470
+The test sits in an inner module,
+
+70
+00:03:12.560 --> 00:03:16.870
+and an inner module doesn't automatically see the names outside it.
+
+71
+00:03:16.760 --> 00:03:19.750
+On its own, the compiler can't find Rectangle.
+
+72
+00:03:20.240 --> 00:03:23.030
+use super::* brings the names in:
+
+73
+00:03:23.040 --> 00:03:25.270
+super is the module around this one,
+
+74
+00:03:25.160 --> 00:03:27.510
+and the star means everything in it.
+
+75
+00:03:28.000 --> 00:03:29.670
+One test isn't enough.
+
+76
+00:03:30.000 --> 00:03:34.310
+Add the opposite: the smaller rectangle can't hold the larger.
+
+77
+00:03:34.480 --> 00:03:38.630
+Here the right answer is false, so put an exclamation mark in
+
+78
+00:03:38.560 --> 00:03:41.230
+front, and assert !can_hold.
+
+79
+00:03:41.360 --> 00:03:43.590
+Two tests, two passes.
+
+80
+00:03:44.100 --> 00:03:46.490
+Now break the code on purpose.
+
+81
+00:03:46.660 --> 00:03:51.050
+In can_hold, the width check changes from greater than to less
+
+82
+00:03:50.980 --> 00:03:51.770
+than.
+
+83
+00:03:51.940 --> 00:03:54.010
+Which of the two tests fails?
+
+84
+00:03:57.893 --> 00:03:59.563
+Only the first.
+
+85
+00:03:59.533 --> 00:04:01.643
+Is eight less than five?
+
+86
+00:04:01.573 --> 00:04:05.643
+No, so the larger one claims it can't hold the smaller.
+
+87
+00:04:05.533 --> 00:04:09.763
+The second test still passes: five is less than eight,
+
+88
+00:04:09.653 --> 00:04:13.923
+but one isn't greater than seven, so the answer is still no.
+
+89
+00:04:13.813 --> 00:04:15.763
+One of the two tests caught it,
+
+90
+00:04:15.653 --> 00:04:17.563
+which is why you write both.
+
+91
+00:04:19.467 --> 00:04:24.577
+Most tests ask one thing: is this result equal to that value?
+
+92
+00:04:24.507 --> 00:04:27.657
+You could write assert!, with two equals signs.
+
+93
+00:04:27.787 --> 00:04:29.777
+But there's a macro made for it:
+
+94
+00:04:29.907 --> 00:04:32.697
+assert_eq!, with two arguments.
+
+95
+00:04:32.827 --> 00:04:36.097
+add_two, called with 2, should be four,
+
+96
+00:04:36.027 --> 00:04:36.977
+and it is.
+
+97
+00:04:37.467 --> 00:04:40.337
+Break add_two, so that it adds three.
+
+98
+00:04:40.747 --> 00:04:44.097
+assert_eq! fails, and tells you why:
+
+99
+00:04:44.027 --> 00:04:46.777
+left was five, right was four.
+
+100
+00:04:47.067 --> 00:04:49.737
+With a plain assert!, all you'd get is:
+
+101
+00:04:49.787 --> 00:04:53.217
+assertion failed, result == 4.
+
+102
+00:04:53.147 --> 00:04:55.137
+It knows the answer was no.
+
+103
+00:04:55.067 --> 00:04:57.217
+It doesn't know what the two values were.
+
+104
+00:04:57.733 --> 00:05:01.723
+Some languages call the two arguments expected and actual,
+
+105
+00:05:01.653 --> 00:05:04.083
+and mix up their messages if you swap them.
+
+106
+00:05:04.213 --> 00:05:06.363
+In Rust they're just left and right.
+
+107
+00:05:06.613 --> 00:05:09.963
+Write them in either order: the test means the same.
+
+108
+00:05:10.467 --> 00:05:15.337
+The opposite is assert_ne!: it passes if the two values are
+
+109
+00:05:15.427 --> 00:05:16.097
+different.
+
+110
+00:05:16.227 --> 00:05:19.017
+It's for when you don't know what a result will be,
+
+111
+00:05:18.947 --> 00:05:20.977
+but you know what it mustn't be.
+
+112
+00:05:21.187 --> 00:05:23.817
+Say a function always changes its input,
+
+113
+00:05:23.787 --> 00:05:26.857
+and how it changes depends on the day of the week.
+
+114
+00:05:26.787 --> 00:05:28.857
+You can't write down the answer.
+
+115
+00:05:28.787 --> 00:05:31.417
+But you can say: not the input.
+
+116
+00:05:31.933 --> 00:05:34.563
+To compare two values and print them,
+
+117
+00:05:34.493 --> 00:05:36.403
+Rust needs to know how.
+
+118
+00:05:36.573 --> 00:05:38.963
+Numbers and strings can do both.
+
+119
+00:05:39.053 --> 00:05:42.003
+Your own struct can't, until you say so,
+
+120
+00:05:41.933 --> 00:05:44.723
+and the compiler tells you which two are missing:
+
+121
+00:05:44.653 --> 00:05:48.003
+PartialEq to compare, Debug to print.
+
+122
+00:05:48.333 --> 00:05:51.643
+Usually one line is enough: derive both.
+
+123
+00:05:51.773 --> 00:05:55.203
+Now a failing test prints the two structs in full.
+
+124
+00:05:57.100 --> 00:06:02.130
+greeting takes a name, and returns "Hello Carol!" The wording will probably
+
+125
+00:06:02.060 --> 00:06:05.050
+change, so don't test the whole sentence.
+
+126
+00:06:05.180 --> 00:06:09.410
+Test the part you're sure of: that the result contains the name.
+
+127
+00:06:09.900 --> 00:06:12.450
+Now break it, so the name is left out.
+
+128
+00:06:12.780 --> 00:06:17.890
+The test fails with: assertion failed, result.contains("Carol").
+
+129
+00:06:18.220 --> 00:06:20.330
+True, but what did we get?
+
+130
+00:06:20.460 --> 00:06:23.730
+Add a message after the condition, with the value in it,
+
+131
+00:06:23.620 --> 00:06:27.330
+and the failure says: Greeting did not contain name,
+
+132
+00:06:27.260 --> 00:06:32.450
+value was "Hello!" Anything after the required arguments is formatted just like
+
+133
+00:06:32.380 --> 00:06:33.650
+println!.
+
+134
+00:06:33.740 --> 00:06:37.730
+assert_eq! and assert_ne! take one too.
+
+135
+00:06:39.633 --> 00:06:42.183
+Sometimes a panic is the right answer.
+
+136
+00:06:42.593 --> 00:06:45.223
+Guess holds numbers from one to a hundred,
+
+137
+00:06:45.153 --> 00:06:48.423
+and Guess::new(200), should panic.
+
+138
+00:06:48.833 --> 00:06:51.303
+Put should_panic under #[test],
+
+139
+00:06:51.233 --> 00:06:55.703
+and the verdict turns round: the test passes if the code panics,
+
+140
+00:06:55.593 --> 00:06:57.303
+and fails if it doesn't.
+
+141
+00:06:57.800 --> 00:07:00.590
+Now lose the check for numbers above a hundred.
+
+142
+00:07:00.920 --> 00:07:03.390
+Nothing panics, so the test fails.
+
+143
+00:07:03.720 --> 00:07:05.830
+There's no panic message to show.
+
+144
+00:07:05.880 --> 00:07:09.790
+All it can say is: test did not panic as expected,
+
+145
+00:07:09.720 --> 00:07:11.390
+and where the test is.
+
+146
+00:07:11.900 --> 00:07:16.130
+Guess::new now has two messages, one for too small,
+
+147
+00:07:16.060 --> 00:07:17.650
+and one for too big.
+
+148
+00:07:17.820 --> 00:07:19.410
+Suppose someone swaps them.
+
+149
+00:07:19.740 --> 00:07:24.050
+Guess::new(200), panics, and says the number must be greater
+
+150
+00:07:23.980 --> 00:07:25.810
+than or equal to one.
+
+151
+00:07:25.980 --> 00:07:28.490
+The test has a plain should_panic.
+
+152
+00:07:28.620 --> 00:07:30.370
+Does it pass or fail?
+
+153
+00:07:34.261 --> 00:07:35.651
+It passes.
+
+154
+00:07:35.541 --> 00:07:39.371
+Any panic will do, even one for the wrong reason.
+
+155
+00:07:39.867 --> 00:07:42.097
+So say which panic you expect.
+
+156
+00:07:42.507 --> 00:07:44.977
+expected takes a piece of the message,
+
+157
+00:07:44.907 --> 00:07:47.297
+less than or equal to 100,
+
+158
+00:07:47.227 --> 00:07:51.377
+and now the test passes only if the panic's message contains it.
+
+159
+00:07:51.307 --> 00:07:54.177
+Run it on the swapped version: it fails,
+
+160
+00:07:54.107 --> 00:07:56.017
+and prints both the message it got,
+
+161
+00:07:55.987 --> 00:07:57.937
+and the text it wanted.
+
+162
+00:07:57.867 --> 00:08:01.057
+Use as much of the message as makes it unmistakable,
+
+163
+00:08:00.987 --> 00:08:03.137
+and leave out the parts that change.
+
+164
+00:08:05.033 --> 00:08:07.983
+A test doesn't have to panic to fail.
+
+165
+00:08:07.873 --> 00:08:11.743
+It can return a Result: Ok, with nothing in it,
+
+166
+00:08:11.673 --> 00:08:15.583
+when it passes, or an Err, with a reason,
+
+167
+00:08:15.473 --> 00:08:16.543
+when it doesn't.
+
+168
+00:08:17.033 --> 00:08:19.823
+The gain is that you can use ?.
+
+169
+00:08:20.233 --> 00:08:23.903
+This test starts by parsing a number out of the word "two".
+
+170
+00:08:24.313 --> 00:08:25.183
+What happens?
+
+171
+00:08:29.075 --> 00:08:33.625
+It fails, with ParseIntError { kind: InvalidDigit }.
+
+172
+00:08:33.555 --> 00:08:36.545
+The ? returned the error from the test,
+
+173
+00:08:36.435 --> 00:08:39.745
+and a test that returns an error has failed.
+
+174
+00:08:39.635 --> 00:08:43.625
+Any step that can go wrong needs just the one character.
+
+175
+00:08:44.133 --> 00:08:45.643
+Two things to know.
+
+176
+00:08:45.813 --> 00:08:50.283
+A test that returns a Result can't also be should_panic;
+
+177
+00:08:50.213 --> 00:08:52.043
+the compiler refuses.
+
+178
+00:08:52.213 --> 00:08:54.683
+And if an Err is what you want,
+
+179
+00:08:54.613 --> 00:08:57.963
+don't use ?, which would fail the test.
+
+180
+00:08:57.893 --> 00:09:01.643
+Ask the value instead: assert that it's an error.
+
+181
+00:09:03.533 --> 00:09:06.323
+A test sets something up, runs it,
+
+182
+00:09:06.253 --> 00:09:08.043
+and says what it expects.
+
+183
+00:09:08.173 --> 00:09:10.003
+assert!, for a condition.
+
+184
+00:09:10.333 --> 00:09:14.363
+assert_eq! and assert_ne!, for values.
+
+185
+00:09:14.493 --> 00:09:16.483
+should_panic, for panics.
+
+186
+00:09:16.813 --> 00:09:20.043
+Result, for anything with steps that can fail.
+
+187
+00:09:20.173 --> 00:09:22.803
+But a test with no assertion passes too.
+
+188
+00:09:22.973 --> 00:09:24.883
+It only checks what you wrote down.
+
+189
+00:09:25.213 --> 00:09:29.123
+So write down what you mean, and run it after every change.
+

@@ -1,0 +1,906 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.350
+A reference doesn't hold a value.
+
+2
+00:00:02.600 --> 00:00:04.390
+It says where to find one.
+
+3
+00:00:04.520 --> 00:00:07.550
+That's fine, as long as the value is still there when you
+
+4
+00:00:07.480 --> 00:00:08.270
+go and look.
+
+5
+00:00:08.680 --> 00:00:11.430
+If it's gone, you're reading something else.
+
+6
+00:00:11.640 --> 00:00:15.870
+Rust won't let that happen, and sometimes it needs your help to
+
+7
+00:00:15.800 --> 00:00:16.750
+be sure.
+
+8
+00:00:17.233 --> 00:00:18.903
+Long enough to borrow.
+
+9
+00:00:19.073 --> 00:00:23.143
+Lifetimes: what 'a says, and what it doesn't.
+
+10
+00:00:25.033 --> 00:00:27.903
+Every reference in Rust has a lifetime:
+
+11
+00:00:27.793 --> 00:00:30.183
+the stretch of the program where it's valid.
+
+12
+00:00:30.313 --> 00:00:32.263
+Most of the time you never write it.
+
+13
+00:00:32.313 --> 00:00:35.423
+Rust works it out, the way it works out most types.
+
+14
+00:00:35.833 --> 00:00:38.703
+You write a type when there's more than one it could be.
+
+15
+00:00:39.033 --> 00:00:42.383
+You write a lifetime when references could be related in more than
+
+16
+00:00:42.313 --> 00:00:43.343
+one way.
+
+17
+00:00:43.513 --> 00:00:46.943
+Most languages have nothing like this, so it's normal if it looks
+
+18
+00:00:46.913 --> 00:00:47.743
+strange.
+
+19
+00:00:48.233 --> 00:00:52.463
+The main job of lifetimes is to stop dangling references:
+
+20
+00:00:52.433 --> 00:00:54.743
+ones that point at data that's gone.
+
+21
+00:00:54.873 --> 00:00:57.783
+Here, x lives in the inner braces.
+
+22
+00:00:57.833 --> 00:01:02.303
+When they close, x is gone, and r still refers to it.
+
+23
+00:01:02.233 --> 00:01:05.583
+If this ran, r would be reading memory that had been given
+
+24
+00:01:05.593 --> 00:01:06.383
+back.
+
+25
+00:01:06.313 --> 00:01:07.583
+It doesn't run.
+
+26
+00:01:07.513 --> 00:01:11.343
+x does not live long enough, and the message shows you where:
+
+27
+00:01:11.273 --> 00:01:15.023
+borrowed here, dropped here, still used here.
+
+28
+00:01:15.533 --> 00:01:18.883
+You may have noticed let r; with no value.
+
+29
+00:01:19.213 --> 00:01:20.323
+Isn't that a null?
+
+30
+00:01:20.733 --> 00:01:21.443
+No.
+
+31
+00:01:21.533 --> 00:01:24.403
+The name exists, but until it has a value,
+
+32
+00:01:24.333 --> 00:01:25.643
+you can't use it.
+
+33
+00:01:25.773 --> 00:01:30.563
+Try, and the compiler stops you: used binding r isn't initialized.
+
+34
+00:01:30.893 --> 00:01:33.203
+Give it a value, and it's ready to use.
+
+35
+00:01:33.533 --> 00:01:36.483
+Rust has no null to find out about later.
+
+36
+00:01:37.000 --> 00:01:40.910
+The part of the compiler that does this is the borrow checker.
+
+37
+00:01:40.840 --> 00:01:42.750
+It compares scopes.
+
+38
+00:01:42.720 --> 00:01:45.310
+Call the lifetime of r 'a,
+
+39
+00:01:45.200 --> 00:01:47.790
+and the lifetime of x 'b.
+
+40
+00:01:47.960 --> 00:01:51.470
+'b, the data, is shorter than 'a,
+
+41
+00:01:51.360 --> 00:01:52.510
+the reference.
+
+42
+00:01:52.480 --> 00:01:54.350
+So: rejected.
+
+43
+00:01:54.320 --> 00:01:57.310
+Put x outside, and it turns round.
+
+44
+00:01:57.280 --> 00:01:59.870
+Now the data lasts longer than the reference,
+
+45
+00:01:59.800 --> 00:02:01.950
+and r is always valid.
+
+46
+00:02:01.880 --> 00:02:03.950
+It prints r: 5.
+
+47
+00:02:05.867 --> 00:02:09.417
+Now a function that takes two pieces of text and returns the
+
+48
+00:02:09.307 --> 00:02:10.177
+longer.
+
+49
+00:02:10.267 --> 00:02:13.697
+It takes string slices, so it only borrows them.
+
+50
+00:02:13.627 --> 00:02:15.177
+And it returns one.
+
+51
+00:02:15.307 --> 00:02:17.777
+It looks fine, but it doesn't compile.
+
+52
+00:02:18.107 --> 00:02:20.377
+Missing lifetime specifier.
+
+53
+00:02:20.507 --> 00:02:24.737
+The help says it plainly: this function's return type contains a borrowed
+
+54
+00:02:24.667 --> 00:02:28.737
+value, but the signature doesn't say whether it's borrowed from x or
+
+55
+00:02:28.747 --> 00:02:29.457
+y.
+
+56
+00:02:29.967 --> 00:02:31.637
+Can you tell which it is?
+
+57
+00:02:31.807 --> 00:02:32.837
+Neither can we.
+
+58
+00:02:33.247 --> 00:02:37.077
+The if returns x, and the else returns y,
+
+59
+00:02:37.007 --> 00:02:39.557
+and which one runs depends on the call.
+
+60
+00:02:39.647 --> 00:02:42.797
+We also don't know how long the arguments will live.
+
+61
+00:02:42.927 --> 00:02:45.637
+So we can't compare scopes, as we did before.
+
+62
+00:02:45.967 --> 00:02:47.677
+Neither can the borrow checker.
+
+63
+00:02:47.727 --> 00:02:50.837
+It needs to be told how the return value is related to
+
+64
+00:02:50.727 --> 00:02:52.197
+the two parameters.
+
+65
+00:02:54.100 --> 00:02:56.090
+That's what an annotation is for.
+
+66
+00:02:56.340 --> 00:02:59.690
+It looks like this: an apostrophe and a short,
+
+67
+00:02:59.700 --> 00:03:00.930
+lowercase name.
+
+68
+00:03:01.060 --> 00:03:03.690
+Almost everyone starts with 'a.
+
+69
+00:03:03.940 --> 00:03:05.930
+It goes after the ampersand.
+
+70
+00:03:06.100 --> 00:03:08.810
+An annotation doesn't make anything live longer,
+
+71
+00:03:08.780 --> 00:03:09.770
+or less long.
+
+72
+00:03:10.100 --> 00:03:13.850
+It describes how the lifetimes of several references are related.
+
+73
+00:03:14.260 --> 00:03:16.650
+So one on its own says very little.
+
+74
+00:03:16.980 --> 00:03:19.290
+It takes two, with the same name,
+
+75
+00:03:19.220 --> 00:03:20.410
+to say something.
+
+76
+00:03:20.900 --> 00:03:22.330
+Here's the function again.
+
+77
+00:03:22.740 --> 00:03:25.610
+Declare 'a in the angle brackets,
+
+78
+00:03:25.540 --> 00:03:27.690
+just as you would a type parameter.
+
+79
+00:03:27.860 --> 00:03:31.290
+Then use it on both parameters, and on the return.
+
+80
+00:03:31.380 --> 00:03:34.490
+It says: there's some stretch, 'a.
+
+81
+00:03:34.900 --> 00:03:37.610
+Both arguments are valid for at least that long.
+
+82
+00:03:37.940 --> 00:03:39.650
+And so is what comes back.
+
+83
+00:03:39.700 --> 00:03:44.810
+It compiles, and prints: the longest string is abcd.
+
+84
+00:03:45.300 --> 00:03:48.810
+Notice where the annotations are: in the signature,
+
+85
+00:03:48.780 --> 00:03:50.490
+and nowhere in the body.
+
+86
+00:03:50.660 --> 00:03:53.450
+The signature is the function's contract.
+
+87
+00:03:53.340 --> 00:03:57.290
+The function has to keep it, and so does everyone who calls.
+
+88
+00:03:57.220 --> 00:03:59.690
+The compiler checks each side on its own,
+
+89
+00:03:59.740 --> 00:04:03.290
+against the contract, so when something's wrong it can point at the
+
+90
+00:04:03.260 --> 00:04:06.890
+place that broke it, and not at something many lines away.
+
+91
+00:04:06.860 --> 00:04:10.170
+longest doesn't need to know how long its arguments live.
+
+92
+00:04:10.180 --> 00:04:12.330
+Only that some stretch fits.
+
+93
+00:04:14.233 --> 00:04:17.103
+When you call longest, what is 'a?
+
+94
+00:04:17.513 --> 00:04:20.223
+It's the part where both arguments are valid:
+
+95
+00:04:20.153 --> 00:04:22.383
+the smaller of the two lifetimes.
+
+96
+00:04:22.553 --> 00:04:24.903
+So the result is good for that long.
+
+97
+00:04:25.033 --> 00:04:27.423
+string1 lives to the outer brace,
+
+98
+00:04:27.433 --> 00:04:31.343
+string2 to the inner one, and result is used inside it.
+
+99
+00:04:31.273 --> 00:04:33.503
+That's fine, and it compiles.
+
+100
+00:04:34.000 --> 00:04:38.070
+Now declare result outside, and move the println! below the inner
+
+101
+00:04:38.000 --> 00:04:38.830
+scope.
+
+102
+00:04:38.960 --> 00:04:42.350
+string1 is the longer one, and it's still alive.
+
+103
+00:04:42.480 --> 00:04:43.670
+Does this compile?
+
+104
+00:04:47.558 --> 00:04:48.508
+No.
+
+105
+00:04:48.438 --> 00:04:50.988
+string2 does not live long enough.
+
+106
+00:04:50.878 --> 00:04:53.601
+The result is good only where both are,
+
+107
+00:04:53.505 --> 00:04:56.228
+and string2 ended at the brace.
+
+108
+00:04:56.118 --> 00:05:00.508
+Borrowed inside, dropped at the brace, used after it.
+
+109
+00:05:01.000 --> 00:05:06.590
+But look: string1 is longer, so result must refer to string1,
+
+110
+00:05:06.520 --> 00:05:07.630
+and that's still there.
+
+111
+00:05:07.880 --> 00:05:10.190
+A person can see this code is safe.
+
+112
+00:05:10.440 --> 00:05:13.150
+The compiler doesn't look at which string is longer.
+
+113
+00:05:13.320 --> 00:05:16.750
+It looks at the signature, and the signature says the result is
+
+114
+00:05:16.680 --> 00:05:18.830
+valid only as long as both are.
+
+115
+00:05:19.160 --> 00:05:22.110
+So it's refused, as something that might be wrong.
+
+116
+00:05:24.000 --> 00:05:27.070
+The annotations depend on what the function does.
+
+117
+00:05:27.280 --> 00:05:30.230
+Suppose it always returns its first argument.
+
+118
+00:05:30.400 --> 00:05:33.190
+What comes back has nothing to do with y,
+
+119
+00:05:33.120 --> 00:05:35.190
+so y needs no annotation.
+
+120
+00:05:35.760 --> 00:05:39.510
+Take the same main as before, with its println! after string2
+
+121
+00:05:39.440 --> 00:05:40.350
+is gone.
+
+122
+00:05:40.480 --> 00:05:41.830
+Does it compile now?
+
+123
+00:05:45.708 --> 00:05:46.818
+Yes.
+
+124
+00:05:46.708 --> 00:05:49.591
+The result depends on string1 only,
+
+125
+00:05:49.495 --> 00:05:51.911
+and string1 is still there.
+
+126
+00:05:51.815 --> 00:05:53.738
+The calling code is the same.
+
+127
+00:05:53.628 --> 00:05:55.698
+The contract is different.
+
+128
+00:05:56.200 --> 00:05:59.470
+If the returned reference doesn't come from a parameter,
+
+129
+00:05:59.400 --> 00:06:02.870
+then it usually points at something made inside the function.
+
+130
+00:06:03.000 --> 00:06:05.830
+And that's gone as soon as the function ends.
+
+131
+00:06:06.120 --> 00:06:10.230
+Cannot return value referencing local variable result.
+
+132
+00:06:10.520 --> 00:06:15.070
+No annotation can fix this, because annotations don't change how long anything
+
+133
+00:06:15.120 --> 00:06:16.190
+lives.
+
+134
+00:06:16.120 --> 00:06:18.630
+The fix is to return the String itself,
+
+135
+00:06:18.520 --> 00:06:20.110
+and let the caller own it.
+
+136
+00:06:22.000 --> 00:06:24.710
+A struct can hold a reference too.
+
+137
+00:06:24.760 --> 00:06:27.590
+Then every reference in it needs a lifetime.
+
+138
+00:06:27.920 --> 00:06:31.150
+Declare it after the name, use it on the field.
+
+139
+00:06:31.280 --> 00:06:35.830
+It means: an ImportantExcerpt can't outlive the text that its part
+
+140
+00:06:35.800 --> 00:06:36.630
+refers to.
+
+141
+00:06:37.120 --> 00:06:41.030
+Here the text is a novel, and part is its first sentence.
+
+142
+00:06:41.440 --> 00:06:43.830
+The novel lasts longer than the excerpt,
+
+143
+00:06:43.760 --> 00:06:44.950
+so all is well.
+
+144
+00:06:45.360 --> 00:06:49.750
+Drop the novel first, and it's: novel does not live long enough.
+
+145
+00:06:51.667 --> 00:06:55.497
+This compiles, with a reference in and a reference out,
+
+146
+00:06:55.467 --> 00:06:57.177
+and no annotation at all.
+
+147
+00:06:57.587 --> 00:07:00.457
+Before Rust 1.0, it wouldn't have.
+
+148
+00:07:00.707 --> 00:07:03.177
+You'd have written 'a on both.
+
+149
+00:07:03.267 --> 00:07:07.337
+Everyone kept writing the same annotations in the same situations,
+
+150
+00:07:07.267 --> 00:07:09.777
+so the patterns were built into the compiler.
+
+151
+00:07:09.907 --> 00:07:12.497
+They're called the lifetime elision rules.
+
+152
+00:07:12.627 --> 00:07:14.497
+They aren't rules for you to follow.
+
+153
+00:07:14.547 --> 00:07:18.537
+They're cases the compiler checks for, and if your code fits one,
+
+154
+00:07:18.467 --> 00:07:20.257
+you can leave the lifetimes out.
+
+155
+00:07:20.387 --> 00:07:22.137
+More may be added one day.
+
+156
+00:07:22.633 --> 00:07:26.183
+Lifetimes on parameters are called input lifetimes.
+
+157
+00:07:26.233 --> 00:07:29.223
+On the return value, output lifetimes.
+
+158
+00:07:29.433 --> 00:07:34.063
+Rule one: every parameter that's a reference gets its own lifetime.
+
+159
+00:07:34.473 --> 00:07:38.143
+Rule two: if there's exactly one input lifetime,
+
+160
+00:07:38.073 --> 00:07:39.943
+it goes to every output.
+
+161
+00:07:40.073 --> 00:07:43.583
+Rule three: if one of the inputs is &self,
+
+162
+00:07:43.513 --> 00:07:48.143
+or &mut self, the lifetime of self goes to every output.
+
+163
+00:07:48.313 --> 00:07:51.903
+If some output still has no lifetime after all three,
+
+164
+00:07:51.833 --> 00:07:53.823
+the compiler doesn't guess.
+
+165
+00:07:53.753 --> 00:07:55.823
+It stops, and asks you.
+
+166
+00:07:56.333 --> 00:07:57.683
+Be the compiler.
+
+167
+00:07:58.013 --> 00:08:01.443
+You have first_word, a slice in and a slice out.
+
+168
+00:08:01.773 --> 00:08:05.603
+Rule one: one parameter, so it gets 'a.
+
+169
+00:08:05.933 --> 00:08:10.403
+Rule two: there's exactly one input, so the output gets 'a
+
+170
+00:08:10.333 --> 00:08:10.963
+as well.
+
+171
+00:08:11.293 --> 00:08:13.203
+Every reference has a lifetime.
+
+172
+00:08:13.533 --> 00:08:14.243
+Done.
+
+173
+00:08:14.733 --> 00:08:17.363
+Now longest, with no annotations.
+
+174
+00:08:18.093 --> 00:08:21.843
+Rule one: two parameters, so two lifetimes,
+
+175
+00:08:21.933 --> 00:08:24.083
+'a and 'b.
+
+176
+00:08:24.173 --> 00:08:27.043
+Rule two needs exactly one input.
+
+177
+00:08:26.973 --> 00:08:28.243
+There are two.
+
+178
+00:08:28.253 --> 00:08:30.283
+Rule three needs a self.
+
+179
+00:08:30.173 --> 00:08:32.403
+This is a function, not a method.
+
+180
+00:08:32.413 --> 00:08:35.843
+That's all three, and the output still has none.
+
+181
+00:08:35.853 --> 00:08:37.923
+So that's where the error came from.
+
+182
+00:08:39.833 --> 00:08:43.103
+Methods on a struct with a lifetime look like this.
+
+183
+00:08:43.273 --> 00:08:47.903
+Declare 'a after impl, and use it after the struct's name,
+
+184
+00:08:47.873 --> 00:08:49.903
+because the lifetime is part of the type.
+
+185
+00:08:50.313 --> 00:08:53.143
+Leave it off, and the name isn't complete.
+
+186
+00:08:53.513 --> 00:08:56.303
+Level returns a number, not a reference.
+
+187
+00:08:56.313 --> 00:09:00.463
+So nothing else needs writing: rule one takes care of &self.
+
+188
+00:09:00.967 --> 00:09:02.357
+One more method.
+
+189
+00:09:02.487 --> 00:09:06.237
+Two references in, one out, and nothing annotated.
+
+190
+00:09:06.567 --> 00:09:07.797
+It compiles.
+
+191
+00:09:07.927 --> 00:09:10.077
+Whose lifetime does the result get?
+
+192
+00:09:13.950 --> 00:09:15.140
+Self's.
+
+193
+00:09:15.070 --> 00:09:17.940
+Rule one gives each input its own.
+
+194
+00:09:17.910 --> 00:09:21.300
+Rule two doesn't fit, but rule three does:
+
+195
+00:09:21.190 --> 00:09:25.180
+there's a &self, so its lifetime goes to the output.
+
+196
+00:09:25.070 --> 00:09:28.420
+So you can keep the part after the announcement is over.
+
+197
+00:09:30.333 --> 00:09:33.123
+One lifetime has a name of its own:
+
+198
+00:09:33.093 --> 00:09:34.323
+'static.
+
+199
+00:09:34.493 --> 00:09:37.203
+It means the reference can live for the whole run of the
+
+200
+00:09:37.333 --> 00:09:38.243
+program.
+
+201
+00:09:38.173 --> 00:09:41.763
+Every string literal has it, because its text is stored in the
+
+202
+00:09:41.813 --> 00:09:43.283
+program itself.
+
+203
+00:09:43.413 --> 00:09:46.643
+Sometimes an error message suggests 'static.
+
+204
+00:09:46.573 --> 00:09:48.403
+Think before you take it.
+
+205
+00:09:48.333 --> 00:09:51.603
+Does this reference really last for the whole program,
+
+206
+00:09:51.533 --> 00:09:53.203
+and do you want it to?
+
+207
+00:09:53.133 --> 00:09:56.243
+Usually the real problem is a dangling reference,
+
+208
+00:09:56.173 --> 00:09:58.403
+or lifetimes that don't match.
+
+209
+00:09:58.333 --> 00:09:59.843
+Fix that instead.
+
+210
+00:10:01.733 --> 00:10:04.123
+Here's everything in one signature.
+
+211
+00:10:04.453 --> 00:10:06.523
+A lifetime, 'a.
+
+212
+00:10:06.853 --> 00:10:10.203
+A type parameter, T, which the caller fills in.
+
+213
+00:10:10.453 --> 00:10:13.803
+And a promise about it: T can be printed.
+
+214
+00:10:13.973 --> 00:10:17.963
+Lifetimes are a kind of generic, so 'a and T are
+
+215
+00:10:17.933 --> 00:10:19.403
+declared in the same list.
+
+216
+00:10:19.813 --> 00:10:22.443
+Call it with a 3, and it prints the 3,
+
+217
+00:10:22.413 --> 00:10:24.363
+then gives back the longer string.
+
+218
+00:10:26.267 --> 00:10:28.977
+Every reference is valid for some stretch,
+
+219
+00:10:28.947 --> 00:10:30.937
+and never longer than its data.
+
+220
+00:10:31.067 --> 00:10:33.577
+Usually Rust can see that for itself.
+
+221
+00:10:33.627 --> 00:10:37.417
+When it can't, you say which borrow the result depends on.
+
+222
+00:10:37.547 --> 00:10:40.137
+Saying so doesn't make anything last longer.
+
+223
+00:10:40.187 --> 00:10:43.537
+It lets the compiler check, before the program runs,
+
+224
+00:10:43.467 --> 00:10:45.617
+that nothing points at something that's gone.
+
+225
+00:10:45.947 --> 00:10:48.057
+'a doesn't make it last.
+
+226
+00:10:48.107 --> 00:10:50.017
+It says what it depends on.
+

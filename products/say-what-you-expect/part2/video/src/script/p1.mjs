@@ -1,0 +1,46 @@
+// Which Tests, and Where: chapters 0 to 9, one scene per outline beat.
+export const P1 = [
+  // ---------------------------------------------------------------- 0 Cold open
+  { id: 'S0001', ch: 0, vo: `{what} In Rust, a test is a function marked with the test attribute. {pass} It passes unless it panics, usually through assert, or assert E-Q. {list} Here are three of them. {all} Cargo test runs all three. {add} Cargo test add runs two. {one} Cargo test one hundred runs one. {same} Same code each time. So what decides {which} which tests run, {how} how they run, {where} and where they should live?` },
+  { id: 'S0002', ch: 0, vo: `{title} Which tests, and where: {sub} running and organising tests in Rust.` },
+
+  // ---------------------------------------------------------------- 1 Two programs, one command
+  { id: 'S0101', ch: 1, vo: `{two} Cargo test does two jobs. {build} It builds your code as a test program, {run} then it runs that program. {opts} Both of them take options, so there has to be a way to say which is which. {before} Options before two dashes are for cargo test. {after} Options after them go to the test program. {help} Ask each for its own help: cargo test, dash dash help, {help2} and cargo test, dash dash, dash dash help.` },
+
+  // ---------------------------------------------------------------- 2 All at once
+  { id: 'S0201', ch: 2, vo: `{four} By default, the tests run {go} at the same time, on several threads, so you hear back sooner. {one} One after another, they'd still be busy now. {price} The price is that they mustn't depend on each other, or on anything they share. {file} That includes a file, {env} an environment variable, {dir} or the current directory.` },
+  { id: 'S0202', ch: 2, vo: `{tests} Here are two tests. {write} Each writes a word to the same file, then reads it back and checks it. {one} One writes "one", {two} the other "two". {own} Each passes on its own. {q} What happens when you run them together? <gap 4> {ans} They can fail. {wrote} Here, the second test wrote "two" after the first had written "one", and before it read it back. {found} So the first expected "one", and found "two". {code} Nothing is wrong with the code. The tests got in each other's way. {time} And since it depends on timing, it may not happen every time.` },
+  { id: 'S0203', ch: 2, vo: `{two} There are two fixes. {own} Give each test its own file, {both} and they can still run together. {serial} Or run them one at a time: {flag} after the two dashes, test threads equals one. {longer} That takes longer, {none} but nothing can collide.` },
+
+  // ---------------------------------------------------------------- 3 What gets printed
+  { id: 'S0301', ch: 3, vo: `{fn} This function prints its argument. {calls} Two tests call it, one with four, one with eight. {eight} The test with eight fails, {line} and its line, I got the value eight, is in the report with the failure. {four} The test with four passes, {nowhere} and its line is nowhere. {cap} Rust captures what a passing test prints, to keep the report readable.` },
+  { id: 'S0302', ch: 3, vo: `{ask} To see it anyway, ask for it: {flag} two dashes, then show output. {succ} Now there's a section called successes, {line} and I got the value four is in it.` },
+
+  // ---------------------------------------------------------------- 4 Picking tests
+  { id: 'S0401', ch: 4, vo: `{full} A full run can take a while. {name} To run one test, give its name: cargo test one hundred. {passed} One passed, {filtered} two filtered out. {says} Filtered out is the report's way of saying there were more, and you didn't ask for them.` },
+  { id: 'S0402', ch: 4, vo: `{what} What about two names? {one} Cargo test takes only one, {err} and a second is an error. {many} But the test program itself {put} takes as many as you like. So {both} put them after the two dashes, and both run.` },
+  { id: 'S0403', ch: 4, vo: `{part} You don't need the whole name. {add} Cargo test add runs every test with add in it: {two} two of our three. {mod} Now, all three tests sit in a module called tests. {q} What does cargo test tests run? <gap 4> {ans} All three. {full} A test's full name starts with its module: tests, one hundred. {so} So you can run everything in one module by giving the module's name.` },
+  { id: 'S0404', ch: 4, vo: `{slow} Some tests take so long that you don't want them in every run. {put} Put the ignore attribute under the test attribute. {shows} The test still shows up in the report, {ign} but as ignored, {not} and it doesn't run.` },
+  { id: 'S0405', ch: 4, vo: `{time} When you have the time, ask for it. {only} Dash dash ignored runs only the ignored tests. {every} Dash dash include ignored runs everything. {after} Both go after the two dashes.` },
+
+  // ---------------------------------------------------------------- 5 Unit tests
+  { id: 'S0501', ch: 5, vo: `{kinds} Rust programmers sort tests into two kinds. {unit} A unit test checks one small piece by itself, from the inside, {know} so when it fails, you know where to look. {integ} An integration test uses your library from the outside, the way another program would, {all} and checks that the pieces work together. {both} You want both: pieces that work alone can still fail together.` },
+  { id: 'S0502', ch: 5, vo: `{same} Unit tests go in the same file as the code they test, {mod} in a module called tests, {cfg} marked C-F-G test. C-F-G is for configuration: compile this only when testing. {skip} So cargo build skips the whole module, helpers and all. {save} That saves compile time, and keeps the tests out of what you ship. {proof} Here's the proof. With a type error inside {ok} the module, cargo build still {finds} succeeds. Cargo test finds it.` },
+  { id: 'S0503', ch: 5, vo: `{priv} Internal adder isn't public. Can you test it? {yes} In Rust, yes. {inside} The tests module is inside the same file, {use} and a module can use what belongs to the modules around it, private or not. {should} Whether you should test private functions is an old argument. {lets} Rust lets you, {make} and doesn't make you.` },
+
+  // ---------------------------------------------------------------- 6 Integration tests
+  { id: 'S0601', ch: 6, vo: `{dir} Integration tests go in a directory called tests, {next} next to source. {cargo} Cargo knows to look there, and only compiles it for cargo test, so there's no C-F-G test. {crate} Each file is compiled as a crate of its own. {use} So it has to bring your library in with use, like anybody else, {pub} and it {ask} gets only what's public. Ask {no} for internal adder, and you're refused.` },
+  { id: 'S0602', ch: 6, vo: `{three} Now the report has three sections: {unit} the unit tests, {integ} then each integration test file, {doc} then the documentation tests. {q} Suppose a unit test fails. Does the integration test run? <gap 4> {ans} No. {miss} When a section has a failure, the ones after it don't run at all, so their lines are simply missing. {flag} To run them anyway, add {nff} no fail fast, before any dashes.` },
+  { id: 'S0603', ch: 6, vo: `{every} Every file in the tests directory gets its own section. {test} To run just one file, use dash dash test, {name} and the file's name, without the dot R-S. {fn} To run {line} a single function, give its name.` },
+
+  // ---------------------------------------------------------------- 7 Sharing a helper
+  { id: 'S0701', ch: 7, vo: `{need} Suppose several integration test files need the same setup function. {put} Put it in tests, common dot R-S, and it works, {new} but there's a new section in the report. {run} Running tests, common dot R-S. {zero} Running zero tests. {why} Every file in the tests directory is taken to be a test file, and this one isn't.` },
+  { id: 'S0702', ch: 7, vo: `{move} Move it into a folder: tests, common, mod dot R-S. {gone} Cargo doesn't make test crates out of files in subfolders, so the section disappears. {mod} In a test file, say mod common, {call} then call common setup. {old} That mod dot R-S is the older way of naming a module's file. Here, it's exactly what you want.` },
+
+  // ---------------------------------------------------------------- 8 Programs, not libraries
+  { id: 'S0801', ch: 8, vo: `{prog} What if your project is a program, with only a main dot R-S? {lead} Then an integration test has {none} nothing to use. {lib} A library offers functions to other crates. {run} A program is only meant to be run.` },
+  { id: 'S0802', ch: 8, vo: `{put} So put the logic in source, lib dot R-S, {few} and leave main dot R-S a few lines that call it. {reach} Now integration tests can reach everything that matters. {works} If the library works, the little that's left in main will too, {own} so it doesn't need tests of its own.` },
+
+  // ---------------------------------------------------------------- 9 Close
+  { id: 'S0901', ch: 9, vo: `{names} So, names pick the tests, {dash} and options after the two dashes change how they run. {unit} Unit tests sit beside the code, and check each piece. {integ} Integration tests sit outside, and check the whole. {types} The type system rules out a lot of mistakes, {only} but only tests check that your code does what you meant. {quick} Run the quick ones often, {slow} and the slow ones before you need them.` },
+];

@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"Two programs, one command","t":32.03},{"name":"All at once","t":60},{"name":"What gets printed","t":132.17},{"name":"Picking tests","t":166.2},{"name":"Unit tests","t":249.67},{"name":"Integration tests","t":321.6},{"name":"Sharing a helper","t":390.5},{"name":"Programs, not libraries","t":436.27},{"name":"Close","t":468.17}];
