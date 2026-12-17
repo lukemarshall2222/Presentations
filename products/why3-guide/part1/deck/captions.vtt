@@ -125,12 +125,12 @@ Why3 can extract it into OCaml code that is correct by construction.
 And other verifiers use WhyML as their middle language:
 
 32
-00:01:47.060 --> 00:01:51.770
-tools for C, Java, Rust and Ada translate their programs into Why
+00:01:47.060 --> 00:01:52.250
+tools for C, Java, Rust and Ada translate their programs into WhyML
 
 33
-00:01:51.700 --> 00:01:54.330
-M L and let Why3 do the proving.
+00:01:52.340 --> 00:01:54.330
+and let Why3 do the proving.
 
 34
 00:01:54.820 --> 00:01:59.130
@@ -209,12 +209,12 @@ G3 says that every integer squared is at least zero.
 For that one we need integer arithmetic,
 
 53
-00:03:02.920 --> 00:03:07.110
-so before G3 a use line brings in the theory int dot
+00:03:02.920 --> 00:03:07.510
+so before G3 a use line brings in the theory int.Int
 
 54
-00:03:07.040 --> 00:03:09.030
-Int from the standard library.
+00:03:07.440 --> 00:03:09.030
+from the standard library.
 
 55
 00:03:09.533 --> 00:03:13.683
@@ -653,12 +653,12 @@ And only the prover versions are stored;
 the rest is rebuilt each time Why3 starts.
 
 164
-00:08:59.433 --> 00:09:03.503
-To prove from the command line, name a prover with dash capital
+00:08:59.433 --> 00:09:04.143
+To prove from the command line, name a prover with -P,
 
 165
-00:09:03.433 --> 00:09:05.383
-P, then the file.
+00:09:04.073 --> 00:09:05.383
+then the file.
 
 166
 00:09:05.593 --> 00:09:09.583

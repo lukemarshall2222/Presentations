@@ -30,7 +30,12 @@ for (const it of TL.items) {
   if (it.type !== 'scene') continue;
   const off = it.from / FPS + LEAD; let cur = [];
   const flush = () => { if (!cur.length) return; srt += `${++n}\n${ts(off + cur[0].s)} --> ${ts(off + cur[cur.length - 1].e + 0.15)}\n${written(cur.map(w => w.w).join(' '))}\n\n`; cur = []; };
-  for (const w of timing[it.id].words) { cur.push(w); if (/[.?!]$/.test(w.w) || cur.length >= 12 || (cur.length >= 7 && /[,;:]$/.test(w.w))) flush(); }
+  // never cut a caption inside a spoken form ("C V C five"), or it can't be turned into its written form
+  const ws = timing[it.id].words, ends = []; { let at = 0; for (const w of ws) { at += w.w.length; ends.push(at); at += 1; } }
+  const raw = ws.map(w => w.w).join(' '), hold = new Set();
+  for (const [re] of WRITTEN) for (const m of raw.matchAll(re)) ends.forEach((e, i) => { if (e > m.index && e < m.index + m[0].length) hold.add(i); });
+  let wi = -1;
+  for (const w of ws) { wi++; cur.push(w); if (hold.has(wi)) continue; if (/[.?!]$/.test(w.w) || cur.length >= 12 || (cur.length >= 7 && /[,;:]$/.test(w.w))) flush(); }
   flush();
 }
 writeFileSync(join(out, 'why3-guide-part9.srt'), srt);

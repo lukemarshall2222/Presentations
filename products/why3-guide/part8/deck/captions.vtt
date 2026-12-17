@@ -593,12 +593,12 @@ statements, so now they're about integers.
 exp and fast_exp aren't re-verified either:
 
 149
-00:08:00.113 --> 00:08:03.703
-their types and definitions are rewritten, and you get a fresh fast
+00:08:00.113 --> 00:08:04.103
+their types and definitions are rewritten, and you get a fresh fast_exp
 
 150
-00:08:03.633 --> 00:08:06.703
-exp that takes two integers and returns one.
+00:08:04.033 --> 00:08:06.703
+that takes two integers and returns one.
 
 151
 00:08:06.833 --> 00:08:10.183
@@ -917,12 +917,12 @@ the Why3 website.
 Each file holds one or more modules.
 
 230
-00:12:38.887 --> 00:12:42.477
-To use or clone module M from a file called f dot
+00:12:38.887 --> 00:12:43.837
+To use or clone module M from a file called f.mlw,
 
 231
-00:12:42.567 --> 00:12:45.277
-m l w, write f.M.
+00:12:43.767 --> 00:12:45.277
+write f.M.
 
 232
 00:12:45.687 --> 00:12:49.997
@@ -1137,66 +1137,62 @@ Arrays live in array.Array, built on int.Int and
 on maps.
 
 285
-00:15:47.487 --> 00:15:51.237
-a[i] reads a cell, and a[i],
+00:15:47.487 --> 00:15:51.957
+a[i] reads a cell, and a[i] <- e
 
 286
-00:15:51.247 --> 00:15:55.237
-arrow, e writes one, each with a precondition that i is a
+00:15:52.047 --> 00:15:56.477
+writes one, each with a precondition that i is a valid index.
 
 287
-00:15:55.167 --> 00:15:56.477
-valid index.
-
-288
 00:15:56.607 --> 00:15:58.597
 a.length is the length.
 
-289
+288
 00:15:59.007 --> 00:16:02.917
 make l v builds a fresh array of length l with every
 
-290
+289
 00:16:02.847 --> 00:16:04.117
 cell set to v.
 
-291
+290
 00:16:04.607 --> 00:16:07.637
 Around Array sit modules for sorted arrays,
 
-292
+291
 00:16:07.567 --> 00:16:12.597
 swaps and permutations, equality, sums, counting, inversions,
 
-293
+292
 00:16:12.527 --> 00:16:15.077
 and conversion to lists and sequences.
 
-294
+293
 00:16:16.967 --> 00:16:21.157
 One module, Exp, proved once against two laws.
 
-295
+294
 00:16:21.287 --> 00:16:24.477
 Cloned with multiplication, it computes powers.
 
-296
+295
 00:16:24.807 --> 00:16:27.197
 Cloned with addition, it multiplies.
 
-297
+296
 00:16:27.607 --> 00:16:30.397
 Each clone only had to check the two laws.
 
-298
+297
 00:16:30.807 --> 00:16:34.557
 Interfaces use the same mechanism to keep proofs small,
 
-299
+298
 00:16:34.487 --> 00:16:37.237
 and the standard library is built the same way.
 
-300
+299
 00:16:37.367 --> 00:16:39.597
 Prove once, clone many.
 

@@ -1025,16 +1025,16 @@ The same data directory holds completion files for bash and zsh,
 so the Tab key can finish Why3's commands and options for you.
 
 257
-00:14:04.887 --> 00:14:09.917
-For bash, install it from Why3's sources with sudo make install dash
+00:14:04.887 --> 00:14:10.477
+For bash, install it from Why3's sources with sudo make install-bash,
 
 258
-00:14:09.847 --> 00:14:13.917
-bash, or copy the bash file from the data directory into your
+00:14:10.807 --> 00:14:14.397
+or copy the bash file from the data directory into your system's
 
 259
-00:14:13.847 --> 00:14:15.677
-system's completion folder.
+00:14:14.527 --> 00:14:15.677
+completion folder.
 
 260
 00:14:16.167 --> 00:14:20.077
@@ -1069,12 +1069,12 @@ and check the summary at the end:
 it should say invariant inference, yes.
 
 268
-00:14:43.607 --> 00:14:47.677
-Once built, you turn it on with the debug flag infer colon
+00:14:43.607 --> 00:14:48.397
+Once built, you turn it on with the debug flag infer:loop,
 
 269
-00:14:47.607 --> 00:14:50.797
-loop, or the infer attribute on a function.
+00:14:48.327 --> 00:14:50.797
+or the infer attribute on a function.
 
 270
 00:14:51.300 --> 00:14:56.330
@@ -1117,12 +1117,12 @@ Metas are declarations read by drivers and transformations,
 and realized_theory is one of them.
 
 280
-00:15:30.420 --> 00:15:35.130
-Debug flags turn on extra output, and why3 dash dash list dash
+00:15:30.420 --> 00:15:36.570
+Debug flags turn on extra output, and why3 --list-debug-flags
 
 281
-00:15:35.140 --> 00:15:37.930
-debug dash flags prints them all.
+00:15:36.580 --> 00:15:37.930
+prints them all.
 
 282
 00:15:37.860 --> 00:15:40.570

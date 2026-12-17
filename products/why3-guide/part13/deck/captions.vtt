@@ -453,518 +453,502 @@ which take an ordering as their parameter.
 Two details.
 
 114
-00:06:11.500 --> 00:06:16.290
-Compare returns Z.t here, because it returned int in Why
+00:06:11.500 --> 00:06:17.090
+Compare returns Z.t here, because it returned int in WhyML.
 
 115
-00:06:16.220 --> 00:06:17.090
-M L.
-
-116
 00:06:17.180 --> 00:06:21.410
 And this insert keeps duplicates: an element equal to the root goes
 
-117
+116
 00:06:21.420 --> 00:06:22.130
 left.
 
-118
+117
 00:06:22.633 --> 00:06:24.143
 The rule in general.
 
-119
+118
 00:06:24.633 --> 00:06:27.503
 Inside module M of a file f.mlw,
 
-120
+119
 00:06:27.393 --> 00:06:29.983
 a scope A that contains scopes X,
 
-121
+120
 00:06:29.913 --> 00:06:33.583
 Y and Z becomes module A, taking X,
 
-122
+121
 00:06:33.513 --> 00:06:35.583
 Y and Z as parameters.
 
+122
+00:06:35.753 --> 00:06:40.423
+It's written to the file f__M.ml.
+
 123
-00:06:35.753 --> 00:06:38.743
-It's written to the file F, two underscores,
-
-124
-00:06:38.793 --> 00:06:40.423
-M dot M L.
-
-125
 00:06:40.713 --> 00:06:44.783
 The parameter scopes may hold only things that have no definition:
 
-126
+124
 00:06:44.873 --> 00:06:48.383
 abstract types, function signatures and exceptions.
 
-127
+125
 00:06:48.313 --> 00:06:51.583
 And functors come out only from modular extraction.
 
-128
+126
 00:06:52.100 --> 00:06:54.490
 Three ways to lay out the same tree.
 
-129
+127
 00:06:54.900 --> 00:06:59.450
 With --modular, which of them extract as a functor?
 
-130
+128
 00:06:59.380 --> 00:07:00.330
 Your turn.
 
-131
+129
 00:07:04.800 --> 00:07:05.990
 Only the first.
 
-132
+130
 00:07:06.240 --> 00:07:09.590
 The second puts a defined function inside Ord,
 
-133
+131
 00:07:09.520 --> 00:07:12.190
 and a parameter scope may only declare.
 
-134
+132
 00:07:12.320 --> 00:07:15.270
 The third has no surrounding scope like Make,
 
-135
+133
 00:07:15.240 --> 00:07:17.030
 so nothing can become the functor.
 
-136
+134
 00:07:17.360 --> 00:07:21.550
 Both are refused, with a complaint about non-defined symbols that can't be
 
-137
+135
 00:07:21.440 --> 00:07:22.550
 extracted.
 
-138
+136
 00:07:24.467 --> 00:07:27.497
 Drivers aren't only for the standard library.
 
-139
+137
 00:07:27.587 --> 00:07:31.497
 You can write one that maps your own symbols to existing OCaml.
 
-140
+138
 00:07:31.667 --> 00:07:34.457
 Take a module M with an abstract type,
 
-141
+139
 00:07:34.507 --> 00:07:38.537
 elt, a function f that is declared but not defined,
 
-142
+140
 00:07:38.467 --> 00:07:41.257
 and double, which is f x x.
 
-143
+141
 00:07:41.587 --> 00:07:44.897
 A driver file, mydriver.drv,
 
-144
+142
 00:07:44.867 --> 00:07:50.057
 says: in module file.M, print the type elt as int,
 
-145
+143
 00:07:49.987 --> 00:07:53.777
 and print f as %1 + %2.
 
-146
+144
 00:07:53.907 --> 00:07:56.857
 The percent numbers stand for the actual arguments,
 
-147
+145
 00:07:56.787 --> 00:07:57.657
 in order.
 
-148
+146
 00:07:58.167 --> 00:08:03.117
 Pass -D twice: first ocaml64,
 
-149
+147
 00:08:03.087 --> 00:08:04.397
 then your driver.
 
-150
-00:08:04.567 --> 00:08:08.557
-The output is: let double, X of type int,
+148
+00:08:04.567 --> 00:08:11.957
+The output is: let double (x: int) : int = x + x.
 
-151
-00:08:08.607 --> 00:08:11.957
-returning int, equals X plus X.
-
-152
+149
 00:08:12.247 --> 00:08:13.437
 One restriction.
 
-153
+150
 00:08:13.527 --> 00:08:16.717
 With a custom driver you can't give a file name;
 
-154
+151
 00:08:16.647 --> 00:08:20.157
 name the module you want, here file.M,
 
-155
+152
 00:08:20.087 --> 00:08:23.277
 with -L saying where the file is.
 
-156
+153
 00:08:25.167 --> 00:08:28.237
 The other kind of driver faces the provers.
 
-157
+154
 00:08:28.367 --> 00:08:31.397
 Each prover reads its own input language:
 
-158
-00:08:31.407 --> 00:08:35.237
-SMT-LIB for solvers such as Z3 and C V
+155
+00:08:31.407 --> 00:08:36.517
+SMT-LIB for solvers such as Z3 and cvc5,
 
-159
-00:08:35.167 --> 00:08:40.277
-C five, TPTP for first-order provers such as Vampire,
+156
+00:08:36.447 --> 00:08:40.277
+TPTP for first-order provers such as Vampire,
 
-160
+157
 00:08:40.207 --> 00:08:42.197
 and each proof assistant its own.
 
-161
+158
 00:08:42.527 --> 00:08:46.197
 A prover driver tells Why3 how to work with one prover.
 
-162
+159
 00:08:46.687 --> 00:08:49.157
 Driver files come in three kinds.
 
-163
+160
 00:08:49.247 --> 00:08:52.197
 A .drv file is a full driver,
 
-164
+161
 00:08:52.127 --> 00:08:54.277
 which the configuration links to a prover.
 
-165
+162
 00:08:54.687 --> 00:08:57.157
 A .gen file is a shared piece,
 
-166
+163
 00:08:57.087 --> 00:08:58.917
 imported by other drivers.
 
-167
+164
 00:08:59.007 --> 00:09:03.317
 And .aux files are generated when Why3 itself is built.
 
-168
+165
 00:09:03.833 --> 00:09:07.623
 Drivers import each other, and the imports form a graph.
 
-169
+166
 00:09:07.753 --> 00:09:11.903
 All six TPTP drivers import one shared file,
 
-170
+167
 00:09:11.833 --> 00:09:13.583
 tptp.gen.
 
-171
+168
 00:09:13.913 --> 00:09:18.383
 Coq, now Rocq, Isabelle and PVS each have the same
 
-172
+169
 00:09:18.313 --> 00:09:22.943
 small shape: the driver and a realize driver both import a common
 
-173
+170
 00:09:22.873 --> 00:09:26.463
 file, which imports a generated realizations file.
 
-174
+171
 00:09:26.633 --> 00:09:29.263
 The SMT drivers form a dense web.
 
-175
+172
 00:09:29.593 --> 00:09:33.263
 Most import the shared SMT-LIB file plus pieces for
 
-176
+173
 00:09:33.193 --> 00:09:38.703
 bit-vectors, floats or strings, and each counterexample variant imports the driver it
 
-177
+174
 00:09:38.633 --> 00:09:39.743
 extends.
 
-178
+175
 00:09:40.233 --> 00:09:44.863
 Before any driver is used, Why3 has to find the provers installed
 
-179
+176
 00:09:44.753 --> 00:09:45.983
 on your machine.
 
-180
+177
 00:09:46.153 --> 00:09:50.223
 The data that why3 config uses to recognise them is kept in
 
-181
+178
 00:09:50.193 --> 00:09:54.063
 one file, provers-detection-data.conf,
 
-182
+179
 00:09:53.993 --> 00:09:59.423
 which is installed with Why3, typically under /usr/local/share/why3.
 
-183
+180
 00:09:59.933 --> 00:10:03.443
 The configuration file is why3.conf,
 
-184
+181
 00:10:03.453 --> 00:10:06.003
 and Why3 looks for it in order.
 
-185
+182
 00:10:06.173 --> 00:10:09.843
 First, a file given with the --config option.
 
-186
+183
 00:10:09.933 --> 00:10:14.083
 Then a file named by the environment variable WHY3CONFIG.
 
-187
+184
 00:10:14.413 --> 00:10:18.083
 Then .why3.conf in your home directory;
 
-188
+185
 00:10:18.053 --> 00:10:21.603
 or, for a local build, why3.conf at the top of
 
-189
+186
 00:10:21.533 --> 00:10:22.563
 the sources.
 
-190
+187
 00:10:22.653 --> 00:10:25.003
 The first one that exists is used.
 
-191
+188
 00:10:25.053 --> 00:10:28.963
 If none does, Why3 falls back on built-in defaults.
 
-192
+189
 00:10:29.467 --> 00:10:31.577
 The file is made of sections.
 
-193
+190
 00:10:31.627 --> 00:10:34.417
 Each starts with a header in square brackets:
 
-194
+191
 00:10:34.347 --> 00:10:38.657
 either a single name, like main, or a family and an argument,
 
-195
+192
 00:10:38.627 --> 00:10:40.417
 like prover alt-ergo.
 
-196
+193
 00:10:40.747 --> 00:10:43.057
 A section runs until the next header.
 
-197
+194
 00:10:43.147 --> 00:10:46.737
 Inside are lines of the form key equals value,
 
-198
+195
 00:10:46.667 --> 00:10:50.257
 where a value is an integer, a boolean or a quoted string.
 
-199
+196
 00:10:50.667 --> 00:10:54.577
 Some keys may appear several times, and then their order matters.
 
-200
+197
 00:10:54.827 --> 00:10:58.457
 And every command accepts --extra-config,
 
-201
+198
 00:10:58.427 --> 00:11:01.657
 to read more files on top: extra driver rules,
 
-202
+199
 00:11:01.547 --> 00:11:02.577
 for instance.
 
-203
+200
 00:11:03.067 --> 00:11:05.937
 Your own theories can have driver rules too.
 
-204
+201
 00:11:06.107 --> 00:11:10.177
 Say a file bvmisc.mlw declares two
 
-205
+202
 00:11:10.187 --> 00:11:13.537
 functions on 16-bit vectors: lsb,
 
-206
+203
 00:11:13.627 --> 00:11:16.657
 the least significant eight bits, and msb,
 
-207
+204
 00:11:16.747 --> 00:11:18.177
 the most significant eight.
 
-208
+205
 00:11:18.587 --> 00:11:21.457
 To a prover, they're just unknown functions.
 
-209
+206
 00:11:21.547 --> 00:11:25.777
 But SMT solvers with bit-vector support have an extract operation
 
-210
+207
 00:11:25.707 --> 00:11:26.657
 built in.
 
-211
+208
 00:11:26.747 --> 00:11:30.017
 So an extension driver, my.drv,
 
-212
+209
 00:11:30.027 --> 00:11:33.457
 prints lsb as extract seven zero,
 
-213
+210
 00:11:33.387 --> 00:11:36.417
 and msb as extract fifteen eight.
 
-214
+211
 00:11:36.933 --> 00:11:39.723
 Then tell Why3 when to use it.
 
-215
+212
 00:11:39.893 --> 00:11:43.723
 A small extra configuration file, my.conf,
 
-216
+213
 00:11:43.693 --> 00:11:47.003
 has one prover_modifiers section per prover:
 
-217
+214
 00:11:46.933 --> 00:11:51.003
 one adds my.drv to CVC4,
 
-218
+215
 00:11:50.933 --> 00:11:52.923
 the other adds it to Z3.
 
+216
+00:11:53.413 --> 00:11:59.323
+Finally, run any command with --extra-config=my.conf.
+
+217
+00:11:59.653 --> 00:12:03.803
+CVC4 has since been succeeded by cvc5;
+
+218
+00:12:03.893 --> 00:12:05.883
+today you'd name that instead.
+
 219
-00:11:53.413 --> 00:11:58.363
-Finally, run any command with --extra-config equals my dot
-
-220
-00:11:58.293 --> 00:11:59.323
-conf.
-
-221
-00:11:59.653 --> 00:12:02.923
-CVC4 has since been succeeded by C V C
-
-222
-00:12:02.973 --> 00:12:05.883
-five; today you'd name that instead.
-
-223
 00:12:06.400 --> 00:12:09.710
 Here is a 16-bit value, shown in binary.
 
-224
+220
 00:12:09.840 --> 00:12:13.270
 What do msb and lsb return for it?
 
-225
+221
 00:12:13.600 --> 00:12:14.550
 Your turn.
 
-226
+222
 00:12:19.000 --> 00:12:20.910
 msb is the left half:
 
-227
+223
 00:12:21.240 --> 00:12:23.843
 one zero one one, one one one zero.
 
-228
+224
 00:12:23.747 --> 00:12:26.600
 lsb is the right half:
 
-229
+225
 00:12:26.500 --> 00:12:29.523
 one one one zero, one one one one.
 
-230
+226
 00:12:29.427 --> 00:12:33.870
 Taking msb is the same as shifting the value right
 
-231
+227
 00:12:33.800 --> 00:12:35.310
 by eight places.
 
-232
+228
 00:12:35.480 --> 00:12:39.470
 With the driver, the solver sees its own extract operation and can
 
-233
+229
 00:12:39.400 --> 00:12:41.710
 reason about these bits directly.
 
-234
+230
 00:12:41.720 --> 00:12:44.990
 Without it, lsb and msb would stay two
 
-235
+231
 00:12:45.000 --> 00:12:47.070
 functions it knows nothing about.
 
-236
+232
 00:12:48.967 --> 00:12:51.637
 So a proof can become a program.
 
-237
+233
 00:12:51.767 --> 00:12:54.877
 why3 extract writes it out as OCaml:
 
-238
+234
 00:12:54.887 --> 00:13:00.317
 specifications gone, integers exact unless you choose 63-bit ones,
 
-239
+235
 00:13:00.247 --> 00:13:04.397
 one symbol or its whole closure, functors from scopes.
 
-240
+236
 00:13:04.487 --> 00:13:07.037
 Drivers decide how each symbol is printed,
 
-241
+237
 00:13:06.927 --> 00:13:09.677
 for the compiler and for the provers alike.
 
-242
+238
 00:13:09.567 --> 00:13:12.237
 And a few lines of your own can extend them.
 

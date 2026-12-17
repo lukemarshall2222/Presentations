@@ -89,1098 +89,1094 @@ With just one argument you can name a file instead,
 and the session directory is that name without its extension.
 
 23
-00:01:10.747 --> 00:01:14.737
-Inside it, the record is a file called why three session dot
+00:01:10.747 --> 00:01:15.617
+Inside it, the record is a file called why3session.xml.
 
 24
-00:01:14.747 --> 00:01:15.617
-XML.
-
-25
 00:01:16.027 --> 00:01:19.697
 The graphical tool also takes why3 prove's options,
 
-26
+25
 00:01:19.627 --> 00:01:21.857
 plus those common to every command.
 
-27
+26
 00:01:22.367 --> 00:01:26.277
 A session stores every transformation and every prover run.
 
-28
+27
 00:01:26.687 --> 00:01:29.797
 One proof attempt records the prover in full,
 
-29
+28
 00:01:29.727 --> 00:01:34.117
 that is its name, its version and an optional alternative,
 
-30
+29
 00:01:34.047 --> 00:01:36.997
 then the time limit and memory limit it was given,
 
-31
+30
 00:01:36.927 --> 00:01:40.117
 and its result: the state of the proof and the time it
 
-32
+31
 00:01:40.047 --> 00:01:40.757
 took.
 
-33
+32
 00:01:40.927 --> 00:01:44.677
 The alternative is how two versions of one prover live side by
 
-34
+33
 00:01:44.727 --> 00:01:50.917
 side: why3 config add-prover registers, say, a development build of CVC4
 
-35
+34
 00:01:50.847 --> 00:01:52.357
 under its own name.
 
-36
+35
 00:01:52.867 --> 00:01:55.977
 The record itself is plain XML.
 
-37
+36
 00:01:56.307 --> 00:01:58.777
 Here it is for a file of three goals,
 
-38
+37
 00:01:58.707 --> 00:02:00.697
 the second one split in two.
 
-39
+38
 00:02:00.867 --> 00:02:04.057
 A session lists provers, then files.
 
-40
+39
 00:02:03.987 --> 00:02:07.577
 A file holds theories, a theory holds goals,
 
-41
+40
 00:02:07.507 --> 00:02:10.937
 and a goal holds proof attempts and transformations.
 
-42
+41
 00:02:10.827 --> 00:02:14.457
 A transformation holds goals again, so the tree can go as deep
 
-43
+42
 00:02:14.387 --> 00:02:16.057
 as your splitting does.
 
-44
+43
 00:02:16.027 --> 00:02:18.537
 Each result has one of eight statuses,
 
-45
+44
 00:02:18.667 --> 00:02:21.177
 including step limit exceeded.
 
-46
+45
 00:02:21.107 --> 00:02:25.257
 A goal also stores a shape, a fingerprint of its formula.
 
-47
+46
 00:02:25.187 --> 00:02:29.257
 When you edit the source, Why3 uses shapes to match each new
 
-48
+47
 00:02:29.187 --> 00:02:30.777
 goal to its old one.
 
-49
+48
 00:02:31.267 --> 00:02:33.497
 Two attributes matter most.
 
-50
+49
 00:02:33.667 --> 00:02:38.217
 Obsolete means the prover ran on an earlier version of this task:
 
-51
+50
 00:02:38.147 --> 00:02:42.857
 you changed the source, or a Why3 upgrade changed a transformation.
 
-52
+51
 00:02:43.027 --> 00:02:46.577
 The attempt is kept, but replay it before you trust it.
 
-53
+52
 00:02:46.707 --> 00:02:49.657
 Attempts often turn obsolete right at start-up,
 
-54
+53
 00:02:49.627 --> 00:02:53.337
 because the tool rebuilds every goal from the session and compares.
 
-55
+54
 00:02:54.227 --> 00:02:58.897
 Detached is stronger: the attempt isn't attached to any task.
 
-56
+55
 00:02:58.787 --> 00:03:02.857
 The goal disappeared, or a syntax or typing error stopped the file
 
-57
+56
 00:03:02.867 --> 00:03:06.897
 from loading, which detaches everything until it's fixed.
 
-58
+57
 00:03:06.867 --> 00:03:10.297
 Detached attempts stay until you remove or clean them,
 
-59
+58
 00:03:10.307 --> 00:03:13.097
 and you can copy and paste them back onto a goal.
 
-60
+59
 00:03:13.600 --> 00:03:16.070
 Three events, one after another.
 
-61
+60
 00:03:16.480 --> 00:03:18.790
 You make a typo that breaks parsing,
 
-62
+61
 00:03:18.720 --> 00:03:19.590
 then fix it.
 
-63
+62
 00:03:19.920 --> 00:03:21.030
 You delete a lemma.
 
-64
+63
 00:03:21.280 --> 00:03:23.350
 You change the formula of a goal.
 
-65
+64
 00:03:23.680 --> 00:03:27.030
 For each, what happens to its proof attempts:
 
-66
+65
 00:03:26.960 --> 00:03:28.790
 obsolete, or detached?
 
-67
+66
 00:03:29.200 --> 00:03:30.150
 Your turn.
 
-68
+67
 00:03:34.600 --> 00:03:38.270
 While the typo is there, every attempt is detached,
 
-69
+68
 00:03:38.160 --> 00:03:40.590
 and they reattach when it's fixed.
 
-70
+69
 00:03:40.480 --> 00:03:44.750
 The deleted lemma's attempts stay detached until you remove them.
 
-71
+70
 00:03:44.680 --> 00:03:47.790
 The edited goal's attempts become obsolete.
 
-72
+71
 00:03:47.680 --> 00:03:51.870
 To redo them, the tree's right-click menu has two replays:
 
-73
+72
 00:03:51.800 --> 00:03:56.750
 replay valid obsolete proofs, which reruns only what used to succeed,
 
-74
+73
 00:03:56.680 --> 00:03:59.590
 and replay all obsolete proofs.
 
-75
+74
 00:03:59.800 --> 00:04:04.470
 Mark obsolete, the O key, forces everything to be replayed.
 
-76
+75
 00:04:04.600 --> 00:04:07.790
 And bisect shrinks a valid proof's context,
 
-77
+76
 00:04:07.720 --> 00:04:10.670
 to find the hypotheses the prover really used.
 
-78
+77
 00:04:11.167 --> 00:04:13.397
 The other menus are worth one tour.
 
-79
+78
 00:04:13.807 --> 00:04:17.077
 Right-click a row for the provers, the strategies,
 
-80
+79
 00:04:17.127 --> 00:04:19.957
 edit, clean, remove and interrupt.
 
-81
+80
 00:04:20.287 --> 00:04:23.957
 Edit shows the exact file sent to an automatic prover,
 
-82
+81
 00:04:23.927 --> 00:04:26.597
 or opens an interactive prover's proof script.
 
-83
+82
 00:04:27.007 --> 00:04:29.717
 Focus narrows the tree to one node,
 
-84
+83
 00:04:29.687 --> 00:04:33.237
 and select next unproven goal, Ctrl-down,
 
-85
+84
 00:04:33.407 --> 00:04:34.517
 jumps you to work.
 
-86
+85
 00:04:34.847 --> 00:04:38.117
 Between the source and the messages there's a text field:
 
-87
+86
 00:04:38.047 --> 00:04:40.157
 type help for its commands.
 
-88
+87
 00:04:40.287 --> 00:04:43.957
 It takes every menu command, transformations with arguments,
 
-89
+88
 00:04:43.847 --> 00:04:46.277
 and a prover name followed by a time limit.
 
-90
+89
 00:04:46.607 --> 00:04:49.957
 And the keys you'll use most: E to edit,
 
-91
+90
 00:04:49.887 --> 00:04:54.357
 R to replay, C to clean, Delete to remove,
 
-92
+91
 00:04:54.287 --> 00:04:58.117
 O to mark obsolete, and Return for the command field.
 
-93
+92
 00:04:58.633 --> 00:05:01.583
 The preferences dialog has five tabs.
 
-94
+93
 00:05:01.753 --> 00:05:04.463
 General holds the time and memory limits,
 
-95
+94
 00:05:04.393 --> 00:05:06.543
 how many provers may run at once,
 
-96
+95
 00:05:06.513 --> 00:05:08.703
 whether you may edit source in the tool,
 
-97
+96
 00:05:08.673 --> 00:05:12.143
 and when to save the session: on exit by default,
 
-98
+97
 00:05:12.073 --> 00:05:13.943
 never, or ask.
 
-99
+98
 00:05:14.153 --> 00:05:17.423
 Close applies your changes for this run only;
 
-100
+99
 00:05:17.353 --> 00:05:20.863
 Save and Close writes them to Why3's configuration file.
 
-101
+100
 00:05:21.273 --> 00:05:24.303
 Appearance controls how much of a task you see,
 
-102
+101
 00:05:24.193 --> 00:05:26.423
 for instance its full context.
 
-103
+102
 00:05:26.553 --> 00:05:29.743
 Editors picks one for each interactive prover,
 
-104
+103
 00:05:29.673 --> 00:05:34.303
 say Emacs with Proof General instead of CoqIDE for Coq,
 
-105
+104
 00:05:34.233 --> 00:05:35.343
 now called Rocq.
 
-106
+105
 00:05:35.673 --> 00:05:38.423
 Provers hides provers from the menus.
 
-107
+106
 00:05:38.553 --> 00:05:41.263
 And when you upgrade a prover, your choice,
 
-108
+107
 00:05:41.193 --> 00:05:45.743
 keep, remove, upgrade or copy, is remembered per prover,
 
-109
+108
 00:05:45.673 --> 00:05:47.743
 and replay follows it too.
 
-110
+109
 00:05:47.713 --> 00:05:51.743
 That last tab lists those decisions; click one to forget it.
 
-111
+110
 00:05:53.633 --> 00:05:56.503
 Replay is how the record becomes a test.
 
+111
+00:05:56.913 --> 00:06:02.743
+why3 replay, given a session directory, loads why3session.xml
+
 112
-00:05:56.913 --> 00:06:02.343
-why3 replay, given a session directory, loads why three session dot X
+00:06:02.913 --> 00:06:04.903
+and reruns every proof in it.
 
 113
-00:06:02.273 --> 00:06:04.903
-M L and reruns every proof in it.
-
-114
 00:06:05.233 --> 00:06:07.743
 Then it shows only the differences.
 
-115
+114
 00:06:07.873 --> 00:06:11.463
 An unchanged goal, proved or not, prints nothing,
 
-116
+115
 00:06:11.353 --> 00:06:14.983
 and the summary at the end hides whatever is fully proved.
 
-117
+116
 00:06:14.913 --> 00:06:18.263
 The exit code is zero for no difference and one for a
 
-118
+117
 00:06:18.193 --> 00:06:22.343
 difference; anything else means replay itself failed.
 
-119
+118
 00:06:22.513 --> 00:06:24.823
 Exactly what a nightly script needs.
 
-120
+119
 00:06:25.333 --> 00:06:28.163
 Obsolete attempts are replayed anyway.
 
-121
+120
 00:06:28.293 --> 00:06:32.523
 But replay only writes the session back if two things are true:
 
-122
+121
 00:06:32.453 --> 00:06:35.323
 every attempt gave the same result as before,
 
-123
+122
 00:06:35.253 --> 00:06:37.003
 and every goal is proved.
 
-124
+123
 00:06:37.413 --> 00:06:41.723
 Force saves it when everything matched, even with goals still unproved.
 
-125
+124
 00:06:42.053 --> 00:06:44.323
 Don't save never saves.
 
-126
+125
 00:06:44.453 --> 00:06:48.083
 Obsolete only skips the run if nothing is obsolete.
 
-127
+126
 00:06:48.213 --> 00:06:51.723
 Merging only merges the old session with the new file,
 
-128
+127
 00:06:51.653 --> 00:06:55.203
 and exits with one if anything is obsolete or detached.
 
-129
+128
 00:06:55.333 --> 00:06:59.243
 Ignore shapes stops shape matching, for very similar goals,
 
-130
+129
 00:06:59.133 --> 00:07:01.723
 or an old session that loads badly.
 
-131
+130
 00:07:01.613 --> 00:07:04.923
 And prover limits the replay to one prover.
 
-132
+131
 00:07:05.433 --> 00:07:06.543
 Ten goals.
 
-133
+132
 00:07:06.633 --> 00:07:10.743
 The session holds nine valid results and one unknown.
 
-134
+133
 00:07:10.873 --> 00:07:14.143
 Tonight's replay gives exactly the same ten answers.
 
-135
+134
 00:07:14.553 --> 00:07:17.983
 What's the exit code, and is the session saved?
 
-136
+135
 00:07:17.913 --> 00:07:18.703
 Try it.
 
-137
+136
 00:07:23.167 --> 00:07:25.877
 Exit code zero: nothing differs.
 
-138
+137
 00:07:26.207 --> 00:07:30.357
 And the session is not saved, because one goal isn't proved;
 
-139
+138
 00:07:30.287 --> 00:07:31.877
 with force it would be.
 
-140
+139
 00:07:32.047 --> 00:07:35.357
 Replay doesn't reuse the old limits as they were.
 
-141
+140
 00:07:35.487 --> 00:07:39.077
 Time factor gives each attempt that many times the time it took
 
-142
+141
 00:07:39.207 --> 00:07:43.157
 before, ten by default, so raise it on a slower machine.
 
-143
+142
 00:07:43.567 --> 00:07:46.837
 Use steps passes the old step limits instead,
 
-144
+143
 00:07:46.767 --> 00:07:50.997
 which helps reproduce a proof exactly, if the prover is deterministic for
 
-145
+144
 00:07:50.927 --> 00:07:52.117
 a given step count.
 
-146
+145
 00:07:52.447 --> 00:07:54.197
 That isn't guaranteed.
 
-147
+146
 00:07:54.700 --> 00:07:57.090
 A proof can hold for the wrong reason.
 
-148
+147
 00:07:57.420 --> 00:08:00.770
 If the hypotheses around a goal contradict each other,
 
-149
+148
 00:08:00.740 --> 00:08:04.050
 any goal follows, and every prover says valid.
 
-150
+149
 00:08:04.380 --> 00:08:06.410
 The smoke detector looks for that.
 
-151
+150
 00:08:06.540 --> 00:08:10.610
 With the top setting, the default, it takes each proved goal,
 
-152
+151
 00:08:10.580 --> 00:08:13.970
 negates it, and sends the negation to the same prover with the
 
-153
+152
 00:08:13.900 --> 00:08:15.490
 same time limit.
 
-154
+153
 00:08:15.420 --> 00:08:18.450
 If the opposite of a proved goal is also proved,
 
-155
+154
 00:08:18.380 --> 00:08:22.770
 the context is contradictory, and replay prints smoke detected,
 
-156
+155
 00:08:22.700 --> 00:08:24.290
 and exits with one.
 
-157
+156
 00:08:24.800 --> 00:08:27.830
 The deep setting pushes the negation inside.
 
-158
+157
 00:08:27.760 --> 00:08:31.870
 It keeps the quantifier, and keeps the premise q x as an
 
-159
+158
 00:08:31.760 --> 00:08:34.630
 assumption, and negates only the conclusion.
 
-160
+159
 00:08:34.960 --> 00:08:39.350
 If that's proved, the context and the goal's own premises clash.
 
-161
+160
 00:08:39.520 --> 00:08:44.150
 That isn't always a mistake: a program's verification conditions can include a
 
-162
+161
 00:08:44.080 --> 00:08:48.150
 path that can never run, and its premises are rightly impossible.
 
-163
+162
 00:08:48.480 --> 00:08:51.750
 The smoke detector can't run on an out-of-date session,
 
-164
+163
 00:08:51.680 --> 00:08:52.870
 and never changes it.
 
-165
+164
 00:08:53.200 --> 00:08:54.950
 Turn it off with none.
 
-166
+165
 00:08:56.867 --> 00:09:00.217
 The record can also be read, and partly changed,
 
-167
+166
 00:09:00.147 --> 00:09:04.457
 from the command line, with why3 session and a subcommand.
 
-168
+167
 00:09:04.627 --> 00:09:09.577
 Info, latex and html read sessions and never modify them.
 
-169
+168
 00:09:09.667 --> 00:09:11.657
 Update modifies one.
 
-170
+169
 00:09:11.747 --> 00:09:14.697
 Create makes a new session from source files,
 
-171
+170
 00:09:14.707 --> 00:09:16.457
 named with -o.
 
-172
+171
 00:09:16.967 --> 00:09:18.397
 Info reports.
 
-173
+172
 00:09:18.487 --> 00:09:21.757
 Provers lists the provers a session uses;
 
-174
+173
 00:09:21.687 --> 00:09:25.037
 edited files lists the proof scripts you edited,
 
-175
+174
 00:09:25.007 --> 00:09:28.157
 and print0 lets you pipe them safely into,
 
-176
+175
 00:09:28.167 --> 00:09:29.717
 say, git add.
 
-177
+176
 00:09:29.927 --> 00:09:32.157
 Session stats counts goals.
 
-178
+177
 00:09:32.247 --> 00:09:35.197
 On the three-goal file, three root goals,
 
-179
+178
 00:09:35.127 --> 00:09:38.237
 two proved; two subgoals from the split,
 
-180
+179
 00:09:38.167 --> 00:09:42.237
 one proved; G2.0 not proved by anyone.
 
-181
+180
 00:09:42.727 --> 00:09:46.397
 Provers stats gives each prover's attempts, successes,
 
-182
+181
 00:09:46.327 --> 00:09:51.077
 and minimum, maximum and average time, over successful attempts only.
 
-183
+182
 00:09:51.207 --> 00:09:56.397
 And graph compares provers: cumulative time, ratio histograms,
 
-184
+183
 00:09:56.287 --> 00:09:57.597
 or a scatter plot.
 
-185
+184
 00:09:58.100 --> 00:10:02.650
 Latex writes the session as tables, one per theory by default,
 
-186
+185
 00:10:02.620 --> 00:10:05.370
 or one per element you name with -e,
 
-187
+186
 00:10:05.620 --> 00:10:08.450
 as file.theory.goal.
 
-188
+187
 00:10:08.580 --> 00:10:11.690
 Its macros, for prover names, valid times,
 
-189
+188
 00:10:11.620 --> 00:10:14.410
 timeouts and so on, are yours to define,
 
-190
+189
 00:10:14.340 --> 00:10:16.250
 so the colours are up to you.
 
-191
+190
 00:10:16.580 --> 00:10:20.170
 Html writes why3session.html,
 
-192
+191
 00:10:20.260 --> 00:10:22.250
 as a table or a simple tree.
 
-193
+192
 00:10:22.580 --> 00:10:26.330
 In the table, a grey cell means the prover wasn't run,
 
-194
+193
 00:10:26.260 --> 00:10:31.610
 green means valid, orange anything else, and a red goal is unproved.
 
-195
+194
 00:10:32.100 --> 00:10:34.250
 Update edits a session in bulk.
 
-196
+195
 00:10:34.660 --> 00:10:39.450
 Rename file renames a source file, in the session and on disk.
 
-197
+196
 00:10:39.620 --> 00:10:44.810
 Mark obsolete, remove proofs, and add provers act on every attempt,
 
-198
+197
 00:10:44.780 --> 00:10:48.170
 or only on those matching filters: by prover,
 
-199
+198
 00:10:48.260 --> 00:10:51.530
 obsolete or not, proved or not, leaves only,
 
-200
+199
 00:10:51.460 --> 00:10:52.850
 or by status.
 
-201
+200
 00:10:53.060 --> 00:10:55.610
 So moving a project to a new prover is:
 
-202
+201
 00:10:55.860 --> 00:11:00.410
 add provers for it, replay, then remove the old prover's proofs with
 
-203
+202
 00:11:00.300 --> 00:11:01.290
 a filter.
 
-204
+203
 00:11:01.800 --> 00:11:06.110
 Create builds a new session from source files without running any prover.
 
-205
+204
 00:11:06.520 --> 00:11:09.870
 You choose transformations to apply first, provers,
 
-206
+205
 00:11:09.800 --> 00:11:12.190
 and time, step and memory limits.
 
-207
+206
 00:11:12.520 --> 00:11:16.510
 Then why3 bench runs every attempt that hasn't been tried yet,
 
-208
+207
 00:11:16.440 --> 00:11:20.110
 saving the session every sixty seconds, so it can be interrupted and
 
-209
+208
 00:11:20.040 --> 00:11:21.230
 resumed.
 
-210
+209
 00:11:21.160 --> 00:11:23.790
 -f reruns everything.
 
-211
+210
 00:11:25.700 --> 00:11:28.970
 Last, what gets tried in the first place.
 
-212
+211
 00:11:29.140 --> 00:11:34.330
 The menus' strategies are Split VC and Auto levels zero to three.
 
-213
+212
 00:11:34.740 --> 00:11:38.250
 Level zero tries a few provers with a short time limit.
 
-214
+213
 00:11:38.500 --> 00:11:41.210
 Level one is the same with longer limits.
 
-215
+214
 00:11:41.540 --> 00:11:45.770
 Level two tries provers, then splits the goal and tries again on
 
-216
+215
 00:11:45.700 --> 00:11:46.770
 each piece.
 
-217
+216
 00:11:46.900 --> 00:11:50.010
 Level three adds a few useful transformations,
 
-218
+217
 00:11:49.940 --> 00:11:52.010
 more provers, and longer limits.
 
-219
+218
 00:11:52.420 --> 00:11:55.370
 Each button is a small program you can read.
 
-220
+219
 00:11:55.867 --> 00:11:58.017
 The language has five instructions.
 
-221
+220
 00:11:58.427 --> 00:12:03.057
 c, a prover, a time in seconds and a memory in megabytes,
 
-222
+221
 00:12:03.107 --> 00:12:06.577
 calls that prover: success ends the strategy,
 
-223
+222
 00:12:06.507 --> 00:12:08.577
 failure goes on to the next line.
 
-224
+223
 00:12:08.667 --> 00:12:11.857
 Several calls joined by bars run in parallel,
 
-225
+224
 00:12:11.747 --> 00:12:14.217
 and the first success stops the rest.
 
-226
+225
 00:12:14.427 --> 00:12:18.817
 t, a transformation and a label applies the transformation;
 
-227
+226
 00:12:18.707 --> 00:12:21.777
 if it works, the strategy carries on at that label,
 
-228
+227
 00:12:21.667 --> 00:12:25.297
 separately on every subgoal; otherwise, the next line.
 
-229
+228
 00:12:25.787 --> 00:12:27.897
 g jumps to a label.
 
-230
+229
 00:12:27.947 --> 00:12:30.417
 A name with a colon declares a label,
 
-231
+230
 00:12:30.347 --> 00:12:32.057
 and exit ends.
 
-232
+231
 00:12:32.267 --> 00:12:35.657
 Strategies live in Why3's configuration file.
 
-233
+232
 00:12:35.707 --> 00:12:39.217
 Provers are named by name, version and alternative,
 
-234
+233
 00:12:39.227 --> 00:12:40.337
 here empty.
 
-235
+234
 00:12:40.833 --> 00:12:44.983
 Here are the defaults, for a configuration that found Z3,
 
-236
+235
 00:12:44.953 --> 00:12:47.223
 Alt-Ergo and CVC4.
 
-237
+236
 00:12:47.633 --> 00:12:51.383
 Level zero calls each in turn for one second and a thousand
 
-238
+237
 00:12:51.313 --> 00:12:52.383
 megabytes.
 
-239
+238
 00:12:52.513 --> 00:12:54.823
 Level one runs all three at once,
 
-240
+239
 00:12:54.753 --> 00:12:55.863
 for five seconds.
 
-241
+240
 00:12:56.273 --> 00:13:00.183
 Level two starts like level zero; if all three fail,
 
-242
+241
 00:13:00.113 --> 00:13:03.383
 it applies split VC and goes back to the start for each
 
-243
+242
 00:13:03.313 --> 00:13:04.023
 subgoal.
 
-244
+243
 00:13:04.353 --> 00:13:07.863
 If the split does nothing, it runs all three in parallel for
 
-245
+244
 00:13:07.793 --> 00:13:10.103
 ten seconds and four thousand megabytes.
 
-246
+245
 00:13:10.513 --> 00:13:13.143
 The Split VC button is one line:
 
-247
+246
 00:13:13.073 --> 00:13:14.823
 split, then stop.
 
-248
+247
 00:13:15.333 --> 00:13:17.803
 Level two, on a goal G.
 
-249
+248
 00:13:18.293 --> 00:13:21.483
 None of the three provers proves G in one second.
 
-250
+249
 00:13:21.893 --> 00:13:25.043
 Split VC splits it into A and B.
 
-251
+250
 00:13:25.173 --> 00:13:27.803
 Alt-Ergo proves A in one second.
 
-252
+251
 00:13:28.133 --> 00:13:32.043
 Nothing proves B in one second, B won't split further,
 
-253
+252
 00:13:31.973 --> 00:13:34.363
 and Z3 needs eight seconds for it.
 
-254
+253
 00:13:34.693 --> 00:13:37.083
 How many times is a prover started,
 
-255
+254
 00:13:36.973 --> 00:13:37.723
 in total?
 
-256
+255
 00:13:38.213 --> 00:13:39.163
 Your turn.
 
-257
+256
 00:13:43.633 --> 00:13:44.263
 Eleven.
 
-258
+257
 00:13:44.193 --> 00:13:45.623
 Three for G.
 
-259
+258
 00:13:45.953 --> 00:13:50.303
 Two for A: Z3 fails, Alt-Ergo succeeds.
 
-260
+259
 00:13:50.433 --> 00:13:54.103
 Six for B: three in turn, then three in parallel,
 
-261
+260
 00:13:54.033 --> 00:13:55.463
 where Z3 wins.
 
-262
+261
 00:13:55.793 --> 00:13:59.783
 Level three adds two more provers, Eprover and Spass,
 
-263
+262
 00:13:59.753 --> 00:14:00.663
 so five.
 
-264
+263
 00:14:00.913 --> 00:14:04.423
 One second each, then split VC and restart;
 
-265
+264
 00:14:04.393 --> 00:14:08.183
 then all five at five seconds; then introduce premises,
 
-266
+265
 00:14:08.113 --> 00:14:09.623
 and inline the goal.
 
-267
+266
 00:14:09.713 --> 00:14:13.303
 If inlining works, it splits with split_all_full,
 
-268
+267
 00:14:13.233 --> 00:14:15.743
 not split VC, and restarts.
 
-269
+268
 00:14:15.793 --> 00:14:19.543
 Otherwise, all five run in parallel for thirty seconds.
 
-270
+269
 00:14:19.713 --> 00:14:24.903
 One quirk: on success, introduce premises jumps to the very next line,
 
-271
+270
 00:14:24.873 --> 00:14:27.943
 so success and failure end up in the same place.
 
-272
+271
 00:14:28.433 --> 00:14:33.143
 The defaults are built from whichever provers your why3 config detected,
 
-273
+272
 00:14:33.073 --> 00:14:35.903
 so your levels name your provers and versions.
 
-274
+273
 00:14:36.033 --> 00:14:38.983
 You can write your own program in the same language and add
 
-275
+274
 00:14:38.913 --> 00:14:42.383
 it to the configuration file, and it joins the strategy list.
 
-276
+275
 00:14:42.513 --> 00:14:45.943
 Beyond this language, strategies can be written in OCaml,
 
-277
+276
 00:14:45.873 --> 00:14:47.823
 on top of Why3's library.
 
-278
+277
 00:14:47.953 --> 00:14:51.783
 Those can inspect the goal and choose transformations by its shape.
 
-279
+278
 00:14:52.267 --> 00:14:56.817
 One is forward propagation, for rounding errors with unbounded floats.
 
-280
+279
 00:14:57.227 --> 00:15:00.417
 Given a goal that bounds a float expression's error,
 
-281
+280
 00:15:00.347 --> 00:15:04.337
 it works up the expression, and at each operation applies a lemma
 
-282
+281
 00:15:04.347 --> 00:15:07.537
 bounding that step's error from its arguments' errors.
 
-283
+282
 00:15:07.707 --> 00:15:11.457
 It only uses assert and apply, and it builds a proof tree
 
-284
+283
 00:15:11.387 --> 00:15:14.457
 whose nodes the Auto strategies then prove.
 
-285
+284
 00:15:14.667 --> 00:15:19.297
 Split VC first, pick the postcondition, run it from the command field
 
-286
+285
 00:15:19.227 --> 00:15:21.057
 or the right-click menu.
 
-287
+286
 00:15:20.947 --> 00:15:23.457
 It even works without a bound in mind:
 
-288
+287
 00:15:23.347 --> 00:15:25.577
 it asserts one it can prove.
 
-289
+288
 00:15:25.787 --> 00:15:30.417
 Lemmas exist for addition, subtraction, multiplication, negation,
 
-290
+289
 00:15:30.427 --> 00:15:33.217
 log, exp, and iterated sums.
 
-291
+290
 00:15:35.133 --> 00:15:38.083
 So a Why3 proof is a record:
 
-292
+291
 00:15:38.013 --> 00:15:42.483
 prover, version, limits and result, in a file you can read.
 
-293
+292
 00:15:42.893 --> 00:15:46.963
 Replay checks it every night, the smoke detector checks it isn't proving
 
-294
+293
 00:15:46.973 --> 00:15:50.803
 things for a bad reason, the session command reads and edits it
 
-295
+294
 00:15:50.733 --> 00:15:55.003
 from scripts, and strategies decide what's tried in the first place.
 
-296
+295
 00:15:55.133 --> 00:15:59.283
 Keep the record, replay it, and let a strategy do the clicking.
 

@@ -65,12 +65,12 @@ The listings are short, and they fit together as one program.
 Open the Why3 library.
 
 17
-00:00:50.740 --> 00:00:54.330
-Its module Term builds formulas: T true,
+00:00:50.740 --> 00:00:55.450
+Its module Term builds formulas: t_true, t_false,
 
 18
-00:00:54.340 --> 00:00:58.930
-T false, and t_or joins them into true or false.
+00:00:55.420 --> 00:00:58.930
+and t_or joins them into true or false.
 
 19
 00:00:59.060 --> 00:01:00.170
@@ -157,1074 +157,1062 @@ it's given a task, the declarations it may use and one goal.
 The empty task is simply None.
 
 40
-00:02:09.807 --> 00:02:14.357
-A goal needs a name, a proposition symbol made by create P
+00:02:09.807 --> 00:02:15.717
+A goal needs a name, a proposition symbol made by create_prsymbol.
 
 41
-00:02:14.367 --> 00:02:15.717
-R symbol.
-
-42
 00:02:15.687 --> 00:02:19.717
 add_prop_decl adds a proposition of one of three kinds:
 
-43
+42
 00:02:19.727 --> 00:02:22.437
 axiom, lemma or goal.
 
-44
+43
 00:02:22.327 --> 00:02:26.357
 Lemmas aren't allowed in a task; they belong in theories.
 
-45
+44
 00:02:26.327 --> 00:02:30.037
 For A and B implies A, the symbols A and B go
 
-46
+45
 00:02:29.967 --> 00:02:34.677
 in first, with add_param_decl, and the goal comes last.
 
-47
+46
 00:02:34.607 --> 00:02:37.717
 Print the task, and it reads like a small theory.
 
-48
+47
 00:02:39.633 --> 00:02:44.423
 To call a prover, read the configuration that why3 config wrote.
 
-49
+48
 00:02:44.753 --> 00:02:48.823
 init_config loads it, get_main gives its main section,
 
-50
+49
 00:02:48.753 --> 00:02:52.183
 and from that come default limits for time and memory.
 
-51
+50
 00:02:52.353 --> 00:02:54.583
 A prover is a record of name,
 
-52
+51
 00:02:54.513 --> 00:02:59.063
 version and an alternative, which tells apart two setups of one prover.
 
-53
+52
 00:02:59.553 --> 00:03:02.583
 filter_provers keeps the provers that match a name,
 
-54
+53
 00:03:02.553 --> 00:03:06.423
 like Alt-Ergo, and max_binding takes the last one,
 
-55
+54
 00:03:06.313 --> 00:03:07.463
 the highest version.
 
-56
+55
 00:03:07.873 --> 00:03:10.583
 A filter can also name an exact version,
 
-57
+56
 00:03:10.513 --> 00:03:13.383
 so you can fall back to another instead of failing.
 
-58
+57
 00:03:13.900 --> 00:03:18.370
 Next comes the driver, the translator from a Why3 task to this
 
-59
+58
 00:03:18.380 --> 00:03:20.210
 prover's input language.
 
-60
+59
 00:03:20.380 --> 00:03:24.690
 Drivers use the standard theories, so first build an environment from the
 
-61
+60
 00:03:24.620 --> 00:03:26.250
 configured load path.
 
-62
+61
 00:03:26.380 --> 00:03:29.650
 Then prove_task starts the prover on a task,
 
-63
+62
 00:03:29.580 --> 00:03:33.010
 with the limits, the configuration and the prover's command,
 
-64
+63
 00:03:32.940 --> 00:03:35.010
 and gives back a running call.
 
-65
+64
 00:03:35.180 --> 00:03:38.930
 wait_on_call waits for it to finish and returns the result.
 
-66
+65
 00:03:39.433 --> 00:03:42.383
 The limits are a record: time in seconds,
 
-67
+66
 00:03:42.473 --> 00:03:45.623
 memory in megabytes, and a number of steps.
 
-68
+67
 00:03:45.753 --> 00:03:49.183
 To give one call more time, copy the defaults with a new
 
-69
+68
 00:03:49.113 --> 00:03:49.903
 time limit.
 
-70
+69
 00:03:50.153 --> 00:03:53.423
 The result is a record too: the answer,
 
-71
+70
 00:03:53.313 --> 00:03:56.543
 the process status, the prover's raw output,
 
-72
+71
 00:03:56.433 --> 00:04:00.463
 the time taken, the steps taken, minus one if unknown,
 
-73
+72
 00:04:00.393 --> 00:04:02.383
 and any counterexample models.
 
-74
+73
 00:04:02.953 --> 00:04:06.303
 One trap when you copy this pattern for a second call:
 
-75
+74
 00:04:06.273 --> 00:04:09.503
 print the result you just got, not the first one.
 
-76
+75
 00:04:10.000 --> 00:04:12.630
 The answer itself is one of eight.
 
-77
+76
 00:04:12.800 --> 00:04:16.150
 Valid: the task holds, according to the prover.
 
-78
+77
 00:04:16.560 --> 00:04:18.550
 Invalid: it doesn't.
 
-79
+78
 00:04:18.720 --> 00:04:22.310
 Timeout, out of memory and step limit exceeded:
 
-80
+79
 00:04:22.240 --> 00:04:23.350
 a limit was hit.
 
-81
+80
 00:04:23.760 --> 00:04:27.430
 Unknown, with a message: the prover couldn't decide.
 
-82
+81
 00:04:27.840 --> 00:04:31.670
 Failure, with a message: the prover reported a failure,
 
-83
+82
 00:04:31.600 --> 00:04:33.190
 it couldn't read its input.
 
-84
+83
 00:04:33.280 --> 00:04:37.110
 And high failure: Why3 couldn't call the prover,
 
-85
+84
 00:04:37.040 --> 00:04:39.350
 or couldn't understand what it said back,
 
-86
+85
 00:04:39.320 --> 00:04:42.310
 because no pattern in the driver matched its output.
 
-87
+86
 00:04:42.800 --> 00:04:43.910
 Three calls.
 
-88
+87
 00:04:44.000 --> 00:04:47.910
 The first: the prover's binary has been deleted,
 
-89
+88
 00:04:47.840 --> 00:04:49.510
 so the command can't start.
 
-90
+89
 00:04:50.000 --> 00:04:52.870
 The second: the prover reads the task,
 
-91
+90
 00:04:52.800 --> 00:04:56.230
 runs for its full ten seconds, and is stopped.
 
-92
+91
 00:04:56.160 --> 00:04:58.630
 The third: you set a step limit,
 
-93
+92
 00:04:58.560 --> 00:05:00.190
 and the prover reaches it.
 
-94
+93
 00:05:00.320 --> 00:05:02.710
 Which answer does each give?
 
-95
+94
 00:05:02.640 --> 00:05:03.590
 Your turn.
 
-96
+95
 00:05:08.067 --> 00:05:12.217
 High failure, because Why3 couldn't call the prover at all.
 
-97
+96
 00:05:12.547 --> 00:05:13.257
 Timeout.
 
-98
+97
 00:05:13.507 --> 00:05:15.417
 And step limit exceeded.
 
-99
+98
 00:05:15.827 --> 00:05:19.177
 Without a time limit, a prover may never return,
 
-100
+99
 00:05:19.107 --> 00:05:21.337
 and your program would wait forever.
 
-101
+100
 00:05:21.507 --> 00:05:24.377
 That's why every call here passes limits:
 
-102
+101
 00:05:24.307 --> 00:05:26.537
 the time limit always applies.
 
-103
+102
 00:05:28.433 --> 00:05:32.023
 The functions that build terms guarantee one thing:
 
-104
+103
 00:05:31.953 --> 00:05:34.663
 only well-typed terms can be built.
 
-105
+104
 00:05:34.833 --> 00:05:37.263
 Take two plus two equals four.
 
-106
+105
 00:05:37.393 --> 00:05:41.623
 The plus sign isn't built in: read the theory int.Int
 
-107
+106
 00:05:41.553 --> 00:05:45.223
 from the environment, and look up the symbol infix + in what
 
-108
+107
 00:05:45.153 --> 00:05:46.303
 it exports.
 
-109
+108
 00:05:46.433 --> 00:05:50.423
 t_app_infer applies it and works out the result type;
 
-110
+109
 00:05:50.353 --> 00:05:53.063
 a wrong argument type is refused right there.
 
-111
+110
 00:05:53.393 --> 00:05:56.103
 Or give the type yourself with fs_app.
 
-112
+111
 00:05:56.433 --> 00:06:00.023
 A task that uses the formula must first use the theory,
 
-113
+112
 00:05:59.993 --> 00:06:01.543
 with use_export.
 
-114
+113
 00:06:02.033 --> 00:06:05.543
 Now a quantifier: for every integer x,
 
-115
+114
 00:06:05.553 --> 00:06:08.343
 x times x is at least zero.
 
-116
+115
 00:06:08.513 --> 00:06:12.583
 Look up times and greater-or-equal in the same way.
 
-117
+116
 00:06:12.513 --> 00:06:16.343
 create_vsymbol makes a variable symbol with its type,
 
-118
+117
 00:06:16.353 --> 00:06:19.623
 int, and t_var turns it into a term.
 
-119
+118
 00:06:19.793 --> 00:06:22.583
 Build the body as usual, then close it:
 
-120
+119
 00:06:22.513 --> 00:06:25.943
 t_forall_close binds the listed variables,
 
-121
+120
 00:06:25.873 --> 00:06:27.943
 with an empty list of triggers.
 
-122
+121
 00:06:27.873 --> 00:06:30.343
 And make one more proposition symbol now,
 
-123
+122
 00:06:30.273 --> 00:06:32.823
 goal4: the theory will need it.
 
-124
+123
 00:06:33.333 --> 00:06:35.963
 A theory is built in three steps:
 
-125
+124
 00:06:35.893 --> 00:06:40.203
 create one under construction, add declarations one at a time,
 
-126
+125
 00:06:40.133 --> 00:06:41.083
 then close it.
 
-127
+126
 00:06:41.413 --> 00:06:43.723
 Add the goal for true or false,
 
-128
+127
 00:06:43.613 --> 00:06:46.803
 the symbols A and B, then their goal.
 
-129
+128
 00:06:47.013 --> 00:06:49.723
 Using another theory isn't a single call.
 
-130
+129
 00:06:49.973 --> 00:06:53.883
 A small helper opens a scope, exports the theory into it,
 
-131
+130
 00:06:53.813 --> 00:06:57.403
 and closes the scope with import, which is the same as use
 
-132
+131
 00:06:57.333 --> 00:06:58.923
 import in WhyML.
 
-133
+132
 00:06:59.253 --> 00:07:01.963
 Then add goals 3 and 4, and close.
 
-134
+133
 00:07:02.373 --> 00:07:06.203
 Printed, the finished theory looks like one you could have typed yourself.
 
-135
+134
 00:07:06.700 --> 00:07:11.890
 From a closed theory, split_theory computes every proof task at once:
 
-136
+135
 00:07:11.820 --> 00:07:13.170
 one per goal.
 
-137
+136
 00:07:13.340 --> 00:07:16.530
 Each task holds the goal and the declarations above it.
 
-138
+137
 00:07:16.940 --> 00:07:20.690
 Goal three's task holds A, B and the integers.
 
-139
+138
 00:07:21.020 --> 00:07:25.010
 The earlier goals aren't in it: a goal is something to prove,
 
-140
+139
 00:07:24.940 --> 00:07:26.610
 not something to assume.
 
-141
+140
 00:07:27.100 --> 00:07:30.210
 split_theory hands back a list of four tasks,
 
-142
+141
 00:07:30.100 --> 00:07:32.530
 and the goals were added in the order one,
 
-143
+142
 00:07:32.540 --> 00:07:33.890
 two, three, four.
 
-144
+143
 00:07:34.380 --> 00:07:37.370
 Which task comes first in the list it returns?
 
-145
+144
 00:07:37.500 --> 00:07:38.450
 Your turn.
 
-146
+145
 00:07:42.900 --> 00:07:44.490
 Goal four's task.
 
-147
+146
 00:07:44.900 --> 00:07:47.370
 The tasks come back in reverse order,
 
-148
+147
 00:07:47.340 --> 00:07:48.730
 so reverse the list.
 
-149
+148
 00:07:49.220 --> 00:07:52.730
 Then run the prover on each, exactly as before:
 
-150
+149
 00:07:52.660 --> 00:07:54.370
 one call per task.
 
-151
+150
 00:07:54.500 --> 00:07:57.770
 On a correct setup, all four come back valid.
 
-152
+151
 00:07:59.667 --> 00:08:03.417
 A transformation turns a task into new tasks.
 
-153
+152
 00:08:03.587 --> 00:08:07.097
 Here's one of your own: push negations down.
 
-154
+153
 00:08:07.267 --> 00:08:11.817
 Not of A and B becomes not A or not B;
 
-155
+154
 00:08:11.747 --> 00:08:16.177
 not of A or B becomes not A and not B.
 
-156
+155
 00:08:16.387 --> 00:08:21.017
 A negated for-all becomes an exists over the negated body,
 
-157
+156
 00:08:20.947 --> 00:08:22.217
 and the other way round.
 
-158
+157
 00:08:22.547 --> 00:08:26.057
 Not true is false, and two negations cancel.
 
-159
+158
 00:08:26.387 --> 00:08:29.417
 Anything else, an atom or an implication,
 
-160
+159
 00:08:29.347 --> 00:08:31.177
 just gets a not in front.
 
-161
+160
 00:08:31.587 --> 00:08:34.777
 Negate does this by matching on the term's node,
 
-162
+161
 00:08:34.707 --> 00:08:38.057
 and it opens a quantifier to reach its body and closes it
 
-163
+162
 00:08:38.067 --> 00:08:38.697
 again.
 
-164
+163
 00:08:39.200 --> 00:08:43.590
 Traverse walks the whole formula and calls negate wherever it meets a
 
-165
+164
 00:08:43.520 --> 00:08:44.310
 not.
 
-166
+165
 00:08:44.480 --> 00:08:48.710
 To make it a transformation, write a function that rebuilds the goal,
 
-167
+166
 00:08:48.640 --> 00:08:51.190
 and wrap it with Trans.goal.
 
-168
+167
 00:08:51.360 --> 00:08:54.150
 Then register it under a name, with a description.
 
-169
+168
 00:08:54.560 --> 00:08:58.470
 From then on it appears among the transformations in the graphical tool,
 
-170
+169
 00:08:58.440 --> 00:08:59.510
 like any other.
 
-171
+170
 00:09:00.000 --> 00:09:03.030
 Apply push_negations_down to this goal:
 
-172
+171
 00:09:02.960 --> 00:09:06.310
 not of, A and for every x,
 
-173
+172
 00:09:06.240 --> 00:09:07.110
 P of x.
 
-174
+173
 00:09:07.440 --> 00:09:09.030
 What formula comes out?
 
-175
+174
 00:09:09.120 --> 00:09:10.070
 Your turn.
 
-176
+175
 00:09:14.533 --> 00:09:19.683
 Not A, or there exists an x with not P of x.
 
-177
+176
 00:09:19.893 --> 00:09:24.523
 The and became an or, the for-all became an exists,
 
-178
+177
 00:09:24.453 --> 00:09:27.003
 and the negations landed on the atoms.
 
-179
+178
 00:09:27.173 --> 00:09:29.443
 Its truth value never changes.
 
-180
+179
 00:09:29.493 --> 00:09:33.803
 We checked that by brute force: thousands of random formulas,
 
-181
+180
 00:09:33.733 --> 00:09:37.163
 with their atoms true and false in every combination.
 
-182
+181
 00:09:37.667 --> 00:09:39.497
 One case slips through.
 
-183
+182
 00:09:39.907 --> 00:09:42.297
 Traverse handles the not at the top,
 
-184
+183
 00:09:42.267 --> 00:09:45.337
 then walks the children of what negate gave back,
 
-185
+184
 00:09:45.267 --> 00:09:46.937
 never that result itself.
 
-186
+185
 00:09:47.427 --> 00:09:51.657
 So three negations over a conjunction leave not of B and C,
 
-187
+186
 00:09:51.587 --> 00:09:52.937
 still unpushed.
 
-188
+187
 00:09:53.107 --> 00:09:56.217
 Cancelling a double negation first, in traverse,
 
-189
+188
 00:09:56.147 --> 00:09:57.097
 fixes it.
 
-190
+189
 00:09:57.600 --> 00:10:00.950
 The library also reads and writes proof sessions,
 
-191
+190
 00:10:00.840 --> 00:10:04.710
 the record of every attempt, so a program can keep its proofs
 
-192
+191
 00:10:04.640 --> 00:10:06.630
 the way the graphical tool does.
 
-193
+192
 00:10:06.800 --> 00:10:11.990
 That interface is larger, and a complete example ships with Why3's sources.
 
-194
+193
 00:10:13.900 --> 00:10:16.610
 You can also build WhyML programs,
 
-195
+194
 00:10:16.540 --> 00:10:19.690
 starting at different points of Why3's pipeline.
 
-196
+195
 00:10:19.980 --> 00:10:24.530
 One: build an untyped parse tree, as if you'd parsed a file,
 
-197
+196
 00:10:24.460 --> 00:10:26.210
 then let Why3 type it.
 
-198
+197
 00:10:26.540 --> 00:10:28.450
 You can build that tree bottom up,
 
-199
+198
 00:10:28.380 --> 00:10:30.410
 or top down with a builder.
 
-200
+199
 00:10:30.700 --> 00:10:34.170
 Two: build typed declarations directly.
 
-201
+200
 00:10:34.300 --> 00:10:36.690
 The parse tree is close to WhyML,
 
-202
+201
 00:10:36.580 --> 00:10:38.610
 but its errors are harder to trace,
 
-203
+202
 00:10:38.540 --> 00:10:40.770
 because they surface during typing.
 
-204
+203
 00:10:40.780 --> 00:10:43.570
 Typed declarations use more of the internals,
 
-205
+204
 00:10:43.460 --> 00:10:46.530
 but a misused function is easier to pinpoint.
 
-206
+205
 00:10:46.500 --> 00:10:49.090
 Either way, you end up with a typed module,
 
-207
+206
 00:10:49.060 --> 00:10:53.330
 ready to give verification conditions, tasks, and work for the provers.
 
-208
+207
 00:10:53.833 --> 00:10:55.423
 Bottom up first.
 
-209
+208
 00:10:55.593 --> 00:11:00.143
 The modules Ptree and Ptree_helpers give short builders:
 
+209
+00:11:00.073 --> 00:11:05.023
+ident, qualid for qualified names, tconst, tapp.
+
 210
-00:11:00.073 --> 00:11:04.303
-ident, qualid for qualified names, T const,
-
-211
-00:11:04.233 --> 00:11:05.023
-T app.
-
-212
 00:11:05.433 --> 00:11:10.383
 The module M1 uses int.Int and states the goal two
 
-213
+211
 00:11:10.313 --> 00:11:12.223
 plus two equals four.
 
-214
+212
 00:11:12.393 --> 00:11:15.983
 Build the leaves, then the term, then a declaration,
 
-215
+213
 00:11:15.913 --> 00:11:19.663
 Dprop with the goal kind, then the module:
 
-216
+214
 00:11:19.593 --> 00:11:22.783
 a name, nothing, and its declarations.
 
-217
+215
 00:11:22.953 --> 00:11:26.383
 Mind the order of the arguments: two plus two first,
 
-218
+216
 00:11:26.353 --> 00:11:30.223
 then four, or you've built four equals two plus two.
 
-219
+217
 00:11:30.733 --> 00:11:32.923
 A function needs a contract.
 
-220
+218
 00:11:32.973 --> 00:11:35.923
 Its spec is a record of ten fields:
 
-221
+219
 00:11:35.893 --> 00:11:42.403
 preconditions, postconditions, exceptional postconditions, reads, writes, alias,
 
-222
+220
 00:11:42.493 --> 00:11:44.323
 variant, and three flags.
 
-223
+221
 00:11:44.733 --> 00:11:48.963
 In the second module, f of x requires x equals six,
 
-224
+222
 00:11:48.933 --> 00:11:53.443
 ensures result equals forty-two, and returns x times seven.
 
-225
+223
 00:11:53.933 --> 00:11:58.003
 The body is an application, the function is Efun with its
 
-226
+224
 00:11:57.933 --> 00:12:01.683
 binder and spec, and the declaration is Dlet.
 
-227
+225
 00:12:01.853 --> 00:12:05.123
 Other examples follow the same pattern: a reference,
 
-228
+226
 00:12:05.093 --> 00:12:08.643
 with ref and the bang operator from ref.Ref,
 
-229
+227
 00:12:08.573 --> 00:12:12.683
 and an array, with get and set operators and a writes clause.
 
-230
+228
 00:12:12.813 --> 00:12:16.163
 Finally all modules go into one file value.
 
-231
+229
 00:12:16.667 --> 00:12:20.217
 Bottom up means writing the innermost parts first.
 
-232
+230
 00:12:20.347 --> 00:12:23.217
 A builder lets you write a module in the order you'd read
 
-233
+231
 00:12:23.147 --> 00:12:26.657
 it: begin the module, use int and array,
 
-234
+232
 00:12:26.587 --> 00:12:30.017
 begin the let, add the precondition, the writes clause,
 
-235
+233
 00:12:29.907 --> 00:12:33.057
 the postcondition and the body, end the module,
 
-236
+234
 00:12:32.987 --> 00:12:34.177
 then get the file.
 
-237
+235
 00:12:34.667 --> 00:12:39.137
 In this functional builder, F, every step returns the new state.
 
-238
+236
 00:12:39.467 --> 00:12:44.097
 There's also an imperative builder, I, that keeps the state for you;
 
-239
+237
 00:12:43.987 --> 00:12:47.297
 it isn't thread-safe, and can't be used re-entrantly.
 
-240
+238
 00:12:47.800 --> 00:12:51.390
 Mlw_printer prints a parse tree as WhyML
 
-241
+239
 00:12:51.400 --> 00:12:52.150
 text.
 
-242
+240
 00:12:52.120 --> 00:12:56.590
 Typing.type_mlw_file types it,
 
-243
+241
 00:12:56.480 --> 00:12:58.990
 and returns the typed modules by name.
 
-244
+242
 00:12:59.080 --> 00:13:02.550
 If typing fails, it raises a located exception.
 
-245
+243
 00:13:02.680 --> 00:13:06.070
 But your tree's positions don't match any printed text.
 
-246
+244
 00:13:06.200 --> 00:13:09.470
 The fix: give every node its own position,
 
-247
+245
 00:13:09.400 --> 00:13:12.510
 with next_pos, and when an error comes back,
 
-248
+246
 00:13:12.440 --> 00:13:15.790
 with_marker prints the program with the error as a comment,
 
-249
+247
 00:13:15.720 --> 00:13:17.550
 just before the node it's about.
 
-250
+248
 00:13:18.067 --> 00:13:20.617
 The second way skips the parse tree.
 
-251
+249
 00:13:20.787 --> 00:13:25.137
 Read whole modules from the standard library with read_module.
 
-252
+250
 00:13:25.427 --> 00:13:28.617
 Logic symbols come from a module's logical part,
 
-253
+251
 00:13:28.587 --> 00:13:32.537
 its theory's exports: that's where greater-or-equal lives.
 
-254
+252
 00:13:32.947 --> 00:13:36.297
 Program parts come from the module's program interface:
 
-255
+253
 00:13:36.227 --> 00:13:39.817
 the type ref, the function ref, and the bang operator that reads
 
-256
+254
 00:13:39.747 --> 00:13:40.297
 it.
 
-257
+255
 00:13:40.800 --> 00:13:44.070
 The target is f2: given unit,
 
-258
+256
 00:13:44.000 --> 00:13:48.470
 it lets x be a ref to forty-two and returns !x,
 
-259
+257
 00:13:48.400 --> 00:13:51.350
 with the postcondition result at least zero.
 
-260
+258
 00:13:51.760 --> 00:13:55.590
 Each piece is built typed: a constant of type int,
 
-261
+259
 00:13:55.480 --> 00:13:58.230
 an application of ref with its result type,
 
-262
+260
 00:13:58.160 --> 00:13:59.590
 a let, a read.
 
-263
+261
 00:14:00.080 --> 00:14:04.150
 c_fun makes the function from its unit parameter and postcondition,
 
-264
+262
 00:14:04.080 --> 00:14:05.590
 and let_sym binds it.
 
-265
+263
 00:14:05.920 --> 00:14:09.030
 Then create a module, use int and ref,
 
-266
+264
 00:14:08.960 --> 00:14:12.310
 and add the declaration with vc set to true:
 
-267
+265
 00:14:12.280 --> 00:14:14.710
 that generates its verification condition.
 
-268
+266
 00:14:14.800 --> 00:14:17.830
 Close the module, and split its theory into tasks,
 
-269
+267
 00:14:17.760 --> 00:14:19.430
 reversed, as before.
 
-270
+268
 00:14:19.933 --> 00:14:23.923
 In a parse tree, put the attribute infer on a let,
 
-271
+269
 00:14:23.853 --> 00:14:27.523
 and if your Why3 was built with loop-invariant inference,
 
-272
+270
 00:14:27.453 --> 00:14:30.363
 typing will infer invariants for its loops.
 
-273
+271
 00:14:30.493 --> 00:14:32.843
 To see them, register a hook.
 
-274
+272
 00:14:32.973 --> 00:14:36.723
 It's called with each while loop and its inferred invariant,
 
-275
+273
 00:14:36.693 --> 00:14:37.923
 right after inference.
 
-276
+274
 00:14:38.333 --> 00:14:41.123
 Your hook can print them, write them to a file,
 
-277
+275
 00:14:41.053 --> 00:14:41.843
 or keep them.
 
-278
+276
 00:14:42.253 --> 00:14:45.043
 Debug flags can print the same information.
 
-279
+277
 00:14:46.933 --> 00:14:51.643
 Provers can return counterexample models, and the library gives you them too.
 
-280
+278
 00:14:51.813 --> 00:14:53.283
 Two things are needed.
 
+279
+00:14:53.413 --> 00:14:57.963
+A variable is shown only if its identifier has a model_trace attribute,
+
+280
+00:14:57.853 --> 00:15:00.603
+the name to show it by, and a location.
+
 281
-00:14:53.413 --> 00:14:57.083
-A variable is shown only if its identifier has a model trace
-
-282
-00:14:57.013 --> 00:14:59.323
-attribute, the name to show it by,
-
-283
-00:14:59.253 --> 00:15:00.603
-and a location.
-
-284
 00:15:00.773 --> 00:15:03.683
 Values with no location are not displayed.
 
-285
+282
 00:15:03.813 --> 00:15:08.603
 And the goal formula must carry the attribute vc:annotation,
 
-286
+283
 00:15:08.533 --> 00:15:12.923
 with a location: Why3's own VC generation adds it,
 
-287
+284
 00:15:12.853 --> 00:15:15.563
 but a task you built yourself needs it added.
 
-288
+285
 00:15:16.067 --> 00:15:19.977
 For display, the JSON format is the easiest to use.
 
-289
+286
 00:15:20.147 --> 00:15:24.377
 Take the prover result's models, pick the last non-empty one against the
 
-290
+287
 00:15:24.387 --> 00:15:28.057
 task's known declarations, and print it as JSON.
 
-291
+288
 00:15:27.987 --> 00:15:31.977
 Counterexamples can also be checked by executing the program:
 
-292
+289
 00:15:31.907 --> 00:15:34.857
 the checking functions run it with the model's values,
 
-293
+290
 00:15:34.987 --> 00:15:37.897
 classify what they find, and pick the best model.
 
-294
+291
 00:15:39.800 --> 00:15:43.950
 Last, a recipe for anyone working on Why3 itself.
 
-295
+292
 00:15:44.680 --> 00:15:46.990
 This line gives a bare syntax error.
 
-296
+293
 00:15:47.320 --> 00:15:50.430
 To give a better message, run the parser generator,
 
-297
+294
 00:15:50.360 --> 00:15:55.070
 Menhir, with --interpret-error, on the token sequence that fails:
 
-298
+295
 00:15:55.000 --> 00:15:56.590
 function, then let.
 
-299
+296
 00:15:56.920 --> 00:15:59.550
 It prints the parser state where the error happens.
 
-300
+297
 00:15:59.800 --> 00:16:02.670
 Append that to the handcrafted messages file,
 
-301
+298
 00:16:02.600 --> 00:16:04.830
 with a message that says what was expected.
 
-302
+299
 00:16:05.160 --> 00:16:07.950
 From then on, the error explains itself.
 
-303
+300
 00:16:08.467 --> 00:16:12.857
 That's Why3 from the inside: terms as typed values,
 
-304
+301
 00:16:12.787 --> 00:16:15.577
 tasks as lists that end in a goal,
 
-305
+302
 00:16:15.507 --> 00:16:19.097
 provers behind a driver, answers you can match on,
 
-306
+303
 00:16:18.987 --> 00:16:21.977
 and transformations and programs you build yourself.
 
-307
+304
 00:16:22.227 --> 00:16:25.497
 Anything the tools do, your program can do.
 

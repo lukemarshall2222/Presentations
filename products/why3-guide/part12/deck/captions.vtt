@@ -421,642 +421,630 @@ and that view can mislead.
 The prover may give up and still return a model.
 
 106
-00:05:36.813 --> 00:05:41.603
-So Why3 can check it, with the option dash dash check C
+00:05:36.813 --> 00:05:42.003
+So Why3 can check it, with the option --check-ce.
 
 107
-00:05:41.533 --> 00:05:42.003
-E.
-
-108
 00:05:42.413 --> 00:05:44.883
 It runs the function the goal belongs to,
 
-109
+108
 00:05:44.813 --> 00:05:48.403
 with runtime assertion checking: it executes the code,
 
-110
+109
 00:05:48.293 --> 00:05:51.323
 and checks each assertion and contract as it goes.
 
-111
+110
 00:05:51.453 --> 00:05:55.283
 Whatever the run can't compute itself, like the function's arguments,
 
-112
+111
 00:05:55.213 --> 00:05:57.443
 or the value of an any expression,
 
-113
+112
 00:05:57.373 --> 00:05:59.683
 it takes from the potential counterexample.
 
-114
+113
 00:06:00.093 --> 00:06:03.603
 The model becomes an oracle, asked only when needed.
 
-115
+114
 00:06:04.013 --> 00:06:07.843
 This works only with a prover set up to give counterexamples.
 
-116
+115
 00:06:08.333 --> 00:06:11.043
 It actually runs the function in two ways.
 
-117
+116
 00:06:11.133 --> 00:06:15.843
 A concrete run executes everything, including the functions it calls and its
 
-118
+117
 00:06:15.773 --> 00:06:16.603
 loops.
 
-119
+118
 00:06:16.733 --> 00:06:19.243
 An abstract run doesn't enter them.
 
-120
+119
 00:06:19.373 --> 00:06:22.883
 At each call, it takes the result from the model and assumes
 
-121
+120
 00:06:22.813 --> 00:06:24.683
 the callee's postcondition.
 
-122
+121
 00:06:24.813 --> 00:06:28.003
 At each loop, it takes the values the loop changes from the
 
-123
+122
 00:06:27.933 --> 00:06:30.243
 model and assumes the loop invariant.
 
-124
+123
 00:06:30.573 --> 00:06:33.603
 So the abstract run sees what the prover saw:
 
-125
+124
 00:06:33.533 --> 00:06:36.483
 the contracts, not the code behind them.
 
-126
+125
 00:06:37.000 --> 00:06:39.310
 That gives five possible verdicts.
 
-127
+126
 00:06:39.640 --> 00:06:43.950
 The program does not comply: an execution broke an assertion,
 
-128
+127
 00:06:43.920 --> 00:06:45.150
 so the code is wrong.
 
-129
+128
 00:06:45.480 --> 00:06:50.190
 The contracts are underspecified: the abstract run broke an assertion,
 
-130
+129
 00:06:50.160 --> 00:06:54.030
 so a callee's postcondition or a loop invariant is too weak.
 
-131
+130
 00:06:54.120 --> 00:06:57.590
 Either of the two, when Why3 can't tell which.
 
-132
+131
 00:06:57.880 --> 00:07:00.590
 Sorry, we don't have a good counterexample:
 
-133
+132
 00:07:00.520 --> 00:07:03.150
 nothing broke, so the model was invalid,
 
-134
+133
 00:07:03.120 --> 00:07:04.430
 and nothing is shown.
 
-135
+134
 00:07:04.840 --> 00:07:07.470
 And the model could not be verified:
 
-136
+135
 00:07:07.400 --> 00:07:11.310
 the run couldn't finish, so the potential counterexample is shown,
 
-137
+136
 00:07:11.200 --> 00:07:12.270
 with a warning.
 
-138
+137
 00:07:12.767 --> 00:07:13.477
 Try one.
 
-139
+138
 00:07:13.607 --> 00:07:18.437
 incr adds one to x, but its contract only promises a result
 
-140
+139
 00:07:18.447 --> 00:07:19.877
 greater than x.
 
-141
+140
 00:07:20.047 --> 00:07:23.557
 main calls incr twice and promises a plus two.
 
-142
+141
 00:07:23.887 --> 00:07:27.157
 The prover can't prove main: for all it knows,
 
-143
+142
 00:07:27.087 --> 00:07:29.157
 incr might add five.
 
-144
+143
 00:07:29.127 --> 00:07:33.077
 Under --check-ce, the concrete run gives a plus two.
 
-145
+144
 00:07:33.247 --> 00:07:36.117
 So which verdict is it: a bug in main,
 
-146
+145
 00:07:36.007 --> 00:07:38.277
 or a contract that's too weak?
 
-147
+146
 00:07:38.247 --> 00:07:38.997
 Try it.
 
-148
+147
 00:07:43.467 --> 00:07:44.417
 Too weak.
 
-149
+148
 00:07:44.747 --> 00:07:48.017
 The concrete run satisfies main's postcondition.
 
-150
+149
 00:07:48.107 --> 00:07:51.457
 The abstract run takes incr's results from the model,
 
-151
+150
 00:07:51.387 --> 00:07:55.297
 say one and then five for a equal to zero,
 
-152
+151
 00:07:55.227 --> 00:07:57.857
 both allowed by result greater than x,
 
-153
+152
 00:07:57.787 --> 00:08:00.057
 and main's postcondition fails.
 
-154
+153
 00:08:00.187 --> 00:08:04.097
 So the code is fine, and incr's contract is underspecified.
 
-155
+154
 00:08:04.427 --> 00:08:07.457
 Tighten it to result equals x plus one,
 
-156
+155
 00:08:07.387 --> 00:08:08.857
 and main is proved.
 
-157
+156
 00:08:08.987 --> 00:08:13.377
 Had main called incr only once, the concrete run itself would fail,
 
-158
+157
 00:08:13.267 --> 00:08:16.897
 and the verdict would be: the program does not comply.
 
-159
+158
 00:08:17.400 --> 00:08:19.590
 A few options tune the check.
 
-160
+159
 00:08:19.720 --> 00:08:24.590
 --rac-prover names a prover for formulas the run can't
 
-161
+160
 00:08:24.520 --> 00:08:27.870
 simply evaluate, with its own time and step limits.
 
-162
+161
 00:08:27.960 --> 00:08:32.830
 --rac-try-negate also tries the negated formula when that
 
-163
+162
 00:08:32.760 --> 00:08:34.590
 prover can't decide.
 
-164
+163
 00:08:34.520 --> 00:08:38.590
 --ce-log-verbosity sets how much of the run
 
-165
+164
 00:08:38.520 --> 00:08:41.870
 is logged: from one, imported values only,
 
-166
+165
 00:08:41.840 --> 00:08:45.230
 through calls, loops and termination, to five,
 
-167
+166
 00:08:45.280 --> 00:08:46.990
 global initialisation.
 
-168
+167
 00:08:46.880 --> 00:08:48.550
 The default is four.
 
-169
+168
 00:08:48.680 --> 00:08:52.510
 And a tip: --check-ce works best when the goal belongs
 
-170
+169
 00:08:52.440 --> 00:08:55.710
 to a single function, so split the goal first,
 
-171
+170
 00:08:55.680 --> 00:08:58.670
 with -a split_vc.
 
-172
+171
 00:09:00.567 --> 00:09:03.757
 The same interpreter runs WhyML directly.
 
-173
+172
 00:09:04.167 --> 00:09:07.517
 why3 execute takes a file and an expression.
 
-174
+173
 00:09:07.847 --> 00:09:12.157
 --use names a module, whose definitions the expression can then
 
-175
+174
 00:09:12.087 --> 00:09:12.717
 use.
 
-176
+175
 00:09:13.047 --> 00:09:16.557
 So this command calls f, from module Mod1,
 
-177
+176
 00:09:16.487 --> 00:09:17.517
 on forty-two.
 
-178
+177
 00:09:17.847 --> 00:09:21.037
 When the run finishes, Why3 prints the result,
 
-179
+178
 00:09:20.927 --> 00:09:24.957
 and the value of every global mutable variable the call changed.
 
-180
+179
 00:09:25.467 --> 00:09:29.377
 Here's a test for max_sum, the function that returns the sum
 
-181
+180
 00:09:29.307 --> 00:09:32.577
 and the maximum of an array of non-negative integers.
 
-182
+181
 00:09:33.067 --> 00:09:35.697
 test makes an array of ten zeros,
 
-183
+182
 00:09:35.667 --> 00:09:39.057
 fills it with nine, five, zero, two,
 
-184
+183
 00:09:39.067 --> 00:09:43.297
 seven, three, two, one, ten and six,
 
-185
+184
 00:09:43.227 --> 00:09:44.577
 and calls max_sum.
 
-186
+185
 00:09:45.067 --> 00:09:48.577
 What does why3 execute print for test?
 
-187
+186
 00:09:48.547 --> 00:09:49.217
 Try it.
 
-188
+187
 00:09:53.667 --> 00:09:58.377
 Forty-five and ten: the sum, then the largest element.
 
-189
+188
 00:09:58.547 --> 00:10:01.097
 The output gives the result with its type,
 
-190
+189
 00:10:01.027 --> 00:10:03.657
 a pair of ints, then a globals line,
 
-191
+190
 00:10:03.587 --> 00:10:06.937
 which is empty, because the test changes no global variable.
 
-192
+191
 00:10:07.427 --> 00:10:10.537
 Running code like this needs no prover at all.
 
-193
+192
 00:10:10.427 --> 00:10:13.337
 It's a quick check, before or after the proof.
 
-194
+193
 00:10:13.833 --> 00:10:18.623
 Add --rac, and the run also checks every annotation it
 
-195
+194
 00:10:18.553 --> 00:10:22.703
 meets: assertions, function contracts and loop invariants,
 
-196
+195
 00:10:22.673 --> 00:10:24.463
 though not type invariants yet.
 
-197
+196
 00:10:24.953 --> 00:10:29.023
 Each annotation is first simplified by the compute transformation.
 
-198
+197
 00:10:29.113 --> 00:10:31.983
 If it reduces to true, the run goes on.
 
-199
+198
 00:10:32.073 --> 00:10:36.423
 If it reduces to false, the run stops and reports the contradiction.
 
+199
+00:10:36.553 --> 00:10:41.583
+If it reduces to neither, and you named a prover with --rac-prover,
+
 200
-00:10:36.553 --> 00:10:39.983
-If it reduces to neither, and you named a prover with dash
+00:10:41.513 --> 00:10:43.223
+that prover gets a try.
 
 201
-00:10:39.913 --> 00:10:43.223
-dash rac prover, that prover gets a try.
-
-202
 00:10:43.353 --> 00:10:46.223
 An annotation nobody can decide is skipped,
 
+202
+00:10:46.113 --> 00:10:51.183
+and the run goes on, unless you add --rac-fail-cannot-check.
+
 203
-00:10:46.113 --> 00:10:49.983
-and the run goes on, unless you add --rac fail
-
-204
-00:10:50.073 --> 00:10:51.183
-cannot check.
-
-205
 00:10:51.700 --> 00:10:54.730
 Real numbers are run with interval arithmetic:
 
-206
+204
 00:10:54.700 --> 00:10:57.850
 each real is kept between two floating-point bounds.
 
-207
+205
 00:10:58.260 --> 00:11:01.850
 --real sets their precision with three numbers:
 
-208
+206
 00:11:01.740 --> 00:11:05.370
 the smallest exponent, the largest, and the bits of mantissa.
 
-209
+207
 00:11:05.780 --> 00:11:10.330
 Minus one forty-eight, one twenty-eight and twenty-four give single precision.
 
-210
+208
 00:11:10.660 --> 00:11:13.770
 The default, minus sixteen four nine three,
 
-211
+209
 00:11:13.740 --> 00:11:16.330
 sixteen three eight four and one thirteen,
 
-212
+210
 00:11:16.260 --> 00:11:17.930
 is quadruple precision.
 
-213
+211
 00:11:18.020 --> 00:11:21.450
 This needs a Why3 built with MPFR.
 
-214
+212
 00:11:23.367 --> 00:11:26.477
 Last, counterexamples as data.
 
-215
+213
 00:11:26.647 --> 00:11:30.637
 They can be exported as JSON, following a published schema,
 
-216
-00:11:30.607 --> 00:11:35.117
-and why3 prove can print its own output as JSON with dash
+214
+00:11:30.607 --> 00:11:36.437
+and why3 prove can print its own output as JSON with --json.
 
-217
-00:11:35.047 --> 00:11:36.437
-dash json.
-
-218
+215
 00:11:36.727 --> 00:11:39.037
 A counterexample has four layers.
 
-219
+216
 00:11:39.367 --> 00:11:42.557
 Outside, a list with one entry per file:
 
-220
+217
 00:11:42.447 --> 00:11:44.077
 a filename and a model.
 
-221
+218
 00:11:44.487 --> 00:11:47.757
 The model lists source lines, sorted by line,
 
-222
+219
 00:11:47.687 --> 00:11:51.917
 each with its line number, a flag called is_vc_line,
 
-223
+220
 00:11:51.807 --> 00:11:53.397
 and its model elements.
 
-224
+221
 00:11:53.527 --> 00:11:56.557
 Each element names a variable, says where it is,
 
-225
+222
 00:11:56.487 --> 00:11:57.757
 and carries its value.
 
-226
+223
 00:11:58.087 --> 00:12:00.077
 And that value can be a number,
 
-227
+224
 00:11:59.967 --> 00:12:02.797
 a record, a function literal, and more.
 
-228
+225
 00:12:03.300 --> 00:12:05.850
 Here's the map example as such a file,
 
-229
+226
 00:12:05.860 --> 00:12:07.250
 written for this video.
 
-230
+227
 00:12:07.380 --> 00:12:10.330
 One file, test_map.mlw.
 
-231
+228
 00:12:10.660 --> 00:12:14.010
 Its model lists three lines: line three,
 
-232
+229
 00:12:13.980 --> 00:12:18.330
 where x is declared; line four, the ensures clause;
 
-233
+230
 00:12:18.260 --> 00:12:21.050
 and line six, the call to Map.set.
 
-234
+231
 00:12:21.460 --> 00:12:23.930
 The line numbers are strings, in quotes.
 
-235
+232
 00:12:24.260 --> 00:12:28.490
 Only line four has is_vc_line set to true,
 
-236
+233
 00:12:28.460 --> 00:12:31.450
 because the goal came from the postcondition written there.
 
-237
+234
 00:12:31.967 --> 00:12:33.877
 So reading one is simple.
 
-238
+235
 00:12:34.207 --> 00:12:37.557
 Find the line whose is_vc_line is true:
 
-239
+236
 00:12:37.447 --> 00:12:39.477
 the failing goal comes from there.
 
-240
+237
 00:12:39.807 --> 00:12:41.677
 Then read each element.
 
-241
+238
 00:12:41.807 --> 00:12:45.877
 lsymbol's name is the variable, and location says where it is.
 
-242
+239
 00:12:46.207 --> 00:12:49.477
 The value holds three views: its type,
 
-243
+240
 00:12:49.367 --> 00:12:52.757
 the value as a logical term, and the concrete term,
 
-244
+241
 00:12:52.647 --> 00:12:53.797
 the form you want.
 
-245
+242
 00:12:54.127 --> 00:12:57.077
 A concrete term has a type tag and a val.
 
-246
+243
 00:12:57.327 --> 00:13:00.997
 Here x is a FunctionLiteral: index one,
 
-247
+244
 00:13:01.007 --> 00:13:03.397
 value three, and zero for the others.
 
-248
+245
 00:13:03.727 --> 00:13:07.877
 Integers come as strings, with a value and the text as written.
 
-249
+246
 00:13:08.367 --> 00:13:11.957
 If you validate against that schema, watch for two slips.
 
-250
+247
 00:13:12.287 --> 00:13:18.037
 The function literal case requires fields named array_elts and array_others,
 
-251
+248
 00:13:17.967 --> 00:13:22.437
 but its fields are called funliteral_elts and funliteral_others,
 
-252
+249
 00:13:22.367 --> 00:13:25.397
 so a strict validator rejects every map value.
 
-253
+250
 00:13:25.887 --> 00:13:29.157
 And nested values refer back with a hash reference,
 
-254
+251
 00:13:29.087 --> 00:13:32.197
 which means the whole document, not a term or a type.
 
-255
+252
 00:13:32.527 --> 00:13:36.597
 So a nested integer, or the int inside map int int,
 
-256
+253
 00:13:36.607 --> 00:13:37.717
 can never match.
 
-257
+254
 00:13:38.287 --> 00:13:42.117
 Read by field name, and don't lean on strict validation.
 
-258
+255
 00:13:44.033 --> 00:13:47.543
 So when a proof says no, ask for values.
 
-259
+256
 00:13:47.633 --> 00:13:51.743
 A prover's model becomes a potential counterexample on your source.
 
-260
+257
 00:13:51.873 --> 00:13:55.703
 --check-ce runs it, concretely and abstractly,
 
-261
+258
 00:13:55.633 --> 00:13:58.343
 to tell a bad program from a weak contract.
 
-262
+259
 00:13:58.673 --> 00:14:03.383
 why3 execute runs your code directly, and with rac it checks every
 
-263
+260
 00:14:03.313 --> 00:14:04.823
 annotation on the way.
 
-264
+261
 00:14:04.913 --> 00:14:08.303
 And the same values come out as JSON for your own tools.
 
-265
+262
 00:14:08.353 --> 00:14:10.503
 A no, with a reason.
 

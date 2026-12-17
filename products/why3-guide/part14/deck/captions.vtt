@@ -157,878 +157,874 @@ The bracket function is just for the specification:
 a[i] is the cell at offset plus i.
 
 40
-00:02:01.800 --> 00:02:05.630
-In code, get_ofs a j is the C expression a of
+00:02:01.800 --> 00:02:06.110
+In code, get_ofs a j is the C expression a[j].
 
 41
-00:02:05.640 --> 00:02:06.110
-j.
-
-42
 00:02:06.520 --> 00:02:08.870
 set_ofs a j v writes it.
 
-43
+42
 00:02:09.000 --> 00:02:12.430
 Get a and set a v read and write the cell the
 
-44
+43
 00:02:12.360 --> 00:02:14.350
 pointer points at, *a.
 
-45
+44
 00:02:14.760 --> 00:02:17.950
 But a[j] is only defined behaviour if the block was
 
-46
+45
 00:02:17.880 --> 00:02:22.470
 allocated, hasn't been freed, and is long enough to reach offset j.
 
-47
+46
 00:02:22.600 --> 00:02:26.910
 That's the precondition valid a n: the block extends at least to
 
-48
+47
 00:02:26.800 --> 00:02:28.950
 the pointer's offset plus n.
 
-49
+48
 00:02:29.080 --> 00:02:32.670
 With it, every read in locate_max stays inside.
 
-50
+49
 00:02:33.167 --> 00:02:36.157
 A block of eight int64 cells.
 
-51
+50
 00:02:36.207 --> 00:02:39.077
 The pointer a sits at offset five.
 
-52
+51
 00:02:39.167 --> 00:02:42.757
 For which values of n does valid a n hold?
 
-53
+52
 00:02:42.687 --> 00:02:45.797
 And which n could you pass to locate_max?
 
-54
+53
 00:02:45.727 --> 00:02:46.677
 Your turn.
 
-55
+54
 00:02:51.133 --> 00:02:54.403
 Five plus n must be at most eight,
 
-56
+55
 00:02:54.333 --> 00:02:57.283
 so valid holds for n up to three,
 
-57
+56
 00:02:57.213 --> 00:03:00.723
 and with n positive, locate_max accepts one,
 
-58
+57
 00:03:00.693 --> 00:03:02.003
 two or three.
 
-59
+58
 00:03:02.173 --> 00:03:05.203
 To get C, choose the C driver:
 
-60
+59
 00:03:05.213 --> 00:03:10.003
 why3 extract -D c, and the file.
 
-61
+60
 00:03:09.973 --> 00:03:13.843
 Not every WhyML program can be extracted to C.
 
-62
+61
 00:03:13.813 --> 00:03:14.963
 This one can.
 
-63
+62
 00:03:15.467 --> 00:03:16.457
 Side by side.
 
-64
+63
 00:03:16.427 --> 00:03:19.877
 The pointer became int64_t *,
 
-65
+64
 00:03:19.827 --> 00:03:23.177
 the int32s became int32_t,
 
-66
+65
 00:03:23.067 --> 00:03:27.177
 and get_ofs a j became plain a[j].
 
-67
+66
 00:03:27.067 --> 00:03:31.177
 The contracts and invariants are simply gone.
 
-68
+67
 00:03:31.467 --> 00:03:34.417
 One detail is worth a look: the loop.
 
-69
+68
 00:03:34.587 --> 00:03:38.257
 Instead of j from one while j is at most n minus
 
-70
+69
 00:03:38.187 --> 00:03:41.777
 one, the C sets o to n minus one,
 
-71
+70
 00:03:41.787 --> 00:03:45.737
 checks one is at most o, and breaks when j equals o.
 
-72
+71
 00:03:45.867 --> 00:03:48.937
 That way j never has to step past o.
 
-73
+72
 00:03:49.067 --> 00:03:52.977
 A naive loop would, if n were the largest int32,
 
-74
+73
 00:03:52.907 --> 00:03:56.497
 overflow, and that's undefined behaviour in C.
 
-75
+74
 00:03:57.000 --> 00:04:01.230
 Tried on hundreds of arrays, this C gives the right answer every
 
-76
+75
 00:04:01.160 --> 00:04:04.350
 time: the first largest, when there's a tie.
 
-77
+76
 00:04:04.680 --> 00:04:08.230
 But it relies on the preconditions now without checking them.
 
-78
+77
 00:04:08.360 --> 00:04:11.550
 Run it under a memory checker with a block that's exactly n
 
-79
+78
 00:04:11.480 --> 00:04:13.070
 long, and it's silent.
 
-80
+79
 00:04:13.400 --> 00:04:16.030
 Ask for one more element than the block holds,
 
-81
+80
 00:04:15.920 --> 00:04:17.790
 and it reads past the end.
 
-82
+81
 00:04:17.960 --> 00:04:22.510
 Inside WhyML, every caller had to prove valid a n.
 
-83
+82
 00:04:22.600 --> 00:04:25.790
 In C, every caller has to make sure of it.
 
-84
+83
 00:04:27.700 --> 00:04:29.450
 Start with basic types.
 
-85
+84
 00:04:29.780 --> 00:04:32.810
 Machine integers from the mach.int library,
 
-86
+85
 00:04:32.740 --> 00:04:37.530
 of sixteen, thirty-two and sixty-four bits, signed or unsigned,
 
-87
+86
 00:04:37.460 --> 00:04:41.370
 become int32_t, uint64_t,
 
-88
+87
 00:04:41.300 --> 00:04:42.290
 and so on.
 
-89
+88
 00:04:42.420 --> 00:04:46.010
 The mathematical integer, int, is not supported:
 
-90
+89
 00:04:45.940 --> 00:04:47.530
 C has no type for it.
 
-91
+90
 00:04:47.860 --> 00:04:52.410
 Booleans become C ints, and the bitwise operators from the bool library
 
-92
+91
 00:04:52.340 --> 00:04:52.890
 work.
 
-93
+92
 00:04:53.220 --> 00:04:57.290
 Characters and strings are partly supported, through the string module of the
 
-94
+93
 00:04:57.220 --> 00:04:58.090
 C library.
 
-95
+94
 00:04:58.420 --> 00:05:01.130
 Floating-point types are not supported yet.
 
-96
+95
 00:05:01.633 --> 00:05:05.623
 Records are supported, and how they're passed depends on whether they can
 
-97
+96
 00:05:05.753 --> 00:05:06.503
 change.
 
-98
+97
 00:05:06.673 --> 00:05:10.343
 A record with no mutable fields becomes a C struct,
 
-99
+98
 00:05:10.393 --> 00:05:12.423
 passed and returned by value.
 
-100
+99
 00:05:12.593 --> 00:05:16.623
 Swap here builds a new record with x and y exchanged.
 
-101
+100
 00:05:16.753 --> 00:05:20.343
 In C, swap takes a struct, fills a fresh one,
 
-102
+101
 00:05:20.233 --> 00:05:21.543
 and returns it.
 
-103
+102
 00:05:21.433 --> 00:05:23.783
 The caller's copy is never touched.
 
-104
+103
 00:05:24.300 --> 00:05:27.970
 Make the fields mutable, and the record becomes a pointer to a
 
-105
+104
 00:05:27.900 --> 00:05:29.890
 struct, passed by reference.
 
-106
+105
 00:05:30.380 --> 00:05:32.210
 Now swap returns nothing.
 
-107
+106
 00:05:32.460 --> 00:05:36.530
 It saves y in a temporary, copies x into y,
 
-108
+107
 00:05:36.460 --> 00:05:40.130
 and puts the temporary into x, all through the pointer,
 
-109
+108
 00:05:40.060 --> 00:05:42.530
 so the caller's own record changes.
 
-110
+109
 00:05:43.033 --> 00:05:46.783
 A caller has a record with x one and y two,
 
-111
+110
 00:05:46.713 --> 00:05:48.543
 and calls swap on it.
 
-112
+111
 00:05:48.473 --> 00:05:52.863
 In the by-value version, what does the caller's record hold afterwards,
 
-113
+112
 00:05:52.793 --> 00:05:54.183
 and what comes back?
 
-114
+113
 00:05:54.313 --> 00:05:56.223
 In the by-pointer version?
 
-115
+114
 00:05:56.153 --> 00:05:57.103
 Your turn.
 
-116
+115
 00:06:01.567 --> 00:06:04.517
 By value, the caller still holds one,
 
-117
+116
 00:06:04.447 --> 00:06:06.997
 two, and gets back two, one.
 
-118
+117
 00:06:07.487 --> 00:06:10.757
 By pointer, the caller's record now holds two,
 
-119
+118
 00:06:10.767 --> 00:06:12.597
 one, and nothing comes back.
 
-120
+119
 00:06:13.087 --> 00:06:15.397
 Two things have no C form at all.
 
-121
+120
 00:06:16.127 --> 00:06:18.837
 WhyML arrays are not supported:
 
-122
+121
 00:06:18.767 --> 00:06:22.037
 use the pointer type instead, as locate_max does.
 
-123
+122
 00:06:22.447 --> 00:06:25.397
 And algebraic data types are not supported,
 
-124
+123
 00:06:25.327 --> 00:06:27.317
 not even plain enumerations.
 
-125
+124
 00:06:27.833 --> 00:06:31.183
 The pointer type is a mutable type in WhyML,
 
-126
+125
 00:06:31.153 --> 00:06:33.823
 so it follows WhyML's aliasing rules.
 
-127
+126
 00:06:34.233 --> 00:06:38.703
 In particular, two pointers passed to the same function are assumed not
 
-128
+127
 00:06:38.633 --> 00:06:40.303
 to point to the same memory.
 
-129
+128
 00:06:40.393 --> 00:06:42.343
 The proof relies on that.
 
-130
+129
 00:06:42.633 --> 00:06:45.183
 Take a function that writes one through p,
 
-131
+130
 00:06:45.113 --> 00:06:48.023
 two through q, and returns *p.
 
-132
+131
 00:06:48.153 --> 00:06:50.903
 Its proof can conclude the result is one.
 
-133
+132
 00:06:51.033 --> 00:06:53.503
 Call the C with the same pointer twice,
 
-134
+133
 00:06:53.433 --> 00:06:54.703
 and it returns two.
 
-135
+134
 00:06:55.033 --> 00:06:56.863
 Nothing in C stops you.
 
-136
+135
 00:06:57.367 --> 00:07:03.517
 Control flow: sequences, conditionals, while loops and for loops are all supported,
 
-137
+136
 00:07:03.447 --> 00:07:06.237
 and so are break, continue and return.
 
-138
+137
 00:07:06.407 --> 00:07:10.717
 Pattern matching is not, and neither is raising or catching an exception.
 
-139
+138
 00:07:11.447 --> 00:07:13.197
 Two attributes help here.
 
-140
+139
 00:07:13.287 --> 00:07:18.397
 extraction:likely and unlikely mark a condition as probably true or probably
 
-141
+140
 00:07:18.647 --> 00:07:22.397
 false, and in C they become __builtin_expect.
 
-142
+141
 00:07:22.487 --> 00:07:27.117
 And extraction:inline, on a function, copies its body into every call
 
-143
+142
 00:07:27.287 --> 00:07:30.557
 site, which suits a thin wrapper whose only job is to give
 
-144
+143
 00:07:30.567 --> 00:07:33.437
 another function a slightly different specification.
 
-145
+144
 00:07:35.333 --> 00:07:39.963
 Java has its own driver, and it only does modular extraction:
 
-146
+145
 00:07:39.893 --> 00:07:43.563
 each module, if it isn't empty, becomes a class with the same
 
-147
+146
 00:07:43.573 --> 00:07:45.443
 name, in its own file.
 
-148
+147
 00:07:45.573 --> 00:07:50.523
 So --modular is mandatory, with -o naming an existing
 
-149
+148
 00:07:50.453 --> 00:07:51.483
 directory.
 
-150
+149
 00:07:51.653 --> 00:07:56.523
 Imported modules aren't translated unless you add --recursive,
 
-151
+150
 00:07:56.453 --> 00:08:00.123
 and since a module's class needs information from its dependencies,
 
-152
+151
 00:08:00.053 --> 00:08:01.643
 you should always add it.
 
-153
+152
 00:08:01.813 --> 00:08:05.563
 All the Java driver's attributes start with java:.
 
-154
+153
 00:08:06.067 --> 00:08:08.697
 The running example is a company directory.
 
-155
+154
 00:08:09.027 --> 00:08:13.257
 First, an employee: name, room, phone and service.
 
-156
+155
 00:08:13.587 --> 00:08:17.657
 Integer and string come from modules that mimic Java's own types.
 
-157
+156
 00:08:18.067 --> 00:08:22.057
 Service is an algebraic type, but only of the plain kind:
 
-158
+157
 00:08:21.987 --> 00:08:25.097
 constructors with no arguments, just a list of names.
 
-159
+158
 00:08:25.427 --> 00:08:28.857
 That's the only algebraic type the Java driver accepts,
 
-160
+159
 00:08:28.747 --> 00:08:30.217
 and it becomes an enum.
 
-161
+160
 00:08:30.627 --> 00:08:35.337
 create_employee builds a record, and it's marked java:constructor.
 
-162
+161
 00:08:35.667 --> 00:08:38.457
 Only marked functions may build records.
 
-163
+162
 00:08:38.967 --> 00:08:43.277
 In the generated class, service_id becomes an inner enum,
 
-164
+163
 00:08:43.207 --> 00:08:46.877
 ServiceId, because names are turned into camel case.
 
-165
+164
 00:08:47.047 --> 00:08:50.557
 The record's fields become final instance variables,
 
-166
+165
 00:08:50.527 --> 00:08:52.877
 since they're immutable in WhyML;
 
-167
+166
 00:08:52.767 --> 00:08:56.157
 a mutable field would give a variable that isn't final.
 
-168
+167
 00:08:56.327 --> 00:08:59.837
 As a rule of thumb, the driver takes the first type definition
 
-169
+168
 00:08:59.767 --> 00:09:03.677
 it meets, enumerations aside, as the class's own type.
 
-170
+169
 00:09:03.927 --> 00:09:07.517
 An abstract type works too, for a class with no data,
 
-171
+170
 00:09:07.447 --> 00:09:09.757
 like an exception, or for an interface.
 
-172
+171
 00:09:10.007 --> 00:09:13.517
 And a module of plain functions needs no type at all:
 
-173
+172
 00:09:13.447 --> 00:09:15.757
 its functions become static methods.
 
-174
+173
 00:09:16.247 --> 00:09:20.397
 Cloning modules can surprise you here, because a clone can add types
 
-175
+174
 00:09:20.327 --> 00:09:21.677
 before yours.
 
-176
+175
 00:09:22.167 --> 00:09:25.197
 So that objects work inside Java containers,
 
-177
+176
 00:09:25.087 --> 00:09:28.477
 the driver always generates equals and hashCode,
 
-178
+177
 00:09:28.487 --> 00:09:29.837
 field by field.
 
-179
+178
 00:09:29.927 --> 00:09:33.437
 They're final, so subclasses can't redefine them,
 
-180
+179
 00:09:33.367 --> 00:09:35.757
 and they can't be called from WhyML.
 
-181
+180
 00:09:35.927 --> 00:09:39.997
 create_employee becomes a constructor, and its name is lost in the
 
-182
+181
 00:09:40.207 --> 00:09:40.997
 translation.
 
-183
+182
 00:09:41.127 --> 00:09:44.717
 That's useful: you can mark several functions as constructors,
 
-184
+183
 00:09:44.647 --> 00:09:46.237
 with different signatures.
 
-185
+184
 00:09:46.733 --> 00:09:50.243
 The directory holds a map from names to employees,
 
-186
+185
 00:09:50.173 --> 00:09:53.483
 using a map module that partly mimics Java's own.
 
-187
+186
 00:09:53.613 --> 00:09:55.923
 It's a record with a single field,
 
-188
+187
 00:09:55.853 --> 00:10:00.643
 and that matters: before extraction, a record with one field is normally
 
-189
+188
 00:10:00.573 --> 00:10:03.083
 replaced by the field's type itself.
 
-190
+189
 00:10:03.213 --> 00:10:07.523
 The attribute extraction:preserve_single_field keeps the record.
 
-191
+190
 00:10:07.853 --> 00:10:11.123
 The field is marked java:visibility:private.
 
-192
+191
 00:10:11.293 --> 00:10:15.123
 In Java, you get a class with one private final map,
 
-193
+192
 00:10:15.013 --> 00:10:17.603
 a constructor that makes a fresh HashMap,
 
-194
+193
 00:10:17.533 --> 00:10:19.363
 and add_employee.
 
-195
+194
 00:10:19.867 --> 00:10:22.537
 A few more attributes shape the class.
 
-196
+195
 00:10:22.667 --> 00:10:26.577
 java:class_kind makes it abstract, an interface,
 
-197
+196
 00:10:26.547 --> 00:10:28.017
 or a plain class.
 
-198
+197
 00:10:28.187 --> 00:10:32.897
 java:implements lists interfaces, printed as they are and checked only by
 
-199
+198
 00:10:32.787 --> 00:10:34.337
 the Java compiler.
 
-200
+199
 00:10:34.507 --> 00:10:37.377
 java:package puts the class in a package,
 
-201
+200
 00:10:37.307 --> 00:10:40.577
 and its file in the matching folder under the output directory.
 
-202
+201
 00:10:40.987 --> 00:10:44.977
 And visibility: everything is public by default.
 
-203
+202
 00:10:45.067 --> 00:10:48.737
 A module's visibility passes to its functions and types,
 
-204
+203
 00:10:48.627 --> 00:10:51.937
 and a type's to its fields, unless one sets its own.
 
-205
+204
 00:10:52.027 --> 00:10:55.937
 The driver doesn't check these: mark a whole module private,
 
-206
+205
 00:10:55.867 --> 00:10:58.097
 and you get a private top-level class,
 
-207
+206
 00:10:58.067 --> 00:10:59.697
 which Java rejects.
 
-208
+207
 00:11:01.600 --> 00:11:04.870
 Here's add_employee in WhyML.
 
-209
+208
 00:11:05.280 --> 00:11:08.470
 It requires that the name isn't in the directory yet,
 
-210
+209
 00:11:08.400 --> 00:11:11.670
 and ensures afterwards it is, with the right details.
 
-211
+210
 00:11:12.160 --> 00:11:13.510
 Now look at the Java.
 
-212
+211
 00:11:13.840 --> 00:11:17.990
 The requires and ensures are gone, and so is any check.
 
-213
+212
 00:11:18.160 --> 00:11:21.990
 This is by design: extraction drops all ghost code,
 
-214
+213
 00:11:21.920 --> 00:11:23.590
 and contracts with it.
 
-215
+214
 00:11:23.520 --> 00:11:28.550
 Inside WhyML, every caller was proved to respect the precondition.
 
-216
+215
 00:11:28.480 --> 00:11:30.470
 A Java caller wasn't.
 
-217
+216
 00:11:30.400 --> 00:11:31.670
 Nothing stops it.
 
-218
+217
 00:11:32.167 --> 00:11:36.397
 A Java program calls add_employee with the name Ada and room
 
-219
+218
 00:11:36.327 --> 00:11:40.717
 twelve, then again with the name Ada and room forty.
 
-220
+219
 00:11:40.647 --> 00:11:43.357
 What does the directory hold afterwards?
 
-221
+220
 00:11:43.327 --> 00:11:44.157
 Your turn.
 
-222
+221
 00:11:48.633 --> 00:11:52.063
 One entry: Ada, in room forty.
 
-223
+222
 00:11:52.233 --> 00:11:54.863
 The map's put replaced the first entry,
 
-224
+223
 00:11:54.793 --> 00:11:55.983
 silently.
 
-225
+224
 00:11:56.233 --> 00:12:00.623
 In WhyML, that second call could never have been proved.
 
-226
+225
 00:12:00.713 --> 00:12:03.623
 The fix is to make the precondition a check.
 
-227
+226
 00:12:03.913 --> 00:12:06.143
 First, a class for the exception.
 
-228
+227
 00:12:06.233 --> 00:12:10.783
 The module is marked java:exception:RuntimeException,
 
-229
+228
 00:12:10.713 --> 00:12:13.343
 and the suffix is printed after extends,
 
-230
+229
 00:12:13.273 --> 00:12:14.223
 as is.
 
-231
+230
 00:12:14.633 --> 00:12:18.063
 The module must also declare a WhyML exception,
 
-232
+231
 00:12:17.993 --> 00:12:21.903
 here E, and like any class it can hold fields,
 
-233
+232
 00:12:21.833 --> 00:12:23.263
 here a message.
 
-234
+233
 00:12:23.767 --> 00:12:29.437
 Now add_employee loses its requires and gains a raises clause:
 
-235
+234
 00:12:29.367 --> 00:12:33.037
 if the exception is raised, the name was already in the directory
 
-236
+235
 00:12:33.087 --> 00:12:34.077
 before the call.
 
-237
+236
 00:12:34.407 --> 00:12:37.197
 The body checks first, and raises if so.
 
-238
+237
 00:12:37.607 --> 00:12:41.037
 This time the check is code, so it survives extraction.
 
-239
+238
 00:12:41.527 --> 00:12:46.717
 In Java, the method declares throws, and tests containsKey before it
 
-240
+239
 00:12:46.647 --> 00:12:47.477
 puts.
 
-241
+240
 00:12:47.607 --> 00:12:52.397
 Because the class extends RuntimeException, Java doesn't force callers to catch
 
-242
+241
 00:12:52.327 --> 00:12:55.357
 it, but none of them can add a duplicate any more.
 
-243
+242
 00:12:55.867 --> 00:13:01.057
 To make this work, Why3 ships library modules shaped like Java's.
 
-244
+243
 00:13:01.467 --> 00:13:04.577
 The lang library has bounded integers, Short,
 
-245
+244
 00:13:04.507 --> 00:13:09.217
 Integer and Long, strings for formatting, and an array module to use
 
-246
+245
 00:13:09.147 --> 00:13:13.137
 in place of Java arrays, plus some standard exceptions.
 
-247
+246
 00:13:13.067 --> 00:13:17.137
 The util library has containers, like the map used here.
 
-248
+247
 00:13:17.067 --> 00:13:20.337
 Their specifications try to follow Java's own rules,
 
-249
+248
 00:13:20.307 --> 00:13:23.937
 down to the odd ones: a collection's size can't go above the
 
-250
+249
 00:13:23.907 --> 00:13:26.897
 largest int, even if it holds more elements.
 
-251
+250
 00:13:28.800 --> 00:13:33.350
 So: extraction writes your proved code in C or Java,
 
-252
+251
 00:13:33.240 --> 00:13:34.950
 and the proof stays home.
 
-253
+252
 00:13:35.440 --> 00:13:38.230
 In C, that means a modelled pointer,
 
-254
+253
 00:13:38.120 --> 00:13:41.910
 a modest subset of the language, and two promises the caller must
 
-255
+254
 00:13:41.840 --> 00:13:46.310
 keep: the block is long enough, and two pointers never overlap.
 
-256
+255
 00:13:46.800 --> 00:13:49.830
 In Java, it means modules as classes,
 
-257
+256
 00:13:49.960 --> 00:13:53.750
 attributes to shape them, and a choice for every precondition:
 
-258
+257
 00:13:53.680 --> 00:13:57.430
 trust the caller, or make it a check the code itself performs.
 

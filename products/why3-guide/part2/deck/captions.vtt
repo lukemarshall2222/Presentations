@@ -661,430 +661,426 @@ i times max multiplies two unknowns.
 So some provers fail on it, while others prove it,
 
 166
-00:09:08.400 --> 00:09:12.150
-for instance CVC4, since succeeded by C V C
+00:09:08.400 --> 00:09:12.950
+for instance CVC4, since succeeded by cvc5.
 
 167
-00:09:12.080 --> 00:09:12.950
-five.
-
-168
 00:09:13.120 --> 00:09:16.550
 You can also run the code, to test it before or after
 
-169
+168
 00:09:16.480 --> 00:09:17.590
 proving it.
 
-170
+169
 00:09:17.520 --> 00:09:19.550
 A test checks one input.
 
-171
+170
 00:09:19.600 --> 00:09:21.510
 The proof covers them all.
 
-172
+171
 00:09:22.000 --> 00:09:23.590
 A curious detail.
 
-173
+172
 00:09:24.000 --> 00:09:26.870
 The proof never needs the second precondition.
 
-174
+173
 00:09:27.280 --> 00:09:30.310
 Max starts at zero and only grows,
 
-175
+174
 00:09:30.240 --> 00:09:33.310
 so it's at least every element, negative or not.
 
-176
+175
 00:09:33.440 --> 00:09:36.550
 The sum of n elements, each at most max,
 
-177
+176
 00:09:36.480 --> 00:09:38.590
 is at most n times max.
 
-178
+177
 00:09:38.720 --> 00:09:41.910
 The non-negative elements come from the task's wording,
 
-179
+178
 00:09:41.880 --> 00:09:43.670
 not from what the proof needs.
 
-180
+179
 00:09:44.167 --> 00:09:46.477
 Bangs everywhere get tiresome.
 
-181
+180
 00:09:46.887 --> 00:09:50.957
 Since version 1.2, Why3 has auto-dereference.
 
-182
+181
 00:09:51.287 --> 00:09:56.157
 Write let ref sum equals zero, instead of let sum equals ref
 
-183
+182
 00:09:56.087 --> 00:09:59.197
 zero, and sum then stands for its value:
 
-184
+183
 00:09:59.127 --> 00:10:02.077
 no bang, in the code or in the invariant.
 
-185
+184
 00:10:02.327 --> 00:10:07.117
 Assignment uses the left arrow, sum gets sum plus a of i,
 
-186
+185
 00:10:07.167 --> 00:10:08.797
 instead of :=.
 
-187
+186
 00:10:08.967 --> 00:10:11.677
 And the results can be named in the return type:
 
-188
+187
 00:10:11.607 --> 00:10:13.077
 sum and max.
 
-189
+188
 00:10:13.127 --> 00:10:15.117
 The contract is unchanged.
 
-190
+189
 00:10:15.633 --> 00:10:16.983
 It's only notation.
 
-191
+190
 00:10:17.393 --> 00:10:21.863
 Let ref x stands for let &x equals ref.
 
-192
+191
 00:10:22.193 --> 00:10:24.743
 The ampersand marks x as a reference.
 
-193
+192
 00:10:25.073 --> 00:10:29.783
 Using x means x.contents, and x gets a value means
 
-194
+193
 00:10:29.793 --> 00:10:31.543
 x.contents gets it.
 
-195
+194
 00:10:31.793 --> 00:10:35.863
 It works in logic too, but such variables can't be introduced inside
 
-196
+195
 00:10:35.753 --> 00:10:37.103
 a logical term.
 
-197
+196
 00:10:37.233 --> 00:10:40.583
 A parameter can be a reference: incr,
 
-198
+197
 00:10:40.553 --> 00:10:45.063
 of &x, a ref int, adds one with x gets x
 
-199
+198
 00:10:44.993 --> 00:10:45.783
 plus one.
 
-200
+199
 00:10:46.033 --> 00:10:48.663
 And the caller hands over the reference itself,
 
-201
+200
 00:10:48.633 --> 00:10:50.263
 with &x.
 
-202
+201
 00:10:50.353 --> 00:10:53.543
 Ref binders need no import of ref.Ref.
 
-203
+202
 00:10:53.633 --> 00:10:56.183
 The bang and := still do,
 
-204
+203
 00:10:56.153 --> 00:10:59.303
 and := is fully replaced by the arrow.
 
-205
+204
 00:11:01.200 --> 00:11:03.430
 The second program from the competition.
 
-206
+205
 00:11:03.840 --> 00:11:07.350
 Invert an injective array A of N elements,
 
-207
+206
 00:11:07.280 --> 00:11:10.670
 whose values lie between zero and N minus one.
 
-208
+207
 00:11:10.800 --> 00:11:15.190
 The output array B must satisfy B of A of i equals
 
-209
+208
 00:11:15.200 --> 00:11:16.790
 i, for every i.
 
-210
+209
 00:11:17.280 --> 00:11:21.190
 The code is one line: for i from zero to n minus
 
-211
+210
 00:11:21.120 --> 00:11:24.430
 one, b of a of i gets i.
 
-212
+211
 00:11:24.640 --> 00:11:27.110
 So the work is all in the specification,
 
-213
+212
 00:11:27.040 --> 00:11:29.670
 and in getting the proof through automatically.
 
-214
+213
 00:11:30.167 --> 00:11:31.157
 Try one.
 
-215
+214
 00:11:31.287 --> 00:11:34.157
 A is two, zero, three, one.
 
-216
+215
 00:11:34.487 --> 00:11:35.597
 What is B?
 
-217
+216
 00:11:40.067 --> 00:11:42.937
 B is one, three, zero, two.
 
-218
+217
 00:11:43.427 --> 00:11:48.177
 A sends zero to two, so B sends two back to zero.
 
-219
+218
 00:11:48.307 --> 00:11:52.057
 A sends one to zero, so B of zero is one.
 
-220
+219
 00:11:52.467 --> 00:11:55.497
 Two goes to three, and three goes to one,
 
-221
+220
 00:11:55.427 --> 00:11:59.257
 so B of three is two, and B of one is three.
 
-222
+221
 00:11:59.767 --> 00:12:04.117
 To write the specification, three predicates, pure logic.
 
-223
+222
 00:12:04.247 --> 00:12:08.397
 Injective: two different positions never hold the same value.
 
-224
+223
 00:12:08.807 --> 00:12:14.077
 Surjective: every value from zero to n minus one appears somewhere.
 
-225
+224
 00:12:14.167 --> 00:12:18.957
 And range: every element lies between zero and n minus one.
 
-226
+225
 00:12:19.467 --> 00:12:23.217
 The key fact: an injective array of size n,
 
-227
+226
 00:12:23.187 --> 00:12:26.817
 with every value in range, is also surjective.
 
-228
+227
 00:12:26.987 --> 00:12:30.337
 There are n positions and n possible values,
 
-229
+228
 00:12:30.267 --> 00:12:34.657
 and no value is used twice, so every value is used.
 
-230
+229
 00:12:34.547 --> 00:12:37.217
 It's declared as a lemma, not an axiom,
 
-231
+230
 00:12:37.187 --> 00:12:38.897
 because it can be proved.
 
-232
+231
 00:12:38.827 --> 00:12:41.297
 An axiom is taken on trust.
 
-233
+232
 00:12:41.227 --> 00:12:43.617
 A lemma is first a goal to prove,
 
-234
+233
 00:12:43.547 --> 00:12:46.337
 and then a fact for everything after it.
 
-235
+234
 00:12:46.307 --> 00:12:50.817
 This one needs induction, beyond what the automatic provers do here.
 
-236
+235
 00:12:50.747 --> 00:12:53.617
 It can be proved in an interactive proof assistant,
 
-237
+236
 00:12:53.587 --> 00:12:56.017
 such as Coq, now called Rocq.
 
-238
+237
 00:12:56.533 --> 00:12:57.803
 Now the function.
 
-239
+238
 00:12:58.133 --> 00:13:02.043
 It takes b as an argument; returning a fresh array would be
 
-240
+239
 00:13:02.053 --> 00:13:02.923
 just as easy.
 
-241
+240
 00:13:03.333 --> 00:13:06.763
 It requires n to equal the length of a and the length
 
-242
+241
 00:13:06.653 --> 00:13:09.643
 of b, written as one chained equality,
 
-243
+242
 00:13:09.573 --> 00:13:12.603
 and a to be injective and in range.
 
-244
+243
 00:13:12.693 --> 00:13:14.843
 It ensures b is injective.
 
-245
+244
 00:13:15.173 --> 00:13:18.683
 The loop invariant records what has been written so far:
 
-246
+245
 00:13:18.613 --> 00:13:23.403
 for every j below i, b of a of j equals j.
 
-247
+246
 00:13:23.813 --> 00:13:29.163
 With the lemma in the context, every verification condition is discharged automatically.
 
-248
+247
 00:13:29.667 --> 00:13:32.537
 Read what the contract actually promises.
 
-249
+248
 00:13:32.627 --> 00:13:36.697
 It ensures that b is injective, and that needs the lemma:
 
-250
+249
 00:13:36.627 --> 00:13:41.057
 only because a hits every value is every cell of b written.
 
-251
+250
 00:13:41.187 --> 00:13:45.417
 But the task asked for more: b of a of i equals
 
-252
+251
 00:13:45.427 --> 00:13:46.177
 i.
 
-253
+252
 00:13:46.307 --> 00:13:49.657
 That follows straight from the invariant when the loop ends,
 
-254
+253
 00:13:49.587 --> 00:13:51.977
 but no ensures clause states it.
 
-255
+254
 00:13:52.067 --> 00:13:53.657
 One more line would.
 
-256
+255
 00:13:54.167 --> 00:13:56.197
 And the preconditions matter.
 
-257
+256
 00:13:56.327 --> 00:14:00.317
 If a is zero, zero, the second write lands on the same
 
-258
+257
 00:14:00.327 --> 00:14:01.917
 cell as the first.
 
-259
+258
 00:14:01.847 --> 00:14:03.997
 B of zero ends up as one,
 
-260
+259
 00:14:03.927 --> 00:14:07.677
 so the invariant breaks, and b of one is never written at
 
-261
+260
 00:14:07.607 --> 00:14:08.317
 all.
 
-262
+261
 00:14:10.200 --> 00:14:13.150
 Three proofs, two kinds of file.
 
-263
+262
 00:14:13.320 --> 00:14:17.790
 The puzzle was pure logic: theories, a cloned pairing,
 
-264
+263
 00:14:17.720 --> 00:14:22.790
 fifteen axioms, and one goal, worth believing because the axioms have a
 
-265
+264
 00:14:22.680 --> 00:14:23.790
 solution.
 
-266
+265
 00:14:24.040 --> 00:14:28.190
 The programs live in modules: a contract around the code;
 
-267
+266
 00:14:28.080 --> 00:14:30.750
 a loop invariant that's true at the start,
 
-268
+267
 00:14:30.760 --> 00:14:34.110
 kept by every round, and strong enough at the end;
 
-269
+268
 00:14:34.040 --> 00:14:38.190
 and a lemma, proved once, then used by the provers for everything
 
-270
+269
 00:14:38.120 --> 00:14:39.110
 after it.
 
-271
+270
 00:14:39.400 --> 00:14:42.670
 Say what must be true, and the provers check it.
 
-272
+271
 00:14:42.680 --> 00:14:44.590
 Then read what you said.
 
