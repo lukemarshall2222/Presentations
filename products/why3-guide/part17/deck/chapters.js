@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"The tool behind the tools","t":0},{"name":"Formulas and tasks","t":46.9},{"name":"Calling a prover","t":158.03},{"name":"Terms and theories","t":326.83},{"name":"Your own transformation","t":478.07},{"name":"Programs, three ways","t":612.3},{"name":"Counterexamples","t":885.33},{"name":"For Why3's developers","t":938.2}];
