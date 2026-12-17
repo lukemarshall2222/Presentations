@@ -1,0 +1,1118 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.990
+In logic, nothing changes and nothing happens.
+
+2
+00:00:04.120 --> 00:00:05.390
+Programs are different.
+
+3
+00:00:05.640 --> 00:00:08.350
+They change memory, they run in an order,
+
+4
+00:00:08.280 --> 00:00:12.110
+they loop, they stop early, and some of their lines exist only
+
+5
+00:00:12.040 --> 00:00:13.230
+to help the proof.
+
+6
+00:00:13.720 --> 00:00:16.830
+WhyML has a construct for each of these,
+
+7
+00:00:16.760 --> 00:00:19.670
+and each one comes with a rule for the prover.
+
+8
+00:00:19.960 --> 00:00:23.790
+In this video: the shape of a contract and every clause it
+
+9
+00:00:23.720 --> 00:00:27.550
+can hold, checkpoints that state facts mid-way,
+
+10
+00:00:27.480 --> 00:00:30.190
+code that exists only for the proof,
+
+11
+00:00:30.120 --> 00:00:34.830
+mutable variables without the bang, the order arguments run in,
+
+12
+00:00:34.760 --> 00:00:38.750
+loops and how to leave them, tables written as functions,
+
+13
+00:00:38.680 --> 00:00:41.070
+and a value picked by its contract.
+
+14
+00:00:42.967 --> 00:00:47.117
+Program expressions share most of their shape with logical terms:
+
+15
+00:00:47.287 --> 00:00:52.317
+constants, names, records, field access, if, match,
+
+16
+00:00:52.247 --> 00:00:53.077
+let.
+
+17
+00:00:53.287 --> 00:00:56.357
+On top of that, programs add their own country.
+
+18
+00:00:56.487 --> 00:00:59.277
+Collections can be read with square brackets,
+
+19
+00:00:59.407 --> 00:01:01.837
+updated with an arrow inside the brackets,
+
+20
+00:01:01.767 --> 00:01:05.277
+and sliced from i to j, from i onward,
+
+21
+00:01:05.207 --> 00:01:06.557
+or up to j.
+
+22
+00:01:06.727 --> 00:01:09.197
+There is assignment, with a left arrow,
+
+23
+00:01:09.127 --> 00:01:11.277
+and sequences, with a semicolon.
+
+24
+00:01:11.607 --> 00:01:14.717
+While loops, for loops and for-each loops,
+
+25
+00:01:14.647 --> 00:01:16.437
+with break and continue.
+
+26
+00:01:16.567 --> 00:01:19.317
+Exceptions, raised and caught.
+
+27
+00:01:19.447 --> 00:01:22.637
+Checkpoints: assert, assume and check.
+
+28
+00:01:23.047 --> 00:01:23.757
+Labels.
+
+29
+00:01:24.167 --> 00:01:27.677
+And two operators change meaning: in programs,
+
+30
+00:01:27.647 --> 00:01:30.317
+&& and || are lazy.
+
+31
+00:01:30.567 --> 00:01:32.917
+They stop as soon as the answer is known.
+
+32
+00:01:33.047 --> 00:01:37.357
+Comparisons can still be chained, as in zero less than x,
+
+33
+00:01:37.327 --> 00:01:39.277
+less than or equal to ten.
+
+34
+00:01:39.767 --> 00:01:42.717
+A function's contract is a list of clauses,
+
+35
+00:01:42.647 --> 00:01:44.797
+and each one says something different.
+
+36
+00:01:44.967 --> 00:01:48.277
+Requires: call me only if this holds.
+
+37
+00:01:48.407 --> 00:01:51.517
+Ensures: this will hold when I return,
+
+38
+00:01:51.447 --> 00:01:53.997
+with result naming the value returned.
+
+39
+00:01:54.167 --> 00:01:57.517
+Returns does the same job, with a pattern for each shape of
+
+40
+00:01:57.607 --> 00:01:58.077
+result.
+
+41
+00:01:58.487 --> 00:02:02.637
+Raises says which exceptions may escape: just their names,
+
+42
+00:02:02.607 --> 00:02:05.117
+or with what holds when each one does.
+
+43
+00:02:05.287 --> 00:02:09.437
+Variant says why a recursive call or a loop must stop:
+
+44
+00:02:09.327 --> 00:02:12.957
+a measure that goes down, several of them compared in order,
+
+45
+00:02:12.927 --> 00:02:15.117
+or a measure with an order of your own,
+
+46
+00:02:15.127 --> 00:02:16.397
+after the word with.
+
+47
+00:02:16.727 --> 00:02:20.637
+And diverges admits that the function may never stop at all.
+
+48
+00:02:21.207 --> 00:02:24.477
+Requires and ensures clauses can be given names,
+
+49
+00:02:24.407 --> 00:02:27.357
+and clauses may even sit after the equals sign,
+
+50
+00:02:27.287 --> 00:02:28.637
+right before the body.
+
+51
+00:02:29.133 --> 00:02:33.523
+Three more clauses describe effects: what a function touches.
+
+52
+00:02:33.933 --> 00:02:36.723
+Writes lists the memory it may change,
+
+53
+00:02:36.733 --> 00:02:40.163
+by path: a variable, or a field of a field.
+
+54
+00:02:40.493 --> 00:02:43.883
+Reads lists the outside variables it looks at.
+
+55
+00:02:44.013 --> 00:02:47.603
+Alias says that the result may share memory with an argument.
+
+56
+00:02:48.013 --> 00:02:52.803
+Each can also be empty: writes with nothing inside promises to change
+
+57
+00:02:52.733 --> 00:02:53.603
+nothing.
+
+58
+00:02:53.773 --> 00:02:58.243
+For a function with a body, Why3 works out the effects itself,
+
+59
+00:02:58.173 --> 00:03:00.363
+and checks any you write against them.
+
+60
+00:03:00.493 --> 00:03:02.883
+For a declared function with no body,
+
+61
+00:03:02.813 --> 00:03:04.843
+these clauses are all it has.
+
+62
+00:03:04.973 --> 00:03:07.763
+So they matter most on val declarations,
+
+63
+00:03:07.693 --> 00:03:10.643
+where nothing else tells the prover what may change.
+
+64
+00:03:11.133 --> 00:03:15.283
+Inside a body, three checkpoints state facts mid-way.
+
+65
+00:03:15.453 --> 00:03:19.363
+Assert asks the prover to prove its formula at that point,
+
+66
+00:03:19.293 --> 00:03:21.843
+and then the formula is known from there on.
+
+67
+00:03:22.333 --> 00:03:25.683
+Check asks for the same proof, but the fact is not kept
+
+68
+00:03:25.613 --> 00:03:26.643
+afterwards.
+
+69
+00:03:26.813 --> 00:03:29.603
+Assume asks for no proof at all:
+
+70
+00:03:29.533 --> 00:03:32.243
+the formula is simply taken as true.
+
+71
+00:03:32.213 --> 00:03:34.803
+That makes assume the dangerous one.
+
+72
+00:03:34.733 --> 00:03:38.803
+A wrong assumption is never caught, and everything after it rests on
+
+73
+00:03:38.733 --> 00:03:39.203
+it.
+
+74
+00:03:39.700 --> 00:03:43.130
+A contract can also be put around a piece of code inside
+
+75
+00:03:43.020 --> 00:03:44.050
+a function.
+
+76
+00:03:44.180 --> 00:03:50.010
+Begin, a contract, the code, end: that is an abstract block.
+
+77
+00:03:50.340 --> 00:03:53.530
+From the outside, only its contract is visible,
+
+78
+00:03:53.460 --> 00:03:56.090
+as if the code were a call to a function with that
+
+79
+00:03:56.220 --> 00:03:57.130
+contract.
+
+80
+00:03:57.020 --> 00:03:59.770
+The code inside is checked against the contract,
+
+81
+00:03:59.700 --> 00:04:03.370
+but nothing after it can rely on how it does its job.
+
+82
+00:04:03.300 --> 00:04:07.290
+A contract can also be attached directly to a single expression,
+
+83
+00:04:07.220 --> 00:04:09.450
+by writing the clauses right after it.
+
+84
+00:04:11.367 --> 00:04:13.917
+Some code exists only for the proof.
+
+85
+00:04:14.247 --> 00:04:16.877
+A counter that tracks how many steps were taken.
+
+86
+00:04:17.127 --> 00:04:20.237
+A copy of an old value, to compare with later.
+
+87
+00:04:20.647 --> 00:04:21.997
+Mark it ghost.
+
+88
+00:04:22.327 --> 00:04:25.357
+Ghost code is removed before the program runs,
+
+89
+00:04:25.287 --> 00:04:28.157
+so it can never affect what the program computes,
+
+90
+00:04:28.087 --> 00:04:29.997
+or the memory anyone can observe.
+
+91
+00:04:30.327 --> 00:04:33.677
+Parameters can be ghost, results can be ghost,
+
+92
+00:04:33.607 --> 00:04:37.197
+let bindings can be ghost, and so can parts of a pattern.
+
+93
+00:04:37.447 --> 00:04:40.717
+And these markers are for program code only:
+
+94
+00:04:40.647 --> 00:04:43.757
+inside logic, everything is already ghost.
+
+95
+00:04:44.267 --> 00:04:47.697
+Here x is an ordinary mutable variable,
+
+96
+00:04:47.667 --> 00:04:49.577
+and n is ghost.
+
+97
+00:04:49.707 --> 00:04:50.817
+Three lines.
+
+98
+00:04:50.907 --> 00:04:53.537
+One of them Why3 rejects.
+
+99
+00:04:53.787 --> 00:04:54.577
+Which?
+
+100
+00:04:59.033 --> 00:05:00.423
+The middle line.
+
+101
+00:05:00.553 --> 00:05:03.823
+It writes a ghost value into a real variable,
+
+102
+00:05:03.753 --> 00:05:07.663
+so the running program would depend on code that has been removed.
+
+103
+00:05:07.553 --> 00:05:11.423
+The other two are fine: ghost code may read real values,
+
+104
+00:05:11.393 --> 00:05:13.423
+and may write ghost ones.
+
+105
+00:05:13.593 --> 00:05:16.943
+Information flows into ghost code, never out.
+
+106
+00:05:17.433 --> 00:05:21.823
+Assignment updates a mutable field, or an element of a collection,
+
+107
+00:05:21.753 --> 00:05:22.543
+in place.
+
+108
+00:05:23.033 --> 00:05:25.743
+Several fields can be updated at once:
+
+109
+00:05:25.753 --> 00:05:29.343
+x dot f, y dot g, left arrow,
+
+110
+00:05:29.273 --> 00:05:30.543
+a, b.
+
+111
+00:05:30.713 --> 00:05:33.263
+All the right-hand sides are read first,
+
+112
+00:05:33.193 --> 00:05:35.503
+then all the fields are written together.
+
+113
+00:05:35.673 --> 00:05:38.823
+That is how you swap two fields in one line.
+
+114
+00:05:39.113 --> 00:05:41.263
+Collection elements are different.
+
+115
+00:05:41.193 --> 00:05:45.023
+a[i] <- v is really a call to a
+
+116
+00:05:44.913 --> 00:05:49.423
+bracket-update operator, so it can't take part in a multiple assignment.
+
+117
+00:05:51.333 --> 00:05:54.643
+A reference is a box whose contents can change.
+
+118
+00:05:54.773 --> 00:05:57.883
+In older code you wrote !x to read it,
+
+119
+00:05:57.853 --> 00:06:00.483
+and x := to write it.
+
+120
+00:06:00.613 --> 00:06:01.723
+Not any more.
+
+121
+00:06:01.813 --> 00:06:05.403
+Declare it with let ref, and the name x stands for the
+
+122
+00:06:05.333 --> 00:06:09.323
+contents: read x, assign x <-,
+
+123
+00:06:09.253 --> 00:06:12.443
+and Why3 fills in the .contents for you.
+
+124
+00:06:12.853 --> 00:06:16.923
+The same works in logic, so an invariant can just say zero
+
+125
+00:06:16.853 --> 00:06:19.723
+is at most x, at most a hundred.
+
+126
+00:06:19.653 --> 00:06:22.403
+Writing &x in a binder says:
+
+127
+00:06:22.453 --> 00:06:24.323
+x is the box itself.
+
+128
+00:06:24.373 --> 00:06:29.643
+And let ref x = v is simply let &x equals
+
+129
+00:06:29.653 --> 00:06:30.683
+ref v.
+
+130
+00:06:31.200 --> 00:06:33.630
+Functions can take the box itself.
+
+131
+00:06:33.760 --> 00:06:39.830
+Write &x: ref int, or just ref x: int,
+
+132
+00:06:39.720 --> 00:06:41.590
+and the type can be left out.
+
+133
+00:06:41.760 --> 00:06:45.510
+Inside the function, x again means its contents:
+
+134
+00:06:45.440 --> 00:06:49.550
+incr adds one with x <- x + 1.
+
+135
+00:06:49.680 --> 00:06:52.790
+The caller passes x, and the box goes in,
+
+136
+00:06:52.720 --> 00:06:54.550
+not a copy of the number.
+
+137
+00:06:54.800 --> 00:06:58.310
+One consequence: when such a function is used in logic,
+
+138
+00:06:58.280 --> 00:07:00.790
+its argument is not dereferenced.
+
+139
+00:07:00.720 --> 00:07:04.230
+And pure logical functions can't have these parameters at all,
+
+140
+00:07:04.160 --> 00:07:06.950
+since logic has no boxes to hand over.
+
+141
+00:07:07.467 --> 00:07:12.257
+At the call site, &x hands over the box explicitly:
+
+142
+00:07:12.187 --> 00:07:14.377
+g &x.
+
+143
+00:07:14.507 --> 00:07:18.377
+It only attaches to a variable, and it works in logic too.
+
+144
+00:07:18.507 --> 00:07:20.257
+None of this needs an import.
+
+145
+00:07:20.347 --> 00:07:23.777
+Ref binders and ampersand binders work on their own.
+
+146
+00:07:23.867 --> 00:07:27.297
+You only need the reference module when you name the type ref,
+
+147
+00:07:27.227 --> 00:07:30.817
+call the function ref, touch the field contents directly,
+
+148
+00:07:30.747 --> 00:07:33.457
+or use the old bang and :=.
+
+149
+00:07:33.787 --> 00:07:36.577
+And := is no longer needed at all:
+
+150
+00:07:36.507 --> 00:07:38.897
+the left arrow does everything it did.
+
+151
+00:07:39.400 --> 00:07:40.830
+One corner case.
+
+152
+00:07:41.040 --> 00:07:44.350
+Normally, when a parameter expects the box,
+
+153
+00:07:44.280 --> 00:07:46.190
+the argument isn't opened.
+
+154
+00:07:46.360 --> 00:07:48.830
+But in the middle of a chain of comparisons,
+
+155
+00:07:48.760 --> 00:07:50.830
+that protection is lost.
+
+156
+00:07:50.800 --> 00:07:54.030
+In zero less than x, :<,
+
+157
+00:07:53.920 --> 00:07:58.510
+seventeen, x is opened, even if that operator wants the box on
+
+158
+00:07:58.440 --> 00:07:59.390
+its left.
+
+159
+00:08:01.300 --> 00:08:05.130
+Tick adds one to a counter and returns its new value.
+
+160
+00:08:05.220 --> 00:08:07.050
+The counter starts at zero.
+
+161
+00:08:07.540 --> 00:08:10.090
+What does tick () - tick () give?
+
+162
+00:08:14.533 --> 00:08:15.083
+One.
+
+163
+00:08:15.253 --> 00:08:20.203
+In WhyML, arguments are evaluated from right to left,
+
+164
+00:08:20.093 --> 00:08:23.643
+and that includes the two sides of an infix operator.
+
+165
+00:08:23.573 --> 00:08:26.843
+The right tick runs first and returns one.
+
+166
+00:08:26.733 --> 00:08:30.043
+The left tick runs second and returns two.
+
+167
+00:08:30.013 --> 00:08:32.363
+Two minus one is one.
+
+168
+00:08:32.293 --> 00:08:34.923
+Left to right would have given minus one.
+
+169
+00:08:35.093 --> 00:08:38.763
+The same holds for ordinary calls: in f of tick,
+
+170
+00:08:38.773 --> 00:08:42.923
+tick, the second argument gets one, and the first gets two.
+
+171
+00:08:43.433 --> 00:08:47.543
+There are exactly two exceptions: the lazy and,
+
+172
+00:08:47.593 --> 00:08:49.183
+and the lazy or.
+
+173
+00:08:49.513 --> 00:08:52.823
+They go left to right, and stop as soon as they know.
+
+174
+00:08:52.953 --> 00:08:55.583
+If the left side of an and is false,
+
+175
+00:08:55.513 --> 00:08:57.343
+the right side never runs.
+
+176
+00:08:57.673 --> 00:09:00.143
+If the left side of an or is true,
+
+177
+00:09:00.033 --> 00:09:01.863
+the right side never runs.
+
+178
+00:09:01.993 --> 00:09:04.703
+So a test like i less than the length,
+
+179
+00:09:04.633 --> 00:09:08.063
+and a[i] = 0, is safe.
+
+180
+00:09:09.967 --> 00:09:12.277
+A quick recap of the for loop:
+
+181
+00:09:12.287 --> 00:09:14.997
+for v from e1 to e2.
+
+182
+00:09:15.487 --> 00:09:19.237
+Both bounds are evaluated once, before the loop starts.
+
+183
+00:09:19.407 --> 00:09:22.757
+The loop variable is an integer that can't be changed,
+
+184
+00:09:22.647 --> 00:09:24.677
+and the body returns nothing.
+
+185
+00:09:24.847 --> 00:09:26.837
+If the start is above the end,
+
+186
+00:09:26.767 --> 00:09:28.477
+the body never runs.
+
+187
+00:09:28.607 --> 00:09:31.797
+To prove it, the invariant must hold at the start,
+
+188
+00:09:31.727 --> 00:09:34.597
+and must hold for the next value after one run of the
+
+189
+00:09:34.527 --> 00:09:35.277
+body.
+
+190
+00:09:35.407 --> 00:09:39.237
+When the loop ends, the invariant holds at one past the end.
+
+191
+00:09:39.967 --> 00:09:41.237
+Two edge cases.
+
+192
+00:09:41.567 --> 00:09:44.517
+If the start is exactly one past the end,
+
+193
+00:09:44.447 --> 00:09:46.917
+that exit fact must be proved directly.
+
+194
+00:09:47.247 --> 00:09:49.797
+If it's further past, the loop does nothing,
+
+195
+00:09:49.727 --> 00:09:51.077
+and there is nothing to prove.
+
+196
+00:09:51.727 --> 00:09:55.757
+Downto runs the same loop backwards, and v can also be a
+
+197
+00:09:55.647 --> 00:09:56.757
+range type.
+
+198
+00:09:57.267 --> 00:10:00.297
+The for-each loop walks through a collection:
+
+199
+00:10:00.227 --> 00:10:02.537
+for p in e1 with S,
+
+200
+00:10:02.707 --> 00:10:04.617
+do, body, done.
+
+201
+00:10:04.947 --> 00:10:07.017
+It is shorthand for longer code.
+
+202
+00:10:07.427 --> 00:10:10.457
+First, it creates an iterator, called it,
+
+203
+00:10:10.387 --> 00:10:11.337
+from the collection.
+
+204
+00:10:11.667 --> 00:10:13.257
+Then it loops forever.
+
+205
+00:10:13.587 --> 00:10:17.897
+Each time round, it asks S.next for the next element,
+
+206
+00:10:17.827 --> 00:10:20.977
+binds it to the pattern p, and runs the body.
+
+207
+00:10:21.107 --> 00:10:23.577
+When S.next has nothing left,
+
+208
+00:10:23.507 --> 00:10:26.297
+it raises the exception S.Done,
+
+209
+00:10:26.227 --> 00:10:28.937
+and that exception is caught to end the loop.
+
+210
+00:10:29.107 --> 00:10:32.537
+So S must provide three things: create,
+
+211
+00:10:32.467 --> 00:10:34.217
+next, and Done.
+
+212
+00:10:34.733 --> 00:10:38.963
+The iterator is named it, and the annotations can talk about it.
+
+213
+00:10:39.133 --> 00:10:41.763
+That is what makes an invariant possible:
+
+214
+00:10:41.853 --> 00:10:45.243
+total equals the sum of what it has produced so far.
+
+215
+00:10:45.373 --> 00:10:48.963
+If it is already taken, write with S as x,
+
+216
+00:10:48.853 --> 00:10:51.563
+and the iterator is called x instead.
+
+217
+00:10:51.853 --> 00:10:54.963
+One more thing follows from the shape of the shorthand.
+
+218
+00:10:54.853 --> 00:10:58.083
+It is a while true loop, so the only way to prove
+
+219
+00:10:58.013 --> 00:11:00.563
+that it stops is to give it a variant.
+
+220
+00:11:01.067 --> 00:11:05.057
+Break leaves a loop, continue skips to the next round,
+
+221
+00:11:04.987 --> 00:11:09.417
+in while, for and for-each loops alike.
+
+222
+00:11:09.707 --> 00:11:13.617
+With nested loops, plain break leaves only the inner one.
+
+223
+00:11:13.547 --> 00:11:15.857
+To leave an outer loop from inside,
+
+224
+00:11:15.787 --> 00:11:18.097
+give it a name with label A in,
+
+225
+00:11:18.027 --> 00:11:20.017
+and write break A.
+
+226
+00:11:20.107 --> 00:11:21.857
+Both loops end at once.
+
+227
+00:11:23.767 --> 00:11:27.757
+A function literal writes a small table as a function:
+
+228
+00:11:27.687 --> 00:11:32.557
+[|, keys to values, a default after an underscore,
+
+229
+00:11:32.487 --> 00:11:33.997
+|].
+
+230
+00:11:34.087 --> 00:11:36.717
+Without keys, it's indexed from zero.
+
+231
+00:11:37.127 --> 00:11:39.597
+Inside logic, these just work.
+
+232
+00:11:39.687 --> 00:11:42.237
+In program code there is a catch:
+
+233
+00:11:42.127 --> 00:11:46.317
+the program must compare keys, so an equality operator for the key
+
+234
+00:11:46.247 --> 00:11:49.117
+type, of type t to t to bool,
+
+235
+00:11:49.047 --> 00:11:51.597
+has to be visible where the literal is written.
+
+236
+00:11:51.687 --> 00:11:54.477
+Logic has a built-in equality for every type.
+
+237
+00:11:54.727 --> 00:11:56.077
+Programs don't.
+
+238
+00:11:56.567 --> 00:11:59.597
+This literal has five expressions in it:
+
+239
+00:11:59.527 --> 00:12:02.477
+two keys, two values and a default.
+
+240
+00:12:02.647 --> 00:12:05.837
+In what order does Why3 evaluate them?
+
+241
+00:12:10.300 --> 00:12:14.530
+Default first, then from the last pair back to the first,
+
+242
+00:12:14.460 --> 00:12:18.450
+key before value: u3, t2,
+
+243
+00:12:18.380 --> 00:12:21.050
+u2, t1, u1.
+
+244
+00:12:21.180 --> 00:12:24.610
+That's the order of the lets in the code Why3 translates it
+
+245
+00:12:24.540 --> 00:12:24.930
+to.
+
+246
+00:12:25.260 --> 00:12:28.450
+The function that comes out tests the keys from the first pair
+
+247
+00:12:28.380 --> 00:12:29.090
+onwards.
+
+248
+00:12:29.340 --> 00:12:32.690
+So if two keys are equal, the first pair wins.
+
+249
+00:12:34.600 --> 00:12:37.950
+Sometimes you want any value with a given property,
+
+250
+00:12:37.960 --> 00:12:39.230
+without saying which one.
+
+251
+00:12:39.640 --> 00:12:44.110
+Any int, ensures, zero is at most result,
+
+252
+00:12:44.040 --> 00:12:48.190
+less than a hundred, gives some number from zero to ninety-nine,
+
+253
+00:12:48.080 --> 00:12:51.150
+and the code that follows may rely only on the contract.
+
+254
+00:12:51.560 --> 00:12:53.870
+You can name the result with a pattern:
+
+255
+00:12:53.840 --> 00:12:57.390
+any pair a, b, with a at most b.
+
+256
+00:12:57.720 --> 00:13:01.550
+An any expression can't write memory or raise exceptions.
+
+257
+00:13:01.880 --> 00:13:06.110
+And it carries one obligation: you must prove that such a value
+
+258
+00:13:06.280 --> 00:13:07.030
+exists.
+
+259
+00:13:07.160 --> 00:13:11.150
+There exists a result of that type satisfying the postcondition.
+
+260
+00:13:11.667 --> 00:13:14.857
+Compare val x of a type, with a contract,
+
+261
+00:13:14.787 --> 00:13:15.577
+in x.
+
+262
+00:13:15.987 --> 00:13:19.817
+It looks the same, but it generates no obligation at all.
+
+263
+00:13:19.907 --> 00:13:23.217
+The existence of x is simply taken for granted.
+
+264
+00:13:23.347 --> 00:13:24.777
+Usually that's harmless.
+
+265
+00:13:25.107 --> 00:13:27.897
+But give it a contract no value can meet,
+
+266
+00:13:27.827 --> 00:13:31.417
+say result less than zero and greater than zero,
+
+267
+00:13:31.307 --> 00:13:35.097
+and the any version leaves a goal no prover can close,
+
+268
+00:13:35.027 --> 00:13:38.537
+while the val version quietly assumes something false.
+
+269
+00:13:38.947 --> 00:13:41.977
+From a false assumption, anything follows.
+
+270
+00:13:42.467 --> 00:13:45.977
+So a program in WhyML says more than what it
+
+271
+00:13:46.067 --> 00:13:46.697
+computes.
+
+272
+00:13:47.027 --> 00:13:51.377
+Its contract lists what it needs, promises and touches.
+
+273
+00:13:51.507 --> 00:13:54.137
+Checkpoints prove facts or assume them.
+
+274
+00:13:54.467 --> 00:13:57.257
+Ghost code helps the proof and disappears.
+
+275
+00:13:57.587 --> 00:13:59.497
+References need no bang.
+
+276
+00:13:59.747 --> 00:14:03.657
+Arguments run from the right, except the lazy and and or.
+
+277
+00:14:03.987 --> 00:14:07.017
+For-each loops are a while loop in disguise,
+
+278
+00:14:06.947 --> 00:14:09.857
+and labels let break leave more than one.
+
+279
+00:14:09.987 --> 00:14:15.017
+Function literals need an equality, and any must show its value exists.
+

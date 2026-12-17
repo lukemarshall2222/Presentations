@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"The shape of a program function","t":41.37},{"name":"Ghost code and assignment","t":249.77},{"name":"References without bangs","t":349.73},{"name":"Who runs first","t":479.7},{"name":"Loops","t":548.37},{"name":"Function literals in programs","t":682.17},{"name":"A value chosen by its contract","t":753}];
