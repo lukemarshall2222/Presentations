@@ -600,6 +600,8 @@ CATEGORIES: list[Category] = [
                     [V("read-twice-different-answer", "Read Twice, Different Answer", "The main program's map of the whole program, shared variables as fresh inputs, writing once, checking every task together, and what can still be proved (rendered video)", "read-twice-different-answer")]),
             Chapter("stopwatch", "Example", "A worked example: the stopwatch",
                     [V("start-stop-reset", "Start, Stop, Reset", "A stopwatch in RavenSPARK: four packages, three interrupt handlers, a suspension object, a display that owns its port, why thirty-one, and the race flow analysis can't see (rendered video)", "start-stop-reset")]),
+            Chapter("jorvik", "Jorvik", "The looser profile: Jorvik",
+                    [V("same-clock-fewer-rules", "Same Clock, Fewer Rules", "The Jorvik tasking profile: the Ravenscar rules it lifts (entries, queues, barriers, relative delays, heap, calendar), the one it adds, what stays, and which to pick (rendered video)", "same-clock-fewer-rules")]),
         ],
     ),
 ]
