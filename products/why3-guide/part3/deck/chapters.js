@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Three new promises","t":0},{"name":"Searching a list","t":62.2},{"name":"The same search, as a loop","t":225.57},{"name":"N-queens: checking one row","t":344.4},{"name":"N-queens: the search","t":452.87},{"name":"A queue from two lists","t":625.47},{"name":"The rules of type invariants","t":849.73},{"name":"What we added","t":933.8}];
