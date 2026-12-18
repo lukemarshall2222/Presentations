@@ -1,0 +1,427 @@
+{
+ "id": "S0401",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "df3b7d5b2b6a4b37",
+ "duration": 29.44,
+ "cues": {
+  "writes": 3.52,
+  "sets": 4.96,
+  "reads": 8.32,
+  "sees": 11.6,
+  "connected": 13.84,
+  "everything": 16.4,
+  "onetwothree": 25.92
+ },
+ "gaps": [],
+ "text": "Now for the pair that does most of the work. One thread writes the data, then sets a ready flag, with release. Another thread reads the flag, with acquire. If the acquire sees what the release wrote, the two are connected. And not just the flag. Everything the first thread did before the release happens before everything the second does after the acquire. So once ready is true, the data must be a hundred and twenty-three. No other result is possible.",
+ "script": "Now for the pair that does most of the work. One thread writes the data, then sets a ready flag, with release. Another thread reads the flag, with acquire. If the acquire sees what the release wrote, the two are connected. And not just the flag. Everything the first thread did before the release happens before everything the second does after the acquire. So once ready is true, the data must be a hundred and twenty-three. No other result is possible.",
+ "words": [
+  {
+   "w": "Now",
+   "s": 0,
+   "e": 0.32
+  },
+  {
+   "w": "for",
+   "s": 0.4,
+   "e": 0.48
+  },
+  {
+   "w": "the",
+   "s": 0.52,
+   "e": 0.56
+  },
+  {
+   "w": "pair",
+   "s": 0.64,
+   "e": 0.88
+  },
+  {
+   "w": "that",
+   "s": 0.96,
+   "e": 1.04
+  },
+  {
+   "w": "does",
+   "s": 1.12,
+   "e": 1.28
+  },
+  {
+   "w": "most",
+   "s": 1.36,
+   "e": 1.6
+  },
+  {
+   "w": "of",
+   "s": 1.68,
+   "e": 1.76
+  },
+  {
+   "w": "the",
+   "s": 1.8,
+   "e": 1.84
+  },
+  {
+   "w": "work.",
+   "s": 1.92,
+   "e": 2.56
+  },
+  {
+   "w": "One",
+   "s": 2.88,
+   "e": 3.04
+  },
+  {
+   "w": "thread",
+   "s": 3.12,
+   "e": 3.44
+  },
+  {
+   "w": "writes",
+   "s": 3.52,
+   "e": 3.84
+  },
+  {
+   "w": "the",
+   "s": 3.88,
+   "e": 3.92
+  },
+  {
+   "w": "data,",
+   "s": 4,
+   "e": 4.64
+  },
+  {
+   "w": "then",
+   "s": 4.72,
+   "e": 4.88
+  },
+  {
+   "w": "sets",
+   "s": 4.96,
+   "e": 5.2
+  },
+  {
+   "w": "a",
+   "s": 5.24,
+   "e": 5.28
+  },
+  {
+   "w": "ready",
+   "s": 5.4,
+   "e": 5.52
+  },
+  {
+   "w": "flag,",
+   "s": 5.6,
+   "e": 6.24
+  },
+  {
+   "w": "with",
+   "s": 6.32,
+   "e": 6.4
+  },
+  {
+   "w": "release.",
+   "s": 6.48,
+   "e": 7.04
+  },
+  {
+   "w": "Another",
+   "s": 7.52,
+   "e": 7.84
+  },
+  {
+   "w": "thread",
+   "s": 7.92,
+   "e": 8.24
+  },
+  {
+   "w": "reads",
+   "s": 8.32,
+   "e": 8.64
+  },
+  {
+   "w": "the",
+   "s": 8.68,
+   "e": 8.72
+  },
+  {
+   "w": "flag,",
+   "s": 8.8,
+   "e": 9.44
+  },
+  {
+   "w": "with",
+   "s": 9.52,
+   "e": 9.6
+  },
+  {
+   "w": "acquire.",
+   "s": 9.68,
+   "e": 10.24
+  },
+  {
+   "w": "If",
+   "s": 10.72,
+   "e": 10.8
+  },
+  {
+   "w": "the",
+   "s": 10.88,
+   "e": 10.92
+  },
+  {
+   "w": "acquire",
+   "s": 10.96,
+   "e": 11.44
+  },
+  {
+   "w": "sees",
+   "s": 11.6,
+   "e": 11.84
+  },
+  {
+   "w": "what",
+   "s": 11.92,
+   "e": 12.08
+  },
+  {
+   "w": "the",
+   "s": 12.12,
+   "e": 12.16
+  },
+  {
+   "w": "release",
+   "s": 12.36,
+   "e": 12.56
+  },
+  {
+   "w": "wrote,",
+   "s": 12.64,
+   "e": 13.28
+  },
+  {
+   "w": "the",
+   "s": 13.36,
+   "e": 13.44
+  },
+  {
+   "w": "two",
+   "s": 13.56,
+   "e": 13.68
+  },
+  {
+   "w": "are",
+   "s": 13.72,
+   "e": 13.76
+  },
+  {
+   "w": "connected.",
+   "s": 13.84,
+   "e": 14.4
+  },
+  {
+   "w": "And",
+   "s": 14.8,
+   "e": 14.96
+  },
+  {
+   "w": "not",
+   "s": 15.04,
+   "e": 15.12
+  },
+  {
+   "w": "just",
+   "s": 15.2,
+   "e": 15.28
+  },
+  {
+   "w": "the",
+   "s": 15.36,
+   "e": 15.44
+  },
+  {
+   "w": "flag.",
+   "s": 15.52,
+   "e": 16
+  },
+  {
+   "w": "Everything",
+   "s": 16.4,
+   "e": 16.8
+  },
+  {
+   "w": "the",
+   "s": 16.88,
+   "e": 16.96
+  },
+  {
+   "w": "first",
+   "s": 17.04,
+   "e": 17.28
+  },
+  {
+   "w": "thread",
+   "s": 17.44,
+   "e": 17.6
+  },
+  {
+   "w": "did",
+   "s": 17.68,
+   "e": 17.84
+  },
+  {
+   "w": "before",
+   "s": 17.92,
+   "e": 18.24
+  },
+  {
+   "w": "the",
+   "s": 18.32,
+   "e": 18.36
+  },
+  {
+   "w": "release",
+   "s": 18.4,
+   "e": 18.8
+  },
+  {
+   "w": "happens",
+   "s": 19.12,
+   "e": 19.44
+  },
+  {
+   "w": "before",
+   "s": 19.52,
+   "e": 19.84
+  },
+  {
+   "w": "everything",
+   "s": 19.92,
+   "e": 20.32
+  },
+  {
+   "w": "the",
+   "s": 20.36,
+   "e": 20.4
+  },
+  {
+   "w": "second",
+   "s": 20.56,
+   "e": 20.88
+  },
+  {
+   "w": "does",
+   "s": 21.04,
+   "e": 21.2
+  },
+  {
+   "w": "after",
+   "s": 21.36,
+   "e": 21.68
+  },
+  {
+   "w": "the",
+   "s": 21.72,
+   "e": 21.76
+  },
+  {
+   "w": "acquire.",
+   "s": 21.84,
+   "e": 22.4
+  },
+  {
+   "w": "So",
+   "s": 22.88,
+   "e": 23.12
+  },
+  {
+   "w": "once",
+   "s": 23.28,
+   "e": 23.52
+  },
+  {
+   "w": "ready",
+   "s": 23.6,
+   "e": 23.92
+  },
+  {
+   "w": "is",
+   "s": 24,
+   "e": 24.08
+  },
+  {
+   "w": "true,",
+   "s": 24.16,
+   "e": 24.88
+  },
+  {
+   "w": "the",
+   "s": 24.92,
+   "e": 24.96
+  },
+  {
+   "w": "data",
+   "s": 25.04,
+   "e": 25.36
+  },
+  {
+   "w": "must",
+   "s": 25.44,
+   "e": 25.6
+  },
+  {
+   "w": "be",
+   "s": 25.68,
+   "e": 25.72
+  },
+  {
+   "w": "a",
+   "s": 25.76,
+   "e": 25.84
+  },
+  {
+   "w": "hundred",
+   "s": 25.92,
+   "e": 26.16
+  },
+  {
+   "w": "and",
+   "s": 26.24,
+   "e": 26.32
+  },
+  {
+   "w": "twenty-three.",
+   "s": 26.4,
+   "e": 27.52
+  },
+  {
+   "w": "No",
+   "s": 27.6,
+   "e": 27.76
+  },
+  {
+   "w": "other",
+   "s": 27.84,
+   "e": 27.92
+  },
+  {
+   "w": "result",
+   "s": 28,
+   "e": 28.4
+  },
+  {
+   "w": "is",
+   "s": 28.48,
+   "e": 28.56
+  },
+  {
+   "w": "possible.",
+   "s": 28.64,
+   "e": 29.44
+  }
+ ]
+}

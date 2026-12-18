@@ -1,0 +1,392 @@
+{
+ "id": "S0204",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "6296aa734709c3ea",
+ "duration": 28.88,
+ "cues": {
+  "spawn": 2.4,
+  "join": 7.84,
+  "x": 14,
+  "zero": 17.44,
+  "three": 21.28,
+  "either": 24.08,
+  "orders": 26.64
+ },
+ "gaps": [],
+ "text": "Some things do connect threads. Spawning is one: everything before the spawn happens before the new thread. Joining is another: everything in the thread happens before whatever follows the join. So look at X here. The new thread loads it. It can't see zero, because one was stored before the spawn. It can't see three, because that comes after the join. One or two, though? Either. Nothing orders that load against the second store.",
+ "script": "Some things do connect threads. Spawning is one: everything before the spawn happens before the new thread. Joining is another: everything in the thread happens before whatever follows the join. So look at X here. The new thread loads it. It can't see zero, because one was stored before the spawn. It can't see three, because that comes after the join. One or two, though? Either. Nothing orders that load against the second store.",
+ "words": [
+  {
+   "w": "Some",
+   "s": 0,
+   "e": 0.21
+  },
+  {
+   "w": "things",
+   "s": 0.24,
+   "e": 0.587
+  },
+  {
+   "w": "do",
+   "s": 0.64,
+   "e": 0.88
+  },
+  {
+   "w": "connect",
+   "s": 0.96,
+   "e": 1.314
+  },
+  {
+   "w": "threads.",
+   "s": 1.36,
+   "e": 1.92
+  },
+  {
+   "w": "Spawning",
+   "s": 2.4,
+   "e": 2.88
+  },
+  {
+   "w": "is",
+   "s": 2.96,
+   "e": 3.04
+  },
+  {
+   "w": "one:",
+   "s": 3.12,
+   "e": 3.92
+  },
+  {
+   "w": "everything",
+   "s": 4.12,
+   "e": 4.32
+  },
+  {
+   "w": "before",
+   "s": 4.4,
+   "e": 4.72
+  },
+  {
+   "w": "the",
+   "s": 4.8,
+   "e": 4.88
+  },
+  {
+   "w": "spawn",
+   "s": 5.12,
+   "e": 5.36
+  },
+  {
+   "w": "happens",
+   "s": 5.52,
+   "e": 5.84
+  },
+  {
+   "w": "before",
+   "s": 5.92,
+   "e": 6.32
+  },
+  {
+   "w": "the",
+   "s": 6.4,
+   "e": 6.48
+  },
+  {
+   "w": "new",
+   "s": 6.56,
+   "e": 6.72
+  },
+  {
+   "w": "thread.",
+   "s": 6.8,
+   "e": 7.52
+  },
+  {
+   "w": "Joining",
+   "s": 7.84,
+   "e": 8.24
+  },
+  {
+   "w": "is",
+   "s": 8.32,
+   "e": 8.4
+  },
+  {
+   "w": "another:",
+   "s": 8.64,
+   "e": 9.28
+  },
+  {
+   "w": "everything",
+   "s": 9.36,
+   "e": 9.76
+  },
+  {
+   "w": "in",
+   "s": 9.92,
+   "e": 10
+  },
+  {
+   "w": "the",
+   "s": 10.08,
+   "e": 10.16
+  },
+  {
+   "w": "thread",
+   "s": 10.24,
+   "e": 10.56
+  },
+  {
+   "w": "happens",
+   "s": 10.72,
+   "e": 11.04
+  },
+  {
+   "w": "before",
+   "s": 11.12,
+   "e": 11.52
+  },
+  {
+   "w": "whatever",
+   "s": 11.6,
+   "e": 11.92
+  },
+  {
+   "w": "follows",
+   "s": 12,
+   "e": 12.36
+  },
+  {
+   "w": "the",
+   "s": 12.4,
+   "e": 12.48
+  },
+  {
+   "w": "join.",
+   "s": 12.56,
+   "e": 13.24
+  },
+  {
+   "w": "So",
+   "s": 13.52,
+   "e": 13.6
+  },
+  {
+   "w": "look",
+   "s": 13.68,
+   "e": 13.76
+  },
+  {
+   "w": "at",
+   "s": 13.8,
+   "e": 13.84
+  },
+  {
+   "w": "X",
+   "s": 14,
+   "e": 14.24
+  },
+  {
+   "w": "here.",
+   "s": 14.4,
+   "e": 14.8
+  },
+  {
+   "w": "The",
+   "s": 15.04,
+   "e": 15.12
+  },
+  {
+   "w": "new",
+   "s": 15.2,
+   "e": 15.36
+  },
+  {
+   "w": "thread",
+   "s": 15.44,
+   "e": 15.76
+  },
+  {
+   "w": "loads",
+   "s": 15.84,
+   "e": 16.16
+  },
+  {
+   "w": "it.",
+   "s": 16.24,
+   "e": 16.4
+  },
+  {
+   "w": "It",
+   "s": 16.8,
+   "e": 16.88
+  },
+  {
+   "w": "can't",
+   "s": 16.96,
+   "e": 17.12
+  },
+  {
+   "w": "see",
+   "s": 17.2,
+   "e": 17.36
+  },
+  {
+   "w": "zero,",
+   "s": 17.44,
+   "e": 17.92
+  },
+  {
+   "w": "because",
+   "s": 18,
+   "e": 18.32
+  },
+  {
+   "w": "one",
+   "s": 18.4,
+   "e": 18.64
+  },
+  {
+   "w": "was",
+   "s": 18.72,
+   "e": 18.8
+  },
+  {
+   "w": "stored",
+   "s": 18.96,
+   "e": 19.12
+  },
+  {
+   "w": "before",
+   "s": 19.2,
+   "e": 19.52
+  },
+  {
+   "w": "the",
+   "s": 19.56,
+   "e": 19.6
+  },
+  {
+   "w": "spawn.",
+   "s": 19.68,
+   "e": 20.36
+  },
+  {
+   "w": "It",
+   "s": 20.56,
+   "e": 20.72
+  },
+  {
+   "w": "can't",
+   "s": 20.8,
+   "e": 20.96
+  },
+  {
+   "w": "see",
+   "s": 21.08,
+   "e": 21.2
+  },
+  {
+   "w": "three,",
+   "s": 21.28,
+   "e": 21.76
+  },
+  {
+   "w": "because",
+   "s": 21.88,
+   "e": 22
+  },
+  {
+   "w": "that",
+   "s": 22.08,
+   "e": 22.24
+  },
+  {
+   "w": "comes",
+   "s": 22.32,
+   "e": 22.56
+  },
+  {
+   "w": "after",
+   "s": 22.64,
+   "e": 22.96
+  },
+  {
+   "w": "the",
+   "s": 23,
+   "e": 23.04
+  },
+  {
+   "w": "join.",
+   "s": 23.12,
+   "e": 23.6
+  },
+  {
+   "w": "One",
+   "s": 24.08,
+   "e": 24.16
+  },
+  {
+   "w": "or",
+   "s": 24.24,
+   "e": 24.4
+  },
+  {
+   "w": "two,",
+   "s": 24.48,
+   "e": 24.6
+  },
+  {
+   "w": "though?",
+   "s": 24.64,
+   "e": 25.12
+  },
+  {
+   "w": "Either.",
+   "s": 25.36,
+   "e": 25.76
+  },
+  {
+   "w": "Nothing",
+   "s": 26.16,
+   "e": 26.48
+  },
+  {
+   "w": "orders",
+   "s": 26.64,
+   "e": 26.8
+  },
+  {
+   "w": "that",
+   "s": 26.88,
+   "e": 27.04
+  },
+  {
+   "w": "load",
+   "s": 27.12,
+   "e": 27.28
+  },
+  {
+   "w": "against",
+   "s": 27.36,
+   "e": 27.68
+  },
+  {
+   "w": "the",
+   "s": 27.72,
+   "e": 27.76
+  },
+  {
+   "w": "second",
+   "s": 27.84,
+   "e": 28.16
+  },
+  {
+   "w": "store.",
+   "s": 28.24,
+   "e": 28.88
+  }
+ ]
+}

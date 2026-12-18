@@ -1,0 +1,573 @@
+{
+ "id": "S0702",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "450fe1a58c3f6307",
+ "duration": 39.44,
+ "cues": {
+  "raises": 6.24,
+  "checks": 8.08,
+  "sc": 12.48,
+  "must": 19.36,
+  "out": 22.8,
+  "rlx": 24.16,
+  "ra": 29.84,
+  "never": 37.44
+ },
+ "gaps": [],
+ "text": "Here's a case that needs it. Two threads, and a string only one of them may touch. Each one raises its own flag, then checks the other's. If the other flag is down, go ahead. With seek C S T, one of the two stores comes first in the single order. So whoever checks second must see a flag. They can't both go in. They might both stay out. With relaxed, both saw a lowered flag about four times in ten. Release and acquire don't fix it. It's less common, but in two million tries I saw it thousands of times. With seek C S T, never, in forty million.",
+ "script": "Here's a case that needs it. Two threads, and a string only one of them may touch. Each one raises its own flag, then checks the other's. If the other flag is down, go ahead. With seek C S T, one of the two stores comes first in the single order. So whoever checks second must see a flag. They can't both go in. They might both stay out. With relaxed, both saw a lowered flag about four times in ten. Release and acquire don't fix it. It's less common, but in two million tries I saw it thousands of times. With seek C S T, never, in forty million.",
+ "words": [
+  {
+   "w": "Here's",
+   "s": 0,
+   "e": 0.28
+  },
+  {
+   "w": "a",
+   "s": 0.32,
+   "e": 0.4
+  },
+  {
+   "w": "case",
+   "s": 0.52,
+   "e": 0.64
+  },
+  {
+   "w": "that",
+   "s": 0.72,
+   "e": 0.8
+  },
+  {
+   "w": "needs",
+   "s": 0.88,
+   "e": 1.12
+  },
+  {
+   "w": "it.",
+   "s": 1.2,
+   "e": 1.36
+  },
+  {
+   "w": "Two",
+   "s": 1.92,
+   "e": 2.08
+  },
+  {
+   "w": "threads,",
+   "s": 2.16,
+   "e": 2.88
+  },
+  {
+   "w": "and",
+   "s": 2.92,
+   "e": 2.96
+  },
+  {
+   "w": "a",
+   "s": 3.04,
+   "e": 3.08
+  },
+  {
+   "w": "string",
+   "s": 3.12,
+   "e": 3.52
+  },
+  {
+   "w": "only",
+   "s": 3.6,
+   "e": 3.84
+  },
+  {
+   "w": "one",
+   "s": 4,
+   "e": 4.08
+  },
+  {
+   "w": "of",
+   "s": 4.16,
+   "e": 4.24
+  },
+  {
+   "w": "them",
+   "s": 4.32,
+   "e": 4.4
+  },
+  {
+   "w": "may",
+   "s": 4.48,
+   "e": 4.56
+  },
+  {
+   "w": "touch.",
+   "s": 4.64,
+   "e": 5.36
+  },
+  {
+   "w": "Each",
+   "s": 5.68,
+   "e": 5.84
+  },
+  {
+   "w": "one",
+   "s": 5.92,
+   "e": 6.16
+  },
+  {
+   "w": "raises",
+   "s": 6.24,
+   "e": 6.56
+  },
+  {
+   "w": "its",
+   "s": 6.64,
+   "e": 6.8
+  },
+  {
+   "w": "own",
+   "s": 6.88,
+   "e": 7.04
+  },
+  {
+   "w": "flag,",
+   "s": 7.12,
+   "e": 7.76
+  },
+  {
+   "w": "then",
+   "s": 7.88,
+   "e": 8
+  },
+  {
+   "w": "checks",
+   "s": 8.08,
+   "e": 8.32
+  },
+  {
+   "w": "the",
+   "s": 8.4,
+   "e": 8.48
+  },
+  {
+   "w": "other's.",
+   "s": 8.6,
+   "e": 8.96
+  },
+  {
+   "w": "If",
+   "s": 9.44,
+   "e": 9.6
+  },
+  {
+   "w": "the",
+   "s": 9.64,
+   "e": 9.68
+  },
+  {
+   "w": "other",
+   "s": 9.76,
+   "e": 9.84
+  },
+  {
+   "w": "flag",
+   "s": 9.92,
+   "e": 10.16
+  },
+  {
+   "w": "is",
+   "s": 10.24,
+   "e": 10.32
+  },
+  {
+   "w": "down,",
+   "s": 10.4,
+   "e": 11.04
+  },
+  {
+   "w": "go",
+   "s": 11.12,
+   "e": 11.2
+  },
+  {
+   "w": "ahead.",
+   "s": 11.28,
+   "e": 11.68
+  },
+  {
+   "w": "With",
+   "s": 12.24,
+   "e": 12.4
+  },
+  {
+   "w": "seek",
+   "s": 12.48,
+   "e": 12.8
+  },
+  {
+   "w": "C",
+   "s": 12.88,
+   "e": 13.04
+  },
+  {
+   "w": "S",
+   "s": 13.12,
+   "e": 13.28
+  },
+  {
+   "w": "T,",
+   "s": 13.36,
+   "e": 14
+  },
+  {
+   "w": "one",
+   "s": 14.04,
+   "e": 14.08
+  },
+  {
+   "w": "of",
+   "s": 14.16,
+   "e": 14.24
+  },
+  {
+   "w": "the",
+   "s": 14.28,
+   "e": 14.32
+  },
+  {
+   "w": "two",
+   "s": 14.4,
+   "e": 14.56
+  },
+  {
+   "w": "stores",
+   "s": 14.64,
+   "e": 15.04
+  },
+  {
+   "w": "comes",
+   "s": 15.12,
+   "e": 15.36
+  },
+  {
+   "w": "first",
+   "s": 15.44,
+   "e": 15.76
+  },
+  {
+   "w": "in",
+   "s": 15.84,
+   "e": 15.92
+  },
+  {
+   "w": "the",
+   "s": 15.96,
+   "e": 16
+  },
+  {
+   "w": "single",
+   "s": 16.08,
+   "e": 16.4
+  },
+  {
+   "w": "order.",
+   "s": 16.48,
+   "e": 16.8
+  },
+  {
+   "w": "So",
+   "s": 17.36,
+   "e": 17.52
+  },
+  {
+   "w": "whoever",
+   "s": 17.6,
+   "e": 17.92
+  },
+  {
+   "w": "checks",
+   "s": 18,
+   "e": 18.24
+  },
+  {
+   "w": "second",
+   "s": 18.32,
+   "e": 18.72
+  },
+  {
+   "w": "must",
+   "s": 18.96,
+   "e": 19.28
+  },
+  {
+   "w": "see",
+   "s": 19.36,
+   "e": 19.44
+  },
+  {
+   "w": "a",
+   "s": 19.48,
+   "e": 19.52
+  },
+  {
+   "w": "flag.",
+   "s": 19.6,
+   "e": 20.08
+  },
+  {
+   "w": "They",
+   "s": 20.48,
+   "e": 20.64
+  },
+  {
+   "w": "can't",
+   "s": 20.72,
+   "e": 20.88
+  },
+  {
+   "w": "both",
+   "s": 20.96,
+   "e": 21.2
+  },
+  {
+   "w": "go",
+   "s": 21.28,
+   "e": 21.44
+  },
+  {
+   "w": "in.",
+   "s": 21.56,
+   "e": 21.84
+  },
+  {
+   "w": "They",
+   "s": 22,
+   "e": 22.16
+  },
+  {
+   "w": "might",
+   "s": 22.28,
+   "e": 22.4
+  },
+  {
+   "w": "both",
+   "s": 22.48,
+   "e": 22.72
+  },
+  {
+   "w": "stay",
+   "s": 22.8,
+   "e": 22.96
+  },
+  {
+   "w": "out.",
+   "s": 23.04,
+   "e": 23.68
+  },
+  {
+   "w": "With",
+   "s": 24,
+   "e": 24.08
+  },
+  {
+   "w": "relaxed,",
+   "s": 24.16,
+   "e": 25.04
+  },
+  {
+   "w": "both",
+   "s": 25.2,
+   "e": 25.36
+  },
+  {
+   "w": "saw",
+   "s": 25.4,
+   "e": 25.6
+  },
+  {
+   "w": "a",
+   "s": 25.68,
+   "e": 25.76
+  },
+  {
+   "w": "lowered",
+   "s": 25.84,
+   "e": 26.08
+  },
+  {
+   "w": "flag",
+   "s": 26.16,
+   "e": 26.48
+  },
+  {
+   "w": "about",
+   "s": 26.64,
+   "e": 26.8
+  },
+  {
+   "w": "four",
+   "s": 26.88,
+   "e": 27.04
+  },
+  {
+   "w": "times",
+   "s": 27.12,
+   "e": 27.44
+  },
+  {
+   "w": "in",
+   "s": 27.52,
+   "e": 27.6
+  },
+  {
+   "w": "ten.",
+   "s": 27.68,
+   "e": 28.32
+  },
+  {
+   "w": "Release",
+   "s": 28.64,
+   "e": 29.04
+  },
+  {
+   "w": "and",
+   "s": 29.12,
+   "e": 29.2
+  },
+  {
+   "w": "acquire",
+   "s": 29.28,
+   "e": 29.76
+  },
+  {
+   "w": "don't",
+   "s": 29.84,
+   "e": 30.08
+  },
+  {
+   "w": "fix",
+   "s": 30.16,
+   "e": 30.4
+  },
+  {
+   "w": "it.",
+   "s": 30.48,
+   "e": 30.8
+  },
+  {
+   "w": "It's",
+   "s": 31.04,
+   "e": 31.2
+  },
+  {
+   "w": "less",
+   "s": 31.32,
+   "e": 31.44
+  },
+  {
+   "w": "common,",
+   "s": 31.52,
+   "e": 32.08
+  },
+  {
+   "w": "but",
+   "s": 32.12,
+   "e": 32.16
+  },
+  {
+   "w": "in",
+   "s": 32.24,
+   "e": 32.4
+  },
+  {
+   "w": "two",
+   "s": 32.48,
+   "e": 32.56
+  },
+  {
+   "w": "million",
+   "s": 32.72,
+   "e": 33.04
+  },
+  {
+   "w": "tries",
+   "s": 33.12,
+   "e": 33.52
+  },
+  {
+   "w": "I",
+   "s": 33.6,
+   "e": 33.68
+  },
+  {
+   "w": "saw",
+   "s": 33.76,
+   "e": 33.84
+  },
+  {
+   "w": "it",
+   "s": 33.92,
+   "e": 34.08
+  },
+  {
+   "w": "thousands",
+   "s": 34.16,
+   "e": 34.56
+  },
+  {
+   "w": "of",
+   "s": 34.64,
+   "e": 34.72
+  },
+  {
+   "w": "times.",
+   "s": 34.92,
+   "e": 35.68
+  },
+  {
+   "w": "With",
+   "s": 35.8,
+   "e": 35.92
+  },
+  {
+   "w": "seek",
+   "s": 36,
+   "e": 36.24
+  },
+  {
+   "w": "C",
+   "s": 36.32,
+   "e": 36.4
+  },
+  {
+   "w": "S",
+   "s": 36.48,
+   "e": 36.56
+  },
+  {
+   "w": "T,",
+   "s": 36.64,
+   "e": 37.36
+  },
+  {
+   "w": "never,",
+   "s": 37.44,
+   "e": 38.08
+  },
+  {
+   "w": "in",
+   "s": 38.2,
+   "e": 38.32
+  },
+  {
+   "w": "forty",
+   "s": 38.4,
+   "e": 38.72
+  },
+  {
+   "w": "million.",
+   "s": 38.8,
+   "e": 39.44
+  }
+ ]
+}

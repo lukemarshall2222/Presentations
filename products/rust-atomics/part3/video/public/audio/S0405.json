@@ -1,0 +1,637 @@
+{
+ "id": "S0405",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "7ddf108d7997c11d",
+ "duration": 50.823,
+ "cues": {
+  "step": 6.12,
+  "heir": 10.56,
+  "plain": 11.68,
+  "first7": 19.12,
+  "eight": 21.36,
+  "nine": 22.56,
+  "second7": 25.2,
+  "swap": 28.24,
+  "which": 31.92,
+  "only": 37.303,
+  "broken": 42.423,
+  "ninecase": 45.623
+ },
+ "gaps": [
+  {
+   "at": 33.306,
+   "d": 3.997
+  }
+ ],
+ "text": "One more rule. A connection can survive changes made by operations that read and write in one step. Each of those takes its value from the one before, like an heir. A plain store doesn't. It replaces what was there, like a usurper, and the line is broken. So: seven is stored with release. One is added, then one again. Then another thread stores seven, with release. Then a relaxed swap makes it ten. You acquire the ten. Which are you connected to? Only the second seven. The swap inherits from it. And that seven was a plain store, so the line goes back no further. Acquire the nine instead, and you're connected to the nine, and to the first seven.",
+ "script": "One more rule. A connection can survive changes made by operations that read and write in one step. Each of those takes its value from the one before, like an heir. A plain store doesn't. It replaces what was there, like a usurper, and the line is broken. So: seven is stored with release. One is added, then one again. Then another thread stores seven, with release. Then a relaxed swap makes it ten. You acquire the ten. Which are you connected to? Only the second seven. The swap inherits from it. And that seven was a plain store, so the line goes back no further. Acquire the nine instead, and you're connected to the nine, and to the first seven.",
+ "words": [
+  {
+   "w": "One",
+   "s": 0,
+   "e": 0.2
+  },
+  {
+   "w": "more",
+   "s": 0.24,
+   "e": 0.44
+  },
+  {
+   "w": "rule.",
+   "s": 0.48,
+   "e": 0.96
+  },
+  {
+   "w": "A",
+   "s": 1.04,
+   "e": 1.6
+  },
+  {
+   "w": "connection",
+   "s": 1.64,
+   "e": 2.16
+  },
+  {
+   "w": "can",
+   "s": 2.24,
+   "e": 2.32
+  },
+  {
+   "w": "survive",
+   "s": 2.4,
+   "e": 2.8
+  },
+  {
+   "w": "changes",
+   "s": 2.96,
+   "e": 3.44
+  },
+  {
+   "w": "made",
+   "s": 3.52,
+   "e": 3.68
+  },
+  {
+   "w": "by",
+   "s": 3.76,
+   "e": 3.84
+  },
+  {
+   "w": "operations",
+   "s": 3.92,
+   "e": 4.64
+  },
+  {
+   "w": "that",
+   "s": 4.72,
+   "e": 4.8
+  },
+  {
+   "w": "read",
+   "s": 4.96,
+   "e": 5.2
+  },
+  {
+   "w": "and",
+   "s": 5.28,
+   "e": 5.36
+  },
+  {
+   "w": "write",
+   "s": 5.44,
+   "e": 5.76
+  },
+  {
+   "w": "in",
+   "s": 5.84,
+   "e": 6
+  },
+  {
+   "w": "one",
+   "s": 6.12,
+   "e": 6.24
+  },
+  {
+   "w": "step.",
+   "s": 6.32,
+   "e": 7.04
+  },
+  {
+   "w": "Each",
+   "s": 7.36,
+   "e": 7.52
+  },
+  {
+   "w": "of",
+   "s": 7.56,
+   "e": 7.6
+  },
+  {
+   "w": "those",
+   "s": 7.68,
+   "e": 8
+  },
+  {
+   "w": "takes",
+   "s": 8.08,
+   "e": 8.32
+  },
+  {
+   "w": "its",
+   "s": 8.4,
+   "e": 8.48
+  },
+  {
+   "w": "value",
+   "s": 8.56,
+   "e": 8.88
+  },
+  {
+   "w": "from",
+   "s": 8.96,
+   "e": 9.04
+  },
+  {
+   "w": "the",
+   "s": 9.08,
+   "e": 9.12
+  },
+  {
+   "w": "one",
+   "s": 9.2,
+   "e": 9.36
+  },
+  {
+   "w": "before,",
+   "s": 9.44,
+   "e": 10.16
+  },
+  {
+   "w": "like",
+   "s": 10.24,
+   "e": 10.4
+  },
+  {
+   "w": "an",
+   "s": 10.44,
+   "e": 10.48
+  },
+  {
+   "w": "heir.",
+   "s": 10.56,
+   "e": 11.24
+  },
+  {
+   "w": "A",
+   "s": 11.52,
+   "e": 11.6
+  },
+  {
+   "w": "plain",
+   "s": 11.68,
+   "e": 11.92
+  },
+  {
+   "w": "store",
+   "s": 12,
+   "e": 12.32
+  },
+  {
+   "w": "doesn't.",
+   "s": 12.4,
+   "e": 12.88
+  },
+  {
+   "w": "It",
+   "s": 13.28,
+   "e": 13.36
+  },
+  {
+   "w": "replaces",
+   "s": 13.44,
+   "e": 13.92
+  },
+  {
+   "w": "what",
+   "s": 14,
+   "e": 14.16
+  },
+  {
+   "w": "was",
+   "s": 14.24,
+   "e": 14.32
+  },
+  {
+   "w": "there,",
+   "s": 14.4,
+   "e": 14.88
+  },
+  {
+   "w": "like",
+   "s": 14.96,
+   "e": 15.04
+  },
+  {
+   "w": "a",
+   "s": 15.08,
+   "e": 15.12
+  },
+  {
+   "w": "usurper,",
+   "s": 15.2,
+   "e": 16.08
+  },
+  {
+   "w": "and",
+   "s": 16.16,
+   "e": 16.24
+  },
+  {
+   "w": "the",
+   "s": 16.28,
+   "e": 16.32
+  },
+  {
+   "w": "line",
+   "s": 16.4,
+   "e": 16.72
+  },
+  {
+   "w": "is",
+   "s": 16.8,
+   "e": 16.96
+  },
+  {
+   "w": "broken.",
+   "s": 17.04,
+   "e": 17.52
+  },
+  {
+   "w": "So:",
+   "s": 18.24,
+   "e": 18.56
+  },
+  {
+   "w": "seven",
+   "s": 19.12,
+   "e": 19.44
+  },
+  {
+   "w": "is",
+   "s": 19.6,
+   "e": 19.68
+  },
+  {
+   "w": "stored",
+   "s": 19.76,
+   "e": 20.08
+  },
+  {
+   "w": "with",
+   "s": 20.16,
+   "e": 20.24
+  },
+  {
+   "w": "release.",
+   "s": 20.52,
+   "e": 20.88
+  },
+  {
+   "w": "One",
+   "s": 21.36,
+   "e": 21.6
+  },
+  {
+   "w": "is",
+   "s": 21.68,
+   "e": 21.84
+  },
+  {
+   "w": "added,",
+   "s": 22.04,
+   "e": 22.48
+  },
+  {
+   "w": "then",
+   "s": 22.56,
+   "e": 22.8
+  },
+  {
+   "w": "one",
+   "s": 22.96,
+   "e": 23.12
+  },
+  {
+   "w": "again.",
+   "s": 23.36,
+   "e": 23.84
+  },
+  {
+   "w": "Then",
+   "s": 24.08,
+   "e": 24.32
+  },
+  {
+   "w": "another",
+   "s": 24.4,
+   "e": 24.72
+  },
+  {
+   "w": "thread",
+   "s": 24.8,
+   "e": 25.12
+  },
+  {
+   "w": "stores",
+   "s": 25.2,
+   "e": 25.52
+  },
+  {
+   "w": "seven,",
+   "s": 25.6,
+   "e": 26.16
+  },
+  {
+   "w": "with",
+   "s": 26.24,
+   "e": 26.32
+  },
+  {
+   "w": "release.",
+   "s": 26.6,
+   "e": 27.08
+  },
+  {
+   "w": "Then",
+   "s": 27.28,
+   "e": 27.52
+  },
+  {
+   "w": "a",
+   "s": 27.6,
+   "e": 27.64
+  },
+  {
+   "w": "relaxed",
+   "s": 27.68,
+   "e": 28.16
+  },
+  {
+   "w": "swap",
+   "s": 28.24,
+   "e": 28.64
+  },
+  {
+   "w": "makes",
+   "s": 28.72,
+   "e": 28.96
+  },
+  {
+   "w": "it",
+   "s": 29.04,
+   "e": 29.12
+  },
+  {
+   "w": "ten.",
+   "s": 29.2,
+   "e": 29.6
+  },
+  {
+   "w": "You",
+   "s": 30.08,
+   "e": 30.16
+  },
+  {
+   "w": "acquire",
+   "s": 30.24,
+   "e": 30.72
+  },
+  {
+   "w": "the",
+   "s": 30.76,
+   "e": 30.8
+  },
+  {
+   "w": "ten.",
+   "s": 30.88,
+   "e": 31.6
+  },
+  {
+   "w": "Which",
+   "s": 31.92,
+   "e": 32.08
+  },
+  {
+   "w": "are",
+   "s": 32.12,
+   "e": 32.16
+  },
+  {
+   "w": "you",
+   "s": 32.24,
+   "e": 32.32
+  },
+  {
+   "w": "connected",
+   "s": 32.56,
+   "e": 32.8
+  },
+  {
+   "w": "to?",
+   "s": 32.88,
+   "e": 33.28
+  },
+  {
+   "w": "Only",
+   "s": 37.303,
+   "e": 37.623
+  },
+  {
+   "w": "the",
+   "s": 37.703,
+   "e": 37.783
+  },
+  {
+   "w": "second",
+   "s": 37.863,
+   "e": 38.263
+  },
+  {
+   "w": "seven.",
+   "s": 38.343,
+   "e": 39.143
+  },
+  {
+   "w": "The",
+   "s": 39.223,
+   "e": 39.303
+  },
+  {
+   "w": "swap",
+   "s": 39.503,
+   "e": 39.703
+  },
+  {
+   "w": "inherits",
+   "s": 39.783,
+   "e": 40.263
+  },
+  {
+   "w": "from",
+   "s": 40.343,
+   "e": 40.503
+  },
+  {
+   "w": "it.",
+   "s": 40.583,
+   "e": 41.143
+  },
+  {
+   "w": "And",
+   "s": 41.223,
+   "e": 41.303
+  },
+  {
+   "w": "that",
+   "s": 41.383,
+   "e": 41.543
+  },
+  {
+   "w": "seven",
+   "s": 41.623,
+   "e": 41.943
+  },
+  {
+   "w": "was",
+   "s": 42.023,
+   "e": 42.103
+  },
+  {
+   "w": "a",
+   "s": 42.183,
+   "e": 42.263
+  },
+  {
+   "w": "plain",
+   "s": 42.423,
+   "e": 42.583
+  },
+  {
+   "w": "store,",
+   "s": 42.663,
+   "e": 43.263
+  },
+  {
+   "w": "so",
+   "s": 43.303,
+   "e": 43.383
+  },
+  {
+   "w": "the",
+   "s": 43.463,
+   "e": 43.543
+  },
+  {
+   "w": "line",
+   "s": 43.663,
+   "e": 43.783
+  },
+  {
+   "w": "goes",
+   "s": 43.863,
+   "e": 44.103
+  },
+  {
+   "w": "back",
+   "s": 44.223,
+   "e": 44.343
+  },
+  {
+   "w": "no",
+   "s": 44.423,
+   "e": 44.583
+  },
+  {
+   "w": "further.",
+   "s": 44.623,
+   "e": 45.583
+  },
+  {
+   "w": "Acquire",
+   "s": 45.623,
+   "e": 45.943
+  },
+  {
+   "w": "the",
+   "s": 46.023,
+   "e": 46.183
+  },
+  {
+   "w": "nine",
+   "s": 46.343,
+   "e": 46.503
+  },
+  {
+   "w": "instead,",
+   "s": 46.583,
+   "e": 47.343
+  },
+  {
+   "w": "and",
+   "s": 47.383,
+   "e": 47.463
+  },
+  {
+   "w": "you're",
+   "s": 47.543,
+   "e": 47.623
+  },
+  {
+   "w": "connected",
+   "s": 47.863,
+   "e": 48.103
+  },
+  {
+   "w": "to",
+   "s": 48.143,
+   "e": 48.183
+  },
+  {
+   "w": "the",
+   "s": 48.263,
+   "e": 48.343
+  },
+  {
+   "w": "nine,",
+   "s": 48.423,
+   "e": 49.023
+  },
+  {
+   "w": "and",
+   "s": 49.063,
+   "e": 49.303
+  },
+  {
+   "w": "to",
+   "s": 49.383,
+   "e": 49.463
+  },
+  {
+   "w": "the",
+   "s": 49.543,
+   "e": 49.623
+  },
+  {
+   "w": "first",
+   "s": 49.783,
+   "e": 49.943
+  },
+  {
+   "w": "seven.",
+   "s": 50.023,
+   "e": 50.823
+  }
+ ]
+}

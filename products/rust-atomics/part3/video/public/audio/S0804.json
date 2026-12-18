@@ -1,0 +1,526 @@
+{
+ "id": "S0804",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "ee49b12405db0885",
+ "duration": 33.44,
+ "cues": {
+  "fence": 2.64,
+  "around": 6.72,
+  "flags": 15.04,
+  "compiler": 22.64,
+  "ignores": 26.88,
+  "interrupt": 30.96
+ },
+ "gaps": [],
+ "text": "Two warnings. A seek C S T fence does take part in the single order. The relaxed operations around it don't. So you can't swap a seek C S T operation for a relaxed one and a fence, as you can with the others. For our two flags, though, a seek C S T fence between the store and the load is enough, and it may be faster. And there's a compiler fence, which holds back only the compiler. The processor ignores it. That's rarely what you want, except for something like an interrupt handler that runs on the same core.",
+ "script": "Two warnings. A seek C S T fence does take part in the single order. The relaxed operations around it don't. So you can't swap a seek C S T operation for a relaxed one and a fence, as you can with the others. For our two flags, though, a seek C S T fence between the store and the load is enough, and it may be faster. And there's a compiler fence, which holds back only the compiler. The processor ignores it. That's rarely what you want, except for something like an interrupt handler that runs on the same core.",
+ "words": [
+  {
+   "w": "Two",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "warnings.",
+   "s": 0.32,
+   "e": 1.28
+  },
+  {
+   "w": "A",
+   "s": 1.6,
+   "e": 1.68
+  },
+  {
+   "w": "seek",
+   "s": 1.76,
+   "e": 2
+  },
+  {
+   "w": "C",
+   "s": 2.08,
+   "e": 2.16
+  },
+  {
+   "w": "S",
+   "s": 2.24,
+   "e": 2.32
+  },
+  {
+   "w": "T",
+   "s": 2.4,
+   "e": 2.48
+  },
+  {
+   "w": "fence",
+   "s": 2.64,
+   "e": 3.04
+  },
+  {
+   "w": "does",
+   "s": 3.2,
+   "e": 3.44
+  },
+  {
+   "w": "take",
+   "s": 3.52,
+   "e": 3.68
+  },
+  {
+   "w": "part",
+   "s": 3.76,
+   "e": 4
+  },
+  {
+   "w": "in",
+   "s": 4.08,
+   "e": 4.16
+  },
+  {
+   "w": "the",
+   "s": 4.2,
+   "e": 4.24
+  },
+  {
+   "w": "single",
+   "s": 4.32,
+   "e": 4.64
+  },
+  {
+   "w": "order.",
+   "s": 4.72,
+   "e": 5.28
+  },
+  {
+   "w": "The",
+   "s": 5.52,
+   "e": 5.6
+  },
+  {
+   "w": "relaxed",
+   "s": 5.68,
+   "e": 6.08
+  },
+  {
+   "w": "operations",
+   "s": 6.36,
+   "e": 6.64
+  },
+  {
+   "w": "around",
+   "s": 6.72,
+   "e": 6.96
+  },
+  {
+   "w": "it",
+   "s": 7.04,
+   "e": 7.2
+  },
+  {
+   "w": "don't.",
+   "s": 7.28,
+   "e": 7.96
+  },
+  {
+   "w": "So",
+   "s": 8.24,
+   "e": 8.32
+  },
+  {
+   "w": "you",
+   "s": 8.4,
+   "e": 8.48
+  },
+  {
+   "w": "can't",
+   "s": 8.56,
+   "e": 8.8
+  },
+  {
+   "w": "swap",
+   "s": 8.88,
+   "e": 9.12
+  },
+  {
+   "w": "a",
+   "s": 9.2,
+   "e": 9.28
+  },
+  {
+   "w": "seek",
+   "s": 9.4,
+   "e": 9.52
+  },
+  {
+   "w": "C",
+   "s": 9.6,
+   "e": 9.68
+  },
+  {
+   "w": "S",
+   "s": 9.76,
+   "e": 9.84
+  },
+  {
+   "w": "T",
+   "s": 10,
+   "e": 10.08
+  },
+  {
+   "w": "operation",
+   "s": 10.16,
+   "e": 10.8
+  },
+  {
+   "w": "for",
+   "s": 10.88,
+   "e": 10.96
+  },
+  {
+   "w": "a",
+   "s": 11.04,
+   "e": 11.08
+  },
+  {
+   "w": "relaxed",
+   "s": 11.12,
+   "e": 11.6
+  },
+  {
+   "w": "one",
+   "s": 11.68,
+   "e": 11.92
+  },
+  {
+   "w": "and",
+   "s": 12,
+   "e": 12.08
+  },
+  {
+   "w": "a",
+   "s": 12.16,
+   "e": 12.24
+  },
+  {
+   "w": "fence,",
+   "s": 12.28,
+   "e": 12.88
+  },
+  {
+   "w": "as",
+   "s": 12.96,
+   "e": 13.04
+  },
+  {
+   "w": "you",
+   "s": 13.08,
+   "e": 13.12
+  },
+  {
+   "w": "can",
+   "s": 13.2,
+   "e": 13.36
+  },
+  {
+   "w": "with",
+   "s": 13.44,
+   "e": 13.52
+  },
+  {
+   "w": "the",
+   "s": 13.56,
+   "e": 13.6
+  },
+  {
+   "w": "others.",
+   "s": 13.68,
+   "e": 14.32
+  },
+  {
+   "w": "For",
+   "s": 14.64,
+   "e": 14.8
+  },
+  {
+   "w": "our",
+   "s": 14.88,
+   "e": 14.96
+  },
+  {
+   "w": "two",
+   "s": 15.04,
+   "e": 15.2
+  },
+  {
+   "w": "flags,",
+   "s": 15.28,
+   "e": 15.76
+  },
+  {
+   "w": "though,",
+   "s": 15.84,
+   "e": 16.24
+  },
+  {
+   "w": "a",
+   "s": 16.32,
+   "e": 16.4
+  },
+  {
+   "w": "seek",
+   "s": 16.48,
+   "e": 16.72
+  },
+  {
+   "w": "C",
+   "s": 16.8,
+   "e": 16.88
+  },
+  {
+   "w": "S",
+   "s": 16.96,
+   "e": 17.04
+  },
+  {
+   "w": "T",
+   "s": 17.12,
+   "e": 17.2
+  },
+  {
+   "w": "fence",
+   "s": 17.36,
+   "e": 17.6
+  },
+  {
+   "w": "between",
+   "s": 17.68,
+   "e": 18
+  },
+  {
+   "w": "the",
+   "s": 18.04,
+   "e": 18.08
+  },
+  {
+   "w": "store",
+   "s": 18.16,
+   "e": 18.56
+  },
+  {
+   "w": "and",
+   "s": 18.6,
+   "e": 18.64
+  },
+  {
+   "w": "the",
+   "s": 18.72,
+   "e": 18.8
+  },
+  {
+   "w": "load",
+   "s": 18.88,
+   "e": 19.2
+  },
+  {
+   "w": "is",
+   "s": 19.28,
+   "e": 19.36
+  },
+  {
+   "w": "enough,",
+   "s": 19.44,
+   "e": 20.08
+  },
+  {
+   "w": "and",
+   "s": 20.2,
+   "e": 20.32
+  },
+  {
+   "w": "it",
+   "s": 20.4,
+   "e": 20.48
+  },
+  {
+   "w": "may",
+   "s": 20.56,
+   "e": 20.64
+  },
+  {
+   "w": "be",
+   "s": 20.72,
+   "e": 20.8
+  },
+  {
+   "w": "faster.",
+   "s": 20.84,
+   "e": 21.92
+  },
+  {
+   "w": "And",
+   "s": 22.08,
+   "e": 22.24
+  },
+  {
+   "w": "there's",
+   "s": 22.32,
+   "e": 22.48
+  },
+  {
+   "w": "a",
+   "s": 22.56,
+   "e": 22.6
+  },
+  {
+   "w": "compiler",
+   "s": 22.64,
+   "e": 23.2
+  },
+  {
+   "w": "fence,",
+   "s": 23.28,
+   "e": 23.84
+  },
+  {
+   "w": "which",
+   "s": 23.92,
+   "e": 24
+  },
+  {
+   "w": "holds",
+   "s": 24.12,
+   "e": 24.24
+  },
+  {
+   "w": "back",
+   "s": 24.32,
+   "e": 24.64
+  },
+  {
+   "w": "only",
+   "s": 24.72,
+   "e": 24.96
+  },
+  {
+   "w": "the",
+   "s": 25.04,
+   "e": 25.08
+  },
+  {
+   "w": "compiler.",
+   "s": 25.12,
+   "e": 26.08
+  },
+  {
+   "w": "The",
+   "s": 26.16,
+   "e": 26.24
+  },
+  {
+   "w": "processor",
+   "s": 26.52,
+   "e": 26.8
+  },
+  {
+   "w": "ignores",
+   "s": 26.88,
+   "e": 27.28
+  },
+  {
+   "w": "it.",
+   "s": 27.36,
+   "e": 28
+  },
+  {
+   "w": "That's",
+   "s": 28.08,
+   "e": 28.32
+  },
+  {
+   "w": "rarely",
+   "s": 28.36,
+   "e": 28.72
+  },
+  {
+   "w": "what",
+   "s": 28.8,
+   "e": 28.88
+  },
+  {
+   "w": "you",
+   "s": 28.96,
+   "e": 29.04
+  },
+  {
+   "w": "want,",
+   "s": 29.2,
+   "e": 29.6
+  },
+  {
+   "w": "except",
+   "s": 29.68,
+   "e": 30
+  },
+  {
+   "w": "for",
+   "s": 30.04,
+   "e": 30.08
+  },
+  {
+   "w": "something",
+   "s": 30.16,
+   "e": 30.48
+  },
+  {
+   "w": "like",
+   "s": 30.56,
+   "e": 30.72
+  },
+  {
+   "w": "an",
+   "s": 30.8,
+   "e": 30.88
+  },
+  {
+   "w": "interrupt",
+   "s": 30.96,
+   "e": 31.36
+  },
+  {
+   "w": "handler",
+   "s": 31.6,
+   "e": 31.84
+  },
+  {
+   "w": "that",
+   "s": 31.92,
+   "e": 32
+  },
+  {
+   "w": "runs",
+   "s": 32.08,
+   "e": 32.24
+  },
+  {
+   "w": "on",
+   "s": 32.32,
+   "e": 32.4
+  },
+  {
+   "w": "the",
+   "s": 32.48,
+   "e": 32.56
+  },
+  {
+   "w": "same",
+   "s": 32.68,
+   "e": 32.8
+  },
+  {
+   "w": "core.",
+   "s": 32.88,
+   "e": 33.44
+  }
+ ]
+}

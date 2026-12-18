@@ -1,0 +1,491 @@
+{
+ "id": "S0501",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "92f76e130688ea39",
+ "duration": 35.6,
+ "cues": {
+  "lock": 2.56,
+  "unlock": 8.56,
+  "before": 13.28,
+  "visible": 18.72,
+  "locked": 28,
+  "fail": 33.36
+ },
+ "gaps": [],
+ "text": "This is what's inside a lock. To lock it, change false to true with compare and exchange, using acquire. To unlock, store false, using release. So each unlock happens before the next lock. Everything one thread did while it held the lock is visible to the next thread that holds it. Nobody touches the data at the same time, and nobody sees stale data. Here, a thread that finds it locked just gives up. If you try to lock and fail, you don't touch the data, so relaxed is fine for the failure case.",
+ "script": "This is what's inside a lock. To lock it, change false to true with compare and exchange, using acquire. To unlock, store false, using release. So each unlock happens before the next lock. Everything one thread did while it held the lock is visible to the next thread that holds it. Nobody touches the data at the same time, and nobody sees stale data. Here, a thread that finds it locked just gives up. If you try to lock and fail, you don't touch the data, so relaxed is fine for the failure case.",
+ "words": [
+  {
+   "w": "This",
+   "s": 0,
+   "e": 0.4
+  },
+  {
+   "w": "is",
+   "s": 0.48,
+   "e": 0.56
+  },
+  {
+   "w": "what's",
+   "s": 0.64,
+   "e": 0.84
+  },
+  {
+   "w": "inside",
+   "s": 0.88,
+   "e": 1.28
+  },
+  {
+   "w": "a",
+   "s": 1.32,
+   "e": 1.36
+  },
+  {
+   "w": "lock.",
+   "s": 1.44,
+   "e": 2.12
+  },
+  {
+   "w": "To",
+   "s": 2.4,
+   "e": 2.48
+  },
+  {
+   "w": "lock",
+   "s": 2.56,
+   "e": 2.72
+  },
+  {
+   "w": "it,",
+   "s": 2.8,
+   "e": 3.28
+  },
+  {
+   "w": "change",
+   "s": 3.44,
+   "e": 3.6
+  },
+  {
+   "w": "false",
+   "s": 3.76,
+   "e": 4.16
+  },
+  {
+   "w": "to",
+   "s": 4.24,
+   "e": 4.32
+  },
+  {
+   "w": "true",
+   "s": 4.4,
+   "e": 4.8
+  },
+  {
+   "w": "with",
+   "s": 4.96,
+   "e": 5.12
+  },
+  {
+   "w": "compare",
+   "s": 5.2,
+   "e": 5.68
+  },
+  {
+   "w": "and",
+   "s": 5.76,
+   "e": 5.92
+  },
+  {
+   "w": "exchange,",
+   "s": 6.24,
+   "e": 6.8
+  },
+  {
+   "w": "using",
+   "s": 6.96,
+   "e": 7.12
+  },
+  {
+   "w": "acquire.",
+   "s": 7.2,
+   "e": 8.08
+  },
+  {
+   "w": "To",
+   "s": 8.4,
+   "e": 8.48
+  },
+  {
+   "w": "unlock,",
+   "s": 8.56,
+   "e": 9.36
+  },
+  {
+   "w": "store",
+   "s": 9.44,
+   "e": 9.76
+  },
+  {
+   "w": "false,",
+   "s": 9.84,
+   "e": 10.48
+  },
+  {
+   "w": "using",
+   "s": 10.56,
+   "e": 10.8
+  },
+  {
+   "w": "release.",
+   "s": 11.08,
+   "e": 11.8
+  },
+  {
+   "w": "So",
+   "s": 12.24,
+   "e": 12.32
+  },
+  {
+   "w": "each",
+   "s": 12.56,
+   "e": 12.64
+  },
+  {
+   "w": "unlock",
+   "s": 13.12,
+   "e": 13.2
+  },
+  {
+   "w": "happens",
+   "s": 13.28,
+   "e": 13.84
+  },
+  {
+   "w": "before",
+   "s": 14.08,
+   "e": 14.16
+  },
+  {
+   "w": "the",
+   "s": 14.24,
+   "e": 14.32
+  },
+  {
+   "w": "next",
+   "s": 14.56,
+   "e": 14.64
+  },
+  {
+   "w": "lock.",
+   "s": 14.96,
+   "e": 15.68
+  },
+  {
+   "w": "Everything",
+   "s": 15.92,
+   "e": 16
+  },
+  {
+   "w": "one",
+   "s": 16.16,
+   "e": 16.24
+  },
+  {
+   "w": "thread",
+   "s": 16.48,
+   "e": 16.56
+  },
+  {
+   "w": "did",
+   "s": 16.8,
+   "e": 16.88
+  },
+  {
+   "w": "while",
+   "s": 17.04,
+   "e": 17.12
+  },
+  {
+   "w": "it",
+   "s": 17.2,
+   "e": 17.32
+  },
+  {
+   "w": "held",
+   "s": 17.44,
+   "e": 17.48
+  },
+  {
+   "w": "the",
+   "s": 17.52,
+   "e": 17.6
+  },
+  {
+   "w": "lock",
+   "s": 17.84,
+   "e": 18.08
+  },
+  {
+   "w": "is",
+   "s": 18.24,
+   "e": 18.32
+  },
+  {
+   "w": "visible",
+   "s": 18.72,
+   "e": 18.76
+  },
+  {
+   "w": "to",
+   "s": 18.8,
+   "e": 18.88
+  },
+  {
+   "w": "the",
+   "s": 18.96,
+   "e": 19.04
+  },
+  {
+   "w": "next",
+   "s": 19.28,
+   "e": 19.4
+  },
+  {
+   "w": "thread",
+   "s": 19.52,
+   "e": 19.6
+  },
+  {
+   "w": "that",
+   "s": 19.68,
+   "e": 19.76
+  },
+  {
+   "w": "holds",
+   "s": 20,
+   "e": 20.08
+  },
+  {
+   "w": "it.",
+   "s": 20.24,
+   "e": 20.8
+  },
+  {
+   "w": "Nobody",
+   "s": 21.2,
+   "e": 21.4
+  },
+  {
+   "w": "touches",
+   "s": 21.6,
+   "e": 21.68
+  },
+  {
+   "w": "the",
+   "s": 21.76,
+   "e": 21.92
+  },
+  {
+   "w": "data",
+   "s": 22.08,
+   "e": 22.16
+  },
+  {
+   "w": "at",
+   "s": 22.24,
+   "e": 22.32
+  },
+  {
+   "w": "the",
+   "s": 22.4,
+   "e": 22.52
+  },
+  {
+   "w": "same",
+   "s": 22.64,
+   "e": 22.72
+  },
+  {
+   "w": "time,",
+   "s": 23.12,
+   "e": 23.44
+  },
+  {
+   "w": "and",
+   "s": 23.52,
+   "e": 23.6
+  },
+  {
+   "w": "nobody",
+   "s": 23.8,
+   "e": 24.08
+  },
+  {
+   "w": "sees",
+   "s": 24.16,
+   "e": 24.4
+  },
+  {
+   "w": "stale",
+   "s": 24.48,
+   "e": 24.8
+  },
+  {
+   "w": "data.",
+   "s": 25.12,
+   "e": 26
+  },
+  {
+   "w": "Here,",
+   "s": 26.32,
+   "e": 26.6
+  },
+  {
+   "w": "a",
+   "s": 26.64,
+   "e": 26.72
+  },
+  {
+   "w": "thread",
+   "s": 26.88,
+   "e": 27
+  },
+  {
+   "w": "that",
+   "s": 27.12,
+   "e": 27.24
+  },
+  {
+   "w": "finds",
+   "s": 27.36,
+   "e": 27.44
+  },
+  {
+   "w": "it",
+   "s": 27.52,
+   "e": 27.6
+  },
+  {
+   "w": "locked",
+   "s": 28,
+   "e": 28.16
+  },
+  {
+   "w": "just",
+   "s": 28.4,
+   "e": 28.48
+  },
+  {
+   "w": "gives",
+   "s": 28.56,
+   "e": 28.8
+  },
+  {
+   "w": "up.",
+   "s": 29.04,
+   "e": 29.6
+  },
+  {
+   "w": "If",
+   "s": 29.68,
+   "e": 29.76
+  },
+  {
+   "w": "you",
+   "s": 29.84,
+   "e": 29.96
+  },
+  {
+   "w": "try",
+   "s": 30.08,
+   "e": 30.16
+  },
+  {
+   "w": "to",
+   "s": 30.24,
+   "e": 30.32
+  },
+  {
+   "w": "lock",
+   "s": 30.56,
+   "e": 30.64
+  },
+  {
+   "w": "and",
+   "s": 30.72,
+   "e": 30.8
+  },
+  {
+   "w": "fail,",
+   "s": 31.2,
+   "e": 31.52
+  },
+  {
+   "w": "you",
+   "s": 31.6,
+   "e": 31.64
+  },
+  {
+   "w": "don't",
+   "s": 31.68,
+   "e": 31.96
+  },
+  {
+   "w": "touch",
+   "s": 32.08,
+   "e": 32.16
+  },
+  {
+   "w": "the",
+   "s": 32.24,
+   "e": 32.44
+  },
+  {
+   "w": "data,",
+   "s": 32.64,
+   "e": 32.96
+  },
+  {
+   "w": "so",
+   "s": 33.12,
+   "e": 33.24
+  },
+  {
+   "w": "relaxed",
+   "s": 33.36,
+   "e": 33.76
+  },
+  {
+   "w": "is",
+   "s": 33.84,
+   "e": 33.92
+  },
+  {
+   "w": "fine",
+   "s": 34.24,
+   "e": 34.32
+  },
+  {
+   "w": "for",
+   "s": 34.4,
+   "e": 34.44
+  },
+  {
+   "w": "the",
+   "s": 34.48,
+   "e": 34.56
+  },
+  {
+   "w": "failure",
+   "s": 34.8,
+   "e": 34.88
+  },
+  {
+   "w": "case.",
+   "s": 35.28,
+   "e": 35.6
+  }
+ ]
+}

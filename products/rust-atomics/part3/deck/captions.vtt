@@ -1,0 +1,1434 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.990
+One thread writes ten to X, and then twenty to Y.
+
+2
+00:00:04.040 --> 00:00:04.990
+In that order.
+
+3
+00:00:05.320 --> 00:00:08.030
+A second thread reads Y, then X.
+
+4
+00:00:08.360 --> 00:00:11.630
+If it sees the twenty, the ten must already be there.
+
+5
+00:00:11.880 --> 00:00:13.230
+It was written first.
+
+6
+00:00:13.720 --> 00:00:15.790
+I ran this two million times.
+
+7
+00:00:16.040 --> 00:00:17.950
+In more than two thousand of them,
+
+8
+00:00:17.880 --> 00:00:21.070
+the second thread saw the twenty, and no ten.
+
+9
+00:00:21.240 --> 00:00:24.630
+The processor isn't broken, and neither is the compiler.
+
+10
+00:00:24.760 --> 00:00:27.390
+The mistake is in the word "first".
+
+11
+00:00:27.900 --> 00:00:31.410
+So let's be careful about what comes before what.
+
+12
+00:00:33.300 --> 00:00:34.810
+Start with one thread.
+
+13
+00:00:34.740 --> 00:00:38.650
+Add one to the first variable, one to the second,
+
+14
+00:00:38.580 --> 00:00:40.330
+and one to the first again.
+
+15
+00:00:40.500 --> 00:00:44.250
+The compiler sees that nothing in between depends on the order.
+
+16
+00:00:44.340 --> 00:00:47.690
+So it moves the two lines together and merges them:
+
+17
+00:00:47.620 --> 00:00:49.410
+add two to the first.
+
+18
+00:00:49.540 --> 00:00:50.930
+That's not a theory.
+
+19
+00:00:50.980 --> 00:00:54.650
+This is the real machine code, and there's a single add of
+
+20
+00:00:54.660 --> 00:00:55.370
+two.
+
+21
+00:00:55.867 --> 00:00:57.617
+Then the processor has a go.
+
+22
+00:00:57.947 --> 00:01:00.977
+Say the second is close by, in its cache,
+
+23
+00:01:00.907 --> 00:01:03.137
+and the first has to come from main memory.
+
+24
+00:01:03.467 --> 00:01:04.577
+Why stand around?
+
+25
+00:01:04.827 --> 00:01:07.457
+It finishes the second one before the first.
+
+26
+00:01:07.707 --> 00:01:11.297
+The result is the same, and this thread can never tell.
+
+27
+00:01:11.467 --> 00:01:14.337
+Both rules, for the compiler and the processor,
+
+28
+00:01:14.227 --> 00:01:16.577
+are the same: do what you like,
+
+29
+00:01:16.507 --> 00:01:18.897
+as long as this thread can't notice.
+
+30
+00:01:19.400 --> 00:01:21.230
+This thread can't notice.
+
+31
+00:01:21.480 --> 00:01:22.790
+Another one might.
+
+32
+00:01:22.920 --> 00:01:26.910
+For ordinary data, Rust makes sure no other thread is looking while
+
+33
+00:01:26.840 --> 00:01:27.710
+you change it.
+
+34
+00:01:28.040 --> 00:01:30.990
+With atomics, other threads are looking.
+
+35
+00:01:31.080 --> 00:01:34.350
+So for each atomic operation, you have to say what may be
+
+36
+00:01:34.280 --> 00:01:36.030
+moved and what may not.
+
+37
+00:01:36.120 --> 00:01:38.270
+You could imagine writing that out in full.
+
+38
+00:01:38.600 --> 00:01:41.230
+Instead, you choose from a short list.
+
+39
+00:01:42.233 --> 00:01:44.863
+Those words are defined by a memory model.
+
+40
+00:01:45.193 --> 00:01:48.143
+Rust's is mostly borrowed from C++.
+
+41
+00:01:48.473 --> 00:01:50.783
+It doesn't describe any real processor.
+
+42
+00:01:51.033 --> 00:01:52.303
+It's an agreement.
+
+43
+00:01:52.393 --> 00:01:56.543
+You follow its rules, and in return its guarantees hold on every
+
+44
+00:01:56.473 --> 00:01:59.543
+machine, including ones that don't exist yet.
+
+45
+00:01:59.673 --> 00:02:03.103
+The agreement never mentions caches or instructions.
+
+46
+00:02:03.273 --> 00:02:07.023
+One rule you know already: two threads may store to the same
+
+47
+00:02:06.953 --> 00:02:10.543
+atomic at once, but doing it to an ordinary variable is a
+
+48
+00:02:10.553 --> 00:02:13.583
+data race, and that's undefined behaviour.
+
+49
+00:02:15.467 --> 00:02:18.017
+The model is built on one relationship:
+
+50
+00:02:18.347 --> 00:02:19.617
+happens before.
+
+51
+00:02:20.107 --> 00:02:21.937
+Within one thread it's simple.
+
+52
+00:02:22.267 --> 00:02:24.497
+Each line happens before the next.
+
+53
+00:02:24.827 --> 00:02:26.817
+Think of it like a family tree.
+
+54
+00:02:26.907 --> 00:02:30.897
+Your grandmother came before your mother, and your mother before you.
+
+55
+00:02:30.987 --> 00:02:34.417
+But who's older, you or a cousin in another country?
+
+56
+00:02:34.747 --> 00:02:36.257
+The tree doesn't say.
+
+57
+00:02:36.427 --> 00:02:39.217
+Between threads, that's the normal situation.
+
+58
+00:02:39.467 --> 00:02:43.297
+Unless something connects them, there's no before and no after.
+
+59
+00:02:43.800 --> 00:02:46.190
+So here are our two threads again.
+
+60
+00:02:46.520 --> 00:02:51.390
+Both are relaxed, the weakest ordering, which never connects anything by itself.
+
+61
+00:02:51.880 --> 00:02:54.230
+X and Y start at zero.
+
+62
+00:02:54.440 --> 00:02:56.270
+Which of these could be printed?
+
+63
+00:03:00.153 --> 00:03:01.503
+All of them.
+
+64
+00:03:01.433 --> 00:03:04.383
+0 0, if the reader goes first.
+
+65
+00:03:04.353 --> 00:03:06.783
+10 20, if the writer does.
+
+66
+00:03:06.753 --> 00:03:09.023
+10 0, if they overlap.
+
+67
+00:03:08.953 --> 00:03:10.943
+And 0 20.
+
+68
+00:03:10.873 --> 00:03:14.810
+No single order of these four steps gives you that one.
+
+69
+00:03:14.686 --> 00:03:16.303
+It's allowed anyway.
+
+70
+00:03:16.800 --> 00:03:19.630
+This is the part that goes against instinct.
+
+71
+00:03:19.760 --> 00:03:21.910
+The reader saw the twenty.
+
+72
+00:03:21.800 --> 00:03:23.870
+The twenty came from that store.
+
+73
+00:03:24.000 --> 00:03:26.510
+Surely the store now happened before?
+
+74
+00:03:26.720 --> 00:03:27.510
+No.
+
+75
+00:03:27.680 --> 00:03:31.110
+With relaxed, seeing a value tells you the value,
+
+76
+00:03:31.080 --> 00:03:32.630
+and nothing else.
+
+77
+00:03:32.560 --> 00:03:35.030
+If it helps, think of it this way:
+
+78
+00:03:34.960 --> 00:03:38.310
+from where the reader stands, the two stores seemed to happen the
+
+79
+00:03:38.240 --> 00:03:39.430
+other way round.
+
+80
+00:03:39.933 --> 00:03:42.003
+Some things do connect threads.
+
+81
+00:03:42.333 --> 00:03:47.603
+Spawning is one: everything before the spawn happens before the new thread.
+
+82
+00:03:47.773 --> 00:03:52.563
+Joining is another: everything in the thread happens before whatever follows the
+
+83
+00:03:52.493 --> 00:03:53.323
+join.
+
+84
+00:03:53.453 --> 00:03:54.883
+So look at X here.
+
+85
+00:03:54.973 --> 00:03:56.483
+The new thread loads it.
+
+86
+00:03:56.733 --> 00:04:00.443
+It can't see zero, because one was stored before the spawn.
+
+87
+00:04:00.493 --> 00:04:03.683
+It can't see three, because that comes after the join.
+
+88
+00:04:04.013 --> 00:04:05.203
+One or two, though?
+
+89
+00:04:05.293 --> 00:04:05.843
+Either.
+
+90
+00:04:06.093 --> 00:04:08.963
+Nothing orders that load against the second store.
+
+91
+00:04:10.867 --> 00:04:13.097
+Relaxed isn't a free-for-all.
+
+92
+00:04:13.267 --> 00:04:16.617
+Every single atomic variable has one history,
+
+93
+00:04:16.547 --> 00:04:19.537
+an order of values that all threads agree on.
+
+94
+00:04:19.667 --> 00:04:23.657
+Here X goes from zero to five to fifteen.
+
+95
+00:04:23.827 --> 00:04:25.857
+Think of rulers on a throne.
+
+96
+00:04:25.987 --> 00:04:29.017
+News may reach you late, but you never hear of the old
+
+97
+00:04:28.947 --> 00:04:31.097
+king again after the new one.
+
+98
+00:04:31.427 --> 00:04:34.057
+Four loads, one after another.
+
+99
+00:04:34.067 --> 00:04:35.817
+Which of these can't happen?
+
+100
+00:04:39.628 --> 00:04:42.818
+The second goes back from five to zero.
+
+101
+00:04:42.708 --> 00:04:46.458
+And the fourth has a ten, which X never was.
+
+102
+00:04:46.348 --> 00:04:48.738
+The others are just late news.
+
+103
+00:04:49.233 --> 00:04:53.063
+Now two threads add, one five and one ten.
+
+104
+00:04:53.553 --> 00:04:57.703
+Two histories are possible: through five, or through ten.
+
+105
+00:04:57.873 --> 00:05:00.423
+You can't know in advance which it will be.
+
+106
+00:05:00.593 --> 00:05:04.863
+But only one of them happens, and everyone sees the same one.
+
+107
+00:05:05.073 --> 00:05:08.423
+With a hundred threads watching, if one of them ever sees a
+
+108
+00:05:08.353 --> 00:05:11.783
+ten, then none of them can ever see a five.
+
+109
+00:05:12.267 --> 00:05:14.177
+There's one oddity on paper.
+
+110
+00:05:14.667 --> 00:05:17.977
+Each of these threads copies one variable to the other.
+
+111
+00:05:18.107 --> 00:05:21.537
+Both start at zero, so what else could they ever hold?
+
+112
+00:05:22.027 --> 00:05:25.697
+Read the rules literally, and they allow thirty-seven.
+
+113
+00:05:25.627 --> 00:05:30.497
+Y is thirty-seven because X was, and X is because Y was.
+
+114
+00:05:30.907 --> 00:05:33.617
+It's a fault in the theory, and how best to write a
+
+115
+00:05:33.547 --> 00:05:36.177
+rule that forbids it is still an open problem.
+
+116
+00:05:36.587 --> 00:05:38.537
+No real machine does this.
+
+117
+00:05:38.587 --> 00:05:39.697
+You can ignore it.
+
+118
+00:05:41.600 --> 00:05:44.310
+Now for the pair that does most of the work.
+
+119
+00:05:44.480 --> 00:05:47.990
+One thread writes the data, then sets a ready flag,
+
+120
+00:05:47.920 --> 00:05:48.790
+with release.
+
+121
+00:05:49.120 --> 00:05:51.990
+Another thread reads the flag, with acquire.
+
+122
+00:05:52.320 --> 00:05:55.030
+If the acquire sees what the release wrote,
+
+123
+00:05:54.960 --> 00:05:56.150
+the two are connected.
+
+124
+00:05:56.400 --> 00:05:57.750
+And not just the flag.
+
+125
+00:05:58.000 --> 00:06:02.150
+Everything the first thread did before the release happens before everything the
+
+126
+00:06:02.160 --> 00:06:04.150
+second does after the acquire.
+
+127
+00:06:04.480 --> 00:06:09.270
+So once ready is true, the data must be 123.
+
+128
+00:06:09.200 --> 00:06:11.190
+No other result is possible.
+
+129
+00:06:11.700 --> 00:06:13.770
+Release is for storing.
+
+130
+00:06:13.740 --> 00:06:15.650
+Acquire is for loading.
+
+131
+00:06:15.780 --> 00:06:18.970
+Some operations do both, like fetch and add,
+
+132
+00:06:18.900 --> 00:06:20.930
+or compare and exchange.
+
+133
+00:06:21.060 --> 00:06:23.770
+Acquire then applies to the loading half,
+
+134
+00:06:23.700 --> 00:06:25.850
+and release to the storing half.
+
+135
+00:06:25.940 --> 00:06:28.490
+To get both, use acquire release.
+
+136
+00:06:28.900 --> 00:06:32.570
+The names come from locks: you release a lock when you're done,
+
+137
+00:06:32.500 --> 00:06:34.250
+and the next thread acquires it.
+
+138
+00:06:34.580 --> 00:06:36.730
+And remember, it takes two.
+
+139
+00:06:36.820 --> 00:06:40.090
+A release that nobody acquires connects nothing.
+
+140
+00:06:40.600 --> 00:06:45.310
+Make everything relaxed instead, and the reader could see ready turn true
+
+141
+00:06:45.320 --> 00:06:47.150
+and still load a zero.
+
+142
+00:06:47.320 --> 00:06:50.510
+With the pair in place, the two uses of the data can
+
+143
+00:06:50.520 --> 00:06:51.710
+never overlap.
+
+144
+00:06:51.800 --> 00:06:54.830
+So the data doesn't have to be atomic at all.
+
+145
+00:06:54.760 --> 00:06:57.310
+Rust's type system can't see that argument,
+
+146
+00:06:57.280 --> 00:06:58.030
+though.
+
+147
+00:06:58.000 --> 00:07:00.990
+Ordinary borrowing refuses to compile.
+
+148
+00:07:00.960 --> 00:07:04.510
+So you use unsafe, and you write down your reason:
+
+149
+00:07:04.520 --> 00:07:07.550
+nothing else touches the data until the flag is set,
+
+150
+00:07:07.520 --> 00:07:09.470
+and nothing changes it after.
+
+151
+00:07:09.967 --> 00:07:13.397
+Two threads both store a seven, with release.
+
+152
+00:07:13.487 --> 00:07:15.157
+A third loads a seven.
+
+153
+00:07:15.567 --> 00:07:18.037
+Which thread is it now connected to?
+
+154
+00:07:17.927 --> 00:07:19.637
+A seven is a seven.
+
+155
+00:07:19.727 --> 00:07:23.397
+But in the history of that variable they're two separate events,
+
+156
+00:07:23.327 --> 00:07:25.317
+like two kings with the same name.
+
+157
+00:07:25.647 --> 00:07:27.637
+You're connected to the one you read.
+
+158
+00:07:27.967 --> 00:07:30.117
+Suppose there was a six in between,
+
+159
+00:07:30.047 --> 00:07:31.837
+and you've already seen the six.
+
+160
+00:07:31.887 --> 00:07:34.197
+Then your seven must be the later one.
+
+161
+00:07:35.200 --> 00:07:36.310
+One more rule.
+
+162
+00:07:36.240 --> 00:07:41.110
+A connection can survive changes made by operations that read and write
+
+163
+00:07:41.040 --> 00:07:42.390
+in one step.
+
+164
+00:07:42.560 --> 00:07:45.510
+Each of those takes its value from the one before,
+
+165
+00:07:45.440 --> 00:07:46.590
+like an heir.
+
+166
+00:07:46.720 --> 00:07:48.230
+A plain store doesn't.
+
+167
+00:07:48.480 --> 00:07:51.430
+It replaces what was there, like a usurper,
+
+168
+00:07:51.360 --> 00:07:52.870
+and the line is broken.
+
+169
+00:07:53.440 --> 00:07:56.230
+So: seven is stored with release.
+
+170
+00:07:56.560 --> 00:07:59.190
+One is added, then one again.
+
+171
+00:07:59.280 --> 00:08:02.430
+Then another thread stores seven, with release.
+
+172
+00:08:02.480 --> 00:08:04.950
+Then a relaxed swap makes it ten.
+
+173
+00:08:05.280 --> 00:08:06.950
+You acquire the ten.
+
+174
+00:08:07.120 --> 00:08:08.630
+Which are you connected to?
+
+175
+00:08:12.503 --> 00:08:14.493
+Only the second seven.
+
+176
+00:08:14.423 --> 00:08:16.493
+The swap inherits from it.
+
+177
+00:08:16.423 --> 00:08:18.613
+And that seven was a plain store,
+
+178
+00:08:18.503 --> 00:08:20.933
+so the line goes back no further.
+
+179
+00:08:20.823 --> 00:08:24.373
+Acquire the nine instead, and you're connected to the nine,
+
+180
+00:08:24.263 --> 00:08:26.173
+and to the first seven.
+
+181
+00:08:28.067 --> 00:08:30.337
+This is what's inside a lock.
+
+182
+00:08:30.467 --> 00:08:35.017
+To lock it, change false to true with compare and exchange,
+
+183
+00:08:35.027 --> 00:08:36.297
+using acquire.
+
+184
+00:08:36.467 --> 00:08:40.017
+To unlock, store false, using release.
+
+185
+00:08:40.307 --> 00:08:43.897
+So each unlock happens before the next lock.
+
+186
+00:08:43.987 --> 00:08:47.097
+Everything one thread did while it held the lock is visible to
+
+187
+00:08:47.027 --> 00:08:49.017
+the next thread that holds it.
+
+188
+00:08:49.267 --> 00:08:51.657
+Nobody touches the data at the same time,
+
+189
+00:08:51.587 --> 00:08:54.217
+and nobody sees stale data.
+
+190
+00:08:54.387 --> 00:08:57.817
+Here, a thread that finds it locked just gives up.
+
+191
+00:08:57.747 --> 00:08:59.737
+If you try to lock and fail,
+
+192
+00:08:59.667 --> 00:09:03.097
+you don't touch the data, so relaxed is fine for the failure
+
+193
+00:09:03.347 --> 00:09:03.817
+case.
+
+194
+00:09:04.333 --> 00:09:05.643
+Second pattern.
+
+195
+00:09:05.773 --> 00:09:08.323
+You want to create something large once,
+
+196
+00:09:08.253 --> 00:09:11.763
+the first time it's needed, without making any thread wait.
+
+197
+00:09:12.093 --> 00:09:14.123
+It's too big for an atomic.
+
+198
+00:09:14.253 --> 00:09:16.683
+So use an atomic pointer to it.
+
+199
+00:09:16.813 --> 00:09:18.963
+Null means "not made yet".
+
+200
+00:09:19.293 --> 00:09:22.323
+Build the data in a box, and then swap null for your
+
+201
+00:09:22.253 --> 00:09:23.923
+pointer, in one step.
+
+202
+00:09:24.253 --> 00:09:27.843
+Relaxed won't do here, because we're sharing two things:
+
+203
+00:09:27.733 --> 00:09:29.923
+the pointer, and what it points to.
+
+204
+00:09:30.253 --> 00:09:32.403
+Release when you put the pointer in,
+
+205
+00:09:32.333 --> 00:09:35.123
+so the data is finished before anyone can find it.
+
+206
+00:09:35.453 --> 00:09:37.683
+Acquire wherever you read it.
+
+207
+00:09:38.200 --> 00:09:39.910
+Watch three threads.
+
+208
+00:09:40.040 --> 00:09:43.990
+A and B both find null, and both build the data.
+
+209
+00:09:44.120 --> 00:09:46.430
+A gets its pointer in first.
+
+210
+00:09:46.360 --> 00:09:49.950
+B's exchange fails, and the error holds A's pointer.
+
+211
+00:09:50.360 --> 00:09:52.430
+So B throws its own box away,
+
+212
+00:09:52.360 --> 00:09:55.150
+so as not to leak it, and uses A's.
+
+213
+00:09:55.320 --> 00:09:59.550
+Notice that B has now read the pointer through that failed exchange,
+
+214
+00:09:59.480 --> 00:10:01.950
+so the failure case needs acquire as well.
+
+215
+00:10:02.520 --> 00:10:05.390
+C comes later, finds the pointer at once,
+
+216
+00:10:05.320 --> 00:10:06.390
+and uses it.
+
+217
+00:10:06.520 --> 00:10:08.750
+Three threads, one box.
+
+218
+00:10:11.133 --> 00:10:12.723
+Look at that reader again.
+
+219
+00:10:13.053 --> 00:10:15.803
+It can't follow a pointer it hasn't got yet.
+
+220
+00:10:15.933 --> 00:10:18.723
+So isn't acquire more than it needs?
+
+221
+00:10:18.893 --> 00:10:21.763
+There is a lighter idea, called consume.
+
+222
+00:10:22.093 --> 00:10:25.843
+It only orders the work that depends on the value you loaded:
+
+223
+00:10:25.893 --> 00:10:28.403
+following it, or using it as an index.
+
+224
+00:10:28.493 --> 00:10:31.683
+On modern processors, that costs nothing extra.
+
+225
+00:10:32.167 --> 00:10:35.517
+The trouble is keeping track of "depends on".
+
+226
+00:10:35.447 --> 00:10:37.437
+This expression uses x.
+
+227
+00:10:37.527 --> 00:10:39.517
+Simplify it, and it's just two.
+
+228
+00:10:39.847 --> 00:10:43.277
+The compiler did its job, and the dependence is gone.
+
+229
+00:10:43.207 --> 00:10:46.077
+Nobody has found a practical way round that.
+
+230
+00:10:46.087 --> 00:10:49.357
+So every compiler treats consume as acquire,
+
+231
+00:10:49.287 --> 00:10:51.437
+and Rust doesn't offer it at all.
+
+232
+00:10:53.333 --> 00:10:56.443
+The strongest ordering is sequentially consistent.
+
+233
+00:10:56.853 --> 00:10:59.243
+Rust calls it SeqCst.
+
+234
+00:10:59.653 --> 00:11:01.963
+It does what acquire and release do,
+
+235
+00:11:01.973 --> 00:11:03.243
+and adds something.
+
+236
+00:11:03.653 --> 00:11:06.923
+All the SeqCst operations in the whole program,
+
+237
+00:11:06.853 --> 00:11:11.243
+on every variable, fall into one single order that all threads agree
+
+238
+00:11:11.173 --> 00:11:11.763
+on.
+
+239
+00:11:11.893 --> 00:11:14.923
+It can pair with an acquire or a release too,
+
+240
+00:11:14.853 --> 00:11:18.523
+but the single order only covers operations that are SeqCst
+
+241
+00:11:18.453 --> 00:11:19.563
+themselves.
+
+242
+00:11:20.067 --> 00:11:21.577
+Here's a case that needs it.
+
+243
+00:11:21.987 --> 00:11:25.577
+Two threads, and a string only one of them may touch.
+
+244
+00:11:25.747 --> 00:11:29.177
+Each one raises its own flag, then checks the other's.
+
+245
+00:11:29.507 --> 00:11:31.897
+If the other flag is down, go ahead.
+
+246
+00:11:32.307 --> 00:11:35.977
+With SeqCst, one of the two stores comes first
+
+247
+00:11:35.907 --> 00:11:37.017
+in the single order.
+
+248
+00:11:37.427 --> 00:11:40.297
+So whoever checks second must see a flag.
+
+249
+00:11:40.547 --> 00:11:42.057
+They can't both go in.
+
+250
+00:11:42.067 --> 00:11:43.897
+They might both stay out.
+
+251
+00:11:44.067 --> 00:11:48.537
+With relaxed, both saw a lowered flag about four times in ten.
+
+252
+00:11:48.707 --> 00:11:51.017
+Release and acquire don't fix it.
+
+253
+00:11:51.107 --> 00:11:54.777
+It's less common, but in two million tries I saw it thousands
+
+254
+00:11:54.707 --> 00:11:55.897
+of times.
+
+255
+00:11:55.867 --> 00:11:59.657
+With SeqCst, never, in forty million.
+
+256
+00:12:00.167 --> 00:12:03.837
+That pattern, store one thing and then look at another,
+
+257
+00:12:03.767 --> 00:12:07.677
+is behind virtually every real use of SeqCst.
+
+258
+00:12:07.847 --> 00:12:08.877
+It's rare.
+
+259
+00:12:08.967 --> 00:12:12.717
+In nearly all cases, release and acquire are enough.
+
+260
+00:12:14.600 --> 00:12:18.350
+You can also set an ordering apart from any one variable,
+
+261
+00:12:18.280 --> 00:12:19.470
+with a fence.
+
+262
+00:12:19.640 --> 00:12:23.070
+A release store can be split into a release fence and then
+
+263
+00:12:23.000 --> 00:12:24.550
+a relaxed store.
+
+264
+00:12:24.680 --> 00:12:28.350
+An acquire load can be split into a relaxed load and then
+
+265
+00:12:28.280 --> 00:12:29.550
+an acquire fence.
+
+266
+00:12:29.960 --> 00:12:30.990
+Mind the order.
+
+267
+00:12:31.240 --> 00:12:33.910
+The release fence goes before the store.
+
+268
+00:12:33.960 --> 00:12:36.430
+The acquire fence goes after the load.
+
+269
+00:12:36.680 --> 00:12:39.070
+It may cost an extra instruction.
+
+270
+00:12:39.567 --> 00:12:40.437
+Why bother?
+
+271
+00:12:40.767 --> 00:12:43.397
+Because a fence isn't tied to one variable.
+
+272
+00:12:43.807 --> 00:12:47.277
+Here's one release fence, followed by three stores.
+
+273
+00:12:47.407 --> 00:12:51.157
+In the other thread, three loads, and then one acquire fence.
+
+274
+00:12:51.567 --> 00:12:54.677
+If any one of those loads sees its store's value,
+
+275
+00:12:54.607 --> 00:12:58.757
+everything before the first fence happens before everything after the second.
+
+276
+00:12:59.167 --> 00:13:02.037
+One pair of fences has done the work of three pairs of
+
+277
+00:13:02.287 --> 00:13:03.157
+operations.
+
+278
+00:13:03.667 --> 00:13:06.057
+A fence can also be conditional.
+
+279
+00:13:06.227 --> 00:13:08.017
+Load a pointer relaxed.
+
+280
+00:13:08.067 --> 00:13:11.017
+If it's null, you're done, and you paid for nothing.
+
+281
+00:13:11.347 --> 00:13:13.977
+If it isn't, put up an acquire fence,
+
+282
+00:13:13.907 --> 00:13:15.257
+and then follow it.
+
+283
+00:13:15.507 --> 00:13:17.937
+Here's the same trick on a bigger scale.
+
+284
+00:13:18.067 --> 00:13:21.657
+Ten threads each compute a result and set their own flag with
+
+285
+00:13:21.787 --> 00:13:22.497
+release.
+
+286
+00:13:22.627 --> 00:13:25.737
+Main reads all ten flags, relaxed.
+
+287
+00:13:25.667 --> 00:13:28.777
+If any are set, it uses one single fence,
+
+288
+00:13:28.667 --> 00:13:31.257
+and then reads just the results that are ready.
+
+289
+00:13:31.767 --> 00:13:33.197
+Two warnings.
+
+290
+00:13:33.367 --> 00:13:36.557
+A SeqCst fence does take part in the single
+
+291
+00:13:36.487 --> 00:13:37.197
+order.
+
+292
+00:13:37.287 --> 00:13:39.877
+The relaxed operations around it don't.
+
+293
+00:13:40.007 --> 00:13:42.997
+So you can't swap a SeqCst operation for a
+
+294
+00:13:42.887 --> 00:13:46.237
+relaxed one and a fence, as you can with the others.
+
+295
+00:13:46.407 --> 00:13:49.917
+For our two flags, though, a SeqCst fence between
+
+296
+00:13:49.807 --> 00:13:51.997
+the store and the load is enough,
+
+297
+00:13:51.967 --> 00:13:53.837
+and it may be faster.
+
+298
+00:13:53.847 --> 00:13:57.997
+And there's a compiler fence, which holds back only the compiler.
+
+299
+00:13:57.927 --> 00:13:59.917
+The processor ignores it.
+
+300
+00:13:59.847 --> 00:14:03.757
+That's rarely what you want, except for something like an interrupt handler
+
+301
+00:14:03.687 --> 00:14:05.357
+that runs on the same core.
+
+302
+00:14:07.267 --> 00:14:09.137
+Let's clear up some myths.
+
+303
+00:14:09.267 --> 00:14:13.177
+First: I need a stronger ordering so that other threads see my
+
+304
+00:14:13.187 --> 00:14:14.217
+change right away.
+
+305
+00:14:14.947 --> 00:14:15.577
+No.
+
+306
+00:14:15.507 --> 00:14:18.297
+The memory model says nothing about time.
+
+307
+00:14:18.227 --> 00:14:21.617
+It says in which order, never how soon.
+
+308
+00:14:21.587 --> 00:14:24.297
+Relaxed values arrive just as promptly.
+
+309
+00:14:24.227 --> 00:14:27.737
+A stronger ordering doesn't make your data travel faster.
+
+310
+00:14:27.667 --> 00:14:29.817
+It may slow your program down.
+
+311
+00:14:30.800 --> 00:14:35.430
+Second: I've turned optimization off, so I don't need to care.
+
+312
+00:14:35.760 --> 00:14:40.350
+The processor still reorders, and the compiler still changes some things.
+
+313
+00:14:40.720 --> 00:14:43.590
+Third: my chip runs everything in order,
+
+314
+00:14:43.680 --> 00:14:45.430
+so I don't need to care.
+
+315
+00:14:45.440 --> 00:14:48.110
+It may be a tiny one with a single core.
+
+316
+00:14:48.000 --> 00:14:51.430
+The risk is much lower, but the compiler can still act on
+
+317
+00:14:51.320 --> 00:14:52.870
+a wrong ordering.
+
+318
+00:14:52.880 --> 00:14:56.190
+Both have to behave, and you only control one of them,
+
+319
+00:14:56.160 --> 00:14:56.790
+partly.
+
+320
+00:14:57.300 --> 00:15:00.810
+Fourth: relaxed operations are free.
+
+321
+00:15:01.140 --> 00:15:02.250
+Nearly true.
+
+322
+00:15:02.260 --> 00:15:06.650
+On modern processors, a relaxed load or store is the same instruction
+
+323
+00:15:06.580 --> 00:15:08.170
+as an ordinary one.
+
+324
+00:15:08.100 --> 00:15:10.250
+I compared them, and it is.
+
+325
+00:15:10.260 --> 00:15:12.250
+But sharing isn't free.
+
+326
+00:15:12.420 --> 00:15:16.810
+Writing to a variable on my machine got between 14 and 36 percent
+
+327
+00:15:16.820 --> 00:15:19.810
+slower once three other threads were reading it.
+
+328
+00:15:19.700 --> 00:15:22.370
+The cores have to keep agreeing on its value,
+
+329
+00:15:22.420 --> 00:15:23.850
+whatever ordering you choose.
+
+330
+00:15:24.333 --> 00:15:27.763
+Fifth: just use SeqCst everywhere.
+
+331
+00:15:27.933 --> 00:15:29.283
+It's always correct.
+
+332
+00:15:29.533 --> 00:15:32.803
+If a weaker ordering is correct, the strongest is too,
+
+333
+00:15:32.733 --> 00:15:33.723
+that's true.
+
+334
+00:15:33.853 --> 00:15:37.123
+But a wrong algorithm stays wrong with any ordering.
+
+335
+00:15:37.373 --> 00:15:40.643
+And SeqCst tells whoever reads your code:
+
+336
+00:15:40.573 --> 00:15:44.163
+this depends on the order of every such operation in the entire
+
+337
+00:15:44.093 --> 00:15:44.883
+program.
+
+338
+00:15:45.213 --> 00:15:49.523
+Release says something much smaller: look for the acquire on this same
+
+339
+00:15:49.453 --> 00:15:50.163
+variable.
+
+340
+00:15:50.493 --> 00:15:53.683
+So treat SeqCst as a sign that something clever
+
+341
+00:15:53.613 --> 00:15:56.883
+is going on, or that someone didn't stop to think.
+
+342
+00:15:57.400 --> 00:16:01.310
+Last: SeqCst gives me an acquire store,
+
+343
+00:16:01.280 --> 00:16:02.590
+or a release load.
+
+344
+00:16:02.920 --> 00:16:04.430
+There's no such thing.
+
+345
+00:16:04.520 --> 00:16:08.110
+Acquire is for loads, release is for stores,
+
+346
+00:16:08.040 --> 00:16:10.270
+and SeqCst doesn't change that.
+
+347
+00:16:10.600 --> 00:16:14.110
+Two stores can't connect to each other as release and acquire.
+
+348
+00:16:14.440 --> 00:16:17.150
+Write it in Rust, and it won't even compile.
+
+349
+00:16:19.067 --> 00:16:20.897
+So which word do you write?
+
+350
+00:16:21.227 --> 00:16:25.057
+If only this one variable matters, relaxed.
+
+351
+00:16:25.147 --> 00:16:28.497
+A counter, a progress number, a stop flag.
+
+352
+00:16:28.587 --> 00:16:31.617
+If it tells another thread that something else is ready,
+
+353
+00:16:31.707 --> 00:16:34.537
+release to say it, acquire to hear it.
+
+354
+00:16:34.667 --> 00:16:37.537
+If each thread has to announce itself and then look at the
+
+355
+00:16:37.467 --> 00:16:39.457
+other, SeqCst.
+
+356
+00:16:39.787 --> 00:16:42.337
+And if you only remember one thing:
+
+357
+00:16:42.387 --> 00:16:45.857
+between threads, nothing comes before anything else,
+
+358
+00:16:45.907 --> 00:16:47.297
+unless you say so.
+

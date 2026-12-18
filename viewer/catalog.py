@@ -587,6 +587,8 @@ CATEGORIES: list[Category] = [
                     [V("share-without-racing", "Share Without Racing", "Spawning and joining threads, scoped threads and the leak that shaped them, statics, leaking and Arc, borrowing rules and undefined behaviour, interior mutability, Send and Sync, mutexes and poisoning, reader-writer locks, thread parking and condition variables (rendered video)", "rust-atomics/part1")]),
             Chapter("ch2", "Chapter 2", "Atomics",
                     [V("all-or-nothing", "All or Nothing", "Atomic load and store, a stop flag, progress reporting and lazy initialization, fetch-and-modify and the overflow trap in an ID allocator, compare and exchange, the ABA problem, weak versus strong, and a key made once (rendered video)", "rust-atomics/part2")]),
+            Chapter("ch3", "Chapter 3", "Memory ordering",
+                    [V("happens-before", "Happens Before", "Reordering by compiler and processor, the memory model and happens-before, relaxed and the single history of each variable, release and acquire, a lock and lazy initialization built from them, consume, SeqCst, fences, and six myths (rendered video)", "rust-atomics/part3")]),
             # rust-atomics: end
         ],
     ),
