@@ -411,6 +411,8 @@ CATEGORIES: list[Category] = [
                      V("wait-for-the-tick-video", "Wait for the Tick", "Configuring interrupts, and when polling, a system tick or a small scheduler is better (rendered video)", "purpose-built/part11/remake")]),
             Chapter("ch6", "Chapter 6", "Managing the flow of activity",
                     [V("what-runs-next", "What Runs Next", "Tasks that share memory, race conditions and priority inversion, state machines written five ways, a watchdog worth having, and six kinds of main loop, ending on a four-way stoplight (rendered video)", "what-runs-next")]),
+            Chapter("ch7", "Chapter 7", "Communicating with peripherals",
+                    [V("keep-the-bytes-moving", "Keep the Bytes Moving", "Serial buses compared by the questions to ask of each: UART and RS-232, SPI, I²C and 1-Wire, parallel buses, USB and the layers above, then interrupts, FIFOs, DMA and ping-pong buffers, and the circular buffer (rendered video)", "keep-the-bytes-moving")]),
         ],
     ),
     Category(

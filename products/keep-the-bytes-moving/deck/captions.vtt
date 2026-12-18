@@ -1,0 +1,1550 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.390
+Your processor needs to talk to the chips around it:
+
+2
+00:00:03.280 --> 00:00:05.710
+a sensor, a memory, a screen.
+
+3
+00:00:06.120 --> 00:00:08.070
+Those are its peripherals.
+
+4
+00:00:08.200 --> 00:00:10.110
+So which connection is best?
+
+5
+00:00:10.440 --> 00:00:13.390
+People ask that a lot, and there's no answer,
+
+6
+00:00:13.400 --> 00:00:16.670
+because each one gives up something to gain something else.
+
+7
+00:00:17.160 --> 00:00:19.870
+What there is, is a short list of questions.
+
+8
+00:00:20.200 --> 00:00:23.630
+Learn to ask those, and the next connection you meet will already
+
+9
+00:00:23.560 --> 00:00:24.750
+look familiar.
+
+10
+00:00:26.633 --> 00:00:30.223
+Serial just means sending data one bit at a time.
+
+11
+00:00:30.313 --> 00:00:33.383
+By that definition even Ethernet is serial.
+
+12
+00:00:33.513 --> 00:00:37.903
+The alternative is parallel, where several bits travel side by side on
+
+13
+00:00:37.833 --> 00:00:39.143
+their own wires.
+
+14
+00:00:39.273 --> 00:00:41.183
+Most of what you'll meet is serial,
+
+15
+00:00:41.193 --> 00:00:44.463
+because wires cost money, space and pins.
+
+16
+00:00:44.967 --> 00:00:47.917
+First question: who keeps time?
+
+17
+00:00:48.087 --> 00:00:50.317
+If the clock has a wire of its own,
+
+18
+00:00:50.207 --> 00:00:52.077
+the connection is synchronous.
+
+19
+00:00:52.167 --> 00:00:54.077
+Each tick says: now.
+
+20
+00:00:54.487 --> 00:00:57.557
+If there's no clock wire, it's asynchronous.
+
+21
+00:00:57.687 --> 00:01:00.317
+Both sides agree on a speed beforehand,
+
+22
+00:01:00.247 --> 00:01:03.757
+and extra start and stop bits show where each piece begins and
+
+23
+00:01:03.687 --> 00:01:04.517
+ends.
+
+24
+00:01:04.647 --> 00:01:07.197
+That leaves room for small timing errors,
+
+25
+00:01:07.127 --> 00:01:10.637
+so it has to run slower, and the extra bits take time.
+
+26
+00:01:10.727 --> 00:01:13.117
+A clock wire can be much faster.
+
+27
+00:01:13.633 --> 00:01:16.183
+Second question: who may talk?
+
+28
+00:01:16.593 --> 00:01:19.303
+If either side can start, it's symmetric.
+
+29
+00:01:19.553 --> 00:01:22.663
+If only one side, the controller, can start,
+
+30
+00:01:22.593 --> 00:01:25.383
+it's asymmetric, and that's usually simpler.
+
+31
+00:01:25.873 --> 00:01:28.343
+Third: can both talk at once?
+
+32
+00:01:28.673 --> 00:01:32.343
+With a wire each way, yes: that's full duplex.
+
+33
+00:01:32.673 --> 00:01:35.143
+If they share one wire and take turns,
+
+34
+00:01:35.073 --> 00:01:36.343
+it's half duplex.
+
+35
+00:01:36.593 --> 00:01:39.223
+That saves a wire, but it's harder to debug.
+
+36
+00:01:39.633 --> 00:01:43.063
+Looking at the wire, you can't tell which chip is speaking.
+
+37
+00:01:43.567 --> 00:01:46.277
+And then: how many wires does it need?
+
+38
+00:01:46.527 --> 00:01:49.797
+Is it one device to one, or one to many,
+
+39
+00:01:49.727 --> 00:01:51.837
+and how do you pick the one you mean?
+
+40
+00:01:51.967 --> 00:01:55.877
+How many bits a second, and how many of those are overhead?
+
+41
+00:01:55.807 --> 00:01:57.637
+How far will it reach?
+
+42
+00:01:57.967 --> 00:02:01.397
+Seven questions, and what they really tell you is how long the
+
+43
+00:02:01.647 --> 00:02:03.637
+driver will take to write.
+
+44
+00:02:03.727 --> 00:02:06.037
+Example code from the chip maker helps.
+
+45
+00:02:06.047 --> 00:02:07.557
+Review it first, though.
+
+46
+00:02:07.487 --> 00:02:11.397
+Some of it is excellent, and some only just works.
+
+47
+00:02:13.300 --> 00:02:16.410
+The oldest friend is the plain serial port,
+
+48
+00:02:16.340 --> 00:02:19.690
+run by a part of the processor called a UART.
+
+49
+00:02:19.620 --> 00:02:22.810
+It needs two signal wires: one to transmit,
+
+50
+00:02:22.740 --> 00:02:24.090
+one to receive.
+
+51
+00:02:24.260 --> 00:02:26.810
+And here's the most common mistake of all:
+
+52
+00:02:26.740 --> 00:02:30.770
+connect transmit to transmit, and nobody hears anything.
+
+53
+00:02:30.900 --> 00:02:34.170
+Your transmit has to go to the other side's receive.
+
+54
+00:02:34.500 --> 00:02:37.370
+If a device is silent, check that first.
+
+55
+00:02:37.460 --> 00:02:41.370
+Check the voltage too, because the cable has to match your processor's
+
+56
+00:02:41.300 --> 00:02:42.090
+level.
+
+57
+00:02:42.600 --> 00:02:46.030
+There's no clock wire, so both sides have to agree on the
+
+58
+00:02:45.960 --> 00:02:46.870
+speed.
+
+59
+00:02:47.000 --> 00:02:49.550
+The usual choice is eight data bits,
+
+60
+00:02:49.480 --> 00:02:53.470
+no parity, one stop bit, written 8N1,
+
+61
+00:02:53.400 --> 00:02:55.550
+and there's always a start bit as well.
+
+62
+00:02:55.720 --> 00:02:58.190
+Now set the speed to nineteen thousand,
+
+63
+00:02:58.120 --> 00:02:59.550
+two hundred bits a second.
+
+64
+00:02:59.880 --> 00:03:02.350
+How many bytes a second can you send?
+
+65
+00:03:06.800 --> 00:03:09.510
+One thousand, nine hundred and twenty.
+
+66
+00:03:09.440 --> 00:03:12.950
+Each byte costs ten bits, so divide by ten.
+
+67
+00:03:13.280 --> 00:03:16.870
+A fifth of everything you send is start and stop bits.
+
+68
+00:03:16.960 --> 00:03:21.910
+Compare ordinary hundred-megabit Ethernet, at around eleven million bytes a second.
+
+69
+00:03:22.320 --> 00:03:23.910
+Serial is slow.
+
+70
+00:03:24.320 --> 00:03:28.230
+But it's simple, it's cheap, and nearly everything has one,
+
+71
+00:03:28.200 --> 00:03:31.910
+even expensive routers, hidden round the back for whoever has to fix
+
+72
+00:03:31.840 --> 00:03:32.390
+them.
+
+73
+00:03:32.900 --> 00:03:35.810
+The same bits can be sent at a higher voltage.
+
+74
+00:03:35.940 --> 00:03:38.970
+That version is called RS-232,
+
+75
+00:03:38.900 --> 00:03:41.610
+and it swings twelve volts either side of zero.
+
+76
+00:03:42.020 --> 00:03:43.770
+Nothing changes in your software.
+
+77
+00:03:44.020 --> 00:03:48.930
+What you gain is distance, about fifteen metres on an ordinary cable.
+
+78
+00:03:49.060 --> 00:03:52.250
+People have been announcing its retirement for decades.
+
+79
+00:03:52.180 --> 00:03:55.370
+It keeps coming back because it's easy and cheap.
+
+80
+00:03:55.867 --> 00:03:58.697
+Big connections are described in layers.
+
+81
+00:03:58.827 --> 00:04:01.777
+The bottom layer is the wire: how many,
+
+82
+00:04:01.707 --> 00:04:03.457
+what voltage, what speed.
+
+83
+00:04:03.867 --> 00:04:06.137
+The next is how bytes flow.
+
+84
+00:04:06.267 --> 00:04:09.457
+Above that: how a message finds its address,
+
+85
+00:04:09.387 --> 00:04:13.217
+how it survives a glitch, and so on up to the application,
+
+86
+00:04:13.147 --> 00:04:16.017
+which decides what to say when a button's pressed.
+
+87
+00:04:16.187 --> 00:04:18.577
+On a computer, that's a web request,
+
+88
+00:04:18.747 --> 00:04:21.737
+encryption, sockets, TCP, IP,
+
+89
+00:04:21.707 --> 00:04:23.217
+Ethernet and a cable.
+
+90
+00:04:23.787 --> 00:04:25.457
+You don't need to learn all seven.
+
+91
+00:04:25.707 --> 00:04:27.857
+Serial uses just the bottom two.
+
+92
+00:04:28.267 --> 00:04:31.537
+The point is that every layer is more work.
+
+93
+00:04:32.033 --> 00:04:35.623
+When a new driver sends Hello, you won't see letters on the
+
+94
+00:04:35.593 --> 00:04:36.423
+oscilloscope.
+
+95
+00:04:36.593 --> 00:04:38.023
+You'll see numbers.
+
+96
+00:04:38.193 --> 00:04:40.303
+H is 0x48.
+
+97
+00:04:40.433 --> 00:04:43.783
+Text uses only seven bits, so the first of the eight is
+
+98
+00:04:43.793 --> 00:04:46.383
+always zero, which helps you find the start.
+
+99
+00:04:46.513 --> 00:04:49.783
+Better still, send U, U, three.
+
+100
+00:04:49.713 --> 00:04:53.623
+U is zero one zero one zero one zero one,
+
+101
+00:04:53.513 --> 00:04:55.303
+so it looks just like a clock.
+
+102
+00:04:55.393 --> 00:04:58.023
+And three looks like a clock at half the speed.
+
+103
+00:04:58.513 --> 00:05:02.983
+Three codes are worth remembering: the digit zero is hex thirty,
+
+104
+00:05:02.913 --> 00:05:07.143
+capital A is forty-one, and small a is sixty-one.
+
+105
+00:05:07.033 --> 00:05:08.823
+The rest count up from there.
+
+106
+00:05:10.733 --> 00:05:15.763
+SPI, usually said “spy”, fixes what's awkward about the serial
+
+107
+00:05:15.773 --> 00:05:16.243
+port.
+
+108
+00:05:16.573 --> 00:05:19.603
+It's synchronous: the controller sends a clock,
+
+109
+00:05:19.533 --> 00:05:23.043
+so nothing has to be agreed, and neither side needs a precise
+
+110
+00:05:23.013 --> 00:05:24.203
+clock of its own.
+
+111
+00:05:24.333 --> 00:05:26.883
+There's one wire out, one wire in,
+
+112
+00:05:26.773 --> 00:05:28.963
+and they're named from the controller's side,
+
+113
+00:05:28.893 --> 00:05:30.603
+so nothing has to be crossed.
+
+114
+00:05:30.733 --> 00:05:33.603
+And there's a chip select wire for each device.
+
+115
+00:05:33.693 --> 00:05:37.163
+Pull a device's select low, and it's the one you're talking to.
+
+116
+00:05:37.213 --> 00:05:39.043
+Everyone else ignores you.
+
+117
+00:05:39.533 --> 00:05:41.643
+SPI has one oddity.
+
+118
+00:05:41.773 --> 00:05:43.643
+It always trades.
+
+119
+00:05:43.773 --> 00:05:47.763
+On every tick, one bit goes out and one bit comes in,
+
+120
+00:05:47.693 --> 00:05:50.803
+whether or not either side has something to say.
+
+121
+00:05:50.813 --> 00:05:53.443
+So if you want to read a byte from a device,
+
+122
+00:05:53.333 --> 00:05:55.283
+you have to send one as well.
+
+123
+00:05:55.453 --> 00:05:59.123
+By tradition it's 0xFF, eight ones,
+
+124
+00:05:59.053 --> 00:06:01.203
+which means nothing in particular.
+
+125
+00:06:01.093 --> 00:06:03.363
+It's called clocking out the data.
+
+126
+00:06:03.867 --> 00:06:08.017
+There's no overhead, so eight megahertz gives you one million bytes a
+
+127
+00:06:07.947 --> 00:06:08.577
+second.
+
+128
+00:06:08.907 --> 00:06:11.417
+Some parts go up to a hundred megahertz.
+
+129
+00:06:11.547 --> 00:06:13.857
+The clock doesn't have to be exact either,
+
+130
+00:06:13.787 --> 00:06:16.457
+just no faster than both ends can manage.
+
+131
+00:06:16.587 --> 00:06:20.657
+The price is distance: SPI usually stays on the board.
+
+132
+00:06:21.067 --> 00:06:24.497
+There's only one tricky part, and that's agreeing when the data is
+
+133
+00:06:24.427 --> 00:06:27.217
+safe to read: as the clock rises,
+
+134
+00:06:27.187 --> 00:06:28.617
+or as it falls.
+
+135
+00:06:28.747 --> 00:06:32.817
+The device's datasheet tells you which, and two settings on your processor
+
+136
+00:06:32.827 --> 00:06:33.537
+match it.
+
+137
+00:06:34.033 --> 00:06:36.903
+What if your processor has no SPI hardware,
+
+138
+00:06:36.833 --> 00:06:37.943
+or you've run out?
+
+139
+00:06:38.353 --> 00:06:40.583
+You can do it with ordinary pins.
+
+140
+00:06:40.673 --> 00:06:42.183
+That's called bit-banging.
+
+141
+00:06:42.513 --> 00:06:45.463
+A timer interrupts four times per bit:
+
+142
+00:06:45.393 --> 00:06:48.583
+move the clock, write a bit, move the clock,
+
+143
+00:06:48.513 --> 00:06:49.223
+read a bit.
+
+144
+00:06:49.633 --> 00:06:53.623
+So for a two-megahertz connection, the timer has to run at eight.
+
+145
+00:06:53.793 --> 00:06:57.543
+Nothing about it is hard, but there are thirty-two interrupts for each
+
+146
+00:06:57.473 --> 00:07:00.343
+byte, and the processor gets little else done.
+
+147
+00:07:00.673 --> 00:07:02.503
+It's for desperate times.
+
+148
+00:07:04.400 --> 00:07:07.910
+I²C asks a different question:
+
+149
+00:07:07.880 --> 00:07:11.110
+how few wires can connect a whole crowd of chips?
+
+150
+00:07:11.520 --> 00:07:13.030
+The answer is two.
+
+151
+00:07:13.440 --> 00:07:15.830
+One for the clock, and one for data,
+
+152
+00:07:15.760 --> 00:07:18.070
+which flows both ways by turns.
+
+153
+00:07:18.240 --> 00:07:22.230
+There are no select wires, so every device has an address,
+
+154
+00:07:22.160 --> 00:07:23.270
+seven bits long.
+
+155
+00:07:23.680 --> 00:07:25.110
+Need two of the same part?
+
+156
+00:07:25.440 --> 00:07:28.150
+Many let you set the last few bits of the address with
+
+157
+00:07:28.040 --> 00:07:29.230
+a pin or two.
+
+158
+00:07:29.360 --> 00:07:32.470
+You save on wiring and pay for it in software.
+
+159
+00:07:32.967 --> 00:07:35.197
+Every exchange follows a script.
+
+160
+00:07:35.527 --> 00:07:39.037
+The controller says start, then an address,
+
+161
+00:07:39.007 --> 00:07:41.117
+and whether it wants to read or write.
+
+162
+00:07:41.527 --> 00:07:44.237
+The device with that address answers: here.
+
+163
+00:07:44.647 --> 00:07:47.597
+That answer is an acknowledge, one bit long.
+
+164
+00:07:47.927 --> 00:07:51.597
+Then come the bytes, each followed by its own acknowledge,
+
+165
+00:07:51.527 --> 00:07:53.117
+and finally, stop.
+
+166
+00:07:53.447 --> 00:07:56.237
+At the standard hundred thousand bits a second,
+
+167
+00:07:56.167 --> 00:07:58.797
+that's about eleven thousand bytes a second.
+
+168
+00:07:59.127 --> 00:08:03.357
+Because the wire keeps changing direction, the driver is always a state
+
+169
+00:08:03.287 --> 00:08:03.917
+machine.
+
+170
+00:08:04.247 --> 00:08:08.077
+It can reach a few metres, but mostly it stays close.
+
+171
+00:08:08.567 --> 00:08:09.757
+Can you go lower?
+
+172
+00:08:10.087 --> 00:08:13.037
+There's a bus with one wire, plus ground,
+
+173
+00:08:12.967 --> 00:08:15.997
+and it can even power the device through that same wire.
+
+174
+00:08:16.087 --> 00:08:19.277
+It's slow, but it reaches about ten metres.
+
+175
+00:08:19.167 --> 00:08:21.597
+You'll find it in small temperature sensors,
+
+176
+00:08:21.567 --> 00:08:25.037
+and in the little chips inside a printer cartridge that prove it
+
+177
+00:08:24.967 --> 00:08:26.477
+came from the right maker.
+
+178
+00:08:28.367 --> 00:08:31.517
+Now the other direction: more wires.
+
+179
+00:08:31.647 --> 00:08:35.397
+A small colour screen, three hundred and twenty by four hundred and
+
+180
+00:08:35.327 --> 00:08:39.637
+eighty, at three bytes a dot, needs four hundred and fifty kilobytes
+
+181
+00:08:39.567 --> 00:08:41.237
+for every picture.
+
+182
+00:08:41.207 --> 00:08:44.837
+Thirty pictures a second is about thirteen million bytes,
+
+183
+00:08:44.767 --> 00:08:46.837
+or a hundred and five million bits,
+
+184
+00:08:46.767 --> 00:08:47.477
+a second.
+
+185
+00:08:47.887 --> 00:08:50.717
+That's more than one wire can comfortably carry.
+
+186
+00:08:50.847 --> 00:08:54.357
+Put eight side by side, and each one only has to carry
+
+187
+00:08:54.287 --> 00:08:55.637
+thirteen million.
+
+188
+00:08:55.727 --> 00:08:59.717
+The price is pins, and pins take up room on the chip.
+
+189
+00:09:00.200 --> 00:09:04.350
+Writing a byte takes four steps: drop the write line,
+
+190
+00:09:04.280 --> 00:09:07.630
+select the chip, put all eight bits on the wires,
+
+191
+00:09:07.560 --> 00:09:08.990
+and raise the write line.
+
+192
+00:09:09.320 --> 00:09:12.110
+That last edge is what tells the chip to take them.
+
+193
+00:09:12.440 --> 00:09:15.470
+Then go back and drop the line again for the next byte.
+
+194
+00:09:15.960 --> 00:09:19.150
+One thing to watch: if you only set bits,
+
+195
+00:09:19.080 --> 00:09:21.310
+yesterday's ones stay behind.
+
+196
+00:09:21.400 --> 00:09:23.150
+To put a byte on a port,
+
+197
+00:09:23.160 --> 00:09:26.030
+clear the old bits before setting the new ones.
+
+198
+00:09:26.533 --> 00:09:28.003
+You can mix the two.
+
+199
+00:09:28.133 --> 00:09:31.643
+Dual and quad SPI begin like ordinary SPI,
+
+200
+00:09:31.613 --> 00:09:34.523
+then turn their data wires to point the same way for a
+
+201
+00:09:34.453 --> 00:09:37.723
+big transfer, two or four bits at a time,
+
+202
+00:09:37.653 --> 00:09:39.203
+and then turn back.
+
+203
+00:09:39.493 --> 00:09:41.963
+USB is in another class.
+
+204
+00:09:41.853 --> 00:09:44.923
+It has no clock wire, it handles up to a hundred and
+
+205
+00:09:44.933 --> 00:09:49.563
+twenty-seven devices, it carries power, and it uses nearly every one of
+
+206
+00:09:49.493 --> 00:09:50.843
+those layers.
+
+207
+00:09:50.733 --> 00:09:52.523
+You wouldn't write it yourself.
+
+208
+00:09:52.413 --> 00:09:55.883
+You'd use an operating system, or a ready-made stack.
+
+209
+00:09:56.367 --> 00:09:59.557
+So you can judge a bus before you've written a line.
+
+210
+00:09:59.967 --> 00:10:03.157
+A clock wire is easier than an agreed speed,
+
+211
+00:10:03.127 --> 00:10:05.637
+because you know exactly when each bit arrives.
+
+212
+00:10:06.127 --> 00:10:08.677
+One to one is easier than a network.
+
+213
+00:10:09.007 --> 00:10:12.397
+Both ways at once is easier than taking turns.
+
+214
+00:10:12.527 --> 00:10:15.797
+Having someone in charge is easier than arguing.
+
+215
+00:10:15.887 --> 00:10:18.677
+And fewer layers are easier than more.
+
+216
+00:10:19.167 --> 00:10:20.157
+Try one.
+
+217
+00:10:20.287 --> 00:10:22.477
+You're asked to talk to a smart card.
+
+218
+00:10:22.527 --> 00:10:26.837
+It's half duplex, one to one, and the controller provides the clock.
+
+219
+00:10:26.927 --> 00:10:29.797
+It's fairly rare, so there's little example code.
+
+220
+00:10:30.127 --> 00:10:32.677
+And it uses four or more of the layers.
+
+221
+00:10:32.767 --> 00:10:36.437
+Is it closer to SPI, or to I²C,
+
+222
+00:10:36.367 --> 00:10:38.037
+or worse than both?
+
+223
+00:10:42.500 --> 00:10:45.530
+Going by the wires, it's harder than SPI,
+
+224
+00:10:45.500 --> 00:10:49.370
+because of the turn-taking, and simpler than I²C,
+
+225
+00:10:49.340 --> 00:10:50.970
+because there are no addresses.
+
+226
+00:10:51.140 --> 00:10:53.050
+Add a little because it's rare.
+
+227
+00:10:53.540 --> 00:10:56.810
+But then the layers: four or more of them should make you
+
+228
+00:10:56.740 --> 00:10:59.210
+multiply your estimate by three, at least.
+
+229
+00:10:59.620 --> 00:11:01.210
+That's the point of the questions.
+
+230
+00:11:01.540 --> 00:11:04.890
+You've never met this bus, and you already know roughly what you're
+
+231
+00:11:04.820 --> 00:11:05.690
+in for.
+
+232
+00:11:07.600 --> 00:11:08.710
+Now use it.
+
+233
+00:11:08.800 --> 00:11:12.470
+A sensor measures something, and you want the numbers.
+
+234
+00:11:12.560 --> 00:11:15.030
+While you're testing, just ask for them:
+
+235
+00:11:15.040 --> 00:11:17.750
+start a measurement, then, is it ready?
+
+236
+00:11:17.680 --> 00:11:18.870
+Is it ready?
+
+237
+00:11:18.800 --> 00:11:21.910
+It works, and it wastes everybody's time.
+
+238
+00:11:22.320 --> 00:11:25.990
+Many sensors have one more wire, called data ready.
+
+239
+00:11:26.080 --> 00:11:28.710
+When there's something to read, the wire changes,
+
+240
+00:11:28.600 --> 00:11:30.470
+and your processor gets an interrupt.
+
+241
+00:11:30.800 --> 00:11:33.670
+Stop asking, and wait to be told.
+
+242
+00:11:34.167 --> 00:11:37.597
+An interrupt stops what the processor was doing to run a short
+
+243
+00:11:37.527 --> 00:11:38.477
+piece of code.
+
+244
+00:11:38.807 --> 00:11:41.877
+Here, data ready starts the transfer.
+
+245
+00:11:42.007 --> 00:11:44.957
+Then, each time the transmitter runs empty,
+
+246
+00:11:45.007 --> 00:11:47.757
+another interrupt sends the next byte, and,
+
+247
+00:11:47.727 --> 00:11:51.437
+since this is SPI, a byte of measurement comes back in trade.
+
+248
+00:11:51.847 --> 00:11:54.077
+After the last one, set a flag,
+
+249
+00:11:54.007 --> 00:11:56.477
+so the main program knows the numbers are in.
+
+250
+00:11:56.967 --> 00:12:00.637
+One interrupt per byte is a lot of interruptions.
+
+251
+00:12:00.807 --> 00:12:03.277
+Many chips have a small hardware queue,
+
+252
+00:12:03.247 --> 00:12:06.317
+called a FIFO: first in, first out.
+
+253
+00:12:06.647 --> 00:12:09.357
+To send, you drop several bytes in,
+
+254
+00:12:09.247 --> 00:12:12.077
+and the hardware feeds them onto the wire while you get on
+
+255
+00:12:12.007 --> 00:12:13.197
+with something else.
+
+256
+00:12:13.287 --> 00:12:16.957
+To receive, let them collect, then empty the lot.
+
+257
+00:12:16.887 --> 00:12:19.197
+You choose when to be interrupted.
+
+258
+00:12:19.127 --> 00:12:21.117
+Half empty, when sending.
+
+259
+00:12:21.087 --> 00:12:23.117
+Half full, when receiving.
+
+260
+00:12:23.047 --> 00:12:26.317
+Use the queue in the processor or the one in the sensor,
+
+261
+00:12:26.247 --> 00:12:27.277
+not both.
+
+262
+00:12:27.767 --> 00:12:30.237
+You want the stream never to run dry.
+
+263
+00:12:30.647 --> 00:12:35.117
+The wire runs at ten megahertz, which takes zero point eight microseconds
+
+264
+00:12:35.007 --> 00:12:35.917
+a byte.
+
+265
+00:12:36.087 --> 00:12:40.197
+Your processor can take up to three microseconds to answer an interrupt.
+
+266
+00:12:40.327 --> 00:12:43.117
+How many bytes should still be in the queue when it calls
+
+267
+00:12:43.047 --> 00:12:43.597
+you?
+
+268
+00:12:48.067 --> 00:12:52.217
+Three divided by zero point eight is three and three quarters,
+
+269
+00:12:52.147 --> 00:12:53.177
+so four.
+
+270
+00:12:53.587 --> 00:12:54.857
+Now go further.
+
+271
+00:12:55.027 --> 00:12:57.817
+Why should the processor carry the bytes at all?
+
+272
+00:12:57.987 --> 00:13:00.777
+With direct memory access, or DMA,
+
+273
+00:13:01.107 --> 00:13:04.057
+you hand the hardware a place in memory and a count,
+
+274
+00:13:03.987 --> 00:13:05.137
+and walk away.
+
+275
+00:13:05.267 --> 00:13:08.617
+It moves everything itself, and interrupts you once,
+
+276
+00:13:08.507 --> 00:13:09.257
+at the end.
+
+277
+00:13:09.587 --> 00:13:11.817
+It's like having someone else on the job.
+
+278
+00:13:11.907 --> 00:13:15.017
+It takes more setting up, so it's worth it for large or
+
+279
+00:13:15.027 --> 00:13:16.457
+constant streams.
+
+280
+00:13:16.967 --> 00:13:20.357
+If the data never stops, when do you get to read it?
+
+281
+00:13:20.487 --> 00:13:21.997
+Use two buffers.
+
+282
+00:13:22.087 --> 00:13:24.957
+The hardware fills one while you work on the other,
+
+283
+00:13:24.887 --> 00:13:25.837
+and then you swap.
+
+284
+00:13:26.167 --> 00:13:27.997
+That's a ping-pong buffer.
+
+285
+00:13:28.087 --> 00:13:29.517
+Nothing has to be copied.
+
+286
+00:13:29.767 --> 00:13:32.637
+As long as you finish yours before the other is full,
+
+287
+00:13:32.527 --> 00:13:33.997
+it can go on forever.
+
+288
+00:13:34.500 --> 00:13:35.850
+Is it worth it?
+
+289
+00:13:36.020 --> 00:13:38.890
+Take a stream of one million bits a second,
+
+290
+00:13:38.780 --> 00:13:41.530
+and count only the cost of being interrupted,
+
+291
+00:13:41.420 --> 00:13:43.850
+at a very modest ten cycles a time.
+
+292
+00:13:44.260 --> 00:13:47.690
+By hand: forty million cycles a second.
+
+293
+00:13:47.780 --> 00:13:51.130
+An interrupt for each byte: one and a quarter million.
+
+294
+00:13:51.380 --> 00:13:53.690
+A queue that calls at half full:
+
+295
+00:13:53.580 --> 00:13:55.930
+a hundred and fifty-six thousand.
+
+296
+00:13:55.860 --> 00:13:58.970
+DMA with a five-hundred-and-twelve-byte buffer:
+
+297
+00:13:58.900 --> 00:14:00.690
+under two and a half thousand.
+
+298
+00:14:00.740 --> 00:14:04.570
+That's sixteen thousand times less than doing it by hand.
+
+299
+00:14:06.467 --> 00:14:08.857
+When the hardware's queue is too small,
+
+300
+00:14:08.787 --> 00:14:11.817
+make your own in memory: a circular buffer.
+
+301
+00:14:12.307 --> 00:14:15.257
+Something puts data in, at its own pace.
+
+302
+00:14:15.347 --> 00:14:18.137
+Something else takes it out at its own pace,
+
+303
+00:14:18.187 --> 00:14:20.137
+perhaps in big chunks.
+
+304
+00:14:20.067 --> 00:14:22.297
+On average the two have to match,
+
+305
+00:14:22.267 --> 00:14:24.937
+but from moment to moment they don't.
+
+306
+00:14:24.827 --> 00:14:27.737
+You need a block of memory and two positions:
+
+307
+00:14:27.667 --> 00:14:30.697
+where to write next, and where to read next.
+
+308
+00:14:30.627 --> 00:14:33.337
+At the end, each goes back to the beginning.
+
+309
+00:14:33.833 --> 00:14:37.023
+When the buffer is empty, the two positions are equal.
+
+310
+00:14:37.433 --> 00:14:41.423
+Now fill it completely, eight items in eight places.
+
+311
+00:14:41.593 --> 00:14:43.303
+Where is the write position?
+
+312
+00:14:43.353 --> 00:14:45.343
+And how will you tell the two apart?
+
+313
+00:14:49.800 --> 00:14:52.030
+Write has come all the way round,
+
+314
+00:14:51.960 --> 00:14:53.710
+so it equals read again.
+
+315
+00:14:53.880 --> 00:14:56.190
+Full looks exactly like empty.
+
+316
+00:14:56.600 --> 00:15:00.030
+The simple fix is to leave one place unused:
+
+317
+00:14:59.960 --> 00:15:03.270
+when write is one behind read, call it full.
+
+318
+00:15:03.400 --> 00:15:05.630
+Eight places hold seven items.
+
+319
+00:15:06.040 --> 00:15:07.630
+Or keep a separate count.
+
+320
+00:15:07.880 --> 00:15:10.990
+But then both sides change the same variable,
+
+321
+00:15:10.920 --> 00:15:12.830
+and if one of them is an interrupt,
+
+322
+00:15:12.760 --> 00:15:14.390
+that's asking for trouble.
+
+323
+00:15:14.680 --> 00:15:18.590
+With the gap, the writer only changes write and the reader only
+
+324
+00:15:18.840 --> 00:15:19.870
+changes read.
+
+325
+00:15:19.960 --> 00:15:22.590
+Each can do its job without disturbing the other,
+
+326
+00:15:22.520 --> 00:15:25.790
+as long as each position is updated in a single step.
+
+327
+00:15:26.300 --> 00:15:27.970
+How many items are waiting?
+
+328
+00:15:28.300 --> 00:15:30.210
+Subtract read from write.
+
+329
+00:15:30.620 --> 00:15:32.930
+But if write has already wrapped round,
+
+330
+00:15:32.820 --> 00:15:34.490
+you get a negative number.
+
+331
+00:15:34.620 --> 00:15:37.570
+There's a neat trick if the size is a power of two,
+
+332
+00:15:37.540 --> 00:15:38.290
+like eight.
+
+333
+00:15:38.620 --> 00:15:40.530
+Take five minus six.
+
+334
+00:15:40.540 --> 00:15:44.370
+That's minus one, which a computer stores as all ones.
+
+335
+00:15:44.700 --> 00:15:47.730
+Keep only the lowest three bits, and you have seven.
+
+336
+00:15:47.980 --> 00:15:50.130
+Which is right: seven items.
+
+337
+00:15:50.380 --> 00:15:53.890
+No ifs, no division, just one AND.
+
+338
+00:15:54.400 --> 00:15:56.270
+Writing is three lines.
+
+339
+00:15:56.320 --> 00:15:58.270
+If it's full, refuse.
+
+340
+00:15:58.320 --> 00:15:59.350
+Store the item.
+
+341
+00:15:59.680 --> 00:16:03.270
+Move write on by one, with the same AND to wrap it.
+
+342
+00:16:03.680 --> 00:16:07.590
+Store first and move second, so the reader never sees an item
+
+343
+00:16:07.520 --> 00:16:09.030
+that isn't there yet.
+
+344
+00:16:09.200 --> 00:16:10.950
+Reading is the mirror image.
+
+345
+00:16:11.280 --> 00:16:13.590
+And notice there's a decision hiding here.
+
+346
+00:16:13.920 --> 00:16:17.190
+When you can't keep up, do you refuse the new data,
+
+347
+00:16:17.120 --> 00:16:18.950
+or throw away the old?
+
+348
+00:16:18.880 --> 00:16:20.470
+Either may be right.
+
+349
+00:16:20.400 --> 00:16:22.390
+Make sure somebody chose it.
+
+350
+00:16:22.900 --> 00:16:25.610
+Reading this way copies each item out.
+
+351
+00:16:25.940 --> 00:16:28.010
+Copies cost time and memory.
+
+352
+00:16:28.340 --> 00:16:30.250
+Why not leave the data where it is?
+
+353
+00:16:30.580 --> 00:16:33.330
+Add a third position, called free.
+
+354
+00:16:33.460 --> 00:16:36.090
+Read moves on when you start using an item,
+
+355
+00:16:36.020 --> 00:16:38.170
+and free moves on when you've finished with it.
+
+356
+00:16:38.500 --> 00:16:41.770
+Now the writer stops at free, not at read.
+
+357
+00:16:41.860 --> 00:16:44.890
+Between free and read are the items in use.
+
+358
+00:16:45.060 --> 00:16:47.610
+Between read and write, the ones waiting.
+
+359
+00:16:47.940 --> 00:16:50.970
+It's easiest to see on paper, so draw it.
+
+360
+00:16:51.467 --> 00:16:53.377
+Put it all together with sound.
+
+361
+00:16:53.707 --> 00:16:57.417
+A converter turns sound into numbers and writes them in at a
+
+362
+00:16:57.307 --> 00:16:58.457
+steady rate.
+
+363
+00:16:58.587 --> 00:17:01.457
+The processor reads a few, makes them louder,
+
+364
+00:17:01.387 --> 00:17:03.377
+and leaves them in the same places.
+
+365
+00:17:03.467 --> 00:17:06.177
+Another converter turns them back into sound,
+
+366
+00:17:06.067 --> 00:17:08.097
+and frees the places behind it.
+
+367
+00:17:08.267 --> 00:17:12.097
+Four positions, one ring, and nothing is ever copied.
+
+368
+00:17:12.427 --> 00:17:15.217
+As long as nobody catches up with the one in front,
+
+369
+00:17:15.147 --> 00:17:16.657
+it runs forever.
+
+370
+00:17:18.567 --> 00:17:21.797
+All this matters most when you're choosing the processor.
+
+371
+00:17:21.927 --> 00:17:23.517
+Start with questions.
+
+372
+00:17:23.687 --> 00:17:25.917
+What's holding the current design back?
+
+373
+00:17:26.007 --> 00:17:28.717
+How much data moves, and how fast?
+
+374
+00:17:28.647 --> 00:17:30.877
+What might change before you ship?
+
+375
+00:17:31.047 --> 00:17:34.317
+Often, what you need isn't a faster processor,
+
+376
+00:17:34.247 --> 00:17:36.797
+but one whose hardware does the carrying.
+
+377
+00:17:36.727 --> 00:17:39.117
+Pick a part that plenty of people use,
+
+378
+00:17:39.007 --> 00:17:42.717
+that isn't about to be discontinued, and that has bigger and smaller
+
+379
+00:17:42.647 --> 00:17:43.677
+relatives.
+
+380
+00:17:44.167 --> 00:17:46.317
+So there's no best bus.
+
+381
+00:17:46.647 --> 00:17:49.517
+Ask who keeps time, whose turn it is,
+
+382
+00:17:49.447 --> 00:17:53.997
+how many wires, how many devices, how fast and how far,
+
+383
+00:17:53.927 --> 00:17:55.997
+and the next one you meet will be a new set of
+
+384
+00:17:55.927 --> 00:17:57.877
+answers to old questions.
+
+385
+00:17:58.007 --> 00:18:00.397
+Then let the hardware collect the data,
+
+386
+00:18:00.327 --> 00:18:04.077
+interrupt rarely, and don't copy what you can leave in place.
+
+387
+00:18:04.167 --> 00:18:06.317
+That's how you keep the bytes moving.
+
