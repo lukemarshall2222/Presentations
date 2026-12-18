@@ -421,6 +421,8 @@ CATEGORIES: list[Category] = [
                     [V("sealed-and-numbered", "Sealed and Numbered", "Devices that talk to the world: three ways to connect, messages both sides agree on, checksums, CRCs and hashes, signing and encryption, firmware updates with a lifeboat, staged rollouts, watching a fleet, and manufacturing (rendered video)", "sealed-and-numbered")]),
             Chapter("ch11", "Chapter 11", "Doing more with less",
                     [V("weigh-it-first", "Weigh It First", "Doing more with less: every saving has a price, the map file as a packing list, code size tricks, macros or functions, why malloc fails, measuring the stack, overlaid RAM, profiling with pins and timers, a faster display loop, and one puzzle solved three ways (rendered video)", "weigh-it-first")]),
+            Chapter("ch12", "Chapter 12", "Math",
+                    [V("good-enough-to-steer-by", "Good Enough to Steer By", "Math on a small processor: what each operation costs, averages and how integer rounding breaks them, variance without overflow, Horner's scheme and a sine series, lookup tables and interpolation, and fixed point as a number and a shift (rendered video)", "good-enough-to-steer-by")]),
         ],
     ),
     Category(
