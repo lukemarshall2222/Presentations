@@ -1,0 +1,1562 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.310
+Your device works on the bench.
+
+2
+00:00:02.440 --> 00:00:05.310
+Now it's going somewhere you can't follow:
+
+3
+00:00:05.240 --> 00:00:09.150
+a buoy far out at sea, a sensor in a forest,
+
+4
+00:00:09.040 --> 00:00:10.430
+a million homes.
+
+5
+00:00:10.840 --> 00:00:14.790
+From now on, everything you do to it crosses open water.
+
+6
+00:00:14.920 --> 00:00:16.350
+How does it connect?
+
+7
+00:00:16.440 --> 00:00:18.670
+How does it know a message arrived whole,
+
+8
+00:00:18.600 --> 00:00:20.110
+and came from you?
+
+9
+00:00:20.040 --> 00:00:22.910
+How do you send it new code without sinking it?
+
+10
+00:00:22.840 --> 00:00:25.150
+And how do you watch a million of them?
+
+11
+00:00:27.567 --> 00:00:31.157
+To your processor, a server in the cloud is just one more
+
+12
+00:00:31.087 --> 00:00:33.797
+thing to talk to, like any chip on the board.
+
+13
+00:00:34.047 --> 00:00:36.397
+Bytes go out, bytes come back.
+
+14
+00:00:36.527 --> 00:00:39.637
+And the sensor you read over I²C has its own
+
+15
+00:00:39.567 --> 00:00:40.677
+small processor.
+
+16
+00:00:41.087 --> 00:00:43.877
+To that processor, you are the host.
+
+17
+00:00:44.287 --> 00:00:47.797
+So document your interface, even if you write both sides.
+
+18
+00:00:48.207 --> 00:00:50.917
+Then the device and the server can each change,
+
+19
+00:00:50.847 --> 00:00:53.077
+as long as the interface stays put.
+
+20
+00:00:53.567 --> 00:00:57.077
+Connect enough small sensors, say through a forest,
+
+21
+00:00:57.047 --> 00:01:00.437
+watching for fire, and they build a picture none of them could
+
+22
+00:01:00.527 --> 00:01:01.237
+alone.
+
+23
+00:01:01.407 --> 00:01:03.157
+But that's also the weakness.
+
+24
+00:01:03.487 --> 00:01:06.797
+If they can't talk, the network knows very little.
+
+25
+00:01:06.927 --> 00:01:08.917
+And if enough of them go quiet,
+
+26
+00:01:08.807 --> 00:01:10.837
+it knows nothing useful at all.
+
+27
+00:01:12.733 --> 00:01:16.963
+The simplest picture: each device talks straight to the cloud,
+
+28
+00:01:16.933 --> 00:01:18.643
+over Ethernet or Wi-Fi.
+
+29
+00:01:19.053 --> 00:01:24.003
+Ethernet usually means an operating system, with a whole networking stack underneath.
+
+30
+00:01:24.333 --> 00:01:27.123
+Your code talks through one of two protocols.
+
+31
+00:01:27.373 --> 00:01:30.323
+TCP makes sure every byte gets there,
+
+32
+00:01:30.253 --> 00:01:32.643
+in order, and resends what's lost.
+
+33
+00:01:33.053 --> 00:01:36.083
+UDP is simpler, and makes no promises.
+
+34
+00:01:36.493 --> 00:01:40.323
+For a buoy watching for tsunamis, you'll want the reliable one.
+
+35
+00:01:40.833 --> 00:01:44.983
+Radio is hard, and it depends on everything around it.
+
+36
+00:01:45.153 --> 00:01:48.183
+One device worked when it was installed in November,
+
+37
+00:01:48.153 --> 00:01:50.903
+and slowly stopped as spring came.
+
+38
+00:01:50.833 --> 00:01:55.783
+The trees had grown their leaves, and leaves soak up 2.4 GHz.
+
+39
+00:01:55.873 --> 00:01:58.343
+And when a good radio looks expensive,
+
+40
+00:01:58.273 --> 00:02:01.143
+someone will say, let's build our own.
+
+41
+00:02:01.113 --> 00:02:03.356
+Take how hard you think that could be,
+
+42
+00:02:03.260 --> 00:02:05.383
+and multiply by ten.
+
+43
+00:02:05.313 --> 00:02:08.983
+Buy a certified radio module, and make it cheaper later.
+
+44
+00:02:09.500 --> 00:02:12.290
+Often a device goes through a gateway,
+
+45
+00:02:12.220 --> 00:02:15.410
+something in between that collects and filters the data.
+
+46
+00:02:15.740 --> 00:02:17.250
+Very often, a phone.
+
+47
+00:02:17.580 --> 00:02:21.010
+The sensor talks to the phone over Bluetooth Low Energy,
+
+48
+00:02:20.940 --> 00:02:23.490
+and an app on the phone talks to the cloud,
+
+49
+00:02:23.420 --> 00:02:26.370
+making sure data gets through and helping with updates.
+
+50
+00:02:26.700 --> 00:02:28.930
+So don't forget the gateway's software.
+
+51
+00:02:29.180 --> 00:02:30.130
+It's the glue.
+
+52
+00:02:30.460 --> 00:02:33.490
+If it's weak, the whole system comes apart.
+
+53
+00:02:34.000 --> 00:02:37.030
+Or the devices build the network themselves:
+
+54
+00:02:36.920 --> 00:02:37.990
+a mesh.
+
+55
+00:02:38.160 --> 00:02:42.470
+Each node knows only its neighbours, and messages are handed along until
+
+56
+00:02:42.400 --> 00:02:43.830
+they reach a gateway.
+
+57
+00:02:44.000 --> 00:02:47.110
+Zigbee, Thread and Matter work this way.
+
+58
+00:02:47.360 --> 00:02:50.230
+Every mesh must answer the same questions.
+
+59
+00:02:50.400 --> 00:02:52.110
+What's a good path in?
+
+60
+00:02:52.240 --> 00:02:54.190
+How do you find a lost node?
+
+61
+00:02:54.320 --> 00:02:55.830
+Can a node sleep?
+
+62
+00:02:55.920 --> 00:02:59.030
+And how do you stop a message going round in circles?
+
+63
+00:02:59.600 --> 00:03:02.550
+If every ship passes on everything it hears,
+
+64
+00:03:02.480 --> 00:03:05.670
+three ships pass one message on for ever.
+
+65
+00:03:05.600 --> 00:03:09.430
+If each remembers what it's sent, it takes three flashes.
+
+66
+00:03:09.933 --> 00:03:13.683
+To reach further, there are modems: mobile networks,
+
+67
+00:03:13.613 --> 00:03:17.763
+satellites, even sound, driven by the AT commands,
+
+68
+00:03:17.653 --> 00:03:19.843
+a text language from 1981.
+
+69
+00:03:20.253 --> 00:03:22.963
+To your device, it's just a serial line.
+
+70
+00:03:23.133 --> 00:03:26.243
+But airtime is expensive and the bandwidth small.
+
+71
+00:03:26.573 --> 00:03:29.763
+Modems are power hungry, so they're usually off,
+
+72
+00:03:29.693 --> 00:03:31.763
+apart from a scheduled window to listen.
+
+73
+00:03:32.093 --> 00:03:35.763
+And with thousands of them, knowing which modem is in which device
+
+74
+00:03:35.773 --> 00:03:37.283
+is a job of its own.
+
+75
+00:03:39.167 --> 00:03:41.717
+Once you're connected, what do you send?
+
+76
+00:03:42.127 --> 00:03:46.197
+That's data serialization: the shape of your messages.
+
+77
+00:03:46.287 --> 00:03:48.437
+Readable text, like JSON.
+
+78
+00:03:48.607 --> 00:03:50.437
+A packed binary structure.
+
+79
+00:03:50.767 --> 00:03:53.277
+Or type, length, value.
+
+80
+00:03:53.407 --> 00:03:57.477
+Take one water temperature, twenty-three point two five degrees.
+
+81
+00:03:57.567 --> 00:03:59.717
+As JSON, fourteen bytes.
+
+82
+00:03:59.967 --> 00:04:03.157
+As type, length, value: a byte for the type,
+
+83
+00:04:03.047 --> 00:04:06.037
+a byte for the length, and two bytes holding the number in
+
+84
+00:04:05.967 --> 00:04:06.677
+hundredths.
+
+85
+00:04:07.007 --> 00:04:08.077
+Four bytes.
+
+86
+00:04:08.207 --> 00:04:09.597
+You can choose anything.
+
+87
+00:04:09.647 --> 00:04:12.517
+That's the good news, and the bad news.
+
+88
+00:04:13.033 --> 00:04:16.463
+Whatever shape you choose, put a version number on it,
+
+89
+00:04:16.393 --> 00:04:19.023
+as its own command or in every message.
+
+90
+00:04:19.513 --> 00:04:23.103
+One day the server and the devices will run different code,
+
+91
+00:04:23.033 --> 00:04:25.823
+and they'll have to agree on a language both speak.
+
+92
+00:04:25.993 --> 00:04:29.183
+If the harbour knows versions one, two and three,
+
+93
+00:04:29.113 --> 00:04:31.263
+and a ship knows one and two,
+
+94
+00:04:31.193 --> 00:04:32.543
+they settle on two.
+
+95
+00:04:34.433 --> 00:04:38.023
+However you send it, you need to know that what arrived is
+
+96
+00:04:37.953 --> 00:04:38.903
+what was sent.
+
+97
+00:04:39.313 --> 00:04:43.543
+Wires pick up noise, radio fades, a bit flips.
+
+98
+00:04:43.713 --> 00:04:45.903
+Here are six bytes setting out.
+
+99
+00:04:46.033 --> 00:04:49.423
+Somewhere on the way, sixty became sixty-two.
+
+100
+00:04:49.553 --> 00:04:51.463
+Nothing about the message looks wrong.
+
+101
+00:04:51.793 --> 00:04:53.383
+You need a way to tell.
+
+102
+00:04:53.900 --> 00:04:56.450
+The simplest check is a checksum.
+
+103
+00:04:56.380 --> 00:04:58.930
+Add up the bytes, and ignore any overflow.
+
+104
+00:04:59.260 --> 00:05:01.490
+These six make three hundred.
+
+105
+00:05:01.420 --> 00:05:04.850
+Kept in eight bits, that wraps round to forty-four.
+
+106
+00:05:04.820 --> 00:05:07.970
+Send the forty-four with the data, and the receiver adds up what
+
+107
+00:05:07.900 --> 00:05:08.690
+it got.
+
+108
+00:05:08.780 --> 00:05:12.210
+With sixty-two, it gets forty-six: caught.
+
+109
+00:05:12.540 --> 00:05:15.010
+Other bytes can add up to forty-four too,
+
+110
+00:05:14.940 --> 00:05:18.530
+but random damage only gets lucky one time in two hundred and
+
+111
+00:05:18.420 --> 00:05:19.530
+fifty-six.
+
+112
+00:05:19.580 --> 00:05:22.610
+And a single flipped bit is always caught.
+
+113
+00:05:23.100 --> 00:05:26.210
+Now say two bytes trade places on the way.
+
+114
+00:05:26.460 --> 00:05:28.410
+Sixty and eighty swap.
+
+115
+00:05:28.460 --> 00:05:29.890
+Nothing else changes.
+
+116
+00:05:29.980 --> 00:05:31.650
+Will the checksum notice?
+
+117
+00:05:36.100 --> 00:05:36.650
+No.
+
+118
+00:05:36.580 --> 00:05:40.810
+Adding doesn't care about order, so a swap is invisible.
+
+119
+00:05:41.140 --> 00:05:44.810
+And two errors can cancel: five more in one byte,
+
+120
+00:05:44.780 --> 00:05:46.490
+five less in another.
+
+121
+00:05:46.820 --> 00:05:49.290
+Real errors often come in bursts.
+
+122
+00:05:49.220 --> 00:05:52.250
+A cyclic redundancy check, a CRC,
+
+123
+00:05:52.260 --> 00:05:53.690
+is built for this.
+
+124
+00:05:53.620 --> 00:05:56.250
+It's still a small number sent with the data,
+
+125
+00:05:56.260 --> 00:05:58.250
+but order matters to it.
+
+126
+00:05:58.180 --> 00:06:01.690
+The swap changes it, the cancelling pair changes it,
+
+127
+00:06:01.620 --> 00:06:04.490
+and so does any burst of up to eight bits.
+
+128
+00:06:04.500 --> 00:06:08.330
+It costs more arithmetic, but many processors have a CRC
+
+129
+00:06:08.500 --> 00:06:09.530
+engine built in.
+
+130
+00:06:10.033 --> 00:06:14.023
+A hash also boils a chunk of data down to something small,
+
+131
+00:06:13.993 --> 00:06:15.543
+called a digest.
+
+132
+00:06:15.433 --> 00:06:18.263
+But its job is to tell chunks apart.
+
+133
+00:06:18.153 --> 00:06:20.983
+It's more like a fingerprint than an alarm.
+
+134
+00:06:20.993 --> 00:06:25.223
+Change one character, and about half the bits of the digest change.
+
+135
+00:06:25.153 --> 00:06:27.863
+If the digest you work out doesn't match the one you were
+
+136
+00:06:27.873 --> 00:06:29.943
+sent, something changed.
+
+137
+00:06:31.833 --> 00:06:34.303
+None of this stops someone who means harm.
+
+138
+00:06:34.633 --> 00:06:37.743
+A raider can change the message and simply work out a new
+
+139
+00:06:37.673 --> 00:06:38.663
+checksum.
+
+140
+00:06:38.793 --> 00:06:41.223
+For that, you need two other things.
+
+141
+00:06:41.353 --> 00:06:44.863
+Encryption: nobody can read the data without the key.
+
+142
+00:06:45.193 --> 00:06:48.463
+And authentication: you know who sent it.
+
+143
+00:06:48.553 --> 00:06:52.463
+Often that's a digital signature, a hash locked with a key only
+
+144
+00:06:52.393 --> 00:06:53.663
+the sender has.
+
+145
+00:06:53.753 --> 00:06:58.183
+You want both, because hiding a message doesn't stop someone changing it.
+
+146
+00:06:58.233 --> 00:07:02.543
+And when clones copy the signature, notice when one serial number turns
+
+147
+00:07:02.513 --> 00:07:04.063
+up far too often.
+
+148
+00:07:04.567 --> 00:07:09.357
+On a small eight-bit processor, strong encryption can feel impossible.
+
+149
+00:07:09.847 --> 00:07:12.637
+First check whether your chip has hardware for it.
+
+150
+00:07:12.967 --> 00:07:16.357
+Then use the fact that some methods are lopsided.
+
+151
+00:07:16.487 --> 00:07:22.397
+With a common public-key method, checking a signature takes seventeen big multiplications,
+
+152
+00:07:22.327 --> 00:07:24.957
+and making one takes about three thousand.
+
+153
+00:07:25.287 --> 00:07:27.197
+So let the server do the hard part.
+
+154
+00:07:27.687 --> 00:07:30.317
+Or encrypt only the critical data.
+
+155
+00:07:30.727 --> 00:07:34.797
+Good protection for what matters beats weak protection for everything.
+
+156
+00:07:35.300 --> 00:07:38.330
+Whatever you pick, use a well-known method,
+
+157
+00:07:38.340 --> 00:07:39.850
+never one of your own.
+
+158
+00:07:40.020 --> 00:07:42.570
+Then you can work out how long a key would take to
+
+159
+00:07:42.460 --> 00:07:43.450
+crack.
+
+160
+00:07:43.420 --> 00:07:44.410
+Try it.
+
+161
+00:07:44.340 --> 00:07:47.690
+An older cipher uses 56-bit keys.
+
+162
+00:07:47.580 --> 00:07:50.890
+An attacker can test a trillion keys a second.
+
+163
+00:07:50.820 --> 00:07:52.810
+How long to try every one?
+
+164
+00:07:57.267 --> 00:08:00.417
+About twenty hours, half that on average.
+
+165
+00:08:00.547 --> 00:08:03.657
+That's why fifty-six bits isn't enough any more.
+
+166
+00:08:03.747 --> 00:08:08.137
+Each extra bit doubles the work, so a hundred and twenty-eight bits
+
+167
+00:08:08.067 --> 00:08:11.137
+would take ten billion billion years.
+
+168
+00:08:11.267 --> 00:08:14.417
+So a determined attacker doesn't try every key.
+
+169
+00:08:14.467 --> 00:08:15.657
+They go round.
+
+170
+00:08:15.747 --> 00:08:18.937
+It's usually easier to get into the building and steal the key
+
+171
+00:08:18.867 --> 00:08:20.297
+than to break the lock.
+
+172
+00:08:20.387 --> 00:08:21.977
+You can't lock every door.
+
+173
+00:08:22.307 --> 00:08:25.977
+Turn away the casual attacker, and make the rest work hard for
+
+174
+00:08:25.907 --> 00:08:26.457
+it.
+
+175
+00:08:26.967 --> 00:08:29.277
+So put on your attacker's hat.
+
+176
+00:08:29.247 --> 00:08:32.477
+Assume they know your method, but not your key.
+
+177
+00:08:32.647 --> 00:08:35.757
+Is the easiest way in to read the chip under an electron
+
+178
+00:08:35.687 --> 00:08:36.557
+microscope?
+
+179
+00:08:36.807 --> 00:08:39.037
+Or is the key in an old email,
+
+180
+00:08:39.007 --> 00:08:40.237
+sent in plain text?
+
+181
+00:08:40.487 --> 00:08:43.037
+Or in a code repository with a guest login?
+
+182
+00:08:43.367 --> 00:08:45.757
+You're only as strong as your weakest link.
+
+183
+00:08:46.167 --> 00:08:49.997
+Then weigh what it costs to fix against what it costs to
+
+184
+00:08:49.927 --> 00:08:54.157
+leave, in returns, angry customers, even lawsuits.
+
+185
+00:08:54.247 --> 00:08:57.757
+It's a business decision too, and it never stops.
+
+186
+00:08:58.267 --> 00:09:01.777
+Use the good checklists for secure design and code,
+
+187
+00:09:01.707 --> 00:09:03.217
+and get other people to look.
+
+188
+00:09:03.467 --> 00:09:04.177
+Here's one.
+
+189
+00:09:04.507 --> 00:09:08.017
+Good processes, like risk analysis and audits.
+
+190
+00:09:08.107 --> 00:09:09.537
+Tools that warn you.
+
+191
+00:09:09.787 --> 00:09:11.337
+Check every input.
+
+192
+00:09:11.387 --> 00:09:14.777
+No debug backdoors, and no default passwords.
+
+193
+00:09:14.827 --> 00:09:19.017
+And protect your users' privacy: store only what you need.
+
+194
+00:09:19.147 --> 00:09:21.537
+Attackers have all the time they want,
+
+195
+00:09:21.467 --> 00:09:23.377
+and you have a deadline.
+
+196
+00:09:23.307 --> 00:09:26.017
+So make today a little better than yesterday.
+
+197
+00:09:27.933 --> 00:09:31.203
+Updating a remote device sounds like a copy.
+
+198
+00:09:31.133 --> 00:09:32.163
+It isn't.
+
+199
+00:09:32.053 --> 00:09:35.763
+The device is running, because it's the one doing the talking,
+
+200
+00:09:35.693 --> 00:09:38.883
+and you can't overwrite a program while it runs.
+
+201
+00:09:38.853 --> 00:09:41.763
+So split it in two: a bootloader,
+
+202
+00:09:41.733 --> 00:09:45.203
+whose only job is updating, and the application.
+
+203
+00:09:45.133 --> 00:09:47.923
+But then the bootloader has to talk to the network,
+
+204
+00:09:47.853 --> 00:09:49.683
+which is a lot of code.
+
+205
+00:09:49.693 --> 00:09:54.083
+So the old application downloads the new code into spare flash,
+
+206
+00:09:53.973 --> 00:09:56.803
+and the bootloader only copies it across.
+
+207
+00:09:56.773 --> 00:09:58.723
+That keeps the bootloader small.
+
+208
+00:09:59.233 --> 00:10:03.103
+At every start, the bootloader asks the same questions.
+
+209
+00:10:03.233 --> 00:10:05.383
+Is there code in the spare flash?
+
+210
+00:10:05.313 --> 00:10:06.503
+Is it newer?
+
+211
+00:10:06.433 --> 00:10:08.503
+If not, run what we have.
+
+212
+00:10:08.393 --> 00:10:11.383
+If it is, copy it in and restart.
+
+213
+00:10:11.393 --> 00:10:14.263
+After the restart they match, and it runs.
+
+214
+00:10:14.233 --> 00:10:17.303
+So 1.5, with 1.7 waiting,
+
+215
+00:10:17.353 --> 00:10:18.743
+takes two boots.
+
+216
+00:10:18.633 --> 00:10:21.863
+And a lost connection can't leave half a program.
+
+217
+00:10:21.833 --> 00:10:23.383
+Start on this early.
+
+218
+00:10:23.313 --> 00:10:26.263
+If updating has a bug, you may never be able to fix
+
+219
+00:10:26.193 --> 00:10:27.303
+it in the field.
+
+220
+00:10:27.800 --> 00:10:30.750
+Now add security, with two goals.
+
+221
+00:10:30.840 --> 00:10:33.790
+Only your code should run on your hardware,
+
+222
+00:10:33.760 --> 00:10:35.950
+and nobody should read your code.
+
+223
+00:10:36.120 --> 00:10:39.390
+The company hashes the new image, and signs the hash with a
+
+224
+00:10:39.320 --> 00:10:41.910
+private key that never leaves the building.
+
+225
+00:10:42.040 --> 00:10:44.670
+The bundle carries a header, with the version,
+
+226
+00:10:44.560 --> 00:10:47.470
+the hash and the signature, then the image,
+
+227
+00:10:47.520 --> 00:10:48.510
+usually encrypted.
+
+228
+00:10:48.840 --> 00:10:52.110
+On the device, the bootloader works out the hash again,
+
+229
+00:10:52.040 --> 00:10:54.270
+and checks the signature with a public key.
+
+230
+00:10:54.600 --> 00:10:56.590
+A public key can check a seal.
+
+231
+00:10:56.760 --> 00:10:58.270
+It can't make one.
+
+232
+00:10:58.767 --> 00:11:01.557
+So the secure bootloader adds a step.
+
+233
+00:11:01.887 --> 00:11:04.917
+Before copying, it checks the hash and signature,
+
+234
+00:11:04.847 --> 00:11:06.237
+with the public key.
+
+235
+00:11:06.367 --> 00:11:10.117
+If they don't match, it erases the spare flash and restarts on
+
+236
+00:11:10.047 --> 00:11:10.997
+the old code.
+
+237
+00:11:11.327 --> 00:11:14.517
+If they're good, it decrypts the new code a piece at a
+
+238
+00:11:14.447 --> 00:11:16.917
+time, and programs each piece.
+
+239
+00:11:17.087 --> 00:11:19.317
+Some also check the code that's running,
+
+240
+00:11:19.247 --> 00:11:21.317
+and repair it from the spare copy.
+
+241
+00:11:21.407 --> 00:11:24.037
+And turn on the chip's code-read protection,
+
+242
+00:11:23.967 --> 00:11:26.757
+so a debugger can't read the program out.
+
+243
+00:11:26.687 --> 00:11:29.557
+It may mean erasing the whole chip to update.
+
+244
+00:11:30.067 --> 00:11:33.937
+For the best security, give each device its own key.
+
+245
+00:11:34.067 --> 00:11:36.937
+Then if one is cracked, the others are safe.
+
+246
+00:11:37.107 --> 00:11:39.817
+But the key goes in when the device is made,
+
+247
+00:11:39.747 --> 00:11:42.697
+and you keep each serial number and its key for the life
+
+248
+00:11:42.627 --> 00:11:43.977
+of the product.
+
+249
+00:11:43.907 --> 00:11:46.537
+Every update bundle is built for one unit,
+
+250
+00:11:46.467 --> 00:11:48.217
+and sent to the right one.
+
+251
+00:11:48.147 --> 00:11:52.217
+And those keys, perhaps millions, all need guarding.
+
+252
+00:11:52.147 --> 00:11:53.897
+It's a lot of work.
+
+253
+00:11:53.827 --> 00:11:57.257
+How much you do depends on how big a target you are.
+
+254
+00:11:57.767 --> 00:12:00.557
+Often there's more than one piece of code:
+
+255
+00:12:00.487 --> 00:12:03.917
+your application, an operating system from someone else,
+
+256
+00:12:03.847 --> 00:12:05.437
+perhaps a second core.
+
+257
+00:12:05.527 --> 00:12:07.517
+Each may be updated on its own.
+
+258
+00:12:07.927 --> 00:12:13.197
+Here, the device runs runtime 1.5 on operating system 1.4.
+
+259
+00:12:13.607 --> 00:12:16.877
+Runtime 1.7 has arrived in the spare flash,
+
+260
+00:12:16.807 --> 00:12:18.477
+with the same operating system.
+
+261
+00:12:18.727 --> 00:12:20.717
+Each piece has its own header.
+
+262
+00:12:20.807 --> 00:12:24.557
+At the next boot, the bootloader checks the new runtime and loads
+
+263
+00:12:24.567 --> 00:12:25.597
+only that.
+
+264
+00:12:27.500 --> 00:12:29.970
+Every update carries some risk.
+
+265
+00:12:30.060 --> 00:12:32.850
+The power can fail in the middle of programming.
+
+266
+00:12:32.740 --> 00:12:35.490
+The new code can be damaged on its way into the spare
+
+267
+00:12:35.420 --> 00:12:36.450
+flash.
+
+268
+00:12:36.380 --> 00:12:38.770
+A cosmic ray can flip a bit.
+
+269
+00:12:38.700 --> 00:12:41.570
+On your desk, each of these is rare.
+
+270
+00:12:41.500 --> 00:12:43.970
+But as you grow to a million devices,
+
+271
+00:12:43.900 --> 00:12:46.050
+rare things happen every day.
+
+272
+00:12:46.533 --> 00:12:49.035
+Say one update in ten thousand fails,
+
+273
+00:12:48.981 --> 00:12:51.803
+badly enough that the device won't start.
+
+274
+00:12:52.133 --> 00:12:54.603
+You send an update to a million devices.
+
+275
+00:12:54.933 --> 00:12:57.483
+How many dead devices should you expect?
+
+276
+00:13:01.933 --> 00:13:04.523
+About a hundred, give or take ten.
+
+277
+00:13:04.653 --> 00:13:08.043
+And the chance of none at all is effectively zero.
+
+278
+00:13:08.173 --> 00:13:12.003
+A hundred devices that won't start, in a hundred homes,
+
+279
+00:13:11.973 --> 00:13:13.803
+or at the bottom of the sea.
+
+280
+00:13:14.013 --> 00:13:17.043
+One of them was halfway through copying when the power went.
+
+281
+00:13:17.133 --> 00:13:20.883
+The old code is half gone, the new code is half in,
+
+282
+00:13:20.813 --> 00:13:22.323
+and nothing runs.
+
+283
+00:13:22.833 --> 00:13:24.503
+So keep a lifeboat.
+
+284
+00:13:24.593 --> 00:13:27.463
+In the spare flash, beside any update,
+
+285
+00:13:27.393 --> 00:13:30.343
+keep the versions the device left the factory with:
+
+286
+00:13:30.273 --> 00:13:33.543
+runtime and operating system 1.0,
+
+287
+00:13:33.553 --> 00:13:35.063
+each with its header.
+
+288
+00:13:34.993 --> 00:13:38.343
+If all else fails, the bootloader falls back to them.
+
+289
+00:13:38.273 --> 00:13:41.303
+That's a factory reset, a last resort.
+
+290
+00:13:41.233 --> 00:13:44.423
+It wipes the settings, and the user will be cross.
+
+291
+00:13:44.353 --> 00:13:47.063
+But they still have a device, not a brick.
+
+292
+00:13:48.967 --> 00:13:51.837
+Updating the unit on your desk is easy.
+
+293
+00:13:51.767 --> 00:13:54.277
+If it goes wrong, plug in a programmer.
+
+294
+00:13:54.407 --> 00:13:58.077
+Your team's is harder: they'll pick the wrong bundle.
+
+295
+00:13:58.167 --> 00:14:01.917
+Then the whole company, with testers who aren't engineers,
+
+296
+00:14:01.847 --> 00:14:04.717
+so it must be one button, or invisible.
+
+297
+00:14:04.807 --> 00:14:08.237
+If that goes wrong, you can still collect every unit.
+
+298
+00:14:08.407 --> 00:14:09.757
+Then the public.
+
+299
+00:14:10.087 --> 00:14:13.197
+Satellites and deep-sea equipment can't be collected,
+
+300
+00:14:13.087 --> 00:14:14.677
+and there may be millions.
+
+301
+00:14:14.727 --> 00:14:17.437
+A bad update there can't be undone.
+
+302
+00:14:17.527 --> 00:14:21.037
+So send it out in stages, small groups first.
+
+303
+00:14:21.533 --> 00:14:25.243
+A staged rollout finds what your desk never will.
+
+304
+00:14:25.373 --> 00:14:28.683
+Ordinary power dips setting off floods of alerts.
+
+305
+00:14:28.813 --> 00:14:31.763
+Time zones, each with its own summer time.
+
+306
+00:14:32.013 --> 00:14:35.523
+Location readings parsed wrong, far from the desk.
+
+307
+00:14:35.613 --> 00:14:39.043
+Sensor readings gone haywire in coastal salt fog.
+
+308
+00:14:39.133 --> 00:14:42.883
+Batteries draining fast, on just one production run.
+
+309
+00:14:43.367 --> 00:14:47.357
+So the update server has to know which group gets which version.
+
+310
+00:14:47.447 --> 00:14:51.357
+Then watch what happens: crash rates, battery life.
+
+311
+00:14:51.447 --> 00:14:53.997
+But numbers alone don't tell the story.
+
+312
+00:14:54.087 --> 00:14:57.757
+If a new feature drains the battery because people love using it,
+
+313
+00:14:57.687 --> 00:14:58.237
+fine.
+
+314
+00:14:58.567 --> 00:15:01.797
+If extra diagnostics drain it, that's a bug.
+
+315
+00:15:01.927 --> 00:15:04.957
+Read the numbers alongside what was in the update.
+
+316
+00:15:06.867 --> 00:15:11.817
+At a million devices, one-in-a-million problems turn up every day.
+
+317
+00:15:11.987 --> 00:15:14.297
+A compass reading that makes no sense,
+
+318
+00:15:14.267 --> 00:15:17.057
+because the device really is at the South Pole.
+
+319
+00:15:17.187 --> 00:15:20.417
+A tiny ball of solder from one day at the factory.
+
+320
+00:15:20.547 --> 00:15:22.697
+They're very hard to reproduce.
+
+321
+00:15:22.867 --> 00:15:26.937
+So knowing how often something happens is often more useful than knowing
+
+322
+00:15:26.947 --> 00:15:28.457
+exactly why.
+
+323
+00:15:28.967 --> 00:15:32.677
+Track each device's health, apart from your business data.
+
+324
+00:15:32.807 --> 00:15:35.397
+When it restarts, record why.
+
+325
+00:15:35.527 --> 00:15:39.437
+A crash, a user pressing restart, a flat battery:
+
+326
+00:15:39.367 --> 00:15:41.237
+each gets its own code.
+
+327
+00:15:41.367 --> 00:15:44.357
+Lots of user restarts may mean it hangs.
+
+328
+00:15:44.407 --> 00:15:48.837
+More battery restarts after an update may mean the update drains it.
+
+329
+00:15:48.967 --> 00:15:52.317
+Record the voltage, and how long it was awake.
+
+330
+00:15:52.247 --> 00:15:55.277
+And send heartbeats: small packets that say,
+
+331
+00:15:55.447 --> 00:15:57.037
+I'm still here.
+
+332
+00:15:57.047 --> 00:16:00.077
+Every fifteen minutes is 96 a day.
+
+333
+00:16:00.087 --> 00:16:03.197
+Every minute is 1,440,
+
+334
+00:16:03.127 --> 00:16:05.677
+and fifteen times the radio time.
+
+335
+00:16:06.167 --> 00:16:08.317
+Crashes turn into statistics.
+
+336
+00:16:08.567 --> 00:16:12.797
+You can't chase hundreds a day, so reproduce the most common,
+
+337
+00:16:12.727 --> 00:16:13.677
+and the worst.
+
+338
+00:16:14.167 --> 00:16:20.077
+Over time, patterns appear: say, devices that crash every Tuesday at midnight,
+
+339
+00:16:20.007 --> 00:16:21.277
+in their own time zone.
+
+340
+00:16:21.687 --> 00:16:24.397
+You'll find them with a database and a short script.
+
+341
+00:16:24.727 --> 00:16:27.917
+It doesn't look like firmware work, but it tells you where your
+
+342
+00:16:27.847 --> 00:16:29.437
+time is best spent.
+
+343
+00:16:31.333 --> 00:16:34.203
+The first units are built on your own bench.
+
+344
+00:16:34.213 --> 00:16:37.243
+Then production moves to a contract manufacturer,
+
+345
+00:16:37.173 --> 00:16:39.883
+a factory that builds for many companies.
+
+346
+00:16:39.813 --> 00:16:42.683
+It may need your software to test each board,
+
+347
+00:16:42.573 --> 00:16:46.123
+and it wants one answer: a big green light or a big
+
+348
+00:16:46.053 --> 00:16:47.163
+red one.
+
+349
+00:16:47.093 --> 00:16:49.003
+It won't debug for you.
+
+350
+00:16:48.893 --> 00:16:51.963
+And it needs to program boards several at a time.
+
+351
+00:16:51.933 --> 00:16:55.483
+Ten thousand boards at forty seconds each is a hundred and eleven
+
+352
+00:16:55.413 --> 00:16:56.443
+hours.
+
+353
+00:16:56.373 --> 00:16:58.683
+Eight at a time, under fourteen.
+
+354
+00:16:59.167 --> 00:17:03.557
+Each device also needs provisioning: its secure keys put in,
+
+355
+00:17:03.487 --> 00:17:05.397
+and its link to your cloud set up.
+
+356
+00:17:05.727 --> 00:17:09.717
+The factory isn't your company, so you may do that step yourself
+
+357
+00:17:09.727 --> 00:17:11.877
+rather than hand over your secrets.
+
+358
+00:17:11.967 --> 00:17:13.077
+It costs more.
+
+359
+00:17:13.327 --> 00:17:15.237
+Security usually does.
+
+360
+00:17:15.407 --> 00:17:20.037
+Provisioning isn't onboarding, which is the customer linking it to their account.
+
+361
+00:17:20.127 --> 00:17:23.637
+And a factory floor full of radios being tested at once is
+
+362
+00:17:23.647 --> 00:17:24.517
+noisy.
+
+363
+00:17:24.607 --> 00:17:27.797
+Don't plan on loading firmware over Bluetooth there.
+
+364
+00:17:29.700 --> 00:17:31.050
+A last puzzle.
+
+365
+00:17:31.780 --> 00:17:36.010
+A small tug has to ferry three passengers across the harbour:
+
+366
+00:17:35.940 --> 00:17:38.890
+a cat, a parrot, and a sack of seed.
+
+367
+00:17:39.380 --> 00:17:41.690
+It can carry only one at a time.
+
+368
+00:17:42.260 --> 00:17:45.610
+Left alone together, the cat will go for the parrot,
+
+369
+00:17:45.500 --> 00:17:47.450
+and the parrot will go for the seed.
+
+370
+00:17:47.860 --> 00:17:49.770
+The cat ignores the seed.
+
+371
+00:17:50.340 --> 00:17:54.250
+What's the fewest crossings that gets all three across safely?
+
+372
+00:17:58.700 --> 00:17:59.330
+Seven.
+
+373
+00:17:59.260 --> 00:18:02.930
+The parrot is the dangerous one, so keep it apart.
+
+374
+00:18:03.100 --> 00:18:05.570
+Take the parrot over, and come back.
+
+375
+00:18:05.900 --> 00:18:08.210
+Take the cat, and bring the parrot back.
+
+376
+00:18:08.620 --> 00:18:10.650
+Take the seed, and come back.
+
+377
+00:18:10.700 --> 00:18:12.370
+Then take the parrot again.
+
+378
+00:18:12.700 --> 00:18:16.410
+Extra trips are fine, as long as every one is safe.
+
+379
+00:18:16.700 --> 00:18:20.290
+Updating code is just like that: a staging area,
+
+380
+00:18:20.220 --> 00:18:23.330
+a check, a restart, a lifeboat.
+
+381
+00:18:23.260 --> 00:18:26.210
+Extra steps, every one of them safe.
+
+382
+00:18:26.700 --> 00:18:30.530
+So, when your device leaves the bench for open water:
+
+383
+00:18:30.460 --> 00:18:32.010
+pick a way across.
+
+384
+00:18:32.140 --> 00:18:35.490
+Number every message, and check it arrived whole.
+
+385
+00:18:35.580 --> 00:18:38.930
+Seal what matters with a key that never leaves home.
+
+386
+00:18:39.020 --> 00:18:41.890
+Send new code into the hold, check it,
+
+387
+00:18:41.820 --> 00:18:44.930
+restart, and always keep a lifeboat.
+
+388
+00:18:44.860 --> 00:18:47.143
+Roll it out a few ships at a time,
+
+389
+00:18:47.047 --> 00:18:49.090
+and listen for the heartbeats.
+
+390
+00:18:49.060 --> 00:18:51.490
+Then you'll know your fleet is still afloat.
+

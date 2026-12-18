@@ -417,6 +417,8 @@ CATEGORIES: list[Category] = [
                     [V("will-it-keep-up", "Will It Keep Up?", "Key matrices and Charlieplexing, segment displays, fonts and pixel displays, flash and its quirks (erase sectors, wear, power loss), what a sensor really says, data-driven systems and pipelines, and the sums that show whether a design keeps up (rendered video)", "will-it-keep-up")]),
             Chapter("ch9", "Chapter 9", "Getting into trouble",
                     [V("make-it-happen-again", "Make It Happen Again", "Debugging when it gets hard: optimization and volatile, reproducing impossible bugs, hard faults caused on purpose, reading the processor's saved registers, a core dump that survives a reset, and red zones and high-water marks (rendered video)", "make-it-happen-again")]),
+            Chapter("ch10", "Chapter 10", "Building connected devices",
+                    [V("sealed-and-numbered", "Sealed and Numbered", "Devices that talk to the world: three ways to connect, messages both sides agree on, checksums, CRCs and hashes, signing and encryption, firmware updates with a lifeboat, staged rollouts, watching a fleet, and manufacturing (rendered video)", "sealed-and-numbered")]),
         ],
     ),
     Category(

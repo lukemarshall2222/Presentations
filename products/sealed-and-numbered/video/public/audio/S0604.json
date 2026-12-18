@@ -1,0 +1,469 @@
+{
+ "id": "S0604",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "181c745bfcd8e4f1",
+ "duration": 30.64,
+ "cues": {
+  "t0": 0,
+  "adds": 1.76,
+  "checks": 4.48,
+  "erase": 8.88,
+  "old": 10.56,
+  "decrypt": 13.76,
+  "repair": 19.04,
+  "crp": 23.92,
+  "whole": 28.48
+ },
+ "gaps": [],
+ "text": "So the secure bootloader adds a step. Before copying, it checks the hash and signature, with the public key. If they don't match, it erases the spare flash and restarts on the old code. If they're good, it decrypts the new code a piece at a time, and programs each piece. Some also check the code that's running, and repair it from the spare copy. And turn on the chip's code-read protection, so a debugger can't read the program out. It may mean erasing the whole chip to update.",
+ "script": "So the secure bootloader adds a step. Before copying, it checks the hash and signature, with the public key. If they don't match, it erases the spare flash and restarts on the old code. If they're good, it decrypts the new code a piece at a time, and programs each piece. Some also check the code that's running, and repair it from the spare copy. And turn on the chip's code-read protection, so a debugger can't read the program out. It may mean erasing the whole chip to update.",
+ "words": [
+  {
+   "w": "So",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "the",
+   "s": 0.4,
+   "e": 0.48
+  },
+  {
+   "w": "secure",
+   "s": 0.68,
+   "e": 0.88
+  },
+  {
+   "w": "bootloader",
+   "s": 1.04,
+   "e": 1.6
+  },
+  {
+   "w": "adds",
+   "s": 1.76,
+   "e": 2
+  },
+  {
+   "w": "a",
+   "s": 2.04,
+   "e": 2.08
+  },
+  {
+   "w": "step.",
+   "s": 2.16,
+   "e": 2.64
+  },
+  {
+   "w": "Before",
+   "s": 3.12,
+   "e": 3.36
+  },
+  {
+   "w": "copying,",
+   "s": 3.44,
+   "e": 4.16
+  },
+  {
+   "w": "it",
+   "s": 4.24,
+   "e": 4.32
+  },
+  {
+   "w": "checks",
+   "s": 4.48,
+   "e": 4.64
+  },
+  {
+   "w": "the",
+   "s": 4.68,
+   "e": 4.72
+  },
+  {
+   "w": "hash",
+   "s": 4.8,
+   "e": 5.12
+  },
+  {
+   "w": "and",
+   "s": 5.16,
+   "e": 5.2
+  },
+  {
+   "w": "signature,",
+   "s": 5.28,
+   "e": 6
+  },
+  {
+   "w": "with",
+   "s": 6.08,
+   "e": 6.16
+  },
+  {
+   "w": "the",
+   "s": 6.2,
+   "e": 6.24
+  },
+  {
+   "w": "public",
+   "s": 6.32,
+   "e": 6.64
+  },
+  {
+   "w": "key.",
+   "s": 6.72,
+   "e": 7.32
+  },
+  {
+   "w": "If",
+   "s": 7.6,
+   "e": 7.68
+  },
+  {
+   "w": "they",
+   "s": 7.72,
+   "e": 7.76
+  },
+  {
+   "w": "don't",
+   "s": 7.84,
+   "e": 8
+  },
+  {
+   "w": "match,",
+   "s": 8.08,
+   "e": 8.72
+  },
+  {
+   "w": "it",
+   "s": 8.76,
+   "e": 8.8
+  },
+  {
+   "w": "erases",
+   "s": 8.88,
+   "e": 9.36
+  },
+  {
+   "w": "the",
+   "s": 9.44,
+   "e": 9.48
+  },
+  {
+   "w": "spare",
+   "s": 9.52,
+   "e": 9.76
+  },
+  {
+   "w": "flash",
+   "s": 9.84,
+   "e": 10.24
+  },
+  {
+   "w": "and",
+   "s": 10.32,
+   "e": 10.48
+  },
+  {
+   "w": "restarts",
+   "s": 10.56,
+   "e": 11.12
+  },
+  {
+   "w": "on",
+   "s": 11.16,
+   "e": 11.2
+  },
+  {
+   "w": "the",
+   "s": 11.28,
+   "e": 11.36
+  },
+  {
+   "w": "old",
+   "s": 11.44,
+   "e": 11.6
+  },
+  {
+   "w": "code.",
+   "s": 11.68,
+   "e": 12.08
+  },
+  {
+   "w": "If",
+   "s": 12.56,
+   "e": 12.64
+  },
+  {
+   "w": "they're",
+   "s": 12.72,
+   "e": 12.88
+  },
+  {
+   "w": "good,",
+   "s": 13.04,
+   "e": 13.52
+  },
+  {
+   "w": "it",
+   "s": 13.6,
+   "e": 13.68
+  },
+  {
+   "w": "decrypts",
+   "s": 13.76,
+   "e": 14.24
+  },
+  {
+   "w": "the",
+   "s": 14.28,
+   "e": 14.32
+  },
+  {
+   "w": "new",
+   "s": 14.4,
+   "e": 14.56
+  },
+  {
+   "w": "code",
+   "s": 14.64,
+   "e": 14.96
+  },
+  {
+   "w": "a",
+   "s": 15.04,
+   "e": 15.12
+  },
+  {
+   "w": "piece",
+   "s": 15.2,
+   "e": 15.44
+  },
+  {
+   "w": "at",
+   "s": 15.48,
+   "e": 15.52
+  },
+  {
+   "w": "a",
+   "s": 15.56,
+   "e": 15.6
+  },
+  {
+   "w": "time,",
+   "s": 15.68,
+   "e": 16.16
+  },
+  {
+   "w": "and",
+   "s": 16.2,
+   "e": 16.24
+  },
+  {
+   "w": "programs",
+   "s": 16.4,
+   "e": 16.96
+  },
+  {
+   "w": "each",
+   "s": 17.04,
+   "e": 17.2
+  },
+  {
+   "w": "piece.",
+   "s": 17.36,
+   "e": 18
+  },
+  {
+   "w": "Some",
+   "s": 18.32,
+   "e": 18.64
+  },
+  {
+   "w": "also",
+   "s": 18.8,
+   "e": 18.96
+  },
+  {
+   "w": "check",
+   "s": 19.04,
+   "e": 19.2
+  },
+  {
+   "w": "the",
+   "s": 19.24,
+   "e": 19.28
+  },
+  {
+   "w": "code",
+   "s": 19.36,
+   "e": 19.6
+  },
+  {
+   "w": "that's",
+   "s": 19.68,
+   "e": 19.84
+  },
+  {
+   "w": "running,",
+   "s": 19.92,
+   "e": 20.4
+  },
+  {
+   "w": "and",
+   "s": 20.48,
+   "e": 20.56
+  },
+  {
+   "w": "repair",
+   "s": 20.76,
+   "e": 20.96
+  },
+  {
+   "w": "it",
+   "s": 21.04,
+   "e": 21.12
+  },
+  {
+   "w": "from",
+   "s": 21.2,
+   "e": 21.28
+  },
+  {
+   "w": "the",
+   "s": 21.36,
+   "e": 21.4
+  },
+  {
+   "w": "spare",
+   "s": 21.44,
+   "e": 21.76
+  },
+  {
+   "w": "copy.",
+   "s": 21.84,
+   "e": 22.4
+  },
+  {
+   "w": "And",
+   "s": 22.64,
+   "e": 22.88
+  },
+  {
+   "w": "turn",
+   "s": 22.96,
+   "e": 23.12
+  },
+  {
+   "w": "on",
+   "s": 23.16,
+   "e": 23.2
+  },
+  {
+   "w": "the",
+   "s": 23.28,
+   "e": 23.36
+  },
+  {
+   "w": "chip's",
+   "s": 23.44,
+   "e": 23.76
+  },
+  {
+   "w": "code-read",
+   "s": 23.92,
+   "e": 24.32
+  },
+  {
+   "w": "protection,",
+   "s": 24.4,
+   "e": 25.12
+  },
+  {
+   "w": "so",
+   "s": 25.2,
+   "e": 25.28
+  },
+  {
+   "w": "a",
+   "s": 25.32,
+   "e": 25.36
+  },
+  {
+   "w": "debugger",
+   "s": 25.44,
+   "e": 26
+  },
+  {
+   "w": "can't",
+   "s": 26.08,
+   "e": 26.24
+  },
+  {
+   "w": "read",
+   "s": 26.32,
+   "e": 26.48
+  },
+  {
+   "w": "the",
+   "s": 26.52,
+   "e": 26.56
+  },
+  {
+   "w": "program",
+   "s": 26.64,
+   "e": 27.04
+  },
+  {
+   "w": "out.",
+   "s": 27.12,
+   "e": 27.84
+  },
+  {
+   "w": "It",
+   "s": 27.92,
+   "e": 28
+  },
+  {
+   "w": "may",
+   "s": 28.08,
+   "e": 28.16
+  },
+  {
+   "w": "mean",
+   "s": 28.24,
+   "e": 28.4
+  },
+  {
+   "w": "erasing",
+   "s": 28.48,
+   "e": 28.88
+  },
+  {
+   "w": "the",
+   "s": 28.96,
+   "e": 29.04
+  },
+  {
+   "w": "whole",
+   "s": 29.16,
+   "e": 29.28
+  },
+  {
+   "w": "chip",
+   "s": 29.44,
+   "e": 29.68
+  },
+  {
+   "w": "to",
+   "s": 29.76,
+   "e": 29.84
+  },
+  {
+   "w": "update.",
+   "s": 29.92,
+   "e": 30.64
+  }
+ ]
+}
