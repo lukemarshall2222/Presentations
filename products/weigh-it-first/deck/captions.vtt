@@ -1,0 +1,1550 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.190
+The product is nearly done.
+
+2
+00:00:02.360 --> 00:00:05.710
+Then the build fails: out of code space.
+
+3
+00:00:05.680 --> 00:00:07.790
+Or the device crashes now and then,
+
+4
+00:00:07.760 --> 00:00:11.150
+and nobody knows why, because it's out of memory.
+
+5
+00:00:11.160 --> 00:00:13.630
+Or it simply can't keep up.
+
+6
+00:00:13.600 --> 00:00:16.430
+Three things run short on a small device:
+
+7
+00:00:16.360 --> 00:00:20.070
+room for code, working memory, and processor time.
+
+8
+00:00:20.200 --> 00:00:23.270
+A fourth runs short too: yours.
+
+9
+00:00:23.400 --> 00:00:25.710
+Here's how to get more from all four,
+
+10
+00:00:25.680 --> 00:00:27.710
+and what each trick costs.
+
+11
+00:00:28.200 --> 00:00:30.630
+First, know the price.
+
+12
+00:00:30.840 --> 00:00:33.790
+Most tricks trade one resource for another:
+
+13
+00:00:33.720 --> 00:00:37.710
+more code for less memory, more memory for more speed.
+
+14
+00:00:37.880 --> 00:00:40.190
+Some make the design fragile.
+
+15
+00:00:40.120 --> 00:00:43.230
+Two parts that share memory are now tied together,
+
+16
+00:00:43.160 --> 00:00:45.510
+and the next person won't see the knot.
+
+17
+00:00:45.720 --> 00:00:48.590
+Sometimes the cheapest fix is a bigger chip,
+
+18
+00:00:48.520 --> 00:00:50.430
+if you're only making a few.
+
+19
+00:00:50.360 --> 00:00:52.430
+So find out what you have plenty of,
+
+20
+00:00:52.360 --> 00:00:54.510
+and where the scarce things go.
+
+21
+00:00:54.440 --> 00:00:55.630
+Weigh it first.
+
+22
+00:00:57.533 --> 00:01:00.883
+When the code is too big, don't guess what to cut.
+
+23
+00:01:01.373 --> 00:01:05.123
+The linker, the tool that joins your code into one image,
+
+24
+00:01:05.053 --> 00:01:06.563
+can write a map file.
+
+25
+00:01:06.893 --> 00:01:09.923
+It lists everything in the image: where it is,
+
+26
+00:01:09.813 --> 00:01:10.723
+and how big.
+
+27
+00:01:11.053 --> 00:01:12.483
+You may have to switch it on.
+
+28
+00:01:12.733 --> 00:01:15.163
+Every toolchain lays it out differently.
+
+29
+00:01:15.293 --> 00:01:17.523
+If you're unsure what a line means,
+
+30
+00:01:17.453 --> 00:01:21.283
+change one thing, rebuild, and compare the two maps.
+
+31
+00:01:21.800 --> 00:01:24.270
+Near the top is the memory layout.
+
+32
+00:01:24.360 --> 00:01:28.350
+On this small chip, flash is 0x8000 bytes:
+
+33
+00:01:28.240 --> 00:01:29.870
+thirty-two kilobytes.
+
+34
+00:01:29.960 --> 00:01:32.630
+RAM, the working memory, is eight.
+
+35
+00:01:32.760 --> 00:01:36.910
+Further down, the line marked .text holds all the code:
+
+36
+00:01:36.840 --> 00:01:41.150
+0x7ccd, nearly thirty-two thousand bytes.
+
+37
+00:01:41.240 --> 00:01:44.990
+Add the starting values for variables, which live in flash too,
+
+38
+00:01:44.920 --> 00:01:47.670
+and four hundred and ninety-five bytes are left.
+
+39
+00:01:47.800 --> 00:01:50.310
+Nothing marks that line as the important one.
+
+40
+00:01:50.360 --> 00:01:52.030
+You have to know to look.
+
+41
+00:01:52.533 --> 00:01:55.643
+Next comes every function, with its address,
+
+42
+00:01:55.573 --> 00:01:58.043
+its size, and the file it came from.
+
+43
+00:01:58.213 --> 00:02:00.203
+Look for the big ones first.
+
+44
+00:02:00.213 --> 00:02:02.523
+Often they're library code you never wrote,
+
+45
+00:02:02.493 --> 00:02:04.963
+and even an operator can call a function.
+
+46
+00:02:05.093 --> 00:02:10.283
+Here, one routine for signed division takes five hundred and twenty-four bytes:
+
+47
+00:02:10.173 --> 00:02:12.723
+nearly three times the size of main.
+
+48
+00:02:12.933 --> 00:02:16.403
+The map also says why each library piece is there.
+
+49
+00:02:16.533 --> 00:02:20.443
+This one came in because the encryption file calls memcpy.
+
+50
+00:02:20.933 --> 00:02:23.683
+Functions aren't the only thing taking room.
+
+51
+00:02:23.813 --> 00:02:28.523
+Every fixed string, every error message, is stored as read-only data.
+
+52
+00:02:28.853 --> 00:02:33.003
+A constant takes room whether it's written with define or with const.
+
+53
+00:02:33.093 --> 00:02:35.723
+Between files you'll also see fill.
+
+54
+00:02:35.813 --> 00:02:39.803
+If one file's constants end partway through a four-byte word,
+
+55
+00:02:39.693 --> 00:02:41.883
+the next starts on a fresh word,
+
+56
+00:02:41.773 --> 00:02:43.923
+and the bytes between are wasted.
+
+57
+00:02:44.053 --> 00:02:46.283
+Go after the big things first.
+
+58
+00:02:46.767 --> 00:02:48.197
+Start with the tools.
+
+59
+00:02:48.527 --> 00:02:52.277
+Most compilers can optimise for size instead of speed,
+
+60
+00:02:52.287 --> 00:02:53.877
+and that may be enough.
+
+61
+00:02:54.047 --> 00:02:57.717
+If that's not enough, keep score: the baseline,
+
+62
+00:02:57.647 --> 00:03:00.917
+then a row for every change and the bytes it freed.
+
+63
+00:03:01.087 --> 00:03:04.357
+Taking out the test code freed over five thousand,
+
+64
+00:03:04.287 --> 00:03:07.677
+but the tests earn their place, so they went back.
+
+65
+00:03:07.807 --> 00:03:11.557
+Your own version of one library function freed two thousand;
+
+66
+00:03:11.447 --> 00:03:13.317
+a table, forty more.
+
+67
+00:03:13.800 --> 00:03:17.070
+When a library is large, trace who calls it.
+
+68
+00:03:17.480 --> 00:03:20.750
+Some libraries come in whole if you use any part.
+
+69
+00:03:21.080 --> 00:03:23.310
+Often a small replacement will do.
+
+70
+00:03:23.720 --> 00:03:28.270
+printf handles every format there is, but a log function that takes
+
+71
+00:03:28.200 --> 00:03:31.070
+a string and one number may be all you need.
+
+72
+00:03:31.400 --> 00:03:34.270
+Floating point can often become fixed point.
+
+73
+00:03:34.360 --> 00:03:36.910
+But don't write your own just because you can.
+
+74
+00:03:37.160 --> 00:03:40.910
+A standard library is far better tested than yours will be.
+
+75
+00:03:41.400 --> 00:03:42.910
+Here's a small one.
+
+76
+00:03:43.080 --> 00:03:47.030
+Finding the smallest of three numbers takes a few comparisons.
+
+77
+00:03:47.160 --> 00:03:50.350
+A macro pastes that code in wherever it's used.
+
+78
+00:03:50.600 --> 00:03:53.230
+A function is stored once and called.
+
+79
+00:03:53.640 --> 00:03:58.030
+In one measurement, each use of the macro added seventy-six bytes.
+
+80
+00:03:58.120 --> 00:04:00.830
+The function added twenty for the first call,
+
+81
+00:04:00.720 --> 00:04:02.910
+and about forty for each call after.
+
+82
+00:04:03.320 --> 00:04:06.350
+From how many calls is the function smaller?
+
+83
+00:04:10.800 --> 00:04:11.590
+Two.
+
+84
+00:04:11.680 --> 00:04:14.390
+At one call the macro is smaller.
+
+85
+00:04:14.480 --> 00:04:19.190
+At two, it's seventy-six against sixty, and the gap grows with every
+
+86
+00:04:19.120 --> 00:04:19.910
+call.
+
+87
+00:04:20.080 --> 00:04:23.350
+With size optimisation, they tie at one call,
+
+88
+00:04:23.280 --> 00:04:25.590
+and from two on the function wins.
+
+89
+00:04:26.080 --> 00:04:29.590
+A macro is just the code typed out at every use.
+
+90
+00:04:29.680 --> 00:04:32.870
+For a really tiny piece of code there may be no crossover
+
+91
+00:04:32.800 --> 00:04:33.910
+at all.
+
+92
+00:04:33.800 --> 00:04:36.150
+It depends on the chip and the compiler,
+
+93
+00:04:36.080 --> 00:04:37.430
+so measure yours.
+
+94
+00:04:37.933 --> 00:04:41.323
+Debug messages are often the biggest constants of all.
+
+95
+00:04:41.453 --> 00:04:45.083
+Switching logging off at run time doesn't remove the strings.
+
+96
+00:04:45.133 --> 00:04:46.963
+Compiling it out does.
+
+97
+00:04:47.053 --> 00:04:49.403
+Put a switch at the top of each file.
+
+98
+00:04:49.453 --> 00:04:53.123
+At zero, every log call in that file becomes nothing,
+
+99
+00:04:53.013 --> 00:04:56.323
+and its strings go too, though the code reads the same.
+
+100
+00:04:56.413 --> 00:04:59.683
+Or give each message a number, and let a script turn the
+
+101
+00:04:59.733 --> 00:05:01.323
+numbers back into words.
+
+102
+00:05:01.453 --> 00:05:05.123
+And ask of every other constant: could it be computed,
+
+103
+00:05:05.293 --> 00:05:07.363
+compressed, or stored elsewhere?
+
+104
+00:05:09.267 --> 00:05:11.497
+Running out of RAM is worse.
+
+105
+00:05:11.587 --> 00:05:15.737
+If the linker complains, be glad, because the other symptom is a
+
+106
+00:05:15.787 --> 00:05:17.897
+device that crashes at random.
+
+107
+00:05:18.067 --> 00:05:20.617
+And it's harder to see where RAM goes,
+
+108
+00:05:20.547 --> 00:05:22.057
+so make it visible.
+
+109
+00:05:21.987 --> 00:05:25.177
+Get rid of dynamic allocation, malloc.
+
+110
+00:05:25.187 --> 00:05:28.857
+Memory handed out while the program runs never appears in the map
+
+111
+00:05:28.787 --> 00:05:29.577
+file.
+
+112
+00:05:30.067 --> 00:05:32.857
+Dynamic allocation has another problem.
+
+113
+00:05:33.027 --> 00:05:35.177
+Take a heap of thirty bytes.
+
+114
+00:05:35.267 --> 00:05:37.417
+Ask for ten, then five.
+
+115
+00:05:37.667 --> 00:05:39.097
+Then give the ten back.
+
+116
+00:05:39.427 --> 00:05:41.337
+Now ask for twenty.
+
+117
+00:05:41.267 --> 00:05:43.577
+There are twenty-five bytes free.
+
+118
+00:05:43.507 --> 00:05:44.537
+Does it work?
+
+119
+00:05:49.000 --> 00:05:49.550
+No.
+
+120
+00:05:49.640 --> 00:05:53.070
+Twenty-five bytes are free, but in two pieces,
+
+121
+00:05:53.080 --> 00:05:54.670
+ten and fifteen.
+
+122
+00:05:54.600 --> 00:05:58.310
+There's no twenty in a row, so malloc returns null.
+
+123
+00:05:58.440 --> 00:05:59.870
+That's fragmentation.
+
+124
+00:06:00.200 --> 00:06:04.110
+A big heap suffers less, but small devices rarely have one.
+
+125
+00:06:04.440 --> 00:06:07.870
+Every allocation also costs some memory for housekeeping,
+
+126
+00:06:07.800 --> 00:06:09.230
+and time to search.
+
+127
+00:06:09.320 --> 00:06:13.950
+Instead, give buffers a fixed job: a pair that take turns,
+
+128
+00:06:13.840 --> 00:06:16.710
+a ring, or a pool of same-sized chunks.
+
+129
+00:06:16.760 --> 00:06:19.470
+And if you find yourself rebuilding malloc,
+
+130
+00:06:19.400 --> 00:06:20.830
+use the real one.
+
+131
+00:06:21.333 --> 00:06:22.363
+Back to the map.
+
+132
+00:06:22.693 --> 00:06:24.883
+RAM shows up in two blocks.
+
+133
+00:06:25.013 --> 00:06:28.403
+.data holds variables that start with a value.
+
+134
+00:06:28.533 --> 00:06:32.523
+Those values are kept in flash too and copied over at start-up,
+
+135
+00:06:32.453 --> 00:06:33.963
+so they cost twice.
+
+136
+00:06:34.133 --> 00:06:37.563
+.bss holds variables that start at zero.
+
+137
+00:06:37.893 --> 00:06:40.603
+Here, that's three hundred and twenty-four bytes,
+
+138
+00:06:40.573 --> 00:06:43.083
+plus seven thousand and thirty-six.
+
+139
+00:06:43.013 --> 00:06:46.603
+Out of eight kilobytes, that leaves eight hundred and thirty-two for the
+
+140
+00:06:46.533 --> 00:06:48.803
+stack, and nothing for a heap.
+
+141
+00:06:48.933 --> 00:06:51.243
+Go for the biggest variables first.
+
+142
+00:06:51.733 --> 00:06:53.803
+How big must the stack be?
+
+143
+00:06:53.893 --> 00:06:54.603
+Measure it.
+
+144
+00:06:54.933 --> 00:06:58.123
+In a test build, fill the whole stack with a pattern you'd
+
+145
+00:06:58.173 --> 00:07:00.443
+recognise, like 0xDEADC0DE.
+
+146
+00:07:00.773 --> 00:07:03.083
+Run the device through everything it does.
+
+147
+00:07:03.173 --> 00:07:05.883
+Then see how much of the pattern is left.
+
+148
+00:07:05.973 --> 00:07:07.643
+That part was never used.
+
+149
+00:07:07.973 --> 00:07:10.923
+Make the stack about a quarter bigger than what you found,
+
+150
+00:07:10.933 --> 00:07:13.723
+because stack overflows are miserable to track down.
+
+151
+00:07:14.053 --> 00:07:15.483
+And avoid recursion.
+
+152
+00:07:15.653 --> 00:07:18.523
+It can use up the stack before it finds the answer.
+
+153
+00:07:19.033 --> 00:07:21.343
+Some variables never touch RAM.
+
+154
+00:07:21.673 --> 00:07:25.263
+Registers are the processor's own few slots of memory,
+
+155
+00:07:25.193 --> 00:07:29.023
+and on many chips even adding one to a variable means:
+
+156
+00:07:28.953 --> 00:07:32.223
+load it into a register, add, and store it back.
+
+157
+00:07:32.633 --> 00:07:36.383
+Locals and parameters often live their whole lives in registers.
+
+158
+00:07:36.793 --> 00:07:40.783
+Use four parameters or fewer, each the chip's natural size.
+
+159
+00:07:41.113 --> 00:07:44.543
+Pass small values themselves, not their address,
+
+160
+00:07:44.553 --> 00:07:47.423
+because anything with an address must sit in RAM.
+
+161
+00:07:47.753 --> 00:07:50.943
+A structure is the exception: pass a pointer,
+
+162
+00:07:50.873 --> 00:07:52.543
+or you'll have two copies.
+
+163
+00:07:53.033 --> 00:07:56.383
+A variable holds a register for as long as its value still
+
+164
+00:07:56.313 --> 00:07:57.223
+matters.
+
+165
+00:07:57.353 --> 00:08:01.423
+Here, someone saved a moment by running the second loop backwards from
+
+166
+00:08:01.353 --> 00:08:03.103
+where the first one stopped.
+
+167
+00:08:03.033 --> 00:08:06.383
+But now the counter must survive all the work in between,
+
+168
+00:08:06.393 --> 00:08:08.543
+holding a register the whole time.
+
+169
+00:08:08.713 --> 00:08:12.623
+Start it fresh, and the compiler can forget it in between.
+
+170
+00:08:12.633 --> 00:08:14.943
+Use each variable in a short stretch,
+
+171
+00:08:14.873 --> 00:08:17.023
+and don't worry how many you have.
+
+172
+00:08:16.953 --> 00:08:20.623
+To see if it worked, read the assembly the compiler made.
+
+173
+00:08:20.553 --> 00:08:22.783
+And if you ever must write assembly,
+
+174
+00:08:22.713 --> 00:08:25.823
+start from the compiler's, not a blank screen.
+
+175
+00:08:26.333 --> 00:08:28.883
+Every call needs room on the stack:
+
+176
+00:08:28.813 --> 00:08:32.803
+a return address, the parameters, and any locals that don't fit in
+
+177
+00:08:32.733 --> 00:08:33.723
+registers.
+
+178
+00:08:33.853 --> 00:08:37.683
+Registers are few, so when one function calls another,
+
+179
+00:08:37.613 --> 00:08:40.563
+the first one's values make way, onto the stack.
+
+180
+00:08:40.973 --> 00:08:43.923
+A long chain of calls makes a tall stack,
+
+181
+00:08:43.813 --> 00:08:45.843
+and a flatter design keeps it short.
+
+182
+00:08:46.333 --> 00:08:50.403
+One exception: if a function calls the next as the very last
+
+183
+00:08:50.333 --> 00:08:53.523
+thing it does, the compiler can drop its frame,
+
+184
+00:08:53.413 --> 00:08:55.443
+and the second returns straight to main.
+
+185
+00:08:55.853 --> 00:08:57.523
+That's a tail call.
+
+186
+00:08:58.033 --> 00:08:59.703
+Two trades go the other way.
+
+187
+00:08:59.633 --> 00:09:04.103
+A macro makes no call, so it takes no stack at all:
+
+188
+00:09:03.993 --> 00:09:06.183
+a little more code for less RAM,
+
+189
+00:09:06.073 --> 00:09:07.303
+and more speed.
+
+190
+00:09:07.473 --> 00:09:08.583
+And globals.
+
+191
+00:09:08.913 --> 00:09:11.063
+Their bad name is mostly earned.
+
+192
+00:09:11.233 --> 00:09:14.423
+They always take RAM, and they're slower than a local in a
+
+193
+00:09:14.553 --> 00:09:15.063
+register.
+
+194
+00:09:15.393 --> 00:09:17.943
+But if a value is only needed at the far end of
+
+195
+00:09:17.873 --> 00:09:21.303
+a long chain, passing it down may save it on the stack
+
+196
+00:09:21.233 --> 00:09:22.503
+at every step.
+
+197
+00:09:22.593 --> 00:09:24.983
+As a global, it's stored once.
+
+198
+00:09:25.500 --> 00:09:28.530
+Some buffers are big: a screen image,
+
+199
+00:09:28.420 --> 00:09:31.650
+a communications buffer, a block of sensor samples.
+
+200
+00:09:31.980 --> 00:09:34.330
+Are they ever all in use at once?
+
+201
+00:09:34.460 --> 00:09:37.250
+A screen buffer sits idle between updates,
+
+202
+00:09:37.140 --> 00:09:41.410
+and a big communications buffer may only matter when new code arrives.
+
+203
+00:09:41.340 --> 00:09:44.770
+If they never overlap, let them share one block of RAM and
+
+204
+00:09:44.740 --> 00:09:46.130
+take turns.
+
+205
+00:09:46.180 --> 00:09:49.250
+Here, apart they don't fit in four kilobytes,
+
+206
+00:09:49.180 --> 00:09:51.210
+and sharing, they fit easily.
+
+207
+00:09:51.340 --> 00:09:54.770
+Add an owner tag, or let the linker overlay them.
+
+208
+00:09:54.700 --> 00:09:56.770
+But now the parts are tied.
+
+209
+00:09:56.700 --> 00:09:59.090
+Run two at once, and both break.
+
+210
+00:10:01.000 --> 00:10:04.030
+Speed is the hardest thing to win back,
+
+211
+00:10:04.000 --> 00:10:06.910
+so first find where the time goes.
+
+212
+00:10:07.080 --> 00:10:11.470
+Halving start-up time is pointless if start-up runs once and the main
+
+213
+00:10:11.400 --> 00:10:12.910
+loop runs forever.
+
+214
+00:10:13.080 --> 00:10:15.870
+Use your compiler's profiler if it has one,
+
+215
+00:10:15.800 --> 00:10:17.430
+or build a simple one.
+
+216
+00:10:17.560 --> 00:10:20.910
+But any profiler changes the timing it measures.
+
+217
+00:10:21.000 --> 00:10:23.470
+The closer you watch one piece of code,
+
+218
+00:10:23.400 --> 00:10:25.310
+the more you disturb the rest.
+
+219
+00:10:25.800 --> 00:10:30.230
+The simplest profiler is a spare output pin and an oscilloscope.
+
+220
+00:10:30.360 --> 00:10:33.790
+Set the pin high when a function starts and low when it
+
+221
+00:10:33.840 --> 00:10:34.510
+ends.
+
+222
+00:10:34.680 --> 00:10:37.710
+Here a loop waits for data, reads it,
+
+223
+00:10:37.880 --> 00:10:40.430
+transforms it and writes it to a display,
+
+224
+00:10:40.360 --> 00:10:41.950
+with a pin for each step.
+
+225
+00:10:42.280 --> 00:10:46.190
+The wait shrinks every round, until the data is already there when
+
+226
+00:10:46.080 --> 00:10:47.630
+the display finishes.
+
+227
+00:10:47.720 --> 00:10:51.470
+The loop is falling behind, and the traces show why:
+
+228
+00:10:51.400 --> 00:10:54.270
+the display write takes most of every round.
+
+229
+00:10:54.767 --> 00:10:57.637
+With few interrupts, time it in code.
+
+230
+00:10:57.727 --> 00:11:01.317
+Read the clock, call the function, read the clock again,
+
+231
+00:11:01.247 --> 00:11:03.237
+and add the difference to a total,
+
+232
+00:11:03.167 --> 00:11:04.757
+a thousand times over.
+
+233
+00:11:05.167 --> 00:11:08.357
+With a millisecond clock, one run says ten.
+
+234
+00:11:08.447 --> 00:11:12.357
+A thousand add up to 10,435:
+
+235
+00:11:12.287 --> 00:11:13.957
+10.4 each.
+
+236
+00:11:14.047 --> 00:11:16.517
+The function should last at least ten ticks.
+
+237
+00:11:16.847 --> 00:11:20.797
+To test the profiler, time nothing: you should get zero.
+
+238
+00:11:20.847 --> 00:11:24.677
+Or start the clock once and time whole passes of the loop,
+
+239
+00:11:24.607 --> 00:11:26.677
+to see how quickly it can respond.
+
+240
+00:11:27.167 --> 00:11:30.197
+With lots of interrupts, sample instead.
+
+241
+00:11:30.367 --> 00:11:33.237
+Set a timer at an odd rate that doesn't line up with
+
+242
+00:11:33.167 --> 00:11:35.877
+any other: 1.7 times a second,
+
+243
+00:11:35.847 --> 00:11:38.677
+say, if the others run at ten and fifteen.
+
+244
+00:11:38.847 --> 00:11:42.597
+Each time it fires, save the address the code will return to.
+
+245
+00:11:42.687 --> 00:11:44.557
+That's where the processor was.
+
+246
+00:11:44.687 --> 00:11:47.397
+Then look each address up in the map file,
+
+247
+00:11:47.287 --> 00:11:48.037
+and count.
+
+248
+00:11:48.367 --> 00:11:51.957
+Each function's share of the samples is its share of the time.
+
+249
+00:11:52.047 --> 00:11:55.237
+It costs a little everywhere and a lot nowhere,
+
+250
+00:11:55.167 --> 00:11:56.837
+so it can stay in the code.
+
+251
+00:11:58.733 --> 00:12:02.483
+Take the easy wins first: turn on the optimiser,
+
+252
+00:12:02.373 --> 00:12:04.563
+and keep busy values in registers.
+
+253
+00:12:04.973 --> 00:12:06.403
+Then look at memory.
+
+254
+00:12:06.733 --> 00:12:09.203
+Flash is often slower than the processor.
+
+255
+00:12:09.533 --> 00:12:14.163
+With four wait states, every new instruction costs four idle cycles.
+
+256
+00:12:14.493 --> 00:12:17.523
+A pipeline fetches ahead and hides some of that,
+
+257
+00:12:17.493 --> 00:12:19.843
+until a branch or a call breaks the flow.
+
+258
+00:12:20.253 --> 00:12:23.603
+So copy a function that matters into faster RAM.
+
+259
+00:12:23.933 --> 00:12:26.203
+Many compilers have a keyword for it.
+
+260
+00:12:26.253 --> 00:12:28.003
+Look in the compiler's manual.
+
+261
+00:12:28.500 --> 00:12:31.650
+Match your variables to the size of the processor.
+
+262
+00:12:31.780 --> 00:12:35.530
+On an eight-bit chip, big variables are obviously slow.
+
+263
+00:12:35.860 --> 00:12:39.690
+On a thirty-two-bit chip, small ones can be slow too:
+
+264
+00:12:39.580 --> 00:12:42.890
+the compiler has to stretch or trim them after each step.
+
+265
+00:12:43.380 --> 00:12:45.770
+Stick to one type for most of the work,
+
+266
+00:12:45.780 --> 00:12:48.170
+because every conversion costs time.
+
+267
+00:12:48.500 --> 00:12:51.050
+And be careful with signed and unsigned.
+
+268
+00:12:51.300 --> 00:12:54.170
+Compare minus one with an unsigned one,
+
+269
+00:12:54.100 --> 00:12:56.890
+and minus one turns into four billion,
+
+270
+00:12:56.820 --> 00:12:57.930
+which is bigger.
+
+271
+00:12:58.433 --> 00:13:01.543
+Let's speed up something real: a display driver.
+
+272
+00:13:01.873 --> 00:13:05.063
+Two hundred and forty by three hundred and twenty pixels,
+
+273
+00:13:05.033 --> 00:13:09.143
+sixteen bits each, sent a byte at a time over eight wires.
+
+274
+00:13:09.233 --> 00:13:13.223
+That's 153,600 bytes a screen,
+
+275
+00:13:13.153 --> 00:13:15.783
+and it must be done before the screen redraws,
+
+276
+00:13:15.673 --> 00:13:17.103
+or the picture tears.
+
+277
+00:13:17.233 --> 00:13:20.103
+The driver splits each pixel into two bytes,
+
+278
+00:13:20.033 --> 00:13:23.863
+and sends each through a small function that selects the display chip,
+
+279
+00:13:23.793 --> 00:13:26.263
+writes the byte, and lets the chip go.
+
+280
+00:13:26.767 --> 00:13:30.197
+Selecting and releasing the chip for every byte is silly.
+
+281
+00:13:30.527 --> 00:13:34.277
+The small function has to, because it can't see what's around it.
+
+282
+00:13:34.367 --> 00:13:35.957
+The buffer function can.
+
+283
+00:13:36.207 --> 00:13:40.117
+So it selects once, sends everything, and releases once.
+
+284
+00:13:40.207 --> 00:13:42.437
+That's one link cut from the chain,
+
+285
+00:13:42.367 --> 00:13:44.757
+and no compiler could have done it for you.
+
+286
+00:13:44.847 --> 00:13:47.957
+The price: two copies of the same steps,
+
+287
+00:13:47.887 --> 00:13:49.637
+so leave a note in each.
+
+288
+00:13:49.807 --> 00:13:52.757
+The next link is the module that drives the pins.
+
+289
+00:13:52.847 --> 00:13:54.917
+A macro keeps that boundary.
+
+290
+00:13:54.847 --> 00:13:58.437
+Reaching past it is faster, and costs portability.
+
+291
+00:13:58.933 --> 00:14:01.043
+Now pretend to be the processor.
+
+292
+00:14:01.173 --> 00:14:05.243
+For each pixel, the indexed version fetches the buffer's address,
+
+293
+00:14:05.173 --> 00:14:09.243
+adds the index, reads, masks, saves the index,
+
+294
+00:14:09.173 --> 00:14:11.323
+makes the call, and restores it.
+
+295
+00:14:11.493 --> 00:14:13.963
+Then all that again for the upper byte.
+
+296
+00:14:14.133 --> 00:14:16.523
+Walk a pointer along the buffer instead,
+
+297
+00:14:16.413 --> 00:14:18.483
+and the address is already in hand.
+
+298
+00:14:18.613 --> 00:14:22.283
+In this rough count, sixteen steps become twelve.
+
+299
+00:14:22.173 --> 00:14:24.443
+A good compiler may get there alone.
+
+300
+00:14:24.613 --> 00:14:28.843
+The lesson: write code that makes the fast route easy to see.
+
+301
+00:14:29.333 --> 00:14:32.123
+Next, do less inside the loop.
+
+302
+00:14:32.213 --> 00:14:34.363
+A shift and a mask are cheap,
+
+303
+00:14:34.293 --> 00:14:37.723
+but here they happen seventy-six thousand times a screen.
+
+304
+00:14:38.053 --> 00:14:41.323
+Treat the buffer as plain bytes, and send them in order.
+
+305
+00:14:41.653 --> 00:14:45.323
+That works only if the chip stores each pixel's two halves in
+
+306
+00:14:45.253 --> 00:14:48.803
+the order the display wants, so it's no longer portable.
+
+307
+00:14:48.933 --> 00:14:52.563
+Keep ifs out of the loop: they upset the pipeline.
+
+308
+00:14:52.693 --> 00:14:56.203
+Count down, because comparing with zero is cheaper.
+
+309
+00:14:56.093 --> 00:14:59.243
+And a sixteen-bit length can't count a whole screen,
+
+310
+00:14:59.173 --> 00:15:00.283
+so widen it.
+
+311
+00:15:00.800 --> 00:15:02.310
+Now the loop itself.
+
+312
+00:15:02.480 --> 00:15:06.950
+Say each pass takes about ten instructions to send one byte,
+
+313
+00:15:06.920 --> 00:15:09.030
+and two of those are the loop's own:
+
+314
+00:15:09.000 --> 00:15:11.110
+counting down, and checking for zero.
+
+315
+00:15:11.600 --> 00:15:15.270
+The number of bytes is even, so send two per pass,
+
+316
+00:15:15.160 --> 00:15:16.830
+and check half as often.
+
+317
+00:15:16.960 --> 00:15:18.630
+How much faster is that?
+
+318
+00:15:23.067 --> 00:15:24.497
+About ten percent.
+
+319
+00:15:24.827 --> 00:15:27.377
+Two bytes used to cost twenty instructions.
+
+320
+00:15:27.547 --> 00:15:31.057
+Now they cost eight, plus eight, plus the loop's two,
+
+321
+00:15:30.987 --> 00:15:32.497
+once: eighteen.
+
+322
+00:15:32.827 --> 00:15:35.297
+Half the overhead is gone, not all of it.
+
+323
+00:15:35.707 --> 00:15:39.057
+One trap: the count must now stay in pixels.
+
+324
+00:15:39.307 --> 00:15:42.737
+Double it as before, and the loop sends twice the buffer,
+
+325
+00:15:42.747 --> 00:15:44.417
+reading right past its end.
+
+326
+00:15:44.507 --> 00:15:47.697
+And don't bother trimming the code before or after the loop.
+
+327
+00:15:47.707 --> 00:15:49.057
+That runs once.
+
+328
+00:15:49.067 --> 00:15:52.337
+The loop runs seventy-six thousand times.
+
+329
+00:15:52.833 --> 00:15:54.703
+Why not go all the way?
+
+330
+00:15:54.833 --> 00:16:00.903
+A whole screen with no loop: the same line written out 153,600
+
+331
+00:16:00.833 --> 00:16:01.943
+times.
+
+332
+00:16:01.873 --> 00:16:03.623
+No counting, no checking.
+
+333
+00:16:03.953 --> 00:16:07.223
+It would be faster, and it would fill your flash many times
+
+334
+00:16:07.153 --> 00:16:07.943
+over.
+
+335
+00:16:08.113 --> 00:16:12.103
+Unrolling trades code space for speed, and so does a macro.
+
+336
+00:16:12.353 --> 00:16:14.343
+The trade runs both ways.
+
+337
+00:16:14.433 --> 00:16:15.743
+Short of code space?
+
+338
+00:16:15.793 --> 00:16:19.383
+Roll loops back up, and turn macros back into functions.
+
+339
+00:16:21.267 --> 00:16:24.937
+Here's a puzzle that shows all three resources at once.
+
+340
+00:16:25.107 --> 00:16:27.497
+Reverse the order of the bits in a byte,
+
+341
+00:16:27.427 --> 00:16:29.390
+so the first bit becomes the last,
+
+342
+00:16:29.294 --> 00:16:29.977
+and so on.
+
+343
+00:16:30.467 --> 00:16:33.417
+Try it on 0xB4: one,
+
+344
+00:16:33.347 --> 00:16:37.257
+zero, one, one, zero, one, zero, zero.
+
+345
+00:16:37.187 --> 00:16:39.177
+What do you get, in hex?
+
+346
+00:16:43.633 --> 00:16:47.623
+0x2D: zero, zero, one, zero,
+
+347
+00:16:47.593 --> 00:16:49.063
+one, one, zero, one.
+
+348
+00:16:49.793 --> 00:16:51.943
+The plain way is a loop.
+
+349
+00:16:51.873 --> 00:16:54.263
+Look at each of the eight bits in turn,
+
+350
+00:16:54.153 --> 00:16:57.623
+and if it's set, set the matching bit at the other end.
+
+351
+00:16:57.793 --> 00:17:00.983
+Small and clear, and that's where to start:
+
+352
+00:17:00.913 --> 00:17:02.983
+correct first, fast later.
+
+353
+00:17:03.393 --> 00:17:06.023
+Run a couple of values through it in your head before you
+
+354
+00:17:06.033 --> 00:17:06.823
+trust it.
+
+355
+00:17:07.333 --> 00:17:09.163
+There are faster ways.
+
+356
+00:17:09.253 --> 00:17:13.483
+Swap neighbouring bits, then neighbouring pairs, then the two halves.
+
+357
+00:17:13.813 --> 00:17:17.003
+Three steps, no loop, no second variable,
+
+358
+00:17:16.933 --> 00:17:18.523
+so one register fewer.
+
+359
+00:17:18.773 --> 00:17:22.123
+Or, if you can spare two hundred and fifty-six bytes,
+
+360
+00:17:22.053 --> 00:17:25.963
+use a lookup table: work out the answer for every byte once,
+
+361
+00:17:25.853 --> 00:17:26.763
+and just read it.
+
+362
+00:17:27.253 --> 00:17:31.403
+Many algorithms come like this, large and fast with tables,
+
+363
+00:17:31.333 --> 00:17:33.443
+or small and slow without.
+
+364
+00:17:33.573 --> 00:17:37.003
+Make the table static, or the compiler may rebuild it on the
+
+365
+00:17:36.933 --> 00:17:38.483
+stack at every call.
+
+366
+00:17:38.613 --> 00:17:41.323
+Each answer spends a different resource.
+
+367
+00:17:41.253 --> 00:17:43.723
+The best one uses what you have spare.
+
+368
+00:17:45.633 --> 00:17:47.503
+Think of it as a budget.
+
+369
+00:17:47.633 --> 00:17:51.703
+Code space, RAM and processor time are what you have.
+
+370
+00:17:51.673 --> 00:17:55.703
+Your time is the money you spend to turn one into another,
+
+371
+00:17:55.673 --> 00:17:59.703
+and every shortcut that ties two parts together leaves a trap for
+
+372
+00:17:59.593 --> 00:18:00.903
+the next person.
+
+373
+00:18:01.073 --> 00:18:04.503
+The first ten percent of savings is usually easy.
+
+374
+00:18:04.393 --> 00:18:07.303
+The next ten takes about twice as long.
+
+375
+00:18:07.273 --> 00:18:10.103
+So set a target, and stop there.
+
+376
+00:18:10.273 --> 00:18:14.183
+In medical and safety products, leave a much bigger margin:
+
+377
+00:18:14.153 --> 00:18:17.703
+even a one-line change means a mountain of testing.
+
+378
+00:18:18.200 --> 00:18:21.230
+So before you cut anything, weigh it.
+
+379
+00:18:21.320 --> 00:18:24.550
+The map file tells you where the code space and RAM go.
+
+380
+00:18:24.600 --> 00:18:27.150
+A profiler tells you where the time goes.
+
+381
+00:18:27.560 --> 00:18:32.270
+Then trade on purpose, biggest first, and write down what each change
+
+382
+00:18:32.200 --> 00:18:32.750
+bought.
+
+383
+00:18:33.160 --> 00:18:35.590
+Best of all, don't end up here.
+
+384
+00:18:35.720 --> 00:18:39.950
+Choose parts with room to spare, watch the budget all through development,
+
+385
+00:18:39.880 --> 00:18:41.870
+and keep a margin at the end.
+
+386
+00:18:41.760 --> 00:18:44.350
+You'll need it for the bug that turns up the week before
+
+387
+00:18:44.320 --> 00:18:45.150
+you ship.
+

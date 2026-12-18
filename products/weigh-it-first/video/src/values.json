@@ -1,0 +1,709 @@
+{
+ "flash": {
+  "size": 32768,
+  "text": 31949,
+  "data": 324,
+  "left": 495,
+  "pct": 98.5,
+  "hex_size": "0x8000",
+  "hex_text": "0x7ccd",
+  "ram": 8192,
+  "hex_ram": "0x2000",
+  "used": 32273
+ },
+ "functions": {
+  "Initialize": 124,
+  "main": 180,
+  "signed_division": 524,
+  "order": [
+   "Initialize",
+   "main",
+   "signed_division"
+  ],
+  "ratio": 2.9,
+  "hex": {
+   "Initialize": "0x7c",
+   "main": "0xb4",
+   "signed_division": "0x20c"
+  }
+ },
+ "scorecard": [
+  {
+   "action": "Baseline",
+   "text": 31949,
+   "data": 324,
+   "total": 32273,
+   "hex": "7E11"
+  },
+  {
+   "action": "Test code out",
+   "text": 26629,
+   "data": 324,
+   "total": 26953,
+   "hex": "6949"
+  },
+  {
+   "action": "Own abs()",
+   "text": 29845,
+   "data": 324,
+   "total": 30169,
+   "hex": "75D9"
+  },
+  {
+   "action": "Table built at start-up",
+   "text": 29885,
+   "data": 244,
+   "total": 30129,
+   "hex": "75B1"
+  }
+ ],
+ "macros": {
+  "macro": [
+   0,
+   76,
+   152
+  ],
+  "function": [
+   20,
+   60,
+   96
+  ],
+  "macro -Os": [
+   -40,
+   8,
+   56
+  ],
+  "function -Os": [
+   -40,
+   -20,
+   0
+  ]
+ },
+ "heap": {
+  "steps": [
+   [
+    0,
+    30,
+    30
+   ],
+   [
+    10,
+    20,
+    20
+   ],
+   [
+    15,
+    15,
+    15
+   ],
+   [
+    5,
+    25,
+    15
+   ]
+  ],
+  "pieces": [
+   10,
+   15
+  ],
+  "size": 30,
+  "ten": [
+   0,
+   10
+  ],
+  "five": [
+   10,
+   5
+  ],
+  "free_after": [
+   [
+    0,
+    10
+   ],
+   [
+    15,
+    15
+   ]
+  ],
+  "want": 20,
+  "table": {
+   "allocated": [
+    0,
+    10,
+    15,
+    5
+   ],
+   "free": [
+    30,
+    20,
+    15,
+    25
+   ],
+   "largest": [
+    30,
+    20,
+    15,
+    15
+   ]
+  }
+ },
+ "ram": {
+  "data": 324,
+  "bss": 7036,
+  "stack": 832,
+  "example_used": 520,
+  "example_need": 650,
+  "size": 8192,
+  "used": 7360,
+  "hex_data": "0x144",
+  "hex_bss": "0x1b7c",
+  "canary": "0xDEADC0DE"
+ },
+ "overlay": {
+  "buffers": {
+   "display": 1536,
+   "comms": 1024,
+   "sensor": 1024
+  },
+  "other": 512,
+  "stack": 768,
+  "apart": 4864,
+  "together": 2816,
+  "ram": 4096
+ },
+ "io_lines": {
+  "interval": 50,
+  "read": 4,
+  "transform": 6,
+  "lcd": 46,
+  "waits": [
+   18,
+   12,
+   6,
+   0,
+   0
+  ],
+  "rounds": [
+   {
+    "wait": 18,
+    "read": 4,
+    "transform": 6,
+    "lcd": 46,
+    "start": 0
+   },
+   {
+    "wait": 12,
+    "read": 4,
+    "transform": 6,
+    "lcd": 46,
+    "start": 74
+   },
+   {
+    "wait": 6,
+    "read": 4,
+    "transform": 6,
+    "lcd": 46,
+    "start": 142
+   },
+   {
+    "wait": 0,
+    "read": 4,
+    "transform": 6,
+    "lcd": 46,
+    "start": 204
+   },
+   {
+    "wait": 0,
+    "read": 4,
+    "transform": 6,
+    "lcd": 46,
+    "start": 260
+   }
+  ],
+  "total": 316,
+  "work": 56
+ },
+ "sampling": {
+  "lcd": 620,
+  "wait": 150,
+  "transform": 140,
+  "read": 90
+ },
+ "unroll": {
+  "before": 20,
+  "after": 18,
+  "pct": 10,
+  "per_byte": 10,
+  "overhead": 2,
+  "body": 8
+ },
+ "bits": {
+  "x": "0xB4",
+  "steps": [
+   "0x78",
+   "0xD2",
+   "0x2D"
+  ],
+  "x_bin": "10110100",
+  "y_bin": "00101101",
+  "y": "0x2D",
+  "step_bins": [
+   "01111000",
+   "11010010",
+   "00101101"
+  ],
+  "table_head": [
+   "0x00",
+   "0x80",
+   "0x40",
+   "0xC0"
+  ],
+  "table_tail": [
+   "0x7F",
+   "0xFF"
+  ],
+  "table_b4": "2D",
+  "table": [
+   0,
+   128,
+   64,
+   192,
+   32,
+   160,
+   96,
+   224,
+   16,
+   144,
+   80,
+   208,
+   48,
+   176,
+   112,
+   240,
+   8,
+   136,
+   72,
+   200,
+   40,
+   168,
+   104,
+   232,
+   24,
+   152,
+   88,
+   216,
+   56,
+   184,
+   120,
+   248,
+   4,
+   132,
+   68,
+   196,
+   36,
+   164,
+   100,
+   228,
+   20,
+   148,
+   84,
+   212,
+   52,
+   180,
+   116,
+   244,
+   12,
+   140,
+   76,
+   204,
+   44,
+   172,
+   108,
+   236,
+   28,
+   156,
+   92,
+   220,
+   60,
+   188,
+   124,
+   252,
+   2,
+   130,
+   66,
+   194,
+   34,
+   162,
+   98,
+   226,
+   18,
+   146,
+   82,
+   210,
+   50,
+   178,
+   114,
+   242,
+   10,
+   138,
+   74,
+   202,
+   42,
+   170,
+   106,
+   234,
+   26,
+   154,
+   90,
+   218,
+   58,
+   186,
+   122,
+   250,
+   6,
+   134,
+   70,
+   198,
+   38,
+   166,
+   102,
+   230,
+   22,
+   150,
+   86,
+   214,
+   54,
+   182,
+   118,
+   246,
+   14,
+   142,
+   78,
+   206,
+   46,
+   174,
+   110,
+   238,
+   30,
+   158,
+   94,
+   222,
+   62,
+   190,
+   126,
+   254,
+   1,
+   129,
+   65,
+   193,
+   33,
+   161,
+   97,
+   225,
+   17,
+   145,
+   81,
+   209,
+   49,
+   177,
+   113,
+   241,
+   9,
+   137,
+   73,
+   201,
+   41,
+   169,
+   105,
+   233,
+   25,
+   153,
+   89,
+   217,
+   57,
+   185,
+   121,
+   249,
+   5,
+   133,
+   69,
+   197,
+   37,
+   165,
+   101,
+   229,
+   21,
+   149,
+   85,
+   213,
+   53,
+   181,
+   117,
+   245,
+   13,
+   141,
+   77,
+   205,
+   45,
+   173,
+   109,
+   237,
+   29,
+   157,
+   93,
+   221,
+   61,
+   189,
+   125,
+   253,
+   3,
+   131,
+   67,
+   195,
+   35,
+   163,
+   99,
+   227,
+   19,
+   147,
+   83,
+   211,
+   51,
+   179,
+   115,
+   243,
+   11,
+   139,
+   75,
+   203,
+   43,
+   171,
+   107,
+   235,
+   27,
+   155,
+   91,
+   219,
+   59,
+   187,
+   123,
+   251,
+   7,
+   135,
+   71,
+   199,
+   39,
+   167,
+   103,
+   231,
+   23,
+   151,
+   87,
+   215,
+   55,
+   183,
+   119,
+   247,
+   15,
+   143,
+   79,
+   207,
+   47,
+   175,
+   111,
+   239,
+   31,
+   159,
+   95,
+   223,
+   63,
+   191,
+   127,
+   255
+  ]
+ },
+ "rodata": {
+  "main_str": 54,
+  "aes_str": 53,
+  "aes_buf": 16
+ },
+ "strap": {
+  "word": 4,
+  "a": [
+   8,
+   4,
+   5
+  ],
+  "b": [
+   12,
+   8
+  ],
+  "fill": 3,
+  "loops": 10
+ },
+ "stream": [
+  {
+   "step": "baseline",
+   "code": 31949,
+   "data": 324,
+   "free": 495,
+   "freed": 0
+  },
+  {
+   "step": "test code out",
+   "code": 26629,
+   "data": 324,
+   "free": 5815,
+   "freed": 5320
+  },
+  {
+   "step": "put back",
+   "code": 31949,
+   "data": 324,
+   "free": 495,
+   "freed": 0
+  },
+  {
+   "step": "own abs()",
+   "code": 29845,
+   "data": 324,
+   "free": 2599,
+   "freed": 2104
+  },
+  {
+   "step": "table at start-up",
+   "code": 29885,
+   "data": 244,
+   "free": 2639,
+   "freed": 2144
+  }
+ ],
+ "frames": {
+  "chain": [
+   "main's locals",
+   "main's return address",
+   "parameters main\u2192first",
+   "first's locals",
+   "first's return address",
+   "parameters first\u2192second",
+   "second's locals"
+  ],
+  "tail": [
+   "main's locals",
+   "main's return address",
+   "parameters main\u2192second",
+   "second's locals"
+  ]
+ },
+ "timer": {
+  "one": 10,
+  "total": 10435,
+  "runs": 1000,
+  "each": 10.4
+ },
+ "sampling_face": {
+  "order": [
+   "wait",
+   "read",
+   "transform",
+   "lcd"
+  ],
+  "share": {
+   "wait": 0.15,
+   "read": 0.09,
+   "transform": 0.14,
+   "lcd": 0.62
+  },
+  "counts": {
+   "wait": 150,
+   "read": 91,
+   "transform": 139,
+   "lcd": 620
+  },
+  "n": 1000,
+  "phi": 0.6180339887498949,
+  "odd_hz": 1.7,
+  "others": [
+   10,
+   15
+  ],
+  "ghost_hz": 2,
+  "pct": {
+   "wait": 15,
+   "read": 9,
+   "transform": 14,
+   "lcd": 62
+  }
+ },
+ "sext": {
+  "byte": "11111111",
+  "signed": -1,
+  "unsigned": 4294967295,
+  "steps": 3
+ },
+ "lcd": {
+  "w": 240,
+  "h": 320,
+  "bpp": 16,
+  "px": 76800,
+  "bytes": 153600,
+  "wires": 8,
+  "selects": 307200,
+  "once": 2
+ },
+ "steps": {
+  "index": [
+   "copy pointer from stack",
+   "add index",
+   "read",
+   "AND",
+   "save index",
+   "call",
+   "restore index",
+   "copy pointer from stack",
+   "add index",
+   "read",
+   "shift",
+   "AND",
+   "save index",
+   "call",
+   "restore index",
+   "increment index"
+  ],
+  "pointer": [
+   "read",
+   "AND",
+   "save pointer",
+   "call",
+   "restore pointer",
+   "read",
+   "shift",
+   "AND",
+   "save pointer",
+   "call",
+   "restore pointer",
+   "increment pointer"
+  ]
+ },
+ "unrolled_all": {
+  "lines": 153600,
+  "min_bytes_per_line": 2,
+  "min_bytes": 307200,
+  "flashes": 9.4
+ },
+ "legs": {
+  "hours": [
+   1,
+   2,
+   4,
+   8
+  ],
+  "saving": [
+   10,
+   20,
+   30,
+   40
+  ],
+  "target_leg": 2
+ }
+}

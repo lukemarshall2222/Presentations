@@ -1,0 +1,16 @@
+import React from 'react';
+import {C} from '../kit';
+import * as s0 from './s0';
+import * as s1a from './s1a';
+import * as s1b from './s1b';
+import * as s2a from './s2a';
+import * as s2b from './s2b';
+import * as s3 from './s3';
+import * as s4a from './s4a';
+import * as s4b from './s4b';
+import * as s56 from './s56';
+const mods: Record<string, any>[] = [s0, s1a, s1b, s2a, s2b, s3, s4a, s4b, s56];
+const pick = (m: Record<string, any>) => Object.fromEntries(Object.entries(m).filter(([k]) => /^S\d{4}$/.test(k)));
+const wrap = (Comp: React.FC): React.FC => () => React.createElement('div', {style: {position: 'absolute', inset: 0, color: C.text}}, React.createElement(Comp));
+const all = Object.assign({}, ...mods.map(pick)) as Record<string, React.FC>;
+export const SCENE_MAP: Record<string, React.FC> = Object.fromEntries(Object.entries(all).map(([k, v]) => [k, wrap(v)]));

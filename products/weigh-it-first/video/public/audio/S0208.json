@@ -1,0 +1,451 @@
+{
+ "id": "S0208",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "0e2dc451a1e75995",
+ "duration": 31.04,
+ "cues": {
+  "t0": 0,
+  "first": 9.28,
+  "tall": 14.64,
+  "tail": 20,
+  "drop": 25.16,
+  "name": 29.52
+ },
+ "gaps": [],
+ "text": "Every call needs room on the stack: a return address, the parameters, and any locals that don't fit in registers. Registers are few, so when one function calls another, the first one's values make way, onto the stack. A long chain of calls makes a tall stack, and a flatter design keeps it short. One exception: if a function calls the next as the very last thing it does, the compiler can drop its frame, and the second returns straight to main. That's a tail call.",
+ "script": "Every call needs room on the stack: a return address, the parameters, and any locals that don't fit in registers. Registers are few, so when one function calls another, the first one's values make way, onto the stack. A long chain of calls makes a tall stack, and a flatter design keeps it short. One exception: if a function calls the next as the very last thing it does, the compiler can drop its frame, and the second returns straight to main. That's a tail call.",
+ "words": [
+  {
+   "w": "Every",
+   "s": 0,
+   "e": 0.32
+  },
+  {
+   "w": "call",
+   "s": 0.4,
+   "e": 0.64
+  },
+  {
+   "w": "needs",
+   "s": 0.72,
+   "e": 0.96
+  },
+  {
+   "w": "room",
+   "s": 1.04,
+   "e": 1.28
+  },
+  {
+   "w": "on",
+   "s": 1.32,
+   "e": 1.36
+  },
+  {
+   "w": "the",
+   "s": 1.44,
+   "e": 1.52
+  },
+  {
+   "w": "stack:",
+   "s": 1.6,
+   "e": 2.4
+  },
+  {
+   "w": "a",
+   "s": 2.48,
+   "e": 2.52
+  },
+  {
+   "w": "return",
+   "s": 2.56,
+   "e": 2.88
+  },
+  {
+   "w": "address,",
+   "s": 3.12,
+   "e": 3.6
+  },
+  {
+   "w": "the",
+   "s": 3.64,
+   "e": 3.68
+  },
+  {
+   "w": "parameters,",
+   "s": 3.76,
+   "e": 4.64
+  },
+  {
+   "w": "and",
+   "s": 4.76,
+   "e": 4.88
+  },
+  {
+   "w": "any",
+   "s": 4.96,
+   "e": 5.12
+  },
+  {
+   "w": "locals",
+   "s": 5.2,
+   "e": 5.6
+  },
+  {
+   "w": "that",
+   "s": 5.68,
+   "e": 5.76
+  },
+  {
+   "w": "don't",
+   "s": 5.84,
+   "e": 6
+  },
+  {
+   "w": "fit",
+   "s": 6.08,
+   "e": 6.16
+  },
+  {
+   "w": "in",
+   "s": 6.24,
+   "e": 6.32
+  },
+  {
+   "w": "registers.",
+   "s": 6.4,
+   "e": 7.24
+  },
+  {
+   "w": "Registers",
+   "s": 7.52,
+   "e": 8.08
+  },
+  {
+   "w": "are",
+   "s": 8.16,
+   "e": 8.24
+  },
+  {
+   "w": "few,",
+   "s": 8.32,
+   "e": 8.96
+  },
+  {
+   "w": "so",
+   "s": 9.08,
+   "e": 9.2
+  },
+  {
+   "w": "when",
+   "s": 9.28,
+   "e": 9.52
+  },
+  {
+   "w": "one",
+   "s": 9.6,
+   "e": 9.68
+  },
+  {
+   "w": "function",
+   "s": 9.76,
+   "e": 10.08
+  },
+  {
+   "w": "calls",
+   "s": 10.16,
+   "e": 10.4
+  },
+  {
+   "w": "another,",
+   "s": 10.48,
+   "e": 11.2
+  },
+  {
+   "w": "the",
+   "s": 11.28,
+   "e": 11.36
+  },
+  {
+   "w": "first",
+   "s": 11.44,
+   "e": 11.68
+  },
+  {
+   "w": "one's",
+   "s": 11.76,
+   "e": 11.92
+  },
+  {
+   "w": "values",
+   "s": 12,
+   "e": 12.4
+  },
+  {
+   "w": "make",
+   "s": 12.52,
+   "e": 12.64
+  },
+  {
+   "w": "way,",
+   "s": 12.72,
+   "e": 13.2
+  },
+  {
+   "w": "onto",
+   "s": 13.28,
+   "e": 13.44
+  },
+  {
+   "w": "the",
+   "s": 13.52,
+   "e": 13.56
+  },
+  {
+   "w": "stack.",
+   "s": 13.6,
+   "e": 14.08
+  },
+  {
+   "w": "A",
+   "s": 14.64,
+   "e": 14.72
+  },
+  {
+   "w": "long",
+   "s": 14.8,
+   "e": 15.04
+  },
+  {
+   "w": "chain",
+   "s": 15.12,
+   "e": 15.36
+  },
+  {
+   "w": "of",
+   "s": 15.4,
+   "e": 15.44
+  },
+  {
+   "w": "calls",
+   "s": 15.6,
+   "e": 16
+  },
+  {
+   "w": "makes",
+   "s": 16.12,
+   "e": 16.24
+  },
+  {
+   "w": "a",
+   "s": 16.28,
+   "e": 16.32
+  },
+  {
+   "w": "tall",
+   "s": 16.4,
+   "e": 16.72
+  },
+  {
+   "w": "stack,",
+   "s": 16.8,
+   "e": 17.44
+  },
+  {
+   "w": "and",
+   "s": 17.48,
+   "e": 17.52
+  },
+  {
+   "w": "a",
+   "s": 17.6,
+   "e": 17.64
+  },
+  {
+   "w": "flatter",
+   "s": 17.68,
+   "e": 18
+  },
+  {
+   "w": "design",
+   "s": 18.24,
+   "e": 18.48
+  },
+  {
+   "w": "keeps",
+   "s": 18.56,
+   "e": 18.72
+  },
+  {
+   "w": "it",
+   "s": 18.8,
+   "e": 18.88
+  },
+  {
+   "w": "short.",
+   "s": 18.96,
+   "e": 19.36
+  },
+  {
+   "w": "One",
+   "s": 20,
+   "e": 20.08
+  },
+  {
+   "w": "exception:",
+   "s": 20.16,
+   "e": 21.28
+  },
+  {
+   "w": "if",
+   "s": 21.36,
+   "e": 21.44
+  },
+  {
+   "w": "a",
+   "s": 21.48,
+   "e": 21.52
+  },
+  {
+   "w": "function",
+   "s": 21.6,
+   "e": 22
+  },
+  {
+   "w": "calls",
+   "s": 22.08,
+   "e": 22.32
+  },
+  {
+   "w": "the",
+   "s": 22.4,
+   "e": 22.48
+  },
+  {
+   "w": "next",
+   "s": 22.56,
+   "e": 22.96
+  },
+  {
+   "w": "as",
+   "s": 23.04,
+   "e": 23.12
+  },
+  {
+   "w": "the",
+   "s": 23.16,
+   "e": 23.2
+  },
+  {
+   "w": "very",
+   "s": 23.28,
+   "e": 23.52
+  },
+  {
+   "w": "last",
+   "s": 23.6,
+   "e": 23.92
+  },
+  {
+   "w": "thing",
+   "s": 24,
+   "e": 24.08
+  },
+  {
+   "w": "it",
+   "s": 24.16,
+   "e": 24.32
+  },
+  {
+   "w": "does,",
+   "s": 24.52,
+   "e": 25.12
+  },
+  {
+   "w": "the",
+   "s": 25.16,
+   "e": 25.2
+  },
+  {
+   "w": "compiler",
+   "s": 25.28,
+   "e": 25.76
+  },
+  {
+   "w": "can",
+   "s": 25.84,
+   "e": 25.92
+  },
+  {
+   "w": "drop",
+   "s": 26,
+   "e": 26.24
+  },
+  {
+   "w": "its",
+   "s": 26.32,
+   "e": 26.4
+  },
+  {
+   "w": "frame,",
+   "s": 26.48,
+   "e": 27.04
+  },
+  {
+   "w": "and",
+   "s": 27.08,
+   "e": 27.12
+  },
+  {
+   "w": "the",
+   "s": 27.16,
+   "e": 27.2
+  },
+  {
+   "w": "second",
+   "s": 27.28,
+   "e": 27.6
+  },
+  {
+   "w": "returns",
+   "s": 27.68,
+   "e": 28.08
+  },
+  {
+   "w": "straight",
+   "s": 28.24,
+   "e": 28.4
+  },
+  {
+   "w": "to",
+   "s": 28.44,
+   "e": 28.48
+  },
+  {
+   "w": "main.",
+   "s": 28.56,
+   "e": 28.96
+  },
+  {
+   "w": "That's",
+   "s": 29.52,
+   "e": 29.84
+  },
+  {
+   "w": "a",
+   "s": 29.92,
+   "e": 30
+  },
+  {
+   "w": "tail",
+   "s": 30.08,
+   "e": 30.4
+  },
+  {
+   "w": "call.",
+   "s": 30.48,
+   "e": 31.04
+  }
+ ]
+}
