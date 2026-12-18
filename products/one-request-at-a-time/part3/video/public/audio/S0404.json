@@ -1,0 +1,398 @@
+{
+ "id": "S0404",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "2b8bcd015a8f6844",
+ "duration": 27.04,
+ "cues": {
+  "so": 0,
+  "recv": 4.4,
+  "match": 5.44,
+  "ok": 6.96,
+  "err": 10.32,
+  "brk": 14.6,
+  "ends": 17.76,
+  "empty": 22.48
+ },
+ "gaps": [],
+ "text": "So the worker has to take a closed channel as the signal to stop. Receive, and match on the result. Ok, with a job: print, and run it. An error: print that this worker is disconnected and shutting down, and break out of the loop. Then the closure returns, the thread ends, and join can return too. Receiving only gives that error once the queue is empty. Jobs already waiting are still handed out first.",
+ "script": "So the worker has to take a closed channel as the signal to stop. Receive, and match on the result. Ok, with a job: print, and run it. An error: print that this worker is disconnected and shutting down, and break out of the loop. Then the closure returns, the thread ends, and join can return too. Receiving only gives that error once the queue is empty. Jobs already waiting are still handed out first.",
+ "words": [
+  {
+   "w": "So",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "the",
+   "s": 0.4,
+   "e": 0.48
+  },
+  {
+   "w": "worker",
+   "s": 0.56,
+   "e": 0.88
+  },
+  {
+   "w": "has",
+   "s": 0.96,
+   "e": 1.04
+  },
+  {
+   "w": "to",
+   "s": 1.12,
+   "e": 1.2
+  },
+  {
+   "w": "take",
+   "s": 1.28,
+   "e": 1.36
+  },
+  {
+   "w": "a",
+   "s": 1.44,
+   "e": 1.52
+  },
+  {
+   "w": "closed",
+   "s": 1.6,
+   "e": 2
+  },
+  {
+   "w": "channel",
+   "s": 2.16,
+   "e": 2.56
+  },
+  {
+   "w": "as",
+   "s": 2.64,
+   "e": 2.8
+  },
+  {
+   "w": "the",
+   "s": 2.84,
+   "e": 2.88
+  },
+  {
+   "w": "signal",
+   "s": 2.96,
+   "e": 3.28
+  },
+  {
+   "w": "to",
+   "s": 3.36,
+   "e": 3.44
+  },
+  {
+   "w": "stop.",
+   "s": 3.52,
+   "e": 3.92
+  },
+  {
+   "w": "Receive,",
+   "s": 4.4,
+   "e": 4.96
+  },
+  {
+   "w": "and",
+   "s": 5.2,
+   "e": 5.36
+  },
+  {
+   "w": "match",
+   "s": 5.44,
+   "e": 5.68
+  },
+  {
+   "w": "on",
+   "s": 5.72,
+   "e": 5.76
+  },
+  {
+   "w": "the",
+   "s": 5.84,
+   "e": 5.88
+  },
+  {
+   "w": "result.",
+   "s": 5.92,
+   "e": 6.68
+  },
+  {
+   "w": "Ok,",
+   "s": 6.96,
+   "e": 7.44
+  },
+  {
+   "w": "with",
+   "s": 7.6,
+   "e": 7.68
+  },
+  {
+   "w": "a",
+   "s": 7.76,
+   "e": 7.84
+  },
+  {
+   "w": "job:",
+   "s": 7.92,
+   "e": 8.64
+  },
+  {
+   "w": "print,",
+   "s": 8.84,
+   "e": 9.2
+  },
+  {
+   "w": "and",
+   "s": 9.28,
+   "e": 9.36
+  },
+  {
+   "w": "run",
+   "s": 9.44,
+   "e": 9.6
+  },
+  {
+   "w": "it.",
+   "s": 9.68,
+   "e": 10.08
+  },
+  {
+   "w": "An",
+   "s": 10.32,
+   "e": 10.4
+  },
+  {
+   "w": "error:",
+   "s": 10.48,
+   "e": 11.28
+  },
+  {
+   "w": "print",
+   "s": 11.4,
+   "e": 11.52
+  },
+  {
+   "w": "that",
+   "s": 11.6,
+   "e": 11.68
+  },
+  {
+   "w": "this",
+   "s": 11.76,
+   "e": 11.84
+  },
+  {
+   "w": "worker",
+   "s": 11.92,
+   "e": 12.24
+  },
+  {
+   "w": "is",
+   "s": 12.32,
+   "e": 12.4
+  },
+  {
+   "w": "disconnected",
+   "s": 12.52,
+   "e": 13.12
+  },
+  {
+   "w": "and",
+   "s": 13.2,
+   "e": 13.28
+  },
+  {
+   "w": "shutting",
+   "s": 13.36,
+   "e": 13.68
+  },
+  {
+   "w": "down,",
+   "s": 13.76,
+   "e": 14.24
+  },
+  {
+   "w": "and",
+   "s": 14.36,
+   "e": 14.48
+  },
+  {
+   "w": "break",
+   "s": 14.6,
+   "e": 14.72
+  },
+  {
+   "w": "out",
+   "s": 14.8,
+   "e": 14.88
+  },
+  {
+   "w": "of",
+   "s": 14.96,
+   "e": 15.04
+  },
+  {
+   "w": "the",
+   "s": 15.08,
+   "e": 15.12
+  },
+  {
+   "w": "loop.",
+   "s": 15.2,
+   "e": 15.76
+  },
+  {
+   "w": "Then",
+   "s": 16.08,
+   "e": 16.24
+  },
+  {
+   "w": "the",
+   "s": 16.32,
+   "e": 16.4
+  },
+  {
+   "w": "closure",
+   "s": 16.6,
+   "e": 16.8
+  },
+  {
+   "w": "returns,",
+   "s": 17.12,
+   "e": 17.68
+  },
+  {
+   "w": "the",
+   "s": 17.76,
+   "e": 17.84
+  },
+  {
+   "w": "thread",
+   "s": 17.96,
+   "e": 18.08
+  },
+  {
+   "w": "ends,",
+   "s": 18.24,
+   "e": 18.8
+  },
+  {
+   "w": "and",
+   "s": 18.88,
+   "e": 18.96
+  },
+  {
+   "w": "join",
+   "s": 19.04,
+   "e": 19.36
+  },
+  {
+   "w": "can",
+   "s": 19.44,
+   "e": 19.52
+  },
+  {
+   "w": "return",
+   "s": 19.72,
+   "e": 19.92
+  },
+  {
+   "w": "too.",
+   "s": 20,
+   "e": 20.8
+  },
+  {
+   "w": "Receiving",
+   "s": 20.88,
+   "e": 21.36
+  },
+  {
+   "w": "only",
+   "s": 21.44,
+   "e": 21.68
+  },
+  {
+   "w": "gives",
+   "s": 21.733,
+   "e": 21.84
+  },
+  {
+   "w": "that",
+   "s": 21.92,
+   "e": 22.08
+  },
+  {
+   "w": "error",
+   "s": 22.16,
+   "e": 22.4
+  },
+  {
+   "w": "once",
+   "s": 22.48,
+   "e": 22.64
+  },
+  {
+   "w": "the",
+   "s": 22.72,
+   "e": 22.8
+  },
+  {
+   "w": "queue",
+   "s": 22.88,
+   "e": 23.04
+  },
+  {
+   "w": "is",
+   "s": 23.12,
+   "e": 23.2
+  },
+  {
+   "w": "empty.",
+   "s": 23.4,
+   "e": 24.08
+  },
+  {
+   "w": "Jobs",
+   "s": 24.16,
+   "e": 24.4
+  },
+  {
+   "w": "already",
+   "s": 24.48,
+   "e": 24.8
+  },
+  {
+   "w": "waiting",
+   "s": 25.04,
+   "e": 25.28
+  },
+  {
+   "w": "are",
+   "s": 25.36,
+   "e": 25.52
+  },
+  {
+   "w": "still",
+   "s": 25.64,
+   "e": 25.76
+  },
+  {
+   "w": "handed",
+   "s": 25.84,
+   "e": 26.08
+  },
+  {
+   "w": "out",
+   "s": 26.16,
+   "e": 26.32
+  },
+  {
+   "w": "first.",
+   "s": 26.4,
+   "e": 27.04
+  }
+ ]
+}

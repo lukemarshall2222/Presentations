@@ -1,0 +1,450 @@
+{
+ "id": "S0401",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "9a25a91164425051",
+ "duration": 31.44,
+ "cues": {
+  "check": 0,
+  "err": 1.6,
+  "lib": 6.56,
+  "web": 9.76,
+  "file": 11.84,
+  "simple": 18.08,
+  "use": 20.64,
+  "crate": 24.24,
+  "both": 27.08,
+  "any": 29.12
+ },
+ "gaps": [],
+ "text": "Run cargo check. Error: cannot find type Thread Pool in this scope. Fair enough. The pool goes in a library, since a pool of threads has nothing to do with web pages. That's a new file, src slash lib dot rs, with the simplest definition there is: a public struct with no fields. Main brings it in with use, hello, Thread Pool. Hello is the crate's name. Now the crate has a library and a program, and any other program could use the pool too.",
+ "script": "Run cargo check. Error: cannot find type Thread Pool in this scope. Fair enough. The pool goes in a library, since a pool of threads has nothing to do with web pages. That's a new file, src slash lib dot rs, with the simplest definition there is: a public struct with no fields. Main brings it in with use, hello, Thread Pool. Hello is the crate's name. Now the crate has a library and a program, and any other program could use the pool too.",
+ "words": [
+  {
+   "w": "Run",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "cargo",
+   "s": 0.32,
+   "e": 0.72
+  },
+  {
+   "w": "check.",
+   "s": 0.8,
+   "e": 1.36
+  },
+  {
+   "w": "Error:",
+   "s": 1.6,
+   "e": 2.4
+  },
+  {
+   "w": "cannot",
+   "s": 2.56,
+   "e": 2.72
+  },
+  {
+   "w": "find",
+   "s": 2.8,
+   "e": 3.04
+  },
+  {
+   "w": "type",
+   "s": 3.12,
+   "e": 3.36
+  },
+  {
+   "w": "Thread",
+   "s": 3.44,
+   "e": 3.76
+  },
+  {
+   "w": "Pool",
+   "s": 3.84,
+   "e": 4.08
+  },
+  {
+   "w": "in",
+   "s": 4.16,
+   "e": 4.24
+  },
+  {
+   "w": "this",
+   "s": 4.32,
+   "e": 4.4
+  },
+  {
+   "w": "scope.",
+   "s": 4.48,
+   "e": 4.96
+  },
+  {
+   "w": "Fair",
+   "s": 5.44,
+   "e": 5.6
+  },
+  {
+   "w": "enough.",
+   "s": 5.68,
+   "e": 6.08
+  },
+  {
+   "w": "The",
+   "s": 6.56,
+   "e": 6.6
+  },
+  {
+   "w": "pool",
+   "s": 6.64,
+   "e": 6.88
+  },
+  {
+   "w": "goes",
+   "s": 6.96,
+   "e": 7.12
+  },
+  {
+   "w": "in",
+   "s": 7.2,
+   "e": 7.28
+  },
+  {
+   "w": "a",
+   "s": 7.32,
+   "e": 7.36
+  },
+  {
+   "w": "library,",
+   "s": 7.44,
+   "e": 8.24
+  },
+  {
+   "w": "since",
+   "s": 8.36,
+   "e": 8.48
+  },
+  {
+   "w": "a",
+   "s": 8.533,
+   "e": 8.587
+  },
+  {
+   "w": "pool",
+   "s": 8.64,
+   "e": 8.8
+  },
+  {
+   "w": "of",
+   "s": 8.84,
+   "e": 8.88
+  },
+  {
+   "w": "threads",
+   "s": 9.04,
+   "e": 9.44
+  },
+  {
+   "w": "has",
+   "s": 9.56,
+   "e": 9.68
+  },
+  {
+   "w": "nothing",
+   "s": 9.76,
+   "e": 10
+  },
+  {
+   "w": "to",
+   "s": 10.08,
+   "e": 10.16
+  },
+  {
+   "w": "do",
+   "s": 10.24,
+   "e": 10.32
+  },
+  {
+   "w": "with",
+   "s": 10.4,
+   "e": 10.48
+  },
+  {
+   "w": "web",
+   "s": 10.56,
+   "e": 10.8
+  },
+  {
+   "w": "pages.",
+   "s": 11.04,
+   "e": 11.56
+  },
+  {
+   "w": "That's",
+   "s": 11.84,
+   "e": 12.04
+  },
+  {
+   "w": "a",
+   "s": 12.08,
+   "e": 12.12
+  },
+  {
+   "w": "new",
+   "s": 12.16,
+   "e": 12.32
+  },
+  {
+   "w": "file,",
+   "s": 12.4,
+   "e": 13.04
+  },
+  {
+   "w": "src",
+   "s": 13.12,
+   "e": 13.52
+  },
+  {
+   "w": "slash",
+   "s": 13.68,
+   "e": 14.16
+  },
+  {
+   "w": "lib",
+   "s": 14.32,
+   "e": 14.64
+  },
+  {
+   "w": "dot",
+   "s": 14.72,
+   "e": 14.88
+  },
+  {
+   "w": "rs,",
+   "s": 15.04,
+   "e": 15.72
+  },
+  {
+   "w": "with",
+   "s": 15.92,
+   "e": 16
+  },
+  {
+   "w": "the",
+   "s": 16.08,
+   "e": 16.16
+  },
+  {
+   "w": "simplest",
+   "s": 16.32,
+   "e": 16.56
+  },
+  {
+   "w": "definition",
+   "s": 16.84,
+   "e": 17.12
+  },
+  {
+   "w": "there",
+   "s": 17.2,
+   "e": 17.28
+  },
+  {
+   "w": "is:",
+   "s": 17.36,
+   "e": 18
+  },
+  {
+   "w": "a",
+   "s": 18.08,
+   "e": 18.16
+  },
+  {
+   "w": "public",
+   "s": 18.32,
+   "e": 18.48
+  },
+  {
+   "w": "struct",
+   "s": 18.56,
+   "e": 18.96
+  },
+  {
+   "w": "with",
+   "s": 19.04,
+   "e": 19.2
+  },
+  {
+   "w": "no",
+   "s": 19.28,
+   "e": 19.44
+  },
+  {
+   "w": "fields.",
+   "s": 19.52,
+   "e": 20.32
+  },
+  {
+   "w": "Main",
+   "s": 20.64,
+   "e": 20.96
+  },
+  {
+   "w": "brings",
+   "s": 21.04,
+   "e": 21.2
+  },
+  {
+   "w": "it",
+   "s": 21.28,
+   "e": 21.36
+  },
+  {
+   "w": "in",
+   "s": 21.44,
+   "e": 21.52
+  },
+  {
+   "w": "with",
+   "s": 21.6,
+   "e": 21.68
+  },
+  {
+   "w": "use,",
+   "s": 21.84,
+   "e": 22.48
+  },
+  {
+   "w": "hello,",
+   "s": 22.68,
+   "e": 23.12
+  },
+  {
+   "w": "Thread",
+   "s": 23.24,
+   "e": 23.36
+  },
+  {
+   "w": "Pool.",
+   "s": 23.44,
+   "e": 23.76
+  },
+  {
+   "w": "Hello",
+   "s": 24.24,
+   "e": 24.64
+  },
+  {
+   "w": "is",
+   "s": 24.72,
+   "e": 24.88
+  },
+  {
+   "w": "the",
+   "s": 24.92,
+   "e": 24.96
+  },
+  {
+   "w": "crate's",
+   "s": 25.04,
+   "e": 25.36
+  },
+  {
+   "w": "name.",
+   "s": 25.44,
+   "e": 26.04
+  },
+  {
+   "w": "Now",
+   "s": 26.32,
+   "e": 26.48
+  },
+  {
+   "w": "the",
+   "s": 26.52,
+   "e": 26.56
+  },
+  {
+   "w": "crate",
+   "s": 26.64,
+   "e": 26.88
+  },
+  {
+   "w": "has",
+   "s": 26.96,
+   "e": 27.04
+  },
+  {
+   "w": "a",
+   "s": 27.08,
+   "e": 27.12
+  },
+  {
+   "w": "library",
+   "s": 27.2,
+   "e": 27.76
+  },
+  {
+   "w": "and",
+   "s": 27.84,
+   "e": 27.92
+  },
+  {
+   "w": "a",
+   "s": 28,
+   "e": 28.08
+  },
+  {
+   "w": "program,",
+   "s": 28.32,
+   "e": 28.88
+  },
+  {
+   "w": "and",
+   "s": 28.96,
+   "e": 29.04
+  },
+  {
+   "w": "any",
+   "s": 29.12,
+   "e": 29.28
+  },
+  {
+   "w": "other",
+   "s": 29.4,
+   "e": 29.52
+  },
+  {
+   "w": "program",
+   "s": 29.76,
+   "e": 30
+  },
+  {
+   "w": "could",
+   "s": 30.08,
+   "e": 30.16
+  },
+  {
+   "w": "use",
+   "s": 30.24,
+   "e": 30.4
+  },
+  {
+   "w": "the",
+   "s": 30.48,
+   "e": 30.56
+  },
+  {
+   "w": "pool",
+   "s": 30.68,
+   "e": 30.8
+  },
+  {
+   "w": "too.",
+   "s": 30.88,
+   "e": 31.44
+  }
+ ]
+}

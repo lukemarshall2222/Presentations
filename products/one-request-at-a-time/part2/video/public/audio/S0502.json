@@ -1,0 +1,532 @@
+{
+ "id": "S0502",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "be3cd8d31f73c85b",
+ "duration": 34.08,
+ "cues": {
+  "next": 0,
+  "jh": 3.24,
+  "wait": 6.16,
+  "none": 8.32,
+  "unit": 10.6,
+  "vec": 13.68,
+  "room": 16.36,
+  "snag": 20.24,
+  "now": 21.84,
+  "starts": 24.32,
+  "empty": 26.96,
+  "build": 30.32
+ },
+ "gaps": [],
+ "text": "Next, the threads. Thread spawn returns a join handle: a handle you can use later to wait for the thread to finish. Our closures return nothing, so it's a join handle of the unit type. The pool will keep a vector of them, and Vec with capacity makes room for all of them at once, since we know how many there'll be. But there's a snag. Spawn wants the thread's code right now, as the thread starts. We want threads that start empty, and wait for code that comes later. The standard library has nothing for that, so we'll build it.",
+ "script": "Next, the threads. Thread spawn returns a join handle: a handle you can use later to wait for the thread to finish. Our closures return nothing, so it's a join handle of the unit type. The pool will keep a vector of them, and Vec with capacity makes room for all of them at once, since we know how many there'll be. But there's a snag. Spawn wants the thread's code right now, as the thread starts. We want threads that start empty, and wait for code that comes later. The standard library has nothing for that, so we'll build it.",
+ "words": [
+  {
+   "w": "Next,",
+   "s": 0,
+   "e": 0.72
+  },
+  {
+   "w": "the",
+   "s": 0.8,
+   "e": 0.88
+  },
+  {
+   "w": "threads.",
+   "s": 0.96,
+   "e": 1.52
+  },
+  {
+   "w": "Thread",
+   "s": 2.08,
+   "e": 2.32
+  },
+  {
+   "w": "spawn",
+   "s": 2.4,
+   "e": 2.8
+  },
+  {
+   "w": "returns",
+   "s": 3,
+   "e": 3.2
+  },
+  {
+   "w": "a",
+   "s": 3.24,
+   "e": 3.28
+  },
+  {
+   "w": "join",
+   "s": 3.44,
+   "e": 3.68
+  },
+  {
+   "w": "handle:",
+   "s": 3.76,
+   "e": 4.64
+  },
+  {
+   "w": "a",
+   "s": 4.68,
+   "e": 4.72
+  },
+  {
+   "w": "handle",
+   "s": 4.88,
+   "e": 5.04
+  },
+  {
+   "w": "you",
+   "s": 5.12,
+   "e": 5.2
+  },
+  {
+   "w": "can",
+   "s": 5.28,
+   "e": 5.36
+  },
+  {
+   "w": "use",
+   "s": 5.44,
+   "e": 5.6
+  },
+  {
+   "w": "later",
+   "s": 5.68,
+   "e": 6.08
+  },
+  {
+   "w": "to",
+   "s": 6.16,
+   "e": 6.24
+  },
+  {
+   "w": "wait",
+   "s": 6.32,
+   "e": 6.48
+  },
+  {
+   "w": "for",
+   "s": 6.56,
+   "e": 6.64
+  },
+  {
+   "w": "the",
+   "s": 6.68,
+   "e": 6.72
+  },
+  {
+   "w": "thread",
+   "s": 6.8,
+   "e": 7.04
+  },
+  {
+   "w": "to",
+   "s": 7.12,
+   "e": 7.2
+  },
+  {
+   "w": "finish.",
+   "s": 7.28,
+   "e": 8
+  },
+  {
+   "w": "Our",
+   "s": 8.32,
+   "e": 8.48
+  },
+  {
+   "w": "closures",
+   "s": 8.56,
+   "e": 9.04
+  },
+  {
+   "w": "return",
+   "s": 9.24,
+   "e": 9.44
+  },
+  {
+   "w": "nothing,",
+   "s": 9.52,
+   "e": 10.16
+  },
+  {
+   "w": "so",
+   "s": 10.28,
+   "e": 10.4
+  },
+  {
+   "w": "it's",
+   "s": 10.44,
+   "e": 10.56
+  },
+  {
+   "w": "a",
+   "s": 10.6,
+   "e": 10.64
+  },
+  {
+   "w": "join",
+   "s": 10.72,
+   "e": 10.96
+  },
+  {
+   "w": "handle",
+   "s": 11.04,
+   "e": 11.36
+  },
+  {
+   "w": "of",
+   "s": 11.4,
+   "e": 11.44
+  },
+  {
+   "w": "the",
+   "s": 11.52,
+   "e": 11.6
+  },
+  {
+   "w": "unit",
+   "s": 11.68,
+   "e": 11.92
+  },
+  {
+   "w": "type.",
+   "s": 12,
+   "e": 12.32
+  },
+  {
+   "w": "The",
+   "s": 12.88,
+   "e": 12.96
+  },
+  {
+   "w": "pool",
+   "s": 13.04,
+   "e": 13.28
+  },
+  {
+   "w": "will",
+   "s": 13.36,
+   "e": 13.44
+  },
+  {
+   "w": "keep",
+   "s": 13.52,
+   "e": 13.6
+  },
+  {
+   "w": "a",
+   "s": 13.68,
+   "e": 13.76
+  },
+  {
+   "w": "vector",
+   "s": 13.84,
+   "e": 14.16
+  },
+  {
+   "w": "of",
+   "s": 14.24,
+   "e": 14.32
+  },
+  {
+   "w": "them,",
+   "s": 14.44,
+   "e": 14.8
+  },
+  {
+   "w": "and",
+   "s": 14.92,
+   "e": 15.04
+  },
+  {
+   "w": "Vec",
+   "s": 15.12,
+   "e": 15.36
+  },
+  {
+   "w": "with",
+   "s": 15.44,
+   "e": 15.52
+  },
+  {
+   "w": "capacity",
+   "s": 15.6,
+   "e": 16.24
+  },
+  {
+   "w": "makes",
+   "s": 16.36,
+   "e": 16.48
+  },
+  {
+   "w": "room",
+   "s": 16.56,
+   "e": 16.72
+  },
+  {
+   "w": "for",
+   "s": 16.8,
+   "e": 16.96
+  },
+  {
+   "w": "all",
+   "s": 17.04,
+   "e": 17.12
+  },
+  {
+   "w": "of",
+   "s": 17.2,
+   "e": 17.28
+  },
+  {
+   "w": "them",
+   "s": 17.32,
+   "e": 17.36
+  },
+  {
+   "w": "at",
+   "s": 17.44,
+   "e": 17.52
+  },
+  {
+   "w": "once,",
+   "s": 17.6,
+   "e": 18.16
+  },
+  {
+   "w": "since",
+   "s": 18.24,
+   "e": 18.4
+  },
+  {
+   "w": "we",
+   "s": 18.48,
+   "e": 18.56
+  },
+  {
+   "w": "know",
+   "s": 18.64,
+   "e": 18.72
+  },
+  {
+   "w": "how",
+   "s": 18.8,
+   "e": 18.88
+  },
+  {
+   "w": "many",
+   "s": 18.96,
+   "e": 19.12
+  },
+  {
+   "w": "there'll",
+   "s": 19.2,
+   "e": 19.36
+  },
+  {
+   "w": "be.",
+   "s": 19.44,
+   "e": 19.96
+  },
+  {
+   "w": "But",
+   "s": 20.24,
+   "e": 20.4
+  },
+  {
+   "w": "there's",
+   "s": 20.44,
+   "e": 20.56
+  },
+  {
+   "w": "a",
+   "s": 20.64,
+   "e": 20.68
+  },
+  {
+   "w": "snag.",
+   "s": 20.72,
+   "e": 21.56
+  },
+  {
+   "w": "Spawn",
+   "s": 21.84,
+   "e": 22.24
+  },
+  {
+   "w": "wants",
+   "s": 22.32,
+   "e": 22.48
+  },
+  {
+   "w": "the",
+   "s": 22.52,
+   "e": 22.56
+  },
+  {
+   "w": "thread's",
+   "s": 22.64,
+   "e": 22.96
+  },
+  {
+   "w": "code",
+   "s": 23.04,
+   "e": 23.28
+  },
+  {
+   "w": "right",
+   "s": 23.44,
+   "e": 23.68
+  },
+  {
+   "w": "now,",
+   "s": 23.76,
+   "e": 24.24
+  },
+  {
+   "w": "as",
+   "s": 24.32,
+   "e": 24.48
+  },
+  {
+   "w": "the",
+   "s": 24.56,
+   "e": 24.6
+  },
+  {
+   "w": "thread",
+   "s": 24.64,
+   "e": 24.88
+  },
+  {
+   "w": "starts.",
+   "s": 24.96,
+   "e": 25.76
+  },
+  {
+   "w": "We",
+   "s": 26,
+   "e": 26.16
+  },
+  {
+   "w": "want",
+   "s": 26.28,
+   "e": 26.4
+  },
+  {
+   "w": "threads",
+   "s": 26.56,
+   "e": 26.72
+  },
+  {
+   "w": "that",
+   "s": 26.8,
+   "e": 26.88
+  },
+  {
+   "w": "start",
+   "s": 26.96,
+   "e": 27.28
+  },
+  {
+   "w": "empty,",
+   "s": 27.36,
+   "e": 28
+  },
+  {
+   "w": "and",
+   "s": 28.08,
+   "e": 28.16
+  },
+  {
+   "w": "wait",
+   "s": 28.28,
+   "e": 28.4
+  },
+  {
+   "w": "for",
+   "s": 28.48,
+   "e": 28.56
+  },
+  {
+   "w": "code",
+   "s": 28.64,
+   "e": 28.88
+  },
+  {
+   "w": "that",
+   "s": 28.92,
+   "e": 28.96
+  },
+  {
+   "w": "comes",
+   "s": 29.04,
+   "e": 29.28
+  },
+  {
+   "w": "later.",
+   "s": 29.36,
+   "e": 29.76
+  },
+  {
+   "w": "The",
+   "s": 30.32,
+   "e": 30.4
+  },
+  {
+   "w": "standard",
+   "s": 30.6,
+   "e": 30.8
+  },
+  {
+   "w": "library",
+   "s": 30.88,
+   "e": 31.28
+  },
+  {
+   "w": "has",
+   "s": 31.36,
+   "e": 31.52
+  },
+  {
+   "w": "nothing",
+   "s": 31.6,
+   "e": 31.92
+  },
+  {
+   "w": "for",
+   "s": 31.96,
+   "e": 32
+  },
+  {
+   "w": "that,",
+   "s": 32.08,
+   "e": 32.64
+  },
+  {
+   "w": "so",
+   "s": 32.72,
+   "e": 32.96
+  },
+  {
+   "w": "we'll",
+   "s": 33.2,
+   "e": 33.36
+  },
+  {
+   "w": "build",
+   "s": 33.44,
+   "e": 33.6
+  },
+  {
+   "w": "it.",
+   "s": 33.68,
+   "e": 34.08
+  }
+ ]
+}

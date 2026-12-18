@@ -1,0 +1,455 @@
+{
+ "id": "S0404",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "7c0df82bf0e84cf7",
+ "duration": 30.4,
+ "cues": {
+  "so": 0,
+  "len": 1.76,
+  "ptr": 3.68,
+  "check": 7.64,
+  "block": 10.48,
+  "one": 14.48,
+  "mid": 16.4,
+  "further": 18.8,
+  "frp": 23.84,
+  "add": 27.28
+ },
+ "gaps": [],
+ "text": "So we use unsafe. Get the length. Get a raw pointer to the first element, with as mut pointer. Keep the check that the middle is in range. Then, in an unsafe block, make two slices from raw parts: one that starts at the pointer and is middle items long, and one that starts middle items further on and takes the rest. Both calls are unsafe: from raw parts mut trusts the pointer and the length, and add trusts that the new address is still inside.",
+ "script": "So we use unsafe. Get the length. Get a raw pointer to the first element, with as mut pointer. Keep the check that the middle is in range. Then, in an unsafe block, make two slices from raw parts: one that starts at the pointer and is middle items long, and one that starts middle items further on and takes the rest. Both calls are unsafe: from raw parts mut trusts the pointer and the length, and add trusts that the new address is still inside.",
+ "words": [
+  {
+   "w": "So",
+   "s": 0,
+   "e": 0.18
+  },
+  {
+   "w": "we",
+   "s": 0.24,
+   "e": 0.48
+  },
+  {
+   "w": "use",
+   "s": 0.56,
+   "e": 0.8
+  },
+  {
+   "w": "unsafe.",
+   "s": 0.88,
+   "e": 1.68
+  },
+  {
+   "w": "Get",
+   "s": 1.76,
+   "e": 2.347
+  },
+  {
+   "w": "the",
+   "s": 2.4,
+   "e": 2.467
+  },
+  {
+   "w": "length.",
+   "s": 2.48,
+   "e": 3.04
+  },
+  {
+   "w": "Get",
+   "s": 3.52,
+   "e": 3.6
+  },
+  {
+   "w": "a",
+   "s": 3.68,
+   "e": 3.72
+  },
+  {
+   "w": "raw",
+   "s": 3.76,
+   "e": 4
+  },
+  {
+   "w": "pointer",
+   "s": 4.08,
+   "e": 4.4
+  },
+  {
+   "w": "to",
+   "s": 4.48,
+   "e": 4.56
+  },
+  {
+   "w": "the",
+   "s": 4.6,
+   "e": 4.64
+  },
+  {
+   "w": "first",
+   "s": 4.8,
+   "e": 5.04
+  },
+  {
+   "w": "element,",
+   "s": 5.12,
+   "e": 5.68
+  },
+  {
+   "w": "with",
+   "s": 5.76,
+   "e": 5.84
+  },
+  {
+   "w": "as",
+   "s": 5.92,
+   "e": 6
+  },
+  {
+   "w": "mut",
+   "s": 6.16,
+   "e": 6.4
+  },
+  {
+   "w": "pointer.",
+   "s": 6.48,
+   "e": 6.96
+  },
+  {
+   "w": "Keep",
+   "s": 7.44,
+   "e": 7.6
+  },
+  {
+   "w": "the",
+   "s": 7.64,
+   "e": 7.68
+  },
+  {
+   "w": "check",
+   "s": 7.84,
+   "e": 8.08
+  },
+  {
+   "w": "that",
+   "s": 8.16,
+   "e": 8.24
+  },
+  {
+   "w": "the",
+   "s": 8.28,
+   "e": 8.32
+  },
+  {
+   "w": "middle",
+   "s": 8.4,
+   "e": 8.64
+  },
+  {
+   "w": "is",
+   "s": 8.72,
+   "e": 8.8
+  },
+  {
+   "w": "in",
+   "s": 8.88,
+   "e": 8.96
+  },
+  {
+   "w": "range.",
+   "s": 9.04,
+   "e": 9.72
+  },
+  {
+   "w": "Then,",
+   "s": 9.92,
+   "e": 10.4
+  },
+  {
+   "w": "in",
+   "s": 10.48,
+   "e": 10.52
+  },
+  {
+   "w": "an",
+   "s": 10.56,
+   "e": 10.72
+  },
+  {
+   "w": "unsafe",
+   "s": 10.96,
+   "e": 11.2
+  },
+  {
+   "w": "block,",
+   "s": 11.28,
+   "e": 11.84
+  },
+  {
+   "w": "make",
+   "s": 11.92,
+   "e": 12.16
+  },
+  {
+   "w": "two",
+   "s": 12.24,
+   "e": 12.32
+  },
+  {
+   "w": "slices",
+   "s": 12.48,
+   "e": 12.96
+  },
+  {
+   "w": "from",
+   "s": 13.04,
+   "e": 13.2
+  },
+  {
+   "w": "raw",
+   "s": 13.32,
+   "e": 13.44
+  },
+  {
+   "w": "parts:",
+   "s": 13.52,
+   "e": 14.4
+  },
+  {
+   "w": "one",
+   "s": 14.48,
+   "e": 14.56
+  },
+  {
+   "w": "that",
+   "s": 14.64,
+   "e": 14.72
+  },
+  {
+   "w": "starts",
+   "s": 14.8,
+   "e": 15.12
+  },
+  {
+   "w": "at",
+   "s": 15.16,
+   "e": 15.2
+  },
+  {
+   "w": "the",
+   "s": 15.24,
+   "e": 15.28
+  },
+  {
+   "w": "pointer",
+   "s": 15.36,
+   "e": 15.84
+  },
+  {
+   "w": "and",
+   "s": 16,
+   "e": 16.08
+  },
+  {
+   "w": "is",
+   "s": 16.16,
+   "e": 16.32
+  },
+  {
+   "w": "middle",
+   "s": 16.4,
+   "e": 16.64
+  },
+  {
+   "w": "items",
+   "s": 16.72,
+   "e": 17.04
+  },
+  {
+   "w": "long,",
+   "s": 17.12,
+   "e": 17.84
+  },
+  {
+   "w": "and",
+   "s": 17.92,
+   "e": 18
+  },
+  {
+   "w": "one",
+   "s": 18.08,
+   "e": 18.16
+  },
+  {
+   "w": "that",
+   "s": 18.24,
+   "e": 18.32
+  },
+  {
+   "w": "starts",
+   "s": 18.4,
+   "e": 18.72
+  },
+  {
+   "w": "middle",
+   "s": 18.8,
+   "e": 19.04
+  },
+  {
+   "w": "items",
+   "s": 19.12,
+   "e": 19.44
+  },
+  {
+   "w": "further",
+   "s": 19.52,
+   "e": 19.84
+  },
+  {
+   "w": "on",
+   "s": 19.92,
+   "e": 20.16
+  },
+  {
+   "w": "and",
+   "s": 20.32,
+   "e": 20.48
+  },
+  {
+   "w": "takes",
+   "s": 20.6,
+   "e": 20.72
+  },
+  {
+   "w": "the",
+   "s": 20.76,
+   "e": 20.8
+  },
+  {
+   "w": "rest.",
+   "s": 20.88,
+   "e": 21.52
+  },
+  {
+   "w": "Both",
+   "s": 21.76,
+   "e": 22
+  },
+  {
+   "w": "calls",
+   "s": 22.08,
+   "e": 22.4
+  },
+  {
+   "w": "are",
+   "s": 22.48,
+   "e": 22.64
+  },
+  {
+   "w": "unsafe:",
+   "s": 22.72,
+   "e": 23.76
+  },
+  {
+   "w": "from",
+   "s": 23.84,
+   "e": 24
+  },
+  {
+   "w": "raw",
+   "s": 24.12,
+   "e": 24.24
+  },
+  {
+   "w": "parts",
+   "s": 24.32,
+   "e": 24.64
+  },
+  {
+   "w": "mut",
+   "s": 24.8,
+   "e": 25.04
+  },
+  {
+   "w": "trusts",
+   "s": 25.2,
+   "e": 25.44
+  },
+  {
+   "w": "the",
+   "s": 25.52,
+   "e": 25.6
+  },
+  {
+   "w": "pointer",
+   "s": 25.68,
+   "e": 26.08
+  },
+  {
+   "w": "and",
+   "s": 26.12,
+   "e": 26.16
+  },
+  {
+   "w": "the",
+   "s": 26.24,
+   "e": 26.32
+  },
+  {
+   "w": "length,",
+   "s": 26.4,
+   "e": 27.04
+  },
+  {
+   "w": "and",
+   "s": 27.12,
+   "e": 27.2
+  },
+  {
+   "w": "add",
+   "s": 27.28,
+   "e": 27.6
+  },
+  {
+   "w": "trusts",
+   "s": 27.76,
+   "e": 28.16
+  },
+  {
+   "w": "that",
+   "s": 28.24,
+   "e": 28.32
+  },
+  {
+   "w": "the",
+   "s": 28.4,
+   "e": 28.44
+  },
+  {
+   "w": "new",
+   "s": 28.48,
+   "e": 28.64
+  },
+  {
+   "w": "address",
+   "s": 28.84,
+   "e": 29.04
+  },
+  {
+   "w": "is",
+   "s": 29.12,
+   "e": 29.2
+  },
+  {
+   "w": "still",
+   "s": 29.32,
+   "e": 29.44
+  },
+  {
+   "w": "inside.",
+   "s": 29.52,
+   "e": 30.4
+  }
+ ]
+}

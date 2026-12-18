@@ -1,0 +1,288 @@
+{
+ "id": "S0603",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "49e369f51fca0d8c",
+ "duration": 20.48,
+ "cues": {
+  "print": 0,
+  "quiet": 1.76,
+  "denies": 3.92,
+  "msg": 5.96,
+  "raw": 9.84,
+  "better": 13.92,
+  "mutex": 16.16,
+  "check": 18.72
+ },
+ "gaps": [],
+ "text": "Printing counter directly would quietly take a reference to it, and the compiler denies that: creating a shared reference to mutable static. So this program reads through a raw pointer, with ampersand raw const. Better still, where you can, use the thread-safe types, like a mutex, and let the compiler check for you.",
+ "script": "Printing counter directly would quietly take a reference to it, and the compiler denies that: creating a shared reference to mutable static. So this program reads through a raw pointer, with ampersand raw const. Better still, where you can, use the thread-safe types, like a mutex, and let the compiler check for you.",
+ "words": [
+  {
+   "w": "Printing",
+   "s": 0,
+   "e": 0.3
+  },
+  {
+   "w": "counter",
+   "s": 0.32,
+   "e": 0.674
+  },
+  {
+   "w": "directly",
+   "s": 0.72,
+   "e": 1.44
+  },
+  {
+   "w": "would",
+   "s": 1.56,
+   "e": 1.68
+  },
+  {
+   "w": "quietly",
+   "s": 1.76,
+   "e": 2.24
+  },
+  {
+   "w": "take",
+   "s": 2.32,
+   "e": 2.4
+  },
+  {
+   "w": "a",
+   "s": 2.48,
+   "e": 2.56
+  },
+  {
+   "w": "reference",
+   "s": 2.8,
+   "e": 3.04
+  },
+  {
+   "w": "to",
+   "s": 3.12,
+   "e": 3.2
+  },
+  {
+   "w": "it,",
+   "s": 3.28,
+   "e": 3.76
+  },
+  {
+   "w": "and",
+   "s": 3.8,
+   "e": 3.84
+  },
+  {
+   "w": "the",
+   "s": 3.92,
+   "e": 3.96
+  },
+  {
+   "w": "compiler",
+   "s": 4,
+   "e": 4.56
+  },
+  {
+   "w": "denies",
+   "s": 4.64,
+   "e": 5.04
+  },
+  {
+   "w": "that:",
+   "s": 5.12,
+   "e": 5.76
+  },
+  {
+   "w": "creating",
+   "s": 5.96,
+   "e": 6.16
+  },
+  {
+   "w": "a",
+   "s": 6.24,
+   "e": 6.4
+  },
+  {
+   "w": "shared",
+   "s": 6.56,
+   "e": 6.72
+  },
+  {
+   "w": "reference",
+   "s": 6.8,
+   "e": 7.2
+  },
+  {
+   "w": "to",
+   "s": 7.24,
+   "e": 7.28
+  },
+  {
+   "w": "mutable",
+   "s": 7.44,
+   "e": 7.76
+  },
+  {
+   "w": "static.",
+   "s": 7.84,
+   "e": 8.88
+  },
+  {
+   "w": "So",
+   "s": 8.96,
+   "e": 9.04
+  },
+  {
+   "w": "this",
+   "s": 9.12,
+   "e": 9.2
+  },
+  {
+   "w": "program",
+   "s": 9.28,
+   "e": 9.76
+  },
+  {
+   "w": "reads",
+   "s": 9.84,
+   "e": 10.08
+  },
+  {
+   "w": "through",
+   "s": 10.16,
+   "e": 10.24
+  },
+  {
+   "w": "a",
+   "s": 10.32,
+   "e": 10.48
+  },
+  {
+   "w": "raw",
+   "s": 10.64,
+   "e": 10.8
+  },
+  {
+   "w": "pointer,",
+   "s": 11,
+   "e": 11.44
+  },
+  {
+   "w": "with",
+   "s": 11.56,
+   "e": 11.68
+  },
+  {
+   "w": "ampersand",
+   "s": 11.76,
+   "e": 12.32
+  },
+  {
+   "w": "raw",
+   "s": 12.48,
+   "e": 12.72
+  },
+  {
+   "w": "const.",
+   "s": 12.88,
+   "e": 13.6
+  },
+  {
+   "w": "Better",
+   "s": 13.92,
+   "e": 14.08
+  },
+  {
+   "w": "still,",
+   "s": 14.24,
+   "e": 14.8
+  },
+  {
+   "w": "where",
+   "s": 14.88,
+   "e": 14.96
+  },
+  {
+   "w": "you",
+   "s": 15.04,
+   "e": 15.12
+  },
+  {
+   "w": "can,",
+   "s": 15.28,
+   "e": 15.84
+  },
+  {
+   "w": "use",
+   "s": 15.92,
+   "e": 16.08
+  },
+  {
+   "w": "the",
+   "s": 16.16,
+   "e": 16.24
+  },
+  {
+   "w": "thread-safe",
+   "s": 16.32,
+   "e": 16.88
+  },
+  {
+   "w": "types,",
+   "s": 16.96,
+   "e": 17.52
+  },
+  {
+   "w": "like",
+   "s": 17.6,
+   "e": 17.68
+  },
+  {
+   "w": "a",
+   "s": 17.72,
+   "e": 17.76
+  },
+  {
+   "w": "mutex,",
+   "s": 18.04,
+   "e": 18.56
+  },
+  {
+   "w": "and",
+   "s": 18.6,
+   "e": 18.64
+  },
+  {
+   "w": "let",
+   "s": 18.72,
+   "e": 18.8
+  },
+  {
+   "w": "the",
+   "s": 18.84,
+   "e": 18.88
+  },
+  {
+   "w": "compiler",
+   "s": 18.96,
+   "e": 19.44
+  },
+  {
+   "w": "check",
+   "s": 19.52,
+   "e": 19.76
+  },
+  {
+   "w": "for",
+   "s": 19.84,
+   "e": 20
+  },
+  {
+   "w": "you.",
+   "s": 20.08,
+   "e": 20.48
+  }
+ ]
+}

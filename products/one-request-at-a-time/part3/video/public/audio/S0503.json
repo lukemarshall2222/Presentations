@@ -1,0 +1,407 @@
+{
+ "id": "S0503",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "02e44223bf65db53",
+ "duration": 34.034,
+ "cues": {
+  "one": 0,
+  "sleep": 2.48,
+  "then": 5.16,
+  "main": 9.92,
+  "queue": 13.04,
+  "ask": 14.56,
+  "yes": 20.114,
+  "stops": 23.554,
+  "throw": 25.674,
+  "finish": 28.594,
+  "takes": 30.034,
+  "only": 31.554
+ },
+ "gaps": [
+  {
+   "at": 16.118,
+   "d": 3.997
+  }
+ ],
+ "text": "Now a pool with a single worker. Request slash sleep, and then slash, while the worker is asleep. That's two requests, so main shuts down straight away, while slash is still waiting in the queue. Does slash get its page? Yes, five seconds later. Closing the channel stops new jobs. It doesn't throw away the ones already waiting. The worker finishes the slow one, takes the waiting one, and only then finds the channel closed.",
+ "script": "Now a pool with a single worker. Request slash sleep, and then slash, while the worker is asleep. That's two requests, so main shuts down straight away, while slash is still waiting in the queue. Does slash get its page? Yes, five seconds later. Closing the channel stops new jobs. It doesn't throw away the ones already waiting. The worker finishes the slow one, takes the waiting one, and only then finds the channel closed.",
+ "words": [
+  {
+   "w": "Now",
+   "s": 0,
+   "e": 0.333
+  },
+  {
+   "w": "a",
+   "s": 0.4,
+   "e": 0.48
+  },
+  {
+   "w": "pool",
+   "s": 0.64,
+   "e": 0.92
+  },
+  {
+   "w": "with",
+   "s": 0.96,
+   "e": 1.16
+  },
+  {
+   "w": "a",
+   "s": 1.2,
+   "e": 1.253
+  },
+  {
+   "w": "single",
+   "s": 1.307,
+   "e": 1.627
+  },
+  {
+   "w": "worker.",
+   "s": 1.68,
+   "e": 2.16
+  },
+  {
+   "w": "Request",
+   "s": 2.48,
+   "e": 3.44
+  },
+  {
+   "w": "slash",
+   "s": 3.6,
+   "e": 3.92
+  },
+  {
+   "w": "sleep,",
+   "s": 4.16,
+   "e": 4.88
+  },
+  {
+   "w": "and",
+   "s": 4.96,
+   "e": 5.04
+  },
+  {
+   "w": "then",
+   "s": 5.16,
+   "e": 5.28
+  },
+  {
+   "w": "slash,",
+   "s": 5.52,
+   "e": 6.12
+  },
+  {
+   "w": "while",
+   "s": 6.32,
+   "e": 6.48
+  },
+  {
+   "w": "the",
+   "s": 6.56,
+   "e": 6.6
+  },
+  {
+   "w": "worker",
+   "s": 6.64,
+   "e": 6.96
+  },
+  {
+   "w": "is",
+   "s": 7.04,
+   "e": 7.12
+  },
+  {
+   "w": "asleep.",
+   "s": 7.24,
+   "e": 7.96
+  },
+  {
+   "w": "That's",
+   "s": 8.24,
+   "e": 8.56
+  },
+  {
+   "w": "two",
+   "s": 8.64,
+   "e": 8.72
+  },
+  {
+   "w": "requests,",
+   "s": 8.8,
+   "e": 9.68
+  },
+  {
+   "w": "so",
+   "s": 9.76,
+   "e": 9.84
+  },
+  {
+   "w": "main",
+   "s": 9.92,
+   "e": 10.16
+  },
+  {
+   "w": "shuts",
+   "s": 10.24,
+   "e": 10.48
+  },
+  {
+   "w": "down",
+   "s": 10.56,
+   "e": 10.8
+  },
+  {
+   "w": "straight",
+   "s": 10.88,
+   "e": 11.2
+  },
+  {
+   "w": "away,",
+   "s": 11.4,
+   "e": 11.84
+  },
+  {
+   "w": "while",
+   "s": 11.96,
+   "e": 12.08
+  },
+  {
+   "w": "slash",
+   "s": 12.16,
+   "e": 12.56
+  },
+  {
+   "w": "is",
+   "s": 12.64,
+   "e": 12.72
+  },
+  {
+   "w": "still",
+   "s": 12.84,
+   "e": 12.96
+  },
+  {
+   "w": "waiting",
+   "s": 13.04,
+   "e": 13.28
+  },
+  {
+   "w": "in",
+   "s": 13.36,
+   "e": 13.44
+  },
+  {
+   "w": "the",
+   "s": 13.48,
+   "e": 13.52
+  },
+  {
+   "w": "queue.",
+   "s": 13.6,
+   "e": 14
+  },
+  {
+   "w": "Does",
+   "s": 14.56,
+   "e": 14.72
+  },
+  {
+   "w": "slash",
+   "s": 14.8,
+   "e": 15.12
+  },
+  {
+   "w": "get",
+   "s": 15.2,
+   "e": 15.28
+  },
+  {
+   "w": "its",
+   "s": 15.36,
+   "e": 15.44
+  },
+  {
+   "w": "page?",
+   "s": 15.52,
+   "e": 16.08
+  },
+  {
+   "w": "Yes,",
+   "s": 20.114,
+   "e": 20.834
+  },
+  {
+   "w": "five",
+   "s": 20.914,
+   "e": 21.154
+  },
+  {
+   "w": "seconds",
+   "s": 21.234,
+   "e": 21.554
+  },
+  {
+   "w": "later.",
+   "s": 21.634,
+   "e": 22.514
+  },
+  {
+   "w": "Closing",
+   "s": 22.714,
+   "e": 22.914
+  },
+  {
+   "w": "the",
+   "s": 22.994,
+   "e": 23.074
+  },
+  {
+   "w": "channel",
+   "s": 23.274,
+   "e": 23.474
+  },
+  {
+   "w": "stops",
+   "s": 23.554,
+   "e": 23.954
+  },
+  {
+   "w": "new",
+   "s": 24.034,
+   "e": 24.194
+  },
+  {
+   "w": "jobs.",
+   "s": 24.274,
+   "e": 25.181
+  },
+  {
+   "w": "It",
+   "s": 25.207,
+   "e": 25.234
+  },
+  {
+   "w": "doesn't",
+   "s": 25.314,
+   "e": 25.554
+  },
+  {
+   "w": "throw",
+   "s": 25.674,
+   "e": 25.794
+  },
+  {
+   "w": "away",
+   "s": 25.874,
+   "e": 26.194
+  },
+  {
+   "w": "the",
+   "s": 26.274,
+   "e": 26.354
+  },
+  {
+   "w": "ones",
+   "s": 26.474,
+   "e": 26.594
+  },
+  {
+   "w": "already",
+   "s": 26.674,
+   "e": 26.994
+  },
+  {
+   "w": "waiting.",
+   "s": 27.074,
+   "e": 28.061
+  },
+  {
+   "w": "The",
+   "s": 28.087,
+   "e": 28.114
+  },
+  {
+   "w": "worker",
+   "s": 28.194,
+   "e": 28.514
+  },
+  {
+   "w": "finishes",
+   "s": 28.594,
+   "e": 28.994
+  },
+  {
+   "w": "the",
+   "s": 29.074,
+   "e": 29.154
+  },
+  {
+   "w": "slow",
+   "s": 29.274,
+   "e": 29.394
+  },
+  {
+   "w": "one,",
+   "s": 29.474,
+   "e": 29.994
+  },
+  {
+   "w": "takes",
+   "s": 30.034,
+   "e": 30.274
+  },
+  {
+   "w": "the",
+   "s": 30.314,
+   "e": 30.354
+  },
+  {
+   "w": "waiting",
+   "s": 30.434,
+   "e": 30.754
+  },
+  {
+   "w": "one,",
+   "s": 30.834,
+   "e": 31.354
+  },
+  {
+   "w": "and",
+   "s": 31.394,
+   "e": 31.474
+  },
+  {
+   "w": "only",
+   "s": 31.554,
+   "e": 31.794
+  },
+  {
+   "w": "then",
+   "s": 31.874,
+   "e": 32.274
+  },
+  {
+   "w": "finds",
+   "s": 32.394,
+   "e": 32.554
+  },
+  {
+   "w": "the",
+   "s": 32.594,
+   "e": 32.674
+  },
+  {
+   "w": "channel",
+   "s": 32.754,
+   "e": 32.994
+  },
+  {
+   "w": "closed.",
+   "s": 33.074,
+   "e": 34.034
+  }
+ ]
+}

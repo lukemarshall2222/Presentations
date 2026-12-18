@@ -1,0 +1,537 @@
+{
+ "id": "S0603",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "f97a1cf0b1d14485",
+ "duration": 33.92,
+ "cues": {
+  "pair": 0,
+  "arc": 2.16,
+  "counts": 5.12,
+  "frees": 8.16,
+  "mutex": 10.96,
+  "lockit": 15.08,
+  "released": 16.8,
+  "inmutex": 20.32,
+  "inarc": 22.2,
+  "clone": 24.12,
+  "bell": 28.56,
+  "only": 30.64
+ },
+ "gaps": [],
+ "text": "There's a standard pair for that. Arc lets several threads own one value: it counts the owners, safely across threads, and frees the value when the last one lets go. Mutex lets only one thread at a time reach the value inside: you lock it, use it, and the lock is released when you're done. So the receiver goes in a Mutex, and that goes in an Arc. Each worker gets a clone of the Arc, which just adds one to the count. In the shop: one bench, and one bell. Only the barber holding the bell can call the next customer.",
+ "script": "There's a standard pair for that. Arc lets several threads own one value: it counts the owners, safely across threads, and frees the value when the last one lets go. Mutex lets only one thread at a time reach the value inside: you lock it, use it, and the lock is released when you're done. So the receiver goes in a Mutex, and that goes in an Arc. Each worker gets a clone of the Arc, which just adds one to the count. In the shop: one bench, and one bell. Only the barber holding the bell can call the next customer.",
+ "words": [
+  {
+   "w": "There's",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "a",
+   "s": 0.293,
+   "e": 0.347
+  },
+  {
+   "w": "standard",
+   "s": 0.4,
+   "e": 0.8
+  },
+  {
+   "w": "pair",
+   "s": 0.88,
+   "e": 1.04
+  },
+  {
+   "w": "for",
+   "s": 1.12,
+   "e": 1.2
+  },
+  {
+   "w": "that.",
+   "s": 1.36,
+   "e": 1.6
+  },
+  {
+   "w": "Arc",
+   "s": 2.16,
+   "e": 2.4
+  },
+  {
+   "w": "lets",
+   "s": 2.56,
+   "e": 2.72
+  },
+  {
+   "w": "several",
+   "s": 2.8,
+   "e": 3.04
+  },
+  {
+   "w": "threads",
+   "s": 3.12,
+   "e": 3.52
+  },
+  {
+   "w": "own",
+   "s": 3.6,
+   "e": 3.84
+  },
+  {
+   "w": "one",
+   "s": 3.92,
+   "e": 4.08
+  },
+  {
+   "w": "value:",
+   "s": 4.24,
+   "e": 5.04
+  },
+  {
+   "w": "it",
+   "s": 5.12,
+   "e": 5.2
+  },
+  {
+   "w": "counts",
+   "s": 5.28,
+   "e": 5.52
+  },
+  {
+   "w": "the",
+   "s": 5.6,
+   "e": 5.68
+  },
+  {
+   "w": "owners,",
+   "s": 5.76,
+   "e": 6.4
+  },
+  {
+   "w": "safely",
+   "s": 6.44,
+   "e": 6.8
+  },
+  {
+   "w": "across",
+   "s": 6.88,
+   "e": 7.12
+  },
+  {
+   "w": "threads,",
+   "s": 7.2,
+   "e": 7.92
+  },
+  {
+   "w": "and",
+   "s": 8,
+   "e": 8.08
+  },
+  {
+   "w": "frees",
+   "s": 8.16,
+   "e": 8.4
+  },
+  {
+   "w": "the",
+   "s": 8.48,
+   "e": 8.52
+  },
+  {
+   "w": "value",
+   "s": 8.56,
+   "e": 8.96
+  },
+  {
+   "w": "when",
+   "s": 9.04,
+   "e": 9.12
+  },
+  {
+   "w": "the",
+   "s": 9.16,
+   "e": 9.2
+  },
+  {
+   "w": "last",
+   "s": 9.28,
+   "e": 9.52
+  },
+  {
+   "w": "one",
+   "s": 9.6,
+   "e": 9.68
+  },
+  {
+   "w": "lets",
+   "s": 9.76,
+   "e": 9.92
+  },
+  {
+   "w": "go.",
+   "s": 10,
+   "e": 10.64
+  },
+  {
+   "w": "Mutex",
+   "s": 10.96,
+   "e": 11.44
+  },
+  {
+   "w": "lets",
+   "s": 11.52,
+   "e": 11.76
+  },
+  {
+   "w": "only",
+   "s": 11.88,
+   "e": 12
+  },
+  {
+   "w": "one",
+   "s": 12.16,
+   "e": 12.32
+  },
+  {
+   "w": "thread",
+   "s": 12.4,
+   "e": 12.64
+  },
+  {
+   "w": "at",
+   "s": 12.68,
+   "e": 12.72
+  },
+  {
+   "w": "a",
+   "s": 12.8,
+   "e": 12.88
+  },
+  {
+   "w": "time",
+   "s": 13.08,
+   "e": 13.28
+  },
+  {
+   "w": "reach",
+   "s": 13.36,
+   "e": 13.6
+  },
+  {
+   "w": "the",
+   "s": 13.64,
+   "e": 13.68
+  },
+  {
+   "w": "value",
+   "s": 13.76,
+   "e": 14
+  },
+  {
+   "w": "inside:",
+   "s": 14.08,
+   "e": 15.04
+  },
+  {
+   "w": "you",
+   "s": 15.08,
+   "e": 15.12
+  },
+  {
+   "w": "lock",
+   "s": 15.2,
+   "e": 15.36
+  },
+  {
+   "w": "it,",
+   "s": 15.44,
+   "e": 15.92
+  },
+  {
+   "w": "use",
+   "s": 16,
+   "e": 16.16
+  },
+  {
+   "w": "it,",
+   "s": 16.24,
+   "e": 16.64
+  },
+  {
+   "w": "and",
+   "s": 16.72,
+   "e": 16.76
+  },
+  {
+   "w": "the",
+   "s": 16.8,
+   "e": 16.88
+  },
+  {
+   "w": "lock",
+   "s": 16.96,
+   "e": 17.04
+  },
+  {
+   "w": "is",
+   "s": 17.12,
+   "e": 17.2
+  },
+  {
+   "w": "released",
+   "s": 17.28,
+   "e": 17.76
+  },
+  {
+   "w": "when",
+   "s": 17.84,
+   "e": 17.92
+  },
+  {
+   "w": "you're",
+   "s": 17.96,
+   "e": 18.08
+  },
+  {
+   "w": "done.",
+   "s": 18.16,
+   "e": 18.48
+  },
+  {
+   "w": "So",
+   "s": 19.12,
+   "e": 19.2
+  },
+  {
+   "w": "the",
+   "s": 19.28,
+   "e": 19.32
+  },
+  {
+   "w": "receiver",
+   "s": 19.36,
+   "e": 19.84
+  },
+  {
+   "w": "goes",
+   "s": 19.92,
+   "e": 20.16
+  },
+  {
+   "w": "in",
+   "s": 20.24,
+   "e": 20.28
+  },
+  {
+   "w": "a",
+   "s": 20.32,
+   "e": 20.36
+  },
+  {
+   "w": "Mutex,",
+   "s": 20.4,
+   "e": 21.2
+  },
+  {
+   "w": "and",
+   "s": 21.28,
+   "e": 21.36
+  },
+  {
+   "w": "that",
+   "s": 21.44,
+   "e": 21.68
+  },
+  {
+   "w": "goes",
+   "s": 21.84,
+   "e": 22
+  },
+  {
+   "w": "in",
+   "s": 22.08,
+   "e": 22.16
+  },
+  {
+   "w": "an",
+   "s": 22.2,
+   "e": 22.24
+  },
+  {
+   "w": "Arc.",
+   "s": 22.4,
+   "e": 23
+  },
+  {
+   "w": "Each",
+   "s": 23.28,
+   "e": 23.44
+  },
+  {
+   "w": "worker",
+   "s": 23.52,
+   "e": 23.84
+  },
+  {
+   "w": "gets",
+   "s": 23.92,
+   "e": 24.08
+  },
+  {
+   "w": "a",
+   "s": 24.12,
+   "e": 24.16
+  },
+  {
+   "w": "clone",
+   "s": 24.24,
+   "e": 24.48
+  },
+  {
+   "w": "of",
+   "s": 24.56,
+   "e": 24.64
+  },
+  {
+   "w": "the",
+   "s": 24.68,
+   "e": 24.72
+  },
+  {
+   "w": "Arc,",
+   "s": 24.8,
+   "e": 25.2
+  },
+  {
+   "w": "which",
+   "s": 25.32,
+   "e": 25.44
+  },
+  {
+   "w": "just",
+   "s": 25.52,
+   "e": 25.68
+  },
+  {
+   "w": "adds",
+   "s": 25.76,
+   "e": 26
+  },
+  {
+   "w": "one",
+   "s": 26.08,
+   "e": 26.32
+  },
+  {
+   "w": "to",
+   "s": 26.4,
+   "e": 26.48
+  },
+  {
+   "w": "the",
+   "s": 26.52,
+   "e": 26.56
+  },
+  {
+   "w": "count.",
+   "s": 26.64,
+   "e": 27.24
+  },
+  {
+   "w": "In",
+   "s": 27.52,
+   "e": 27.6
+  },
+  {
+   "w": "the",
+   "s": 27.64,
+   "e": 27.68
+  },
+  {
+   "w": "shop:",
+   "s": 27.76,
+   "e": 28.48
+  },
+  {
+   "w": "one",
+   "s": 28.56,
+   "e": 28.72
+  },
+  {
+   "w": "bench,",
+   "s": 28.8,
+   "e": 29.28
+  },
+  {
+   "w": "and",
+   "s": 29.36,
+   "e": 29.44
+  },
+  {
+   "w": "one",
+   "s": 29.52,
+   "e": 29.68
+  },
+  {
+   "w": "bell.",
+   "s": 29.76,
+   "e": 30.16
+  },
+  {
+   "w": "Only",
+   "s": 30.64,
+   "e": 30.88
+  },
+  {
+   "w": "the",
+   "s": 30.92,
+   "e": 30.96
+  },
+  {
+   "w": "barber",
+   "s": 31.04,
+   "e": 31.36
+  },
+  {
+   "w": "holding",
+   "s": 31.44,
+   "e": 31.76
+  },
+  {
+   "w": "the",
+   "s": 31.8,
+   "e": 31.84
+  },
+  {
+   "w": "bell",
+   "s": 31.92,
+   "e": 32.16
+  },
+  {
+   "w": "can",
+   "s": 32.24,
+   "e": 32.4
+  },
+  {
+   "w": "call",
+   "s": 32.48,
+   "e": 32.64
+  },
+  {
+   "w": "the",
+   "s": 32.72,
+   "e": 32.76
+  },
+  {
+   "w": "next",
+   "s": 32.8,
+   "e": 33.04
+  },
+  {
+   "w": "customer.",
+   "s": 33.12,
+   "e": 33.92
+  }
+ ]
+}

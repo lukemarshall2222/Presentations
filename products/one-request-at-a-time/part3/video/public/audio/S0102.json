@@ -1,0 +1,454 @@
+{
+ "id": "S0102",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "2228b84253979025",
+ "duration": 28.88,
+ "cues": {
+  "line": 0,
+  "lock": 3.44,
+  "rel": 8.08,
+  "no": 10.4,
+  "recv": 14.32,
+  "temp": 17.76,
+  "stmt": 21.52,
+  "semi": 26.12,
+  "before": 27.48
+ },
+ "gaps": [],
+ "text": "This one line is how a worker takes a job. Lock returns a guard: a value that gives you the contents of the mutex, and releases the lock when it's dropped. There's no unlock method: dropping the guard is the way. Receive waits for the next job. The guard here is a temporary value that's never given a name, and a temporary in a let statement is dropped at the end of that statement. So the lock is released at the semicolon, before the job runs.",
+ "script": "This one line is how a worker takes a job. Lock returns a guard: a value that gives you the contents of the mutex, and releases the lock when it's dropped. There's no unlock method: dropping the guard is the way. Receive waits for the next job. The guard here is a temporary value that's never given a name, and a temporary in a let statement is dropped at the end of that statement. So the lock is released at the semicolon, before the job runs.",
+ "words": [
+  {
+   "w": "This",
+   "s": 0,
+   "e": 0.28
+  },
+  {
+   "w": "one",
+   "s": 0.32,
+   "e": 0.507
+  },
+  {
+   "w": "line",
+   "s": 0.56,
+   "e": 0.94
+  },
+  {
+   "w": "is",
+   "s": 1.04,
+   "e": 1.2
+  },
+  {
+   "w": "how",
+   "s": 1.28,
+   "e": 1.413
+  },
+  {
+   "w": "a",
+   "s": 1.44,
+   "e": 1.48
+  },
+  {
+   "w": "worker",
+   "s": 1.52,
+   "e": 1.867
+  },
+  {
+   "w": "takes",
+   "s": 1.92,
+   "e": 2.16
+  },
+  {
+   "w": "a",
+   "s": 2.24,
+   "e": 2.32
+  },
+  {
+   "w": "job.",
+   "s": 2.4,
+   "e": 2.8
+  },
+  {
+   "w": "Lock",
+   "s": 3.44,
+   "e": 3.68
+  },
+  {
+   "w": "returns",
+   "s": 3.76,
+   "e": 4.16
+  },
+  {
+   "w": "a",
+   "s": 4.2,
+   "e": 4.24
+  },
+  {
+   "w": "guard:",
+   "s": 4.32,
+   "e": 5.2
+  },
+  {
+   "w": "a",
+   "s": 5.24,
+   "e": 5.28
+  },
+  {
+   "w": "value",
+   "s": 5.36,
+   "e": 5.68
+  },
+  {
+   "w": "that",
+   "s": 5.76,
+   "e": 5.92
+  },
+  {
+   "w": "gives",
+   "s": 6,
+   "e": 6.16
+  },
+  {
+   "w": "you",
+   "s": 6.2,
+   "e": 6.24
+  },
+  {
+   "w": "the",
+   "s": 6.32,
+   "e": 6.4
+  },
+  {
+   "w": "contents",
+   "s": 6.48,
+   "e": 6.88
+  },
+  {
+   "w": "of",
+   "s": 6.96,
+   "e": 7.04
+  },
+  {
+   "w": "the",
+   "s": 7.08,
+   "e": 7.12
+  },
+  {
+   "w": "mutex,",
+   "s": 7.4,
+   "e": 7.84
+  },
+  {
+   "w": "and",
+   "s": 7.92,
+   "e": 8
+  },
+  {
+   "w": "releases",
+   "s": 8.08,
+   "e": 8.48
+  },
+  {
+   "w": "the",
+   "s": 8.56,
+   "e": 8.64
+  },
+  {
+   "w": "lock",
+   "s": 8.76,
+   "e": 8.88
+  },
+  {
+   "w": "when",
+   "s": 8.96,
+   "e": 9.04
+  },
+  {
+   "w": "it's",
+   "s": 9.08,
+   "e": 9.2
+  },
+  {
+   "w": "dropped.",
+   "s": 9.28,
+   "e": 9.68
+  },
+  {
+   "w": "There's",
+   "s": 10.16,
+   "e": 10.32
+  },
+  {
+   "w": "no",
+   "s": 10.4,
+   "e": 10.48
+  },
+  {
+   "w": "unlock",
+   "s": 10.72,
+   "e": 11.12
+  },
+  {
+   "w": "method:",
+   "s": 11.32,
+   "e": 11.92
+  },
+  {
+   "w": "dropping",
+   "s": 12,
+   "e": 12.32
+  },
+  {
+   "w": "the",
+   "s": 12.36,
+   "e": 12.4
+  },
+  {
+   "w": "guard",
+   "s": 12.48,
+   "e": 12.8
+  },
+  {
+   "w": "is",
+   "s": 12.96,
+   "e": 13.12
+  },
+  {
+   "w": "the",
+   "s": 13.2,
+   "e": 13.28
+  },
+  {
+   "w": "way.",
+   "s": 13.36,
+   "e": 13.68
+  },
+  {
+   "w": "Receive",
+   "s": 14.32,
+   "e": 14.88
+  },
+  {
+   "w": "waits",
+   "s": 15.04,
+   "e": 15.28
+  },
+  {
+   "w": "for",
+   "s": 15.36,
+   "e": 15.44
+  },
+  {
+   "w": "the",
+   "s": 15.48,
+   "e": 15.52
+  },
+  {
+   "w": "next",
+   "s": 15.6,
+   "e": 15.84
+  },
+  {
+   "w": "job.",
+   "s": 15.92,
+   "e": 16.52
+  },
+  {
+   "w": "The",
+   "s": 16.8,
+   "e": 16.88
+  },
+  {
+   "w": "guard",
+   "s": 16.96,
+   "e": 17.2
+  },
+  {
+   "w": "here",
+   "s": 17.28,
+   "e": 17.52
+  },
+  {
+   "w": "is",
+   "s": 17.6,
+   "e": 17.68
+  },
+  {
+   "w": "a",
+   "s": 17.76,
+   "e": 17.84
+  },
+  {
+   "w": "temporary",
+   "s": 17.92,
+   "e": 18.32
+  },
+  {
+   "w": "value",
+   "s": 18.4,
+   "e": 18.72
+  },
+  {
+   "w": "that's",
+   "s": 18.8,
+   "e": 19.04
+  },
+  {
+   "w": "never",
+   "s": 19.16,
+   "e": 19.28
+  },
+  {
+   "w": "given",
+   "s": 19.36,
+   "e": 19.52
+  },
+  {
+   "w": "a",
+   "s": 19.56,
+   "e": 19.6
+  },
+  {
+   "w": "name,",
+   "s": 19.68,
+   "e": 20.4
+  },
+  {
+   "w": "and",
+   "s": 20.52,
+   "e": 20.64
+  },
+  {
+   "w": "a",
+   "s": 20.72,
+   "e": 20.8
+  },
+  {
+   "w": "temporary",
+   "s": 20.88,
+   "e": 21.44
+  },
+  {
+   "w": "in",
+   "s": 21.52,
+   "e": 21.6
+  },
+  {
+   "w": "a",
+   "s": 21.68,
+   "e": 21.72
+  },
+  {
+   "w": "let",
+   "s": 21.76,
+   "e": 22
+  },
+  {
+   "w": "statement",
+   "s": 22.24,
+   "e": 22.48
+  },
+  {
+   "w": "is",
+   "s": 22.72,
+   "e": 22.88
+  },
+  {
+   "w": "dropped",
+   "s": 22.96,
+   "e": 23.28
+  },
+  {
+   "w": "at",
+   "s": 23.36,
+   "e": 23.44
+  },
+  {
+   "w": "the",
+   "s": 23.48,
+   "e": 23.52
+  },
+  {
+   "w": "end",
+   "s": 23.6,
+   "e": 23.76
+  },
+  {
+   "w": "of",
+   "s": 23.8,
+   "e": 23.84
+  },
+  {
+   "w": "that",
+   "s": 23.92,
+   "e": 24
+  },
+  {
+   "w": "statement.",
+   "s": 24.08,
+   "e": 24.64
+  },
+  {
+   "w": "So",
+   "s": 25.04,
+   "e": 25.12
+  },
+  {
+   "w": "the",
+   "s": 25.2,
+   "e": 25.28
+  },
+  {
+   "w": "lock",
+   "s": 25.36,
+   "e": 25.52
+  },
+  {
+   "w": "is",
+   "s": 25.6,
+   "e": 25.68
+  },
+  {
+   "w": "released",
+   "s": 25.88,
+   "e": 26.08
+  },
+  {
+   "w": "at",
+   "s": 26.12,
+   "e": 26.16
+  },
+  {
+   "w": "the",
+   "s": 26.24,
+   "e": 26.32
+  },
+  {
+   "w": "semicolon,",
+   "s": 26.4,
+   "e": 27.28
+  },
+  {
+   "w": "before",
+   "s": 27.48,
+   "e": 27.68
+  },
+  {
+   "w": "the",
+   "s": 27.76,
+   "e": 27.84
+  },
+  {
+   "w": "job",
+   "s": 27.92,
+   "e": 28.08
+  },
+  {
+   "w": "runs.",
+   "s": 28.16,
+   "e": 28.88
+  }
+ ]
+}

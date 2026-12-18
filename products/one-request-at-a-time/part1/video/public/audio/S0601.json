@@ -1,0 +1,515 @@
+{
+ "id": "S0601",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "f7a0a37cbe26009a",
+ "duration": 37.04,
+ "cues": {
+  "slow": 0,
+  "sleep": 4.72,
+  "waits": 6.28,
+  "match": 12.4,
+  "slice": 17.52,
+  "amp": 19.88,
+  "lit": 24.72,
+  "wont": 27.44,
+  "leave": 31.04,
+  "err": 33.36
+ },
+ "gaps": [],
+ "text": "Now let's see what this server does with a slow request. Add a third case, slash sleep, which waits five seconds before it sends the page, as if it had real work to do. With three cases, a match is tidier than if and else. One detail: the match is on a string slice of the request line: ampersand, request line, square brackets, dot dot. The patterns are string literals, which are slices, and match won't borrow the String for you, the way double equals does. Leave that out, and the compiler says: expected String, found ampersand str.",
+ "script": "Now let's see what this server does with a slow request. Add a third case, slash sleep, which waits five seconds before it sends the page, as if it had real work to do. With three cases, a match is tidier than if and else. One detail: the match is on a string slice of the request line: ampersand, request line, square brackets, dot dot. The patterns are string literals, which are slices, and match won't borrow the String for you, the way double equals does. Leave that out, and the compiler says: expected String, found ampersand str.",
+ "words": [
+  {
+   "w": "Now",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "let's",
+   "s": 0.32,
+   "e": 0.48
+  },
+  {
+   "w": "see",
+   "s": 0.56,
+   "e": 0.64
+  },
+  {
+   "w": "what",
+   "s": 0.72,
+   "e": 0.8
+  },
+  {
+   "w": "this",
+   "s": 0.88,
+   "e": 0.96
+  },
+  {
+   "w": "server",
+   "s": 1.04,
+   "e": 1.36
+  },
+  {
+   "w": "does",
+   "s": 1.48,
+   "e": 1.6
+  },
+  {
+   "w": "with",
+   "s": 1.68,
+   "e": 1.76
+  },
+  {
+   "w": "a",
+   "s": 1.84,
+   "e": 1.92
+  },
+  {
+   "w": "slow",
+   "s": 2,
+   "e": 2.24
+  },
+  {
+   "w": "request.",
+   "s": 2.32,
+   "e": 3.12
+  },
+  {
+   "w": "Add",
+   "s": 3.36,
+   "e": 3.52
+  },
+  {
+   "w": "a",
+   "s": 3.56,
+   "e": 3.6
+  },
+  {
+   "w": "third",
+   "s": 3.68,
+   "e": 3.92
+  },
+  {
+   "w": "case,",
+   "s": 4,
+   "e": 4.64
+  },
+  {
+   "w": "slash",
+   "s": 4.72,
+   "e": 5.04
+  },
+  {
+   "w": "sleep,",
+   "s": 5.28,
+   "e": 6
+  },
+  {
+   "w": "which",
+   "s": 6.08,
+   "e": 6.24
+  },
+  {
+   "w": "waits",
+   "s": 6.28,
+   "e": 6.48
+  },
+  {
+   "w": "five",
+   "s": 6.64,
+   "e": 6.88
+  },
+  {
+   "w": "seconds",
+   "s": 6.96,
+   "e": 7.36
+  },
+  {
+   "w": "before",
+   "s": 7.44,
+   "e": 7.68
+  },
+  {
+   "w": "it",
+   "s": 7.76,
+   "e": 7.84
+  },
+  {
+   "w": "sends",
+   "s": 7.88,
+   "e": 8.08
+  },
+  {
+   "w": "the",
+   "s": 8.16,
+   "e": 8.24
+  },
+  {
+   "w": "page,",
+   "s": 8.44,
+   "e": 8.96
+  },
+  {
+   "w": "as",
+   "s": 9.04,
+   "e": 9.12
+  },
+  {
+   "w": "if",
+   "s": 9.2,
+   "e": 9.28
+  },
+  {
+   "w": "it",
+   "s": 9.32,
+   "e": 9.36
+  },
+  {
+   "w": "had",
+   "s": 9.44,
+   "e": 9.6
+  },
+  {
+   "w": "real",
+   "s": 9.68,
+   "e": 9.92
+  },
+  {
+   "w": "work",
+   "s": 10,
+   "e": 10.24
+  },
+  {
+   "w": "to",
+   "s": 10.32,
+   "e": 10.4
+  },
+  {
+   "w": "do.",
+   "s": 10.52,
+   "e": 10.92
+  },
+  {
+   "w": "With",
+   "s": 11.2,
+   "e": 11.36
+  },
+  {
+   "w": "three",
+   "s": 11.44,
+   "e": 11.6
+  },
+  {
+   "w": "cases,",
+   "s": 11.68,
+   "e": 12.32
+  },
+  {
+   "w": "a",
+   "s": 12.4,
+   "e": 12.48
+  },
+  {
+   "w": "match",
+   "s": 12.6,
+   "e": 12.72
+  },
+  {
+   "w": "is",
+   "s": 12.8,
+   "e": 12.96
+  },
+  {
+   "w": "tidier",
+   "s": 13.12,
+   "e": 13.52
+  },
+  {
+   "w": "than",
+   "s": 13.64,
+   "e": 13.76
+  },
+  {
+   "w": "if",
+   "s": 13.84,
+   "e": 14.16
+  },
+  {
+   "w": "and",
+   "s": 14.24,
+   "e": 14.4
+  },
+  {
+   "w": "else.",
+   "s": 14.48,
+   "e": 15.24
+  },
+  {
+   "w": "One",
+   "s": 15.6,
+   "e": 15.76
+  },
+  {
+   "w": "detail:",
+   "s": 16,
+   "e": 16.72
+  },
+  {
+   "w": "the",
+   "s": 16.8,
+   "e": 16.88
+  },
+  {
+   "w": "match",
+   "s": 17.04,
+   "e": 17.2
+  },
+  {
+   "w": "is",
+   "s": 17.24,
+   "e": 17.28
+  },
+  {
+   "w": "on",
+   "s": 17.36,
+   "e": 17.44
+  },
+  {
+   "w": "a",
+   "s": 17.52,
+   "e": 17.6
+  },
+  {
+   "w": "string",
+   "s": 17.76,
+   "e": 17.92
+  },
+  {
+   "w": "slice",
+   "s": 18,
+   "e": 18.32
+  },
+  {
+   "w": "of",
+   "s": 18.36,
+   "e": 18.4
+  },
+  {
+   "w": "the",
+   "s": 18.48,
+   "e": 18.52
+  },
+  {
+   "w": "request",
+   "s": 18.56,
+   "e": 18.96
+  },
+  {
+   "w": "line:",
+   "s": 19.04,
+   "e": 19.76
+  },
+  {
+   "w": "ampersand,",
+   "s": 19.88,
+   "e": 20.56
+  },
+  {
+   "w": "request",
+   "s": 20.8,
+   "e": 21.04
+  },
+  {
+   "w": "line,",
+   "s": 21.2,
+   "e": 21.52
+  },
+  {
+   "w": "square",
+   "s": 21.6,
+   "e": 21.84
+  },
+  {
+   "w": "brackets,",
+   "s": 21.92,
+   "e": 22.56
+  },
+  {
+   "w": "dot",
+   "s": 22.64,
+   "e": 22.72
+  },
+  {
+   "w": "dot.",
+   "s": 22.8,
+   "e": 23.44
+  },
+  {
+   "w": "The",
+   "s": 23.76,
+   "e": 23.92
+  },
+  {
+   "w": "patterns",
+   "s": 24.16,
+   "e": 24.4
+  },
+  {
+   "w": "are",
+   "s": 24.48,
+   "e": 24.56
+  },
+  {
+   "w": "string",
+   "s": 24.72,
+   "e": 24.88
+  },
+  {
+   "w": "literals,",
+   "s": 24.96,
+   "e": 25.68
+  },
+  {
+   "w": "which",
+   "s": 25.76,
+   "e": 25.84
+  },
+  {
+   "w": "are",
+   "s": 25.88,
+   "e": 25.92
+  },
+  {
+   "w": "slices,",
+   "s": 26,
+   "e": 26.88
+  },
+  {
+   "w": "and",
+   "s": 26.96,
+   "e": 27.04
+  },
+  {
+   "w": "match",
+   "s": 27.2,
+   "e": 27.36
+  },
+  {
+   "w": "won't",
+   "s": 27.44,
+   "e": 27.68
+  },
+  {
+   "w": "borrow",
+   "s": 27.76,
+   "e": 28.08
+  },
+  {
+   "w": "the",
+   "s": 28.12,
+   "e": 28.16
+  },
+  {
+   "w": "String",
+   "s": 28.32,
+   "e": 28.48
+  },
+  {
+   "w": "for",
+   "s": 28.56,
+   "e": 28.72
+  },
+  {
+   "w": "you,",
+   "s": 28.8,
+   "e": 29.04
+  },
+  {
+   "w": "the",
+   "s": 29.08,
+   "e": 29.12
+  },
+  {
+   "w": "way",
+   "s": 29.2,
+   "e": 29.28
+  },
+  {
+   "w": "double",
+   "s": 29.36,
+   "e": 29.6
+  },
+  {
+   "w": "equals",
+   "s": 29.68,
+   "e": 30.08
+  },
+  {
+   "w": "does.",
+   "s": 30.24,
+   "e": 30.72
+  },
+  {
+   "w": "Leave",
+   "s": 31.04,
+   "e": 31.2
+  },
+  {
+   "w": "that",
+   "s": 31.28,
+   "e": 31.36
+  },
+  {
+   "w": "out,",
+   "s": 31.44,
+   "e": 31.84
+  },
+  {
+   "w": "and",
+   "s": 31.88,
+   "e": 31.92
+  },
+  {
+   "w": "the",
+   "s": 32,
+   "e": 32.04
+  },
+  {
+   "w": "compiler",
+   "s": 32.08,
+   "e": 32.56
+  },
+  {
+   "w": "says:",
+   "s": 32.72,
+   "e": 32.96
+  },
+  {
+   "w": "expected",
+   "s": 33.36,
+   "e": 33.92
+  },
+  {
+   "w": "String,",
+   "s": 34.16,
+   "e": 34.64
+  },
+  {
+   "w": "found",
+   "s": 34.72,
+   "e": 35.12
+  },
+  {
+   "w": "ampersand",
+   "s": 35.28,
+   "e": 35.92
+  },
+  {
+   "w": "str.",
+   "s": 36.08,
+   "e": 37.04
+  }
+ ]
+}

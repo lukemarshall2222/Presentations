@@ -1,0 +1,550 @@
+{
+ "id": "S0301",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "06c6aedc021192ef",
+ "duration": 35.2,
+ "cues": {
+  "see": 0,
+  "handle": 4.72,
+  "buf": 8.2,
+  "chunks": 11.52,
+  "split": 15.84,
+  "res": 19.24,
+  "unwrap": 24.32,
+  "until": 29.44,
+  "collect": 30.88,
+  "print": 32.88
+ },
+ "gaps": [],
+ "text": "Now let's see what the client sends. Each stream goes to a new function, handle connection. It wraps a reference to the stream in a buff reader, a buffered reader: it reads in large chunks, and hands them out in small pieces. Its lines method splits the bytes at each newline and gives back every line as a Result, because the bytes might not be valid text, or the reading might fail. We unwrap each one. A request ends with an empty line, so we take lines until we reach one, and collect them into a vector. Then print it with the pretty debug format.",
+ "script": "Now let's see what the client sends. Each stream goes to a new function, handle connection. It wraps a reference to the stream in a buff reader, a buffered reader: it reads in large chunks, and hands them out in small pieces. Its lines method splits the bytes at each newline and gives back every line as a Result, because the bytes might not be valid text, or the reading might fail. We unwrap each one. A request ends with an empty line, so we take lines until we reach one, and collect them into a vector. Then print it with the pretty debug format.",
+ "words": [
+  {
+   "w": "Now",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "let's",
+   "s": 0.32,
+   "e": 0.48
+  },
+  {
+   "w": "see",
+   "s": 0.56,
+   "e": 0.64
+  },
+  {
+   "w": "what",
+   "s": 0.72,
+   "e": 0.8
+  },
+  {
+   "w": "the",
+   "s": 0.84,
+   "e": 0.88
+  },
+  {
+   "w": "client",
+   "s": 0.96,
+   "e": 1.28
+  },
+  {
+   "w": "sends.",
+   "s": 1.36,
+   "e": 2.04
+  },
+  {
+   "w": "Each",
+   "s": 2.32,
+   "e": 2.56
+  },
+  {
+   "w": "stream",
+   "s": 2.64,
+   "e": 3.04
+  },
+  {
+   "w": "goes",
+   "s": 3.12,
+   "e": 3.28
+  },
+  {
+   "w": "to",
+   "s": 3.36,
+   "e": 3.44
+  },
+  {
+   "w": "a",
+   "s": 3.48,
+   "e": 3.52
+  },
+  {
+   "w": "new",
+   "s": 3.6,
+   "e": 3.76
+  },
+  {
+   "w": "function,",
+   "s": 3.84,
+   "e": 4.64
+  },
+  {
+   "w": "handle",
+   "s": 4.72,
+   "e": 5.04
+  },
+  {
+   "w": "connection.",
+   "s": 5.12,
+   "e": 5.84
+  },
+  {
+   "w": "It",
+   "s": 6.32,
+   "e": 6.4
+  },
+  {
+   "w": "wraps",
+   "s": 6.48,
+   "e": 6.72
+  },
+  {
+   "w": "a",
+   "s": 6.8,
+   "e": 6.88
+  },
+  {
+   "w": "reference",
+   "s": 7.12,
+   "e": 7.36
+  },
+  {
+   "w": "to",
+   "s": 7.4,
+   "e": 7.44
+  },
+  {
+   "w": "the",
+   "s": 7.52,
+   "e": 7.56
+  },
+  {
+   "w": "stream",
+   "s": 7.6,
+   "e": 8
+  },
+  {
+   "w": "in",
+   "s": 8.08,
+   "e": 8.16
+  },
+  {
+   "w": "a",
+   "s": 8.2,
+   "e": 8.24
+  },
+  {
+   "w": "buff",
+   "s": 8.4,
+   "e": 8.64
+  },
+  {
+   "w": "reader,",
+   "s": 8.8,
+   "e": 9.28
+  },
+  {
+   "w": "a",
+   "s": 9.32,
+   "e": 9.36
+  },
+  {
+   "w": "buffered",
+   "s": 9.52,
+   "e": 9.84
+  },
+  {
+   "w": "reader:",
+   "s": 9.92,
+   "e": 10.8
+  },
+  {
+   "w": "it",
+   "s": 10.88,
+   "e": 10.96
+  },
+  {
+   "w": "reads",
+   "s": 11.04,
+   "e": 11.28
+  },
+  {
+   "w": "in",
+   "s": 11.36,
+   "e": 11.44
+  },
+  {
+   "w": "large",
+   "s": 11.52,
+   "e": 11.84
+  },
+  {
+   "w": "chunks,",
+   "s": 11.92,
+   "e": 12.4
+  },
+  {
+   "w": "and",
+   "s": 12.48,
+   "e": 12.56
+  },
+  {
+   "w": "hands",
+   "s": 12.64,
+   "e": 12.88
+  },
+  {
+   "w": "them",
+   "s": 12.92,
+   "e": 12.96
+  },
+  {
+   "w": "out",
+   "s": 13.04,
+   "e": 13.2
+  },
+  {
+   "w": "in",
+   "s": 13.24,
+   "e": 13.28
+  },
+  {
+   "w": "small",
+   "s": 13.36,
+   "e": 13.6
+  },
+  {
+   "w": "pieces.",
+   "s": 13.68,
+   "e": 14.44
+  },
+  {
+   "w": "Its",
+   "s": 14.72,
+   "e": 14.88
+  },
+  {
+   "w": "lines",
+   "s": 14.96,
+   "e": 15.36
+  },
+  {
+   "w": "method",
+   "s": 15.56,
+   "e": 15.76
+  },
+  {
+   "w": "splits",
+   "s": 15.84,
+   "e": 16.16
+  },
+  {
+   "w": "the",
+   "s": 16.24,
+   "e": 16.28
+  },
+  {
+   "w": "bytes",
+   "s": 16.32,
+   "e": 16.64
+  },
+  {
+   "w": "at",
+   "s": 16.72,
+   "e": 16.8
+  },
+  {
+   "w": "each",
+   "s": 16.88,
+   "e": 17.04
+  },
+  {
+   "w": "newline",
+   "s": 17.12,
+   "e": 17.68
+  },
+  {
+   "w": "and",
+   "s": 17.84,
+   "e": 17.92
+  },
+  {
+   "w": "gives",
+   "s": 18,
+   "e": 18.16
+  },
+  {
+   "w": "back",
+   "s": 18.24,
+   "e": 18.48
+  },
+  {
+   "w": "every",
+   "s": 18.56,
+   "e": 18.8
+  },
+  {
+   "w": "line",
+   "s": 18.88,
+   "e": 19.12
+  },
+  {
+   "w": "as",
+   "s": 19.16,
+   "e": 19.2
+  },
+  {
+   "w": "a",
+   "s": 19.24,
+   "e": 19.28
+  },
+  {
+   "w": "Result,",
+   "s": 19.36,
+   "e": 20.16
+  },
+  {
+   "w": "because",
+   "s": 20.24,
+   "e": 20.4
+  },
+  {
+   "w": "the",
+   "s": 20.48,
+   "e": 20.56
+  },
+  {
+   "w": "bytes",
+   "s": 20.72,
+   "e": 20.88
+  },
+  {
+   "w": "might",
+   "s": 20.96,
+   "e": 21.12
+  },
+  {
+   "w": "not",
+   "s": 21.2,
+   "e": 21.28
+  },
+  {
+   "w": "be",
+   "s": 21.32,
+   "e": 21.36
+  },
+  {
+   "w": "valid",
+   "s": 21.44,
+   "e": 21.76
+  },
+  {
+   "w": "text,",
+   "s": 21.84,
+   "e": 22.4
+  },
+  {
+   "w": "or",
+   "s": 22.48,
+   "e": 22.64
+  },
+  {
+   "w": "the",
+   "s": 22.68,
+   "e": 22.72
+  },
+  {
+   "w": "reading",
+   "s": 22.8,
+   "e": 23.12
+  },
+  {
+   "w": "might",
+   "s": 23.24,
+   "e": 23.36
+  },
+  {
+   "w": "fail.",
+   "s": 23.44,
+   "e": 23.84
+  },
+  {
+   "w": "We",
+   "s": 24.32,
+   "e": 24.48
+  },
+  {
+   "w": "unwrap",
+   "s": 24.76,
+   "e": 25.04
+  },
+  {
+   "w": "each",
+   "s": 25.16,
+   "e": 25.28
+  },
+  {
+   "w": "one.",
+   "s": 25.36,
+   "e": 25.96
+  },
+  {
+   "w": "A",
+   "s": 26.24,
+   "e": 26.32
+  },
+  {
+   "w": "request",
+   "s": 26.56,
+   "e": 26.8
+  },
+  {
+   "w": "ends",
+   "s": 26.88,
+   "e": 27.12
+  },
+  {
+   "w": "with",
+   "s": 27.2,
+   "e": 27.28
+  },
+  {
+   "w": "an",
+   "s": 27.36,
+   "e": 27.44
+  },
+  {
+   "w": "empty",
+   "s": 27.6,
+   "e": 27.76
+  },
+  {
+   "w": "line,",
+   "s": 27.84,
+   "e": 28.4
+  },
+  {
+   "w": "so",
+   "s": 28.48,
+   "e": 28.56
+  },
+  {
+   "w": "we",
+   "s": 28.64,
+   "e": 28.8
+  },
+  {
+   "w": "take",
+   "s": 28.92,
+   "e": 29.04
+  },
+  {
+   "w": "lines",
+   "s": 29.2,
+   "e": 29.36
+  },
+  {
+   "w": "until",
+   "s": 29.44,
+   "e": 29.68
+  },
+  {
+   "w": "we",
+   "s": 29.76,
+   "e": 29.84
+  },
+  {
+   "w": "reach",
+   "s": 29.96,
+   "e": 30.08
+  },
+  {
+   "w": "one,",
+   "s": 30.16,
+   "e": 30.56
+  },
+  {
+   "w": "and",
+   "s": 30.64,
+   "e": 30.72
+  },
+  {
+   "w": "collect",
+   "s": 30.88,
+   "e": 31.04
+  },
+  {
+   "w": "them",
+   "s": 31.16,
+   "e": 31.28
+  },
+  {
+   "w": "into",
+   "s": 31.4,
+   "e": 31.52
+  },
+  {
+   "w": "a",
+   "s": 31.56,
+   "e": 31.6
+  },
+  {
+   "w": "vector.",
+   "s": 31.68,
+   "e": 32.32
+  },
+  {
+   "w": "Then",
+   "s": 32.56,
+   "e": 32.8
+  },
+  {
+   "w": "print",
+   "s": 32.88,
+   "e": 33.12
+  },
+  {
+   "w": "it",
+   "s": 33.2,
+   "e": 33.28
+  },
+  {
+   "w": "with",
+   "s": 33.36,
+   "e": 33.44
+  },
+  {
+   "w": "the",
+   "s": 33.48,
+   "e": 33.52
+  },
+  {
+   "w": "pretty",
+   "s": 33.6,
+   "e": 33.92
+  },
+  {
+   "w": "debug",
+   "s": 34,
+   "e": 34.4
+  },
+  {
+   "w": "format.",
+   "s": 34.48,
+   "e": 35.2
+  }
+ ]
+}

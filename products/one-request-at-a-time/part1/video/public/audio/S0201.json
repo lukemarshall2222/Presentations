@@ -1,0 +1,518 @@
+{
+ "id": "S0201",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "c8feaa6d7fa10d9b",
+ "duration": 34.8,
+ "cues": {
+  "new": 0,
+  "bind": 4.08,
+  "at": 6.72,
+  "binding": 10.24,
+  "result": 12.187,
+  "unwrap": 15.36,
+  "incoming": 18.96,
+  "one": 22,
+  "open": 24.64,
+  "whole": 29.12,
+  "connects": 30.6,
+  "answers": 31.88,
+  "closed": 33.307
+ },
+ "gaps": [],
+ "text": "Make a new project called hello, and start with this. T C P listener bind sets up a listener at that address. Taking a port to listen on is called binding to it. It returns a Result, because it can fail, and for now we unwrap it, so the program stops if it does. Then incoming gives us the connections as they arrive, one stream at a time. A stream is an open connection between one client and our server. And a connection is the whole exchange: the client connects, the server answers, and the connection is closed.",
+ "script": "Make a new project called hello, and start with this. T C P listener bind sets up a listener at that address. Taking a port to listen on is called binding to it. It returns a Result, because it can fail, and for now we unwrap it, so the program stops if it does. Then incoming gives us the connections as they arrive, one stream at a time. A stream is an open connection between one client and our server. And a connection is the whole exchange: the client connects, the server answers, and the connection is closed.",
+ "words": [
+  {
+   "w": "Make",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "a",
+   "s": 0.293,
+   "e": 0.347
+  },
+  {
+   "w": "new",
+   "s": 0.4,
+   "e": 0.48
+  },
+  {
+   "w": "project",
+   "s": 0.56,
+   "e": 1.04
+  },
+  {
+   "w": "called",
+   "s": 1.12,
+   "e": 1.44
+  },
+  {
+   "w": "hello,",
+   "s": 1.6,
+   "e": 2.24
+  },
+  {
+   "w": "and",
+   "s": 2.4,
+   "e": 2.48
+  },
+  {
+   "w": "start",
+   "s": 2.56,
+   "e": 2.8
+  },
+  {
+   "w": "with",
+   "s": 2.88,
+   "e": 2.96
+  },
+  {
+   "w": "this.",
+   "s": 3.04,
+   "e": 3.72
+  },
+  {
+   "w": "T",
+   "s": 4.08,
+   "e": 4.16
+  },
+  {
+   "w": "C",
+   "s": 4.24,
+   "e": 4.4
+  },
+  {
+   "w": "P",
+   "s": 4.48,
+   "e": 4.56
+  },
+  {
+   "w": "listener",
+   "s": 4.64,
+   "e": 5.04
+  },
+  {
+   "w": "bind",
+   "s": 5.12,
+   "e": 5.44
+  },
+  {
+   "w": "sets",
+   "s": 5.68,
+   "e": 5.92
+  },
+  {
+   "w": "up",
+   "s": 6,
+   "e": 6.08
+  },
+  {
+   "w": "a",
+   "s": 6.12,
+   "e": 6.16
+  },
+  {
+   "w": "listener",
+   "s": 6.24,
+   "e": 6.64
+  },
+  {
+   "w": "at",
+   "s": 6.72,
+   "e": 6.8
+  },
+  {
+   "w": "that",
+   "s": 6.88,
+   "e": 6.96
+  },
+  {
+   "w": "address.",
+   "s": 7.04,
+   "e": 7.8
+  },
+  {
+   "w": "Taking",
+   "s": 8.08,
+   "e": 8.4
+  },
+  {
+   "w": "a",
+   "s": 8.48,
+   "e": 8.56
+  },
+  {
+   "w": "port",
+   "s": 8.72,
+   "e": 8.88
+  },
+  {
+   "w": "to",
+   "s": 8.96,
+   "e": 9.04
+  },
+  {
+   "w": "listen",
+   "s": 9.2,
+   "e": 9.36
+  },
+  {
+   "w": "on",
+   "s": 9.44,
+   "e": 9.6
+  },
+  {
+   "w": "is",
+   "s": 9.68,
+   "e": 9.84
+  },
+  {
+   "w": "called",
+   "s": 9.96,
+   "e": 10.08
+  },
+  {
+   "w": "binding",
+   "s": 10.24,
+   "e": 10.72
+  },
+  {
+   "w": "to",
+   "s": 10.8,
+   "e": 10.88
+  },
+  {
+   "w": "it.",
+   "s": 10.96,
+   "e": 11.12
+  },
+  {
+   "w": "It",
+   "s": 11.6,
+   "e": 11.68
+  },
+  {
+   "w": "returns",
+   "s": 11.76,
+   "e": 12.16
+  },
+  {
+   "w": "a",
+   "s": 12.187,
+   "e": 12.213
+  },
+  {
+   "w": "Result,",
+   "s": 12.24,
+   "e": 12.96
+  },
+  {
+   "w": "because",
+   "s": 13.08,
+   "e": 13.2
+  },
+  {
+   "w": "it",
+   "s": 13.24,
+   "e": 13.28
+  },
+  {
+   "w": "can",
+   "s": 13.36,
+   "e": 13.52
+  },
+  {
+   "w": "fail,",
+   "s": 13.6,
+   "e": 14.24
+  },
+  {
+   "w": "and",
+   "s": 14.32,
+   "e": 14.4
+  },
+  {
+   "w": "for",
+   "s": 14.48,
+   "e": 14.56
+  },
+  {
+   "w": "now",
+   "s": 14.72,
+   "e": 14.88
+  },
+  {
+   "w": "we",
+   "s": 14.96,
+   "e": 15.12
+  },
+  {
+   "w": "unwrap",
+   "s": 15.36,
+   "e": 15.6
+  },
+  {
+   "w": "it,",
+   "s": 15.68,
+   "e": 16
+  },
+  {
+   "w": "so",
+   "s": 16.08,
+   "e": 16.16
+  },
+  {
+   "w": "the",
+   "s": 16.2,
+   "e": 16.24
+  },
+  {
+   "w": "program",
+   "s": 16.32,
+   "e": 16.72
+  },
+  {
+   "w": "stops",
+   "s": 16.8,
+   "e": 17.2
+  },
+  {
+   "w": "if",
+   "s": 17.24,
+   "e": 17.28
+  },
+  {
+   "w": "it",
+   "s": 17.36,
+   "e": 17.44
+  },
+  {
+   "w": "does.",
+   "s": 17.52,
+   "e": 18.16
+  },
+  {
+   "w": "Then",
+   "s": 18.48,
+   "e": 18.8
+  },
+  {
+   "w": "incoming",
+   "s": 18.96,
+   "e": 19.6
+  },
+  {
+   "w": "gives",
+   "s": 19.68,
+   "e": 19.84
+  },
+  {
+   "w": "us",
+   "s": 19.92,
+   "e": 20
+  },
+  {
+   "w": "the",
+   "s": 20.08,
+   "e": 20.16
+  },
+  {
+   "w": "connections",
+   "s": 20.48,
+   "e": 20.8
+  },
+  {
+   "w": "as",
+   "s": 20.88,
+   "e": 20.96
+  },
+  {
+   "w": "they",
+   "s": 21.04,
+   "e": 21.12
+  },
+  {
+   "w": "arrive,",
+   "s": 21.24,
+   "e": 21.92
+  },
+  {
+   "w": "one",
+   "s": 22,
+   "e": 22.08
+  },
+  {
+   "w": "stream",
+   "s": 22.16,
+   "e": 22.48
+  },
+  {
+   "w": "at",
+   "s": 22.52,
+   "e": 22.56
+  },
+  {
+   "w": "a",
+   "s": 22.64,
+   "e": 22.72
+  },
+  {
+   "w": "time.",
+   "s": 22.92,
+   "e": 23.4
+  },
+  {
+   "w": "A",
+   "s": 23.68,
+   "e": 23.84
+  },
+  {
+   "w": "stream",
+   "s": 24.12,
+   "e": 24.4
+  },
+  {
+   "w": "is",
+   "s": 24.48,
+   "e": 24.56
+  },
+  {
+   "w": "an",
+   "s": 24.64,
+   "e": 24.72
+  },
+  {
+   "w": "open",
+   "s": 24.8,
+   "e": 25.04
+  },
+  {
+   "w": "connection",
+   "s": 25.32,
+   "e": 25.6
+  },
+  {
+   "w": "between",
+   "s": 25.8,
+   "e": 26
+  },
+  {
+   "w": "one",
+   "s": 26.08,
+   "e": 26.16
+  },
+  {
+   "w": "client",
+   "s": 26.24,
+   "e": 26.72
+  },
+  {
+   "w": "and",
+   "s": 26.76,
+   "e": 26.8
+  },
+  {
+   "w": "our",
+   "s": 26.88,
+   "e": 27.04
+  },
+  {
+   "w": "server.",
+   "s": 27.12,
+   "e": 28
+  },
+  {
+   "w": "And",
+   "s": 28.08,
+   "e": 28.16
+  },
+  {
+   "w": "a",
+   "s": 28.2,
+   "e": 28.24
+  },
+  {
+   "w": "connection",
+   "s": 28.56,
+   "e": 28.88
+  },
+  {
+   "w": "is",
+   "s": 28.96,
+   "e": 29.04
+  },
+  {
+   "w": "the",
+   "s": 29.12,
+   "e": 29.2
+  },
+  {
+   "w": "whole",
+   "s": 29.32,
+   "e": 29.44
+  },
+  {
+   "w": "exchange:",
+   "s": 29.76,
+   "e": 30.56
+  },
+  {
+   "w": "the",
+   "s": 30.6,
+   "e": 30.64
+  },
+  {
+   "w": "client",
+   "s": 30.72,
+   "e": 31.04
+  },
+  {
+   "w": "connects,",
+   "s": 31.24,
+   "e": 31.84
+  },
+  {
+   "w": "the",
+   "s": 31.88,
+   "e": 31.92
+  },
+  {
+   "w": "server",
+   "s": 32,
+   "e": 32.24
+  },
+  {
+   "w": "answers,",
+   "s": 32.4,
+   "e": 33.12
+  },
+  {
+   "w": "and",
+   "s": 33.2,
+   "e": 33.28
+  },
+  {
+   "w": "the",
+   "s": 33.307,
+   "e": 33.333
+  },
+  {
+   "w": "connection",
+   "s": 33.36,
+   "e": 33.84
+  },
+  {
+   "w": "is",
+   "s": 33.88,
+   "e": 33.92
+  },
+  {
+   "w": "closed.",
+   "s": 34,
+   "e": 34.8
+  }
+ ]
+}

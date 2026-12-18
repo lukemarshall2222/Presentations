@@ -1,0 +1,456 @@
+{
+ "id": "S0402",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "5ccd7d5ec07e00b9",
+ "duration": 32.32,
+ "cues": {
+  "end": 0,
+  "close": 1.44,
+  "last": 4.56,
+  "first": 8.16,
+  "opt": 12.56,
+  "new": 14.8,
+  "exec": 17.28,
+  "drop": 21.36,
+  "none": 22.76,
+  "swap": 26.56,
+  "waits": 30.08
+ },
+ "gaps": [],
+ "text": "To end that loop, close the channel. A channel closes when its last sender is dropped, so the pool has to drop its sender first, before any joining. To take it out of the pool, the field becomes an Option of a Sender. New stores Some of the sender. Execute borrows it, with as ref, and unwraps. And drop takes it out, leaving None, and drops it. The order matters. Drop the sender after the joins instead, and the first join waits forever, just as before.",
+ "script": "To end that loop, close the channel. A channel closes when its last sender is dropped, so the pool has to drop its sender first, before any joining. To take it out of the pool, the field becomes an Option of a Sender. New stores Some of the sender. Execute borrows it, with as ref, and unwraps. And drop takes it out, leaving None, and drops it. The order matters. Drop the sender after the joins instead, and the first join waits forever, just as before.",
+ "words": [
+  {
+   "w": "To",
+   "s": 0,
+   "e": 0.16
+  },
+  {
+   "w": "end",
+   "s": 0.24,
+   "e": 0.48
+  },
+  {
+   "w": "that",
+   "s": 0.56,
+   "e": 0.72
+  },
+  {
+   "w": "loop,",
+   "s": 0.8,
+   "e": 1.36
+  },
+  {
+   "w": "close",
+   "s": 1.44,
+   "e": 1.76
+  },
+  {
+   "w": "the",
+   "s": 1.84,
+   "e": 1.92
+  },
+  {
+   "w": "channel.",
+   "s": 2,
+   "e": 2.72
+  },
+  {
+   "w": "A",
+   "s": 3.04,
+   "e": 3.12
+  },
+  {
+   "w": "channel",
+   "s": 3.2,
+   "e": 3.44
+  },
+  {
+   "w": "closes",
+   "s": 3.52,
+   "e": 4.08
+  },
+  {
+   "w": "when",
+   "s": 4.16,
+   "e": 4.24
+  },
+  {
+   "w": "its",
+   "s": 4.36,
+   "e": 4.48
+  },
+  {
+   "w": "last",
+   "s": 4.56,
+   "e": 4.88
+  },
+  {
+   "w": "sender",
+   "s": 4.96,
+   "e": 5.28
+  },
+  {
+   "w": "is",
+   "s": 5.36,
+   "e": 5.44
+  },
+  {
+   "w": "dropped,",
+   "s": 5.52,
+   "e": 6.24
+  },
+  {
+   "w": "so",
+   "s": 6.32,
+   "e": 6.4
+  },
+  {
+   "w": "the",
+   "s": 6.48,
+   "e": 6.56
+  },
+  {
+   "w": "pool",
+   "s": 6.68,
+   "e": 6.8
+  },
+  {
+   "w": "has",
+   "s": 6.88,
+   "e": 6.96
+  },
+  {
+   "w": "to",
+   "s": 7.04,
+   "e": 7.12
+  },
+  {
+   "w": "drop",
+   "s": 7.24,
+   "e": 7.36
+  },
+  {
+   "w": "its",
+   "s": 7.44,
+   "e": 7.68
+  },
+  {
+   "w": "sender",
+   "s": 7.88,
+   "e": 8.08
+  },
+  {
+   "w": "first,",
+   "s": 8.16,
+   "e": 8.72
+  },
+  {
+   "w": "before",
+   "s": 8.92,
+   "e": 9.12
+  },
+  {
+   "w": "any",
+   "s": 9.2,
+   "e": 9.36
+  },
+  {
+   "w": "joining.",
+   "s": 9.44,
+   "e": 9.92
+  },
+  {
+   "w": "To",
+   "s": 10.48,
+   "e": 10.56
+  },
+  {
+   "w": "take",
+   "s": 10.64,
+   "e": 10.72
+  },
+  {
+   "w": "it",
+   "s": 10.8,
+   "e": 10.88
+  },
+  {
+   "w": "out",
+   "s": 10.96,
+   "e": 11.12
+  },
+  {
+   "w": "of",
+   "s": 11.2,
+   "e": 11.28
+  },
+  {
+   "w": "the",
+   "s": 11.32,
+   "e": 11.36
+  },
+  {
+   "w": "pool,",
+   "s": 11.44,
+   "e": 12
+  },
+  {
+   "w": "the",
+   "s": 12.04,
+   "e": 12.08
+  },
+  {
+   "w": "field",
+   "s": 12.16,
+   "e": 12.48
+  },
+  {
+   "w": "becomes",
+   "s": 12.56,
+   "e": 12.88
+  },
+  {
+   "w": "an",
+   "s": 12.96,
+   "e": 13.04
+  },
+  {
+   "w": "Option",
+   "s": 13.12,
+   "e": 13.44
+  },
+  {
+   "w": "of",
+   "s": 13.48,
+   "e": 13.52
+  },
+  {
+   "w": "a",
+   "s": 13.6,
+   "e": 13.64
+  },
+  {
+   "w": "Sender.",
+   "s": 13.68,
+   "e": 14.16
+  },
+  {
+   "w": "New",
+   "s": 14.8,
+   "e": 14.96
+  },
+  {
+   "w": "stores",
+   "s": 15.04,
+   "e": 15.52
+  },
+  {
+   "w": "Some",
+   "s": 15.76,
+   "e": 16
+  },
+  {
+   "w": "of",
+   "s": 16.04,
+   "e": 16.08
+  },
+  {
+   "w": "the",
+   "s": 16.16,
+   "e": 16.24
+  },
+  {
+   "w": "sender.",
+   "s": 16.32,
+   "e": 17
+  },
+  {
+   "w": "Execute",
+   "s": 17.28,
+   "e": 17.84
+  },
+  {
+   "w": "borrows",
+   "s": 17.92,
+   "e": 18.32
+  },
+  {
+   "w": "it,",
+   "s": 18.44,
+   "e": 18.64
+  },
+  {
+   "w": "with",
+   "s": 18.72,
+   "e": 18.96
+  },
+  {
+   "w": "as",
+   "s": 19.04,
+   "e": 19.28
+  },
+  {
+   "w": "ref,",
+   "s": 19.48,
+   "e": 19.8
+  },
+  {
+   "w": "and",
+   "s": 19.92,
+   "e": 20
+  },
+  {
+   "w": "unwraps.",
+   "s": 20.08,
+   "e": 20.92
+  },
+  {
+   "w": "And",
+   "s": 21.12,
+   "e": 21.28
+  },
+  {
+   "w": "drop",
+   "s": 21.36,
+   "e": 21.68
+  },
+  {
+   "w": "takes",
+   "s": 21.84,
+   "e": 22
+  },
+  {
+   "w": "it",
+   "s": 22.08,
+   "e": 22.16
+  },
+  {
+   "w": "out,",
+   "s": 22.24,
+   "e": 22.72
+  },
+  {
+   "w": "leaving",
+   "s": 22.76,
+   "e": 23.04
+  },
+  {
+   "w": "None,",
+   "s": 23.12,
+   "e": 23.68
+  },
+  {
+   "w": "and",
+   "s": 23.76,
+   "e": 23.84
+  },
+  {
+   "w": "drops",
+   "s": 23.92,
+   "e": 24.16
+  },
+  {
+   "w": "it.",
+   "s": 24.24,
+   "e": 24.72
+  },
+  {
+   "w": "The",
+   "s": 25.04,
+   "e": 25.12
+  },
+  {
+   "w": "order",
+   "s": 25.2,
+   "e": 25.52
+  },
+  {
+   "w": "matters.",
+   "s": 25.6,
+   "e": 26.16
+  },
+  {
+   "w": "Drop",
+   "s": 26.56,
+   "e": 26.8
+  },
+  {
+   "w": "the",
+   "s": 26.84,
+   "e": 26.88
+  },
+  {
+   "w": "sender",
+   "s": 26.96,
+   "e": 27.36
+  },
+  {
+   "w": "after",
+   "s": 27.52,
+   "e": 27.68
+  },
+  {
+   "w": "the",
+   "s": 27.76,
+   "e": 27.84
+  },
+  {
+   "w": "joins",
+   "s": 27.92,
+   "e": 28.16
+  },
+  {
+   "w": "instead,",
+   "s": 28.24,
+   "e": 29.04
+  },
+  {
+   "w": "and",
+   "s": 29.12,
+   "e": 29.2
+  },
+  {
+   "w": "the",
+   "s": 29.24,
+   "e": 29.28
+  },
+  {
+   "w": "first",
+   "s": 29.36,
+   "e": 29.6
+  },
+  {
+   "w": "join",
+   "s": 29.68,
+   "e": 30
+  },
+  {
+   "w": "waits",
+   "s": 30.08,
+   "e": 30.32
+  },
+  {
+   "w": "forever,",
+   "s": 30.4,
+   "e": 31.12
+  },
+  {
+   "w": "just",
+   "s": 31.2,
+   "e": 31.36
+  },
+  {
+   "w": "as",
+   "s": 31.4,
+   "e": 31.44
+  },
+  {
+   "w": "before.",
+   "s": 31.52,
+   "e": 32.32
+  }
+ ]
+}

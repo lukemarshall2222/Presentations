@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"A new type, or a new name","t":38.83},{"name":"The never type","t":184.43},{"name":"Types with no fixed size","t":320.8},{"name":"Functions as values","t":463.9},{"name":"Returning closures","t":577.43},{"name":"Close","t":660.63}];

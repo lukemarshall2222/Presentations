@@ -1,0 +1,754 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.870
+This web server answers requests on four worker threads.
+
+2
+00:00:04.280 --> 00:00:07.750
+One request is slow: it takes five seconds.
+
+3
+00:00:07.880 --> 00:00:10.750
+While it's being served, press Ctrl-C.
+
+4
+00:00:11.160 --> 00:00:15.070
+The server stops at once, and the client gets nothing at all:
+
+5
+00:00:15.080 --> 00:00:16.870
+empty reply from server.
+
+6
+00:00:17.000 --> 00:00:20.190
+Every thread was stopped in the middle of whatever it was doing.
+
+7
+00:00:20.680 --> 00:00:23.310
+Let's make this server shut down properly:
+
+8
+00:00:23.240 --> 00:00:26.670
+finish the work in hand, and then let each thread go.
+
+9
+00:00:27.167 --> 00:00:32.037
+This is When to Let Go: shutting down a thread pool cleanly.
+
+10
+00:00:33.933 --> 00:00:35.043
+Here's the server.
+
+11
+00:00:35.453 --> 00:00:39.443
+Main listens for connections, and hands each one to the pool's execute
+
+12
+00:00:39.373 --> 00:00:40.803
+method, as a closure.
+
+13
+00:00:41.213 --> 00:00:43.763
+Execute boxes the closure as a job,
+
+14
+00:00:43.693 --> 00:00:45.203
+and sends it down a channel.
+
+15
+00:00:45.533 --> 00:00:48.243
+The receiving end is shared by four workers,
+
+16
+00:00:48.293 --> 00:00:52.483
+inside a Mutex, inside an Arc: the Arc so that all four
+
+17
+00:00:52.413 --> 00:00:55.683
+can own it, the Mutex so that only one at a time
+
+18
+00:00:55.613 --> 00:00:56.643
+can take a job.
+
+19
+00:00:56.973 --> 00:00:59.843
+Each worker runs a loop on its own thread:
+
+20
+00:00:59.773 --> 00:01:02.643
+take a job, run it, take the next.
+
+21
+00:01:03.133 --> 00:01:06.083
+This one line is how a worker takes a job.
+
+22
+00:01:06.573 --> 00:01:10.323
+Lock returns a guard: a value that gives you the contents of
+
+23
+00:01:10.213 --> 00:01:12.963
+the mutex, and releases the lock when it's dropped.
+
+24
+00:01:13.293 --> 00:01:16.963
+There's no unlock method: dropping the guard is the way.
+
+25
+00:01:17.453 --> 00:01:19.803
+Receive waits for the next job.
+
+26
+00:01:19.933 --> 00:01:23.683
+The guard here is a temporary value that's never given a name,
+
+27
+00:01:23.653 --> 00:01:27.043
+and a temporary in a let statement is dropped at the end
+
+28
+00:01:26.933 --> 00:01:27.923
+of that statement.
+
+29
+00:01:28.173 --> 00:01:30.563
+So the lock is released at the semicolon,
+
+30
+00:01:30.613 --> 00:01:32.163
+before the job runs.
+
+31
+00:01:34.067 --> 00:01:36.297
+Here's a shorter way to write that loop,
+
+32
+00:01:36.227 --> 00:01:41.017
+with while let: as long as receiving gives Ok with a job,
+
+33
+00:01:40.947 --> 00:01:41.777
+run it.
+
+34
+00:01:41.987 --> 00:01:44.297
+It compiles, and it runs.
+
+35
+00:01:44.467 --> 00:01:47.897
+Then the usual test: request /sleep,
+
+36
+00:01:47.907 --> 00:01:49.097
+then /.
+
+37
+00:01:49.267 --> 00:01:50.777
+How long does / take?
+
+38
+00:01:54.651 --> 00:01:58.321
+Five seconds, as if there were only one thread.
+
+39
+00:01:58.251 --> 00:02:02.481
+In this run, both requests were even served by the same worker.
+
+40
+00:02:02.967 --> 00:02:03.837
+Why?
+
+41
+00:02:03.927 --> 00:02:07.917
+In while let, and in if let and match as well,
+
+42
+00:02:07.847 --> 00:02:11.597
+temporaries in the condition aren't dropped at the end of the line.
+
+43
+00:02:11.567 --> 00:02:13.837
+They live until the end of the block.
+
+44
+00:02:13.767 --> 00:02:16.610
+So the guard is still alive while the job runs,
+
+45
+00:02:16.514 --> 00:02:19.597
+and the lock is held for the whole five seconds.
+
+46
+00:02:19.527 --> 00:02:22.477
+The other three workers can't even get to the queue.
+
+47
+00:02:22.367 --> 00:02:25.037
+The compiler accepts both versions.
+
+48
+00:02:24.967 --> 00:02:27.917
+What differs is only when the lock is let go,
+
+49
+00:02:27.847 --> 00:02:31.597
+and since the guard decides that, it's worth knowing where each guard
+
+50
+00:02:31.687 --> 00:02:32.397
+ends.
+
+51
+00:02:34.300 --> 00:02:36.130
+Now, shutting down.
+
+52
+00:02:36.860 --> 00:02:38.850
+When a value goes out of scope,
+
+53
+00:02:38.780 --> 00:02:42.690
+Rust calls its Drop implementation, if it has one.
+
+54
+00:02:42.660 --> 00:02:45.410
+So we give ThreadPool one, and in it,
+
+55
+00:02:45.380 --> 00:02:47.890
+wait for each worker's thread to finish.
+
+56
+00:02:47.820 --> 00:02:50.450
+That's what join does: it waits.
+
+57
+00:02:50.620 --> 00:02:53.810
+Drop runs by itself; you never call it.
+
+58
+00:02:53.700 --> 00:02:56.770
+And the threads will also need to be told to stop.
+
+59
+00:02:56.700 --> 00:03:00.130
+To watch it happen, main will accept just two requests,
+
+60
+00:03:00.060 --> 00:03:03.890
+then return: incoming().take(2).
+
+61
+00:03:03.820 --> 00:03:07.730
+On an iterator, take stops after that many items.
+
+62
+00:03:07.660 --> 00:03:10.370
+The pool goes out of scope at the end of main,
+
+63
+00:03:10.260 --> 00:03:11.890
+and its drop runs.
+
+64
+00:03:12.400 --> 00:03:16.710
+First attempt: loop over the workers through a mutable reference,
+
+65
+00:03:16.640 --> 00:03:19.510
+print which one is shutting down, and join its thread.
+
+66
+00:03:19.840 --> 00:03:24.150
+The compiler refuses: cannot move out of worker.thread,
+
+67
+00:03:24.080 --> 00:03:26.350
+which is behind a mutable reference.
+
+68
+00:03:26.480 --> 00:03:29.510
+Join takes the handle by value, and uses it up.
+
+69
+00:03:29.840 --> 00:03:32.150
+And we've only borrowed the workers.
+
+70
+00:03:32.667 --> 00:03:35.937
+One fix would be to wrap each handle in an Option,
+
+71
+00:03:35.867 --> 00:03:38.097
+so it can be taken out, leaving None.
+
+72
+00:03:38.587 --> 00:03:41.137
+But the handle is there at every other moment,
+
+73
+00:03:41.067 --> 00:03:43.617
+and every other use would have to deal with the Option.
+
+74
+00:03:44.187 --> 00:03:48.017
+A cleaner way is drain(..).
+
+75
+00:03:48.427 --> 00:03:51.697
+It takes every worker out of the vector and hands each one
+
+76
+00:03:51.627 --> 00:03:55.057
+over by value, so join can have its handle.
+
+77
+00:03:55.387 --> 00:04:00.337
+One caution: drop can run while the program is already panicking.
+
+78
+00:04:00.267 --> 00:04:02.497
+If the unwrap in it panics as well,
+
+79
+00:04:02.427 --> 00:04:04.897
+the program is ended on the spot.
+
+80
+00:04:04.827 --> 00:04:06.657
+That's fine for an example.
+
+81
+00:04:06.627 --> 00:04:08.817
+Code for real use should avoid it.
+
+82
+00:04:10.733 --> 00:04:13.603
+This compiles, with no warnings left.
+
+83
+00:04:13.693 --> 00:04:16.003
+Run it, and make two requests.
+
+84
+00:04:16.093 --> 00:04:17.803
+Both get their pages.
+
+85
+00:04:17.933 --> 00:04:23.043
+The server prints Shutting down, then Shutting down worker zero,
+
+86
+00:04:22.973 --> 00:04:25.003
+and then it just sits there.
+
+87
+00:04:25.213 --> 00:04:27.603
+Eight seconds later, it's still running.
+
+88
+00:04:27.853 --> 00:04:29.563
+It would wait forever.
+
+89
+00:04:29.773 --> 00:04:32.803
+Join is waiting for worker zero's thread to finish,
+
+90
+00:04:32.733 --> 00:04:36.403
+and it never will: its loop goes round and round,
+
+91
+00:04:36.413 --> 00:04:37.923
+waiting for the next job.
+
+92
+00:04:38.433 --> 00:04:41.303
+To end that loop, close the channel.
+
+93
+00:04:41.473 --> 00:04:44.823
+A channel closes when its last sender is dropped,
+
+94
+00:04:44.753 --> 00:04:47.303
+so the pool has to drop its sender first,
+
+95
+00:04:47.353 --> 00:04:48.503
+before any joining.
+
+96
+00:04:48.913 --> 00:04:50.583
+To take it out of the pool,
+
+97
+00:04:50.473 --> 00:04:52.743
+the field becomes an Option of a Sender.
+
+98
+00:04:53.233 --> 00:04:55.583
+New stores Some of the sender.
+
+99
+00:04:55.713 --> 00:04:59.503
+Execute borrows it, with as_ref, and unwraps.
+
+100
+00:04:59.553 --> 00:05:02.263
+And drop takes it out, leaving None,
+
+101
+00:05:02.193 --> 00:05:03.303
+and drops it.
+
+102
+00:05:03.473 --> 00:05:04.743
+The order matters.
+
+103
+00:05:04.993 --> 00:05:07.623
+Drop the sender after the joins instead,
+
+104
+00:05:07.553 --> 00:05:10.903
+and the first join waits forever, just as before.
+
+105
+00:05:11.400 --> 00:05:12.910
+Suppose we stop there.
+
+106
+00:05:13.240 --> 00:05:16.590
+The sender is dropped, but the worker's loop still says:
+
+107
+00:05:16.600 --> 00:05:18.430
+receive, then unwrap.
+
+108
+00:05:18.760 --> 00:05:21.150
+Two requests, then shutdown.
+
+109
+00:05:21.320 --> 00:05:22.270
+What happens?
+
+110
+00:05:26.159 --> 00:05:27.949
+Every thread panics.
+
+111
+00:05:27.999 --> 00:05:31.429
+The first worker to find the channel closed gets an error,
+
+112
+00:05:31.399 --> 00:05:34.549
+and unwrap panics, while it's still holding the lock.
+
+113
+00:05:34.799 --> 00:05:38.149
+A lock whose holder panicked is marked as poisoned,
+
+114
+00:05:38.079 --> 00:05:40.789
+so the other three panic when they try to lock it.
+
+115
+00:05:40.719 --> 00:05:43.189
+And main's join gets back an error too,
+
+116
+00:05:43.119 --> 00:05:44.629
+and panics in turn.
+
+117
+00:05:45.133 --> 00:05:48.563
+So the worker has to take a closed channel as the signal
+
+118
+00:05:48.493 --> 00:05:49.203
+to stop.
+
+119
+00:05:49.533 --> 00:05:51.963
+Receive, and match on the result.
+
+120
+00:05:52.093 --> 00:05:55.363
+Ok, with a job: print, and run it.
+
+121
+00:05:55.453 --> 00:05:59.523
+An error: print that this worker is disconnected and shutting down,
+
+122
+00:05:59.493 --> 00:06:01.043
+and break out of the loop.
+
+123
+00:06:01.213 --> 00:06:04.083
+Then the closure returns, the thread ends,
+
+124
+00:06:04.013 --> 00:06:06.083
+and join can return too.
+
+125
+00:06:06.013 --> 00:06:09.363
+Receiving only gives that error once the queue is empty.
+
+126
+00:06:09.293 --> 00:06:12.323
+Jobs already waiting are still handed out first.
+
+127
+00:06:14.233 --> 00:06:15.143
+Run it.
+
+128
+00:06:15.273 --> 00:06:19.183
+Two requests get their pages, and a third can't even connect,
+
+129
+00:06:19.113 --> 00:06:21.343
+because by then the server has exited.
+
+130
+00:06:21.833 --> 00:06:25.783
+Here's what one run printed; yours will be in a different order.
+
+131
+00:06:26.073 --> 00:06:28.343
+Worker zero got the first job.
+
+132
+00:06:28.473 --> 00:06:32.543
+Main printed Shutting down, and began waiting for worker zero.
+
+133
+00:06:33.033 --> 00:06:35.983
+Three workers found the channel closed and stopped.
+
+134
+00:06:36.393 --> 00:06:39.023
+Worker one printed that it got the second job.
+
+135
+00:06:39.433 --> 00:06:43.663
+Main, now waiting for worker one, waited until that job was done.
+
+136
+00:06:43.993 --> 00:06:48.143
+Then worker one stopped, and the last two joins went straight through.
+
+137
+00:06:48.633 --> 00:06:51.823
+One thing to keep in mind when reading a run like this.
+
+138
+00:06:51.993 --> 00:06:55.663
+A worker prints after it has taken its job and let go
+
+139
+00:06:55.593 --> 00:06:56.863
+of the lock.
+
+140
+00:06:56.833 --> 00:07:01.023
+So the printed order isn't exactly the order things happened in.
+
+141
+00:07:01.193 --> 00:07:04.356
+Worker one's job was sent before the channel closed,
+
+142
+00:07:04.260 --> 00:07:05.183
+and handed out.
+
+143
+00:07:05.513 --> 00:07:08.063
+It's only the line about it that came late.
+
+144
+00:07:08.567 --> 00:07:10.877
+Now a pool with a single worker.
+
+145
+00:07:11.047 --> 00:07:16.677
+Request /sleep, and then /, while the worker is asleep.
+
+146
+00:07:16.807 --> 00:07:20.557
+That's two requests, so main shuts down straight away,
+
+147
+00:07:20.527 --> 00:07:22.717
+while / is still waiting in the queue.
+
+148
+00:07:23.127 --> 00:07:24.797
+Does / get its page?
+
+149
+00:07:28.681 --> 00:07:31.231
+Yes, five seconds later.
+
+150
+00:07:31.281 --> 00:07:33.898
+Closing the channel stops new jobs.
+
+151
+00:07:33.774 --> 00:07:36.778
+It doesn't throw away the ones already waiting.
+
+152
+00:07:36.654 --> 00:07:40.071
+The worker finishes the slow one, takes the waiting one,
+
+153
+00:07:39.961 --> 00:07:42.751
+and only then finds the channel closed.
+
+154
+00:07:43.267 --> 00:07:45.377
+That's what graceful means here.
+
+155
+00:07:45.507 --> 00:07:48.617
+Shut down while a slow request is in progress,
+
+156
+00:07:48.507 --> 00:07:51.897
+and it still gets its whole page after its five seconds,
+
+157
+00:07:51.827 --> 00:07:54.297
+and only then does the program exit.
+
+158
+00:07:54.467 --> 00:07:57.977
+With Ctrl-C, the same request got nothing at all.
+
+159
+00:07:58.307 --> 00:08:01.417
+And nothing about how jobs are run had to change:
+
+160
+00:08:01.307 --> 00:08:03.577
+the work is done exactly as before.
+
+161
+00:08:03.667 --> 00:08:05.497
+Only the ending is new.
+
+162
+00:08:07.400 --> 00:08:09.950
+Look back over the mistakes in this video.
+
+163
+00:08:10.040 --> 00:08:14.590
+The compiler caught one of them: joining a handle we'd only borrowed.
+
+164
+00:08:14.680 --> 00:08:17.190
+The rest compiled without a word.
+
+165
+00:08:17.320 --> 00:08:19.710
+A lock held through a five-second job.
+
+166
+00:08:19.880 --> 00:08:21.790
+A join that waits forever.
+
+167
+00:08:22.040 --> 00:08:24.590
+Workers that panic when the channel closes.
+
+168
+00:08:24.920 --> 00:08:28.990
+The compiler makes sure a value isn't used after it's given away,
+
+169
+00:08:28.880 --> 00:08:31.950
+and that only one thread at a time gets past a lock.
+
+170
+00:08:32.200 --> 00:08:34.910
+It can't tell you how long something is held,
+
+171
+00:08:34.840 --> 00:08:36.910
+or whether a thread will ever finish.
+
+172
+00:08:37.160 --> 00:08:40.830
+For those, you run the program, and watch what it does.
+
+173
+00:08:41.333 --> 00:08:44.043
+That's the whole project: a web server,
+
+174
+00:08:43.933 --> 00:08:46.523
+a thread pool, and a clean shutdown,
+
+175
+00:08:46.453 --> 00:08:47.923
+in plain Rust.
+
+176
+00:08:48.053 --> 00:08:49.803
+There's plenty more you could do with it.
+
+177
+00:08:50.053 --> 00:08:52.163
+Document the pool's public methods.
+
+178
+00:08:52.133 --> 00:08:53.523
+Write tests for it.
+
+179
+00:08:53.573 --> 00:08:56.363
+Replace the unwraps with real error handling.
+
+180
+00:08:56.453 --> 00:08:58.523
+Use the pool for some other kind of work.
+
+181
+00:08:58.853 --> 00:09:02.203
+Or take a thread pool crate from crates.io,
+
+182
+00:09:02.133 --> 00:09:04.683
+build the same server with it, and compare.
+
+183
+00:09:05.167 --> 00:09:08.837
+Most of what made this work was knowing when things let go.
+
+184
+00:09:09.327 --> 00:09:11.557
+The lock, at the end of a statement,
+
+185
+00:09:11.487 --> 00:09:13.157
+so the others can take a job.
+
+186
+00:09:13.487 --> 00:09:17.557
+The sender, before the joins, so the workers know to stop.
+
+187
+00:09:17.647 --> 00:09:20.437
+And each thread, once its work is done,
+
+188
+00:09:20.367 --> 00:09:23.397
+so the program can end without cutting anyone off.
+

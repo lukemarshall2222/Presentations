@@ -1,0 +1,476 @@
+{
+ "id": "S0701",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "56904cc0b324dfb8",
+ "duration": 35.12,
+ "cues": {
+  "fourth": 0,
+  "rule": 4.24,
+  "cant": 6.76,
+  "decl": 9.92,
+  "impl": 13.44,
+  "told": 18.76,
+  "ss": 22.64,
+  "crate": 26.24,
+  "isnt": 27.2,
+  "checked": 30.56,
+  "send": 32.32
+ },
+ "gaps": [],
+ "text": "The fourth power: implementing an unsafe trait. A trait is unsafe when it comes with a rule the compiler can't check. You declare it with unsafe trait, and each implementation must say unsafe impl: I promise my type keeps the rule. Forget the word, and you're told the trait requires an unsafe impl declaration. Send and Sync are two such traits. A struct holding a raw pointer isn't Send, so it can't move to another thread. If you've checked that it's fine, unsafe impl Send is how you say so.",
+ "script": "The fourth power: implementing an unsafe trait. A trait is unsafe when it comes with a rule the compiler can't check. You declare it with unsafe trait, and each implementation must say unsafe impl: I promise my type keeps the rule. Forget the word, and you're told the trait requires an unsafe impl declaration. Send and Sync are two such traits. A struct holding a raw pointer isn't Send, so it can't move to another thread. If you've checked that it's fine, unsafe impl Send is how you say so.",
+ "words": [
+  {
+   "w": "The",
+   "s": 0,
+   "e": 0.16
+  },
+  {
+   "w": "fourth",
+   "s": 0.24,
+   "e": 0.48
+  },
+  {
+   "w": "power:",
+   "s": 0.56,
+   "e": 1.44
+  },
+  {
+   "w": "implementing",
+   "s": 1.68,
+   "e": 2.16
+  },
+  {
+   "w": "an",
+   "s": 2.24,
+   "e": 2.32
+  },
+  {
+   "w": "unsafe",
+   "s": 2.48,
+   "e": 3.04
+  },
+  {
+   "w": "trait.",
+   "s": 3.12,
+   "e": 3.52
+  },
+  {
+   "w": "A",
+   "s": 4.24,
+   "e": 4.32
+  },
+  {
+   "w": "trait",
+   "s": 4.48,
+   "e": 4.64
+  },
+  {
+   "w": "is",
+   "s": 4.72,
+   "e": 4.8
+  },
+  {
+   "w": "unsafe",
+   "s": 4.88,
+   "e": 5.52
+  },
+  {
+   "w": "when",
+   "s": 5.6,
+   "e": 5.68
+  },
+  {
+   "w": "it",
+   "s": 5.76,
+   "e": 5.84
+  },
+  {
+   "w": "comes",
+   "s": 5.92,
+   "e": 6.16
+  },
+  {
+   "w": "with",
+   "s": 6.2,
+   "e": 6.24
+  },
+  {
+   "w": "a",
+   "s": 6.32,
+   "e": 6.4
+  },
+  {
+   "w": "rule",
+   "s": 6.48,
+   "e": 6.72
+  },
+  {
+   "w": "the",
+   "s": 6.76,
+   "e": 6.8
+  },
+  {
+   "w": "compiler",
+   "s": 6.88,
+   "e": 7.44
+  },
+  {
+   "w": "can't",
+   "s": 7.52,
+   "e": 7.76
+  },
+  {
+   "w": "check.",
+   "s": 7.84,
+   "e": 8.24
+  },
+  {
+   "w": "You",
+   "s": 8.8,
+   "e": 8.88
+  },
+  {
+   "w": "declare",
+   "s": 9.08,
+   "e": 9.28
+  },
+  {
+   "w": "it",
+   "s": 9.36,
+   "e": 9.52
+  },
+  {
+   "w": "with",
+   "s": 9.64,
+   "e": 9.76
+  },
+  {
+   "w": "unsafe",
+   "s": 9.92,
+   "e": 10.48
+  },
+  {
+   "w": "trait,",
+   "s": 10.56,
+   "e": 11.2
+  },
+  {
+   "w": "and",
+   "s": 11.28,
+   "e": 11.36
+  },
+  {
+   "w": "each",
+   "s": 11.44,
+   "e": 11.6
+  },
+  {
+   "w": "implementation",
+   "s": 12.04,
+   "e": 12.48
+  },
+  {
+   "w": "must",
+   "s": 12.6,
+   "e": 12.72
+  },
+  {
+   "w": "say",
+   "s": 12.8,
+   "e": 13.04
+  },
+  {
+   "w": "unsafe",
+   "s": 13.44,
+   "e": 14
+  },
+  {
+   "w": "impl:",
+   "s": 14.08,
+   "e": 14.88
+  },
+  {
+   "w": "I",
+   "s": 14.96,
+   "e": 15.04
+  },
+  {
+   "w": "promise",
+   "s": 15.2,
+   "e": 15.52
+  },
+  {
+   "w": "my",
+   "s": 15.6,
+   "e": 15.76
+  },
+  {
+   "w": "type",
+   "s": 15.84,
+   "e": 16.08
+  },
+  {
+   "w": "keeps",
+   "s": 16.24,
+   "e": 16.48
+  },
+  {
+   "w": "the",
+   "s": 16.56,
+   "e": 16.6
+  },
+  {
+   "w": "rule.",
+   "s": 16.64,
+   "e": 17.04
+  },
+  {
+   "w": "Forget",
+   "s": 17.6,
+   "e": 17.92
+  },
+  {
+   "w": "the",
+   "s": 17.96,
+   "e": 18
+  },
+  {
+   "w": "word,",
+   "s": 18.08,
+   "e": 18.64
+  },
+  {
+   "w": "and",
+   "s": 18.68,
+   "e": 18.72
+  },
+  {
+   "w": "you're",
+   "s": 18.76,
+   "e": 18.88
+  },
+  {
+   "w": "told",
+   "s": 18.96,
+   "e": 19.12
+  },
+  {
+   "w": "the",
+   "s": 19.2,
+   "e": 19.24
+  },
+  {
+   "w": "trait",
+   "s": 19.28,
+   "e": 19.6
+  },
+  {
+   "w": "requires",
+   "s": 19.84,
+   "e": 20.08
+  },
+  {
+   "w": "an",
+   "s": 20.16,
+   "e": 20.24
+  },
+  {
+   "w": "unsafe",
+   "s": 20.32,
+   "e": 20.8
+  },
+  {
+   "w": "impl",
+   "s": 20.88,
+   "e": 21.12
+  },
+  {
+   "w": "declaration.",
+   "s": 21.2,
+   "e": 22
+  },
+  {
+   "w": "Send",
+   "s": 22.64,
+   "e": 22.96
+  },
+  {
+   "w": "and",
+   "s": 23.04,
+   "e": 23.12
+  },
+  {
+   "w": "Sync",
+   "s": 23.2,
+   "e": 23.52
+  },
+  {
+   "w": "are",
+   "s": 23.68,
+   "e": 23.84
+  },
+  {
+   "w": "two",
+   "s": 23.92,
+   "e": 24
+  },
+  {
+   "w": "such",
+   "s": 24.08,
+   "e": 24.32
+  },
+  {
+   "w": "traits.",
+   "s": 24.4,
+   "e": 24.88
+  },
+  {
+   "w": "A",
+   "s": 25.36,
+   "e": 25.44
+  },
+  {
+   "w": "struct",
+   "s": 25.52,
+   "e": 25.84
+  },
+  {
+   "w": "holding",
+   "s": 25.92,
+   "e": 26.16
+  },
+  {
+   "w": "a",
+   "s": 26.24,
+   "e": 26.28
+  },
+  {
+   "w": "raw",
+   "s": 26.32,
+   "e": 26.56
+  },
+  {
+   "w": "pointer",
+   "s": 26.64,
+   "e": 27.12
+  },
+  {
+   "w": "isn't",
+   "s": 27.2,
+   "e": 27.44
+  },
+  {
+   "w": "Send,",
+   "s": 27.52,
+   "e": 28.16
+  },
+  {
+   "w": "so",
+   "s": 28.2,
+   "e": 28.24
+  },
+  {
+   "w": "it",
+   "s": 28.32,
+   "e": 28.4
+  },
+  {
+   "w": "can't",
+   "s": 28.48,
+   "e": 28.72
+  },
+  {
+   "w": "move",
+   "s": 28.8,
+   "e": 29.04
+  },
+  {
+   "w": "to",
+   "s": 29.12,
+   "e": 29.2
+  },
+  {
+   "w": "another",
+   "s": 29.36,
+   "e": 29.52
+  },
+  {
+   "w": "thread.",
+   "s": 29.6,
+   "e": 30
+  },
+  {
+   "w": "If",
+   "s": 30.56,
+   "e": 30.72
+  },
+  {
+   "w": "you've",
+   "s": 30.773,
+   "e": 30.88
+  },
+  {
+   "w": "checked",
+   "s": 31,
+   "e": 31.12
+  },
+  {
+   "w": "that",
+   "s": 31.16,
+   "e": 31.2
+  },
+  {
+   "w": "it's",
+   "s": 31.28,
+   "e": 31.44
+  },
+  {
+   "w": "fine,",
+   "s": 31.52,
+   "e": 32.24
+  },
+  {
+   "w": "unsafe",
+   "s": 32.32,
+   "e": 32.8
+  },
+  {
+   "w": "impl",
+   "s": 32.88,
+   "e": 33.12
+  },
+  {
+   "w": "Send",
+   "s": 33.28,
+   "e": 33.68
+  },
+  {
+   "w": "is",
+   "s": 33.84,
+   "e": 34
+  },
+  {
+   "w": "how",
+   "s": 34.08,
+   "e": 34.16
+  },
+  {
+   "w": "you",
+   "s": 34.24,
+   "e": 34.32
+  },
+  {
+   "w": "say",
+   "s": 34.44,
+   "e": 34.56
+  },
+  {
+   "w": "so.",
+   "s": 34.68,
+   "e": 35.12
+  }
+ ]
+}

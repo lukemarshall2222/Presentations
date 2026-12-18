@@ -1,0 +1,623 @@
+{
+ "id": "S0202",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "e9a119a7f9161105",
+ "duration": 43.68,
+ "cues": {
+  "each": 0,
+  "attempts": 4.72,
+  "limits": 10.32,
+  "run": 13.36,
+  "curl": 16,
+  "makes": 18.12,
+  "est": 22.88,
+  "reset": 27.44,
+  "dropped": 30.88,
+  "several": 35.28,
+  "icon": 37.44,
+  "spare": 39.92,
+  "retries": 41.8
+ },
+ "gaps": [],
+ "text": "Each stream is unwrapped as well, because what incoming really gives us are connection attempts, and an attempt can fail. For one thing, the operating system limits how many connections can be open at once. Run it, and connect. We'll use curl, a command line tool that makes one request and prints exactly what comes back. The server prints: connection established. Curl gets nothing, and reports that the connection was reset. We sent no answer, and the stream was dropped at the end of the loop, which closed it. A browser may show that message several times over: it asks for a small icon for its tab, it opens spare connections early, and it retries when nothing comes back.",
+ "script": "Each stream is unwrapped as well, because what incoming really gives us are connection attempts, and an attempt can fail. For one thing, the operating system limits how many connections can be open at once. Run it, and connect. We'll use curl, a command line tool that makes one request and prints exactly what comes back. The server prints: connection established. Curl gets nothing, and reports that the connection was reset. We sent no answer, and the stream was dropped at the end of the loop, which closed it. A browser may show that message several times over: it asks for a small icon for its tab, it opens spare connections early, and it retries when nothing comes back.",
+ "words": [
+  {
+   "w": "Each",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "stream",
+   "s": 0.32,
+   "e": 0.72
+  },
+  {
+   "w": "is",
+   "s": 0.8,
+   "e": 0.88
+  },
+  {
+   "w": "unwrapped",
+   "s": 0.96,
+   "e": 1.28
+  },
+  {
+   "w": "as",
+   "s": 1.36,
+   "e": 1.44
+  },
+  {
+   "w": "well,",
+   "s": 1.52,
+   "e": 2.16
+  },
+  {
+   "w": "because",
+   "s": 2.24,
+   "e": 2.48
+  },
+  {
+   "w": "what",
+   "s": 2.6,
+   "e": 2.72
+  },
+  {
+   "w": "incoming",
+   "s": 2.8,
+   "e": 3.28
+  },
+  {
+   "w": "really",
+   "s": 3.36,
+   "e": 3.68
+  },
+  {
+   "w": "gives",
+   "s": 3.76,
+   "e": 3.92
+  },
+  {
+   "w": "us",
+   "s": 4,
+   "e": 4.24
+  },
+  {
+   "w": "are",
+   "s": 4.32,
+   "e": 4.48
+  },
+  {
+   "w": "connection",
+   "s": 4.72,
+   "e": 4.96
+  },
+  {
+   "w": "attempts,",
+   "s": 5.04,
+   "e": 5.92
+  },
+  {
+   "w": "and",
+   "s": 6,
+   "e": 6.24
+  },
+  {
+   "w": "an",
+   "s": 6.4,
+   "e": 6.48
+  },
+  {
+   "w": "attempt",
+   "s": 6.72,
+   "e": 6.96
+  },
+  {
+   "w": "can",
+   "s": 7.12,
+   "e": 7.28
+  },
+  {
+   "w": "fail.",
+   "s": 7.36,
+   "e": 8.08
+  },
+  {
+   "w": "For",
+   "s": 8.4,
+   "e": 8.48
+  },
+  {
+   "w": "one",
+   "s": 8.56,
+   "e": 8.72
+  },
+  {
+   "w": "thing,",
+   "s": 8.84,
+   "e": 9.2
+  },
+  {
+   "w": "the",
+   "s": 9.28,
+   "e": 9.32
+  },
+  {
+   "w": "operating",
+   "s": 9.36,
+   "e": 9.84
+  },
+  {
+   "w": "system",
+   "s": 9.92,
+   "e": 10.24
+  },
+  {
+   "w": "limits",
+   "s": 10.32,
+   "e": 10.72
+  },
+  {
+   "w": "how",
+   "s": 10.8,
+   "e": 10.88
+  },
+  {
+   "w": "many",
+   "s": 10.96,
+   "e": 11.04
+  },
+  {
+   "w": "connections",
+   "s": 11.12,
+   "e": 11.6
+  },
+  {
+   "w": "can",
+   "s": 11.68,
+   "e": 11.76
+  },
+  {
+   "w": "be",
+   "s": 11.8,
+   "e": 11.84
+  },
+  {
+   "w": "open",
+   "s": 11.92,
+   "e": 12.16
+  },
+  {
+   "w": "at",
+   "s": 12.24,
+   "e": 12.32
+  },
+  {
+   "w": "once.",
+   "s": 12.4,
+   "e": 13.08
+  },
+  {
+   "w": "Run",
+   "s": 13.36,
+   "e": 13.52
+  },
+  {
+   "w": "it,",
+   "s": 13.6,
+   "e": 14
+  },
+  {
+   "w": "and",
+   "s": 14.04,
+   "e": 14.08
+  },
+  {
+   "w": "connect.",
+   "s": 14.16,
+   "e": 15.04
+  },
+  {
+   "w": "We'll",
+   "s": 15.44,
+   "e": 15.6
+  },
+  {
+   "w": "use",
+   "s": 15.68,
+   "e": 15.92
+  },
+  {
+   "w": "curl,",
+   "s": 16,
+   "e": 16.72
+  },
+  {
+   "w": "a",
+   "s": 16.8,
+   "e": 16.88
+  },
+  {
+   "w": "command",
+   "s": 17.04,
+   "e": 17.2
+  },
+  {
+   "w": "line",
+   "s": 17.28,
+   "e": 17.44
+  },
+  {
+   "w": "tool",
+   "s": 17.52,
+   "e": 17.76
+  },
+  {
+   "w": "that",
+   "s": 17.84,
+   "e": 18
+  },
+  {
+   "w": "makes",
+   "s": 18.12,
+   "e": 18.24
+  },
+  {
+   "w": "one",
+   "s": 18.32,
+   "e": 18.48
+  },
+  {
+   "w": "request",
+   "s": 18.76,
+   "e": 19.04
+  },
+  {
+   "w": "and",
+   "s": 19.12,
+   "e": 19.28
+  },
+  {
+   "w": "prints",
+   "s": 19.44,
+   "e": 19.6
+  },
+  {
+   "w": "exactly",
+   "s": 19.72,
+   "e": 20.16
+  },
+  {
+   "w": "what",
+   "s": 20.24,
+   "e": 20.32
+  },
+  {
+   "w": "comes",
+   "s": 20.4,
+   "e": 20.64
+  },
+  {
+   "w": "back.",
+   "s": 20.72,
+   "e": 21.04
+  },
+  {
+   "w": "The",
+   "s": 21.6,
+   "e": 21.68
+  },
+  {
+   "w": "server",
+   "s": 21.76,
+   "e": 22
+  },
+  {
+   "w": "prints:",
+   "s": 22.08,
+   "e": 22.68
+  },
+  {
+   "w": "connection",
+   "s": 22.88,
+   "e": 23.36
+  },
+  {
+   "w": "established.",
+   "s": 23.44,
+   "e": 24.24
+  },
+  {
+   "w": "Curl",
+   "s": 24.72,
+   "e": 25.04
+  },
+  {
+   "w": "gets",
+   "s": 25.12,
+   "e": 25.36
+  },
+  {
+   "w": "nothing,",
+   "s": 25.44,
+   "e": 26
+  },
+  {
+   "w": "and",
+   "s": 26.04,
+   "e": 26.08
+  },
+  {
+   "w": "reports",
+   "s": 26.16,
+   "e": 26.64
+  },
+  {
+   "w": "that",
+   "s": 26.68,
+   "e": 26.72
+  },
+  {
+   "w": "the",
+   "s": 26.8,
+   "e": 26.84
+  },
+  {
+   "w": "connection",
+   "s": 26.88,
+   "e": 27.36
+  },
+  {
+   "w": "was",
+   "s": 27.44,
+   "e": 27.52
+  },
+  {
+   "w": "reset.",
+   "s": 27.6,
+   "e": 28.16
+  },
+  {
+   "w": "We",
+   "s": 28.64,
+   "e": 28.8
+  },
+  {
+   "w": "sent",
+   "s": 28.92,
+   "e": 29.04
+  },
+  {
+   "w": "no",
+   "s": 29.12,
+   "e": 29.28
+  },
+  {
+   "w": "answer,",
+   "s": 29.52,
+   "e": 30
+  },
+  {
+   "w": "and",
+   "s": 30.04,
+   "e": 30.08
+  },
+  {
+   "w": "the",
+   "s": 30.16,
+   "e": 30.24
+  },
+  {
+   "w": "stream",
+   "s": 30.4,
+   "e": 30.56
+  },
+  {
+   "w": "was",
+   "s": 30.68,
+   "e": 30.8
+  },
+  {
+   "w": "dropped",
+   "s": 30.88,
+   "e": 31.12
+  },
+  {
+   "w": "at",
+   "s": 31.16,
+   "e": 31.2
+  },
+  {
+   "w": "the",
+   "s": 31.28,
+   "e": 31.32
+  },
+  {
+   "w": "end",
+   "s": 31.36,
+   "e": 31.52
+  },
+  {
+   "w": "of",
+   "s": 31.56,
+   "e": 31.6
+  },
+  {
+   "w": "the",
+   "s": 31.64,
+   "e": 31.68
+  },
+  {
+   "w": "loop,",
+   "s": 31.76,
+   "e": 32.24
+  },
+  {
+   "w": "which",
+   "s": 32.32,
+   "e": 32.4
+  },
+  {
+   "w": "closed",
+   "s": 32.48,
+   "e": 32.8
+  },
+  {
+   "w": "it.",
+   "s": 32.88,
+   "e": 33.04
+  },
+  {
+   "w": "A",
+   "s": 33.6,
+   "e": 33.68
+  },
+  {
+   "w": "browser",
+   "s": 33.76,
+   "e": 34.16
+  },
+  {
+   "w": "may",
+   "s": 34.24,
+   "e": 34.32
+  },
+  {
+   "w": "show",
+   "s": 34.4,
+   "e": 34.56
+  },
+  {
+   "w": "that",
+   "s": 34.64,
+   "e": 34.72
+  },
+  {
+   "w": "message",
+   "s": 34.8,
+   "e": 35.2
+  },
+  {
+   "w": "several",
+   "s": 35.28,
+   "e": 35.52
+  },
+  {
+   "w": "times",
+   "s": 35.6,
+   "e": 35.92
+  },
+  {
+   "w": "over:",
+   "s": 36,
+   "e": 36.72
+  },
+  {
+   "w": "it",
+   "s": 36.8,
+   "e": 36.88
+  },
+  {
+   "w": "asks",
+   "s": 37.08,
+   "e": 37.28
+  },
+  {
+   "w": "for",
+   "s": 37.32,
+   "e": 37.36
+  },
+  {
+   "w": "a",
+   "s": 37.44,
+   "e": 37.48
+  },
+  {
+   "w": "small",
+   "s": 37.52,
+   "e": 37.84
+  },
+  {
+   "w": "icon",
+   "s": 37.92,
+   "e": 38.24
+  },
+  {
+   "w": "for",
+   "s": 38.32,
+   "e": 38.4
+  },
+  {
+   "w": "its",
+   "s": 38.52,
+   "e": 38.64
+  },
+  {
+   "w": "tab,",
+   "s": 38.84,
+   "e": 39.36
+  },
+  {
+   "w": "it",
+   "s": 39.44,
+   "e": 39.52
+  },
+  {
+   "w": "opens",
+   "s": 39.68,
+   "e": 39.84
+  },
+  {
+   "w": "spare",
+   "s": 39.92,
+   "e": 40.16
+  },
+  {
+   "w": "connections",
+   "s": 40.24,
+   "e": 40.72
+  },
+  {
+   "w": "early,",
+   "s": 40.8,
+   "e": 41.36
+  },
+  {
+   "w": "and",
+   "s": 41.44,
+   "e": 41.52
+  },
+  {
+   "w": "it",
+   "s": 41.6,
+   "e": 41.68
+  },
+  {
+   "w": "retries",
+   "s": 41.8,
+   "e": 42.4
+  },
+  {
+   "w": "when",
+   "s": 42.48,
+   "e": 42.56
+  },
+  {
+   "w": "nothing",
+   "s": 42.64,
+   "e": 42.88
+  },
+  {
+   "w": "comes",
+   "s": 42.96,
+   "e": 43.2
+  },
+  {
+   "w": "back.",
+   "s": 43.36,
+   "e": 43.68
+  }
+ ]
+}

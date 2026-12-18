@@ -1,0 +1,528 @@
+{
+ "id": "S0304",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "de783652200f76c3",
+ "duration": 40.72,
+ "cues": {
+  "track": 0,
+  "auto": 3.48,
+  "quiet": 6.56,
+  "ours": 10.96,
+  "refuse": 12.52,
+  "strq": 16.48,
+  "sugg": 20.64,
+  "qm": 22.96,
+  "may": 25.36,
+  "ptr": 31.28,
+  "num": 34.72,
+  "text": 35.76,
+  "only": 37.52
+ },
+ "gaps": [],
+ "text": "To keep track, Rust has a trait called Sized, which every type of known size has automatically. And every generic type parameter quietly gets a Sized bound. So our generic function, which takes a reference to some T, refuses \"hello\": T would be str, and str isn't Sized. The compiler suggests the fix. Write question mark Sized: T may or may not be sized. Since T might have no fixed size, you can only take it behind a pointer, here a reference. Now it takes a number, and text of any length. That question mark form exists only for Sized.",
+ "script": "To keep track, Rust has a trait called Sized, which every type of known size has automatically. And every generic type parameter quietly gets a Sized bound. So our generic function, which takes a reference to some T, refuses \"hello\": T would be str, and str isn't Sized. The compiler suggests the fix. Write question mark Sized: T may or may not be sized. Since T might have no fixed size, you can only take it behind a pointer, here a reference. Now it takes a number, and text of any length. That question mark form exists only for Sized.",
+ "words": [
+  {
+   "w": "To",
+   "s": 0,
+   "e": 0.16
+  },
+  {
+   "w": "keep",
+   "s": 0.28,
+   "e": 0.4
+  },
+  {
+   "w": "track,",
+   "s": 0.6,
+   "e": 1.12
+  },
+  {
+   "w": "Rust",
+   "s": 1.2,
+   "e": 1.44
+  },
+  {
+   "w": "has",
+   "s": 1.52,
+   "e": 1.6
+  },
+  {
+   "w": "a",
+   "s": 1.68,
+   "e": 1.76
+  },
+  {
+   "w": "trait",
+   "s": 1.92,
+   "e": 2.08
+  },
+  {
+   "w": "called",
+   "s": 2.24,
+   "e": 2.4
+  },
+  {
+   "w": "Sized,",
+   "s": 2.56,
+   "e": 3.36
+  },
+  {
+   "w": "which",
+   "s": 3.48,
+   "e": 3.6
+  },
+  {
+   "w": "every",
+   "s": 3.72,
+   "e": 3.84
+  },
+  {
+   "w": "type",
+   "s": 3.92,
+   "e": 4.08
+  },
+  {
+   "w": "of",
+   "s": 4.16,
+   "e": 4.24
+  },
+  {
+   "w": "known",
+   "s": 4.32,
+   "e": 4.56
+  },
+  {
+   "w": "size",
+   "s": 4.64,
+   "e": 4.96
+  },
+  {
+   "w": "has",
+   "s": 5.04,
+   "e": 5.28
+  },
+  {
+   "w": "automatically.",
+   "s": 5.44,
+   "e": 6.32
+  },
+  {
+   "w": "And",
+   "s": 6.56,
+   "e": 6.72
+  },
+  {
+   "w": "every",
+   "s": 6.84,
+   "e": 6.96
+  },
+  {
+   "w": "generic",
+   "s": 7.2,
+   "e": 7.44
+  },
+  {
+   "w": "type",
+   "s": 7.52,
+   "e": 7.76
+  },
+  {
+   "w": "parameter",
+   "s": 8.04,
+   "e": 8.32
+  },
+  {
+   "w": "quietly",
+   "s": 8.48,
+   "e": 8.96
+  },
+  {
+   "w": "gets",
+   "s": 9.08,
+   "e": 9.2
+  },
+  {
+   "w": "a",
+   "s": 9.28,
+   "e": 9.44
+  },
+  {
+   "w": "Sized",
+   "s": 9.48,
+   "e": 9.92
+  },
+  {
+   "w": "bound.",
+   "s": 10.12,
+   "e": 10.88
+  },
+  {
+   "w": "So",
+   "s": 10.96,
+   "e": 11.04
+  },
+  {
+   "w": "our",
+   "s": 11.12,
+   "e": 11.28
+  },
+  {
+   "w": "generic",
+   "s": 11.48,
+   "e": 11.68
+  },
+  {
+   "w": "function,",
+   "s": 11.76,
+   "e": 12.4
+  },
+  {
+   "w": "which",
+   "s": 12.52,
+   "e": 12.64
+  },
+  {
+   "w": "takes",
+   "s": 12.76,
+   "e": 12.88
+  },
+  {
+   "w": "a",
+   "s": 12.92,
+   "e": 12.96
+  },
+  {
+   "w": "reference",
+   "s": 13.2,
+   "e": 13.44
+  },
+  {
+   "w": "to",
+   "s": 13.48,
+   "e": 13.52
+  },
+  {
+   "w": "some",
+   "s": 13.6,
+   "e": 13.84
+  },
+  {
+   "w": "T,",
+   "s": 14,
+   "e": 14.64
+  },
+  {
+   "w": "refuses",
+   "s": 14.76,
+   "e": 15.28
+  },
+  {
+   "w": "\"hello\":",
+   "s": 15.36,
+   "e": 16.4
+  },
+  {
+   "w": "T",
+   "s": 16.48,
+   "e": 16.72
+  },
+  {
+   "w": "would",
+   "s": 16.8,
+   "e": 16.96
+  },
+  {
+   "w": "be",
+   "s": 17.04,
+   "e": 17.12
+  },
+  {
+   "w": "str,",
+   "s": 17.36,
+   "e": 18.24
+  },
+  {
+   "w": "and",
+   "s": 18.32,
+   "e": 18.4
+  },
+  {
+   "w": "str",
+   "s": 18.48,
+   "e": 19.04
+  },
+  {
+   "w": "isn't",
+   "s": 19.2,
+   "e": 19.44
+  },
+  {
+   "w": "Sized.",
+   "s": 19.52,
+   "e": 20.36
+  },
+  {
+   "w": "The",
+   "s": 20.64,
+   "e": 20.68
+  },
+  {
+   "w": "compiler",
+   "s": 20.72,
+   "e": 21.2
+  },
+  {
+   "w": "suggests",
+   "s": 21.28,
+   "e": 21.84
+  },
+  {
+   "w": "the",
+   "s": 21.88,
+   "e": 21.92
+  },
+  {
+   "w": "fix.",
+   "s": 22,
+   "e": 22.48
+  },
+  {
+   "w": "Write",
+   "s": 22.96,
+   "e": 23.2
+  },
+  {
+   "w": "question",
+   "s": 23.36,
+   "e": 23.68
+  },
+  {
+   "w": "mark",
+   "s": 23.84,
+   "e": 24.08
+  },
+  {
+   "w": "Sized:",
+   "s": 24.24,
+   "e": 25.2
+  },
+  {
+   "w": "T",
+   "s": 25.36,
+   "e": 25.52
+  },
+  {
+   "w": "may",
+   "s": 25.68,
+   "e": 25.92
+  },
+  {
+   "w": "or",
+   "s": 26,
+   "e": 26.16
+  },
+  {
+   "w": "may",
+   "s": 26.24,
+   "e": 26.32
+  },
+  {
+   "w": "not",
+   "s": 26.4,
+   "e": 26.64
+  },
+  {
+   "w": "be",
+   "s": 26.72,
+   "e": 26.8
+  },
+  {
+   "w": "sized.",
+   "s": 26.88,
+   "e": 27.44
+  },
+  {
+   "w": "Since",
+   "s": 28,
+   "e": 28.24
+  },
+  {
+   "w": "T",
+   "s": 28.32,
+   "e": 28.48
+  },
+  {
+   "w": "might",
+   "s": 28.56,
+   "e": 28.72
+  },
+  {
+   "w": "have",
+   "s": 28.8,
+   "e": 28.96
+  },
+  {
+   "w": "no",
+   "s": 29.04,
+   "e": 29.2
+  },
+  {
+   "w": "fixed",
+   "s": 29.28,
+   "e": 29.6
+  },
+  {
+   "w": "size,",
+   "s": 29.68,
+   "e": 30.32
+  },
+  {
+   "w": "you",
+   "s": 30.36,
+   "e": 30.4
+  },
+  {
+   "w": "can",
+   "s": 30.48,
+   "e": 30.56
+  },
+  {
+   "w": "only",
+   "s": 30.64,
+   "e": 30.8
+  },
+  {
+   "w": "take",
+   "s": 30.88,
+   "e": 31.04
+  },
+  {
+   "w": "it",
+   "s": 31.12,
+   "e": 31.2
+  },
+  {
+   "w": "behind",
+   "s": 31.28,
+   "e": 31.52
+  },
+  {
+   "w": "a",
+   "s": 31.56,
+   "e": 31.6
+  },
+  {
+   "w": "pointer,",
+   "s": 31.68,
+   "e": 32.4
+  },
+  {
+   "w": "here",
+   "s": 32.56,
+   "e": 32.72
+  },
+  {
+   "w": "a",
+   "s": 32.8,
+   "e": 32.88
+  },
+  {
+   "w": "reference.",
+   "s": 33.16,
+   "e": 33.52
+  },
+  {
+   "w": "Now",
+   "s": 34,
+   "e": 34.24
+  },
+  {
+   "w": "it",
+   "s": 34.32,
+   "e": 34.4
+  },
+  {
+   "w": "takes",
+   "s": 34.52,
+   "e": 34.64
+  },
+  {
+   "w": "a",
+   "s": 34.72,
+   "e": 34.76
+  },
+  {
+   "w": "number,",
+   "s": 34.8,
+   "e": 35.44
+  },
+  {
+   "w": "and",
+   "s": 35.56,
+   "e": 35.68
+  },
+  {
+   "w": "text",
+   "s": 35.76,
+   "e": 36.08
+  },
+  {
+   "w": "of",
+   "s": 36.16,
+   "e": 36.32
+  },
+  {
+   "w": "any",
+   "s": 36.4,
+   "e": 36.56
+  },
+  {
+   "w": "length.",
+   "s": 36.64,
+   "e": 37.04
+  },
+  {
+   "w": "That",
+   "s": 37.52,
+   "e": 37.68
+  },
+  {
+   "w": "question",
+   "s": 37.76,
+   "e": 38.08
+  },
+  {
+   "w": "mark",
+   "s": 38.16,
+   "e": 38.32
+  },
+  {
+   "w": "form",
+   "s": 38.4,
+   "e": 38.72
+  },
+  {
+   "w": "exists",
+   "s": 39,
+   "e": 39.28
+  },
+  {
+   "w": "only",
+   "s": 39.36,
+   "e": 39.68
+  },
+  {
+   "w": "for",
+   "s": 39.76,
+   "e": 39.84
+  },
+  {
+   "w": "Sized.",
+   "s": 39.92,
+   "e": 40.72
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"Macros and functions","t":37.97},{"name":"Macros by example","t":146.1},{"name":"Macros by program","t":299.27},{"name":"A custom derive","t":333.4},{"name":"Two more kinds","t":610.43},{"name":"Close","t":680.1}];

@@ -1,0 +1,539 @@
+{
+ "id": "S0403",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "b05840d2f5ac316b",
+ "duration": 38.88,
+ "cues": {
+  "what": 0,
+  "three": 5.52,
+  "hand": 10.96,
+  "look": 14.08,
+  "fo": 20.32,
+  "send": 24.24,
+  "st": 27.4,
+  "same": 31.88,
+  "br": 34.28
+ },
+ "gaps": [],
+ "text": "Execute takes a closure. But what kind? A closure parameter is bounded by one of three traits: F N, F N mut, or F N once. We'll be handing this closure on to thread spawn, so look at what spawn asks of its closure: F N once, Send, and tick static. F N once, because a request's job runs only once. Send, because the closure goes to another thread. And tick static, because nobody knows how long that thread will keep it. So execute asks for the same. The brackets after F N once are there even though the closure takes no arguments.",
+ "script": "Execute takes a closure. But what kind? A closure parameter is bounded by one of three traits: F N, F N mut, or F N once. We'll be handing this closure on to thread spawn, so look at what spawn asks of its closure: F N once, Send, and tick static. F N once, because a request's job runs only once. Send, because the closure goes to another thread. And tick static, because nobody knows how long that thread will keep it. So execute asks for the same. The brackets after F N once are there even though the closure takes no arguments.",
+ "words": [
+  {
+   "w": "Execute",
+   "s": 0,
+   "e": 0.64
+  },
+  {
+   "w": "takes",
+   "s": 0.76,
+   "e": 0.88
+  },
+  {
+   "w": "a",
+   "s": 0.96,
+   "e": 1
+  },
+  {
+   "w": "closure.",
+   "s": 1.04,
+   "e": 1.68
+  },
+  {
+   "w": "But",
+   "s": 2.16,
+   "e": 2.32
+  },
+  {
+   "w": "what",
+   "s": 2.4,
+   "e": 2.48
+  },
+  {
+   "w": "kind?",
+   "s": 2.56,
+   "e": 3.32
+  },
+  {
+   "w": "A",
+   "s": 3.6,
+   "e": 3.64
+  },
+  {
+   "w": "closure",
+   "s": 3.68,
+   "e": 4
+  },
+  {
+   "w": "parameter",
+   "s": 4.08,
+   "e": 4.64
+  },
+  {
+   "w": "is",
+   "s": 4.72,
+   "e": 4.8
+  },
+  {
+   "w": "bounded",
+   "s": 4.88,
+   "e": 5.2
+  },
+  {
+   "w": "by",
+   "s": 5.28,
+   "e": 5.44
+  },
+  {
+   "w": "one",
+   "s": 5.52,
+   "e": 5.6
+  },
+  {
+   "w": "of",
+   "s": 5.68,
+   "e": 5.76
+  },
+  {
+   "w": "three",
+   "s": 5.84,
+   "e": 6.08
+  },
+  {
+   "w": "traits:",
+   "s": 6.16,
+   "e": 7.12
+  },
+  {
+   "w": "F",
+   "s": 7.2,
+   "e": 7.36
+  },
+  {
+   "w": "N,",
+   "s": 7.44,
+   "e": 7.76
+  },
+  {
+   "w": "F",
+   "s": 8.16,
+   "e": 8.32
+  },
+  {
+   "w": "N",
+   "s": 8.4,
+   "e": 8.48
+  },
+  {
+   "w": "mut,",
+   "s": 8.56,
+   "e": 9.04
+  },
+  {
+   "w": "or",
+   "s": 9.2,
+   "e": 9.36
+  },
+  {
+   "w": "F",
+   "s": 9.6,
+   "e": 9.68
+  },
+  {
+   "w": "N",
+   "s": 9.76,
+   "e": 9.92
+  },
+  {
+   "w": "once.",
+   "s": 10,
+   "e": 10.48
+  },
+  {
+   "w": "We'll",
+   "s": 10.96,
+   "e": 11.12
+  },
+  {
+   "w": "be",
+   "s": 11.16,
+   "e": 11.2
+  },
+  {
+   "w": "handing",
+   "s": 11.28,
+   "e": 11.6
+  },
+  {
+   "w": "this",
+   "s": 11.68,
+   "e": 11.76
+  },
+  {
+   "w": "closure",
+   "s": 11.84,
+   "e": 12.24
+  },
+  {
+   "w": "on",
+   "s": 12.32,
+   "e": 12.4
+  },
+  {
+   "w": "to",
+   "s": 12.48,
+   "e": 12.56
+  },
+  {
+   "w": "thread",
+   "s": 12.64,
+   "e": 12.88
+  },
+  {
+   "w": "spawn,",
+   "s": 12.96,
+   "e": 13.68
+  },
+  {
+   "w": "so",
+   "s": 13.76,
+   "e": 13.92
+  },
+  {
+   "w": "look",
+   "s": 14.08,
+   "e": 14.16
+  },
+  {
+   "w": "at",
+   "s": 14.24,
+   "e": 14.32
+  },
+  {
+   "w": "what",
+   "s": 14.4,
+   "e": 14.48
+  },
+  {
+   "w": "spawn",
+   "s": 14.56,
+   "e": 14.96
+  },
+  {
+   "w": "asks",
+   "s": 15.04,
+   "e": 15.36
+  },
+  {
+   "w": "of",
+   "s": 15.4,
+   "e": 15.44
+  },
+  {
+   "w": "its",
+   "s": 15.52,
+   "e": 15.6
+  },
+  {
+   "w": "closure:",
+   "s": 15.68,
+   "e": 16.64
+  },
+  {
+   "w": "F",
+   "s": 16.72,
+   "e": 16.88
+  },
+  {
+   "w": "N",
+   "s": 16.96,
+   "e": 17.04
+  },
+  {
+   "w": "once,",
+   "s": 17.12,
+   "e": 17.68
+  },
+  {
+   "w": "Send,",
+   "s": 17.84,
+   "e": 18.4
+  },
+  {
+   "w": "and",
+   "s": 18.56,
+   "e": 18.72
+  },
+  {
+   "w": "tick",
+   "s": 18.88,
+   "e": 19.12
+  },
+  {
+   "w": "static.",
+   "s": 19.2,
+   "e": 20
+  },
+  {
+   "w": "F",
+   "s": 20.32,
+   "e": 20.4
+  },
+  {
+   "w": "N",
+   "s": 20.48,
+   "e": 20.64
+  },
+  {
+   "w": "once,",
+   "s": 20.72,
+   "e": 21.12
+  },
+  {
+   "w": "because",
+   "s": 21.2,
+   "e": 21.44
+  },
+  {
+   "w": "a",
+   "s": 21.48,
+   "e": 21.52
+  },
+  {
+   "w": "request's",
+   "s": 21.76,
+   "e": 22.16
+  },
+  {
+   "w": "job",
+   "s": 22.32,
+   "e": 22.48
+  },
+  {
+   "w": "runs",
+   "s": 22.56,
+   "e": 22.88
+  },
+  {
+   "w": "only",
+   "s": 22.96,
+   "e": 23.2
+  },
+  {
+   "w": "once.",
+   "s": 23.28,
+   "e": 23.96
+  },
+  {
+   "w": "Send,",
+   "s": 24.24,
+   "e": 24.72
+  },
+  {
+   "w": "because",
+   "s": 24.8,
+   "e": 25.04
+  },
+  {
+   "w": "the",
+   "s": 25.12,
+   "e": 25.16
+  },
+  {
+   "w": "closure",
+   "s": 25.2,
+   "e": 25.6
+  },
+  {
+   "w": "goes",
+   "s": 25.68,
+   "e": 25.92
+  },
+  {
+   "w": "to",
+   "s": 25.96,
+   "e": 26
+  },
+  {
+   "w": "another",
+   "s": 26.08,
+   "e": 26.32
+  },
+  {
+   "w": "thread.",
+   "s": 26.4,
+   "e": 27.28
+  },
+  {
+   "w": "And",
+   "s": 27.4,
+   "e": 27.52
+  },
+  {
+   "w": "tick",
+   "s": 27.68,
+   "e": 27.92
+  },
+  {
+   "w": "static,",
+   "s": 28,
+   "e": 28.72
+  },
+  {
+   "w": "because",
+   "s": 28.84,
+   "e": 28.96
+  },
+  {
+   "w": "nobody",
+   "s": 29.04,
+   "e": 29.36
+  },
+  {
+   "w": "knows",
+   "s": 29.44,
+   "e": 29.68
+  },
+  {
+   "w": "how",
+   "s": 29.76,
+   "e": 29.92
+  },
+  {
+   "w": "long",
+   "s": 30,
+   "e": 30.16
+  },
+  {
+   "w": "that",
+   "s": 30.24,
+   "e": 30.4
+  },
+  {
+   "w": "thread",
+   "s": 30.48,
+   "e": 30.72
+  },
+  {
+   "w": "will",
+   "s": 30.8,
+   "e": 30.88
+  },
+  {
+   "w": "keep",
+   "s": 30.96,
+   "e": 31.12
+  },
+  {
+   "w": "it.",
+   "s": 31.2,
+   "e": 31.76
+  },
+  {
+   "w": "So",
+   "s": 31.88,
+   "e": 32
+  },
+  {
+   "w": "execute",
+   "s": 32.16,
+   "e": 32.72
+  },
+  {
+   "w": "asks",
+   "s": 32.88,
+   "e": 33.04
+  },
+  {
+   "w": "for",
+   "s": 33.12,
+   "e": 33.16
+  },
+  {
+   "w": "the",
+   "s": 33.2,
+   "e": 33.36
+  },
+  {
+   "w": "same.",
+   "s": 33.52,
+   "e": 34.24
+  },
+  {
+   "w": "The",
+   "s": 34.28,
+   "e": 34.32
+  },
+  {
+   "w": "brackets",
+   "s": 34.36,
+   "e": 34.8
+  },
+  {
+   "w": "after",
+   "s": 34.96,
+   "e": 35.12
+  },
+  {
+   "w": "F",
+   "s": 35.2,
+   "e": 35.36
+  },
+  {
+   "w": "N",
+   "s": 35.48,
+   "e": 35.6
+  },
+  {
+   "w": "once",
+   "s": 35.76,
+   "e": 35.92
+  },
+  {
+   "w": "are",
+   "s": 35.96,
+   "e": 36
+  },
+  {
+   "w": "there",
+   "s": 36.08,
+   "e": 36.48
+  },
+  {
+   "w": "even",
+   "s": 36.6,
+   "e": 36.72
+  },
+  {
+   "w": "though",
+   "s": 36.8,
+   "e": 36.88
+  },
+  {
+   "w": "the",
+   "s": 36.92,
+   "e": 36.96
+  },
+  {
+   "w": "closure",
+   "s": 37.04,
+   "e": 37.44
+  },
+  {
+   "w": "takes",
+   "s": 37.52,
+   "e": 37.76
+  },
+  {
+   "w": "no",
+   "s": 37.84,
+   "e": 38
+  },
+  {
+   "w": "arguments.",
+   "s": 38.28,
+   "e": 38.88
+  }
+ ]
+}

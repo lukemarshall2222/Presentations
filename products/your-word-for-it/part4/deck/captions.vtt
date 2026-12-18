@@ -1,0 +1,938 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.950
+println! takes one argument here, and two there.
+
+2
+00:00:04.120 --> 00:00:07.230
+vec takes three numbers, or five strings,
+
+3
+00:00:07.160 --> 00:00:08.270
+or nothing at all.
+
+4
+00:00:08.600 --> 00:00:12.430
+And derive Debug writes a whole impl block for your struct.
+
+5
+00:00:12.520 --> 00:00:14.710
+No function could do any of that.
+
+6
+00:00:14.840 --> 00:00:18.270
+A function's signature fixes how many arguments it takes,
+
+7
+00:00:18.200 --> 00:00:19.350
+and their types.
+
+8
+00:00:19.400 --> 00:00:21.950
+And a function runs when the program runs,
+
+9
+00:00:21.880 --> 00:00:23.870
+too late to add an impl.
+
+10
+00:00:23.800 --> 00:00:25.510
+These are macros.
+
+11
+00:00:25.560 --> 00:00:30.350
+They're code that writes code, and they run while your program compiles.
+
+12
+00:00:30.867 --> 00:00:35.177
+This is Code That Writes Code: macros in Rust,
+
+13
+00:00:35.107 --> 00:00:37.657
+by example, and by program.
+
+14
+00:00:39.567 --> 00:00:43.157
+Writing code that writes code is called metaprogramming.
+
+15
+00:00:43.647 --> 00:00:46.117
+Rust has two families of macros.
+
+16
+00:00:46.207 --> 00:00:49.237
+Declarative macros are written with macro_rules!.
+
+17
+00:00:49.567 --> 00:00:53.717
+Procedural macros come in three kinds: custom derive,
+
+18
+00:00:53.647 --> 00:00:56.757
+which adds code through the derive attribute on structs,
+
+19
+00:00:56.847 --> 00:01:02.117
+enums and unions; attribute-like, which make new attributes for any item;
+
+20
+00:01:02.047 --> 00:01:05.957
+and function-like, which look like function calls but work on the code
+
+21
+00:01:05.887 --> 00:01:06.597
+you give them.
+
+22
+00:01:07.167 --> 00:01:11.717
+Every macro expands: the call is replaced by more code than you
+
+23
+00:01:11.607 --> 00:01:12.357
+wrote.
+
+24
+00:01:12.867 --> 00:01:15.657
+Functions can save you writing code too,
+
+25
+00:01:15.587 --> 00:01:18.737
+but macros can do two things functions can't.
+
+26
+00:01:18.867 --> 00:01:21.897
+A macro can take any number of arguments.
+
+27
+00:01:22.067 --> 00:01:26.457
+And it's expanded before the compiler works out what the code means,
+
+28
+00:01:26.387 --> 00:01:29.337
+so a macro can do things like implement a trait for a
+
+29
+00:01:29.387 --> 00:01:29.977
+type.
+
+30
+00:01:30.067 --> 00:01:33.657
+A function can't: it's called while the program runs,
+
+31
+00:01:33.587 --> 00:01:37.017
+and by then every trait must already be implemented.
+
+32
+00:01:37.533 --> 00:01:41.123
+The price is that macro definitions are harder to write,
+
+33
+00:01:41.053 --> 00:01:43.043
+read and maintain.
+
+34
+00:01:42.933 --> 00:01:46.003
+You're writing Rust code that writes Rust code,
+
+35
+00:01:45.933 --> 00:01:49.363
+so there's always a level of indirection between what you see and
+
+36
+00:01:49.333 --> 00:01:50.403
+what runs.
+
+37
+00:01:50.900 --> 00:01:52.370
+One more difference.
+
+38
+00:01:52.500 --> 00:01:57.850
+Here's a small macro, say_hi, defined below main and used inside
+
+39
+00:01:57.780 --> 00:01:58.090
+it.
+
+40
+00:01:58.420 --> 00:02:02.090
+And here's a function, say_hi, written the same way,
+
+41
+00:02:02.100 --> 00:02:02.890
+below main.
+
+42
+00:02:03.300 --> 00:02:05.050
+Which of the two compiles?
+
+43
+00:02:08.924 --> 00:02:10.674
+Only the function.
+
+44
+00:02:10.604 --> 00:02:14.554
+Functions can be defined anywhere, and called from anywhere.
+
+45
+00:02:14.444 --> 00:02:17.821
+A macro must be defined, or brought into scope,
+
+46
+00:02:17.777 --> 00:02:19.834
+before it's used in a file.
+
+47
+00:02:19.724 --> 00:02:24.221
+The compiler even tells you: a macro with the same name exists,
+
+48
+00:02:24.097 --> 00:02:25.794
+but it appears later.
+
+49
+00:02:27.700 --> 00:02:30.890
+The most common kind is the declarative macro,
+
+50
+00:02:30.820 --> 00:02:32.410
+written with macro_rules!.
+
+51
+00:02:32.740 --> 00:02:34.770
+It works like a match expression.
+
+52
+00:02:34.900 --> 00:02:37.370
+A match compares a value with patterns,
+
+53
+00:02:37.300 --> 00:02:39.570
+and runs the code of the arm that fits.
+
+54
+00:02:39.700 --> 00:02:43.690
+A declarative macro compares the code you passed it with patterns,
+
+55
+00:02:43.580 --> 00:02:46.170
+and the code of the matching arm replaces the call.
+
+56
+00:02:46.580 --> 00:02:48.810
+The patterns look at the structure of the code,
+
+57
+00:02:48.740 --> 00:02:52.250
+not at values, and it all happens while compiling.
+
+58
+00:02:52.733 --> 00:02:55.603
+Here's a slightly simplified definition of vec.
+
+59
+00:02:56.013 --> 00:03:00.243
+The macro_export attribute means the macro is available to any code
+
+60
+00:03:00.173 --> 00:03:01.923
+that brings this crate into scope.
+
+61
+00:03:02.333 --> 00:03:05.283
+Then macro_rules!, and the name, vec,
+
+62
+00:03:05.293 --> 00:03:07.003
+without the exclamation mark.
+
+63
+00:03:07.133 --> 00:03:10.403
+Inside the braces there's one arm: a pattern,
+
+64
+00:03:10.333 --> 00:03:12.243
+an arrow, and the code to write.
+
+65
+00:03:12.573 --> 00:03:15.203
+With one arm, there's only one way to call it.
+
+66
+00:03:15.373 --> 00:03:17.283
+Anything else is an error.
+
+67
+00:03:17.453 --> 00:03:21.203
+The real vec also reserves the right amount of memory up front,
+
+68
+00:03:21.133 --> 00:03:22.483
+which is left out here.
+
+69
+00:03:23.000 --> 00:03:24.470
+Now the pattern.
+
+70
+00:03:24.600 --> 00:03:27.230
+The outer brackets hold the whole pattern.
+
+71
+00:03:27.560 --> 00:03:30.350
+A dollar sign declares a macro variable.
+
+72
+00:03:30.760 --> 00:03:35.230
+$( ) means: capture whatever matches inside,
+
+73
+00:03:35.160 --> 00:03:37.310
+as many times as it repeats.
+
+74
+00:03:37.480 --> 00:03:42.910
+Inside, $x:expr, matches any Rust expression,
+
+75
+00:03:42.840 --> 00:03:44.830
+and calls it $x.
+
+76
+00:03:45.000 --> 00:03:49.310
+The comma after the brackets means a comma must come between repeats.
+
+77
+00:03:49.400 --> 00:03:52.470
+And the star means zero or more of them.
+
+78
+00:03:52.600 --> 00:03:55.550
+So for vec![1, 2, 3],
+
+79
+00:03:55.480 --> 00:03:59.070
+$x matches three times: one, two,
+
+80
+00:03:59.000 --> 00:03:59.870
+and three.
+
+81
+00:04:00.367 --> 00:04:01.797
+And the code to write.
+
+82
+00:04:02.127 --> 00:04:07.637
+temp_vec.push($x) sits inside $( ),*,
+
+83
+00:04:07.567 --> 00:04:09.717
+so it's written once for every match,
+
+84
+00:04:09.647 --> 00:04:11.957
+with $x replaced each time.
+
+85
+00:04:12.367 --> 00:04:15.877
+For vec![1, 2, 3], that's a block that makes an
+
+86
+00:04:15.887 --> 00:04:20.037
+empty vector, pushes one, pushes two, pushes three,
+
+87
+00:04:19.967 --> 00:04:21.317
+and gives back the vector.
+
+88
+00:04:21.647 --> 00:04:23.557
+It prints one, two, three.
+
+89
+00:04:23.967 --> 00:04:27.397
+The same macro takes two numbers, or five strings.
+
+90
+00:04:27.647 --> 00:04:30.997
+Or none at all: no matches, so no lines,
+
+91
+00:04:30.887 --> 00:04:32.437
+and an empty vector.
+
+92
+00:04:32.933 --> 00:04:36.523
+The real vec also has a form with a semicolon:
+
+93
+00:04:36.453 --> 00:04:40.683
+vec![0; 3], makes three zeros.
+
+94
+00:04:41.093 --> 00:04:43.203
+Call our simplified vec that way.
+
+95
+00:04:43.333 --> 00:04:44.283
+What happens?
+
+96
+00:04:48.162 --> 00:04:52.472
+It doesn't compile: no rules expected semicolon.
+
+97
+00:04:52.402 --> 00:04:55.619
+Our only pattern wants commas between expressions,
+
+98
+00:04:55.495 --> 00:04:58.952
+and the compiler says so: while trying to match comma.
+
+99
+00:05:00.867 --> 00:05:03.737
+The second family is procedural macros.
+
+100
+00:05:04.067 --> 00:05:06.057
+They act more like functions.
+
+101
+00:05:06.147 --> 00:05:10.857
+Instead of matching patterns, a procedural macro takes code as input,
+
+102
+00:05:10.867 --> 00:05:14.297
+works on it in ordinary Rust, and returns code.
+
+103
+00:05:14.387 --> 00:05:18.297
+Its definition is a function that takes a TokenStream and returns
+
+104
+00:05:18.227 --> 00:05:21.897
+a TokenStream, with an attribute saying which kind of macro it
+
+105
+00:05:21.827 --> 00:05:22.697
+is.
+
+106
+00:05:22.627 --> 00:05:26.217
+A TokenStream is the code as a sequence of tokens:
+
+107
+00:05:26.147 --> 00:05:28.857
+names, symbols, literals.
+
+108
+00:05:28.827 --> 00:05:31.817
+Procedural macros must live in a crate of their own,
+
+109
+00:05:31.707 --> 00:05:33.097
+of a special type.
+
+110
+00:05:35.000 --> 00:05:36.910
+Let's build a custom derive.
+
+111
+00:05:37.240 --> 00:05:40.110
+A crate called hello_macro has a trait,
+
+112
+00:05:40.040 --> 00:05:43.390
+HelloMacro, with one function, hello_macro.
+
+113
+00:05:43.880 --> 00:05:47.630
+We want users to write derive HelloMacro on a type,
+
+114
+00:05:47.520 --> 00:05:51.950
+Pancakes, and then call Pancakes::hello_macro,
+
+115
+00:05:51.920 --> 00:05:53.790
+which prints: Hello, Macro!
+
+116
+00:05:53.960 --> 00:05:55.710
+My name is Pancakes!
+
+117
+00:05:56.200 --> 00:06:00.430
+Users could write it by hand: an impl block for each type,
+
+118
+00:06:00.440 --> 00:06:01.630
+printing its own name.
+
+119
+00:06:01.960 --> 00:06:05.070
+That works, but it's a block per type,
+
+120
+00:06:05.040 --> 00:06:06.710
+and we'd rather spare them.
+
+121
+00:06:06.840 --> 00:06:08.990
+Could the trait print the name itself,
+
+122
+00:06:08.880 --> 00:06:10.470
+in a default method?
+
+123
+00:06:10.680 --> 00:06:14.430
+Rust has no reflection: a program can't look a type up by
+
+124
+00:06:14.440 --> 00:06:15.790
+name while it runs.
+
+125
+00:06:16.200 --> 00:06:20.030
+There is a function, type_name, but it gives the full path,
+
+126
+00:06:19.960 --> 00:06:23.070
+with the crate's name in front, in a form that isn't promised
+
+127
+00:06:23.000 --> 00:06:24.030
+to stay the same.
+
+128
+00:06:24.440 --> 00:06:27.150
+A macro sees the name exactly as written,
+
+129
+00:06:27.080 --> 00:06:28.350
+while compiling.
+
+130
+00:06:28.867 --> 00:06:31.017
+The macro needs its own crate.
+
+131
+00:06:31.107 --> 00:06:33.897
+The custom is that for a crate called foo,
+
+132
+00:06:33.787 --> 00:06:39.017
+the derive crate is foo_derive, so ours is hello_macro_derive,
+
+133
+00:06:38.987 --> 00:06:42.697
+kept inside hello_macro's folder, since the two change together.
+
+134
+00:06:43.107 --> 00:06:47.097
+Its Cargo.toml says proc-macro = true,
+
+135
+00:06:47.027 --> 00:06:50.137
+and lists two crates from crates.io:
+
+136
+00:06:50.227 --> 00:06:51.537
+syn and quote.
+
+137
+00:06:51.667 --> 00:06:55.817
+They're published separately, and users add both as dependencies.
+
+138
+00:06:55.747 --> 00:06:58.777
+That way, people who don't want the derive can still use the
+
+139
+00:06:58.827 --> 00:06:59.417
+trait.
+
+140
+00:06:59.900 --> 00:07:04.770
+Here's the function the compiler calls whenever someone writes derive HelloMacro.
+
+141
+00:07:05.020 --> 00:07:09.410
+The attribute, proc_macro_derive, with the name HelloMacro,
+
+142
+00:07:09.420 --> 00:07:10.290
+connects the two.
+
+143
+00:07:10.540 --> 00:07:13.170
+It gets the type's code as a TokenStream.
+
+144
+00:07:13.420 --> 00:07:16.050
+Its first line hands the tokens to syn,
+
+145
+00:07:16.020 --> 00:07:18.290
+which turns them into a syntax tree:
+
+146
+00:07:18.180 --> 00:07:19.730
+a structure we can work with.
+
+147
+00:07:19.980 --> 00:07:22.850
+Then it calls a second function to build the impl.
+
+148
+00:07:23.180 --> 00:07:27.570
+proc_macro, which comes with Rust, is the compiler's interface for reading
+
+149
+00:07:27.460 --> 00:07:28.690
+and changing code.
+
+150
+00:07:29.020 --> 00:07:33.730
+syn reads Rust code into structures, and quote turns structures back into
+
+151
+00:07:33.660 --> 00:07:34.210
+code.
+
+152
+00:07:34.460 --> 00:07:38.610
+This outer function looks the same in almost every procedural macro.
+
+153
+00:07:39.100 --> 00:07:41.210
+What does syn hand back?
+
+154
+00:07:41.340 --> 00:07:45.650
+A DeriveInput: a structure that describes the item the derive was
+
+155
+00:07:45.660 --> 00:07:46.490
+written on.
+
+156
+00:07:46.620 --> 00:07:50.530
+For struct Pancakes, with a semicolon, its ident,
+
+157
+00:07:50.540 --> 00:07:52.890
+meaning its name, is Pancakes.
+
+158
+00:07:53.020 --> 00:07:56.770
+Its data is a struct, and its fields are a unit:
+
+159
+00:07:56.700 --> 00:07:57.970
+none at all.
+
+160
+00:07:57.860 --> 00:08:00.770
+There's much more in it, for every kind of item.
+
+161
+00:08:00.740 --> 00:08:02.770
+All we need from it is the name.
+
+162
+00:08:03.267 --> 00:08:06.257
+You'll notice unwrap on that first line.
+
+163
+00:08:06.387 --> 00:08:08.777
+If syn can't make sense of the input,
+
+164
+00:08:08.707 --> 00:08:10.057
+the macro panics.
+
+165
+00:08:10.387 --> 00:08:14.617
+That's deliberate: a derive function must return a TokenStream,
+
+166
+00:08:14.547 --> 00:08:17.417
+not a result, so it has no other way to report a
+
+167
+00:08:17.347 --> 00:08:17.977
+failure.
+
+168
+00:08:18.307 --> 00:08:21.057
+Here unwrap keeps the example short.
+
+169
+00:08:21.107 --> 00:08:24.937
+In real code, use expect, or panic with a message,
+
+170
+00:08:24.867 --> 00:08:27.097
+so the user learns what went wrong.
+
+171
+00:08:27.600 --> 00:08:29.190
+Now the inner function.
+
+172
+00:08:29.520 --> 00:08:32.150
+It takes the name from ast.ident.
+
+173
+00:08:32.480 --> 00:08:35.750
+Then quote, which lets us write the Rust code we want to
+
+174
+00:08:35.680 --> 00:08:37.470
+produce, as a template.
+
+175
+00:08:37.600 --> 00:08:41.110
+Wherever we write #name, quote puts in the value of the
+
+176
+00:08:41.040 --> 00:08:41.990
+variable name.
+
+177
+00:08:42.320 --> 00:08:45.910
+So this writes an impl of HelloMacro for whatever type we
+
+178
+00:08:45.840 --> 00:08:49.350
+were given, whose function prints hello, macro,
+
+179
+00:08:49.280 --> 00:08:51.030
+my name is, and the name.
+
+180
+00:08:51.440 --> 00:08:56.590
+Last, into turns quote's result into the TokenStream the compiler expects.
+
+181
+00:08:56.720 --> 00:08:59.270
+Quote can also repeat parts of a template,
+
+182
+00:08:59.160 --> 00:09:00.950
+the way macro_rules! does.
+
+183
+00:09:01.467 --> 00:09:05.577
+The template uses stringify, a macro built into Rust.
+
+184
+00:09:05.707 --> 00:09:08.497
+It turns a piece of code into a string literal,
+
+185
+00:09:08.467 --> 00:09:09.457
+while compiling.
+
+186
+00:09:09.787 --> 00:09:14.177
+So: println!("{}", stringify!(1 + 2)).
+
+187
+00:09:14.587 --> 00:09:15.697
+What does it print?
+
+188
+00:09:19.570 --> 00:09:22.120
+1 + 2, as written.
+
+189
+00:09:22.130 --> 00:09:26.920
+Stringify doesn't evaluate anything; format would give three.
+
+190
+00:09:26.890 --> 00:09:30.600
+That's why it's used here: the name comes out exactly as it
+
+191
+00:09:30.530 --> 00:09:33.960
+was written in the code, and it costs no allocation at run
+
+192
+00:09:33.890 --> 00:09:34.600
+time.
+
+193
+00:09:35.100 --> 00:09:37.570
+Last, a program to use it.
+
+194
+00:09:37.740 --> 00:09:43.570
+Pancakes, a new binary crate, lists hello_macro and hello_macro_derive
+
+195
+00:09:43.500 --> 00:09:46.530
+as dependencies by path, since they're not published.
+
+196
+00:09:47.020 --> 00:09:49.410
+Run it, and it prints: Hello, Macro!
+
+197
+00:09:49.500 --> 00:09:51.010
+My name is Pancakes!
+
+198
+00:09:51.420 --> 00:09:53.810
+The impl was never written in pancakes,
+
+199
+00:09:53.700 --> 00:09:55.210
+but it's compiled there.
+
+200
+00:09:55.340 --> 00:09:58.770
+That's why pancakes must bring the trait into scope too:
+
+201
+00:09:58.700 --> 00:10:02.930
+leave out that use line, and the generated impl can't find HelloMacro.
+
+202
+00:10:03.340 --> 00:10:05.570
+And because it works from the syntax tree,
+
+203
+00:10:05.500 --> 00:10:08.130
+the same derive works on a struct with fields,
+
+204
+00:10:08.060 --> 00:10:10.130
+or an enum, without a change.
+
+205
+00:10:12.033 --> 00:10:15.503
+Attribute-like macros let you make new attributes.
+
+206
+00:10:15.633 --> 00:10:19.143
+A web framework might give you an attribute called route:
+
+207
+00:10:19.073 --> 00:10:23.183
+route(GET, "/"), on a function called index.
+
+208
+00:10:23.313 --> 00:10:28.050
+The definition takes two TokenStreams: the first is what's inside the
+
+209
+00:10:28.086 --> 00:10:32.743
+attribute, GET and "/"; the second is the item it's attached to,
+
+210
+00:10:32.793 --> 00:10:34.583
+here the whole function.
+
+211
+00:10:34.473 --> 00:10:36.903
+And a derive works only on structs,
+
+212
+00:10:36.993 --> 00:10:40.983
+enums and unions, while an attribute can go on other items too,
+
+213
+00:10:40.953 --> 00:10:42.063
+like functions.
+
+214
+00:10:42.193 --> 00:10:45.783
+Put a derive on a function, and the compiler refuses.
+
+215
+00:10:46.300 --> 00:10:51.730
+Function-like macros look like function calls, and like macro_rules! macros,
+
+216
+00:10:51.660 --> 00:10:53.970
+they can take any number of arguments.
+
+217
+00:10:54.060 --> 00:10:57.170
+But where macro_rules! can only match patterns,
+
+218
+00:10:57.100 --> 00:11:00.450
+these work on the TokenStream with ordinary Rust.
+
+219
+00:11:00.380 --> 00:11:02.610
+An SQL macro, for example,
+
+220
+00:11:02.540 --> 00:11:05.490
+could check a query while your program compiles,
+
+221
+00:11:05.420 --> 00:11:07.970
+which is far more than a pattern can do.
+
+222
+00:11:07.900 --> 00:11:12.450
+Its definition takes one TokenStream: what's inside the brackets.
+
+223
+00:11:12.420 --> 00:11:16.290
+Our small one checks only that the query starts with SELECT.
+
+224
+00:11:16.260 --> 00:11:19.810
+Spell it wrong, and it stops the build with its own message.
+
+225
+00:11:21.700 --> 00:11:25.850
+So: a macro runs while compiling, on code,
+
+226
+00:11:25.780 --> 00:11:28.330
+and replaces its call with more code.
+
+227
+00:11:28.500 --> 00:11:32.170
+A declarative macro matches the shape of what you pass it,
+
+228
+00:11:32.100 --> 00:11:34.250
+and writes code for each match.
+
+229
+00:11:34.420 --> 00:11:38.810
+A procedural macro is a Rust function from tokens to tokens,
+
+230
+00:11:38.700 --> 00:11:41.130
+in a crate of its own: a derive,
+
+231
+00:11:41.020 --> 00:11:43.210
+an attribute, or a call.
+
+232
+00:11:43.100 --> 00:11:46.330
+They're harder to read than functions, so reach for one when a
+
+233
+00:11:46.420 --> 00:11:50.010
+function can't do the job: a varying number of arguments,
+
+234
+00:11:49.900 --> 00:11:52.490
+or an impl for every type that asks.
+

@@ -1,0 +1,834 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.870
+Here's a small Rust program from the 2015 edition.
+
+2
+00:00:03.960 --> 00:00:07.310
+It names a function async, and a variable too,
+
+3
+00:00:07.240 --> 00:00:08.830
+and prints 42.
+
+4
+00:00:09.240 --> 00:00:11.950
+Back then, async was an ordinary word.
+
+5
+00:00:12.280 --> 00:00:14.910
+Since then, Rust has made it a keyword.
+
+6
+00:00:15.320 --> 00:00:18.870
+So does this program still build with today's compiler?
+
+7
+00:00:19.000 --> 00:00:22.910
+It does, and how Rust manages that is half of this story.
+
+8
+00:00:23.240 --> 00:00:26.190
+The other half is the tools that come with Rust and do
+
+9
+00:00:26.080 --> 00:00:30.270
+the small chores: tidy the layout, apply the obvious fixes,
+
+10
+00:00:30.200 --> 00:00:32.030
+and catch common mistakes.
+
+11
+00:00:32.533 --> 00:00:37.163
+This is Old Code, New Compiler: the tools that keep Rust code
+
+12
+00:00:37.093 --> 00:00:40.443
+tidy, and the Rust editions that keep it building.
+
+13
+00:00:42.333 --> 00:00:46.483
+Every team that writes code together ends up arguing about layout.
+
+14
+00:00:46.573 --> 00:00:49.363
+Where the braces go, how far to indent,
+
+15
+00:00:49.293 --> 00:00:51.043
+where to break a long line.
+
+16
+00:00:51.213 --> 00:00:54.723
+Rust settles it with a tool: rustfmt,
+
+17
+00:00:54.653 --> 00:00:57.843
+which rewrites your code in the community's style.
+
+18
+00:00:57.813 --> 00:01:00.243
+Many projects simply have everyone run it,
+
+19
+00:01:00.133 --> 00:01:02.003
+and the argument is over.
+
+20
+00:01:01.933 --> 00:01:05.683
+It comes with every Rust installation, as two programs:
+
+21
+00:01:05.693 --> 00:01:10.163
+rustfmt, and cargo fmt, which understands a Cargo project.
+
+22
+00:01:10.253 --> 00:01:13.043
+The same pair as the compiler and cargo.
+
+23
+00:01:13.533 --> 00:01:15.723
+Here's a program written in a hurry.
+
+24
+00:01:15.773 --> 00:01:19.443
+Two lines, no spaces, everything squashed together.
+
+25
+00:01:19.533 --> 00:01:21.763
+It compiles, and it runs.
+
+26
+00:01:21.933 --> 00:01:24.803
+Now run cargo fmt, in the project folder.
+
+27
+00:01:25.133 --> 00:01:26.523
+It prints nothing.
+
+28
+00:01:26.653 --> 00:01:29.603
+But open the file, and it's laid out properly:
+
+29
+00:01:29.533 --> 00:01:32.803
+one statement to a line, four spaces of indent,
+
+30
+00:01:32.693 --> 00:01:35.363
+a space on each side of every operator,
+
+31
+00:01:35.293 --> 00:01:37.843
+and each closing brace on its own line.
+
+32
+00:01:38.333 --> 00:01:40.883
+It changes only how the code looks,
+
+33
+00:01:40.813 --> 00:01:42.283
+never what it does.
+
+34
+00:01:42.413 --> 00:01:46.003
+The program prints the same line before and after:
+
+35
+00:01:45.933 --> 00:01:47.603
+async is long.
+
+36
+00:01:47.693 --> 00:01:50.083
+And if you'd rather check than change,
+
+37
+00:01:50.013 --> 00:01:53.843
+cargo fmt with --check changes nothing,
+
+38
+00:01:53.773 --> 00:01:57.683
+prints what it would change, and fails if there's anything to change.
+
+39
+00:01:57.773 --> 00:02:00.963
+So a project can check its own layout automatically.
+
+40
+00:02:02.867 --> 00:02:04.537
+Next, warnings.
+
+41
+00:02:05.027 --> 00:02:09.337
+Some have one clear fix, the one you'd almost certainly make yourself.
+
+42
+00:02:09.747 --> 00:02:14.257
+Here a variable is declared mutable, but nothing ever changes it.
+
+43
+00:02:14.387 --> 00:02:19.017
+Build, and the compiler warns: variable does not need to be mutable.
+
+44
+00:02:19.347 --> 00:02:22.297
+It points at the fix: remove this mut.
+
+45
+00:02:22.547 --> 00:02:25.337
+And the last line names the command that would make the change
+
+46
+00:02:25.267 --> 00:02:27.577
+for you: cargo fix.
+
+47
+00:02:28.067 --> 00:02:30.937
+Cargo fix applies suggestions like that one,
+
+48
+00:02:30.867 --> 00:02:33.137
+using a tool called rustfix.
+
+49
+00:02:33.267 --> 00:02:36.777
+On a new project, though, it may refuse first:
+
+50
+00:02:36.707 --> 00:02:40.297
+there are uncommitted changes, and fixing could overwrite them.
+
+51
+00:02:40.627 --> 00:02:43.337
+It wants your work saved in version control,
+
+52
+00:02:43.267 --> 00:02:45.417
+so you can see exactly what it changed,
+
+53
+00:02:45.347 --> 00:02:46.217
+and undo it.
+
+54
+00:02:46.547 --> 00:02:50.617
+Commit first, or pass --allow-dirty to go ahead anyway.
+
+55
+00:02:51.027 --> 00:02:53.497
+Then: fixed, one fix.
+
+56
+00:02:53.747 --> 00:02:56.377
+The mut is gone, and so is the warning.
+
+57
+00:02:58.267 --> 00:03:01.697
+The compiler checks that code is valid Rust.
+
+58
+00:03:01.587 --> 00:03:02.897
+Clippy goes further.
+
+59
+00:03:03.147 --> 00:03:06.657
+It's a collection of lints: checks for common mistakes,
+
+60
+00:03:06.587 --> 00:03:08.657
+and for code that could be better.
+
+61
+00:03:08.587 --> 00:03:11.057
+It comes with Rust as well.
+
+62
+00:03:10.987 --> 00:03:13.937
+Here's a program that works out the area of a circle of
+
+63
+00:03:13.867 --> 00:03:18.257
+radius 8, using 3.1415 for pi.
+
+64
+00:03:18.227 --> 00:03:19.937
+Does cargo build accept it?
+
+65
+00:03:23.815 --> 00:03:24.845
+Yes.
+
+66
+00:03:24.775 --> 00:03:30.205
+It builds without a single warning, and prints 201.056.
+
+67
+00:03:30.095 --> 00:03:33.885
+To the compiler, 3.1415 is just a
+
+68
+00:03:33.815 --> 00:03:34.525
+number.
+
+69
+00:03:35.033 --> 00:03:36.983
+Now run cargo clippy.
+
+70
+00:03:37.113 --> 00:03:40.063
+Error: approximate value of pi found.
+
+71
+00:03:40.473 --> 00:03:43.023
+This lint is set to deny by default,
+
+72
+00:03:42.953 --> 00:03:45.263
+so it stops the build, not just warns.
+
+73
+00:03:45.753 --> 00:03:48.543
+Rust already has a much more precise pi,
+
+74
+00:03:48.473 --> 00:03:51.663
+and your program would be more correct if it used it.
+
+75
+00:03:51.673 --> 00:03:54.143
+Swap in the standard library's pi constant,
+
+76
+00:03:54.073 --> 00:03:56.463
+and Clippy has nothing to say.
+
+77
+00:03:56.393 --> 00:04:00.703
+The area becomes 201.06192982974676.
+
+78
+00:04:02.600 --> 00:04:05.310
+The last tool works inside your editor.
+
+79
+00:04:05.800 --> 00:04:09.310
+Editors and language tools have a shared way to talk:
+
+80
+00:04:09.240 --> 00:04:14.030
+the Language Server Protocol, a specification of the messages that pass between
+
+81
+00:04:13.960 --> 00:04:14.350
+them.
+
+82
+00:04:14.680 --> 00:04:18.910
+rust-analyzer is a set of compiler-centric tools that speaks it.
+
+83
+00:04:19.000 --> 00:04:22.510
+So any editor with a client for the protocol can use it:
+
+84
+00:04:22.440 --> 00:04:26.270
+Visual Studio Code, for one, through the rust-analyzer plug-in.
+
+85
+00:04:26.520 --> 00:04:29.150
+You install it as its home page describes,
+
+86
+00:04:29.080 --> 00:04:30.990
+then the support for your editor.
+
+87
+00:04:31.500 --> 00:04:34.770
+What you get is the compiler's knowledge while you type.
+
+88
+00:04:35.260 --> 00:04:39.570
+Autocompletion: start typing a name, and it offers the rest.
+
+89
+00:04:39.740 --> 00:04:44.050
+Jump to definition: from a call, straight to the function it calls.
+
+90
+00:04:44.300 --> 00:04:48.690
+And inline errors: the same messages cargo build would give you,
+
+91
+00:04:48.700 --> 00:04:51.010
+shown under the line as you write it.
+
+92
+00:04:52.900 --> 00:04:54.810
+Now, editions.
+
+93
+00:04:54.980 --> 00:05:00.010
+Rust has a six-week release cycle: a new version every six weeks.
+
+94
+00:04:59.980 --> 00:05:03.210
+Other languages release bigger changes less often.
+
+95
+00:05:03.100 --> 00:05:07.370
+Rust releases smaller ones more often, so users get a steady stream
+
+96
+00:05:07.260 --> 00:05:08.997
+of new features.
+
+97
+00:05:08.953 --> 00:05:12.330
+After a while, all those small changes add up.
+
+98
+00:05:12.260 --> 00:05:14.090
+But from one release to the next,
+
+99
+00:05:14.020 --> 00:05:16.010
+it's hard to look back and say:
+
+100
+00:05:15.940 --> 00:05:17.690
+Rust has changed a lot.
+
+101
+00:05:18.200 --> 00:05:21.910
+So, every three years or so, there's a new edition.
+
+102
+00:05:22.040 --> 00:05:25.470
+It gathers the features that have landed into a clear package,
+
+103
+00:05:25.400 --> 00:05:28.510
+with the documentation and tools fully up to date,
+
+104
+00:05:28.440 --> 00:05:31.750
+and it ships as part of the usual six-week release.
+
+105
+00:05:32.040 --> 00:05:34.590
+It means different things to different people.
+
+106
+00:05:34.680 --> 00:05:38.750
+For people who use Rust, it bundles many small changes into one
+
+107
+00:05:38.680 --> 00:05:40.670
+thing that's easy to understand.
+
+108
+00:05:41.080 --> 00:05:44.910
+For people who don't, it says major advances have landed,
+
+109
+00:05:44.840 --> 00:05:47.070
+and Rust may be worth another look.
+
+110
+00:05:47.240 --> 00:05:49.150
+And for the people who make Rust,
+
+111
+00:05:49.080 --> 00:05:51.710
+it's a rallying point for the whole project.
+
+112
+00:05:52.200 --> 00:05:56.910
+Four editions exist so far: 2015, 2018,
+
+113
+00:05:56.880 --> 00:05:59.670
+2021 and 2024.
+
+114
+00:05:59.800 --> 00:06:04.110
+A project chooses one with the edition key in Cargo.toml,
+
+115
+00:06:04.080 --> 00:06:07.950
+and cargo new writes the newest, 2024.
+
+116
+00:06:07.880 --> 00:06:11.230
+If the key is missing, Rust uses 2015,
+
+117
+00:06:11.120 --> 00:06:12.870
+for backward compatibility.
+
+118
+00:06:13.000 --> 00:06:17.550
+Cargo still builds it, but warns: the edition is unspecified,
+
+119
+00:06:17.480 --> 00:06:22.110
+so it's defaulting to 2015, while the latest is 2024.
+
+120
+00:06:24.000 --> 00:06:26.310
+Why would a new edition break anything?
+
+121
+00:06:26.720 --> 00:06:28.430
+Because of keywords.
+
+122
+00:06:28.560 --> 00:06:32.070
+A keyword is a word the language keeps for itself:
+
+123
+00:06:32.000 --> 00:06:37.110
+fn, let, match, async, about fifty in all.
+
+124
+00:06:37.440 --> 00:06:39.510
+None of them can be an identifier,
+
+125
+00:06:39.440 --> 00:06:41.270
+that is, the name of a function,
+
+126
+00:06:41.200 --> 00:06:44.230
+a variable, a field, a type, a module,
+
+127
+00:06:44.160 --> 00:06:45.150
+and so on.
+
+128
+00:06:45.280 --> 00:06:48.310
+Some are reserved for the future and mean nothing yet,
+
+129
+00:06:48.240 --> 00:06:50.350
+like try and gen.
+
+130
+00:06:50.480 --> 00:06:53.830
+Name a function match, and the compiler stops:
+
+131
+00:06:53.960 --> 00:06:56.710
+expected identifier, found keyword.
+
+132
+00:06:57.200 --> 00:07:00.110
+If you really need that name, there's a way.
+
+133
+00:07:00.240 --> 00:07:03.510
+Put r and a hash sign in front of it:
+
+134
+00:07:03.520 --> 00:07:04.950
+r#match.
+
+135
+00:07:05.280 --> 00:07:06.950
+That's a raw identifier.
+
+136
+00:07:07.120 --> 00:07:09.670
+It tells the compiler: this is a name,
+
+137
+00:07:09.600 --> 00:07:10.710
+not the keyword.
+
+138
+00:07:11.040 --> 00:07:13.190
+You write it where the function is defined,
+
+139
+00:07:13.160 --> 00:07:14.550
+and wherever it's called.
+
+140
+00:07:14.800 --> 00:07:17.510
+It also helps when your code has to work with code from
+
+141
+00:07:17.400 --> 00:07:20.310
+a language where those words aren't keywords.
+
+142
+00:07:22.200 --> 00:07:24.110
+Back to the program from the start.
+
+143
+00:07:24.520 --> 00:07:30.030
+Its Cargo.toml says 2015, and it names a function async,
+
+144
+00:07:29.920 --> 00:07:31.470
+and a variable too.
+
+145
+00:07:31.640 --> 00:07:34.830
+In 2015, async wasn't a keyword.
+
+146
+00:07:34.920 --> 00:07:37.110
+You build it with today's compiler.
+
+147
+00:07:37.240 --> 00:07:38.350
+Does it compile?
+
+148
+00:07:42.236 --> 00:07:44.946
+Yes, and it prints 42.
+
+149
+00:07:44.876 --> 00:07:47.026
+Editions are opt-in.
+
+150
+00:07:46.956 --> 00:07:49.586
+As long as a crate says 2015,
+
+151
+00:07:49.516 --> 00:07:52.786
+the compiler reads it as 2015 code,
+
+152
+00:07:52.796 --> 00:07:56.266
+though async has been a keyword since 2018.
+
+153
+00:07:56.156 --> 00:07:58.866
+Upgrading the compiler doesn't break it.
+
+154
+00:07:59.367 --> 00:08:01.757
+Now change the key to 2018.
+
+155
+00:08:02.167 --> 00:08:03.317
+Three errors.
+
+156
+00:08:03.367 --> 00:08:06.877
+Expected identifier, found keyword async.
+
+157
+00:08:07.127 --> 00:08:09.677
+And the compiler suggests the way out:
+
+158
+00:08:09.607 --> 00:08:12.397
+escape it, as r#async.
+
+159
+00:08:12.807 --> 00:08:15.437
+A new edition can contain changes like this,
+
+160
+00:08:15.367 --> 00:08:17.437
+which break code that used to work.
+
+161
+00:08:17.527 --> 00:08:20.077
+That's exactly why you have to ask for one.
+
+162
+00:08:20.567 --> 00:08:22.717
+You don't have to do it by hand.
+
+163
+00:08:22.647 --> 00:08:25.197
+While the crate is still on 2015,
+
+164
+00:08:25.167 --> 00:08:28.157
+run cargo fix with --edition.
+
+165
+00:08:28.247 --> 00:08:30.957
+It makes the code ready for the next edition:
+
+166
+00:08:30.927 --> 00:08:34.957
+four fixes, every async turned into r#async.
+
+167
+00:08:35.047 --> 00:08:38.477
+The edition key it leaves alone; you change that yourself.
+
+168
+00:08:38.567 --> 00:08:42.157
+Then it builds on 2018, and prints 42.
+
+169
+00:08:42.087 --> 00:08:44.317
+It moves one edition at a time:
+
+170
+00:08:44.247 --> 00:08:48.877
+run it again, and it prepares the step from 2018 to 2021,
+
+171
+00:08:48.807 --> 00:08:50.797
+and then to 2024.
+
+172
+00:08:52.700 --> 00:08:57.610
+Each Rust compiler supports every edition that existed before it was released.
+
+173
+00:08:57.740 --> 00:09:02.290
+An edition only changes how the compiler first reads a crate's code;
+
+174
+00:09:02.300 --> 00:09:05.090
+after that, it's the same language inside.
+
+175
+00:09:05.260 --> 00:09:09.170
+That's why one compiler can link crates of different editions into one
+
+176
+00:09:09.100 --> 00:09:10.210
+program.
+
+177
+00:09:10.140 --> 00:09:14.610
+A 2024 program can use a library written for 2015,
+
+178
+00:09:14.540 --> 00:09:18.610
+and a 2015 program can use one written for 2024.
+
+179
+00:09:19.100 --> 00:09:20.770
+Here's one to think about.
+
+180
+00:09:20.940 --> 00:09:25.490
+A library written for 2015 has a function named try.
+
+181
+00:09:25.660 --> 00:09:29.010
+In 2015, try wasn't a keyword.
+
+182
+00:09:29.180 --> 00:09:33.490
+Your crate is on 2024, where try is reserved.
+
+183
+00:09:33.420 --> 00:09:37.370
+You call oldlib::try, with 3.
+
+184
+00:09:37.500 --> 00:09:38.850
+Does it compile?
+
+185
+00:09:42.741 --> 00:09:43.851
+No.
+
+186
+00:09:43.781 --> 00:09:46.864
+Your code is read as 2024 code,
+
+187
+00:09:46.768 --> 00:09:49.958
+and there, try is a reserved word.
+
+188
+00:09:49.834 --> 00:09:53.984
+The library is fine; it's your call that can't be read.
+
+189
+00:09:53.968 --> 00:09:58.571
+Write r#try, and it prints: tried 3 times.
+
+190
+00:09:59.067 --> 00:10:01.457
+This isn't only a made-up case.
+
+191
+00:10:01.547 --> 00:10:06.017
+The rand crate, for random numbers, has a method named gen in
+
+192
+00:10:05.947 --> 00:10:09.697
+its version 0.8, written on the 2018 edition.
+
+193
+00:10:10.027 --> 00:10:12.737
+The 2024 edition reserved gen.
+
+194
+00:10:13.067 --> 00:10:17.537
+So in a 2024 crate, calling gen doesn't compile,
+
+195
+00:10:17.467 --> 00:10:19.537
+and r#gen does.
+
+196
+00:10:19.707 --> 00:10:24.897
+In version 0.9, rand still keeps a method spelled r#gen,
+
+197
+00:10:24.827 --> 00:10:27.617
+but marks it deprecated, with the reason:
+
+198
+00:10:27.547 --> 00:10:31.777
+renamed to random, to avoid conflict with the new gen keyword in
+
+199
+00:10:31.707 --> 00:10:33.377
+Rust 2024.
+
+200
+00:10:33.867 --> 00:10:36.577
+Most new features arrive in every edition,
+
+201
+00:10:36.547 --> 00:10:39.417
+with every release, whichever edition you're on.
+
+202
+00:10:39.547 --> 00:10:42.497
+Only some, mainly the ones that add keywords,
+
+203
+00:10:42.427 --> 00:10:45.857
+need you to switch, and you switch when you choose.
+
+204
+00:10:46.027 --> 00:10:51.617
+Meanwhile, cargo fmt keeps the layout, cargo fix applies the clear fixes,
+
+205
+00:10:51.547 --> 00:10:54.177
+Clippy catches what the compiler lets through,
+
+206
+00:10:54.107 --> 00:10:57.297
+and rust-analyzer brings all of it into your editor.
+
+207
+00:10:57.467 --> 00:10:59.457
+Old code keeps building.
+
+208
+00:10:59.387 --> 00:11:01.617
+New code gets the new words.
+

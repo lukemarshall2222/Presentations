@@ -1,0 +1,874 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.350
+You type an address into a browser,
+
+2
+00:00:02.240 --> 00:00:03.750
+and a page appears.
+
+3
+00:00:03.880 --> 00:00:07.710
+Between those two moments, a few lines of plain text travel to
+
+4
+00:00:07.640 --> 00:00:10.270
+a program, and a few lines travel back.
+
+5
+00:00:10.680 --> 00:00:13.030
+That program is a web server.
+
+6
+00:00:13.160 --> 00:00:16.190
+Let's write one, in about forty lines of Rust,
+
+7
+00:00:16.120 --> 00:00:18.270
+with nothing but the standard library.
+
+8
+00:00:18.440 --> 00:00:20.990
+Real projects use ready-made crates for this.
+
+9
+00:00:21.320 --> 00:00:24.030
+Here the point is to see every byte,
+
+10
+00:00:23.960 --> 00:00:26.830
+and then to find out why a server that does one thing
+
+11
+00:00:26.720 --> 00:00:28.830
+at a time isn't good enough.
+
+12
+00:00:29.333 --> 00:00:32.043
+This is One Request at a Time:
+
+13
+00:00:31.933 --> 00:00:34.363
+a web server, from the bytes up.
+
+14
+00:00:36.267 --> 00:00:38.497
+Two protocols are involved.
+
+15
+00:00:38.427 --> 00:00:41.937
+A protocol is an agreed format for a conversation,
+
+16
+00:00:41.867 --> 00:00:44.337
+and both of these have the same shape:
+
+17
+00:00:44.267 --> 00:00:48.457
+a client sends a request, and a server sends back a response.
+
+18
+00:00:48.747 --> 00:00:50.817
+TCP is the lower one.
+
+19
+00:00:50.907 --> 00:00:53.697
+It gets bytes from one computer to another,
+
+20
+00:00:53.627 --> 00:00:56.977
+all of them, in order, and it doesn't care what they mean.
+
+21
+00:00:57.547 --> 00:00:59.617
+HTTP sits on top.
+
+22
+00:00:59.947 --> 00:01:02.817
+It says what a request and a response look like.
+
+23
+00:01:03.307 --> 00:01:07.217
+HTTP almost always travels over TCP,
+
+24
+00:01:07.147 --> 00:01:10.257
+and we'll handle the raw bytes of both ourselves.
+
+25
+00:01:10.767 --> 00:01:17.317
+Our server will listen at 127.0.0.1:7878.
+
+26
+00:01:17.807 --> 00:01:21.397
+The first part is an IP address that always means this
+
+27
+00:01:21.327 --> 00:01:23.637
+computer, whichever computer you're on.
+
+28
+00:01:24.127 --> 00:01:26.677
+The number after the colon is a port:
+
+29
+00:01:26.607 --> 00:01:29.637
+one of many numbered doors into the same machine.
+
+30
+00:01:29.807 --> 00:01:31.957
+Web servers don't normally use this one,
+
+31
+00:01:31.887 --> 00:01:34.037
+so it won't clash with anything you have running.
+
+32
+00:01:34.367 --> 00:01:38.917
+And on a phone keypad, 7878 spells rust.
+
+33
+00:01:40.833 --> 00:01:44.703
+Make a new project called hello, and start with this.
+
+34
+00:01:44.913 --> 00:01:48.783
+TcpListener::bind sets up a listener at that address.
+
+35
+00:01:48.913 --> 00:01:52.103
+Taking a port to listen on is called binding to it.
+
+36
+00:01:52.433 --> 00:01:55.223
+It returns a Result, because it can fail,
+
+37
+00:01:55.153 --> 00:01:58.423
+and for now we unwrap it, so the program stops if it
+
+38
+00:01:58.353 --> 00:01:59.143
+does.
+
+39
+00:01:59.313 --> 00:02:02.903
+Then incoming gives us the connections as they arrive,
+
+40
+00:02:02.833 --> 00:02:04.383
+one stream at a time.
+
+41
+00:02:04.513 --> 00:02:08.983
+A stream is an open connection between one client and our server.
+
+42
+00:02:08.913 --> 00:02:11.543
+And a connection is the whole exchange:
+
+43
+00:02:11.433 --> 00:02:15.783
+the client connects, the server answers, and the connection is closed.
+
+44
+00:02:16.300 --> 00:02:20.690
+Each stream is unwrapped as well, because what incoming really gives us
+
+45
+00:02:20.620 --> 00:02:24.530
+are connection attempts, and an attempt can fail.
+
+46
+00:02:24.700 --> 00:02:28.290
+For one thing, the operating system limits how many connections can be
+
+47
+00:02:28.220 --> 00:02:29.530
+open at once.
+
+48
+00:02:29.660 --> 00:02:31.490
+Run it, and connect.
+
+49
+00:02:31.740 --> 00:02:35.730
+We'll use curl, a command line tool that makes one request and
+
+50
+00:02:35.740 --> 00:02:37.490
+prints exactly what comes back.
+
+51
+00:02:37.900 --> 00:02:40.690
+The server prints: connection established.
+
+52
+00:02:41.020 --> 00:02:44.610
+Curl gets nothing, and reports that the connection was reset.
+
+53
+00:02:44.940 --> 00:02:47.970
+We sent no answer, and the stream was dropped at the end
+
+54
+00:02:47.860 --> 00:02:49.490
+of the loop, which closed it.
+
+55
+00:02:49.900 --> 00:02:53.170
+A browser may show that message several times over:
+
+56
+00:02:53.100 --> 00:02:55.810
+it asks for a small icon for its tab,
+
+57
+00:02:55.740 --> 00:03:00.130
+it opens spare connections early, and it retries when nothing comes back.
+
+58
+00:03:00.633 --> 00:03:04.623
+Suppose the server is running, and in another terminal you start a
+
+59
+00:03:04.633 --> 00:03:05.743
+second copy.
+
+60
+00:03:05.913 --> 00:03:08.463
+Both want port 7878.
+
+61
+00:03:08.873 --> 00:03:10.543
+What happens to the second one?
+
+62
+00:03:14.426 --> 00:03:16.176
+It stops at once.
+
+63
+00:03:16.266 --> 00:03:19.776
+Binding fails: address already in use.
+
+64
+00:03:19.706 --> 00:03:23.016
+And the unwrap turns that error into a panic.
+
+65
+00:03:22.906 --> 00:03:26.256
+Only one program can listen on a port.
+
+66
+00:03:26.186 --> 00:03:30.176
+So as you work, stop the server with Ctrl-C before you
+
+67
+00:03:30.106 --> 00:03:31.616
+start the new version.
+
+68
+00:03:33.500 --> 00:03:35.690
+Now let's see what the client sends.
+
+69
+00:03:35.820 --> 00:03:38.290
+Each stream goes to a new function,
+
+70
+00:03:38.220 --> 00:03:39.490
+handle_connection.
+
+71
+00:03:39.820 --> 00:03:42.930
+It wraps a reference to the stream in a BufReader,
+
+72
+00:03:42.820 --> 00:03:46.050
+a buffered reader: it reads in large chunks,
+
+73
+00:03:45.980 --> 00:03:48.090
+and hands them out in small pieces.
+
+74
+00:03:48.220 --> 00:03:52.130
+Its lines method splits the bytes at each newline and gives back
+
+75
+00:03:52.060 --> 00:03:55.410
+every line as a Result, because the bytes might not be valid
+
+76
+00:03:55.340 --> 00:03:57.490
+text, or the reading might fail.
+
+77
+00:03:57.820 --> 00:03:59.610
+We unwrap each one.
+
+78
+00:03:59.740 --> 00:04:02.050
+A request ends with an empty line,
+
+79
+00:04:01.980 --> 00:04:04.210
+so we take lines until we reach one,
+
+80
+00:04:04.140 --> 00:04:05.970
+and collect them into a vector.
+
+81
+00:04:06.060 --> 00:04:08.850
+Then print it with the pretty debug format.
+
+82
+00:04:09.367 --> 00:04:11.597
+Run it, and request the page again.
+
+83
+00:04:12.087 --> 00:04:14.357
+Curl's request is four lines.
+
+84
+00:04:14.407 --> 00:04:20.157
+The first says what it wants: GET / HTTP/1.1.
+
+85
+00:04:20.087 --> 00:04:23.277
+The rest are headers: which host it's talking to,
+
+86
+00:04:23.247 --> 00:04:27.157
+which program is asking, and what kinds of answer it accepts.
+
+87
+00:04:27.367 --> 00:04:29.757
+A browser sends a good deal more.
+
+88
+00:04:29.687 --> 00:04:33.837
+Here's a desktop browser's request, replayed to the same server.
+
+89
+00:04:33.807 --> 00:04:37.037
+Ask for a different path, like /test,
+
+90
+00:04:36.967 --> 00:04:39.197
+and only the first line changes.
+
+91
+00:04:39.700 --> 00:04:42.970
+HTTP is text, with a fixed shape.
+
+92
+00:04:43.300 --> 00:04:45.610
+The first line is the request line:
+
+93
+00:04:45.540 --> 00:04:48.170
+a method, the path being asked for,
+
+94
+00:04:48.100 --> 00:04:49.850
+and the version of HTTP.
+
+95
+00:04:50.580 --> 00:04:53.490
+GET means the client is asking for something.
+
+96
+00:04:53.620 --> 00:04:57.210
+The path is what HTTP calls a URI,
+
+97
+00:04:57.140 --> 00:04:59.930
+which for us is the same idea as a URL.
+
+98
+00:05:00.500 --> 00:05:03.850
+Each line ends with a carriage return and a line feed,
+
+99
+00:05:03.780 --> 00:05:07.610
+two characters, written backslash r, backslash n.
+
+100
+00:05:08.020 --> 00:05:12.170
+The names come from typewriters: the carriage goes back to the margin,
+
+101
+00:05:12.060 --> 00:05:14.010
+and the paper moves up a line.
+
+102
+00:05:14.260 --> 00:05:16.650
+After the request line come the headers,
+
+103
+00:05:16.580 --> 00:05:19.330
+then an empty line, and then a body.
+
+104
+00:05:19.460 --> 00:05:21.770
+A GET request has no body.
+
+105
+00:05:23.667 --> 00:05:26.057
+A response has the same shape.
+
+106
+00:05:25.987 --> 00:05:29.817
+First a status line: the version, a status code,
+
+107
+00:05:29.747 --> 00:05:31.417
+and a short reason phrase.
+
+108
+00:05:31.747 --> 00:05:34.617
+Then headers, an empty line, and the body.
+
+109
+00:05:35.107 --> 00:05:37.617
+Two hundred is the code for success.
+
+110
+00:05:37.747 --> 00:05:42.537
+So the smallest successful answer is: HTTP/1.1,
+
+111
+00:05:42.427 --> 00:05:45.577
+two hundred, OK, and two line endings.
+
+112
+00:05:45.907 --> 00:05:47.297
+Nineteen bytes.
+
+113
+00:05:47.427 --> 00:05:50.937
+We send it with write_all, which takes a slice of bytes,
+
+114
+00:05:50.867 --> 00:05:53.257
+and as_bytes turns the string into one.
+
+115
+00:05:53.667 --> 00:05:56.577
+Writing can fail too, so we unwrap.
+
+116
+00:05:56.707 --> 00:05:59.417
+Load the page now, and instead of an error,
+
+117
+00:05:59.307 --> 00:06:00.937
+you get a blank page.
+
+118
+00:06:01.433 --> 00:06:02.703
+Let's send a page.
+
+119
+00:06:02.793 --> 00:06:07.343
+Put a file, hello.html, in the project's folder,
+
+120
+00:06:07.353 --> 00:06:09.663
+beside src, not inside it.
+
+121
+00:06:09.993 --> 00:06:12.223
+It's a small HTML document,
+
+122
+00:06:12.153 --> 00:06:14.063
+with a heading and a line of text.
+
+123
+00:06:14.393 --> 00:06:16.383
+The server reads it into a string,
+
+124
+00:06:16.313 --> 00:06:17.743
+and puts that in the body.
+
+125
+00:06:18.073 --> 00:06:22.383
+It also adds one header, Content-Length: the size of the body in
+
+126
+00:06:22.313 --> 00:06:25.183
+bytes, which tells the client how much to read.
+
+127
+00:06:25.593 --> 00:06:27.623
+Run it, and there's your page.
+
+128
+00:06:27.753 --> 00:06:30.623
+Curl shows all of it: the status line,
+
+129
+00:06:30.553 --> 00:06:34.143
+the length, one hundred and seventy-six, an empty line,
+
+130
+00:06:34.073 --> 00:06:35.183
+and the file.
+
+131
+00:06:35.700 --> 00:06:38.650
+Now ask this server for a different path:
+
+132
+00:06:38.700 --> 00:06:40.250
+/something-else.
+
+133
+00:06:40.340 --> 00:06:41.450
+What comes back?
+
+134
+00:06:45.339 --> 00:06:46.929
+The same page.
+
+135
+00:06:46.859 --> 00:06:49.289
+The server never looks at the request.
+
+136
+00:06:49.179 --> 00:06:54.009
+It reads it, and then sends hello.html to everyone.
+
+137
+00:06:53.899 --> 00:06:58.129
+Even the compiler noticed: it warns that the request we collected is
+
+138
+00:06:58.059 --> 00:06:59.449
+never used.
+
+139
+00:06:59.339 --> 00:07:02.689
+A real server should answer that path with an error.
+
+140
+00:07:04.600 --> 00:07:06.670
+So let's look at the request.
+
+141
+00:07:06.760 --> 00:07:10.670
+We only need its first line, so instead of collecting them all,
+
+142
+00:07:10.640 --> 00:07:12.590
+take the next line from the iterator.
+
+143
+00:07:13.000 --> 00:07:16.030
+That needs two unwraps: one for the Option,
+
+144
+00:07:16.040 --> 00:07:18.190
+because there might be no line at all,
+
+145
+00:07:18.120 --> 00:07:19.950
+and one for the Result inside it.
+
+146
+00:07:20.280 --> 00:07:24.910
+If the line is exactly GET / HTTP/1.1,
+
+147
+00:07:24.880 --> 00:07:25.950
+send the page.
+
+148
+00:07:26.040 --> 00:07:28.350
+Otherwise, for now, do nothing.
+
+149
+00:07:28.680 --> 00:07:30.910
+Ask for something else, and curl says:
+
+150
+00:07:31.240 --> 00:07:33.070
+empty reply from server.
+
+151
+00:07:33.567 --> 00:07:37.157
+For any other request, send status 404,
+
+152
+00:07:37.087 --> 00:07:40.517
+NOT FOUND, which means there's nothing at that path.
+
+153
+00:07:40.607 --> 00:07:44.277
+And send a body too, so the browser has something to show:
+
+154
+00:07:44.207 --> 00:07:47.637
+a second file, 404.html,
+
+155
+00:07:47.567 --> 00:07:49.077
+which says: Oops!
+
+156
+00:07:49.087 --> 00:07:51.477
+Sorry, I don't know what you're asking for.
+
+157
+00:07:51.647 --> 00:07:54.117
+Now /foo gets the error page,
+
+158
+00:07:54.047 --> 00:07:56.197
+and slash still gets hello.
+
+159
+00:07:56.700 --> 00:07:59.330
+One small trap hides in that code.
+
+160
+00:07:59.820 --> 00:08:03.330
+The response is one string, split over three lines,
+
+161
+00:08:03.260 --> 00:08:06.210
+and each line but the last ends in a backslash.
+
+162
+00:08:06.700 --> 00:08:09.890
+In a Rust string, a backslash at the end of a line
+
+163
+00:08:09.900 --> 00:08:13.090
+means: skip the line break, and the spaces after it.
+
+164
+00:08:13.500 --> 00:08:17.090
+Leave one out, and the line break and thirteen spaces go into
+
+165
+00:08:17.020 --> 00:08:19.450
+the response, in front of the page.
+
+166
+00:08:19.580 --> 00:08:22.650
+But Content-Length still counts only the file.
+
+167
+00:08:22.780 --> 00:08:26.450
+So the client reads two hundred and six bytes and stops,
+
+168
+00:08:26.340 --> 00:08:29.690
+and the page's last fourteen characters never arrive.
+
+169
+00:08:29.820 --> 00:08:32.530
+Curl's copy ends in the middle of a tag.
+
+170
+00:08:33.033 --> 00:08:35.023
+The two branches repeat each other.
+
+171
+00:08:35.273 --> 00:08:37.743
+Each reads a file and writes a response.
+
+172
+00:08:38.073 --> 00:08:41.983
+Only two things differ: the status line and the file name.
+
+173
+00:08:42.393 --> 00:08:45.743
+So let the if and the else give back just those two,
+
+174
+00:08:45.673 --> 00:08:48.783
+as a tuple, and take the tuple apart with a pattern in
+
+175
+00:08:48.673 --> 00:08:49.263
+the let.
+
+176
+00:08:49.593 --> 00:08:52.063
+The reading and the writing then happen once,
+
+177
+00:08:52.113 --> 00:08:52.543
+below.
+
+178
+00:08:52.793 --> 00:08:56.303
+There's one place to change, and the difference between the cases is
+
+179
+00:08:56.233 --> 00:08:57.423
+plain to see.
+
+180
+00:08:57.593 --> 00:09:00.703
+And that's the whole server: about forty lines.
+
+181
+00:09:00.793 --> 00:09:04.943
+It answers slash with a page, and everything else with 404.
+
+182
+00:09:06.833 --> 00:09:10.103
+Now let's see what this server does with a slow request.
+
+183
+00:09:10.193 --> 00:09:14.823
+Add a third case, /sleep, which waits five seconds before it
+
+184
+00:09:14.713 --> 00:09:17.903
+sends the page, as if it had real work to do.
+
+185
+00:09:18.033 --> 00:09:22.223
+With three cases, a match is tidier than if and else.
+
+186
+00:09:22.433 --> 00:09:25.943
+One detail: the match is on a string slice of the request
+
+187
+00:09:25.873 --> 00:09:30.423
+line: &request_line[..].
+
+188
+00:09:30.593 --> 00:09:33.863
+The patterns are string literals, which are slices,
+
+189
+00:09:33.793 --> 00:09:36.023
+and match won't borrow the String for you,
+
+190
+00:09:35.913 --> 00:09:37.703
+the way double equals does.
+
+191
+00:09:37.873 --> 00:09:39.943
+Leave that out, and the compiler says:
+
+192
+00:09:40.193 --> 00:09:44.023
+expected String, found &str.
+
+193
+00:09:44.533 --> 00:09:45.563
+Start the server.
+
+194
+00:09:45.493 --> 00:09:48.843
+Request /sleep, and straight after it,
+
+195
+00:09:48.933 --> 00:09:50.243
+request slash.
+
+196
+00:09:50.373 --> 00:09:52.603
+Slash is the quickest page there is,
+
+197
+00:09:52.493 --> 00:09:54.283
+and it takes five seconds.
+
+198
+00:09:54.373 --> 00:09:58.523
+The server has one thread, and its loop finishes one connection completely
+
+199
+00:09:58.453 --> 00:10:00.683
+before it even accepts the next.
+
+200
+00:10:00.653 --> 00:10:04.603
+So slash sat waiting behind the slow one the whole time.
+
+201
+00:10:04.533 --> 00:10:07.563
+If requests keep coming, and some of them are slow,
+
+202
+00:10:07.493 --> 00:10:08.763
+everyone waits.
+
+203
+00:10:09.267 --> 00:10:13.737
+Three people request /sleep, a fraction of a second apart.
+
+204
+00:10:14.307 --> 00:10:17.097
+How long does the third one wait for its page?
+
+205
+00:10:20.970 --> 00:10:22.720
+Fifteen seconds.
+
+206
+00:10:22.650 --> 00:10:25.280
+Five for the first, ten for the second,
+
+207
+00:10:25.210 --> 00:10:27.520
+and fifteen for the third.
+
+208
+00:10:27.490 --> 00:10:29.920
+Each one waits for everyone ahead of it,
+
+209
+00:10:29.850 --> 00:10:32.560
+because there's only one thread doing the work.
+
+210
+00:10:34.467 --> 00:10:38.337
+So that's a web server, written from the bytes up.
+
+211
+00:10:38.467 --> 00:10:42.297
+It listens on a port, reads the first line of each request,
+
+212
+00:10:42.227 --> 00:10:45.817
+chooses a status and a file, and writes back a response that
+
+213
+00:10:45.747 --> 00:10:47.017
+says how long it is.
+
+214
+00:10:47.347 --> 00:10:50.217
+And it does all of that one request at a time.
+
+215
+00:10:50.627 --> 00:10:54.177
+Fixing that means working on several requests at once.
+
+216
+00:10:54.307 --> 00:10:56.217
+Async code is one way.
+
+217
+00:10:56.307 --> 00:10:59.017
+The other common way is a pool of threads,
+
+218
+00:10:58.987 --> 00:11:01.897
+each taking the next request as soon as it's free.
+

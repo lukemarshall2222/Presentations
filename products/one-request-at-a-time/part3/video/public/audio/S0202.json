@@ -1,0 +1,475 @@
+{
+ "id": "S0202",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "68a02e92748fa9b5",
+ "duration": 29.28,
+ "cues": {
+  "why": 0,
+  "temps": 4.88,
+  "eol": 7.2,
+  "block": 9.04,
+  "alive": 11.56,
+  "whole": 14.64,
+  "cant": 17.56,
+  "both": 20.2,
+  "when": 23.24,
+  "where": 27.68
+ },
+ "gaps": [],
+ "text": "Why? In while let, and in if let and match as well, temporaries in the condition aren't dropped at the end of the line. They live until the end of the block. So the guard is still alive while the job runs, and the lock is held for the whole five seconds. The other three workers can't even get to the queue. The compiler accepts both versions. What differs is only when the lock is let go, and since the guard decides that, it's worth knowing where each guard ends.",
+ "script": "Why? In while let, and in if let and match as well, temporaries in the condition aren't dropped at the end of the line. They live until the end of the block. So the guard is still alive while the job runs, and the lock is held for the whole five seconds. The other three workers can't even get to the queue. The compiler accepts both versions. What differs is only when the lock is let go, and since the guard decides that, it's worth knowing where each guard ends.",
+ "words": [
+  {
+   "w": "Why?",
+   "s": 0,
+   "e": 0.72
+  },
+  {
+   "w": "In",
+   "s": 0.96,
+   "e": 1.2
+  },
+  {
+   "w": "while",
+   "s": 1.28,
+   "e": 1.52
+  },
+  {
+   "w": "let,",
+   "s": 1.6,
+   "e": 2.32
+  },
+  {
+   "w": "and",
+   "s": 2.44,
+   "e": 2.56
+  },
+  {
+   "w": "in",
+   "s": 2.72,
+   "e": 2.96
+  },
+  {
+   "w": "if",
+   "s": 3.12,
+   "e": 3.28
+  },
+  {
+   "w": "let",
+   "s": 3.36,
+   "e": 3.52
+  },
+  {
+   "w": "and",
+   "s": 3.6,
+   "e": 3.68
+  },
+  {
+   "w": "match",
+   "s": 3.8,
+   "e": 3.92
+  },
+  {
+   "w": "as",
+   "s": 4,
+   "e": 4.08
+  },
+  {
+   "w": "well,",
+   "s": 4.16,
+   "e": 4.8
+  },
+  {
+   "w": "temporaries",
+   "s": 4.88,
+   "e": 5.52
+  },
+  {
+   "w": "in",
+   "s": 5.6,
+   "e": 5.64
+  },
+  {
+   "w": "the",
+   "s": 5.68,
+   "e": 5.76
+  },
+  {
+   "w": "condition",
+   "s": 6.04,
+   "e": 6.32
+  },
+  {
+   "w": "aren't",
+   "s": 6.4,
+   "e": 6.72
+  },
+  {
+   "w": "dropped",
+   "s": 6.8,
+   "e": 7.04
+  },
+  {
+   "w": "at",
+   "s": 7.08,
+   "e": 7.12
+  },
+  {
+   "w": "the",
+   "s": 7.2,
+   "e": 7.28
+  },
+  {
+   "w": "end",
+   "s": 7.36,
+   "e": 7.44
+  },
+  {
+   "w": "of",
+   "s": 7.48,
+   "e": 7.52
+  },
+  {
+   "w": "the",
+   "s": 7.6,
+   "e": 7.68
+  },
+  {
+   "w": "line.",
+   "s": 7.88,
+   "e": 8.48
+  },
+  {
+   "w": "They",
+   "s": 8.6,
+   "e": 8.72
+  },
+  {
+   "w": "live",
+   "s": 8.84,
+   "e": 8.96
+  },
+  {
+   "w": "until",
+   "s": 9.04,
+   "e": 9.28
+  },
+  {
+   "w": "the",
+   "s": 9.36,
+   "e": 9.44
+  },
+  {
+   "w": "end",
+   "s": 9.52,
+   "e": 9.6
+  },
+  {
+   "w": "of",
+   "s": 9.64,
+   "e": 9.68
+  },
+  {
+   "w": "the",
+   "s": 9.72,
+   "e": 9.76
+  },
+  {
+   "w": "block.",
+   "s": 9.84,
+   "e": 10.72
+  },
+  {
+   "w": "So",
+   "s": 10.8,
+   "e": 10.88
+  },
+  {
+   "w": "the",
+   "s": 10.92,
+   "e": 10.96
+  },
+  {
+   "w": "guard",
+   "s": 11.04,
+   "e": 11.28
+  },
+  {
+   "w": "is",
+   "s": 11.36,
+   "e": 11.44
+  },
+  {
+   "w": "still",
+   "s": 11.56,
+   "e": 11.68
+  },
+  {
+   "w": "alive",
+   "s": 11.92,
+   "e": 12.16
+  },
+  {
+   "w": "while",
+   "s": 12.24,
+   "e": 12.32
+  },
+  {
+   "w": "the",
+   "s": 12.4,
+   "e": 12.48
+  },
+  {
+   "w": "job",
+   "s": 12.56,
+   "e": 12.8
+  },
+  {
+   "w": "runs,",
+   "s": 12.88,
+   "e": 13.493
+  },
+  {
+   "w": "and",
+   "s": 13.547,
+   "e": 13.6
+  },
+  {
+   "w": "the",
+   "s": 13.64,
+   "e": 13.68
+  },
+  {
+   "w": "lock",
+   "s": 13.76,
+   "e": 13.92
+  },
+  {
+   "w": "is",
+   "s": 14,
+   "e": 14.08
+  },
+  {
+   "w": "held",
+   "s": 14.16,
+   "e": 14.4
+  },
+  {
+   "w": "for",
+   "s": 14.48,
+   "e": 14.56
+  },
+  {
+   "w": "the",
+   "s": 14.64,
+   "e": 14.72
+  },
+  {
+   "w": "whole",
+   "s": 14.88,
+   "e": 15.04
+  },
+  {
+   "w": "five",
+   "s": 15.12,
+   "e": 15.36
+  },
+  {
+   "w": "seconds.",
+   "s": 15.44,
+   "e": 16.48
+  },
+  {
+   "w": "The",
+   "s": 16.56,
+   "e": 16.64
+  },
+  {
+   "w": "other",
+   "s": 16.72,
+   "e": 16.8
+  },
+  {
+   "w": "three",
+   "s": 16.88,
+   "e": 17.04
+  },
+  {
+   "w": "workers",
+   "s": 17.12,
+   "e": 17.52
+  },
+  {
+   "w": "can't",
+   "s": 17.56,
+   "e": 17.68
+  },
+  {
+   "w": "even",
+   "s": 17.76,
+   "e": 18
+  },
+  {
+   "w": "get",
+   "s": 18.08,
+   "e": 18.16
+  },
+  {
+   "w": "to",
+   "s": 18.24,
+   "e": 18.32
+  },
+  {
+   "w": "the",
+   "s": 18.36,
+   "e": 18.4
+  },
+  {
+   "w": "queue.",
+   "s": 18.48,
+   "e": 19.36
+  },
+  {
+   "w": "The",
+   "s": 19.4,
+   "e": 19.44
+  },
+  {
+   "w": "compiler",
+   "s": 19.52,
+   "e": 20
+  },
+  {
+   "w": "accepts",
+   "s": 20.2,
+   "e": 20.56
+  },
+  {
+   "w": "both",
+   "s": 20.68,
+   "e": 20.8
+  },
+  {
+   "w": "versions.",
+   "s": 21.32,
+   "e": 21.92
+  },
+  {
+   "w": "What",
+   "s": 22,
+   "e": 22.08
+  },
+  {
+   "w": "differs",
+   "s": 22.16,
+   "e": 22.56
+  },
+  {
+   "w": "is",
+   "s": 22.64,
+   "e": 22.72
+  },
+  {
+   "w": "only",
+   "s": 22.8,
+   "e": 23.12
+  },
+  {
+   "w": "when",
+   "s": 23.24,
+   "e": 23.36
+  },
+  {
+   "w": "the",
+   "s": 23.44,
+   "e": 23.48
+  },
+  {
+   "w": "lock",
+   "s": 23.52,
+   "e": 23.68
+  },
+  {
+   "w": "is",
+   "s": 23.76,
+   "e": 23.84
+  },
+  {
+   "w": "let",
+   "s": 23.92,
+   "e": 24.08
+  },
+  {
+   "w": "go,",
+   "s": 24.16,
+   "e": 24.8
+  },
+  {
+   "w": "and",
+   "s": 24.88,
+   "e": 24.96
+  },
+  {
+   "w": "since",
+   "s": 25.08,
+   "e": 25.2
+  },
+  {
+   "w": "the",
+   "s": 25.28,
+   "e": 25.36
+  },
+  {
+   "w": "guard",
+   "s": 25.48,
+   "e": 25.6
+  },
+  {
+   "w": "decides",
+   "s": 25.68,
+   "e": 26.08
+  },
+  {
+   "w": "that,",
+   "s": 26.16,
+   "e": 26.64
+  },
+  {
+   "w": "it's",
+   "s": 26.72,
+   "e": 26.88
+  },
+  {
+   "w": "worth",
+   "s": 27,
+   "e": 27.12
+  },
+  {
+   "w": "knowing",
+   "s": 27.2,
+   "e": 27.52
+  },
+  {
+   "w": "where",
+   "s": 27.68,
+   "e": 27.84
+  },
+  {
+   "w": "each",
+   "s": 27.96,
+   "e": 28.08
+  },
+  {
+   "w": "guard",
+   "s": 28.16,
+   "e": 28.48
+  },
+  {
+   "w": "ends.",
+   "s": 28.72,
+   "e": 29.28
+  }
+ ]
+}

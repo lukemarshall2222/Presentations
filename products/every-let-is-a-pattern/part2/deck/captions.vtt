@@ -1,0 +1,1058 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.950
+A point has an x and a y.
+
+2
+00:00:03.080 --> 00:00:06.590
+A message might hold a colour, which holds three numbers.
+
+3
+00:00:06.760 --> 00:00:09.230
+Values are built out of other values,
+
+4
+00:00:09.160 --> 00:00:12.270
+and a lot of a program's work is getting the pieces back
+
+5
+00:00:12.200 --> 00:00:15.150
+out: using some of them, checking others,
+
+6
+00:00:15.040 --> 00:00:16.910
+and ignoring the rest.
+
+7
+00:00:16.800 --> 00:00:19.630
+Rust does all of that with patterns.
+
+8
+00:00:19.560 --> 00:00:23.390
+A pattern describes a value's shape, with names in the places you
+
+9
+00:00:23.400 --> 00:00:24.190
+want.
+
+10
+00:00:24.120 --> 00:00:27.390
+If the value has that shape, each name is bound to the
+
+11
+00:00:27.400 --> 00:00:28.830
+part in its place.
+
+12
+00:00:29.333 --> 00:00:33.563
+This is Take It Apart: destructuring, ignoring,
+
+13
+00:00:33.493 --> 00:00:35.243
+guards and bindings.
+
+14
+00:00:37.133 --> 00:00:38.483
+Start with a struct.
+
+15
+00:00:38.613 --> 00:00:42.283
+Point has two fields, x and y.
+
+16
+00:00:42.413 --> 00:00:45.283
+To take one apart, write the struct's name,
+
+17
+00:00:45.213 --> 00:00:48.883
+then, in braces, each field with a variable for it.
+
+18
+00:00:49.293 --> 00:00:53.923
+Let Point, x: a, y: b,
+
+19
+00:00:54.013 --> 00:00:55.043
+equals the point.
+
+20
+00:00:55.453 --> 00:00:58.723
+Now a holds the x field, zero,
+
+21
+00:00:58.653 --> 00:01:01.283
+and b holds the y field, seven.
+
+22
+00:01:01.693 --> 00:01:04.363
+The variables don't need the fields' names.
+
+23
+00:01:04.413 --> 00:01:06.963
+The field name says which part to take,
+
+24
+00:01:06.853 --> 00:01:09.123
+and the variable says where to put it.
+
+25
+00:01:09.633 --> 00:01:13.383
+Usually you'd call them x and y anyway,
+
+26
+00:01:13.273 --> 00:01:15.543
+and then you'd write each name twice:
+
+27
+00:01:15.473 --> 00:01:18.783
+x: x, y: y.
+
+28
+00:01:18.913 --> 00:01:22.663
+The compiler even warns you that the x: is redundant.
+
+29
+00:01:22.833 --> 00:01:24.263
+So there's a shorthand.
+
+30
+00:01:24.513 --> 00:01:27.543
+Write just the field's name, and you get a variable with that
+
+31
+00:01:27.473 --> 00:01:28.343
+same name.
+
+32
+00:01:28.673 --> 00:01:32.103
+Let Point, x, y, equals the point.
+
+33
+00:01:32.600 --> 00:01:35.470
+A struct pattern can also hold literals,
+
+34
+00:01:35.400 --> 00:01:38.270
+to test some fields while binding others.
+
+35
+00:01:38.440 --> 00:01:41.390
+This match sorts points into three kinds.
+
+36
+00:01:41.560 --> 00:01:47.230
+Point, x, y: 0: any point whose y is zero,
+
+37
+00:01:47.160 --> 00:01:49.950
+so it's on the x axis, and it binds x.
+
+38
+00:01:50.360 --> 00:01:54.750
+Point, x: 0, y: on the y axis.
+
+39
+00:01:54.840 --> 00:01:58.430
+And Point, x, y: any other point.
+
+40
+00:01:58.920 --> 00:02:01.070
+The point is zero, seven.
+
+41
+00:02:01.000 --> 00:02:03.950
+Its y isn't zero, but its x is,
+
+42
+00:02:03.880 --> 00:02:07.790
+so it takes the second arm: on the y axis at seven.
+
+43
+00:02:08.300 --> 00:02:09.330
+Here's a question.
+
+44
+00:02:09.820 --> 00:02:13.010
+The point zero, zero lies on both axes.
+
+45
+00:02:13.340 --> 00:02:14.850
+Which arm does it take?
+
+46
+00:02:18.723 --> 00:02:22.233
+The first: on the x axis at zero.
+
+47
+00:02:22.163 --> 00:02:24.446
+A match tries its arms in order,
+
+48
+00:02:24.350 --> 00:02:26.913
+and stops at the first one that fits.
+
+49
+00:02:26.803 --> 00:02:30.153
+Swap the first two arms, and the same point would say y
+
+50
+00:02:30.083 --> 00:02:31.673
+axis instead.
+
+51
+00:02:33.567 --> 00:02:36.917
+Patterns for an enum follow the way each of its variants is
+
+52
+00:02:36.847 --> 00:02:38.037
+defined.
+
+53
+00:02:37.967 --> 00:02:39.797
+Message has four.
+
+54
+00:02:39.807 --> 00:02:43.157
+Quit holds nothing, so its pattern is just its name,
+
+55
+00:02:43.087 --> 00:02:44.757
+with nothing to bind.
+
+56
+00:02:44.687 --> 00:02:47.557
+Move has named fields, like a struct,
+
+57
+00:02:47.487 --> 00:02:50.997
+so its pattern uses braces: Move, x,
+
+58
+00:02:50.927 --> 00:02:52.037
+y.
+
+59
+00:02:52.087 --> 00:02:55.717
+Write holds one string, and ChangeColor three numbers,
+
+60
+00:02:55.647 --> 00:02:58.917
+like tuples, so their patterns use round brackets,
+
+61
+00:02:58.847 --> 00:03:00.637
+with one name per element.
+
+62
+00:03:00.767 --> 00:03:03.877
+Make a ChangeColor of zero, 160,
+
+63
+00:03:03.767 --> 00:03:06.837
+255, and the last arm prints:
+
+64
+00:03:06.847 --> 00:03:10.037
+change color to red zero, green 160,
+
+65
+00:03:09.927 --> 00:03:11.877
+and blue 255.
+
+66
+00:03:12.367 --> 00:03:14.277
+The number of names has to match,
+
+67
+00:03:14.287 --> 00:03:14.677
+too.
+
+68
+00:03:15.087 --> 00:03:18.597
+Write ChangeColor with only r and g,
+
+69
+00:03:18.487 --> 00:03:21.957
+and the compiler says: this pattern has two fields,
+
+70
+00:03:21.887 --> 00:03:24.997
+but the corresponding tuple variant has three.
+
+71
+00:03:24.927 --> 00:03:27.957
+It suggests an underscore for the one you don't want.
+
+72
+00:03:28.467 --> 00:03:31.777
+Patterns nest, the same way values do.
+
+73
+00:03:32.067 --> 00:03:36.057
+Now ChangeColor holds a Color, and Color is an enum of
+
+74
+00:03:36.027 --> 00:03:39.577
+its own: Rgb or Hsv,
+
+75
+00:03:39.507 --> 00:03:41.257
+each with three numbers.
+
+76
+00:03:41.427 --> 00:03:44.217
+One pattern can reach through both layers:
+
+77
+00:03:44.147 --> 00:03:47.417
+ChangeColor of Color Hsv of h,
+
+78
+00:03:47.347 --> 00:03:48.217
+s, v.
+
+79
+00:03:48.627 --> 00:03:52.617
+The value is ChangeColor of Hsv of zero,
+
+80
+00:03:52.547 --> 00:03:54.937
+160, 255.
+
+81
+00:03:54.867 --> 00:03:57.497
+The first arm wants Rgb inside,
+
+82
+00:03:57.427 --> 00:03:58.777
+so it fails.
+
+83
+00:03:58.707 --> 00:04:00.777
+The second fits all the way down,
+
+84
+00:04:00.707 --> 00:04:03.737
+and prints: change color to hue zero,
+
+85
+00:04:03.707 --> 00:04:07.097
+saturation 160, value 255.
+
+86
+00:04:07.600 --> 00:04:12.070
+Structs, enums and tuples can be nested in any combination,
+
+87
+00:04:12.000 --> 00:04:13.590
+and so can their patterns.
+
+88
+00:04:13.760 --> 00:04:17.190
+This let takes a tuple of a pair and a point,
+
+89
+00:04:17.120 --> 00:04:19.990
+and in one line makes four variables:
+
+90
+00:04:19.920 --> 00:04:23.430
+feet and inches from the pair, and x and y from the
+
+91
+00:04:23.360 --> 00:04:24.150
+point.
+
+92
+00:04:26.033 --> 00:04:28.503
+Often you only want some of the parts.
+
+93
+00:04:28.833 --> 00:04:31.383
+Patterns have a few ways to ignore the rest.
+
+94
+00:04:31.713 --> 00:04:35.223
+The first is the underscore: it matches anything,
+
+95
+00:04:35.113 --> 00:04:36.423
+and binds nothing.
+
+96
+00:04:36.673 --> 00:04:39.783
+You can use it anywhere, even for a function parameter.
+
+97
+00:04:40.193 --> 00:04:43.103
+Foo ignores its first argument, and prints:
+
+98
+00:04:43.153 --> 00:04:45.943
+this code only uses the y parameter,
+
+99
+00:04:45.873 --> 00:04:46.423
+four.
+
+100
+00:04:46.913 --> 00:04:49.223
+Why have a parameter you don't use?
+
+101
+00:04:49.393 --> 00:04:52.263
+Sometimes the signature isn't yours to choose,
+
+102
+00:04:52.233 --> 00:04:54.663
+because a trait you're implementing fixes it.
+
+103
+00:04:54.753 --> 00:04:57.063
+Give the parameter a name you don't use,
+
+104
+00:04:56.953 --> 00:04:58.663
+and the compiler warns you.
+
+105
+00:04:58.753 --> 00:05:01.223
+Give it an underscore, and it doesn't.
+
+106
+00:05:01.733 --> 00:05:05.243
+An underscore can also stand for part of a value.
+
+107
+00:05:05.413 --> 00:05:07.203
+Here's a rule for a setting.
+
+108
+00:05:07.333 --> 00:05:09.563
+You may set it if it's unset,
+
+109
+00:05:09.573 --> 00:05:11.003
+and you may unset it.
+
+110
+00:05:11.333 --> 00:05:15.643
+But you may not overwrite a value someone has already customised.
+
+111
+00:05:15.573 --> 00:05:18.443
+So the match looks at both, as a pair.
+
+112
+00:05:18.413 --> 00:05:22.443
+Some(_), Some(_): both are set.
+
+113
+00:05:22.533 --> 00:05:24.443
+We don't care what the numbers are,
+
+114
+00:05:24.453 --> 00:05:25.803
+only that they're there.
+
+115
+00:05:25.973 --> 00:05:27.803
+That arm refuses.
+
+116
+00:05:27.893 --> 00:05:30.923
+In any other case, the new value goes in.
+
+117
+00:05:30.973 --> 00:05:33.403
+Here both are set, so it prints:
+
+118
+00:05:33.333 --> 00:05:36.603
+can't overwrite an existing customized value.
+
+119
+00:05:36.533 --> 00:05:39.163
+And the setting stays Some(5).
+
+120
+00:05:39.667 --> 00:05:42.377
+You can put several underscores in one pattern.
+
+121
+00:05:42.707 --> 00:05:48.457
+In a tuple of five numbers, (first, _, third, _, fifth) takes
+
+122
+00:05:48.387 --> 00:05:50.857
+the first, the third and the fifth,
+
+123
+00:05:50.787 --> 00:05:52.137
+and skips the other two.
+
+124
+00:05:52.547 --> 00:05:56.857
+It prints: some numbers, two, eight, thirty-two.
+
+125
+00:05:57.367 --> 00:06:00.717
+Rust warns you about a variable that's never used,
+
+126
+00:06:00.687 --> 00:06:02.557
+because it might be a mistake.
+
+127
+00:06:02.487 --> 00:06:04.717
+But while you're still sketching a program,
+
+128
+00:06:04.647 --> 00:06:06.237
+that gets noisy.
+
+129
+00:06:06.247 --> 00:06:09.837
+Start the name with an underscore, and the warning goes away.
+
+130
+00:06:09.767 --> 00:06:13.677
+Here _x and y are both unused,
+
+131
+00:06:13.607 --> 00:06:15.597
+and only the y gets a warning.
+
+132
+00:06:16.100 --> 00:06:20.650
+There's a difference, though, between _s and a bare underscore.
+
+133
+00:06:21.060 --> 00:06:24.490
+A name that starts with an underscore is still a name:
+
+134
+00:06:24.420 --> 00:06:26.090
+it binds the value.
+
+135
+00:06:26.260 --> 00:06:28.810
+A bare underscore binds nothing at all.
+
+136
+00:06:29.300 --> 00:06:31.770
+Here, s is Some of a string.
+
+137
+00:06:32.260 --> 00:06:35.770
+If let Some(_s) equals s,
+
+138
+00:06:35.780 --> 00:06:37.370
+print: found a string.
+
+139
+00:06:37.700 --> 00:06:39.250
+Then print s.
+
+140
+00:06:39.380 --> 00:06:40.490
+Does it compile?
+
+141
+00:06:44.364 --> 00:06:47.874
+It doesn't: borrow of partially moved value,
+
+142
+00:06:47.924 --> 00:06:48.834
+s.
+
+143
+00:06:48.724 --> 00:06:52.034
+The string inside was moved into _s,
+
+144
+00:06:51.924 --> 00:06:54.714
+and a moved value can't be used again.
+
+145
+00:06:54.604 --> 00:06:58.154
+Write a bare underscore instead, and nothing is moved.
+
+146
+00:06:58.044 --> 00:07:01.874
+It prints found a string, and then Some("Hello!").
+
+147
+00:07:02.367 --> 00:07:05.477
+When a value has many parts and you want just one or
+
+148
+00:07:05.407 --> 00:07:09.557
+two, writing an underscore for every other part gets tedious.
+
+149
+00:07:09.967 --> 00:07:13.557
+Two dots, .., mean: the rest,
+
+150
+00:07:13.487 --> 00:07:14.797
+whatever it is.
+
+151
+00:07:15.007 --> 00:07:18.117
+Point now has x, y and z.
+
+152
+00:07:18.447 --> 00:07:23.317
+Point, x, .., binds x and ignores y and z.
+
+153
+00:07:23.567 --> 00:07:26.037
+It prints: x is zero.
+
+154
+00:07:26.207 --> 00:07:30.037
+Without the dots, the compiler wants every field mentioned:
+
+155
+00:07:29.967 --> 00:07:33.237
+pattern does not mention fields y, z.
+
+156
+00:07:33.733 --> 00:07:37.003
+In a tuple, the dots stand for as many elements as it
+
+157
+00:07:36.933 --> 00:07:37.763
+takes.
+
+158
+00:07:37.893 --> 00:07:42.123
+First, .., last takes the first and the last,
+
+159
+00:07:42.013 --> 00:07:43.803
+and skips everything in between.
+
+160
+00:07:44.133 --> 00:07:48.123
+With five numbers, it prints: two and thirty-two.
+
+161
+00:07:48.093 --> 00:07:52.603
+With twelve numbers, it prints two and four thousand and ninety-six,
+
+162
+00:07:52.493 --> 00:07:54.523
+and the pattern hasn't changed at all.
+
+163
+00:07:55.033 --> 00:07:57.663
+But the dots must never be ambiguous.
+
+164
+00:07:58.073 --> 00:08:02.223
+.., second, ..: which number is second?
+
+165
+00:08:02.553 --> 00:08:04.943
+It could be the second, or the third,
+
+166
+00:08:04.873 --> 00:08:08.743
+or any other, depending on how many each set of dots takes.
+
+167
+00:08:08.873 --> 00:08:12.663
+Rust can't tell, and the name second means nothing to it.
+
+168
+00:08:12.793 --> 00:08:16.783
+So the compiler says: .. can only be used once per
+
+169
+00:08:16.713 --> 00:08:17.903
+tuple pattern.
+
+170
+00:08:19.800 --> 00:08:22.670
+Some tests can't be written as a pattern at all.
+
+171
+00:08:23.000 --> 00:08:24.470
+Is the number even?
+
+172
+00:08:24.600 --> 00:08:27.950
+For that, add a match guard: the word if,
+
+173
+00:08:27.880 --> 00:08:30.190
+and a condition, after the pattern.
+
+174
+00:08:30.360 --> 00:08:33.790
+The arm is chosen only if the pattern matches and the condition
+
+175
+00:08:33.720 --> 00:08:37.390
+is true, and the condition can use the names the pattern just
+
+176
+00:08:37.480 --> 00:08:38.190
+bound.
+
+177
+00:08:38.360 --> 00:08:41.630
+Some(4) matches Some(x),
+
+178
+00:08:41.560 --> 00:08:45.150
+and four is even: the number four is even.
+
+179
+00:08:45.320 --> 00:08:48.190
+With Some(5), the pattern still matches,
+
+180
+00:08:48.080 --> 00:08:50.990
+but the guard is false, so the match goes on to the
+
+181
+00:08:50.920 --> 00:08:53.910
+next arm: the number five is odd.
+
+182
+00:08:54.040 --> 00:08:55.710
+Guards belong to match.
+
+183
+00:08:56.200 --> 00:08:59.470
+In an if let, since the 2024 edition,
+
+184
+00:08:59.400 --> 00:09:02.510
+you add a condition with && instead.
+
+185
+00:09:03.000 --> 00:09:06.030
+A match has to cover every possible value,
+
+186
+00:09:05.920 --> 00:09:07.950
+and the compiler checks that it does.
+
+187
+00:09:08.360 --> 00:09:10.350
+But it doesn't look inside a guard.
+
+188
+00:09:10.760 --> 00:09:13.790
+Suppose you write the odd case as a guard too:
+
+189
+00:09:13.720 --> 00:09:16.430
+Some(x) if x isn't even.
+
+190
+00:09:16.520 --> 00:09:19.510
+Add None, and to you that covers everything.
+
+191
+00:09:19.560 --> 00:09:24.110
+But the compiler says: pattern Some(_) not covered.
+
+192
+00:09:24.120 --> 00:09:27.870
+Match arms with guards don't count towards exhaustivity.
+
+193
+00:09:27.840 --> 00:09:30.350
+So end with an arm that has no guard.
+
+194
+00:09:30.833 --> 00:09:33.743
+A guard also solves a problem with names.
+
+195
+00:09:33.873 --> 00:09:37.463
+In a pattern, a name always makes a new variable,
+
+196
+00:09:37.433 --> 00:09:41.063
+so Some(y) can't compare with a y from outside the
+
+197
+00:09:40.993 --> 00:09:41.543
+match.
+
+198
+00:09:41.873 --> 00:09:44.423
+It just makes a new y, which matches anything.
+
+199
+00:09:44.913 --> 00:09:48.183
+Use a guard instead: Some(n),
+
+200
+00:09:48.153 --> 00:09:49.783
+if n == y.
+
+201
+00:09:50.193 --> 00:09:52.903
+The pattern makes n, which hides nothing,
+
+202
+00:09:52.793 --> 00:09:55.223
+and the guard compares it with the outer y,
+
+203
+00:09:55.153 --> 00:09:56.023
+which is ten.
+
+204
+00:09:56.433 --> 00:09:59.623
+x is Some(5), so the guard is false,
+
+205
+00:09:59.553 --> 00:10:03.623
+and it prints: default case, x = Some(5).
+
+206
+00:10:04.033 --> 00:10:06.263
+With Some(10), it would print:
+
+207
+00:10:06.353 --> 00:10:08.503
+matched, n = 10.
+
+208
+00:10:09.000 --> 00:10:09.790
+One more.
+
+209
+00:10:10.200 --> 00:10:12.470
+A guard after an or-pattern.
+
+210
+00:10:12.600 --> 00:10:15.270
+x is four, y is false.
+
+211
+00:10:15.400 --> 00:10:19.470
+The first arm is 4 | 5 | 6 if y.
+
+212
+00:10:19.560 --> 00:10:22.550
+The second, an underscore, prints no.
+
+213
+00:10:22.680 --> 00:10:23.790
+What does it print?
+
+214
+00:10:27.678 --> 00:10:29.588
+It prints no.
+
+215
+00:10:29.518 --> 00:10:31.828
+The guard applies to the whole pattern,
+
+216
+00:10:31.758 --> 00:10:36.748
+four or five or six, and only then asks about y.
+
+217
+00:10:36.638 --> 00:10:39.148
+It doesn't belong to the six alone.
+
+218
+00:10:39.038 --> 00:10:41.868
+x is four, so the pattern fits,
+
+219
+00:10:41.758 --> 00:10:45.148
+but y is false, so the arm is skipped.
+
+220
+00:10:45.038 --> 00:10:47.468
+If the guard had belonged to the six alone,
+
+221
+00:10:47.358 --> 00:10:49.108
+it would have printed yes.
+
+222
+00:10:51.000 --> 00:10:52.830
+Last, the @ sign.
+
+223
+00:10:53.400 --> 00:10:55.710
+Say a message carries an id,
+
+224
+00:10:55.640 --> 00:10:58.590
+and you want to know whether it's between three and seven,
+
+225
+00:10:58.520 --> 00:11:00.150
+and also use the number.
+
+226
+00:11:00.360 --> 00:11:03.590
+A range tests a value, but doesn't name it.
+
+227
+00:11:03.720 --> 00:11:07.230
+A name binds a value, but doesn't test it.
+
+228
+00:11:07.120 --> 00:11:08.910
+The at sign does both.
+
+229
+00:11:09.400 --> 00:11:13.870
+id @ 3..=7: the value is checked against the
+
+230
+00:11:13.800 --> 00:11:17.110
+range, and if it fits, it's bound to id.
+
+231
+00:11:17.240 --> 00:11:21.470
+With id five, it prints: found an id in range,
+
+232
+00:11:21.400 --> 00:11:22.270
+five.
+
+233
+00:11:22.767 --> 00:11:24.517
+Look at the other two arms.
+
+234
+00:11:24.607 --> 00:11:27.717
+The second has only a range, ten to twelve.
+
+235
+00:11:27.807 --> 00:11:31.237
+It matches eleven, but the code in that arm can't know which
+
+236
+00:11:31.167 --> 00:11:35.077
+number it was: there's no name, and asking for id there
+
+237
+00:11:35.007 --> 00:11:36.277
+doesn't compile.
+
+238
+00:11:36.447 --> 00:11:39.637
+The third has only a name, so it has the value,
+
+239
+00:11:39.607 --> 00:11:43.117
+but tests nothing: any id matches it.
+
+240
+00:11:43.407 --> 00:11:46.677
+Fifteen falls through to it: some other id,
+
+241
+00:11:46.607 --> 00:11:47.717
+fifteen.
+
+242
+00:11:47.967 --> 00:11:52.277
+At a cricket ground, judging where a ball pitched is the @ sign:
+
+243
+00:11:52.207 --> 00:11:54.437
+you check it landed in the good-length band,
+
+244
+00:11:54.367 --> 00:11:56.117
+and you write the distance down.
+
+245
+00:11:58.033 --> 00:12:01.703
+So a pattern can take a value apart to any depth:
+
+246
+00:12:01.713 --> 00:12:05.783
+structs by field, enums by variant, tuples by position.
+
+247
+00:12:06.113 --> 00:12:08.343
+It can ignore what you don't need:
+
+248
+00:12:08.273 --> 00:12:11.703
+an underscore for one part, .. for the rest,
+
+249
+00:12:11.593 --> 00:12:14.023
+and an underscore at the front of a name to keep it
+
+250
+00:12:13.953 --> 00:12:14.783
+quiet.
+
+251
+00:12:14.913 --> 00:12:18.023
+A guard adds a test that a pattern can't express.
+
+252
+00:12:18.193 --> 00:12:21.183
+And the @ sign keeps a value while it tests it.
+
+253
+00:12:21.233 --> 00:12:22.503
+They all combine.
+
+254
+00:12:22.833 --> 00:12:25.383
+This arm reaches into a ChangeColor,
+
+255
+00:12:25.353 --> 00:12:29.623
+into an Hsv, keeps a hue between zero and fifty-nine,
+
+256
+00:12:29.593 --> 00:12:33.143
+ignores the last number, and checks that the saturation is over a
+
+257
+00:12:33.073 --> 00:12:33.863
+hundred.
+
+258
+00:12:34.367 --> 00:12:39.077
+Every let, every match arm, every function parameter has a pattern in
+
+259
+00:12:39.007 --> 00:12:39.637
+it.
+
+260
+00:12:39.807 --> 00:12:41.877
+Write it in the shape of your data,
+
+261
+00:12:41.847 --> 00:12:43.957
+put names where you want the pieces,
+
+262
+00:12:43.887 --> 00:12:46.837
+and let Rust take the value apart for you.
+
+263
+00:12:46.727 --> 00:12:50.277
+And in a match, the compiler still makes sure that every possible
+
+264
+00:12:50.207 --> 00:12:52.117
+value has somewhere to go.
+

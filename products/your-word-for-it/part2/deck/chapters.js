@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"Associated types","t":33.7},{"name":"Operators and defaults","t":140.37},{"name":"Same name, different functions","t":280.53},{"name":"A trait that needs another","t":456.6},{"name":"A wrapper of your own","t":572.93},{"name":"Close","t":679.8}];

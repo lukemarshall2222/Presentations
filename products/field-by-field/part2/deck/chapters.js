@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"rustfmt","t":40.73},{"name":"cargo fix","t":121.27},{"name":"Clippy","t":176.67},{"name":"rust-analyzer","t":241},{"name":"Editions","t":291.3},{"name":"Keywords and raw identifiers","t":382.4},{"name":"When an edition adds a keyword","t":440.6},{"name":"Crates of different editions","t":531.1}];

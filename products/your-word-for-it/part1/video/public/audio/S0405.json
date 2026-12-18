@@ -1,0 +1,620 @@
+{
+ "id": "S0405",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "b32d0a573b1716e7",
+ "duration": 49.239,
+ "cues": {
+  "sig": 0,
+  "comes": 5.2,
+  "keeps": 7.2,
+  "abs": 9.84,
+  "misuse": 13.04,
+  "test": 15.52,
+  "call": 16.96,
+  "ask": 20.16,
+  "panic": 24.999,
+  "without": 31.079,
+  "sub": 35.079,
+  "release": 37.132,
+  "past": 39.279,
+  "every": 41.826,
+  "sound": 46.839
+ },
+ "gaps": [
+  {
+   "at": 21.002,
+   "d": 3.997
+  }
+ ],
+ "text": "Its signature has no unsafe, and that's fine, because every pointer it makes comes from the slice it was given, and the check keeps the middle in range. That's a safe abstraction: unsafe inside, and no way to misuse it from outside. So here's the test. Call it on our six numbers, but split at seven. What happens? It panics: assertion failed. A clean stop, before any pointer is made. Without that line, this debug build still stops, but only because a subtraction overflows. A release build skips that check, and the slices could run past the end. A safe function must be safe for every argument, not only the sensible ones. That property is called soundness.",
+ "script": "Its signature has no unsafe, and that's fine, because every pointer it makes comes from the slice it was given, and the check keeps the middle in range. That's a safe abstraction: unsafe inside, and no way to misuse it from outside. So here's the test. Call it on our six numbers, but split at seven. What happens? It panics: assertion failed. A clean stop, before any pointer is made. Without that line, this debug build still stops, but only because a subtraction overflows. A release build skips that check, and the slices could run past the end. A safe function must be safe for every argument, not only the sensible ones. That property is called soundness.",
+ "words": [
+  {
+   "w": "Its",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "signature",
+   "s": 0.32,
+   "e": 0.8
+  },
+  {
+   "w": "has",
+   "s": 0.88,
+   "e": 1.12
+  },
+  {
+   "w": "no",
+   "s": 1.2,
+   "e": 1.36
+  },
+  {
+   "w": "unsafe,",
+   "s": 1.44,
+   "e": 2.4
+  },
+  {
+   "w": "and",
+   "s": 2.44,
+   "e": 2.48
+  },
+  {
+   "w": "that's",
+   "s": 2.56,
+   "e": 2.72
+  },
+  {
+   "w": "fine,",
+   "s": 2.8,
+   "e": 3.52
+  },
+  {
+   "w": "because",
+   "s": 3.68,
+   "e": 3.84
+  },
+  {
+   "w": "every",
+   "s": 3.92,
+   "e": 4.24
+  },
+  {
+   "w": "pointer",
+   "s": 4.32,
+   "e": 4.64
+  },
+  {
+   "w": "it",
+   "s": 4.72,
+   "e": 4.8
+  },
+  {
+   "w": "makes",
+   "s": 4.96,
+   "e": 5.12
+  },
+  {
+   "w": "comes",
+   "s": 5.2,
+   "e": 5.44
+  },
+  {
+   "w": "from",
+   "s": 5.52,
+   "e": 5.6
+  },
+  {
+   "w": "the",
+   "s": 5.64,
+   "e": 5.68
+  },
+  {
+   "w": "slice",
+   "s": 5.76,
+   "e": 6.08
+  },
+  {
+   "w": "it",
+   "s": 6.12,
+   "e": 6.16
+  },
+  {
+   "w": "was",
+   "s": 6.24,
+   "e": 6.4
+  },
+  {
+   "w": "given,",
+   "s": 6.56,
+   "e": 7.04
+  },
+  {
+   "w": "and",
+   "s": 7.08,
+   "e": 7.12
+  },
+  {
+   "w": "the",
+   "s": 7.2,
+   "e": 7.28
+  },
+  {
+   "w": "check",
+   "s": 7.36,
+   "e": 7.68
+  },
+  {
+   "w": "keeps",
+   "s": 7.76,
+   "e": 8
+  },
+  {
+   "w": "the",
+   "s": 8.08,
+   "e": 8.16
+  },
+  {
+   "w": "middle",
+   "s": 8.28,
+   "e": 8.4
+  },
+  {
+   "w": "in",
+   "s": 8.48,
+   "e": 8.56
+  },
+  {
+   "w": "range.",
+   "s": 8.64,
+   "e": 9.6
+  },
+  {
+   "w": "That's",
+   "s": 9.68,
+   "e": 9.8
+  },
+  {
+   "w": "a",
+   "s": 9.84,
+   "e": 10
+  },
+  {
+   "w": "safe",
+   "s": 10.12,
+   "e": 10.24
+  },
+  {
+   "w": "abstraction:",
+   "s": 10.32,
+   "e": 11.44
+  },
+  {
+   "w": "unsafe",
+   "s": 11.52,
+   "e": 11.92
+  },
+  {
+   "w": "inside,",
+   "s": 12.2,
+   "e": 12.72
+  },
+  {
+   "w": "and",
+   "s": 12.84,
+   "e": 12.96
+  },
+  {
+   "w": "no",
+   "s": 13.04,
+   "e": 13.12
+  },
+  {
+   "w": "way",
+   "s": 13.2,
+   "e": 13.36
+  },
+  {
+   "w": "to",
+   "s": 13.44,
+   "e": 13.52
+  },
+  {
+   "w": "misuse",
+   "s": 13.64,
+   "e": 13.92
+  },
+  {
+   "w": "it",
+   "s": 14,
+   "e": 14.08
+  },
+  {
+   "w": "from",
+   "s": 14.16,
+   "e": 14.24
+  },
+  {
+   "w": "outside.",
+   "s": 14.52,
+   "e": 15.44
+  },
+  {
+   "w": "So",
+   "s": 15.52,
+   "e": 15.6
+  },
+  {
+   "w": "here's",
+   "s": 15.68,
+   "e": 15.84
+  },
+  {
+   "w": "the",
+   "s": 15.92,
+   "e": 16
+  },
+  {
+   "w": "test.",
+   "s": 16.2,
+   "e": 16.88
+  },
+  {
+   "w": "Call",
+   "s": 16.96,
+   "e": 17.04
+  },
+  {
+   "w": "it",
+   "s": 17.12,
+   "e": 17.2
+  },
+  {
+   "w": "on",
+   "s": 17.28,
+   "e": 17.36
+  },
+  {
+   "w": "our",
+   "s": 17.48,
+   "e": 17.6
+  },
+  {
+   "w": "six",
+   "s": 17.72,
+   "e": 17.84
+  },
+  {
+   "w": "numbers,",
+   "s": 17.92,
+   "e": 18.48
+  },
+  {
+   "w": "but",
+   "s": 18.56,
+   "e": 18.64
+  },
+  {
+   "w": "split",
+   "s": 18.72,
+   "e": 19.04
+  },
+  {
+   "w": "at",
+   "s": 19.12,
+   "e": 19.2
+  },
+  {
+   "w": "seven.",
+   "s": 19.28,
+   "e": 20.08
+  },
+  {
+   "w": "What",
+   "s": 20.16,
+   "e": 20.24
+  },
+  {
+   "w": "happens?",
+   "s": 20.32,
+   "e": 20.96
+  },
+  {
+   "w": "It",
+   "s": 24.999,
+   "e": 25.239
+  },
+  {
+   "w": "panics:",
+   "s": 25.319,
+   "e": 26.199
+  },
+  {
+   "w": "assertion",
+   "s": 26.279,
+   "e": 26.839
+  },
+  {
+   "w": "failed.",
+   "s": 26.919,
+   "e": 27.852
+  },
+  {
+   "w": "A",
+   "s": 27.906,
+   "e": 27.959
+  },
+  {
+   "w": "clean",
+   "s": 28.119,
+   "e": 28.279
+  },
+  {
+   "w": "stop,",
+   "s": 28.439,
+   "e": 28.972
+  },
+  {
+   "w": "before",
+   "s": 29.106,
+   "e": 29.239
+  },
+  {
+   "w": "any",
+   "s": 29.319,
+   "e": 29.559
+  },
+  {
+   "w": "pointer",
+   "s": 29.719,
+   "e": 29.879
+  },
+  {
+   "w": "is",
+   "s": 29.959,
+   "e": 30.119
+  },
+  {
+   "w": "made.",
+   "s": 30.559,
+   "e": 31.039
+  },
+  {
+   "w": "Without",
+   "s": 31.079,
+   "e": 31.399
+  },
+  {
+   "w": "that",
+   "s": 31.519,
+   "e": 31.639
+  },
+  {
+   "w": "line,",
+   "s": 31.919,
+   "e": 32.239
+  },
+  {
+   "w": "this",
+   "s": 32.279,
+   "e": 32.439
+  },
+  {
+   "w": "debug",
+   "s": 32.519,
+   "e": 32.919
+  },
+  {
+   "w": "build",
+   "s": 33.079,
+   "e": 33.239
+  },
+  {
+   "w": "still",
+   "s": 33.319,
+   "e": 33.559
+  },
+  {
+   "w": "stops,",
+   "s": 33.639,
+   "e": 34.386
+  },
+  {
+   "w": "but",
+   "s": 34.412,
+   "e": 34.439
+  },
+  {
+   "w": "only",
+   "s": 34.519,
+   "e": 34.679
+  },
+  {
+   "w": "because",
+   "s": 34.759,
+   "e": 34.999
+  },
+  {
+   "w": "a",
+   "s": 35.079,
+   "e": 35.119
+  },
+  {
+   "w": "subtraction",
+   "s": 35.159,
+   "e": 35.799
+  },
+  {
+   "w": "overflows.",
+   "s": 35.879,
+   "e": 37.106
+  },
+  {
+   "w": "A",
+   "s": 37.132,
+   "e": 37.159
+  },
+  {
+   "w": "release",
+   "s": 37.359,
+   "e": 37.559
+  },
+  {
+   "w": "build",
+   "s": 37.639,
+   "e": 37.959
+  },
+  {
+   "w": "skips",
+   "s": 38.039,
+   "e": 38.359
+  },
+  {
+   "w": "that",
+   "s": 38.479,
+   "e": 38.599
+  },
+  {
+   "w": "check,",
+   "s": 38.839,
+   "e": 39.119
+  },
+  {
+   "w": "and",
+   "s": 39.159,
+   "e": 39.239
+  },
+  {
+   "w": "the",
+   "s": 39.279,
+   "e": 39.319
+  },
+  {
+   "w": "slices",
+   "s": 39.399,
+   "e": 39.879
+  },
+  {
+   "w": "could",
+   "s": 39.959,
+   "e": 40.039
+  },
+  {
+   "w": "run",
+   "s": 40.119,
+   "e": 40.279
+  },
+  {
+   "w": "past",
+   "s": 40.359,
+   "e": 40.599
+  },
+  {
+   "w": "the",
+   "s": 40.679,
+   "e": 40.759
+  },
+  {
+   "w": "end.",
+   "s": 40.839,
+   "e": 41.772
+  },
+  {
+   "w": "A",
+   "s": 41.826,
+   "e": 41.879
+  },
+  {
+   "w": "safe",
+   "s": 41.959,
+   "e": 42.199
+  },
+  {
+   "w": "function",
+   "s": 42.279,
+   "e": 42.679
+  },
+  {
+   "w": "must",
+   "s": 42.759,
+   "e": 42.919
+  },
+  {
+   "w": "be",
+   "s": 42.999,
+   "e": 43.079
+  },
+  {
+   "w": "safe",
+   "s": 43.159,
+   "e": 43.399
+  },
+  {
+   "w": "for",
+   "s": 43.519,
+   "e": 43.639
+  },
+  {
+   "w": "every",
+   "s": 43.719,
+   "e": 44.039
+  },
+  {
+   "w": "argument,",
+   "s": 44.119,
+   "e": 44.799
+  },
+  {
+   "w": "not",
+   "s": 44.839,
+   "e": 44.999
+  },
+  {
+   "w": "only",
+   "s": 45.119,
+   "e": 45.239
+  },
+  {
+   "w": "the",
+   "s": 45.319,
+   "e": 45.399
+  },
+  {
+   "w": "sensible",
+   "s": 45.439,
+   "e": 45.879
+  },
+  {
+   "w": "ones.",
+   "s": 45.959,
+   "e": 46.799
+  },
+  {
+   "w": "That",
+   "s": 46.839,
+   "e": 46.999
+  },
+  {
+   "w": "property",
+   "s": 47.079,
+   "e": 47.559
+  },
+  {
+   "w": "is",
+   "s": 47.639,
+   "e": 47.719
+  },
+  {
+   "w": "called",
+   "s": 47.799,
+   "e": 48.119
+  },
+  {
+   "w": "soundness.",
+   "s": 48.199,
+   "e": 49.239
+  }
+ ]
+}

@@ -1,0 +1,1086 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.550
+Here are four lines of Rust you've probably written already.
+
+2
+00:00:03.960 --> 00:00:05.790
+A let that stores a number.
+
+3
+00:00:06.040 --> 00:00:08.150
+A for loop over a list.
+
+4
+00:00:08.200 --> 00:00:10.190
+A function that takes a parameter.
+
+5
+00:00:10.360 --> 00:00:12.270
+And one arm of a match.
+
+6
+00:00:12.360 --> 00:00:14.470
+They look like four different things.
+
+7
+00:00:14.520 --> 00:00:17.470
+But each one has the same thing inside it:
+
+8
+00:00:17.400 --> 00:00:18.430
+a pattern.
+
+9
+00:00:18.600 --> 00:00:22.430
+Once you can see the patterns, several of Rust's rules stop looking
+
+10
+00:00:22.400 --> 00:00:23.950
+like separate rules.
+
+11
+00:00:24.467 --> 00:00:27.657
+This is Every Let Is a Pattern:
+
+12
+00:00:27.587 --> 00:00:30.697
+where patterns go, and which ones may fail.
+
+13
+00:00:32.600 --> 00:00:35.390
+A pattern describes the shape of a value.
+
+14
+00:00:35.480 --> 00:00:38.630
+It can name exact values, like the number three.
+
+15
+00:00:38.760 --> 00:00:41.310
+It can take apart a tuple, a struct,
+
+16
+00:00:41.200 --> 00:00:42.750
+an enum or an array.
+
+17
+00:00:43.080 --> 00:00:46.110
+It can hold variable names, and wildcards:
+
+18
+00:00:46.160 --> 00:00:47.950
+places that match anything.
+
+19
+00:00:48.120 --> 00:00:50.590
+So x on its own is a pattern.
+
+20
+00:00:50.920 --> 00:00:53.230
+So is (a, 3).
+
+21
+00:00:53.320 --> 00:00:55.230
+So is Some(Color::Red).
+
+22
+00:00:55.640 --> 00:00:58.910
+To use a pattern, Rust compares it with a value.
+
+23
+00:00:59.000 --> 00:01:02.110
+If the value has that shape, the pattern matches,
+
+24
+00:01:02.040 --> 00:01:04.590
+and each name in it is bound to the part in its
+
+25
+00:01:04.520 --> 00:01:05.310
+place.
+
+26
+00:01:05.400 --> 00:01:08.590
+If not, the code that goes with it doesn't run.
+
+27
+00:01:10.500 --> 00:01:13.210
+The first place you meet patterns is a match.
+
+28
+00:01:13.620 --> 00:01:16.490
+A match takes a value and a list of arms.
+
+29
+00:01:16.580 --> 00:01:19.210
+Each arm is a pattern, an arrow,
+
+30
+00:01:19.100 --> 00:01:21.970
+and an expression to run if the value matches.
+
+31
+00:01:22.100 --> 00:01:25.570
+Here the value is an option holding a whole number.
+
+32
+00:01:25.780 --> 00:01:27.410
+None is a pattern.
+
+33
+00:01:27.540 --> 00:01:29.770
+Some(i) is a pattern too,
+
+34
+00:01:29.660 --> 00:01:32.370
+and it binds the number inside to i.
+
+35
+00:01:32.500 --> 00:01:35.050
+Some(5) gives Some(6).
+
+36
+00:01:35.220 --> 00:01:40.130
+A match must be exhaustive: its arms must cover every possible value.
+
+37
+00:01:40.260 --> 00:01:42.970
+Leave out None, and it doesn't compile:
+
+38
+00:01:42.900 --> 00:01:45.010
+pattern None not covered.
+
+39
+00:01:45.140 --> 00:01:48.090
+A last arm that matches anything solves that:
+
+40
+00:01:48.020 --> 00:01:52.810
+a variable name, or an underscore, which matches anything and binds nothing.
+
+41
+00:01:53.300 --> 00:01:55.490
+Here's a place you might not expect.
+
+42
+00:01:55.700 --> 00:01:58.570
+Every let statement has a pattern in it:
+
+43
+00:01:58.500 --> 00:02:01.450
+let, then a pattern, an equals sign,
+
+44
+00:02:01.380 --> 00:02:02.410
+and an expression.
+
+45
+00:02:02.820 --> 00:02:07.090
+In let x = 5, the pattern is just x.
+
+46
+00:02:07.220 --> 00:02:10.970
+A name on its own means: bind whatever is here to x.
+
+47
+00:02:11.220 --> 00:02:13.130
+So it matches any value at all.
+
+48
+00:02:13.620 --> 00:02:15.330
+Now give it a bigger pattern.
+
+49
+00:02:15.460 --> 00:02:19.850
+let (x, y, z) = (1, 2, 3).
+
+50
+00:02:20.260 --> 00:02:22.730
+Rust compares the tuple with the pattern,
+
+51
+00:02:22.660 --> 00:02:26.410
+sees three places on each side, and binds one to x,
+
+52
+00:02:26.340 --> 00:02:28.330
+two to y, and three to z.
+
+53
+00:02:28.740 --> 00:02:31.290
+Three variables, in one statement.
+
+54
+00:02:31.800 --> 00:02:34.830
+If the counts don't agree, the shapes don't either.
+
+55
+00:02:35.240 --> 00:02:38.030
+Try to bind a tuple of three to a pattern with two
+
+56
+00:02:38.040 --> 00:02:41.710
+names, and the compiler says: mismatched types,
+
+57
+00:02:41.840 --> 00:02:45.230
+expected a tuple with three elements, found one with two.
+
+58
+00:02:45.640 --> 00:02:48.350
+To fix it, make the shapes agree:
+
+59
+00:02:48.280 --> 00:02:50.030
+one name for each element.
+
+60
+00:02:50.533 --> 00:02:54.283
+if let runs a block only when one pattern matches,
+
+61
+00:02:54.253 --> 00:02:55.963
+and it can have an else.
+
+62
+00:02:56.133 --> 00:02:59.123
+You can also chain it with ordinary conditions.
+
+63
+00:02:59.333 --> 00:03:01.723
+This program picks a background colour.
+
+64
+00:03:01.813 --> 00:03:04.003
+If there's a favourite colour, use it.
+
+65
+00:03:04.053 --> 00:03:06.683
+Otherwise, if it's Tuesday, green.
+
+66
+00:03:07.013 --> 00:03:10.443
+Otherwise, if the age, read from a piece of text,
+
+67
+00:03:10.373 --> 00:03:14.363
+is a number: purple over thirty, orange if not.
+
+68
+00:03:14.293 --> 00:03:15.963
+Otherwise, blue.
+
+69
+00:03:16.213 --> 00:03:19.163
+The conditions don't have to be about the same value.
+
+70
+00:03:19.253 --> 00:03:22.203
+Here there's no favourite, it isn't Tuesday,
+
+71
+00:03:22.093 --> 00:03:24.523
+and the age reads as thirty-four.
+
+72
+00:03:24.453 --> 00:03:28.443
+So the program prints: using purple as the background color.
+
+73
+00:03:28.933 --> 00:03:34.283
+Look at the line else if let Ok(age) = age.
+
+74
+00:03:34.373 --> 00:03:36.843
+It makes a new variable called age,
+
+75
+00:03:36.853 --> 00:03:38.923
+holding the number inside the Ok.
+
+76
+00:03:39.173 --> 00:03:42.123
+Inside the block, it shadows the old age,
+
+77
+00:03:42.053 --> 00:03:44.603
+the result: the old one is still there,
+
+78
+00:03:44.533 --> 00:03:46.323
+but hidden by the new name.
+
+79
+00:03:46.373 --> 00:03:50.123
+That's why the test for over thirty sits inside the block:
+
+80
+00:03:50.013 --> 00:03:52.203
+the new age only exists there.
+
+81
+00:03:52.613 --> 00:03:57.003
+Since the 2024 edition you can join the two with &&,
+
+82
+00:03:56.893 --> 00:04:00.363
+in what's called a let chain: the new age exists from the
+
+83
+00:04:00.293 --> 00:04:01.643
+&& onward.
+
+84
+00:04:01.893 --> 00:04:04.603
+In older editions, that line doesn't compile.
+
+85
+00:04:05.013 --> 00:04:08.123
+And one thing if let never does is check that you've covered
+
+86
+00:04:08.053 --> 00:04:09.003
+every case.
+
+87
+00:04:09.253 --> 00:04:12.123
+Drop the last else, and when nothing matches,
+
+88
+00:04:12.053 --> 00:04:15.083
+nothing happens, without a word from the compiler.
+
+89
+00:04:15.600 --> 00:04:20.710
+while let is the loop version: run the body again and again,
+
+90
+00:04:20.640 --> 00:04:22.790
+for as long as the pattern keeps matching.
+
+91
+00:04:23.280 --> 00:04:26.150
+Here, one thread sends the numbers one,
+
+92
+00:04:26.120 --> 00:04:30.030
+two and three down a channel, a pipe between threads.
+
+93
+00:04:30.160 --> 00:04:34.030
+The other end calls recv, which waits for the next value.
+
+94
+00:04:34.160 --> 00:04:38.310
+While a sender still exists, each value comes back as Ok of
+
+95
+00:04:38.240 --> 00:04:42.070
+that value, the pattern matches, and the body prints it.
+
+96
+00:04:42.000 --> 00:04:45.350
+When the sending thread finishes, its sender is dropped,
+
+97
+00:04:45.280 --> 00:04:48.070
+and recv returns an error instead.
+
+98
+00:04:48.120 --> 00:04:51.750
+Ok(value) no longer matches, and the loop ends.
+
+99
+00:04:51.680 --> 00:04:54.310
+It prints one, two, three.
+
+100
+00:04:54.800 --> 00:04:58.550
+In a for loop, whatever comes right after the word for is
+
+101
+00:04:58.480 --> 00:04:59.270
+a pattern.
+
+102
+00:04:59.600 --> 00:05:01.510
+Usually it's a plain name.
+
+103
+00:05:01.600 --> 00:05:03.910
+But it can take values apart.
+
+104
+00:05:04.240 --> 00:05:07.430
+Enumerate turns each item into a pair:
+
+105
+00:05:07.400 --> 00:05:09.790
+its index, and the item itself.
+
+106
+00:05:09.920 --> 00:05:15.590
+The pattern (index, value) splits each pair as it arrives.
+
+107
+00:05:15.520 --> 00:05:21.190
+The first pair is (0, 'a'), so index is 0 and value is 'a'.
+
+108
+00:05:21.080 --> 00:05:28.310
+The loop prints: a is at index 0, b is at index 1, c is at index 2.
+
+109
+00:05:28.800 --> 00:05:31.190
+Function parameters are patterns too.
+
+110
+00:05:31.520 --> 00:05:35.350
+In fn foo, x: i32,
+
+111
+00:05:35.280 --> 00:05:37.070
+the x is a pattern.
+
+112
+00:05:37.200 --> 00:05:40.590
+So a function can take a value apart as it receives it.
+
+113
+00:05:40.720 --> 00:05:43.990
+print_coordinates takes a reference to a pair of numbers,
+
+114
+00:05:43.880 --> 00:05:47.510
+and its parameter is the pattern &(x, y).
+
+115
+00:05:47.840 --> 00:05:50.230
+Pass it a reference to three, five,
+
+116
+00:05:50.160 --> 00:05:53.190
+and x is three, y is five:
+
+117
+00:05:53.120 --> 00:05:55.350
+current location, three, five.
+
+118
+00:05:55.760 --> 00:05:57.590
+Closures work the same way.
+
+119
+00:05:57.680 --> 00:05:59.830
+Their parameters are patterns too.
+
+120
+00:06:00.333 --> 00:06:03.203
+So patterns turn up in six places:
+
+121
+00:06:03.133 --> 00:06:07.363
+match arms, let statements, if let, while let,
+
+122
+00:06:07.293 --> 00:06:10.643
+for loops, and the parameters of functions and closures.
+
+123
+00:06:11.133 --> 00:06:12.723
+They aren't six features.
+
+124
+00:06:12.893 --> 00:06:16.003
+They're one idea, the same everywhere.
+
+125
+00:06:16.173 --> 00:06:18.563
+But the places don't all behave the same.
+
+126
+00:06:18.893 --> 00:06:21.723
+Some of them can deal with a value that doesn't match.
+
+127
+00:06:21.773 --> 00:06:22.883
+Some can't.
+
+128
+00:06:24.767 --> 00:06:26.797
+That difference has a name.
+
+129
+00:06:26.927 --> 00:06:31.077
+A pattern that matches every possible value is irrefutable:
+
+130
+00:06:31.007 --> 00:06:32.677
+it can't fail.
+
+131
+00:06:32.607 --> 00:06:36.677
+The x in let x = 5 is one.
+
+132
+00:06:36.607 --> 00:06:39.797
+A pattern that might not match is refutable.
+
+133
+00:06:39.727 --> 00:06:43.370
+Some(x) is refutable: if the value is None,
+
+134
+00:06:43.274 --> 00:06:44.677
+it doesn't match.
+
+135
+00:06:44.567 --> 00:06:49.210
+In a cricket scorebook, the column for balls bowled takes every delivery,
+
+136
+00:06:49.194 --> 00:06:50.650
+whatever happens to it.
+
+137
+00:06:50.554 --> 00:06:52.917
+The column for wickets can be wrong:
+
+138
+00:06:52.887 --> 00:06:54.517
+most balls don't take one.
+
+139
+00:06:55.033 --> 00:07:01.143
+Function parameters, let statements and for loops accept only irrefutable patterns.
+
+140
+00:07:01.273 --> 00:07:04.783
+If a value didn't match, there'd be nothing sensible for the program
+
+141
+00:07:04.713 --> 00:07:08.703
+to do next, so a refutable pattern there is an error.
+
+142
+00:07:09.193 --> 00:07:13.583
+if let, while let, and a form called let...else accept both
+
+143
+00:07:13.513 --> 00:07:14.143
+kinds.
+
+144
+00:07:14.393 --> 00:07:17.903
+But they exist to handle failure, so if the pattern can never
+
+145
+00:07:17.833 --> 00:07:22.303
+fail, the compiler warns you: the if let is useless.
+
+146
+00:07:22.633 --> 00:07:26.583
+In a match, every arm but the last is normally refutable,
+
+147
+00:07:26.473 --> 00:07:29.023
+and the last one catches whatever is left.
+
+148
+00:07:29.533 --> 00:07:31.043
+So here's a question.
+
+149
+00:07:31.533 --> 00:07:35.203
+some_option_value is an option holding a whole number.
+
+150
+00:07:35.373 --> 00:07:39.763
+Can you write: let Some(x) = some_option_value?
+
+151
+00:07:43.639 --> 00:07:44.989
+It doesn't.
+
+152
+00:07:44.919 --> 00:07:50.389
+Refutable pattern in local binding: pattern None not covered.
+
+153
+00:07:50.279 --> 00:07:53.896
+If the value were None, there'd be nothing to put in x,
+
+154
+00:07:53.772 --> 00:07:56.456
+and a let has nowhere else to go.
+
+155
+00:07:56.332 --> 00:07:59.869
+The compiler suggests a fix: let...else.
+
+156
+00:08:00.367 --> 00:08:02.997
+let...else gives the pattern a way out.
+
+157
+00:08:03.087 --> 00:08:06.677
+Write let, the pattern, equals, the value,
+
+158
+00:08:06.607 --> 00:08:08.437
+then else and a block.
+
+159
+00:08:08.767 --> 00:08:11.397
+If the pattern matches, x is bound,
+
+160
+00:08:11.287 --> 00:08:13.557
+and the code below carries on with it.
+
+161
+00:08:13.487 --> 00:08:17.397
+If not, the else block runs, and that block has to leave:
+
+162
+00:08:17.527 --> 00:08:19.557
+return, break, or panic.
+
+163
+00:08:19.487 --> 00:08:22.677
+It can't fall through, because there'd be no x to carry on
+
+164
+00:08:22.647 --> 00:08:23.317
+with.
+
+165
+00:08:23.327 --> 00:08:26.837
+Forget to leave, and the compiler says the else clause does not
+
+166
+00:08:26.807 --> 00:08:27.957
+diverge.
+
+167
+00:08:27.887 --> 00:08:30.757
+And mind the semicolon after the closing brace.
+
+168
+00:08:30.687 --> 00:08:33.557
+A let...else is still a let statement.
+
+169
+00:08:34.067 --> 00:08:36.377
+The opposite mistake gets a warning.
+
+170
+00:08:36.867 --> 00:08:39.737
+Give let...else a pattern that always matches,
+
+171
+00:08:39.667 --> 00:08:43.257
+like a plain x, and the compiler points out that the else
+
+172
+00:08:43.187 --> 00:08:48.697
+can never run: unreachable else clause; this pattern always matches.
+
+173
+00:08:49.027 --> 00:08:50.697
+Match has the same idea.
+
+174
+00:08:51.107 --> 00:08:54.537
+A match with one arm that catches everything compiles,
+
+175
+00:08:54.467 --> 00:08:56.857
+but it's only a let written the long way.
+
+176
+00:08:58.767 --> 00:09:01.237
+Now, what goes inside a pattern.
+
+177
+00:09:01.647 --> 00:09:05.157
+The simplest thing is a literal: an exact value.
+
+178
+00:09:05.487 --> 00:09:08.597
+Match x against one, two and three,
+
+179
+00:09:08.527 --> 00:09:10.677
+with an underscore for anything else.
+
+180
+00:09:10.847 --> 00:09:13.317
+x is one, so it prints one.
+
+181
+00:09:13.487 --> 00:09:15.477
+The underscore arm matters.
+
+182
+00:09:15.727 --> 00:09:19.717
+A thirty-two-bit integer has about four billion other values,
+
+183
+00:09:19.647 --> 00:09:21.757
+and the compiler checks them all.
+
+184
+00:09:21.887 --> 00:09:25.557
+Without the underscore, its message lists what's missing:
+
+185
+00:09:25.647 --> 00:09:27.957
+everything from the minimum up to zero,
+
+186
+00:09:27.847 --> 00:09:30.117
+and from four up to the maximum.
+
+187
+00:09:30.600 --> 00:09:33.070
+A name in a pattern is a variable,
+
+188
+00:09:33.000 --> 00:09:34.550
+and it matches anything.
+
+189
+00:09:34.680 --> 00:09:37.470
+But inside a match, it's a new variable,
+
+190
+00:09:37.360 --> 00:09:38.510
+in a new scope.
+
+191
+00:09:38.840 --> 00:09:41.870
+It can shadow one with the same name outside.
+
+192
+00:09:42.040 --> 00:09:45.790
+Here, x is Some(5), and y is ten.
+
+193
+00:09:46.200 --> 00:09:49.710
+The arms are: Some(50); Some(y);
+
+194
+00:09:49.680 --> 00:09:50.910
+and anything else.
+
+195
+00:09:51.400 --> 00:09:54.270
+After the match, we print x and y again.
+
+196
+00:09:54.600 --> 00:09:55.710
+What does it print?
+
+197
+00:09:59.596 --> 00:10:02.466
+Matched, y = 5.
+
+198
+00:10:02.476 --> 00:10:08.466
+Then: at the end: x = Some(5), y = 10.
+
+199
+00:10:08.396 --> 00:10:12.786
+The arm Some(y) doesn't compare with the outer y.
+
+200
+00:10:12.716 --> 00:10:16.786
+It makes a new y, which matches whatever is inside a Some,
+
+201
+00:10:16.716 --> 00:10:18.946
+and five is bound to it.
+
+202
+00:10:18.876 --> 00:10:21.186
+The outer y was never touched.
+
+203
+00:10:21.700 --> 00:10:25.450
+If x had been None, neither Some arm would match,
+
+204
+00:10:25.340 --> 00:10:26.970
+and the underscore would.
+
+205
+00:10:27.140 --> 00:10:29.610
+That arm makes no x of its own,
+
+206
+00:10:29.540 --> 00:10:32.090
+so the x it prints is the outer one:
+
+207
+00:10:32.140 --> 00:10:34.650
+Default case, x = None.
+
+208
+00:10:34.740 --> 00:10:37.290
+And when the match ends, its scope ends,
+
+209
+00:10:37.180 --> 00:10:39.170
+and the inner y goes with it.
+
+210
+00:10:39.300 --> 00:10:42.690
+So a pattern can't compare with a variable from outside.
+
+211
+00:10:42.740 --> 00:10:45.690
+A name in a pattern always makes a new one.
+
+212
+00:10:46.200 --> 00:10:49.630
+To match any one of several values in a single arm,
+
+213
+00:10:49.560 --> 00:10:51.950
+separate them with a vertical bar.
+
+214
+00:10:52.120 --> 00:10:54.670
+In a pattern, the bar means or.
+
+215
+00:10:55.080 --> 00:10:58.950
+1 | 2, then three, then anything else.
+
+216
+00:10:59.160 --> 00:11:02.910
+x is one, and it prints: one or two.
+
+217
+00:11:03.400 --> 00:11:06.430
+For a run of values, use a range:
+
+218
+00:11:06.440 --> 00:11:09.150
+1..=5.
+
+219
+00:11:09.560 --> 00:11:12.430
+It matches every value from one to five,
+
+220
+00:11:12.360 --> 00:11:13.790
+with both ends included.
+
+221
+00:11:14.120 --> 00:11:18.030
+You could write 1 | 2 | 3 | 4 | 5
+
+222
+00:11:17.960 --> 00:11:18.670
+instead.
+
+223
+00:11:19.000 --> 00:11:22.270
+But the range is shorter, and it stays short from one to
+
+224
+00:11:22.160 --> 00:11:22.990
+a thousand.
+
+225
+00:11:23.400 --> 00:11:25.390
+Ranges work for characters too.
+
+226
+00:11:25.720 --> 00:11:29.550
+From 'a' to 'j' is an early letter, from 'k' to 'z'
+
+227
+00:11:29.640 --> 00:11:30.430
+a late one.
+
+228
+00:11:30.760 --> 00:11:33.470
+The letter 'c' falls in the first range:
+
+229
+00:11:33.480 --> 00:11:34.830
+early ASCII letter.
+
+230
+00:11:35.333 --> 00:11:38.363
+Ranges work only with numbers and characters,
+
+231
+00:11:38.293 --> 00:11:39.483
+and here's why.
+
+232
+00:11:39.653 --> 00:11:42.603
+The compiler checks every range while compiling.
+
+233
+00:11:42.933 --> 00:11:47.083
+Write 5..=1, and it says:
+
+234
+00:11:47.413 --> 00:11:49.803
+lower bound larger than upper bound.
+
+235
+00:11:50.293 --> 00:11:52.443
+To tell whether a range is empty,
+
+236
+00:11:52.333 --> 00:11:54.843
+it has to know how the values are ordered,
+
+237
+00:11:54.773 --> 00:11:57.403
+and it knows that for numbers and characters.
+
+238
+00:11:57.573 --> 00:11:59.803
+Try a range of strings, and it says:
+
+239
+00:12:00.133 --> 00:12:04.003
+only char and numeric types are allowed in range patterns.
+
+240
+00:12:04.213 --> 00:12:07.323
+Today there's also a range without the equals sign,
+
+241
+00:12:07.253 --> 00:12:11.483
+which leaves out its upper end: 1..5,
+
+242
+00:12:11.573 --> 00:12:13.083
+matches one to four.
+
+243
+00:12:13.600 --> 00:12:17.670
+Ranges count when the compiler checks a match covers everything.
+
+244
+00:12:17.840 --> 00:12:21.190
+A u8 is a whole number from zero to two hundred
+
+245
+00:12:21.120 --> 00:12:22.790
+and fifty-five.
+
+246
+00:12:22.720 --> 00:12:26.230
+This match has two arms: zero to ninety-nine,
+
+247
+00:12:26.120 --> 00:12:29.190
+and a hundred and one to two hundred and fifty-five.
+
+248
+00:12:29.120 --> 00:12:30.390
+There's no underscore.
+
+249
+00:12:30.800 --> 00:12:31.990
+Does it compile?
+
+250
+00:12:35.882 --> 00:12:39.712
+It doesn't: pattern one hundred not covered.
+
+251
+00:12:39.642 --> 00:12:43.752
+The compiler works out exactly which values the arms leave out,
+
+252
+00:12:43.642 --> 00:12:45.912
+and here there's just one.
+
+253
+00:12:45.802 --> 00:12:47.899
+Start the second arm at a hundred,
+
+254
+00:12:47.775 --> 00:12:50.992
+and it compiles, with no underscore needed.
+
+255
+00:12:52.900 --> 00:12:56.170
+So: a pattern is the shape of a value,
+
+256
+00:12:56.100 --> 00:12:58.290
+with names where you want the parts.
+
+257
+00:12:58.420 --> 00:13:00.570
+You've been writing them in every let,
+
+258
+00:13:00.540 --> 00:13:04.570
+every for loop, and every parameter, and those have to fit every
+
+259
+00:13:04.500 --> 00:13:05.450
+value.
+
+260
+00:13:05.620 --> 00:13:09.690
+if let, while let, let...else and match are where a pattern
+
+261
+00:13:09.620 --> 00:13:13.250
+may fail, and each of them says what happens when it does.
+
+262
+00:13:13.460 --> 00:13:17.210
+Literals, bars and ranges say which values fit.
+
+263
+00:13:17.100 --> 00:13:19.370
+A name takes whatever is there.
+
+264
+00:13:19.300 --> 00:13:22.170
+And a match makes you account for all the rest.
+
+265
+00:13:22.667 --> 00:13:25.617
+Next time you write let x = 5,
+
+266
+00:13:25.547 --> 00:13:29.057
+you'll know what's there: a pattern that can't fail,
+
+267
+00:13:28.987 --> 00:13:31.377
+binding the whole value to x.
+
+268
+00:13:31.547 --> 00:13:34.577
+And when the compiler says a pattern is refutable,
+
+269
+00:13:34.507 --> 00:13:36.257
+you'll know what it means.
+
+270
+00:13:36.147 --> 00:13:39.457
+There's a value it doesn't fit, and you haven't said what to
+
+271
+00:13:39.387 --> 00:13:40.657
+do with that value.
+

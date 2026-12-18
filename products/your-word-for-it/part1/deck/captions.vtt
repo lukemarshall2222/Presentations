@@ -1,0 +1,1114 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:01.950
+Here's a harmless-looking job.
+
+2
+00:00:02.280 --> 00:00:05.630
+Six numbers in a vector, and you want two mutable views of
+
+3
+00:00:05.560 --> 00:00:08.270
+it: the first three, and the last three,
+
+4
+00:00:08.200 --> 00:00:10.430
+so you can change both halves at once.
+
+5
+00:00:10.520 --> 00:00:11.630
+They don't overlap.
+
+6
+00:00:12.040 --> 00:00:15.230
+Write it the plain way, and the compiler refuses:
+
+7
+00:00:15.160 --> 00:00:17.710
+you can't borrow the slice as mutable twice.
+
+8
+00:00:17.880 --> 00:00:20.350
+It can't see that the halves are separate.
+
+9
+00:00:20.520 --> 00:00:23.950
+So what do you do when you know something the compiler doesn't?
+
+10
+00:00:24.467 --> 00:00:28.377
+This is Your Word for It: unsafe Rust,
+
+11
+00:00:28.307 --> 00:00:31.657
+what it lets you do, and what it asks of you.
+
+12
+00:00:33.567 --> 00:00:38.597
+Rust checks memory while it compiles: that every reference points at something
+
+13
+00:00:38.527 --> 00:00:41.717
+real, and that nothing changes while it's being read.
+
+14
+00:00:42.207 --> 00:00:46.117
+Checking a program without running it is called static analysis,
+
+15
+00:00:46.007 --> 00:00:48.837
+and it's conservative: when it isn't sure,
+
+16
+00:00:48.767 --> 00:00:50.197
+it says no.
+
+17
+00:00:50.087 --> 00:00:53.317
+It's better to turn away some good programs than to let one
+
+18
+00:00:53.327 --> 00:00:54.917
+bad one through.
+
+19
+00:00:54.887 --> 00:00:58.277
+Our two halves are one of the good ones it turns away.
+
+20
+00:00:58.767 --> 00:01:00.117
+There's a second reason.
+
+21
+00:01:00.047 --> 00:01:04.277
+The machine underneath doesn't keep Rust's rules at all.
+
+22
+00:01:04.447 --> 00:01:06.557
+Memory is numbered bytes.
+
+23
+00:01:06.607 --> 00:01:09.117
+A device is an address you write to.
+
+24
+00:01:09.167 --> 00:01:12.037
+And Rust is meant to work at that level too.
+
+25
+00:01:12.207 --> 00:01:14.917
+So Rust has a second language inside it,
+
+26
+00:01:14.847 --> 00:01:16.037
+unsafe Rust.
+
+27
+00:01:16.367 --> 00:01:19.237
+It's ordinary Rust with a few extra powers.
+
+28
+00:01:19.327 --> 00:01:22.357
+Using them says to the compiler: trust me,
+
+29
+00:01:22.287 --> 00:01:23.637
+I know what I'm doing.
+
+30
+00:01:25.533 --> 00:01:29.603
+To use them, you write the unsafe keyword and open a block.
+
+31
+00:01:29.933 --> 00:01:33.683
+Inside it, you can do five things that safe Rust won't let
+
+32
+00:01:33.613 --> 00:01:34.243
+you do.
+
+33
+00:01:34.653 --> 00:01:36.403
+Follow a raw pointer.
+
+34
+00:01:36.493 --> 00:01:39.043
+Call a function that's marked unsafe.
+
+35
+00:01:39.133 --> 00:01:42.003
+Read or change a mutable global variable.
+
+36
+00:01:42.253 --> 00:01:44.363
+Implement an unsafe trait.
+
+37
+00:01:44.413 --> 00:01:46.883
+And read a field of a union.
+
+38
+00:01:46.973 --> 00:01:48.403
+That's the whole list.
+
+39
+00:01:48.900 --> 00:01:51.530
+Unsafe doesn't switch the checks off.
+
+40
+00:01:51.620 --> 00:01:54.490
+The borrow checker still runs inside the block.
+
+41
+00:01:54.580 --> 00:01:57.930
+Take a shared reference and a mutable one to the same number
+
+42
+00:01:58.020 --> 00:02:01.770
+inside unsafe, and you get the same error you'd get anywhere,
+
+43
+00:02:01.780 --> 00:02:04.490
+plus a warning that the block is unnecessary.
+
+44
+00:02:04.660 --> 00:02:08.810
+Unsafe gives you those five actions, and the compiler doesn't check them
+
+45
+00:02:08.740 --> 00:02:09.850
+for memory safety.
+
+46
+00:02:10.180 --> 00:02:12.570
+Everything else, it checks as usual.
+
+47
+00:02:13.067 --> 00:02:15.777
+So unsafe doesn't mean dangerous.
+
+48
+00:02:16.027 --> 00:02:19.337
+It means you've taken on a check the compiler can't do.
+
+49
+00:02:19.467 --> 00:02:23.617
+And since these five actions only happen inside marked blocks,
+
+50
+00:02:23.547 --> 00:02:26.377
+any memory bug must come from one of them.
+
+51
+00:02:26.587 --> 00:02:29.697
+Keep the blocks small, and when something goes wrong,
+
+52
+00:02:29.627 --> 00:02:31.457
+there's very little to search.
+
+53
+00:02:33.367 --> 00:02:36.637
+The first power: following a raw pointer.
+
+54
+00:02:37.207 --> 00:02:41.197
+A raw pointer is a pointer without the promises a reference makes.
+
+55
+00:02:41.527 --> 00:02:44.637
+There are two kinds: *const T,
+
+56
+00:02:44.607 --> 00:02:47.197
+which can't be used to change what it points at,
+
+57
+00:02:47.127 --> 00:02:49.677
+and *mut T, which can.
+
+58
+00:02:49.847 --> 00:02:52.077
+The star is part of the type's name.
+
+59
+00:02:52.567 --> 00:02:56.317
+Unlike a reference, a raw pointer may share its target with other
+
+60
+00:02:56.247 --> 00:02:58.477
+pointers, mutable ones included.
+
+61
+00:02:58.807 --> 00:03:01.117
+It may point at memory that isn't valid,
+
+62
+00:03:01.047 --> 00:03:01.997
+or be null.
+
+63
+00:03:02.327 --> 00:03:05.517
+And unlike a box, it cleans nothing up.
+
+64
+00:03:06.033 --> 00:03:08.983
+You can make raw pointers in ordinary safe code.
+
+65
+00:03:09.313 --> 00:03:13.943
+&raw const borrows a variable as a *const pointer.
+
+66
+00:03:14.033 --> 00:03:17.503
+&raw mut gives a *mut one.
+
+67
+00:03:17.633 --> 00:03:20.463
+Both point at the same number, five.
+
+68
+00:03:20.593 --> 00:03:22.823
+Notice there's no unsafe here.
+
+69
+00:03:22.913 --> 00:03:25.623
+And because they come straight from a local variable,
+
+70
+00:03:25.553 --> 00:03:27.383
+we know these two are valid.
+
+71
+00:03:27.313 --> 00:03:29.383
+Their type just doesn't promise it.
+
+72
+00:03:29.867 --> 00:03:32.097
+Here's one we can't be so sure of.
+
+73
+00:03:32.427 --> 00:03:36.017
+Take a number, and cast it to a pointer with as.
+
+74
+00:03:36.107 --> 00:03:37.577
+That compiles too.
+
+75
+00:03:37.707 --> 00:03:39.497
+What's at that address?
+
+76
+00:03:39.627 --> 00:03:42.257
+There might be data there, or nothing.
+
+77
+00:03:42.147 --> 00:03:44.977
+The compiler might leave the access out entirely,
+
+78
+00:03:44.947 --> 00:03:48.177
+or the program might stop with a segmentation fault.
+
+79
+00:03:48.107 --> 00:03:53.537
+Using it is undefined behaviour: the language promises nothing about what happens.
+
+80
+00:03:54.033 --> 00:03:56.103
+Making a pointer does no harm.
+
+81
+00:03:56.353 --> 00:03:58.023
+The risk is in using it.
+
+82
+00:03:58.433 --> 00:04:00.983
+So following one, with a star in front,
+
+83
+00:04:00.953 --> 00:04:03.743
+has to happen inside an unsafe block.
+
+84
+00:04:03.873 --> 00:04:06.583
+Do that, and both pointers read five.
+
+85
+00:04:06.913 --> 00:04:09.863
+Leave the block out, and the compiler stops you:
+
+86
+00:04:09.793 --> 00:04:14.343
+dereference of raw pointer is unsafe and requires unsafe block.
+
+87
+00:04:14.833 --> 00:04:18.663
+With references, a mutable one and a shared one to the same
+
+88
+00:04:18.593 --> 00:04:20.583
+number at once wouldn't compile.
+
+89
+00:04:20.993 --> 00:04:22.983
+With raw pointers, it does.
+
+90
+00:04:23.553 --> 00:04:28.743
+So, inside an unsafe block: set *r2 to six,
+
+91
+00:04:28.673 --> 00:04:30.743
+then print *r1.
+
+92
+00:04:31.153 --> 00:04:32.183
+What does it print?
+
+93
+00:04:36.071 --> 00:04:38.061
+r1 is six.
+
+94
+00:04:37.951 --> 00:04:41.061
+They're the same place, and nothing stopped us.
+
+95
+00:04:40.951 --> 00:04:45.528
+That's the freedom, and the danger: do that from two threads,
+
+96
+00:04:45.404 --> 00:04:47.181
+and you've got a data race.
+
+97
+00:04:49.067 --> 00:04:52.937
+The second power: calling an unsafe function.
+
+98
+00:04:53.147 --> 00:04:57.137
+It looks like any other function, with unsafe in front.
+
+99
+00:04:57.307 --> 00:05:01.137
+That word means it has requirements the compiler can't check,
+
+100
+00:05:01.067 --> 00:05:03.017
+and the caller must meet them.
+
+101
+00:05:03.227 --> 00:05:05.937
+Call it outside a block, and you're told:
+
+102
+00:05:05.947 --> 00:05:10.897
+call to unsafe function is unsafe and requires unsafe block.
+
+103
+00:05:10.947 --> 00:05:13.617
+Writing the block says: I've read the rules,
+
+104
+00:05:13.547 --> 00:05:15.297
+and I'm keeping them.
+
+105
+00:05:15.427 --> 00:05:20.177
+Inside an unsafe function, an unsafe action still needs its own block,
+
+106
+00:05:20.067 --> 00:05:22.417
+and the compiler warns if it's missing.
+
+107
+00:05:22.933 --> 00:05:25.243
+Now a function you'd actually need.
+
+108
+00:05:25.653 --> 00:05:29.163
+The standard library has a method called split_at_mut.
+
+109
+00:05:29.493 --> 00:05:32.523
+It takes one mutable slice and an index,
+
+110
+00:05:32.453 --> 00:05:36.603
+and gives back two mutable slices: everything before the index,
+
+111
+00:05:36.533 --> 00:05:38.283
+and everything from it on.
+
+112
+00:05:38.453 --> 00:05:41.323
+Split six numbers at three, and you get one,
+
+113
+00:05:41.293 --> 00:05:45.363
+two, three, and four, five, six, both changeable at once.
+
+114
+00:05:45.493 --> 00:05:46.923
+Let's write our own.
+
+115
+00:05:47.433 --> 00:05:50.343
+In safe Rust it looks like two lines.
+
+116
+00:05:50.473 --> 00:05:53.903
+Check the index is in range, then return the part before the
+
+117
+00:05:53.833 --> 00:05:55.823
+middle and the part after it.
+
+118
+00:05:55.993 --> 00:06:00.943
+The compiler refuses: cannot borrow *values as mutable more than once
+
+119
+00:06:00.833 --> 00:06:02.143
+at a time.
+
+120
+00:06:02.073 --> 00:06:05.983
+All it sees is two mutable borrows of the same slice.
+
+121
+00:06:05.913 --> 00:06:09.103
+That they don't overlap is something it can't work out.
+
+122
+00:06:08.993 --> 00:06:11.743
+It even suggests using split_at_mut,
+
+123
+00:06:11.673 --> 00:06:13.183
+which is what we're writing.
+
+124
+00:06:13.700 --> 00:06:15.530
+So we use unsafe.
+
+125
+00:06:15.460 --> 00:06:16.890
+Get the length.
+
+126
+00:06:17.220 --> 00:06:19.530
+Get a raw pointer to the first element,
+
+127
+00:06:19.460 --> 00:06:20.810
+with as_mut_ptr.
+
+128
+00:06:21.140 --> 00:06:23.570
+Keep the check that the middle is in range.
+
+129
+00:06:23.620 --> 00:06:28.250
+Then, in an unsafe block, make two slices from raw parts:
+
+130
+00:06:28.180 --> 00:06:31.690
+one that starts at the pointer and is middle items long,
+
+131
+00:06:31.620 --> 00:06:35.370
+and one that starts middle items further on and takes the rest.
+
+132
+00:06:35.460 --> 00:06:40.010
+Both calls are unsafe: from_raw_parts_mut trusts the pointer and
+
+133
+00:06:39.940 --> 00:06:44.250
+the length, and add trusts that the new address is still inside.
+
+134
+00:06:44.733 --> 00:06:48.403
+Its signature has no unsafe, and that's fine,
+
+135
+00:06:48.413 --> 00:06:51.923
+because every pointer it makes comes from the slice it was given,
+
+136
+00:06:51.813 --> 00:06:54.483
+and the check keeps the middle in range.
+
+137
+00:06:54.413 --> 00:06:58.963
+That's a safe abstraction: unsafe inside, and no way to misuse it
+
+138
+00:06:58.893 --> 00:07:00.323
+from outside.
+
+139
+00:07:00.253 --> 00:07:01.763
+So here's the test.
+
+140
+00:07:01.693 --> 00:07:04.963
+Call it on our six numbers, but split at seven.
+
+141
+00:07:04.893 --> 00:07:05.843
+What happens?
+
+142
+00:07:09.732 --> 00:07:12.735
+It panics: assertion failed.
+
+143
+00:07:12.639 --> 00:07:15.922
+A clean stop, before any pointer is made.
+
+144
+00:07:15.812 --> 00:07:19.269
+Without that line, this debug build still stops,
+
+145
+00:07:19.145 --> 00:07:21.989
+but only because a subtraction overflows.
+
+146
+00:07:21.865 --> 00:07:25.482
+A release build skips that check, and the slices could run past
+
+147
+00:07:25.412 --> 00:07:26.655
+the end.
+
+148
+00:07:26.559 --> 00:07:29.682
+A safe function must be safe for every argument,
+
+149
+00:07:29.572 --> 00:07:31.682
+not only the sensible ones.
+
+150
+00:07:31.572 --> 00:07:34.122
+That property is called soundness.
+
+151
+00:07:34.633 --> 00:07:36.063
+Compare that with this.
+
+152
+00:07:35.993 --> 00:07:40.703
+Take an arbitrary address, and ask from_raw_parts_mut for ten
+
+153
+00:07:40.713 --> 00:07:42.063
+thousand numbers there.
+
+154
+00:07:42.473 --> 00:07:45.823
+We don't own that memory, and nothing says there are numbers in
+
+155
+00:07:45.753 --> 00:07:49.863
+it, so making the slice is already undefined behaviour.
+
+156
+00:07:50.073 --> 00:07:53.183
+On this machine, the slice is made without complaint,
+
+157
+00:07:53.073 --> 00:07:54.463
+and its length prints.
+
+158
+00:07:54.873 --> 00:07:56.783
+The moment we read the first item,
+
+159
+00:07:56.713 --> 00:07:59.743
+the program is killed: segmentation fault.
+
+160
+00:08:01.633 --> 00:08:05.143
+Sometimes Rust has to call code in another language.
+
+161
+00:08:05.233 --> 00:08:09.943
+The keyword extern sets that up: a foreign function interface,
+
+162
+00:08:09.913 --> 00:08:11.383
+or FFI.
+
+163
+00:08:11.553 --> 00:08:15.143
+Here we declare abs, from C's standard library.
+
+164
+00:08:15.233 --> 00:08:18.903
+The quoted C names the application binary interface,
+
+165
+00:08:18.833 --> 00:08:22.023
+the ABI: exactly how a call is made at the
+
+166
+00:08:21.953 --> 00:08:23.623
+level of the machine.
+
+167
+00:08:23.513 --> 00:08:27.383
+The block is marked unsafe, because Rust can't check C,
+
+168
+00:08:27.313 --> 00:08:30.423
+so each call needs an unsafe block as well.
+
+169
+00:08:30.353 --> 00:08:31.863
+It prints three.
+
+170
+00:08:31.753 --> 00:08:35.703
+Leaving unsafe off the extern block is an error in itself.
+
+171
+00:08:36.200 --> 00:08:39.430
+Some foreign functions are perfectly safe to call.
+
+172
+00:08:39.560 --> 00:08:43.390
+abs takes any i32 and touches no memory.
+
+173
+00:08:43.560 --> 00:08:48.270
+Inside an unsafe extern block, everything is unsafe by default,
+
+174
+00:08:48.200 --> 00:08:51.310
+but you can mark one function with the safe keyword,
+
+175
+00:08:51.240 --> 00:08:53.470
+and then calling it needs no block.
+
+176
+00:08:53.640 --> 00:08:56.430
+But writing safe doesn't make it safe.
+
+177
+00:08:56.360 --> 00:08:58.350
+It's a promise you make to Rust,
+
+178
+00:08:58.320 --> 00:09:00.350
+and keeping it is your job.
+
+179
+00:09:00.867 --> 00:09:02.737
+It works the other way too.
+
+180
+00:09:02.867 --> 00:09:05.817
+Put extern "C" in front of a Rust function,
+
+181
+00:09:05.747 --> 00:09:09.337
+and C code can call it, once it's built as a library.
+
+182
+00:09:09.507 --> 00:09:13.337
+Normally the compiler mangles names, adding information,
+
+183
+00:09:13.307 --> 00:09:16.217
+so ours becomes a long string like this.
+
+184
+00:09:16.387 --> 00:09:20.537
+C needs the plain name, so we switch that off with no_mangle.
+
+185
+00:09:20.627 --> 00:09:24.457
+That's unsafe in its own way, because two libraries could export the
+
+186
+00:09:24.387 --> 00:09:25.177
+same name.
+
+187
+00:09:25.507 --> 00:09:28.537
+So the attribute itself is written unsafe,
+
+188
+00:09:28.467 --> 00:09:29.497
+no_mangle.
+
+189
+00:09:29.587 --> 00:09:33.017
+Linked into a small C program, it prints its line.
+
+190
+00:09:34.933 --> 00:09:37.963
+The third power is about global variables.
+
+191
+00:09:38.053 --> 00:09:40.443
+In Rust they're called static variables.
+
+192
+00:09:40.853 --> 00:09:43.883
+This one holds a string slice, hello world.
+
+193
+00:09:44.213 --> 00:09:47.243
+A reference stored in a static must live as long as the
+
+194
+00:09:47.173 --> 00:09:49.883
+program, and the compiler works that out for you.
+
+195
+00:09:50.213 --> 00:09:53.003
+Reading an immutable static is safe.
+
+196
+00:09:53.253 --> 00:09:55.243
+How is it different from a constant?
+
+197
+00:09:55.333 --> 00:09:59.563
+A static has one fixed address, and every use reads that same
+
+198
+00:09:59.493 --> 00:10:00.123
+place.
+
+199
+00:10:00.453 --> 00:10:03.723
+A constant may be copied into each place it's used.
+
+200
+00:10:04.233 --> 00:10:08.383
+A static can also be mutable, and then reading or writing it
+
+201
+00:10:08.313 --> 00:10:09.263
+is unsafe.
+
+202
+00:10:09.593 --> 00:10:10.383
+Why?
+
+203
+00:10:10.553 --> 00:10:13.983
+Any thread can reach a global, and two threads changing it at
+
+204
+00:10:13.913 --> 00:10:15.823
+once is a data race.
+
+205
+00:10:15.993 --> 00:10:20.063
+Here, COUNTER starts at zero, and add_to_count adds to it.
+
+206
+00:10:20.393 --> 00:10:22.783
+It's single threaded, so it prints three.
+
+207
+00:10:23.113 --> 00:10:25.503
+But add_to_count is marked unsafe,
+
+208
+00:10:25.393 --> 00:10:28.143
+and above it is a comment starting with SAFETY,
+
+209
+00:10:28.113 --> 00:10:31.983
+which tells callers the rule: only from one thread at a time.
+
+210
+00:10:32.393 --> 00:10:36.783
+Writing that comment, on every unsafe function and every unsafe block,
+
+211
+00:10:36.713 --> 00:10:37.823
+is the custom.
+
+212
+00:10:38.333 --> 00:10:42.243
+Printing COUNTER directly would quietly take a reference to it,
+
+213
+00:10:42.133 --> 00:10:47.363
+and the compiler denies that: creating a shared reference to mutable static.
+
+214
+00:10:47.293 --> 00:10:49.923
+So this program reads through a raw pointer,
+
+215
+00:10:49.893 --> 00:10:52.083
+with &raw const.
+
+216
+00:10:52.253 --> 00:10:56.003
+Better still, where you can, use the thread-safe types,
+
+217
+00:10:55.933 --> 00:10:58.963
+like a mutex, and let the compiler check for you.
+
+218
+00:11:00.867 --> 00:11:04.537
+The fourth power: implementing an unsafe trait.
+
+219
+00:11:05.107 --> 00:11:08.457
+A trait is unsafe when it comes with a rule the compiler
+
+220
+00:11:08.387 --> 00:11:09.257
+can't check.
+
+221
+00:11:09.667 --> 00:11:15.017
+You declare it with unsafe trait, and each implementation must say unsafe
+
+222
+00:11:14.947 --> 00:11:18.057
+impl: I promise my type keeps the rule.
+
+223
+00:11:18.467 --> 00:11:22.137
+Forget the word, and you're told the trait requires an unsafe impl
+
+224
+00:11:22.067 --> 00:11:23.017
+declaration.
+
+225
+00:11:23.507 --> 00:11:25.897
+Send and Sync are two such traits.
+
+226
+00:11:26.227 --> 00:11:29.177
+A struct holding a raw pointer isn't Send,
+
+227
+00:11:29.067 --> 00:11:31.017
+so it can't move to another thread.
+
+228
+00:11:31.427 --> 00:11:35.337
+If you've checked that it's fine, unsafe impl Send is how you
+
+229
+00:11:35.307 --> 00:11:36.137
+say so.
+
+230
+00:11:36.633 --> 00:11:39.823
+The fifth: reading a field of a union.
+
+231
+00:11:40.313 --> 00:11:43.983
+A union looks like a struct, but all its fields share the
+
+232
+00:11:43.953 --> 00:11:46.943
+same memory, and only one of them is meant to be there
+
+233
+00:11:46.833 --> 00:11:47.663
+at a time.
+
+234
+00:11:48.073 --> 00:11:49.743
+They're mostly for talking to C.
+
+235
+00:11:50.233 --> 00:11:53.023
+Rust can't know which field was written last,
+
+236
+00:11:52.953 --> 00:11:55.543
+so reading any field is unsafe.
+
+237
+00:11:55.753 --> 00:11:57.983
+Store 1.0 as a float,
+
+238
+00:11:57.913 --> 00:12:00.223
+read it back as a u32,
+
+239
+00:12:00.153 --> 00:12:02.463
+and you get its raw bits as a number.
+
+240
+00:12:04.367 --> 00:12:06.597
+So who checks the five powers?
+
+241
+00:12:07.007 --> 00:12:09.637
+Mostly you, but there's help.
+
+242
+00:12:09.807 --> 00:12:13.917
+Miri is an official Rust tool for finding undefined behaviour.
+
+243
+00:12:14.047 --> 00:12:16.517
+The borrow checker is a static tool:
+
+244
+00:12:16.447 --> 00:12:18.437
+it judges code without running it.
+
+245
+00:12:18.767 --> 00:12:21.877
+Miri is dynamic: it runs your program,
+
+246
+00:12:21.807 --> 00:12:25.317
+or your tests, and checks each step against the rules as it
+
+247
+00:12:25.247 --> 00:12:29.317
+happens, for example, reading through a pointer that dangles.
+
+248
+00:12:29.407 --> 00:12:31.717
+It needs a nightly build of Rust.
+
+249
+00:12:32.200 --> 00:12:33.830
+Miri has a limit.
+
+250
+00:12:33.880 --> 00:12:36.590
+It only sees code that actually runs.
+
+251
+00:12:36.680 --> 00:12:40.390
+A mistake on a path your tests never take stays hidden.
+
+252
+00:12:40.520 --> 00:12:43.230
+So if Miri finds a problem, there's a bug.
+
+253
+00:12:43.480 --> 00:12:46.790
+If it finds nothing, that doesn't prove there isn't one.
+
+254
+00:12:46.920 --> 00:12:49.350
+Use it together with good tests.
+
+255
+00:12:49.480 --> 00:12:53.390
+Rust's official guide to unsafe code, the Rustonomicon,
+
+256
+00:12:53.320 --> 00:12:54.510
+goes deeper.
+
+257
+00:12:55.000 --> 00:12:56.590
+Time to check yourself.
+
+258
+00:12:56.920 --> 00:12:58.190
+Five lines.
+
+259
+00:12:58.360 --> 00:13:00.510
+Make a raw pointer to a variable.
+
+260
+00:13:00.840 --> 00:13:02.550
+Read through that pointer.
+
+261
+00:13:02.680 --> 00:13:04.870
+Call our split_at_mut.
+
+262
+00:13:05.000 --> 00:13:07.070
+Read the static, HELLO_WORLD.
+
+263
+00:13:07.320 --> 00:13:10.590
+And add one to COUNTER, the mutable static.
+
+264
+00:13:10.760 --> 00:13:12.910
+Which of them need an unsafe block?
+
+265
+00:13:16.786 --> 00:13:17.896
+Two.
+
+266
+00:13:17.826 --> 00:13:21.056
+Reading through the pointer, and changing COUNTER.
+
+267
+00:13:20.946 --> 00:13:23.296
+Making a pointer is safe.
+
+268
+00:13:23.186 --> 00:13:25.843
+Our split_at_mut is a safe function,
+
+269
+00:13:25.799 --> 00:13:27.536
+whatever it does inside.
+
+270
+00:13:27.426 --> 00:13:30.536
+And an immutable static is safe to read.
+
+271
+00:13:32.433 --> 00:13:36.103
+Unsafe Rust isn't a switch that turns the checks off.
+
+272
+00:13:36.193 --> 00:13:39.943
+It's five specific things the compiler can't verify,
+
+273
+00:13:39.873 --> 00:13:42.423
+and a marked place where you say that you have.
+
+274
+00:13:42.833 --> 00:13:44.583
+Keep those places small.
+
+275
+00:13:44.833 --> 00:13:48.143
+Wrap them in functions that are safe for every argument.
+
+276
+00:13:48.273 --> 00:13:51.863
+Write down, in a SAFETY comment, why each one is fine.
+
+277
+00:13:52.193 --> 00:13:54.503
+When the compiler takes your word for it,
+
+278
+00:13:54.433 --> 00:13:56.423
+make sure your word is good.
+

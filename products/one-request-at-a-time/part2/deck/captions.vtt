@@ -1,0 +1,1006 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.710
+Here's a small web server, written by hand in Rust.
+
+2
+00:00:04.040 --> 00:00:08.030
+It answers / with a page, and /sleep with the same
+
+3
+00:00:07.960 --> 00:00:11.550
+page after five seconds, as a stand-in for slow work.
+
+4
+00:00:11.960 --> 00:00:16.910
+Request /sleep and then /, and / takes five seconds too.
+
+5
+00:00:17.080 --> 00:00:19.710
+The server handles one connection at a time,
+
+6
+00:00:19.640 --> 00:00:22.630
+so the quick request waits behind the slow one.
+
+7
+00:00:22.760 --> 00:00:26.270
+Let's fix that, by giving the server a fixed team of threads
+
+8
+00:00:26.160 --> 00:00:27.470
+to share the work.
+
+9
+00:00:27.967 --> 00:00:30.837
+Four threads, started and waiting.
+
+10
+00:00:31.407 --> 00:00:35.477
+This is Next, Please: a thread pool for a web server,
+
+11
+00:00:35.407 --> 00:00:37.557
+built one error at a time.
+
+12
+00:00:39.467 --> 00:00:41.417
+First, what we have.
+
+13
+00:00:41.627 --> 00:00:43.857
+Main binds a listener to a port,
+
+14
+00:00:43.787 --> 00:00:46.337
+and loops over the incoming connections.
+
+15
+00:00:46.507 --> 00:00:50.977
+Each one goes to handle_connection, which reads the request's first line,
+
+16
+00:00:50.907 --> 00:00:53.217
+chooses a status line and a file,
+
+17
+00:00:53.147 --> 00:00:56.737
+and writes back a response: two hundred with the page,
+
+18
+00:00:56.667 --> 00:00:58.977
+or 404 with an error page.
+
+19
+00:00:59.467 --> 00:01:02.657
+The /sleep case sleeps five seconds first.
+
+20
+00:01:03.067 --> 00:01:05.217
+All of it runs on the main thread.
+
+21
+00:01:05.733 --> 00:01:10.283
+A thread is a separate line of execution inside the same program,
+
+22
+00:01:10.213 --> 00:01:12.523
+and several can run at the same time.
+
+23
+00:01:12.693 --> 00:01:16.283
+thread::spawn starts one, and runs the closure you give it on
+
+24
+00:01:16.186 --> 00:01:17.563
+the new thread.
+
+25
+00:01:17.453 --> 00:01:20.443
+A closure can use values from the code around it,
+
+26
+00:01:20.333 --> 00:01:23.323
+and a thread's closure must own what it uses,
+
+27
+00:01:23.253 --> 00:01:26.363
+because the thread may outlive the code that started it.
+
+28
+00:01:28.267 --> 00:01:30.497
+The quickest fix is one line.
+
+29
+00:01:30.587 --> 00:01:33.977
+Wrap the call in thread::spawn, so that each connection gets a
+
+30
+00:01:33.867 --> 00:01:34.897
+thread of its own.
+
+31
+00:01:35.227 --> 00:01:39.057
+Same test as before: /sleep, then /.
+
+32
+00:01:39.387 --> 00:01:42.017
+Now / comes back in under a second,
+
+33
+00:01:41.947 --> 00:01:44.417
+while /sleep is still sleeping.
+
+34
+00:01:44.900 --> 00:01:46.450
+But there's no limit.
+
+35
+00:01:46.580 --> 00:01:51.050
+Every connection makes a new thread, and every thread costs memory,
+
+36
+00:01:50.980 --> 00:01:52.890
+and work for the operating system.
+
+37
+00:01:53.220 --> 00:01:55.530
+Ten requests, ten threads.
+
+38
+00:01:55.620 --> 00:01:59.210
+Ten million requests, from someone who means harm,
+
+39
+00:01:59.140 --> 00:02:02.170
+and the server spends everything it has on threads,
+
+40
+00:02:02.100 --> 00:02:03.770
+and stops answering anyone.
+
+41
+00:02:04.100 --> 00:02:06.730
+That's called a denial of service attack.
+
+42
+00:02:06.820 --> 00:02:08.970
+We want a fixed number of threads,
+
+43
+00:02:09.020 --> 00:02:10.490
+chosen in advance.
+
+44
+00:02:12.400 --> 00:02:15.350
+That's a thread pool: a group of threads,
+
+45
+00:02:15.280 --> 00:02:17.670
+started in advance, waiting for work.
+
+46
+00:02:18.080 --> 00:02:20.150
+Jobs wait in a single queue.
+
+47
+00:02:20.480 --> 00:02:22.710
+A free thread takes the next job,
+
+48
+00:02:22.680 --> 00:02:24.830
+does it, and comes back for another.
+
+49
+00:02:24.960 --> 00:02:28.630
+With four threads, four requests can be served at once,
+
+50
+00:02:28.520 --> 00:02:30.550
+and a fifth waits in the queue,
+
+51
+00:02:30.480 --> 00:02:33.190
+but only until one of the four is free.
+
+52
+00:02:33.520 --> 00:02:37.030
+Picture a barber's shop with four chairs and one bench:
+
+53
+00:02:36.960 --> 00:02:39.990
+whoever finishes first calls the next customer.
+
+54
+00:02:40.500 --> 00:02:43.850
+Before building it, decide how it should look to the code that
+
+55
+00:02:43.780 --> 00:02:46.410
+uses it, and write that code first,
+
+56
+00:02:46.340 --> 00:02:47.690
+as you wish it were.
+
+57
+00:02:47.860 --> 00:02:50.610
+ThreadPool::new, with four threads.
+
+58
+00:02:50.740 --> 00:02:54.090
+Then, for each connection, pool.execute,
+
+59
+00:02:54.020 --> 00:02:57.130
+with a closure: the same shape as thread::spawn,
+
+60
+00:02:57.060 --> 00:02:59.850
+so switching from one to the other is a small change.
+
+61
+00:03:00.260 --> 00:03:01.770
+This won't compile yet.
+
+62
+00:03:02.020 --> 00:03:05.530
+That's the plan: let the compiler tell us what's missing,
+
+63
+00:03:05.460 --> 00:03:07.130
+one error at a time.
+
+64
+00:03:09.033 --> 00:03:10.543
+Run cargo check.
+
+65
+00:03:10.633 --> 00:03:14.143
+Error: cannot find type ThreadPool in this scope.
+
+66
+00:03:14.473 --> 00:03:15.263
+Fair enough.
+
+67
+00:03:15.593 --> 00:03:18.863
+The pool goes in a library, since a pool of threads has
+
+68
+00:03:18.793 --> 00:03:20.743
+nothing to do with web pages.
+
+69
+00:03:20.873 --> 00:03:24.903
+That's a new file, src/lib.rs,
+
+70
+00:03:24.953 --> 00:03:29.503
+with the simplest definition there is: a public struct with no fields.
+
+71
+00:03:29.673 --> 00:03:32.943
+Main brings it in with use hello::ThreadPool.
+
+72
+00:03:33.273 --> 00:03:35.223
+Hello is the crate's name.
+
+73
+00:03:35.353 --> 00:03:38.063
+Now the crate has a library and a program,
+
+74
+00:03:37.993 --> 00:03:40.623
+and any other program could use the pool too.
+
+75
+00:03:41.133 --> 00:03:42.243
+Check again.
+
+76
+00:03:42.333 --> 00:03:44.723
+No associated function named new.
+
+77
+00:03:45.133 --> 00:03:48.776
+So write the simplest new: it takes a size and returns a
+
+78
+00:03:48.653 --> 00:03:49.683
+ThreadPool.
+
+79
+00:03:49.773 --> 00:03:53.443
+The size is a usize, because a negative number of threads makes
+
+80
+00:03:53.373 --> 00:03:56.723
+no sense, and because it will be the length of a collection,
+
+81
+00:03:56.653 --> 00:03:58.323
+which is what usize is for.
+
+82
+00:03:58.733 --> 00:03:59.523
+Check again.
+
+83
+00:03:59.773 --> 00:04:01.843
+No method named execute.
+
+84
+00:04:02.013 --> 00:04:05.443
+One error at a time, the compiler is reading our wish list
+
+85
+00:04:05.373 --> 00:04:06.483
+back to us.
+
+86
+00:04:06.967 --> 00:04:08.797
+Execute takes a closure.
+
+87
+00:04:09.127 --> 00:04:10.437
+But what kind?
+
+88
+00:04:10.567 --> 00:04:14.237
+A closure parameter is bounded by one of three traits:
+
+89
+00:04:14.167 --> 00:04:17.597
+Fn, FnMut, or FnOnce.
+
+90
+00:04:17.927 --> 00:04:20.797
+We'll be handing this closure on to thread::spawn,
+
+91
+00:04:20.727 --> 00:04:23.757
+so look at what spawn asks of its closure:
+
+92
+00:04:23.687 --> 00:04:27.117
+FnOnce, Send, and 'static.
+
+93
+00:04:27.287 --> 00:04:31.077
+FnOnce, because a request's job runs only once.
+
+94
+00:04:31.207 --> 00:04:34.397
+Send, because the closure goes to another thread.
+
+95
+00:04:34.367 --> 00:04:38.237
+And 'static, because nobody knows how long that thread will keep
+
+96
+00:04:38.167 --> 00:04:38.877
+it.
+
+97
+00:04:38.847 --> 00:04:41.357
+So execute asks for the same.
+
+98
+00:04:41.247 --> 00:04:44.557
+The brackets after FnOnce are there even though the closure
+
+99
+00:04:44.487 --> 00:04:45.997
+takes no arguments.
+
+100
+00:04:46.500 --> 00:04:48.330
+Check: it compiles.
+
+101
+00:04:48.740 --> 00:04:52.330
+Run it and request a page, and the connection is reset,
+
+102
+00:04:52.260 --> 00:04:54.890
+just as if there were no server code at all.
+
+103
+00:04:55.060 --> 00:04:58.170
+Execute is given the closure, and simply drops it,
+
+104
+00:04:58.060 --> 00:05:00.370
+and the stream inside it goes too.
+
+105
+00:05:00.660 --> 00:05:04.490
+There's a saying about strict compilers: if it compiles,
+
+106
+00:05:04.420 --> 00:05:05.690
+it works.
+
+107
+00:05:05.580 --> 00:05:06.490
+It isn't true.
+
+108
+00:05:06.900 --> 00:05:09.050
+This compiles, and does nothing.
+
+109
+00:05:09.380 --> 00:05:13.450
+In a real project, this is the moment to start writing tests.
+
+110
+00:05:13.967 --> 00:05:16.037
+A quick test of that choice.
+
+111
+00:05:16.207 --> 00:05:20.757
+Suppose execute asked for Fn instead of FnOnce:
+
+112
+00:05:20.687 --> 00:05:23.157
+a closure that can be called again and again.
+
+113
+00:05:23.567 --> 00:05:25.237
+Would main still compile?
+
+114
+00:05:29.118 --> 00:05:30.148
+No.
+
+115
+00:05:30.078 --> 00:05:33.988
+Cannot move out of stream, a captured variable in an Fn
+
+116
+00:05:34.398 --> 00:05:35.148
+closure.
+
+117
+00:05:35.038 --> 00:05:38.041
+Our closure hands the stream to handle_connection,
+
+118
+00:05:37.945 --> 00:05:39.388
+and gives it away.
+
+119
+00:05:39.278 --> 00:05:41.348
+It can only do that once.
+
+120
+00:05:41.398 --> 00:05:44.308
+So FnOnce is the one that fits.
+
+121
+00:05:46.200 --> 00:05:47.870
+Now fill in new.
+
+122
+00:05:48.200 --> 00:05:51.230
+A pool with no threads makes no sense either,
+
+123
+00:05:51.160 --> 00:05:54.070
+but zero is a perfectly good usize.
+
+124
+00:05:54.200 --> 00:05:58.830
+So new starts with an assert: size must be greater than zero,
+
+125
+00:05:58.720 --> 00:06:00.190
+or the program panics.
+
+126
+00:06:00.440 --> 00:06:02.870
+The doc comment says so, under a heading,
+
+127
+00:06:02.840 --> 00:06:05.630
+Panics, which is where Rust users look for it.
+
+128
+00:06:05.960 --> 00:06:09.150
+The other choice would be a function called build that returns a
+
+129
+00:06:09.240 --> 00:06:11.390
+Result, so the caller can recover.
+
+130
+00:06:11.480 --> 00:06:15.230
+Here, asking for no threads at all is treated as a bug,
+
+131
+00:06:15.160 --> 00:06:17.390
+and a bug should stop the program.
+
+132
+00:06:17.900 --> 00:06:19.570
+Next, the threads.
+
+133
+00:06:19.980 --> 00:06:24.130
+thread::spawn returns a JoinHandle: a handle you can use later
+
+134
+00:06:24.060 --> 00:06:26.050
+to wait for the thread to finish.
+
+135
+00:06:26.220 --> 00:06:29.970
+Our closures return nothing, so it's a JoinHandle of the unit
+
+136
+00:06:29.900 --> 00:06:30.370
+type.
+
+137
+00:06:30.780 --> 00:06:32.850
+The pool will keep a vector of them,
+
+138
+00:06:32.820 --> 00:06:36.210
+and Vec::with_capacity makes room for all of them at once,
+
+139
+00:06:36.140 --> 00:06:38.010
+since we know how many there'll be.
+
+140
+00:06:38.140 --> 00:06:39.610
+But there's a snag.
+
+141
+00:06:39.740 --> 00:06:42.290
+Spawn wants the thread's code right now,
+
+142
+00:06:42.220 --> 00:06:43.810
+as the thread starts.
+
+143
+00:06:43.900 --> 00:06:47.330
+We want threads that start empty, and wait for code that comes
+
+144
+00:06:47.260 --> 00:06:47.810
+later.
+
+145
+00:06:48.220 --> 00:06:50.690
+The standard library has nothing for that,
+
+146
+00:06:50.620 --> 00:06:52.130
+so we'll build it.
+
+147
+00:06:52.633 --> 00:06:56.303
+So between the pool and its threads goes a new struct,
+
+148
+00:06:56.233 --> 00:06:56.863
+Worker.
+
+149
+00:06:57.193 --> 00:06:59.263
+That's the usual name in a pool:
+
+150
+00:06:59.193 --> 00:07:02.383
+a worker picks up code, and runs it on its own thread.
+
+151
+00:07:02.633 --> 00:07:06.463
+Each Worker holds an id, for telling them apart in logs,
+
+152
+00:07:06.393 --> 00:07:08.143
+and its thread's JoinHandle.
+
+153
+00:07:08.473 --> 00:07:12.223
+For now, Worker::new spawns a thread with an empty closure.
+
+154
+00:07:12.553 --> 00:07:16.623
+Worker is private: code outside the library doesn't need to know how
+
+155
+00:07:16.513 --> 00:07:17.783
+the pool works.
+
+156
+00:07:17.913 --> 00:07:22.063
+ThreadPool::new makes one Worker for each id from zero up
+
+157
+00:07:21.993 --> 00:07:24.863
+to the size, and keeps them in a vector.
+
+158
+00:07:24.793 --> 00:07:28.383
+One more thing: if the operating system can't make a thread,
+
+159
+00:07:28.313 --> 00:07:30.063
+spawn panics.
+
+160
+00:07:29.993 --> 00:07:32.863
+A pool for real use would use thread::Builder,
+
+161
+00:07:32.833 --> 00:07:35.423
+whose spawn returns a Result instead.
+
+162
+00:07:37.333 --> 00:07:39.563
+Now the workers need jobs.
+
+163
+00:07:39.653 --> 00:07:41.883
+A channel is the tool for that:
+
+164
+00:07:41.813 --> 00:07:44.763
+one end sends values, the other receives them,
+
+165
+00:07:44.693 --> 00:07:48.003
+in order, and the two ends can be on different threads.
+
+166
+00:07:48.133 --> 00:07:49.083
+Here's the plan.
+
+167
+00:07:49.413 --> 00:07:52.763
+The pool makes a channel, and keeps the sending end.
+
+168
+00:07:52.693 --> 00:07:55.083
+Each worker gets the receiving end.
+
+169
+00:07:55.253 --> 00:07:57.483
+Execute wraps the closure up as a job,
+
+170
+00:07:57.373 --> 00:07:58.523
+and sends it.
+
+171
+00:07:58.453 --> 00:08:01.723
+And each worker's thread loops: receive a job,
+
+172
+00:08:01.653 --> 00:08:03.563
+run it, receive the next.
+
+173
+00:08:04.067 --> 00:08:07.097
+First attempt: make the channel in new,
+
+174
+00:08:07.027 --> 00:08:09.497
+and pass the receiver to every worker.
+
+175
+00:08:09.667 --> 00:08:13.257
+The compiler stops us: use of moved value,
+
+176
+00:08:13.387 --> 00:08:14.097
+receiver.
+
+177
+00:08:14.227 --> 00:08:17.257
+Value moved here, in previous iteration of loop.
+
+178
+00:08:17.587 --> 00:08:20.337
+The first worker took it, and there was nothing left for the
+
+179
+00:08:20.227 --> 00:08:20.857
+second.
+
+180
+00:08:21.267 --> 00:08:25.097
+Rust's channel is multiple producer, single consumer:
+
+181
+00:08:25.027 --> 00:08:28.137
+you can clone the sending end, but not the receiving end.
+
+182
+00:08:28.387 --> 00:08:30.297
+And we don't want copies anyway.
+
+183
+00:08:30.307 --> 00:08:34.137
+We want one queue, where each job is taken by exactly one
+
+184
+00:08:34.067 --> 00:08:34.897
+worker.
+
+185
+00:08:35.027 --> 00:08:37.737
+Taking a job also changes the receiver,
+
+186
+00:08:37.667 --> 00:08:40.057
+so the workers need a safe way to share it,
+
+187
+00:08:40.027 --> 00:08:41.257
+and to change it.
+
+188
+00:08:41.767 --> 00:08:43.517
+There's a standard pair for that.
+
+189
+00:08:43.927 --> 00:08:46.957
+Arc lets several threads own one value:
+
+190
+00:08:46.887 --> 00:08:49.837
+it counts the owners, safely across threads,
+
+191
+00:08:49.767 --> 00:08:52.557
+and frees the value when the last one lets go.
+
+192
+00:08:52.727 --> 00:08:56.957
+Mutex lets only one thread at a time reach the value inside:
+
+193
+00:08:56.847 --> 00:08:59.997
+you lock it, use it, and the lock is released when you're
+
+194
+00:08:59.927 --> 00:09:00.397
+done.
+
+195
+00:09:00.887 --> 00:09:03.117
+So the receiver goes in a Mutex,
+
+196
+00:09:03.047 --> 00:09:04.917
+and that goes in an Arc.
+
+197
+00:09:05.047 --> 00:09:07.117
+Each worker gets a clone of the Arc,
+
+198
+00:09:07.087 --> 00:09:09.157
+which just adds one to the count.
+
+199
+00:09:09.287 --> 00:09:12.077
+In the shop: one bench, and one bell.
+
+200
+00:09:12.407 --> 00:09:15.837
+Only the barber holding the bell can call the next customer.
+
+201
+00:09:16.333 --> 00:09:18.163
+Now execute can send.
+
+202
+00:09:18.093 --> 00:09:21.923
+A job is a boxed closure: a Box,
+
+203
+00:09:21.853 --> 00:09:24.803
+of dyn FnOnce, plus Send,
+
+204
+00:09:24.773 --> 00:09:26.003
+plus 'static.
+
+205
+00:09:26.333 --> 00:09:30.163
+Every closure has its own type, and the Box lets closures of
+
+206
+00:09:30.093 --> 00:09:32.403
+all those types travel through one channel.
+
+207
+00:09:32.653 --> 00:09:37.203
+A type alias, type Job equals, gives that long name a short
+
+208
+00:09:37.133 --> 00:09:37.523
+one.
+
+209
+00:09:37.853 --> 00:09:40.803
+Execute boxes the closure and sends it.
+
+210
+00:09:40.973 --> 00:09:43.683
+Send could fail if every receiver were gone.
+
+211
+00:09:44.013 --> 00:09:46.403
+That can't happen while the pool exists,
+
+212
+00:09:46.293 --> 00:09:49.523
+but the compiler doesn't know that, so we unwrap.
+
+213
+00:09:50.033 --> 00:09:51.623
+Last, the worker.
+
+214
+00:09:51.553 --> 00:09:54.103
+Its thread loops forever.
+
+215
+00:09:54.273 --> 00:09:55.743
+Lock the mutex.
+
+216
+00:09:55.873 --> 00:10:00.263
+Unwrap: locking only fails if another thread panicked while it held the
+
+217
+00:10:00.193 --> 00:10:03.463
+lock, and then panicking here too is the right thing.
+
+218
+00:10:03.953 --> 00:10:07.863
+Receive: wait for a job, and if there isn't one yet,
+
+219
+00:10:07.793 --> 00:10:09.783
+this thread sleeps until there is.
+
+220
+00:10:10.193 --> 00:10:14.663
+Unwrap again: receiving only fails if the sending end is gone.
+
+221
+00:10:14.993 --> 00:10:17.383
+Then print which worker got the job,
+
+222
+00:10:17.313 --> 00:10:18.263
+and call it.
+
+223
+00:10:18.353 --> 00:10:20.983
+Because only one worker can hold the lock,
+
+224
+00:10:20.913 --> 00:10:23.623
+only one at a time is waiting at the channel.
+
+225
+00:10:25.533 --> 00:10:26.603
+It works.
+
+226
+00:10:26.653 --> 00:10:30.003
+The compiler warns that some fields are never read,
+
+227
+00:10:29.893 --> 00:10:33.003
+a hint that nothing ever cleans these threads up.
+
+228
+00:10:33.133 --> 00:10:36.723
+Make a few requests, and the jobs are spread across the workers:
+
+229
+00:10:36.733 --> 00:10:38.963
+zero, one, three, two.
+
+230
+00:10:39.293 --> 00:10:40.883
+Yours will be in a different order.
+
+231
+00:10:41.293 --> 00:10:45.043
+Now the usual test: /sleep, then /.
+
+232
+00:10:45.453 --> 00:10:47.683
+/ comes back in under a second,
+
+233
+00:10:47.653 --> 00:10:49.563
+while one worker is still asleep.
+
+234
+00:10:49.613 --> 00:10:53.523
+And however many requests arrive, there are never more than four worker
+
+235
+00:10:53.613 --> 00:10:54.323
+threads.
+
+236
+00:10:54.833 --> 00:10:56.343
+One more test.
+
+237
+00:10:56.513 --> 00:10:59.543
+Four requests for /sleep arrive together,
+
+238
+00:10:59.473 --> 00:11:01.543
+and then one for /.
+
+239
+00:11:01.713 --> 00:11:03.303
+How long does / take?
+
+240
+00:11:07.189 --> 00:11:08.779
+Five seconds.
+
+241
+00:11:08.749 --> 00:11:12.859
+All four workers are asleep, so / waits in the queue until
+
+242
+00:11:12.789 --> 00:11:14.459
+one of them is free.
+
+243
+00:11:14.389 --> 00:11:16.819
+A pool doesn't take the limit away.
+
+244
+00:11:16.709 --> 00:11:18.859
+It puts it where you choose.
+
+245
+00:11:20.767 --> 00:11:25.557
+So: one door, one queue, and a fixed number of workers.
+
+246
+00:11:25.727 --> 00:11:29.077
+Execute sends a boxed closure down a channel.
+
+247
+00:11:29.007 --> 00:11:31.717
+Each worker holds a share of the receiving end,
+
+248
+00:11:31.647 --> 00:11:34.917
+behind a lock, and takes the jobs one at a time.
+
+249
+00:11:35.087 --> 00:11:38.037
+And the design came from the outside in:
+
+250
+00:11:37.967 --> 00:11:41.637
+we wrote the call we wanted, and let each compiler error name
+
+251
+00:11:41.567 --> 00:11:43.157
+the next piece to build.
+

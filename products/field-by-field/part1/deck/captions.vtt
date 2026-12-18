@@ -1,0 +1,906 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.830
+Here's a small struct for a bird ring:
+
+2
+00:00:02.720 --> 00:00:05.150
+the numbered band put on a bird's leg,
+
+3
+00:00:05.080 --> 00:00:07.390
+so it can be recognised if it's caught again.
+
+4
+00:00:07.720 --> 00:00:09.710
+A series letter, and a number.
+
+5
+00:00:10.040 --> 00:00:12.430
+You'll want to print rings, compare them,
+
+6
+00:00:12.400 --> 00:00:14.910
+sort them, use them as hash map keys,
+
+7
+00:00:14.920 --> 00:00:15.750
+copy them.
+
+8
+00:00:15.880 --> 00:00:17.710
+Each of those needs a trait.
+
+9
+00:00:17.800 --> 00:00:19.630
+You could write them all by hand,
+
+10
+00:00:19.560 --> 00:00:21.870
+or write one line above the struct,
+
+11
+00:00:21.760 --> 00:00:23.310
+and let the compiler write them.
+
+12
+00:00:23.720 --> 00:00:25.070
+What does it write?
+
+13
+00:00:25.000 --> 00:00:26.750
+And when does it refuse?
+
+14
+00:00:27.233 --> 00:00:31.783
+This is Field by Field: what derive writes for you,
+
+15
+00:00:31.793 --> 00:00:34.263
+and what it asks of every field.
+
+16
+00:00:36.167 --> 00:00:39.837
+A trait names a behaviour, such as being printable,
+
+17
+00:00:39.767 --> 00:00:43.837
+or comparable, and normally you give a type that behaviour with an
+
+18
+00:00:43.807 --> 00:00:44.877
+impl block.
+
+19
+00:00:45.047 --> 00:00:48.077
+The derive attribute writes the block for you:
+
+20
+00:00:48.007 --> 00:00:52.357
+derived equality, for example, compares the fields one by one.
+
+21
+00:00:52.487 --> 00:00:55.197
+Put derive above a struct or an enum,
+
+22
+00:00:55.087 --> 00:00:59.437
+with the traits' names in brackets, and the compiler generates an implementation
+
+23
+00:00:59.367 --> 00:01:00.997
+with a standard behaviour.
+
+24
+00:01:01.127 --> 00:01:04.637
+If you want something else, write that impl block by hand.
+
+25
+00:01:05.133 --> 00:01:08.603
+The standard library has nine traits you can derive.
+
+26
+00:01:08.733 --> 00:01:09.443
+Debug.
+
+27
+00:01:09.693 --> 00:01:12.163
+PartialEq and Eq.
+
+28
+00:01:12.253 --> 00:01:14.163
+PartialOrd and Ord.
+
+29
+00:01:14.413 --> 00:01:15.843
+Clone and Copy.
+
+30
+00:01:16.173 --> 00:01:16.803
+Hash.
+
+31
+00:01:16.973 --> 00:01:18.083
+And Default.
+
+32
+00:01:18.413 --> 00:01:22.083
+For each of them, one standard behaviour makes sense for almost any
+
+33
+00:01:22.013 --> 00:01:22.563
+type.
+
+34
+00:01:22.813 --> 00:01:25.763
+Other libraries can add derives for their own traits,
+
+35
+00:01:25.653 --> 00:01:29.203
+with a procedural macro, a piece of code that writes code.
+
+36
+00:01:29.453 --> 00:01:32.243
+From the standard library, it's those nine.
+
+37
+00:01:32.733 --> 00:01:35.683
+One trait you might expect isn't there:
+
+38
+00:01:35.613 --> 00:01:39.363
+Display, the format behind plain curly brackets,
+
+39
+00:01:39.293 --> 00:01:41.203
+for the people who use your program.
+
+40
+00:01:41.533 --> 00:01:43.763
+Which parts of a value should they see,
+
+41
+00:01:43.693 --> 00:01:44.723
+and in what form?
+
+42
+00:01:45.053 --> 00:01:47.763
+The compiler can't know, so it doesn't guess.
+
+43
+00:01:48.093 --> 00:01:51.923
+Derive Display, and it says it can't find that derive macro.
+
+44
+00:01:52.253 --> 00:01:54.243
+You write Display yourself.
+
+45
+00:01:54.413 --> 00:01:59.763
+Here, a visitor is told: a robin with a 72.5 millimetre wing.
+
+46
+00:01:59.853 --> 00:02:02.083
+The ring number is left out on purpose.
+
+47
+00:02:02.413 --> 00:02:05.123
+The derived Debug shows everything.
+
+48
+00:02:07.033 --> 00:02:11.183
+Debug is the format for programmers: it shows a value as it
+
+49
+00:02:11.193 --> 00:02:14.023
+is, at some point while the program runs.
+
+50
+00:02:14.153 --> 00:02:18.383
+You ask for it with {:?} inside the curly brackets.
+
+51
+00:02:18.473 --> 00:02:22.783
+Without it, the compiler refuses, and suggests the derive.
+
+52
+00:02:22.713 --> 00:02:25.663
+With it, a ring prints as its type's name,
+
+53
+00:02:25.673 --> 00:02:27.783
+then every field with its value.
+
+54
+00:02:27.913 --> 00:02:29.983
+Add a hash sign after the colon,
+
+55
+00:02:29.873 --> 00:02:33.503
+and it's spread over lines, easier to read for a nested value
+
+56
+00:02:33.433 --> 00:02:34.863
+like a whole catch.
+
+57
+00:02:35.367 --> 00:02:38.197
+Some code won't compile without Debug.
+
+58
+00:02:38.327 --> 00:02:42.317
+The assert_eq! macro, which tests use, is one:
+
+59
+00:02:42.247 --> 00:02:45.037
+when its two values differ, it prints both,
+
+60
+00:02:44.967 --> 00:02:46.397
+so you can see why.
+
+61
+00:02:46.567 --> 00:02:50.317
+Here the ring on the bird says 40211,
+
+62
+00:02:50.207 --> 00:02:53.197
+and the log says 40217.
+
+63
+00:02:53.127 --> 00:02:55.277
+There they are, left and right.
+
+64
+00:02:55.447 --> 00:02:59.597
+Take Debug off the type, and the assertion doesn't compile at all:
+
+65
+00:02:59.487 --> 00:03:01.997
+it would have no way to show you the values.
+
+66
+00:03:03.900 --> 00:03:07.890
+PartialEq gives a type double equals and not-equals.
+
+67
+00:03:08.300 --> 00:03:11.570
+Deriving it writes a method called eq.
+
+68
+00:03:11.900 --> 00:03:15.890
+For a struct, two values are equal only if every field is
+
+69
+00:03:15.820 --> 00:03:16.650
+equal.
+
+70
+00:03:16.860 --> 00:03:19.410
+Say one robin is caught twice in a day,
+
+71
+00:03:19.300 --> 00:03:23.090
+and its wing measures 72.5 millimetres in the morning,
+
+72
+00:03:23.020 --> 00:03:24.930
+73 in the evening.
+
+73
+00:03:25.100 --> 00:03:29.650
+Same ring, same species, yet the two catches aren't equal.
+
+74
+00:03:29.580 --> 00:03:32.130
+Their rings, on their own, are.
+
+75
+00:03:32.300 --> 00:03:35.730
+And for an enum, each variant is equal to itself,
+
+76
+00:03:35.660 --> 00:03:36.930
+and to no other.
+
+77
+00:03:37.433 --> 00:03:39.663
+Eq has no methods at all.
+
+78
+00:03:39.913 --> 00:03:44.463
+It's a promise: every value of the type is equal to itself.
+
+79
+00:03:44.633 --> 00:03:47.983
+That sounds obvious, but floating-point numbers break it.
+
+80
+00:03:48.393 --> 00:03:52.543
+Zero divided by zero gives a value called NaN,
+
+81
+00:03:52.473 --> 00:03:56.463
+and NaN isn't equal to anything, not even itself.
+
+82
+00:03:56.873 --> 00:04:01.343
+So f32 has PartialEq, but not Eq.
+
+83
+00:04:01.673 --> 00:04:04.703
+A catch has an f32 wing measurement.
+
+84
+00:04:04.793 --> 00:04:06.383
+Can it derive Eq?
+
+85
+00:04:10.269 --> 00:04:11.299
+No.
+
+86
+00:04:11.189 --> 00:04:16.939
+The compiler says: the trait Eq is not implemented for f32.
+
+87
+00:04:16.829 --> 00:04:20.539
+A derive asks the same trait of every field.
+
+88
+00:04:20.429 --> 00:04:23.099
+A ring, with a letter and a whole number,
+
+89
+00:04:22.989 --> 00:04:24.872
+can be Eq.
+
+90
+00:04:24.776 --> 00:04:28.019
+And Eq can only go on a type that has PartialEq
+
+91
+00:04:27.949 --> 00:04:28.979
+as well.
+
+92
+00:04:30.867 --> 00:04:32.577
+Next, order.
+
+93
+00:04:32.707 --> 00:04:35.897
+PartialOrd gives less than, greater than,
+
+94
+00:04:35.867 --> 00:04:40.377
+and the two or-equal versions, and it needs PartialEq first.
+
+95
+00:04:40.787 --> 00:04:45.257
+Deriving it writes partial_cmp, which answers with an option:
+
+96
+00:04:45.187 --> 00:04:49.257
+some ordering, less, equal or greater; or none,
+
+97
+00:04:49.187 --> 00:04:50.857
+when there is no answer.
+
+98
+00:04:51.267 --> 00:04:55.057
+NaN again: one against two gives less,
+
+99
+00:04:55.027 --> 00:04:59.497
+but one against NaN gives none, and less than and greater than
+
+100
+00:04:59.587 --> 00:05:00.857
+both say false.
+
+101
+00:05:01.367 --> 00:05:04.797
+How does a derived PartialOrd compare two structs?
+
+102
+00:05:05.207 --> 00:05:08.317
+Field by field, in the order the fields are written.
+
+103
+00:05:08.647 --> 00:05:10.877
+First it compares the first fields.
+
+104
+00:05:10.887 --> 00:05:14.557
+If they differ, that's the answer, and the other fields are never
+
+105
+00:05:14.487 --> 00:05:15.117
+looked at.
+
+106
+00:05:15.447 --> 00:05:18.157
+Only if they're equal does it go on to the second.
+
+107
+00:05:18.487 --> 00:05:20.957
+It's the order of words in an index:
+
+108
+00:05:20.847 --> 00:05:24.637
+the first letter decides, and the second only breaks a tie.
+
+109
+00:05:25.133 --> 00:05:26.083
+Two birds.
+
+110
+00:05:26.413 --> 00:05:31.123
+The first has a wing of 70 millimetres and weighs 18 grams.
+
+111
+00:05:31.053 --> 00:05:35.283
+The second, 68 millimetres and 25 grams.
+
+112
+00:05:35.213 --> 00:05:38.323
+The struct lists the wing first, then the weight.
+
+113
+00:05:38.733 --> 00:05:41.123
+Is the first bird less than the second?
+
+114
+00:05:45.012 --> 00:05:47.162
+No: it's greater.
+
+115
+00:05:47.052 --> 00:05:51.682
+The wings differ, 70 against 68, and that settles it.
+
+116
+00:05:51.572 --> 00:05:54.162
+The weights are never compared.
+
+117
+00:05:54.052 --> 00:05:56.402
+Now swap the two fields in the struct,
+
+118
+00:05:56.292 --> 00:05:58.402
+so that weight comes first.
+
+119
+00:05:58.292 --> 00:06:01.922
+Same values, and the answer flips: less.
+
+120
+00:06:01.812 --> 00:06:05.162
+The order you write the fields in is part of what derive
+
+121
+00:06:05.212 --> 00:06:06.122
+writes.
+
+122
+00:06:06.633 --> 00:06:10.383
+For an enum, the variant declared first is the smallest.
+
+123
+00:06:10.793 --> 00:06:15.983
+Declare Juvenile, then Adult, and a juvenile is less than an adult:
+
+124
+00:06:15.913 --> 00:06:18.543
+sort a list, and the juveniles come first.
+
+125
+00:06:18.953 --> 00:06:22.143
+Declare them the other way round, and the same sort comes out
+
+126
+00:06:22.073 --> 00:06:22.863
+reversed.
+
+127
+00:06:23.273 --> 00:06:24.463
+The names don't matter.
+
+128
+00:06:24.713 --> 00:06:27.823
+Only where each variant stands in the definition.
+
+129
+00:06:28.333 --> 00:06:32.643
+Ord goes further: any two values of the type have an order.
+
+130
+00:06:32.973 --> 00:06:36.483
+Its method, cmp, returns a plain ordering,
+
+131
+00:06:36.413 --> 00:06:39.323
+not an option, because there's always an answer.
+
+132
+00:06:39.453 --> 00:06:43.283
+It needs PartialOrd and Eq, and when derived,
+
+133
+00:06:43.173 --> 00:06:46.003
+it compares just as partial_cmp does.
+
+134
+00:06:46.173 --> 00:06:49.443
+Sorting needs Ord, and so does a BTreeSet,
+
+135
+00:06:49.373 --> 00:06:52.803
+which keeps its values in order: put in four rings,
+
+136
+00:06:52.733 --> 00:06:55.923
+out of order, one twice, and three come out,
+
+137
+00:06:55.853 --> 00:06:57.603
+by letter, then number.
+
+138
+00:06:57.773 --> 00:07:01.843
+Sort a vector of f64 values, and it won't compile:
+
+139
+00:07:01.773 --> 00:07:04.083
+f64 isn't Ord.
+
+140
+00:07:06.000 --> 00:07:08.150
+Clone makes a copy when you ask,
+
+141
+00:07:08.080 --> 00:07:11.590
+by calling clone, and that can take real work:
+
+142
+00:07:11.600 --> 00:07:14.230
+running code, and copying data on the heap,
+
+143
+00:07:14.160 --> 00:07:16.150
+like the text in a string.
+
+144
+00:07:16.080 --> 00:07:19.270
+The derived clone clones each field in turn,
+
+145
+00:07:19.240 --> 00:07:22.070
+so every field has to be Clone too.
+
+146
+00:07:22.000 --> 00:07:25.110
+If Ring isn't, Catch can't derive it.
+
+147
+00:07:25.080 --> 00:07:27.430
+One thing that needs Clone is to_vec,
+
+148
+00:07:27.320 --> 00:07:28.630
+on a slice.
+
+149
+00:07:28.560 --> 00:07:32.150
+A slice only borrows its elements, but the new vector has to
+
+150
+00:07:32.080 --> 00:07:35.430
+own its own, so to_vec clones each one.
+
+151
+00:07:35.933 --> 00:07:37.683
+Copy is different.
+
+152
+00:07:37.773 --> 00:07:40.963
+A copy of a Copy value is only its bits,
+
+153
+00:07:40.853 --> 00:07:44.043
+duplicated, and no code of yours runs.
+
+154
+00:07:44.173 --> 00:07:47.123
+The trait has no methods, on purpose:
+
+155
+00:07:47.013 --> 00:07:50.803
+there's nothing to override, so everyone can count on a copy being
+
+156
+00:07:50.733 --> 00:07:52.363
+plain and fast.
+
+157
+00:07:52.493 --> 00:07:56.003
+You can derive Copy only if every part is Copy,
+
+158
+00:07:55.893 --> 00:07:58.483
+and the type must be Clone as well.
+
+159
+00:07:58.413 --> 00:08:00.483
+A ring, a letter and a number,
+
+160
+00:08:00.413 --> 00:08:01.603
+can be Copy.
+
+161
+00:08:01.533 --> 00:08:04.883
+A catch can't: its species is a string,
+
+162
+00:08:04.813 --> 00:08:06.643
+which owns memory on the heap.
+
+163
+00:08:07.133 --> 00:08:11.563
+So: a ring is Copy, a catch only Clone.
+
+164
+00:08:11.693 --> 00:08:16.443
+You write let in_log equal on_bird, then print on_bird.
+
+165
+00:08:16.573 --> 00:08:18.563
+Does that compile for a ring?
+
+166
+00:08:18.453 --> 00:08:19.443
+For a catch?
+
+167
+00:08:23.329 --> 00:08:28.119
+For a ring, yes: in_log got its own copy of the bits.
+
+168
+00:08:28.049 --> 00:08:32.119
+For a catch, no: borrow of moved value.
+
+169
+00:08:32.049 --> 00:08:34.519
+The catch moved into in_log.
+
+170
+00:08:34.409 --> 00:08:37.479
+If you want two, ask, with clone.
+
+171
+00:08:37.409 --> 00:08:40.439
+That's all Copy buys: fewer clone calls,
+
+172
+00:08:40.369 --> 00:08:42.479
+and sometimes faster code.
+
+173
+00:08:42.369 --> 00:08:45.399
+Anything Copy does, Clone can do too.
+
+174
+00:08:47.300 --> 00:08:50.330
+Hash maps a value of any size to a value of a
+
+175
+00:08:50.260 --> 00:08:52.650
+fixed size, using a hash function.
+
+176
+00:08:52.980 --> 00:08:56.650
+The derived hash method feeds each field to it in turn,
+
+177
+00:08:56.660 --> 00:09:00.010
+so, once more, every field must be Hash.
+
+178
+00:09:00.420 --> 00:09:03.130
+Two equal rings give the same hash;
+
+179
+00:09:03.060 --> 00:09:05.530
+two different rings, different hashes.
+
+180
+00:09:05.620 --> 00:09:08.650
+And a five-letter word, and a long sentence,
+
+181
+00:09:08.580 --> 00:09:11.050
+both come out as sixty-four bits.
+
+182
+00:09:11.567 --> 00:09:14.437
+That's what a hash map needs from its keys:
+
+183
+00:09:14.367 --> 00:09:16.597
+the hash, to find where to look,
+
+184
+00:09:16.527 --> 00:09:19.717
+and equality, to check that what it found is the key you
+
+185
+00:09:19.647 --> 00:09:20.357
+asked for.
+
+186
+00:09:20.847 --> 00:09:24.077
+So a key type needs both Hash and Eq.
+
+187
+00:09:24.207 --> 00:09:27.157
+With both, rings can map to species:
+
+188
+00:09:27.087 --> 00:09:29.717
+look up K 40211,
+
+189
+00:09:29.647 --> 00:09:30.757
+and you get robin.
+
+190
+00:09:31.087 --> 00:09:33.557
+A ring that was never put in gives none.
+
+191
+00:09:33.967 --> 00:09:36.677
+Leave out Hash, or leave out Eq,
+
+192
+00:09:36.607 --> 00:09:38.557
+and insert won't compile.
+
+193
+00:09:38.687 --> 00:09:42.917
+A catch, with its f32 inside, could never be a key.
+
+194
+00:09:44.800 --> 00:09:47.510
+Default gives a type a default value.
+
+195
+00:09:47.840 --> 00:09:51.910
+The derived default function calls default on each field:
+
+196
+00:09:51.840 --> 00:09:55.350
+zero for numbers, an empty string, false,
+
+197
+00:09:55.280 --> 00:09:57.670
+and for a character, the zero character,
+
+198
+00:09:57.680 --> 00:09:59.590
+printed as \0.
+
+199
+00:09:59.760 --> 00:10:02.150
+So each field needs a default of its own.
+
+200
+00:10:02.480 --> 00:10:05.350
+It goes well with struct update syntax:
+
+201
+00:10:05.280 --> 00:10:11.030
+write the fields you care about, then two dots and Default::default(),
+
+202
+00:10:10.920 --> 00:10:12.470
+and the rest are filled in.
+
+203
+00:10:12.967 --> 00:10:17.117
+Default is also what unwrap_or_default uses, on an option.
+
+204
+00:10:17.447 --> 00:10:19.477
+If there's a value, you get it.
+
+205
+00:10:19.527 --> 00:10:22.397
+If there's none, you get the type's default:
+
+206
+00:10:22.327 --> 00:10:25.437
+a weight that was never recorded becomes zero.
+
+207
+00:10:25.767 --> 00:10:27.757
+One more thing, for enums.
+
+208
+00:10:28.087 --> 00:10:31.357
+Derive can't guess which variant should be the default,
+
+209
+00:10:31.287 --> 00:10:33.677
+so you mark one with #[default],
+
+210
+00:10:33.607 --> 00:10:35.037
+or it won't compile.
+
+211
+00:10:36.933 --> 00:10:39.163
+So which traits should you derive?
+
+212
+00:10:39.573 --> 00:10:41.963
+Mostly, the ones something asks for.
+
+213
+00:10:42.373 --> 00:10:45.123
+{:?} asks for Debug.
+
+214
+00:10:45.173 --> 00:10:49.083
+assert_eq! asks for Debug and PartialEq.
+
+215
+00:10:49.333 --> 00:10:52.363
+A hash map key asks for Hash and Eq.
+
+216
+00:10:52.693 --> 00:10:55.963
+Sorting, and a BTreeSet, ask for Ord,
+
+217
+00:10:55.893 --> 00:10:58.483
+and with it Eq and PartialOrd.
+
+218
+00:10:58.533 --> 00:11:01.003
+And to_vec asks for Clone.
+
+219
+00:11:01.093 --> 00:11:03.723
+unwrap_or_default, for Default.
+
+220
+00:11:04.233 --> 00:11:08.623
+Derive writes the obvious implementation: field by field,
+
+221
+00:11:08.513 --> 00:11:10.183
+in the order you wrote them.
+
+222
+00:11:10.313 --> 00:11:13.663
+That's why it asks the same trait of every field,
+
+223
+00:11:13.593 --> 00:11:17.023
+and why moving a field can change how values compare.
+
+224
+00:11:17.193 --> 00:11:20.703
+When that isn't what you mean, or there's no obvious answer,
+
+225
+00:11:20.633 --> 00:11:23.503
+as with Display, you write it yourself.
+
+226
+00:11:23.593 --> 00:11:25.583
+Otherwise, it's one line.
+

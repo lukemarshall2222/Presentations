@@ -1,0 +1,438 @@
+{
+ "id": "S0501",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "ec5f5c76561f0540",
+ "duration": 29.28,
+ "cues": {
+  "clone": 0,
+  "work": 4.32,
+  "heap": 6.56,
+  "each": 11.2,
+  "ringisnt": 16,
+  "tovec": 19.08,
+  "slice": 22.56,
+  "own": 24.92
+ },
+ "gaps": [],
+ "text": "Clone makes a copy when you ask, by calling clone, and that can take real work: running code, and copying data on the heap, like the text in a string. The derived clone clones each field in turn, so every field has to be Clone too. If Ring isn't, Catch can't derive it. One thing that needs Clone is to-vec, on a slice. A slice only borrows its elements, but the new vector has to own its own, so to-vec clones each one.",
+ "script": "Clone makes a copy when you ask, by calling clone, and that can take real work: running code, and copying data on the heap, like the text in a string. The derived clone clones each field in turn, so every field has to be Clone too. If Ring isn't, Catch can't derive it. One thing that needs Clone is to-vec, on a slice. A slice only borrows its elements, but the new vector has to own its own, so to-vec clones each one.",
+ "words": [
+  {
+   "w": "Clone",
+   "s": 0,
+   "e": 0.32
+  },
+  {
+   "w": "makes",
+   "s": 0.44,
+   "e": 0.56
+  },
+  {
+   "w": "a",
+   "s": 0.613,
+   "e": 0.667
+  },
+  {
+   "w": "copy",
+   "s": 0.72,
+   "e": 1.04
+  },
+  {
+   "w": "when",
+   "s": 1.12,
+   "e": 1.2
+  },
+  {
+   "w": "you",
+   "s": 1.28,
+   "e": 1.36
+  },
+  {
+   "w": "ask,",
+   "s": 1.56,
+   "e": 2
+  },
+  {
+   "w": "by",
+   "s": 2.08,
+   "e": 2.16
+  },
+  {
+   "w": "calling",
+   "s": 2.24,
+   "e": 2.56
+  },
+  {
+   "w": "clone,",
+   "s": 2.64,
+   "e": 3.44
+  },
+  {
+   "w": "and",
+   "s": 3.52,
+   "e": 3.6
+  },
+  {
+   "w": "that",
+   "s": 3.68,
+   "e": 3.76
+  },
+  {
+   "w": "can",
+   "s": 3.84,
+   "e": 3.92
+  },
+  {
+   "w": "take",
+   "s": 4.04,
+   "e": 4.16
+  },
+  {
+   "w": "real",
+   "s": 4.32,
+   "e": 4.56
+  },
+  {
+   "w": "work:",
+   "s": 4.64,
+   "e": 5.44
+  },
+  {
+   "w": "running",
+   "s": 5.6,
+   "e": 5.76
+  },
+  {
+   "w": "code,",
+   "s": 5.84,
+   "e": 6.32
+  },
+  {
+   "w": "and",
+   "s": 6.4,
+   "e": 6.48
+  },
+  {
+   "w": "copying",
+   "s": 6.56,
+   "e": 6.96
+  },
+  {
+   "w": "data",
+   "s": 7.04,
+   "e": 7.28
+  },
+  {
+   "w": "on",
+   "s": 7.36,
+   "e": 7.44
+  },
+  {
+   "w": "the",
+   "s": 7.48,
+   "e": 7.52
+  },
+  {
+   "w": "heap,",
+   "s": 7.6,
+   "e": 8.08
+  },
+  {
+   "w": "like",
+   "s": 8.16,
+   "e": 8.32
+  },
+  {
+   "w": "the",
+   "s": 8.4,
+   "e": 8.48
+  },
+  {
+   "w": "text",
+   "s": 8.64,
+   "e": 8.8
+  },
+  {
+   "w": "in",
+   "s": 8.84,
+   "e": 8.88
+  },
+  {
+   "w": "a",
+   "s": 8.96,
+   "e": 9.04
+  },
+  {
+   "w": "string.",
+   "s": 9.24,
+   "e": 10
+  },
+  {
+   "w": "The",
+   "s": 10.08,
+   "e": 10.16
+  },
+  {
+   "w": "derived",
+   "s": 10.4,
+   "e": 10.64
+  },
+  {
+   "w": "clone",
+   "s": 10.72,
+   "e": 11.04
+  },
+  {
+   "w": "clones",
+   "s": 11.2,
+   "e": 11.52
+  },
+  {
+   "w": "each",
+   "s": 11.6,
+   "e": 11.84
+  },
+  {
+   "w": "field",
+   "s": 11.92,
+   "e": 12.16
+  },
+  {
+   "w": "in",
+   "s": 12.24,
+   "e": 12.4
+  },
+  {
+   "w": "turn,",
+   "s": 12.6,
+   "e": 13.12
+  },
+  {
+   "w": "so",
+   "s": 13.24,
+   "e": 13.36
+  },
+  {
+   "w": "every",
+   "s": 13.44,
+   "e": 13.68
+  },
+  {
+   "w": "field",
+   "s": 13.84,
+   "e": 14.16
+  },
+  {
+   "w": "has",
+   "s": 14.24,
+   "e": 14.32
+  },
+  {
+   "w": "to",
+   "s": 14.4,
+   "e": 14.48
+  },
+  {
+   "w": "be",
+   "s": 14.56,
+   "e": 14.64
+  },
+  {
+   "w": "Clone",
+   "s": 14.84,
+   "e": 15.04
+  },
+  {
+   "w": "too.",
+   "s": 15.12,
+   "e": 15.92
+  },
+  {
+   "w": "If",
+   "s": 16,
+   "e": 16.08
+  },
+  {
+   "w": "Ring",
+   "s": 16.16,
+   "e": 16.4
+  },
+  {
+   "w": "isn't,",
+   "s": 16.48,
+   "e": 17.12
+  },
+  {
+   "w": "Catch",
+   "s": 17.32,
+   "e": 17.52
+  },
+  {
+   "w": "can't",
+   "s": 17.6,
+   "e": 17.76
+  },
+  {
+   "w": "derive",
+   "s": 17.84,
+   "e": 18.16
+  },
+  {
+   "w": "it.",
+   "s": 18.24,
+   "e": 18.96
+  },
+  {
+   "w": "One",
+   "s": 19.08,
+   "e": 19.2
+  },
+  {
+   "w": "thing",
+   "s": 19.28,
+   "e": 19.36
+  },
+  {
+   "w": "that",
+   "s": 19.44,
+   "e": 19.52
+  },
+  {
+   "w": "needs",
+   "s": 19.6,
+   "e": 19.76
+  },
+  {
+   "w": "Clone",
+   "s": 19.84,
+   "e": 20.24
+  },
+  {
+   "w": "is",
+   "s": 20.32,
+   "e": 20.48
+  },
+  {
+   "w": "to-vec,",
+   "s": 20.56,
+   "e": 21.28
+  },
+  {
+   "w": "on",
+   "s": 21.32,
+   "e": 21.36
+  },
+  {
+   "w": "a",
+   "s": 21.44,
+   "e": 21.48
+  },
+  {
+   "w": "slice.",
+   "s": 21.52,
+   "e": 22.48
+  },
+  {
+   "w": "A",
+   "s": 22.56,
+   "e": 22.64
+  },
+  {
+   "w": "slice",
+   "s": 22.84,
+   "e": 23.04
+  },
+  {
+   "w": "only",
+   "s": 23.12,
+   "e": 23.44
+  },
+  {
+   "w": "borrows",
+   "s": 23.52,
+   "e": 23.84
+  },
+  {
+   "w": "its",
+   "s": 23.92,
+   "e": 24
+  },
+  {
+   "w": "elements,",
+   "s": 24.08,
+   "e": 24.72
+  },
+  {
+   "w": "but",
+   "s": 24.8,
+   "e": 24.88
+  },
+  {
+   "w": "the",
+   "s": 24.92,
+   "e": 24.96
+  },
+  {
+   "w": "new",
+   "s": 25.04,
+   "e": 25.2
+  },
+  {
+   "w": "vector",
+   "s": 25.28,
+   "e": 25.6
+  },
+  {
+   "w": "has",
+   "s": 25.68,
+   "e": 25.84
+  },
+  {
+   "w": "to",
+   "s": 25.92,
+   "e": 26
+  },
+  {
+   "w": "own",
+   "s": 26.08,
+   "e": 26.24
+  },
+  {
+   "w": "its",
+   "s": 26.32,
+   "e": 26.48
+  },
+  {
+   "w": "own,",
+   "s": 26.56,
+   "e": 27.12
+  },
+  {
+   "w": "so",
+   "s": 27.2,
+   "e": 27.36
+  },
+  {
+   "w": "to-vec",
+   "s": 27.52,
+   "e": 28.08
+  },
+  {
+   "w": "clones",
+   "s": 28.16,
+   "e": 28.48
+  },
+  {
+   "w": "each",
+   "s": 28.6,
+   "e": 28.72
+  },
+  {
+   "w": "one.",
+   "s": 28.8,
+   "e": 29.28
+  }
+ ]
+}

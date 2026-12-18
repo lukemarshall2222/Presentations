@@ -1,0 +1,518 @@
+{
+ "id": "S0401",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "b520e700eab491c2",
+ "duration": 37.12,
+ "cues": {
+  "same": 0,
+  "status": 2.64,
+  "ver": 3.96,
+  "code": 4.84,
+  "reason": 6.24,
+  "rest": 8.4,
+  "ok": 11.44,
+  "smallest": 16.64,
+  "nineteen": 22.24,
+  "write": 24.64,
+  "asb": 27.36,
+  "load": 33.04,
+  "blank": 35.64
+ },
+ "gaps": [],
+ "text": "A response has the same shape. First a status line: the version, a status code, and a short reason phrase. Then headers, an empty line, and the body. Two hundred is the code for success. So the smallest successful answer is: H T T P one point one, two hundred, OK, and two line endings. Nineteen bytes. We send it with write all, which takes a slice of bytes, and as bytes turns the string into one. Writing can fail too, so we unwrap. Load the page now, and instead of an error, you get a blank page.",
+ "script": "A response has the same shape. First a status line: the version, a status code, and a short reason phrase. Then headers, an empty line, and the body. Two hundred is the code for success. So the smallest successful answer is: H T T P one point one, two hundred, OK, and two line endings. Nineteen bytes. We send it with write all, which takes a slice of bytes, and as bytes turns the string into one. Writing can fail too, so we unwrap. Load the page now, and instead of an error, you get a blank page.",
+ "words": [
+  {
+   "w": "A",
+   "s": 0,
+   "e": 0.08
+  },
+  {
+   "w": "response",
+   "s": 0.16,
+   "e": 0.72
+  },
+  {
+   "w": "has",
+   "s": 0.8,
+   "e": 0.96
+  },
+  {
+   "w": "the",
+   "s": 1.04,
+   "e": 1.12
+  },
+  {
+   "w": "same",
+   "s": 1.2,
+   "e": 1.44
+  },
+  {
+   "w": "shape.",
+   "s": 1.52,
+   "e": 2.24
+  },
+  {
+   "w": "First",
+   "s": 2.32,
+   "e": 2.56
+  },
+  {
+   "w": "a",
+   "s": 2.64,
+   "e": 2.72
+  },
+  {
+   "w": "status",
+   "s": 2.8,
+   "e": 3.2
+  },
+  {
+   "w": "line:",
+   "s": 3.36,
+   "e": 3.92
+  },
+  {
+   "w": "the",
+   "s": 3.96,
+   "e": 4
+  },
+  {
+   "w": "version,",
+   "s": 4.08,
+   "e": 4.8
+  },
+  {
+   "w": "a",
+   "s": 4.84,
+   "e": 4.88
+  },
+  {
+   "w": "status",
+   "s": 4.96,
+   "e": 5.28
+  },
+  {
+   "w": "code,",
+   "s": 5.44,
+   "e": 6
+  },
+  {
+   "w": "and",
+   "s": 6.08,
+   "e": 6.16
+  },
+  {
+   "w": "a",
+   "s": 6.24,
+   "e": 6.28
+  },
+  {
+   "w": "short",
+   "s": 6.32,
+   "e": 6.64
+  },
+  {
+   "w": "reason",
+   "s": 6.72,
+   "e": 7.04
+  },
+  {
+   "w": "phrase.",
+   "s": 7.12,
+   "e": 7.6
+  },
+  {
+   "w": "Then",
+   "s": 8.08,
+   "e": 8.32
+  },
+  {
+   "w": "headers,",
+   "s": 8.4,
+   "e": 9.04
+  },
+  {
+   "w": "an",
+   "s": 9.08,
+   "e": 9.12
+  },
+  {
+   "w": "empty",
+   "s": 9.2,
+   "e": 9.44
+  },
+  {
+   "w": "line,",
+   "s": 9.52,
+   "e": 10.08
+  },
+  {
+   "w": "and",
+   "s": 10.16,
+   "e": 10.24
+  },
+  {
+   "w": "the",
+   "s": 10.32,
+   "e": 10.36
+  },
+  {
+   "w": "body.",
+   "s": 10.4,
+   "e": 10.8
+  },
+  {
+   "w": "Two",
+   "s": 11.44,
+   "e": 11.6
+  },
+  {
+   "w": "hundred",
+   "s": 11.68,
+   "e": 12.08
+  },
+  {
+   "w": "is",
+   "s": 12.24,
+   "e": 12.32
+  },
+  {
+   "w": "the",
+   "s": 12.36,
+   "e": 12.4
+  },
+  {
+   "w": "code",
+   "s": 12.48,
+   "e": 12.72
+  },
+  {
+   "w": "for",
+   "s": 12.76,
+   "e": 12.8
+  },
+  {
+   "w": "success.",
+   "s": 12.88,
+   "e": 13.8
+  },
+  {
+   "w": "So",
+   "s": 14.08,
+   "e": 14.16
+  },
+  {
+   "w": "the",
+   "s": 14.2,
+   "e": 14.24
+  },
+  {
+   "w": "smallest",
+   "s": 14.4,
+   "e": 14.8
+  },
+  {
+   "w": "successful",
+   "s": 14.88,
+   "e": 15.36
+  },
+  {
+   "w": "answer",
+   "s": 15.44,
+   "e": 15.76
+  },
+  {
+   "w": "is:",
+   "s": 15.84,
+   "e": 16.16
+  },
+  {
+   "w": "H",
+   "s": 16.64,
+   "e": 16.72
+  },
+  {
+   "w": "T",
+   "s": 16.8,
+   "e": 16.88
+  },
+  {
+   "w": "T",
+   "s": 16.96,
+   "e": 17.04
+  },
+  {
+   "w": "P",
+   "s": 17.12,
+   "e": 17.36
+  },
+  {
+   "w": "one",
+   "s": 17.6,
+   "e": 17.68
+  },
+  {
+   "w": "point",
+   "s": 17.84,
+   "e": 18
+  },
+  {
+   "w": "one,",
+   "s": 18.08,
+   "e": 18.72
+  },
+  {
+   "w": "two",
+   "s": 18.76,
+   "e": 18.8
+  },
+  {
+   "w": "hundred,",
+   "s": 18.96,
+   "e": 19.6
+  },
+  {
+   "w": "OK,",
+   "s": 19.68,
+   "e": 20.48
+  },
+  {
+   "w": "and",
+   "s": 20.6,
+   "e": 20.72
+  },
+  {
+   "w": "two",
+   "s": 20.8,
+   "e": 20.88
+  },
+  {
+   "w": "line",
+   "s": 20.96,
+   "e": 21.2
+  },
+  {
+   "w": "endings.",
+   "s": 21.28,
+   "e": 21.76
+  },
+  {
+   "w": "Nineteen",
+   "s": 22.24,
+   "e": 22.64
+  },
+  {
+   "w": "bytes.",
+   "s": 22.72,
+   "e": 23.48
+  },
+  {
+   "w": "We",
+   "s": 23.76,
+   "e": 23.92
+  },
+  {
+   "w": "send",
+   "s": 24.04,
+   "e": 24.16
+  },
+  {
+   "w": "it",
+   "s": 24.2,
+   "e": 24.24
+  },
+  {
+   "w": "with",
+   "s": 24.32,
+   "e": 24.48
+  },
+  {
+   "w": "write",
+   "s": 24.64,
+   "e": 24.96
+  },
+  {
+   "w": "all,",
+   "s": 25.12,
+   "e": 25.44
+  },
+  {
+   "w": "which",
+   "s": 25.56,
+   "e": 25.68
+  },
+  {
+   "w": "takes",
+   "s": 25.8,
+   "e": 25.92
+  },
+  {
+   "w": "a",
+   "s": 25.96,
+   "e": 26
+  },
+  {
+   "w": "slice",
+   "s": 26.08,
+   "e": 26.4
+  },
+  {
+   "w": "of",
+   "s": 26.44,
+   "e": 26.48
+  },
+  {
+   "w": "bytes,",
+   "s": 26.56,
+   "e": 27.12
+  },
+  {
+   "w": "and",
+   "s": 27.2,
+   "e": 27.28
+  },
+  {
+   "w": "as",
+   "s": 27.36,
+   "e": 27.44
+  },
+  {
+   "w": "bytes",
+   "s": 27.52,
+   "e": 27.92
+  },
+  {
+   "w": "turns",
+   "s": 28,
+   "e": 28.32
+  },
+  {
+   "w": "the",
+   "s": 28.36,
+   "e": 28.4
+  },
+  {
+   "w": "string",
+   "s": 28.48,
+   "e": 28.72
+  },
+  {
+   "w": "into",
+   "s": 28.8,
+   "e": 28.96
+  },
+  {
+   "w": "one.",
+   "s": 29.04,
+   "e": 29.44
+  },
+  {
+   "w": "Writing",
+   "s": 30,
+   "e": 30.4
+  },
+  {
+   "w": "can",
+   "s": 30.52,
+   "e": 30.64
+  },
+  {
+   "w": "fail",
+   "s": 30.8,
+   "e": 30.96
+  },
+  {
+   "w": "too,",
+   "s": 31.04,
+   "e": 31.6
+  },
+  {
+   "w": "so",
+   "s": 31.68,
+   "e": 31.76
+  },
+  {
+   "w": "we",
+   "s": 31.84,
+   "e": 31.92
+  },
+  {
+   "w": "unwrap.",
+   "s": 32.2,
+   "e": 32.76
+  },
+  {
+   "w": "Load",
+   "s": 33.04,
+   "e": 33.2
+  },
+  {
+   "w": "the",
+   "s": 33.28,
+   "e": 33.32
+  },
+  {
+   "w": "page",
+   "s": 33.36,
+   "e": 33.6
+  },
+  {
+   "w": "now,",
+   "s": 33.68,
+   "e": 34.16
+  },
+  {
+   "w": "and",
+   "s": 34.28,
+   "e": 34.4
+  },
+  {
+   "w": "instead",
+   "s": 34.56,
+   "e": 34.72
+  },
+  {
+   "w": "of",
+   "s": 34.8,
+   "e": 34.88
+  },
+  {
+   "w": "an",
+   "s": 34.92,
+   "e": 34.96
+  },
+  {
+   "w": "error,",
+   "s": 35.04,
+   "e": 35.6
+  },
+  {
+   "w": "you",
+   "s": 35.64,
+   "e": 35.68
+  },
+  {
+   "w": "get",
+   "s": 35.76,
+   "e": 35.84
+  },
+  {
+   "w": "a",
+   "s": 35.92,
+   "e": 35.96
+  },
+  {
+   "w": "blank",
+   "s": 36,
+   "e": 36.24
+  },
+  {
+   "w": "page.",
+   "s": 36.32,
+   "e": 37.12
+  }
+ ]
+}

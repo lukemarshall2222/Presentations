@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"What derive does","t":34.57},{"name":"Debug","t":125.43},{"name":"Equality","t":182.3},{"name":"Order","t":269.27},{"name":"Copies","t":424.4},{"name":"Hash","t":525.7},{"name":"Default","t":583.2},{"name":"Close","t":635.33}];

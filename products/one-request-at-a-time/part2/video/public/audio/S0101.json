@@ -1,0 +1,376 @@
+{
+ "id": "S0101",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "edab87a3fc9b8d0e",
+ "duration": 25.6,
+ "cues": {
+  "first": 0,
+  "main": 2.16,
+  "loop": 4.48,
+  "hc": 7.84,
+  "reads": 9.36,
+  "chooses": 11.44,
+  "writes": 13.92,
+  "ok": 15.52,
+  "nf": 17.52,
+  "sleep": 20,
+  "all": 23.6
+ },
+ "gaps": [],
+ "text": "First, what we have. Main binds a listener to a port, and loops over the incoming connections. Each one goes to handle connection, which reads the request's first line, chooses a status line and a file, and writes back a response: two hundred with the page, or four oh four with an error page. The slash sleep case sleeps five seconds first. All of it runs on the main thread.",
+ "script": "First, what we have. Main binds a listener to a port, and loops over the incoming connections. Each one goes to handle connection, which reads the request's first line, chooses a status line and a file, and writes back a response: two hundred with the page, or four oh four with an error page. The slash sleep case sleeps five seconds first. All of it runs on the main thread.",
+ "words": [
+  {
+   "w": "First,",
+   "s": 0,
+   "e": 0.72
+  },
+  {
+   "w": "what",
+   "s": 0.8,
+   "e": 0.88
+  },
+  {
+   "w": "we",
+   "s": 0.96,
+   "e": 1.04
+  },
+  {
+   "w": "have.",
+   "s": 1.12,
+   "e": 1.8
+  },
+  {
+   "w": "Main",
+   "s": 2.16,
+   "e": 2.48
+  },
+  {
+   "w": "binds",
+   "s": 2.56,
+   "e": 2.84
+  },
+  {
+   "w": "a",
+   "s": 2.88,
+   "e": 2.92
+  },
+  {
+   "w": "listener",
+   "s": 2.96,
+   "e": 3.36
+  },
+  {
+   "w": "to",
+   "s": 3.4,
+   "e": 3.44
+  },
+  {
+   "w": "a",
+   "s": 3.52,
+   "e": 3.6
+  },
+  {
+   "w": "port,",
+   "s": 3.68,
+   "e": 4.24
+  },
+  {
+   "w": "and",
+   "s": 4.32,
+   "e": 4.4
+  },
+  {
+   "w": "loops",
+   "s": 4.48,
+   "e": 4.8
+  },
+  {
+   "w": "over",
+   "s": 4.92,
+   "e": 5.04
+  },
+  {
+   "w": "the",
+   "s": 5.08,
+   "e": 5.12
+  },
+  {
+   "w": "incoming",
+   "s": 5.2,
+   "e": 5.6
+  },
+  {
+   "w": "connections.",
+   "s": 5.68,
+   "e": 6.72
+  },
+  {
+   "w": "Each",
+   "s": 7.04,
+   "e": 7.2
+  },
+  {
+   "w": "one",
+   "s": 7.28,
+   "e": 7.44
+  },
+  {
+   "w": "goes",
+   "s": 7.52,
+   "e": 7.68
+  },
+  {
+   "w": "to",
+   "s": 7.76,
+   "e": 7.8
+  },
+  {
+   "w": "handle",
+   "s": 7.84,
+   "e": 8.16
+  },
+  {
+   "w": "connection,",
+   "s": 8.24,
+   "e": 9.04
+  },
+  {
+   "w": "which",
+   "s": 9.16,
+   "e": 9.28
+  },
+  {
+   "w": "reads",
+   "s": 9.36,
+   "e": 9.6
+  },
+  {
+   "w": "the",
+   "s": 9.68,
+   "e": 9.72
+  },
+  {
+   "w": "request's",
+   "s": 9.76,
+   "e": 10.32
+  },
+  {
+   "w": "first",
+   "s": 10.4,
+   "e": 10.64
+  },
+  {
+   "w": "line,",
+   "s": 10.72,
+   "e": 11.36
+  },
+  {
+   "w": "chooses",
+   "s": 11.44,
+   "e": 11.76
+  },
+  {
+   "w": "a",
+   "s": 11.84,
+   "e": 11.88
+  },
+  {
+   "w": "status",
+   "s": 11.92,
+   "e": 12.32
+  },
+  {
+   "w": "line",
+   "s": 12.4,
+   "e": 12.64
+  },
+  {
+   "w": "and",
+   "s": 12.68,
+   "e": 12.72
+  },
+  {
+   "w": "a",
+   "s": 12.8,
+   "e": 12.84
+  },
+  {
+   "w": "file,",
+   "s": 12.88,
+   "e": 13.6
+  },
+  {
+   "w": "and",
+   "s": 13.68,
+   "e": 13.76
+  },
+  {
+   "w": "writes",
+   "s": 13.92,
+   "e": 14.08
+  },
+  {
+   "w": "back",
+   "s": 14.16,
+   "e": 14.24
+  },
+  {
+   "w": "a",
+   "s": 14.28,
+   "e": 14.32
+  },
+  {
+   "w": "response:",
+   "s": 14.4,
+   "e": 15.44
+  },
+  {
+   "w": "two",
+   "s": 15.52,
+   "e": 15.68
+  },
+  {
+   "w": "hundred",
+   "s": 15.76,
+   "e": 16.08
+  },
+  {
+   "w": "with",
+   "s": 16.16,
+   "e": 16.24
+  },
+  {
+   "w": "the",
+   "s": 16.32,
+   "e": 16.36
+  },
+  {
+   "w": "page,",
+   "s": 16.4,
+   "e": 17.12
+  },
+  {
+   "w": "or",
+   "s": 17.2,
+   "e": 17.36
+  },
+  {
+   "w": "four",
+   "s": 17.52,
+   "e": 17.68
+  },
+  {
+   "w": "oh",
+   "s": 17.76,
+   "e": 17.92
+  },
+  {
+   "w": "four",
+   "s": 18,
+   "e": 18.24
+  },
+  {
+   "w": "with",
+   "s": 18.32,
+   "e": 18.4
+  },
+  {
+   "w": "an",
+   "s": 18.48,
+   "e": 18.56
+  },
+  {
+   "w": "error",
+   "s": 18.64,
+   "e": 18.8
+  },
+  {
+   "w": "page.",
+   "s": 18.88,
+   "e": 19.36
+  },
+  {
+   "w": "The",
+   "s": 20,
+   "e": 20.08
+  },
+  {
+   "w": "slash",
+   "s": 20.24,
+   "e": 20.4
+  },
+  {
+   "w": "sleep",
+   "s": 20.56,
+   "e": 20.8
+  },
+  {
+   "w": "case",
+   "s": 20.88,
+   "e": 21.2
+  },
+  {
+   "w": "sleeps",
+   "s": 21.36,
+   "e": 21.68
+  },
+  {
+   "w": "five",
+   "s": 21.84,
+   "e": 22
+  },
+  {
+   "w": "seconds",
+   "s": 22.16,
+   "e": 22.48
+  },
+  {
+   "w": "first.",
+   "s": 22.56,
+   "e": 23.04
+  },
+  {
+   "w": "All",
+   "s": 23.6,
+   "e": 23.68
+  },
+  {
+   "w": "of",
+   "s": 23.76,
+   "e": 23.84
+  },
+  {
+   "w": "it",
+   "s": 23.92,
+   "e": 24
+  },
+  {
+   "w": "runs",
+   "s": 24.08,
+   "e": 24.32
+  },
+  {
+   "w": "on",
+   "s": 24.4,
+   "e": 24.48
+  },
+  {
+   "w": "the",
+   "s": 24.52,
+   "e": 24.56
+  },
+  {
+   "w": "main",
+   "s": 24.64,
+   "e": 24.88
+  },
+  {
+   "w": "thread.",
+   "s": 24.96,
+   "e": 25.6
+  }
+ ]
+}
