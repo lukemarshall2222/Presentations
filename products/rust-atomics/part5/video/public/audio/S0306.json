@@ -1,0 +1,575 @@
+{
+ "id": "S0306",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "df303bf4382eb975",
+ "duration": 49.086,
+ "cues": {
+  "four": 3.6,
+  "empty": 4.88,
+  "writing": 5.84,
+  "ready": 6.6,
+  "reading": 7.28,
+  "byte": 9.48,
+  "each": 27.12,
+  "answer": 32.366,
+  "align": 36.526,
+  "small": 42.606
+ },
+ "gaps": [
+  {
+   "at": 28.369,
+   "d": 3.997
+  }
+ ],
+ "text": "One variation. Two booleans really encode four states: empty, writing, ready, and reading. So use a single atomic byte, and compare and exchange it from the state you expect to the next one. Send moves it from empty to writing, then stores ready. Receive moves it from ready to reading. That saves a byte. For a channel that carries a sixty-four-bit number, how many bytes does each version take? Sixteen, and sixteen. The number needs eight-byte alignment, so both versions round up to sixteen, and the saved byte becomes padding. With a one-byte message, it's three against two. Whether a byte is saved depends on what's next to it.",
+ "script": "One variation. Two booleans really encode four states: empty, writing, ready, and reading. So use a single atomic byte, and compare and exchange it from the state you expect to the next one. Send moves it from empty to writing, then stores ready. Receive moves it from ready to reading. That saves a byte. For a channel that carries a sixty-four-bit number, how many bytes does each version take? Sixteen, and sixteen. The number needs eight-byte alignment, so both versions round up to sixteen, and the saved byte becomes padding. With a one-byte message, it's three against two. Whether a byte is saved depends on what's next to it.",
+ "words": [
+  {
+   "w": "One",
+   "s": 0,
+   "e": 0.32
+  },
+  {
+   "w": "variation.",
+   "s": 0.4,
+   "e": 1.44
+  },
+  {
+   "w": "Two",
+   "s": 1.76,
+   "e": 1.92
+  },
+  {
+   "w": "booleans",
+   "s": 2,
+   "e": 2.56
+  },
+  {
+   "w": "really",
+   "s": 2.72,
+   "e": 2.96
+  },
+  {
+   "w": "encode",
+   "s": 3.2,
+   "e": 3.44
+  },
+  {
+   "w": "four",
+   "s": 3.6,
+   "e": 3.84
+  },
+  {
+   "w": "states:",
+   "s": 3.92,
+   "e": 4.8
+  },
+  {
+   "w": "empty,",
+   "s": 4.88,
+   "e": 5.6
+  },
+  {
+   "w": "writing,",
+   "s": 5.84,
+   "e": 6.4
+  },
+  {
+   "w": "ready,",
+   "s": 6.6,
+   "e": 7.04
+  },
+  {
+   "w": "and",
+   "s": 7.12,
+   "e": 7.2
+  },
+  {
+   "w": "reading.",
+   "s": 7.28,
+   "e": 7.76
+  },
+  {
+   "w": "So",
+   "s": 8.4,
+   "e": 8.48
+  },
+  {
+   "w": "use",
+   "s": 8.56,
+   "e": 8.72
+  },
+  {
+   "w": "a",
+   "s": 8.8,
+   "e": 8.88
+  },
+  {
+   "w": "single",
+   "s": 8.96,
+   "e": 9.28
+  },
+  {
+   "w": "atomic",
+   "s": 9.48,
+   "e": 9.68
+  },
+  {
+   "w": "byte,",
+   "s": 9.76,
+   "e": 10.24
+  },
+  {
+   "w": "and",
+   "s": 10.32,
+   "e": 10.4
+  },
+  {
+   "w": "compare",
+   "s": 10.64,
+   "e": 10.88
+  },
+  {
+   "w": "and",
+   "s": 10.92,
+   "e": 10.96
+  },
+  {
+   "w": "exchange",
+   "s": 11.04,
+   "e": 11.52
+  },
+  {
+   "w": "it",
+   "s": 11.6,
+   "e": 11.68
+  },
+  {
+   "w": "from",
+   "s": 11.76,
+   "e": 11.84
+  },
+  {
+   "w": "the",
+   "s": 11.88,
+   "e": 11.92
+  },
+  {
+   "w": "state",
+   "s": 12,
+   "e": 12.24
+  },
+  {
+   "w": "you",
+   "s": 12.32,
+   "e": 12.4
+  },
+  {
+   "w": "expect",
+   "s": 12.68,
+   "e": 12.96
+  },
+  {
+   "w": "to",
+   "s": 13.12,
+   "e": 13.2
+  },
+  {
+   "w": "the",
+   "s": 13.28,
+   "e": 13.32
+  },
+  {
+   "w": "next",
+   "s": 13.36,
+   "e": 13.6
+  },
+  {
+   "w": "one.",
+   "s": 13.68,
+   "e": 14.24
+  },
+  {
+   "w": "Send",
+   "s": 14.56,
+   "e": 14.88
+  },
+  {
+   "w": "moves",
+   "s": 14.96,
+   "e": 15.2
+  },
+  {
+   "w": "it",
+   "s": 15.24,
+   "e": 15.28
+  },
+  {
+   "w": "from",
+   "s": 15.36,
+   "e": 15.52
+  },
+  {
+   "w": "empty",
+   "s": 15.6,
+   "e": 16.08
+  },
+  {
+   "w": "to",
+   "s": 16.16,
+   "e": 16.24
+  },
+  {
+   "w": "writing,",
+   "s": 16.32,
+   "e": 17.04
+  },
+  {
+   "w": "then",
+   "s": 17.12,
+   "e": 17.36
+  },
+  {
+   "w": "stores",
+   "s": 17.44,
+   "e": 17.84
+  },
+  {
+   "w": "ready.",
+   "s": 17.92,
+   "e": 18.52
+  },
+  {
+   "w": "Receive",
+   "s": 18.8,
+   "e": 19.36
+  },
+  {
+   "w": "moves",
+   "s": 19.44,
+   "e": 19.68
+  },
+  {
+   "w": "it",
+   "s": 19.72,
+   "e": 19.76
+  },
+  {
+   "w": "from",
+   "s": 19.84,
+   "e": 20
+  },
+  {
+   "w": "ready",
+   "s": 20.08,
+   "e": 20.4
+  },
+  {
+   "w": "to",
+   "s": 20.56,
+   "e": 20.64
+  },
+  {
+   "w": "reading.",
+   "s": 20.72,
+   "e": 21.2
+  },
+  {
+   "w": "That",
+   "s": 21.6,
+   "e": 21.76
+  },
+  {
+   "w": "saves",
+   "s": 21.84,
+   "e": 22.08
+  },
+  {
+   "w": "a",
+   "s": 22.12,
+   "e": 22.16
+  },
+  {
+   "w": "byte.",
+   "s": 22.32,
+   "e": 22.56
+  },
+  {
+   "w": "For",
+   "s": 23.28,
+   "e": 23.36
+  },
+  {
+   "w": "a",
+   "s": 23.4,
+   "e": 23.44
+  },
+  {
+   "w": "channel",
+   "s": 23.52,
+   "e": 23.76
+  },
+  {
+   "w": "that",
+   "s": 23.84,
+   "e": 23.92
+  },
+  {
+   "w": "carries",
+   "s": 24,
+   "e": 24.32
+  },
+  {
+   "w": "a",
+   "s": 24.4,
+   "e": 24.48
+  },
+  {
+   "w": "sixty-four-bit",
+   "s": 24.56,
+   "e": 25.28
+  },
+  {
+   "w": "number,",
+   "s": 25.36,
+   "e": 26.08
+  },
+  {
+   "w": "how",
+   "s": 26.16,
+   "e": 26.24
+  },
+  {
+   "w": "many",
+   "s": 26.32,
+   "e": 26.4
+  },
+  {
+   "w": "bytes",
+   "s": 26.56,
+   "e": 26.88
+  },
+  {
+   "w": "does",
+   "s": 26.96,
+   "e": 27.04
+  },
+  {
+   "w": "each",
+   "s": 27.12,
+   "e": 27.28
+  },
+  {
+   "w": "version",
+   "s": 27.36,
+   "e": 27.68
+  },
+  {
+   "w": "take?",
+   "s": 27.76,
+   "e": 28.32
+  },
+  {
+   "w": "Sixteen,",
+   "s": 32.366,
+   "e": 33.326
+  },
+  {
+   "w": "and",
+   "s": 33.406,
+   "e": 33.486
+  },
+  {
+   "w": "sixteen.",
+   "s": 33.566,
+   "e": 34.846
+  },
+  {
+   "w": "The",
+   "s": 34.886,
+   "e": 34.926
+  },
+  {
+   "w": "number",
+   "s": 35.006,
+   "e": 35.246
+  },
+  {
+   "w": "needs",
+   "s": 35.326,
+   "e": 35.646
+  },
+  {
+   "w": "eight-byte",
+   "s": 35.726,
+   "e": 36.206
+  },
+  {
+   "w": "alignment,",
+   "s": 36.526,
+   "e": 37.086
+  },
+  {
+   "w": "so",
+   "s": 37.166,
+   "e": 37.406
+  },
+  {
+   "w": "both",
+   "s": 37.526,
+   "e": 37.646
+  },
+  {
+   "w": "versions",
+   "s": 37.726,
+   "e": 38.206
+  },
+  {
+   "w": "round",
+   "s": 38.286,
+   "e": 38.526
+  },
+  {
+   "w": "up",
+   "s": 38.606,
+   "e": 38.686
+  },
+  {
+   "w": "to",
+   "s": 38.766,
+   "e": 38.846
+  },
+  {
+   "w": "sixteen,",
+   "s": 39.006,
+   "e": 39.846
+  },
+  {
+   "w": "and",
+   "s": 39.886,
+   "e": 39.966
+  },
+  {
+   "w": "the",
+   "s": 40.046,
+   "e": 40.126
+  },
+  {
+   "w": "saved",
+   "s": 40.286,
+   "e": 40.446
+  },
+  {
+   "w": "byte",
+   "s": 40.606,
+   "e": 40.766
+  },
+  {
+   "w": "becomes",
+   "s": 40.886,
+   "e": 41.246
+  },
+  {
+   "w": "padding.",
+   "s": 41.766,
+   "e": 42.339
+  },
+  {
+   "w": "With",
+   "s": 42.393,
+   "e": 42.446
+  },
+  {
+   "w": "a",
+   "s": 42.486,
+   "e": 42.526
+  },
+  {
+   "w": "one-byte",
+   "s": 42.606,
+   "e": 43.086
+  },
+  {
+   "w": "message,",
+   "s": 43.406,
+   "e": 43.766
+  },
+  {
+   "w": "it's",
+   "s": 43.806,
+   "e": 44.046
+  },
+  {
+   "w": "three",
+   "s": 44.206,
+   "e": 44.366
+  },
+  {
+   "w": "against",
+   "s": 44.446,
+   "e": 44.846
+  },
+  {
+   "w": "two.",
+   "s": 44.926,
+   "e": 45.806
+  },
+  {
+   "w": "Whether",
+   "s": 45.886,
+   "e": 45.966
+  },
+  {
+   "w": "a",
+   "s": 46.046,
+   "e": 46.126
+  },
+  {
+   "w": "byte",
+   "s": 46.246,
+   "e": 46.366
+  },
+  {
+   "w": "is",
+   "s": 46.446,
+   "e": 46.526
+  },
+  {
+   "w": "saved",
+   "s": 46.606,
+   "e": 47.166
+  },
+  {
+   "w": "depends",
+   "s": 47.366,
+   "e": 47.566
+  },
+  {
+   "w": "on",
+   "s": 47.646,
+   "e": 47.726
+  },
+  {
+   "w": "what's",
+   "s": 47.806,
+   "e": 48.046
+  },
+  {
+   "w": "next",
+   "s": 48.166,
+   "e": 48.286
+  },
+  {
+   "w": "to",
+   "s": 48.366,
+   "e": 48.446
+  },
+  {
+   "w": "it.",
+   "s": 48.526,
+   "e": 49.086
+  }
+ ]
+}

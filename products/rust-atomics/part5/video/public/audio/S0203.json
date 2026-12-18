@@ -1,0 +1,392 @@
+{
+ "id": "S0203",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "a570178d504a2d05",
+ "duration": 28.72,
+ "cues": {
+  "send": 0.16,
+  "store": 3.12,
+  "release": 6.56,
+  "acquire": 9.68,
+  "whole": 12.96,
+  "twice": 15.76,
+  "unsafe": 24.84
+ },
+ "gaps": [],
+ "text": "To send, write the message into the cell, then store true in the ready flag. That store is a release. When the receiving thread loads true with acquire, everything written before the store, so the whole message, is visible to it. Sending twice would be dangerous: the receiver might be reading while the second write lands. For now, that's the caller's problem. Send is an unsafe function, with a note: only call this once.",
+ "script": "To send, write the message into the cell, then store true in the ready flag. That store is a release. When the receiving thread loads true with acquire, everything written before the store, so the whole message, is visible to it. Sending twice would be dangerous: the receiver might be reading while the second write lands. For now, that's the caller's problem. Send is an unsafe function, with a note: only call this once.",
+ "words": [
+  {
+   "w": "To",
+   "s": 0,
+   "e": 0.12
+  },
+  {
+   "w": "send,",
+   "s": 0.16,
+   "e": 0.64
+  },
+  {
+   "w": "write",
+   "s": 0.96,
+   "e": 1.168
+  },
+  {
+   "w": "the",
+   "s": 1.2,
+   "e": 1.333
+  },
+  {
+   "w": "message",
+   "s": 1.36,
+   "e": 1.731
+  },
+  {
+   "w": "into",
+   "s": 1.76,
+   "e": 2.02
+  },
+  {
+   "w": "the",
+   "s": 2.08,
+   "e": 2.147
+  },
+  {
+   "w": "cell,",
+   "s": 2.16,
+   "e": 2.64
+  },
+  {
+   "w": "then",
+   "s": 2.88,
+   "e": 3.08
+  },
+  {
+   "w": "store",
+   "s": 3.12,
+   "e": 3.52
+  },
+  {
+   "w": "true",
+   "s": 3.6,
+   "e": 4
+  },
+  {
+   "w": "in",
+   "s": 4.08,
+   "e": 4.16
+  },
+  {
+   "w": "the",
+   "s": 4.2,
+   "e": 4.24
+  },
+  {
+   "w": "ready",
+   "s": 4.32,
+   "e": 4.56
+  },
+  {
+   "w": "flag.",
+   "s": 4.64,
+   "e": 5.44
+  },
+  {
+   "w": "That",
+   "s": 5.56,
+   "e": 5.68
+  },
+  {
+   "w": "store",
+   "s": 5.76,
+   "e": 6.24
+  },
+  {
+   "w": "is",
+   "s": 6.32,
+   "e": 6.4
+  },
+  {
+   "w": "a",
+   "s": 6.48,
+   "e": 6.52
+  },
+  {
+   "w": "release.",
+   "s": 6.56,
+   "e": 7.4
+  },
+  {
+   "w": "When",
+   "s": 7.68,
+   "e": 7.84
+  },
+  {
+   "w": "the",
+   "s": 7.867,
+   "e": 7.893
+  },
+  {
+   "w": "receiving",
+   "s": 7.92,
+   "e": 8.4
+  },
+  {
+   "w": "thread",
+   "s": 8.48,
+   "e": 8.72
+  },
+  {
+   "w": "loads",
+   "s": 8.8,
+   "e": 9.12
+  },
+  {
+   "w": "true",
+   "s": 9.2,
+   "e": 9.44
+  },
+  {
+   "w": "with",
+   "s": 9.52,
+   "e": 9.6
+  },
+  {
+   "w": "acquire,",
+   "s": 9.68,
+   "e": 10.56
+  },
+  {
+   "w": "everything",
+   "s": 10.8,
+   "e": 11.04
+  },
+  {
+   "w": "written",
+   "s": 11.2,
+   "e": 11.36
+  },
+  {
+   "w": "before",
+   "s": 11.56,
+   "e": 11.76
+  },
+  {
+   "w": "the",
+   "s": 11.8,
+   "e": 11.84
+  },
+  {
+   "w": "store,",
+   "s": 11.92,
+   "e": 12.56
+  },
+  {
+   "w": "so",
+   "s": 12.64,
+   "e": 12.72
+  },
+  {
+   "w": "the",
+   "s": 12.8,
+   "e": 12.88
+  },
+  {
+   "w": "whole",
+   "s": 12.96,
+   "e": 13.04
+  },
+  {
+   "w": "message,",
+   "s": 13.12,
+   "e": 13.76
+  },
+  {
+   "w": "is",
+   "s": 13.84,
+   "e": 13.92
+  },
+  {
+   "w": "visible",
+   "s": 14,
+   "e": 14.4
+  },
+  {
+   "w": "to",
+   "s": 14.48,
+   "e": 14.56
+  },
+  {
+   "w": "it.",
+   "s": 14.64,
+   "e": 15.28
+  },
+  {
+   "w": "Sending",
+   "s": 15.48,
+   "e": 15.68
+  },
+  {
+   "w": "twice",
+   "s": 15.76,
+   "e": 16.16
+  },
+  {
+   "w": "would",
+   "s": 16.24,
+   "e": 16.32
+  },
+  {
+   "w": "be",
+   "s": 16.4,
+   "e": 16.48
+  },
+  {
+   "w": "dangerous:",
+   "s": 16.68,
+   "e": 17.52
+  },
+  {
+   "w": "the",
+   "s": 17.56,
+   "e": 17.6
+  },
+  {
+   "w": "receiver",
+   "s": 17.88,
+   "e": 18.16
+  },
+  {
+   "w": "might",
+   "s": 18.24,
+   "e": 18.32
+  },
+  {
+   "w": "be",
+   "s": 18.4,
+   "e": 18.56
+  },
+  {
+   "w": "reading",
+   "s": 18.76,
+   "e": 18.96
+  },
+  {
+   "w": "while",
+   "s": 19.04,
+   "e": 19.12
+  },
+  {
+   "w": "the",
+   "s": 19.2,
+   "e": 19.28
+  },
+  {
+   "w": "second",
+   "s": 19.36,
+   "e": 19.68
+  },
+  {
+   "w": "write",
+   "s": 19.8,
+   "e": 19.92
+  },
+  {
+   "w": "lands.",
+   "s": 20,
+   "e": 21.04
+  },
+  {
+   "w": "For",
+   "s": 21.12,
+   "e": 21.2
+  },
+  {
+   "w": "now,",
+   "s": 21.36,
+   "e": 21.84
+  },
+  {
+   "w": "that's",
+   "s": 21.92,
+   "e": 22.08
+  },
+  {
+   "w": "the",
+   "s": 22.16,
+   "e": 22.24
+  },
+  {
+   "w": "caller's",
+   "s": 22.36,
+   "e": 22.64
+  },
+  {
+   "w": "problem.",
+   "s": 22.84,
+   "e": 23.68
+  },
+  {
+   "w": "Send",
+   "s": 23.76,
+   "e": 24.16
+  },
+  {
+   "w": "is",
+   "s": 24.24,
+   "e": 24.32
+  },
+  {
+   "w": "an",
+   "s": 24.4,
+   "e": 24.56
+  },
+  {
+   "w": "unsafe",
+   "s": 24.84,
+   "e": 25.12
+  },
+  {
+   "w": "function,",
+   "s": 25.2,
+   "e": 25.92
+  },
+  {
+   "w": "with",
+   "s": 26,
+   "e": 26.08
+  },
+  {
+   "w": "a",
+   "s": 26.133,
+   "e": 26.187
+  },
+  {
+   "w": "note:",
+   "s": 26.24,
+   "e": 26.96
+  },
+  {
+   "w": "only",
+   "s": 27.04,
+   "e": 27.36
+  },
+  {
+   "w": "call",
+   "s": 27.44,
+   "e": 27.68
+  },
+  {
+   "w": "this",
+   "s": 27.8,
+   "e": 27.92
+  },
+  {
+   "w": "once.",
+   "s": 28,
+   "e": 28.72
+  }
+ ]
+}

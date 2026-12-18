@@ -1,0 +1,521 @@
+{
+ "id": "S0201",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "96b0d831992bb441",
+ "duration": 36.72,
+ "cues": {
+  "one": 3.6,
+  "oneshot": 7.44,
+  "option": 15.36,
+  "instead": 20.08,
+  "cell": 25.84,
+  "flag": 33.12
+ },
+ "gaps": [],
+ "text": "From here on, one particular case: exactly one message, from one thread to another. That's called a one-shot channel. It's common: one thread starts some work, and waits for a single answer. You could keep the mutex and hold an option instead of a queue. That avoids allocating, but keeps the lock. Instead, build it from two tools you'd also use for a simple lock made of atomics. An unsafe cell, which lets you change data behind a shared reference if you can promise nobody else is touching it. And an atomic boolean, which here means: the message is ready.",
+ "script": "From here on, one particular case: exactly one message, from one thread to another. That's called a one-shot channel. It's common: one thread starts some work, and waits for a single answer. You could keep the mutex and hold an option instead of a queue. That avoids allocating, but keeps the lock. Instead, build it from two tools you'd also use for a simple lock made of atomics. An unsafe cell, which lets you change data behind a shared reference if you can promise nobody else is touching it. And an atomic boolean, which here means: the message is ready.",
+ "words": [
+  {
+   "w": "From",
+   "s": 0,
+   "e": 0.21
+  },
+  {
+   "w": "here",
+   "s": 0.24,
+   "e": 0.45
+  },
+  {
+   "w": "on,",
+   "s": 0.48,
+   "e": 0.8
+  },
+  {
+   "w": "one",
+   "s": 1.04,
+   "e": 1.28
+  },
+  {
+   "w": "particular",
+   "s": 1.44,
+   "e": 2
+  },
+  {
+   "w": "case:",
+   "s": 2.08,
+   "e": 2.88
+  },
+  {
+   "w": "exactly",
+   "s": 3,
+   "e": 3.44
+  },
+  {
+   "w": "one",
+   "s": 3.6,
+   "e": 3.76
+  },
+  {
+   "w": "message,",
+   "s": 3.84,
+   "e": 4.48
+  },
+  {
+   "w": "from",
+   "s": 4.6,
+   "e": 4.72
+  },
+  {
+   "w": "one",
+   "s": 4.8,
+   "e": 4.96
+  },
+  {
+   "w": "thread",
+   "s": 5.04,
+   "e": 5.44
+  },
+  {
+   "w": "to",
+   "s": 5.48,
+   "e": 5.52
+  },
+  {
+   "w": "another.",
+   "s": 5.6,
+   "e": 6.28
+  },
+  {
+   "w": "That's",
+   "s": 6.56,
+   "e": 6.8
+  },
+  {
+   "w": "called",
+   "s": 6.88,
+   "e": 7.12
+  },
+  {
+   "w": "a",
+   "s": 7.2,
+   "e": 7.28
+  },
+  {
+   "w": "one-shot",
+   "s": 7.44,
+   "e": 7.92
+  },
+  {
+   "w": "channel.",
+   "s": 8,
+   "e": 8.52
+  },
+  {
+   "w": "It's",
+   "s": 8.72,
+   "e": 8.84
+  },
+  {
+   "w": "common:",
+   "s": 8.88,
+   "e": 9.68
+  },
+  {
+   "w": "one",
+   "s": 9.76,
+   "e": 9.84
+  },
+  {
+   "w": "thread",
+   "s": 9.92,
+   "e": 10.16
+  },
+  {
+   "w": "starts",
+   "s": 10.24,
+   "e": 10.56
+  },
+  {
+   "w": "some",
+   "s": 10.64,
+   "e": 10.72
+  },
+  {
+   "w": "work,",
+   "s": 10.8,
+   "e": 11.28
+  },
+  {
+   "w": "and",
+   "s": 11.32,
+   "e": 11.36
+  },
+  {
+   "w": "waits",
+   "s": 11.44,
+   "e": 11.68
+  },
+  {
+   "w": "for",
+   "s": 11.76,
+   "e": 11.84
+  },
+  {
+   "w": "a",
+   "s": 11.92,
+   "e": 12
+  },
+  {
+   "w": "single",
+   "s": 12.08,
+   "e": 12.32
+  },
+  {
+   "w": "answer.",
+   "s": 12.4,
+   "e": 13.12
+  },
+  {
+   "w": "You",
+   "s": 13.44,
+   "e": 13.6
+  },
+  {
+   "w": "could",
+   "s": 13.72,
+   "e": 13.84
+  },
+  {
+   "w": "keep",
+   "s": 13.92,
+   "e": 14
+  },
+  {
+   "w": "the",
+   "s": 14.08,
+   "e": 14.16
+  },
+  {
+   "w": "mutex",
+   "s": 14.44,
+   "e": 14.72
+  },
+  {
+   "w": "and",
+   "s": 14.8,
+   "e": 14.88
+  },
+  {
+   "w": "hold",
+   "s": 14.96,
+   "e": 15.12
+  },
+  {
+   "w": "an",
+   "s": 15.2,
+   "e": 15.28
+  },
+  {
+   "w": "option",
+   "s": 15.36,
+   "e": 15.76
+  },
+  {
+   "w": "instead",
+   "s": 15.92,
+   "e": 16.08
+  },
+  {
+   "w": "of",
+   "s": 16.16,
+   "e": 16.2
+  },
+  {
+   "w": "a",
+   "s": 16.24,
+   "e": 16.32
+  },
+  {
+   "w": "queue.",
+   "s": 16.4,
+   "e": 16.8
+  },
+  {
+   "w": "That",
+   "s": 17.2,
+   "e": 17.36
+  },
+  {
+   "w": "avoids",
+   "s": 17.44,
+   "e": 17.76
+  },
+  {
+   "w": "allocating,",
+   "s": 17.84,
+   "e": 18.56
+  },
+  {
+   "w": "but",
+   "s": 18.64,
+   "e": 18.72
+  },
+  {
+   "w": "keeps",
+   "s": 18.8,
+   "e": 19.04
+  },
+  {
+   "w": "the",
+   "s": 19.12,
+   "e": 19.16
+  },
+  {
+   "w": "lock.",
+   "s": 19.2,
+   "e": 19.6
+  },
+  {
+   "w": "Instead,",
+   "s": 20.08,
+   "e": 20.96
+  },
+  {
+   "w": "build",
+   "s": 21.04,
+   "e": 21.2
+  },
+  {
+   "w": "it",
+   "s": 21.28,
+   "e": 21.36
+  },
+  {
+   "w": "from",
+   "s": 21.48,
+   "e": 21.6
+  },
+  {
+   "w": "two",
+   "s": 21.72,
+   "e": 21.84
+  },
+  {
+   "w": "tools",
+   "s": 21.92,
+   "e": 22.24
+  },
+  {
+   "w": "you'd",
+   "s": 22.32,
+   "e": 22.48
+  },
+  {
+   "w": "also",
+   "s": 22.56,
+   "e": 22.88
+  },
+  {
+   "w": "use",
+   "s": 22.96,
+   "e": 23.2
+  },
+  {
+   "w": "for",
+   "s": 23.24,
+   "e": 23.28
+  },
+  {
+   "w": "a",
+   "s": 23.36,
+   "e": 23.44
+  },
+  {
+   "w": "simple",
+   "s": 23.52,
+   "e": 23.84
+  },
+  {
+   "w": "lock",
+   "s": 23.92,
+   "e": 24.16
+  },
+  {
+   "w": "made",
+   "s": 24.24,
+   "e": 24.4
+  },
+  {
+   "w": "of",
+   "s": 24.44,
+   "e": 24.48
+  },
+  {
+   "w": "atomics.",
+   "s": 24.64,
+   "e": 25.36
+  },
+  {
+   "w": "An",
+   "s": 25.6,
+   "e": 25.76
+  },
+  {
+   "w": "unsafe",
+   "s": 25.84,
+   "e": 26.32
+  },
+  {
+   "w": "cell,",
+   "s": 26.4,
+   "e": 26.96
+  },
+  {
+   "w": "which",
+   "s": 27.04,
+   "e": 27.12
+  },
+  {
+   "w": "lets",
+   "s": 27.2,
+   "e": 27.36
+  },
+  {
+   "w": "you",
+   "s": 27.44,
+   "e": 27.52
+  },
+  {
+   "w": "change",
+   "s": 27.6,
+   "e": 27.84
+  },
+  {
+   "w": "data",
+   "s": 27.92,
+   "e": 28.24
+  },
+  {
+   "w": "behind",
+   "s": 28.32,
+   "e": 28.56
+  },
+  {
+   "w": "a",
+   "s": 28.64,
+   "e": 28.72
+  },
+  {
+   "w": "shared",
+   "s": 28.8,
+   "e": 29.04
+  },
+  {
+   "w": "reference",
+   "s": 29.12,
+   "e": 29.6
+  },
+  {
+   "w": "if",
+   "s": 29.76,
+   "e": 30
+  },
+  {
+   "w": "you",
+   "s": 30.08,
+   "e": 30.16
+  },
+  {
+   "w": "can",
+   "s": 30.24,
+   "e": 30.32
+  },
+  {
+   "w": "promise",
+   "s": 30.48,
+   "e": 30.64
+  },
+  {
+   "w": "nobody",
+   "s": 30.8,
+   "e": 31.12
+  },
+  {
+   "w": "else",
+   "s": 31.24,
+   "e": 31.36
+  },
+  {
+   "w": "is",
+   "s": 31.44,
+   "e": 31.52
+  },
+  {
+   "w": "touching",
+   "s": 31.64,
+   "e": 31.84
+  },
+  {
+   "w": "it.",
+   "s": 31.92,
+   "e": 32.48
+  },
+  {
+   "w": "And",
+   "s": 32.6,
+   "e": 32.72
+  },
+  {
+   "w": "an",
+   "s": 32.8,
+   "e": 32.88
+  },
+  {
+   "w": "atomic",
+   "s": 33.12,
+   "e": 33.36
+  },
+  {
+   "w": "boolean,",
+   "s": 33.44,
+   "e": 34.16
+  },
+  {
+   "w": "which",
+   "s": 34.24,
+   "e": 34.32
+  },
+  {
+   "w": "here",
+   "s": 34.4,
+   "e": 34.56
+  },
+  {
+   "w": "means:",
+   "s": 34.64,
+   "e": 35.28
+  },
+  {
+   "w": "the",
+   "s": 35.32,
+   "e": 35.36
+  },
+  {
+   "w": "message",
+   "s": 35.44,
+   "e": 35.84
+  },
+  {
+   "w": "is",
+   "s": 35.92,
+   "e": 36
+  },
+  {
+   "w": "ready.",
+   "s": 36.08,
+   "e": 36.72
+  }
+ ]
+}

@@ -1,0 +1,398 @@
+{
+ "id": "S0305",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "4891214d5f57fbae",
+ "duration": 26.96,
+ "cues": {
+  "try": 0.4,
+  "sends": 3.2,
+  "parks": 7.12,
+  "receives": 9.32,
+  "clean": 17.52,
+  "dup": 18.88,
+  "panics": 21.84,
+  "main": 23.68
+ },
+ "gaps": [],
+ "text": "Time to try it. Main starts a scoped thread that sends hello world, then unparks main. Main parks until the message is ready, then receives it. Parking puts a thread to sleep until another thread unparks it, and it can wake early, so it checks in a loop. This runs cleanly. Now duplicate the send line. The second send panics with our message. Then main panics as well, because one of its scoped threads did.",
+ "script": "Time to try it. Main starts a scoped thread that sends hello world, then unparks main. Main parks until the message is ready, then receives it. Parking puts a thread to sleep until another thread unparks it, and it can wake early, so it checks in a loop. This runs cleanly. Now duplicate the send line. The second send panics with our message. Then main panics as well, because one of its scoped threads did.",
+ "words": [
+  {
+   "w": "Time",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "to",
+   "s": 0.28,
+   "e": 0.32
+  },
+  {
+   "w": "try",
+   "s": 0.4,
+   "e": 0.64
+  },
+  {
+   "w": "it.",
+   "s": 0.76,
+   "e": 1.16
+  },
+  {
+   "w": "Main",
+   "s": 1.44,
+   "e": 1.68
+  },
+  {
+   "w": "starts",
+   "s": 1.76,
+   "e": 2
+  },
+  {
+   "w": "a",
+   "s": 2.08,
+   "e": 2.16
+  },
+  {
+   "w": "scoped",
+   "s": 2.36,
+   "e": 2.56
+  },
+  {
+   "w": "thread",
+   "s": 2.64,
+   "e": 2.96
+  },
+  {
+   "w": "that",
+   "s": 3.04,
+   "e": 3.12
+  },
+  {
+   "w": "sends",
+   "s": 3.2,
+   "e": 3.52
+  },
+  {
+   "w": "hello",
+   "s": 3.68,
+   "e": 4
+  },
+  {
+   "w": "world,",
+   "s": 4.08,
+   "e": 4.8
+  },
+  {
+   "w": "then",
+   "s": 4.88,
+   "e": 5.12
+  },
+  {
+   "w": "unparks",
+   "s": 5.28,
+   "e": 5.84
+  },
+  {
+   "w": "main.",
+   "s": 6,
+   "e": 6.24
+  },
+  {
+   "w": "Main",
+   "s": 6.8,
+   "e": 7.04
+  },
+  {
+   "w": "parks",
+   "s": 7.12,
+   "e": 7.52
+  },
+  {
+   "w": "until",
+   "s": 7.64,
+   "e": 7.76
+  },
+  {
+   "w": "the",
+   "s": 7.84,
+   "e": 7.88
+  },
+  {
+   "w": "message",
+   "s": 7.92,
+   "e": 8.24
+  },
+  {
+   "w": "is",
+   "s": 8.28,
+   "e": 8.32
+  },
+  {
+   "w": "ready,",
+   "s": 8.4,
+   "e": 8.96
+  },
+  {
+   "w": "then",
+   "s": 9.04,
+   "e": 9.2
+  },
+  {
+   "w": "receives",
+   "s": 9.32,
+   "e": 9.6
+  },
+  {
+   "w": "it.",
+   "s": 9.68,
+   "e": 10.08
+  },
+  {
+   "w": "Parking",
+   "s": 10.32,
+   "e": 10.72
+  },
+  {
+   "w": "puts",
+   "s": 10.8,
+   "e": 10.96
+  },
+  {
+   "w": "a",
+   "s": 11,
+   "e": 11.04
+  },
+  {
+   "w": "thread",
+   "s": 11.12,
+   "e": 11.36
+  },
+  {
+   "w": "to",
+   "s": 11.44,
+   "e": 11.52
+  },
+  {
+   "w": "sleep",
+   "s": 11.6,
+   "e": 12
+  },
+  {
+   "w": "until",
+   "s": 12.08,
+   "e": 12.32
+  },
+  {
+   "w": "another",
+   "s": 12.48,
+   "e": 12.64
+  },
+  {
+   "w": "thread",
+   "s": 12.72,
+   "e": 12.96
+  },
+  {
+   "w": "unparks",
+   "s": 13.12,
+   "e": 13.68
+  },
+  {
+   "w": "it,",
+   "s": 13.72,
+   "e": 14.08
+  },
+  {
+   "w": "and",
+   "s": 14.16,
+   "e": 14.24
+  },
+  {
+   "w": "it",
+   "s": 14.28,
+   "e": 14.32
+  },
+  {
+   "w": "can",
+   "s": 14.4,
+   "e": 14.48
+  },
+  {
+   "w": "wake",
+   "s": 14.56,
+   "e": 14.72
+  },
+  {
+   "w": "early,",
+   "s": 14.8,
+   "e": 15.36
+  },
+  {
+   "w": "so",
+   "s": 15.44,
+   "e": 15.52
+  },
+  {
+   "w": "it",
+   "s": 15.6,
+   "e": 15.68
+  },
+  {
+   "w": "checks",
+   "s": 15.84,
+   "e": 16
+  },
+  {
+   "w": "in",
+   "s": 16.04,
+   "e": 16.08
+  },
+  {
+   "w": "a",
+   "s": 16.12,
+   "e": 16.16
+  },
+  {
+   "w": "loop.",
+   "s": 16.24,
+   "e": 16.56
+  },
+  {
+   "w": "This",
+   "s": 17.04,
+   "e": 17.2
+  },
+  {
+   "w": "runs",
+   "s": 17.32,
+   "e": 17.44
+  },
+  {
+   "w": "cleanly.",
+   "s": 17.52,
+   "e": 18.28
+  },
+  {
+   "w": "Now",
+   "s": 18.56,
+   "e": 18.72
+  },
+  {
+   "w": "duplicate",
+   "s": 18.88,
+   "e": 19.36
+  },
+  {
+   "w": "the",
+   "s": 19.44,
+   "e": 19.52
+  },
+  {
+   "w": "send",
+   "s": 19.6,
+   "e": 19.92
+  },
+  {
+   "w": "line.",
+   "s": 20,
+   "e": 20.56
+  },
+  {
+   "w": "The",
+   "s": 20.8,
+   "e": 20.88
+  },
+  {
+   "w": "second",
+   "s": 20.96,
+   "e": 21.28
+  },
+  {
+   "w": "send",
+   "s": 21.36,
+   "e": 21.68
+  },
+  {
+   "w": "panics",
+   "s": 21.84,
+   "e": 22.24
+  },
+  {
+   "w": "with",
+   "s": 22.28,
+   "e": 22.32
+  },
+  {
+   "w": "our",
+   "s": 22.4,
+   "e": 22.48
+  },
+  {
+   "w": "message.",
+   "s": 22.56,
+   "e": 23.24
+  },
+  {
+   "w": "Then",
+   "s": 23.44,
+   "e": 23.6
+  },
+  {
+   "w": "main",
+   "s": 23.68,
+   "e": 23.92
+  },
+  {
+   "w": "panics",
+   "s": 24,
+   "e": 24.32
+  },
+  {
+   "w": "as",
+   "s": 24.4,
+   "e": 24.48
+  },
+  {
+   "w": "well,",
+   "s": 24.56,
+   "e": 24.96
+  },
+  {
+   "w": "because",
+   "s": 25.08,
+   "e": 25.2
+  },
+  {
+   "w": "one",
+   "s": 25.28,
+   "e": 25.36
+  },
+  {
+   "w": "of",
+   "s": 25.4,
+   "e": 25.44
+  },
+  {
+   "w": "its",
+   "s": 25.56,
+   "e": 25.68
+  },
+  {
+   "w": "scoped",
+   "s": 25.84,
+   "e": 26
+  },
+  {
+   "w": "threads",
+   "s": 26.08,
+   "e": 26.4
+  },
+  {
+   "w": "did.",
+   "s": 26.48,
+   "e": 26.96
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"A queue behind a lock","t":34.43},{"name":"One message, no safety net","t":148.13},{"name":"Panics instead of undefined behaviour","t":324.33},{"name":"Let the types say \"once\"","t":517.97},{"name":"Borrow it instead","t":657.9},{"name":"Wait for it","t":778.8},{"name":"Every version traded something","t":890.23}];

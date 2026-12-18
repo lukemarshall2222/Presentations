@@ -1,0 +1,1294 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:04.350
+Here's one mistake: sending a second message on a channel built to
+
+2
+00:00:04.280 --> 00:00:06.150
+carry exactly one.
+
+3
+00:00:06.280 --> 00:00:08.710
+We'll build that channel several times.
+
+4
+00:00:08.840 --> 00:00:12.777
+In the first version, this mistake can be undefined behaviour,
+
+5
+00:00:12.653 --> 00:00:15.150
+and then anything at all could happen.
+
+6
+00:00:15.040 --> 00:00:18.750
+In the second, the program stops with a clear message.
+
+7
+00:00:18.680 --> 00:00:21.550
+In the third, it doesn't even compile.
+
+8
+00:00:21.480 --> 00:00:23.710
+The same two lines each time.
+
+9
+00:00:23.640 --> 00:00:26.030
+The difference is all in the design.
+
+10
+00:00:26.533 --> 00:00:29.803
+One message, one sender, one receiver.
+
+11
+00:00:30.373 --> 00:00:33.643
+Let's see how much of that the compiler can check for us.
+
+12
+00:00:36.033 --> 00:00:39.383
+A channel carries data from one thread to another.
+
+13
+00:00:39.473 --> 00:00:40.663
+There are many kinds.
+
+14
+00:00:40.913 --> 00:00:44.343
+Some connect exactly one sender to one receiver.
+
+15
+00:00:44.433 --> 00:00:47.463
+Some accept messages from any number of threads,
+
+16
+00:00:47.393 --> 00:00:49.543
+and some let several threads receive.
+
+17
+00:00:49.873 --> 00:00:52.103
+Some make you wait, and some don't.
+
+18
+00:00:52.433 --> 00:00:55.863
+Some are built for throughput, others for low latency.
+
+19
+00:00:55.953 --> 00:00:58.983
+There's no single design that suits every use.
+
+20
+00:00:59.500 --> 00:01:02.210
+The simplest channel needs no atomics at all.
+
+21
+00:01:02.540 --> 00:01:05.410
+Take a queue that's quick to add to at the back and
+
+22
+00:01:05.380 --> 00:01:07.890
+take from at the front: a VecDeque.
+
+23
+00:01:08.220 --> 00:01:11.410
+Put it in a mutex, so only one thread touches it at
+
+24
+00:01:11.340 --> 00:01:12.250
+a time.
+
+25
+00:01:12.380 --> 00:01:14.890
+Sending pushes a message onto the back.
+
+26
+00:01:14.940 --> 00:01:17.130
+Receiving pops one off the front.
+
+27
+00:01:17.260 --> 00:01:21.143
+If the queue is empty, the receiver waits on a condition variable,
+
+28
+00:01:21.047 --> 00:01:23.970
+and each send wakes one waiting receiver.
+
+29
+00:01:23.900 --> 00:01:27.890
+That's the whole channel: a struct with two fields and three short
+
+30
+00:01:27.820 --> 00:01:28.770
+functions.
+
+31
+00:01:29.267 --> 00:01:30.857
+Notice what's missing.
+
+32
+00:01:31.187 --> 00:01:35.417
+No atomics, no unsafe code, and no thinking about the Send and
+
+33
+00:01:35.347 --> 00:01:36.297
+Sync traits.
+
+34
+00:01:36.627 --> 00:01:41.017
+A mutex and a condition variable can both be shared between threads,
+
+35
+00:01:40.947 --> 00:01:43.817
+so the compiler works out that the channel can be too.
+
+36
+00:01:44.147 --> 00:01:46.937
+And a waiting receiver doesn't hold the lock.
+
+37
+00:01:47.027 --> 00:01:51.257
+Waiting unlocks the mutex, and locks it again before it returns.
+
+38
+00:01:51.767 --> 00:01:55.597
+It's flexible: any number of threads can send and receive.
+
+39
+00:01:55.927 --> 00:01:59.837
+But every send and every receive takes the same lock,
+
+40
+00:01:59.767 --> 00:02:02.717
+so each one briefly holds up all the others,
+
+41
+00:02:02.647 --> 00:02:05.197
+even when plenty of messages are ready.
+
+42
+00:02:05.087 --> 00:02:07.357
+And if the queue has to grow its buffer,
+
+43
+00:02:07.287 --> 00:02:11.277
+every sender and receiver waits while that one thread copies it.
+
+44
+00:02:11.767 --> 00:02:12.797
+One more thing.
+
+45
+00:02:13.207 --> 00:02:17.597
+Nothing stops senders from sending faster than receivers can keep up,
+
+46
+00:02:17.567 --> 00:02:19.757
+and nothing tells them to slow down.
+
+47
+00:02:19.847 --> 00:02:22.797
+The queue just keeps growing, with no limit.
+
+48
+00:02:23.207 --> 00:02:24.557
+Sometimes that's fine.
+
+49
+00:02:24.807 --> 00:02:27.837
+Sometimes it's how a program runs out of memory.
+
+50
+00:02:29.733 --> 00:02:34.363
+From here on, one particular case: exactly one message,
+
+51
+00:02:34.333 --> 00:02:36.163
+from one thread to another.
+
+52
+00:02:36.293 --> 00:02:38.403
+That's called a one-shot channel.
+
+53
+00:02:38.453 --> 00:02:41.163
+It's common: one thread starts some work,
+
+54
+00:02:41.053 --> 00:02:43.003
+and waits for a single answer.
+
+55
+00:02:43.173 --> 00:02:46.203
+You could keep the mutex and hold an option instead of a
+
+56
+00:02:46.133 --> 00:02:46.683
+queue.
+
+57
+00:02:46.933 --> 00:02:49.483
+That avoids allocating, but keeps the lock.
+
+58
+00:02:49.813 --> 00:02:53.723
+Instead, build it from two tools you'd also use for a simple
+
+59
+00:02:53.653 --> 00:02:55.243
+lock made of atomics.
+
+60
+00:02:55.333 --> 00:02:59.483
+An UnsafeCell, which lets you change data behind a shared reference
+
+61
+00:02:59.493 --> 00:03:02.363
+if you can promise nobody else is touching it.
+
+62
+00:03:02.333 --> 00:03:05.163
+And an atomic boolean, which here means:
+
+63
+00:03:05.053 --> 00:03:06.603
+the message is_ready.
+
+64
+00:03:07.100 --> 00:03:10.170
+Before anything is sent, there's no message.
+
+65
+00:03:10.300 --> 00:03:14.210
+An option could say so, but the flag already does that job,
+
+66
+00:03:14.140 --> 00:03:18.050
+and an option can cost space: for a sixty-four-bit number,
+
+67
+00:03:17.980 --> 00:03:19.690
+it doubles the size.
+
+68
+00:03:19.820 --> 00:03:22.290
+So use MaybeUninit instead.
+
+69
+00:03:22.380 --> 00:03:24.690
+It's an option without its own flag.
+
+70
+00:03:24.780 --> 00:03:27.170
+You keep track of whether it holds a value,
+
+71
+00:03:27.060 --> 00:03:29.650
+and almost all of its methods are unsafe.
+
+72
+00:03:29.820 --> 00:03:33.410
+Then tell the compiler the channel can be shared between threads,
+
+73
+00:03:33.340 --> 00:03:36.130
+as long as the message type can be sent between them.
+
+74
+00:03:36.633 --> 00:03:39.423
+To send, write the message into the cell,
+
+75
+00:03:39.513 --> 00:03:42.223
+then store true in the ready flag.
+
+76
+00:03:42.193 --> 00:03:44.183
+That store is a release.
+
+77
+00:03:44.313 --> 00:03:47.343
+When the receiving thread loads true with acquire,
+
+78
+00:03:47.433 --> 00:03:50.543
+everything written before the store, so the whole message,
+
+79
+00:03:50.473 --> 00:03:52.063
+is visible to it.
+
+80
+00:03:52.113 --> 00:03:56.063
+Sending twice would be dangerous: the receiver might be reading while the
+
+81
+00:03:55.993 --> 00:03:57.823
+second write lands.
+
+82
+00:03:57.753 --> 00:04:00.463
+For now, that's the caller's problem.
+
+83
+00:04:00.393 --> 00:04:03.743
+Send is an unsafe function, with a note:
+
+84
+00:04:03.673 --> 00:04:05.503
+only call this once.
+
+85
+00:04:06.000 --> 00:04:07.910
+Receiving has two parts.
+
+86
+00:04:08.000 --> 00:04:10.870
+is_ready loads the flag with acquire.
+
+87
+00:04:11.280 --> 00:04:15.270
+Receive reads the message out with assume_init_read,
+
+88
+00:04:15.240 --> 00:04:18.390
+which simply believes there's a value there and copies it out.
+
+89
+00:04:18.880 --> 00:04:22.790
+So receive is unsafe as well: call it only once,
+
+90
+00:04:22.720 --> 00:04:25.430
+and only after is_ready has said true.
+
+91
+00:04:25.840 --> 00:04:28.830
+Hold it right, and it does exactly what it should.
+
+92
+00:04:28.960 --> 00:04:32.630
+It's also easy to use, but only for someone who never makes
+
+93
+00:04:32.520 --> 00:04:33.510
+a mistake.
+
+94
+00:04:33.600 --> 00:04:36.150
+And there are many ways to hold it wrong.
+
+95
+00:04:36.667 --> 00:04:39.217
+Here are four ways to misuse it.
+
+96
+00:04:39.387 --> 00:04:40.777
+Send twice.
+
+97
+00:04:40.907 --> 00:04:43.137
+Send from two threads at once.
+
+98
+00:04:43.227 --> 00:04:44.617
+Receive twice.
+
+99
+00:04:44.667 --> 00:04:47.217
+Or send, and never receive.
+
+100
+00:04:47.627 --> 00:04:50.577
+Three of these can cause undefined behaviour.
+
+101
+00:04:50.667 --> 00:04:51.937
+Which one can't?
+
+102
+00:04:55.815 --> 00:04:57.565
+Never receiving.
+
+103
+00:04:57.455 --> 00:05:01.885
+The message is simply never dropped, because MaybeUninit doesn't know it
+
+104
+00:05:01.895 --> 00:05:03.285
+holds anything.
+
+105
+00:05:03.175 --> 00:05:06.485
+That's a leak, and leaking is safe in Rust,
+
+106
+00:05:06.375 --> 00:05:09.205
+though it shouldn't happen without a reason.
+
+107
+00:05:09.095 --> 00:05:11.525
+The other three really can.
+
+108
+00:05:11.415 --> 00:05:15.525
+Send while the receiver is reading, and that's a data race.
+
+109
+00:05:15.415 --> 00:05:19.925
+Receive a string twice, and two owners free one allocation.
+
+110
+00:05:19.815 --> 00:05:24.045
+On this laptop the second drop crashed the program every time.
+
+111
+00:05:25.933 --> 00:05:29.443
+A clear panic is much better than undefined behaviour.
+
+112
+00:05:29.853 --> 00:05:31.443
+Start with the easy one.
+
+113
+00:05:31.533 --> 00:05:36.003
+Receive checks the flag itself, though it's still unsafe to call twice
+
+114
+00:05:35.893 --> 00:05:40.723
+for now, with acquire, and panics with "no message available" if it's
+
+115
+00:05:40.773 --> 00:05:41.203
+false.
+
+116
+00:05:41.613 --> 00:05:45.763
+Now that check does the synchronizing, so is_ready can drop to
+
+117
+00:05:45.693 --> 00:05:46.603
+relaxed.
+
+118
+00:05:46.653 --> 00:05:47.883
+It's only a hint.
+
+119
+00:05:47.933 --> 00:05:51.923
+And it can't say true and then have receive find false:
+
+120
+00:05:51.893 --> 00:05:54.963
+each atomic variable has one order of changes,
+
+121
+00:05:54.893 --> 00:05:57.043
+so once this thread has seen true,
+
+122
+00:05:56.973 --> 00:05:59.203
+it can't read the older false.
+
+123
+00:05:59.700 --> 00:06:02.730
+Receiving twice is just as easy to stop.
+
+124
+00:06:02.820 --> 00:06:05.930
+Instead of loading the flag, swap it to false.
+
+125
+00:06:06.020 --> 00:06:08.890
+The first receive gets true and takes the message.
+
+126
+00:06:09.140 --> 00:06:11.850
+Any later one gets false, and panics.
+
+127
+00:06:12.180 --> 00:06:14.650
+And now receive isn't unsafe at all.
+
+128
+00:06:14.900 --> 00:06:18.490
+The unsafe block moves inside it, with a comment that says why
+
+129
+00:06:18.380 --> 00:06:19.330
+it's fine.
+
+130
+00:06:19.380 --> 00:06:22.970
+The channel takes on the responsibility, instead of its user.
+
+131
+00:06:23.467 --> 00:06:24.897
+Sending is harder.
+
+132
+00:06:25.307 --> 00:06:28.737
+The ready flag only says that a send has finished.
+
+133
+00:06:28.667 --> 00:06:31.697
+To stop a second send that starts while the first is still
+
+134
+00:06:31.627 --> 00:06:34.897
+writing, you need to know that one has started.
+
+135
+00:06:34.827 --> 00:06:37.977
+So add a second flag: in_use.
+
+136
+00:06:38.187 --> 00:06:41.377
+Send swaps it to true before it touches the cell,
+
+137
+00:06:41.347 --> 00:06:43.537
+and panics if it was already true.
+
+138
+00:06:43.707 --> 00:06:45.297
+Relaxed is enough here.
+
+139
+00:06:45.387 --> 00:06:48.417
+There's only one order of changes to in_use,
+
+140
+00:06:48.347 --> 00:06:51.537
+so exactly one swap can ever see false,
+
+141
+00:06:51.467 --> 00:06:53.937
+and only that send touches the cell.
+
+142
+00:06:54.433 --> 00:06:58.023
+Last, the message that's sent and never received.
+
+143
+00:06:58.433 --> 00:07:01.863
+The ready flag already says whether there's one in the cell,
+
+144
+00:07:01.793 --> 00:07:05.063
+so give the channel a drop implementation that checks it,
+
+145
+00:07:04.993 --> 00:07:06.183
+and drops the message.
+
+146
+00:07:06.433 --> 00:07:08.343
+No atomic operation is needed.
+
+147
+00:07:08.593 --> 00:07:12.343
+Drop gets a mutable reference, which proves that no other thread can
+
+148
+00:07:12.233 --> 00:07:16.423
+be looking, so get_mut reads the flag and the cell directly.
+
+149
+00:07:16.673 --> 00:07:19.143
+Now the channel is fully safe to use,
+
+150
+00:07:19.033 --> 00:07:20.343
+and it doesn't leak.
+
+151
+00:07:20.833 --> 00:07:22.143
+Time to try it.
+
+152
+00:07:22.273 --> 00:07:25.783
+Main starts a scoped thread that sends hello world,
+
+153
+00:07:25.713 --> 00:07:27.223
+then unparks main.
+
+154
+00:07:27.633 --> 00:07:29.943
+Main parks until the message is_ready,
+
+155
+00:07:29.873 --> 00:07:31.063
+then receives it.
+
+156
+00:07:31.153 --> 00:07:35.063
+Parking puts a thread to sleep until another thread unparks it,
+
+157
+00:07:34.993 --> 00:07:37.543
+and it can wake early, so it checks in a loop.
+
+158
+00:07:37.873 --> 00:07:39.263
+This runs cleanly.
+
+159
+00:07:39.393 --> 00:07:41.543
+Now duplicate the send line.
+
+160
+00:07:41.633 --> 00:07:44.223
+The second send panics with our message.
+
+161
+00:07:44.273 --> 00:07:47.943
+Then main panics as well, because one of its scoped threads did.
+
+162
+00:07:48.433 --> 00:07:50.023
+One variation.
+
+163
+00:07:50.193 --> 00:07:54.183
+Two booleans really encode four states: empty,
+
+164
+00:07:54.273 --> 00:07:56.343
+writing, ready, and reading.
+
+165
+00:07:56.833 --> 00:08:00.423
+So use a single atomic byte, and compare and exchange it from
+
+166
+00:08:00.313 --> 00:08:02.823
+the state you expect to the next one.
+
+167
+00:08:02.993 --> 00:08:05.623
+Send moves it from empty to writing,
+
+168
+00:08:05.553 --> 00:08:07.103
+then stores ready.
+
+169
+00:08:07.233 --> 00:08:09.783
+Receive moves it from ready to reading.
+
+170
+00:08:10.033 --> 00:08:11.143
+That saves a byte.
+
+171
+00:08:11.713 --> 00:08:14.663
+For a channel that carries a sixty-four-bit number,
+
+172
+00:08:14.593 --> 00:08:16.903
+how many bytes does each version take?
+
+173
+00:08:20.799 --> 00:08:23.429
+Sixteen, and sixteen.
+
+174
+00:08:23.319 --> 00:08:28.429
+The number needs eight-byte alignment, so both versions round up to sixteen,
+
+175
+00:08:28.319 --> 00:08:30.922
+and the saved byte becomes padding.
+
+176
+00:08:30.826 --> 00:08:34.389
+With a one-byte message, it's three against two.
+
+177
+00:08:34.319 --> 00:08:37.669
+Whether a byte is saved depends on what's next to it.
+
+178
+00:08:39.567 --> 00:08:41.637
+We've made misuse safe.
+
+179
+00:08:41.967 --> 00:08:44.197
+Better would be a compiler error.
+
+180
+00:08:44.287 --> 00:08:48.037
+To let something happen only once, take it by value.
+
+181
+00:08:48.127 --> 00:08:51.877
+If the type isn't copy, calling the method moves it away,
+
+182
+00:08:51.767 --> 00:08:53.517
+and it can't be called again.
+
+183
+00:08:53.647 --> 00:08:56.237
+So split the channel into two objects.
+
+184
+00:08:56.287 --> 00:09:00.037
+A sender, whose send takes self, and a receiver,
+
+185
+00:09:00.007 --> 00:09:01.637
+whose receive takes self.
+
+186
+00:09:01.967 --> 00:09:04.037
+Calling channel gives you one of each.
+
+187
+00:09:04.287 --> 00:09:07.637
+You can move them anywhere, but you can never duplicate them.
+
+188
+00:09:08.133 --> 00:09:12.523
+Now there are two objects, and either one might outlive the other.
+
+189
+00:09:12.493 --> 00:09:15.203
+So who owns the cell and the flag?
+
+190
+00:09:15.333 --> 00:09:16.363
+Both of them.
+
+191
+00:09:16.533 --> 00:09:20.363
+Put the channel in an arc: a shared allocation that counts its
+
+192
+00:09:20.533 --> 00:09:23.563
+owners, and is freed when the last one lets go.
+
+193
+00:09:23.493 --> 00:09:26.763
+The channel type becomes private, just a detail.
+
+194
+00:09:26.693 --> 00:09:29.003
+And the in_use flag is gone.
+
+195
+00:09:28.933 --> 00:09:31.963
+The types already guarantee a single send.
+
+196
+00:09:32.467 --> 00:09:34.457
+The methods barely change.
+
+197
+00:09:34.547 --> 00:09:36.857
+They move onto the type that should have them,
+
+198
+00:09:36.787 --> 00:09:39.497
+and send and receive take self by value.
+
+199
+00:09:39.987 --> 00:09:43.977
+Send can no longer panic: its one rule is now checked before
+
+200
+00:09:43.867 --> 00:09:45.697
+the program ever runs.
+
+201
+00:09:45.827 --> 00:09:49.577
+Receive can still panic, if it's called before the message is_ready.
+
+202
+00:09:49.667 --> 00:09:52.217
+And it still swaps the flag back to false,
+
+203
+00:09:52.147 --> 00:09:55.977
+so the drop implementation knows whether a message was left behind.
+
+204
+00:09:56.467 --> 00:09:58.657
+Dropping works through the arc.
+
+205
+00:09:58.787 --> 00:10:01.417
+When the sender or the receiver goes away,
+
+206
+00:10:01.307 --> 00:10:03.297
+the count goes down by one.
+
+207
+00:10:03.427 --> 00:10:06.857
+When the second one goes, the count reaches zero.
+
+208
+00:10:06.787 --> 00:10:10.857
+The channel itself is dropped, and its drop implementation gets rid of
+
+209
+00:10:10.827 --> 00:10:13.737
+any message that was sent and never received.
+
+210
+00:10:13.667 --> 00:10:16.137
+The test program barely changes.
+
+211
+00:10:16.067 --> 00:10:18.777
+It still parks and unparks by hand,
+
+212
+00:10:18.707 --> 00:10:19.577
+for now.
+
+213
+00:10:20.067 --> 00:10:21.977
+Now try sending twice.
+
+214
+00:10:22.067 --> 00:10:25.097
+This time there's no panic, because there's no program.
+
+215
+00:10:25.427 --> 00:10:28.937
+The compiler says the sender was moved by the first call,
+
+216
+00:10:28.947 --> 00:10:32.457
+since send takes ownership of it, and it can't be used again.
+
+217
+00:10:32.867 --> 00:10:36.457
+The mistake that was undefined behaviour, and then a panic,
+
+218
+00:10:36.387 --> 00:10:38.217
+is now an error message.
+
+219
+00:10:38.733 --> 00:10:42.563
+Making misuse impossible removed a flag and a check.
+
+220
+00:10:42.893 --> 00:10:44.803
+But it brought in something new.
+
+221
+00:10:45.213 --> 00:10:49.203
+Two owners need an arc, and an arc is a heap allocation.
+
+222
+00:10:49.613 --> 00:10:54.403
+Safety, convenience, flexibility, simplicity, performance.
+
+223
+00:10:54.493 --> 00:10:57.603
+Making one of these better often costs another.
+
+224
+00:10:59.500 --> 00:11:03.330
+To avoid the allocation, trade away a little convenience.
+
+225
+00:11:03.500 --> 00:11:07.730
+Let the user own the channel, as a local variable for example,
+
+226
+00:11:07.660 --> 00:11:10.130
+and have the sender and the receiver borrow it.
+
+227
+00:11:10.460 --> 00:11:12.450
+The channel type is public again.
+
+228
+00:11:12.780 --> 00:11:15.890
+The sender and the receiver each hold a reference to it,
+
+229
+00:11:15.820 --> 00:11:19.090
+with a lifetime, so the compiler knows how long they may use
+
+230
+00:11:19.020 --> 00:11:19.610
+it.
+
+231
+00:11:19.740 --> 00:11:22.450
+The channel lives in the caller's own variable,
+
+232
+00:11:22.380 --> 00:11:24.850
+and each half is just one reference.
+
+233
+00:11:25.333 --> 00:11:26.843
+They come from split.
+
+234
+00:11:27.333 --> 00:11:31.643
+Split borrows the channel exclusively, through a mutable reference,
+
+235
+00:11:31.573 --> 00:11:34.523
+and returns a sender and a receiver that share it,
+
+236
+00:11:34.413 --> 00:11:35.803
+for the same lifetime.
+
+237
+00:11:36.293 --> 00:11:39.723
+While either one exists, the channel is still borrowed,
+
+238
+00:11:39.653 --> 00:11:41.963
+so nothing else can touch it or move it.
+
+239
+00:11:42.293 --> 00:11:45.883
+And before it hands them out, split overwrites the channel with a
+
+240
+00:11:45.813 --> 00:11:47.323
+fresh, empty one.
+
+241
+00:11:47.833 --> 00:11:49.343
+Why the reset?
+
+242
+00:11:49.513 --> 00:11:52.383
+Once both halves are gone, the borrow ends,
+
+243
+00:11:52.313 --> 00:11:55.343
+and split can be called again on the same channel.
+
+244
+00:11:55.273 --> 00:11:57.663
+If the last message was never received,
+
+245
+00:11:57.553 --> 00:12:00.863
+the ready flag is still set, and a new receiver could read
+
+246
+00:12:00.793 --> 00:12:03.983
+the old message while a new sender writes over it.
+
+247
+00:12:03.993 --> 00:12:06.383
+Overwriting the channel drops the old one,
+
+248
+00:12:06.433 --> 00:12:09.183
+message and all, through the same drop implementation.
+
+249
+00:12:10.073 --> 00:12:14.703
+One more detail: you can leave the lifetimes out of split's signature.
+
+250
+00:12:14.793 --> 00:12:19.103
+Today's compiler accepts that, but warns that hiding them is confusing.
+
+251
+00:12:19.600 --> 00:12:24.310
+The test needs one extra line: the channel is created first,
+
+252
+00:12:24.360 --> 00:12:27.350
+before the scope, so it outlives both halves.
+
+253
+00:12:27.920 --> 00:12:31.110
+Now, where could a second call to split go?
+
+254
+00:12:31.200 --> 00:12:34.630
+Before the scope, once the first halves aren't used any more.
+
+255
+00:12:35.040 --> 00:12:36.430
+Inside the scope.
+
+256
+00:12:36.480 --> 00:12:37.590
+Or after it.
+
+257
+00:12:38.000 --> 00:12:39.510
+Which of these compile?
+
+258
+00:12:43.398 --> 00:12:45.988
+Before and after are fine.
+
+259
+00:12:45.878 --> 00:12:50.388
+Inside the scope, the sender and the receiver still borrow the channel,
+
+260
+00:12:50.278 --> 00:12:53.908
+and the compiler refuses a second mutable borrow.
+
+261
+00:12:53.798 --> 00:12:57.308
+Compared with the arc version, the cost to the user is that
+
+262
+00:12:57.238 --> 00:12:58.508
+one line.
+
+263
+00:13:00.400 --> 00:13:03.830
+Every test so far did the waiting by hand:
+
+264
+00:13:03.840 --> 00:13:06.870
+park until ready, and unpark after sending.
+
+265
+00:13:06.960 --> 00:13:08.070
+Let's build that in.
+
+266
+00:13:08.560 --> 00:13:12.150
+To unpark the receiver, the sender needs to know which thread to
+
+267
+00:13:12.160 --> 00:13:12.910
+wake.
+
+268
+00:13:13.040 --> 00:13:17.270
+A thread handle says exactly that, so the sender stores one:
+
+269
+00:13:17.160 --> 00:13:18.670
+the receiving thread.
+
+270
+00:13:18.800 --> 00:13:20.070
+But there's a catch.
+
+271
+00:13:20.160 --> 00:13:22.710
+If the receiver were moved to another thread,
+
+272
+00:13:22.600 --> 00:13:25.030
+the sender would still wake the old one.
+
+273
+00:13:25.533 --> 00:13:28.563
+So keep the receiver on the thread that created it.
+
+274
+00:13:28.653 --> 00:13:32.723
+A type that doesn't implement Send can't be moved to another thread.
+
+275
+00:13:33.133 --> 00:13:37.283
+Raw pointers aren't Send, so the receiver gets a PhantomData of
+
+276
+00:13:37.173 --> 00:13:40.643
+a raw pointer: a marker that takes up no space,
+
+277
+00:13:40.573 --> 00:13:43.203
+but makes the type act as if it held one.
+
+278
+00:13:43.373 --> 00:13:46.883
+Split fills in the new fields: the current thread,
+
+279
+00:13:46.773 --> 00:13:49.123
+for the sender to wake, and the marker,
+
+280
+00:13:49.013 --> 00:13:49.923
+for the receiver.
+
+281
+00:13:50.253 --> 00:13:54.163
+That's right, because the receiver is handed out on this thread,
+
+282
+00:13:54.093 --> 00:13:56.163
+and now it can never leave.
+
+283
+00:13:56.667 --> 00:13:59.857
+Send now stores the message, sets the flag,
+
+284
+00:13:59.947 --> 00:14:02.497
+and then unparks the receiving thread.
+
+285
+00:14:02.667 --> 00:14:04.497
+Receive no longer panics.
+
+286
+00:14:04.667 --> 00:14:07.777
+It swaps the flag, and if there's no message yet,
+
+287
+00:14:07.707 --> 00:14:09.457
+it parks, and tries again.
+
+288
+00:14:09.787 --> 00:14:11.057
+It has to loop.
+
+289
+00:14:11.307 --> 00:14:13.857
+A parked thread can wake for no reason,
+
+290
+00:14:13.827 --> 00:14:16.177
+or because something else unparked it.
+
+291
+00:14:16.267 --> 00:14:19.377
+So after waking, it checks the flag again.
+
+292
+00:14:19.867 --> 00:14:23.297
+Now the test is short: send on one thread,
+
+293
+00:14:23.427 --> 00:14:24.657
+receive on the other.
+
+294
+00:14:24.747 --> 00:14:26.297
+That's clearly nicer.
+
+295
+00:14:26.427 --> 00:14:28.337
+But it traded some flexibility.
+
+296
+00:14:28.667 --> 00:14:31.857
+Only the thread that called split can receive.
+
+297
+00:14:32.027 --> 00:14:35.617
+Swap the two lines, so the spawned thread does the receiving,
+
+298
+00:14:35.507 --> 00:14:39.777
+and the program no longer compiles: the raw pointer in the PhantomData
+
+299
+00:14:39.787 --> 00:14:41.897
+can't be sent between threads.
+
+300
+00:14:42.027 --> 00:14:44.657
+Depending on what you need, that's fine,
+
+301
+00:14:44.587 --> 00:14:47.297
+useful, or very inconvenient.
+
+302
+00:14:47.387 --> 00:14:49.937
+Removing it would cost more complexity.
+
+303
+00:14:51.833 --> 00:14:53.743
+Look back at what we built.
+
+304
+00:14:53.833 --> 00:14:57.503
+A mutex and a queue: flexible and simple,
+
+305
+00:14:57.433 --> 00:15:01.743
+but every operation takes the lock, and the queue can grow forever.
+
+306
+00:15:01.913 --> 00:15:05.103
+A one-shot channel with no checks: fast,
+
+307
+00:15:05.073 --> 00:15:06.543
+and easy to misuse.
+
+308
+00:15:06.953 --> 00:15:10.343
+Run-time checks: misuse becomes a panic.
+
+309
+00:15:10.473 --> 00:15:14.143
+Two owning types: misuse becomes a compile error,
+
+310
+00:15:14.033 --> 00:15:15.663
+at the cost of an allocation.
+
+311
+00:15:16.073 --> 00:15:20.063
+Borrowing: no allocation, but lifetimes to deal with.
+
+312
+00:15:20.153 --> 00:15:24.103
+And blocking: convenient, but the receiver can't move.
+
+313
+00:15:24.233 --> 00:15:27.823
+Each step made one thing better, and paid for it with something
+
+314
+00:15:27.753 --> 00:15:28.543
+else.
+
+315
+00:15:29.033 --> 00:15:31.823
+You could build twenty more one-shot channels,
+
+316
+00:15:31.793 --> 00:15:33.903
+each with slightly different trade-offs.
+
+317
+00:15:33.913 --> 00:15:35.063
+That's the point.
+
+318
+00:15:35.113 --> 00:15:39.583
+There's no best channel, only the best one for a particular use.
+
+319
+00:15:39.753 --> 00:15:41.983
+But the tools we used travel well.
+
+320
+00:15:42.313 --> 00:15:45.663
+Panic, rather than allow undefined behaviour.
+
+321
+00:15:45.753 --> 00:15:48.783
+Take by value, to allow something once.
+
+322
+00:15:48.873 --> 00:15:52.183
+Split an exclusive borrow, to share safely.
+
+323
+00:15:52.233 --> 00:15:55.743
+And leave out Send, to keep a value on its thread.
+

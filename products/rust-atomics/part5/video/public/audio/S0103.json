@@ -1,0 +1,315 @@
+{
+ "id": "S0103",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "a4a708f33e8e3904",
+ "duration": 21.84,
+ "cues": {
+  "missing": 0.88,
+  "both": 9.64,
+  "works": 12.4,
+  "waiting": 15.12,
+  "unlocks": 18.24
+ },
+ "gaps": [],
+ "text": "Notice what's missing. No atomics, no unsafe code, and no thinking about the Send and Sync traits. A mutex and a condition variable can both be shared between threads, so the compiler works out that the channel can be too. And a waiting receiver doesn't hold the lock. Waiting unlocks the mutex, and locks it again before it returns.",
+ "script": "Notice what's missing. No atomics, no unsafe code, and no thinking about the Send and Sync traits. A mutex and a condition variable can both be shared between threads, so the compiler works out that the channel can be too. And a waiting receiver doesn't hold the lock. Waiting unlocks the mutex, and locks it again before it returns.",
+ "words": [
+  {
+   "w": "Notice",
+   "s": 0,
+   "e": 0.48
+  },
+  {
+   "w": "what's",
+   "s": 0.56,
+   "e": 0.8
+  },
+  {
+   "w": "missing.",
+   "s": 0.88,
+   "e": 1.44
+  },
+  {
+   "w": "No",
+   "s": 1.92,
+   "e": 2
+  },
+  {
+   "w": "atomics,",
+   "s": 2.2,
+   "e": 2.88
+  },
+  {
+   "w": "no",
+   "s": 2.96,
+   "e": 3.04
+  },
+  {
+   "w": "unsafe",
+   "s": 3.2,
+   "e": 3.6
+  },
+  {
+   "w": "code,",
+   "s": 3.68,
+   "e": 4.32
+  },
+  {
+   "w": "and",
+   "s": 4.4,
+   "e": 4.48
+  },
+  {
+   "w": "no",
+   "s": 4.56,
+   "e": 4.72
+  },
+  {
+   "w": "thinking",
+   "s": 4.8,
+   "e": 5.12
+  },
+  {
+   "w": "about",
+   "s": 5.2,
+   "e": 5.44
+  },
+  {
+   "w": "the",
+   "s": 5.48,
+   "e": 5.52
+  },
+  {
+   "w": "Send",
+   "s": 5.6,
+   "e": 5.84
+  },
+  {
+   "w": "and",
+   "s": 5.92,
+   "e": 6
+  },
+  {
+   "w": "Sync",
+   "s": 6.08,
+   "e": 6.32
+  },
+  {
+   "w": "traits.",
+   "s": 6.4,
+   "e": 6.88
+  },
+  {
+   "w": "A",
+   "s": 7.36,
+   "e": 7.44
+  },
+  {
+   "w": "mutex",
+   "s": 7.72,
+   "e": 8
+  },
+  {
+   "w": "and",
+   "s": 8.08,
+   "e": 8.16
+  },
+  {
+   "w": "a",
+   "s": 8.24,
+   "e": 8.28
+  },
+  {
+   "w": "condition",
+   "s": 8.32,
+   "e": 8.72
+  },
+  {
+   "w": "variable",
+   "s": 8.8,
+   "e": 9.28
+  },
+  {
+   "w": "can",
+   "s": 9.36,
+   "e": 9.52
+  },
+  {
+   "w": "both",
+   "s": 9.64,
+   "e": 9.76
+  },
+  {
+   "w": "be",
+   "s": 9.84,
+   "e": 9.92
+  },
+  {
+   "w": "shared",
+   "s": 10,
+   "e": 10.32
+  },
+  {
+   "w": "between",
+   "s": 10.4,
+   "e": 10.72
+  },
+  {
+   "w": "threads,",
+   "s": 10.8,
+   "e": 11.6
+  },
+  {
+   "w": "so",
+   "s": 11.68,
+   "e": 11.76
+  },
+  {
+   "w": "the",
+   "s": 11.8,
+   "e": 11.84
+  },
+  {
+   "w": "compiler",
+   "s": 12.08,
+   "e": 12.32
+  },
+  {
+   "w": "works",
+   "s": 12.4,
+   "e": 12.64
+  },
+  {
+   "w": "out",
+   "s": 12.72,
+   "e": 12.88
+  },
+  {
+   "w": "that",
+   "s": 12.96,
+   "e": 13.04
+  },
+  {
+   "w": "the",
+   "s": 13.08,
+   "e": 13.12
+  },
+  {
+   "w": "channel",
+   "s": 13.2,
+   "e": 13.52
+  },
+  {
+   "w": "can",
+   "s": 13.6,
+   "e": 13.76
+  },
+  {
+   "w": "be",
+   "s": 13.84,
+   "e": 13.92
+  },
+  {
+   "w": "too.",
+   "s": 14,
+   "e": 14.4
+  },
+  {
+   "w": "And",
+   "s": 14.88,
+   "e": 14.96
+  },
+  {
+   "w": "a",
+   "s": 15.04,
+   "e": 15.08
+  },
+  {
+   "w": "waiting",
+   "s": 15.12,
+   "e": 15.44
+  },
+  {
+   "w": "receiver",
+   "s": 15.72,
+   "e": 16
+  },
+  {
+   "w": "doesn't",
+   "s": 16.16,
+   "e": 16.48
+  },
+  {
+   "w": "hold",
+   "s": 16.56,
+   "e": 16.72
+  },
+  {
+   "w": "the",
+   "s": 16.8,
+   "e": 16.88
+  },
+  {
+   "w": "lock.",
+   "s": 16.96,
+   "e": 17.52
+  },
+  {
+   "w": "Waiting",
+   "s": 17.76,
+   "e": 18.16
+  },
+  {
+   "w": "unlocks",
+   "s": 18.24,
+   "e": 18.72
+  },
+  {
+   "w": "the",
+   "s": 18.76,
+   "e": 18.8
+  },
+  {
+   "w": "mutex,",
+   "s": 19.08,
+   "e": 19.52
+  },
+  {
+   "w": "and",
+   "s": 19.6,
+   "e": 19.68
+  },
+  {
+   "w": "locks",
+   "s": 19.76,
+   "e": 20
+  },
+  {
+   "w": "it",
+   "s": 20.04,
+   "e": 20.08
+  },
+  {
+   "w": "again",
+   "s": 20.24,
+   "e": 20.4
+  },
+  {
+   "w": "before",
+   "s": 20.48,
+   "e": 20.72
+  },
+  {
+   "w": "it",
+   "s": 20.8,
+   "e": 20.88
+  },
+  {
+   "w": "returns.",
+   "s": 21.2,
+   "e": 21.84
+  }
+ ]
+}

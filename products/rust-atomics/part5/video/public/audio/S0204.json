@@ -1,0 +1,431 @@
+{
+ "id": "S0204",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "d0b8f7c076ffeee3",
+ "duration": 30,
+ "cues": {
+  "isready": 2,
+  "receive": 5.28,
+  "believes": 9.84,
+  "unsafe": 13.84,
+  "right": 20.24,
+  "many": 28.2
+ },
+ "gaps": [],
+ "text": "Receiving has two parts. Is ready loads the flag with acquire. Receive reads the message out with assume init read, which simply believes there's a value there and copies it out. So receive is unsafe as well: call it only once, and only after is ready has said true. Hold it right, and it does exactly what it should. It's also easy to use, but only for someone who never makes a mistake. And there are many ways to hold it wrong.",
+ "script": "Receiving has two parts. Is ready loads the flag with acquire. Receive reads the message out with assume init read, which simply believes there's a value there and copies it out. So receive is unsafe as well: call it only once, and only after is ready has said true. Hold it right, and it does exactly what it should. It's also easy to use, but only for someone who never makes a mistake. And there are many ways to hold it wrong.",
+ "words": [
+  {
+   "w": "Receiving",
+   "s": 0,
+   "e": 0.583
+  },
+  {
+   "w": "has",
+   "s": 0.64,
+   "e": 0.88
+  },
+  {
+   "w": "two",
+   "s": 0.96,
+   "e": 1.147
+  },
+  {
+   "w": "parts.",
+   "s": 1.2,
+   "e": 1.76
+  },
+  {
+   "w": "Is",
+   "s": 2,
+   "e": 2.32
+  },
+  {
+   "w": "ready",
+   "s": 2.4,
+   "e": 2.8
+  },
+  {
+   "w": "loads",
+   "s": 2.88,
+   "e": 3.44
+  },
+  {
+   "w": "the",
+   "s": 3.48,
+   "e": 3.52
+  },
+  {
+   "w": "flag",
+   "s": 3.6,
+   "e": 3.92
+  },
+  {
+   "w": "with",
+   "s": 4,
+   "e": 4.08
+  },
+  {
+   "w": "acquire.",
+   "s": 4.16,
+   "e": 4.72
+  },
+  {
+   "w": "Receive",
+   "s": 5.28,
+   "e": 5.84
+  },
+  {
+   "w": "reads",
+   "s": 6.08,
+   "e": 6.4
+  },
+  {
+   "w": "the",
+   "s": 6.44,
+   "e": 6.48
+  },
+  {
+   "w": "message",
+   "s": 6.56,
+   "e": 6.88
+  },
+  {
+   "w": "out",
+   "s": 7,
+   "e": 7.12
+  },
+  {
+   "w": "with",
+   "s": 7.2,
+   "e": 7.36
+  },
+  {
+   "w": "assume",
+   "s": 7.52,
+   "e": 8
+  },
+  {
+   "w": "init",
+   "s": 8.08,
+   "e": 8.4
+  },
+  {
+   "w": "read,",
+   "s": 8.48,
+   "e": 9.12
+  },
+  {
+   "w": "which",
+   "s": 9.24,
+   "e": 9.36
+  },
+  {
+   "w": "simply",
+   "s": 9.44,
+   "e": 9.68
+  },
+  {
+   "w": "believes",
+   "s": 9.84,
+   "e": 10.16
+  },
+  {
+   "w": "there's",
+   "s": 10.24,
+   "e": 10.4
+  },
+  {
+   "w": "a",
+   "s": 10.427,
+   "e": 10.453
+  },
+  {
+   "w": "value",
+   "s": 10.48,
+   "e": 10.8
+  },
+  {
+   "w": "there",
+   "s": 10.88,
+   "e": 11.12
+  },
+  {
+   "w": "and",
+   "s": 11.28,
+   "e": 11.44
+  },
+  {
+   "w": "copies",
+   "s": 11.6,
+   "e": 11.76
+  },
+  {
+   "w": "it",
+   "s": 11.8,
+   "e": 11.84
+  },
+  {
+   "w": "out.",
+   "s": 11.92,
+   "e": 12.24
+  },
+  {
+   "w": "So",
+   "s": 12.88,
+   "e": 12.96
+  },
+  {
+   "w": "receive",
+   "s": 13.04,
+   "e": 13.6
+  },
+  {
+   "w": "is",
+   "s": 13.68,
+   "e": 13.76
+  },
+  {
+   "w": "unsafe",
+   "s": 13.84,
+   "e": 14.32
+  },
+  {
+   "w": "as",
+   "s": 14.4,
+   "e": 14.48
+  },
+  {
+   "w": "well:",
+   "s": 14.56,
+   "e": 15.28
+  },
+  {
+   "w": "call",
+   "s": 15.36,
+   "e": 15.52
+  },
+  {
+   "w": "it",
+   "s": 15.6,
+   "e": 15.68
+  },
+  {
+   "w": "only",
+   "s": 15.76,
+   "e": 16
+  },
+  {
+   "w": "once,",
+   "s": 16.08,
+   "e": 16.64
+  },
+  {
+   "w": "and",
+   "s": 16.72,
+   "e": 16.8
+  },
+  {
+   "w": "only",
+   "s": 16.88,
+   "e": 17.12
+  },
+  {
+   "w": "after",
+   "s": 17.2,
+   "e": 17.52
+  },
+  {
+   "w": "is",
+   "s": 17.6,
+   "e": 17.76
+  },
+  {
+   "w": "ready",
+   "s": 17.84,
+   "e": 18.24
+  },
+  {
+   "w": "has",
+   "s": 18.32,
+   "e": 18.48
+  },
+  {
+   "w": "said",
+   "s": 18.56,
+   "e": 18.8
+  },
+  {
+   "w": "true.",
+   "s": 19,
+   "e": 19.28
+  },
+  {
+   "w": "Hold",
+   "s": 19.84,
+   "e": 20
+  },
+  {
+   "w": "it",
+   "s": 20.08,
+   "e": 20.16
+  },
+  {
+   "w": "right,",
+   "s": 20.24,
+   "e": 20.72
+  },
+  {
+   "w": "and",
+   "s": 20.76,
+   "e": 20.8
+  },
+  {
+   "w": "it",
+   "s": 20.88,
+   "e": 20.96
+  },
+  {
+   "w": "does",
+   "s": 21.04,
+   "e": 21.12
+  },
+  {
+   "w": "exactly",
+   "s": 21.2,
+   "e": 21.76
+  },
+  {
+   "w": "what",
+   "s": 21.84,
+   "e": 21.92
+  },
+  {
+   "w": "it",
+   "s": 21.96,
+   "e": 22
+  },
+  {
+   "w": "should.",
+   "s": 22.08,
+   "e": 22.68
+  },
+  {
+   "w": "It's",
+   "s": 22.96,
+   "e": 23.08
+  },
+  {
+   "w": "also",
+   "s": 23.12,
+   "e": 23.44
+  },
+  {
+   "w": "easy",
+   "s": 23.52,
+   "e": 23.76
+  },
+  {
+   "w": "to",
+   "s": 23.84,
+   "e": 23.92
+  },
+  {
+   "w": "use,",
+   "s": 24,
+   "e": 24.72
+  },
+  {
+   "w": "but",
+   "s": 24.8,
+   "e": 24.88
+  },
+  {
+   "w": "only",
+   "s": 24.96,
+   "e": 25.12
+  },
+  {
+   "w": "for",
+   "s": 25.2,
+   "e": 25.28
+  },
+  {
+   "w": "someone",
+   "s": 25.36,
+   "e": 25.68
+  },
+  {
+   "w": "who",
+   "s": 25.76,
+   "e": 25.84
+  },
+  {
+   "w": "never",
+   "s": 26,
+   "e": 26.24
+  },
+  {
+   "w": "makes",
+   "s": 26.32,
+   "e": 26.48
+  },
+  {
+   "w": "a",
+   "s": 26.52,
+   "e": 26.56
+  },
+  {
+   "w": "mistake.",
+   "s": 26.72,
+   "e": 27.36
+  },
+  {
+   "w": "And",
+   "s": 27.6,
+   "e": 27.68
+  },
+  {
+   "w": "there",
+   "s": 27.76,
+   "e": 27.84
+  },
+  {
+   "w": "are",
+   "s": 27.92,
+   "e": 28.08
+  },
+  {
+   "w": "many",
+   "s": 28.2,
+   "e": 28.32
+  },
+  {
+   "w": "ways",
+   "s": 28.4,
+   "e": 28.72
+  },
+  {
+   "w": "to",
+   "s": 28.76,
+   "e": 28.8
+  },
+  {
+   "w": "hold",
+   "s": 28.88,
+   "e": 29.04
+  },
+  {
+   "w": "it",
+   "s": 29.12,
+   "e": 29.2
+  },
+  {
+   "w": "wrong.",
+   "s": 29.28,
+   "e": 30
+  }
+ ]
+}

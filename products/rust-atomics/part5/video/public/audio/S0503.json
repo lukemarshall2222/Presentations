@@ -1,0 +1,461 @@
+{
+ "id": "S0503",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "a234278cc01922a1",
+ "duration": 31.12,
+ "cues": {
+  "reset": 0.48,
+  "ends": 3.6,
+  "still": 10.72,
+  "over": 16.16,
+  "elide": 24.24,
+  "warns": 29.12
+ },
+ "gaps": [],
+ "text": "Why the reset? Once both halves are gone, the borrow ends, and split can be called again on the same channel. If the last message was never received, the ready flag is still set, and a new receiver could read the old message while a new sender writes over it. Overwriting the channel drops the old one, message and all, through the same drop implementation. One more detail: you can leave the lifetimes out of split's signature. Today's compiler accepts that, but warns that hiding them is confusing.",
+ "script": "Why the reset? Once both halves are gone, the borrow ends, and split can be called again on the same channel. If the last message was never received, the ready flag is still set, and a new receiver could read the old message while a new sender writes over it. Overwriting the channel drops the old one, message and all, through the same drop implementation. One more detail: you can leave the lifetimes out of split's signature. Today's compiler accepts that, but warns that hiding them is confusing.",
+ "words": [
+  {
+   "w": "Why",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "the",
+   "s": 0.32,
+   "e": 0.4
+  },
+  {
+   "w": "reset?",
+   "s": 0.48,
+   "e": 1.36
+  },
+  {
+   "w": "Once",
+   "s": 1.68,
+   "e": 1.92
+  },
+  {
+   "w": "both",
+   "s": 2.04,
+   "e": 2.16
+  },
+  {
+   "w": "halves",
+   "s": 2.24,
+   "e": 2.48
+  },
+  {
+   "w": "are",
+   "s": 2.56,
+   "e": 2.64
+  },
+  {
+   "w": "gone,",
+   "s": 2.84,
+   "e": 3.28
+  },
+  {
+   "w": "the",
+   "s": 3.36,
+   "e": 3.44
+  },
+  {
+   "w": "borrow",
+   "s": 3.6,
+   "e": 3.76
+  },
+  {
+   "w": "ends,",
+   "s": 3.84,
+   "e": 4.4
+  },
+  {
+   "w": "and",
+   "s": 4.48,
+   "e": 4.64
+  },
+  {
+   "w": "split",
+   "s": 4.72,
+   "e": 5.04
+  },
+  {
+   "w": "can",
+   "s": 5.08,
+   "e": 5.12
+  },
+  {
+   "w": "be",
+   "s": 5.2,
+   "e": 5.28
+  },
+  {
+   "w": "called",
+   "s": 5.4,
+   "e": 5.52
+  },
+  {
+   "w": "again",
+   "s": 5.6,
+   "e": 5.84
+  },
+  {
+   "w": "on",
+   "s": 5.92,
+   "e": 6
+  },
+  {
+   "w": "the",
+   "s": 6.08,
+   "e": 6.16
+  },
+  {
+   "w": "same",
+   "s": 6.28,
+   "e": 6.4
+  },
+  {
+   "w": "channel.",
+   "s": 6.48,
+   "e": 7.36
+  },
+  {
+   "w": "If",
+   "s": 7.44,
+   "e": 7.52
+  },
+  {
+   "w": "the",
+   "s": 7.56,
+   "e": 7.6
+  },
+  {
+   "w": "last",
+   "s": 7.68,
+   "e": 7.92
+  },
+  {
+   "w": "message",
+   "s": 8,
+   "e": 8.32
+  },
+  {
+   "w": "was",
+   "s": 8.4,
+   "e": 8.48
+  },
+  {
+   "w": "never",
+   "s": 8.56,
+   "e": 8.8
+  },
+  {
+   "w": "received,",
+   "s": 9.12,
+   "e": 9.68
+  },
+  {
+   "w": "the",
+   "s": 9.72,
+   "e": 9.76
+  },
+  {
+   "w": "ready",
+   "s": 9.84,
+   "e": 10.08
+  },
+  {
+   "w": "flag",
+   "s": 10.16,
+   "e": 10.4
+  },
+  {
+   "w": "is",
+   "s": 10.48,
+   "e": 10.56
+  },
+  {
+   "w": "still",
+   "s": 10.72,
+   "e": 10.88
+  },
+  {
+   "w": "set,",
+   "s": 10.96,
+   "e": 11.52
+  },
+  {
+   "w": "and",
+   "s": 11.6,
+   "e": 11.68
+  },
+  {
+   "w": "a",
+   "s": 11.76,
+   "e": 11.8
+  },
+  {
+   "w": "new",
+   "s": 11.84,
+   "e": 12
+  },
+  {
+   "w": "receiver",
+   "s": 12.24,
+   "e": 12.48
+  },
+  {
+   "w": "could",
+   "s": 12.56,
+   "e": 12.64
+  },
+  {
+   "w": "read",
+   "s": 12.72,
+   "e": 12.88
+  },
+  {
+   "w": "the",
+   "s": 12.96,
+   "e": 13.04
+  },
+  {
+   "w": "old",
+   "s": 13.12,
+   "e": 13.28
+  },
+  {
+   "w": "message",
+   "s": 13.36,
+   "e": 13.84
+  },
+  {
+   "w": "while",
+   "s": 13.92,
+   "e": 14
+  },
+  {
+   "w": "a",
+   "s": 14.04,
+   "e": 14.08
+  },
+  {
+   "w": "new",
+   "s": 14.16,
+   "e": 14.24
+  },
+  {
+   "w": "sender",
+   "s": 14.4,
+   "e": 14.72
+  },
+  {
+   "w": "writes",
+   "s": 14.8,
+   "e": 15.04
+  },
+  {
+   "w": "over",
+   "s": 15.12,
+   "e": 15.28
+  },
+  {
+   "w": "it.",
+   "s": 15.36,
+   "e": 16
+  },
+  {
+   "w": "Overwriting",
+   "s": 16.16,
+   "e": 16.64
+  },
+  {
+   "w": "the",
+   "s": 16.72,
+   "e": 16.8
+  },
+  {
+   "w": "channel",
+   "s": 17,
+   "e": 17.2
+  },
+  {
+   "w": "drops",
+   "s": 17.28,
+   "e": 17.6
+  },
+  {
+   "w": "the",
+   "s": 17.64,
+   "e": 17.68
+  },
+  {
+   "w": "old",
+   "s": 17.76,
+   "e": 17.92
+  },
+  {
+   "w": "one,",
+   "s": 18,
+   "e": 18.4
+  },
+  {
+   "w": "message",
+   "s": 18.6,
+   "e": 18.8
+  },
+  {
+   "w": "and",
+   "s": 18.84,
+   "e": 18.88
+  },
+  {
+   "w": "all,",
+   "s": 18.96,
+   "e": 19.36
+  },
+  {
+   "w": "through",
+   "s": 19.44,
+   "e": 19.52
+  },
+  {
+   "w": "the",
+   "s": 19.6,
+   "e": 19.68
+  },
+  {
+   "w": "same",
+   "s": 19.76,
+   "e": 20
+  },
+  {
+   "w": "drop",
+   "s": 20.08,
+   "e": 20.32
+  },
+  {
+   "w": "implementation.",
+   "s": 20.72,
+   "e": 21.2
+  },
+  {
+   "w": "One",
+   "s": 22.24,
+   "e": 22.32
+  },
+  {
+   "w": "more",
+   "s": 22.4,
+   "e": 22.48
+  },
+  {
+   "w": "detail:",
+   "s": 22.88,
+   "e": 23.48
+  },
+  {
+   "w": "you",
+   "s": 23.52,
+   "e": 23.6
+  },
+  {
+   "w": "can",
+   "s": 23.68,
+   "e": 23.76
+  },
+  {
+   "w": "leave",
+   "s": 23.92,
+   "e": 24
+  },
+  {
+   "w": "the",
+   "s": 24.08,
+   "e": 24.16
+  },
+  {
+   "w": "lifetimes",
+   "s": 24.24,
+   "e": 24.96
+  },
+  {
+   "w": "out",
+   "s": 25.12,
+   "e": 25.16
+  },
+  {
+   "w": "of",
+   "s": 25.2,
+   "e": 25.28
+  },
+  {
+   "w": "split's",
+   "s": 25.52,
+   "e": 25.68
+  },
+  {
+   "w": "signature.",
+   "s": 26.16,
+   "e": 26.72
+  },
+  {
+   "w": "Today's",
+   "s": 26.96,
+   "e": 27.32
+  },
+  {
+   "w": "compiler",
+   "s": 27.6,
+   "e": 27.8
+  },
+  {
+   "w": "accepts",
+   "s": 28,
+   "e": 28.2
+  },
+  {
+   "w": "that,",
+   "s": 28.32,
+   "e": 28.64
+  },
+  {
+   "w": "but",
+   "s": 28.8,
+   "e": 28.96
+  },
+  {
+   "w": "warns",
+   "s": 29.12,
+   "e": 29.28
+  },
+  {
+   "w": "that",
+   "s": 29.36,
+   "e": 29.44
+  },
+  {
+   "w": "hiding",
+   "s": 29.52,
+   "e": 29.84
+  },
+  {
+   "w": "them",
+   "s": 30,
+   "e": 30.08
+  },
+  {
+   "w": "is",
+   "s": 30.16,
+   "e": 30.32
+  },
+  {
+   "w": "confusing.",
+   "s": 30.48,
+   "e": 31.12
+  }
+ ]
+}

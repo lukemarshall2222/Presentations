@@ -1,0 +1,390 @@
+{
+ "id": "S0304",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "55a78f9370daf22b",
+ "duration": 25.76,
+ "cues": {
+  "never": 2.56,
+  "drop": 8.48,
+  "mutable": 14.88,
+  "safe": 23.6,
+  "leak": 25.24
+ },
+ "gaps": [],
+ "text": "Last, the message that's sent and never received. The ready flag already says whether there's one in the cell, so give the channel a drop implementation that checks it, and drops the message. No atomic operation is needed. Drop gets a mutable reference, which proves that no other thread can be looking, so get mut reads the flag and the cell directly. Now the channel is fully safe to use, and it doesn't leak.",
+ "script": "Last, the message that's sent and never received. The ready flag already says whether there's one in the cell, so give the channel a drop implementation that checks it, and drops the message. No atomic operation is needed. Drop gets a mutable reference, which proves that no other thread can be looking, so get mut reads the flag and the cell directly. Now the channel is fully safe to use, and it doesn't leak.",
+ "words": [
+  {
+   "w": "Last,",
+   "s": 0,
+   "e": 0.48
+  },
+  {
+   "w": "the",
+   "s": 0.88,
+   "e": 0.947
+  },
+  {
+   "w": "message",
+   "s": 0.96,
+   "e": 1.44
+  },
+  {
+   "w": "that's",
+   "s": 1.52,
+   "e": 1.68
+  },
+  {
+   "w": "sent",
+   "s": 1.76,
+   "e": 2.08
+  },
+  {
+   "w": "and",
+   "s": 2.24,
+   "e": 2.4
+  },
+  {
+   "w": "never",
+   "s": 2.56,
+   "e": 2.72
+  },
+  {
+   "w": "received.",
+   "s": 2.8,
+   "e": 3.44
+  },
+  {
+   "w": "The",
+   "s": 4,
+   "e": 4.04
+  },
+  {
+   "w": "ready",
+   "s": 4.08,
+   "e": 4.32
+  },
+  {
+   "w": "flag",
+   "s": 4.4,
+   "e": 4.72
+  },
+  {
+   "w": "already",
+   "s": 4.8,
+   "e": 5.2
+  },
+  {
+   "w": "says",
+   "s": 5.28,
+   "e": 5.6
+  },
+  {
+   "w": "whether",
+   "s": 5.72,
+   "e": 5.84
+  },
+  {
+   "w": "there's",
+   "s": 5.92,
+   "e": 6.08
+  },
+  {
+   "w": "one",
+   "s": 6.16,
+   "e": 6.24
+  },
+  {
+   "w": "in",
+   "s": 6.32,
+   "e": 6.4
+  },
+  {
+   "w": "the",
+   "s": 6.44,
+   "e": 6.48
+  },
+  {
+   "w": "cell,",
+   "s": 6.56,
+   "e": 7.28
+  },
+  {
+   "w": "so",
+   "s": 7.36,
+   "e": 7.52
+  },
+  {
+   "w": "give",
+   "s": 7.68,
+   "e": 7.84
+  },
+  {
+   "w": "the",
+   "s": 7.88,
+   "e": 7.92
+  },
+  {
+   "w": "channel",
+   "s": 8,
+   "e": 8.32
+  },
+  {
+   "w": "a",
+   "s": 8.36,
+   "e": 8.4
+  },
+  {
+   "w": "drop",
+   "s": 8.48,
+   "e": 8.72
+  },
+  {
+   "w": "implementation",
+   "s": 8.8,
+   "e": 9.52
+  },
+  {
+   "w": "that",
+   "s": 9.6,
+   "e": 9.76
+  },
+  {
+   "w": "checks",
+   "s": 9.84,
+   "e": 10.08
+  },
+  {
+   "w": "it,",
+   "s": 10.16,
+   "e": 10.48
+  },
+  {
+   "w": "and",
+   "s": 10.56,
+   "e": 10.64
+  },
+  {
+   "w": "drops",
+   "s": 10.8,
+   "e": 10.96
+  },
+  {
+   "w": "the",
+   "s": 11,
+   "e": 11.04
+  },
+  {
+   "w": "message.",
+   "s": 11.12,
+   "e": 11.6
+  },
+  {
+   "w": "No",
+   "s": 12,
+   "e": 12.16
+  },
+  {
+   "w": "atomic",
+   "s": 12.36,
+   "e": 12.56
+  },
+  {
+   "w": "operation",
+   "s": 12.64,
+   "e": 13.12
+  },
+  {
+   "w": "is",
+   "s": 13.2,
+   "e": 13.28
+  },
+  {
+   "w": "needed.",
+   "s": 13.36,
+   "e": 13.76
+  },
+  {
+   "w": "Drop",
+   "s": 14.16,
+   "e": 14.48
+  },
+  {
+   "w": "gets",
+   "s": 14.6,
+   "e": 14.72
+  },
+  {
+   "w": "a",
+   "s": 14.76,
+   "e": 14.8
+  },
+  {
+   "w": "mutable",
+   "s": 14.88,
+   "e": 15.28
+  },
+  {
+   "w": "reference,",
+   "s": 15.36,
+   "e": 16
+  },
+  {
+   "w": "which",
+   "s": 16.12,
+   "e": 16.24
+  },
+  {
+   "w": "proves",
+   "s": 16.32,
+   "e": 16.64
+  },
+  {
+   "w": "that",
+   "s": 16.72,
+   "e": 16.8
+  },
+  {
+   "w": "no",
+   "s": 16.88,
+   "e": 17.04
+  },
+  {
+   "w": "other",
+   "s": 17.12,
+   "e": 17.28
+  },
+  {
+   "w": "thread",
+   "s": 17.36,
+   "e": 17.6
+  },
+  {
+   "w": "can",
+   "s": 17.68,
+   "e": 17.76
+  },
+  {
+   "w": "be",
+   "s": 17.8,
+   "e": 17.84
+  },
+  {
+   "w": "looking,",
+   "s": 17.92,
+   "e": 18.64
+  },
+  {
+   "w": "so",
+   "s": 18.72,
+   "e": 18.88
+  },
+  {
+   "w": "get",
+   "s": 19.04,
+   "e": 19.2
+  },
+  {
+   "w": "mut",
+   "s": 19.28,
+   "e": 19.6
+  },
+  {
+   "w": "reads",
+   "s": 19.76,
+   "e": 20.08
+  },
+  {
+   "w": "the",
+   "s": 20.12,
+   "e": 20.16
+  },
+  {
+   "w": "flag",
+   "s": 20.24,
+   "e": 20.56
+  },
+  {
+   "w": "and",
+   "s": 20.64,
+   "e": 20.72
+  },
+  {
+   "w": "the",
+   "s": 20.76,
+   "e": 20.8
+  },
+  {
+   "w": "cell",
+   "s": 20.88,
+   "e": 21.12
+  },
+  {
+   "w": "directly.",
+   "s": 21.2,
+   "e": 21.84
+  },
+  {
+   "w": "Now",
+   "s": 22.24,
+   "e": 22.48
+  },
+  {
+   "w": "the",
+   "s": 22.52,
+   "e": 22.56
+  },
+  {
+   "w": "channel",
+   "s": 22.64,
+   "e": 22.96
+  },
+  {
+   "w": "is",
+   "s": 23.04,
+   "e": 23.12
+  },
+  {
+   "w": "fully",
+   "s": 23.28,
+   "e": 23.44
+  },
+  {
+   "w": "safe",
+   "s": 23.6,
+   "e": 23.76
+  },
+  {
+   "w": "to",
+   "s": 23.84,
+   "e": 23.92
+  },
+  {
+   "w": "use,",
+   "s": 24,
+   "e": 24.56
+  },
+  {
+   "w": "and",
+   "s": 24.6,
+   "e": 24.64
+  },
+  {
+   "w": "it",
+   "s": 24.72,
+   "e": 24.8
+  },
+  {
+   "w": "doesn't",
+   "s": 24.88,
+   "e": 25.2
+  },
+  {
+   "w": "leak.",
+   "s": 25.24,
+   "e": 25.76
+  }
+ ]
+}

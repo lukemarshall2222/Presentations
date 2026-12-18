@@ -1,0 +1,317 @@
+{
+ "id": "S0603",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "449d27e05f468d73",
+ "duration": 22.56,
+ "cues": {
+  "send": 0,
+  "unpark": 3.76,
+  "receive": 6,
+  "parks": 11.16,
+  "loop": 13.84,
+  "noreason": 16.16,
+  "checks": 21.24
+ },
+ "gaps": [],
+ "text": "Send now stores the message, sets the flag, and then unparks the receiving thread. Receive no longer panics. It swaps the flag, and if there's no message yet, it parks, and tries again. It has to loop. A parked thread can wake for no reason, or because something else unparked it. So after waking, it checks the flag again.",
+ "script": "Send now stores the message, sets the flag, and then unparks the receiving thread. Receive no longer panics. It swaps the flag, and if there's no message yet, it parks, and tries again. It has to loop. A parked thread can wake for no reason, or because something else unparked it. So after waking, it checks the flag again.",
+ "words": [
+  {
+   "w": "Send",
+   "s": 0,
+   "e": 0.28
+  },
+  {
+   "w": "now",
+   "s": 0.32,
+   "e": 0.613
+  },
+  {
+   "w": "stores",
+   "s": 0.72,
+   "e": 1.227
+  },
+  {
+   "w": "the",
+   "s": 1.28,
+   "e": 1.387
+  },
+  {
+   "w": "message,",
+   "s": 1.4,
+   "e": 1.92
+  },
+  {
+   "w": "sets",
+   "s": 2.16,
+   "e": 2.42
+  },
+  {
+   "w": "the",
+   "s": 2.48,
+   "e": 2.547
+  },
+  {
+   "w": "flag,",
+   "s": 2.56,
+   "e": 3.04
+  },
+  {
+   "w": "and",
+   "s": 3.28,
+   "e": 3.44
+  },
+  {
+   "w": "then",
+   "s": 3.56,
+   "e": 3.68
+  },
+  {
+   "w": "unparks",
+   "s": 3.76,
+   "e": 4.32
+  },
+  {
+   "w": "the",
+   "s": 4.4,
+   "e": 4.44
+  },
+  {
+   "w": "receiving",
+   "s": 4.48,
+   "e": 4.96
+  },
+  {
+   "w": "thread.",
+   "s": 5.04,
+   "e": 5.68
+  },
+  {
+   "w": "Receive",
+   "s": 6,
+   "e": 6.48
+  },
+  {
+   "w": "no",
+   "s": 6.56,
+   "e": 6.64
+  },
+  {
+   "w": "longer",
+   "s": 6.72,
+   "e": 7.04
+  },
+  {
+   "w": "panics.",
+   "s": 7.12,
+   "e": 7.68
+  },
+  {
+   "w": "It",
+   "s": 8,
+   "e": 8.08
+  },
+  {
+   "w": "swaps",
+   "s": 8.16,
+   "e": 8.48
+  },
+  {
+   "w": "the",
+   "s": 8.52,
+   "e": 8.56
+  },
+  {
+   "w": "flag,",
+   "s": 8.76,
+   "e": 9.28
+  },
+  {
+   "w": "and",
+   "s": 9.36,
+   "e": 9.44
+  },
+  {
+   "w": "if",
+   "s": 9.48,
+   "e": 9.52
+  },
+  {
+   "w": "there's",
+   "s": 9.6,
+   "e": 9.76
+  },
+  {
+   "w": "no",
+   "s": 9.8,
+   "e": 9.84
+  },
+  {
+   "w": "message",
+   "s": 9.92,
+   "e": 10.32
+  },
+  {
+   "w": "yet,",
+   "s": 10.4,
+   "e": 10.96
+  },
+  {
+   "w": "it",
+   "s": 11.04,
+   "e": 11.12
+  },
+  {
+   "w": "parks,",
+   "s": 11.16,
+   "e": 11.76
+  },
+  {
+   "w": "and",
+   "s": 11.8,
+   "e": 11.84
+  },
+  {
+   "w": "tries",
+   "s": 11.92,
+   "e": 12.16
+  },
+  {
+   "w": "again.",
+   "s": 12.36,
+   "e": 12.64
+  },
+  {
+   "w": "It",
+   "s": 13.12,
+   "e": 13.28
+  },
+  {
+   "w": "has",
+   "s": 13.36,
+   "e": 13.6
+  },
+  {
+   "w": "to",
+   "s": 13.68,
+   "e": 13.76
+  },
+  {
+   "w": "loop.",
+   "s": 13.84,
+   "e": 14.24
+  },
+  {
+   "w": "A",
+   "s": 14.64,
+   "e": 14.72
+  },
+  {
+   "w": "parked",
+   "s": 14.8,
+   "e": 15.12
+  },
+  {
+   "w": "thread",
+   "s": 15.2,
+   "e": 15.44
+  },
+  {
+   "w": "can",
+   "s": 15.52,
+   "e": 15.68
+  },
+  {
+   "w": "wake",
+   "s": 15.8,
+   "e": 15.92
+  },
+  {
+   "w": "for",
+   "s": 16,
+   "e": 16.08
+  },
+  {
+   "w": "no",
+   "s": 16.16,
+   "e": 16.32
+  },
+  {
+   "w": "reason,",
+   "s": 16.4,
+   "e": 17.04
+  },
+  {
+   "w": "or",
+   "s": 17.16,
+   "e": 17.28
+  },
+  {
+   "w": "because",
+   "s": 17.36,
+   "e": 17.68
+  },
+  {
+   "w": "something",
+   "s": 17.84,
+   "e": 18
+  },
+  {
+   "w": "else",
+   "s": 18.08,
+   "e": 18.32
+  },
+  {
+   "w": "unparked",
+   "s": 18.4,
+   "e": 18.96
+  },
+  {
+   "w": "it.",
+   "s": 19.04,
+   "e": 19.36
+  },
+  {
+   "w": "So",
+   "s": 19.6,
+   "e": 19.84
+  },
+  {
+   "w": "after",
+   "s": 20,
+   "e": 20.24
+  },
+  {
+   "w": "waking,",
+   "s": 20.32,
+   "e": 20.96
+  },
+  {
+   "w": "it",
+   "s": 21.04,
+   "e": 21.12
+  },
+  {
+   "w": "checks",
+   "s": 21.24,
+   "e": 21.36
+  },
+  {
+   "w": "the",
+   "s": 21.44,
+   "e": 21.48
+  },
+  {
+   "w": "flag",
+   "s": 21.52,
+   "e": 21.76
+  },
+  {
+   "w": "again.",
+   "s": 21.84,
+   "e": 22.56
+  }
+ ]
+}

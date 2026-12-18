@@ -1,0 +1,534 @@
+{
+ "id": "S0205",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "69ce62156e078a66",
+ "duration": 47.228,
+ "cues": {
+  "c1": 2.72,
+  "c2": 4.24,
+  "c3": 6.56,
+  "c4": 8.64,
+  "which": 14.48,
+  "answer": 19.148,
+  "leak": 26.948,
+  "really": 33.308,
+  "laptop": 43.468
+ },
+ "gaps": [
+  {
+   "at": 15.151,
+   "d": 3.997
+  }
+ ],
+ "text": "Here are four ways to misuse it. Send twice. Send from two threads at once. Receive twice. Or send, and never receive. Three of these can cause undefined behaviour. Which one can't? Never receiving. The message is simply never dropped, because maybe uninit doesn't know it holds anything. That's a leak, and leaking is safe in Rust, though it shouldn't happen without a reason. The other three really can. Send while the receiver is reading, and that's a data race. Receive a string twice, and two owners free one allocation. On this laptop the second drop crashed the program every time.",
+ "script": "Here are four ways to misuse it. Send twice. Send from two threads at once. Receive twice. Or send, and never receive. Three of these can cause undefined behaviour. Which one can't? Never receiving. The message is simply never dropped, because maybe uninit doesn't know it holds anything. That's a leak, and leaking is safe in Rust, though it shouldn't happen without a reason. The other three really can. Send while the receiver is reading, and that's a data race. Receive a string twice, and two owners free one allocation. On this laptop the second drop crashed the program every time.",
+ "words": [
+  {
+   "w": "Here",
+   "s": 0,
+   "e": 0.21
+  },
+  {
+   "w": "are",
+   "s": 0.24,
+   "e": 0.48
+  },
+  {
+   "w": "four",
+   "s": 0.56,
+   "e": 0.76
+  },
+  {
+   "w": "ways",
+   "s": 0.8,
+   "e": 1.2
+  },
+  {
+   "w": "to",
+   "s": 1.28,
+   "e": 1.36
+  },
+  {
+   "w": "misuse",
+   "s": 1.44,
+   "e": 1.84
+  },
+  {
+   "w": "it.",
+   "s": 1.92,
+   "e": 2.4
+  },
+  {
+   "w": "Send",
+   "s": 2.72,
+   "e": 2.96
+  },
+  {
+   "w": "twice.",
+   "s": 3.12,
+   "e": 3.96
+  },
+  {
+   "w": "Send",
+   "s": 4.24,
+   "e": 4.48
+  },
+  {
+   "w": "from",
+   "s": 4.56,
+   "e": 4.72
+  },
+  {
+   "w": "two",
+   "s": 4.8,
+   "e": 4.96
+  },
+  {
+   "w": "threads",
+   "s": 5.12,
+   "e": 5.44
+  },
+  {
+   "w": "at",
+   "s": 5.52,
+   "e": 5.6
+  },
+  {
+   "w": "once.",
+   "s": 5.68,
+   "e": 6.32
+  },
+  {
+   "w": "Receive",
+   "s": 6.56,
+   "e": 7.04
+  },
+  {
+   "w": "twice.",
+   "s": 7.12,
+   "e": 7.8
+  },
+  {
+   "w": "Or",
+   "s": 8,
+   "e": 8.24
+  },
+  {
+   "w": "send,",
+   "s": 8.64,
+   "e": 9.16
+  },
+  {
+   "w": "and",
+   "s": 9.28,
+   "e": 9.36
+  },
+  {
+   "w": "never",
+   "s": 9.52,
+   "e": 9.76
+  },
+  {
+   "w": "receive.",
+   "s": 10.04,
+   "e": 10.4
+  },
+  {
+   "w": "Three",
+   "s": 10.96,
+   "e": 11.12
+  },
+  {
+   "w": "of",
+   "s": 11.2,
+   "e": 11.28
+  },
+  {
+   "w": "these",
+   "s": 11.44,
+   "e": 11.6
+  },
+  {
+   "w": "can",
+   "s": 11.68,
+   "e": 11.76
+  },
+  {
+   "w": "cause",
+   "s": 11.84,
+   "e": 12.08
+  },
+  {
+   "w": "undefined",
+   "s": 12.24,
+   "e": 12.88
+  },
+  {
+   "w": "behaviour.",
+   "s": 12.96,
+   "e": 13.76
+  },
+  {
+   "w": "Which",
+   "s": 14,
+   "e": 14.16
+  },
+  {
+   "w": "one",
+   "s": 14.24,
+   "e": 14.4
+  },
+  {
+   "w": "can't?",
+   "s": 14.48,
+   "e": 15.12
+  },
+  {
+   "w": "Never",
+   "s": 19.148,
+   "e": 19.388
+  },
+  {
+   "w": "receiving.",
+   "s": 19.548,
+   "e": 20.748
+  },
+  {
+   "w": "The",
+   "s": 20.788,
+   "e": 20.828
+  },
+  {
+   "w": "message",
+   "s": 20.908,
+   "e": 21.308
+  },
+  {
+   "w": "is",
+   "s": 21.388,
+   "e": 21.468
+  },
+  {
+   "w": "simply",
+   "s": 21.548,
+   "e": 21.948
+  },
+  {
+   "w": "never",
+   "s": 22.028,
+   "e": 22.268
+  },
+  {
+   "w": "dropped,",
+   "s": 22.348,
+   "e": 23.068
+  },
+  {
+   "w": "because",
+   "s": 23.268,
+   "e": 23.468
+  },
+  {
+   "w": "maybe",
+   "s": 23.548,
+   "e": 23.868
+  },
+  {
+   "w": "uninit",
+   "s": 23.948,
+   "e": 24.428
+  },
+  {
+   "w": "doesn't",
+   "s": 24.508,
+   "e": 24.748
+  },
+  {
+   "w": "know",
+   "s": 24.828,
+   "e": 24.908
+  },
+  {
+   "w": "it",
+   "s": 24.988,
+   "e": 25.068
+  },
+  {
+   "w": "holds",
+   "s": 25.228,
+   "e": 25.388
+  },
+  {
+   "w": "anything.",
+   "s": 25.908,
+   "e": 26.468
+  },
+  {
+   "w": "That's",
+   "s": 26.508,
+   "e": 26.748
+  },
+  {
+   "w": "a",
+   "s": 26.828,
+   "e": 26.908
+  },
+  {
+   "w": "leak,",
+   "s": 26.948,
+   "e": 27.588
+  },
+  {
+   "w": "and",
+   "s": 27.628,
+   "e": 27.788
+  },
+  {
+   "w": "leaking",
+   "s": 27.828,
+   "e": 28.268
+  },
+  {
+   "w": "is",
+   "s": 28.348,
+   "e": 28.428
+  },
+  {
+   "w": "safe",
+   "s": 28.508,
+   "e": 28.748
+  },
+  {
+   "w": "in",
+   "s": 28.828,
+   "e": 28.908
+  },
+  {
+   "w": "Rust,",
+   "s": 28.988,
+   "e": 29.668
+  },
+  {
+   "w": "though",
+   "s": 29.708,
+   "e": 29.948
+  },
+  {
+   "w": "it",
+   "s": 30.028,
+   "e": 30.108
+  },
+  {
+   "w": "shouldn't",
+   "s": 30.188,
+   "e": 30.348
+  },
+  {
+   "w": "happen",
+   "s": 30.428,
+   "e": 30.748
+  },
+  {
+   "w": "without",
+   "s": 30.908,
+   "e": 31.068
+  },
+  {
+   "w": "a",
+   "s": 31.148,
+   "e": 31.188
+  },
+  {
+   "w": "reason.",
+   "s": 31.228,
+   "e": 32.388
+  },
+  {
+   "w": "The",
+   "s": 32.428,
+   "e": 32.468
+  },
+  {
+   "w": "other",
+   "s": 32.508,
+   "e": 32.748
+  },
+  {
+   "w": "three",
+   "s": 32.988,
+   "e": 33.228
+  },
+  {
+   "w": "really",
+   "s": 33.308,
+   "e": 33.628
+  },
+  {
+   "w": "can.",
+   "s": 34.148,
+   "e": 34.708
+  },
+  {
+   "w": "Send",
+   "s": 34.748,
+   "e": 34.988
+  },
+  {
+   "w": "while",
+   "s": 35.068,
+   "e": 35.228
+  },
+  {
+   "w": "the",
+   "s": 35.268,
+   "e": 35.308
+  },
+  {
+   "w": "receiver",
+   "s": 35.548,
+   "e": 35.788
+  },
+  {
+   "w": "is",
+   "s": 35.868,
+   "e": 36.028
+  },
+  {
+   "w": "reading,",
+   "s": 36.348,
+   "e": 36.708
+  },
+  {
+   "w": "and",
+   "s": 36.748,
+   "e": 36.828
+  },
+  {
+   "w": "that's",
+   "s": 36.908,
+   "e": 37.148
+  },
+  {
+   "w": "a",
+   "s": 37.388,
+   "e": 37.495
+  },
+  {
+   "w": "data",
+   "s": 37.601,
+   "e": 37.708
+  },
+  {
+   "w": "race.",
+   "s": 37.788,
+   "e": 38.708
+  },
+  {
+   "w": "Receive",
+   "s": 38.748,
+   "e": 39.068
+  },
+  {
+   "w": "a",
+   "s": 39.148,
+   "e": 39.188
+  },
+  {
+   "w": "string",
+   "s": 39.228,
+   "e": 39.548
+  },
+  {
+   "w": "twice,",
+   "s": 39.628,
+   "e": 40.308
+  },
+  {
+   "w": "and",
+   "s": 40.348,
+   "e": 40.508
+  },
+  {
+   "w": "two",
+   "s": 40.588,
+   "e": 40.748
+  },
+  {
+   "w": "owners",
+   "s": 40.828,
+   "e": 41.228
+  },
+  {
+   "w": "free",
+   "s": 41.308,
+   "e": 41.548
+  },
+  {
+   "w": "one",
+   "s": 41.628,
+   "e": 41.788
+  },
+  {
+   "w": "allocation.",
+   "s": 41.868,
+   "e": 43.108
+  },
+  {
+   "w": "On",
+   "s": 43.148,
+   "e": 43.228
+  },
+  {
+   "w": "this",
+   "s": 43.308,
+   "e": 43.388
+  },
+  {
+   "w": "laptop",
+   "s": 43.468,
+   "e": 44.108
+  },
+  {
+   "w": "the",
+   "s": 44.188,
+   "e": 44.268
+  },
+  {
+   "w": "second",
+   "s": 44.348,
+   "e": 44.668
+  },
+  {
+   "w": "drop",
+   "s": 44.828,
+   "e": 44.988
+  },
+  {
+   "w": "crashed",
+   "s": 45.068,
+   "e": 45.388
+  },
+  {
+   "w": "the",
+   "s": 45.428,
+   "e": 45.468
+  },
+  {
+   "w": "program",
+   "s": 45.548,
+   "e": 46.028
+  },
+  {
+   "w": "every",
+   "s": 46.188,
+   "e": 46.428
+  },
+  {
+   "w": "time.",
+   "s": 46.508,
+   "e": 47.228
+  }
+ ]
+}
