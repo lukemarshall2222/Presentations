@@ -1,0 +1,375 @@
+{
+ "id": "S0501",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "2a70b55206581203",
+ "duration": 26.56,
+ "cues": {
+  "one": 1.44,
+  "burn": 10.4,
+  "interface": 14.24,
+  "guard": 20.6,
+  "unlocks": 23.04
+ },
+ "gaps": [],
+ "text": "So a spin lock is one atomic bool: swap it with acquire, store it back with release, and give a hint while you wait. Spinning can save time, or burn a whole core, so measure. The hard part was the interface. The unsafe code goes inside, with its reasons written down. Outside, there's a guard. It acts like a reference, and it unlocks when it's dropped. The compiler checks the rest.",
+ "script": "So a spin lock is one atomic bool: swap it with acquire, store it back with release, and give a hint while you wait. Spinning can save time, or burn a whole core, so measure. The hard part was the interface. The unsafe code goes inside, with its reasons written down. Outside, there's a guard. It acts like a reference, and it unlocks when it's dropped. The compiler checks the rest.",
+ "words": [
+  {
+   "w": "So",
+   "s": 0,
+   "e": 0.18
+  },
+  {
+   "w": "a",
+   "s": 0.24,
+   "e": 0.4
+  },
+  {
+   "w": "spin",
+   "s": 0.48,
+   "e": 0.8
+  },
+  {
+   "w": "lock",
+   "s": 0.88,
+   "e": 1.16
+  },
+  {
+   "w": "is",
+   "s": 1.2,
+   "e": 1.36
+  },
+  {
+   "w": "one",
+   "s": 1.44,
+   "e": 1.68
+  },
+  {
+   "w": "atomic",
+   "s": 1.76,
+   "e": 2.32
+  },
+  {
+   "w": "bool:",
+   "s": 2.4,
+   "e": 3.28
+  },
+  {
+   "w": "swap",
+   "s": 3.4,
+   "e": 3.52
+  },
+  {
+   "w": "it",
+   "s": 3.6,
+   "e": 3.68
+  },
+  {
+   "w": "with",
+   "s": 3.72,
+   "e": 3.76
+  },
+  {
+   "w": "acquire,",
+   "s": 3.84,
+   "e": 4.64
+  },
+  {
+   "w": "store",
+   "s": 4.72,
+   "e": 4.96
+  },
+  {
+   "w": "it",
+   "s": 5.04,
+   "e": 5.12
+  },
+  {
+   "w": "back",
+   "s": 5.24,
+   "e": 5.36
+  },
+  {
+   "w": "with",
+   "s": 5.44,
+   "e": 5.52
+  },
+  {
+   "w": "release,",
+   "s": 5.8,
+   "e": 6.32
+  },
+  {
+   "w": "and",
+   "s": 6.4,
+   "e": 6.48
+  },
+  {
+   "w": "give",
+   "s": 6.56,
+   "e": 6.64
+  },
+  {
+   "w": "a",
+   "s": 6.68,
+   "e": 6.72
+  },
+  {
+   "w": "hint",
+   "s": 6.8,
+   "e": 7.04
+  },
+  {
+   "w": "while",
+   "s": 7.12,
+   "e": 7.28
+  },
+  {
+   "w": "you",
+   "s": 7.36,
+   "e": 7.44
+  },
+  {
+   "w": "wait.",
+   "s": 7.6,
+   "e": 8.08
+  },
+  {
+   "w": "Spinning",
+   "s": 8.4,
+   "e": 8.8
+  },
+  {
+   "w": "can",
+   "s": 8.88,
+   "e": 9.04
+  },
+  {
+   "w": "save",
+   "s": 9.16,
+   "e": 9.28
+  },
+  {
+   "w": "time,",
+   "s": 9.36,
+   "e": 10
+  },
+  {
+   "w": "or",
+   "s": 10.12,
+   "e": 10.24
+  },
+  {
+   "w": "burn",
+   "s": 10.4,
+   "e": 10.56
+  },
+  {
+   "w": "a",
+   "s": 10.64,
+   "e": 10.72
+  },
+  {
+   "w": "whole",
+   "s": 10.88,
+   "e": 11.04
+  },
+  {
+   "w": "core,",
+   "s": 11.24,
+   "e": 11.76
+  },
+  {
+   "w": "so",
+   "s": 11.84,
+   "e": 12
+  },
+  {
+   "w": "measure.",
+   "s": 12.08,
+   "e": 12.8
+  },
+  {
+   "w": "The",
+   "s": 13.12,
+   "e": 13.2
+  },
+  {
+   "w": "hard",
+   "s": 13.28,
+   "e": 13.52
+  },
+  {
+   "w": "part",
+   "s": 13.6,
+   "e": 13.84
+  },
+  {
+   "w": "was",
+   "s": 13.92,
+   "e": 14
+  },
+  {
+   "w": "the",
+   "s": 14.08,
+   "e": 14.16
+  },
+  {
+   "w": "interface.",
+   "s": 14.24,
+   "e": 15.16
+  },
+  {
+   "w": "The",
+   "s": 15.44,
+   "e": 15.52
+  },
+  {
+   "w": "unsafe",
+   "s": 15.6,
+   "e": 16
+  },
+  {
+   "w": "code",
+   "s": 16.08,
+   "e": 16.4
+  },
+  {
+   "w": "goes",
+   "s": 16.44,
+   "e": 16.64
+  },
+  {
+   "w": "inside,",
+   "s": 16.96,
+   "e": 17.44
+  },
+  {
+   "w": "with",
+   "s": 17.52,
+   "e": 17.6
+  },
+  {
+   "w": "its",
+   "s": 17.68,
+   "e": 17.76
+  },
+  {
+   "w": "reasons",
+   "s": 17.84,
+   "e": 18.24
+  },
+  {
+   "w": "written",
+   "s": 18.4,
+   "e": 18.56
+  },
+  {
+   "w": "down.",
+   "s": 18.76,
+   "e": 19.44
+  },
+  {
+   "w": "Outside,",
+   "s": 19.76,
+   "e": 20.107
+  },
+  {
+   "w": "there's",
+   "s": 20.133,
+   "e": 20.24
+  },
+  {
+   "w": "a",
+   "s": 20.32,
+   "e": 20.4
+  },
+  {
+   "w": "guard.",
+   "s": 20.6,
+   "e": 21.2
+  },
+  {
+   "w": "It",
+   "s": 21.28,
+   "e": 21.36
+  },
+  {
+   "w": "acts",
+   "s": 21.44,
+   "e": 21.68
+  },
+  {
+   "w": "like",
+   "s": 21.76,
+   "e": 21.84
+  },
+  {
+   "w": "a",
+   "s": 21.92,
+   "e": 22
+  },
+  {
+   "w": "reference,",
+   "s": 22.28,
+   "e": 22.72
+  },
+  {
+   "w": "and",
+   "s": 22.76,
+   "e": 22.8
+  },
+  {
+   "w": "it",
+   "s": 22.88,
+   "e": 22.96
+  },
+  {
+   "w": "unlocks",
+   "s": 23.04,
+   "e": 23.52
+  },
+  {
+   "w": "when",
+   "s": 23.6,
+   "e": 23.68
+  },
+  {
+   "w": "it's",
+   "s": 23.72,
+   "e": 23.84
+  },
+  {
+   "w": "dropped.",
+   "s": 23.92,
+   "e": 24.72
+  },
+  {
+   "w": "The",
+   "s": 24.8,
+   "e": 24.88
+  },
+  {
+   "w": "compiler",
+   "s": 25.2,
+   "e": 25.52
+  },
+  {
+   "w": "checks",
+   "s": 25.64,
+   "e": 25.76
+  },
+  {
+   "w": "the",
+   "s": 25.84,
+   "e": 25.92
+  },
+  {
+   "w": "rest.",
+   "s": 26.12,
+   "e": 26.56
+  }
+ ]
+}

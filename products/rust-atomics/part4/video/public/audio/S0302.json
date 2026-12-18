@@ -1,0 +1,593 @@
+{
+ "id": "S0302",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "4fda21367b331823",
+ "duration": 43.709,
+ "cues": {
+  "isnt": 2.64,
+  "promise": 8,
+  "what": 14.72,
+  "only": 22.909,
+  "move": 26.029,
+  "one": 30.909,
+  "cellok": 35.229,
+  "rw": 39.149
+ },
+ "gaps": [
+  {
+   "at": 18.913,
+   "d": 3.997
+  }
+ ],
+ "text": "There's a catch. An unsafe cell isn't Sync, so now our lock can't be shared between threads at all. We have to promise the compiler that sharing it is fine, with an unsafe impl. But not for every kind of data. What must the data's type be: Send, Sync, or both? Only Send. Through the lock, a value can move from one thread to another, so it has to be safe to send. But only one thread can reach it at a time, so it never needs to be Sync. A Cell, which is Send but not Sync, works fine. A reader-writer lock, which lets many readers in at once, would need both.",
+ "script": "There's a catch. An unsafe cell isn't Sync, so now our lock can't be shared between threads at all. We have to promise the compiler that sharing it is fine, with an unsafe impl. But not for every kind of data. What must the data's type be: Send, Sync, or both? Only Send. Through the lock, a value can move from one thread to another, so it has to be safe to send. But only one thread can reach it at a time, so it never needs to be Sync. A Cell, which is Send but not Sync, works fine. A reader-writer lock, which lets many readers in at once, would need both.",
+ "words": [
+  {
+   "w": "There's",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "a",
+   "s": 0.293,
+   "e": 0.347
+  },
+  {
+   "w": "catch.",
+   "s": 0.4,
+   "e": 1.12
+  },
+  {
+   "w": "An",
+   "s": 1.36,
+   "e": 1.52
+  },
+  {
+   "w": "unsafe",
+   "s": 1.6,
+   "e": 2
+  },
+  {
+   "w": "cell",
+   "s": 2.16,
+   "e": 2.48
+  },
+  {
+   "w": "isn't",
+   "s": 2.64,
+   "e": 2.96
+  },
+  {
+   "w": "Sync,",
+   "s": 3.12,
+   "e": 3.84
+  },
+  {
+   "w": "so",
+   "s": 3.92,
+   "e": 4
+  },
+  {
+   "w": "now",
+   "s": 4.08,
+   "e": 4.32
+  },
+  {
+   "w": "our",
+   "s": 4.48,
+   "e": 4.64
+  },
+  {
+   "w": "lock",
+   "s": 4.72,
+   "e": 4.96
+  },
+  {
+   "w": "can't",
+   "s": 5.04,
+   "e": 5.28
+  },
+  {
+   "w": "be",
+   "s": 5.36,
+   "e": 5.44
+  },
+  {
+   "w": "shared",
+   "s": 5.52,
+   "e": 5.76
+  },
+  {
+   "w": "between",
+   "s": 5.92,
+   "e": 6.08
+  },
+  {
+   "w": "threads",
+   "s": 6.16,
+   "e": 6.48
+  },
+  {
+   "w": "at",
+   "s": 6.52,
+   "e": 6.56
+  },
+  {
+   "w": "all.",
+   "s": 6.64,
+   "e": 7.24
+  },
+  {
+   "w": "We",
+   "s": 7.52,
+   "e": 7.6
+  },
+  {
+   "w": "have",
+   "s": 7.68,
+   "e": 7.76
+  },
+  {
+   "w": "to",
+   "s": 7.84,
+   "e": 7.92
+  },
+  {
+   "w": "promise",
+   "s": 8,
+   "e": 8.32
+  },
+  {
+   "w": "the",
+   "s": 8.36,
+   "e": 8.4
+  },
+  {
+   "w": "compiler",
+   "s": 8.48,
+   "e": 9.04
+  },
+  {
+   "w": "that",
+   "s": 9.12,
+   "e": 9.2
+  },
+  {
+   "w": "sharing",
+   "s": 9.28,
+   "e": 9.6
+  },
+  {
+   "w": "it",
+   "s": 9.68,
+   "e": 9.76
+  },
+  {
+   "w": "is",
+   "s": 9.84,
+   "e": 9.92
+  },
+  {
+   "w": "fine,",
+   "s": 10,
+   "e": 10.64
+  },
+  {
+   "w": "with",
+   "s": 10.72,
+   "e": 10.8
+  },
+  {
+   "w": "an",
+   "s": 10.84,
+   "e": 10.88
+  },
+  {
+   "w": "unsafe",
+   "s": 10.96,
+   "e": 11.52
+  },
+  {
+   "w": "impl.",
+   "s": 11.6,
+   "e": 12
+  },
+  {
+   "w": "But",
+   "s": 12.48,
+   "e": 12.56
+  },
+  {
+   "w": "not",
+   "s": 12.64,
+   "e": 12.8
+  },
+  {
+   "w": "for",
+   "s": 12.92,
+   "e": 13.04
+  },
+  {
+   "w": "every",
+   "s": 13.12,
+   "e": 13.36
+  },
+  {
+   "w": "kind",
+   "s": 13.44,
+   "e": 13.6
+  },
+  {
+   "w": "of",
+   "s": 13.68,
+   "e": 13.76
+  },
+  {
+   "w": "data.",
+   "s": 13.84,
+   "e": 14.48
+  },
+  {
+   "w": "What",
+   "s": 14.72,
+   "e": 14.88
+  },
+  {
+   "w": "must",
+   "s": 14.96,
+   "e": 15.04
+  },
+  {
+   "w": "the",
+   "s": 15.12,
+   "e": 15.2
+  },
+  {
+   "w": "data's",
+   "s": 15.28,
+   "e": 15.68
+  },
+  {
+   "w": "type",
+   "s": 15.84,
+   "e": 16
+  },
+  {
+   "w": "be:",
+   "s": 16.08,
+   "e": 16.72
+  },
+  {
+   "w": "Send,",
+   "s": 16.8,
+   "e": 17.4
+  },
+  {
+   "w": "Sync,",
+   "s": 17.6,
+   "e": 18.16
+  },
+  {
+   "w": "or",
+   "s": 18.2,
+   "e": 18.24
+  },
+  {
+   "w": "both?",
+   "s": 18.32,
+   "e": 18.88
+  },
+  {
+   "w": "Only",
+   "s": 22.909,
+   "e": 23.229
+  },
+  {
+   "w": "Send.",
+   "s": 23.389,
+   "e": 24.349
+  },
+  {
+   "w": "Through",
+   "s": 24.429,
+   "e": 24.589
+  },
+  {
+   "w": "the",
+   "s": 24.669,
+   "e": 24.749
+  },
+  {
+   "w": "lock,",
+   "s": 24.909,
+   "e": 25.229
+  },
+  {
+   "w": "a",
+   "s": 25.309,
+   "e": 25.389
+  },
+  {
+   "w": "value",
+   "s": 25.589,
+   "e": 25.789
+  },
+  {
+   "w": "can",
+   "s": 25.869,
+   "e": 25.949
+  },
+  {
+   "w": "move",
+   "s": 26.029,
+   "e": 26.269
+  },
+  {
+   "w": "from",
+   "s": 26.389,
+   "e": 26.509
+  },
+  {
+   "w": "one",
+   "s": 26.589,
+   "e": 26.749
+  },
+  {
+   "w": "thread",
+   "s": 26.829,
+   "e": 27.069
+  },
+  {
+   "w": "to",
+   "s": 27.149,
+   "e": 27.229
+  },
+  {
+   "w": "another,",
+   "s": 27.589,
+   "e": 27.989
+  },
+  {
+   "w": "so",
+   "s": 28.029,
+   "e": 28.269
+  },
+  {
+   "w": "it",
+   "s": 28.349,
+   "e": 28.429
+  },
+  {
+   "w": "has",
+   "s": 28.509,
+   "e": 28.589
+  },
+  {
+   "w": "to",
+   "s": 28.669,
+   "e": 28.749
+  },
+  {
+   "w": "be",
+   "s": 28.829,
+   "e": 28.909
+  },
+  {
+   "w": "safe",
+   "s": 28.989,
+   "e": 29.229
+  },
+  {
+   "w": "to",
+   "s": 29.309,
+   "e": 29.389
+  },
+  {
+   "w": "send.",
+   "s": 29.469,
+   "e": 30.376
+  },
+  {
+   "w": "But",
+   "s": 30.402,
+   "e": 30.429
+  },
+  {
+   "w": "only",
+   "s": 30.509,
+   "e": 30.829
+  },
+  {
+   "w": "one",
+   "s": 30.909,
+   "e": 31.069
+  },
+  {
+   "w": "thread",
+   "s": 31.229,
+   "e": 31.389
+  },
+  {
+   "w": "can",
+   "s": 31.469,
+   "e": 31.549
+  },
+  {
+   "w": "reach",
+   "s": 31.629,
+   "e": 31.789
+  },
+  {
+   "w": "it",
+   "s": 31.829,
+   "e": 31.869
+  },
+  {
+   "w": "at",
+   "s": 31.949,
+   "e": 32.029
+  },
+  {
+   "w": "a",
+   "s": 32.069,
+   "e": 32.109
+  },
+  {
+   "w": "time,",
+   "s": 32.189,
+   "e": 32.869
+  },
+  {
+   "w": "so",
+   "s": 32.909,
+   "e": 33.149
+  },
+  {
+   "w": "it",
+   "s": 33.229,
+   "e": 33.309
+  },
+  {
+   "w": "never",
+   "s": 33.429,
+   "e": 33.549
+  },
+  {
+   "w": "needs",
+   "s": 33.669,
+   "e": 33.789
+  },
+  {
+   "w": "to",
+   "s": 33.829,
+   "e": 33.869
+  },
+  {
+   "w": "be",
+   "s": 33.949,
+   "e": 34.109
+  },
+  {
+   "w": "Sync.",
+   "s": 34.269,
+   "e": 34.989
+  },
+  {
+   "w": "A",
+   "s": 35.069,
+   "e": 35.149
+  },
+  {
+   "w": "Cell,",
+   "s": 35.229,
+   "e": 35.829
+  },
+  {
+   "w": "which",
+   "s": 35.869,
+   "e": 36.029
+  },
+  {
+   "w": "is",
+   "s": 36.109,
+   "e": 36.189
+  },
+  {
+   "w": "Send",
+   "s": 36.269,
+   "e": 36.669
+  },
+  {
+   "w": "but",
+   "s": 36.749,
+   "e": 36.909
+  },
+  {
+   "w": "not",
+   "s": 37.029,
+   "e": 37.149
+  },
+  {
+   "w": "Sync,",
+   "s": 37.229,
+   "e": 37.789
+  },
+  {
+   "w": "works",
+   "s": 37.869,
+   "e": 37.949
+  },
+  {
+   "w": "fine.",
+   "s": 38.029,
+   "e": 39.016
+  },
+  {
+   "w": "A",
+   "s": 39.042,
+   "e": 39.069
+  },
+  {
+   "w": "reader-writer",
+   "s": 39.149,
+   "e": 39.789
+  },
+  {
+   "w": "lock,",
+   "s": 39.869,
+   "e": 40.402
+  },
+  {
+   "w": "which",
+   "s": 40.456,
+   "e": 40.509
+  },
+  {
+   "w": "lets",
+   "s": 40.589,
+   "e": 40.829
+  },
+  {
+   "w": "many",
+   "s": 40.909,
+   "e": 41.149
+  },
+  {
+   "w": "readers",
+   "s": 41.229,
+   "e": 41.469
+  },
+  {
+   "w": "in",
+   "s": 41.549,
+   "e": 41.589
+  },
+  {
+   "w": "at",
+   "s": 41.629,
+   "e": 41.789
+  },
+  {
+   "w": "once,",
+   "s": 41.869,
+   "e": 42.402
+  },
+  {
+   "w": "would",
+   "s": 42.456,
+   "e": 42.509
+  },
+  {
+   "w": "need",
+   "s": 42.589,
+   "e": 42.829
+  },
+  {
+   "w": "both.",
+   "s": 43.029,
+   "e": 43.709
+  }
+ ]
+}

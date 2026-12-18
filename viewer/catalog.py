@@ -593,7 +593,7 @@ CATEGORIES: list[Category] = [
     ),
     Category(
         "rust-atomics", "Rust Atomics and Locks", "",
-        "Concurrency in Rust from the ground up: threads, scopes, Arc and Send and Sync, mutexes and condition variables, then atomic operations, and the memory model that says what happens before what.",
+        "Concurrency in Rust from the ground up: threads, scopes, Arc and Send and Sync, mutexes and condition variables, then atomic operations, the memory model that says what happens before what, and a spin lock built from them.",
         [
             Chapter("ch1", "Chapter 1", "Basics of Rust concurrency",
                     [V("share-without-racing", "Share Without Racing", "Spawning and joining threads, scoped threads and the leak that shaped them, statics, leaking and Arc, borrowing rules and undefined behaviour, interior mutability, Send and Sync, mutexes and poisoning, reader-writer locks, thread parking and condition variables (rendered video)", "rust-atomics/part1")]),
@@ -601,6 +601,8 @@ CATEGORIES: list[Category] = [
                     [V("all-or-nothing", "All or Nothing", "Atomic load and store, a stop flag, progress reporting and lazy initialization, fetch-and-modify and the overflow trap in an ID allocator, compare and exchange, the ABA problem, weak versus strong, and a key made once (rendered video)", "rust-atomics/part2")]),
             Chapter("ch3", "Chapter 3", "Memory ordering",
                     [V("happens-before", "Happens Before", "Reordering by compiler and processor, the memory model and happens-before, relaxed and the single history of each variable, release and acquire, a lock and lazy initialization built from them, consume, SeqCst, fences, and six myths (rendered video)", "rust-atomics/part3")]),
+            Chapter("ch4", "Chapter 4", "Building our own spin lock",
+                    [V("spinning-in-place", "Spinning in Place", "Spinning against sleeping and what a waiting thread costs, a lock from one atomic boolean and swap, why look-then-set loses counts, spin_loop, acquire and release, holding the data in an UnsafeCell, the unsafe Sync promise and why Send is enough, the lifetime you can't write, and a guard with Deref, DerefMut and Drop (rendered video)", "rust-atomics/part4")]),
             # rust-atomics: end
         ],
     ),
