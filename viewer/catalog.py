@@ -646,6 +646,8 @@ CATEGORIES: list[Category] = [
                     [V("two-letters-short", "Two Letters Short", "The machine's own words on x86-64 and ARM64, load and store, read-modify-write with the lock prefix, load-linked and store-conditional, compare-and-exchange loops, caches and cache lines, coherence and MESI, false sharing and alignment, reordering, how each memory ordering compiles, fences, and an experiment with a lock that uses the wrong orderings (rendered video)", "rust-atomics/part7")]),
             Chapter("ch8", "Chapter 8", "Operating system primitives",
                     [V("sleep-on-it", "Sleep on It", "Asking the kernel to put a thread to sleep, system calls and the system's libraries, the pthread mutex and its kinds, why a pthread lock can't move, the futex and its wait and wake, the lost wake-up it prevents, the other futex operations (bitsets, requeue, wake-op, priority inheritance), macOS's pthread locks and os_unfair_lock, and Windows's heavyweight objects, critical sections, slim reader-writer locks and WaitOnAddress (rendered video)", "rust-atomics/part8")]),
+            Chapter("ch9", "Chapter 9", "Building our own locks",
+                    [V("someone-is-waiting", "Someone Is Waiting", "Wait and wake on an atomic, a mutex that sleeps, a third state so unlocking only wakes when someone is waiting, spinning a little first, a condition variable from a counter, avoiding needless wake calls, the thundering herd and requeue, and a reader-writer lock that keeps writers from starving, with every version measured (rendered video)", "rust-atomics/part9")]),
             # rust-atomics: end
         ],
     ),

@@ -1,0 +1,446 @@
+{
+ "id": "S0305",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "4fa150f8ad883293",
+ "duration": 30.88,
+ "cues": {
+  "needed": 3.84,
+  "two": 7.92,
+  "look": 17.28,
+  "release": 21.36,
+  "acquire": 23.44,
+  "connect": 28.16
+ },
+ "gaps": [],
+ "text": "So a thread that had to wait wakes someone when it unlocks, needed or not. With four threads fighting over it, there were about two and a half wakes for every wait. That's fine. The case that matters most is no contention, and there, neither function is called. And look at what puts the two threads in order. The unlocking swap is release, the locking swap is acquire, and seeing the zero connects them. The wake and the wait connect nothing. They only save time.",
+ "script": "So a thread that had to wait wakes someone when it unlocks, needed or not. With four threads fighting over it, there were about two and a half wakes for every wait. That's fine. The case that matters most is no contention, and there, neither function is called. And look at what puts the two threads in order. The unlocking swap is release, the locking swap is acquire, and seeing the zero connects them. The wake and the wait connect nothing. They only save time.",
+ "words": [
+  {
+   "w": "So",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "a",
+   "s": 0.32,
+   "e": 0.4
+  },
+  {
+   "w": "thread",
+   "s": 0.48,
+   "e": 0.72
+  },
+  {
+   "w": "that",
+   "s": 0.8,
+   "e": 0.88
+  },
+  {
+   "w": "had",
+   "s": 0.96,
+   "e": 1.04
+  },
+  {
+   "w": "to",
+   "s": 1.12,
+   "e": 1.2
+  },
+  {
+   "w": "wait",
+   "s": 1.28,
+   "e": 1.68
+  },
+  {
+   "w": "wakes",
+   "s": 1.92,
+   "e": 2.16
+  },
+  {
+   "w": "someone",
+   "s": 2.24,
+   "e": 2.56
+  },
+  {
+   "w": "when",
+   "s": 2.64,
+   "e": 2.72
+  },
+  {
+   "w": "it",
+   "s": 2.8,
+   "e": 2.88
+  },
+  {
+   "w": "unlocks,",
+   "s": 2.96,
+   "e": 3.76
+  },
+  {
+   "w": "needed",
+   "s": 3.84,
+   "e": 4.16
+  },
+  {
+   "w": "or",
+   "s": 4.2,
+   "e": 4.24
+  },
+  {
+   "w": "not.",
+   "s": 4.32,
+   "e": 4.92
+  },
+  {
+   "w": "With",
+   "s": 5.2,
+   "e": 5.36
+  },
+  {
+   "w": "four",
+   "s": 5.44,
+   "e": 5.6
+  },
+  {
+   "w": "threads",
+   "s": 5.68,
+   "e": 6
+  },
+  {
+   "w": "fighting",
+   "s": 6.08,
+   "e": 6.4
+  },
+  {
+   "w": "over",
+   "s": 6.48,
+   "e": 6.64
+  },
+  {
+   "w": "it,",
+   "s": 6.72,
+   "e": 7.2
+  },
+  {
+   "w": "there",
+   "s": 7.28,
+   "e": 7.36
+  },
+  {
+   "w": "were",
+   "s": 7.4,
+   "e": 7.44
+  },
+  {
+   "w": "about",
+   "s": 7.52,
+   "e": 7.84
+  },
+  {
+   "w": "two",
+   "s": 7.92,
+   "e": 8
+  },
+  {
+   "w": "and",
+   "s": 8.08,
+   "e": 8.12
+  },
+  {
+   "w": "a",
+   "s": 8.16,
+   "e": 8.24
+  },
+  {
+   "w": "half",
+   "s": 8.36,
+   "e": 8.48
+  },
+  {
+   "w": "wakes",
+   "s": 8.56,
+   "e": 8.96
+  },
+  {
+   "w": "for",
+   "s": 9.04,
+   "e": 9.12
+  },
+  {
+   "w": "every",
+   "s": 9.2,
+   "e": 9.44
+  },
+  {
+   "w": "wait.",
+   "s": 9.52,
+   "e": 10.08
+  },
+  {
+   "w": "That's",
+   "s": 10.32,
+   "e": 10.52
+  },
+  {
+   "w": "fine.",
+   "s": 10.56,
+   "e": 11.2
+  },
+  {
+   "w": "The",
+   "s": 11.52,
+   "e": 11.6
+  },
+  {
+   "w": "case",
+   "s": 11.72,
+   "e": 11.84
+  },
+  {
+   "w": "that",
+   "s": 11.92,
+   "e": 12
+  },
+  {
+   "w": "matters",
+   "s": 12.08,
+   "e": 12.4
+  },
+  {
+   "w": "most",
+   "s": 12.48,
+   "e": 12.8
+  },
+  {
+   "w": "is",
+   "s": 12.88,
+   "e": 13.04
+  },
+  {
+   "w": "no",
+   "s": 13.12,
+   "e": 13.2
+  },
+  {
+   "w": "contention,",
+   "s": 13.28,
+   "e": 14.32
+  },
+  {
+   "w": "and",
+   "s": 14.4,
+   "e": 14.48
+  },
+  {
+   "w": "there,",
+   "s": 14.64,
+   "e": 15.12
+  },
+  {
+   "w": "neither",
+   "s": 15.2,
+   "e": 15.44
+  },
+  {
+   "w": "function",
+   "s": 15.52,
+   "e": 15.84
+  },
+  {
+   "w": "is",
+   "s": 15.92,
+   "e": 16
+  },
+  {
+   "w": "called.",
+   "s": 16.2,
+   "e": 16.48
+  },
+  {
+   "w": "And",
+   "s": 17.12,
+   "e": 17.2
+  },
+  {
+   "w": "look",
+   "s": 17.28,
+   "e": 17.44
+  },
+  {
+   "w": "at",
+   "s": 17.48,
+   "e": 17.52
+  },
+  {
+   "w": "what",
+   "s": 17.6,
+   "e": 17.76
+  },
+  {
+   "w": "puts",
+   "s": 17.84,
+   "e": 18.08
+  },
+  {
+   "w": "the",
+   "s": 18.16,
+   "e": 18.24
+  },
+  {
+   "w": "two",
+   "s": 18.32,
+   "e": 18.4
+  },
+  {
+   "w": "threads",
+   "s": 18.56,
+   "e": 18.88
+  },
+  {
+   "w": "in",
+   "s": 18.96,
+   "e": 19.04
+  },
+  {
+   "w": "order.",
+   "s": 19.24,
+   "e": 19.72
+  },
+  {
+   "w": "The",
+   "s": 20,
+   "e": 20.08
+  },
+  {
+   "w": "unlocking",
+   "s": 20.16,
+   "e": 20.64
+  },
+  {
+   "w": "swap",
+   "s": 20.72,
+   "e": 21.12
+  },
+  {
+   "w": "is",
+   "s": 21.2,
+   "e": 21.28
+  },
+  {
+   "w": "release,",
+   "s": 21.36,
+   "e": 22.24
+  },
+  {
+   "w": "the",
+   "s": 22.32,
+   "e": 22.4
+  },
+  {
+   "w": "locking",
+   "s": 22.56,
+   "e": 22.72
+  },
+  {
+   "w": "swap",
+   "s": 22.8,
+   "e": 23.2
+  },
+  {
+   "w": "is",
+   "s": 23.28,
+   "e": 23.36
+  },
+  {
+   "w": "acquire,",
+   "s": 23.44,
+   "e": 24.32
+  },
+  {
+   "w": "and",
+   "s": 24.44,
+   "e": 24.56
+  },
+  {
+   "w": "seeing",
+   "s": 24.72,
+   "e": 24.88
+  },
+  {
+   "w": "the",
+   "s": 24.92,
+   "e": 24.96
+  },
+  {
+   "w": "zero",
+   "s": 25.12,
+   "e": 25.52
+  },
+  {
+   "w": "connects",
+   "s": 25.6,
+   "e": 26.08
+  },
+  {
+   "w": "them.",
+   "s": 26.16,
+   "e": 26.72
+  },
+  {
+   "w": "The",
+   "s": 26.8,
+   "e": 26.88
+  },
+  {
+   "w": "wake",
+   "s": 26.96,
+   "e": 27.28
+  },
+  {
+   "w": "and",
+   "s": 27.36,
+   "e": 27.44
+  },
+  {
+   "w": "the",
+   "s": 27.48,
+   "e": 27.52
+  },
+  {
+   "w": "wait",
+   "s": 27.6,
+   "e": 27.92
+  },
+  {
+   "w": "connect",
+   "s": 28.16,
+   "e": 28.48
+  },
+  {
+   "w": "nothing.",
+   "s": 28.56,
+   "e": 29.36
+  },
+  {
+   "w": "They",
+   "s": 29.44,
+   "e": 29.52
+  },
+  {
+   "w": "only",
+   "s": 29.6,
+   "e": 29.76
+  },
+  {
+   "w": "save",
+   "s": 29.92,
+   "e": 30.16
+  },
+  {
+   "w": "time.",
+   "s": 30.24,
+   "e": 30.88
+  }
+ ]
+}

@@ -1,0 +1,392 @@
+{
+ "id": "S0601",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "8693f012816a0695",
+ "duration": 27.04,
+ "cues": {
+  "notifying": 7.12,
+  "count": 9.44,
+  "adds": 11.92,
+  "wakes": 15.36,
+  "nothing": 16.96,
+  "usize": 19.12,
+  "rlx": 22.04
+ },
+ "gaps": [],
+ "text": "The same trick makes it cheaper. Waiting can't be avoided: if you're calling wait, you need to sleep. But notifying nobody can. Add a count of waiting threads. Wait adds one before it reads the counter, and takes one away when it wakes. Notify does nothing if the count is zero. It's a u-size, so it can't overflow. And relaxed is still enough, because the waiter adds one while it still holds the mutex.",
+ "script": "The same trick makes it cheaper. Waiting can't be avoided: if you're calling wait, you need to sleep. But notifying nobody can. Add a count of waiting threads. Wait adds one before it reads the counter, and takes one away when it wakes. Notify does nothing if the count is zero. It's a u-size, so it can't overflow. And relaxed is still enough, because the waiter adds one while it still holds the mutex.",
+ "words": [
+  {
+   "w": "The",
+   "s": 0,
+   "e": 0.16
+  },
+  {
+   "w": "same",
+   "s": 0.28,
+   "e": 0.4
+  },
+  {
+   "w": "trick",
+   "s": 0.56,
+   "e": 0.88
+  },
+  {
+   "w": "makes",
+   "s": 0.96,
+   "e": 1.2
+  },
+  {
+   "w": "it",
+   "s": 1.28,
+   "e": 1.36
+  },
+  {
+   "w": "cheaper.",
+   "s": 1.44,
+   "e": 2.16
+  },
+  {
+   "w": "Waiting",
+   "s": 2.48,
+   "e": 2.88
+  },
+  {
+   "w": "can't",
+   "s": 2.96,
+   "e": 3.2
+  },
+  {
+   "w": "be",
+   "s": 3.28,
+   "e": 3.36
+  },
+  {
+   "w": "avoided:",
+   "s": 3.52,
+   "e": 4.24
+  },
+  {
+   "w": "if",
+   "s": 4.32,
+   "e": 4.4
+  },
+  {
+   "w": "you're",
+   "s": 4.44,
+   "e": 4.56
+  },
+  {
+   "w": "calling",
+   "s": 4.72,
+   "e": 4.88
+  },
+  {
+   "w": "wait,",
+   "s": 4.96,
+   "e": 5.52
+  },
+  {
+   "w": "you",
+   "s": 5.6,
+   "e": 5.68
+  },
+  {
+   "w": "need",
+   "s": 5.76,
+   "e": 5.84
+  },
+  {
+   "w": "to",
+   "s": 5.92,
+   "e": 6
+  },
+  {
+   "w": "sleep.",
+   "s": 6.08,
+   "e": 6.48
+  },
+  {
+   "w": "But",
+   "s": 6.88,
+   "e": 7.04
+  },
+  {
+   "w": "notifying",
+   "s": 7.12,
+   "e": 7.68
+  },
+  {
+   "w": "nobody",
+   "s": 7.84,
+   "e": 8.24
+  },
+  {
+   "w": "can.",
+   "s": 8.44,
+   "e": 8.88
+  },
+  {
+   "w": "Add",
+   "s": 9.12,
+   "e": 9.28
+  },
+  {
+   "w": "a",
+   "s": 9.32,
+   "e": 9.36
+  },
+  {
+   "w": "count",
+   "s": 9.44,
+   "e": 9.76
+  },
+  {
+   "w": "of",
+   "s": 9.84,
+   "e": 9.92
+  },
+  {
+   "w": "waiting",
+   "s": 10,
+   "e": 10.4
+  },
+  {
+   "w": "threads.",
+   "s": 10.48,
+   "e": 10.96
+  },
+  {
+   "w": "Wait",
+   "s": 11.44,
+   "e": 11.76
+  },
+  {
+   "w": "adds",
+   "s": 11.92,
+   "e": 12.16
+  },
+  {
+   "w": "one",
+   "s": 12.24,
+   "e": 12.56
+  },
+  {
+   "w": "before",
+   "s": 12.72,
+   "e": 12.88
+  },
+  {
+   "w": "it",
+   "s": 12.96,
+   "e": 13.04
+  },
+  {
+   "w": "reads",
+   "s": 13.16,
+   "e": 13.28
+  },
+  {
+   "w": "the",
+   "s": 13.36,
+   "e": 13.4
+  },
+  {
+   "w": "counter,",
+   "s": 13.44,
+   "e": 14.08
+  },
+  {
+   "w": "and",
+   "s": 14.16,
+   "e": 14.24
+  },
+  {
+   "w": "takes",
+   "s": 14.36,
+   "e": 14.48
+  },
+  {
+   "w": "one",
+   "s": 14.56,
+   "e": 14.64
+  },
+  {
+   "w": "away",
+   "s": 14.84,
+   "e": 15.04
+  },
+  {
+   "w": "when",
+   "s": 15.12,
+   "e": 15.2
+  },
+  {
+   "w": "it",
+   "s": 15.24,
+   "e": 15.28
+  },
+  {
+   "w": "wakes.",
+   "s": 15.36,
+   "e": 15.84
+  },
+  {
+   "w": "Notify",
+   "s": 16.32,
+   "e": 16.88
+  },
+  {
+   "w": "does",
+   "s": 16.96,
+   "e": 17.12
+  },
+  {
+   "w": "nothing",
+   "s": 17.2,
+   "e": 17.6
+  },
+  {
+   "w": "if",
+   "s": 17.64,
+   "e": 17.68
+  },
+  {
+   "w": "the",
+   "s": 17.76,
+   "e": 17.8
+  },
+  {
+   "w": "count",
+   "s": 17.84,
+   "e": 18.08
+  },
+  {
+   "w": "is",
+   "s": 18.16,
+   "e": 18.24
+  },
+  {
+   "w": "zero.",
+   "s": 18.32,
+   "e": 18.8
+  },
+  {
+   "w": "It's",
+   "s": 19.12,
+   "e": 19.24
+  },
+  {
+   "w": "a",
+   "s": 19.28,
+   "e": 19.32
+  },
+  {
+   "w": "u-size,",
+   "s": 19.36,
+   "e": 20.08
+  },
+  {
+   "w": "so",
+   "s": 20.16,
+   "e": 20.24
+  },
+  {
+   "w": "it",
+   "s": 20.28,
+   "e": 20.32
+  },
+  {
+   "w": "can't",
+   "s": 20.4,
+   "e": 20.56
+  },
+  {
+   "w": "overflow.",
+   "s": 20.64,
+   "e": 21.28
+  },
+  {
+   "w": "And",
+   "s": 21.76,
+   "e": 21.92
+  },
+  {
+   "w": "relaxed",
+   "s": 22.04,
+   "e": 22.48
+  },
+  {
+   "w": "is",
+   "s": 22.56,
+   "e": 22.72
+  },
+  {
+   "w": "still",
+   "s": 22.84,
+   "e": 22.96
+  },
+  {
+   "w": "enough,",
+   "s": 23.04,
+   "e": 23.6
+  },
+  {
+   "w": "because",
+   "s": 23.72,
+   "e": 23.84
+  },
+  {
+   "w": "the",
+   "s": 23.92,
+   "e": 23.96
+  },
+  {
+   "w": "waiter",
+   "s": 24,
+   "e": 24.32
+  },
+  {
+   "w": "adds",
+   "s": 24.4,
+   "e": 24.64
+  },
+  {
+   "w": "one",
+   "s": 24.72,
+   "e": 24.96
+  },
+  {
+   "w": "while",
+   "s": 25.04,
+   "e": 25.2
+  },
+  {
+   "w": "it",
+   "s": 25.28,
+   "e": 25.36
+  },
+  {
+   "w": "still",
+   "s": 25.48,
+   "e": 25.6
+  },
+  {
+   "w": "holds",
+   "s": 25.68,
+   "e": 26
+  },
+  {
+   "w": "the",
+   "s": 26.04,
+   "e": 26.08
+  },
+  {
+   "w": "mutex.",
+   "s": 26.4,
+   "e": 27.04
+  }
+ ]
+}

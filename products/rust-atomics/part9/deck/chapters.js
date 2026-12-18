@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"Wait and wake","t":34.47},{"name":"A mutex that sleeps","t":94.6},{"name":"Only call if someone is waiting","t":205.77},{"name":"Spin a little first","t":385.4},{"name":"A condition variable","t":505.97},{"name":"A cheaper condition variable","t":670.17},{"name":"A reader-writer lock","t":829.7},{"name":"Close","t":1107.83}];

@@ -1,0 +1,383 @@
+{
+ "id": "S0501",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "1bcc4ec78e21059a",
+ "duration": 27.28,
+ "cues": {
+  "unlock": 8.4,
+  "sleeps": 9.84,
+  "relock": 11.6,
+  "one": 13.52,
+  "all": 16.72,
+  "reason": 20.72,
+  "missing": 22.92,
+  "before": 26
+ },
+ "gaps": [],
+ "text": "Next, a condition variable. It's used with a mutex, to wait until the protected data is what you need. Its wait method unlocks the mutex, sleeps until it's signalled, and locks the mutex again. Notify one signals one waiting thread. Notify all signals all of them. And it may wake up for no reason. The hard part is not missing a signal that arrives just after you unlock, but before you're asleep.",
+ "script": "Next, a condition variable. It's used with a mutex, to wait until the protected data is what you need. Its wait method unlocks the mutex, sleeps until it's signalled, and locks the mutex again. Notify one signals one waiting thread. Notify all signals all of them. And it may wake up for no reason. The hard part is not missing a signal that arrives just after you unlock, but before you're asleep.",
+ "words": [
+  {
+   "w": "Next,",
+   "s": 0,
+   "e": 0.64
+  },
+  {
+   "w": "a",
+   "s": 0.72,
+   "e": 0.76
+  },
+  {
+   "w": "condition",
+   "s": 0.8,
+   "e": 1.28
+  },
+  {
+   "w": "variable.",
+   "s": 1.36,
+   "e": 2.2
+  },
+  {
+   "w": "It's",
+   "s": 2.48,
+   "e": 2.64
+  },
+  {
+   "w": "used",
+   "s": 2.72,
+   "e": 2.88
+  },
+  {
+   "w": "with",
+   "s": 2.96,
+   "e": 3.04
+  },
+  {
+   "w": "a",
+   "s": 3.08,
+   "e": 3.12
+  },
+  {
+   "w": "mutex,",
+   "s": 3.2,
+   "e": 4.08
+  },
+  {
+   "w": "to",
+   "s": 4.12,
+   "e": 4.16
+  },
+  {
+   "w": "wait",
+   "s": 4.24,
+   "e": 4.4
+  },
+  {
+   "w": "until",
+   "s": 4.48,
+   "e": 4.72
+  },
+  {
+   "w": "the",
+   "s": 4.76,
+   "e": 4.8
+  },
+  {
+   "w": "protected",
+   "s": 5.08,
+   "e": 5.36
+  },
+  {
+   "w": "data",
+   "s": 5.44,
+   "e": 5.76
+  },
+  {
+   "w": "is",
+   "s": 5.84,
+   "e": 5.92
+  },
+  {
+   "w": "what",
+   "s": 6,
+   "e": 6.16
+  },
+  {
+   "w": "you",
+   "s": 6.24,
+   "e": 6.32
+  },
+  {
+   "w": "need.",
+   "s": 6.4,
+   "e": 7
+  },
+  {
+   "w": "Its",
+   "s": 7.28,
+   "e": 7.52
+  },
+  {
+   "w": "wait",
+   "s": 7.6,
+   "e": 7.84
+  },
+  {
+   "w": "method",
+   "s": 7.92,
+   "e": 8.24
+  },
+  {
+   "w": "unlocks",
+   "s": 8.4,
+   "e": 8.8
+  },
+  {
+   "w": "the",
+   "s": 8.84,
+   "e": 8.88
+  },
+  {
+   "w": "mutex,",
+   "s": 8.96,
+   "e": 9.76
+  },
+  {
+   "w": "sleeps",
+   "s": 9.84,
+   "e": 10.24
+  },
+  {
+   "w": "until",
+   "s": 10.36,
+   "e": 10.48
+  },
+  {
+   "w": "it's",
+   "s": 10.52,
+   "e": 10.64
+  },
+  {
+   "w": "signalled,",
+   "s": 10.76,
+   "e": 11.36
+  },
+  {
+   "w": "and",
+   "s": 11.44,
+   "e": 11.52
+  },
+  {
+   "w": "locks",
+   "s": 11.6,
+   "e": 11.84
+  },
+  {
+   "w": "the",
+   "s": 11.92,
+   "e": 11.96
+  },
+  {
+   "w": "mutex",
+   "s": 12,
+   "e": 12.4
+  },
+  {
+   "w": "again.",
+   "s": 12.6,
+   "e": 13.16
+  },
+  {
+   "w": "Notify",
+   "s": 13.52,
+   "e": 14
+  },
+  {
+   "w": "one",
+   "s": 14.16,
+   "e": 14.48
+  },
+  {
+   "w": "signals",
+   "s": 14.64,
+   "e": 15.04
+  },
+  {
+   "w": "one",
+   "s": 15.12,
+   "e": 15.36
+  },
+  {
+   "w": "waiting",
+   "s": 15.44,
+   "e": 15.76
+  },
+  {
+   "w": "thread.",
+   "s": 15.84,
+   "e": 16.24
+  },
+  {
+   "w": "Notify",
+   "s": 16.72,
+   "e": 17.2
+  },
+  {
+   "w": "all",
+   "s": 17.28,
+   "e": 17.6
+  },
+  {
+   "w": "signals",
+   "s": 17.84,
+   "e": 18.24
+  },
+  {
+   "w": "all",
+   "s": 18.32,
+   "e": 18.48
+  },
+  {
+   "w": "of",
+   "s": 18.56,
+   "e": 18.64
+  },
+  {
+   "w": "them.",
+   "s": 18.76,
+   "e": 19.12
+  },
+  {
+   "w": "And",
+   "s": 19.36,
+   "e": 19.44
+  },
+  {
+   "w": "it",
+   "s": 19.52,
+   "e": 19.6
+  },
+  {
+   "w": "may",
+   "s": 19.68,
+   "e": 19.84
+  },
+  {
+   "w": "wake",
+   "s": 19.92,
+   "e": 20.08
+  },
+  {
+   "w": "up",
+   "s": 20.16,
+   "e": 20.24
+  },
+  {
+   "w": "for",
+   "s": 20.32,
+   "e": 20.4
+  },
+  {
+   "w": "no",
+   "s": 20.48,
+   "e": 20.64
+  },
+  {
+   "w": "reason.",
+   "s": 20.72,
+   "e": 21.2
+  },
+  {
+   "w": "The",
+   "s": 21.68,
+   "e": 21.76
+  },
+  {
+   "w": "hard",
+   "s": 21.88,
+   "e": 22
+  },
+  {
+   "w": "part",
+   "s": 22.08,
+   "e": 22.32
+  },
+  {
+   "w": "is",
+   "s": 22.4,
+   "e": 22.48
+  },
+  {
+   "w": "not",
+   "s": 22.56,
+   "e": 22.8
+  },
+  {
+   "w": "missing",
+   "s": 22.92,
+   "e": 23.04
+  },
+  {
+   "w": "a",
+   "s": 23.12,
+   "e": 23.2
+  },
+  {
+   "w": "signal",
+   "s": 23.28,
+   "e": 23.6
+  },
+  {
+   "w": "that",
+   "s": 23.68,
+   "e": 23.76
+  },
+  {
+   "w": "arrives",
+   "s": 23.84,
+   "e": 24.24
+  },
+  {
+   "w": "just",
+   "s": 24.32,
+   "e": 24.56
+  },
+  {
+   "w": "after",
+   "s": 24.64,
+   "e": 24.88
+  },
+  {
+   "w": "you",
+   "s": 24.92,
+   "e": 24.96
+  },
+  {
+   "w": "unlock,",
+   "s": 25.04,
+   "e": 25.76
+  },
+  {
+   "w": "but",
+   "s": 25.84,
+   "e": 25.92
+  },
+  {
+   "w": "before",
+   "s": 26,
+   "e": 26.4
+  },
+  {
+   "w": "you're",
+   "s": 26.44,
+   "e": 26.56
+  },
+  {
+   "w": "asleep.",
+   "s": 26.68,
+   "e": 27.28
+  }
+ ]
+}

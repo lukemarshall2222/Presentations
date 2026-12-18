@@ -1,0 +1,369 @@
+{
+ "id": "S0204",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "7a9cc5e74bec138f",
+ "duration": 24.8,
+ "cues": {
+  "delete": 2.24,
+  "spin": 6.56,
+  "state": 14.76,
+  "opt": 19.52
+ },
+ "gaps": [],
+ "text": "Here's a useful way to look at it. Delete the calls to wait and wake, and what's left is exactly our spin lock: still correct, just wasteful. Wait can return for no reason, so the code never relies on it. The state does all the real work. Wait and wake don't make the lock safe. They're an optimization, a very important one, so that waiting threads don't burn the processor.",
+ "script": "Here's a useful way to look at it. Delete the calls to wait and wake, and what's left is exactly our spin lock: still correct, just wasteful. Wait can return for no reason, so the code never relies on it. The state does all the real work. Wait and wake don't make the lock safe. They're an optimization, a very important one, so that waiting threads don't burn the processor.",
+ "words": [
+  {
+   "w": "Here's",
+   "s": 0,
+   "e": 0.28
+  },
+  {
+   "w": "a",
+   "s": 0.32,
+   "e": 0.4
+  },
+  {
+   "w": "useful",
+   "s": 0.48,
+   "e": 0.8
+  },
+  {
+   "w": "way",
+   "s": 0.88,
+   "e": 0.96
+  },
+  {
+   "w": "to",
+   "s": 1.04,
+   "e": 1.12
+  },
+  {
+   "w": "look",
+   "s": 1.2,
+   "e": 1.28
+  },
+  {
+   "w": "at",
+   "s": 1.36,
+   "e": 1.44
+  },
+  {
+   "w": "it.",
+   "s": 1.52,
+   "e": 1.68
+  },
+  {
+   "w": "Delete",
+   "s": 2.24,
+   "e": 2.56
+  },
+  {
+   "w": "the",
+   "s": 2.6,
+   "e": 2.64
+  },
+  {
+   "w": "calls",
+   "s": 2.72,
+   "e": 3.04
+  },
+  {
+   "w": "to",
+   "s": 3.12,
+   "e": 3.2
+  },
+  {
+   "w": "wait",
+   "s": 3.36,
+   "e": 3.68
+  },
+  {
+   "w": "and",
+   "s": 3.84,
+   "e": 4
+  },
+  {
+   "w": "wake,",
+   "s": 4.08,
+   "e": 4.72
+  },
+  {
+   "w": "and",
+   "s": 4.8,
+   "e": 4.88
+  },
+  {
+   "w": "what's",
+   "s": 4.96,
+   "e": 5.12
+  },
+  {
+   "w": "left",
+   "s": 5.2,
+   "e": 5.52
+  },
+  {
+   "w": "is",
+   "s": 5.6,
+   "e": 5.68
+  },
+  {
+   "w": "exactly",
+   "s": 5.76,
+   "e": 6.32
+  },
+  {
+   "w": "our",
+   "s": 6.4,
+   "e": 6.48
+  },
+  {
+   "w": "spin",
+   "s": 6.56,
+   "e": 6.88
+  },
+  {
+   "w": "lock:",
+   "s": 6.96,
+   "e": 7.68
+  },
+  {
+   "w": "still",
+   "s": 7.8,
+   "e": 7.92
+  },
+  {
+   "w": "correct,",
+   "s": 8,
+   "e": 8.8
+  },
+  {
+   "w": "just",
+   "s": 8.88,
+   "e": 9.04
+  },
+  {
+   "w": "wasteful.",
+   "s": 9.08,
+   "e": 9.6
+  },
+  {
+   "w": "Wait",
+   "s": 10.24,
+   "e": 10.56
+  },
+  {
+   "w": "can",
+   "s": 10.64,
+   "e": 10.8
+  },
+  {
+   "w": "return",
+   "s": 11,
+   "e": 11.2
+  },
+  {
+   "w": "for",
+   "s": 11.28,
+   "e": 11.36
+  },
+  {
+   "w": "no",
+   "s": 11.44,
+   "e": 11.6
+  },
+  {
+   "w": "reason,",
+   "s": 11.68,
+   "e": 12.32
+  },
+  {
+   "w": "so",
+   "s": 12.4,
+   "e": 12.48
+  },
+  {
+   "w": "the",
+   "s": 12.52,
+   "e": 12.56
+  },
+  {
+   "w": "code",
+   "s": 12.64,
+   "e": 12.96
+  },
+  {
+   "w": "never",
+   "s": 13.04,
+   "e": 13.2
+  },
+  {
+   "w": "relies",
+   "s": 13.28,
+   "e": 13.68
+  },
+  {
+   "w": "on",
+   "s": 13.72,
+   "e": 13.76
+  },
+  {
+   "w": "it.",
+   "s": 13.84,
+   "e": 14.24
+  },
+  {
+   "w": "The",
+   "s": 14.48,
+   "e": 14.56
+  },
+  {
+   "w": "state",
+   "s": 14.76,
+   "e": 14.96
+  },
+  {
+   "w": "does",
+   "s": 15.04,
+   "e": 15.28
+  },
+  {
+   "w": "all",
+   "s": 15.36,
+   "e": 15.44
+  },
+  {
+   "w": "the",
+   "s": 15.48,
+   "e": 15.52
+  },
+  {
+   "w": "real",
+   "s": 15.6,
+   "e": 15.84
+  },
+  {
+   "w": "work.",
+   "s": 15.92,
+   "e": 16.24
+  },
+  {
+   "w": "Wait",
+   "s": 16.72,
+   "e": 16.96
+  },
+  {
+   "w": "and",
+   "s": 17.04,
+   "e": 17.12
+  },
+  {
+   "w": "wake",
+   "s": 17.2,
+   "e": 17.52
+  },
+  {
+   "w": "don't",
+   "s": 17.6,
+   "e": 17.84
+  },
+  {
+   "w": "make",
+   "s": 17.96,
+   "e": 18.08
+  },
+  {
+   "w": "the",
+   "s": 18.12,
+   "e": 18.16
+  },
+  {
+   "w": "lock",
+   "s": 18.28,
+   "e": 18.4
+  },
+  {
+   "w": "safe.",
+   "s": 18.48,
+   "e": 18.96
+  },
+  {
+   "w": "They're",
+   "s": 19.28,
+   "e": 19.36
+  },
+  {
+   "w": "an",
+   "s": 19.44,
+   "e": 19.48
+  },
+  {
+   "w": "optimization,",
+   "s": 19.52,
+   "e": 20.64
+  },
+  {
+   "w": "a",
+   "s": 20.72,
+   "e": 20.76
+  },
+  {
+   "w": "very",
+   "s": 20.8,
+   "e": 20.96
+  },
+  {
+   "w": "important",
+   "s": 21.2,
+   "e": 21.44
+  },
+  {
+   "w": "one,",
+   "s": 21.52,
+   "e": 22.08
+  },
+  {
+   "w": "so",
+   "s": 22.16,
+   "e": 22.24
+  },
+  {
+   "w": "that",
+   "s": 22.32,
+   "e": 22.4
+  },
+  {
+   "w": "waiting",
+   "s": 22.48,
+   "e": 22.8
+  },
+  {
+   "w": "threads",
+   "s": 22.88,
+   "e": 23.2
+  },
+  {
+   "w": "don't",
+   "s": 23.28,
+   "e": 23.52
+  },
+  {
+   "w": "burn",
+   "s": 23.6,
+   "e": 23.76
+  },
+  {
+   "w": "the",
+   "s": 23.84,
+   "e": 23.88
+  },
+  {
+   "w": "processor.",
+   "s": 23.92,
+   "e": 24.8
+  }
+ ]
+}

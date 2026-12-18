@@ -1,0 +1,346 @@
+{
+ "id": "S0702",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "f2807c288d2ed5a0",
+ "duration": 22.8,
+ "cues": {
+  "sync": 3.6,
+  "cell": 8.16,
+  "refuses": 11.28,
+  "guard": 13.6,
+  "mutable": 15.68,
+  "derefmut": 21.68
+ },
+ "gaps": [],
+ "text": "Since several readers can use the value at once, it must be Sync as well as Send. Leave that out, and you could share something like a cell between threads. With it, the compiler refuses. And there are two kinds of guard. The write guard gives a mutable reference. The read guard gives only a shared one, so it implements deref, but not deref mut.",
+ "script": "Since several readers can use the value at once, it must be Sync as well as Send. Leave that out, and you could share something like a cell between threads. With it, the compiler refuses. And there are two kinds of guard. The write guard gives a mutable reference. The read guard gives only a shared one, so it implements deref, but not deref mut.",
+ "words": [
+  {
+   "w": "Since",
+   "s": 0,
+   "e": 0.288
+  },
+  {
+   "w": "several",
+   "s": 0.32,
+   "e": 0.608
+  },
+  {
+   "w": "readers",
+   "s": 0.64,
+   "e": 1.067
+  },
+  {
+   "w": "can",
+   "s": 1.12,
+   "e": 1.253
+  },
+  {
+   "w": "use",
+   "s": 1.28,
+   "e": 1.467
+  },
+  {
+   "w": "the",
+   "s": 1.52,
+   "e": 1.587
+  },
+  {
+   "w": "value",
+   "s": 1.6,
+   "e": 1.872
+  },
+  {
+   "w": "at",
+   "s": 1.92,
+   "e": 2.04
+  },
+  {
+   "w": "once,",
+   "s": 2.08,
+   "e": 2.56
+  },
+  {
+   "w": "it",
+   "s": 2.88,
+   "e": 3
+  },
+  {
+   "w": "must",
+   "s": 3.04,
+   "e": 3.24
+  },
+  {
+   "w": "be",
+   "s": 3.28,
+   "e": 3.44
+  },
+  {
+   "w": "Sync",
+   "s": 3.6,
+   "e": 4
+  },
+  {
+   "w": "as",
+   "s": 4.16,
+   "e": 4.32
+  },
+  {
+   "w": "well",
+   "s": 4.4,
+   "e": 4.48
+  },
+  {
+   "w": "as",
+   "s": 4.56,
+   "e": 4.64
+  },
+  {
+   "w": "Send.",
+   "s": 4.72,
+   "e": 5.6
+  },
+  {
+   "w": "Leave",
+   "s": 5.72,
+   "e": 5.84
+  },
+  {
+   "w": "that",
+   "s": 5.92,
+   "e": 6
+  },
+  {
+   "w": "out,",
+   "s": 6.08,
+   "e": 6.56
+  },
+  {
+   "w": "and",
+   "s": 6.64,
+   "e": 6.72
+  },
+  {
+   "w": "you",
+   "s": 6.76,
+   "e": 6.8
+  },
+  {
+   "w": "could",
+   "s": 6.88,
+   "e": 7.04
+  },
+  {
+   "w": "share",
+   "s": 7.16,
+   "e": 7.28
+  },
+  {
+   "w": "something",
+   "s": 7.36,
+   "e": 7.68
+  },
+  {
+   "w": "like",
+   "s": 7.76,
+   "e": 7.84
+  },
+  {
+   "w": "a",
+   "s": 7.92,
+   "e": 8
+  },
+  {
+   "w": "cell",
+   "s": 8.16,
+   "e": 8.4
+  },
+  {
+   "w": "between",
+   "s": 8.48,
+   "e": 8.8
+  },
+  {
+   "w": "threads.",
+   "s": 8.88,
+   "e": 9.64
+  },
+  {
+   "w": "With",
+   "s": 9.92,
+   "e": 10.08
+  },
+  {
+   "w": "it,",
+   "s": 10.16,
+   "e": 10.48
+  },
+  {
+   "w": "the",
+   "s": 10.56,
+   "e": 10.6
+  },
+  {
+   "w": "compiler",
+   "s": 10.64,
+   "e": 11.12
+  },
+  {
+   "w": "refuses.",
+   "s": 11.28,
+   "e": 12.2
+  },
+  {
+   "w": "And",
+   "s": 12.48,
+   "e": 12.56
+  },
+  {
+   "w": "there",
+   "s": 12.6,
+   "e": 12.64
+  },
+  {
+   "w": "are",
+   "s": 12.72,
+   "e": 12.88
+  },
+  {
+   "w": "two",
+   "s": 12.96,
+   "e": 13.04
+  },
+  {
+   "w": "kinds",
+   "s": 13.12,
+   "e": 13.44
+  },
+  {
+   "w": "of",
+   "s": 13.48,
+   "e": 13.52
+  },
+  {
+   "w": "guard.",
+   "s": 13.6,
+   "e": 14
+  },
+  {
+   "w": "The",
+   "s": 14.48,
+   "e": 14.56
+  },
+  {
+   "w": "write",
+   "s": 14.64,
+   "e": 14.88
+  },
+  {
+   "w": "guard",
+   "s": 14.96,
+   "e": 15.28
+  },
+  {
+   "w": "gives",
+   "s": 15.36,
+   "e": 15.52
+  },
+  {
+   "w": "a",
+   "s": 15.56,
+   "e": 15.6
+  },
+  {
+   "w": "mutable",
+   "s": 15.68,
+   "e": 16.08
+  },
+  {
+   "w": "reference.",
+   "s": 16.16,
+   "e": 16.84
+  },
+  {
+   "w": "The",
+   "s": 17.04,
+   "e": 17.08
+  },
+  {
+   "w": "read",
+   "s": 17.12,
+   "e": 17.36
+  },
+  {
+   "w": "guard",
+   "s": 17.44,
+   "e": 17.76
+  },
+  {
+   "w": "gives",
+   "s": 17.84,
+   "e": 18
+  },
+  {
+   "w": "only",
+   "s": 18.08,
+   "e": 18.32
+  },
+  {
+   "w": "a",
+   "s": 18.36,
+   "e": 18.4
+  },
+  {
+   "w": "shared",
+   "s": 18.56,
+   "e": 18.8
+  },
+  {
+   "w": "one,",
+   "s": 18.88,
+   "e": 19.44
+  },
+  {
+   "w": "so",
+   "s": 19.52,
+   "e": 19.6
+  },
+  {
+   "w": "it",
+   "s": 19.64,
+   "e": 19.68
+  },
+  {
+   "w": "implements",
+   "s": 19.76,
+   "e": 20.24
+  },
+  {
+   "w": "deref,",
+   "s": 20.32,
+   "e": 21.04
+  },
+  {
+   "w": "but",
+   "s": 21.12,
+   "e": 21.2
+  },
+  {
+   "w": "not",
+   "s": 21.28,
+   "e": 21.52
+  },
+  {
+   "w": "deref",
+   "s": 21.68,
+   "e": 22.08
+  },
+  {
+   "w": "mut.",
+   "s": 22.16,
+   "e": 22.8
+  }
+ ]
+}

@@ -1,0 +1,426 @@
+{
+ "id": "S0504",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "a7399f7075391933",
+ "duration": 30.88,
+ "cues": {
+  "after": 10.8,
+  "happens": 15.68,
+  "wait": 23.76,
+  "sleeps": 25.92,
+  "new": 27.76,
+  "either": 29.8
+ },
+ "gaps": [],
+ "text": "Is relaxed enough? While we hold the mutex, nobody can change the data, so earlier notifications don't matter. What matters is a thread that locks the mutex after we unlock it, changes the data, and notifies. Our unlock happens before its lock. So our read of the counter, before the unlock, can't see its increment, after the lock. And then wait sees either the old value and sleeps until it's woken, or the new one, and doesn't sleep. Either way works.",
+ "script": "Is relaxed enough? While we hold the mutex, nobody can change the data, so earlier notifications don't matter. What matters is a thread that locks the mutex after we unlock it, changes the data, and notifies. Our unlock happens before its lock. So our read of the counter, before the unlock, can't see its increment, after the lock. And then wait sees either the old value and sleeps until it's woken, or the new one, and doesn't sleep. Either way works.",
+ "words": [
+  {
+   "w": "Is",
+   "s": 0,
+   "e": 0.16
+  },
+  {
+   "w": "relaxed",
+   "s": 0.24,
+   "e": 0.64
+  },
+  {
+   "w": "enough?",
+   "s": 0.72,
+   "e": 1.12
+  },
+  {
+   "w": "While",
+   "s": 1.76,
+   "e": 1.92
+  },
+  {
+   "w": "we",
+   "s": 2,
+   "e": 2.08
+  },
+  {
+   "w": "hold",
+   "s": 2.16,
+   "e": 2.32
+  },
+  {
+   "w": "the",
+   "s": 2.36,
+   "e": 2.4
+  },
+  {
+   "w": "mutex,",
+   "s": 2.48,
+   "e": 3.28
+  },
+  {
+   "w": "nobody",
+   "s": 3.36,
+   "e": 3.68
+  },
+  {
+   "w": "can",
+   "s": 3.76,
+   "e": 3.92
+  },
+  {
+   "w": "change",
+   "s": 4.08,
+   "e": 4.24
+  },
+  {
+   "w": "the",
+   "s": 4.28,
+   "e": 4.32
+  },
+  {
+   "w": "data,",
+   "s": 4.4,
+   "e": 5.12
+  },
+  {
+   "w": "so",
+   "s": 5.2,
+   "e": 5.44
+  },
+  {
+   "w": "earlier",
+   "s": 5.6,
+   "e": 5.92
+  },
+  {
+   "w": "notifications",
+   "s": 6.32,
+   "e": 6.72
+  },
+  {
+   "w": "don't",
+   "s": 6.8,
+   "e": 6.96
+  },
+  {
+   "w": "matter.",
+   "s": 7.04,
+   "e": 7.68
+  },
+  {
+   "w": "What",
+   "s": 8,
+   "e": 8.16
+  },
+  {
+   "w": "matters",
+   "s": 8.24,
+   "e": 8.8
+  },
+  {
+   "w": "is",
+   "s": 8.88,
+   "e": 8.96
+  },
+  {
+   "w": "a",
+   "s": 9.04,
+   "e": 9.12
+  },
+  {
+   "w": "thread",
+   "s": 9.2,
+   "e": 9.44
+  },
+  {
+   "w": "that",
+   "s": 9.52,
+   "e": 9.68
+  },
+  {
+   "w": "locks",
+   "s": 9.76,
+   "e": 10.08
+  },
+  {
+   "w": "the",
+   "s": 10.12,
+   "e": 10.16
+  },
+  {
+   "w": "mutex",
+   "s": 10.24,
+   "e": 10.72
+  },
+  {
+   "w": "after",
+   "s": 10.8,
+   "e": 11.12
+  },
+  {
+   "w": "we",
+   "s": 11.2,
+   "e": 11.28
+  },
+  {
+   "w": "unlock",
+   "s": 11.48,
+   "e": 11.68
+  },
+  {
+   "w": "it,",
+   "s": 11.76,
+   "e": 12.16
+  },
+  {
+   "w": "changes",
+   "s": 12.24,
+   "e": 12.56
+  },
+  {
+   "w": "the",
+   "s": 12.64,
+   "e": 12.72
+  },
+  {
+   "w": "data,",
+   "s": 12.92,
+   "e": 13.28
+  },
+  {
+   "w": "and",
+   "s": 13.36,
+   "e": 13.44
+  },
+  {
+   "w": "notifies.",
+   "s": 13.56,
+   "e": 14.24
+  },
+  {
+   "w": "Our",
+   "s": 14.8,
+   "e": 15.04
+  },
+  {
+   "w": "unlock",
+   "s": 15.12,
+   "e": 15.6
+  },
+  {
+   "w": "happens",
+   "s": 15.68,
+   "e": 16
+  },
+  {
+   "w": "before",
+   "s": 16.08,
+   "e": 16.48
+  },
+  {
+   "w": "its",
+   "s": 16.56,
+   "e": 16.72
+  },
+  {
+   "w": "lock.",
+   "s": 16.8,
+   "e": 17.4
+  },
+  {
+   "w": "So",
+   "s": 17.68,
+   "e": 17.92
+  },
+  {
+   "w": "our",
+   "s": 18.08,
+   "e": 18.32
+  },
+  {
+   "w": "read",
+   "s": 18.4,
+   "e": 18.56
+  },
+  {
+   "w": "of",
+   "s": 18.64,
+   "e": 18.72
+  },
+  {
+   "w": "the",
+   "s": 18.76,
+   "e": 18.8
+  },
+  {
+   "w": "counter,",
+   "s": 18.88,
+   "e": 19.52
+  },
+  {
+   "w": "before",
+   "s": 19.68,
+   "e": 19.84
+  },
+  {
+   "w": "the",
+   "s": 19.88,
+   "e": 19.92
+  },
+  {
+   "w": "unlock,",
+   "s": 20,
+   "e": 20.64
+  },
+  {
+   "w": "can't",
+   "s": 20.72,
+   "e": 20.96
+  },
+  {
+   "w": "see",
+   "s": 21.04,
+   "e": 21.12
+  },
+  {
+   "w": "its",
+   "s": 21.2,
+   "e": 21.28
+  },
+  {
+   "w": "increment,",
+   "s": 21.36,
+   "e": 22.08
+  },
+  {
+   "w": "after",
+   "s": 22.24,
+   "e": 22.4
+  },
+  {
+   "w": "the",
+   "s": 22.48,
+   "e": 22.52
+  },
+  {
+   "w": "lock.",
+   "s": 22.56,
+   "e": 22.88
+  },
+  {
+   "w": "And",
+   "s": 23.44,
+   "e": 23.52
+  },
+  {
+   "w": "then",
+   "s": 23.6,
+   "e": 23.68
+  },
+  {
+   "w": "wait",
+   "s": 23.76,
+   "e": 24
+  },
+  {
+   "w": "sees",
+   "s": 24.08,
+   "e": 24.4
+  },
+  {
+   "w": "either",
+   "s": 24.52,
+   "e": 24.64
+  },
+  {
+   "w": "the",
+   "s": 24.72,
+   "e": 24.8
+  },
+  {
+   "w": "old",
+   "s": 24.96,
+   "e": 25.12
+  },
+  {
+   "w": "value",
+   "s": 25.2,
+   "e": 25.68
+  },
+  {
+   "w": "and",
+   "s": 25.76,
+   "e": 25.84
+  },
+  {
+   "w": "sleeps",
+   "s": 25.92,
+   "e": 26.24
+  },
+  {
+   "w": "until",
+   "s": 26.36,
+   "e": 26.48
+  },
+  {
+   "w": "it's",
+   "s": 26.52,
+   "e": 26.64
+  },
+  {
+   "w": "woken,",
+   "s": 26.72,
+   "e": 27.44
+  },
+  {
+   "w": "or",
+   "s": 27.52,
+   "e": 27.6
+  },
+  {
+   "w": "the",
+   "s": 27.64,
+   "e": 27.68
+  },
+  {
+   "w": "new",
+   "s": 27.76,
+   "e": 27.92
+  },
+  {
+   "w": "one,",
+   "s": 28,
+   "e": 28.4
+  },
+  {
+   "w": "and",
+   "s": 28.48,
+   "e": 28.56
+  },
+  {
+   "w": "doesn't",
+   "s": 28.64,
+   "e": 28.88
+  },
+  {
+   "w": "sleep.",
+   "s": 29.04,
+   "e": 29.68
+  },
+  {
+   "w": "Either",
+   "s": 29.8,
+   "e": 29.92
+  },
+  {
+   "w": "way",
+   "s": 30,
+   "e": 30.08
+  },
+  {
+   "w": "works.",
+   "s": 30.16,
+   "e": 30.88
+  }
+ ]
+}

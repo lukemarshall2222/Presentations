@@ -1,0 +1,436 @@
+{
+ "id": "S0201",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "194345bd6a2bff1e",
+ "duration": 29.68,
+ "cues": {
+  "mutex": 0.8,
+  "bits": 10.48,
+  "zero": 14.8,
+  "one": 16.56,
+  "safe": 19.08,
+  "guard": 25.04
+ },
+ "gaps": [],
+ "text": "First, a mutex. It starts out just like a spin lock: a state, and the value it protects, inside an unsafe cell. But the state is now an atomic thirty-two-bit integer, not a boolean, so we can wait on it. Zero means unlocked, one means locked. We promise it's safe to share between threads, as long as the value can be sent between threads. And lock hands back a guard, which gives access to the value and unlocks the mutex when it's dropped.",
+ "script": "First, a mutex. It starts out just like a spin lock: a state, and the value it protects, inside an unsafe cell. But the state is now an atomic thirty-two-bit integer, not a boolean, so we can wait on it. Zero means unlocked, one means locked. We promise it's safe to share between threads, as long as the value can be sent between threads. And lock hands back a guard, which gives access to the value and unlocks the mutex when it's dropped.",
+ "words": [
+  {
+   "w": "First,",
+   "s": 0,
+   "e": 0.64
+  },
+  {
+   "w": "a",
+   "s": 0.68,
+   "e": 0.72
+  },
+  {
+   "w": "mutex.",
+   "s": 0.8,
+   "e": 1.68
+  },
+  {
+   "w": "It",
+   "s": 1.92,
+   "e": 2.08
+  },
+  {
+   "w": "starts",
+   "s": 2.24,
+   "e": 2.4
+  },
+  {
+   "w": "out",
+   "s": 2.48,
+   "e": 2.72
+  },
+  {
+   "w": "just",
+   "s": 2.8,
+   "e": 2.96
+  },
+  {
+   "w": "like",
+   "s": 3.04,
+   "e": 3.12
+  },
+  {
+   "w": "a",
+   "s": 3.16,
+   "e": 3.2
+  },
+  {
+   "w": "spin",
+   "s": 3.28,
+   "e": 3.52
+  },
+  {
+   "w": "lock:",
+   "s": 3.6,
+   "e": 4.24
+  },
+  {
+   "w": "a",
+   "s": 4.32,
+   "e": 4.4
+  },
+  {
+   "w": "state,",
+   "s": 4.48,
+   "e": 5.04
+  },
+  {
+   "w": "and",
+   "s": 5.12,
+   "e": 5.2
+  },
+  {
+   "w": "the",
+   "s": 5.24,
+   "e": 5.28
+  },
+  {
+   "w": "value",
+   "s": 5.36,
+   "e": 5.6
+  },
+  {
+   "w": "it",
+   "s": 5.68,
+   "e": 5.76
+  },
+  {
+   "w": "protects,",
+   "s": 6,
+   "e": 6.56
+  },
+  {
+   "w": "inside",
+   "s": 6.64,
+   "e": 7.04
+  },
+  {
+   "w": "an",
+   "s": 7.12,
+   "e": 7.28
+  },
+  {
+   "w": "unsafe",
+   "s": 7.36,
+   "e": 7.84
+  },
+  {
+   "w": "cell.",
+   "s": 7.92,
+   "e": 8.52
+  },
+  {
+   "w": "But",
+   "s": 8.8,
+   "e": 8.88
+  },
+  {
+   "w": "the",
+   "s": 8.96,
+   "e": 9
+  },
+  {
+   "w": "state",
+   "s": 9.04,
+   "e": 9.36
+  },
+  {
+   "w": "is",
+   "s": 9.44,
+   "e": 9.52
+  },
+  {
+   "w": "now",
+   "s": 9.6,
+   "e": 9.76
+  },
+  {
+   "w": "an",
+   "s": 9.8,
+   "e": 9.84
+  },
+  {
+   "w": "atomic",
+   "s": 9.92,
+   "e": 10.4
+  },
+  {
+   "w": "thirty-two-bit",
+   "s": 10.48,
+   "e": 11.2
+  },
+  {
+   "w": "integer,",
+   "s": 11.28,
+   "e": 12
+  },
+  {
+   "w": "not",
+   "s": 12.08,
+   "e": 12.16
+  },
+  {
+   "w": "a",
+   "s": 12.24,
+   "e": 12.32
+  },
+  {
+   "w": "boolean,",
+   "s": 12.56,
+   "e": 13.12
+  },
+  {
+   "w": "so",
+   "s": 13.2,
+   "e": 13.28
+  },
+  {
+   "w": "we",
+   "s": 13.32,
+   "e": 13.36
+  },
+  {
+   "w": "can",
+   "s": 13.44,
+   "e": 13.52
+  },
+  {
+   "w": "wait",
+   "s": 13.6,
+   "e": 13.76
+  },
+  {
+   "w": "on",
+   "s": 13.84,
+   "e": 13.92
+  },
+  {
+   "w": "it.",
+   "s": 14,
+   "e": 14.64
+  },
+  {
+   "w": "Zero",
+   "s": 14.8,
+   "e": 15.2
+  },
+  {
+   "w": "means",
+   "s": 15.28,
+   "e": 15.52
+  },
+  {
+   "w": "unlocked,",
+   "s": 15.68,
+   "e": 16.48
+  },
+  {
+   "w": "one",
+   "s": 16.56,
+   "e": 16.96
+  },
+  {
+   "w": "means",
+   "s": 17.08,
+   "e": 17.2
+  },
+  {
+   "w": "locked.",
+   "s": 17.28,
+   "e": 18.16
+  },
+  {
+   "w": "We",
+   "s": 18.24,
+   "e": 18.32
+  },
+  {
+   "w": "promise",
+   "s": 18.4,
+   "e": 18.72
+  },
+  {
+   "w": "it's",
+   "s": 18.76,
+   "e": 18.96
+  },
+  {
+   "w": "safe",
+   "s": 19.08,
+   "e": 19.2
+  },
+  {
+   "w": "to",
+   "s": 19.28,
+   "e": 19.36
+  },
+  {
+   "w": "share",
+   "s": 19.44,
+   "e": 19.6
+  },
+  {
+   "w": "between",
+   "s": 19.68,
+   "e": 20
+  },
+  {
+   "w": "threads,",
+   "s": 20.08,
+   "e": 20.8
+  },
+  {
+   "w": "as",
+   "s": 20.88,
+   "e": 20.96
+  },
+  {
+   "w": "long",
+   "s": 21.04,
+   "e": 21.12
+  },
+  {
+   "w": "as",
+   "s": 21.16,
+   "e": 21.2
+  },
+  {
+   "w": "the",
+   "s": 21.28,
+   "e": 21.36
+  },
+  {
+   "w": "value",
+   "s": 21.52,
+   "e": 21.68
+  },
+  {
+   "w": "can",
+   "s": 21.76,
+   "e": 21.84
+  },
+  {
+   "w": "be",
+   "s": 21.92,
+   "e": 22
+  },
+  {
+   "w": "sent",
+   "s": 22.16,
+   "e": 22.32
+  },
+  {
+   "w": "between",
+   "s": 22.48,
+   "e": 22.64
+  },
+  {
+   "w": "threads.",
+   "s": 22.72,
+   "e": 23.48
+  },
+  {
+   "w": "And",
+   "s": 23.84,
+   "e": 24
+  },
+  {
+   "w": "lock",
+   "s": 24.12,
+   "e": 24.24
+  },
+  {
+   "w": "hands",
+   "s": 24.32,
+   "e": 24.64
+  },
+  {
+   "w": "back",
+   "s": 24.72,
+   "e": 24.88
+  },
+  {
+   "w": "a",
+   "s": 24.92,
+   "e": 24.96
+  },
+  {
+   "w": "guard,",
+   "s": 25.04,
+   "e": 25.68
+  },
+  {
+   "w": "which",
+   "s": 25.76,
+   "e": 25.84
+  },
+  {
+   "w": "gives",
+   "s": 25.92,
+   "e": 26.08
+  },
+  {
+   "w": "access",
+   "s": 26.16,
+   "e": 26.48
+  },
+  {
+   "w": "to",
+   "s": 26.52,
+   "e": 26.56
+  },
+  {
+   "w": "the",
+   "s": 26.64,
+   "e": 26.72
+  },
+  {
+   "w": "value",
+   "s": 27.04,
+   "e": 27.36
+  },
+  {
+   "w": "and",
+   "s": 27.48,
+   "e": 27.6
+  },
+  {
+   "w": "unlocks",
+   "s": 27.68,
+   "e": 28.08
+  },
+  {
+   "w": "the",
+   "s": 28.12,
+   "e": 28.16
+  },
+  {
+   "w": "mutex",
+   "s": 28.24,
+   "e": 28.64
+  },
+  {
+   "w": "when",
+   "s": 28.72,
+   "e": 28.8
+  },
+  {
+   "w": "it's",
+   "s": 28.88,
+   "e": 29.04
+  },
+  {
+   "w": "dropped.",
+   "s": 29.12,
+   "e": 29.68
+  }
+ ]
+}

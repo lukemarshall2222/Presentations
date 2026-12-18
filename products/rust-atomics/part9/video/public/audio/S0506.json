@@ -1,0 +1,412 @@
+{
+ "id": "S0506",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "df777d78bae4c97a",
+ "duration": 29.92,
+ "cues": {
+  "test": 0.48,
+  "sleeps": 5.52,
+  "count": 10.72,
+  "fewer": 13.12,
+  "never": 19.04,
+  "passed": 24.08,
+  "once": 26.52
+ },
+ "gaps": [],
+ "text": "Here's the test. One thread waits until the value is at least a hundred. Another sleeps for a second, sets it to a hundred and twenty-three, and notifies. The test counts how often wait returns. Fewer than ten passes, since a few unprompted wake-ups are allowed. A condition variable that never really slept would still give the right answer, by spinning. Here, the test passed every time, and wait returned exactly once. It slept through the whole second.",
+ "script": "Here's the test. One thread waits until the value is at least a hundred. Another sleeps for a second, sets it to a hundred and twenty-three, and notifies. The test counts how often wait returns. Fewer than ten passes, since a few unprompted wake-ups are allowed. A condition variable that never really slept would still give the right answer, by spinning. Here, the test passed every time, and wait returned exactly once. It slept through the whole second.",
+ "words": [
+  {
+   "w": "Here's",
+   "s": 0,
+   "e": 0.32
+  },
+  {
+   "w": "the",
+   "s": 0.36,
+   "e": 0.4
+  },
+  {
+   "w": "test.",
+   "s": 0.48,
+   "e": 0.96
+  },
+  {
+   "w": "One",
+   "s": 1.52,
+   "e": 1.68
+  },
+  {
+   "w": "thread",
+   "s": 1.76,
+   "e": 2.08
+  },
+  {
+   "w": "waits",
+   "s": 2.16,
+   "e": 2.4
+  },
+  {
+   "w": "until",
+   "s": 2.48,
+   "e": 2.72
+  },
+  {
+   "w": "the",
+   "s": 2.76,
+   "e": 2.8
+  },
+  {
+   "w": "value",
+   "s": 2.88,
+   "e": 3.2
+  },
+  {
+   "w": "is",
+   "s": 3.28,
+   "e": 3.44
+  },
+  {
+   "w": "at",
+   "s": 3.52,
+   "e": 3.6
+  },
+  {
+   "w": "least",
+   "s": 3.68,
+   "e": 3.92
+  },
+  {
+   "w": "a",
+   "s": 4,
+   "e": 4.08
+  },
+  {
+   "w": "hundred.",
+   "s": 4.12,
+   "e": 4.56
+  },
+  {
+   "w": "Another",
+   "s": 4.96,
+   "e": 5.36
+  },
+  {
+   "w": "sleeps",
+   "s": 5.52,
+   "e": 5.84
+  },
+  {
+   "w": "for",
+   "s": 5.88,
+   "e": 5.92
+  },
+  {
+   "w": "a",
+   "s": 6,
+   "e": 6.04
+  },
+  {
+   "w": "second,",
+   "s": 6.08,
+   "e": 6.8
+  },
+  {
+   "w": "sets",
+   "s": 6.88,
+   "e": 7.12
+  },
+  {
+   "w": "it",
+   "s": 7.16,
+   "e": 7.2
+  },
+  {
+   "w": "to",
+   "s": 7.28,
+   "e": 7.36
+  },
+  {
+   "w": "a",
+   "s": 7.4,
+   "e": 7.44
+  },
+  {
+   "w": "hundred",
+   "s": 7.52,
+   "e": 7.76
+  },
+  {
+   "w": "and",
+   "s": 7.84,
+   "e": 7.92
+  },
+  {
+   "w": "twenty-three,",
+   "s": 8.04,
+   "e": 8.88
+  },
+  {
+   "w": "and",
+   "s": 8.96,
+   "e": 9.04
+  },
+  {
+   "w": "notifies.",
+   "s": 9.12,
+   "e": 10.04
+  },
+  {
+   "w": "The",
+   "s": 10.32,
+   "e": 10.4
+  },
+  {
+   "w": "test",
+   "s": 10.52,
+   "e": 10.64
+  },
+  {
+   "w": "counts",
+   "s": 10.72,
+   "e": 11.04
+  },
+  {
+   "w": "how",
+   "s": 11.12,
+   "e": 11.28
+  },
+  {
+   "w": "often",
+   "s": 11.44,
+   "e": 11.6
+  },
+  {
+   "w": "wait",
+   "s": 11.68,
+   "e": 11.92
+  },
+  {
+   "w": "returns.",
+   "s": 12,
+   "e": 12.64
+  },
+  {
+   "w": "Fewer",
+   "s": 13.12,
+   "e": 13.36
+  },
+  {
+   "w": "than",
+   "s": 13.48,
+   "e": 13.6
+  },
+  {
+   "w": "ten",
+   "s": 13.76,
+   "e": 13.92
+  },
+  {
+   "w": "passes,",
+   "s": 14,
+   "e": 14.8
+  },
+  {
+   "w": "since",
+   "s": 14.92,
+   "e": 15.04
+  },
+  {
+   "w": "a",
+   "s": 15.08,
+   "e": 15.12
+  },
+  {
+   "w": "few",
+   "s": 15.2,
+   "e": 15.36
+  },
+  {
+   "w": "unprompted",
+   "s": 15.44,
+   "e": 16
+  },
+  {
+   "w": "wake-ups",
+   "s": 16.08,
+   "e": 16.48
+  },
+  {
+   "w": "are",
+   "s": 16.56,
+   "e": 16.64
+  },
+  {
+   "w": "allowed.",
+   "s": 16.72,
+   "e": 17.2
+  },
+  {
+   "w": "A",
+   "s": 17.6,
+   "e": 17.68
+  },
+  {
+   "w": "condition",
+   "s": 17.76,
+   "e": 18.16
+  },
+  {
+   "w": "variable",
+   "s": 18.24,
+   "e": 18.72
+  },
+  {
+   "w": "that",
+   "s": 18.8,
+   "e": 18.96
+  },
+  {
+   "w": "never",
+   "s": 19.04,
+   "e": 19.28
+  },
+  {
+   "w": "really",
+   "s": 19.36,
+   "e": 19.68
+  },
+  {
+   "w": "slept",
+   "s": 19.76,
+   "e": 20.16
+  },
+  {
+   "w": "would",
+   "s": 20.24,
+   "e": 20.4
+  },
+  {
+   "w": "still",
+   "s": 20.52,
+   "e": 20.64
+  },
+  {
+   "w": "give",
+   "s": 20.72,
+   "e": 20.8
+  },
+  {
+   "w": "the",
+   "s": 20.88,
+   "e": 20.92
+  },
+  {
+   "w": "right",
+   "s": 20.96,
+   "e": 21.2
+  },
+  {
+   "w": "answer,",
+   "s": 21.4,
+   "e": 21.84
+  },
+  {
+   "w": "by",
+   "s": 21.92,
+   "e": 22
+  },
+  {
+   "w": "spinning.",
+   "s": 22.08,
+   "e": 22.8
+  },
+  {
+   "w": "Here,",
+   "s": 23.12,
+   "e": 23.6
+  },
+  {
+   "w": "the",
+   "s": 23.68,
+   "e": 23.76
+  },
+  {
+   "w": "test",
+   "s": 23.88,
+   "e": 24
+  },
+  {
+   "w": "passed",
+   "s": 24.08,
+   "e": 24.48
+  },
+  {
+   "w": "every",
+   "s": 24.64,
+   "e": 24.8
+  },
+  {
+   "w": "time,",
+   "s": 24.88,
+   "e": 25.44
+  },
+  {
+   "w": "and",
+   "s": 25.52,
+   "e": 25.6
+  },
+  {
+   "w": "wait",
+   "s": 25.68,
+   "e": 25.92
+  },
+  {
+   "w": "returned",
+   "s": 26,
+   "e": 26.4
+  },
+  {
+   "w": "exactly",
+   "s": 26.52,
+   "e": 27.04
+  },
+  {
+   "w": "once.",
+   "s": 27.12,
+   "e": 27.72
+  },
+  {
+   "w": "It",
+   "s": 27.92,
+   "e": 28
+  },
+  {
+   "w": "slept",
+   "s": 28.08,
+   "e": 28.4
+  },
+  {
+   "w": "through",
+   "s": 28.48,
+   "e": 28.56
+  },
+  {
+   "w": "the",
+   "s": 28.64,
+   "e": 28.72
+  },
+  {
+   "w": "whole",
+   "s": 28.8,
+   "e": 29.04
+  },
+  {
+   "w": "second.",
+   "s": 29.12,
+   "e": 29.92
+  }
+ ]
+}

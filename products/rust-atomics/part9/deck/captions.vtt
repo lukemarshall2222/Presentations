@@ -1,0 +1,1618 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.630
+One thread locks a mutex and unlocks it again,
+
+2
+00:00:03.640 --> 00:00:05.550
+five million times.
+
+3
+00:00:05.720 --> 00:00:07.150
+Nobody else is around.
+
+4
+00:00:07.480 --> 00:00:10.110
+It takes about six hundred milliseconds.
+
+5
+00:00:10.280 --> 00:00:14.190
+Add one small piece of bookkeeping, and the same loop takes about
+
+6
+00:00:14.120 --> 00:00:15.070
+eight.
+
+7
+00:00:15.080 --> 00:00:17.070
+Seventy times faster.
+
+8
+00:00:17.320 --> 00:00:20.230
+The slow version asked the operating system,
+
+9
+00:00:20.200 --> 00:00:24.190
+five million times, to wake up a thread that wasn't there.
+
+10
+00:00:24.120 --> 00:00:27.230
+The fast one remembered that nobody was waiting.
+
+11
+00:00:28.233 --> 00:00:32.223
+So let's build our own locks, and teach each one to notice
+
+12
+00:00:32.153 --> 00:00:33.663
+when someone is waiting.
+
+13
+00:00:36.067 --> 00:00:39.577
+A spin lock waits by asking again and again,
+
+14
+00:00:39.507 --> 00:00:42.377
+and burns a whole processor core doing it.
+
+15
+00:00:42.307 --> 00:00:45.497
+A real lock should put a waiting thread to sleep.
+
+16
+00:00:45.507 --> 00:00:47.897
+Only the operating system can do that,
+
+17
+00:00:47.827 --> 00:00:52.377
+so we need its help, and it comes as three small functions.
+
+18
+00:00:52.307 --> 00:00:54.217
+The first is wait.
+
+19
+00:00:54.147 --> 00:00:57.897
+It takes an atomic 32-bit integer and a value.
+
+20
+00:00:57.827 --> 00:01:01.817
+It goes to sleep only if the atomic still holds that value.
+
+21
+00:01:01.747 --> 00:01:04.537
+If it doesn't, wait returns at once.
+
+22
+00:01:05.033 --> 00:01:08.543
+The other two wake threads that are asleep on the same atomic.
+
+23
+00:01:08.873 --> 00:01:11.103
+Wake one wakes a single thread.
+
+24
+00:01:11.353 --> 00:01:13.743
+Wake all wakes every one of them.
+
+25
+00:01:14.073 --> 00:01:16.783
+You call them just after changing the value.
+
+26
+00:01:16.953 --> 00:01:20.703
+Wait can also return by itself, with nobody waking it,
+
+27
+00:01:20.633 --> 00:01:24.303
+so whoever calls it has to check the value again afterwards,
+
+28
+00:01:24.273 --> 00:01:25.903
+and maybe wait again.
+
+29
+00:01:26.073 --> 00:01:28.063
+These three are all we'll use.
+
+30
+00:01:28.073 --> 00:01:32.703
+They only work on 32-bit atomics, the one size every major operating
+
+31
+00:01:32.633 --> 00:01:33.983
+system supports.
+
+32
+00:01:36.200 --> 00:01:38.030
+First, a mutex.
+
+33
+00:01:38.120 --> 00:01:40.590
+It starts out just like a spin lock:
+
+34
+00:01:40.520 --> 00:01:42.910
+a state, and the value it protects,
+
+35
+00:01:42.840 --> 00:01:44.870
+inside an unsafe cell.
+
+36
+00:01:45.000 --> 00:01:48.350
+But the state is now an atomic 32-bit integer,
+
+37
+00:01:48.280 --> 00:01:50.990
+not a boolean, so we can wait on it.
+
+38
+00:01:51.000 --> 00:01:54.510
+Zero means unlocked, one means locked.
+
+39
+00:01:54.440 --> 00:01:57.150
+We promise it's safe to share between threads,
+
+40
+00:01:57.080 --> 00:01:59.830
+as long as the value can be sent between threads.
+
+41
+00:02:00.040 --> 00:02:03.710
+And lock hands back a guard, which gives access to the value
+
+42
+00:02:03.680 --> 00:02:06.030
+and unlocks the mutex when it's dropped.
+
+43
+00:02:06.533 --> 00:02:08.763
+To lock it, swap in a one,
+
+44
+00:02:08.933 --> 00:02:10.723
+with acquire ordering.
+
+45
+00:02:10.853 --> 00:02:13.803
+If the old value was zero, it was unlocked,
+
+46
+00:02:13.733 --> 00:02:15.323
+and now it's ours.
+
+47
+00:02:15.413 --> 00:02:18.123
+If it was already one, call wait,
+
+48
+00:02:18.093 --> 00:02:20.203
+with one as the expected value.
+
+49
+00:02:20.373 --> 00:02:23.883
+Wait checks the state again itself, at the very moment it goes
+
+50
+00:02:23.813 --> 00:02:24.923
+to sleep.
+
+51
+00:02:24.853 --> 00:02:26.923
+If the lock was released in between,
+
+52
+00:02:26.813 --> 00:02:30.843
+the state isn't one any more, and wait returns straight away.
+
+53
+00:02:30.773 --> 00:02:33.323
+So a wake-up can't slip through that gap.
+
+54
+00:02:33.833 --> 00:02:37.263
+Unlocking stores a zero, with release ordering,
+
+55
+00:02:37.193 --> 00:02:38.863
+and then calls wake one.
+
+56
+00:02:39.273 --> 00:02:42.783
+Without that call, a sleeping thread would never hear that the lock
+
+57
+00:02:42.713 --> 00:02:43.423
+is free.
+
+58
+00:02:44.233 --> 00:02:45.743
+Why only one?
+
+59
+00:02:45.833 --> 00:02:48.503
+Because only one thread can take the lock.
+
+60
+00:02:48.473 --> 00:02:50.943
+That one will wake the next when it unlocks,
+
+61
+00:02:50.873 --> 00:02:52.023
+and so on.
+
+62
+00:02:51.913 --> 00:02:54.903
+Waking all of them would only disappoint the rest.
+
+63
+00:02:54.793 --> 00:02:57.823
+And the thread that's woken isn't promised the lock.
+
+64
+00:02:57.833 --> 00:02:59.503
+Another one might grab it first.
+
+65
+00:03:00.500 --> 00:03:02.330
+Here's a useful way to look at it.
+
+66
+00:03:02.740 --> 00:03:05.370
+Delete the calls to wait and wake,
+
+67
+00:03:05.300 --> 00:03:08.330
+and what's left is exactly our spin lock:
+
+68
+00:03:08.300 --> 00:03:10.250
+still correct, just wasteful.
+
+69
+00:03:10.740 --> 00:03:14.410
+Wait can return for no reason, so the code never relies on
+
+70
+00:03:14.340 --> 00:03:14.890
+it.
+
+71
+00:03:14.980 --> 00:03:16.890
+The state does all the real work.
+
+72
+00:03:17.220 --> 00:03:19.610
+Wait and wake don't make the lock safe.
+
+73
+00:03:19.780 --> 00:03:22.730
+They're an optimization, a very important one,
+
+74
+00:03:22.660 --> 00:03:25.450
+so that waiting threads don't burn the processor.
+
+75
+00:03:27.367 --> 00:03:29.677
+But it's an expensive optimization.
+
+76
+00:03:30.087 --> 00:03:32.637
+Wait and wake can be system calls:
+
+77
+00:03:32.567 --> 00:03:36.317
+calls into the operating system's kernel, which are slow next to an
+
+78
+00:03:36.367 --> 00:03:37.437
+atomic operation.
+
+79
+00:03:37.767 --> 00:03:39.877
+Locking already avoids that.
+
+80
+00:03:39.927 --> 00:03:43.597
+When the mutex is free, the swap succeeds and wait is never
+
+81
+00:03:43.527 --> 00:03:44.357
+called.
+
+82
+00:03:44.487 --> 00:03:45.757
+Unlocking doesn't.
+
+83
+00:03:45.927 --> 00:03:49.517
+It calls wake one every time, even with nobody asleep.
+
+84
+00:03:49.847 --> 00:03:54.877
+On this laptop, one thread locking and unlocking five million times made
+
+85
+00:03:54.887 --> 00:03:58.877
+five million calls to wake, and not a single call to wait.
+
+86
+00:03:59.367 --> 00:04:02.957
+To skip that call, the mutex has to know whether anyone is
+
+87
+00:04:02.887 --> 00:04:03.517
+waiting.
+
+88
+00:04:03.847 --> 00:04:05.837
+So split locked in two.
+
+89
+00:04:06.247 --> 00:04:07.837
+Zero: unlocked.
+
+90
+00:04:08.167 --> 00:04:10.717
+One: locked, nobody waiting.
+
+91
+00:04:11.047 --> 00:04:13.997
+Two: locked, and threads are waiting.
+
+92
+00:04:14.167 --> 00:04:19.117
+To lock, first try compare-and-exchange, which changes the value only if it's
+
+93
+00:04:19.087 --> 00:04:22.037
+still what you expect: from zero to one.
+
+94
+00:04:22.167 --> 00:04:24.237
+If that works, the lock was free,
+
+95
+00:04:24.167 --> 00:04:25.837
+and nobody can be waiting.
+
+96
+00:04:25.927 --> 00:04:29.517
+If not, swap in a two, and wait while the old value
+
+97
+00:04:29.447 --> 00:04:30.677
+isn't zero.
+
+98
+00:04:30.807 --> 00:04:34.077
+Getting a zero back from that swap means you've just taken the
+
+99
+00:04:34.087 --> 00:04:34.717
+lock.
+
+100
+00:04:35.233 --> 00:04:39.303
+Unlocking now swaps in a zero and looks at what it replaced.
+
+101
+00:04:39.473 --> 00:04:42.703
+Only if that was a two does it call wake one.
+
+102
+00:04:42.833 --> 00:04:45.703
+But notice what the zero has just thrown away.
+
+103
+00:04:45.873 --> 00:04:49.383
+Once the state is zero, it no longer says whether anyone is
+
+104
+00:04:49.313 --> 00:04:50.343
+still asleep.
+
+105
+00:04:50.833 --> 00:04:52.503
+That leads to a puzzle.
+
+106
+00:04:52.913 --> 00:04:55.863
+A thread wakes up and finds the lock free.
+
+107
+00:04:56.033 --> 00:04:58.343
+Why can't it take it by setting a one,
+
+108
+00:04:58.233 --> 00:05:00.743
+the way the compare-and-exchange at the top does?
+
+109
+00:05:04.626 --> 00:05:07.896
+Because it doesn't know who else is still asleep.
+
+110
+00:05:07.786 --> 00:05:11.696
+If it writes a one, its own unlock will skip the wake-up,
+
+111
+00:05:11.586 --> 00:05:13.696
+and the others sleep forever.
+
+112
+00:05:13.586 --> 00:05:17.216
+So after waiting, it always sets two.
+
+113
+00:05:17.106 --> 00:05:21.176
+That's also why the compare-and-exchange sits outside the loop.
+
+114
+00:05:21.667 --> 00:05:25.577
+So a thread that had to wait wakes someone when it unlocks,
+
+115
+00:05:25.507 --> 00:05:26.737
+needed or not.
+
+116
+00:05:26.867 --> 00:05:30.057
+With four threads fighting over it, there were about two and a
+
+117
+00:05:30.027 --> 00:05:31.897
+half wakes for every wait.
+
+118
+00:05:31.987 --> 00:05:33.017
+That's fine.
+
+119
+00:05:33.187 --> 00:05:36.137
+The case that matters most is no contention,
+
+120
+00:05:36.067 --> 00:05:38.297
+and there, neither function is called.
+
+121
+00:05:38.787 --> 00:05:41.537
+And look at what puts the two threads in order.
+
+122
+00:05:41.667 --> 00:05:46.137
+The unlocking swap is release, the locking swap is acquire,
+
+123
+00:05:46.107 --> 00:05:48.537
+and seeing the zero connects them.
+
+124
+00:05:48.467 --> 00:05:51.177
+The wake and the wait connect nothing.
+
+125
+00:05:51.107 --> 00:05:52.697
+They only save time.
+
+126
+00:05:53.200 --> 00:05:54.550
+Now measure it.
+
+127
+00:05:54.640 --> 00:05:59.030
+The benchmark locks and unlocks five million times on one thread.
+
+128
+00:05:59.360 --> 00:06:03.670
+Black box makes the compiler assume something else might use the mutex,
+
+129
+00:06:03.600 --> 00:06:05.350
+so it can't delete the loop.
+
+130
+00:06:05.520 --> 00:06:08.390
+Two states: about six hundred milliseconds.
+
+131
+00:06:08.640 --> 00:06:10.710
+Three states: about eight.
+
+132
+00:06:10.800 --> 00:06:14.550
+Each needless wake cost about a hundred and twenty nanoseconds.
+
+133
+00:06:14.880 --> 00:06:17.110
+That part depends on the operating system.
+
+134
+00:06:17.440 --> 00:06:20.870
+Some wake functions keep their own records and skip the kernel when
+
+135
+00:06:20.800 --> 00:06:21.830
+nobody's waiting.
+
+136
+00:06:22.160 --> 00:06:25.110
+There, the third state saves much less.
+
+137
+00:06:27.000 --> 00:06:29.870
+Can we do better when threads do compete?
+
+138
+00:06:30.040 --> 00:06:32.990
+Going to sleep and waking up again takes time.
+
+139
+00:06:33.400 --> 00:06:35.550
+If the lock is about to come free,
+
+140
+00:06:35.480 --> 00:06:36.830
+spinning is cheaper.
+
+141
+00:06:37.320 --> 00:06:40.670
+That happens when the thread holding it is running on another core,
+
+142
+00:06:40.560 --> 00:06:43.150
+and holds it only briefly, which is very common.
+
+143
+00:06:43.560 --> 00:06:47.070
+So spin for a short while, and only then sleep.
+
+144
+00:06:47.480 --> 00:06:50.430
+The fast path stays exactly as it was,
+
+145
+00:06:50.360 --> 00:06:52.190
+one compare-and-exchange.
+
+146
+00:06:52.600 --> 00:06:56.270
+If that fails, a separate function, lock contended,
+
+147
+00:06:56.240 --> 00:06:57.230
+takes over.
+
+148
+00:06:57.733 --> 00:07:00.923
+Inside, it spins up to a hundred times,
+
+149
+00:07:00.853 --> 00:07:04.483
+with the spin loop hint, but only while the state is one.
+
+150
+00:07:04.613 --> 00:07:07.723
+If it's two, others have already given up spinning,
+
+151
+00:07:07.693 --> 00:07:09.883
+so this thread probably should too.
+
+152
+00:07:10.053 --> 00:07:13.563
+It spins on a plain load, not compare-and-exchange,
+
+153
+00:07:13.493 --> 00:07:16.963
+which asks for exclusive use of the cache line every time.
+
+154
+00:07:17.173 --> 00:07:20.443
+Then one last try, from zero to one,
+
+155
+00:07:20.333 --> 00:07:23.723
+and if that fails, the same loop of swapping in two and
+
+156
+00:07:23.773 --> 00:07:24.203
+waiting.
+
+157
+00:07:24.533 --> 00:07:26.083
+A hundred is a guess.
+
+158
+00:07:26.133 --> 00:07:29.643
+The standard library's own mutex on Linux still uses it.
+
+159
+00:07:30.133 --> 00:07:31.283
+Does it help?
+
+160
+00:07:31.413 --> 00:07:35.803
+Test it with four threads, each locking five million times:
+
+161
+00:07:35.693 --> 00:07:39.083
+an extreme case, where the lock is held for almost no time
+
+162
+00:07:38.973 --> 00:07:39.883
+at all.
+
+163
+00:07:40.053 --> 00:07:43.963
+The two-state mutex needs between four and five seconds.
+
+164
+00:07:43.933 --> 00:07:47.323
+Three states: about a hundred and forty milliseconds.
+
+165
+00:07:47.213 --> 00:07:50.123
+And with spinning, about a hundred and sixty.
+
+166
+00:07:50.053 --> 00:07:50.883
+Slower.
+
+167
+00:07:51.013 --> 00:07:53.723
+I ran them in twelve alternating pairs,
+
+168
+00:07:53.653 --> 00:07:55.963
+and spinning lost every time.
+
+169
+00:07:56.467 --> 00:07:59.977
+So try other limits: no spinning, ten,
+
+170
+00:07:59.867 --> 00:08:03.017
+a hundred, a thousand, ten thousand.
+
+171
+00:08:03.027 --> 00:08:05.497
+Run after run, the order changes.
+
+172
+00:08:05.587 --> 00:08:08.217
+Not spinning at all usually comes first,
+
+173
+00:08:08.227 --> 00:08:12.617
+and on average, the most spinning burned the most processor time.
+
+174
+00:08:12.507 --> 00:08:15.177
+On another machine, or with another program,
+
+175
+00:08:15.107 --> 00:08:16.697
+spinning can win.
+
+176
+00:08:16.667 --> 00:08:18.937
+Whether it helps depends on the hardware,
+
+177
+00:08:18.827 --> 00:08:21.337
+the operating system and the workload.
+
+178
+00:08:21.267 --> 00:08:23.577
+There's no single right number.
+
+179
+00:08:23.507 --> 00:08:25.657
+Measure it, where it runs.
+
+180
+00:08:27.567 --> 00:08:29.917
+Next, a condition variable.
+
+181
+00:08:30.047 --> 00:08:33.637
+It's used with a mutex, to wait until the protected data is
+
+182
+00:08:33.567 --> 00:08:34.717
+what you need.
+
+183
+00:08:34.847 --> 00:08:39.077
+Its wait method unlocks the mutex, sleeps until it's signalled,
+
+184
+00:08:39.007 --> 00:08:40.877
+and locks the mutex again.
+
+185
+00:08:41.087 --> 00:08:43.957
+Notify one signals one waiting thread.
+
+186
+00:08:44.287 --> 00:08:46.837
+Notify all signals all of them.
+
+187
+00:08:46.927 --> 00:08:48.917
+And it may wake up for no reason.
+
+188
+00:08:49.247 --> 00:08:52.597
+The hard part is not missing a signal that arrives just after
+
+189
+00:08:52.487 --> 00:08:54.997
+you unlock, but before you're asleep.
+
+190
+00:08:56.000 --> 00:08:59.270
+Our wait function avoids that by checking a value.
+
+191
+00:08:59.600 --> 00:09:02.870
+So give the condition variable a value to check:
+
+192
+00:09:02.800 --> 00:09:05.710
+a counter that every notification changes.
+
+193
+00:09:05.840 --> 00:09:08.710
+Notify one adds one to the counter,
+
+194
+00:09:08.640 --> 00:09:10.310
+then wakes one thread.
+
+195
+00:09:10.400 --> 00:09:13.710
+Notify all adds one, then wakes them all.
+
+196
+00:09:13.840 --> 00:09:15.870
+Relaxed ordering, for now.
+
+197
+00:09:15.920 --> 00:09:17.190
+We'll come back to that.
+
+198
+00:09:17.700 --> 00:09:21.930
+Waiting takes the mutex guard, as proof that the mutex is locked,
+
+199
+00:09:21.860 --> 00:09:23.330
+and gives one back.
+
+200
+00:09:23.540 --> 00:09:25.490
+First, read the counter.
+
+201
+00:09:25.620 --> 00:09:29.410
+Then unlock, by dropping the guard, but keep a reference to the
+
+202
+00:09:29.300 --> 00:09:30.290
+mutex.
+
+203
+00:09:30.420 --> 00:09:34.090
+Then wait, but only if the counter still holds the value we
+
+204
+00:09:34.100 --> 00:09:34.890
+read.
+
+205
+00:09:34.820 --> 00:09:38.170
+If any notification came in since, it has changed,
+
+206
+00:09:38.100 --> 00:09:39.770
+and we don't sleep.
+
+207
+00:09:39.780 --> 00:09:43.610
+Afterwards, lock the mutex again, and return the new guard.
+
+208
+00:09:44.100 --> 00:09:45.370
+Is relaxed enough?
+
+209
+00:09:45.860 --> 00:09:49.370
+While we hold the mutex, nobody can change the data,
+
+210
+00:09:49.300 --> 00:09:51.930
+so earlier notifications don't matter.
+
+211
+00:09:52.100 --> 00:09:55.930
+What matters is a thread that locks the mutex after we unlock
+
+212
+00:09:55.860 --> 00:09:58.490
+it, changes the data, and notifies.
+
+213
+00:09:58.900 --> 00:10:01.650
+Our unlock happens before its lock.
+
+214
+00:10:01.780 --> 00:10:04.890
+So our read of the counter, before the unlock,
+
+215
+00:10:04.820 --> 00:10:07.130
+can't see its increment, after the lock.
+
+216
+00:10:07.540 --> 00:10:10.890
+And then wait sees either the old value and sleeps until it's
+
+217
+00:10:10.820 --> 00:10:13.930
+woken, or the new one, and doesn't sleep.
+
+218
+00:10:13.900 --> 00:10:15.130
+Either way works.
+
+219
+00:10:15.633 --> 00:10:17.663
+What if the counter overflows?
+
+220
+00:10:17.793 --> 00:10:22.143
+After about four billion notifications, it's back where it started.
+
+221
+00:10:22.273 --> 00:10:26.423
+So if exactly that many arrive between reading the counter and calling
+
+222
+00:10:26.433 --> 00:10:29.143
+wait, the thread will sleep when it shouldn't.
+
+223
+00:10:29.473 --> 00:10:32.903
+A thread held up for that long means the program is already
+
+224
+00:10:32.833 --> 00:10:34.023
+badly stuck.
+
+225
+00:10:34.113 --> 00:10:37.623
+And where wait accepts a timeout, a few seconds is enough to
+
+226
+00:10:37.553 --> 00:10:39.303
+remove even that risk.
+
+227
+00:10:39.800 --> 00:10:40.910
+Here's the test.
+
+228
+00:10:41.320 --> 00:10:44.510
+One thread waits until the value is at least a hundred.
+
+229
+00:10:44.760 --> 00:10:48.830
+Another sleeps for a second, sets it to a hundred and twenty-three,
+
+230
+00:10:48.760 --> 00:10:49.990
+and notifies.
+
+231
+00:10:50.120 --> 00:10:52.590
+The test counts how often wait returns.
+
+232
+00:10:52.920 --> 00:10:57.150
+Fewer than ten passes, since a few unprompted wake-ups are allowed.
+
+233
+00:10:57.400 --> 00:11:01.150
+A condition variable that never really slept would still give the right
+
+234
+00:11:01.200 --> 00:11:02.750
+answer, by spinning.
+
+235
+00:11:02.920 --> 00:11:07.670
+Here, the test passed every time, and wait returned exactly once.
+
+236
+00:11:07.720 --> 00:11:09.870
+It slept through the whole second.
+
+237
+00:11:11.767 --> 00:11:14.077
+The same trick makes it cheaper.
+
+238
+00:11:14.247 --> 00:11:17.437
+Waiting can't be avoided: if you're calling wait,
+
+239
+00:11:17.367 --> 00:11:18.397
+you need to sleep.
+
+240
+00:11:18.647 --> 00:11:20.797
+But notifying nobody can.
+
+241
+00:11:20.887 --> 00:11:22.877
+Add a count of waiting threads.
+
+242
+00:11:23.207 --> 00:11:25.997
+Wait adds one before it reads the counter,
+
+243
+00:11:25.927 --> 00:11:27.757
+and takes one away when it wakes.
+
+244
+00:11:28.087 --> 00:11:30.717
+Notify does nothing if the count is zero.
+
+245
+00:11:30.887 --> 00:11:33.197
+It's a usize, so it can't overflow.
+
+246
+00:11:33.527 --> 00:11:37.277
+And relaxed is still enough, because the waiter adds one while it
+
+247
+00:11:37.247 --> 00:11:38.957
+still holds the mutex.
+
+248
+00:11:39.467 --> 00:11:42.657
+Another cost is waking more threads than needed,
+
+249
+00:11:42.667 --> 00:11:45.657
+since every woken thread fights for the mutex.
+
+250
+00:11:45.787 --> 00:11:47.017
+Look at this race.
+
+251
+00:11:47.067 --> 00:11:50.177
+A thread in wait has read the counter and unlocked,
+
+252
+00:11:50.067 --> 00:11:51.457
+but it isn't asleep yet.
+
+253
+00:11:51.787 --> 00:11:56.017
+Unlocking lets a notifying thread in, which changes the counter and calls
+
+254
+00:11:55.947 --> 00:11:56.977
+wake one.
+
+255
+00:11:57.067 --> 00:11:59.377
+The first thread now won't go to sleep,
+
+256
+00:11:59.347 --> 00:12:00.777
+because the counter changed.
+
+257
+00:12:00.827 --> 00:12:03.617
+And wake one still wakes another thread.
+
+258
+00:12:03.547 --> 00:12:06.257
+One notification, two threads awake.
+
+259
+00:12:06.767 --> 00:12:10.437
+One fix is to count how many threads are allowed to wake.
+
+260
+00:12:10.607 --> 00:12:12.797
+Notify one adds one.
+
+261
+00:12:12.927 --> 00:12:16.277
+Wait takes one away, and if there's none to take,
+
+262
+00:12:16.207 --> 00:12:17.757
+it goes back to sleep.
+
+263
+00:12:17.967 --> 00:12:20.277
+Now: one thread is waiting.
+
+264
+00:12:20.607 --> 00:12:22.917
+Another calls notify one.
+
+265
+00:12:23.087 --> 00:12:26.357
+Before the first can wake, a third thread calls wait.
+
+266
+00:12:26.767 --> 00:12:27.717
+What happens?
+
+267
+00:12:31.609 --> 00:12:34.839
+The newcomer finds a permission waiting, takes it,
+
+268
+00:12:34.729 --> 00:12:36.612
+and returns at once.
+
+269
+00:12:36.516 --> 00:12:40.919
+The first thread wakes, finds nothing, and goes back to sleep.
+
+270
+00:12:40.809 --> 00:12:44.559
+Make that a habit, and some threads never get through.
+
+271
+00:12:44.489 --> 00:12:48.639
+Whether that matters depends on how the condition variable is used.
+
+272
+00:12:49.133 --> 00:12:51.883
+Notify all has its own problem.
+
+273
+00:12:52.013 --> 00:12:55.523
+Every thread wakes, and every one of them rushes to lock the
+
+274
+00:12:55.533 --> 00:12:56.843
+same mutex.
+
+275
+00:12:56.973 --> 00:12:58.043
+One wins.
+
+276
+00:12:58.093 --> 00:12:59.763
+The rest go back to sleep.
+
+277
+00:13:00.173 --> 00:13:02.563
+That's called the thundering herd.
+
+278
+00:13:02.733 --> 00:13:05.923
+On this laptop, eight threads woken this way:
+
+279
+00:13:05.853 --> 00:13:08.243
+in ninety-one trials out of a hundred,
+
+280
+00:13:08.173 --> 00:13:10.323
+seven of them went straight back to sleep.
+
+281
+00:13:10.733 --> 00:13:14.323
+There's an argument that waking everyone is a mistake to begin with,
+
+282
+00:13:14.253 --> 00:13:16.323
+and not worth optimizing for.
+
+283
+00:13:16.833 --> 00:13:20.903
+To optimize it anyway, some operating systems can requeue.
+
+284
+00:13:21.233 --> 00:13:25.383
+Instead of waking everyone, wake one, and move the rest from waiting
+
+285
+00:13:25.273 --> 00:13:28.263
+on the counter to waiting on the mutex's state,
+
+286
+00:13:28.273 --> 00:13:29.423
+without waking them.
+
+287
+00:13:29.473 --> 00:13:30.983
+They don't even notice.
+
+288
+00:13:31.153 --> 00:13:32.903
+But that has pitfalls.
+
+289
+00:13:33.233 --> 00:13:36.503
+The moved threads must later lock the mutex to the state that
+
+290
+00:13:36.433 --> 00:13:40.423
+says someone is waiting, so the ordinary lock method won't do.
+
+291
+00:13:40.513 --> 00:13:43.543
+And the condition variable has to remember its mutex.
+
+292
+00:13:43.793 --> 00:13:47.863
+That's one reason condition variables usually refuse to be used with two
+
+293
+00:13:47.873 --> 00:13:49.383
+different mutexes.
+
+294
+00:13:51.300 --> 00:13:53.690
+Last, a reader-writer lock.
+
+295
+00:13:54.020 --> 00:13:57.490
+Write-locking works like a mutex: one at a time.
+
+296
+00:13:57.620 --> 00:14:00.650
+Read-locking lets any number of readers share it.
+
+297
+00:14:00.740 --> 00:14:03.530
+It's the same rule as Rust's references:
+
+298
+00:14:03.460 --> 00:14:06.730
+one mutable reference, or any number of shared ones.
+
+299
+00:14:07.140 --> 00:14:09.530
+So the state now counts the readers.
+
+300
+00:14:09.620 --> 00:14:11.210
+Zero means unlocked.
+
+301
+00:14:11.380 --> 00:14:16.010
+And the largest u32, a value no reader count will reach,
+
+302
+00:14:15.940 --> 00:14:17.450
+means write-locked.
+
+303
+00:14:18.467 --> 00:14:21.177
+Since several readers can use the value at once,
+
+304
+00:14:21.347 --> 00:14:24.217
+it must be Sync as well as Send.
+
+305
+00:14:24.187 --> 00:14:27.417
+Leave that out, and you could share something like a cell between
+
+306
+00:14:27.347 --> 00:14:28.257
+threads.
+
+307
+00:14:28.387 --> 00:14:30.817
+With it, the compiler refuses.
+
+308
+00:14:30.947 --> 00:14:32.617
+And there are two kinds of guard.
+
+309
+00:14:32.947 --> 00:14:35.457
+The write guard gives a mutable reference.
+
+310
+00:14:35.507 --> 00:14:38.057
+The read guard gives only a shared one,
+
+311
+00:14:37.987 --> 00:14:41.417
+so it implements Deref, but not DerefMut.
+
+312
+00:14:41.933 --> 00:14:46.643
+To read-lock, use a compare-and-exchange loop to add one to the count,
+
+313
+00:14:46.573 --> 00:14:47.923
+unless it's write-locked.
+
+314
+00:14:48.173 --> 00:14:49.363
+Then, wait.
+
+315
+00:14:49.693 --> 00:14:53.443
+A check panics if the count would reach the write-locked value:
+
+316
+00:14:53.373 --> 00:14:54.403
+too many readers.
+
+317
+00:14:54.813 --> 00:14:58.323
+To write-lock, change zero to the largest value.
+
+318
+00:14:58.413 --> 00:15:00.563
+If the lock is taken, wait.
+
+319
+00:15:00.653 --> 00:15:03.523
+But wait needs the exact value it expects,
+
+320
+00:15:03.413 --> 00:15:05.363
+and the reader count could be anything.
+
+321
+00:15:05.453 --> 00:15:08.883
+So pass it the value that compare-and-exchange just saw.
+
+322
+00:15:09.900 --> 00:15:12.890
+A reader unlocks by taking one away.
+
+323
+00:15:13.020 --> 00:15:16.130
+The last reader out, the one that takes it from one to
+
+324
+00:15:16.060 --> 00:15:18.210
+zero, wakes a writer.
+
+325
+00:15:18.380 --> 00:15:21.170
+Readers never wait on a read-locked lock,
+
+326
+00:15:21.100 --> 00:15:23.330
+so waking one thread is enough.
+
+327
+00:15:23.500 --> 00:15:26.290
+A writer unlocks by storing a zero.
+
+328
+00:15:26.620 --> 00:15:30.290
+It doesn't know who's waiting, more writers or readers,
+
+329
+00:15:30.220 --> 00:15:31.570
+so it wakes them all.
+
+330
+00:15:31.660 --> 00:15:34.770
+And that's a reader-writer lock that works.
+
+331
+00:15:35.267 --> 00:15:37.177
+Now, the fixes.
+
+332
+00:15:37.347 --> 00:15:41.097
+With many readers coming and going, the count keeps changing.
+
+333
+00:15:41.507 --> 00:15:44.857
+A writer sees two, and by the time it calls wait,
+
+334
+00:15:44.787 --> 00:15:45.817
+it's three.
+
+335
+00:15:45.987 --> 00:15:49.497
+Wait returns at once, and the writer goes round again,
+
+336
+00:15:49.427 --> 00:15:51.497
+looping instead of sleeping.
+
+337
+00:15:51.667 --> 00:15:53.977
+So writers get a counter of their own,
+
+338
+00:15:53.907 --> 00:15:56.537
+changed only when a writer should wake:
+
+339
+00:15:56.467 --> 00:15:59.497
+when the last reader leaves, or a writer unlocks.
+
+340
+00:15:59.907 --> 00:16:03.177
+A writer reads it, checks the lock is still held,
+
+341
+00:16:03.107 --> 00:16:04.697
+and then waits on that.
+
+342
+00:16:04.867 --> 00:16:07.417
+On this laptop, the waste was small,
+
+343
+00:16:07.347 --> 00:16:09.657
+because wait itself is quick here.
+
+344
+00:16:10.167 --> 00:16:13.917
+The last reader adds one to that counter with release ordering,
+
+345
+00:16:13.847 --> 00:16:17.517
+just after leaving, and the writer reads it with acquire.
+
+346
+00:16:17.687 --> 00:16:20.077
+So if a writer sees the new count,
+
+347
+00:16:20.007 --> 00:16:23.957
+it also sees the reader gone, and it can't miss the wake-up.
+
+348
+00:16:24.087 --> 00:16:27.517
+A writer unlocking still can't tell who's waiting.
+
+349
+00:16:27.487 --> 00:16:30.370
+So it bumps the counter and wakes one writer,
+
+350
+00:16:30.274 --> 00:16:32.317
+and wakes all the readers too.
+
+351
+00:16:32.833 --> 00:16:37.143
+A common case is many readers and one rare writer,
+
+352
+00:16:37.073 --> 00:16:39.863
+say a thread that refreshes the data now and then.
+
+353
+00:16:40.273 --> 00:16:44.183
+But if readers keep coming, someone always holds a read lock,
+
+354
+00:16:44.073 --> 00:16:45.783
+and the writer never gets in.
+
+355
+00:16:46.193 --> 00:16:48.423
+That's writer starvation.
+
+356
+00:16:48.753 --> 00:16:51.943
+Here, eight threads read over and over,
+
+357
+00:16:51.873 --> 00:16:54.623
+each holding the lock for twenty microseconds.
+
+358
+00:16:54.753 --> 00:16:56.343
+A writer tried to get in.
+
+359
+00:16:56.593 --> 00:16:59.543
+It waited for the whole two seconds of the test,
+
+360
+00:16:59.553 --> 00:17:02.343
+every time, in both versions so far.
+
+361
+00:17:02.833 --> 00:17:06.103
+The fix is to stop new readers as soon as a writer
+
+362
+00:17:06.033 --> 00:17:07.383
+is waiting.
+
+363
+00:17:07.313 --> 00:17:09.503
+That needs one more bit of state.
+
+364
+00:17:09.633 --> 00:17:12.583
+So the state becomes twice the number of readers,
+
+365
+00:17:12.593 --> 00:17:14.943
+plus one if a writer is waiting.
+
+366
+00:17:15.153 --> 00:17:19.943
+Write-locked is still the largest u32, which is an odd number.
+
+367
+00:17:19.913 --> 00:17:23.543
+So readers may join only when the state is even.
+
+368
+00:17:23.473 --> 00:17:25.543
+Suppose the state is seven.
+
+369
+00:17:25.473 --> 00:17:28.823
+How many readers hold the lock, and can another join?
+
+370
+00:17:32.717 --> 00:17:35.267
+Three readers, and no.
+
+371
+00:17:35.317 --> 00:17:38.467
+Seven is three times two, plus one:
+
+372
+00:17:38.357 --> 00:17:39.987
+a writer is waiting.
+
+373
+00:17:40.500 --> 00:17:43.290
+Read-locking now checks for even or odd,
+
+374
+00:17:43.220 --> 00:17:44.250
+and adds two.
+
+375
+00:17:44.660 --> 00:17:46.410
+Write-locking changes more.
+
+376
+00:17:46.740 --> 00:17:48.890
+If the state is zero or one,
+
+377
+00:17:48.860 --> 00:17:49.690
+take the lock.
+
+378
+00:17:49.940 --> 00:17:53.850
+Otherwise, make the state odd, so no new readers get in.
+
+379
+00:17:54.180 --> 00:17:57.130
+Then wait on the writers' counter, as long as the lock is
+
+380
+00:17:57.100 --> 00:17:58.170
+still held.
+
+381
+00:17:58.340 --> 00:18:00.730
+A reader unlocking takes away two.
+
+382
+00:18:00.980 --> 00:18:03.290
+If that takes it from three to one,
+
+383
+00:18:03.180 --> 00:18:05.930
+it was the last reader and a writer is waiting,
+
+384
+00:18:05.860 --> 00:18:06.810
+so wake it.
+
+385
+00:18:06.900 --> 00:18:11.130
+Same test as before: the writer got in after fifteen to forty-four
+
+386
+00:18:11.060 --> 00:18:12.330
+microseconds.
+
+387
+00:18:12.833 --> 00:18:17.303
+Write-unlocking hasn't changed: it still calls wake twice,
+
+388
+00:18:17.233 --> 00:18:18.423
+every time.
+
+389
+00:18:18.593 --> 00:18:21.263
+For a lock that's mostly read, that's fine.
+
+390
+00:18:21.393 --> 00:18:25.143
+A general-purpose one should make writing nearly as cheap as our three-state
+
+391
+00:18:25.073 --> 00:18:27.543
+mutex, and there's room to get there.
+
+392
+00:18:29.433 --> 00:18:30.863
+Look at what we did.
+
+393
+00:18:31.193 --> 00:18:35.463
+Each lock started simple and correct, with the operating system doing the
+
+394
+00:18:35.353 --> 00:18:36.263
+waiting.
+
+395
+00:18:36.393 --> 00:18:39.823
+Then every improvement came from the same idea:
+
+396
+00:18:39.753 --> 00:18:41.903
+keep track of whether someone is waiting.
+
+397
+00:18:42.233 --> 00:18:44.263
+The mutex got a third state.
+
+398
+00:18:44.313 --> 00:18:46.823
+The condition variable counted its waiters.
+
+399
+00:18:46.873 --> 00:18:49.983
+The reader-writer lock gave writers their own counter,
+
+400
+00:18:49.873 --> 00:18:52.183
+and an odd bit to hold readers back.
+
+401
+00:18:52.313 --> 00:18:53.823
+And spinning first?
+
+402
+00:18:53.913 --> 00:18:54.943
+It depends.
+
+403
+00:18:55.033 --> 00:18:57.183
+Measure it, on your own machine.
+
+404
+00:18:57.273 --> 00:19:00.063
+Only wake someone if someone is waiting.
+

@@ -1,0 +1,340 @@
+{
+ "id": "S0706",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "2c4795aca3f75d9c",
+ "duration": 22,
+ "cues": {
+  "last": 0.16,
+  "release": 2.68,
+  "acquire": 6.36,
+  "sees": 10.4,
+  "writer": 14.08
+ },
+ "gaps": [],
+ "text": "The last reader adds one to that counter with release ordering, just after leaving, and the writer reads it with acquire. So if a writer sees the new count, it also sees the reader gone, and it can't miss the wake-up. A writer unlocking still can't tell who's waiting. So it bumps the counter and wakes one writer, and wakes all the readers too.",
+ "script": "The last reader adds one to that counter with release ordering, just after leaving, and the writer reads it with acquire. So if a writer sees the new count, it also sees the reader gone, and it can't miss the wake-up. A writer unlocking still can't tell who's waiting. So it bumps the counter and wakes one writer, and wakes all the readers too.",
+ "words": [
+  {
+   "w": "The",
+   "s": 0,
+   "e": 0.133
+  },
+  {
+   "w": "last",
+   "s": 0.16,
+   "e": 0.44
+  },
+  {
+   "w": "reader",
+   "s": 0.48,
+   "e": 0.773
+  },
+  {
+   "w": "adds",
+   "s": 0.8,
+   "e": 1.14
+  },
+  {
+   "w": "one",
+   "s": 1.2,
+   "e": 1.44
+  },
+  {
+   "w": "to",
+   "s": 1.52,
+   "e": 1.58
+  },
+  {
+   "w": "that",
+   "s": 1.6,
+   "e": 1.8
+  },
+  {
+   "w": "counter",
+   "s": 1.84,
+   "e": 2.24
+  },
+  {
+   "w": "with",
+   "s": 2.32,
+   "e": 2.48
+  },
+  {
+   "w": "release",
+   "s": 2.68,
+   "e": 2.88
+  },
+  {
+   "w": "ordering,",
+   "s": 2.96,
+   "e": 3.6
+  },
+  {
+   "w": "just",
+   "s": 3.68,
+   "e": 3.84
+  },
+  {
+   "w": "after",
+   "s": 3.96,
+   "e": 4.08
+  },
+  {
+   "w": "leaving,",
+   "s": 4.16,
+   "e": 4.96
+  },
+  {
+   "w": "and",
+   "s": 5.04,
+   "e": 5.12
+  },
+  {
+   "w": "the",
+   "s": 5.16,
+   "e": 5.2
+  },
+  {
+   "w": "writer",
+   "s": 5.28,
+   "e": 5.6
+  },
+  {
+   "w": "reads",
+   "s": 5.68,
+   "e": 5.92
+  },
+  {
+   "w": "it",
+   "s": 6,
+   "e": 6.08
+  },
+  {
+   "w": "with",
+   "s": 6.16,
+   "e": 6.24
+  },
+  {
+   "w": "acquire.",
+   "s": 6.36,
+   "e": 7.2
+  },
+  {
+   "w": "So",
+   "s": 7.52,
+   "e": 7.76
+  },
+  {
+   "w": "if",
+   "s": 7.92,
+   "e": 8
+  },
+  {
+   "w": "a",
+   "s": 8.04,
+   "e": 8.08
+  },
+  {
+   "w": "writer",
+   "s": 8.16,
+   "e": 8.48
+  },
+  {
+   "w": "sees",
+   "s": 8.52,
+   "e": 8.72
+  },
+  {
+   "w": "the",
+   "s": 8.8,
+   "e": 8.88
+  },
+  {
+   "w": "new",
+   "s": 8.96,
+   "e": 9.12
+  },
+  {
+   "w": "count,",
+   "s": 9.2,
+   "e": 9.76
+  },
+  {
+   "w": "it",
+   "s": 9.84,
+   "e": 9.92
+  },
+  {
+   "w": "also",
+   "s": 10,
+   "e": 10.32
+  },
+  {
+   "w": "sees",
+   "s": 10.4,
+   "e": 10.64
+  },
+  {
+   "w": "the",
+   "s": 10.72,
+   "e": 10.76
+  },
+  {
+   "w": "reader",
+   "s": 10.8,
+   "e": 11.12
+  },
+  {
+   "w": "gone,",
+   "s": 11.2,
+   "e": 11.84
+  },
+  {
+   "w": "and",
+   "s": 11.88,
+   "e": 11.92
+  },
+  {
+   "w": "it",
+   "s": 12,
+   "e": 12.16
+  },
+  {
+   "w": "can't",
+   "s": 12.24,
+   "e": 12.48
+  },
+  {
+   "w": "miss",
+   "s": 12.6,
+   "e": 12.72
+  },
+  {
+   "w": "the",
+   "s": 12.76,
+   "e": 12.8
+  },
+  {
+   "w": "wake-up.",
+   "s": 12.88,
+   "e": 13.64
+  },
+  {
+   "w": "A",
+   "s": 13.92,
+   "e": 14
+  },
+  {
+   "w": "writer",
+   "s": 14.08,
+   "e": 14.4
+  },
+  {
+   "w": "unlocking",
+   "s": 14.6,
+   "e": 15.04
+  },
+  {
+   "w": "still",
+   "s": 15.2,
+   "e": 15.36
+  },
+  {
+   "w": "can't",
+   "s": 15.44,
+   "e": 15.68
+  },
+  {
+   "w": "tell",
+   "s": 15.84,
+   "e": 16
+  },
+  {
+   "w": "who's",
+   "s": 16.08,
+   "e": 16.32
+  },
+  {
+   "w": "waiting.",
+   "s": 16.52,
+   "e": 17.2
+  },
+  {
+   "w": "So",
+   "s": 17.32,
+   "e": 17.44
+  },
+  {
+   "w": "it",
+   "s": 17.52,
+   "e": 17.68
+  },
+  {
+   "w": "bumps",
+   "s": 17.72,
+   "e": 17.92
+  },
+  {
+   "w": "the",
+   "s": 18,
+   "e": 18.08
+  },
+  {
+   "w": "counter",
+   "s": 18.32,
+   "e": 18.56
+  },
+  {
+   "w": "and",
+   "s": 18.64,
+   "e": 18.72
+  },
+  {
+   "w": "wakes",
+   "s": 18.8,
+   "e": 19.12
+  },
+  {
+   "w": "one",
+   "s": 19.2,
+   "e": 19.28
+  },
+  {
+   "w": "writer,",
+   "s": 19.36,
+   "e": 20.053
+  },
+  {
+   "w": "and",
+   "s": 20.107,
+   "e": 20.16
+  },
+  {
+   "w": "wakes",
+   "s": 20.2,
+   "e": 20.48
+  },
+  {
+   "w": "all",
+   "s": 20.56,
+   "e": 20.72
+  },
+  {
+   "w": "the",
+   "s": 20.8,
+   "e": 20.84
+  },
+  {
+   "w": "readers",
+   "s": 20.88,
+   "e": 21.36
+  },
+  {
+   "w": "too.",
+   "s": 21.52,
+   "e": 22
+  }
+ ]
+}

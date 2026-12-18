@@ -1,0 +1,320 @@
+{
+ "id": "S0701",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "1b6836c4692d0086",
+ "duration": 26,
+ "cues": {
+  "write": 2.72,
+  "read": 6.32,
+  "counts": 16.8,
+  "zero": 18.32,
+  "locked": 25.12
+ },
+ "gaps": [],
+ "text": "Last, a reader-writer lock. Write-locking works like a mutex: one at a time. Read-locking lets any number of readers share it. It's the same rule as Rust's references: one mutable reference, or any number of shared ones. So the state now counts the readers. Zero means unlocked. And the largest u-thirty-two, a value no reader count will reach, means write-locked.",
+ "script": "Last, a reader-writer lock. Write-locking works like a mutex: one at a time. Read-locking lets any number of readers share it. It's the same rule as Rust's references: one mutable reference, or any number of shared ones. So the state now counts the readers. Zero means unlocked. And the largest u-thirty-two, a value no reader count will reach, means write-locked.",
+ "words": [
+  {
+   "w": "Last,",
+   "s": 0,
+   "e": 0.8
+  },
+  {
+   "w": "a",
+   "s": 0.88,
+   "e": 0.96
+  },
+  {
+   "w": "reader-writer",
+   "s": 1.04,
+   "e": 1.76
+  },
+  {
+   "w": "lock.",
+   "s": 1.84,
+   "e": 2.24
+  },
+  {
+   "w": "Write-locking",
+   "s": 2.72,
+   "e": 3.36
+  },
+  {
+   "w": "works",
+   "s": 3.44,
+   "e": 3.68
+  },
+  {
+   "w": "like",
+   "s": 3.76,
+   "e": 3.84
+  },
+  {
+   "w": "a",
+   "s": 3.88,
+   "e": 3.92
+  },
+  {
+   "w": "mutex:",
+   "s": 4,
+   "e": 4.88
+  },
+  {
+   "w": "one",
+   "s": 4.96,
+   "e": 5.04
+  },
+  {
+   "w": "at",
+   "s": 5.12,
+   "e": 5.2
+  },
+  {
+   "w": "a",
+   "s": 5.28,
+   "e": 5.32
+  },
+  {
+   "w": "time.",
+   "s": 5.36,
+   "e": 6.04
+  },
+  {
+   "w": "Read-locking",
+   "s": 6.32,
+   "e": 6.96
+  },
+  {
+   "w": "lets",
+   "s": 7.12,
+   "e": 7.28
+  },
+  {
+   "w": "any",
+   "s": 7.36,
+   "e": 7.52
+  },
+  {
+   "w": "number",
+   "s": 7.6,
+   "e": 7.84
+  },
+  {
+   "w": "of",
+   "s": 7.92,
+   "e": 8
+  },
+  {
+   "w": "readers",
+   "s": 8.12,
+   "e": 8.4
+  },
+  {
+   "w": "share",
+   "s": 8.48,
+   "e": 8.72
+  },
+  {
+   "w": "it.",
+   "s": 8.8,
+   "e": 9.2
+  },
+  {
+   "w": "It's",
+   "s": 9.44,
+   "e": 9.6
+  },
+  {
+   "w": "the",
+   "s": 9.68,
+   "e": 9.76
+  },
+  {
+   "w": "same",
+   "s": 9.88,
+   "e": 10
+  },
+  {
+   "w": "rule",
+   "s": 10.08,
+   "e": 10.32
+  },
+  {
+   "w": "as",
+   "s": 10.4,
+   "e": 10.48
+  },
+  {
+   "w": "Rust's",
+   "s": 10.56,
+   "e": 10.96
+  },
+  {
+   "w": "references:",
+   "s": 11.04,
+   "e": 12.08
+  },
+  {
+   "w": "one",
+   "s": 12.16,
+   "e": 12.32
+  },
+  {
+   "w": "mutable",
+   "s": 12.4,
+   "e": 12.8
+  },
+  {
+   "w": "reference,",
+   "s": 12.88,
+   "e": 13.52
+  },
+  {
+   "w": "or",
+   "s": 13.64,
+   "e": 13.76
+  },
+  {
+   "w": "any",
+   "s": 13.84,
+   "e": 14
+  },
+  {
+   "w": "number",
+   "s": 14.08,
+   "e": 14.32
+  },
+  {
+   "w": "of",
+   "s": 14.4,
+   "e": 14.48
+  },
+  {
+   "w": "shared",
+   "s": 14.56,
+   "e": 14.8
+  },
+  {
+   "w": "ones.",
+   "s": 14.88,
+   "e": 15.28
+  },
+  {
+   "w": "So",
+   "s": 15.84,
+   "e": 15.92
+  },
+  {
+   "w": "the",
+   "s": 16,
+   "e": 16.04
+  },
+  {
+   "w": "state",
+   "s": 16.08,
+   "e": 16.48
+  },
+  {
+   "w": "now",
+   "s": 16.56,
+   "e": 16.72
+  },
+  {
+   "w": "counts",
+   "s": 16.8,
+   "e": 17.12
+  },
+  {
+   "w": "the",
+   "s": 17.2,
+   "e": 17.24
+  },
+  {
+   "w": "readers.",
+   "s": 17.28,
+   "e": 18.08
+  },
+  {
+   "w": "Zero",
+   "s": 18.32,
+   "e": 18.72
+  },
+  {
+   "w": "means",
+   "s": 18.8,
+   "e": 19.04
+  },
+  {
+   "w": "unlocked.",
+   "s": 19.2,
+   "e": 19.76
+  },
+  {
+   "w": "And",
+   "s": 20.08,
+   "e": 20.16
+  },
+  {
+   "w": "the",
+   "s": 20.2,
+   "e": 20.24
+  },
+  {
+   "w": "largest",
+   "s": 20.32,
+   "e": 20.88
+  },
+  {
+   "w": "u-thirty-two,",
+   "s": 21.12,
+   "e": 22.32
+  },
+  {
+   "w": "a",
+   "s": 22.36,
+   "e": 22.4
+  },
+  {
+   "w": "value",
+   "s": 22.6,
+   "e": 22.8
+  },
+  {
+   "w": "no",
+   "s": 22.88,
+   "e": 23.04
+  },
+  {
+   "w": "reader",
+   "s": 23.12,
+   "e": 23.36
+  },
+  {
+   "w": "count",
+   "s": 23.44,
+   "e": 23.68
+  },
+  {
+   "w": "will",
+   "s": 23.76,
+   "e": 23.84
+  },
+  {
+   "w": "reach,",
+   "s": 23.92,
+   "e": 24.56
+  },
+  {
+   "w": "means",
+   "s": 24.64,
+   "e": 24.88
+  },
+  {
+   "w": "write-locked.",
+   "s": 25.12,
+   "e": 26
+  }
+ ]
+}

@@ -1,0 +1,461 @@
+{
+ "id": "S0709",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "151b80497a1ec770",
+ "duration": 31.68,
+ "cues": {
+  "adds": 2.88,
+  "take": 8.36,
+  "odd": 10.36,
+  "wait": 14.08,
+  "three": 21.52,
+  "fifteen": 29.28
+ },
+ "gaps": [],
+ "text": "Read-locking now checks for even or odd, and adds two. Write-locking changes more. If the state is zero or one, take the lock. Otherwise, make the state odd, so no new readers get in. Then wait on the writers' counter, as long as the lock is still held. A reader unlocking takes away two. If that takes it from three to one, it was the last reader and a writer is waiting, so wake it. Same test as before: the writer got in after fifteen to forty-four microseconds.",
+ "script": "Read-locking now checks for even or odd, and adds two. Write-locking changes more. If the state is zero or one, take the lock. Otherwise, make the state odd, so no new readers get in. Then wait on the writers' counter, as long as the lock is still held. A reader unlocking takes away two. If that takes it from three to one, it was the last reader and a writer is waiting, so wake it. Same test as before: the writer got in after fifteen to forty-four microseconds.",
+ "words": [
+  {
+   "w": "Read-locking",
+   "s": 0,
+   "e": 0.587
+  },
+  {
+   "w": "now",
+   "s": 0.64,
+   "e": 0.827
+  },
+  {
+   "w": "checks",
+   "s": 0.88,
+   "e": 1.28
+  },
+  {
+   "w": "for",
+   "s": 1.36,
+   "e": 1.44
+  },
+  {
+   "w": "even",
+   "s": 1.52,
+   "e": 1.84
+  },
+  {
+   "w": "or",
+   "s": 1.92,
+   "e": 2
+  },
+  {
+   "w": "odd,",
+   "s": 2.16,
+   "e": 2.64
+  },
+  {
+   "w": "and",
+   "s": 2.72,
+   "e": 2.8
+  },
+  {
+   "w": "adds",
+   "s": 2.88,
+   "e": 3.12
+  },
+  {
+   "w": "two.",
+   "s": 3.2,
+   "e": 3.6
+  },
+  {
+   "w": "Write-locking",
+   "s": 4.16,
+   "e": 4.8
+  },
+  {
+   "w": "changes",
+   "s": 4.88,
+   "e": 5.28
+  },
+  {
+   "w": "more.",
+   "s": 5.36,
+   "e": 5.76
+  },
+  {
+   "w": "If",
+   "s": 6.24,
+   "e": 6.32
+  },
+  {
+   "w": "the",
+   "s": 6.4,
+   "e": 6.44
+  },
+  {
+   "w": "state",
+   "s": 6.48,
+   "e": 6.8
+  },
+  {
+   "w": "is",
+   "s": 6.88,
+   "e": 6.96
+  },
+  {
+   "w": "zero",
+   "s": 7.04,
+   "e": 7.36
+  },
+  {
+   "w": "or",
+   "s": 7.44,
+   "e": 7.6
+  },
+  {
+   "w": "one,",
+   "s": 7.68,
+   "e": 8.24
+  },
+  {
+   "w": "take",
+   "s": 8.36,
+   "e": 8.48
+  },
+  {
+   "w": "the",
+   "s": 8.52,
+   "e": 8.56
+  },
+  {
+   "w": "lock.",
+   "s": 8.64,
+   "e": 9.04
+  },
+  {
+   "w": "Otherwise,",
+   "s": 9.44,
+   "e": 10.24
+  },
+  {
+   "w": "make",
+   "s": 10.36,
+   "e": 10.48
+  },
+  {
+   "w": "the",
+   "s": 10.52,
+   "e": 10.56
+  },
+  {
+   "w": "state",
+   "s": 10.64,
+   "e": 10.96
+  },
+  {
+   "w": "odd,",
+   "s": 11.04,
+   "e": 11.52
+  },
+  {
+   "w": "so",
+   "s": 11.6,
+   "e": 11.76
+  },
+  {
+   "w": "no",
+   "s": 11.84,
+   "e": 12
+  },
+  {
+   "w": "new",
+   "s": 12.08,
+   "e": 12.24
+  },
+  {
+   "w": "readers",
+   "s": 12.32,
+   "e": 12.64
+  },
+  {
+   "w": "get",
+   "s": 12.72,
+   "e": 12.88
+  },
+  {
+   "w": "in.",
+   "s": 13,
+   "e": 13.2
+  },
+  {
+   "w": "Then",
+   "s": 13.68,
+   "e": 13.92
+  },
+  {
+   "w": "wait",
+   "s": 14.08,
+   "e": 14.24
+  },
+  {
+   "w": "on",
+   "s": 14.32,
+   "e": 14.4
+  },
+  {
+   "w": "the",
+   "s": 14.44,
+   "e": 14.48
+  },
+  {
+   "w": "writers'",
+   "s": 14.56,
+   "e": 14.96
+  },
+  {
+   "w": "counter,",
+   "s": 15.16,
+   "e": 15.52
+  },
+  {
+   "w": "as",
+   "s": 15.6,
+   "e": 15.68
+  },
+  {
+   "w": "long",
+   "s": 15.76,
+   "e": 15.84
+  },
+  {
+   "w": "as",
+   "s": 15.92,
+   "e": 16
+  },
+  {
+   "w": "the",
+   "s": 16.04,
+   "e": 16.08
+  },
+  {
+   "w": "lock",
+   "s": 16.16,
+   "e": 16.32
+  },
+  {
+   "w": "is",
+   "s": 16.4,
+   "e": 16.48
+  },
+  {
+   "w": "still",
+   "s": 16.6,
+   "e": 16.72
+  },
+  {
+   "w": "held.",
+   "s": 16.8,
+   "e": 17.52
+  },
+  {
+   "w": "A",
+   "s": 17.84,
+   "e": 17.92
+  },
+  {
+   "w": "reader",
+   "s": 18.08,
+   "e": 18.24
+  },
+  {
+   "w": "unlocking",
+   "s": 18.32,
+   "e": 18.96
+  },
+  {
+   "w": "takes",
+   "s": 19.08,
+   "e": 19.2
+  },
+  {
+   "w": "away",
+   "s": 19.28,
+   "e": 19.52
+  },
+  {
+   "w": "two.",
+   "s": 19.68,
+   "e": 20.08
+  },
+  {
+   "w": "If",
+   "s": 20.48,
+   "e": 20.64
+  },
+  {
+   "w": "that",
+   "s": 20.72,
+   "e": 20.8
+  },
+  {
+   "w": "takes",
+   "s": 20.88,
+   "e": 21.04
+  },
+  {
+   "w": "it",
+   "s": 21.12,
+   "e": 21.2
+  },
+  {
+   "w": "from",
+   "s": 21.28,
+   "e": 21.36
+  },
+  {
+   "w": "three",
+   "s": 21.52,
+   "e": 21.68
+  },
+  {
+   "w": "to",
+   "s": 21.76,
+   "e": 22
+  },
+  {
+   "w": "one,",
+   "s": 22.16,
+   "e": 22.64
+  },
+  {
+   "w": "it",
+   "s": 22.68,
+   "e": 22.72
+  },
+  {
+   "w": "was",
+   "s": 22.8,
+   "e": 22.88
+  },
+  {
+   "w": "the",
+   "s": 22.96,
+   "e": 23.04
+  },
+  {
+   "w": "last",
+   "s": 23.12,
+   "e": 23.36
+  },
+  {
+   "w": "reader",
+   "s": 23.44,
+   "e": 23.76
+  },
+  {
+   "w": "and",
+   "s": 23.92,
+   "e": 24
+  },
+  {
+   "w": "a",
+   "s": 24.04,
+   "e": 24.08
+  },
+  {
+   "w": "writer",
+   "s": 24.16,
+   "e": 24.48
+  },
+  {
+   "w": "is",
+   "s": 24.56,
+   "e": 24.64
+  },
+  {
+   "w": "waiting,",
+   "s": 24.84,
+   "e": 25.28
+  },
+  {
+   "w": "so",
+   "s": 25.36,
+   "e": 25.44
+  },
+  {
+   "w": "wake",
+   "s": 25.52,
+   "e": 25.68
+  },
+  {
+   "w": "it.",
+   "s": 25.76,
+   "e": 26.16
+  },
+  {
+   "w": "Same",
+   "s": 26.4,
+   "e": 26.64
+  },
+  {
+   "w": "test",
+   "s": 26.72,
+   "e": 26.96
+  },
+  {
+   "w": "as",
+   "s": 27,
+   "e": 27.04
+  },
+  {
+   "w": "before:",
+   "s": 27.12,
+   "e": 28
+  },
+  {
+   "w": "the",
+   "s": 28.04,
+   "e": 28.08
+  },
+  {
+   "w": "writer",
+   "s": 28.16,
+   "e": 28.48
+  },
+  {
+   "w": "got",
+   "s": 28.56,
+   "e": 28.64
+  },
+  {
+   "w": "in",
+   "s": 28.72,
+   "e": 28.88
+  },
+  {
+   "w": "after",
+   "s": 28.96,
+   "e": 29.2
+  },
+  {
+   "w": "fifteen",
+   "s": 29.28,
+   "e": 29.76
+  },
+  {
+   "w": "to",
+   "s": 29.84,
+   "e": 30
+  },
+  {
+   "w": "forty-four",
+   "s": 30.08,
+   "e": 30.48
+  },
+  {
+   "w": "microseconds.",
+   "s": 30.56,
+   "e": 31.68
+  }
+ ]
+}
