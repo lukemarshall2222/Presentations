@@ -1,0 +1,520 @@
+{
+ "id": "S0404",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "738a32caa45cc5a9",
+ "duration": 42.599,
+ "cues": {
+  "prog": 2,
+  "greet": 3.76,
+  "no": 10.64,
+  "q": 12.4,
+  "ans": 17.319,
+  "makes": 22.279,
+  "lazy": 25.559,
+  "warn": 30.039,
+  "until": 37.079,
+  "spawn": 39.639
+ },
+ "gaps": [
+  {
+   "at": 13.322,
+   "d": 3.997
+  }
+ ],
+ "text": "Now a smaller program. It prints before. It calls greet, an async function that prints hello from the future. Then it prints after. There's no await on that call. What comes out? Before, and after. No hello. Calling an async function only makes the future. Futures in Rust are lazy: they do nothing until you await them. The compiler does warn you: futures do nothing unless you await or poll them. It's the same with iterators, which do nothing until you ask for an item. And it's not like a thread, which starts the moment you spawn it.",
+ "script": "Now a smaller program. It prints before. It calls greet, an async function that prints hello from the future. Then it prints after. There's no await on that call. What comes out? Before, and after. No hello. Calling an async function only makes the future. Futures in Rust are lazy: they do nothing until you await them. The compiler does warn you: futures do nothing unless you await or poll them. It's the same with iterators, which do nothing until you ask for an item. And it's not like a thread, which starts the moment you spawn it.",
+ "words": [
+  {
+   "w": "Now",
+   "s": 0,
+   "e": 0.32
+  },
+  {
+   "w": "a",
+   "s": 0.4,
+   "e": 0.48
+  },
+  {
+   "w": "smaller",
+   "s": 0.56,
+   "e": 0.96
+  },
+  {
+   "w": "program.",
+   "s": 1.04,
+   "e": 1.6
+  },
+  {
+   "w": "It",
+   "s": 2,
+   "e": 2.16
+  },
+  {
+   "w": "prints",
+   "s": 2.32,
+   "e": 2.48
+  },
+  {
+   "w": "before.",
+   "s": 2.56,
+   "e": 3.12
+  },
+  {
+   "w": "It",
+   "s": 3.6,
+   "e": 3.68
+  },
+  {
+   "w": "calls",
+   "s": 3.76,
+   "e": 4.08
+  },
+  {
+   "w": "greet,",
+   "s": 4.24,
+   "e": 4.88
+  },
+  {
+   "w": "an",
+   "s": 4.96,
+   "e": 5.04
+  },
+  {
+   "w": "async",
+   "s": 5.12,
+   "e": 5.44
+  },
+  {
+   "w": "function",
+   "s": 5.52,
+   "e": 5.92
+  },
+  {
+   "w": "that",
+   "s": 6,
+   "e": 6.08
+  },
+  {
+   "w": "prints",
+   "s": 6.16,
+   "e": 6.4
+  },
+  {
+   "w": "hello",
+   "s": 6.56,
+   "e": 7.04
+  },
+  {
+   "w": "from",
+   "s": 7.12,
+   "e": 7.2
+  },
+  {
+   "w": "the",
+   "s": 7.28,
+   "e": 7.36
+  },
+  {
+   "w": "future.",
+   "s": 7.44,
+   "e": 7.92
+  },
+  {
+   "w": "Then",
+   "s": 8.48,
+   "e": 8.72
+  },
+  {
+   "w": "it",
+   "s": 8.8,
+   "e": 8.96
+  },
+  {
+   "w": "prints",
+   "s": 9.12,
+   "e": 9.28
+  },
+  {
+   "w": "after.",
+   "s": 9.36,
+   "e": 10.08
+  },
+  {
+   "w": "There's",
+   "s": 10.32,
+   "e": 10.56
+  },
+  {
+   "w": "no",
+   "s": 10.64,
+   "e": 10.72
+  },
+  {
+   "w": "await",
+   "s": 10.92,
+   "e": 11.12
+  },
+  {
+   "w": "on",
+   "s": 11.2,
+   "e": 11.28
+  },
+  {
+   "w": "that",
+   "s": 11.36,
+   "e": 11.44
+  },
+  {
+   "w": "call.",
+   "s": 11.52,
+   "e": 12.12
+  },
+  {
+   "w": "What",
+   "s": 12.4,
+   "e": 12.48
+  },
+  {
+   "w": "comes",
+   "s": 12.56,
+   "e": 12.8
+  },
+  {
+   "w": "out?",
+   "s": 12.92,
+   "e": 13.28
+  },
+  {
+   "w": "Before,",
+   "s": 17.319,
+   "e": 18.119
+  },
+  {
+   "w": "and",
+   "s": 18.199,
+   "e": 18.279
+  },
+  {
+   "w": "after.",
+   "s": 18.439,
+   "e": 19.119
+  },
+  {
+   "w": "No",
+   "s": 19.399,
+   "e": 19.559
+  },
+  {
+   "w": "hello.",
+   "s": 19.639,
+   "e": 20.119
+  },
+  {
+   "w": "Calling",
+   "s": 20.679,
+   "e": 20.999
+  },
+  {
+   "w": "an",
+   "s": 21.079,
+   "e": 21.159
+  },
+  {
+   "w": "async",
+   "s": 21.239,
+   "e": 21.639
+  },
+  {
+   "w": "function",
+   "s": 21.719,
+   "e": 22.199
+  },
+  {
+   "w": "only",
+   "s": 22.279,
+   "e": 22.519
+  },
+  {
+   "w": "makes",
+   "s": 22.679,
+   "e": 22.919
+  },
+  {
+   "w": "the",
+   "s": 22.999,
+   "e": 23.079
+  },
+  {
+   "w": "future.",
+   "s": 23.319,
+   "e": 24.279
+  },
+  {
+   "w": "Futures",
+   "s": 24.319,
+   "e": 24.759
+  },
+  {
+   "w": "in",
+   "s": 24.839,
+   "e": 24.919
+  },
+  {
+   "w": "Rust",
+   "s": 24.959,
+   "e": 25.319
+  },
+  {
+   "w": "are",
+   "s": 25.399,
+   "e": 25.479
+  },
+  {
+   "w": "lazy:",
+   "s": 25.559,
+   "e": 26.399
+  },
+  {
+   "w": "they",
+   "s": 26.439,
+   "e": 26.519
+  },
+  {
+   "w": "do",
+   "s": 26.599,
+   "e": 26.759
+  },
+  {
+   "w": "nothing",
+   "s": 26.999,
+   "e": 27.239
+  },
+  {
+   "w": "until",
+   "s": 27.319,
+   "e": 27.639
+  },
+  {
+   "w": "you",
+   "s": 27.679,
+   "e": 27.719
+  },
+  {
+   "w": "await",
+   "s": 27.799,
+   "e": 28.119
+  },
+  {
+   "w": "them.",
+   "s": 28.199,
+   "e": 29.026
+  },
+  {
+   "w": "The",
+   "s": 29.052,
+   "e": 29.079
+  },
+  {
+   "w": "compiler",
+   "s": 29.159,
+   "e": 29.719
+  },
+  {
+   "w": "does",
+   "s": 29.839,
+   "e": 29.959
+  },
+  {
+   "w": "warn",
+   "s": 30.039,
+   "e": 30.279
+  },
+  {
+   "w": "you:",
+   "s": 30.359,
+   "e": 30.959
+  },
+  {
+   "w": "futures",
+   "s": 30.999,
+   "e": 31.399
+  },
+  {
+   "w": "do",
+   "s": 31.519,
+   "e": 31.639
+  },
+  {
+   "w": "nothing",
+   "s": 31.879,
+   "e": 32.119
+  },
+  {
+   "w": "unless",
+   "s": 32.199,
+   "e": 32.519
+  },
+  {
+   "w": "you",
+   "s": 32.559,
+   "e": 32.599
+  },
+  {
+   "w": "await",
+   "s": 32.679,
+   "e": 33.159
+  },
+  {
+   "w": "or",
+   "s": 33.239,
+   "e": 33.399
+  },
+  {
+   "w": "poll",
+   "s": 33.519,
+   "e": 33.639
+  },
+  {
+   "w": "them.",
+   "s": 33.719,
+   "e": 34.479
+  },
+  {
+   "w": "It's",
+   "s": 34.519,
+   "e": 34.679
+  },
+  {
+   "w": "the",
+   "s": 34.719,
+   "e": 34.759
+  },
+  {
+   "w": "same",
+   "s": 34.839,
+   "e": 34.999
+  },
+  {
+   "w": "with",
+   "s": 35.079,
+   "e": 35.159
+  },
+  {
+   "w": "iterators,",
+   "s": 35.239,
+   "e": 36.119
+  },
+  {
+   "w": "which",
+   "s": 36.199,
+   "e": 36.279
+  },
+  {
+   "w": "do",
+   "s": 36.359,
+   "e": 36.439
+  },
+  {
+   "w": "nothing",
+   "s": 36.519,
+   "e": 36.919
+  },
+  {
+   "w": "until",
+   "s": 37.079,
+   "e": 37.239
+  },
+  {
+   "w": "you",
+   "s": 37.319,
+   "e": 37.399
+  },
+  {
+   "w": "ask",
+   "s": 37.479,
+   "e": 37.719
+  },
+  {
+   "w": "for",
+   "s": 37.759,
+   "e": 37.799
+  },
+  {
+   "w": "an",
+   "s": 37.879,
+   "e": 37.959
+  },
+  {
+   "w": "item.",
+   "s": 38.039,
+   "e": 38.892
+  },
+  {
+   "w": "And",
+   "s": 38.946,
+   "e": 38.999
+  },
+  {
+   "w": "it's",
+   "s": 39.039,
+   "e": 39.159
+  },
+  {
+   "w": "not",
+   "s": 39.239,
+   "e": 39.399
+  },
+  {
+   "w": "like",
+   "s": 39.479,
+   "e": 39.559
+  },
+  {
+   "w": "a",
+   "s": 39.639,
+   "e": 39.719
+  },
+  {
+   "w": "thread,",
+   "s": 40.039,
+   "e": 40.439
+  },
+  {
+   "w": "which",
+   "s": 40.519,
+   "e": 40.599
+  },
+  {
+   "w": "starts",
+   "s": 40.679,
+   "e": 40.999
+  },
+  {
+   "w": "the",
+   "s": 41.079,
+   "e": 41.159
+  },
+  {
+   "w": "moment",
+   "s": 41.319,
+   "e": 41.479
+  },
+  {
+   "w": "you",
+   "s": 41.559,
+   "e": 41.639
+  },
+  {
+   "w": "spawn",
+   "s": 41.719,
+   "e": 41.959
+  },
+  {
+   "w": "it.",
+   "s": 42.039,
+   "e": 42.599
+  }
+ ]
+}

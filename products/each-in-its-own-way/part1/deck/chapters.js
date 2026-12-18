@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"Is Rust object-oriented?","t":32.67},{"name":"Hiding the insides","t":89.1},{"name":"No inheritance","t":213.07},{"name":"Trait objects","t":312.87},{"name":"Filling the list","t":449.63},{"name":"What the call does","t":579.83},{"name":"What you give up","t":663.27},{"name":"Close","t":704.63}];

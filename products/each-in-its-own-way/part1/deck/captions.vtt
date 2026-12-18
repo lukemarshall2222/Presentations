@@ -1,0 +1,1078 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.190
+You're writing a library that draws windows.
+
+2
+00:00:03.320 --> 00:00:05.150
+A window has a button in it,
+
+3
+00:00:05.080 --> 00:00:07.710
+and a text field, and to show the window,
+
+4
+00:00:07.640 --> 00:00:11.150
+you go down the list and tell each one to draw itself.
+
+5
+00:00:11.200 --> 00:00:13.390
+Then you publish the library.
+
+6
+00:00:13.320 --> 00:00:16.430
+A week later, somebody else needs a drop-down box,
+
+7
+00:00:16.360 --> 00:00:17.710
+so they write one.
+
+8
+00:00:17.640 --> 00:00:19.550
+It has to go in your list.
+
+9
+00:00:19.520 --> 00:00:24.190
+Your code, already finished, has to draw something you never knew about.
+
+10
+00:00:24.120 --> 00:00:25.790
+How do you write that list?
+
+11
+00:00:26.300 --> 00:00:29.090
+This is Each in Its Own Way:
+
+12
+00:00:29.020 --> 00:00:32.370
+what Rust does with object-oriented ideas.
+
+13
+00:00:34.267 --> 00:00:37.057
+Is Rust an object-oriented language?
+
+14
+00:00:37.227 --> 00:00:40.977
+People have been arguing about what that phrase means since the nineteen
+
+15
+00:00:40.947 --> 00:00:42.177
+sixties.
+
+16
+00:00:42.147 --> 00:00:44.897
+By some of the definitions the answer is yes,
+
+17
+00:00:44.867 --> 00:00:46.817
+and by others it's no.
+
+18
+00:00:46.987 --> 00:00:49.537
+So let's not argue about the label.
+
+19
+00:00:49.707 --> 00:00:52.577
+Three ideas come up again and again:
+
+20
+00:00:52.747 --> 00:00:55.937
+objects, encapsulation, and inheritance.
+
+21
+00:00:56.107 --> 00:00:58.897
+Take them one at a time, and see what Rust does with
+
+22
+00:00:58.827 --> 00:00:59.617
+each.
+
+23
+00:01:00.100 --> 00:01:05.610
+One well-known definition says: an object packages data together with the procedures
+
+24
+00:01:05.540 --> 00:01:07.450
+that work on that data.
+
+25
+00:01:07.420 --> 00:01:10.010
+Those procedures are its methods.
+
+26
+00:01:09.940 --> 00:01:12.970
+By that definition, Rust has objects.
+
+27
+00:01:12.900 --> 00:01:15.690
+A struct or an enum holds the data.
+
+28
+00:01:15.660 --> 00:01:18.010
+An impl block gives it methods.
+
+29
+00:01:17.940 --> 00:01:22.170
+You write the two separately, and nobody calls a struct an object.
+
+30
+00:01:22.060 --> 00:01:25.210
+But you get the same thing: data that comes with its own
+
+31
+00:01:25.140 --> 00:01:26.490
+operations.
+
+32
+00:01:26.460 --> 00:01:28.810
+So, for the first one, yes.
+
+33
+00:01:30.700 --> 00:01:35.890
+Encapsulation means that code using a value can't reach into its insides.
+
+34
+00:01:35.980 --> 00:01:40.050
+It goes through the public interface: the functions you chose to offer.
+
+35
+00:01:40.460 --> 00:01:41.890
+That does two jobs.
+
+36
+00:01:42.140 --> 00:01:44.770
+The value can keep its own parts in step,
+
+37
+00:01:44.780 --> 00:01:46.530
+because nobody else is moving them.
+
+38
+00:01:46.860 --> 00:01:49.250
+And you can change the insides later,
+
+39
+00:01:49.260 --> 00:01:50.930
+without breaking anyone's code.
+
+40
+00:01:51.340 --> 00:01:55.250
+In Rust, everything is private until you write pub.
+
+41
+00:01:55.733 --> 00:01:57.243
+Here's a small example.
+
+42
+00:01:57.733 --> 00:02:00.523
+AveragedCollection holds a list of numbers,
+
+43
+00:02:00.453 --> 00:02:03.723
+and also their average, so that nobody has to work it out
+
+44
+00:02:03.733 --> 00:02:05.483
+again each time they ask.
+
+45
+00:02:05.653 --> 00:02:07.363
+The struct is public.
+
+46
+00:02:07.413 --> 00:02:09.083
+Its two fields aren't.
+
+47
+00:02:09.333 --> 00:02:13.123
+And there's a good reason: those two fields have to agree.
+
+48
+00:02:13.253 --> 00:02:17.003
+Whenever the list changes, the average has to change with it.
+
+49
+00:02:17.500 --> 00:02:21.250
+So we offer three methods: add, remove,
+
+50
+00:02:21.180 --> 00:02:22.050
+and average.
+
+51
+00:02:22.540 --> 00:02:25.890
+Add pushes a number, then calls update_average.
+
+52
+00:02:26.220 --> 00:02:30.130
+Remove takes the last one off, then calls update_average too.
+
+53
+00:02:30.540 --> 00:02:34.370
+That helper has no pub: it's nobody's business but ours.
+
+54
+00:02:34.460 --> 00:02:36.690
+And average lets you read the number,
+
+55
+00:02:36.700 --> 00:02:37.890
+without letting you set it.
+
+56
+00:02:38.220 --> 00:02:42.210
+Add 10, 20 and 60, and the average is 30.
+
+57
+00:02:42.140 --> 00:02:44.450
+Remove one, and it's 15.
+
+58
+00:02:44.967 --> 00:02:47.157
+Suppose the list had been public.
+
+59
+00:02:47.287 --> 00:02:49.717
+The collection holds a single 10.
+
+60
+00:02:49.847 --> 00:02:53.077
+Some other code pushes 90 straight onto the list.
+
+61
+00:02:53.207 --> 00:02:54.877
+Now ask for the average.
+
+62
+00:02:54.967 --> 00:02:55.997
+What does it say?
+
+63
+00:02:59.883 --> 00:03:01.473
+It says 10.
+
+64
+00:03:01.403 --> 00:03:05.153
+The real average is 50, but nothing told the stored one to
+
+65
+00:03:05.083 --> 00:03:06.233
+change.
+
+66
+00:03:06.123 --> 00:03:09.513
+With the field private, the mistake isn't possible.
+
+67
+00:03:09.403 --> 00:03:12.993
+The compiler answers: field list is private.
+
+68
+00:03:13.500 --> 00:03:14.850
+Here's the second job.
+
+69
+00:03:15.260 --> 00:03:17.410
+Say you'd rather keep a running total,
+
+70
+00:03:17.340 --> 00:03:18.930
+and divide when you're asked.
+
+71
+00:03:19.340 --> 00:03:21.450
+Every line inside changes.
+
+72
+00:03:21.500 --> 00:03:23.570
+The three public signatures don't.
+
+73
+00:03:23.900 --> 00:03:26.850
+So the program that uses it compiles as it is,
+
+74
+00:03:26.740 --> 00:03:28.370
+and prints the same answers.
+
+75
+00:03:28.780 --> 00:03:31.290
+So, for encapsulation, yes.
+
+76
+00:03:31.340 --> 00:03:32.770
+Rust has that too.
+
+77
+00:03:34.667 --> 00:03:38.297
+Inheritance means that one type can be declared as a child of
+
+78
+00:03:38.187 --> 00:03:42.577
+another, and gets the parent's data and the parent's methods without writing
+
+79
+00:03:42.467 --> 00:03:43.497
+them again.
+
+80
+00:03:43.707 --> 00:03:45.137
+Rust doesn't have it.
+
+81
+00:03:45.387 --> 00:03:48.977
+There's no way to write a struct that inherits another struct's fields
+
+82
+00:03:48.867 --> 00:03:52.417
+and methods, short of writing a macro to copy them in.
+
+83
+00:03:52.587 --> 00:03:55.017
+So the third box is a no.
+
+84
+00:03:55.147 --> 00:03:58.177
+But people reach for inheritance for two reasons,
+
+85
+00:03:58.107 --> 00:04:00.177
+and Rust has something for each.
+
+86
+00:04:00.667 --> 00:04:03.457
+The first reason is to write some code once,
+
+87
+00:04:03.347 --> 00:04:05.377
+and have several types use it.
+
+88
+00:04:05.547 --> 00:04:07.377
+A trait can do some of that,
+
+89
+00:04:07.307 --> 00:04:10.497
+with a default method: the trait supplies a body,
+
+90
+00:04:10.427 --> 00:04:12.897
+and every type with the trait gets it for free.
+
+91
+00:04:13.387 --> 00:04:17.217
+Article writes nothing, and can already summarize itself:
+
+92
+00:04:17.147 --> 00:04:18.177
+(Read more...).
+
+93
+00:04:18.347 --> 00:04:22.097
+Post would rather do it differently, so it writes its own version,
+
+94
+00:04:22.027 --> 00:04:23.417
+and that one wins.
+
+95
+00:04:23.547 --> 00:04:26.337
+The limit is that only methods come this way,
+
+96
+00:04:26.267 --> 00:04:27.577
+not fields.
+
+97
+00:04:27.867 --> 00:04:31.537
+The second reason is to use one type in another's place.
+
+98
+00:04:31.627 --> 00:04:35.897
+That's polymorphism: code that works with more than one type.
+
+99
+00:04:36.027 --> 00:04:38.897
+Inheritance is only one way to get it.
+
+100
+00:04:38.827 --> 00:04:43.137
+Rust has generics: write the code once for any type T,
+
+101
+00:04:43.067 --> 00:04:45.777
+and add a bound that says what T can do.
+
+102
+00:04:46.267 --> 00:04:48.977
+Why not just have inheritance as well?
+
+103
+00:04:49.147 --> 00:04:51.937
+Because a child gets everything from its parent,
+
+104
+00:04:51.867 --> 00:04:53.537
+whether or not it makes sense.
+
+105
+00:04:53.867 --> 00:04:56.257
+The design becomes hard to bend.
+
+106
+00:04:56.347 --> 00:04:59.457
+You can find yourself calling a method that means nothing for that
+
+107
+00:04:59.387 --> 00:05:01.577
+child, or that fails.
+
+108
+00:05:01.707 --> 00:05:04.417
+And some languages allow only one parent,
+
+109
+00:05:04.387 --> 00:05:06.217
+which ties you down further.
+
+110
+00:05:06.507 --> 00:05:10.657
+Rust asks for less: not, what are you descended from,
+
+111
+00:05:10.587 --> 00:05:12.577
+but, what can you do?
+
+112
+00:05:14.467 --> 00:05:17.657
+Back to the window, with its list of controls.
+
+113
+00:05:17.827 --> 00:05:20.377
+A vector holds values of one type.
+
+114
+00:05:20.467 --> 00:05:23.257
+If you know every kind of control in advance,
+
+115
+00:05:23.187 --> 00:05:26.777
+that's easy to get round: write an enum with one variant for
+
+116
+00:05:26.707 --> 00:05:28.537
+each, and make a vector of that.
+
+117
+00:05:28.867 --> 00:05:31.777
+For a fixed set, it's a perfectly good answer.
+
+118
+00:05:31.907 --> 00:05:34.457
+But a library's author can't know them all.
+
+119
+00:05:34.787 --> 00:05:36.417
+Someone will want an image.
+
+120
+00:05:36.467 --> 00:05:38.257
+Someone else, a drop-down.
+
+121
+00:05:38.307 --> 00:05:41.737
+And nobody outside can add a variant to your enum.
+
+122
+00:05:42.233 --> 00:05:44.983
+What do we actually know about these controls?
+
+123
+00:05:45.113 --> 00:05:48.783
+Only one thing: each can be told to draw.
+
+124
+00:05:48.953 --> 00:05:52.183
+In a language with classes, you'd write a parent class with a
+
+125
+00:05:52.073 --> 00:05:55.063
+draw method, and everything would descend from it.
+
+126
+00:05:55.193 --> 00:05:57.903
+In Rust, you write that one thing down,
+
+127
+00:05:57.793 --> 00:05:58.623
+as a trait.
+
+128
+00:05:58.953 --> 00:06:01.503
+Draw, with one method, draw.
+
+129
+00:06:01.913 --> 00:06:04.463
+It says nothing about width, or labels,
+
+130
+00:06:04.393 --> 00:06:06.223
+or what drawing means.
+
+131
+00:06:06.733 --> 00:06:08.123
+Now the list.
+
+132
+00:06:08.253 --> 00:06:11.523
+Its elements have the type Box<dyn Draw>.
+
+133
+00:06:11.853 --> 00:06:13.283
+Read it from the right.
+
+134
+00:06:13.453 --> 00:06:15.163
+Draw: the trait.
+
+135
+00:06:15.293 --> 00:06:19.603
+Dyn, short for dynamic: some type that has this trait,
+
+136
+00:06:19.533 --> 00:06:22.363
+and we won't know which one until the program runs.
+
+137
+00:06:22.493 --> 00:06:25.563
+Box: a pointer to a value on the heap.
+
+138
+00:06:25.693 --> 00:06:29.523
+Put together: a pointer to something, of any type at all,
+
+139
+00:06:29.453 --> 00:06:30.723
+that can draw.
+
+140
+00:06:30.653 --> 00:06:32.563
+That's a trait object.
+
+141
+00:06:32.453 --> 00:06:35.363
+And you always need some kind of pointer in front:
+
+142
+00:06:35.293 --> 00:06:37.683
+a box, or an ordinary reference.
+
+143
+00:06:38.200 --> 00:06:40.590
+And here's how the screen draws itself.
+
+144
+00:06:40.920 --> 00:06:44.030
+Go through the components, and call draw on each.
+
+145
+00:06:44.440 --> 00:06:46.350
+Look at what this loop doesn't do.
+
+146
+00:06:46.680 --> 00:06:49.390
+It doesn't ask what kind of component it has.
+
+147
+00:06:49.640 --> 00:06:53.230
+It has no if, no match, no list of known types.
+
+148
+00:06:53.560 --> 00:06:55.950
+All it knows is that there's something there,
+
+149
+00:06:55.840 --> 00:06:57.790
+and that it can be told to draw.
+
+150
+00:06:58.300 --> 00:06:59.890
+Why does it need the box?
+
+151
+00:07:00.140 --> 00:07:02.930
+Because the things behind it aren't the same size.
+
+152
+00:07:03.340 --> 00:07:06.530
+On this machine, a button takes 32 bytes,
+
+153
+00:07:06.420 --> 00:07:08.690
+and a dot, with nothing but a radius,
+
+154
+00:07:08.660 --> 00:07:09.410
+takes 4.
+
+155
+00:07:09.820 --> 00:07:12.610
+A vector lays its elements side by side,
+
+156
+00:07:12.540 --> 00:07:15.090
+so each place must be the same size,
+
+157
+00:07:15.020 --> 00:07:17.530
+and the compiler has to know that size.
+
+158
+00:07:17.660 --> 00:07:20.370
+Leave out the box, and it says just that:
+
+159
+00:07:20.300 --> 00:07:23.250
+the size cannot be known at compilation time.
+
+160
+00:07:23.420 --> 00:07:26.450
+A box is the same size whatever it points to.
+
+161
+00:07:26.540 --> 00:07:29.330
+For a trait object, that's 16 bytes.
+
+162
+00:07:31.233 --> 00:07:34.103
+The library brings a button, with a width,
+
+163
+00:07:33.993 --> 00:07:37.623
+a height and a label, and says how a button draws.
+
+164
+00:07:37.713 --> 00:07:41.303
+And somewhere else, in a program that uses the library,
+
+165
+00:07:41.233 --> 00:07:44.583
+somebody writes a SelectBox, with a list of options,
+
+166
+00:07:44.513 --> 00:07:46.103
+and says how that draws.
+
+167
+00:07:46.593 --> 00:07:49.823
+Same trait, different fields, different code.
+
+168
+00:07:49.953 --> 00:07:51.743
+Neither knows about the other.
+
+169
+00:07:51.873 --> 00:07:54.823
+Each is free to have methods of its own as well:
+
+170
+00:07:54.753 --> 00:07:57.863
+a button can be clicked, and a text field can't.
+
+171
+00:07:58.367 --> 00:08:00.437
+Now the program builds a screen.
+
+172
+00:08:00.767 --> 00:08:04.357
+One SelectBox, one button, each in a box,
+
+173
+00:08:04.287 --> 00:08:05.797
+both in the same vector.
+
+174
+00:08:06.127 --> 00:08:09.797
+Call run, and the SelectBox draws as a SelectBox,
+
+175
+00:08:09.687 --> 00:08:11.557
+and the button draws as a button.
+
+176
+00:08:11.967 --> 00:08:13.877
+Look at the order things happened in.
+
+177
+00:08:14.207 --> 00:08:15.957
+The loop was written first.
+
+178
+00:08:15.967 --> 00:08:18.117
+The library was finished, and published.
+
+179
+00:08:18.447 --> 00:08:21.797
+SelectBox came afterwards, and the old loop drew it on the
+
+180
+00:08:21.807 --> 00:08:22.997
+first try.
+
+181
+00:08:23.500 --> 00:08:26.130
+Couldn't we use a generic screen instead?
+
+182
+00:08:26.220 --> 00:08:29.250
+Screen, for any type T that can draw,
+
+183
+00:08:29.180 --> 00:08:30.650
+with a vector of T.
+
+184
+00:08:30.780 --> 00:08:33.090
+That compiles, and it works.
+
+185
+00:08:32.980 --> 00:08:35.250
+A list of two buttons is fine.
+
+186
+00:08:35.180 --> 00:08:37.730
+But think about what that T can be.
+
+187
+00:08:38.233 --> 00:08:39.743
+So here's the question.
+
+188
+00:08:40.073 --> 00:08:43.663
+With the generic screen, put a SelectBox and a button in
+
+189
+00:08:43.593 --> 00:08:44.623
+the same list.
+
+190
+00:08:44.873 --> 00:08:46.063
+Does it compile?
+
+191
+00:08:49.936 --> 00:08:50.966
+No.
+
+192
+00:08:51.136 --> 00:08:54.486
+Expected SelectBox, found button.
+
+193
+00:08:54.496 --> 00:08:57.286
+T stands for one type at a time.
+
+194
+00:08:57.216 --> 00:09:01.566
+The first element settled it, and every other element has to match.
+
+195
+00:09:01.456 --> 00:09:03.979
+If your list really is all one kind,
+
+196
+00:09:03.883 --> 00:09:07.606
+that's the better choice: the compiler builds a version just for that
+
+197
+00:09:07.536 --> 00:09:08.593
+type.
+
+198
+00:09:08.469 --> 00:09:11.366
+For a mixed list, you need the trait object.
+
+199
+00:09:11.867 --> 00:09:14.817
+Some languages let you call a method on anything,
+
+200
+00:09:14.787 --> 00:09:16.417
+and just hope it's there.
+
+201
+00:09:16.587 --> 00:09:18.537
+This has the same freedom.
+
+202
+00:09:18.667 --> 00:09:21.697
+The loop cares only about what a value can do,
+
+203
+00:09:21.627 --> 00:09:23.137
+not what it is.
+
+204
+00:09:23.307 --> 00:09:25.137
+But the hoping is gone.
+
+205
+00:09:25.227 --> 00:09:27.137
+Try to put a string on the screen,
+
+206
+00:09:27.027 --> 00:09:31.377
+and the program doesn't compile: the trait draw is not implemented for
+
+207
+00:09:31.307 --> 00:09:32.097
+string.
+
+208
+00:09:32.187 --> 00:09:35.537
+Either you passed the wrong thing, or you should teach strings to
+
+209
+00:09:35.467 --> 00:09:36.417
+draw.
+
+210
+00:09:36.347 --> 00:09:39.537
+And you find out before the program ever runs.
+
+211
+00:09:41.433 --> 00:09:44.143
+So how does the loop find the right draw?
+
+212
+00:09:44.473 --> 00:09:46.943
+A trait object is two pointers.
+
+213
+00:09:47.033 --> 00:09:49.583
+One goes to the value: this button,
+
+214
+00:09:49.513 --> 00:09:50.463
+with this label.
+
+215
+00:09:50.793 --> 00:09:53.663
+The other goes to a table that the compiler made for the
+
+216
+00:09:53.593 --> 00:09:56.383
+type: for button, where's its draw?
+
+217
+00:09:56.713 --> 00:10:00.223
+That's why it took 16 bytes, where a box of a plain,
+
+218
+00:10:00.153 --> 00:10:01.743
+known button takes 8.
+
+219
+00:10:01.993 --> 00:10:04.943
+The type has been forgotten, but not the way back to its
+
+220
+00:10:04.873 --> 00:10:05.823
+methods.
+
+221
+00:10:06.333 --> 00:10:09.523
+Compare that with an ordinary generic function.
+
+222
+00:10:09.693 --> 00:10:12.803
+There, the compiler sees which types you use,
+
+223
+00:10:12.733 --> 00:10:14.923
+and writes a separate copy for each.
+
+224
+00:10:15.053 --> 00:10:18.403
+In each copy, it knows exactly which draw is meant.
+
+225
+00:10:18.813 --> 00:10:23.123
+That's static dispatch: the choice is made while compiling.
+
+226
+00:10:23.213 --> 00:10:25.683
+And because it knows, it can go further,
+
+227
+00:10:25.613 --> 00:10:28.483
+and put the method's code right where the call was.
+
+228
+00:10:28.573 --> 00:10:32.883
+That's called inlining, and it opens the way to more optimization.
+
+229
+00:10:33.367 --> 00:10:36.677
+With a trait object, the compiler can't do that.
+
+230
+00:10:36.807 --> 00:10:39.597
+The call in the loop is a single piece of code,
+
+231
+00:10:39.487 --> 00:10:41.517
+and it has to serve every type,
+
+232
+00:10:41.447 --> 00:10:44.077
+including the ones nobody has written yet.
+
+233
+00:10:44.087 --> 00:10:46.957
+So it's compiled to a small detour:
+
+234
+00:10:46.887 --> 00:10:49.837
+follow the pointer to the table, find draw,
+
+235
+00:10:49.807 --> 00:10:50.717
+go there.
+
+236
+00:10:50.887 --> 00:10:55.597
+That's dynamic dispatch: the choice is made while the program runs.
+
+237
+00:10:55.687 --> 00:10:57.757
+It costs a little on each call,
+
+238
+00:10:57.647 --> 00:11:00.317
+and the method usually can't be inlined.
+
+239
+00:11:00.247 --> 00:11:02.957
+What you get for it is the open list.
+
+240
+00:11:04.867 --> 00:11:06.057
+One more question.
+
+241
+00:11:06.547 --> 00:11:09.177
+We make a button, with a public field,
+
+242
+00:11:09.107 --> 00:11:09.737
+label.
+
+243
+00:11:10.067 --> 00:11:12.217
+We put it in a Box<dyn Draw>,
+
+244
+00:11:12.107 --> 00:11:13.577
+and call it component.
+
+245
+00:11:14.067 --> 00:11:16.697
+Can we print component.label?
+
+246
+00:11:20.593 --> 00:11:21.623
+No.
+
+247
+00:11:21.553 --> 00:11:24.343
+No field label on type Box<dyn Draw>.
+
+248
+00:11:25.073 --> 00:11:27.463
+There's a button in there, and we know it,
+
+249
+00:11:27.393 --> 00:11:30.503
+but the type only promises the draw method.
+
+250
+00:11:30.553 --> 00:11:33.063
+Everything else is out of reach.
+
+251
+00:11:32.993 --> 00:11:36.343
+This is where a trait object differs from an object in other
+
+252
+00:11:36.713 --> 00:11:37.423
+languages.
+
+253
+00:11:37.313 --> 00:11:39.583
+You can't add data to it.
+
+254
+00:11:39.473 --> 00:11:44.343
+It exists for one purpose: to let different types share one ability.
+
+255
+00:11:46.233 --> 00:11:49.343
+So you have three ways to keep several kinds of thing.
+
+256
+00:11:49.673 --> 00:11:51.823
+If you know them all, use an enum.
+
+257
+00:11:52.153 --> 00:11:54.623
+If each list holds just one kind,
+
+258
+00:11:54.553 --> 00:11:58.583
+use a generic, and the compiler settles every call in advance.
+
+259
+00:11:58.713 --> 00:12:01.903
+If they're mixed, and other people may add their own,
+
+260
+00:12:01.833 --> 00:12:05.103
+use a trait object, and pay a small lookup for it.
+
+261
+00:12:05.600 --> 00:12:07.590
+Is Rust object-oriented?
+
+262
+00:12:07.920 --> 00:12:09.830
+It has data with methods.
+
+263
+00:12:09.840 --> 00:12:11.710
+It has private insides.
+
+264
+00:12:11.760 --> 00:12:15.830
+It has no inheritance, and in its place it asks a smaller
+
+265
+00:12:15.760 --> 00:12:16.550
+question.
+
+266
+00:12:16.640 --> 00:12:19.830
+Not, what are you, but, what can you do?
+
+267
+00:12:20.320 --> 00:12:23.430
+Name that in a trait, and one line of code can speak
+
+268
+00:12:23.360 --> 00:12:25.750
+to things that haven't been written yet.
+
+269
+00:12:25.680 --> 00:12:27.910
+Each answers in its own way.
+

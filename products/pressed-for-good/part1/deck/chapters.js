@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"Two ways to build","t":31.63},{"name":"Documentation that runs","t":118.7},{"name":"The shape people see","t":283.73},{"name":"Before you can publish","t":373.43},{"name":"Publishing","t":469.5},{"name":"When a release is bad","t":548.33},{"name":"Recap","t":623}];

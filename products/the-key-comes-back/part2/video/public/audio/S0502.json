@@ -1,0 +1,322 @@
+{
+ "id": "S0502",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "3308a307b4167244",
+ "duration": 21.52,
+ "cues": {
+  "send": 0,
+  "hand": 2.64,
+  "almost": 5.44,
+  "rc": 7.76,
+  "raw": 10.4,
+  "stopped": 12.24,
+  "arc": 19.44
+ },
+ "gaps": [],
+ "text": "Send means that a value of this type can be handed over to another thread, for good. Almost every type is Send. R-C isn't, and you've seen why. Raw pointers aren't either. This is what stopped our second try. Spawn only accepts a closure that's Send, and ours had an R-C in it. Change it to Arc, and it passes.",
+ "script": "Send means that a value of this type can be handed over to another thread, for good. Almost every type is Send. R-C isn't, and you've seen why. Raw pointers aren't either. This is what stopped our second try. Spawn only accepts a closure that's Send, and ours had an R-C in it. Change it to Arc, and it passes.",
+ "words": [
+  {
+   "w": "Send",
+   "s": 0,
+   "e": 0.42
+  },
+  {
+   "w": "means",
+   "s": 0.48,
+   "e": 0.912
+  },
+  {
+   "w": "that",
+   "s": 0.96,
+   "e": 1.1
+  },
+  {
+   "w": "a",
+   "s": 1.12,
+   "e": 1.16
+  },
+  {
+   "w": "value",
+   "s": 1.2,
+   "e": 1.536
+  },
+  {
+   "w": "of",
+   "s": 1.6,
+   "e": 1.66
+  },
+  {
+   "w": "this",
+   "s": 1.68,
+   "e": 1.88
+  },
+  {
+   "w": "type",
+   "s": 1.92,
+   "e": 2.24
+  },
+  {
+   "w": "can",
+   "s": 2.32,
+   "e": 2.48
+  },
+  {
+   "w": "be",
+   "s": 2.52,
+   "e": 2.56
+  },
+  {
+   "w": "handed",
+   "s": 2.64,
+   "e": 2.96
+  },
+  {
+   "w": "over",
+   "s": 3.04,
+   "e": 3.2
+  },
+  {
+   "w": "to",
+   "s": 3.28,
+   "e": 3.36
+  },
+  {
+   "w": "another",
+   "s": 3.56,
+   "e": 3.76
+  },
+  {
+   "w": "thread,",
+   "s": 3.84,
+   "e": 4.4
+  },
+  {
+   "w": "for",
+   "s": 4.48,
+   "e": 4.56
+  },
+  {
+   "w": "good.",
+   "s": 4.64,
+   "e": 4.96
+  },
+  {
+   "w": "Almost",
+   "s": 5.44,
+   "e": 5.84
+  },
+  {
+   "w": "every",
+   "s": 5.92,
+   "e": 6.16
+  },
+  {
+   "w": "type",
+   "s": 6.24,
+   "e": 6.48
+  },
+  {
+   "w": "is",
+   "s": 6.56,
+   "e": 6.72
+  },
+  {
+   "w": "Send.",
+   "s": 6.92,
+   "e": 7.2
+  },
+  {
+   "w": "R-C",
+   "s": 7.76,
+   "e": 8.16
+  },
+  {
+   "w": "isn't,",
+   "s": 8.24,
+   "e": 8.88
+  },
+  {
+   "w": "and",
+   "s": 8.96,
+   "e": 9.12
+  },
+  {
+   "w": "you've",
+   "s": 9.16,
+   "e": 9.28
+  },
+  {
+   "w": "seen",
+   "s": 9.36,
+   "e": 9.52
+  },
+  {
+   "w": "why.",
+   "s": 9.6,
+   "e": 9.92
+  },
+  {
+   "w": "Raw",
+   "s": 10.4,
+   "e": 10.64
+  },
+  {
+   "w": "pointers",
+   "s": 10.72,
+   "e": 11.12
+  },
+  {
+   "w": "aren't",
+   "s": 11.2,
+   "e": 11.36
+  },
+  {
+   "w": "either.",
+   "s": 11.56,
+   "e": 12
+  },
+  {
+   "w": "This",
+   "s": 12.24,
+   "e": 12.4
+  },
+  {
+   "w": "is",
+   "s": 12.44,
+   "e": 12.48
+  },
+  {
+   "w": "what",
+   "s": 12.56,
+   "e": 12.72
+  },
+  {
+   "w": "stopped",
+   "s": 12.8,
+   "e": 13.12
+  },
+  {
+   "w": "our",
+   "s": 13.2,
+   "e": 13.28
+  },
+  {
+   "w": "second",
+   "s": 13.36,
+   "e": 13.68
+  },
+  {
+   "w": "try.",
+   "s": 13.76,
+   "e": 14.16
+  },
+  {
+   "w": "Spawn",
+   "s": 14.64,
+   "e": 15.04
+  },
+  {
+   "w": "only",
+   "s": 15.12,
+   "e": 15.36
+  },
+  {
+   "w": "accepts",
+   "s": 15.56,
+   "e": 15.8
+  },
+  {
+   "w": "a",
+   "s": 15.84,
+   "e": 15.88
+  },
+  {
+   "w": "closure",
+   "s": 15.92,
+   "e": 16.32
+  },
+  {
+   "w": "that's",
+   "s": 16.4,
+   "e": 16.56
+  },
+  {
+   "w": "Send,",
+   "s": 16.64,
+   "e": 17.28
+  },
+  {
+   "w": "and",
+   "s": 17.36,
+   "e": 17.44
+  },
+  {
+   "w": "ours",
+   "s": 17.52,
+   "e": 17.84
+  },
+  {
+   "w": "had",
+   "s": 17.92,
+   "e": 18
+  },
+  {
+   "w": "an",
+   "s": 18.08,
+   "e": 18.16
+  },
+  {
+   "w": "R-C",
+   "s": 18.28,
+   "e": 18.64
+  },
+  {
+   "w": "in",
+   "s": 18.68,
+   "e": 18.72
+  },
+  {
+   "w": "it.",
+   "s": 18.8,
+   "e": 18.96
+  },
+  {
+   "w": "Change",
+   "s": 19.44,
+   "e": 19.6
+  },
+  {
+   "w": "it",
+   "s": 19.68,
+   "e": 19.76
+  },
+  {
+   "w": "to",
+   "s": 19.8,
+   "e": 19.84
+  },
+  {
+   "w": "Arc,",
+   "s": 19.92,
+   "e": 20.48
+  },
+  {
+   "w": "and",
+   "s": 20.52,
+   "e": 20.56
+  },
+  {
+   "w": "it",
+   "s": 20.64,
+   "e": 20.68
+  },
+  {
+   "w": "passes.",
+   "s": 20.72,
+   "e": 21.52
+  }
+ ]
+}

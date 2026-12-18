@@ -1,0 +1,423 @@
+{
+ "id": "S0107",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "15c9e037c005c5d8",
+ "duration": 34.198,
+ "cues": {
+  "broken": 0,
+  "pending": 4.48,
+  "never": 8.4,
+  "run": 10.64,
+  "once": 17.398,
+  "wait": 20.038,
+  "nobody": 22.598,
+  "remember": 27.278
+ },
+ "gaps": [
+  {
+   "at": 13.401,
+   "d": 3.997
+  }
+ ],
+ "text": "So here's a broken one. The first time it's asked, it returns Pending. The second time, it would say Ready. But it never does anything with its waker. We run it with block on. What happens? It prints polled, once. And then the program waits for ever. Nobody told the runtime that it was worth coming back, so it doesn't. Remember that if you ever write a future yourself: before you say Pending, make sure that somebody will call.",
+ "script": "So here's a broken one. The first time it's asked, it returns Pending. The second time, it would say Ready. But it never does anything with its waker. We run it with block on. What happens? It prints polled, once. And then the program waits for ever. Nobody told the runtime that it was worth coming back, so it doesn't. Remember that if you ever write a future yourself: before you say Pending, make sure that somebody will call.",
+ "words": [
+  {
+   "w": "So",
+   "s": 0,
+   "e": 0.18
+  },
+  {
+   "w": "here's",
+   "s": 0.24,
+   "e": 0.76
+  },
+  {
+   "w": "a",
+   "s": 0.8,
+   "e": 0.84
+  },
+  {
+   "w": "broken",
+   "s": 0.88,
+   "e": 1.28
+  },
+  {
+   "w": "one.",
+   "s": 1.36,
+   "e": 1.88
+  },
+  {
+   "w": "The",
+   "s": 2.16,
+   "e": 2.24
+  },
+  {
+   "w": "first",
+   "s": 2.32,
+   "e": 2.48
+  },
+  {
+   "w": "time",
+   "s": 2.56,
+   "e": 2.72
+  },
+  {
+   "w": "it's",
+   "s": 2.8,
+   "e": 2.96
+  },
+  {
+   "w": "asked,",
+   "s": 3.04,
+   "e": 3.6
+  },
+  {
+   "w": "it",
+   "s": 3.64,
+   "e": 3.68
+  },
+  {
+   "w": "returns",
+   "s": 3.76,
+   "e": 4.24
+  },
+  {
+   "w": "Pending.",
+   "s": 4.48,
+   "e": 5.2
+  },
+  {
+   "w": "The",
+   "s": 5.44,
+   "e": 5.6
+  },
+  {
+   "w": "second",
+   "s": 5.76,
+   "e": 5.92
+  },
+  {
+   "w": "time,",
+   "s": 6.08,
+   "e": 6.4
+  },
+  {
+   "w": "it",
+   "s": 6.44,
+   "e": 6.48
+  },
+  {
+   "w": "would",
+   "s": 6.56,
+   "e": 6.72
+  },
+  {
+   "w": "say",
+   "s": 6.84,
+   "e": 6.96
+  },
+  {
+   "w": "Ready.",
+   "s": 7.28,
+   "e": 7.88
+  },
+  {
+   "w": "But",
+   "s": 8.16,
+   "e": 8.24
+  },
+  {
+   "w": "it",
+   "s": 8.28,
+   "e": 8.32
+  },
+  {
+   "w": "never",
+   "s": 8.4,
+   "e": 8.64
+  },
+  {
+   "w": "does",
+   "s": 8.76,
+   "e": 8.88
+  },
+  {
+   "w": "anything",
+   "s": 9.08,
+   "e": 9.28
+  },
+  {
+   "w": "with",
+   "s": 9.36,
+   "e": 9.44
+  },
+  {
+   "w": "its",
+   "s": 9.52,
+   "e": 9.6
+  },
+  {
+   "w": "waker.",
+   "s": 9.68,
+   "e": 10.36
+  },
+  {
+   "w": "We",
+   "s": 10.64,
+   "e": 10.8
+  },
+  {
+   "w": "run",
+   "s": 10.88,
+   "e": 10.96
+  },
+  {
+   "w": "it",
+   "s": 11.04,
+   "e": 11.12
+  },
+  {
+   "w": "with",
+   "s": 11.2,
+   "e": 11.28
+  },
+  {
+   "w": "block",
+   "s": 11.36,
+   "e": 11.68
+  },
+  {
+   "w": "on.",
+   "s": 11.76,
+   "e": 12.32
+  },
+  {
+   "w": "What",
+   "s": 12.56,
+   "e": 12.72
+  },
+  {
+   "w": "happens?",
+   "s": 12.8,
+   "e": 13.36
+  },
+  {
+   "w": "It",
+   "s": 17.398,
+   "e": 17.478
+  },
+  {
+   "w": "prints",
+   "s": 17.638,
+   "e": 17.958
+  },
+  {
+   "w": "polled,",
+   "s": 18.198,
+   "e": 19.078
+  },
+  {
+   "w": "once.",
+   "s": 19.158,
+   "e": 19.798
+  },
+  {
+   "w": "And",
+   "s": 20.038,
+   "e": 20.118
+  },
+  {
+   "w": "then",
+   "s": 20.198,
+   "e": 20.278
+  },
+  {
+   "w": "the",
+   "s": 20.358,
+   "e": 20.438
+  },
+  {
+   "w": "program",
+   "s": 20.678,
+   "e": 20.918
+  },
+  {
+   "w": "waits",
+   "s": 20.998,
+   "e": 21.238
+  },
+  {
+   "w": "for",
+   "s": 21.318,
+   "e": 21.478
+  },
+  {
+   "w": "ever.",
+   "s": 21.558,
+   "e": 22.518
+  },
+  {
+   "w": "Nobody",
+   "s": 22.598,
+   "e": 22.918
+  },
+  {
+   "w": "told",
+   "s": 22.998,
+   "e": 23.158
+  },
+  {
+   "w": "the",
+   "s": 23.238,
+   "e": 23.318
+  },
+  {
+   "w": "runtime",
+   "s": 23.598,
+   "e": 23.878
+  },
+  {
+   "w": "that",
+   "s": 23.918,
+   "e": 23.958
+  },
+  {
+   "w": "it",
+   "s": 24.038,
+   "e": 24.078
+  },
+  {
+   "w": "was",
+   "s": 24.118,
+   "e": 24.278
+  },
+  {
+   "w": "worth",
+   "s": 24.398,
+   "e": 24.518
+  },
+  {
+   "w": "coming",
+   "s": 24.598,
+   "e": 24.918
+  },
+  {
+   "w": "back,",
+   "s": 25.078,
+   "e": 25.638
+  },
+  {
+   "w": "so",
+   "s": 25.718,
+   "e": 25.798
+  },
+  {
+   "w": "it",
+   "s": 25.838,
+   "e": 25.878
+  },
+  {
+   "w": "doesn't.",
+   "s": 25.958,
+   "e": 27.078
+  },
+  {
+   "w": "Remember",
+   "s": 27.278,
+   "e": 27.478
+  },
+  {
+   "w": "that",
+   "s": 27.598,
+   "e": 27.718
+  },
+  {
+   "w": "if",
+   "s": 27.798,
+   "e": 27.878
+  },
+  {
+   "w": "you",
+   "s": 27.958,
+   "e": 28.038
+  },
+  {
+   "w": "ever",
+   "s": 28.118,
+   "e": 28.358
+  },
+  {
+   "w": "write",
+   "s": 28.438,
+   "e": 28.518
+  },
+  {
+   "w": "a",
+   "s": 28.598,
+   "e": 28.678
+  },
+  {
+   "w": "future",
+   "s": 28.838,
+   "e": 28.998
+  },
+  {
+   "w": "yourself:",
+   "s": 29.078,
+   "e": 30.118
+  },
+  {
+   "w": "before",
+   "s": 30.198,
+   "e": 30.518
+  },
+  {
+   "w": "you",
+   "s": 30.598,
+   "e": 30.678
+  },
+  {
+   "w": "say",
+   "s": 30.838,
+   "e": 30.998
+  },
+  {
+   "w": "Pending,",
+   "s": 31.078,
+   "e": 31.838
+  },
+  {
+   "w": "make",
+   "s": 31.878,
+   "e": 32.118
+  },
+  {
+   "w": "sure",
+   "s": 32.198,
+   "e": 32.438
+  },
+  {
+   "w": "that",
+   "s": 32.558,
+   "e": 32.678
+  },
+  {
+   "w": "somebody",
+   "s": 32.798,
+   "e": 33.078
+  },
+  {
+   "w": "will",
+   "s": 33.158,
+   "e": 33.318
+  },
+  {
+   "w": "call.",
+   "s": 33.518,
+   "e": 34.198
+  }
+ ]
+}

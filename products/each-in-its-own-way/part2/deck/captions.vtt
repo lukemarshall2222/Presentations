@@ -1,0 +1,1082 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.110
+You're writing a post for a blog.
+
+2
+00:00:02.360 --> 00:00:05.710
+It's half finished, with a joke in it you'll probably take out.
+
+3
+00:00:06.200 --> 00:00:09.550
+The one thing that must never happen is that a reader sees
+
+4
+00:00:09.480 --> 00:00:10.190
+it now.
+
+5
+00:00:10.680 --> 00:00:12.470
+First it has to be reviewed.
+
+6
+00:00:12.520 --> 00:00:14.510
+Then somebody has to approve it.
+
+7
+00:00:14.600 --> 00:00:16.670
+Only then may it show.
+
+8
+00:00:16.920 --> 00:00:20.750
+Every program has things like this, whose behaviour depends on how far
+
+9
+00:00:20.760 --> 00:00:21.870
+along they are.
+
+10
+00:00:22.120 --> 00:00:25.070
+How do you write the code so that the wrong step can't
+
+11
+00:00:24.960 --> 00:00:25.790
+happen?
+
+12
+00:00:26.300 --> 00:00:30.530
+This is Not Until It's Ready: two ways to write a value
+
+13
+00:00:30.460 --> 00:00:32.370
+that changes its behaviour.
+
+14
+00:00:34.267 --> 00:00:35.377
+Here are the rules.
+
+15
+00:00:35.307 --> 00:00:38.257
+A post starts as an empty draft.
+
+16
+00:00:38.347 --> 00:00:41.457
+When the draft is done, you ask for a review.
+
+17
+00:00:41.787 --> 00:00:44.217
+When it's approved, it gets published.
+
+18
+00:00:44.267 --> 00:00:47.137
+And only a published post gives out its text.
+
+19
+00:00:47.387 --> 00:00:49.377
+Anything else does nothing.
+
+20
+00:00:49.467 --> 00:00:52.017
+Approve a draft that nobody has reviewed,
+
+21
+00:00:51.907 --> 00:00:53.857
+and it simply stays a draft.
+
+22
+00:00:54.367 --> 00:00:57.277
+And this is the code we'd like to be able to write.
+
+23
+00:00:57.407 --> 00:00:59.757
+Make a post, and add some text.
+
+24
+00:00:59.807 --> 00:01:01.957
+Its content is an empty string.
+
+25
+00:01:02.287 --> 00:01:04.757
+Request a review: still empty.
+
+26
+00:01:04.847 --> 00:01:06.997
+Approve it, and there's the text.
+
+27
+00:01:07.407 --> 00:01:08.997
+Notice what isn't here.
+
+28
+00:01:09.247 --> 00:01:11.237
+There's nothing called a state.
+
+29
+00:01:11.327 --> 00:01:14.277
+Whoever uses the post just calls its methods,
+
+30
+00:01:14.207 --> 00:01:16.517
+and can't take the steps in the wrong order,
+
+31
+00:01:16.487 --> 00:01:19.317
+because the post looks after its own progress.
+
+32
+00:01:19.833 --> 00:01:23.423
+There's a well-known design for this, called the state pattern.
+
+33
+00:01:23.753 --> 00:01:26.543
+The post holds a second object inside,
+
+34
+00:01:26.513 --> 00:01:29.983
+its state: draft, in review, or published.
+
+35
+00:01:30.313 --> 00:01:33.263
+Each state has its own rules: what to show,
+
+36
+00:01:33.273 --> 00:01:34.543
+and what comes next.
+
+37
+00:01:34.873 --> 00:01:36.463
+The post knows none of them.
+
+38
+00:01:36.713 --> 00:01:38.943
+It just asks whichever state it has.
+
+39
+00:01:39.273 --> 00:01:42.383
+So if the rules change, you change one state,
+
+40
+00:01:42.313 --> 00:01:44.943
+or add one, and leave the post alone,
+
+41
+00:01:44.913 --> 00:01:46.543
+and the code that uses it.
+
+42
+00:01:48.433 --> 00:01:49.703
+Let's build it.
+
+43
+00:01:49.873 --> 00:01:54.143
+State is a trait: what every state must be able to do.
+
+44
+00:01:54.273 --> 00:01:57.143
+Draft is an empty struct with that trait.
+
+45
+00:01:57.233 --> 00:01:59.943
+And the post has two private fields:
+
+46
+00:01:59.913 --> 00:02:03.143
+its text, and its state, a Box<dyn State>.
+
+47
+00:02:03.393 --> 00:02:07.143
+That means a box holding some type that has the State trait,
+
+48
+00:02:07.033 --> 00:02:09.623
+and which one can change while the program runs.
+
+49
+00:02:09.873 --> 00:02:12.103
+The Option around it will make sense in a minute.
+
+50
+00:02:12.513 --> 00:02:16.983
+Post::new always starts with Draft, and since the field is private,
+
+51
+00:02:16.913 --> 00:02:20.023
+there's no way to make a post that starts anywhere else.
+
+52
+00:02:20.533 --> 00:02:22.523
+Adding text is the easy one.
+
+53
+00:02:22.853 --> 00:02:25.923
+add_text pushes the new words onto the content.
+
+54
+00:02:25.973 --> 00:02:27.723
+It doesn't look at the state at all.
+
+55
+00:02:27.973 --> 00:02:30.123
+Remember that; it'll matter.
+
+56
+00:02:30.633 --> 00:02:34.503
+Next, content, which hands the text to a reader.
+
+57
+00:02:34.633 --> 00:02:37.263
+For now, every post is a draft,
+
+58
+00:02:37.153 --> 00:02:39.103
+and a draft shows nothing.
+
+59
+00:02:39.193 --> 00:02:42.383
+So let's write the simplest thing that's right so far:
+
+60
+00:02:42.433 --> 00:02:44.383
+always return an empty string.
+
+61
+00:02:44.553 --> 00:02:45.583
+It's a placeholder.
+
+62
+00:02:45.993 --> 00:02:48.223
+The program's first check passes now.
+
+63
+00:02:48.473 --> 00:02:51.823
+The second one will too, once there's a review to ask for.
+
+64
+00:02:52.153 --> 00:02:55.663
+The third can't, until we come back and change this.
+
+65
+00:02:56.167 --> 00:02:58.957
+Now the first step, request_review.
+
+66
+00:02:59.367 --> 00:03:01.757
+The post takes out its current state,
+
+67
+00:03:01.767 --> 00:03:05.997
+calls that state's own request_review, and puts back whatever comes out.
+
+68
+00:03:06.087 --> 00:03:07.597
+Each state decides.
+
+69
+00:03:08.007 --> 00:03:10.877
+Draft returns a new state, PendingReview.
+
+70
+00:03:11.207 --> 00:03:14.877
+And PendingReview, asked again, returns itself,
+
+71
+00:03:14.847 --> 00:03:16.237
+because it's already waiting.
+
+72
+00:03:16.567 --> 00:03:19.757
+The method on the post is the same in every case.
+
+73
+00:03:20.267 --> 00:03:22.577
+Look at how a state's method is written.
+
+74
+00:03:22.907 --> 00:03:27.457
+Not &self, but self: Box<Self>.
+
+75
+00:03:27.867 --> 00:03:30.577
+It can be called only on a boxed state,
+
+76
+00:03:30.467 --> 00:03:32.657
+and it takes ownership of the box.
+
+77
+00:03:32.827 --> 00:03:35.937
+So the old state goes in, a new one comes out,
+
+78
+00:03:35.827 --> 00:03:38.857
+and the old one can't be used by anybody afterwards.
+
+79
+00:03:38.987 --> 00:03:42.257
+A post can't be a draft and in review at the same
+
+80
+00:03:42.187 --> 00:03:42.977
+time.
+
+81
+00:03:43.467 --> 00:03:45.857
+And this is where the Option comes in.
+
+82
+00:03:46.267 --> 00:03:48.497
+Say the field were a plain box.
+
+83
+00:03:48.587 --> 00:03:51.377
+To hand the state over, we'd have to move it out of
+
+84
+00:03:51.307 --> 00:03:54.577
+the post, and that would leave the field empty for a moment.
+
+85
+00:03:54.987 --> 00:04:00.097
+Rust doesn't allow an empty field: cannot move out of self.state.
+
+86
+00:04:00.267 --> 00:04:03.217
+With an Option, there's an honest way to say:
+
+87
+00:04:03.147 --> 00:04:04.657
+nothing here just now.
+
+88
+00:04:04.827 --> 00:04:08.577
+Take pulls the state out and leaves None behind.
+
+89
+00:04:08.467 --> 00:04:10.817
+A moment later we put the new one in.
+
+90
+00:04:11.300 --> 00:04:13.570
+Approve works the same way.
+
+91
+00:04:13.700 --> 00:04:16.250
+PendingReview answers with Published.
+
+92
+00:04:16.580 --> 00:04:19.290
+Draft and Published answer with themselves.
+
+93
+00:04:19.620 --> 00:04:22.410
+So: make a post, add some text,
+
+94
+00:04:22.300 --> 00:04:25.210
+and call approve straight away, with no review.
+
+95
+00:04:25.700 --> 00:04:28.330
+What does content give you, once it's finished?
+
+96
+00:04:32.224 --> 00:04:34.134
+An empty string.
+
+97
+00:04:34.064 --> 00:04:37.054
+The draft's answer to approve is: no,
+
+98
+00:04:36.944 --> 00:04:38.494
+I'm still a draft.
+
+99
+00:04:38.384 --> 00:04:40.454
+No error, no panic.
+
+100
+00:04:40.464 --> 00:04:43.814
+Nothing happened, which is exactly what we asked for.
+
+101
+00:04:44.300 --> 00:04:46.050
+Now we can finish content.
+
+102
+00:04:46.380 --> 00:04:50.650
+Instead of answering for itself, the post asks its state.
+
+103
+00:04:50.780 --> 00:04:53.890
+It passes itself along, so that the state can get at the
+
+104
+00:04:53.820 --> 00:04:54.450
+text.
+
+105
+00:04:54.860 --> 00:04:58.290
+In the trait, the default answer is an empty string,
+
+106
+00:04:58.220 --> 00:05:02.010
+so Draft and PendingReview don't have to write a thing.
+
+107
+00:05:02.140 --> 00:05:05.770
+Published overrides it, and returns the post's content.
+
+108
+00:05:05.900 --> 00:05:07.410
+That's all three checks.
+
+109
+00:05:07.420 --> 00:05:08.930
+The program runs.
+
+110
+00:05:09.433 --> 00:05:11.583
+That line had two more things in it.
+
+111
+00:05:12.073 --> 00:05:15.103
+as_ref borrows the state without taking it,
+
+112
+00:05:15.073 --> 00:05:17.423
+because we only want to ask it something.
+
+113
+00:05:17.593 --> 00:05:20.223
+Leave it out, and the compiler stops you:
+
+114
+00:05:20.153 --> 00:05:23.743
+you'd be moving the state out of a post you only borrowed.
+
+115
+00:05:23.713 --> 00:05:26.383
+And unwrap would panic on a None.
+
+116
+00:05:26.273 --> 00:05:29.823
+But our own methods always put a state back before they finish,
+
+117
+00:05:29.753 --> 00:05:31.423
+so there always is one.
+
+118
+00:05:31.353 --> 00:05:33.903
+We know that, though the compiler can't.
+
+119
+00:05:34.400 --> 00:05:35.670
+One last detail.
+
+120
+00:05:35.600 --> 00:05:40.790
+The state's content takes two references, itself and the post,
+
+121
+00:05:40.720 --> 00:05:42.310
+and returns a third.
+
+122
+00:05:42.480 --> 00:05:45.310
+Which of the two is the answer borrowed from?
+
+123
+00:05:45.440 --> 00:05:48.910
+If we don't say, the compiler assumes it's the state.
+
+124
+00:05:49.040 --> 00:05:51.590
+But the text belongs to the post.
+
+125
+00:05:51.520 --> 00:05:55.110
+So the 'a says: what comes back lives as long as
+
+126
+00:05:55.040 --> 00:05:56.230
+the post does.
+
+127
+00:05:58.133 --> 00:05:59.083
+What have we got?
+
+128
+00:05:59.413 --> 00:06:02.363
+If you want to know how a published post behaves,
+
+129
+00:06:02.253 --> 00:06:05.403
+there's one place to look: the code for Published.
+
+130
+00:06:05.733 --> 00:06:08.523
+The post's own methods don't know the rules at all.
+
+131
+00:06:08.853 --> 00:06:09.883
+Want a new state?
+
+132
+00:06:10.133 --> 00:06:12.923
+Write one new struct, with its answers.
+
+133
+00:06:13.433 --> 00:06:16.783
+You could use an enum instead, with three variants,
+
+134
+00:06:16.713 --> 00:06:18.543
+and a match in each method.
+
+135
+00:06:18.473 --> 00:06:22.863
+That works too, it's shorter here, and it passes the same checks.
+
+136
+00:06:22.793 --> 00:06:25.423
+The difference is where the rules go.
+
+137
+00:06:25.353 --> 00:06:28.303
+Now each method has a line for each state,
+
+138
+00:06:28.233 --> 00:06:31.743
+so the rules for published are spread over all the methods.
+
+139
+00:06:31.673 --> 00:06:34.223
+Which is nicer is partly taste.
+
+140
+00:06:34.193 --> 00:06:35.103
+Try both.
+
+141
+00:06:35.600 --> 00:06:38.110
+The state pattern has its costs.
+
+142
+00:06:38.240 --> 00:06:41.270
+The first: the states know about each other.
+
+143
+00:06:41.760 --> 00:06:43.990
+Say you want a new one, scheduled,
+
+144
+00:06:44.000 --> 00:06:45.670
+between review and published.
+
+145
+00:06:46.000 --> 00:06:47.350
+Writing it is easy.
+
+146
+00:06:47.680 --> 00:06:51.510
+But PendingReview is the one that says what comes after it,
+
+147
+00:06:51.440 --> 00:06:54.150
+so you have to go in and change that too.
+
+148
+00:06:54.633 --> 00:06:56.863
+The second cost is repetition.
+
+149
+00:06:57.193 --> 00:06:59.983
+Most answers are simply: return myself.
+
+150
+00:07:00.313 --> 00:07:02.783
+Could the trait supply that as a default?
+
+151
+00:07:02.953 --> 00:07:04.703
+No: it doesn't compile.
+
+152
+00:07:05.113 --> 00:07:08.703
+In the trait, nobody knows what type self will turn out to
+
+153
+00:07:08.713 --> 00:07:12.143
+be, or its size, and Rust needs that to turn it into
+
+154
+00:07:12.073 --> 00:07:13.583
+a Box<dyn State>.
+
+155
+00:07:13.753 --> 00:07:18.143
+On the post, too, request_review and approve are the same method
+
+156
+00:07:18.073 --> 00:07:19.503
+with one word changed.
+
+157
+00:07:19.833 --> 00:07:22.623
+With many more like them, you'd have a macro write them for
+
+158
+00:07:22.553 --> 00:07:25.583
+you: a piece of code that writes code.
+
+159
+00:07:26.100 --> 00:07:27.930
+And here's one to think about.
+
+160
+00:07:28.100 --> 00:07:30.890
+The post has been reviewed, and approved.
+
+161
+00:07:30.900 --> 00:07:32.170
+It's published.
+
+162
+00:07:32.340 --> 00:07:37.170
+Now somebody calls add_text again: and then a whole cake.
+
+163
+00:07:37.300 --> 00:07:38.730
+What do readers see?
+
+164
+00:07:42.609 --> 00:07:45.159
+All of it, cake included.
+
+165
+00:07:45.209 --> 00:07:47.479
+Nobody reviewed those words.
+
+166
+00:07:47.449 --> 00:07:51.239
+add_text never asks the state, so it doesn't know that the
+
+167
+00:07:51.209 --> 00:07:53.199
+time for writing is over.
+
+168
+00:07:53.089 --> 00:07:56.399
+To fix it, let the state decide that as well:
+
+169
+00:07:56.289 --> 00:07:59.919
+a draft accepts new text, and the others don't.
+
+170
+00:07:59.809 --> 00:08:01.559
+But you had to notice.
+
+171
+00:08:01.489 --> 00:08:03.719
+Nothing in the program told you.
+
+172
+00:08:05.633 --> 00:08:08.583
+So far, a draft answers the question,
+
+173
+00:08:08.553 --> 00:08:11.143
+what's your content, with an empty string.
+
+174
+00:08:11.553 --> 00:08:12.903
+Let's think again.
+
+175
+00:08:13.073 --> 00:08:15.423
+What if a draft couldn't be asked?
+
+176
+00:08:15.553 --> 00:08:17.463
+Make them two different types.
+
+177
+00:08:17.553 --> 00:08:21.063
+Post is a published post, and it has a content method.
+
+178
+00:08:21.393 --> 00:08:23.383
+DraftPost is a draft.
+
+179
+00:08:23.393 --> 00:08:25.863
+It has add_text, and no content.
+
+180
+00:08:26.113 --> 00:08:27.943
+There's no state field left.
+
+181
+00:08:27.953 --> 00:08:29.623
+The type is the state.
+
+182
+00:08:29.713 --> 00:08:32.423
+And Post::new gives you a DraftPost.
+
+183
+00:08:32.933 --> 00:08:36.323
+Now forget, and ask a draft for its content.
+
+184
+00:08:36.453 --> 00:08:38.603
+It isn't an empty string any more,
+
+185
+00:08:38.493 --> 00:08:40.563
+and it isn't a silent mistake.
+
+186
+00:08:40.693 --> 00:08:46.043
+It's an error: no method named content found for struct DraftPost.
+
+187
+00:08:45.973 --> 00:08:49.563
+The program that shows an unfinished post to the world can't be
+
+188
+00:08:49.573 --> 00:08:50.123
+built.
+
+189
+00:08:50.633 --> 00:08:53.303
+How does a draft become a post?
+
+190
+00:08:53.433 --> 00:08:55.663
+By a method that uses it up.
+
+191
+00:08:55.833 --> 00:09:00.383
+request_review takes the draft by value and returns a third type,
+
+192
+00:09:00.433 --> 00:09:03.423
+PendingReviewPost, with the same text inside.
+
+193
+00:09:03.753 --> 00:09:06.943
+That one has exactly one method, approve,
+
+194
+00:09:06.873 --> 00:09:08.303
+and it returns a Post.
+
+195
+00:09:08.713 --> 00:09:11.663
+So there's a single way to get a published post:
+
+196
+00:09:11.593 --> 00:09:13.023
+from one that was reviewed.
+
+197
+00:09:13.273 --> 00:09:15.823
+And a single way to get one that's in review:
+
+198
+00:09:15.753 --> 00:09:16.703
+from a draft.
+
+199
+00:09:16.953 --> 00:09:19.583
+The workflow is written in the types.
+
+200
+00:09:20.100 --> 00:09:24.010
+Ask for a review, and keep the result in a new variable,
+
+201
+00:09:23.940 --> 00:09:24.650
+review.
+
+202
+00:09:25.060 --> 00:09:26.810
+Then go back to the old one,
+
+203
+00:09:26.860 --> 00:09:29.370
+post, and slip in another sentence.
+
+204
+00:09:29.460 --> 00:09:30.650
+Does it compile?
+
+205
+00:09:34.546 --> 00:09:38.536
+No: borrow of moved value, post.
+
+206
+00:09:38.626 --> 00:09:40.936
+request_review took the draft.
+
+207
+00:09:40.866 --> 00:09:43.616
+There isn't an old draft any more to write in,
+
+208
+00:09:43.506 --> 00:09:46.936
+so nobody can change the text while it's being read.
+
+209
+00:09:46.866 --> 00:09:50.856
+That's ownership, doing a job it wasn't asked to do.
+
+210
+00:09:51.367 --> 00:09:54.357
+The program that uses it has to change a little.
+
+211
+00:09:54.487 --> 00:09:58.077
+Each step returns a new value, so you have to keep it:
+
+212
+00:09:58.007 --> 00:10:01.197
+let post = post.request_review().
+
+213
+00:10:01.607 --> 00:10:04.957
+That's shadowing: a new variable with the same name.
+
+214
+00:10:05.367 --> 00:10:08.717
+Forget the let post, and the next line won't compile,
+
+215
+00:10:08.687 --> 00:10:11.117
+because post is still the name of a draft,
+
+216
+00:10:11.007 --> 00:10:12.877
+and a draft has no approve.
+
+217
+00:10:13.207 --> 00:10:15.837
+The two checks for an empty string are gone as well.
+
+218
+00:10:16.087 --> 00:10:18.477
+You can't write them, and you don't need to.
+
+219
+00:10:18.967 --> 00:10:22.157
+Could you cheat, and write a Post by hand?
+
+220
+00:10:22.087 --> 00:10:22.557
+No.
+
+221
+00:10:22.807 --> 00:10:26.917
+Its content field is private, so only this library can make one.
+
+222
+00:10:27.047 --> 00:10:28.237
+And the cake?
+
+223
+00:10:28.167 --> 00:10:30.797
+A published Post has no add_text,
+
+224
+00:10:30.767 --> 00:10:32.957
+so that hole closed by itself.
+
+225
+00:10:32.887 --> 00:10:34.717
+We didn't write a rule for it.
+
+226
+00:10:34.647 --> 00:10:36.717
+We only didn't write the method.
+
+227
+00:10:38.633 --> 00:10:41.823
+To compare the two, make the same change to both.
+
+228
+00:10:42.233 --> 00:10:45.183
+First: let a reviewer reject a post,
+
+229
+00:10:45.113 --> 00:10:46.623
+and send it back to draft.
+
+230
+00:10:46.953 --> 00:10:50.223
+In the state pattern, that's a new method on the post,
+
+231
+00:10:50.113 --> 00:10:53.103
+a new line in the trait, and an answer from each of
+
+232
+00:10:52.993 --> 00:10:54.063
+the three states.
+
+233
+00:10:54.313 --> 00:10:56.383
+Five places, none of them hard.
+
+234
+00:10:56.793 --> 00:11:00.623
+With types, it's one method, on PendingReviewPost,
+
+235
+00:11:00.513 --> 00:11:02.223
+that returns a DraftPost.
+
+236
+00:11:02.473 --> 00:11:05.503
+And since it's a draft, you can write in it again.
+
+237
+00:11:06.000 --> 00:11:09.590
+Second: ask for two approvals before publishing.
+
+238
+00:11:10.080 --> 00:11:13.190
+In the state pattern, PendingReview keeps a count,
+
+239
+00:11:13.120 --> 00:11:14.950
+and nobody outside can tell.
+
+240
+00:11:15.360 --> 00:11:18.550
+Code that calls approve once still compiles,
+
+241
+00:11:18.480 --> 00:11:20.070
+and quietly shows nothing.
+
+242
+00:11:20.480 --> 00:11:23.670
+With types, you'd add a type, ApprovedOncePost,
+
+243
+00:11:23.600 --> 00:11:25.030
+with its own approve.
+
+244
+00:11:25.360 --> 00:11:29.510
+And now every program that approves only once stops compiling,
+
+245
+00:11:29.520 --> 00:11:31.910
+until somebody adds the second approval.
+
+246
+00:11:32.400 --> 00:11:34.310
+The types have their price too.
+
+247
+00:11:34.720 --> 00:11:38.230
+The steps are no longer hidden: the code outside has to know
+
+248
+00:11:38.160 --> 00:11:41.110
+them, and hold a different type at each one.
+
+249
+00:11:41.040 --> 00:11:44.070
+And three types can't share a plain list.
+
+250
+00:11:44.000 --> 00:11:46.790
+If you have a pile of posts at every stage,
+
+251
+00:11:46.720 --> 00:11:50.710
+read from a database, say, then which stage each is in is
+
+252
+00:11:50.720 --> 00:11:53.670
+something you only learn while the program runs.
+
+253
+00:11:53.600 --> 00:11:56.710
+For that, you want the state inside the value.
+
+254
+00:11:57.200 --> 00:12:01.190
+So, if the stage is only known while the program runs,
+
+255
+00:12:01.120 --> 00:12:04.790
+or callers shouldn't have to care, keep the state inside.
+
+256
+00:12:05.200 --> 00:12:08.630
+If the steps always come in the same order in your code,
+
+257
+00:12:08.560 --> 00:12:11.190
+and a wrong step would be a real mistake,
+
+258
+00:12:11.120 --> 00:12:14.070
+make them types, and let the compiler watch the door.
+
+259
+00:12:14.880 --> 00:12:18.350
+The first is a classic of object-oriented design.
+
+260
+00:12:18.480 --> 00:12:22.950
+The second works because of something those languages mostly don't have:
+
+261
+00:12:22.880 --> 00:12:25.910
+a method that can use up the value it's called on.
+
+262
+00:12:27.800 --> 00:12:31.990
+One post, and one rule: not until it's ready.
+
+263
+00:12:32.200 --> 00:12:35.070
+You can give the post a state that knows the rules,
+
+264
+00:12:35.040 --> 00:12:38.910
+and whatever anyone calls, the wrong step does nothing.
+
+265
+00:12:39.080 --> 00:12:41.790
+Or you can give each stage its own type,
+
+266
+00:12:41.680 --> 00:12:44.150
+and the wrong step isn't there to call.
+
+267
+00:12:44.440 --> 00:12:47.310
+Object-oriented patterns work in Rust.
+
+268
+00:12:47.200 --> 00:12:50.590
+They just aren't always the best that Rust can do.
+
+269
+00:12:50.520 --> 00:12:53.390
+When something in your program must never happen,
+
+270
+00:12:53.400 --> 00:12:56.510
+ask first whether you can make it impossible to write.
+

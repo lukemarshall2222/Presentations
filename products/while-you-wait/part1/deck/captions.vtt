@@ -1,0 +1,890 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.790
+A strong chess player takes on twelve people at once.
+
+2
+00:00:03.880 --> 00:00:06.590
+The player needs five seconds for a move.
+
+3
+00:00:06.680 --> 00:00:09.110
+The others need almost a minute each.
+
+4
+00:00:09.240 --> 00:00:11.150
+Finish the games one at a time,
+
+5
+00:00:11.040 --> 00:00:14.830
+and that's eight hours, most of it spent watching somebody think.
+
+6
+00:00:15.240 --> 00:00:18.350
+So instead they make a move, and walk on to the next
+
+7
+00:00:18.280 --> 00:00:18.990
+board.
+
+8
+00:00:19.080 --> 00:00:20.990
+By the time they're back at the first,
+
+9
+00:00:20.920 --> 00:00:22.110
+the answer is ready.
+
+10
+00:00:22.600 --> 00:00:23.790
+Forty minutes.
+
+11
+00:00:23.880 --> 00:00:25.870
+Same player, same moves.
+
+12
+00:00:26.040 --> 00:00:28.030
+They just didn't stand and wait.
+
+13
+00:00:28.533 --> 00:00:29.883
+While You Wait.
+
+14
+00:00:29.973 --> 00:00:32.683
+An introduction to asynchronous Rust.
+
+15
+00:00:34.600 --> 00:00:37.230
+Programs are slow for two reasons.
+
+16
+00:00:37.400 --> 00:00:39.390
+Say you export a video you've made.
+
+17
+00:00:39.720 --> 00:00:42.430
+The processor works flat out until it's done.
+
+18
+00:00:42.760 --> 00:00:47.470
+That's CPU-bound: a faster processor makes it quicker.
+
+19
+00:00:47.800 --> 00:00:50.030
+Now say you download a video.
+
+20
+00:00:50.040 --> 00:00:52.670
+The processor has almost nothing to do:
+
+21
+00:00:52.600 --> 00:00:55.110
+a moment's work when some data arrives,
+
+22
+00:00:55.080 --> 00:00:57.430
+then nothing, then another moment.
+
+23
+00:00:57.400 --> 00:01:01.870
+That's I/O-bound, limited by how fast data comes in.
+
+24
+00:01:01.800 --> 00:01:05.550
+To a processor, a second is a very long time.
+
+25
+00:01:05.480 --> 00:01:07.550
+It could have done billions of things.
+
+26
+00:01:08.067 --> 00:01:12.217
+Most functions that read from a network or a file are blocking:
+
+27
+00:01:12.147 --> 00:01:14.857
+the call doesn't return until the data's there,
+
+28
+00:01:14.787 --> 00:01:17.577
+and your thread can do nothing else meanwhile.
+
+29
+00:01:17.467 --> 00:01:21.017
+The operating system will run some other program in the gap.
+
+30
+00:01:20.907 --> 00:01:24.137
+But it doesn't know that your own program also had a second
+
+31
+00:01:24.227 --> 00:01:27.257
+download to start, or a button to redraw.
+
+32
+00:01:27.187 --> 00:01:30.137
+You could give each download its own thread.
+
+33
+00:01:30.107 --> 00:01:32.937
+That works, until there are a lot of them.
+
+34
+00:01:32.867 --> 00:01:36.057
+Every thread takes memory and system resources,
+
+35
+00:01:36.027 --> 00:01:37.737
+even one that's only waiting.
+
+36
+00:01:38.233 --> 00:01:41.263
+What you'd like is a call that doesn't block:
+
+37
+00:01:41.193 --> 00:01:44.223
+it says, not ready yet, and lets you get on with something
+
+38
+00:01:44.153 --> 00:01:44.943
+else.
+
+39
+00:01:45.113 --> 00:01:47.143
+That's what async is for.
+
+40
+00:01:47.273 --> 00:01:49.583
+You write your code in the ordinary order,
+
+41
+00:01:49.513 --> 00:01:52.023
+and mark the places where it may have to wait.
+
+42
+00:01:52.153 --> 00:01:56.463
+Something else, called a runtime, decides what runs in the gaps.
+
+43
+00:01:58.367 --> 00:02:01.637
+Two words first, because they're easily mixed up.
+
+44
+00:02:01.807 --> 00:02:05.197
+One person has two jobs, A and B.
+
+45
+00:02:05.327 --> 00:02:07.717
+They do a bit of A, get stuck,
+
+46
+00:02:07.607 --> 00:02:09.837
+do a bit of B, and go back.
+
+47
+00:02:09.967 --> 00:02:12.757
+At any moment they're only doing one thing,
+
+48
+00:02:12.727 --> 00:02:14.837
+but both jobs are under way.
+
+49
+00:02:14.767 --> 00:02:16.357
+That's concurrency.
+
+50
+00:02:16.867 --> 00:02:20.617
+Give B to somebody else, and the two jobs really do move
+
+51
+00:02:20.627 --> 00:02:22.297
+forward at the same moment.
+
+52
+00:02:22.267 --> 00:02:23.777
+That's parallelism.
+
+53
+00:02:23.907 --> 00:02:27.417
+You need two people for it, or two processor cores.
+
+54
+00:02:27.900 --> 00:02:30.370
+Often the jobs aren't really separate.
+
+55
+00:02:30.700 --> 00:02:33.730
+Step A three needs the result of B three.
+
+56
+00:02:34.060 --> 00:02:37.170
+Then A has to stop until B three is done,
+
+57
+00:02:37.180 --> 00:02:38.530
+however many people you've got.
+
+58
+00:02:38.940 --> 00:02:42.330
+That part is serial: one thing after another.
+
+59
+00:02:42.460 --> 00:02:45.330
+It's true for one person's own tasks as well.
+
+60
+00:02:45.833 --> 00:02:49.103
+A processor with one core can do only one thing at a
+
+61
+00:02:49.153 --> 00:02:51.503
+time, and it can still be concurrent,
+
+62
+00:02:51.433 --> 00:02:52.783
+by switching.
+
+63
+00:02:52.753 --> 00:02:55.983
+With several cores it can be parallel as well.
+
+64
+00:02:56.033 --> 00:02:58.143
+Async Rust is concurrent.
+
+65
+00:02:58.113 --> 00:03:02.063
+Whether it's also parallel depends on the machine and the runtime.
+
+66
+00:03:03.967 --> 00:03:07.637
+The main idea is the future: a value that may not be
+
+67
+00:03:07.567 --> 00:03:10.357
+ready now, but will be at some point.
+
+68
+00:03:10.527 --> 00:03:12.957
+Other languages call it a promise.
+
+69
+00:03:13.087 --> 00:03:17.197
+In Rust, anything that implements the trait Future is one.
+
+70
+00:03:17.327 --> 00:03:19.197
+You can ask it whether it's ready.
+
+71
+00:03:19.247 --> 00:03:20.797
+That's called polling.
+
+72
+00:03:20.847 --> 00:03:23.877
+It says either not yet, or here you are.
+
+73
+00:03:24.127 --> 00:03:27.877
+And each future remembers for itself how far it has got.
+
+74
+00:03:28.367 --> 00:03:30.597
+You rarely write one by hand.
+
+75
+00:03:30.687 --> 00:03:34.277
+Put the word async in front of a function or a block,
+
+76
+00:03:34.207 --> 00:03:35.637
+and it becomes a future.
+
+77
+00:03:36.047 --> 00:03:40.437
+Inside, write await after anything you may have to wait for.
+
+78
+00:03:40.607 --> 00:03:44.037
+Each await is a spot where the code can pause and later
+
+79
+00:03:44.047 --> 00:03:44.917
+carry on.
+
+80
+00:03:45.007 --> 00:03:47.157
+Between them, it just runs.
+
+81
+00:03:49.067 --> 00:03:52.817
+So let's build something: a command line tool that takes two web
+
+82
+00:03:52.747 --> 00:03:57.217
+addresses, fetches both pages, and prints the title of whichever comes back
+
+83
+00:03:57.147 --> 00:03:57.777
+first.
+
+84
+00:03:58.187 --> 00:04:01.457
+Rust itself gives us the trait and the two keywords.
+
+85
+00:04:01.707 --> 00:04:07.217
+For the rest we'll use trpl, a small teaching crate that re-exports
+
+86
+00:04:07.147 --> 00:04:11.137
+parts of two widely used ones, futures and Tokio.
+
+87
+00:04:11.633 --> 00:04:12.943
+We start with one page.
+
+88
+00:04:12.793 --> 00:04:15.683
+page_title is an async function.
+
+89
+00:04:15.593 --> 00:04:19.383
+First it sends the request and awaits the response.
+
+90
+00:04:19.473 --> 00:04:21.423
+Then it awaits the text.
+
+91
+00:04:21.553 --> 00:04:22.663
+Why twice?
+
+92
+00:04:22.753 --> 00:04:25.343
+Because the reply doesn't come all at once.
+
+93
+00:04:25.393 --> 00:04:28.823
+The server sends the headers first, and the body may still be
+
+94
+00:04:28.753 --> 00:04:30.903
+on its way, piece by piece.
+
+95
+00:04:31.400 --> 00:04:34.910
+Once the text is here, nothing else needs waiting for.
+
+96
+00:04:35.080 --> 00:04:37.870
+Then we read the text as HTML,
+
+97
+00:04:37.800 --> 00:04:40.990
+pick out the first title element, and take what's inside.
+
+98
+00:04:41.400 --> 00:04:46.510
+There may not be one, so the answer is an Option: Some(title), or None.
+
+99
+00:04:47.000 --> 00:04:48.750
+Now a smaller program.
+
+100
+00:04:49.000 --> 00:04:50.270
+It prints before.
+
+101
+00:04:50.600 --> 00:04:55.070
+It calls greet, an async function that prints hello from the future.
+
+102
+00:04:55.480 --> 00:04:57.230
+Then it prints after.
+
+103
+00:04:57.320 --> 00:04:59.270
+There's no await on that call.
+
+104
+00:04:59.400 --> 00:05:00.430
+What comes out?
+
+105
+00:05:04.319 --> 00:05:06.269
+Before, and after.
+
+106
+00:05:06.399 --> 00:05:07.269
+No hello.
+
+107
+00:05:07.679 --> 00:05:11.429
+Calling an async function only makes the future.
+
+108
+00:05:11.319 --> 00:05:16.176
+Futures in Rust are lazy: they do nothing until you await them.
+
+109
+00:05:16.052 --> 00:05:20.549
+The compiler does warn you: futures do nothing unless you await or
+
+110
+00:05:20.519 --> 00:05:21.629
+poll them.
+
+111
+00:05:21.519 --> 00:05:24.949
+It's the same with iterators, which do nothing until you ask for
+
+112
+00:05:24.879 --> 00:05:26.042
+an item.
+
+113
+00:05:25.946 --> 00:05:29.109
+And it's not like a thread, which starts the moment you spawn
+
+114
+00:05:29.039 --> 00:05:29.749
+it.
+
+115
+00:05:30.233 --> 00:05:34.623
+Rust puts await after the expression, where most languages put it in
+
+116
+00:05:34.553 --> 00:05:35.103
+front.
+
+117
+00:05:35.513 --> 00:05:37.263
+That looks odd for a day or so.
+
+118
+00:05:37.593 --> 00:05:40.503
+Then you see why: you can keep going.
+
+119
+00:05:40.633 --> 00:05:44.383
+Get, await, text, await, in one line,
+
+120
+00:05:44.313 --> 00:05:45.823
+read from left to right.
+
+121
+00:05:46.333 --> 00:05:49.563
+What does async on a function really mean?
+
+122
+00:05:49.693 --> 00:05:53.923
+The compiler turns it into an ordinary function that returns at once.
+
+123
+00:05:54.093 --> 00:05:57.683
+What it returns is a future, whose output is the type you
+
+124
+00:05:57.613 --> 00:05:58.163
+wrote.
+
+125
+00:05:58.493 --> 00:06:01.203
+And the whole body moves into an async block,
+
+126
+00:06:01.133 --> 00:06:02.723
+which becomes that future.
+
+127
+00:06:03.133 --> 00:06:06.723
+It's async move, so the block takes its parameters,
+
+128
+00:06:06.693 --> 00:06:08.803
+here the address, along with it.
+
+129
+00:06:10.700 --> 00:06:12.610
+So let's call it from main.
+
+130
+00:06:12.940 --> 00:06:17.090
+We need to await the result, and await is only allowed inside
+
+131
+00:06:17.020 --> 00:06:18.370
+something async.
+
+132
+00:06:18.460 --> 00:06:20.570
+So put async on main?
+
+133
+00:06:20.620 --> 00:06:25.010
+The compiler says no: main function is not allowed to be async.
+
+134
+00:06:25.260 --> 00:06:26.890
+Think about what it would mean.
+
+135
+00:06:26.940 --> 00:06:29.530
+An async main would return a future.
+
+136
+00:06:29.580 --> 00:06:30.930
+Who'd be left to poll it?
+
+137
+00:06:31.180 --> 00:06:33.250
+Main is where the program starts.
+
+138
+00:06:33.260 --> 00:06:34.850
+There's nobody outside.
+
+139
+00:06:35.367 --> 00:06:39.637
+What's missing is a runtime: a crate that runs futures.
+
+140
+00:06:39.767 --> 00:06:42.917
+The part of it that does the running is called the executor.
+
+141
+00:06:43.047 --> 00:06:44.717
+Many languages build one in.
+
+142
+00:06:44.967 --> 00:06:47.637
+Rust doesn't, and that's on purpose.
+
+143
+00:06:47.767 --> 00:06:51.437
+A web server with many cores and plenty of memory needs something
+
+144
+00:06:51.447 --> 00:06:54.637
+very different from a microcontroller with one core,
+
+145
+00:06:54.607 --> 00:06:56.837
+very little memory, and no heap.
+
+146
+00:06:56.967 --> 00:06:58.197
+So you choose.
+
+147
+00:06:58.327 --> 00:07:03.437
+Tokio is the most widely used, and it's the one under trpl.
+
+148
+00:07:03.933 --> 00:07:08.123
+The bridge between the two worlds is a function called block_on.
+
+149
+00:07:08.253 --> 00:07:09.763
+You hand it a future.
+
+150
+00:07:09.853 --> 00:07:13.123
+It sets up a runtime, runs that future to the end,
+
+151
+00:07:13.053 --> 00:07:14.643
+and gives you its value.
+
+152
+00:07:14.813 --> 00:07:19.043
+While it runs, main blocks: this is the one place where you
+
+153
+00:07:19.013 --> 00:07:20.403
+choose to wait.
+
+154
+00:07:20.453 --> 00:07:22.883
+Inside the block, nothing has to.
+
+155
+00:07:22.813 --> 00:07:25.203
+Usually you pass it an async block,
+
+156
+00:07:25.133 --> 00:07:27.523
+with everything you want to await in there.
+
+157
+00:07:28.033 --> 00:07:31.703
+When a future pauses, it has to remember where it was.
+
+158
+00:07:32.193 --> 00:07:35.303
+You can picture the compiler writing an enum for you,
+
+159
+00:07:35.233 --> 00:07:37.783
+with one variant for each place it can stop.
+
+160
+00:07:38.193 --> 00:07:40.743
+Not started: it holds the address.
+
+161
+00:07:41.153 --> 00:07:43.783
+Waiting for the response: still the address.
+
+162
+00:07:44.193 --> 00:07:47.623
+Waiting for the text: now it holds the response.
+
+163
+00:07:48.033 --> 00:07:51.463
+That's a state machine, and you'd hate to write it by hand.
+
+164
+00:07:51.793 --> 00:07:56.183
+The compiler writes it, and checks the borrowing rules across every pause.
+
+165
+00:07:56.700 --> 00:07:59.490
+You will see programs with an async main.
+
+166
+00:07:59.580 --> 00:08:01.570
+They have an extra line above it,
+
+167
+00:08:01.500 --> 00:08:03.370
+a macro from the runtime.
+
+168
+00:08:03.500 --> 00:08:06.770
+It rewrites your function into just what we've got here:
+
+169
+00:08:06.700 --> 00:08:10.930
+an ordinary main that builds a runtime and blocks on one future.
+
+170
+00:08:12.833 --> 00:08:14.983
+One slow page takes a second.
+
+171
+00:08:15.313 --> 00:08:17.703
+Fetch two, with an await on each,
+
+172
+00:08:17.593 --> 00:08:19.143
+and it takes two seconds.
+
+173
+00:08:19.473 --> 00:08:21.303
+Async alone didn't help.
+
+174
+00:08:21.713 --> 00:08:25.143
+So try this: make both futures first,
+
+175
+00:08:25.073 --> 00:08:28.263
+save them in variables, and only then await them.
+
+176
+00:08:28.673 --> 00:08:30.183
+How long does it take now?
+
+177
+00:08:34.071 --> 00:08:35.981
+Still two seconds.
+
+178
+00:08:36.031 --> 00:08:38.541
+Remember that futures are lazy.
+
+179
+00:08:38.471 --> 00:08:41.074
+Making the second one didn't start it.
+
+180
+00:08:40.978 --> 00:08:43.821
+It only began when the first had finished.
+
+181
+00:08:44.333 --> 00:08:47.443
+To wait for both at once, you have to hand both to
+
+182
+00:08:47.373 --> 00:08:49.603
+something that will ask them in turn.
+
+183
+00:08:49.773 --> 00:08:52.603
+trpl::join does that.
+
+184
+00:08:52.733 --> 00:08:55.523
+It takes two futures and gives you one,
+
+185
+00:08:55.453 --> 00:08:57.123
+which is ready when both are.
+
+186
+00:08:57.453 --> 00:08:58.483
+One second.
+
+187
+00:08:58.967 --> 00:09:01.277
+Our tool only needs the faster one.
+
+188
+00:09:01.527 --> 00:09:02.477
+That's select.
+
+189
+00:09:02.807 --> 00:09:06.717
+It also takes two futures, and finishes as soon as either does.
+
+190
+00:09:07.127 --> 00:09:08.157
+Which one was it?
+
+191
+00:09:08.567 --> 00:09:12.077
+Neither of them failed, so a Result would be the wrong answer.
+
+192
+00:09:12.487 --> 00:09:16.597
+It returns an Either, with two variants, Left and Right.
+
+193
+00:09:16.727 --> 00:09:20.717
+Left if the first argument finished, Right if it was the second.
+
+194
+00:09:21.233 --> 00:09:24.823
+page_title now returns the address along with the title,
+
+195
+00:09:24.753 --> 00:09:26.263
+so we can say who won.
+
+196
+00:09:26.593 --> 00:09:27.503
+Here it is.
+
+197
+00:09:27.633 --> 00:09:30.823
+The openings page takes three tenths of a second,
+
+198
+00:09:30.713 --> 00:09:33.143
+the endgames page a full second.
+
+199
+00:09:33.233 --> 00:09:35.063
+Openings returned first.
+
+200
+00:09:35.153 --> 00:09:38.583
+Swap the two addresses, and the same page still wins.
+
+201
+00:09:38.673 --> 00:09:41.863
+On the real web, the winner may change from run to run.
+
+202
+00:09:42.113 --> 00:09:45.143
+And a page with no title gets its own message.
+
+203
+00:09:45.633 --> 00:09:47.103
+One last question.
+
+204
+00:09:47.233 --> 00:09:50.743
+Quick takes a tenth of a second and wins the race.
+
+205
+00:09:50.913 --> 00:09:54.103
+Slow would take half a second, and then print,
+
+206
+00:09:54.033 --> 00:09:54.983
+"slow: done".
+
+207
+00:09:55.393 --> 00:09:59.583
+After the race, the program stays alive for another whole second.
+
+208
+00:09:59.793 --> 00:10:02.503
+Does, "slow: done", get printed?
+
+209
+00:10:06.400 --> 00:10:07.430
+No.
+
+210
+00:10:07.520 --> 00:10:11.483
+Select gives back the winner's value and drops the other future.
+
+211
+00:10:11.387 --> 00:10:14.630
+And a future that's been dropped doesn't carry on somewhere in the
+
+212
+00:10:15.000 --> 00:10:15.710
+background.
+
+213
+00:10:15.600 --> 00:10:18.990
+Nobody asks it any more, so nothing happens.
+
+214
+00:10:18.880 --> 00:10:22.390
+Stopping some async work is as simple as dropping it.
+
+215
+00:10:24.300 --> 00:10:28.010
+So: much of a program's time is waiting.
+
+216
+00:10:28.140 --> 00:10:30.450
+Async and await mark where.
+
+217
+00:10:30.940 --> 00:10:33.970
+Calling an async function gives you a future,
+
+218
+00:10:33.860 --> 00:10:37.130
+and a future does nothing until something asks.
+
+219
+00:10:37.260 --> 00:10:41.010
+A runtime does the asking, and block_on is the door into
+
+220
+00:10:40.940 --> 00:10:41.250
+it.
+
+221
+00:10:41.660 --> 00:10:44.610
+Await one after the other, and you wait twice.
+
+222
+00:10:44.940 --> 00:10:47.810
+Hand them over together, and you wait once.
+

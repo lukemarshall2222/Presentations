@@ -1,0 +1,363 @@
+{
+ "id": "S0504",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "dfc1bca745b30f61",
+ "duration": 28.756,
+ "cues": {
+  "q": 0,
+  "inside": 5.48,
+  "ask": 8.56,
+  "no": 13.636,
+  "shared": 16.196,
+  "has": 18.916,
+  "own": 22.756,
+  "job": 26.916
+ },
+ "gaps": [
+  {
+   "at": 9.639,
+   "d": 3.997
+  }
+ ],
+ "text": "So here's a question. Arc is the one made for threads. Put a ref cell inside an Arc, and move it into a new thread. Does it compile? No. An Arc gives every owner a shared reference to what's inside. So what's inside has to be Sync, and ref cell isn't. Arc protects its own count. It doesn't protect your data. That's the job of the mutex.",
+ "script": "So here's a question. Arc is the one made for threads. Put a ref cell inside an Arc, and move it into a new thread. Does it compile? No. An Arc gives every owner a shared reference to what's inside. So what's inside has to be Sync, and ref cell isn't. Arc protects its own count. It doesn't protect your data. That's the job of the mutex.",
+ "words": [
+  {
+   "w": "So",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "here's",
+   "s": 0.48,
+   "e": 0.68
+  },
+  {
+   "w": "a",
+   "s": 0.72,
+   "e": 0.8
+  },
+  {
+   "w": "question.",
+   "s": 1.04,
+   "e": 1.6
+  },
+  {
+   "w": "Arc",
+   "s": 1.92,
+   "e": 2.24
+  },
+  {
+   "w": "is",
+   "s": 2.32,
+   "e": 2.4
+  },
+  {
+   "w": "the",
+   "s": 2.48,
+   "e": 2.56
+  },
+  {
+   "w": "one",
+   "s": 2.64,
+   "e": 2.8
+  },
+  {
+   "w": "made",
+   "s": 2.88,
+   "e": 3.04
+  },
+  {
+   "w": "for",
+   "s": 3.12,
+   "e": 3.2
+  },
+  {
+   "w": "threads.",
+   "s": 3.28,
+   "e": 4.12
+  },
+  {
+   "w": "Put",
+   "s": 4.4,
+   "e": 4.56
+  },
+  {
+   "w": "a",
+   "s": 4.6,
+   "e": 4.64
+  },
+  {
+   "w": "ref",
+   "s": 4.72,
+   "e": 4.96
+  },
+  {
+   "w": "cell",
+   "s": 5.12,
+   "e": 5.28
+  },
+  {
+   "w": "inside",
+   "s": 5.48,
+   "e": 5.68
+  },
+  {
+   "w": "an",
+   "s": 5.76,
+   "e": 5.84
+  },
+  {
+   "w": "Arc,",
+   "s": 5.92,
+   "e": 6.4
+  },
+  {
+   "w": "and",
+   "s": 6.48,
+   "e": 6.56
+  },
+  {
+   "w": "move",
+   "s": 6.64,
+   "e": 6.8
+  },
+  {
+   "w": "it",
+   "s": 6.84,
+   "e": 6.88
+  },
+  {
+   "w": "into",
+   "s": 6.96,
+   "e": 7.12
+  },
+  {
+   "w": "a",
+   "s": 7.2,
+   "e": 7.28
+  },
+  {
+   "w": "new",
+   "s": 7.36,
+   "e": 7.44
+  },
+  {
+   "w": "thread.",
+   "s": 7.6,
+   "e": 8.28
+  },
+  {
+   "w": "Does",
+   "s": 8.56,
+   "e": 8.64
+  },
+  {
+   "w": "it",
+   "s": 8.72,
+   "e": 8.8
+  },
+  {
+   "w": "compile?",
+   "s": 9.08,
+   "e": 9.6
+  },
+  {
+   "w": "No.",
+   "s": 13.636,
+   "e": 14.516
+  },
+  {
+   "w": "An",
+   "s": 14.596,
+   "e": 14.756
+  },
+  {
+   "w": "Arc",
+   "s": 14.836,
+   "e": 15.076
+  },
+  {
+   "w": "gives",
+   "s": 15.183,
+   "e": 15.396
+  },
+  {
+   "w": "every",
+   "s": 15.476,
+   "e": 15.716
+  },
+  {
+   "w": "owner",
+   "s": 15.796,
+   "e": 16.036
+  },
+  {
+   "w": "a",
+   "s": 16.196,
+   "e": 16.276
+  },
+  {
+   "w": "shared",
+   "s": 16.436,
+   "e": 16.596
+  },
+  {
+   "w": "reference",
+   "s": 16.676,
+   "e": 17.076
+  },
+  {
+   "w": "to",
+   "s": 17.156,
+   "e": 17.236
+  },
+  {
+   "w": "what's",
+   "s": 17.316,
+   "e": 17.436
+  },
+  {
+   "w": "inside.",
+   "s": 17.476,
+   "e": 18.729
+  },
+  {
+   "w": "So",
+   "s": 18.783,
+   "e": 18.836
+  },
+  {
+   "w": "what's",
+   "s": 18.916,
+   "e": 19.036
+  },
+  {
+   "w": "inside",
+   "s": 19.076,
+   "e": 19.716
+  },
+  {
+   "w": "has",
+   "s": 19.796,
+   "e": 19.956
+  },
+  {
+   "w": "to",
+   "s": 19.996,
+   "e": 20.036
+  },
+  {
+   "w": "be",
+   "s": 20.116,
+   "e": 20.276
+  },
+  {
+   "w": "Sync,",
+   "s": 20.356,
+   "e": 20.956
+  },
+  {
+   "w": "and",
+   "s": 20.996,
+   "e": 21.156
+  },
+  {
+   "w": "ref",
+   "s": 21.236,
+   "e": 21.396
+  },
+  {
+   "w": "cell",
+   "s": 21.476,
+   "e": 21.796
+  },
+  {
+   "w": "isn't.",
+   "s": 21.876,
+   "e": 22.716
+  },
+  {
+   "w": "Arc",
+   "s": 22.756,
+   "e": 22.996
+  },
+  {
+   "w": "protects",
+   "s": 23.236,
+   "e": 23.556
+  },
+  {
+   "w": "its",
+   "s": 23.676,
+   "e": 23.796
+  },
+  {
+   "w": "own",
+   "s": 23.876,
+   "e": 24.116
+  },
+  {
+   "w": "count.",
+   "s": 24.476,
+   "e": 24.876
+  },
+  {
+   "w": "It",
+   "s": 24.916,
+   "e": 25.076
+  },
+  {
+   "w": "doesn't",
+   "s": 25.156,
+   "e": 25.316
+  },
+  {
+   "w": "protect",
+   "s": 25.396,
+   "e": 25.716
+  },
+  {
+   "w": "your",
+   "s": 25.796,
+   "e": 25.876
+  },
+  {
+   "w": "data.",
+   "s": 25.956,
+   "e": 26.836
+  },
+  {
+   "w": "That's",
+   "s": 26.916,
+   "e": 27.076
+  },
+  {
+   "w": "the",
+   "s": 27.156,
+   "e": 27.236
+  },
+  {
+   "w": "job",
+   "s": 27.356,
+   "e": 27.476
+  },
+  {
+   "w": "of",
+   "s": 27.556,
+   "e": 27.636
+  },
+  {
+   "w": "the",
+   "s": 27.676,
+   "e": 27.716
+  },
+  {
+   "w": "mutex.",
+   "s": 27.796,
+   "e": 28.756
+  }
+ ]
+}

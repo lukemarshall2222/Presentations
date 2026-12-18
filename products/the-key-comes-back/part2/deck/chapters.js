@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"One value, several threads","t":30.2},{"name":"The mutex","t":99},{"name":"Ten threads, one counter","t":207.9},{"name":"What the compiler can't check","t":333},{"name":"Send and Sync","t":464.3},{"name":"Close","t":586.7}];

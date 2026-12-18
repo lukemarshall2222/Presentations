@@ -1,0 +1,476 @@
+{
+ "id": "S0401",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "2e282a58c1d51adb",
+ "duration": 39.709,
+ "cues": {
+  "now": 0,
+  "lock": 2.72,
+  "wait": 6.48,
+  "write": 8,
+  "q": 15.44,
+  "one": 20.349,
+  "all": 21.509,
+  "wrote": 24.629,
+  "gap": 29.976,
+  "race": 32.269,
+  "fast": 35.309
+ },
+ "gaps": [
+  {
+   "at": 16.353,
+   "d": 3.997
+  }
+ ],
+ "text": "Now that fourth program. Each thread locks the mutex, reads the number, and lets go. It waits a moment. Then it locks again and writes back the number it saw, plus one. Ten threads, all starting together. What does it print? One. All ten read zero before anyone wrote. Then all ten wrote one. Every read was locked, and every write was locked. The gap between them wasn't. That's a race condition, and it compiles. Take out the wait and it's worse, in a way: it usually prints ten.",
+ "script": "Now that fourth program. Each thread locks the mutex, reads the number, and lets go. It waits a moment. Then it locks again and writes back the number it saw, plus one. Ten threads, all starting together. What does it print? One. All ten read zero before anyone wrote. Then all ten wrote one. Every read was locked, and every write was locked. The gap between them wasn't. That's a race condition, and it compiles. Take out the wait and it's worse, in a way: it usually prints ten.",
+ "words": [
+  {
+   "w": "Now",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "that",
+   "s": 0.32,
+   "e": 0.4
+  },
+  {
+   "w": "fourth",
+   "s": 0.64,
+   "e": 0.88
+  },
+  {
+   "w": "program.",
+   "s": 0.96,
+   "e": 1.52
+  },
+  {
+   "w": "Each",
+   "s": 2.08,
+   "e": 2.24
+  },
+  {
+   "w": "thread",
+   "s": 2.32,
+   "e": 2.64
+  },
+  {
+   "w": "locks",
+   "s": 2.72,
+   "e": 3.04
+  },
+  {
+   "w": "the",
+   "s": 3.08,
+   "e": 3.12
+  },
+  {
+   "w": "mutex,",
+   "s": 3.2,
+   "e": 4
+  },
+  {
+   "w": "reads",
+   "s": 4.08,
+   "e": 4.32
+  },
+  {
+   "w": "the",
+   "s": 4.36,
+   "e": 4.4
+  },
+  {
+   "w": "number,",
+   "s": 4.48,
+   "e": 5.04
+  },
+  {
+   "w": "and",
+   "s": 5.08,
+   "e": 5.12
+  },
+  {
+   "w": "lets",
+   "s": 5.2,
+   "e": 5.44
+  },
+  {
+   "w": "go.",
+   "s": 5.52,
+   "e": 5.84
+  },
+  {
+   "w": "It",
+   "s": 6.48,
+   "e": 6.56
+  },
+  {
+   "w": "waits",
+   "s": 6.64,
+   "e": 6.88
+  },
+  {
+   "w": "a",
+   "s": 6.92,
+   "e": 6.96
+  },
+  {
+   "w": "moment.",
+   "s": 7.04,
+   "e": 7.44
+  },
+  {
+   "w": "Then",
+   "s": 8,
+   "e": 8.08
+  },
+  {
+   "w": "it",
+   "s": 8.16,
+   "e": 8.24
+  },
+  {
+   "w": "locks",
+   "s": 8.36,
+   "e": 8.48
+  },
+  {
+   "w": "again",
+   "s": 8.56,
+   "e": 8.96
+  },
+  {
+   "w": "and",
+   "s": 9.2,
+   "e": 9.36
+  },
+  {
+   "w": "writes",
+   "s": 9.52,
+   "e": 9.68
+  },
+  {
+   "w": "back",
+   "s": 9.76,
+   "e": 9.92
+  },
+  {
+   "w": "the",
+   "s": 9.96,
+   "e": 10
+  },
+  {
+   "w": "number",
+   "s": 10.08,
+   "e": 10.32
+  },
+  {
+   "w": "it",
+   "s": 10.4,
+   "e": 10.48
+  },
+  {
+   "w": "saw,",
+   "s": 10.56,
+   "e": 11.12
+  },
+  {
+   "w": "plus",
+   "s": 11.24,
+   "e": 11.36
+  },
+  {
+   "w": "one.",
+   "s": 11.52,
+   "e": 11.92
+  },
+  {
+   "w": "Ten",
+   "s": 12.56,
+   "e": 12.8
+  },
+  {
+   "w": "threads,",
+   "s": 12.88,
+   "e": 13.6
+  },
+  {
+   "w": "all",
+   "s": 13.72,
+   "e": 13.84
+  },
+  {
+   "w": "starting",
+   "s": 13.92,
+   "e": 14.32
+  },
+  {
+   "w": "together.",
+   "s": 14.4,
+   "e": 14.8
+  },
+  {
+   "w": "What",
+   "s": 15.44,
+   "e": 15.52
+  },
+  {
+   "w": "does",
+   "s": 15.6,
+   "e": 15.68
+  },
+  {
+   "w": "it",
+   "s": 15.72,
+   "e": 15.76
+  },
+  {
+   "w": "print?",
+   "s": 15.84,
+   "e": 16.32
+  },
+  {
+   "w": "One.",
+   "s": 20.349,
+   "e": 21.389
+  },
+  {
+   "w": "All",
+   "s": 21.509,
+   "e": 21.629
+  },
+  {
+   "w": "ten",
+   "s": 21.709,
+   "e": 21.949
+  },
+  {
+   "w": "read",
+   "s": 22.029,
+   "e": 22.269
+  },
+  {
+   "w": "zero",
+   "s": 22.349,
+   "e": 22.829
+  },
+  {
+   "w": "before",
+   "s": 23.029,
+   "e": 23.229
+  },
+  {
+   "w": "anyone",
+   "s": 23.349,
+   "e": 23.629
+  },
+  {
+   "w": "wrote.",
+   "s": 23.709,
+   "e": 24.429
+  },
+  {
+   "w": "Then",
+   "s": 24.629,
+   "e": 24.829
+  },
+  {
+   "w": "all",
+   "s": 24.909,
+   "e": 25.069
+  },
+  {
+   "w": "ten",
+   "s": 25.149,
+   "e": 25.469
+  },
+  {
+   "w": "wrote",
+   "s": 25.576,
+   "e": 25.789
+  },
+  {
+   "w": "one.",
+   "s": 25.869,
+   "e": 26.589
+  },
+  {
+   "w": "Every",
+   "s": 26.669,
+   "e": 26.909
+  },
+  {
+   "w": "read",
+   "s": 26.989,
+   "e": 27.229
+  },
+  {
+   "w": "was",
+   "s": 27.309,
+   "e": 27.469
+  },
+  {
+   "w": "locked,",
+   "s": 27.549,
+   "e": 28.162
+  },
+  {
+   "w": "and",
+   "s": 28.216,
+   "e": 28.269
+  },
+  {
+   "w": "every",
+   "s": 28.429,
+   "e": 28.589
+  },
+  {
+   "w": "write",
+   "s": 28.749,
+   "e": 28.909
+  },
+  {
+   "w": "was",
+   "s": 28.989,
+   "e": 29.069
+  },
+  {
+   "w": "locked.",
+   "s": 29.149,
+   "e": 29.922
+  },
+  {
+   "w": "The",
+   "s": 29.976,
+   "e": 30.029
+  },
+  {
+   "w": "gap",
+   "s": 30.149,
+   "e": 30.269
+  },
+  {
+   "w": "between",
+   "s": 30.509,
+   "e": 30.749
+  },
+  {
+   "w": "them",
+   "s": 30.949,
+   "e": 31.149
+  },
+  {
+   "w": "wasn't.",
+   "s": 31.269,
+   "e": 32.189
+  },
+  {
+   "w": "That's",
+   "s": 32.269,
+   "e": 32.509
+  },
+  {
+   "w": "a",
+   "s": 32.589,
+   "e": 32.669
+  },
+  {
+   "w": "race",
+   "s": 32.749,
+   "e": 32.989
+  },
+  {
+   "w": "condition,",
+   "s": 33.389,
+   "e": 33.816
+  },
+  {
+   "w": "and",
+   "s": 33.842,
+   "e": 33.869
+  },
+  {
+   "w": "it",
+   "s": 33.949,
+   "e": 34.029
+  },
+  {
+   "w": "compiles.",
+   "s": 34.189,
+   "e": 35.269
+  },
+  {
+   "w": "Take",
+   "s": 35.309,
+   "e": 35.389
+  },
+  {
+   "w": "out",
+   "s": 35.469,
+   "e": 35.629
+  },
+  {
+   "w": "the",
+   "s": 35.709,
+   "e": 35.789
+  },
+  {
+   "w": "wait",
+   "s": 36.029,
+   "e": 36.269
+  },
+  {
+   "w": "and",
+   "s": 36.309,
+   "e": 36.349
+  },
+  {
+   "w": "it's",
+   "s": 36.429,
+   "e": 36.589
+  },
+  {
+   "w": "worse,",
+   "s": 36.669,
+   "e": 37.029
+  },
+  {
+   "w": "in",
+   "s": 37.069,
+   "e": 37.109
+  },
+  {
+   "w": "a",
+   "s": 37.149,
+   "e": 37.229
+  },
+  {
+   "w": "way:",
+   "s": 37.549,
+   "e": 37.909
+  },
+  {
+   "w": "it",
+   "s": 37.949,
+   "e": 38.109
+  },
+  {
+   "w": "usually",
+   "s": 38.189,
+   "e": 38.589
+  },
+  {
+   "w": "prints",
+   "s": 38.749,
+   "e": 38.909
+  },
+  {
+   "w": "ten.",
+   "s": 38.989,
+   "e": 39.709
+  }
+ ]
+}

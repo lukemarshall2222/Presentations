@@ -1,0 +1,462 @@
+{
+ "id": "S0102",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "de2f054152077671",
+ "duration": 29.52,
+ "cues": {
+  "blocking": 3.28,
+  "nothing": 7.92,
+  "own": 13.84,
+  "button": 17.36,
+  "thread": 20.6,
+  "memory": 25.6,
+  "even": 27.96
+ },
+ "gaps": [],
+ "text": "Most functions that read from a network or a file are blocking: the call doesn't return until the data's there, and your thread can do nothing else meanwhile. The operating system will run some other program in the gap. But it doesn't know that your own program also had a second download to start, or a button to redraw. You could give each download its own thread. That works, until there are a lot of them. Every thread takes memory and system resources, even one that's only waiting.",
+ "script": "Most functions that read from a network or a file are blocking: the call doesn't return until the data's there, and your thread can do nothing else meanwhile. The operating system will run some other program in the gap. But it doesn't know that your own program also had a second download to start, or a button to redraw. You could give each download its own thread. That works, until there are a lot of them. Every thread takes memory and system resources, even one that's only waiting.",
+ "words": [
+  {
+   "w": "Most",
+   "s": 0,
+   "e": 0.32
+  },
+  {
+   "w": "functions",
+   "s": 0.4,
+   "e": 0.8
+  },
+  {
+   "w": "that",
+   "s": 0.88,
+   "e": 1.04
+  },
+  {
+   "w": "read",
+   "s": 1.12,
+   "e": 1.36
+  },
+  {
+   "w": "from",
+   "s": 1.44,
+   "e": 1.52
+  },
+  {
+   "w": "a",
+   "s": 1.573,
+   "e": 1.627
+  },
+  {
+   "w": "network",
+   "s": 1.68,
+   "e": 2.16
+  },
+  {
+   "w": "or",
+   "s": 2.2,
+   "e": 2.24
+  },
+  {
+   "w": "a",
+   "s": 2.32,
+   "e": 2.4
+  },
+  {
+   "w": "file",
+   "s": 2.48,
+   "e": 2.88
+  },
+  {
+   "w": "are",
+   "s": 2.96,
+   "e": 3.04
+  },
+  {
+   "w": "blocking:",
+   "s": 3.28,
+   "e": 4
+  },
+  {
+   "w": "the",
+   "s": 4.08,
+   "e": 4.16
+  },
+  {
+   "w": "call",
+   "s": 4.28,
+   "e": 4.4
+  },
+  {
+   "w": "doesn't",
+   "s": 4.48,
+   "e": 4.64
+  },
+  {
+   "w": "return",
+   "s": 4.72,
+   "e": 5.2
+  },
+  {
+   "w": "until",
+   "s": 5.32,
+   "e": 5.44
+  },
+  {
+   "w": "the",
+   "s": 5.52,
+   "e": 5.6
+  },
+  {
+   "w": "data's",
+   "s": 5.76,
+   "e": 6
+  },
+  {
+   "w": "there,",
+   "s": 6.08,
+   "e": 6.64
+  },
+  {
+   "w": "and",
+   "s": 6.72,
+   "e": 6.8
+  },
+  {
+   "w": "your",
+   "s": 6.88,
+   "e": 6.96
+  },
+  {
+   "w": "thread",
+   "s": 7.04,
+   "e": 7.36
+  },
+  {
+   "w": "can",
+   "s": 7.44,
+   "e": 7.52
+  },
+  {
+   "w": "do",
+   "s": 7.6,
+   "e": 7.76
+  },
+  {
+   "w": "nothing",
+   "s": 7.92,
+   "e": 8.08
+  },
+  {
+   "w": "else",
+   "s": 8.16,
+   "e": 8.32
+  },
+  {
+   "w": "meanwhile.",
+   "s": 8.4,
+   "e": 9.36
+  },
+  {
+   "w": "The",
+   "s": 9.4,
+   "e": 9.44
+  },
+  {
+   "w": "operating",
+   "s": 9.52,
+   "e": 9.92
+  },
+  {
+   "w": "system",
+   "s": 10.08,
+   "e": 10.4
+  },
+  {
+   "w": "will",
+   "s": 10.48,
+   "e": 10.56
+  },
+  {
+   "w": "run",
+   "s": 10.64,
+   "e": 10.8
+  },
+  {
+   "w": "some",
+   "s": 10.88,
+   "e": 11.04
+  },
+  {
+   "w": "other",
+   "s": 11.16,
+   "e": 11.28
+  },
+  {
+   "w": "program",
+   "s": 11.48,
+   "e": 11.68
+  },
+  {
+   "w": "in",
+   "s": 11.76,
+   "e": 11.8
+  },
+  {
+   "w": "the",
+   "s": 11.84,
+   "e": 11.92
+  },
+  {
+   "w": "gap.",
+   "s": 12,
+   "e": 12.8
+  },
+  {
+   "w": "But",
+   "s": 12.84,
+   "e": 12.88
+  },
+  {
+   "w": "it",
+   "s": 12.96,
+   "e": 13.04
+  },
+  {
+   "w": "doesn't",
+   "s": 13.12,
+   "e": 13.36
+  },
+  {
+   "w": "know",
+   "s": 13.44,
+   "e": 13.6
+  },
+  {
+   "w": "that",
+   "s": 13.68,
+   "e": 13.76
+  },
+  {
+   "w": "your",
+   "s": 13.84,
+   "e": 14
+  },
+  {
+   "w": "own",
+   "s": 14.08,
+   "e": 14.24
+  },
+  {
+   "w": "program",
+   "s": 14.32,
+   "e": 14.8
+  },
+  {
+   "w": "also",
+   "s": 14.88,
+   "e": 15.28
+  },
+  {
+   "w": "had",
+   "s": 15.32,
+   "e": 15.36
+  },
+  {
+   "w": "a",
+   "s": 15.44,
+   "e": 15.52
+  },
+  {
+   "w": "second",
+   "s": 15.6,
+   "e": 15.92
+  },
+  {
+   "w": "download",
+   "s": 16.16,
+   "e": 16.4
+  },
+  {
+   "w": "to",
+   "s": 16.48,
+   "e": 16.56
+  },
+  {
+   "w": "start,",
+   "s": 16.72,
+   "e": 17.12
+  },
+  {
+   "w": "or",
+   "s": 17.2,
+   "e": 17.28
+  },
+  {
+   "w": "a",
+   "s": 17.36,
+   "e": 17.44
+  },
+  {
+   "w": "button",
+   "s": 17.6,
+   "e": 17.76
+  },
+  {
+   "w": "to",
+   "s": 17.84,
+   "e": 17.92
+  },
+  {
+   "w": "redraw.",
+   "s": 18.04,
+   "e": 19.04
+  },
+  {
+   "w": "You",
+   "s": 19.12,
+   "e": 19.2
+  },
+  {
+   "w": "could",
+   "s": 19.28,
+   "e": 19.44
+  },
+  {
+   "w": "give",
+   "s": 19.56,
+   "e": 19.68
+  },
+  {
+   "w": "each",
+   "s": 19.76,
+   "e": 20
+  },
+  {
+   "w": "download",
+   "s": 20.08,
+   "e": 20.48
+  },
+  {
+   "w": "its",
+   "s": 20.6,
+   "e": 20.72
+  },
+  {
+   "w": "own",
+   "s": 20.8,
+   "e": 20.96
+  },
+  {
+   "w": "thread.",
+   "s": 21.04,
+   "e": 21.92
+  },
+  {
+   "w": "That",
+   "s": 22.04,
+   "e": 22.16
+  },
+  {
+   "w": "works,",
+   "s": 22.4,
+   "e": 22.88
+  },
+  {
+   "w": "until",
+   "s": 23.08,
+   "e": 23.28
+  },
+  {
+   "w": "there",
+   "s": 23.36,
+   "e": 23.44
+  },
+  {
+   "w": "are",
+   "s": 23.52,
+   "e": 23.6
+  },
+  {
+   "w": "a",
+   "s": 23.68,
+   "e": 23.76
+  },
+  {
+   "w": "lot",
+   "s": 23.84,
+   "e": 23.92
+  },
+  {
+   "w": "of",
+   "s": 24,
+   "e": 24.08
+  },
+  {
+   "w": "them.",
+   "s": 24.16,
+   "e": 24.72
+  },
+  {
+   "w": "Every",
+   "s": 24.8,
+   "e": 25.12
+  },
+  {
+   "w": "thread",
+   "s": 25.2,
+   "e": 25.52
+  },
+  {
+   "w": "takes",
+   "s": 25.6,
+   "e": 25.84
+  },
+  {
+   "w": "memory",
+   "s": 25.92,
+   "e": 26.32
+  },
+  {
+   "w": "and",
+   "s": 26.36,
+   "e": 26.4
+  },
+  {
+   "w": "system",
+   "s": 26.48,
+   "e": 26.8
+  },
+  {
+   "w": "resources,",
+   "s": 26.88,
+   "e": 27.84
+  },
+  {
+   "w": "even",
+   "s": 27.96,
+   "e": 28.08
+  },
+  {
+   "w": "one",
+   "s": 28.16,
+   "e": 28.24
+  },
+  {
+   "w": "that's",
+   "s": 28.32,
+   "e": 28.48
+  },
+  {
+   "w": "only",
+   "s": 28.6,
+   "e": 28.72
+  },
+  {
+   "w": "waiting.",
+   "s": 28.8,
+   "e": 29.52
+  }
+ ]
+}

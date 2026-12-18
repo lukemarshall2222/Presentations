@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"Pointers","t":27.8},{"name":"Box","t":70.03},{"name":"A type that contains itself","t":132.5},{"name":"Following the pointer","t":319.1},{"name":"Deref coercion","t":482.7},{"name":"Close","t":609.8}];

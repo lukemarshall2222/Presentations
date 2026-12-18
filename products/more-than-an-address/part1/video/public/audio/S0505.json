@@ -1,0 +1,405 @@
+{
+ "id": "S0505",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "693ac26b2ad07c7b",
+ "duration": 32.206,
+ "cues": {
+  "length": 0,
+  "shout": 2.24,
+  "three": 4.56,
+  "q": 6.16,
+  "last": 11.886,
+  "used": 15.086,
+  "only": 16.926,
+  "other": 22.046,
+  "no": 24.086,
+  "never": 30.046
+ },
+ "gaps": [
+  {
+   "at": 7.889,
+   "d": 3.997
+  }
+ ],
+ "text": "Length takes a shared reference. Shout takes a mutable one. Here are three calls. Which one won't compile? The last. A mutable reference can always be used as a shared one: it's the only reference there is, so making it weaker can't break a rule. Going the other way would need a promise that no other shared reference exists, and nobody can make that promise. So a shared reference never turns into a mutable one.",
+ "script": "Length takes a shared reference. Shout takes a mutable one. Here are three calls. Which one won't compile? The last. A mutable reference can always be used as a shared one: it's the only reference there is, so making it weaker can't break a rule. Going the other way would need a promise that no other shared reference exists, and nobody can make that promise. So a shared reference never turns into a mutable one.",
+ "words": [
+  {
+   "w": "Length",
+   "s": 0,
+   "e": 0.48
+  },
+  {
+   "w": "takes",
+   "s": 0.6,
+   "e": 0.72
+  },
+  {
+   "w": "a",
+   "s": 0.76,
+   "e": 0.8
+  },
+  {
+   "w": "shared",
+   "s": 0.88,
+   "e": 1.2
+  },
+  {
+   "w": "reference.",
+   "s": 1.48,
+   "e": 2
+  },
+  {
+   "w": "Shout",
+   "s": 2.24,
+   "e": 2.64
+  },
+  {
+   "w": "takes",
+   "s": 2.8,
+   "e": 2.96
+  },
+  {
+   "w": "a",
+   "s": 3.04,
+   "e": 3.08
+  },
+  {
+   "w": "mutable",
+   "s": 3.12,
+   "e": 3.52
+  },
+  {
+   "w": "one.",
+   "s": 3.6,
+   "e": 3.92
+  },
+  {
+   "w": "Here",
+   "s": 4.56,
+   "e": 4.72
+  },
+  {
+   "w": "are",
+   "s": 4.8,
+   "e": 4.88
+  },
+  {
+   "w": "three",
+   "s": 5,
+   "e": 5.12
+  },
+  {
+   "w": "calls.",
+   "s": 5.2,
+   "e": 5.76
+  },
+  {
+   "w": "Which",
+   "s": 6.16,
+   "e": 6.4
+  },
+  {
+   "w": "one",
+   "s": 6.48,
+   "e": 6.64
+  },
+  {
+   "w": "won't",
+   "s": 6.72,
+   "e": 6.96
+  },
+  {
+   "w": "compile?",
+   "s": 7.04,
+   "e": 7.84
+  },
+  {
+   "w": "The",
+   "s": 11.886,
+   "e": 11.966
+  },
+  {
+   "w": "last.",
+   "s": 12.046,
+   "e": 13.006
+  },
+  {
+   "w": "A",
+   "s": 13.046,
+   "e": 13.086
+  },
+  {
+   "w": "mutable",
+   "s": 13.166,
+   "e": 13.566
+  },
+  {
+   "w": "reference",
+   "s": 13.646,
+   "e": 14.126
+  },
+  {
+   "w": "can",
+   "s": 14.246,
+   "e": 14.366
+  },
+  {
+   "w": "always",
+   "s": 14.446,
+   "e": 14.766
+  },
+  {
+   "w": "be",
+   "s": 14.846,
+   "e": 14.926
+  },
+  {
+   "w": "used",
+   "s": 15.086,
+   "e": 15.246
+  },
+  {
+   "w": "as",
+   "s": 15.326,
+   "e": 15.406
+  },
+  {
+   "w": "a",
+   "s": 15.566,
+   "e": 15.673
+  },
+  {
+   "w": "shared",
+   "s": 15.779,
+   "e": 15.886
+  },
+  {
+   "w": "one:",
+   "s": 15.966,
+   "e": 16.713
+  },
+  {
+   "w": "it's",
+   "s": 16.739,
+   "e": 16.846
+  },
+  {
+   "w": "the",
+   "s": 16.926,
+   "e": 17.006
+  },
+  {
+   "w": "only",
+   "s": 17.126,
+   "e": 17.246
+  },
+  {
+   "w": "reference",
+   "s": 17.326,
+   "e": 17.726
+  },
+  {
+   "w": "there",
+   "s": 17.806,
+   "e": 17.886
+  },
+  {
+   "w": "is,",
+   "s": 17.966,
+   "e": 18.566
+  },
+  {
+   "w": "so",
+   "s": 18.606,
+   "e": 18.846
+  },
+  {
+   "w": "making",
+   "s": 18.926,
+   "e": 19.166
+  },
+  {
+   "w": "it",
+   "s": 19.246,
+   "e": 19.326
+  },
+  {
+   "w": "weaker",
+   "s": 19.406,
+   "e": 19.886
+  },
+  {
+   "w": "can't",
+   "s": 19.966,
+   "e": 20.286
+  },
+  {
+   "w": "break",
+   "s": 20.366,
+   "e": 20.446
+  },
+  {
+   "w": "a",
+   "s": 20.526,
+   "e": 20.606
+  },
+  {
+   "w": "rule.",
+   "s": 20.686,
+   "e": 21.686
+  },
+  {
+   "w": "Going",
+   "s": 21.726,
+   "e": 21.966
+  },
+  {
+   "w": "the",
+   "s": 22.046,
+   "e": 22.126
+  },
+  {
+   "w": "other",
+   "s": 22.206,
+   "e": 22.366
+  },
+  {
+   "w": "way",
+   "s": 22.446,
+   "e": 22.686
+  },
+  {
+   "w": "would",
+   "s": 22.766,
+   "e": 22.846
+  },
+  {
+   "w": "need",
+   "s": 22.926,
+   "e": 23.006
+  },
+  {
+   "w": "a",
+   "s": 23.166,
+   "e": 23.206
+  },
+  {
+   "w": "promise",
+   "s": 23.246,
+   "e": 23.646
+  },
+  {
+   "w": "that",
+   "s": 23.726,
+   "e": 23.966
+  },
+  {
+   "w": "no",
+   "s": 24.086,
+   "e": 24.206
+  },
+  {
+   "w": "other",
+   "s": 24.286,
+   "e": 24.526
+  },
+  {
+   "w": "shared",
+   "s": 24.686,
+   "e": 24.846
+  },
+  {
+   "w": "reference",
+   "s": 25.046,
+   "e": 25.246
+  },
+  {
+   "w": "exists,",
+   "s": 25.326,
+   "e": 26.406
+  },
+  {
+   "w": "and",
+   "s": 26.446,
+   "e": 26.606
+  },
+  {
+   "w": "nobody",
+   "s": 26.646,
+   "e": 27.006
+  },
+  {
+   "w": "can",
+   "s": 27.086,
+   "e": 27.166
+  },
+  {
+   "w": "make",
+   "s": 27.286,
+   "e": 27.406
+  },
+  {
+   "w": "that",
+   "s": 27.486,
+   "e": 27.566
+  },
+  {
+   "w": "promise.",
+   "s": 27.646,
+   "e": 28.566
+  },
+  {
+   "w": "So",
+   "s": 28.606,
+   "e": 28.926
+  },
+  {
+   "w": "a",
+   "s": 29.086,
+   "e": 29.126
+  },
+  {
+   "w": "shared",
+   "s": 29.166,
+   "e": 29.406
+  },
+  {
+   "w": "reference",
+   "s": 29.486,
+   "e": 29.966
+  },
+  {
+   "w": "never",
+   "s": 30.046,
+   "e": 30.366
+  },
+  {
+   "w": "turns",
+   "s": 30.486,
+   "e": 30.686
+  },
+  {
+   "w": "into",
+   "s": 30.806,
+   "e": 30.926
+  },
+  {
+   "w": "a",
+   "s": 30.966,
+   "e": 31.006
+  },
+  {
+   "w": "mutable",
+   "s": 31.086,
+   "e": 31.486
+  },
+  {
+   "w": "one.",
+   "s": 31.566,
+   "e": 32.206
+  }
+ ]
+}

@@ -1,0 +1,517 @@
+{
+ "id": "S0304",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "0986f54f18c8c670",
+ "duration": 39.078,
+ "cues": {
+  "catches": 0,
+  "borrow": 3.92,
+  "compiles": 8.08,
+  "cell": 10.76,
+  "q": 16.4,
+  "ans": 21.238,
+  "sees": 24.638,
+  "ref": 27.478,
+  "end": 30.318,
+  "still": 34.438,
+  "block": 36.678,
+  "works": 37.931
+ },
+ "gaps": [
+  {
+   "at": 17.241,
+   "d": 3.997
+  }
+ ],
+ "text": "This one catches people. With plain references: borrow a list, print its length, then push to it. That compiles and runs. Now the same thing with a ref cell: borrow, print the length, borrow mute, push. What happens? It panics. With a plain reference, the compiler sees you've finished with it after the print. But a ref is a value with a drop, so it lives to the end of its block, whether you use it again or not. The cell still has a reader. Put the reading in a block of its own, and it works.",
+ "script": "This one catches people. With plain references: borrow a list, print its length, then push to it. That compiles and runs. Now the same thing with a ref cell: borrow, print the length, borrow mute, push. What happens? It panics. With a plain reference, the compiler sees you've finished with it after the print. But a ref is a value with a drop, so it lives to the end of its block, whether you use it again or not. The cell still has a reader. Put the reading in a block of its own, and it works.",
+ "words": [
+  {
+   "w": "This",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "one",
+   "s": 0.32,
+   "e": 0.48
+  },
+  {
+   "w": "catches",
+   "s": 0.56,
+   "e": 0.96
+  },
+  {
+   "w": "people.",
+   "s": 1.04,
+   "e": 1.76
+  },
+  {
+   "w": "With",
+   "s": 2.08,
+   "e": 2.24
+  },
+  {
+   "w": "plain",
+   "s": 2.32,
+   "e": 2.56
+  },
+  {
+   "w": "references:",
+   "s": 2.64,
+   "e": 3.84
+  },
+  {
+   "w": "borrow",
+   "s": 3.92,
+   "e": 4.16
+  },
+  {
+   "w": "a",
+   "s": 4.24,
+   "e": 4.28
+  },
+  {
+   "w": "list,",
+   "s": 4.32,
+   "e": 5.04
+  },
+  {
+   "w": "print",
+   "s": 5.16,
+   "e": 5.28
+  },
+  {
+   "w": "its",
+   "s": 5.4,
+   "e": 5.52
+  },
+  {
+   "w": "length,",
+   "s": 5.72,
+   "e": 6.16
+  },
+  {
+   "w": "then",
+   "s": 6.28,
+   "e": 6.4
+  },
+  {
+   "w": "push",
+   "s": 6.48,
+   "e": 6.72
+  },
+  {
+   "w": "to",
+   "s": 6.8,
+   "e": 6.88
+  },
+  {
+   "w": "it.",
+   "s": 6.96,
+   "e": 7.12
+  },
+  {
+   "w": "That",
+   "s": 7.68,
+   "e": 7.92
+  },
+  {
+   "w": "compiles",
+   "s": 8.08,
+   "e": 8.56
+  },
+  {
+   "w": "and",
+   "s": 8.6,
+   "e": 8.64
+  },
+  {
+   "w": "runs.",
+   "s": 8.72,
+   "e": 9.52
+  },
+  {
+   "w": "Now",
+   "s": 9.84,
+   "e": 10
+  },
+  {
+   "w": "the",
+   "s": 10.08,
+   "e": 10.16
+  },
+  {
+   "w": "same",
+   "s": 10.28,
+   "e": 10.4
+  },
+  {
+   "w": "thing",
+   "s": 10.48,
+   "e": 10.72
+  },
+  {
+   "w": "with",
+   "s": 10.76,
+   "e": 10.8
+  },
+  {
+   "w": "a",
+   "s": 10.88,
+   "e": 10.92
+  },
+  {
+   "w": "ref",
+   "s": 10.96,
+   "e": 11.2
+  },
+  {
+   "w": "cell:",
+   "s": 11.28,
+   "e": 12.16
+  },
+  {
+   "w": "borrow,",
+   "s": 12.24,
+   "e": 12.96
+  },
+  {
+   "w": "print",
+   "s": 13.08,
+   "e": 13.2
+  },
+  {
+   "w": "the",
+   "s": 13.28,
+   "e": 13.36
+  },
+  {
+   "w": "length,",
+   "s": 13.56,
+   "e": 14.16
+  },
+  {
+   "w": "borrow",
+   "s": 14.32,
+   "e": 14.48
+  },
+  {
+   "w": "mute,",
+   "s": 14.56,
+   "e": 15.28
+  },
+  {
+   "w": "push.",
+   "s": 15.36,
+   "e": 16.08
+  },
+  {
+   "w": "What",
+   "s": 16.4,
+   "e": 16.56
+  },
+  {
+   "w": "happens?",
+   "s": 16.6,
+   "e": 17.2
+  },
+  {
+   "w": "It",
+   "s": 21.238,
+   "e": 21.398
+  },
+  {
+   "w": "panics.",
+   "s": 21.478,
+   "e": 22.598
+  },
+  {
+   "w": "With",
+   "s": 22.678,
+   "e": 22.758
+  },
+  {
+   "w": "a",
+   "s": 22.798,
+   "e": 22.838
+  },
+  {
+   "w": "plain",
+   "s": 22.918,
+   "e": 23.158
+  },
+  {
+   "w": "reference,",
+   "s": 23.238,
+   "e": 23.958
+  },
+  {
+   "w": "the",
+   "s": 23.998,
+   "e": 24.038
+  },
+  {
+   "w": "compiler",
+   "s": 24.318,
+   "e": 24.598
+  },
+  {
+   "w": "sees",
+   "s": 24.638,
+   "e": 24.918
+  },
+  {
+   "w": "you've",
+   "s": 24.958,
+   "e": 25.158
+  },
+  {
+   "w": "finished",
+   "s": 25.318,
+   "e": 25.478
+  },
+  {
+   "w": "with",
+   "s": 25.558,
+   "e": 25.638
+  },
+  {
+   "w": "it",
+   "s": 25.718,
+   "e": 25.878
+  },
+  {
+   "w": "after",
+   "s": 25.958,
+   "e": 26.198
+  },
+  {
+   "w": "the",
+   "s": 26.278,
+   "e": 26.358
+  },
+  {
+   "w": "print.",
+   "s": 26.518,
+   "e": 27.238
+  },
+  {
+   "w": "But",
+   "s": 27.318,
+   "e": 27.398
+  },
+  {
+   "w": "a",
+   "s": 27.478,
+   "e": 27.558
+  },
+  {
+   "w": "ref",
+   "s": 27.758,
+   "e": 27.958
+  },
+  {
+   "w": "is",
+   "s": 28.038,
+   "e": 28.118
+  },
+  {
+   "w": "a",
+   "s": 28.198,
+   "e": 28.278
+  },
+  {
+   "w": "value",
+   "s": 28.478,
+   "e": 28.678
+  },
+  {
+   "w": "with",
+   "s": 28.758,
+   "e": 28.838
+  },
+  {
+   "w": "a",
+   "s": 28.918,
+   "e": 28.998
+  },
+  {
+   "w": "drop,",
+   "s": 29.318,
+   "e": 29.678
+  },
+  {
+   "w": "so",
+   "s": 29.718,
+   "e": 29.798
+  },
+  {
+   "w": "it",
+   "s": 29.878,
+   "e": 29.958
+  },
+  {
+   "w": "lives",
+   "s": 30.038,
+   "e": 30.278
+  },
+  {
+   "w": "to",
+   "s": 30.318,
+   "e": 30.358
+  },
+  {
+   "w": "the",
+   "s": 30.438,
+   "e": 30.518
+  },
+  {
+   "w": "end",
+   "s": 30.598,
+   "e": 30.758
+  },
+  {
+   "w": "of",
+   "s": 30.798,
+   "e": 30.838
+  },
+  {
+   "w": "its",
+   "s": 30.958,
+   "e": 31.078
+  },
+  {
+   "w": "block,",
+   "s": 31.358,
+   "e": 31.718
+  },
+  {
+   "w": "whether",
+   "s": 31.798,
+   "e": 31.878
+  },
+  {
+   "w": "you",
+   "s": 31.958,
+   "e": 32.038
+  },
+  {
+   "w": "use",
+   "s": 32.118,
+   "e": 32.198
+  },
+  {
+   "w": "it",
+   "s": 32.278,
+   "e": 32.358
+  },
+  {
+   "w": "again",
+   "s": 32.438,
+   "e": 32.758
+  },
+  {
+   "w": "or",
+   "s": 32.838,
+   "e": 32.918
+  },
+  {
+   "w": "not.",
+   "s": 33.318,
+   "e": 33.758
+  },
+  {
+   "w": "The",
+   "s": 33.798,
+   "e": 33.878
+  },
+  {
+   "w": "cell",
+   "s": 33.958,
+   "e": 34.278
+  },
+  {
+   "w": "still",
+   "s": 34.438,
+   "e": 34.678
+  },
+  {
+   "w": "has",
+   "s": 34.758,
+   "e": 34.838
+  },
+  {
+   "w": "a",
+   "s": 34.998,
+   "e": 35.265
+  },
+  {
+   "w": "reader.",
+   "s": 35.531,
+   "e": 35.838
+  },
+  {
+   "w": "Put",
+   "s": 35.878,
+   "e": 35.958
+  },
+  {
+   "w": "the",
+   "s": 36.038,
+   "e": 36.118
+  },
+  {
+   "w": "reading",
+   "s": 36.198,
+   "e": 36.438
+  },
+  {
+   "w": "in",
+   "s": 36.518,
+   "e": 36.598
+  },
+  {
+   "w": "a",
+   "s": 36.678,
+   "e": 36.758
+  },
+  {
+   "w": "block",
+   "s": 36.838,
+   "e": 36.918
+  },
+  {
+   "w": "of",
+   "s": 36.958,
+   "e": 36.998
+  },
+  {
+   "w": "its",
+   "s": 37.118,
+   "e": 37.238
+  },
+  {
+   "w": "own,",
+   "s": 37.318,
+   "e": 37.905
+  },
+  {
+   "w": "and",
+   "s": 37.931,
+   "e": 37.958
+  },
+  {
+   "w": "it",
+   "s": 38.038,
+   "e": 38.118
+  },
+  {
+   "w": "works.",
+   "s": 38.198,
+   "e": 39.078
+  }
+ ]
+}

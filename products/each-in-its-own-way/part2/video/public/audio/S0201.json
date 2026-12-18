@@ -1,0 +1,490 @@
+{
+ "id": "S0201",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "a5bf63ecaf688ff0",
+ "duration": 31.44,
+ "cues": {
+  "build": 0,
+  "trait": 1.44,
+  "draft": 5.84,
+  "post": 8.96,
+  "text": 11.48,
+  "box": 12.48,
+  "some": 16.48,
+  "opt": 21.44,
+  "new": 24.08,
+  "noway": 28.48
+ },
+ "gaps": [],
+ "text": "Let's build it. State is a trait: what every state must be able to do. Draft is an empty struct with that trait. And the post has two private fields: its text, and its state, a Box dyn State. That means a box holding some type that has the State trait, and which one can change while the program runs. The Option around it will make sense in a minute. Post new always starts with Draft, and since the field is private, there's no way to make a post that starts anywhere else.",
+ "script": "Let's build it. State is a trait: what every state must be able to do. Draft is an empty struct with that trait. And the post has two private fields: its text, and its state, a Box dyn State. That means a box holding some type that has the State trait, and which one can change while the program runs. The Option around it will make sense in a minute. Post new always starts with Draft, and since the field is private, there's no way to make a post that starts anywhere else.",
+ "words": [
+  {
+   "w": "Let's",
+   "s": 0,
+   "e": 0.32
+  },
+  {
+   "w": "build",
+   "s": 0.44,
+   "e": 0.56
+  },
+  {
+   "w": "it.",
+   "s": 0.68,
+   "e": 1.12
+  },
+  {
+   "w": "State",
+   "s": 1.44,
+   "e": 1.84
+  },
+  {
+   "w": "is",
+   "s": 2,
+   "e": 2.08
+  },
+  {
+   "w": "a",
+   "s": 2.16,
+   "e": 2.24
+  },
+  {
+   "w": "trait:",
+   "s": 2.44,
+   "e": 3.12
+  },
+  {
+   "w": "what",
+   "s": 3.24,
+   "e": 3.36
+  },
+  {
+   "w": "every",
+   "s": 3.48,
+   "e": 3.6
+  },
+  {
+   "w": "state",
+   "s": 3.68,
+   "e": 4
+  },
+  {
+   "w": "must",
+   "s": 4.16,
+   "e": 4.4
+  },
+  {
+   "w": "be",
+   "s": 4.48,
+   "e": 4.56
+  },
+  {
+   "w": "able",
+   "s": 4.68,
+   "e": 4.8
+  },
+  {
+   "w": "to",
+   "s": 4.88,
+   "e": 4.96
+  },
+  {
+   "w": "do.",
+   "s": 5.12,
+   "e": 5.56
+  },
+  {
+   "w": "Draft",
+   "s": 5.84,
+   "e": 6.32
+  },
+  {
+   "w": "is",
+   "s": 6.4,
+   "e": 6.48
+  },
+  {
+   "w": "an",
+   "s": 6.56,
+   "e": 6.64
+  },
+  {
+   "w": "empty",
+   "s": 6.72,
+   "e": 6.96
+  },
+  {
+   "w": "struct",
+   "s": 7.04,
+   "e": 7.44
+  },
+  {
+   "w": "with",
+   "s": 7.52,
+   "e": 7.68
+  },
+  {
+   "w": "that",
+   "s": 7.76,
+   "e": 7.92
+  },
+  {
+   "w": "trait.",
+   "s": 8,
+   "e": 8.56
+  },
+  {
+   "w": "And",
+   "s": 8.8,
+   "e": 8.88
+  },
+  {
+   "w": "the",
+   "s": 8.96,
+   "e": 9
+  },
+  {
+   "w": "post",
+   "s": 9.04,
+   "e": 9.44
+  },
+  {
+   "w": "has",
+   "s": 9.52,
+   "e": 9.76
+  },
+  {
+   "w": "two",
+   "s": 9.84,
+   "e": 10
+  },
+  {
+   "w": "private",
+   "s": 10.08,
+   "e": 10.48
+  },
+  {
+   "w": "fields:",
+   "s": 10.56,
+   "e": 11.36
+  },
+  {
+   "w": "its",
+   "s": 11.48,
+   "e": 11.6
+  },
+  {
+   "w": "text,",
+   "s": 11.68,
+   "e": 12.32
+  },
+  {
+   "w": "and",
+   "s": 12.36,
+   "e": 12.4
+  },
+  {
+   "w": "its",
+   "s": 12.48,
+   "e": 12.64
+  },
+  {
+   "w": "state,",
+   "s": 12.84,
+   "e": 13.36
+  },
+  {
+   "w": "a",
+   "s": 13.4,
+   "e": 13.44
+  },
+  {
+   "w": "Box",
+   "s": 13.52,
+   "e": 13.84
+  },
+  {
+   "w": "dyn",
+   "s": 13.96,
+   "e": 14.08
+  },
+  {
+   "w": "State.",
+   "s": 14.16,
+   "e": 14.56
+  },
+  {
+   "w": "That",
+   "s": 14.96,
+   "e": 15.12
+  },
+  {
+   "w": "means",
+   "s": 15.2,
+   "e": 15.44
+  },
+  {
+   "w": "a",
+   "s": 15.52,
+   "e": 15.6
+  },
+  {
+   "w": "box",
+   "s": 15.68,
+   "e": 16
+  },
+  {
+   "w": "holding",
+   "s": 16.16,
+   "e": 16.32
+  },
+  {
+   "w": "some",
+   "s": 16.48,
+   "e": 16.64
+  },
+  {
+   "w": "type",
+   "s": 16.72,
+   "e": 17.04
+  },
+  {
+   "w": "that",
+   "s": 17.12,
+   "e": 17.2
+  },
+  {
+   "w": "has",
+   "s": 17.28,
+   "e": 17.44
+  },
+  {
+   "w": "the",
+   "s": 17.52,
+   "e": 17.6
+  },
+  {
+   "w": "State",
+   "s": 17.68,
+   "e": 18
+  },
+  {
+   "w": "trait,",
+   "s": 18.08,
+   "e": 18.56
+  },
+  {
+   "w": "and",
+   "s": 18.6,
+   "e": 18.64
+  },
+  {
+   "w": "which",
+   "s": 18.72,
+   "e": 18.88
+  },
+  {
+   "w": "one",
+   "s": 18.96,
+   "e": 19.04
+  },
+  {
+   "w": "can",
+   "s": 19.12,
+   "e": 19.28
+  },
+  {
+   "w": "change",
+   "s": 19.36,
+   "e": 19.68
+  },
+  {
+   "w": "while",
+   "s": 19.76,
+   "e": 19.92
+  },
+  {
+   "w": "the",
+   "s": 19.96,
+   "e": 20
+  },
+  {
+   "w": "program",
+   "s": 20.08,
+   "e": 20.48
+  },
+  {
+   "w": "runs.",
+   "s": 20.56,
+   "e": 21.04
+  },
+  {
+   "w": "The",
+   "s": 21.44,
+   "e": 21.52
+  },
+  {
+   "w": "Option",
+   "s": 21.68,
+   "e": 21.84
+  },
+  {
+   "w": "around",
+   "s": 22,
+   "e": 22.16
+  },
+  {
+   "w": "it",
+   "s": 22.24,
+   "e": 22.32
+  },
+  {
+   "w": "will",
+   "s": 22.4,
+   "e": 22.48
+  },
+  {
+   "w": "make",
+   "s": 22.56,
+   "e": 22.64
+  },
+  {
+   "w": "sense",
+   "s": 22.72,
+   "e": 22.96
+  },
+  {
+   "w": "in",
+   "s": 23,
+   "e": 23.04
+  },
+  {
+   "w": "a",
+   "s": 23.12,
+   "e": 23.16
+  },
+  {
+   "w": "minute.",
+   "s": 23.2,
+   "e": 23.52
+  },
+  {
+   "w": "Post",
+   "s": 24.08,
+   "e": 24.4
+  },
+  {
+   "w": "new",
+   "s": 24.48,
+   "e": 24.8
+  },
+  {
+   "w": "always",
+   "s": 24.96,
+   "e": 25.28
+  },
+  {
+   "w": "starts",
+   "s": 25.36,
+   "e": 25.68
+  },
+  {
+   "w": "with",
+   "s": 25.76,
+   "e": 25.84
+  },
+  {
+   "w": "Draft,",
+   "s": 25.92,
+   "e": 26.72
+  },
+  {
+   "w": "and",
+   "s": 26.8,
+   "e": 26.88
+  },
+  {
+   "w": "since",
+   "s": 27,
+   "e": 27.12
+  },
+  {
+   "w": "the",
+   "s": 27.16,
+   "e": 27.2
+  },
+  {
+   "w": "field",
+   "s": 27.28,
+   "e": 27.52
+  },
+  {
+   "w": "is",
+   "s": 27.56,
+   "e": 27.6
+  },
+  {
+   "w": "private,",
+   "s": 27.68,
+   "e": 28.4
+  },
+  {
+   "w": "there's",
+   "s": 28.48,
+   "e": 28.64
+  },
+  {
+   "w": "no",
+   "s": 28.68,
+   "e": 28.72
+  },
+  {
+   "w": "way",
+   "s": 28.8,
+   "e": 28.96
+  },
+  {
+   "w": "to",
+   "s": 29.04,
+   "e": 29.12
+  },
+  {
+   "w": "make",
+   "s": 29.2,
+   "e": 29.28
+  },
+  {
+   "w": "a",
+   "s": 29.36,
+   "e": 29.44
+  },
+  {
+   "w": "post",
+   "s": 29.6,
+   "e": 29.76
+  },
+  {
+   "w": "that",
+   "s": 29.84,
+   "e": 29.92
+  },
+  {
+   "w": "starts",
+   "s": 30,
+   "e": 30.32
+  },
+  {
+   "w": "anywhere",
+   "s": 30.4,
+   "e": 30.8
+  },
+  {
+   "w": "else.",
+   "s": 30.96,
+   "e": 31.44
+  }
+ ]
+}

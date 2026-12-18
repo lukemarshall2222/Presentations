@@ -1,0 +1,862 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.230
+You share a small Rust library with the world.
+
+2
+00:00:03.320 --> 00:00:05.950
+It's version 1.0.1,
+
+3
+00:00:05.880 --> 00:00:08.310
+and by the evening you find the bug.
+
+4
+00:00:08.440 --> 00:00:11.070
+So you go to delete it, and you can't.
+
+5
+00:00:11.400 --> 00:00:14.270
+Other people's programs already depend on it,
+
+6
+00:00:14.160 --> 00:00:17.870
+and the site that hosts Rust libraries promises they'll keep building.
+
+7
+00:00:18.120 --> 00:00:20.030
+What you publish stays.
+
+8
+00:00:20.360 --> 00:00:23.630
+So it pays to know what to get ready before you publish,
+
+9
+00:00:23.640 --> 00:00:25.950
+and what you can still do after.
+
+10
+00:00:26.467 --> 00:00:31.337
+This is Pressed for Good: preparing and publishing a Rust library.
+
+11
+00:00:33.233 --> 00:00:35.063
+Start with the build itself.
+
+12
+00:00:35.393 --> 00:00:37.023
+You've seen these two lines.
+
+13
+00:00:37.153 --> 00:00:40.583
+Cargo build finishes with dev, unoptimized.
+
+14
+00:00:40.913 --> 00:00:44.583
+cargo build --release finishes with release, optimized.
+
+15
+00:00:44.993 --> 00:00:49.223
+Those are profiles: two ready-made sets of compiler settings.
+
+16
+00:00:49.633 --> 00:00:52.663
+Dev is for you, while you're changing the code and want to
+
+17
+00:00:52.593 --> 00:00:53.863
+see the result quickly.
+
+18
+00:00:54.193 --> 00:00:56.503
+Release is for the people who'll run it.
+
+19
+00:00:57.000 --> 00:00:59.870
+The setting that matters most is opt-level,
+
+20
+00:00:59.800 --> 00:01:01.230
+from zero to three.
+
+21
+00:01:01.640 --> 00:01:05.710
+It says how hard the compiler works to make the program fast.
+
+22
+00:01:05.640 --> 00:01:07.510
+That work takes time.
+
+23
+00:01:07.640 --> 00:01:11.150
+Building one larger program took six seconds without it,
+
+24
+00:01:11.080 --> 00:01:12.470
+and nine with.
+
+25
+00:01:12.600 --> 00:01:15.990
+But you build a release once and run it many times.
+
+26
+00:01:16.120 --> 00:01:20.270
+Here's a small loop: one point nine seconds at level zero,
+
+27
+00:01:20.240 --> 00:01:22.350
+half a second at level three.
+
+28
+00:01:22.280 --> 00:01:25.950
+So dev defaults to zero and release to three.
+
+29
+00:01:26.467 --> 00:01:28.457
+You can override any setting.
+
+30
+00:01:28.787 --> 00:01:32.297
+Say your program is painfully slow while you test it.
+
+31
+00:01:32.267 --> 00:01:35.497
+In Cargo.toml, under profile dev,
+
+32
+00:01:35.427 --> 00:01:37.377
+set opt-level to one.
+
+33
+00:01:37.507 --> 00:01:40.137
+Every other default stays as it was.
+
+34
+00:01:40.067 --> 00:01:44.297
+So here's a question: what level does cargo build --release use now?
+
+35
+00:01:48.175 --> 00:01:49.605
+Still three.
+
+36
+00:01:49.535 --> 00:01:53.818
+The two profiles are set separately, and you've only touched dev.
+
+37
+00:01:53.722 --> 00:01:57.445
+And on that small loop, level one already gives nearly all the
+
+38
+00:01:57.375 --> 00:01:58.405
+speed.
+
+39
+00:02:00.300 --> 00:02:02.210
+Next, the words.
+
+40
+00:02:02.380 --> 00:02:05.970
+You write a comment with two slashes for whoever reads your code.
+
+41
+00:02:06.380 --> 00:02:10.130
+But most people who use your library will never open its code.
+
+42
+00:02:10.220 --> 00:02:12.050
+They need to know how to call it,
+
+43
+00:02:11.980 --> 00:02:13.770
+not how it works inside.
+
+44
+00:02:13.900 --> 00:02:18.130
+For them there's a second kind, the documentation comment:
+
+45
+00:02:18.100 --> 00:02:19.250
+three slashes.
+
+46
+00:02:19.767 --> 00:02:22.797
+It goes directly above the thing it describes,
+
+47
+00:02:22.847 --> 00:02:25.437
+here a function called add_one.
+
+48
+00:02:25.607 --> 00:02:28.797
+The text is written in Markdown: plain text,
+
+49
+00:02:28.687 --> 00:02:30.877
+with a few marks for formatting.
+
+50
+00:02:30.807 --> 00:02:34.477
+A hash makes a heading, and by custom this one is called
+
+51
+00:02:34.487 --> 00:02:35.717
+Examples.
+
+52
+00:02:35.847 --> 00:02:38.477
+Three backticks open a block of code,
+
+53
+00:02:38.407 --> 00:02:41.997
+and inside it is a complete little program that calls the function
+
+54
+00:02:41.927 --> 00:02:43.357
+and checks the answer.
+
+55
+00:02:43.867 --> 00:02:46.977
+Cargo doc turns these comments into web pages,
+
+56
+00:02:46.867 --> 00:02:49.257
+in the folder target/doc.
+
+57
+00:02:49.387 --> 00:02:52.177
+Add --open and it opens them in your browser,
+
+58
+00:02:52.107 --> 00:02:55.017
+with the pages of every library you depend on.
+
+59
+00:02:55.147 --> 00:02:57.777
+Here's the one for add_one: the name,
+
+60
+00:02:57.667 --> 00:03:00.497
+the signature, your sentence, your example.
+
+61
+00:03:00.587 --> 00:03:03.937
+If you've ever looked something up in Rust's own documentation,
+
+62
+00:03:03.867 --> 00:03:05.297
+you know this page.
+
+63
+00:03:05.187 --> 00:03:07.057
+It's made by the same tool.
+
+64
+00:03:07.567 --> 00:03:10.477
+Four headings turn up again and again.
+
+65
+00:03:10.607 --> 00:03:12.917
+Examples: how to use it.
+
+66
+00:03:13.327 --> 00:03:17.397
+Panics: the situations where this function stops the program.
+
+67
+00:03:17.727 --> 00:03:21.557
+Errors: if it returns a Result, what can go wrong,
+
+68
+00:03:21.487 --> 00:03:23.557
+so callers can deal with each case.
+
+69
+00:03:23.967 --> 00:03:28.517
+Safety: if it's marked unsafe, what the caller has to guarantee.
+
+70
+00:03:29.007 --> 00:03:31.317
+Most functions don't need all four.
+
+71
+00:03:31.407 --> 00:03:32.917
+Use them as a checklist.
+
+72
+00:03:33.400 --> 00:03:35.950
+Nothing helps a reader like an example,
+
+73
+00:03:35.880 --> 00:03:39.470
+and nothing is worse than an example that no longer works.
+
+74
+00:03:39.880 --> 00:03:41.470
+So Rust runs them.
+
+75
+00:03:41.880 --> 00:03:44.910
+Cargo test takes the code out of your documentation,
+
+76
+00:03:44.880 --> 00:03:46.430
+compiles it and runs it.
+
+77
+00:03:46.840 --> 00:03:49.630
+Here it is, after the ordinary tests:
+
+78
+00:03:49.560 --> 00:03:53.310
+doc-tests, add_one, line five, ok.
+
+79
+00:03:53.800 --> 00:03:58.510
+Now someone changes the body, from x + 1 to x + 2,
+
+80
+00:03:58.600 --> 00:03:59.870
+and forgets the comment.
+
+81
+00:04:00.280 --> 00:04:02.070
+Does cargo build notice?
+
+82
+00:04:02.120 --> 00:04:03.550
+Does cargo test?
+
+83
+00:04:07.436 --> 00:04:10.946
+The build is happy: a number goes in and a number comes
+
+84
+00:04:10.876 --> 00:04:11.826
+out.
+
+85
+00:04:11.756 --> 00:04:13.426
+The test isn't.
+
+86
+00:04:13.356 --> 00:04:17.366
+Your example says six, and the function says seven.
+
+87
+00:04:17.316 --> 00:04:20.466
+Whichever of the two is wrong, you hear about it before your
+
+88
+00:04:20.436 --> 00:04:21.586
+readers do.
+
+89
+00:04:22.100 --> 00:04:26.210
+One more kind: two slashes and an exclamation mark.
+
+90
+00:04:26.340 --> 00:04:29.410
+Three slashes describe the thing that comes next.
+
+91
+00:04:29.540 --> 00:04:31.930
+This one describes the thing it's inside.
+
+92
+00:04:32.260 --> 00:04:35.610
+Put it at the top of lib.rs and it describes
+
+93
+00:04:35.500 --> 00:04:39.210
+the whole library, and its text goes on the front page.
+
+94
+00:04:39.300 --> 00:04:42.250
+That's where to tell a newcomer what the library is for and
+
+95
+00:04:42.180 --> 00:04:43.450
+how it's arranged.
+
+96
+00:04:45.333 --> 00:04:47.483
+Here's a library called art.
+
+97
+00:04:47.733 --> 00:04:49.403
+Inside, it's tidy.
+
+98
+00:04:49.733 --> 00:04:54.643
+The module kinds holds two types, PrimaryColor and SecondaryColor.
+
+99
+00:04:54.773 --> 00:04:58.123
+The module utils holds a function, mix.
+
+100
+00:04:58.293 --> 00:05:01.003
+Now look at its front page as a stranger:
+
+101
+00:05:00.933 --> 00:05:03.643
+two words, kinds and utils.
+
+102
+00:05:04.053 --> 00:05:06.283
+The colours and mix are all in there,
+
+103
+00:05:06.213 --> 00:05:08.283
+but you'd have to click to find out.
+
+104
+00:05:08.800 --> 00:05:12.870
+So everyone who uses it has to learn your filing system first.
+
+105
+00:05:13.200 --> 00:05:16.750
+Use art, then kinds, then PrimaryColor.
+
+106
+00:05:16.880 --> 00:05:19.830
+Use art, then utils, then mix.
+
+107
+00:05:20.160 --> 00:05:23.510
+If they guess the obvious thing, art::mix,
+
+108
+00:05:23.400 --> 00:05:25.990
+the compiler says there's no mix in the root.
+
+109
+00:05:26.400 --> 00:05:29.030
+The modules help the people who work on the library.
+
+110
+00:05:29.280 --> 00:05:31.750
+To everyone else they're just in the way.
+
+111
+00:05:32.267 --> 00:05:34.257
+You don't have to move anything.
+
+112
+00:05:34.347 --> 00:05:37.897
+Write pub use and the path, at the top of the file.
+
+113
+00:05:38.027 --> 00:05:42.017
+That's a re-export: it takes something public in one place and makes
+
+114
+00:05:41.907 --> 00:05:44.017
+it public in a second place too,
+
+115
+00:05:43.947 --> 00:05:45.857
+as if it had been defined there.
+
+116
+00:05:46.027 --> 00:05:49.377
+Three lines, and all three names are on the front page.
+
+117
+00:05:49.867 --> 00:05:54.097
+Now the short paths work: art::PrimaryColor;
+
+118
+00:05:54.027 --> 00:05:55.297
+art::mix.
+
+119
+00:05:55.707 --> 00:05:59.057
+The long ones still do, so nobody's code breaks.
+
+120
+00:05:59.387 --> 00:06:03.537
+You've separated two things: how the code is arranged for you,
+
+121
+00:06:03.467 --> 00:06:05.137
+and how it looks from outside.
+
+122
+00:06:05.627 --> 00:06:09.137
+Some libraries also use pub use to pass on a type from
+
+123
+00:06:09.067 --> 00:06:13.137
+another library, so that it becomes part of their own public face.
+
+124
+00:06:15.033 --> 00:06:18.143
+The place to publish is crates.io.
+
+125
+00:06:18.553 --> 00:06:22.543
+A crate is simply Rust's word for a library or a program.
+
+126
+00:06:22.873 --> 00:06:24.863
+You sign in with a GitHub account,
+
+127
+00:06:24.793 --> 00:06:28.223
+and from your account page you take an API token:
+
+128
+00:06:28.113 --> 00:06:29.823
+a long secret string.
+
+129
+00:06:30.313 --> 00:06:32.943
+Run cargo login and paste it in,
+
+130
+00:06:32.873 --> 00:06:35.823
+and cargo keeps it in a file in your home folder.
+
+131
+00:06:35.993 --> 00:06:39.023
+Anyone who has that token can publish as you.
+
+132
+00:06:39.193 --> 00:06:40.503
+Don't share it.
+
+133
+00:06:40.553 --> 00:06:42.623
+If it ever gets out, revoke it,
+
+134
+00:06:42.553 --> 00:06:44.143
+and make yourself a new one.
+
+135
+00:06:44.633 --> 00:06:47.663
+Your library needs a name nobody else has.
+
+136
+00:06:47.753 --> 00:06:50.223
+On your own machine you can call it anything.
+
+137
+00:06:50.313 --> 00:06:54.143
+On crates.io, names go to whoever comes first,
+
+138
+00:06:54.073 --> 00:06:56.143
+and once one's taken, it's taken.
+
+139
+00:06:56.473 --> 00:06:58.863
+So search before you get attached to it,
+
+140
+00:06:58.793 --> 00:07:01.823
+and change the name in Cargo.toml if you have to.
+
+141
+00:07:02.333 --> 00:07:04.563
+Try to publish with just a name,
+
+142
+00:07:04.493 --> 00:07:05.603
+and you're turned away.
+
+143
+00:07:05.933 --> 00:07:09.283
+There's a warning, then an error from the server:
+
+144
+00:07:09.213 --> 00:07:11.803
+missing description, missing license.
+
+145
+00:07:11.933 --> 00:07:14.243
+People need to know what your crate does,
+
+146
+00:07:14.173 --> 00:07:16.483
+and on what terms they may use it.
+
+147
+00:07:16.373 --> 00:07:18.803
+The description can be a sentence or two.
+
+148
+00:07:18.693 --> 00:07:21.683
+It's what people see next to your crate when they search.
+
+149
+00:07:22.167 --> 00:07:24.317
+For the licence, you write a short,
+
+150
+00:07:24.407 --> 00:07:28.557
+standard name from a public list called SPDX:
+
+151
+00:07:28.487 --> 00:07:29.757
+MIT, say.
+
+152
+00:07:30.167 --> 00:07:33.917
+Many Rust projects use the same pair as Rust itself,
+
+153
+00:07:33.847 --> 00:07:36.237
+MIT OR Apache-2.0.
+
+154
+00:07:36.567 --> 00:07:40.317
+The or means whoever uses your code can choose either.
+
+155
+00:07:40.647 --> 00:07:43.597
+If yours isn't on the list, put the text in a file
+
+156
+00:07:43.527 --> 00:07:46.077
+and point to it with license-file.
+
+157
+00:07:46.167 --> 00:07:49.197
+Then Cargo.toml is ready.
+
+158
+00:07:51.100 --> 00:07:52.450
+Cargo publish.
+
+159
+00:07:52.540 --> 00:07:56.130
+Watch what it does, because it isn't just an upload.
+
+160
+00:07:56.060 --> 00:07:58.930
+It packs your files into one archive.
+
+161
+00:07:58.860 --> 00:08:01.810
+Then it unpacks that archive and builds it,
+
+162
+00:08:01.740 --> 00:08:04.850
+the packed copy, to be sure that what you're sending works on
+
+163
+00:08:04.780 --> 00:08:05.890
+its own.
+
+164
+00:08:05.820 --> 00:08:09.090
+Only then does it upload, and wait until the crate can be
+
+165
+00:08:09.020 --> 00:08:10.050
+found.
+
+166
+00:08:09.980 --> 00:08:12.850
+From now on anyone can add it to their project.
+
+167
+00:08:13.367 --> 00:08:15.077
+And that's permanent.
+
+168
+00:08:15.207 --> 00:08:19.117
+Version 0.1.0 can never be overwritten,
+
+169
+00:08:19.007 --> 00:08:22.997
+and the code can't be deleted, except in a few special cases.
+
+170
+00:08:23.127 --> 00:08:24.637
+That isn't carelessness.
+
+171
+00:08:24.807 --> 00:08:29.117
+It's the point: crates.io is meant to be an archive,
+
+172
+00:08:29.047 --> 00:08:33.437
+so that a project that builds today still builds years from now.
+
+173
+00:08:33.367 --> 00:08:37.677
+If versions could vanish, any project could stop working overnight.
+
+174
+00:08:37.607 --> 00:08:40.557
+What there's no limit on is new versions.
+
+175
+00:08:41.067 --> 00:08:45.537
+To release a new version, change version in Cargo.toml and
+
+176
+00:08:45.547 --> 00:08:46.417
+publish again.
+
+177
+00:08:46.747 --> 00:08:47.617
+Which number?
+
+178
+00:08:47.947 --> 00:08:52.017
+Rust uses semantic versioning, where the three numbers are a message to
+
+179
+00:08:51.947 --> 00:08:52.817
+your users.
+
+180
+00:08:53.147 --> 00:08:56.857
+A fix that changes nothing else: raise the last.
+
+181
+00:08:56.987 --> 00:09:00.257
+Something added, and old code still works:
+
+182
+00:09:00.267 --> 00:09:01.057
+raise the middle.
+
+183
+00:09:01.467 --> 00:09:05.057
+Something that can break their code: raise the first.
+
+184
+00:09:05.147 --> 00:09:08.017
+They can tell from the number whether it's safe to take.
+
+185
+00:09:09.933 --> 00:09:12.923
+Back to that broken 1.0.1.
+
+186
+00:09:13.053 --> 00:09:16.163
+You can't delete it, but you can yank it.
+
+187
+00:09:16.333 --> 00:09:20.003
+Yanking marks a version so that nobody new starts using it.
+
+188
+00:09:20.493 --> 00:09:24.163
+Now, a project built last month has 1.0.1
+
+189
+00:09:24.173 --> 00:09:27.283
+written in its lock file, Cargo.lock,
+
+190
+00:09:27.213 --> 00:09:30.403
+where cargo records the exact versions it used.
+
+191
+00:09:30.493 --> 00:09:33.843
+And a brand-new project asks for version 1.0.
+
+192
+00:09:34.333 --> 00:09:36.243
+Which version does each one get?
+
+193
+00:09:40.131 --> 00:09:43.521
+The old project keeps 1.0.1.
+
+194
+00:09:43.411 --> 00:09:46.414
+It built yesterday and it builds today.
+
+195
+00:09:46.318 --> 00:09:49.441
+The new one is given 1.0.0,
+
+196
+00:09:49.331 --> 00:09:51.001
+the best one left.
+
+197
+00:09:51.500 --> 00:09:54.770
+The command is cargo yank, with the version.
+
+198
+00:09:54.860 --> 00:09:58.130
+If someone insists on exactly the yanked version,
+
+199
+00:09:58.060 --> 00:10:02.130
+cargo tells them why it can't: version 1.0.1
+
+200
+00:10:02.140 --> 00:10:03.130
+is yanked.
+
+201
+00:10:03.180 --> 00:10:07.010
+And if you change your mind, it's the same command with --undo.
+
+202
+00:10:07.500 --> 00:10:08.810
+One warning.
+
+203
+00:10:08.940 --> 00:10:10.850
+A yank deletes nothing.
+
+204
+00:10:11.180 --> 00:10:14.730
+The code is still there, and anyone can still read it.
+
+205
+00:10:14.860 --> 00:10:17.490
+So if you publish a password by accident,
+
+206
+00:10:17.420 --> 00:10:19.090
+yanking won't help.
+
+207
+00:10:19.020 --> 00:10:21.650
+The only fix is to change the password,
+
+208
+00:10:21.580 --> 00:10:22.690
+right away.
+
+209
+00:10:24.600 --> 00:10:29.230
+So, before you publish: write comments your users will read,
+
+210
+00:10:29.160 --> 00:10:30.990
+with examples that get tested.
+
+211
+00:10:31.320 --> 00:10:33.990
+Give them a simple way in with pub use.
+
+212
+00:10:34.040 --> 00:10:36.430
+Say what it does, and on what terms.
+
+213
+00:10:36.680 --> 00:10:39.550
+Then publish, and the version is there for good.
+
+214
+00:10:39.640 --> 00:10:42.270
+If it turns out wrong, publish a better one,
+
+215
+00:10:42.200 --> 00:10:43.790
+and yank the bad one.
+

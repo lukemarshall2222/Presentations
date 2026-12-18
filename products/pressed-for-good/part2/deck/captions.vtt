@@ -1,0 +1,718 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.550
+Here are two programs, adder and counter,
+
+2
+00:00:03.480 --> 00:00:06.110
+that both use a little library, add_one.
+
+3
+00:00:06.600 --> 00:00:10.030
+Build the first: cargo compiles add_one,
+
+4
+00:00:09.960 --> 00:00:10.910
+then adder.
+
+5
+00:00:11.400 --> 00:00:14.590
+Build the second: cargo compiles add_one,
+
+6
+00:00:14.680 --> 00:00:16.270
+again, then counter.
+
+7
+00:00:17.080 --> 00:00:22.110
+Same library, same code, same machine, and the work was done twice.
+
+8
+00:00:22.040 --> 00:00:24.790
+With a library this small you'd never notice.
+
+9
+00:00:24.680 --> 00:00:26.910
+With a big one, you'd be waiting.
+
+10
+00:00:27.400 --> 00:00:31.790
+This is Under One Roof: workspaces, shared tools,
+
+11
+00:00:31.720 --> 00:00:33.710
+and your own cargo commands.
+
+12
+00:00:35.600 --> 00:00:38.310
+A package is what cargo new gives you:
+
+13
+00:00:38.240 --> 00:00:40.470
+a folder with a Cargo.toml.
+
+14
+00:00:40.800 --> 00:00:43.670
+Usually there's a library in it, or a program,
+
+15
+00:00:43.560 --> 00:00:44.230
+or both.
+
+16
+00:00:44.720 --> 00:00:47.990
+Then the library grows, until you want to split it into several
+
+17
+00:00:48.000 --> 00:00:49.070
+smaller ones.
+
+18
+00:00:49.120 --> 00:00:49.910
+That's healthy.
+
+19
+00:00:50.240 --> 00:00:52.550
+Small pieces are easier to understand.
+
+20
+00:00:52.960 --> 00:00:57.270
+But now you've several packages that belong together and change together.
+
+21
+00:00:57.767 --> 00:01:01.517
+If they stay separate packages, each one builds in a folder of
+
+22
+00:01:01.447 --> 00:01:05.117
+its own, called target, and each keeps a lock file of its
+
+23
+00:01:05.047 --> 00:01:10.117
+own, Cargo.lock, the record of exactly which versions it uses.
+
+24
+00:01:10.247 --> 00:01:13.357
+So shared code is compiled once for each of them,
+
+25
+00:01:13.247 --> 00:01:15.837
+and the recorded versions can drift apart.
+
+26
+00:01:16.333 --> 00:01:18.563
+A workspace is cargo's answer.
+
+27
+00:01:18.973 --> 00:01:21.923
+It's a set of packages that share two things:
+
+28
+00:01:21.893 --> 00:01:24.683
+one output folder, and one lock file.
+
+29
+00:01:24.813 --> 00:01:28.403
+They're still separate packages, each with its own name and its own
+
+30
+00:01:28.333 --> 00:01:29.603
+Cargo.toml.
+
+31
+00:01:29.853 --> 00:01:31.683
+They just live under one roof.
+
+32
+00:01:33.567 --> 00:01:37.757
+Make a folder, add, and put a Cargo.toml in it.
+
+33
+00:01:37.887 --> 00:01:40.757
+This one's different: there's no package table,
+
+34
+00:01:40.687 --> 00:01:42.277
+because it isn't a package.
+
+35
+00:01:42.607 --> 00:01:46.357
+It says workspace, and one setting, resolver.
+
+36
+00:01:46.847 --> 00:01:50.277
+The resolver is the part of cargo that decides which versions of
+
+37
+00:01:50.167 --> 00:01:52.077
+your dependencies to use.
+
+38
+00:01:52.207 --> 00:01:53.877
+Three is the current one.
+
+39
+00:01:53.967 --> 00:01:57.397
+Leave the line out here and cargo falls back to the oldest,
+
+40
+00:01:57.327 --> 00:01:58.357
+with a warning.
+
+41
+00:01:58.867 --> 00:02:03.177
+Now, inside that folder, cargo new adder.
+
+42
+00:02:03.187 --> 00:02:05.017
+Cargo sees where it is.
+
+43
+00:02:04.947 --> 00:02:08.217
+It makes the package, and it also writes it into the workspace
+
+44
+00:02:08.147 --> 00:02:10.777
+file, in a list called members.
+
+45
+00:02:10.667 --> 00:02:11.897
+You don't have to.
+
+46
+00:02:12.400 --> 00:02:15.750
+Build it, and a target folder appears at the top,
+
+47
+00:02:15.680 --> 00:02:17.830
+next to the one Cargo.lock.
+
+48
+00:02:18.240 --> 00:02:21.110
+The adder folder has no target of its own.
+
+49
+00:02:21.280 --> 00:02:25.670
+Now step inside the adder folder and run cargo build from there.
+
+50
+00:02:25.840 --> 00:02:30.390
+Where does the compiled program go: into a target inside adder,
+
+51
+00:02:30.320 --> 00:02:31.590
+or the one at the top?
+
+52
+00:02:35.466 --> 00:02:37.216
+The one at the top.
+
+53
+00:02:37.146 --> 00:02:39.736
+It makes no difference where you stand.
+
+54
+00:02:39.626 --> 00:02:42.656
+A workspace has one output folder.
+
+55
+00:02:43.167 --> 00:02:44.877
+Why insist on that?
+
+56
+00:02:45.007 --> 00:02:48.357
+Packages in a workspace are meant to use each other.
+
+57
+00:02:48.287 --> 00:02:50.437
+If each had its own output folder,
+
+58
+00:02:50.367 --> 00:02:52.917
+each would have to compile all the others again,
+
+59
+00:02:52.847 --> 00:02:55.317
+just to have a copy in the right place.
+
+60
+00:02:55.287 --> 00:02:58.037
+With one folder, a thing is compiled once,
+
+61
+00:02:57.967 --> 00:03:00.117
+and everyone takes it from there.
+
+62
+00:03:00.047 --> 00:03:03.477
+The same three packages as before, now together:
+
+63
+00:03:03.447 --> 00:03:05.717
+add_one is compiled once.
+
+64
+00:03:07.600 --> 00:03:11.030
+Add a second package, a library this time:
+
+65
+00:03:10.960 --> 00:03:13.510
+cargo new add_one --lib.
+
+66
+00:03:13.920 --> 00:03:17.430
+It joins the list of members, and it holds one function,
+
+67
+00:03:17.400 --> 00:03:18.790
+which adds one.
+
+68
+00:03:19.300 --> 00:03:21.810
+You might expect adder to see it now.
+
+69
+00:03:21.940 --> 00:03:22.930
+It doesn't.
+
+70
+00:03:23.060 --> 00:03:27.290
+Cargo never assumes that two packages in a workspace use each other.
+
+71
+00:03:27.380 --> 00:03:28.850
+You have to say so.
+
+72
+00:03:28.980 --> 00:03:32.810
+In adder's own Cargo.toml, under dependencies,
+
+73
+00:03:32.740 --> 00:03:35.770
+write add_one and the path to its folder.
+
+74
+00:03:35.860 --> 00:03:40.490
+Or type cargo add add_one: it finds the one next door.
+
+75
+00:03:41.000 --> 00:03:43.550
+Now adder can call add_one.
+
+76
+00:03:43.720 --> 00:03:46.990
+Build from the top folder, and cargo works out the order by
+
+77
+00:03:46.960 --> 00:03:50.910
+itself: the library first, then the program that needs it.
+
+78
+00:03:51.320 --> 00:03:55.230
+To run a particular program, name its package with -p.
+
+79
+00:03:55.640 --> 00:03:57.790
+Ten plus one is eleven.
+
+80
+00:03:59.700 --> 00:04:04.250
+Suppose add_one needs rand, a library for random numbers.
+
+81
+00:04:04.340 --> 00:04:07.210
+Add it to add_one's dependencies and build.
+
+82
+00:04:07.620 --> 00:04:11.690
+Cargo downloads it and writes the exact version into the lock file,
+
+83
+00:04:11.580 --> 00:04:12.730
+the one at the top.
+
+84
+00:04:12.820 --> 00:04:15.530
+You asked for 0.8.5,
+
+85
+00:04:15.460 --> 00:04:18.570
+and today you get 0.8.8,
+
+86
+00:04:18.500 --> 00:04:22.570
+because that line means 0.8.5 or anything newer
+
+87
+00:04:22.500 --> 00:04:23.770
+that's compatible.
+
+88
+00:04:23.700 --> 00:04:25.530
+The lock file says which.
+
+89
+00:04:26.033 --> 00:04:30.103
+So rand is downloaded, it's compiled, and it's in the shared lock
+
+90
+00:04:30.033 --> 00:04:30.583
+file.
+
+91
+00:04:30.993 --> 00:04:33.703
+Over in adder, you write use rand.
+
+92
+00:04:34.033 --> 00:04:35.143
+Does it compile?
+
+93
+00:04:39.016 --> 00:04:39.966
+No.
+
+94
+00:04:39.896 --> 00:04:42.286
+No external crate rand.
+
+95
+00:04:42.176 --> 00:04:44.966
+A shared folder isn't a shared list.
+
+96
+00:04:44.856 --> 00:04:47.766
+Each package says for itself what it uses,
+
+97
+00:04:47.656 --> 00:04:49.566
+and adder never asked.
+
+98
+00:04:50.067 --> 00:04:53.257
+The fix is to add rand to adder's file too.
+
+99
+00:04:53.587 --> 00:04:57.017
+Now two packages ask for it, and there's still one entry in
+
+100
+00:04:56.947 --> 00:05:00.617
+the lock file, one download, one copy compiled.
+
+101
+00:05:00.707 --> 00:05:04.537
+Everyone uses the same version, so a value that add_one makes
+
+102
+00:05:04.467 --> 00:05:07.017
+with rand is something adder can use.
+
+103
+00:05:07.533 --> 00:05:11.763
+What if one package asks for version 0.8 and another
+
+104
+00:05:11.693 --> 00:05:14.803
+for 0.9, and those two aren't compatible?
+
+105
+00:05:15.133 --> 00:05:18.763
+Then cargo brings in both, and both are in the lock file.
+
+106
+00:05:18.813 --> 00:05:20.123
+It still builds.
+
+107
+00:05:20.253 --> 00:05:23.363
+Cargo will always try to get by with as few versions as
+
+108
+00:05:23.293 --> 00:05:26.723
+it can, but it won't pretend that two different ones are the
+
+109
+00:05:26.773 --> 00:05:27.363
+same.
+
+110
+00:05:29.267 --> 00:05:32.937
+Put a test in add_one, and run cargo test at the
+
+111
+00:05:32.867 --> 00:05:33.417
+top.
+
+112
+00:05:33.667 --> 00:05:35.417
+It tests every member.
+
+113
+00:05:35.507 --> 00:05:38.217
+You get a report for each: add_one,
+
+114
+00:05:38.147 --> 00:05:40.137
+one test, passed.
+
+115
+00:05:40.067 --> 00:05:41.657
+Adder, no tests.
+
+116
+00:05:42.067 --> 00:05:45.097
+Then the examples in add_one's documentation,
+
+117
+00:05:45.027 --> 00:05:46.297
+none of those either.
+
+118
+00:05:46.800 --> 00:05:50.550
+To test a single package, use -p again,
+
+119
+00:05:50.480 --> 00:05:54.710
+and its name: cargo test -p add_one.
+
+120
+00:05:54.800 --> 00:05:56.470
+Adder isn't touched.
+
+121
+00:05:56.640 --> 00:05:59.910
+If you publish these packages, it's the same idea:
+
+122
+00:05:59.840 --> 00:06:02.710
+each is published separately, by name.
+
+123
+00:06:03.200 --> 00:06:06.790
+A workspace is worth setting up when you have packages that change
+
+124
+00:06:06.720 --> 00:06:07.590
+together.
+
+125
+00:06:07.760 --> 00:06:12.070
+Each stays small enough to understand, and they can't quietly drift onto
+
+126
+00:06:12.080 --> 00:06:14.230
+different versions of the same thing.
+
+127
+00:06:16.133 --> 00:06:19.563
+Cargo can also fetch programs that other people have shared,
+
+128
+00:06:19.493 --> 00:06:22.923
+for you to use: cargo install, and the name.
+
+129
+00:06:23.253 --> 00:06:26.283
+It's meant for tools Rust programmers pass around,
+
+130
+00:06:26.213 --> 00:06:28.923
+not to replace your system's own installer.
+
+131
+00:06:29.253 --> 00:06:31.603
+Now, rand is a library.
+
+132
+00:06:31.733 --> 00:06:34.203
+What does cargo install rand do?
+
+133
+00:06:38.076 --> 00:06:39.586
+It refuses.
+
+134
+00:06:39.516 --> 00:06:41.826
+There is nothing to install in rand,
+
+135
+00:06:41.796 --> 00:06:43.786
+because it has no binaries.
+
+136
+00:06:43.676 --> 00:06:47.706
+A package needs a binary target, something that runs.
+
+137
+00:06:47.596 --> 00:06:50.039
+A library does nothing alone.
+
+138
+00:06:49.943 --> 00:06:52.386
+You use it inside something else.
+
+139
+00:06:52.900 --> 00:06:54.290
+Here's a real one.
+
+140
+00:06:54.420 --> 00:06:57.050
+ripgrep is a tool for searching files,
+
+141
+00:06:57.020 --> 00:06:57.930
+written in Rust.
+
+142
+00:06:58.260 --> 00:06:59.450
+Watch the output.
+
+143
+00:06:59.540 --> 00:07:03.210
+Cargo downloads the source code, not a finished program,
+
+144
+00:07:03.140 --> 00:07:06.490
+and compiles it on your machine, with the release profile,
+
+145
+00:07:06.420 --> 00:07:07.370
+so it's fast.
+
+146
+00:07:07.700 --> 00:07:11.530
+And read the last lines: the package is called ripgrep,
+
+147
+00:07:11.420 --> 00:07:14.730
+but the program it installed is called rg.
+
+148
+00:07:15.233 --> 00:07:19.063
+It goes into one folder, .cargo/bin,
+
+149
+00:07:18.953 --> 00:07:20.303
+in your home folder.
+
+150
+00:07:20.433 --> 00:07:23.543
+For your terminal to find it, that folder has to be on
+
+151
+00:07:23.513 --> 00:07:26.703
+your path, the list of places it searches when you type a
+
+152
+00:07:26.593 --> 00:07:27.463
+command.
+
+153
+00:07:27.553 --> 00:07:29.983
+The usual Rust installer sets that up.
+
+154
+00:07:30.033 --> 00:07:32.183
+If it's missing, cargo warns you.
+
+155
+00:07:32.513 --> 00:07:35.223
+Then type rg, and it runs.
+
+156
+00:07:37.133 --> 00:07:39.603
+There's one more thing the path makes possible.
+
+157
+00:07:39.933 --> 00:07:44.003
+Type cargo hello, and cargo says there's no such command.
+
+158
+00:07:44.333 --> 00:07:47.043
+But before it gives up, it looks on your path for a
+
+159
+00:07:46.973 --> 00:07:49.523
+program called cargo-hello.
+
+160
+00:07:49.933 --> 00:07:51.763
+If there is one, it runs it.
+
+161
+00:07:52.013 --> 00:07:53.523
+That's the whole mechanism.
+
+162
+00:07:53.773 --> 00:07:55.763
+Nobody had to change cargo.
+
+163
+00:07:56.267 --> 00:07:58.737
+So write a small program with that name,
+
+164
+00:07:58.827 --> 00:08:02.737
+install it, and cargo hello world works as if it had always
+
+165
+00:08:02.667 --> 00:08:03.297
+been there.
+
+166
+00:08:03.707 --> 00:08:05.777
+It even shows up in cargo --list,
+
+167
+00:08:05.747 --> 00:08:07.137
+next to build and run.
+
+168
+00:08:07.547 --> 00:08:10.897
+Its arguments arrive with the command's own name first.
+
+169
+00:08:11.387 --> 00:08:14.817
+Many of the tools Rust programmers rely on are made just this
+
+170
+00:08:14.747 --> 00:08:15.457
+way.
+
+171
+00:08:17.367 --> 00:08:21.597
+So: when one package becomes several, give them a workspace.
+
+172
+00:08:21.927 --> 00:08:25.917
+One output folder, one lock file, and each package says what it
+
+173
+00:08:25.847 --> 00:08:26.757
+uses.
+
+174
+00:08:26.887 --> 00:08:30.237
+Install other people's programs with cargo install,
+
+175
+00:08:30.127 --> 00:08:33.437
+and extend cargo itself with a program of the right name.
+
+176
+00:08:33.847 --> 00:08:37.037
+Rust's own library is kept small on purpose,
+
+177
+00:08:36.967 --> 00:08:39.517
+so most of what you use will come from people who shared
+
+178
+00:08:39.407 --> 00:08:40.157
+it this way.
+
+179
+00:08:40.487 --> 00:08:42.077
+That can include you.
+

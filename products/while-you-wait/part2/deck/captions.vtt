@@ -1,0 +1,898 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:04.030
+This program sends itself four words, half a second apart.
+
+2
+00:00:04.440 --> 00:00:07.550
+Send, wait, send, wait.
+
+3
+00:00:07.720 --> 00:00:10.710
+You'd expect them to come in half a second apart too.
+
+4
+00:00:10.920 --> 00:00:11.750
+Nothing.
+
+5
+00:00:11.880 --> 00:00:12.510
+Nothing.
+
+6
+00:00:12.920 --> 00:00:16.390
+Then, after two seconds, all four at once.
+
+7
+00:00:16.520 --> 00:00:19.510
+And then it sits there, and never ends.
+
+8
+00:00:19.720 --> 00:00:21.550
+There's no bug in the library.
+
+9
+00:00:21.440 --> 00:00:24.110
+It's doing exactly what the code says.
+
+10
+00:00:24.040 --> 00:00:26.670
+By the end of this, you'll see both reasons,
+
+11
+00:00:26.600 --> 00:00:29.150
+and fix them with two small changes.
+
+12
+00:00:29.667 --> 00:00:31.137
+Whose Turn Is It?
+
+13
+00:00:31.267 --> 00:00:33.897
+Taking turns in async Rust.
+
+14
+00:00:35.800 --> 00:00:36.910
+A quick recap.
+
+15
+00:00:37.240 --> 00:00:41.150
+An async block is a future: a piece of work that may
+
+16
+00:00:41.080 --> 00:00:41.950
+have to wait.
+
+17
+00:00:42.280 --> 00:00:44.750
+It does nothing until something asks it.
+
+18
+00:00:45.080 --> 00:00:48.270
+Await asks, and if the answer is not ready,
+
+19
+00:00:48.200 --> 00:00:51.310
+the code pauses there, and something else can run.
+
+20
+00:00:51.480 --> 00:00:53.630
+A runtime does the asking.
+
+21
+00:00:53.720 --> 00:00:58.750
+Here it's started by block_on, from trpl,
+
+22
+00:00:58.920 --> 00:01:03.550
+a small teaching crate that re-exports parts of two widely used ones,
+
+23
+00:01:03.480 --> 00:01:04.990
+futures and Tokio.
+
+24
+00:01:05.320 --> 00:01:08.750
+Every example here runs inside one block_on.
+
+25
+00:01:09.267 --> 00:01:13.057
+Two loops that count, with half a second between lines.
+
+26
+00:01:13.187 --> 00:01:16.977
+Put the first in spawn_task: that hands the future to the
+
+27
+00:01:16.867 --> 00:01:18.777
+runtime as a task of its own.
+
+28
+00:01:19.187 --> 00:01:21.417
+The second loop stays in the main block.
+
+29
+00:01:21.747 --> 00:01:23.017
+Notice the sleep.
+
+30
+00:01:23.267 --> 00:01:27.097
+It's trpl::sleep, and you await it,
+
+31
+00:01:27.027 --> 00:01:30.177
+so while one loop sleeps, the other can print.
+
+32
+00:01:30.307 --> 00:01:32.297
+The lines come out in pairs.
+
+33
+00:01:32.800 --> 00:01:33.830
+Count them, though.
+
+34
+00:01:34.080 --> 00:01:35.990
+The first loop should reach nine.
+
+35
+00:01:36.240 --> 00:01:37.870
+It stopped at five.
+
+36
+00:01:38.000 --> 00:01:40.790
+When the main block ends, the program ends,
+
+37
+00:01:40.680 --> 00:01:42.230
+and the task goes with it.
+
+38
+00:01:42.640 --> 00:01:45.110
+So keep what spawn_task gives you:
+
+39
+00:01:45.040 --> 00:01:45.830
+a handle.
+
+40
+00:01:46.160 --> 00:01:49.430
+The handle is itself a future, so you can await it.
+
+41
+00:01:49.840 --> 00:01:53.190
+Now the main block waits, and all nine come through.
+
+42
+00:01:53.520 --> 00:01:57.670
+Awaiting a handle gives a Result, because the task may have panicked,
+
+43
+00:01:57.600 --> 00:01:58.950
+so there's an unwrap.
+
+44
+00:01:59.467 --> 00:02:01.737
+You don't need a task for this at all.
+
+45
+00:02:01.867 --> 00:02:04.737
+Leave both loops as plain async blocks,
+
+46
+00:02:04.667 --> 00:02:07.937
+two futures, and give them to trpl::join.
+
+47
+00:02:08.267 --> 00:02:10.497
+Join makes one future out of two.
+
+48
+00:02:10.747 --> 00:02:13.217
+Await that, and both run to the end,
+
+49
+00:02:13.227 --> 00:02:14.097
+taking turns.
+
+50
+00:02:14.347 --> 00:02:17.617
+You haven't asked for a thread, or even a second task.
+
+51
+00:02:18.133 --> 00:02:20.563
+There's a difference in the output too.
+
+52
+00:02:20.693 --> 00:02:23.883
+With join, the order is the same on every run.
+
+53
+00:02:24.213 --> 00:02:27.803
+Join is fair: each time, it asks the first,
+
+54
+00:02:27.733 --> 00:02:30.923
+then the second, and never lets one get ahead while the other
+
+55
+00:02:30.853 --> 00:02:31.563
+is ready.
+
+56
+00:02:32.053 --> 00:02:35.003
+With the spawned task, the runtime decides,
+
+57
+00:02:34.933 --> 00:02:36.283
+and the order changes.
+
+58
+00:02:36.773 --> 00:02:40.363
+Run each version forty times, and join gives one order.
+
+59
+00:02:40.693 --> 00:02:43.403
+The task gave nine different orders.
+
+60
+00:02:43.900 --> 00:02:45.610
+Now take the join out.
+
+61
+00:02:45.740 --> 00:02:48.250
+Both loops are still async blocks.
+
+62
+00:02:48.380 --> 00:02:51.170
+Await fut1, and on the next line,
+
+63
+00:02:51.100 --> 00:02:52.370
+await fut2.
+
+64
+00:02:52.780 --> 00:02:54.770
+What order do the lines come in?
+
+65
+00:02:58.659 --> 00:03:02.569
+All nine of the first, then all four of the second.
+
+66
+00:03:02.539 --> 00:03:06.009
+Six and a half seconds, instead of four and a half.
+
+67
+00:03:05.939 --> 00:03:09.169
+The second future didn't start until it was awaited,
+
+68
+00:03:09.059 --> 00:03:12.529
+and that line wasn't reached until the first was finished.
+
+69
+00:03:12.419 --> 00:03:15.009
+Two awaits in a row means: one,
+
+70
+00:03:14.899 --> 00:03:16.169
+then the other.
+
+71
+00:03:18.067 --> 00:03:20.937
+Futures can send each other messages through a channel.
+
+72
+00:03:21.267 --> 00:03:25.497
+trpl::channel gives you two ends: a sender,
+
+73
+00:03:25.467 --> 00:03:28.217
+tx, and a receiver, rx.
+
+74
+00:03:28.627 --> 00:03:31.617
+Send hands over the value and comes straight back.
+
+75
+00:03:31.667 --> 00:03:35.097
+There's no await on it, because this channel is unbounded:
+
+76
+00:03:35.027 --> 00:03:36.617
+it always has room.
+
+77
+00:03:36.787 --> 00:03:38.457
+recv is different.
+
+78
+00:03:38.547 --> 00:03:41.497
+There may be nothing there yet, so it's a future,
+
+79
+00:03:41.427 --> 00:03:42.777
+and you await it.
+
+80
+00:03:42.707 --> 00:03:45.177
+While it waits, other things can run.
+
+81
+00:03:45.667 --> 00:03:47.777
+Now it sends four words.
+
+82
+00:03:47.827 --> 00:03:50.377
+The receiver doesn't know how many will come.
+
+83
+00:03:50.467 --> 00:03:53.417
+So it loops, with while let.
+
+84
+00:03:53.507 --> 00:03:56.057
+As long as a message comes, the pattern,
+
+85
+00:03:56.027 --> 00:03:59.257
+some value, matches, and the body runs.
+
+86
+00:03:59.187 --> 00:04:02.537
+When the channel is closed, recv gives None,
+
+87
+00:04:02.427 --> 00:04:03.817
+and the loop ends.
+
+88
+00:04:03.987 --> 00:04:06.137
+You can't use a for loop here.
+
+89
+00:04:06.067 --> 00:04:08.457
+Rust doesn't have one that awaits.
+
+90
+00:04:08.967 --> 00:04:12.157
+So why did all four arrive at once?
+
+91
+00:04:12.327 --> 00:04:17.037
+Sending, sleeping and receiving were all in one async block.
+
+92
+00:04:16.927 --> 00:04:20.637
+And inside one block, things happen strictly in order,
+
+93
+00:04:20.567 --> 00:04:22.797
+just as they do in any function.
+
+94
+00:04:22.767 --> 00:04:26.317
+All four sends come first, with their four sleeps.
+
+95
+00:04:26.327 --> 00:04:29.837
+Only after that does the code reach the first recv.
+
+96
+00:04:29.767 --> 00:04:32.637
+By then, the messages have been lying there for up to two
+
+97
+00:04:32.647 --> 00:04:33.677
+seconds.
+
+98
+00:04:34.167 --> 00:04:36.157
+So give them a block each.
+
+99
+00:04:36.247 --> 00:04:38.317
+One async block sends.
+
+100
+00:04:38.327 --> 00:04:39.917
+The other one receives.
+
+101
+00:04:40.007 --> 00:04:41.517
+Then join the two.
+
+102
+00:04:41.687 --> 00:04:45.437
+Now, whenever the sender sleeps, the receiver gets a turn,
+
+103
+00:04:45.367 --> 00:04:47.917
+and the words arrive half a second apart.
+
+104
+00:04:48.400 --> 00:04:50.310
+The words arrive nicely now.
+
+105
+00:04:50.720 --> 00:04:53.190
+But the program still never ends.
+
+106
+00:04:53.280 --> 00:04:56.150
+The receiving loop stops when the channel closes.
+
+107
+00:04:56.400 --> 00:04:59.350
+The channel closes when the sender, tx,
+
+108
+00:04:59.280 --> 00:05:00.470
+is dropped.
+
+109
+00:05:00.360 --> 00:05:01.990
+The sending block has finished.
+
+110
+00:05:02.480 --> 00:05:04.870
+So why is the channel still open?
+
+111
+00:05:08.749 --> 00:05:12.259
+Because the sending block_only borrowed tx.
+
+112
+00:05:12.189 --> 00:05:15.272
+The variable still belongs to the outer block.
+
+113
+00:05:15.176 --> 00:05:18.712
+The outer block can't end until the join is done.
+
+114
+00:05:18.616 --> 00:05:21.339
+The join isn't done until the loop ends.
+
+115
+00:05:21.229 --> 00:05:24.299
+And the loop is waiting for tx to go.
+
+116
+00:05:24.189 --> 00:05:28.099
+Everything waits for the next thing, round in a circle.
+
+117
+00:05:28.600 --> 00:05:30.350
+The cure is one word.
+
+118
+00:05:30.760 --> 00:05:34.590
+Make the sending block async move, and it takes tx for its
+
+119
+00:05:34.520 --> 00:05:36.990
+own, just as a closure with move does.
+
+120
+00:05:37.320 --> 00:05:40.470
+When the block finishes, tx is dropped with it.
+
+121
+00:05:40.520 --> 00:05:44.430
+The channel closes, recv gives None, the loop ends,
+
+122
+00:05:44.320 --> 00:05:46.990
+the join finishes, and so does the program.
+
+123
+00:05:47.240 --> 00:05:48.910
+After two seconds.
+
+124
+00:05:49.400 --> 00:05:51.710
+A channel can have several senders.
+
+125
+00:05:51.800 --> 00:05:54.910
+Clone tx, and give each block its own,
+
+126
+00:05:54.840 --> 00:05:58.070
+both with move, so that both are dropped at the end.
+
+127
+00:05:58.200 --> 00:06:02.030
+One sends every half second, the other every second and a half.
+
+128
+00:06:02.360 --> 00:06:05.870
+That makes three futures, so use the join! macro,
+
+129
+00:06:05.800 --> 00:06:09.070
+with an exclamation mark: it takes as many as you list.
+
+130
+00:06:09.320 --> 00:06:12.230
+The messages from the two mix as they arrive.
+
+131
+00:06:12.280 --> 00:06:14.950
+The order you create the futures in doesn't matter.
+
+132
+00:06:15.000 --> 00:06:17.710
+What matters is that they're awaited together.
+
+133
+00:06:19.600 --> 00:06:22.630
+All this taking turns has one condition.
+
+134
+00:06:22.800 --> 00:06:27.030
+Rust hands control back to the runtime only at an await.
+
+135
+00:06:26.960 --> 00:06:30.230
+Between two awaits, your code runs straight through,
+
+136
+00:06:30.160 --> 00:06:32.070
+and nothing else gets in.
+
+137
+00:06:32.000 --> 00:06:35.030
+So a future that does a lot of work without an await
+
+138
+00:06:34.920 --> 00:06:37.190
+keeps every other one waiting.
+
+139
+00:06:37.200 --> 00:06:38.950
+People say it starves them.
+
+140
+00:06:39.433 --> 00:06:42.623
+Here's a function that pretends to be hard work:
+
+141
+00:06:42.553 --> 00:06:45.103
+it blocks the thread for some milliseconds.
+
+142
+00:06:45.273 --> 00:06:48.463
+Future A does thirty, ten and twenty,
+
+143
+00:06:48.393 --> 00:06:50.183
+then awaits a short sleep.
+
+144
+00:06:50.313 --> 00:06:55.503
+Future B does seventy-five, ten, fifteen and three hundred and fifty.
+
+145
+00:06:55.433 --> 00:06:59.343
+We race them with select, which finishes when the first one does.
+
+146
+00:06:59.513 --> 00:07:02.423
+Future A is ready to finish after about a tenth of a
+
+147
+00:07:02.313 --> 00:07:03.183
+second.
+
+148
+00:07:03.273 --> 00:07:06.783
+It finishes after half a second, because B had started,
+
+149
+00:07:06.713 --> 00:07:08.623
+and B doesn't let go.
+
+150
+00:07:09.133 --> 00:07:12.483
+To let others in, you need something to await.
+
+151
+00:07:12.653 --> 00:07:16.403
+Try a one-millisecond sleep after each piece of work.
+
+152
+00:07:16.733 --> 00:07:20.083
+Now they take turns, first one, then the other,
+
+153
+00:07:20.013 --> 00:07:23.363
+and A is finished after about a sixth of a second.
+
+154
+00:07:23.453 --> 00:07:25.283
+B never gets to its long piece,
+
+155
+00:07:25.373 --> 00:07:26.643
+because the race is over.
+
+156
+00:07:27.133 --> 00:07:29.603
+We don't really want to sleep, though.
+
+157
+00:07:29.493 --> 00:07:31.683
+We want to say: anyone else?
+
+158
+00:07:31.853 --> 00:07:35.123
+That's trpl::yield_now.
+
+159
+00:07:35.173 --> 00:07:37.843
+Await it, and the runtime gets its chance,
+
+160
+00:07:37.773 --> 00:07:39.683
+with no timer involved.
+
+161
+00:07:39.573 --> 00:07:42.003
+It's clearer, and much faster.
+
+162
+00:07:41.893 --> 00:07:44.483
+A timer can't go below a millisecond here,
+
+163
+00:07:44.413 --> 00:07:46.723
+even if you ask for a nanosecond.
+
+164
+00:07:46.653 --> 00:07:49.763
+A thousand of those sleeps took over a second.
+
+165
+00:07:49.693 --> 00:07:53.283
+A thousand yields took less than a tenth of a millisecond:
+
+166
+00:07:53.333 --> 00:07:55.923
+about fifteen thousand times less.
+
+167
+00:07:56.433 --> 00:07:59.143
+This is called cooperative multitasking.
+
+168
+00:07:59.473 --> 00:08:01.183
+Nobody will interrupt you.
+
+169
+00:08:01.313 --> 00:08:03.943
+Each future decides when to give way,
+
+170
+00:08:03.873 --> 00:08:07.383
+and so it's each future's job not to hold on for too
+
+171
+00:08:07.313 --> 00:08:08.103
+long.
+
+172
+00:08:08.273 --> 00:08:11.543
+That makes async useful even for heavy computing,
+
+173
+00:08:11.473 --> 00:08:13.143
+as a way to arrange the work.
+
+174
+00:08:13.553 --> 00:08:16.463
+Some small embedded systems have nothing else.
+
+175
+00:08:16.593 --> 00:08:19.223
+But every time you give way costs a little.
+
+176
+00:08:19.553 --> 00:08:22.783
+Do it too often, and the work itself gets slower.
+
+177
+00:08:22.913 --> 00:08:25.183
+So don't put one on every line.
+
+178
+00:08:25.233 --> 00:08:26.583
+Measure first.
+
+179
+00:08:28.500 --> 00:08:31.610
+You can put futures together to make new tools.
+
+180
+00:08:31.700 --> 00:08:34.250
+Say you want a time limit: run this,
+
+181
+00:08:34.180 --> 00:08:36.370
+but give up after two seconds.
+
+182
+00:08:36.500 --> 00:08:38.610
+Think about its signature first.
+
+183
+00:08:38.660 --> 00:08:41.450
+It's an async function, so that we can await it.
+
+184
+00:08:41.780 --> 00:08:44.490
+It takes any future, so it's generic.
+
+185
+00:08:44.580 --> 00:08:46.050
+It takes a duration.
+
+186
+00:08:46.100 --> 00:08:50.650
+And it returns a Result: Ok, with whatever the future gives,
+
+187
+00:08:50.580 --> 00:08:53.130
+or an error, with the time we waited.
+
+188
+00:08:53.633 --> 00:08:55.663
+Everything we need is there.
+
+189
+00:08:55.793 --> 00:08:59.383
+A sleep is a future that's ready after a given time.
+
+190
+00:08:59.553 --> 00:09:02.223
+So race the caller's future against a sleep,
+
+191
+00:09:02.193 --> 00:09:03.143
+with select.
+
+192
+00:09:03.473 --> 00:09:05.703
+If the work wins, we get Left,
+
+193
+00:09:05.633 --> 00:09:06.983
+and return Ok.
+
+194
+00:09:07.393 --> 00:09:09.703
+If the sleep wins, we get Right,
+
+195
+00:09:09.593 --> 00:09:11.063
+and return the error.
+
+196
+00:09:11.233 --> 00:09:16.183
+One detail: this select always asks its first argument first.
+
+197
+00:09:16.113 --> 00:09:17.903
+So put the work first.
+
+198
+00:09:18.033 --> 00:09:21.783
+Then it's accepted if it's ready, even when the time allowed is
+
+199
+00:09:21.793 --> 00:09:22.903
+nothing at all.
+
+200
+00:09:23.400 --> 00:09:26.110
+Now give timeout some badly behaved work.
+
+201
+00:09:26.440 --> 00:09:30.750
+Instead of awaiting a sleep, it blocks the thread for five seconds.
+
+202
+00:09:30.840 --> 00:09:32.590
+The limit is two seconds.
+
+203
+00:09:33.000 --> 00:09:34.670
+What does the program print?
+
+204
+00:09:38.551 --> 00:09:42.381
+It prints succeeded, after five seconds.
+
+205
+00:09:42.311 --> 00:09:45.901
+The work held the thread and never reached an await.
+
+206
+00:09:45.831 --> 00:09:49.301
+So select never got the chance to look at the timer.
+
+207
+00:09:49.191 --> 00:09:51.848
+By the time it could, the work was done,
+
+208
+00:09:51.724 --> 00:09:54.114
+and the work is asked first.
+
+209
+00:09:54.018 --> 00:09:57.421
+A timeout can only stop something that gives way.
+
+210
+00:09:57.933 --> 00:10:00.643
+And because the result is one more future,
+
+211
+00:10:00.573 --> 00:10:02.163
+you can use it in the next thing.
+
+212
+00:10:02.493 --> 00:10:05.363
+Put a timeout in a loop, and you have retries.
+
+213
+00:10:05.693 --> 00:10:10.083
+Here, two tries are too slow, and the third gets its answer,
+
+214
+00:10:10.013 --> 00:10:11.843
+all in just over a second.
+
+215
+00:10:12.333 --> 00:10:15.763
+Day to day, it's mostly plain async and await,
+
+216
+00:10:15.733 --> 00:10:18.083
+with join or select on the outside.
+
+217
+00:10:20.000 --> 00:10:23.790
+Inside one async block, things happen in order.
+
+218
+00:10:23.920 --> 00:10:27.110
+To have them overlap, give each its own block,
+
+219
+00:10:27.040 --> 00:10:30.270
+and hand them to join, select, or a task.
+
+220
+00:10:30.560 --> 00:10:32.790
+Own what you must let go of:
+
+221
+00:10:32.720 --> 00:10:33.830
+that's move.
+
+222
+00:10:33.920 --> 00:10:36.470
+And nobody will take a turn away from you,
+
+223
+00:10:36.400 --> 00:10:37.590
+so give way.
+
+224
+00:10:37.680 --> 00:10:39.110
+That's an await.
+

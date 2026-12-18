@@ -1,0 +1,870 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.190
+Here's a small program that prints a few lines.
+
+2
+00:00:03.240 --> 00:00:05.710
+We run it, and run it again,
+
+3
+00:00:05.640 --> 00:00:07.470
+and run it a third time.
+
+4
+00:00:07.640 --> 00:00:09.630
+Nothing changed in the code.
+
+5
+00:00:09.640 --> 00:00:11.150
+Nothing was random.
+
+6
+00:00:11.080 --> 00:00:13.310
+And the output is different.
+
+7
+00:00:13.280 --> 00:00:16.110
+Two parts of this program run at the same time,
+
+8
+00:00:16.080 --> 00:00:18.830
+and nobody has promised which one goes first.
+
+9
+00:00:19.333 --> 00:00:23.883
+This is Sent and Gone: threads and channels in Rust.
+
+10
+00:00:25.800 --> 00:00:29.910
+When you run a program, the operating system gives it a process.
+
+11
+00:00:30.040 --> 00:00:33.710
+Inside one process there can be several independent parts,
+
+12
+00:00:33.680 --> 00:00:36.110
+all running: those are threads.
+
+13
+00:00:36.520 --> 00:00:39.710
+A web server uses them to answer more than one request at
+
+14
+00:00:39.640 --> 00:00:40.350
+a time.
+
+15
+00:00:40.680 --> 00:00:44.430
+If two threads only take turns, that's called concurrent.
+
+16
+00:00:44.760 --> 00:00:46.830
+If they really run at the same moment,
+
+17
+00:00:46.760 --> 00:00:49.390
+on two processors, that's parallel.
+
+18
+00:00:49.720 --> 00:00:53.070
+In this video, what goes for one goes for the other.
+
+19
+00:00:53.567 --> 00:00:56.277
+Splitting the work can make a program faster.
+
+20
+00:00:56.607 --> 00:00:58.997
+It also makes it harder to get right,
+
+21
+00:00:59.007 --> 00:01:01.077
+because there's no promised order.
+
+22
+00:01:01.247 --> 00:01:04.677
+Two threads can reach the same data at the wrong moment,
+
+23
+00:01:04.607 --> 00:01:07.477
+so the result depends on who got there first:
+
+24
+00:01:07.367 --> 00:01:08.797
+a race condition.
+
+25
+00:01:08.927 --> 00:01:11.157
+Two threads can each wait for the other,
+
+26
+00:01:11.087 --> 00:01:13.077
+for ever: a deadlock.
+
+27
+00:01:13.167 --> 00:01:16.117
+And some bugs show up only in rare conditions,
+
+28
+00:01:16.047 --> 00:01:19.317
+so you can't reproduce them, and you can't be sure you've fixed
+
+29
+00:01:19.287 --> 00:01:19.797
+them.
+
+30
+00:01:20.300 --> 00:01:24.130
+Usually you meet these bugs late: in a running program,
+
+31
+00:01:24.060 --> 00:01:26.690
+on someone else's machine, once in a while.
+
+32
+00:01:27.100 --> 00:01:29.410
+Rust moves many of them forward.
+
+33
+00:01:29.500 --> 00:01:32.930
+The rules it already has, about who owns a value and who
+
+34
+00:01:32.860 --> 00:01:35.890
+may borrow it, turn out to catch a lot of mistakes with
+
+35
+00:01:35.820 --> 00:01:36.970
+threads too.
+
+36
+00:01:37.100 --> 00:01:40.010
+So the wrong program doesn't misbehave one night.
+
+37
+00:01:40.060 --> 00:01:43.370
+It doesn't compile, and the compiler tells you why.
+
+38
+00:01:43.500 --> 00:01:46.370
+People call this fearless concurrency.
+
+39
+00:01:46.867 --> 00:01:51.657
+Rust's standard library keeps it simple: one thread in your program is
+
+40
+00:01:51.587 --> 00:01:53.497
+one thread of the operating system.
+
+41
+00:01:53.827 --> 00:01:56.377
+Other models exist, as libraries.
+
+42
+00:01:56.707 --> 00:01:59.577
+And where some languages offer you a single way to work with
+
+43
+00:01:59.507 --> 00:02:03.737
+threads, Rust offers several, because it's meant for jobs where you need
+
+44
+00:02:03.667 --> 00:02:04.937
+to choose.
+
+45
+00:02:04.867 --> 00:02:07.417
+The first way is to send messages.
+
+46
+00:02:09.300 --> 00:02:13.250
+Every program starts with one thread, the main thread.
+
+47
+00:02:13.380 --> 00:02:17.610
+To start another, call thread::spawn and give it a closure:
+
+48
+00:02:17.540 --> 00:02:19.970
+the code you want the new thread to run.
+
+49
+00:02:20.100 --> 00:02:22.570
+Here the new thread counts to nine,
+
+50
+00:02:22.500 --> 00:02:24.370
+and main counts to four.
+
+51
+00:02:24.500 --> 00:02:27.530
+Each rests for a millisecond after every line,
+
+52
+00:02:27.460 --> 00:02:29.690
+which gives the other one a chance to run.
+
+53
+00:02:30.200 --> 00:02:32.030
+They seem to take turns.
+
+54
+00:02:32.120 --> 00:02:33.150
+Don't count on it.
+
+55
+00:02:33.480 --> 00:02:36.590
+Which thread runs next is up to the operating system.
+
+56
+00:02:36.920 --> 00:02:40.510
+Main printed first here, though the other thread comes first in the
+
+57
+00:02:40.440 --> 00:02:40.990
+code.
+
+58
+00:02:41.320 --> 00:02:44.270
+And if you ran it and saw no overlap at all,
+
+59
+00:02:44.200 --> 00:02:45.710
+that would be allowed too.
+
+60
+00:02:46.200 --> 00:02:47.670
+There's something else.
+
+61
+00:02:47.800 --> 00:02:50.510
+The new thread was told to count to nine,
+
+62
+00:02:50.400 --> 00:02:51.950
+and it stopped at five.
+
+63
+00:02:52.360 --> 00:02:54.110
+In another run, at four.
+
+64
+00:02:54.600 --> 00:02:57.870
+When the main thread ends, the whole program ends,
+
+65
+00:02:57.800 --> 00:02:59.950
+and every other thread is shut down,
+
+66
+00:02:59.880 --> 00:03:00.910
+finished or not.
+
+67
+00:03:01.320 --> 00:03:03.470
+It might be cut off in the middle of a line.
+
+68
+00:03:03.800 --> 00:03:06.590
+Nothing even promises that it gets to start.
+
+69
+00:03:08.500 --> 00:03:10.090
+So main has to wait.
+
+70
+00:03:10.020 --> 00:03:13.610
+Spawn gives something back, which we ignored:
+
+71
+00:03:13.500 --> 00:03:14.930
+a join handle.
+
+72
+00:03:15.060 --> 00:03:18.650
+It's a value you own, and it stands for that one thread.
+
+73
+00:03:18.980 --> 00:03:22.730
+Call join on it, and the current thread stops right there until
+
+74
+00:03:22.660 --> 00:03:24.410
+the other one has finished.
+
+75
+00:03:24.300 --> 00:03:27.770
+The word for that is blocked: it can't do any work,
+
+76
+00:03:27.660 --> 00:03:29.050
+and it can't leave.
+
+77
+00:03:29.533 --> 00:03:33.083
+Now all nine lines come out, every time.
+
+78
+00:03:33.213 --> 00:03:35.603
+The two threads still mix at the start,
+
+79
+00:03:35.533 --> 00:03:37.563
+and how they mix still changes.
+
+80
+00:03:37.693 --> 00:03:40.803
+But after main's fourth line there's nothing from main.
+
+81
+00:03:41.053 --> 00:03:44.643
+It's waiting at the join, while the other one counts on alone.
+
+82
+00:03:45.133 --> 00:03:46.883
+It matters where you wait.
+
+83
+00:03:47.293 --> 00:03:50.323
+Suppose we move the join up, above main's loop.
+
+84
+00:03:50.733 --> 00:03:52.643
+What does the output look like now?
+
+85
+00:03:56.522 --> 00:04:00.592
+Nine lines from the new thread, and then four from main.
+
+86
+00:04:00.522 --> 00:04:04.352
+Main waits first, and starts counting only afterwards.
+
+87
+00:04:04.282 --> 00:04:08.112
+Nothing overlaps any more, so we have two threads and no gain
+
+88
+00:04:08.042 --> 00:04:08.992
+at all.
+
+89
+00:04:10.900 --> 00:04:14.010
+So far the new thread has used nothing from main.
+
+90
+00:04:14.420 --> 00:04:15.770
+Give it a vector to print.
+
+91
+00:04:16.260 --> 00:04:17.530
+This doesn't compile.
+
+92
+00:04:17.780 --> 00:04:19.850
+Printing only needs to look at v,
+
+93
+00:04:19.780 --> 00:04:21.610
+so the closure only borrows it.
+
+94
+00:04:21.860 --> 00:04:25.530
+And that's the trouble: the compiler can't tell how long the new
+
+95
+00:04:25.460 --> 00:04:26.650
+thread will run.
+
+96
+00:04:26.740 --> 00:04:29.130
+It might still be running when v is gone.
+
+97
+00:04:29.633 --> 00:04:31.623
+Here's that worry made real.
+
+98
+00:04:32.033 --> 00:04:35.463
+Main starts the thread, and straight away drops v.
+
+99
+00:04:35.873 --> 00:04:39.623
+If this were allowed, the new thread might not have started yet.
+
+100
+00:04:39.553 --> 00:04:42.503
+And when it did, it would go to print a vector that's
+
+101
+00:04:42.553 --> 00:04:43.943
+already been freed.
+
+102
+00:04:44.433 --> 00:04:46.543
+The message tells you what to do.
+
+103
+00:04:46.673 --> 00:04:49.623
+Put the word move in front of the closure.
+
+104
+00:04:49.793 --> 00:04:52.703
+Now it doesn't borrow v, it takes it.
+
+105
+00:04:52.833 --> 00:04:56.663
+v belongs to the new thread, main can't touch it any more,
+
+106
+00:04:56.593 --> 00:04:58.623
+and so nothing can go wrong with it.
+
+107
+00:04:58.753 --> 00:05:02.263
+That's why you'll nearly always see move with spawn.
+
+108
+00:05:02.767 --> 00:05:05.717
+The other program, the one that drops v,
+
+109
+00:05:05.647 --> 00:05:06.997
+still doesn't compile.
+
+110
+00:05:07.407 --> 00:05:09.877
+Does adding move fix that one as well?
+
+111
+00:05:13.765 --> 00:05:14.795
+No.
+
+112
+00:05:14.765 --> 00:05:17.075
+Now v has moved into the thread,
+
+113
+00:05:16.965 --> 00:05:19.555
+so main has nothing left to drop.
+
+114
+00:05:19.445 --> 00:05:22.195
+You get a different error for the same mistake:
+
+115
+00:05:22.085 --> 00:05:24.275
+use of moved value.
+
+116
+00:05:24.165 --> 00:05:26.595
+Move changes who owns v.
+
+117
+00:05:26.485 --> 00:05:29.195
+It doesn't let you break the rules about owning it.
+
+118
+00:05:31.100 --> 00:05:34.450
+Threads that work together need to pass things to each other.
+
+119
+00:05:34.940 --> 00:05:37.330
+One safe way is to send messages.
+
+120
+00:05:37.740 --> 00:05:40.610
+People who write Go have a saying for it:
+
+121
+00:05:40.540 --> 00:05:45.170
+don't communicate by sharing memory; share memory by communicating.
+
+122
+00:05:45.580 --> 00:05:49.330
+In other words, don't let two threads reach for the same thing.
+
+123
+00:05:49.580 --> 00:05:50.730
+Hand it over.
+
+124
+00:05:50.940 --> 00:05:53.090
+The tool for that is a channel,
+
+125
+00:05:53.020 --> 00:05:55.410
+and it's a good name: think of a river.
+
+126
+00:05:55.740 --> 00:05:59.010
+What you put in upstream comes out downstream.
+
+127
+00:05:59.500 --> 00:06:04.210
+mpsc::channel makes one, and returns its two ends:
+
+128
+00:06:04.100 --> 00:06:07.490
+a transmitter, where things go in, and a receiver,
+
+129
+00:06:07.420 --> 00:06:08.570
+where they come out.
+
+130
+00:06:08.700 --> 00:06:11.890
+By habit they're called tx and rx.
+
+131
+00:06:12.060 --> 00:06:16.050
+The letters mpsc stand for multiple producer,
+
+132
+00:06:16.060 --> 00:06:20.770
+single consumer: many ends can send, but only one receives.
+
+133
+00:06:20.940 --> 00:06:23.570
+On its own this line doesn't compile yet,
+
+134
+00:06:23.500 --> 00:06:26.850
+because nobody has said what kind of thing will travel down it.
+
+135
+00:06:27.333 --> 00:06:29.803
+Move the transmitter into a new thread,
+
+136
+00:06:29.733 --> 00:06:32.523
+so that thread owns it, and call send.
+
+137
+00:06:32.933 --> 00:06:35.963
+Now the compiler knows this channel carries strings.
+
+138
+00:06:36.453 --> 00:06:39.563
+Send returns a Result, because it can fail:
+
+139
+00:06:39.493 --> 00:06:42.563
+if the receiver is gone, there's nowhere to send to.
+
+140
+00:06:42.693 --> 00:06:44.123
+And that's not just theory.
+
+141
+00:06:44.373 --> 00:06:47.243
+Run only this half and, every so often,
+
+142
+00:06:47.173 --> 00:06:48.203
+it panics.
+
+143
+00:06:48.293 --> 00:06:51.003
+Main had nothing else to do, so it ended,
+
+144
+00:06:50.933 --> 00:06:52.603
+and took the receiver with it.
+
+145
+00:06:53.100 --> 00:06:56.370
+At the other end, main calls recv,
+
+146
+00:06:56.300 --> 00:06:57.810
+short for receive.
+
+147
+00:06:58.140 --> 00:07:01.730
+If nothing has arrived, main waits, blocked,
+
+148
+00:07:01.740 --> 00:07:03.130
+until something does.
+
+149
+00:07:03.260 --> 00:07:05.810
+Then it gets the value, wrapped in a Result.
+
+150
+00:07:06.140 --> 00:07:07.490
+Got: hi.
+
+151
+00:07:07.660 --> 00:07:11.570
+If every transmitter is gone, and nothing is left in the channel,
+
+152
+00:07:11.500 --> 00:07:15.810
+recv returns an error instead, to say that no more is coming.
+
+153
+00:07:16.300 --> 00:07:19.010
+If main has other work, it needn't wait.
+
+154
+00:07:19.100 --> 00:07:23.410
+try_recv returns straight away: a value if there's one there,
+
+155
+00:07:23.340 --> 00:07:24.930
+an error if there isn't.
+
+156
+00:07:25.020 --> 00:07:27.250
+So you can do some work, look,
+
+157
+00:07:27.180 --> 00:07:29.290
+do some more, and look again.
+
+158
+00:07:29.420 --> 00:07:31.730
+The error even tells you which it is:
+
+159
+00:07:31.740 --> 00:07:34.770
+empty for now, or disconnected for good.
+
+160
+00:07:36.667 --> 00:07:39.377
+After sending val, try to print it.
+
+161
+00:07:39.467 --> 00:07:43.137
+The compiler refuses: borrow of moved value.
+
+162
+00:07:43.227 --> 00:07:44.817
+Send took ownership.
+
+163
+00:07:44.987 --> 00:07:47.537
+The value belongs to whoever receives it.
+
+164
+00:07:48.033 --> 00:07:49.823
+It isn't being fussy.
+
+165
+00:07:49.953 --> 00:07:53.063
+Once another thread has the value, it can change it,
+
+166
+00:07:52.993 --> 00:07:55.703
+or throw it away, whenever it likes.
+
+167
+00:07:55.633 --> 00:07:57.543
+If you could still read it here,
+
+168
+00:07:57.473 --> 00:08:01.623
+you might read something half changed, or something that isn't there.
+
+169
+00:08:01.553 --> 00:08:05.303
+This is the same rule you already know from ordinary Rust.
+
+170
+00:08:05.313 --> 00:08:08.583
+Between threads, it's the rule that makes messages safe.
+
+171
+00:08:10.467 --> 00:08:13.817
+One message doesn't show much, so send four,
+
+172
+00:08:13.747 --> 00:08:15.937
+with a one-second rest between them.
+
+173
+00:08:16.067 --> 00:08:19.337
+At the other end we don't call recv at all.
+
+174
+00:08:19.267 --> 00:08:22.537
+We loop over the receiver, like any other collection.
+
+175
+00:08:22.467 --> 00:08:24.457
+There's no pause in that loop.
+
+176
+00:08:24.427 --> 00:08:27.977
+And still each line comes out a second after the last,
+
+177
+00:08:27.947 --> 00:08:30.937
+because main is waiting for the next message to arrive.
+
+178
+00:08:31.433 --> 00:08:33.423
+How does that loop know it's over?
+
+179
+00:08:33.753 --> 00:08:35.903
+Nobody sent a "finished".
+
+180
+00:08:35.793 --> 00:08:39.263
+The new thread ended, and its transmitter was dropped with it.
+
+181
+00:08:39.353 --> 00:08:40.863
+That closed the channel.
+
+182
+00:08:40.953 --> 00:08:43.103
+When the channel is closed and empty,
+
+183
+00:08:43.033 --> 00:08:44.263
+the loop ends.
+
+184
+00:08:44.313 --> 00:08:47.583
+A channel is closed as soon as either side is gone:
+
+185
+00:08:47.513 --> 00:08:49.663
+no sender, or no receiver.
+
+186
+00:08:51.567 --> 00:08:53.757
+Now the multiple producers.
+
+187
+00:08:53.887 --> 00:08:56.997
+To get a second sending end, clone the transmitter.
+
+188
+00:08:57.487 --> 00:09:00.197
+One thread takes the clone, tx1.
+
+189
+00:09:00.527 --> 00:09:02.637
+Another thread takes the original.
+
+190
+00:09:02.767 --> 00:09:06.197
+Each has its own four words, and both send to the same
+
+191
+00:09:06.127 --> 00:09:07.077
+receiver.
+
+192
+00:09:07.567 --> 00:09:10.117
+Run it, and all eight arrive.
+
+193
+00:09:10.207 --> 00:09:12.797
+Each sender's words are in the right order.
+
+194
+00:09:12.927 --> 00:09:16.517
+How the two sets mix is different from run to run.
+
+195
+00:09:16.527 --> 00:09:19.637
+Change the sleeps and you'll see even more ways.
+
+196
+00:09:19.567 --> 00:09:23.557
+That's what makes threads interesting, and what makes them hard.
+
+197
+00:09:24.067 --> 00:09:25.617
+A small change.
+
+198
+00:09:25.747 --> 00:09:29.177
+This time we clone twice, one for each thread,
+
+199
+00:09:29.107 --> 00:09:31.017
+and main keeps the original.
+
+200
+00:09:31.187 --> 00:09:33.017
+All eight messages arrive.
+
+201
+00:09:33.347 --> 00:09:34.697
+Does the program end?
+
+202
+00:09:38.591 --> 00:09:39.621
+No.
+
+203
+00:09:39.551 --> 00:09:43.021
+It prints everything and then it just sits there.
+
+204
+00:09:42.911 --> 00:09:45.821
+The loop ends when every transmitter is gone,
+
+205
+00:09:45.711 --> 00:09:49.661
+and there's still one, in main, that nobody uses.
+
+206
+00:09:49.551 --> 00:09:53.421
+Main is waiting for a message that only main could send.
+
+207
+00:09:53.311 --> 00:09:56.421
+Drop it before the loop, and the program ends.
+
+208
+00:09:58.333 --> 00:10:01.363
+A new thread runs in no promised order,
+
+209
+00:10:01.293 --> 00:10:03.203
+so wait for it with join.
+
+210
+00:10:03.533 --> 00:10:05.923
+Give it what it needs with move.
+
+211
+00:10:06.093 --> 00:10:08.243
+When threads have to pass things on,
+
+212
+00:10:08.173 --> 00:10:11.843
+use a channel: the value leaves you and belongs to the one
+
+213
+00:10:11.773 --> 00:10:13.003
+who receives it.
+
+214
+00:10:13.133 --> 00:10:16.883
+That's enough for a chat, or for splitting up a big calculation
+
+215
+00:10:16.813 --> 00:10:19.123
+and collecting the pieces in one place.
+
+216
+00:10:19.213 --> 00:10:21.843
+And if you reach for something you've already sent,
+
+217
+00:10:21.773 --> 00:10:23.843
+you find out when you compile.
+

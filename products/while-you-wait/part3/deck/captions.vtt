@@ -1,0 +1,1078 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.230
+You have three futures, and you'd like to keep them in a
+
+2
+00:00:03.160 --> 00:00:05.190
+vector and wait for them all.
+
+3
+00:00:05.320 --> 00:00:06.670
+It looks harmless.
+
+4
+00:00:06.840 --> 00:00:11.870
+And Rust answers with this: dyn Future cannot be unpinned.
+
+5
+00:00:11.880 --> 00:00:13.070
+Unpinned?
+
+6
+00:00:12.960 --> 00:00:14.910
+You never pinned anything.
+
+7
+00:00:14.880 --> 00:00:18.830
+Most people meet this message before they've met the idea behind it.
+
+8
+00:00:18.760 --> 00:00:20.990
+So let's go and find the idea.
+
+9
+00:00:20.920 --> 00:00:24.510
+It starts with a simple question: what does it mean to ask
+
+10
+00:00:24.440 --> 00:00:26.510
+a future whether it's ready?
+
+11
+00:00:27.000 --> 00:00:31.950
+This is Ask Again Later: what a Rust future really is.
+
+12
+00:00:33.867 --> 00:00:35.257
+A quick recap.
+
+13
+00:00:35.387 --> 00:00:39.377
+An async block is a future: a value that will be ready
+
+14
+00:00:39.307 --> 00:00:40.137
+later.
+
+15
+00:00:40.267 --> 00:00:42.217
+It does nothing by itself.
+
+16
+00:00:42.347 --> 00:00:46.097
+When you write await, the code may pause there until the value
+
+17
+00:00:46.027 --> 00:00:46.977
+has come.
+
+18
+00:00:47.147 --> 00:00:52.177
+A runtime runs the futures, here through trpl,
+
+19
+00:00:52.107 --> 00:00:56.657
+a small teaching crate that re-exports parts of two widely used ones,
+
+20
+00:00:56.587 --> 00:00:58.377
+futures and Tokio.
+
+21
+00:00:58.587 --> 00:01:01.057
+What happens underneath that await?
+
+22
+00:01:01.567 --> 00:01:04.837
+A future is anything with the trait Future,
+
+23
+00:01:04.727 --> 00:01:07.397
+and the trait has one method: poll.
+
+24
+00:01:07.727 --> 00:01:10.357
+It's the question, are you ready?
+
+25
+00:01:10.287 --> 00:01:12.197
+There are two possible answers.
+
+26
+00:01:12.287 --> 00:01:15.077
+Pending: not yet, ask again later.
+
+27
+00:01:15.327 --> 00:01:17.557
+Or Ready, with the value.
+
+28
+00:01:17.887 --> 00:01:20.877
+It's a bit like an option, but it means something else.
+
+29
+00:01:21.007 --> 00:01:22.757
+None says there's nothing.
+
+30
+00:01:23.007 --> 00:01:25.477
+Pending says there's more work to do.
+
+31
+00:01:25.967 --> 00:01:29.397
+You rarely write one yourself, but once is worth it.
+
+32
+00:01:29.807 --> 00:01:31.717
+This one counts down from two.
+
+33
+00:01:32.127 --> 00:01:34.837
+When it's asked, and the count isn't zero,
+
+34
+00:01:34.767 --> 00:01:37.077
+it takes one off and says Pending.
+
+35
+00:01:37.407 --> 00:01:39.877
+When it is zero, it says Ready,
+
+36
+00:01:39.807 --> 00:01:41.317
+with the word go.
+
+37
+00:01:41.487 --> 00:01:45.197
+Ask it three times by hand, and here are its answers.
+
+38
+00:01:45.407 --> 00:01:46.117
+Pending.
+
+39
+00:01:46.447 --> 00:01:47.157
+Pending.
+
+40
+00:01:47.567 --> 00:01:49.077
+Ready, go.
+
+41
+00:01:49.567 --> 00:01:52.037
+One rule for whoever does the asking.
+
+42
+00:01:52.447 --> 00:01:55.797
+Once a future has said Ready, don't ask again.
+
+43
+00:01:56.127 --> 00:01:59.397
+It has handed over its value, and it has nothing left.
+
+44
+00:01:59.807 --> 00:02:01.717
+Many futures panic if you do.
+
+45
+00:02:02.127 --> 00:02:06.117
+This one does: async fn resumed after completion.
+
+46
+00:02:06.527 --> 00:02:09.237
+With await, you can't make that mistake.
+
+47
+00:02:09.733 --> 00:02:12.523
+So is await just a loop that asks,
+
+48
+00:02:12.453 --> 00:02:15.883
+over and over, until the answer is Ready?
+
+49
+00:02:15.813 --> 00:02:17.523
+It would give the right answer.
+
+50
+00:02:17.653 --> 00:02:19.523
+But look what it costs.
+
+51
+00:02:19.733 --> 00:02:22.763
+Take a future that's ready after one second.
+
+52
+00:02:22.693 --> 00:02:27.243
+In that second, this loop asked it thirty-three million times.
+
+53
+00:02:27.333 --> 00:02:30.523
+And all that while, the thread could do nothing else.
+
+54
+00:02:30.613 --> 00:02:33.323
+That's blocking again, only busier.
+
+55
+00:02:33.833 --> 00:02:35.783
+Here's what really happens.
+
+56
+00:02:35.913 --> 00:02:40.063
+When a future says Pending, the runtime goes off and does something
+
+57
+00:02:39.993 --> 00:02:40.703
+else.
+
+58
+00:02:40.793 --> 00:02:43.503
+And the future makes sure that it will be told when it's
+
+59
+00:02:43.433 --> 00:02:44.703
+worth asking again.
+
+60
+00:02:45.033 --> 00:02:47.263
+That's what the other argument is for,
+
+61
+00:02:47.193 --> 00:02:48.143
+the context.
+
+62
+00:02:48.393 --> 00:02:51.023
+It carries a waker, which is a way to say:
+
+63
+00:02:51.193 --> 00:02:52.223
+poll me now.
+
+64
+00:02:52.553 --> 00:02:55.583
+When the timer runs out, or the data arrives,
+
+65
+00:02:55.513 --> 00:02:58.303
+the waker is called, and the runtime comes back.
+
+66
+00:02:58.633 --> 00:03:01.743
+That same one-second wait, under the runtime,
+
+67
+00:03:01.673 --> 00:03:02.863
+was polled twice.
+
+68
+00:03:03.193 --> 00:03:05.983
+Once at the start, and once when it was done.
+
+69
+00:03:06.500 --> 00:03:08.530
+So here's a broken one.
+
+70
+00:03:08.660 --> 00:03:11.850
+The first time it's asked, it returns Pending.
+
+71
+00:03:11.940 --> 00:03:14.530
+The second time, it would say Ready.
+
+72
+00:03:14.660 --> 00:03:17.010
+But it never does anything with its waker.
+
+73
+00:03:17.140 --> 00:03:18.970
+We run it with block_on.
+
+74
+00:03:19.060 --> 00:03:20.010
+What happens?
+
+75
+00:03:23.898 --> 00:03:26.448
+It prints polled, once.
+
+76
+00:03:26.538 --> 00:03:29.168
+And then the program waits for ever.
+
+77
+00:03:29.098 --> 00:03:32.288
+Nobody told the runtime that it was worth coming back,
+
+78
+00:03:32.218 --> 00:03:33.728
+so it doesn't.
+
+79
+00:03:33.778 --> 00:03:36.768
+Remember that if you ever write a future yourself:
+
+80
+00:03:36.698 --> 00:03:40.848
+before you say Pending, make sure that somebody will call.
+
+81
+00:03:42.733 --> 00:03:43.923
+Back to the vector.
+
+82
+00:03:44.333 --> 00:03:47.283
+For two or three futures that you can name in the code,
+
+83
+00:03:47.213 --> 00:03:48.643
+there's the join! macro.
+
+84
+00:03:49.133 --> 00:03:51.923
+When you only know at run time how many there are,
+
+85
+00:03:51.853 --> 00:03:53.203
+you want a collection.
+
+86
+00:03:53.293 --> 00:03:56.563
+But you can't put two async blocks in one vector.
+
+87
+00:03:56.653 --> 00:03:59.363
+The compiler makes a separate type for each one,
+
+88
+00:03:59.333 --> 00:04:00.843
+even when they look the same.
+
+89
+00:04:00.973 --> 00:04:04.723
+So you box them, and treat each simply as something that implements
+
+90
+00:04:04.653 --> 00:04:05.683
+Future.
+
+91
+00:04:05.613 --> 00:04:08.483
+That's a trait object: dyn Future.
+
+92
+00:04:09.000 --> 00:04:10.950
+That gets rid of the type error.
+
+93
+00:04:11.080 --> 00:04:13.550
+Now we hand the vector to join_all,
+
+94
+00:04:13.480 --> 00:04:15.190
+and there's our message.
+
+95
+00:04:15.320 --> 00:04:17.950
+dyn Future cannot be unpinned.
+
+96
+00:04:17.880 --> 00:04:20.990
+The trait Unpin is not implemented.
+
+97
+00:04:20.960 --> 00:04:24.030
+Below it there's a hint: use the pin! macro,
+
+98
+00:04:24.000 --> 00:04:25.630
+or Box::pin.
+
+99
+00:04:25.560 --> 00:04:28.030
+You could just do that, and it would work.
+
+100
+00:04:28.080 --> 00:04:29.550
+But what does it want?
+
+101
+00:04:31.433 --> 00:04:35.343
+When an async block pauses, it has to keep everything it'll need
+
+102
+00:04:35.273 --> 00:04:36.223
+later.
+
+103
+00:04:36.153 --> 00:04:38.783
+The compiler packs it into one value,
+
+104
+00:04:38.673 --> 00:04:40.063
+the future.
+
+105
+00:04:40.033 --> 00:04:41.983
+Now say the block makes an array,
+
+106
+00:04:41.913 --> 00:04:43.983
+takes a reference to one of its elements,
+
+107
+00:04:43.873 --> 00:04:45.583
+and then awaits something.
+
+108
+00:04:45.593 --> 00:04:47.903
+Both have to be kept: the array,
+
+109
+00:04:47.873 --> 00:04:49.263
+and the reference.
+
+110
+00:04:49.233 --> 00:04:52.943
+So inside the future there's a reference that points at another part
+
+111
+00:04:52.873 --> 00:04:54.383
+of the same future.
+
+112
+00:04:54.900 --> 00:04:58.330
+In Rust, values get moved all the time:
+
+113
+00:04:58.300 --> 00:05:01.130
+into a vector, into a function, out of one.
+
+114
+00:05:01.540 --> 00:05:04.170
+A move copies the bytes to a new place,
+
+115
+00:05:04.060 --> 00:05:07.010
+and the old place is free to be used for something else.
+
+116
+00:05:07.140 --> 00:05:08.890
+The array moves.
+
+117
+00:05:08.980 --> 00:05:12.810
+The reference moves too, but what it holds is an address,
+
+118
+00:05:12.700 --> 00:05:14.650
+and the address is the old one.
+
+119
+00:05:15.060 --> 00:05:17.770
+Now it points at memory that isn't ours.
+
+120
+00:05:17.860 --> 00:05:19.610
+That must never happen.
+
+121
+00:05:20.100 --> 00:05:24.170
+Rust could go round after each move and correct every such address.
+
+122
+00:05:24.420 --> 00:05:27.410
+That would cost time, on every move.
+
+123
+00:05:27.540 --> 00:05:30.730
+There's a simpler answer: just don't move it.
+
+124
+00:05:30.820 --> 00:05:32.650
+That's what pin means.
+
+125
+00:05:32.740 --> 00:05:35.050
+Pin is a wrapper round a pointer,
+
+126
+00:05:34.940 --> 00:05:37.930
+and it's a promise about what the pointer points to:
+
+127
+00:05:37.860 --> 00:05:41.850
+from now on, this value stays where it is until it's dropped.
+
+128
+00:05:41.940 --> 00:05:44.730
+And poll only accepts a pinned future.
+
+129
+00:05:44.980 --> 00:05:46.490
+Look at its self parameter.
+
+130
+00:05:46.740 --> 00:05:49.290
+When you write await, that's done for you.
+
+131
+00:05:49.460 --> 00:05:51.290
+That's why you'd never noticed.
+
+132
+00:05:51.800 --> 00:05:54.190
+Box::pin puts a value on the heap,
+
+133
+00:05:54.120 --> 00:05:55.870
+and gives you a pinned box.
+
+134
+00:05:55.960 --> 00:05:57.590
+Call it b1.
+
+135
+00:05:57.720 --> 00:06:01.510
+Now write: let b2 equal b1.
+
+136
+00:06:01.640 --> 00:06:04.070
+That's a move, and it compiles.
+
+137
+00:06:04.200 --> 00:06:07.150
+So: did the data inside just move?
+
+138
+00:06:11.026 --> 00:06:12.056
+No.
+
+139
+00:06:12.066 --> 00:06:15.736
+Only the box moved, and a box is a pointer.
+
+140
+00:06:15.666 --> 00:06:19.549
+Its data is on the heap, at the same address as before.
+
+141
+00:06:19.533 --> 00:06:22.016
+Compare the two addresses, and they're equal.
+
+142
+00:06:21.906 --> 00:06:24.936
+Pinning is about the thing at the end of the pointer,
+
+143
+00:06:24.866 --> 00:06:26.456
+not about the pointer.
+
+144
+00:06:26.967 --> 00:06:29.997
+But hardly any type has a reference into itself.
+
+145
+00:06:30.247 --> 00:06:34.157
+A number, a String, a vector: you can move them as often
+
+146
+00:06:34.047 --> 00:06:35.917
+as you like, and nothing breaks.
+
+147
+00:06:36.247 --> 00:06:38.637
+For those, pinning has no point.
+
+148
+00:06:38.807 --> 00:06:41.677
+So Rust marks them with a trait called Unpin.
+
+149
+00:06:42.007 --> 00:06:44.557
+It's a marker trait: it has no methods.
+
+150
+00:06:44.567 --> 00:06:47.837
+It only tells the compiler: this one's fine to move,
+
+151
+00:06:47.807 --> 00:06:49.477
+even if it's behind a pin.
+
+152
+00:06:49.607 --> 00:06:52.397
+The compiler gives it to nearly everything by itself.
+
+153
+00:06:52.807 --> 00:06:55.997
+Here's a pinned String, taken out and swapped for another.
+
+154
+00:06:56.247 --> 00:06:57.357
+No complaints.
+
+155
+00:06:57.867 --> 00:07:01.697
+The special case is the opposite: not Unpin,
+
+156
+00:07:01.707 --> 00:07:03.457
+written with an exclamation mark.
+
+157
+00:07:03.867 --> 00:07:06.817
+And the future of an async block is one of those,
+
+158
+00:07:06.947 --> 00:07:10.777
+always, whether or not this one happens to have a reference inside.
+
+159
+00:07:10.987 --> 00:07:13.457
+Try the same swap on a pinned future,
+
+160
+00:07:13.347 --> 00:07:17.377
+and the compiler stops you: cannot borrow as mutable.
+
+161
+00:07:17.307 --> 00:07:19.617
+You can't get hold of it in any way that would let
+
+162
+00:07:19.547 --> 00:07:20.497
+you move it.
+
+163
+00:07:21.000 --> 00:07:22.830
+Now the message makes sense.
+
+164
+00:07:23.160 --> 00:07:26.430
+join_all wants to poll what's in those boxes.
+
+165
+00:07:26.520 --> 00:07:29.550
+To be polled, a future has to be pinned.
+
+166
+00:07:29.640 --> 00:07:32.110
+A plain box makes no such promise,
+
+167
+00:07:32.040 --> 00:07:35.950
+so Rust only lets you poll through it if moving is harmless,
+
+168
+00:07:35.880 --> 00:07:37.310
+and here it isn't.
+
+169
+00:07:37.800 --> 00:07:39.390
+So make the promise.
+
+170
+00:07:39.480 --> 00:07:42.350
+Wrap each async block in the pin! macro,
+
+171
+00:07:42.280 --> 00:07:44.870
+and let the vector hold pinned references.
+
+172
+00:07:44.920 --> 00:07:48.190
+It compiles, it runs, and you can add as many as you
+
+173
+00:07:48.200 --> 00:07:48.750
+like.
+
+174
+00:07:48.840 --> 00:07:52.030
+Or use Box::pin, if you'd rather have boxes.
+
+175
+00:07:53.933 --> 00:07:57.003
+A future gives you one value, later.
+
+176
+00:07:57.133 --> 00:08:00.403
+Often you want many: messages from a channel,
+
+177
+00:08:00.373 --> 00:08:03.123
+parts of a file, data from the network.
+
+178
+00:08:03.053 --> 00:08:04.723
+That's a stream.
+
+179
+00:08:04.653 --> 00:08:07.523
+It's like an iterator, but you may have to wait for each
+
+180
+00:08:07.453 --> 00:08:08.483
+item.
+
+181
+00:08:08.413 --> 00:08:12.243
+You call next, and await it, in a while let loop.
+
+182
+00:08:12.213 --> 00:08:14.563
+Any iterator can be turned into one.
+
+183
+00:08:14.493 --> 00:08:17.363
+And a channel's receiver is one, more or less,
+
+184
+00:08:17.453 --> 00:08:18.163
+already.
+
+185
+00:08:18.667 --> 00:08:21.897
+Run that, and the compiler can't find next.
+
+186
+00:08:21.947 --> 00:08:23.657
+The trait isn't in scope.
+
+187
+00:08:23.787 --> 00:08:27.657
+You'd guess it's called Stream, but it's StreamExt.
+
+188
+00:08:27.787 --> 00:08:31.577
+Ext is short for extension: it's an extension trait.
+
+189
+00:08:31.707 --> 00:08:34.057
+Stream is the small basic trait.
+
+190
+00:08:34.107 --> 00:08:38.017
+StreamExt is built on top, and has the comfortable methods:
+
+191
+00:08:37.947 --> 00:08:40.497
+next, and the ones you know from iterators,
+
+192
+00:08:40.467 --> 00:08:41.497
+like filter.
+
+193
+00:08:41.627 --> 00:08:43.857
+Bring it in, and it all works.
+
+194
+00:08:44.367 --> 00:08:46.877
+What does that small trait look like?
+
+195
+00:08:47.007 --> 00:08:48.117
+Take an iterator.
+
+196
+00:08:48.447 --> 00:08:51.797
+Its next returns an option: there's another,
+
+197
+00:08:51.727 --> 00:08:52.677
+or there isn't.
+
+198
+00:08:53.087 --> 00:08:54.037
+Take a future.
+
+199
+00:08:54.287 --> 00:08:57.477
+Its poll returns a poll: it's ready,
+
+200
+00:08:57.407 --> 00:08:58.197
+or it isn't.
+
+201
+00:08:58.527 --> 00:09:00.597
+A stream has both questions.
+
+202
+00:09:00.847 --> 00:09:04.277
+So its method is poll_next, and it returns a poll of
+
+203
+00:09:04.207 --> 00:09:05.197
+an option.
+
+204
+00:09:05.327 --> 00:09:07.397
+It isn't in the standard library yet,
+
+205
+00:09:07.327 --> 00:09:10.277
+but nearly everybody uses this same definition,
+
+206
+00:09:10.207 --> 00:09:11.637
+from the futures crate.
+
+207
+00:09:12.133 --> 00:09:13.803
+Poll of option.
+
+208
+00:09:13.973 --> 00:09:17.403
+That gives a stream exactly three things it can say when it's
+
+209
+00:09:17.333 --> 00:09:18.123
+asked.
+
+210
+00:09:18.213 --> 00:09:19.243
+What are they?
+
+211
+00:09:23.131 --> 00:09:27.121
+Pending: not yet, ask again later.
+
+212
+00:09:27.051 --> 00:09:31.681
+Ready, some: here's one, and there may be more.
+
+213
+00:09:31.611 --> 00:09:34.801
+Ready, none: that was all.
+
+214
+00:09:34.731 --> 00:09:37.681
+The outer layer says whether there's an answer yet.
+
+215
+00:09:37.611 --> 00:09:40.481
+The inner one says whether there's another item.
+
+216
+00:09:40.967 --> 00:09:44.837
+If you need your own stream, you write only poll_next.
+
+217
+00:09:44.967 --> 00:09:48.477
+StreamExt is implemented for everything that's a stream,
+
+218
+00:09:48.407 --> 00:09:51.917
+so next, filter and the rest come for free.
+
+219
+00:09:51.847 --> 00:09:53.837
+This one counts up to six.
+
+220
+00:09:53.767 --> 00:09:57.277
+We wrote a single method, and we're using two that we didn't.
+
+221
+00:09:59.167 --> 00:10:02.837
+So when do you use this, and when do you use threads?
+
+222
+00:10:03.247 --> 00:10:05.637
+There are three sizes of things here,
+
+223
+00:10:05.567 --> 00:10:07.477
+three levels of granularity.
+
+224
+00:10:07.807 --> 00:10:09.637
+The smallest is a future.
+
+225
+00:10:10.047 --> 00:10:14.917
+Futures can contain other futures, so each is really a small tree.
+
+226
+00:10:15.087 --> 00:10:19.077
+A task is a future that the runtime looks after by itself,
+
+227
+00:10:19.007 --> 00:10:22.237
+and inside it, several futures can take turns.
+
+228
+00:10:22.367 --> 00:10:25.077
+And a thread belongs to the operating system.
+
+229
+00:10:25.407 --> 00:10:27.877
+Different threads can run at the same time,
+
+230
+00:10:27.767 --> 00:10:29.637
+and so can different tasks.
+
+231
+00:10:30.133 --> 00:10:31.643
+Each has its price.
+
+232
+00:10:31.813 --> 00:10:35.163
+Threads are simple: you write ordinary code,
+
+233
+00:10:35.093 --> 00:10:36.963
+start it, and it runs.
+
+234
+00:10:37.093 --> 00:10:39.723
+But each one takes a fair amount of memory,
+
+235
+00:10:39.613 --> 00:10:43.723
+and a small device without an operating system may not have any.
+
+236
+00:10:43.813 --> 00:10:46.523
+Tasks are light, so you can have very many,
+
+237
+00:10:46.453 --> 00:10:49.403
+and you can stop one, or wait for the first of several.
+
+238
+00:10:49.813 --> 00:10:53.323
+But they need a runtime, and code that gives way.
+
+239
+00:10:53.833 --> 00:10:55.503
+And you don't have to choose.
+
+240
+00:10:55.833 --> 00:10:59.343
+The runtime we've been using has several threads by default,
+
+241
+00:10:59.233 --> 00:11:02.463
+and it moves tasks between them, so that a thread with nothing
+
+242
+00:11:02.393 --> 00:11:04.543
+to do takes work from a busy one.
+
+243
+00:11:04.873 --> 00:11:06.743
+That's called work stealing.
+
+244
+00:11:06.873 --> 00:11:10.383
+In one run, two hundred tasks kept giving way,
+
+245
+00:11:10.313 --> 00:11:13.183
+and a hundred and ninety-two of them ran on more than one
+
+246
+00:11:13.113 --> 00:11:13.983
+thread.
+
+247
+00:11:14.500 --> 00:11:15.850
+Two rules of thumb.
+
+248
+00:11:16.260 --> 00:11:20.170
+If the work is heavy computing that splits into separate parts,
+
+249
+00:11:20.100 --> 00:11:21.290
+use threads.
+
+250
+00:11:21.380 --> 00:11:23.450
+That's CPU-bound.
+
+251
+00:11:23.620 --> 00:11:27.210
+If it's a lot of waiting, for messages from many sources,
+
+252
+00:11:27.140 --> 00:11:30.010
+at different times, use async.
+
+253
+00:11:29.980 --> 00:11:31.610
+That's I/O-bound.
+
+254
+00:11:32.100 --> 00:11:34.290
+And quite often you want both.
+
+255
+00:11:34.420 --> 00:11:37.530
+Here a thread does the slow, blocking work,
+
+256
+00:11:37.460 --> 00:11:39.930
+and sends a number through a channel each second.
+
+257
+00:11:40.260 --> 00:11:42.330
+An async block receives them.
+
+258
+00:11:42.420 --> 00:11:45.210
+Think of encoding a video on a thread of its own,
+
+259
+00:11:45.140 --> 00:11:48.930
+while the interface hears about its progress without ever freezing.
+
+260
+00:11:49.060 --> 00:11:52.330
+Each does what it's good at, and the channel joins them.
+
+261
+00:11:54.233 --> 00:11:58.143
+Await comes down to one question, are you ready?
+
+262
+00:11:58.073 --> 00:12:00.823
+And one promise: I'll call you.
+
+263
+00:12:00.953 --> 00:12:03.743
+Because a future may point into itself,
+
+264
+00:12:03.673 --> 00:12:06.783
+it has to stay where it is once it's been asked.
+
+265
+00:12:06.753 --> 00:12:08.143
+That's pin.
+
+266
+00:12:08.113 --> 00:12:11.823
+Unpin means it doesn't matter, and that's nearly everything.
+
+267
+00:12:11.993 --> 00:12:16.303
+A stream is the same question, asked again for each item.
+
+268
+00:12:16.233 --> 00:12:19.263
+So the next time you read cannot be unpinned,
+
+269
+00:12:19.153 --> 00:12:23.343
+you'll know what it wants: your word that this won't move.
+

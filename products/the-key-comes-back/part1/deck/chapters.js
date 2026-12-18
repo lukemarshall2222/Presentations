@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"Two things at once","t":24.2},{"name":"Starting a thread","t":127.7},{"name":"Waiting for it","t":186.9},{"name":"What a thread may use","t":249.3},{"name":"A channel","t":329.5},{"name":"Sending gives it away","t":455.07},{"name":"Many messages","t":488.87},{"name":"Many senders","t":529.97},{"name":"Close","t":596.73}];

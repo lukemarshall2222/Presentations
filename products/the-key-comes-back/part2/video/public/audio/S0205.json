@@ -1,0 +1,367 @@
+{
+ "id": "S0205",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "b4e748c96c5dcb32",
+ "duration": 24.48,
+ "cues": {
+  "what": 0,
+  "panic": 3.68,
+  "marked": 10.72,
+  "err": 13.56,
+  "too": 16.56,
+  "lost": 19.28,
+  "inside": 21.4
+ },
+ "gaps": [],
+ "text": "Lock returns a result, so what can go wrong? One thing: another thread panicked while it was holding the lock. The data might be half changed, so the mutex is marked as poisoned, and from then on, lock returns an error. With unwrap, this thread panics too, and that's often what you want. The value isn't lost. It's inside the error, if you decide that you can trust it.",
+ "script": "Lock returns a result, so what can go wrong? One thing: another thread panicked while it was holding the lock. The data might be half changed, so the mutex is marked as poisoned, and from then on, lock returns an error. With unwrap, this thread panics too, and that's often what you want. The value isn't lost. It's inside the error, if you decide that you can trust it.",
+ "words": [
+  {
+   "w": "Lock",
+   "s": 0,
+   "e": 0.32
+  },
+  {
+   "w": "returns",
+   "s": 0.52,
+   "e": 0.72
+  },
+  {
+   "w": "a",
+   "s": 0.76,
+   "e": 0.8
+  },
+  {
+   "w": "result,",
+   "s": 1.08,
+   "e": 1.6
+  },
+  {
+   "w": "so",
+   "s": 1.68,
+   "e": 1.92
+  },
+  {
+   "w": "what",
+   "s": 2.16,
+   "e": 2.24
+  },
+  {
+   "w": "can",
+   "s": 2.32,
+   "e": 2.48
+  },
+  {
+   "w": "go",
+   "s": 2.56,
+   "e": 2.64
+  },
+  {
+   "w": "wrong?",
+   "s": 2.72,
+   "e": 3.36
+  },
+  {
+   "w": "One",
+   "s": 3.68,
+   "e": 3.84
+  },
+  {
+   "w": "thing:",
+   "s": 3.92,
+   "e": 4.72
+  },
+  {
+   "w": "another",
+   "s": 4.88,
+   "e": 5.04
+  },
+  {
+   "w": "thread",
+   "s": 5.12,
+   "e": 5.44
+  },
+  {
+   "w": "panicked",
+   "s": 5.52,
+   "e": 6
+  },
+  {
+   "w": "while",
+   "s": 6.08,
+   "e": 6.24
+  },
+  {
+   "w": "it",
+   "s": 6.28,
+   "e": 6.32
+  },
+  {
+   "w": "was",
+   "s": 6.4,
+   "e": 6.48
+  },
+  {
+   "w": "holding",
+   "s": 6.64,
+   "e": 6.8
+  },
+  {
+   "w": "the",
+   "s": 6.88,
+   "e": 6.92
+  },
+  {
+   "w": "lock.",
+   "s": 6.96,
+   "e": 7.6
+  },
+  {
+   "w": "The",
+   "s": 7.84,
+   "e": 7.92
+  },
+  {
+   "w": "data",
+   "s": 8.08,
+   "e": 8.24
+  },
+  {
+   "w": "might",
+   "s": 8.32,
+   "e": 8.48
+  },
+  {
+   "w": "be",
+   "s": 8.56,
+   "e": 8.64
+  },
+  {
+   "w": "half",
+   "s": 8.76,
+   "e": 8.88
+  },
+  {
+   "w": "changed,",
+   "s": 8.96,
+   "e": 9.76
+  },
+  {
+   "w": "so",
+   "s": 9.84,
+   "e": 9.92
+  },
+  {
+   "w": "the",
+   "s": 9.96,
+   "e": 10
+  },
+  {
+   "w": "mutex",
+   "s": 10.08,
+   "e": 10.48
+  },
+  {
+   "w": "is",
+   "s": 10.56,
+   "e": 10.64
+  },
+  {
+   "w": "marked",
+   "s": 10.72,
+   "e": 10.88
+  },
+  {
+   "w": "as",
+   "s": 10.96,
+   "e": 11.04
+  },
+  {
+   "w": "poisoned,",
+   "s": 11.2,
+   "e": 12
+  },
+  {
+   "w": "and",
+   "s": 12.08,
+   "e": 12.16
+  },
+  {
+   "w": "from",
+   "s": 12.24,
+   "e": 12.32
+  },
+  {
+   "w": "then",
+   "s": 12.4,
+   "e": 12.56
+  },
+  {
+   "w": "on,",
+   "s": 12.64,
+   "e": 13.04
+  },
+  {
+   "w": "lock",
+   "s": 13.12,
+   "e": 13.36
+  },
+  {
+   "w": "returns",
+   "s": 13.56,
+   "e": 13.76
+  },
+  {
+   "w": "an",
+   "s": 13.84,
+   "e": 13.92
+  },
+  {
+   "w": "error.",
+   "s": 14,
+   "e": 14.64
+  },
+  {
+   "w": "With",
+   "s": 14.96,
+   "e": 15.12
+  },
+  {
+   "w": "unwrap,",
+   "s": 15.2,
+   "e": 15.92
+  },
+  {
+   "w": "this",
+   "s": 16.04,
+   "e": 16.16
+  },
+  {
+   "w": "thread",
+   "s": 16.32,
+   "e": 16.48
+  },
+  {
+   "w": "panics",
+   "s": 16.56,
+   "e": 16.96
+  },
+  {
+   "w": "too,",
+   "s": 17.12,
+   "e": 17.6
+  },
+  {
+   "w": "and",
+   "s": 17.64,
+   "e": 17.68
+  },
+  {
+   "w": "that's",
+   "s": 17.76,
+   "e": 17.92
+  },
+  {
+   "w": "often",
+   "s": 18.04,
+   "e": 18.16
+  },
+  {
+   "w": "what",
+   "s": 18.24,
+   "e": 18.32
+  },
+  {
+   "w": "you",
+   "s": 18.4,
+   "e": 18.48
+  },
+  {
+   "w": "want.",
+   "s": 18.56,
+   "e": 19.08
+  },
+  {
+   "w": "The",
+   "s": 19.28,
+   "e": 19.44
+  },
+  {
+   "w": "value",
+   "s": 19.6,
+   "e": 19.76
+  },
+  {
+   "w": "isn't",
+   "s": 19.84,
+   "e": 20.08
+  },
+  {
+   "w": "lost.",
+   "s": 20.16,
+   "e": 20.76
+  },
+  {
+   "w": "It's",
+   "s": 20.88,
+   "e": 21.12
+  },
+  {
+   "w": "inside",
+   "s": 21.4,
+   "e": 21.68
+  },
+  {
+   "w": "the",
+   "s": 21.76,
+   "e": 21.84
+  },
+  {
+   "w": "error,",
+   "s": 21.92,
+   "e": 22.48
+  },
+  {
+   "w": "if",
+   "s": 22.56,
+   "e": 22.72
+  },
+  {
+   "w": "you",
+   "s": 22.8,
+   "e": 22.88
+  },
+  {
+   "w": "decide",
+   "s": 23,
+   "e": 23.28
+  },
+  {
+   "w": "that",
+   "s": 23.32,
+   "e": 23.36
+  },
+  {
+   "w": "you",
+   "s": 23.44,
+   "e": 23.52
+  },
+  {
+   "w": "can",
+   "s": 23.6,
+   "e": 23.68
+  },
+  {
+   "w": "trust",
+   "s": 23.84,
+   "e": 24
+  },
+  {
+   "w": "it.",
+   "s": 24.08,
+   "e": 24.48
+  }
+ ]
+}

@@ -1,0 +1,926 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.590
+Here's a shop with some shirts in stock,
+
+2
+00:00:02.520 --> 00:00:05.630
+and a small function, written right inside main,
+
+3
+00:00:05.560 --> 00:00:07.470
+that should hand back the first one.
+
+4
+00:00:07.640 --> 00:00:09.190
+It doesn't compile.
+
+5
+00:00:09.320 --> 00:00:12.030
+A function only knows what you pass to it.
+
+6
+00:00:11.960 --> 00:00:14.270
+It can't see the variables around it,
+
+7
+00:00:14.240 --> 00:00:16.350
+even when they're one line above.
+
+8
+00:00:16.240 --> 00:00:20.990
+The compiler suggests something that can: use the closure form instead.
+
+9
+00:00:21.500 --> 00:00:25.330
+This is Carry It With You: closures in Rust,
+
+10
+00:00:25.260 --> 00:00:28.050
+the functions that bring their surroundings along.
+
+11
+00:00:29.967 --> 00:00:33.157
+A company gives away a free shirt to someone on its mailing
+
+12
+00:00:33.087 --> 00:00:34.037
+list.
+
+13
+00:00:33.967 --> 00:00:36.277
+If the winner has told them a favourite colour,
+
+14
+00:00:36.207 --> 00:00:37.637
+they get that colour.
+
+15
+00:00:37.607 --> 00:00:40.917
+If not, they get whichever colour there's most of.
+
+16
+00:00:40.847 --> 00:00:43.957
+So the favourite is an Option: some colour,
+
+17
+00:00:43.887 --> 00:00:44.997
+or none.
+
+18
+00:00:44.967 --> 00:00:47.637
+And somewhere there's a method, most_stocked,
+
+19
+00:00:47.607 --> 00:00:49.157
+that counts the shirts.
+
+20
+00:00:49.667 --> 00:00:52.537
+Option has a method for exactly this:
+
+21
+00:00:52.667 --> 00:00:54.177
+unwrap_or_else.
+
+22
+00:00:54.307 --> 00:00:56.857
+If there's a value inside, you get it.
+
+23
+00:00:56.787 --> 00:00:59.577
+If there isn't, it runs some code you gave it,
+
+24
+00:00:59.507 --> 00:01:01.297
+and you get what that returns.
+
+25
+00:01:01.427 --> 00:01:03.577
+And this is the code we give it:
+
+26
+00:01:03.507 --> 00:01:06.697
+two pipes, then a call to most_stocked.
+
+27
+00:01:06.627 --> 00:01:09.497
+That's a closure: a function with no name,
+
+28
+00:01:09.507 --> 00:01:11.257
+written right where it's needed.
+
+29
+00:01:11.227 --> 00:01:13.657
+Its parameters go between the pipes.
+
+30
+00:01:13.627 --> 00:01:15.017
+This one has none.
+
+31
+00:01:15.500 --> 00:01:17.090
+When does that code run?
+
+32
+00:01:17.500 --> 00:01:20.370
+Let's make the closure print a line each time:
+
+33
+00:01:20.340 --> 00:01:21.330
+counting shirts.
+
+34
+00:01:21.740 --> 00:01:24.690
+Give it to unwrap_or_else once on Some("red"),
+
+35
+00:01:24.620 --> 00:01:26.050
+and once on None.
+
+36
+00:01:26.220 --> 00:01:27.970
+How many times does it print?
+
+37
+00:01:31.853 --> 00:01:32.963
+Once.
+
+38
+00:01:32.853 --> 00:01:35.723
+For the first, there's already a red in there,
+
+39
+00:01:35.613 --> 00:01:39.016
+so nobody needs the closure and it never runs.
+
+40
+00:01:38.920 --> 00:01:41.243
+For the second, there's nothing in there,
+
+41
+00:01:41.133 --> 00:01:42.923
+so in it goes.
+
+42
+00:01:42.813 --> 00:01:45.243
+Writing a closure doesn't run it.
+
+43
+00:01:45.133 --> 00:01:49.203
+You're handing over instructions, for later, or for never.
+
+44
+00:01:49.700 --> 00:01:52.770
+Now look at what's inside: self.
+
+45
+00:01:52.900 --> 00:01:55.530
+unwrap_or_else was written years ago,
+
+46
+00:01:55.420 --> 00:01:56.970
+in the standard library.
+
+47
+00:01:57.060 --> 00:01:58.810
+It's never heard of shirts.
+
+48
+00:01:59.220 --> 00:02:01.610
+So how does the closure get at our stock?
+
+49
+00:02:01.940 --> 00:02:05.290
+When we wrote it, it took hold of a reference to self,
+
+50
+00:02:05.220 --> 00:02:06.490
+and carried that along.
+
+51
+00:02:06.820 --> 00:02:08.650
+That's called capturing.
+
+52
+00:02:08.740 --> 00:02:12.730
+An ordinary function can't do it, and that's the real difference between
+
+53
+00:02:12.660 --> 00:02:13.450
+the two.
+
+54
+00:02:15.367 --> 00:02:17.957
+The syntax is close to a function's.
+
+55
+00:02:18.087 --> 00:02:20.317
+Here's a function that adds one.
+
+56
+00:02:20.487 --> 00:02:22.797
+Here's the same thing as a closure:
+
+57
+00:02:22.687 --> 00:02:26.637
+the round brackets become pipes, and we keep it in a variable.
+
+58
+00:02:26.567 --> 00:02:28.637
+Now take away what's optional.
+
+59
+00:02:28.567 --> 00:02:29.917
+The types can go.
+
+60
+00:02:29.807 --> 00:02:31.997
+And if the body is a single expression,
+
+61
+00:02:31.927 --> 00:02:33.517
+so can the braces.
+
+62
+00:02:33.487 --> 00:02:36.477
+All four do the same thing, and you call them the same
+
+63
+00:02:36.487 --> 00:02:39.117
+way, with the name and round brackets.
+
+64
+00:02:39.633 --> 00:02:42.503
+Why does a function need its types written down,
+
+65
+00:02:42.393 --> 00:02:43.783
+when a closure doesn't?
+
+66
+00:02:44.273 --> 00:02:47.143
+Because a function is a promise to strangers.
+
+67
+00:02:47.473 --> 00:02:49.863
+Other people call it from far away,
+
+68
+00:02:49.793 --> 00:02:53.303
+so both sides need to agree exactly what goes in and what
+
+69
+00:02:53.233 --> 00:02:54.023
+comes out.
+
+70
+00:02:54.353 --> 00:02:57.623
+A closure is usually short and used right here,
+
+71
+00:02:57.553 --> 00:02:58.183
+by you.
+
+72
+00:02:58.513 --> 00:03:01.623
+The compiler can see both the closure and the call,
+
+73
+00:03:01.553 --> 00:03:03.063
+so it works the types out.
+
+74
+00:03:03.313 --> 00:03:05.943
+You can still write them if that makes it clearer.
+
+75
+00:03:06.433 --> 00:03:08.623
+What it works out, it keeps.
+
+76
+00:03:08.753 --> 00:03:11.583
+This closure just returns whatever you give it.
+
+77
+00:03:11.713 --> 00:03:14.903
+Call it with a String, and from then on it's a closure
+
+78
+00:03:14.833 --> 00:03:16.423
+from String to String.
+
+79
+00:03:16.513 --> 00:03:19.543
+Call it again with a five, and you get an error:
+
+80
+00:03:19.673 --> 00:03:21.863
+expected String, found integer.
+
+81
+00:03:22.193 --> 00:03:25.943
+And the compiler says why: the closure was called earlier with a
+
+82
+00:03:26.033 --> 00:03:26.743
+String.
+
+83
+00:03:27.233 --> 00:03:29.463
+So what if you never call it at all?
+
+84
+00:03:29.553 --> 00:03:31.863
+Then there's nothing to work the types out from,
+
+85
+00:03:31.793 --> 00:03:35.383
+and it doesn't compile: type annotations needed.
+
+86
+00:03:35.553 --> 00:03:37.783
+It's the same with an empty vector,
+
+87
+00:03:37.713 --> 00:03:38.583
+vec new.
+
+88
+00:03:38.913 --> 00:03:42.663
+Until something goes in, nobody knows what it's a vector of.
+
+89
+00:03:44.567 --> 00:03:46.797
+A closure uses what's around it.
+
+90
+00:03:47.207 --> 00:03:49.437
+How does it hold on to those things?
+
+91
+00:03:49.607 --> 00:03:52.397
+The same three ways a function takes a parameter.
+
+92
+00:03:52.727 --> 00:03:54.797
+It can borrow, just to read.
+
+93
+00:03:55.127 --> 00:03:57.117
+It can borrow to make changes.
+
+94
+00:03:57.207 --> 00:03:59.957
+Or it can take the value and own it.
+
+95
+00:04:00.087 --> 00:04:01.917
+You don't have to say which.
+
+96
+00:04:01.807 --> 00:04:05.757
+The compiler reads the body and picks the lightest one that works.
+
+97
+00:04:06.267 --> 00:04:10.337
+This closure only prints the list, so it borrows it to read.
+
+98
+00:04:10.667 --> 00:04:13.057
+Any number of readers can look at once,
+
+99
+00:04:12.987 --> 00:04:16.257
+so main can go on using the list the whole time:
+
+100
+00:04:16.187 --> 00:04:20.657
+before the closure, after it's defined, and after it's called.
+
+101
+00:04:20.587 --> 00:04:22.897
+The same list, four times.
+
+102
+00:04:23.400 --> 00:04:26.270
+Change the body so that it pushes a seven.
+
+103
+00:04:26.440 --> 00:04:30.510
+Now reading isn't enough, so the closure borrows the list to change
+
+104
+00:04:30.440 --> 00:04:31.030
+it.
+
+105
+00:04:31.160 --> 00:04:34.470
+Call it, and afterwards the list has four numbers.
+
+106
+00:04:34.600 --> 00:04:39.070
+The closure's variable needs mut too, because calling it changes something it
+
+107
+00:04:39.000 --> 00:04:39.870
+holds.
+
+108
+00:04:40.367 --> 00:04:43.237
+There's nothing between the definition and the call.
+
+109
+00:04:43.567 --> 00:04:46.357
+Suppose we put a print there, so we can see the list
+
+110
+00:04:46.287 --> 00:04:47.957
+before the closure changes it.
+
+111
+00:04:48.287 --> 00:04:49.237
+What happens?
+
+112
+00:04:53.115 --> 00:04:55.025
+It doesn't compile.
+
+113
+00:04:54.955 --> 00:04:59.305
+From the moment it's defined, the closure holds the list for changing,
+
+114
+00:04:59.195 --> 00:05:01.505
+and while anyone holds it for changing,
+
+115
+00:05:01.435 --> 00:05:03.625
+nobody else may even look.
+
+116
+00:05:03.515 --> 00:05:06.905
+The hold ends after the closure's last call.
+
+117
+00:05:06.795 --> 00:05:09.932
+Print before the closure, or after that call,
+
+118
+00:05:09.808 --> 00:05:10.945
+and it's fine.
+
+119
+00:05:12.833 --> 00:05:15.223
+Sometimes borrowing isn't safe.
+
+120
+00:05:15.633 --> 00:05:18.503
+Take a thread: a second line of work,
+
+121
+00:05:18.473 --> 00:05:20.663
+running alongside the rest of the program.
+
+122
+00:05:21.073 --> 00:05:24.623
+We start one and hand it a closure that prints the list.
+
+123
+00:05:24.753 --> 00:05:29.383
+The compiler refuses: closure may outlive the current function.
+
+124
+00:05:29.313 --> 00:05:32.423
+The thread might still be running after main is done and the
+
+125
+00:05:32.393 --> 00:05:34.183
+list has been cleaned away.
+
+126
+00:05:34.193 --> 00:05:36.663
+Then its reference would point at nothing.
+
+127
+00:05:36.593 --> 00:05:38.743
+So the program never gets that far.
+
+128
+00:05:39.233 --> 00:05:43.583
+The fix is one word, move, in front of the pipes.
+
+129
+00:05:43.713 --> 00:05:47.383
+It tells the closure to take ownership of whatever it uses,
+
+130
+00:05:47.353 --> 00:05:50.023
+even when its body could manage with a borrow.
+
+131
+00:05:49.913 --> 00:05:52.263
+The list now belongs to the closure,
+
+132
+00:05:52.193 --> 00:05:54.503
+and goes wherever the closure goes.
+
+133
+00:05:55.000 --> 00:05:56.110
+There's a price.
+
+134
+00:05:56.520 --> 00:05:58.910
+Once the list has moved into the closure,
+
+135
+00:05:58.840 --> 00:06:00.430
+main can't use it any more.
+
+136
+00:06:00.840 --> 00:06:04.110
+Print it afterwards and you get the usual error for a value
+
+137
+00:06:04.040 --> 00:06:07.790
+that's been given away: borrow of moved value.
+
+138
+00:06:07.960 --> 00:06:10.350
+If you both need it, clone it first,
+
+139
+00:06:10.240 --> 00:06:12.350
+and move the copy into the closure.
+
+140
+00:06:14.233 --> 00:06:16.543
+Getting a value in is one question.
+
+141
+00:06:16.873 --> 00:06:19.583
+What the body then does with it is another.
+
+142
+00:06:19.753 --> 00:06:21.543
+It might give the value away.
+
+143
+00:06:21.593 --> 00:06:22.863
+It might change it.
+
+144
+00:06:22.953 --> 00:06:24.503
+It might only look at it.
+
+145
+00:06:24.553 --> 00:06:27.183
+Or it might have captured nothing at all.
+
+146
+00:06:27.353 --> 00:06:31.663
+And that settles something important: how often you can call it.
+
+147
+00:06:32.167 --> 00:06:35.357
+Say the body pushes a captured string into a log.
+
+148
+00:06:35.687 --> 00:06:39.117
+The string is handed over, and then the closure doesn't have it.
+
+149
+00:06:39.527 --> 00:06:41.277
+It can't do that twice.
+
+150
+00:06:41.447 --> 00:06:46.237
+Try, and the compiler says: this value implements FnOnce,
+
+151
+00:06:46.167 --> 00:06:48.797
+which causes it to be moved when called.
+
+152
+00:06:49.127 --> 00:06:52.517
+FnOnce means: you can call me once.
+
+153
+00:06:52.647 --> 00:06:54.877
+Every closure can do at least that.
+
+154
+00:06:55.367 --> 00:06:57.597
+If the body changes what it holds,
+
+155
+00:06:57.527 --> 00:07:00.717
+but keeps it, you can call it again and again.
+
+156
+00:07:01.127 --> 00:07:03.917
+That's FnMut, for mutate.
+
+157
+00:07:04.407 --> 00:07:07.997
+If it doesn't even change anything, or it captured nothing,
+
+158
+00:07:07.927 --> 00:07:11.277
+it's Fn: call it as often as you like,
+
+159
+00:07:11.207 --> 00:07:13.837
+and nothing around it is different afterwards.
+
+160
+00:07:14.007 --> 00:07:16.237
+You never write any of this on the closure.
+
+161
+00:07:16.567 --> 00:07:19.437
+Rust gives it the traits its body earns.
+
+162
+00:07:19.933 --> 00:07:21.603
+Here's one that catches people.
+
+163
+00:07:22.093 --> 00:07:25.923
+This closure has move in front, so it owns the list.
+
+164
+00:07:25.893 --> 00:07:27.203
+Its body prints it.
+
+165
+00:07:27.613 --> 00:07:29.043
+Can you call it twice?
+
+166
+00:07:32.916 --> 00:07:33.786
+Yes.
+
+167
+00:07:33.716 --> 00:07:35.466
+It prints twice.
+
+168
+00:07:35.396 --> 00:07:37.866
+Move says how the list gets in:
+
+169
+00:07:37.796 --> 00:07:39.759
+the closure owns it.
+
+170
+00:07:39.663 --> 00:07:43.066
+But printing doesn't give it away, so it's still there the second
+
+171
+00:07:42.996 --> 00:07:43.986
+time.
+
+172
+00:07:43.876 --> 00:07:47.306
+Only a value going out limits you to one call.
+
+173
+00:07:47.800 --> 00:07:49.230
+The three stack up.
+
+174
+00:07:49.480 --> 00:07:55.070
+A closure that's Fn can also be used where somebody needs FnMut,
+
+175
+00:07:55.000 --> 00:07:57.470
+and where they need FnOnce.
+
+176
+00:07:57.640 --> 00:07:59.870
+If you can call it any number of times,
+
+177
+00:07:59.760 --> 00:08:01.470
+you can certainly call it once.
+
+178
+00:08:01.800 --> 00:08:05.150
+So the one that promises least, FnOnce,
+
+179
+00:08:05.120 --> 00:08:07.390
+takes in every closure there is.
+
+180
+00:08:09.300 --> 00:08:12.010
+Now you can read what a library function wants.
+
+181
+00:08:12.260 --> 00:08:15.250
+Here's unwrap_or_else itself.
+
+182
+00:08:15.380 --> 00:08:18.410
+F stands for the type of the closure,
+
+183
+00:08:18.300 --> 00:08:20.970
+and its bound is FnOnce.
+
+184
+00:08:21.060 --> 00:08:24.930
+It takes no arguments, and returns the type inside the Option.
+
+185
+00:08:25.060 --> 00:08:28.210
+Look at the body: on Some, it isn't called.
+
+186
+00:08:28.260 --> 00:08:30.370
+On None, it's called once.
+
+187
+00:08:30.500 --> 00:08:34.210
+Never more than once, so FnOnce is all it needs to
+
+188
+00:08:34.100 --> 00:08:37.290
+ask for, and that means you can pass it any closure you
+
+189
+00:08:37.220 --> 00:08:37.770
+like.
+
+190
+00:08:38.267 --> 00:08:40.417
+If you don't need to capture anything,
+
+191
+00:08:40.307 --> 00:08:43.097
+you can pass an ordinary function by its name.
+
+192
+00:08:43.227 --> 00:08:47.377
+unwrap_or_else(Vec::new): if there's no vector,
+
+193
+00:08:47.307 --> 00:08:48.537
+make an empty one.
+
+194
+00:08:48.667 --> 00:08:51.617
+No pipes, and no round brackets after new,
+
+195
+00:08:51.587 --> 00:08:53.137
+because we aren't calling it.
+
+196
+00:08:53.027 --> 00:08:54.497
+We're handing it over.
+
+197
+00:08:55.000 --> 00:08:58.750
+Here are three rectangles, and we want them in order of width.
+
+198
+00:08:59.240 --> 00:09:02.750
+sort_by_key takes a closure that looks at one item and
+
+199
+00:09:02.840 --> 00:09:04.830
+returns the thing to sort by.
+
+200
+00:09:04.840 --> 00:09:06.510
+Here, the width.
+
+201
+00:09:06.440 --> 00:09:08.590
+It has to ask about every item,
+
+202
+00:09:08.520 --> 00:09:10.990
+so it calls the closure many times,
+
+203
+00:09:10.880 --> 00:09:13.790
+and its bound says FnMut.
+
+204
+00:09:13.760 --> 00:09:16.750
+This closure captures nothing and changes nothing,
+
+205
+00:09:16.680 --> 00:09:19.470
+so it's Fn, and that's more than enough.
+
+206
+00:09:19.967 --> 00:09:23.157
+Suppose you're curious how often it calls your closure.
+
+207
+00:09:23.567 --> 00:09:26.837
+One clumsy idea is to push a string into a list each
+
+208
+00:09:26.887 --> 00:09:27.317
+time.
+
+209
+00:09:27.647 --> 00:09:30.517
+But that string is given away on the first call,
+
+210
+00:09:30.447 --> 00:09:33.237
+so this closure is only FnOnce,
+
+211
+00:09:33.167 --> 00:09:35.317
+and sort_by_key won't have it:
+
+212
+00:09:35.247 --> 00:09:39.157
+cannot move out of value, a captured variable in an FnMut
+
+213
+00:09:39.087 --> 00:09:39.917
+closure.
+
+214
+00:09:40.047 --> 00:09:43.317
+The error points at the exact word that gives it away.
+
+215
+00:09:43.800 --> 00:09:47.070
+Keep a number instead, and add one each time.
+
+216
+00:09:47.400 --> 00:09:51.710
+The closure only changes the number, so it's FnMut,
+
+217
+00:09:51.640 --> 00:09:52.910
+and it compiles.
+
+218
+00:09:53.000 --> 00:09:55.950
+And the answer, for three items, is six.
+
+219
+00:09:56.200 --> 00:09:57.230
+Not three.
+
+220
+00:09:57.400 --> 00:10:00.350
+To put things in order, the sort compares them two at a
+
+221
+00:10:00.280 --> 00:10:04.150
+time, and for each comparison it asks for both keys.
+
+222
+00:10:04.280 --> 00:10:07.150
+With a thousand items, in one run of ours,
+
+223
+00:10:07.080 --> 00:10:09.630
+it was over twenty-two thousand calls.
+
+224
+00:10:10.120 --> 00:10:12.190
+If your key is slow to work out,
+
+225
+00:10:12.120 --> 00:10:16.030
+there's sort_by_cached_key, which asks once for each item and
+
+226
+00:10:16.000 --> 00:10:16.990
+remembers.
+
+227
+00:10:18.900 --> 00:10:22.490
+A closure is a function that brings along what it needs.
+
+228
+00:10:22.580 --> 00:10:25.050
+It holds on as lightly as it can,
+
+229
+00:10:25.060 --> 00:10:26.410
+unless you say move.
+
+230
+00:10:26.740 --> 00:10:29.930
+And if it gives something away, you get one call.
+
+231
+00:10:30.020 --> 00:10:32.330
+Otherwise, as many as you like.
+

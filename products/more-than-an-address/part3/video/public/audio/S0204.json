@@ -1,0 +1,288 @@
+{
+ "id": "S0204",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "ee9112801f07949f",
+ "duration": 18,
+ "cues": {
+  "put": 0,
+  "shared": 3.16,
+  "trait": 4.76,
+  "bm": 8.32,
+  "push": 11.52,
+  "borrow": 14.08,
+  "passes": 16.08,
+  "one": 17.04
+ },
+ "gaps": [],
+ "text": "So put the list in a ref cell. Send still takes a shared reference, just as the trait says. But now, inside, it can call borrow mute, get a mutable reference to the list, and push. In the check at the end we call borrow to read it. The test passes: one message.",
+ "script": "So put the list in a ref cell. Send still takes a shared reference, just as the trait says. But now, inside, it can call borrow mute, get a mutable reference to the list, and push. In the check at the end we call borrow to read it. The test passes: one message.",
+ "words": [
+  {
+   "w": "So",
+   "s": 0,
+   "e": 0.16
+  },
+  {
+   "w": "put",
+   "s": 0.24,
+   "e": 0.4
+  },
+  {
+   "w": "the",
+   "s": 0.44,
+   "e": 0.48
+  },
+  {
+   "w": "list",
+   "s": 0.56,
+   "e": 0.8
+  },
+  {
+   "w": "in",
+   "s": 0.84,
+   "e": 0.88
+  },
+  {
+   "w": "a",
+   "s": 0.92,
+   "e": 0.96
+  },
+  {
+   "w": "ref",
+   "s": 1.04,
+   "e": 1.28
+  },
+  {
+   "w": "cell.",
+   "s": 1.36,
+   "e": 1.96
+  },
+  {
+   "w": "Send",
+   "s": 2.24,
+   "e": 2.48
+  },
+  {
+   "w": "still",
+   "s": 2.56,
+   "e": 2.8
+  },
+  {
+   "w": "takes",
+   "s": 2.88,
+   "e": 3.12
+  },
+  {
+   "w": "a",
+   "s": 3.16,
+   "e": 3.2
+  },
+  {
+   "w": "shared",
+   "s": 3.28,
+   "e": 3.52
+  },
+  {
+   "w": "reference,",
+   "s": 3.6,
+   "e": 4.32
+  },
+  {
+   "w": "just",
+   "s": 4.44,
+   "e": 4.56
+  },
+  {
+   "w": "as",
+   "s": 4.64,
+   "e": 4.72
+  },
+  {
+   "w": "the",
+   "s": 4.76,
+   "e": 4.8
+  },
+  {
+   "w": "trait",
+   "s": 4.88,
+   "e": 5.12
+  },
+  {
+   "w": "says.",
+   "s": 5.2,
+   "e": 5.84
+  },
+  {
+   "w": "But",
+   "s": 6.08,
+   "e": 6.16
+  },
+  {
+   "w": "now,",
+   "s": 6.24,
+   "e": 6.8
+  },
+  {
+   "w": "inside,",
+   "s": 7.12,
+   "e": 7.6
+  },
+  {
+   "w": "it",
+   "s": 7.68,
+   "e": 7.76
+  },
+  {
+   "w": "can",
+   "s": 7.84,
+   "e": 7.92
+  },
+  {
+   "w": "call",
+   "s": 8,
+   "e": 8.16
+  },
+  {
+   "w": "borrow",
+   "s": 8.32,
+   "e": 8.64
+  },
+  {
+   "w": "mute,",
+   "s": 8.72,
+   "e": 9.28
+  },
+  {
+   "w": "get",
+   "s": 9.36,
+   "e": 9.44
+  },
+  {
+   "w": "a",
+   "s": 9.52,
+   "e": 9.56
+  },
+  {
+   "w": "mutable",
+   "s": 9.6,
+   "e": 10
+  },
+  {
+   "w": "reference",
+   "s": 10.08,
+   "e": 10.48
+  },
+  {
+   "w": "to",
+   "s": 10.52,
+   "e": 10.56
+  },
+  {
+   "w": "the",
+   "s": 10.64,
+   "e": 10.68
+  },
+  {
+   "w": "list,",
+   "s": 10.72,
+   "e": 11.28
+  },
+  {
+   "w": "and",
+   "s": 11.32,
+   "e": 11.36
+  },
+  {
+   "w": "push.",
+   "s": 11.52,
+   "e": 12.16
+  },
+  {
+   "w": "In",
+   "s": 12.48,
+   "e": 12.56
+  },
+  {
+   "w": "the",
+   "s": 12.6,
+   "e": 12.64
+  },
+  {
+   "w": "check",
+   "s": 12.72,
+   "e": 12.88
+  },
+  {
+   "w": "at",
+   "s": 12.92,
+   "e": 12.96
+  },
+  {
+   "w": "the",
+   "s": 13.04,
+   "e": 13.12
+  },
+  {
+   "w": "end",
+   "s": 13.2,
+   "e": 13.52
+  },
+  {
+   "w": "we",
+   "s": 13.6,
+   "e": 13.68
+  },
+  {
+   "w": "call",
+   "s": 13.8,
+   "e": 13.92
+  },
+  {
+   "w": "borrow",
+   "s": 14.08,
+   "e": 14.48
+  },
+  {
+   "w": "to",
+   "s": 14.56,
+   "e": 14.64
+  },
+  {
+   "w": "read",
+   "s": 14.72,
+   "e": 14.88
+  },
+  {
+   "w": "it.",
+   "s": 14.96,
+   "e": 15.12
+  },
+  {
+   "w": "The",
+   "s": 15.6,
+   "e": 15.68
+  },
+  {
+   "w": "test",
+   "s": 15.84,
+   "e": 16
+  },
+  {
+   "w": "passes:",
+   "s": 16.08,
+   "e": 16.96
+  },
+  {
+   "w": "one",
+   "s": 17.04,
+   "e": 17.2
+  },
+  {
+   "w": "message.",
+   "s": 17.28,
+   "e": 18
+  }
+ ]
+}

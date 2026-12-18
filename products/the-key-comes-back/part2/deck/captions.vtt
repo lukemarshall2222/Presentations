@@ -1,0 +1,914 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.630
+Ten threads, and one number that starts at zero.
+
+2
+00:00:03.960 --> 00:00:05.830
+Each thread adds one to it.
+
+3
+00:00:05.880 --> 00:00:07.070
+How hard can it be?
+
+4
+00:00:07.400 --> 00:00:10.270
+Here's the first try: it doesn't compile.
+
+5
+00:00:10.600 --> 00:00:13.030
+The second try doesn't compile either.
+
+6
+00:00:13.160 --> 00:00:14.910
+The third prints ten.
+
+7
+00:00:15.160 --> 00:00:17.710
+And here's a fourth, that also compiles,
+
+8
+00:00:17.680 --> 00:00:20.430
+and also uses a lock, and prints one.
+
+9
+00:00:20.760 --> 00:00:23.310
+By the end you'll know why each of them did what it
+
+10
+00:00:23.240 --> 00:00:23.950
+did.
+
+11
+00:00:24.467 --> 00:00:29.897
+This is The Key Comes Back: sharing data between threads in Rust.
+
+12
+00:00:31.800 --> 00:00:35.230
+A thread is a part of your program that runs alongside the
+
+13
+00:00:35.160 --> 00:00:36.030
+others.
+
+14
+00:00:36.200 --> 00:00:39.310
+One way for threads to work together is to send each other
+
+15
+00:00:39.240 --> 00:00:40.270
+values.
+
+16
+00:00:40.360 --> 00:00:43.390
+Then each value has one owner at a time,
+
+17
+00:00:43.320 --> 00:00:45.870
+and once you've sent it, it isn't yours.
+
+18
+00:00:46.040 --> 00:00:49.150
+The other way is to share: several threads,
+
+19
+00:00:49.120 --> 00:00:51.310
+all using the same piece of memory.
+
+20
+00:00:51.400 --> 00:00:53.750
+That's more like having several owners.
+
+21
+00:00:53.800 --> 00:00:56.590
+It's more work to get right, because the owners have to be
+
+22
+00:00:56.520 --> 00:00:58.270
+kept out of each other's way.
+
+23
+00:00:58.767 --> 00:01:01.237
+The tool for this is a mutex,
+
+24
+00:01:01.167 --> 00:01:03.317
+short for mutual exclusion.
+
+25
+00:01:03.647 --> 00:01:06.357
+It lets one thread at a time get at the data.
+
+26
+00:01:06.767 --> 00:01:09.477
+A thread that wants it has to ask for the lock.
+
+27
+00:01:09.727 --> 00:01:12.757
+If somebody else has the lock, the thread waits.
+
+28
+00:01:12.847 --> 00:01:15.797
+When they've finished, the next one gets its turn.
+
+29
+00:01:16.300 --> 00:01:20.530
+Mutexes have a bad name, because in many languages there are two
+
+30
+00:01:20.460 --> 00:01:21.970
+rules you have to remember.
+
+31
+00:01:22.460 --> 00:01:25.170
+Take the lock before you touch the data.
+
+32
+00:01:25.260 --> 00:01:28.130
+And give it back when you've finished.
+
+33
+00:01:28.140 --> 00:01:31.490
+Forget the first, and two threads are in there at once.
+
+34
+00:01:31.460 --> 00:01:35.370
+Forget the second, and everybody else waits for ever.
+
+35
+00:01:35.660 --> 00:01:38.690
+Rust doesn't ask you to remember either of them.
+
+36
+00:01:40.600 --> 00:01:43.390
+Start with one thread and one mutex.
+
+37
+00:01:43.800 --> 00:01:47.790
+Mutex::new(5): that puts the five inside.
+
+38
+00:01:48.040 --> 00:01:49.870
+So m isn't a number.
+
+39
+00:01:50.040 --> 00:01:52.310
+It's a mutex that holds a number.
+
+40
+00:01:52.440 --> 00:01:55.230
+If you forget the lock and try to add one to it,
+
+41
+00:01:55.160 --> 00:01:56.510
+that's just a type error.
+
+42
+00:01:56.840 --> 00:01:59.710
+The first rule isn't something to remember any more.
+
+43
+00:02:00.200 --> 00:02:02.190
+To get in, call lock.
+
+44
+00:02:02.600 --> 00:02:06.270
+If another thread has it, this call waits until it's your turn.
+
+45
+00:02:06.680 --> 00:02:09.230
+What you get back is called a guard,
+
+46
+00:02:09.200 --> 00:02:12.830
+here named num, and you use it like a mutable reference to
+
+47
+00:02:12.760 --> 00:02:16.030
+the data: *num = 6.
+
+48
+00:02:16.533 --> 00:02:19.363
+Now the second rule, giving it back.
+
+49
+00:02:19.493 --> 00:02:21.163
+There's no unlock line here.
+
+50
+00:02:21.493 --> 00:02:23.163
+Look at the closing brace.
+
+51
+00:02:23.253 --> 00:02:25.563
+That's where num goes out of scope,
+
+52
+00:02:25.493 --> 00:02:29.163
+so the guard is dropped, and dropping the guard releases the lock.
+
+53
+00:02:29.493 --> 00:02:31.883
+You can't forget, because you don't do it.
+
+54
+00:02:32.293 --> 00:02:34.603
+After that we can print the mutex,
+
+55
+00:02:34.533 --> 00:02:35.883
+and there's the six.
+
+56
+00:02:36.367 --> 00:02:38.437
+Take those inner braces away.
+
+57
+00:02:38.607 --> 00:02:41.877
+Now the guard is still alive when we print the mutex.
+
+58
+00:02:42.047 --> 00:02:43.877
+What does it print for the data?
+
+59
+00:02:47.756 --> 00:02:49.186
+Not six.
+
+60
+00:02:49.116 --> 00:02:50.706
+It prints <locked>.
+
+61
+00:02:50.716 --> 00:02:53.466
+Printing a mutex doesn't wait for the lock.
+
+62
+00:02:53.356 --> 00:02:57.293
+Somebody has the key, so it tells you that and moves on.
+
+63
+00:02:57.169 --> 00:03:00.106
+The lock is held for as long as the guard lives,
+
+64
+00:02:59.996 --> 00:03:02.466
+so the braces weren't decoration.
+
+65
+00:03:02.967 --> 00:03:06.477
+Lock returns a result, so what can go wrong?
+
+66
+00:03:06.647 --> 00:03:10.717
+One thing: another thread panicked while it was holding the lock.
+
+67
+00:03:10.807 --> 00:03:14.157
+The data might be half changed, so the mutex is marked as
+
+68
+00:03:14.167 --> 00:03:17.757
+poisoned, and from then on, lock returns an error.
+
+69
+00:03:17.927 --> 00:03:22.197
+With unwrap, this thread panics too, and that's often what you want.
+
+70
+00:03:22.247 --> 00:03:23.877
+The value isn't lost.
+
+71
+00:03:23.847 --> 00:03:27.597
+It's inside the error, if you decide that you can trust it.
+
+72
+00:03:29.500 --> 00:03:30.610
+Back to the counter.
+
+73
+00:03:31.020 --> 00:03:33.050
+Put a zero in a mutex.
+
+74
+00:03:33.100 --> 00:03:36.370
+Start ten threads in a loop, and each of them locks it
+
+75
+00:03:36.300 --> 00:03:37.610
+and adds one.
+
+76
+00:03:37.740 --> 00:03:40.290
+Keep the ten handles, wait for them all,
+
+77
+00:03:40.220 --> 00:03:40.930
+and print.
+
+78
+00:03:41.340 --> 00:03:44.610
+The compiler stops us: counter was moved,
+
+79
+00:03:44.500 --> 00:03:46.570
+in the previous iteration of the loop.
+
+80
+00:03:46.620 --> 00:03:48.290
+The first thread took it.
+
+81
+00:03:48.180 --> 00:03:49.970
+There's nothing left for the second.
+
+82
+00:03:50.467 --> 00:03:53.457
+We need one value with several owners.
+
+83
+00:03:53.587 --> 00:03:57.737
+In ordinary Rust that's Rc, the reference-counted pointer.
+
+84
+00:03:58.147 --> 00:04:02.297
+Wrap the mutex in an Rc, and give each thread a clone.
+
+85
+00:04:02.467 --> 00:04:04.617
+A new error, and a long one.
+
+86
+00:04:04.947 --> 00:04:06.297
+Most of it you can skip.
+
+87
+00:04:06.547 --> 00:04:12.057
+Two lines matter: Rc<Mutex> cannot be sent between threads safely;
+
+88
+00:04:11.987 --> 00:04:15.817
+and the reason, the trait Send is not implemented.
+
+89
+00:04:16.300 --> 00:04:17.090
+Why not?
+
+90
+00:04:17.420 --> 00:04:19.490
+Rc keeps a count of its owners.
+
+91
+00:04:19.740 --> 00:04:23.010
+A clone adds one, a drop takes one away,
+
+92
+00:04:22.940 --> 00:04:25.450
+and at zero the value is thrown out.
+
+93
+00:04:25.580 --> 00:04:27.730
+But it does that in the plain way,
+
+94
+00:04:27.660 --> 00:04:31.130
+with nothing to stop two threads changing the count at once.
+
+95
+00:04:31.260 --> 00:04:32.850
+One change could get lost.
+
+96
+00:04:33.100 --> 00:04:36.690
+Then the count is wrong, and the value might never be freed,
+
+97
+00:04:36.660 --> 00:04:39.530
+or it might be freed while someone's still using it.
+
+98
+00:04:39.660 --> 00:04:42.690
+So the compiler won't let an Rc cross.
+
+99
+00:04:43.200 --> 00:04:47.510
+What we need is an Rc whose count is safe between threads.
+
+100
+00:04:47.600 --> 00:04:48.630
+That's Arc.
+
+101
+00:04:48.960 --> 00:04:52.790
+The A is for atomic: each change to the count happens as
+
+102
+00:04:52.760 --> 00:04:56.390
+one step that can't be divided, so none get lost.
+
+103
+00:04:56.320 --> 00:05:00.630
+You use it exactly like Rc, so we only change three places.
+
+104
+00:05:00.800 --> 00:05:03.110
+Then why isn't everything atomic?
+
+105
+00:05:03.200 --> 00:05:05.910
+Because it costs a little, every time,
+
+106
+00:05:05.800 --> 00:05:08.870
+and a program with one thread shouldn't have to pay for it.
+
+107
+00:05:09.367 --> 00:05:11.917
+And it prints ten, every time.
+
+108
+00:05:12.247 --> 00:05:15.437
+Each thread locks, adds one, and lets go.
+
+109
+00:05:15.927 --> 00:05:18.477
+The same shape works for real jobs:
+
+110
+00:05:18.407 --> 00:05:21.997
+split a calculation into parts, give each thread a part,
+
+111
+00:05:21.927 --> 00:05:24.157
+and let each add its piece to the total.
+
+112
+00:05:24.647 --> 00:05:26.797
+If all you need is a plain number,
+
+113
+00:05:26.727 --> 00:05:30.037
+there are atomic number types that are simpler than a mutex.
+
+114
+00:05:30.167 --> 00:05:32.717
+We used a number to keep the example small.
+
+115
+00:05:34.600 --> 00:05:36.270
+Now that fourth program.
+
+116
+00:05:36.680 --> 00:05:39.790
+Each thread locks the mutex, reads the number,
+
+117
+00:05:39.680 --> 00:05:40.590
+and lets go.
+
+118
+00:05:41.080 --> 00:05:42.190
+It waits a moment.
+
+119
+00:05:42.600 --> 00:05:45.870
+Then it locks again and writes back the number it saw,
+
+120
+00:05:45.840 --> 00:05:46.670
+plus one.
+
+121
+00:05:47.160 --> 00:05:49.550
+Ten threads, all starting together.
+
+122
+00:05:50.040 --> 00:05:51.070
+What does it print?
+
+123
+00:05:54.949 --> 00:05:56.139
+One.
+
+124
+00:05:56.109 --> 00:05:59.179
+All ten read zero before anyone wrote.
+
+125
+00:05:59.229 --> 00:06:01.339
+Then all ten wrote one.
+
+126
+00:06:01.269 --> 00:06:04.672
+Every read was locked, and every write was locked.
+
+127
+00:06:04.576 --> 00:06:06.939
+The gap between them wasn't.
+
+128
+00:06:06.869 --> 00:06:10.019
+That's a race condition, and it compiles.
+
+129
+00:06:09.909 --> 00:06:11.779
+Take out the wait and it's worse,
+
+130
+00:06:11.669 --> 00:06:14.459
+in a way: it usually prints ten.
+
+131
+00:06:14.967 --> 00:06:17.357
+The fix is to do it in one visit.
+
+132
+00:06:17.607 --> 00:06:20.797
+Keep the guard while you read, and while you write.
+
+133
+00:06:20.967 --> 00:06:23.837
+That's what *num += 1 did:
+
+134
+00:06:23.767 --> 00:06:25.957
+one lock, held for both.
+
+135
+00:06:26.167 --> 00:06:28.557
+So a lock doesn't make your program right.
+
+136
+00:06:28.807 --> 00:06:31.837
+It makes sure one thread at a time is inside.
+
+137
+00:06:32.167 --> 00:06:35.437
+What has to happen together is for you to decide.
+
+138
+00:06:35.933 --> 00:06:37.123
+Here's the other thing.
+
+139
+00:06:37.453 --> 00:06:40.083
+Two locks, wheat and barley.
+
+140
+00:06:40.253 --> 00:06:43.643
+The first thread takes wheat, and then wants barley.
+
+141
+00:06:43.773 --> 00:06:46.563
+The second takes barley, and then wants wheat.
+
+142
+00:06:47.053 --> 00:06:49.523
+Each is holding what the other one needs,
+
+143
+00:06:49.493 --> 00:06:51.203
+and neither will let go.
+
+144
+00:06:51.373 --> 00:06:52.883
+That's a deadlock.
+
+145
+00:06:52.973 --> 00:06:55.123
+No error and no panic.
+
+146
+00:06:55.053 --> 00:06:58.003
+The program just stops, and never ends.
+
+147
+00:06:58.500 --> 00:07:02.410
+The usual cure is simple: everyone takes the locks in the same
+
+148
+00:07:02.420 --> 00:07:02.970
+order.
+
+149
+00:07:03.220 --> 00:07:06.250
+Wheat first, then barley, always.
+
+150
+00:07:06.420 --> 00:07:09.050
+Now the second thread waits at the first door,
+
+151
+00:07:09.060 --> 00:07:11.810
+holding nothing, and the first one can finish.
+
+152
+00:07:11.940 --> 00:07:14.170
+The compiler won't check that for you.
+
+153
+00:07:14.667 --> 00:07:18.257
+You may know the pair, Rc and RefCell:
+
+154
+00:07:18.187 --> 00:07:21.857
+several owners, and a way to change what's inside even though the
+
+155
+00:07:21.987 --> 00:07:23.857
+outside isn't mutable.
+
+156
+00:07:23.867 --> 00:07:26.017
+Arc and mutex are the same pair,
+
+157
+00:07:25.947 --> 00:07:27.217
+for threads.
+
+158
+00:07:27.147 --> 00:07:30.817
+Our counter was never mut, and we still changed the number.
+
+159
+00:07:30.747 --> 00:07:33.457
+That's called interior mutability.
+
+160
+00:07:33.387 --> 00:07:36.337
+And each pair leaves you one thing to watch.
+
+161
+00:07:36.267 --> 00:07:39.857
+With Rc, it's owners that point at each other in a ring,
+
+162
+00:07:39.827 --> 00:07:41.857
+so nothing is ever freed.
+
+163
+00:07:41.787 --> 00:07:44.017
+With a mutex, it's deadlock.
+
+164
+00:07:45.900 --> 00:07:49.410
+Nearly everything so far came from the standard library:
+
+165
+00:07:49.340 --> 00:07:51.930
+threads, channels, mutexes.
+
+166
+00:07:52.060 --> 00:07:54.770
+Anyone could write their own, and people do.
+
+167
+00:07:55.260 --> 00:07:58.530
+Only two ideas are built into the language itself,
+
+168
+00:07:58.460 --> 00:08:00.930
+the traits Send and Sync.
+
+169
+00:08:01.100 --> 00:08:02.450
+They're marker traits.
+
+170
+00:08:02.460 --> 00:08:03.770
+They have no methods.
+
+171
+00:08:03.820 --> 00:08:05.810
+They just say something about a type,
+
+172
+00:08:05.740 --> 00:08:07.650
+so that the compiler can check it.
+
+173
+00:08:08.167 --> 00:08:11.517
+Send means that a value of this type can be handed over
+
+174
+00:08:11.447 --> 00:08:13.277
+to another thread, for good.
+
+175
+00:08:13.607 --> 00:08:15.517
+Almost every type is Send.
+
+176
+00:08:15.927 --> 00:08:18.237
+Rc isn't, and you've seen why.
+
+177
+00:08:18.567 --> 00:08:20.317
+Raw pointers aren't either.
+
+178
+00:08:20.407 --> 00:08:22.477
+This is what stopped our second try.
+
+179
+00:08:22.807 --> 00:08:25.597
+Spawn only accepts a closure that's Send,
+
+180
+00:08:25.527 --> 00:08:27.277
+and ours had an Rc in it.
+
+181
+00:08:27.607 --> 00:08:29.837
+Change it to Arc, and it passes.
+
+182
+00:08:30.333 --> 00:08:34.003
+Sync means that several threads may hold a reference to the same
+
+183
+00:08:34.013 --> 00:08:34.643
+value.
+
+184
+00:08:35.053 --> 00:08:38.963
+To put it exactly: a type is Sync if a shared reference
+
+185
+00:08:38.893 --> 00:08:40.083
+to it is Send.
+
+186
+00:08:40.493 --> 00:08:42.003
+Plain numbers are Sync.
+
+187
+00:08:42.253 --> 00:08:45.043
+A mutex is too, and that's what it's for.
+
+188
+00:08:45.533 --> 00:08:47.443
+Cell and RefCell aren't.
+
+189
+00:08:47.853 --> 00:08:51.203
+A RefCell counts its borrowers while the program runs,
+
+190
+00:08:51.133 --> 00:08:53.763
+and that count isn't safe between threads,
+
+191
+00:08:53.693 --> 00:08:55.523
+just like the count in Rc.
+
+192
+00:08:56.033 --> 00:08:57.783
+So here's a question.
+
+193
+00:08:57.953 --> 00:09:00.303
+Arc is the one made for threads.
+
+194
+00:09:00.433 --> 00:09:02.583
+Put a RefCell inside an Arc,
+
+195
+00:09:02.513 --> 00:09:04.463
+and move it into a new thread.
+
+196
+00:09:04.593 --> 00:09:05.783
+Does it compile?
+
+197
+00:09:09.669 --> 00:09:10.699
+No.
+
+198
+00:09:10.629 --> 00:09:14.912
+An Arc gives every owner a shared reference to what's inside.
+
+199
+00:09:14.816 --> 00:09:17.139
+So what's inside has to be Sync,
+
+200
+00:09:17.029 --> 00:09:18.899
+and RefCell isn't.
+
+201
+00:09:18.789 --> 00:09:21.059
+Arc protects its own count.
+
+202
+00:09:20.949 --> 00:09:23.019
+It doesn't protect your data.
+
+203
+00:09:22.949 --> 00:09:24.939
+That's the job of the mutex.
+
+204
+00:09:25.433 --> 00:09:27.823
+You hardly ever write these yourself.
+
+205
+00:09:27.913 --> 00:09:30.463
+If every field of your struct is Send,
+
+206
+00:09:30.353 --> 00:09:32.143
+the struct is Send.
+
+207
+00:09:32.073 --> 00:09:33.743
+The same goes for Sync.
+
+208
+00:09:33.713 --> 00:09:36.783
+Add one field that isn't, and the whole struct isn't,
+
+209
+00:09:36.793 --> 00:09:38.623
+without you saying anything.
+
+210
+00:09:38.553 --> 00:09:42.303
+You can claim them by hand, but only with unsafe code,
+
+211
+00:09:42.233 --> 00:09:44.623
+and then the promise is yours to keep.
+
+212
+00:09:44.513 --> 00:09:46.383
+The compiler can't check it.
+
+213
+00:09:48.300 --> 00:09:51.010
+So what do you get, once it compiles?
+
+214
+00:09:51.420 --> 00:09:55.170
+No data races: two threads can't be in the same data at
+
+215
+00:09:55.100 --> 00:09:57.770
+the same moment while one of them is changing it.
+
+216
+00:09:57.820 --> 00:09:59.970
+And no reference to something that's gone.
+
+217
+00:10:00.220 --> 00:10:02.890
+Those bugs can't be in safe Rust code.
+
+218
+00:10:03.020 --> 00:10:06.690
+What you don't get is a promise that your program is right.
+
+219
+00:10:06.780 --> 00:10:10.130
+The order things happen in, the gap between two locks,
+
+220
+00:10:10.060 --> 00:10:14.130
+two locks taken in different orders: those are still yours.
+
+221
+00:10:14.633 --> 00:10:18.463
+A mutex keeps the value inside, so you can't reach it without
+
+222
+00:10:18.353 --> 00:10:19.023
+the lock.
+
+223
+00:10:19.353 --> 00:10:22.063
+The guard gives the lock back when it goes.
+
+224
+00:10:22.233 --> 00:10:24.943
+Arc lets every thread own the mutex.
+
+225
+00:10:25.273 --> 00:10:28.143
+Send and Sync let the compiler say no.
+
+226
+00:10:28.233 --> 00:10:30.343
+That's what the standard library has.
+
+227
+00:10:30.393 --> 00:10:33.343
+For bigger jobs, look at what others have built:
+
+228
+00:10:33.273 --> 00:10:36.623
+libraries for this move faster than the language does.
+
