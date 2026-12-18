@@ -594,6 +594,8 @@ CATEGORIES: list[Category] = [
                      V("never-twice", "Never Twice", "116 defects found while building IronOxide: how each was found, how it was fixed, and what stops it coming back (rendered video)", "never-twice")]),
             Chapter("verus-cov", "Project", "Proof coverage for Verus",
                     [V("switch-it-off", "Switch It Off", "verus-cov as built: switches in the query, three checks per goal, statuses, vacuity and trust, replaceable elements, workspaces, cost and determinism, how it was built (rendered video)", "switch-it-off")]),
+            Chapter("evc", "Project", "Requirement coverage for Verus",
+                    [V("nobody-promised-that", "Nobody Promised That", "evc: do a crate's verified contracts guarantee its written requirements? Formulas, bindings, a sealed harness, nine verdicts, tests of the tester, an honest score and approvals tied to text (rendered video)", "nobody-promised-that")]),
             Chapter("spark-compared", "Topic", "SPARK against other verifiers",
                     [V("no-ranking-yet", "No Ranking Yet", "What the evidence says about SPARK against Frama-C, the SMT solvers, C and Rust on speed, proof effort, AI-written proofs, design and ownership, and the same-program benchmark nobody has run (rendered video)", "no-ranking-yet")]),
         ],

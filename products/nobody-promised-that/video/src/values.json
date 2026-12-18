@@ -1,0 +1,324 @@
+{
+ "account": {
+  "R1": "Proved",
+  "R2": "Proved",
+  "R3": "Too weak",
+  "R4": "Proved",
+  "R5": "Domain gap",
+  "R6": "Unmapped",
+  "R7": "Proved with trusted dependencies",
+  "R8": "Contradicted",
+  "R9": "Out of scope",
+  "R10": "Proved"
+ },
+ "account_tool": {
+  "R1": "Proved",
+  "R2": "Proved",
+  "R3": "Unknown",
+  "R4": "Proved",
+  "R5": "Domain gap",
+  "R6": "Unmapped",
+  "R7": "Proved with trusted dependencies",
+  "R8": "Contradicted",
+  "R9": "Out of scope",
+  "R10": "Proved"
+ },
+ "counter": {
+  "R1": "Proved",
+  "R2": "Proved",
+  "R3": "Proved",
+  "R4": "Contradicted",
+  "R5": "Domain gap",
+  "R6": "Too weak",
+  "R7": "Unmapped",
+  "R8": "Vacuous"
+ },
+ "counter_tool": {
+  "R1": "Proved",
+  "R2": "Proved",
+  "R3": "Proved",
+  "R4": "Contradicted",
+  "R5": "Domain gap",
+  "R6": "Unknown",
+  "R7": "Unmapped",
+  "R8": "Vacuous"
+ },
+ "account_after_fix": "Proved",
+ "headline": [
+  4,
+  9,
+  44.4
+ ],
+ "trusted": [
+  1,
+  9,
+  11.1
+ ],
+ "witness": {
+  "before": 50,
+  "amount": 100,
+  "answer": "Refused",
+  "after": 20
+ },
+ "probe": {
+  "predictions": 26,
+  "right": 19,
+  "wrong": 6,
+  "undecided": 1,
+  "cases": 74,
+  "runs": 114
+ },
+ "criteria": 479,
+ "match": {
+  "account": [
+   9,
+   10
+  ],
+  "counter": [
+   7,
+   8
+  ],
+  "both": [
+   16,
+   18
+  ],
+  "falseProved": 0
+ },
+ "clauses": {
+  "N1": {
+   "fn": "new",
+   "text": "account.wf()"
+  },
+  "N2": {
+   "fn": "new",
+   "text": "account.is_open()"
+  },
+  "N3": {
+   "fn": "new",
+   "text": "account.balance() == 0"
+  },
+  "D1": {
+   "fn": "deposit",
+   "text": "final(self).is_open()"
+  },
+  "D2": {
+   "fn": "deposit",
+   "text": "final(self).balance() == old(self).balance() + amount"
+  },
+  "W1": {
+   "fn": "withdraw",
+   "text": "final(self).wf()"
+  },
+  "W2": {
+   "fn": "withdraw",
+   "text": "final(self).is_open() == old(self).is_open()"
+  },
+  "W3": {
+   "fn": "withdraw",
+   "text": "answer is Paid <==> old(self).is_open() && amount <= old(self).balance()"
+  },
+  "W4": {
+   "fn": "withdraw",
+   "text": "answer is Paid ==> final(self).balance() == old(self).balance() - amount"
+  },
+  "C1": {
+   "fn": "close",
+   "text": "!final(self).is_open()"
+  },
+  "C2": {
+   "fn": "close",
+   "text": "final(self).wf()"
+  },
+  "S1": {
+   "fn": "statement",
+   "text": "statement.cents == self.balance()"
+  }
+ },
+ "falls": {
+  "N1": [],
+  "N2": [],
+  "N3": [],
+  "D1": [
+   "R1",
+   "R2",
+   "R4",
+   "R7",
+   "R10"
+  ],
+  "D2": [],
+  "W1": [
+   "R1",
+   "R2",
+   "R4",
+   "R7",
+   "R10"
+  ],
+  "W2": [],
+  "W3": [
+   "R4"
+  ],
+  "W4": [],
+  "C1": [],
+  "C2": [
+   "R1",
+   "R2",
+   "R4",
+   "R7",
+   "R10"
+  ],
+  "S1": [
+   "R7"
+  ]
+ },
+ "routes": {
+  "R1": [],
+  "R2": [
+   "W3",
+   "W4"
+  ],
+  "R3": [
+   "W3"
+  ],
+  "R4": [
+   "W3"
+  ],
+  "R5": [],
+  "R6": [
+   "D2"
+  ],
+  "R7": [
+   "S1"
+  ],
+  "R8": [
+   "N3"
+  ],
+  "R9": [],
+  "R10": [
+   "C2"
+  ]
+ },
+ "ears": {
+  "R1": "The account SHALL keep its balance at or above zero.",
+  "R2": "IF a customer tries to withdraw more than the balance, THEN the account SHALL refuse the withdrawal.",
+  "R3": "IF a customer tries to withdraw more than the balance, THEN the account SHALL leave the balance unchanged.",
+  "R4": "WHILE the account is closed, IF a customer tries to withdraw money, THEN the account SHALL refuse the withdrawal.",
+  "R5": "IF a customer tries to pay money into a closed account, THEN the account SHALL leave the balance unchanged.",
+  "R6": "WHEN a customer pays in an amount, the account SHALL increase the balance by that amount.",
+  "R7": "WHEN a customer asks for a statement, the account SHALL give the current balance in cents on the statement.",
+  "R8": "WHEN an account is opened, the account SHALL start with a balance above zero.",
+  "R9": "IF the account refuses a withdrawal, THEN the account SHALL tell the customer within 2 seconds.",
+  "R10": "WHILE the account is closed, the account SHALL hold no money."
+ },
+ "terms": [
+  [
+   "balance",
+   "state"
+  ],
+  [
+   "account_open",
+   "state"
+  ],
+  [
+   "withdrawal_refused",
+   "state"
+  ],
+  [
+   "stated_balance",
+   "state"
+  ],
+  [
+   "balance_with_payment",
+   "state"
+  ],
+  [
+   "excess_withdrawal",
+   "event"
+  ],
+  [
+   "withdrawal_requested",
+   "event"
+  ],
+  [
+   "payment_in",
+   "event"
+  ],
+  [
+   "statement_requested",
+   "event"
+  ],
+  [
+   "account_opened",
+   "event"
+  ]
+ ],
+ "small": {
+  "M": 12,
+  "compare": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    true
+   ],
+   [
+    true,
+    true,
+    true
+   ],
+   [
+    true,
+    true,
+    true
+   ]
+  ]
+ },
+ "hints": 5,
+ "approve": {
+  "term": "excess_withdrawal",
+  "old": "A customer asks to withdraw more money than the balance.",
+  "new": "A customer asks to withdraw more money than the balance and the overdraft.",
+  "fpOld": "881d2a20",
+  "fpNew": "1a6d1fb8",
+  "uses": {
+   "R1": [
+    "balance"
+   ],
+   "R2": [
+    "excess_withdrawal",
+    "withdrawal_refused"
+   ],
+   "R3": [
+    "balance",
+    "excess_withdrawal"
+   ],
+   "R4": [
+    "account_open",
+    "withdrawal_refused",
+    "withdrawal_requested"
+   ],
+   "bind balance": [
+    "balance"
+   ],
+   "bind excess_withdrawal": [
+    "excess_withdrawal"
+   ],
+   "bind account_open": [
+    "account_open"
+   ]
+  },
+  "lapse": [
+   "R2",
+   "R3",
+   "bind excess_withdrawal"
+  ]
+ }
+}

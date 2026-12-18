@@ -1,0 +1,1710 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:01.790
+The crate is verified.
+
+2
+00:00:01.960 --> 00:00:03.790
+Every proof went through.
+
+3
+00:00:03.960 --> 00:00:06.630
+So, does it do what people asked for?
+
+4
+00:00:06.760 --> 00:00:09.710
+That sounds like the same question, and it isn't.
+
+5
+00:00:10.040 --> 00:00:13.710
+The proofs are about contracts, which programmers wrote,
+
+6
+00:00:13.640 --> 00:00:14.670
+in code.
+
+7
+00:00:14.840 --> 00:00:17.630
+What people asked for was written in English,
+
+8
+00:00:17.560 --> 00:00:18.430
+somewhere else.
+
+9
+00:00:18.840 --> 00:00:21.070
+To know whether one covers the other,
+
+10
+00:00:21.000 --> 00:00:23.870
+somebody has to read both, side by side,
+
+11
+00:00:23.800 --> 00:00:24.830
+and judge.
+
+12
+00:00:25.333 --> 00:00:27.883
+This is a tool that does the reading for you.
+
+13
+00:00:28.213 --> 00:00:30.923
+Give it the requirements and the verified crate,
+
+14
+00:00:30.813 --> 00:00:33.243
+and it goes through them one at a time:
+
+15
+00:00:33.173 --> 00:00:36.923
+is this guaranteed, yes or no, and how do we know?
+
+16
+00:00:37.253 --> 00:00:39.283
+It's called evc.
+
+17
+00:00:39.333 --> 00:00:42.603
+It's a research tool, and only part of it runs today.
+
+18
+00:00:42.693 --> 00:00:44.603
+I'll tell you which part as we go.
+
+19
+00:00:44.693 --> 00:00:47.083
+The idea is worth having either way.
+
+20
+00:00:49.000 --> 00:00:51.870
+Verus is a verifier for Rust.
+
+21
+00:00:51.800 --> 00:00:53.790
+You write a contract on a function.
+
+22
+00:00:54.120 --> 00:00:57.230
+Requires says what must hold before the call.
+
+23
+00:00:57.560 --> 00:01:00.630
+Ensures says what will hold after it.
+
+24
+00:01:00.760 --> 00:01:03.870
+Then Verus proves that the code keeps the contract.
+
+25
+00:01:04.200 --> 00:01:06.590
+Not for the inputs somebody thought of testing.
+
+26
+00:01:06.840 --> 00:01:08.190
+For all of them.
+
+27
+00:01:08.700 --> 00:01:11.170
+Here's a bank account with no overdraft,
+
+28
+00:01:11.100 --> 00:01:13.410
+and the contract for taking money out.
+
+29
+00:01:13.580 --> 00:01:17.970
+Old means before the call, and final means after.
+
+30
+00:01:18.140 --> 00:01:20.650
+The first two promises are housekeeping.
+
+31
+00:01:20.780 --> 00:01:25.170
+Then: the answer is Paid exactly when the account is open and
+
+32
+00:01:25.100 --> 00:01:26.290
+there's enough in it.
+
+33
+00:01:26.380 --> 00:01:29.650
+And if the answer is Paid, the balance goes down by that
+
+34
+00:01:29.700 --> 00:01:30.130
+amount.
+
+35
+00:01:30.540 --> 00:01:32.610
+Verus has proved all of it.
+
+36
+00:01:33.100 --> 00:01:35.410
+And here's something the bank asked for.
+
+37
+00:01:35.580 --> 00:01:38.610
+If a customer tries to withdraw more than the balance,
+
+38
+00:01:38.540 --> 00:01:41.450
+then the account shall leave the balance unchanged.
+
+39
+00:01:41.580 --> 00:01:43.090
+It's a sensible thing to want.
+
+40
+00:01:43.420 --> 00:01:45.970
+You asked for too much, you got nothing,
+
+41
+00:01:45.900 --> 00:01:47.810
+and your money is still there.
+
+42
+00:01:48.300 --> 00:01:50.850
+So here's the job, done by hand.
+
+43
+00:01:50.780 --> 00:01:53.330
+On one side, what's promised.
+
+44
+00:01:53.580 --> 00:01:55.330
+On the other, what's wanted.
+
+45
+00:01:55.740 --> 00:01:58.530
+Is the requirement guaranteed by the contract?
+
+46
+00:02:02.967 --> 00:02:03.517
+No.
+
+47
+00:02:03.607 --> 00:02:07.237
+If the answer is Paid, the contract says what happens to the
+
+48
+00:02:07.127 --> 00:02:08.077
+balance.
+
+49
+00:02:08.167 --> 00:02:11.677
+If it's Refused, the contract says nothing at all.
+
+50
+00:02:11.847 --> 00:02:13.597
+The code is fine, by the way.
+
+51
+00:02:13.607 --> 00:02:15.197
+It does leave the money alone.
+
+52
+00:02:15.447 --> 00:02:17.117
+But nobody promised that.
+
+53
+00:02:17.207 --> 00:02:21.517
+Someone could change it tomorrow, take a small fee on every refusal,
+
+54
+00:02:21.487 --> 00:02:23.917
+and every proof would still go through.
+
+55
+00:02:25.833 --> 00:02:27.063
+Put it this way.
+
+56
+00:02:27.193 --> 00:02:29.983
+A contract allows many outcomes.
+
+57
+00:02:29.873 --> 00:02:32.543
+The requirement accepts some of them.
+
+58
+00:02:32.513 --> 00:02:36.383
+If everything the contract allows is something the requirement accepts,
+
+59
+00:02:36.273 --> 00:02:39.063
+you're covered, whatever the code does inside.
+
+60
+00:02:39.193 --> 00:02:42.303
+If even one allowed outcome falls outside,
+
+61
+00:02:42.233 --> 00:02:43.183
+you aren't.
+
+62
+00:02:43.353 --> 00:02:45.663
+And notice what isn't in that question.
+
+63
+00:02:45.913 --> 00:02:47.023
+The code.
+
+64
+00:02:47.113 --> 00:02:49.183
+We only ask what's promised.
+
+65
+00:02:49.667 --> 00:02:53.337
+Going from an English sentence to a proof takes three kinds of
+
+66
+00:02:53.267 --> 00:02:53.817
+work.
+
+67
+00:02:54.227 --> 00:02:57.817
+Somebody has to write the translation, and a language model is good
+
+68
+00:02:57.747 --> 00:02:58.297
+at that.
+
+69
+00:02:58.707 --> 00:03:01.737
+Somebody has to say whether it means the right thing,
+
+70
+00:03:01.667 --> 00:03:02.697
+and that's a person.
+
+71
+00:03:03.027 --> 00:03:05.337
+And somebody has to check the logic,
+
+72
+00:03:05.267 --> 00:03:07.657
+for every input, without getting bored.
+
+73
+00:03:08.067 --> 00:03:09.177
+That's Verus.
+
+74
+00:03:09.507 --> 00:03:12.297
+Each does the one thing it can be trusted with.
+
+75
+00:03:12.800 --> 00:03:15.350
+One rule holds it all together.
+
+76
+00:03:15.520 --> 00:03:18.870
+Nothing a model writes can lead to the word Proved,
+
+77
+00:03:18.800 --> 00:03:22.470
+unless a person approved it, or Verus checked it.
+
+78
+00:03:22.400 --> 00:03:24.230
+So the model can be wrong.
+
+79
+00:03:24.160 --> 00:03:26.070
+It can be wrong quite often.
+
+80
+00:03:26.040 --> 00:03:29.350
+That costs you time, and it doesn't cost you the truth of
+
+81
+00:03:29.240 --> 00:03:30.230
+the answer.
+
+82
+00:03:30.733 --> 00:03:31.763
+Here's the route.
+
+83
+00:03:32.013 --> 00:03:33.123
+Read the sentence.
+
+84
+00:03:33.373 --> 00:03:34.883
+Turn it into a formula.
+
+85
+00:03:35.133 --> 00:03:37.203
+Tie its words to the code.
+
+86
+00:03:37.293 --> 00:03:39.763
+Build a small test called a harness.
+
+87
+00:03:39.853 --> 00:03:41.643
+Let Verus give the verdict.
+
+88
+00:03:41.693 --> 00:03:43.163
+Write the report.
+
+89
+00:03:43.453 --> 00:03:46.323
+Today, the checking runs from end to end,
+
+90
+00:03:46.253 --> 00:03:48.683
+on translations prepared in advance.
+
+91
+00:03:48.813 --> 00:03:50.683
+The drafting is being built.
+
+92
+00:03:50.813 --> 00:03:54.323
+The last piece of the verdict, the search for counterexamples,
+
+93
+00:03:54.253 --> 00:03:55.523
+is still to come.
+
+94
+00:03:57.433 --> 00:04:01.823
+The requirements are written in EARS, a handful of sentence patterns.
+
+95
+00:04:01.993 --> 00:04:03.663
+While something is so.
+
+96
+00:04:03.993 --> 00:04:05.343
+When something happens.
+
+97
+00:04:05.673 --> 00:04:08.023
+If something goes wrong, then.
+
+98
+00:04:08.233 --> 00:04:10.943
+Each one ends in what the system shall do.
+
+99
+00:04:11.433 --> 00:04:14.943
+It still reads as English, but the skeleton is fixed,
+
+100
+00:04:14.873 --> 00:04:17.423
+so an ordinary program can take it apart,
+
+101
+00:04:17.353 --> 00:04:19.183
+with no model and no guessing.
+
+102
+00:04:19.513 --> 00:04:22.303
+A sentence that doesn't fit is sent back.
+
+103
+00:04:22.473 --> 00:04:26.303
+The tool's own requirements, all 479,
+
+104
+00:04:26.233 --> 00:04:29.103
+are written the same way, and it has to read them as
+
+105
+00:04:29.033 --> 00:04:30.463
+a test of itself.
+
+106
+00:04:30.967 --> 00:04:32.557
+Next, the words.
+
+107
+00:04:32.487 --> 00:04:35.837
+What exactly is "the balance"?
+
+108
+00:04:35.767 --> 00:04:39.277
+Each term goes into a glossary with a type and one line
+
+109
+00:04:39.167 --> 00:04:40.157
+of meaning.
+
+110
+00:04:40.327 --> 00:04:43.117
+Some describe a state, like the balance.
+
+111
+00:04:43.447 --> 00:04:47.197
+Others describe something happening, like asking for too much.
+
+112
+00:04:47.607 --> 00:04:51.277
+The glossary is reviewed once, and every requirement shares it.
+
+113
+00:04:51.607 --> 00:04:54.157
+Ten terms are enough for this whole account.
+
+114
+00:04:54.667 --> 00:04:56.737
+Then the sentence becomes a formula.
+
+115
+00:04:57.067 --> 00:05:00.497
+The pattern fixes its shape, and the model only fills in the
+
+116
+00:05:00.427 --> 00:05:01.337
+parts.
+
+117
+00:05:01.467 --> 00:05:03.057
+And you don't ask once.
+
+118
+00:05:03.067 --> 00:05:06.337
+You ask three times, separately, and compare.
+
+119
+00:05:06.747 --> 00:05:10.097
+If the drafts agree, one of them goes to the reviewer.
+
+120
+00:05:10.187 --> 00:05:12.417
+If they differ, that's useful too.
+
+121
+00:05:12.747 --> 00:05:16.737
+The sentence was probably ambiguous, and now you know where.
+
+122
+00:05:17.067 --> 00:05:21.377
+This code exists, but so far it's only met scripted answers.
+
+123
+00:05:21.307 --> 00:05:23.377
+No real model has tried it yet.
+
+124
+00:05:23.867 --> 00:05:25.737
+You don't have to read the formula.
+
+125
+00:05:25.787 --> 00:05:27.457
+You get it back as English.
+
+126
+00:05:27.547 --> 00:05:30.577
+But not from a model, because a model would tell you what
+
+127
+00:05:30.467 --> 00:05:31.857
+it meant to write.
+
+128
+00:05:32.027 --> 00:05:35.897
+This text comes from fixed templates, piece by piece.
+
+129
+00:05:36.027 --> 00:05:39.377
+Two different formulas can never come out as the same words.
+
+130
+00:05:39.787 --> 00:05:42.017
+So if the formula has a mistake in it,
+
+131
+00:05:41.907 --> 00:05:44.177
+the mistake is there in the sentence,
+
+132
+00:05:44.107 --> 00:05:45.377
+for you to see.
+
+133
+00:05:45.867 --> 00:05:48.737
+One word needs care: while.
+
+134
+00:05:49.227 --> 00:05:53.377
+"While the account is closed, it shall hold no money." That's about
+
+135
+00:05:53.387 --> 00:05:54.817
+any single moment.
+
+136
+00:05:54.987 --> 00:05:56.897
+You could check it on a photograph.
+
+137
+00:05:57.067 --> 00:05:58.257
+Now take a counter.
+
+138
+00:05:58.667 --> 00:06:00.737
+"While the count is above the limit,
+
+139
+00:06:00.667 --> 00:06:05.017
+it shall not increase." One photograph can't show you an increase.
+
+140
+00:06:05.067 --> 00:06:07.297
+You need a before and an after,
+
+141
+00:06:07.227 --> 00:06:09.217
+for everything that can change the count.
+
+142
+00:06:09.547 --> 00:06:11.537
+Both readings are fair English.
+
+143
+00:06:11.627 --> 00:06:14.497
+So the choice is written down, with a reason,
+
+144
+00:06:14.427 --> 00:06:15.457
+and reviewed.
+
+145
+00:06:17.367 --> 00:06:19.197
+The formula still floats.
+
+146
+00:06:19.607 --> 00:06:23.037
+"Balance" is a word, not yet something in the program.
+
+147
+00:06:23.367 --> 00:06:25.277
+So each term gets a binding.
+
+148
+00:06:25.607 --> 00:06:29.117
+The balance is whatever the function called balance returns.
+
+149
+00:06:29.447 --> 00:06:32.397
+Asking for too much is a call of withdraw,
+
+150
+00:06:32.327 --> 00:06:34.477
+with an amount above the balance.
+
+151
+00:06:34.647 --> 00:06:36.797
+Now the sentence is about this code.
+
+152
+00:06:37.047 --> 00:06:39.117
+This step carries the most risk.
+
+153
+00:06:39.447 --> 00:06:41.357
+Tie a word to the wrong thing,
+
+154
+00:06:41.247 --> 00:06:44.557
+and you'll get a perfect proof of something nobody asked.
+
+155
+00:06:45.067 --> 00:06:48.097
+Here, too, the plan is several drafts,
+
+156
+00:06:48.027 --> 00:06:50.177
+and this time Verus can compare them.
+
+157
+00:06:50.667 --> 00:06:53.297
+These two look different and mean the same,
+
+158
+00:06:53.227 --> 00:06:54.857
+and Verus can prove it.
+
+159
+00:06:54.987 --> 00:06:57.857
+This third one looks nearly the same as the first,
+
+160
+00:06:57.787 --> 00:06:58.977
+and isn't.
+
+161
+00:06:58.987 --> 00:07:02.577
+Ask for exactly the balance, and one says it's too much while
+
+162
+00:07:02.507 --> 00:07:04.057
+the other says it's fine.
+
+163
+00:07:04.187 --> 00:07:07.017
+That's the kind of slip a tired reader misses.
+
+164
+00:07:07.147 --> 00:07:09.457
+Here, it stops and asks.
+
+165
+00:07:09.967 --> 00:07:11.797
+There's one more trap.
+
+166
+00:07:11.967 --> 00:07:15.637
+Suppose a word is tied to something that's always true.
+
+167
+00:07:15.807 --> 00:07:18.917
+Then it can't tell any two situations apart,
+
+168
+00:07:18.847 --> 00:07:21.877
+and a requirement that leans on it might be proved for no
+
+169
+00:07:21.807 --> 00:07:22.757
+reason.
+
+170
+00:07:22.927 --> 00:07:26.917
+So the tool asks Verus: is this always true?
+
+171
+00:07:26.847 --> 00:07:28.477
+Is it always false?
+
+172
+00:07:28.767 --> 00:07:31.717
+Sometimes the answer's yes and that's fine.
+
+173
+00:07:31.807 --> 00:07:34.597
+Anyone may try to pay in, at any time.
+
+174
+00:07:34.527 --> 00:07:37.077
+But then the reviewer has to say why.
+
+175
+00:07:38.967 --> 00:07:40.557
+Now the test itself.
+
+176
+00:07:40.487 --> 00:07:44.477
+It's a tiny function, and the tool writes it by fixed rules
+
+177
+00:07:44.407 --> 00:07:45.837
+from the approved pieces.
+
+178
+00:07:46.247 --> 00:07:50.397
+It assumes the condition: the amount is more than the balance.
+
+179
+00:07:50.487 --> 00:07:52.957
+It calls withdraw, once.
+
+180
+00:07:53.047 --> 00:07:56.637
+And it claims the response: the balance hasn't changed.
+
+181
+00:07:57.047 --> 00:07:59.517
+That's the requirement, turned into code.
+
+182
+00:07:59.847 --> 00:08:02.557
+From here on its first lines are sealed.
+
+183
+00:08:02.647 --> 00:08:04.877
+Nothing may change what it claims.
+
+184
+00:08:05.367 --> 00:08:06.917
+Here's why it works.
+
+185
+00:08:07.047 --> 00:08:10.197
+When Verus checks a call, it looks at the contract of the
+
+186
+00:08:10.087 --> 00:08:13.917
+function being called, and never at the code inside.
+
+187
+00:08:13.847 --> 00:08:17.197
+So the harness has nothing to go on but the promises.
+
+188
+00:08:17.087 --> 00:08:19.997
+If its claim can be proved, then it was proved from the
+
+189
+00:08:19.927 --> 00:08:21.517
+contract alone.
+
+190
+00:08:21.447 --> 00:08:24.237
+Which is exactly the question we wanted to ask.
+
+191
+00:08:24.733 --> 00:08:28.003
+One of the assumptions is that the account is well-formed.
+
+192
+00:08:28.333 --> 00:08:31.283
+For this account, that means: if it's closed,
+
+193
+00:08:31.213 --> 00:08:32.243
+it's empty.
+
+194
+00:08:32.333 --> 00:08:33.763
+You can't just assume it.
+
+195
+00:08:34.173 --> 00:08:37.163
+So there are four small checks beside the harness.
+
+196
+00:08:37.293 --> 00:08:39.523
+A new account is well-formed.
+
+197
+00:08:39.613 --> 00:08:43.763
+And paying in, taking out and closing all leave it that way.
+
+198
+00:08:44.173 --> 00:08:47.683
+If one of those four fails, nothing that relies on it counts
+
+199
+00:08:47.613 --> 00:08:48.643
+as proved.
+
+200
+00:08:49.133 --> 00:08:51.043
+Next, something odd.
+
+201
+00:08:51.453 --> 00:08:53.803
+The tool makes a twin of the harness.
+
+202
+00:08:53.853 --> 00:08:56.083
+The same assumptions, the same call.
+
+203
+00:08:56.413 --> 00:08:58.363
+But the twin claims false.
+
+204
+00:08:58.413 --> 00:09:00.323
+Not "the balance is zero".
+
+205
+00:09:00.493 --> 00:09:03.283
+Just false, which nothing can ever be.
+
+206
+00:09:03.773 --> 00:09:06.083
+Suppose Verus checks the twin, and says:
+
+207
+00:09:06.253 --> 00:09:07.923
+yes, proved.
+
+208
+00:09:07.853 --> 00:09:09.203
+What has gone wrong?
+
+209
+00:09:13.667 --> 00:09:16.017
+The assumptions contradict each other.
+
+210
+00:09:16.147 --> 00:09:19.097
+From an impossible start you can prove anything,
+
+211
+00:09:19.227 --> 00:09:20.617
+including nonsense.
+
+212
+00:09:20.787 --> 00:09:23.257
+So the real harness would go through as well,
+
+213
+00:09:23.147 --> 00:09:25.097
+and its proof would be worth nothing.
+
+214
+00:09:25.507 --> 00:09:27.417
+That's why the twin runs first.
+
+215
+00:09:27.587 --> 00:09:28.937
+It's meant to fail.
+
+216
+00:09:29.187 --> 00:09:32.537
+If it's accepted, the tool throws the proof away.
+
+217
+00:09:33.033 --> 00:09:36.303
+The second twin claims the opposite of the requirement.
+
+218
+00:09:36.473 --> 00:09:40.223
+If Verus proves that one, then the contract doesn't just fail to
+
+219
+00:09:40.113 --> 00:09:41.903
+guarantee what you asked for.
+
+220
+00:09:41.993 --> 00:09:43.983
+It guarantees that you won't get it.
+
+221
+00:09:44.393 --> 00:09:47.903
+And when neither the claim nor its opposite can be proved,
+
+222
+00:09:47.833 --> 00:09:51.823
+as with our withdrawal, the contract simply hasn't decided.
+
+223
+00:09:53.733 --> 00:09:57.483
+A plain yes or no would hide what you need to know,
+
+224
+00:09:57.413 --> 00:09:59.843
+so there are nine possible answers.
+
+225
+00:09:59.973 --> 00:10:02.523
+Each tells you to do something different.
+
+226
+00:10:02.453 --> 00:10:04.843
+The questions are asked in a fixed order,
+
+227
+00:10:04.733 --> 00:10:07.643
+and the first one that fits is the answer.
+
+228
+00:10:07.533 --> 00:10:12.123
+The impossible start is ruled out before anything can count as proved.
+
+229
+00:10:12.053 --> 00:10:14.923
+Let's put ten requirements for the bank account through it.
+
+230
+00:10:15.433 --> 00:10:19.263
+Ask for more than the balance, and the withdrawal shall be refused.
+
+231
+00:10:19.513 --> 00:10:20.223
+Proved.
+
+232
+00:10:20.473 --> 00:10:21.903
+Four of the ten are.
+
+233
+00:10:22.393 --> 00:10:25.703
+Next: a statement shall give the current balance.
+
+234
+00:10:25.753 --> 00:10:28.823
+The contract says so, and the harness goes through.
+
+235
+00:10:28.953 --> 00:10:32.623
+But Verus can't check the code that formats the printed line,
+
+236
+00:10:32.553 --> 00:10:34.623
+so that function is marked as trusted.
+
+237
+00:10:34.953 --> 00:10:36.943
+Its contract is taken on faith.
+
+238
+00:10:37.273 --> 00:10:40.783
+You get a different answer, with the name of what you're trusting.
+
+239
+00:10:41.267 --> 00:10:42.257
+Your turn.
+
+240
+00:10:42.387 --> 00:10:45.577
+If a customer tries to pay into a closed account,
+
+241
+00:10:45.507 --> 00:10:48.617
+the account shall leave the balance unchanged.
+
+242
+00:10:48.587 --> 00:10:50.057
+Now look at deposit.
+
+243
+00:10:50.387 --> 00:10:53.097
+It requires that the account is open.
+
+244
+00:10:53.027 --> 00:10:56.937
+Is this requirement proved, broken, or something else?
+
+245
+00:11:01.400 --> 00:11:02.510
+Something else.
+
+246
+00:11:02.840 --> 00:11:06.430
+With a closed account, you're not allowed to call deposit at all.
+
+247
+00:11:06.760 --> 00:11:08.670
+So the contract isn't broken.
+
+248
+00:11:08.680 --> 00:11:10.630
+It just doesn't cover the case.
+
+249
+00:11:10.760 --> 00:11:14.950
+Verus says so at the call: precondition not satisfied.
+
+250
+00:11:15.080 --> 00:11:17.190
+This is called a domain gap.
+
+251
+00:11:17.320 --> 00:11:20.590
+Maybe some other part of the program is supposed to catch it.
+
+252
+00:11:20.480 --> 00:11:23.150
+But it isn't this one, and now you know to go and
+
+253
+00:11:23.080 --> 00:11:23.710
+look.
+
+254
+00:11:24.200 --> 00:11:27.790
+A new account shall start with a balance above zero.
+
+255
+00:11:27.720 --> 00:11:30.350
+The contract says it starts at zero.
+
+256
+00:11:30.280 --> 00:11:33.710
+That's contradicted, and someone has to give way.
+
+257
+00:11:33.640 --> 00:11:36.510
+Now borrow a requirement from another example,
+
+258
+00:11:36.440 --> 00:11:37.990
+a counter with a limit.
+
+259
+00:11:38.120 --> 00:11:40.030
+"While the count is above the limit,
+
+260
+00:11:39.960 --> 00:11:43.950
+it shall not increase." But the count is never above the limit.
+
+261
+00:11:43.880 --> 00:11:47.550
+So there's nothing to prove, and you aren't told "proved".
+
+262
+00:11:47.480 --> 00:11:49.550
+You're told it's vacuous.
+
+263
+00:11:50.033 --> 00:11:52.543
+Two more that never reach Verus.
+
+264
+00:11:52.673 --> 00:11:57.223
+"Increase the balance by that amount." By that amount means the number
+
+265
+00:11:57.153 --> 00:12:00.823
+handed to the call, and so far a term can only describe
+
+266
+00:12:00.753 --> 00:12:01.463
+a state.
+
+267
+00:12:01.793 --> 00:12:03.943
+The contract says what's wanted.
+
+268
+00:12:03.873 --> 00:12:06.103
+It's the tool that can't express it yet.
+
+269
+00:12:06.353 --> 00:12:09.383
+That's unmapped, and it counts against the score.
+
+270
+00:12:09.553 --> 00:12:12.743
+And "within two seconds" is about time.
+
+271
+00:12:13.073 --> 00:12:16.183
+Contracts here say what is true, not when.
+
+272
+00:12:16.353 --> 00:12:17.703
+That's out of scope.
+
+273
+00:12:18.200 --> 00:12:20.150
+Which leaves our withdrawal.
+
+274
+00:12:20.280 --> 00:12:21.790
+The start is possible.
+
+275
+00:12:22.040 --> 00:12:25.350
+The claim can't be proved, and neither can its opposite.
+
+276
+00:12:25.480 --> 00:12:28.990
+Today the tool says unknown, and gives the reason.
+
+277
+00:12:29.080 --> 00:12:33.950
+That's honest, because "couldn't prove it" isn't the same as "it's false".
+
+278
+00:12:33.960 --> 00:12:35.950
+Perhaps the contract is too weak.
+
+279
+00:12:36.040 --> 00:12:38.670
+Or perhaps Verus only needed a hint.
+
+280
+00:12:39.167 --> 00:12:41.637
+Two searches are planned to clear that up.
+
+281
+00:12:41.727 --> 00:12:45.277
+In the first, a model suggests steps for the proof.
+
+282
+00:12:45.407 --> 00:12:48.837
+It can't touch the claim, and Verus checks the result.
+
+283
+00:12:49.007 --> 00:12:52.277
+If that fails, it looks for a counterexample:
+
+284
+00:12:52.167 --> 00:12:55.877
+a case that the contract allows and the requirement forbids.
+
+285
+00:12:55.967 --> 00:12:56.917
+Here's one.
+
+286
+00:12:57.087 --> 00:13:00.277
+The balance is fifty, you ask for a hundred,
+
+287
+00:13:00.167 --> 00:13:03.877
+you're refused, and afterwards the balance is twenty.
+
+288
+00:13:03.807 --> 00:13:08.277
+Run by hand, Verus confirms it: nothing in the contract rules that
+
+289
+00:13:08.207 --> 00:13:08.917
+out.
+
+290
+00:13:09.087 --> 00:13:10.757
+Now you have an answer.
+
+291
+00:13:10.687 --> 00:13:12.677
+The contract is too weak.
+
+292
+00:13:13.167 --> 00:13:15.397
+And the repair is one line.
+
+293
+00:13:15.487 --> 00:13:19.077
+If the answer is Refused, the balance is what it was.
+
+294
+00:13:19.007 --> 00:13:20.917
+The code doesn't change at all.
+
+295
+00:13:20.847 --> 00:13:22.637
+It was right all along.
+
+296
+00:13:22.927 --> 00:13:26.437
+With that line added, Verus proves the contract again,
+
+297
+00:13:26.367 --> 00:13:28.997
+and this time the harness goes through.
+
+298
+00:13:28.927 --> 00:13:32.197
+A gap that a careful reader could miss has turned into one
+
+299
+00:13:32.287 --> 00:13:33.317
+more promise.
+
+300
+00:13:35.233 --> 00:13:39.143
+A tool like this has one unforgivable mistake:
+
+301
+00:13:39.073 --> 00:13:41.703
+saying proved when it isn't so.
+
+302
+00:13:41.873 --> 00:13:46.583
+So before trusting Verus's output, its behaviour was put to the test.
+
+303
+00:13:46.753 --> 00:13:49.943
+Twenty-six predictions, written down first.
+
+304
+00:13:50.033 --> 00:13:54.663
+Then seventy-four small cases, and a hundred and fourteen runs.
+
+305
+00:13:54.553 --> 00:13:57.943
+Nineteen predictions were right, six were wrong,
+
+306
+00:13:57.913 --> 00:14:00.023
+and one couldn't be settled.
+
+307
+00:13:59.953 --> 00:14:02.183
+The wrong ones were worth the most.
+
+308
+00:14:02.700 --> 00:14:05.330
+One surprise came in a second round.
+
+309
+00:14:05.500 --> 00:14:08.210
+Ask Verus to check just one function,
+
+310
+00:14:08.140 --> 00:14:11.010
+and others in the same file can be listed too,
+
+311
+00:14:10.940 --> 00:14:12.970
+with success: true.
+
+312
+00:14:13.100 --> 00:14:14.930
+They hadn't been checked.
+
+313
+00:14:14.860 --> 00:14:17.250
+One of them claimed something false.
+
+314
+00:14:17.180 --> 00:14:19.250
+What gave it away was the cost,
+
+315
+00:14:19.180 --> 00:14:20.610
+which was zero.
+
+316
+00:14:20.540 --> 00:14:23.410
+So the tool doesn't look for the word success.
+
+317
+00:14:23.340 --> 00:14:27.010
+It looks for the function itself, for no errors anywhere,
+
+318
+00:14:26.940 --> 00:14:29.570
+and for a sign that the solver did some work.
+
+319
+00:14:30.067 --> 00:14:30.937
+Another one.
+
+320
+00:14:30.867 --> 00:14:36.217
+Verus has a switch called --no-cheating, which rejects proofs that simply assume
+
+321
+00:14:36.147 --> 00:14:37.017
+things.
+
+322
+00:14:37.187 --> 00:14:40.537
+But mark a function as trusted, and the switch lets it pass
+
+323
+00:14:40.547 --> 00:14:41.697
+without a word.
+
+324
+00:14:41.907 --> 00:14:45.257
+Here's a function that claims false, and it's verified,
+
+325
+00:14:45.187 --> 00:14:46.217
+with no errors.
+
+326
+00:14:46.627 --> 00:14:49.577
+So the tool searches the text it generates for a list of
+
+327
+00:14:49.507 --> 00:14:50.537
+words like that.
+
+328
+00:14:50.867 --> 00:14:54.137
+If one turns up, Verus isn't even started.
+
+329
+00:14:54.633 --> 00:14:57.903
+So every run ends in one of six ways,
+
+330
+00:14:57.833 --> 00:15:01.023
+and only one of them can ever lead to proved.
+
+331
+00:15:00.993 --> 00:15:02.943
+Running out of time doesn't.
+
+332
+00:15:02.873 --> 00:15:04.623
+An error doesn't.
+
+333
+00:15:04.553 --> 00:15:07.503
+Neither does output that the tool can't read.
+
+334
+00:15:07.433 --> 00:15:10.223
+A failure at the call points to a gap.
+
+335
+00:15:10.153 --> 00:15:13.263
+And when there's any doubt, the answer gets worse,
+
+336
+00:15:13.273 --> 00:15:14.383
+never better.
+
+337
+00:15:16.300 --> 00:15:18.770
+Ten requirements, ten answers.
+
+338
+00:15:19.100 --> 00:15:20.210
+Four proved.
+
+339
+00:15:20.540 --> 00:15:22.130
+One proved on trust.
+
+340
+00:15:22.460 --> 00:15:26.930
+A gap, a contradiction, an unknown, one unmapped,
+
+341
+00:15:26.860 --> 00:15:28.290
+and one out of scope.
+
+342
+00:15:28.780 --> 00:15:31.010
+Somebody's going to want a single number.
+
+343
+00:15:31.420 --> 00:15:32.770
+What would you tell them?
+
+344
+00:15:37.233 --> 00:15:38.663
+Four out of nine.
+
+345
+00:15:38.593 --> 00:15:41.383
+Forty-four point four percent.
+
+346
+00:15:41.553 --> 00:15:43.623
+The one about time is left out,
+
+347
+00:15:43.633 --> 00:15:47.063
+because it can't be judged here, and there's a signed approval that
+
+348
+00:15:46.993 --> 00:15:47.943
+says so.
+
+349
+00:15:48.113 --> 00:15:51.463
+Everything else stays in, including what's undecided,
+
+350
+00:15:51.393 --> 00:15:53.463
+and what the tool can't express.
+
+351
+00:15:53.633 --> 00:15:56.423
+And the one on trust is counted separately.
+
+352
+00:15:56.353 --> 00:15:58.583
+The two are never added up.
+
+353
+00:15:58.513 --> 00:16:01.063
+It's a lower number than you might like.
+
+354
+00:16:00.953 --> 00:16:04.023
+It's also one that you can repeat without blushing.
+
+355
+00:16:04.533 --> 00:16:06.923
+You can also turn the question round,
+
+356
+00:16:06.853 --> 00:16:08.123
+and that's planned too.
+
+357
+00:16:08.613 --> 00:16:10.843
+Take one promise out of the contract,
+
+358
+00:16:10.773 --> 00:16:13.083
+and see which proved requirements fall.
+
+359
+00:16:13.413 --> 00:16:16.963
+If none do, then no requirement needed that promise.
+
+360
+00:16:17.013 --> 00:16:18.843
+Perhaps it's superfluous.
+
+361
+00:16:19.013 --> 00:16:21.483
+Or perhaps it matters a great deal,
+
+362
+00:16:21.413 --> 00:16:24.123
+and somebody forgot to write the requirement down.
+
+363
+00:16:26.033 --> 00:16:27.703
+You've approved a translation.
+
+364
+00:16:27.953 --> 00:16:31.263
+A month later, someone changes the meaning of one word in the
+
+365
+00:16:31.153 --> 00:16:32.103
+glossary.
+
+366
+00:16:32.193 --> 00:16:34.423
+Your approval was for the old meaning.
+
+367
+00:16:34.673 --> 00:16:37.463
+So it lapses, and not only for that word,
+
+368
+00:16:37.393 --> 00:16:40.183
+but for every formula and binding that uses it.
+
+369
+00:16:40.593 --> 00:16:42.263
+Everything else stays approved.
+
+370
+00:16:42.513 --> 00:16:46.743
+The tool notices because each approval carries a fingerprint of exactly what
+
+371
+00:16:46.673 --> 00:16:47.623
+you saw.
+
+372
+00:16:48.133 --> 00:16:51.483
+The plan is to run it on every change to the code.
+
+373
+00:16:51.493 --> 00:16:54.043
+Only what was touched gets checked again,
+
+374
+00:16:53.973 --> 00:16:56.603
+and if something that was proved no longer is,
+
+375
+00:16:56.533 --> 00:16:58.123
+the build fails.
+
+376
+00:16:58.093 --> 00:17:00.523
+And any run should be repeatable.
+
+377
+00:17:00.413 --> 00:17:03.963
+The versions, the inputs, and each question to a model with its
+
+378
+00:17:03.893 --> 00:17:05.883
+answer are all kept.
+
+379
+00:17:05.893 --> 00:17:08.843
+So in a year, someone who doesn't believe you can run it
+
+380
+00:17:08.773 --> 00:17:11.723
+again, without asking a model anything.
+
+381
+00:17:13.633 --> 00:17:15.303
+How do you check a checker?
+
+382
+00:17:15.793 --> 00:17:18.903
+With examples whose answers you already know.
+
+383
+00:17:19.073 --> 00:17:22.343
+But write the answers down before the tool runs,
+
+384
+00:17:22.273 --> 00:17:26.903
+with the reasons, and commit them, so nobody can nudge them afterwards.
+
+385
+00:17:27.073 --> 00:17:29.463
+If the tool and the answer disagree,
+
+386
+00:17:29.393 --> 00:17:30.703
+that's a finding.
+
+387
+00:17:30.833 --> 00:17:32.823
+You work out which of them was wrong,
+
+388
+00:17:32.753 --> 00:17:33.943
+and why.
+
+389
+00:17:33.913 --> 00:17:36.423
+You never quietly fix the answer.
+
+390
+00:17:36.933 --> 00:17:39.643
+So far there are two small programs,
+
+391
+00:17:39.533 --> 00:17:43.963
+an account and a counter, with eighteen requirements between them.
+
+392
+00:17:43.973 --> 00:17:45.643
+Sixteen answers match.
+
+393
+00:17:45.733 --> 00:17:48.203
+The other two are the same case twice.
+
+394
+00:17:48.373 --> 00:17:52.123
+The contract is too weak, and the tool says unknown,
+
+395
+00:17:52.093 --> 00:17:54.963
+because the search for counterexamples isn't there yet.
+
+396
+00:17:55.093 --> 00:17:56.443
+That had been predicted.
+
+397
+00:17:56.773 --> 00:18:00.283
+And the number that matters most, proved when it shouldn't be,
+
+398
+00:18:00.213 --> 00:18:01.323
+is zero.
+
+399
+00:18:01.833 --> 00:18:03.263
+Don't be too impressed.
+
+400
+00:18:03.513 --> 00:18:06.543
+An AI wrote those programs, the answers,
+
+401
+00:18:06.513 --> 00:18:07.743
+and much of the tool.
+
+402
+00:18:08.073 --> 00:18:11.423
+It even signed the approvals, and an instance of the same model
+
+403
+00:18:11.353 --> 00:18:12.903
+gave the second opinion.
+
+404
+00:18:13.033 --> 00:18:15.583
+If they share a blind spot, they'll agree,
+
+405
+00:18:15.513 --> 00:18:16.783
+and all be wrong.
+
+406
+00:18:17.113 --> 00:18:19.023
+The records say so, openly.
+
+407
+00:18:19.433 --> 00:18:22.103
+Better evidence would be answers from a person.
+
+408
+00:18:22.233 --> 00:18:25.263
+Also to come are programs broken on purpose,
+
+409
+00:18:25.193 --> 00:18:28.223
+with the change in the verdict predicted beforehand.
+
+410
+00:18:30.133 --> 00:18:31.483
+There are limits.
+
+411
+00:18:31.613 --> 00:18:34.363
+It looks at one operation at a time,
+
+412
+00:18:34.293 --> 00:18:37.643
+so nothing about timing, or what happens eventually,
+
+413
+00:18:37.573 --> 00:18:39.363
+or two things at once.
+
+414
+00:18:39.493 --> 00:18:42.363
+And a risk remains that no tool can take away.
+
+415
+00:18:42.773 --> 00:18:46.683
+If you approve a translation that doesn't mean what the sentence means,
+
+416
+00:18:46.613 --> 00:18:49.963
+the proof will be flawless, and about the wrong thing.
+
+417
+00:18:50.453 --> 00:18:53.963
+It also relies on Verus and its solver being right.
+
+418
+00:18:54.467 --> 00:18:57.137
+"It's verified" is a good start.
+
+419
+00:18:57.267 --> 00:18:59.817
+It means the code keeps its promises.
+
+420
+00:18:59.987 --> 00:19:03.417
+The next question is whether those were the promises people needed.
+
+421
+00:19:03.987 --> 00:19:06.297
+Go through the requirements one at a time.
+
+422
+00:19:06.627 --> 00:19:10.777
+For each one, ask what's guaranteed, and not what the code happens
+
+423
+00:19:10.667 --> 00:19:11.577
+to do today.
+
+424
+00:19:12.067 --> 00:19:15.417
+Then you can say something more useful than "it's verified".
+
+425
+00:19:15.987 --> 00:19:17.577
+These are guaranteed.
+
+426
+00:19:17.907 --> 00:19:19.017
+These aren't.
+
+427
+00:19:19.187 --> 00:19:20.377
+And here's why.
+
