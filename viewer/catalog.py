@@ -425,6 +425,8 @@ CATEGORIES: list[Category] = [
                     [V("good-enough-to-steer-by", "Good Enough to Steer By", "Math on a small processor: what each operation costs, averages and how integer rounding breaks them, variance without overflow, Horner's scheme and a sine series, lookup tables and interpolation, and fixed point as a number and a shift (rendered video)", "good-enough-to-steer-by")]),
             Chapter("ch13", "Chapter 13", "Reducing power consumption",
                     [V("asleep-until-the-bell", "Asleep Until the Bell", "Reducing power consumption: power and energy, measuring small currents honestly, a battery budget by device state, switching off and slowing down, sprint then sleep, a main loop built around sleep and the race before it, and waking rarely (rendered video)", "asleep-until-the-bell")]),
+            Chapter("ch14", "Chapter 14", "Motors and movement",
+                    [V("stop-on-the-mark", "Stop on the Mark", "Motors and movement on a model railway: choosing a motor, encoders and home sensors, PWM, FETs and H-bridges, power supplies, PID control step by step, and smooth motion profiles (rendered video)", "stop-on-the-mark")]),
         ],
     ),
     Category(
