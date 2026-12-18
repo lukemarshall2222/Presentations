@@ -1,0 +1,429 @@
+{
+ "id": "S0702",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "00baa96adacca693",
+ "duration": 30.56,
+ "cues": {
+  "t0": 0,
+  "sec": 3.28,
+  "text": 7.2,
+  "vec": 9.52,
+  "data": 13.2,
+  "bss": 16.16,
+  "chip": 22.32,
+  "flash": 23.68,
+  "ram": 26.8
+ },
+ "gaps": [],
+ "text": "To steal some RAM, you change the linker script. The linker joins everything into one program, in sections. Text is code and constants. Vectors is the interrupt table, a special part of text. Data is globals with starting values, and B S S is globals that start at zero; both go in RAM, often with the heap and stack. Take a small chip: sixty-four kilobytes of flash at address zero, and thirty-two of RAM at hex one zero zero zero zero.",
+ "script": "To steal some RAM, you change the linker script. The linker joins everything into one program, in sections. Text is code and constants. Vectors is the interrupt table, a special part of text. Data is globals with starting values, and B S S is globals that start at zero; both go in RAM, often with the heap and stack. Take a small chip: sixty-four kilobytes of flash at address zero, and thirty-two of RAM at hex one zero zero zero zero.",
+ "words": [
+  {
+   "w": "To",
+   "s": 0,
+   "e": 0.16
+  },
+  {
+   "w": "steal",
+   "s": 0.24,
+   "e": 0.4
+  },
+  {
+   "w": "some",
+   "s": 0.48,
+   "e": 0.64
+  },
+  {
+   "w": "RAM,",
+   "s": 0.72,
+   "e": 1.36
+  },
+  {
+   "w": "you",
+   "s": 1.44,
+   "e": 1.52
+  },
+  {
+   "w": "change",
+   "s": 1.6,
+   "e": 1.92
+  },
+  {
+   "w": "the",
+   "s": 1.96,
+   "e": 2
+  },
+  {
+   "w": "linker",
+   "s": 2.08,
+   "e": 2.4
+  },
+  {
+   "w": "script.",
+   "s": 2.6,
+   "e": 2.88
+  },
+  {
+   "w": "The",
+   "s": 3.28,
+   "e": 3.32
+  },
+  {
+   "w": "linker",
+   "s": 3.36,
+   "e": 3.68
+  },
+  {
+   "w": "joins",
+   "s": 3.76,
+   "e": 4.08
+  },
+  {
+   "w": "everything",
+   "s": 4.16,
+   "e": 4.56
+  },
+  {
+   "w": "into",
+   "s": 4.68,
+   "e": 4.8
+  },
+  {
+   "w": "one",
+   "s": 4.88,
+   "e": 5.04
+  },
+  {
+   "w": "program,",
+   "s": 5.12,
+   "e": 5.92
+  },
+  {
+   "w": "in",
+   "s": 6,
+   "e": 6.08
+  },
+  {
+   "w": "sections.",
+   "s": 6.16,
+   "e": 6.96
+  },
+  {
+   "w": "Text",
+   "s": 7.2,
+   "e": 7.6
+  },
+  {
+   "w": "is",
+   "s": 7.68,
+   "e": 7.84
+  },
+  {
+   "w": "code",
+   "s": 7.92,
+   "e": 8.24
+  },
+  {
+   "w": "and",
+   "s": 8.32,
+   "e": 8.4
+  },
+  {
+   "w": "constants.",
+   "s": 8.48,
+   "e": 9.32
+  },
+  {
+   "w": "Vectors",
+   "s": 9.52,
+   "e": 10
+  },
+  {
+   "w": "is",
+   "s": 10.08,
+   "e": 10.16
+  },
+  {
+   "w": "the",
+   "s": 10.24,
+   "e": 10.32
+  },
+  {
+   "w": "interrupt",
+   "s": 10.4,
+   "e": 10.8
+  },
+  {
+   "w": "table,",
+   "s": 10.88,
+   "e": 11.44
+  },
+  {
+   "w": "a",
+   "s": 11.48,
+   "e": 11.52
+  },
+  {
+   "w": "special",
+   "s": 11.68,
+   "e": 11.84
+  },
+  {
+   "w": "part",
+   "s": 11.92,
+   "e": 12.16
+  },
+  {
+   "w": "of",
+   "s": 12.2,
+   "e": 12.24
+  },
+  {
+   "w": "text.",
+   "s": 12.32,
+   "e": 12.96
+  },
+  {
+   "w": "Data",
+   "s": 13.2,
+   "e": 13.6
+  },
+  {
+   "w": "is",
+   "s": 13.68,
+   "e": 13.84
+  },
+  {
+   "w": "globals",
+   "s": 13.92,
+   "e": 14.4
+  },
+  {
+   "w": "with",
+   "s": 14.48,
+   "e": 14.56
+  },
+  {
+   "w": "starting",
+   "s": 14.64,
+   "e": 15.04
+  },
+  {
+   "w": "values,",
+   "s": 15.12,
+   "e": 15.84
+  },
+  {
+   "w": "and",
+   "s": 15.92,
+   "e": 16.08
+  },
+  {
+   "w": "B",
+   "s": 16.16,
+   "e": 16.24
+  },
+  {
+   "w": "S",
+   "s": 16.4,
+   "e": 16.48
+  },
+  {
+   "w": "S",
+   "s": 16.56,
+   "e": 16.8
+  },
+  {
+   "w": "is",
+   "s": 16.96,
+   "e": 17.04
+  },
+  {
+   "w": "globals",
+   "s": 17.12,
+   "e": 17.52
+  },
+  {
+   "w": "that",
+   "s": 17.6,
+   "e": 17.68
+  },
+  {
+   "w": "start",
+   "s": 17.76,
+   "e": 18.08
+  },
+  {
+   "w": "at",
+   "s": 18.12,
+   "e": 18.16
+  },
+  {
+   "w": "zero;",
+   "s": 18.24,
+   "e": 19.04
+  },
+  {
+   "w": "both",
+   "s": 19.12,
+   "e": 19.36
+  },
+  {
+   "w": "go",
+   "s": 19.44,
+   "e": 19.52
+  },
+  {
+   "w": "in",
+   "s": 19.6,
+   "e": 19.68
+  },
+  {
+   "w": "RAM,",
+   "s": 19.76,
+   "e": 20.32
+  },
+  {
+   "w": "often",
+   "s": 20.48,
+   "e": 20.64
+  },
+  {
+   "w": "with",
+   "s": 20.72,
+   "e": 20.8
+  },
+  {
+   "w": "the",
+   "s": 20.84,
+   "e": 20.88
+  },
+  {
+   "w": "heap",
+   "s": 20.96,
+   "e": 21.2
+  },
+  {
+   "w": "and",
+   "s": 21.24,
+   "e": 21.28
+  },
+  {
+   "w": "stack.",
+   "s": 21.36,
+   "e": 21.84
+  },
+  {
+   "w": "Take",
+   "s": 22.32,
+   "e": 22.48
+  },
+  {
+   "w": "a",
+   "s": 22.507,
+   "e": 22.533
+  },
+  {
+   "w": "small",
+   "s": 22.56,
+   "e": 22.8
+  },
+  {
+   "w": "chip:",
+   "s": 22.96,
+   "e": 23.6
+  },
+  {
+   "w": "sixty-four",
+   "s": 23.68,
+   "e": 24.08
+  },
+  {
+   "w": "kilobytes",
+   "s": 24.24,
+   "e": 24.72
+  },
+  {
+   "w": "of",
+   "s": 24.76,
+   "e": 24.8
+  },
+  {
+   "w": "flash",
+   "s": 24.88,
+   "e": 25.28
+  },
+  {
+   "w": "at",
+   "s": 25.32,
+   "e": 25.36
+  },
+  {
+   "w": "address",
+   "s": 25.44,
+   "e": 25.76
+  },
+  {
+   "w": "zero,",
+   "s": 25.84,
+   "e": 26.56
+  },
+  {
+   "w": "and",
+   "s": 26.64,
+   "e": 26.72
+  },
+  {
+   "w": "thirty-two",
+   "s": 26.8,
+   "e": 27.2
+  },
+  {
+   "w": "of",
+   "s": 27.28,
+   "e": 27.36
+  },
+  {
+   "w": "RAM",
+   "s": 27.44,
+   "e": 27.76
+  },
+  {
+   "w": "at",
+   "s": 27.84,
+   "e": 27.92
+  },
+  {
+   "w": "hex",
+   "s": 28,
+   "e": 28.32
+  },
+  {
+   "w": "one",
+   "s": 28.48,
+   "e": 28.64
+  },
+  {
+   "w": "zero",
+   "s": 28.72,
+   "e": 29.12
+  },
+  {
+   "w": "zero",
+   "s": 29.32,
+   "e": 29.52
+  },
+  {
+   "w": "zero",
+   "s": 29.72,
+   "e": 29.92
+  },
+  {
+   "w": "zero.",
+   "s": 30.08,
+   "e": 30.56
+  }
+ ]
+}

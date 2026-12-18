@@ -1,0 +1,448 @@
+{
+ "id": "S0504",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "e935ec36ab6cbef5",
+ "duration": 30.88,
+ "cues": {
+  "t0": 0,
+  "canary": 2.72,
+  "check": 8.52,
+  "fail": 10.28,
+  "so": 13.92,
+  "deep": 16.56,
+  "rec": 21.96,
+  "design": 23.64
+ },
+ "gaps": [],
+ "text": "Many compilers can guard against this. When a function starts, they put a known value, a canary, beside the return address, and check it before returning. If it's changed, they call a failure function instead. A stack overflow is the bigger cousin: too many calls, too deep, until the stack runs past the space the linker gave it. Recursion can do it. More often it's a design slip: a task given its own small stack by someone who didn't count how deep its calls go.",
+ "script": "Many compilers can guard against this. When a function starts, they put a known value, a canary, beside the return address, and check it before returning. If it's changed, they call a failure function instead. A stack overflow is the bigger cousin: too many calls, too deep, until the stack runs past the space the linker gave it. Recursion can do it. More often it's a design slip: a task given its own small stack by someone who didn't count how deep its calls go.",
+ "words": [
+  {
+   "w": "Many",
+   "s": 0,
+   "e": 0.32
+  },
+  {
+   "w": "compilers",
+   "s": 0.44,
+   "e": 0.96
+  },
+  {
+   "w": "can",
+   "s": 1.08,
+   "e": 1.2
+  },
+  {
+   "w": "guard",
+   "s": 1.32,
+   "e": 1.44
+  },
+  {
+   "w": "against",
+   "s": 1.64,
+   "e": 1.84
+  },
+  {
+   "w": "this.",
+   "s": 2,
+   "e": 2.44
+  },
+  {
+   "w": "When",
+   "s": 2.72,
+   "e": 2.8
+  },
+  {
+   "w": "a",
+   "s": 2.88,
+   "e": 2.92
+  },
+  {
+   "w": "function",
+   "s": 2.96,
+   "e": 3.36
+  },
+  {
+   "w": "starts,",
+   "s": 3.44,
+   "e": 4.16
+  },
+  {
+   "w": "they",
+   "s": 4.24,
+   "e": 4.32
+  },
+  {
+   "w": "put",
+   "s": 4.36,
+   "e": 4.4
+  },
+  {
+   "w": "a",
+   "s": 4.48,
+   "e": 4.64
+  },
+  {
+   "w": "known",
+   "s": 4.76,
+   "e": 4.88
+  },
+  {
+   "w": "value,",
+   "s": 4.96,
+   "e": 5.6
+  },
+  {
+   "w": "a",
+   "s": 5.68,
+   "e": 5.76
+  },
+  {
+   "w": "canary,",
+   "s": 5.84,
+   "e": 6.48
+  },
+  {
+   "w": "beside",
+   "s": 6.6,
+   "e": 6.88
+  },
+  {
+   "w": "the",
+   "s": 6.92,
+   "e": 6.96
+  },
+  {
+   "w": "return",
+   "s": 7.16,
+   "e": 7.36
+  },
+  {
+   "w": "address,",
+   "s": 7.6,
+   "e": 8.16
+  },
+  {
+   "w": "and",
+   "s": 8.24,
+   "e": 8.4
+  },
+  {
+   "w": "check",
+   "s": 8.52,
+   "e": 8.64
+  },
+  {
+   "w": "it",
+   "s": 8.72,
+   "e": 8.8
+  },
+  {
+   "w": "before",
+   "s": 8.96,
+   "e": 9.12
+  },
+  {
+   "w": "returning.",
+   "s": 9.32,
+   "e": 10.24
+  },
+  {
+   "w": "If",
+   "s": 10.28,
+   "e": 10.32
+  },
+  {
+   "w": "it's",
+   "s": 10.4,
+   "e": 10.56
+  },
+  {
+   "w": "changed,",
+   "s": 10.64,
+   "e": 11.36
+  },
+  {
+   "w": "they",
+   "s": 11.44,
+   "e": 11.52
+  },
+  {
+   "w": "call",
+   "s": 11.6,
+   "e": 11.68
+  },
+  {
+   "w": "a",
+   "s": 11.76,
+   "e": 11.92
+  },
+  {
+   "w": "failure",
+   "s": 12.08,
+   "e": 12.24
+  },
+  {
+   "w": "function",
+   "s": 12.32,
+   "e": 12.72
+  },
+  {
+   "w": "instead.",
+   "s": 13,
+   "e": 13.84
+  },
+  {
+   "w": "A",
+   "s": 13.92,
+   "e": 14
+  },
+  {
+   "w": "stack",
+   "s": 14.16,
+   "e": 14.32
+  },
+  {
+   "w": "overflow",
+   "s": 14.4,
+   "e": 15.04
+  },
+  {
+   "w": "is",
+   "s": 15.12,
+   "e": 15.2
+  },
+  {
+   "w": "the",
+   "s": 15.28,
+   "e": 15.36
+  },
+  {
+   "w": "bigger",
+   "s": 15.4,
+   "e": 15.68
+  },
+  {
+   "w": "cousin:",
+   "s": 15.72,
+   "e": 16.48
+  },
+  {
+   "w": "too",
+   "s": 16.56,
+   "e": 16.72
+  },
+  {
+   "w": "many",
+   "s": 16.84,
+   "e": 16.96
+  },
+  {
+   "w": "calls,",
+   "s": 17.2,
+   "e": 17.68
+  },
+  {
+   "w": "too",
+   "s": 17.76,
+   "e": 17.84
+  },
+  {
+   "w": "deep,",
+   "s": 18,
+   "e": 18.56
+  },
+  {
+   "w": "until",
+   "s": 18.68,
+   "e": 18.8
+  },
+  {
+   "w": "the",
+   "s": 18.84,
+   "e": 18.88
+  },
+  {
+   "w": "stack",
+   "s": 18.96,
+   "e": 19.28
+  },
+  {
+   "w": "runs",
+   "s": 19.36,
+   "e": 19.6
+  },
+  {
+   "w": "past",
+   "s": 19.68,
+   "e": 19.92
+  },
+  {
+   "w": "the",
+   "s": 20,
+   "e": 20.04
+  },
+  {
+   "w": "space",
+   "s": 20.08,
+   "e": 20.48
+  },
+  {
+   "w": "the",
+   "s": 20.52,
+   "e": 20.56
+  },
+  {
+   "w": "linker",
+   "s": 20.64,
+   "e": 20.96
+  },
+  {
+   "w": "gave",
+   "s": 21,
+   "e": 21.2
+  },
+  {
+   "w": "it.",
+   "s": 21.28,
+   "e": 21.84
+  },
+  {
+   "w": "Recursion",
+   "s": 21.96,
+   "e": 22.4
+  },
+  {
+   "w": "can",
+   "s": 22.48,
+   "e": 22.64
+  },
+  {
+   "w": "do",
+   "s": 22.68,
+   "e": 22.72
+  },
+  {
+   "w": "it.",
+   "s": 22.8,
+   "e": 23.52
+  },
+  {
+   "w": "More",
+   "s": 23.64,
+   "e": 23.76
+  },
+  {
+   "w": "often",
+   "s": 23.92,
+   "e": 24.08
+  },
+  {
+   "w": "it's",
+   "s": 24.16,
+   "e": 24.32
+  },
+  {
+   "w": "a",
+   "s": 24.36,
+   "e": 24.4
+  },
+  {
+   "w": "design",
+   "s": 24.64,
+   "e": 24.88
+  },
+  {
+   "w": "slip:",
+   "s": 24.96,
+   "e": 25.68
+  },
+  {
+   "w": "a",
+   "s": 25.76,
+   "e": 25.84
+  },
+  {
+   "w": "task",
+   "s": 26.04,
+   "e": 26.24
+  },
+  {
+   "w": "given",
+   "s": 26.32,
+   "e": 26.56
+  },
+  {
+   "w": "its",
+   "s": 26.68,
+   "e": 26.8
+  },
+  {
+   "w": "own",
+   "s": 26.88,
+   "e": 27.04
+  },
+  {
+   "w": "small",
+   "s": 27.12,
+   "e": 27.36
+  },
+  {
+   "w": "stack",
+   "s": 27.52,
+   "e": 27.84
+  },
+  {
+   "w": "by",
+   "s": 27.92,
+   "e": 28
+  },
+  {
+   "w": "someone",
+   "s": 28.08,
+   "e": 28.4
+  },
+  {
+   "w": "who",
+   "s": 28.52,
+   "e": 28.64
+  },
+  {
+   "w": "didn't",
+   "s": 28.72,
+   "e": 28.88
+  },
+  {
+   "w": "count",
+   "s": 28.96,
+   "e": 29.2
+  },
+  {
+   "w": "how",
+   "s": 29.32,
+   "e": 29.44
+  },
+  {
+   "w": "deep",
+   "s": 29.52,
+   "e": 29.68
+  },
+  {
+   "w": "its",
+   "s": 29.8,
+   "e": 29.92
+  },
+  {
+   "w": "calls",
+   "s": 30.12,
+   "e": 30.32
+  },
+  {
+   "w": "go.",
+   "s": 30.44,
+   "e": 30.88
+  }
+ ]
+}

@@ -415,6 +415,8 @@ CATEGORIES: list[Category] = [
                     [V("keep-the-bytes-moving", "Keep the Bytes Moving", "Serial buses compared by the questions to ask of each: UART and RS-232, SPI, I²C and 1-Wire, parallel buses, USB and the layers above, then interrupts, FIFOs, DMA and ping-pong buffers, and the circular buffer (rendered video)", "keep-the-bytes-moving")]),
             Chapter("ch8", "Chapter 8", "Putting the pieces together",
                     [V("will-it-keep-up", "Will It Keep Up?", "Key matrices and Charlieplexing, segment displays, fonts and pixel displays, flash and its quirks (erase sectors, wear, power loss), what a sensor really says, data-driven systems and pipelines, and the sums that show whether a design keeps up (rendered video)", "will-it-keep-up")]),
+            Chapter("ch9", "Chapter 9", "Getting into trouble",
+                    [V("make-it-happen-again", "Make It Happen Again", "Debugging when it gets hard: optimization and volatile, reproducing impossible bugs, hard faults caused on purpose, reading the processor's saved registers, a core dump that survives a reset, and red zones and high-water marks (rendered video)", "make-it-happen-again")]),
         ],
     ),
     Category(

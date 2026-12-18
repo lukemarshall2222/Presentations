@@ -1,0 +1,441 @@
+{
+ "map": {
+  "sq": 256,
+  "rows": 16,
+  "colBytes": 4096,
+  "flashCols": 16,
+  "ramCols": 8,
+  "bareCols": 8,
+  "flash": {
+   "org": 0,
+   "len": 65536,
+   "orgHex": "0x000000",
+   "lenHex": "0x10000",
+   "kb": 64
+  },
+  "ram": {
+   "org": 65536,
+   "len": 32768,
+   "orgHex": "0x010000",
+   "lenHex": "0x08000",
+   "kb": 32
+  },
+  "end": 98304,
+  "endHex": "0x18000",
+  "wrongDot": 32768,
+  "wrongDotHex": "0x08000",
+  "wrongDotKb": 32,
+  "wrongSquare": [
+   8,
+   0
+  ],
+  "newRamLen": 32512,
+  "newRamLenHex": "0x7F00",
+  "dump": {
+   "org": 98048,
+   "orgHex": "0x17F00",
+   "len": 256,
+   "lenHex": "0x100",
+   "end": 98304,
+   "endHex": "0x18000",
+   "srcLen": 255,
+   "srcEndHex": "0x17FFF",
+   "square": [
+    23,
+    15
+   ]
+  },
+  "ramSquare": [
+   16,
+   0
+  ],
+  "regions": [
+   {
+    "name": "globals",
+    "org": 65536,
+    "end": 73728
+   },
+   {
+    "name": "heap",
+    "org": 73728,
+    "end": 86016
+   },
+   {
+    "name": "stack",
+    "org": 86016,
+    "end": 98304
+   }
+  ],
+  "wander": [
+   {
+    "addr": 102912,
+    "hex": "0x19200",
+    "square": [
+     25,
+     2
+    ]
+   },
+   {
+    "addr": 79360,
+    "hex": "0x13600",
+    "square": [
+     19,
+     6
+    ]
+   }
+  ],
+  "live": 7,
+  "heapTags": [
+   25,
+   3
+  ]
+ },
+ "code": {
+  "ifs": "if (i = OH_NO_THIS_IS_WRONG) {}\nif (i == YES_I_MEANT_TO_DO_THIS) {}",
+  "vendor": "// START_MY_COMPANY_MODIFICATION\n…\n// END_MY_COMPANY_MODIFICATION",
+  "flag": "int global = 0;\nvoid isr(void) { global = 1; }\n\nint main(void) {\n  global = 0;\n  while (1) {\n    if (global == 1) {\n      printf(\"Interrupt occurred!\");\n    }\n  }\n}",
+  "div0": "int divide_by_zero(void) {\n  int a = 1;\n  int c = 0;\n  int b = a/c;\n  return b;\n}",
+  "null": "int* global_ptr_to_null = NULL;\nint* global_ptr_uninitialized;\n\nvoid write_to_null(void) {\n  int* ptr_to_null = NULL;\n  int* ptr_uninitialized;\n  *global_ptr_to_null = 10;\n  *global_ptr_uninitialized = 10;\n  *ptr_to_null = 10;\n  *ptr_uninitialized = 10;\n}",
+  "writes": "*global_ptr_to_null = 10;        /* address ? */\n*global_ptr_uninitialized = 10;  /* address ? */\n*ptr_to_null = 10;               /* address ? */\n*ptr_uninitialized = 10;         /* address ? */",
+  "badjump": "void (*fun_ptr)(void);  // global: starts at 0\nfun_ptr();\n\nint instruction = 0xE0000000;\nreturn bad_instruction();",
+  "unaligned": "uint32_t bigVariable = 0xAABBCCDD;\nuint8_t buffer[6] = {0xAA, 0xBB, 0xCC, 0xDD, 0xEE, 0xFF};\n*((uint32_t *)(&buffer[1]))",
+  "stackmem": "int* dont_return_stack_memory(void) {\n  int stack_memory[100];\n  return stack_memory;\n}",
+  "freed": "int* dont_return_malloc_and_freed_memory(void) {\n  int *memory = malloc(100);\n  free(memory);\n  return memory;\n}",
+  "name": "void unbounded_fill_from_input(char* name)\n{\n  int i = 0;\n  char ch;\n  ch = getchar();\n  while (ch != '\\n') {\n    name[i] = ch; i++;\n    ch = getchar();\n  }\n  name[i] = '\\0';\n}\nvoid overflow_the_stack(void)\n{\n  char name[MAX_NAME_LENGTH];\n  printf(\"Hello! Tell me your name: \");\n  unbounded_fill_from_input(name);\n  printf(\"Hello %s\", name);\n}",
+  "asm": "tst lr, #4      // test bit 2 of the return code in lr\nite eq\nmrseq r0, msp   // bit 2 clear: the main stack was in use\nmrsne r0, psp   // bit 2 set: the process stack was in use\nb fault_handler_c   // pass that stack pointer to C",
+  "handler": "void fault_handler_c (unsigned long *hardfault_args){\n  __asm(\"BKPT #0\\n\");\n  while(1) { ; }\n}",
+  "ld_simple": "SECTIONS\n{\n  . = 0x000000;\n  Code : { *(.vectors) *(.text) }\n  . = 0x08000;\n  Data : { *(.data) *(.bss) }\n}",
+  "ld_memory": "MEMORY\n{\n  Flash (rx)  : ORIGIN = 0x000000, LENGTH = 0x10000\n  Ram   (rwx) : ORIGIN = 0x010000, LENGTH = 0x08000\n}\nSECTIONS\n{\n  Code : { *(.vectors) *(.text) } > Flash\n  Data : { *(.data) *(.bss) } > Ram\n}",
+  "ld_carve": "Ram     (rwx) : ORIGIN = 0x010000, LENGTH = 0x07F00\nDumpRAM (rwx) : ORIGIN = 0x?????, LENGTH = 0x100",
+  "ld_dump": "Coredump (NOLOAD) : { _coredumpBuffer = .; } > DumpRAM",
+  "c_dump": "extern unsigned long _coredumpBuffer;\nstruct sCoreDump *gCoreDump =\n    (struct sCoreDump *) &_coredumpBuffer;",
+  "struct": "#define COREDUMP_KEY 0x0BADC04E\nstruct sCoreDump {\n  uint32_t key;\n  uint32_t cause;\n  uint32_t r0, r1, r2, r3;\n  uint32_t returnAddress;\n  uint32_t stackPointer;\n  int32_t  lastBattReading;\n};"
+ },
+ "lines8": [
+  "int x = read_sensor();",
+  "int y = x * 2;",
+  "total += y;",
+  "count += 1;",
+  "int z = y + 4;",
+  "int spare = 0;",
+  "peak = z;",
+  "return total;"
+ ],
+ "footprints": [
+  1,
+  2,
+  5,
+  3,
+  7,
+  4,
+  8
+ ],
+ "deps": {
+  "2": [
+   1
+  ],
+  "3": [
+   2
+  ],
+  "5": [
+   2
+  ],
+  "7": [
+   5
+  ],
+  "8": [
+   3
+  ]
+ },
+ "laps": {
+  "plain": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "volatile": [
+   0,
+   0,
+   1,
+   1,
+   1
+  ]
+ },
+ "bisect": {
+  "n": 100,
+  "firstBad": 37,
+  "moves": [
+   {
+    "mid": 50,
+    "bad": true
+   },
+   {
+    "mid": 25,
+    "bad": false
+   },
+   {
+    "mid": 37,
+    "bad": true
+   },
+   {
+    "mid": 31,
+    "bad": false
+   },
+   {
+    "mid": 34,
+    "bad": false
+   },
+   {
+    "mid": 35,
+    "bad": false
+   },
+   {
+    "mid": 36,
+    "bad": false
+   }
+  ],
+  "lo": 36,
+  "hi": 37,
+  "tries": 7
+ },
+ "div0": {
+  "off": 0,
+  "on": "usage fault"
+ },
+ "faults": {
+  "div0": {
+   "field": "usage",
+   "bit": "DIVBYZERO",
+   "cfsr": "0x02000000"
+  },
+  "jump": {
+   "field": "usage",
+   "bit": "INVSTATE",
+   "cfsr": "0x00020000"
+  },
+  "unaligned": {
+   "field": "usage",
+   "bit": "UNALIGNED",
+   "cfsr": "0x01000000"
+  }
+ },
+ "cfsr": {
+  "memory": [
+   0,
+   8
+  ],
+  "bus": [
+   8,
+   8
+  ],
+  "usage": [
+   16,
+   16
+  ]
+ },
+ "hfsrForced": "0x40000000",
+ "jumps": [
+  {
+   "from": "address 0",
+   "holds": "starting stack pointer",
+   "bit0": 0
+  },
+  {
+   "from": "&instruction",
+   "holds": "0xE0000000",
+   "bit0": 0
+  }
+ ],
+ "vector0": "initial stack pointer",
+ "vector4": "reset handler",
+ "insn": "0xE0000000",
+ "endian": {
+  "bytes": [
+   "AA",
+   "BB",
+   "CC",
+   "DD",
+   "EE",
+   "FF"
+  ],
+  "offset": 1,
+  "taken": [
+   "BB",
+   "CC",
+   "DD",
+   "EE"
+  ],
+  "le": "0xEEDDCCBB",
+  "be": "0xBBCCDDEE",
+  "small": "0xDD",
+  "big": "0xAABBCCDD"
+ },
+ "lr": [
+  {
+   "code": "0xFFFFFFF9",
+   "nib": "1001",
+   "bit2": 0,
+   "stack": "main"
+  },
+  {
+   "code": "0xFFFFFFFD",
+   "nib": "1101",
+   "bit2": 1,
+   "stack": "process"
+  }
+ ],
+ "frame": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r12",
+  "lr",
+  "pc",
+  "xPSR"
+ ],
+ "frameBytes": 32,
+ "pcIndex": 6,
+ "name": {
+  "len": 16,
+  "typed": 20,
+  "ret": [
+   17,
+   18,
+   19,
+   20
+  ],
+  "tiles": "ABCDEFGHIJKLMNOP→→→→"
+ },
+ "task": {
+  "frame": 48,
+  "stack": 512,
+  "fit": 10,
+  "over": 528
+ },
+ "dumpStruct": {
+  "key": "0x0BADC04E",
+  "fields": [
+   "key",
+   "cause",
+   "r0",
+   "r1",
+   "r2",
+   "r3",
+   "returnAddress",
+   "stackPointer",
+   "lastBattReading"
+  ],
+  "size": 36,
+  "region": 256,
+  "odds": "4,294,967,296",
+  "offsets": [
+   0,
+   4,
+   8,
+   12,
+   16,
+   20,
+   24,
+   28,
+   32
+  ]
+ },
+ "mapfile": {
+  "addr": "0x00001A3C",
+  "fn": "motor_update()"
+ },
+ "redzone": {
+  "word": "DEADBEEF",
+  "alt": "0xA5A5A5A5",
+  "altBits": "1010 0101"
+ },
+ "hwm": {
+  "stack": 1024,
+  "untouched": 256,
+  "mark": 768,
+  "pct": 75,
+  "use": [
+   424,
+   408,
+   392,
+   384,
+   424,
+   424,
+   416,
+   384,
+   392,
+   328,
+   384,
+   464,
+   408,
+   496,
+   536,
+   552,
+   640,
+   640,
+   600,
+   648,
+   640,
+   632,
+   728,
+   672,
+   648,
+   672,
+   624,
+   704,
+   728,
+   768,
+   720,
+   720,
+   704,
+   664,
+   712,
+   752,
+   720,
+   632,
+   600,
+   552,
+   456,
+   488,
+   400,
+   384,
+   424,
+   496,
+   512,
+   552,
+   568,
+   512,
+   480,
+   400,
+   344,
+   400,
+   312,
+   272,
+   264,
+   192,
+   248,
+   216
+  ],
+  "peakAt": 29
+ },
+ "log": [
+  "uart.c:14: unused variable 'tmp'",
+  "adc.c:33: comparison of integers of different signedness",
+  "main.c:9: unused parameter 'argc'",
+  "led.c:21: 'blink_slow' defined but not used",
+  "hardfaults.c:51: 'ptr_uninitialized' is used uninitialized in this function",
+  "timer.c:62: implicit conversion loses integer precision",
+  "uart.c:88: unused parameter 'ctx'",
+  "hardfaults.c:78: function returns address of local variable",
+  "spi.c:40: suggest parentheses around '&&' within '||'",
+  "adc.c:71: unused variable 'sum'"
+ ],
+ "runtime": {
+  "chars": 16275,
+  "speech_s": 1205.6,
+  "total_s": 1246.2
+ }
+}
