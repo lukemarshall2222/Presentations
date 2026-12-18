@@ -1,0 +1,311 @@
+{
+ "id": "S0201",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "54184a52ea2601bc",
+ "duration": 22.32,
+ "cues": {
+  "read": 2.32,
+  "changes": 5.04,
+  "integer": 6.72,
+  "struct": 9.2,
+  "indirection": 14.24,
+  "replace": 20.72
+ },
+ "gaps": [],
+ "text": "Second idea. Many threads read some data, and now and then one changes it. A single integer can just be an atomic. A struct with many fields can't: there's no atomic type for it. So add indirection: an atomic pointer to the struct. You can't change the struct atomically, but you can replace all of it at once.",
+ "script": "Second idea. Many threads read some data, and now and then one changes it. A single integer can just be an atomic. A struct with many fields can't: there's no atomic type for it. So add indirection: an atomic pointer to the struct. You can't change the struct atomically, but you can replace all of it at once.",
+ "words": [
+  {
+   "w": "Second",
+   "s": 0,
+   "e": 0.4
+  },
+  {
+   "w": "idea.",
+   "s": 0.48,
+   "e": 0.96
+  },
+  {
+   "w": "Many",
+   "s": 1.6,
+   "e": 1.76
+  },
+  {
+   "w": "threads",
+   "s": 1.92,
+   "e": 2.24
+  },
+  {
+   "w": "read",
+   "s": 2.32,
+   "e": 2.56
+  },
+  {
+   "w": "some",
+   "s": 2.64,
+   "e": 2.72
+  },
+  {
+   "w": "data,",
+   "s": 2.88,
+   "e": 3.52
+  },
+  {
+   "w": "and",
+   "s": 3.68,
+   "e": 3.84
+  },
+  {
+   "w": "now",
+   "s": 4,
+   "e": 4.16
+  },
+  {
+   "w": "and",
+   "s": 4.24,
+   "e": 4.32
+  },
+  {
+   "w": "then",
+   "s": 4.48,
+   "e": 4.64
+  },
+  {
+   "w": "one",
+   "s": 4.8,
+   "e": 4.96
+  },
+  {
+   "w": "changes",
+   "s": 5.04,
+   "e": 5.44
+  },
+  {
+   "w": "it.",
+   "s": 5.52,
+   "e": 5.68
+  },
+  {
+   "w": "A",
+   "s": 6.16,
+   "e": 6.24
+  },
+  {
+   "w": "single",
+   "s": 6.32,
+   "e": 6.56
+  },
+  {
+   "w": "integer",
+   "s": 6.72,
+   "e": 7.2
+  },
+  {
+   "w": "can",
+   "s": 7.28,
+   "e": 7.44
+  },
+  {
+   "w": "just",
+   "s": 7.52,
+   "e": 7.68
+  },
+  {
+   "w": "be",
+   "s": 7.76,
+   "e": 7.84
+  },
+  {
+   "w": "an",
+   "s": 7.88,
+   "e": 7.92
+  },
+  {
+   "w": "atomic.",
+   "s": 8,
+   "e": 8.8
+  },
+  {
+   "w": "A",
+   "s": 9.04,
+   "e": 9.12
+  },
+  {
+   "w": "struct",
+   "s": 9.2,
+   "e": 9.6
+  },
+  {
+   "w": "with",
+   "s": 9.68,
+   "e": 9.76
+  },
+  {
+   "w": "many",
+   "s": 9.84,
+   "e": 10
+  },
+  {
+   "w": "fields",
+   "s": 10.16,
+   "e": 10.56
+  },
+  {
+   "w": "can't:",
+   "s": 10.64,
+   "e": 11.36
+  },
+  {
+   "w": "there's",
+   "s": 11.44,
+   "e": 11.56
+  },
+  {
+   "w": "no",
+   "s": 11.6,
+   "e": 11.68
+  },
+  {
+   "w": "atomic",
+   "s": 11.92,
+   "e": 12.16
+  },
+  {
+   "w": "type",
+   "s": 12.24,
+   "e": 12.48
+  },
+  {
+   "w": "for",
+   "s": 12.56,
+   "e": 12.72
+  },
+  {
+   "w": "it.",
+   "s": 12.8,
+   "e": 12.96
+  },
+  {
+   "w": "So",
+   "s": 13.44,
+   "e": 13.68
+  },
+  {
+   "w": "add",
+   "s": 13.92,
+   "e": 14.16
+  },
+  {
+   "w": "indirection:",
+   "s": 14.24,
+   "e": 15.36
+  },
+  {
+   "w": "an",
+   "s": 15.4,
+   "e": 15.44
+  },
+  {
+   "w": "atomic",
+   "s": 15.52,
+   "e": 15.92
+  },
+  {
+   "w": "pointer",
+   "s": 16.08,
+   "e": 16.48
+  },
+  {
+   "w": "to",
+   "s": 16.56,
+   "e": 16.64
+  },
+  {
+   "w": "the",
+   "s": 16.68,
+   "e": 16.72
+  },
+  {
+   "w": "struct.",
+   "s": 16.8,
+   "e": 17.28
+  },
+  {
+   "w": "You",
+   "s": 17.76,
+   "e": 17.84
+  },
+  {
+   "w": "can't",
+   "s": 17.92,
+   "e": 18.08
+  },
+  {
+   "w": "change",
+   "s": 18.16,
+   "e": 18.48
+  },
+  {
+   "w": "the",
+   "s": 18.52,
+   "e": 18.56
+  },
+  {
+   "w": "struct",
+   "s": 18.64,
+   "e": 18.96
+  },
+  {
+   "w": "atomically,",
+   "s": 19.12,
+   "e": 19.92
+  },
+  {
+   "w": "but",
+   "s": 20,
+   "e": 20.08
+  },
+  {
+   "w": "you",
+   "s": 20.16,
+   "e": 20.24
+  },
+  {
+   "w": "can",
+   "s": 20.36,
+   "e": 20.48
+  },
+  {
+   "w": "replace",
+   "s": 20.72,
+   "e": 20.96
+  },
+  {
+   "w": "all",
+   "s": 21.04,
+   "e": 21.2
+  },
+  {
+   "w": "of",
+   "s": 21.24,
+   "e": 21.28
+  },
+  {
+   "w": "it",
+   "s": 21.36,
+   "e": 21.44
+  },
+  {
+   "w": "at",
+   "s": 21.52,
+   "e": 21.6
+  },
+  {
+   "w": "once.",
+   "s": 21.68,
+   "e": 22.32
+  }
+ ]
+}

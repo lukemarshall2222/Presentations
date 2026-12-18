@@ -1,0 +1,530 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:04.270
+One thread keeps a clock: seconds in one atomic,
+
+2
+00:00:04.200 --> 00:00:05.630
+milliseconds in another.
+
+3
+00:00:06.120 --> 00:00:08.590
+Three threads read it as fast as they can.
+
+4
+00:00:08.920 --> 00:00:12.350
+Every load is atomic, so nothing is undefined.
+
+5
+00:00:12.680 --> 00:00:16.990
+Yet in every run, the clock went backwards about two thousand times.
+
+6
+00:00:17.320 --> 00:00:20.430
+Add one counter beside it, and it never does.
+
+7
+00:00:20.933 --> 00:00:23.643
+That counter is one of six ideas,
+
+8
+00:00:23.573 --> 00:00:25.323
+to take and build on.
+
+9
+00:00:27.733 --> 00:00:31.923
+First, the semaphore: a counter with two operations.
+
+10
+00:00:32.053 --> 00:00:34.763
+Signal adds one, up to some maximum.
+
+11
+00:00:35.093 --> 00:00:36.963
+Wait takes one away.
+
+12
+00:00:37.093 --> 00:00:41.323
+If the counter is already zero, wait blocks until a signal comes,
+
+13
+00:00:41.253 --> 00:00:43.883
+so the count never goes below zero.
+
+14
+00:00:43.853 --> 00:00:46.523
+Other synchronization tools can be built from it.
+
+15
+00:00:47.033 --> 00:00:50.223
+The simplest version: a mutex around the count,
+
+16
+00:00:50.153 --> 00:00:52.303
+and a condition variable to sleep on.
+
+17
+00:00:52.793 --> 00:00:55.103
+Wait sleeps while the count is zero,
+
+18
+00:00:55.073 --> 00:00:56.063
+then takes one.
+
+19
+00:00:56.473 --> 00:00:58.783
+Signal adds one, up to the maximum,
+
+20
+00:00:58.713 --> 00:01:00.063
+and wakes a waiter.
+
+21
+00:01:00.233 --> 00:01:04.223
+Eight threads, three permits: never more than three inside.
+
+22
+00:01:04.553 --> 00:01:06.623
+With the system's own wait and wake,
+
+23
+00:01:06.553 --> 00:01:09.903
+it fits in one atomic integer: four bytes,
+
+24
+00:01:09.833 --> 00:01:10.943
+not forty.
+
+25
+00:01:11.433 --> 00:01:14.703
+Give it a maximum of one, and start it at one.
+
+26
+00:01:15.113 --> 00:01:18.943
+Every thread waits before its work and signals after.
+
+27
+00:01:19.433 --> 00:01:20.463
+What have you built?
+
+28
+00:01:24.337 --> 00:01:27.607
+A mutex: one thread at a time.
+
+29
+00:01:27.537 --> 00:01:30.847
+Start it at zero instead, and it's a signal:
+
+30
+00:01:30.737 --> 00:01:33.887
+one thread waits until another says go.
+
+31
+00:01:33.777 --> 00:01:36.967
+That's one way to build parking and unparking.
+
+32
+00:01:37.467 --> 00:01:40.417
+So a mutex can be built from a semaphore,
+
+33
+00:01:40.347 --> 00:01:42.337
+and a semaphore from a mutex.
+
+34
+00:01:42.747 --> 00:01:44.777
+Just don't do both at once.
+
+35
+00:01:44.907 --> 00:01:48.417
+A mutex built on a semaphore that's built on a mutex pays
+
+36
+00:01:48.347 --> 00:01:50.097
+twice for the same thing.
+
+37
+00:01:52.500 --> 00:01:53.610
+Second idea.
+
+38
+00:01:54.100 --> 00:01:58.330
+Many threads read some data, and now and then one changes it.
+
+39
+00:01:58.660 --> 00:02:01.450
+A single integer can just be an atomic.
+
+40
+00:02:01.540 --> 00:02:05.610
+A struct with many fields can't: there's no atomic type for it.
+
+41
+00:02:05.940 --> 00:02:09.930
+So add indirection: an atomic pointer to the struct.
+
+42
+00:02:10.260 --> 00:02:13.930
+You can't change the struct atomically, but you can replace all of
+
+43
+00:02:13.860 --> 00:02:14.970
+it at once.
+
+44
+00:02:15.467 --> 00:02:19.457
+That's RCU: read, copy, update.
+
+45
+00:02:19.787 --> 00:02:20.817
+Read the pointer.
+
+46
+00:02:21.067 --> 00:02:24.657
+Copy the struct into a new allocation nobody else can see,
+
+47
+00:02:24.587 --> 00:02:25.697
+and change it there.
+
+48
+00:02:26.027 --> 00:02:30.577
+Then update the pointer with compare-and-exchange, which stores yours only if the
+
+49
+00:02:30.587 --> 00:02:32.097
+old one is still there.
+
+50
+00:02:32.187 --> 00:02:35.457
+If someone beat you to it, throw yours away and start again
+
+51
+00:02:35.387 --> 00:02:36.377
+from theirs.
+
+52
+00:02:36.507 --> 00:02:40.657
+Forty thousand changes from four threads: none lost.
+
+53
+00:02:41.167 --> 00:02:45.557
+The interesting step has no letter: freeing the old copy.
+
+54
+00:02:46.047 --> 00:02:49.557
+Threads that loaded the pointer before the swap may still be reading
+
+55
+00:02:49.487 --> 00:02:51.837
+it, so you wait until they're done.
+
+56
+00:02:51.967 --> 00:02:54.197
+Count references, as Arc does.
+
+57
+00:02:54.447 --> 00:02:55.797
+Never free it.
+
+58
+00:02:55.967 --> 00:02:57.397
+Collect garbage.
+
+59
+00:02:57.487 --> 00:03:00.197
+Have each thread announce the pointers it's using.
+
+60
+00:03:00.447 --> 00:03:03.637
+Or wait until every thread has passed a point where it can't
+
+61
+00:03:03.567 --> 00:03:06.437
+hold any: that can be extremely cheap.
+
+62
+00:03:08.833 --> 00:03:13.063
+Third: give each element an atomic pointer to the next,
+
+63
+00:03:12.993 --> 00:03:16.023
+and threads can change a list without copying it.
+
+64
+00:03:16.193 --> 00:03:19.303
+To add at the front, point the new element at the first
+
+65
+00:03:19.233 --> 00:03:22.823
+one, then swing the head to it with compare-and-exchange.
+
+66
+00:03:23.153 --> 00:03:26.743
+To remove one, swing the pointer before it past it.
+
+67
+00:03:27.233 --> 00:03:29.903
+With several writers, it gets hard.
+
+68
+00:03:30.033 --> 00:03:33.703
+Remove an element while another thread inserts a new one right after
+
+69
+00:03:33.633 --> 00:03:37.023
+it: both succeed, and the new one is lost.
+
+70
+00:03:37.153 --> 00:03:40.103
+Remove two neighbours at once, and one comes back.
+
+71
+00:03:40.593 --> 00:03:43.943
+The simple way out: writers share a mutex,
+
+72
+00:03:43.873 --> 00:03:46.103
+and reading stays lock-free.
+
+73
+00:03:45.993 --> 00:03:48.663
+And a removed element can still be in use,
+
+74
+00:03:48.593 --> 00:03:49.783
+just as before.
+
+75
+00:03:52.167 --> 00:03:53.077
+Fourth.
+
+76
+00:03:53.207 --> 00:03:56.877
+Usually the operating system tracks the threads blocked on a lock.
+
+77
+00:03:57.207 --> 00:04:00.637
+Instead, a mutex can keep its own queue:
+
+78
+00:04:00.567 --> 00:04:03.277
+one atomic pointer to a list of waiters,
+
+79
+00:04:03.247 --> 00:04:05.517
+each holding what's needed to wake its thread.
+
+80
+00:04:05.767 --> 00:04:08.557
+An aligned pointer ends in zero bits,
+
+81
+00:04:08.487 --> 00:04:10.717
+so two of them can hold the lock's state.
+
+82
+00:04:10.967 --> 00:04:14.317
+The entries can even live on the waiting threads' own stacks.
+
+83
+00:04:14.567 --> 00:04:18.557
+All it needs is parking: sleep and wake one thread.
+
+84
+00:04:20.467 --> 00:04:23.737
+Fifth: move that queue out of the mutex,
+
+85
+00:04:23.667 --> 00:04:26.457
+into one global table for every lock,
+
+86
+00:04:26.387 --> 00:04:29.097
+mapping an address to the threads waiting there:
+
+87
+00:04:29.027 --> 00:04:31.297
+a parking lot of parked threads.
+
+88
+00:04:31.427 --> 00:04:35.017
+Each mutex shrinks to one byte, or two spare bits of a
+
+89
+00:04:35.067 --> 00:04:38.297
+pointer, so every little thing can have a lock.
+
+90
+00:04:38.227 --> 00:04:40.617
+And since the table works for any atomic,
+
+91
+00:04:40.547 --> 00:04:43.817
+it gives you wait and wake where the system has none.
+
+92
+00:04:45.700 --> 00:04:49.130
+Sixth, back to the clock: the sequence lock.
+
+93
+00:04:49.540 --> 00:04:53.450
+Beside the data sits a counter, odd while the data is being
+
+94
+00:04:53.380 --> 00:04:55.570
+written, even when it's ready.
+
+95
+00:04:55.700 --> 00:04:58.250
+The writer bumps it to odd, writes,
+
+96
+00:04:58.180 --> 00:04:59.690
+and bumps it to even again.
+
+97
+00:05:00.020 --> 00:05:02.970
+A reader loads the counter, copies the data,
+
+98
+00:05:02.900 --> 00:05:04.330
+and loads the counter again.
+
+99
+00:05:04.660 --> 00:05:07.930
+The same even number twice: the copy is good.
+
+100
+00:05:08.180 --> 00:05:10.330
+Anything else: try again.
+
+101
+00:05:11.333 --> 00:05:13.563
+In Rust, for one writer.
+
+102
+00:05:13.733 --> 00:05:18.763
+Reading plain data while another thread writes it is undefined behaviour,
+
+103
+00:05:18.693 --> 00:05:20.443
+even if you throw the copy away.
+
+104
+00:05:20.933 --> 00:05:23.643
+So every field is its own atomic,
+
+105
+00:05:23.573 --> 00:05:25.083
+used relaxed.
+
+106
+00:05:25.253 --> 00:05:30.123
+The ordering is on the counter, where release publishes and acquire receives,
+
+107
+00:05:30.053 --> 00:05:33.723
+plus a release fence after the odd number and an acquire fence
+
+108
+00:05:33.653 --> 00:05:35.203
+before the second load.
+
+109
+00:05:35.333 --> 00:05:38.683
+Drop any one, and a torn copy can get through.
+
+110
+00:05:39.167 --> 00:05:42.157
+A reader loads the counter: seven.
+
+111
+00:05:42.287 --> 00:05:45.397
+It copies the clock, and loads the counter again:
+
+112
+00:05:45.327 --> 00:05:46.157
+seven.
+
+113
+00:05:46.287 --> 00:05:47.717
+Can it keep its copy?
+
+114
+00:05:51.601 --> 00:05:52.631
+No.
+
+115
+00:05:52.561 --> 00:05:56.591
+Seven is odd: a write was under way the whole time.
+
+116
+00:05:56.481 --> 00:06:00.471
+Only the same even number twice means the copy is whole.
+
+117
+00:06:00.967 --> 00:06:04.957
+Readers never block the writer: they never write anything,
+
+118
+00:06:04.887 --> 00:06:06.077
+not even the counter.
+
+119
+00:06:06.647 --> 00:06:09.837
+So the data can be shared with readers you don't trust,
+
+120
+00:06:09.767 --> 00:06:13.437
+even other processes, through memory they can only read.
+
+121
+00:06:13.847 --> 00:06:17.277
+That's how operating systems hand programs the time.
+
+122
+00:06:19.167 --> 00:06:24.517
+Six ideas: a counter that blocks, a pointer swapped whole,
+
+123
+00:06:24.407 --> 00:06:26.757
+a list that grows at the front,
+
+124
+00:06:26.647 --> 00:06:29.237
+a lock that queues its own waiters,
+
+125
+00:06:29.167 --> 00:06:33.237
+one table of parked threads, and a counter that's odd while you
+
+126
+00:06:33.167 --> 00:06:33.957
+write.
+
+127
+00:06:34.127 --> 00:06:37.637
+The same few pieces every time: atomics,
+
+128
+00:06:37.687 --> 00:06:41.477
+compare-and-exchange, orderings, and sleep and wake.
+
+129
+00:06:41.967 --> 00:06:43.037
+And the clock?
+
+130
+00:06:43.087 --> 00:06:46.517
+With the counter, it never ran backwards once.
+
+131
+00:06:46.687 --> 00:06:50.597
+Build these, measure them, and when you understand one,
+
+132
+00:06:50.527 --> 00:06:52.437
+explain it to someone else.
+

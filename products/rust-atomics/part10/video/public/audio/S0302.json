@@ -1,0 +1,323 @@
+{
+ "id": "S0302",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "17f2569e830507c8",
+ "duration": 22.4,
+ "cues": {
+  "writers": 0.92,
+  "remove": 2.8,
+  "both": 7.12,
+  "lost": 8.96,
+  "two": 10.32,
+  "back": 12.08,
+  "mutex": 15.76,
+  "use": 20.56
+ },
+ "gaps": [],
+ "text": "With several writers, it gets hard. Remove an element while another thread inserts a new one right after it: both succeed, and the new one is lost. Remove two neighbours at once, and one comes back. The simple way out: writers share a mutex, and reading stays lock-free. And a removed element can still be in use, just as before.",
+ "script": "With several writers, it gets hard. Remove an element while another thread inserts a new one right after it: both succeed, and the new one is lost. Remove two neighbours at once, and one comes back. The simple way out: writers share a mutex, and reading stays lock-free. And a removed element can still be in use, just as before.",
+ "words": [
+  {
+   "w": "With",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "several",
+   "s": 0.32,
+   "e": 0.64
+  },
+  {
+   "w": "writers,",
+   "s": 0.92,
+   "e": 1.36
+  },
+  {
+   "w": "it",
+   "s": 1.44,
+   "e": 1.52
+  },
+  {
+   "w": "gets",
+   "s": 1.6,
+   "e": 1.76
+  },
+  {
+   "w": "hard.",
+   "s": 1.84,
+   "e": 2.52
+  },
+  {
+   "w": "Remove",
+   "s": 2.8,
+   "e": 3.12
+  },
+  {
+   "w": "an",
+   "s": 3.16,
+   "e": 3.2
+  },
+  {
+   "w": "element",
+   "s": 3.28,
+   "e": 3.76
+  },
+  {
+   "w": "while",
+   "s": 3.84,
+   "e": 4
+  },
+  {
+   "w": "another",
+   "s": 4.2,
+   "e": 4.4
+  },
+  {
+   "w": "thread",
+   "s": 4.48,
+   "e": 4.72
+  },
+  {
+   "w": "inserts",
+   "s": 4.8,
+   "e": 5.2
+  },
+  {
+   "w": "a",
+   "s": 5.24,
+   "e": 5.28
+  },
+  {
+   "w": "new",
+   "s": 5.36,
+   "e": 5.52
+  },
+  {
+   "w": "one",
+   "s": 5.6,
+   "e": 5.76
+  },
+  {
+   "w": "right",
+   "s": 5.84,
+   "e": 6
+  },
+  {
+   "w": "after",
+   "s": 6.08,
+   "e": 6.32
+  },
+  {
+   "w": "it:",
+   "s": 6.4,
+   "e": 7.04
+  },
+  {
+   "w": "both",
+   "s": 7.12,
+   "e": 7.28
+  },
+  {
+   "w": "succeed,",
+   "s": 7.36,
+   "e": 8.16
+  },
+  {
+   "w": "and",
+   "s": 8.2,
+   "e": 8.24
+  },
+  {
+   "w": "the",
+   "s": 8.32,
+   "e": 8.36
+  },
+  {
+   "w": "new",
+   "s": 8.4,
+   "e": 8.56
+  },
+  {
+   "w": "one",
+   "s": 8.64,
+   "e": 8.72
+  },
+  {
+   "w": "is",
+   "s": 8.8,
+   "e": 8.88
+  },
+  {
+   "w": "lost.",
+   "s": 8.96,
+   "e": 9.64
+  },
+  {
+   "w": "Remove",
+   "s": 9.92,
+   "e": 10.24
+  },
+  {
+   "w": "two",
+   "s": 10.32,
+   "e": 10.48
+  },
+  {
+   "w": "neighbours",
+   "s": 10.56,
+   "e": 10.88
+  },
+  {
+   "w": "at",
+   "s": 10.92,
+   "e": 10.96
+  },
+  {
+   "w": "once,",
+   "s": 11.04,
+   "e": 11.6
+  },
+  {
+   "w": "and",
+   "s": 11.68,
+   "e": 11.76
+  },
+  {
+   "w": "one",
+   "s": 11.84,
+   "e": 12
+  },
+  {
+   "w": "comes",
+   "s": 12.08,
+   "e": 12.32
+  },
+  {
+   "w": "back.",
+   "s": 12.48,
+   "e": 12.72
+  },
+  {
+   "w": "The",
+   "s": 13.36,
+   "e": 13.44
+  },
+  {
+   "w": "simple",
+   "s": 13.52,
+   "e": 13.76
+  },
+  {
+   "w": "way",
+   "s": 13.84,
+   "e": 14
+  },
+  {
+   "w": "out:",
+   "s": 14.08,
+   "e": 14.8
+  },
+  {
+   "w": "writers",
+   "s": 14.88,
+   "e": 15.36
+  },
+  {
+   "w": "share",
+   "s": 15.48,
+   "e": 15.6
+  },
+  {
+   "w": "a",
+   "s": 15.68,
+   "e": 15.72
+  },
+  {
+   "w": "mutex,",
+   "s": 15.76,
+   "e": 16.56
+  },
+  {
+   "w": "and",
+   "s": 16.64,
+   "e": 16.72
+  },
+  {
+   "w": "reading",
+   "s": 16.8,
+   "e": 17.2
+  },
+  {
+   "w": "stays",
+   "s": 17.28,
+   "e": 17.6
+  },
+  {
+   "w": "lock-free.",
+   "s": 17.68,
+   "e": 18.72
+  },
+  {
+   "w": "And",
+   "s": 18.76,
+   "e": 18.8
+  },
+  {
+   "w": "a",
+   "s": 18.88,
+   "e": 18.92
+  },
+  {
+   "w": "removed",
+   "s": 18.96,
+   "e": 19.36
+  },
+  {
+   "w": "element",
+   "s": 19.44,
+   "e": 19.84
+  },
+  {
+   "w": "can",
+   "s": 19.92,
+   "e": 20.08
+  },
+  {
+   "w": "still",
+   "s": 20.16,
+   "e": 20.32
+  },
+  {
+   "w": "be",
+   "s": 20.4,
+   "e": 20.48
+  },
+  {
+   "w": "in",
+   "s": 20.56,
+   "e": 20.64
+  },
+  {
+   "w": "use,",
+   "s": 20.72,
+   "e": 21.28
+  },
+  {
+   "w": "just",
+   "s": 21.36,
+   "e": 21.44
+  },
+  {
+   "w": "as",
+   "s": 21.52,
+   "e": 21.6
+  },
+  {
+   "w": "before.",
+   "s": 21.68,
+   "e": 22.4
+  }
+ ]
+}

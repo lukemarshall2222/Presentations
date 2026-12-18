@@ -1,0 +1,373 @@
+{
+ "id": "S0602",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "b04259f2c8bc8b81",
+ "duration": 27.2,
+ "cues": {
+  "one": 1.12,
+  "undefined": 5.92,
+  "atomic": 11.28,
+  "counter": 14.88,
+  "release": 19.12,
+  "acquire": 21.52,
+  "drop": 24,
+  "torn": 25.36
+ },
+ "gaps": [],
+ "text": "In Rust, for one writer. Reading plain data while another thread writes it is undefined behaviour, even if you throw the copy away. So every field is its own atomic, used relaxed. The ordering is on the counter, where release publishes and acquire receives, plus a release fence after the odd number and an acquire fence before the second load. Drop any one, and a torn copy can get through.",
+ "script": "In Rust, for one writer. Reading plain data while another thread writes it is undefined behaviour, even if you throw the copy away. So every field is its own atomic, used relaxed. The ordering is on the counter, where release publishes and acquire receives, plus a release fence after the odd number and an acquire fence before the second load. Drop any one, and a torn copy can get through.",
+ "words": [
+  {
+   "w": "In",
+   "s": 0,
+   "e": 0.16
+  },
+  {
+   "w": "Rust,",
+   "s": 0.24,
+   "e": 0.88
+  },
+  {
+   "w": "for",
+   "s": 0.96,
+   "e": 1.04
+  },
+  {
+   "w": "one",
+   "s": 1.12,
+   "e": 1.28
+  },
+  {
+   "w": "writer.",
+   "s": 1.36,
+   "e": 2.08
+  },
+  {
+   "w": "Reading",
+   "s": 2.4,
+   "e": 2.72
+  },
+  {
+   "w": "plain",
+   "s": 2.8,
+   "e": 3.12
+  },
+  {
+   "w": "data",
+   "s": 3.2,
+   "e": 3.6
+  },
+  {
+   "w": "while",
+   "s": 3.68,
+   "e": 3.92
+  },
+  {
+   "w": "another",
+   "s": 4.08,
+   "e": 4.24
+  },
+  {
+   "w": "thread",
+   "s": 4.32,
+   "e": 4.56
+  },
+  {
+   "w": "writes",
+   "s": 4.64,
+   "e": 4.96
+  },
+  {
+   "w": "it",
+   "s": 5.04,
+   "e": 5.2
+  },
+  {
+   "w": "is",
+   "s": 5.36,
+   "e": 5.6
+  },
+  {
+   "w": "undefined",
+   "s": 5.92,
+   "e": 6.24
+  },
+  {
+   "w": "behaviour,",
+   "s": 6.36,
+   "e": 7.28
+  },
+  {
+   "w": "even",
+   "s": 7.36,
+   "e": 7.52
+  },
+  {
+   "w": "if",
+   "s": 7.6,
+   "e": 7.68
+  },
+  {
+   "w": "you",
+   "s": 7.76,
+   "e": 7.84
+  },
+  {
+   "w": "throw",
+   "s": 7.96,
+   "e": 8.08
+  },
+  {
+   "w": "the",
+   "s": 8.12,
+   "e": 8.16
+  },
+  {
+   "w": "copy",
+   "s": 8.24,
+   "e": 8.48
+  },
+  {
+   "w": "away.",
+   "s": 8.68,
+   "e": 8.96
+  },
+  {
+   "w": "So",
+   "s": 9.6,
+   "e": 9.76
+  },
+  {
+   "w": "every",
+   "s": 9.84,
+   "e": 10.08
+  },
+  {
+   "w": "field",
+   "s": 10.24,
+   "e": 10.56
+  },
+  {
+   "w": "is",
+   "s": 10.64,
+   "e": 10.72
+  },
+  {
+   "w": "its",
+   "s": 10.84,
+   "e": 10.96
+  },
+  {
+   "w": "own",
+   "s": 11.04,
+   "e": 11.2
+  },
+  {
+   "w": "atomic,",
+   "s": 11.28,
+   "e": 12.16
+  },
+  {
+   "w": "used",
+   "s": 12.24,
+   "e": 12.56
+  },
+  {
+   "w": "relaxed.",
+   "s": 12.64,
+   "e": 13.6
+  },
+  {
+   "w": "The",
+   "s": 13.92,
+   "e": 14
+  },
+  {
+   "w": "ordering",
+   "s": 14.08,
+   "e": 14.48
+  },
+  {
+   "w": "is",
+   "s": 14.52,
+   "e": 14.56
+  },
+  {
+   "w": "on",
+   "s": 14.64,
+   "e": 14.72
+  },
+  {
+   "w": "the",
+   "s": 14.76,
+   "e": 14.8
+  },
+  {
+   "w": "counter,",
+   "s": 14.88,
+   "e": 15.6
+  },
+  {
+   "w": "where",
+   "s": 15.68,
+   "e": 15.76
+  },
+  {
+   "w": "release",
+   "s": 15.84,
+   "e": 16.24
+  },
+  {
+   "w": "publishes",
+   "s": 16.4,
+   "e": 16.88
+  },
+  {
+   "w": "and",
+   "s": 16.96,
+   "e": 17.04
+  },
+  {
+   "w": "acquire",
+   "s": 17.16,
+   "e": 17.6
+  },
+  {
+   "w": "receives,",
+   "s": 17.68,
+   "e": 18.64
+  },
+  {
+   "w": "plus",
+   "s": 18.72,
+   "e": 18.96
+  },
+  {
+   "w": "a",
+   "s": 19.04,
+   "e": 19.08
+  },
+  {
+   "w": "release",
+   "s": 19.12,
+   "e": 19.52
+  },
+  {
+   "w": "fence",
+   "s": 19.56,
+   "e": 19.84
+  },
+  {
+   "w": "after",
+   "s": 19.92,
+   "e": 20.16
+  },
+  {
+   "w": "the",
+   "s": 20.2,
+   "e": 20.24
+  },
+  {
+   "w": "odd",
+   "s": 20.32,
+   "e": 20.48
+  },
+  {
+   "w": "number",
+   "s": 20.56,
+   "e": 20.88
+  },
+  {
+   "w": "and",
+   "s": 21.2,
+   "e": 21.36
+  },
+  {
+   "w": "an",
+   "s": 21.4,
+   "e": 21.44
+  },
+  {
+   "w": "acquire",
+   "s": 21.52,
+   "e": 21.92
+  },
+  {
+   "w": "fence",
+   "s": 21.96,
+   "e": 22.24
+  },
+  {
+   "w": "before",
+   "s": 22.32,
+   "e": 22.56
+  },
+  {
+   "w": "the",
+   "s": 22.6,
+   "e": 22.64
+  },
+  {
+   "w": "second",
+   "s": 22.72,
+   "e": 23.04
+  },
+  {
+   "w": "load.",
+   "s": 23.12,
+   "e": 23.72
+  },
+  {
+   "w": "Drop",
+   "s": 24,
+   "e": 24.24
+  },
+  {
+   "w": "any",
+   "s": 24.32,
+   "e": 24.56
+  },
+  {
+   "w": "one,",
+   "s": 24.64,
+   "e": 25.12
+  },
+  {
+   "w": "and",
+   "s": 25.16,
+   "e": 25.2
+  },
+  {
+   "w": "a",
+   "s": 25.28,
+   "e": 25.32
+  },
+  {
+   "w": "torn",
+   "s": 25.36,
+   "e": 25.68
+  },
+  {
+   "w": "copy",
+   "s": 25.76,
+   "e": 26.08
+  },
+  {
+   "w": "can",
+   "s": 26.16,
+   "e": 26.24
+  },
+  {
+   "w": "get",
+   "s": 26.32,
+   "e": 26.48
+  },
+  {
+   "w": "through.",
+   "s": 26.68,
+   "e": 27.2
+  }
+ ]
+}

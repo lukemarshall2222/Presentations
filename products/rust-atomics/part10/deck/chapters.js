@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"The semaphore","t":26.13},{"name":"Read, copy, update","t":110.9},{"name":"A lock-free linked list","t":187.23},{"name":"Queue-based locks","t":230.57},{"name":"Parking-lot locks","t":258.87},{"name":"The sequence lock","t":284.1},{"name":"Close","t":377.57}];

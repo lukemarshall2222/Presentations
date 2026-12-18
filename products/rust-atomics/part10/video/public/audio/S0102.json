@@ -1,0 +1,333 @@
+{
+ "id": "S0102",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "d8e1421bc5cab7d9",
+ "duration": 23.76,
+ "cues": {
+  "mutex": 1.84,
+  "wait": 5.76,
+  "takes": 8.24,
+  "signal": 9.44,
+  "wakes": 11.84,
+  "eight": 13.2,
+  "system": 17.76,
+  "four": 21.84
+ },
+ "gaps": [],
+ "text": "The simplest version: a mutex around the count, and a condition variable to sleep on. Wait sleeps while the count is zero, then takes one. Signal adds one, up to the maximum, and wakes a waiter. Eight threads, three permits: never more than three inside. With the system's own wait and wake, it fits in one atomic integer: four bytes, not forty.",
+ "script": "The simplest version: a mutex around the count, and a condition variable to sleep on. Wait sleeps while the count is zero, then takes one. Signal adds one, up to the maximum, and wakes a waiter. Eight threads, three permits: never more than three inside. With the system's own wait and wake, it fits in one atomic integer: four bytes, not forty.",
+ "words": [
+  {
+   "w": "The",
+   "s": 0,
+   "e": 0.16
+  },
+  {
+   "w": "simplest",
+   "s": 0.32,
+   "e": 0.56
+  },
+  {
+   "w": "version:",
+   "s": 0.64,
+   "e": 1.52
+  },
+  {
+   "w": "a",
+   "s": 1.56,
+   "e": 1.6
+  },
+  {
+   "w": "mutex",
+   "s": 1.84,
+   "e": 2.08
+  },
+  {
+   "w": "around",
+   "s": 2.2,
+   "e": 2.32
+  },
+  {
+   "w": "the",
+   "s": 2.4,
+   "e": 2.48
+  },
+  {
+   "w": "count,",
+   "s": 2.56,
+   "e": 3.04
+  },
+  {
+   "w": "and",
+   "s": 3.12,
+   "e": 3.2
+  },
+  {
+   "w": "a",
+   "s": 3.28,
+   "e": 3.32
+  },
+  {
+   "w": "condition",
+   "s": 3.36,
+   "e": 3.76
+  },
+  {
+   "w": "variable",
+   "s": 3.84,
+   "e": 4.32
+  },
+  {
+   "w": "to",
+   "s": 4.36,
+   "e": 4.4
+  },
+  {
+   "w": "sleep",
+   "s": 4.56,
+   "e": 4.8
+  },
+  {
+   "w": "on.",
+   "s": 4.88,
+   "e": 5.12
+  },
+  {
+   "w": "Wait",
+   "s": 5.76,
+   "e": 6
+  },
+  {
+   "w": "sleeps",
+   "s": 6.08,
+   "e": 6.48
+  },
+  {
+   "w": "while",
+   "s": 6.56,
+   "e": 6.64
+  },
+  {
+   "w": "the",
+   "s": 6.72,
+   "e": 6.76
+  },
+  {
+   "w": "count",
+   "s": 6.8,
+   "e": 7.04
+  },
+  {
+   "w": "is",
+   "s": 7.12,
+   "e": 7.2
+  },
+  {
+   "w": "zero,",
+   "s": 7.28,
+   "e": 7.92
+  },
+  {
+   "w": "then",
+   "s": 8.04,
+   "e": 8.16
+  },
+  {
+   "w": "takes",
+   "s": 8.24,
+   "e": 8.48
+  },
+  {
+   "w": "one.",
+   "s": 8.56,
+   "e": 8.88
+  },
+  {
+   "w": "Signal",
+   "s": 9.44,
+   "e": 9.76
+  },
+  {
+   "w": "adds",
+   "s": 9.84,
+   "e": 10.08
+  },
+  {
+   "w": "one,",
+   "s": 10.16,
+   "e": 10.56
+  },
+  {
+   "w": "up",
+   "s": 10.64,
+   "e": 10.72
+  },
+  {
+   "w": "to",
+   "s": 10.76,
+   "e": 10.8
+  },
+  {
+   "w": "the",
+   "s": 10.88,
+   "e": 10.92
+  },
+  {
+   "w": "maximum,",
+   "s": 10.96,
+   "e": 11.6
+  },
+  {
+   "w": "and",
+   "s": 11.68,
+   "e": 11.76
+  },
+  {
+   "w": "wakes",
+   "s": 11.84,
+   "e": 12.08
+  },
+  {
+   "w": "a",
+   "s": 12.12,
+   "e": 12.16
+  },
+  {
+   "w": "waiter.",
+   "s": 12.28,
+   "e": 12.88
+  },
+  {
+   "w": "Eight",
+   "s": 13.2,
+   "e": 13.36
+  },
+  {
+   "w": "threads,",
+   "s": 13.44,
+   "e": 14.16
+  },
+  {
+   "w": "three",
+   "s": 14.28,
+   "e": 14.4
+  },
+  {
+   "w": "permits:",
+   "s": 14.48,
+   "e": 15.36
+  },
+  {
+   "w": "never",
+   "s": 15.48,
+   "e": 15.6
+  },
+  {
+   "w": "more",
+   "s": 15.68,
+   "e": 15.84
+  },
+  {
+   "w": "than",
+   "s": 15.92,
+   "e": 16
+  },
+  {
+   "w": "three",
+   "s": 16.16,
+   "e": 16.4
+  },
+  {
+   "w": "inside.",
+   "s": 16.68,
+   "e": 17.04
+  },
+  {
+   "w": "With",
+   "s": 17.52,
+   "e": 17.6
+  },
+  {
+   "w": "the",
+   "s": 17.68,
+   "e": 17.72
+  },
+  {
+   "w": "system's",
+   "s": 17.76,
+   "e": 18.24
+  },
+  {
+   "w": "own",
+   "s": 18.36,
+   "e": 18.48
+  },
+  {
+   "w": "wait",
+   "s": 18.56,
+   "e": 18.8
+  },
+  {
+   "w": "and",
+   "s": 18.84,
+   "e": 18.88
+  },
+  {
+   "w": "wake,",
+   "s": 18.96,
+   "e": 19.44
+  },
+  {
+   "w": "it",
+   "s": 19.52,
+   "e": 19.6
+  },
+  {
+   "w": "fits",
+   "s": 19.72,
+   "e": 19.84
+  },
+  {
+   "w": "in",
+   "s": 19.96,
+   "e": 20.08
+  },
+  {
+   "w": "one",
+   "s": 20.2,
+   "e": 20.32
+  },
+  {
+   "w": "atomic",
+   "s": 20.4,
+   "e": 20.8
+  },
+  {
+   "w": "integer:",
+   "s": 20.88,
+   "e": 21.76
+  },
+  {
+   "w": "four",
+   "s": 21.84,
+   "e": 22
+  },
+  {
+   "w": "bytes,",
+   "s": 22.08,
+   "e": 22.72
+  },
+  {
+   "w": "not",
+   "s": 22.8,
+   "e": 22.96
+  },
+  {
+   "w": "forty.",
+   "s": 23.04,
+   "e": 23.76
+  }
+ ]
+}

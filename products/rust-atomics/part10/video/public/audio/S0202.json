@@ -1,0 +1,343 @@
+{
+ "id": "S0202",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "d1d52fc13823dc1b",
+ "duration": 25.04,
+ "cues": {
+  "rcu": 0.48,
+  "read": 4.32,
+  "copy": 5.6,
+  "change": 9.28,
+  "update": 10.96,
+  "beat": 17.2,
+  "again": 19.36,
+  "forty": 21.04
+ },
+ "gaps": [],
+ "text": "That's R, C, U: read, copy, update. Read the pointer. Copy the struct into a new allocation nobody else can see, and change it there. Then update the pointer with compare-and-exchange, which stores yours only if the old one is still there. If someone beat you to it, throw yours away and start again from theirs. Forty thousand changes from four threads: none lost.",
+ "script": "That's R, C, U: read, copy, update. Read the pointer. Copy the struct into a new allocation nobody else can see, and change it there. Then update the pointer with compare-and-exchange, which stores yours only if the old one is still there. If someone beat you to it, throw yours away and start again from theirs. Forty thousand changes from four threads: none lost.",
+ "words": [
+  {
+   "w": "That's",
+   "s": 0,
+   "e": 0.4
+  },
+  {
+   "w": "R,",
+   "s": 0.48,
+   "e": 0.8
+  },
+  {
+   "w": "C,",
+   "s": 0.88,
+   "e": 1.2
+  },
+  {
+   "w": "U:",
+   "s": 1.28,
+   "e": 2
+  },
+  {
+   "w": "read,",
+   "s": 2.08,
+   "e": 2.64
+  },
+  {
+   "w": "copy,",
+   "s": 2.84,
+   "e": 3.28
+  },
+  {
+   "w": "update.",
+   "s": 3.52,
+   "e": 3.84
+  },
+  {
+   "w": "Read",
+   "s": 4.32,
+   "e": 4.48
+  },
+  {
+   "w": "the",
+   "s": 4.56,
+   "e": 4.64
+  },
+  {
+   "w": "pointer.",
+   "s": 4.72,
+   "e": 5.2
+  },
+  {
+   "w": "Copy",
+   "s": 5.6,
+   "e": 5.84
+  },
+  {
+   "w": "the",
+   "s": 5.92,
+   "e": 6
+  },
+  {
+   "w": "struct",
+   "s": 6.08,
+   "e": 6.4
+  },
+  {
+   "w": "into",
+   "s": 6.48,
+   "e": 6.64
+  },
+  {
+   "w": "a",
+   "s": 6.72,
+   "e": 6.8
+  },
+  {
+   "w": "new",
+   "s": 6.88,
+   "e": 6.96
+  },
+  {
+   "w": "allocation",
+   "s": 7.04,
+   "e": 7.6
+  },
+  {
+   "w": "nobody",
+   "s": 7.68,
+   "e": 8
+  },
+  {
+   "w": "else",
+   "s": 8.08,
+   "e": 8.24
+  },
+  {
+   "w": "can",
+   "s": 8.32,
+   "e": 8.48
+  },
+  {
+   "w": "see,",
+   "s": 8.56,
+   "e": 9.04
+  },
+  {
+   "w": "and",
+   "s": 9.12,
+   "e": 9.2
+  },
+  {
+   "w": "change",
+   "s": 9.28,
+   "e": 9.52
+  },
+  {
+   "w": "it",
+   "s": 9.6,
+   "e": 9.68
+  },
+  {
+   "w": "there.",
+   "s": 9.76,
+   "e": 10.08
+  },
+  {
+   "w": "Then",
+   "s": 10.56,
+   "e": 10.8
+  },
+  {
+   "w": "update",
+   "s": 10.96,
+   "e": 11.28
+  },
+  {
+   "w": "the",
+   "s": 11.32,
+   "e": 11.36
+  },
+  {
+   "w": "pointer",
+   "s": 11.44,
+   "e": 11.76
+  },
+  {
+   "w": "with",
+   "s": 11.84,
+   "e": 11.92
+  },
+  {
+   "w": "compare-and-exchange,",
+   "s": 12,
+   "e": 13.44
+  },
+  {
+   "w": "which",
+   "s": 13.52,
+   "e": 13.6
+  },
+  {
+   "w": "stores",
+   "s": 13.68,
+   "e": 14
+  },
+  {
+   "w": "yours",
+   "s": 14.04,
+   "e": 14.32
+  },
+  {
+   "w": "only",
+   "s": 14.48,
+   "e": 14.72
+  },
+  {
+   "w": "if",
+   "s": 14.8,
+   "e": 14.88
+  },
+  {
+   "w": "the",
+   "s": 14.92,
+   "e": 14.96
+  },
+  {
+   "w": "old",
+   "s": 15.12,
+   "e": 15.28
+  },
+  {
+   "w": "one",
+   "s": 15.36,
+   "e": 15.44
+  },
+  {
+   "w": "is",
+   "s": 15.52,
+   "e": 15.6
+  },
+  {
+   "w": "still",
+   "s": 15.72,
+   "e": 15.84
+  },
+  {
+   "w": "there.",
+   "s": 15.92,
+   "e": 16.48
+  },
+  {
+   "w": "If",
+   "s": 16.72,
+   "e": 16.8
+  },
+  {
+   "w": "someone",
+   "s": 16.88,
+   "e": 17.12
+  },
+  {
+   "w": "beat",
+   "s": 17.2,
+   "e": 17.36
+  },
+  {
+   "w": "you",
+   "s": 17.44,
+   "e": 17.52
+  },
+  {
+   "w": "to",
+   "s": 17.6,
+   "e": 17.68
+  },
+  {
+   "w": "it,",
+   "s": 17.76,
+   "e": 18.16
+  },
+  {
+   "w": "throw",
+   "s": 18.24,
+   "e": 18.4
+  },
+  {
+   "w": "yours",
+   "s": 18.48,
+   "e": 18.64
+  },
+  {
+   "w": "away",
+   "s": 18.72,
+   "e": 19.04
+  },
+  {
+   "w": "and",
+   "s": 19.12,
+   "e": 19.2
+  },
+  {
+   "w": "start",
+   "s": 19.36,
+   "e": 19.6
+  },
+  {
+   "w": "again",
+   "s": 19.72,
+   "e": 19.84
+  },
+  {
+   "w": "from",
+   "s": 19.92,
+   "e": 20
+  },
+  {
+   "w": "theirs.",
+   "s": 20.08,
+   "e": 20.76
+  },
+  {
+   "w": "Forty",
+   "s": 21.04,
+   "e": 21.4
+  },
+  {
+   "w": "thousand",
+   "s": 21.52,
+   "e": 21.84
+  },
+  {
+   "w": "changes",
+   "s": 22,
+   "e": 22.4
+  },
+  {
+   "w": "from",
+   "s": 22.48,
+   "e": 22.64
+  },
+  {
+   "w": "four",
+   "s": 22.8,
+   "e": 22.96
+  },
+  {
+   "w": "threads:",
+   "s": 23.04,
+   "e": 24
+  },
+  {
+   "w": "none",
+   "s": 24.08,
+   "e": 24.32
+  },
+  {
+   "w": "lost.",
+   "s": 24.4,
+   "e": 25.04
+  }
+ ]
+}
