@@ -1,0 +1,408 @@
+{
+ "id": "S0804",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "5fcf51242a40ac02",
+ "duration": 29.12,
+ "cues": {
+  "cv": 0.4,
+  "wait": 3,
+  "takes": 8.88,
+  "step": 12.4,
+  "wake": 16.96,
+  "notempty": 22.16,
+  "one": 23.52,
+  "all": 26.72
+ },
+ "gaps": [],
+ "text": "A condition variable solves that. Threads wait on it, and others notify it. Nobody needs to know anyone's name. Its wait method takes your guard, unlocks the mutex and goes to sleep in a single step. So there's no gap for a notification to fall into. When you wake, the mutex is locked again and you get the guard back. Here the condition is \"not empty\". Notify one wakes one waiting thread. Notify all wakes every one.",
+ "script": "A condition variable solves that. Threads wait on it, and others notify it. Nobody needs to know anyone's name. Its wait method takes your guard, unlocks the mutex and goes to sleep in a single step. So there's no gap for a notification to fall into. When you wake, the mutex is locked again and you get the guard back. Here the condition is \"not empty\". Notify one wakes one waiting thread. Notify all wakes every one.",
+ "words": [
+  {
+   "w": "A",
+   "s": 0,
+   "e": 0.16
+  },
+  {
+   "w": "condition",
+   "s": 0.4,
+   "e": 0.64
+  },
+  {
+   "w": "variable",
+   "s": 0.72,
+   "e": 1.28
+  },
+  {
+   "w": "solves",
+   "s": 1.36,
+   "e": 1.68
+  },
+  {
+   "w": "that.",
+   "s": 1.76,
+   "e": 2.28
+  },
+  {
+   "w": "Threads",
+   "s": 2.56,
+   "e": 2.88
+  },
+  {
+   "w": "wait",
+   "s": 3,
+   "e": 3.12
+  },
+  {
+   "w": "on",
+   "s": 3.2,
+   "e": 3.28
+  },
+  {
+   "w": "it,",
+   "s": 3.36,
+   "e": 3.6
+  },
+  {
+   "w": "and",
+   "s": 3.68,
+   "e": 3.76
+  },
+  {
+   "w": "others",
+   "s": 3.84,
+   "e": 4.16
+  },
+  {
+   "w": "notify",
+   "s": 4.24,
+   "e": 4.72
+  },
+  {
+   "w": "it.",
+   "s": 4.8,
+   "e": 4.96
+  },
+  {
+   "w": "Nobody",
+   "s": 5.44,
+   "e": 5.76
+  },
+  {
+   "w": "needs",
+   "s": 5.84,
+   "e": 6
+  },
+  {
+   "w": "to",
+   "s": 6.08,
+   "e": 6.16
+  },
+  {
+   "w": "know",
+   "s": 6.24,
+   "e": 6.32
+  },
+  {
+   "w": "anyone's",
+   "s": 6.48,
+   "e": 6.96
+  },
+  {
+   "w": "name.",
+   "s": 7.12,
+   "e": 7.36
+  },
+  {
+   "w": "Its",
+   "s": 7.84,
+   "e": 8.08
+  },
+  {
+   "w": "wait",
+   "s": 8.16,
+   "e": 8.4
+  },
+  {
+   "w": "method",
+   "s": 8.48,
+   "e": 8.8
+  },
+  {
+   "w": "takes",
+   "s": 8.88,
+   "e": 9.12
+  },
+  {
+   "w": "your",
+   "s": 9.2,
+   "e": 9.28
+  },
+  {
+   "w": "guard,",
+   "s": 9.48,
+   "e": 9.92
+  },
+  {
+   "w": "unlocks",
+   "s": 10.04,
+   "e": 10.4
+  },
+  {
+   "w": "the",
+   "s": 10.44,
+   "e": 10.48
+  },
+  {
+   "w": "mutex",
+   "s": 10.56,
+   "e": 11.04
+  },
+  {
+   "w": "and",
+   "s": 11.2,
+   "e": 11.28
+  },
+  {
+   "w": "goes",
+   "s": 11.36,
+   "e": 11.52
+  },
+  {
+   "w": "to",
+   "s": 11.6,
+   "e": 11.68
+  },
+  {
+   "w": "sleep",
+   "s": 11.76,
+   "e": 12.08
+  },
+  {
+   "w": "in",
+   "s": 12.12,
+   "e": 12.16
+  },
+  {
+   "w": "a",
+   "s": 12.24,
+   "e": 12.32
+  },
+  {
+   "w": "single",
+   "s": 12.4,
+   "e": 12.64
+  },
+  {
+   "w": "step.",
+   "s": 12.72,
+   "e": 13.32
+  },
+  {
+   "w": "So",
+   "s": 13.52,
+   "e": 13.6
+  },
+  {
+   "w": "there's",
+   "s": 13.68,
+   "e": 13.84
+  },
+  {
+   "w": "no",
+   "s": 13.92,
+   "e": 14
+  },
+  {
+   "w": "gap",
+   "s": 14.08,
+   "e": 14.4
+  },
+  {
+   "w": "for",
+   "s": 14.44,
+   "e": 14.48
+  },
+  {
+   "w": "a",
+   "s": 14.56,
+   "e": 14.6
+  },
+  {
+   "w": "notification",
+   "s": 14.64,
+   "e": 15.28
+  },
+  {
+   "w": "to",
+   "s": 15.36,
+   "e": 15.44
+  },
+  {
+   "w": "fall",
+   "s": 15.52,
+   "e": 15.68
+  },
+  {
+   "w": "into.",
+   "s": 15.76,
+   "e": 16.16
+  },
+  {
+   "w": "When",
+   "s": 16.64,
+   "e": 16.72
+  },
+  {
+   "w": "you",
+   "s": 16.8,
+   "e": 16.88
+  },
+  {
+   "w": "wake,",
+   "s": 16.96,
+   "e": 17.52
+  },
+  {
+   "w": "the",
+   "s": 17.56,
+   "e": 17.6
+  },
+  {
+   "w": "mutex",
+   "s": 17.68,
+   "e": 18.08
+  },
+  {
+   "w": "is",
+   "s": 18.16,
+   "e": 18.24
+  },
+  {
+   "w": "locked",
+   "s": 18.32,
+   "e": 18.48
+  },
+  {
+   "w": "again",
+   "s": 18.56,
+   "e": 18.88
+  },
+  {
+   "w": "and",
+   "s": 19.04,
+   "e": 19.12
+  },
+  {
+   "w": "you",
+   "s": 19.16,
+   "e": 19.2
+  },
+  {
+   "w": "get",
+   "s": 19.28,
+   "e": 19.36
+  },
+  {
+   "w": "the",
+   "s": 19.44,
+   "e": 19.48
+  },
+  {
+   "w": "guard",
+   "s": 19.52,
+   "e": 19.76
+  },
+  {
+   "w": "back.",
+   "s": 19.84,
+   "e": 20.16
+  },
+  {
+   "w": "Here",
+   "s": 20.72,
+   "e": 20.96
+  },
+  {
+   "w": "the",
+   "s": 21.04,
+   "e": 21.08
+  },
+  {
+   "w": "condition",
+   "s": 21.12,
+   "e": 21.6
+  },
+  {
+   "w": "is",
+   "s": 21.68,
+   "e": 21.84
+  },
+  {
+   "w": "\"not",
+   "s": 22.16,
+   "e": 22.4
+  },
+  {
+   "w": "empty\".",
+   "s": 22.48,
+   "e": 22.96
+  },
+  {
+   "w": "Notify",
+   "s": 23.52,
+   "e": 24
+  },
+  {
+   "w": "one",
+   "s": 24.16,
+   "e": 24.48
+  },
+  {
+   "w": "wakes",
+   "s": 24.72,
+   "e": 24.96
+  },
+  {
+   "w": "one",
+   "s": 25.12,
+   "e": 25.36
+  },
+  {
+   "w": "waiting",
+   "s": 25.44,
+   "e": 25.76
+  },
+  {
+   "w": "thread.",
+   "s": 25.84,
+   "e": 26.24
+  },
+  {
+   "w": "Notify",
+   "s": 26.72,
+   "e": 27.12
+  },
+  {
+   "w": "all",
+   "s": 27.28,
+   "e": 27.6
+  },
+  {
+   "w": "wakes",
+   "s": 27.84,
+   "e": 28.16
+  },
+  {
+   "w": "every",
+   "s": 28.24,
+   "e": 28.48
+  },
+  {
+   "w": "one.",
+   "s": 28.56,
+   "e": 29.12
+  }
+ ]
+}

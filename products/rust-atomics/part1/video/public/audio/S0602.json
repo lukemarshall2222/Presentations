@@ -1,0 +1,402 @@
+{
+ "id": "S0602",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "99bb749fe2863583",
+ "duration": 25.44,
+ "cues": {
+  "every": 2.56,
+  "out": 8.08,
+  "phantom": 10.8,
+  "no": 14,
+  "in": 15.72,
+  "impl": 19.36,
+  "promise": 23.12
+ },
+ "gaps": [],
+ "text": "You rarely write these yourself. If every field of your struct is Send, so is the struct, and the same goes for Sync. To opt out, add a field that isn't. Phantom data acts like a field of some type but takes no space at all. To opt in, for example around a raw pointer, you write an unsafe impl. The compiler can't check that one. It's a promise, and it takes your word for it.",
+ "script": "You rarely write these yourself. If every field of your struct is Send, so is the struct, and the same goes for Sync. To opt out, add a field that isn't. Phantom data acts like a field of some type but takes no space at all. To opt in, for example around a raw pointer, you write an unsafe impl. The compiler can't check that one. It's a promise, and it takes your word for it.",
+ "words": [
+  {
+   "w": "You",
+   "s": 0,
+   "e": 0.16
+  },
+  {
+   "w": "rarely",
+   "s": 0.24,
+   "e": 0.56
+  },
+  {
+   "w": "write",
+   "s": 0.72,
+   "e": 0.88
+  },
+  {
+   "w": "these",
+   "s": 1,
+   "e": 1.12
+  },
+  {
+   "w": "yourself.",
+   "s": 1.24,
+   "e": 2.08
+  },
+  {
+   "w": "If",
+   "s": 2.32,
+   "e": 2.48
+  },
+  {
+   "w": "every",
+   "s": 2.56,
+   "e": 2.72
+  },
+  {
+   "w": "field",
+   "s": 2.88,
+   "e": 3.12
+  },
+  {
+   "w": "of",
+   "s": 3.16,
+   "e": 3.2
+  },
+  {
+   "w": "your",
+   "s": 3.28,
+   "e": 3.36
+  },
+  {
+   "w": "struct",
+   "s": 3.44,
+   "e": 3.76
+  },
+  {
+   "w": "is",
+   "s": 3.88,
+   "e": 4
+  },
+  {
+   "w": "Send,",
+   "s": 4.2,
+   "e": 4.72
+  },
+  {
+   "w": "so",
+   "s": 4.8,
+   "e": 4.96
+  },
+  {
+   "w": "is",
+   "s": 5.04,
+   "e": 5.12
+  },
+  {
+   "w": "the",
+   "s": 5.2,
+   "e": 5.24
+  },
+  {
+   "w": "struct,",
+   "s": 5.28,
+   "e": 6.08
+  },
+  {
+   "w": "and",
+   "s": 6.12,
+   "e": 6.16
+  },
+  {
+   "w": "the",
+   "s": 6.24,
+   "e": 6.28
+  },
+  {
+   "w": "same",
+   "s": 6.32,
+   "e": 6.56
+  },
+  {
+   "w": "goes",
+   "s": 6.64,
+   "e": 6.8
+  },
+  {
+   "w": "for",
+   "s": 6.88,
+   "e": 6.96
+  },
+  {
+   "w": "Sync.",
+   "s": 7.04,
+   "e": 7.44
+  },
+  {
+   "w": "To",
+   "s": 7.92,
+   "e": 8
+  },
+  {
+   "w": "opt",
+   "s": 8.08,
+   "e": 8.32
+  },
+  {
+   "w": "out,",
+   "s": 8.4,
+   "e": 8.88
+  },
+  {
+   "w": "add",
+   "s": 8.96,
+   "e": 9.12
+  },
+  {
+   "w": "a",
+   "s": 9.16,
+   "e": 9.2
+  },
+  {
+   "w": "field",
+   "s": 9.28,
+   "e": 9.6
+  },
+  {
+   "w": "that",
+   "s": 9.68,
+   "e": 9.76
+  },
+  {
+   "w": "isn't.",
+   "s": 9.88,
+   "e": 10.24
+  },
+  {
+   "w": "Phantom",
+   "s": 10.8,
+   "e": 11.12
+  },
+  {
+   "w": "data",
+   "s": 11.2,
+   "e": 11.6
+  },
+  {
+   "w": "acts",
+   "s": 11.68,
+   "e": 11.92
+  },
+  {
+   "w": "like",
+   "s": 12,
+   "e": 12.08
+  },
+  {
+   "w": "a",
+   "s": 12.16,
+   "e": 12.24
+  },
+  {
+   "w": "field",
+   "s": 12.32,
+   "e": 12.56
+  },
+  {
+   "w": "of",
+   "s": 12.6,
+   "e": 12.64
+  },
+  {
+   "w": "some",
+   "s": 12.72,
+   "e": 12.88
+  },
+  {
+   "w": "type",
+   "s": 12.96,
+   "e": 13.28
+  },
+  {
+   "w": "but",
+   "s": 13.44,
+   "e": 13.6
+  },
+  {
+   "w": "takes",
+   "s": 13.76,
+   "e": 13.92
+  },
+  {
+   "w": "no",
+   "s": 14,
+   "e": 14.08
+  },
+  {
+   "w": "space",
+   "s": 14.16,
+   "e": 14.48
+  },
+  {
+   "w": "at",
+   "s": 14.56,
+   "e": 14.64
+  },
+  {
+   "w": "all.",
+   "s": 14.76,
+   "e": 14.96
+  },
+  {
+   "w": "To",
+   "s": 15.44,
+   "e": 15.6
+  },
+  {
+   "w": "opt",
+   "s": 15.72,
+   "e": 15.84
+  },
+  {
+   "w": "in,",
+   "s": 15.92,
+   "e": 16.4
+  },
+  {
+   "w": "for",
+   "s": 16.48,
+   "e": 16.56
+  },
+  {
+   "w": "example",
+   "s": 16.8,
+   "e": 17.04
+  },
+  {
+   "w": "around",
+   "s": 17.12,
+   "e": 17.44
+  },
+  {
+   "w": "a",
+   "s": 17.48,
+   "e": 17.52
+  },
+  {
+   "w": "raw",
+   "s": 17.6,
+   "e": 17.84
+  },
+  {
+   "w": "pointer,",
+   "s": 17.92,
+   "e": 18.72
+  },
+  {
+   "w": "you",
+   "s": 18.8,
+   "e": 18.88
+  },
+  {
+   "w": "write",
+   "s": 19,
+   "e": 19.12
+  },
+  {
+   "w": "an",
+   "s": 19.2,
+   "e": 19.28
+  },
+  {
+   "w": "unsafe",
+   "s": 19.36,
+   "e": 19.92
+  },
+  {
+   "w": "impl.",
+   "s": 20,
+   "e": 20.4
+  },
+  {
+   "w": "The",
+   "s": 20.88,
+   "e": 20.92
+  },
+  {
+   "w": "compiler",
+   "s": 20.96,
+   "e": 21.44
+  },
+  {
+   "w": "can't",
+   "s": 21.52,
+   "e": 21.68
+  },
+  {
+   "w": "check",
+   "s": 21.76,
+   "e": 21.92
+  },
+  {
+   "w": "that",
+   "s": 22,
+   "e": 22.16
+  },
+  {
+   "w": "one.",
+   "s": 22.24,
+   "e": 22.48
+  },
+  {
+   "w": "It's",
+   "s": 22.8,
+   "e": 22.92
+  },
+  {
+   "w": "a",
+   "s": 22.96,
+   "e": 23.04
+  },
+  {
+   "w": "promise,",
+   "s": 23.12,
+   "e": 23.76
+  },
+  {
+   "w": "and",
+   "s": 23.8,
+   "e": 23.84
+  },
+  {
+   "w": "it",
+   "s": 23.92,
+   "e": 24
+  },
+  {
+   "w": "takes",
+   "s": 24.12,
+   "e": 24.24
+  },
+  {
+   "w": "your",
+   "s": 24.32,
+   "e": 24.48
+  },
+  {
+   "w": "word",
+   "s": 24.56,
+   "e": 24.8
+  },
+  {
+   "w": "for",
+   "s": 24.88,
+   "e": 24.96
+  },
+  {
+   "w": "it.",
+   "s": 25.04,
+   "e": 25.44
+  }
+ ]
+}

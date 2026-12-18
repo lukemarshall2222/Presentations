@@ -1,0 +1,502 @@
+{
+ "id": "S0203",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "3e580b18f9134d7b",
+ "duration": 34.56,
+ "cues": {
+  "earlier": 0.24,
+  "guard": 3.44,
+  "will": 9.2,
+  "leak": 10.88,
+  "keeps": 15.44,
+  "rule": 22.2,
+  "back": 30.96
+ },
+ "gaps": [],
+ "text": "An earlier design worked differently. It returned a guard, and the guard joined the thread when it was dropped. But nothing in Rust promises that a value will be dropped. You can leak one, in perfectly safe code. Leak that guard, and the thread keeps using data that's gone. So the design was removed, just before Rust one point zero. The rule that came out of it: leaking may waste memory, but a safe interface must never depend on a value being dropped. Scoped threads came back in Rust one sixty-three, with a design that doesn't.",
+ "script": "An earlier design worked differently. It returned a guard, and the guard joined the thread when it was dropped. But nothing in Rust promises that a value will be dropped. You can leak one, in perfectly safe code. Leak that guard, and the thread keeps using data that's gone. So the design was removed, just before Rust one point zero. The rule that came out of it: leaking may waste memory, but a safe interface must never depend on a value being dropped. Scoped threads came back in Rust one sixty-three, with a design that doesn't.",
+ "words": [
+  {
+   "w": "An",
+   "s": 0,
+   "e": 0.16
+  },
+  {
+   "w": "earlier",
+   "s": 0.24,
+   "e": 0.56
+  },
+  {
+   "w": "design",
+   "s": 0.64,
+   "e": 1.12
+  },
+  {
+   "w": "worked",
+   "s": 1.28,
+   "e": 1.44
+  },
+  {
+   "w": "differently.",
+   "s": 1.52,
+   "e": 2.32
+  },
+  {
+   "w": "It",
+   "s": 2.56,
+   "e": 2.64
+  },
+  {
+   "w": "returned",
+   "s": 2.72,
+   "e": 3.04
+  },
+  {
+   "w": "a",
+   "s": 3.12,
+   "e": 3.2
+  },
+  {
+   "w": "guard,",
+   "s": 3.44,
+   "e": 3.92
+  },
+  {
+   "w": "and",
+   "s": 3.96,
+   "e": 4
+  },
+  {
+   "w": "the",
+   "s": 4.08,
+   "e": 4.12
+  },
+  {
+   "w": "guard",
+   "s": 4.16,
+   "e": 4.56
+  },
+  {
+   "w": "joined",
+   "s": 4.72,
+   "e": 4.88
+  },
+  {
+   "w": "the",
+   "s": 4.96,
+   "e": 5.04
+  },
+  {
+   "w": "thread",
+   "s": 5.2,
+   "e": 5.36
+  },
+  {
+   "w": "when",
+   "s": 5.44,
+   "e": 5.52
+  },
+  {
+   "w": "it",
+   "s": 5.56,
+   "e": 5.6
+  },
+  {
+   "w": "was",
+   "s": 5.68,
+   "e": 5.84
+  },
+  {
+   "w": "dropped.",
+   "s": 5.92,
+   "e": 6.72
+  },
+  {
+   "w": "But",
+   "s": 6.8,
+   "e": 6.88
+  },
+  {
+   "w": "nothing",
+   "s": 6.96,
+   "e": 7.28
+  },
+  {
+   "w": "in",
+   "s": 7.32,
+   "e": 7.36
+  },
+  {
+   "w": "Rust",
+   "s": 7.52,
+   "e": 7.84
+  },
+  {
+   "w": "promises",
+   "s": 7.92,
+   "e": 8.48
+  },
+  {
+   "w": "that",
+   "s": 8.52,
+   "e": 8.56
+  },
+  {
+   "w": "a",
+   "s": 8.64,
+   "e": 8.68
+  },
+  {
+   "w": "value",
+   "s": 8.72,
+   "e": 9.12
+  },
+  {
+   "w": "will",
+   "s": 9.2,
+   "e": 9.44
+  },
+  {
+   "w": "be",
+   "s": 9.52,
+   "e": 9.6
+  },
+  {
+   "w": "dropped.",
+   "s": 9.68,
+   "e": 10.48
+  },
+  {
+   "w": "You",
+   "s": 10.56,
+   "e": 10.64
+  },
+  {
+   "w": "can",
+   "s": 10.72,
+   "e": 10.8
+  },
+  {
+   "w": "leak",
+   "s": 10.88,
+   "e": 11.12
+  },
+  {
+   "w": "one,",
+   "s": 11.2,
+   "e": 11.68
+  },
+  {
+   "w": "in",
+   "s": 11.76,
+   "e": 11.84
+  },
+  {
+   "w": "perfectly",
+   "s": 12.04,
+   "e": 12.32
+  },
+  {
+   "w": "safe",
+   "s": 12.4,
+   "e": 12.64
+  },
+  {
+   "w": "code.",
+   "s": 12.72,
+   "e": 13.52
+  },
+  {
+   "w": "Leak",
+   "s": 13.6,
+   "e": 13.84
+  },
+  {
+   "w": "that",
+   "s": 13.96,
+   "e": 14.08
+  },
+  {
+   "w": "guard,",
+   "s": 14.16,
+   "e": 14.8
+  },
+  {
+   "w": "and",
+   "s": 14.84,
+   "e": 14.88
+  },
+  {
+   "w": "the",
+   "s": 14.96,
+   "e": 15
+  },
+  {
+   "w": "thread",
+   "s": 15.04,
+   "e": 15.36
+  },
+  {
+   "w": "keeps",
+   "s": 15.44,
+   "e": 15.68
+  },
+  {
+   "w": "using",
+   "s": 15.76,
+   "e": 16.08
+  },
+  {
+   "w": "data",
+   "s": 16.24,
+   "e": 16.4
+  },
+  {
+   "w": "that's",
+   "s": 16.48,
+   "e": 16.64
+  },
+  {
+   "w": "gone.",
+   "s": 16.72,
+   "e": 17.6
+  },
+  {
+   "w": "So",
+   "s": 17.72,
+   "e": 17.84
+  },
+  {
+   "w": "the",
+   "s": 17.92,
+   "e": 18
+  },
+  {
+   "w": "design",
+   "s": 18.2,
+   "e": 18.4
+  },
+  {
+   "w": "was",
+   "s": 18.48,
+   "e": 18.56
+  },
+  {
+   "w": "removed,",
+   "s": 18.64,
+   "e": 19.44
+  },
+  {
+   "w": "just",
+   "s": 19.52,
+   "e": 19.68
+  },
+  {
+   "w": "before",
+   "s": 19.76,
+   "e": 20.08
+  },
+  {
+   "w": "Rust",
+   "s": 20.16,
+   "e": 20.48
+  },
+  {
+   "w": "one",
+   "s": 20.56,
+   "e": 20.64
+  },
+  {
+   "w": "point",
+   "s": 20.8,
+   "e": 20.96
+  },
+  {
+   "w": "zero.",
+   "s": 21.04,
+   "e": 21.92
+  },
+  {
+   "w": "The",
+   "s": 22,
+   "e": 22.08
+  },
+  {
+   "w": "rule",
+   "s": 22.2,
+   "e": 22.32
+  },
+  {
+   "w": "that",
+   "s": 22.4,
+   "e": 22.48
+  },
+  {
+   "w": "came",
+   "s": 22.56,
+   "e": 22.72
+  },
+  {
+   "w": "out",
+   "s": 22.8,
+   "e": 22.88
+  },
+  {
+   "w": "of",
+   "s": 22.92,
+   "e": 22.96
+  },
+  {
+   "w": "it:",
+   "s": 23.04,
+   "e": 23.6
+  },
+  {
+   "w": "leaking",
+   "s": 23.68,
+   "e": 24.16
+  },
+  {
+   "w": "may",
+   "s": 24.28,
+   "e": 24.4
+  },
+  {
+   "w": "waste",
+   "s": 24.44,
+   "e": 24.72
+  },
+  {
+   "w": "memory,",
+   "s": 24.8,
+   "e": 25.52
+  },
+  {
+   "w": "but",
+   "s": 25.56,
+   "e": 25.6
+  },
+  {
+   "w": "a",
+   "s": 25.68,
+   "e": 25.76
+  },
+  {
+   "w": "safe",
+   "s": 25.84,
+   "e": 26.08
+  },
+  {
+   "w": "interface",
+   "s": 26.36,
+   "e": 26.64
+  },
+  {
+   "w": "must",
+   "s": 26.72,
+   "e": 26.96
+  },
+  {
+   "w": "never",
+   "s": 27.04,
+   "e": 27.28
+  },
+  {
+   "w": "depend",
+   "s": 27.52,
+   "e": 27.76
+  },
+  {
+   "w": "on",
+   "s": 27.8,
+   "e": 27.84
+  },
+  {
+   "w": "a",
+   "s": 27.92,
+   "e": 28
+  },
+  {
+   "w": "value",
+   "s": 28.2,
+   "e": 28.4
+  },
+  {
+   "w": "being",
+   "s": 28.52,
+   "e": 28.64
+  },
+  {
+   "w": "dropped.",
+   "s": 28.72,
+   "e": 29.76
+  },
+  {
+   "w": "Scoped",
+   "s": 29.84,
+   "e": 30.16
+  },
+  {
+   "w": "threads",
+   "s": 30.24,
+   "e": 30.64
+  },
+  {
+   "w": "came",
+   "s": 30.76,
+   "e": 30.88
+  },
+  {
+   "w": "back",
+   "s": 30.96,
+   "e": 31.12
+  },
+  {
+   "w": "in",
+   "s": 31.2,
+   "e": 31.28
+  },
+  {
+   "w": "Rust",
+   "s": 31.36,
+   "e": 31.6
+  },
+  {
+   "w": "one",
+   "s": 31.68,
+   "e": 31.92
+  },
+  {
+   "w": "sixty-three,",
+   "s": 32.04,
+   "e": 32.88
+  },
+  {
+   "w": "with",
+   "s": 32.96,
+   "e": 33.04
+  },
+  {
+   "w": "a",
+   "s": 33.08,
+   "e": 33.12
+  },
+  {
+   "w": "design",
+   "s": 33.36,
+   "e": 33.6
+  },
+  {
+   "w": "that",
+   "s": 33.68,
+   "e": 33.84
+  },
+  {
+   "w": "doesn't.",
+   "s": 33.92,
+   "e": 34.56
+  }
+ ]
+}

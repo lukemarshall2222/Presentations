@@ -1,0 +1,357 @@
+{
+ "id": "S0703",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "d524c6686eff3b61",
+ "duration": 29.151,
+ "cues": {
+  "sleeps": 1.2,
+  "ten": 4.72,
+  "tensec": 11.711,
+  "after": 16.751,
+  "drop": 18.431,
+  "onesec": 20.751,
+  "longer": 24.511
+ },
+ "gaps": [
+  {
+   "at": 7.314,
+   "d": 3.997
+  }
+ ],
+ "text": "Now each thread sleeps for one second before its guard is dropped. Ten threads. How long does it take? About ten seconds. Every thread sleeps while holding the lock, so they sleep one after another. Drop the guard first, and it takes about one second, because they all sleep together. Hold a lock longer than you need, and you've turned parallel code back into serial code.",
+ "script": "Now each thread sleeps for one second before its guard is dropped. Ten threads. How long does it take? About ten seconds. Every thread sleeps while holding the lock, so they sleep one after another. Drop the guard first, and it takes about one second, because they all sleep together. Hold a lock longer than you need, and you've turned parallel code back into serial code.",
+ "words": [
+  {
+   "w": "Now",
+   "s": 0,
+   "e": 0.32
+  },
+  {
+   "w": "each",
+   "s": 0.48,
+   "e": 0.72
+  },
+  {
+   "w": "thread",
+   "s": 0.8,
+   "e": 1.12
+  },
+  {
+   "w": "sleeps",
+   "s": 1.2,
+   "e": 1.52
+  },
+  {
+   "w": "for",
+   "s": 1.6,
+   "e": 1.76
+  },
+  {
+   "w": "one",
+   "s": 1.84,
+   "e": 2
+  },
+  {
+   "w": "second",
+   "s": 2.16,
+   "e": 2.64
+  },
+  {
+   "w": "before",
+   "s": 2.8,
+   "e": 3.04
+  },
+  {
+   "w": "its",
+   "s": 3.12,
+   "e": 3.2
+  },
+  {
+   "w": "guard",
+   "s": 3.28,
+   "e": 3.52
+  },
+  {
+   "w": "is",
+   "s": 3.6,
+   "e": 3.68
+  },
+  {
+   "w": "dropped.",
+   "s": 3.76,
+   "e": 4.44
+  },
+  {
+   "w": "Ten",
+   "s": 4.72,
+   "e": 4.96
+  },
+  {
+   "w": "threads.",
+   "s": 5.04,
+   "e": 5.76
+  },
+  {
+   "w": "How",
+   "s": 6,
+   "e": 6.16
+  },
+  {
+   "w": "long",
+   "s": 6.24,
+   "e": 6.32
+  },
+  {
+   "w": "does",
+   "s": 6.4,
+   "e": 6.48
+  },
+  {
+   "w": "it",
+   "s": 6.56,
+   "e": 6.64
+  },
+  {
+   "w": "take?",
+   "s": 6.72,
+   "e": 7.28
+  },
+  {
+   "w": "About",
+   "s": 11.311,
+   "e": 11.631
+  },
+  {
+   "w": "ten",
+   "s": 11.711,
+   "e": 11.951
+  },
+  {
+   "w": "seconds.",
+   "s": 12.031,
+   "e": 13.151
+  },
+  {
+   "w": "Every",
+   "s": 13.231,
+   "e": 13.471
+  },
+  {
+   "w": "thread",
+   "s": 13.551,
+   "e": 13.871
+  },
+  {
+   "w": "sleeps",
+   "s": 13.951,
+   "e": 14.351
+  },
+  {
+   "w": "while",
+   "s": 14.431,
+   "e": 14.591
+  },
+  {
+   "w": "holding",
+   "s": 14.671,
+   "e": 14.991
+  },
+  {
+   "w": "the",
+   "s": 15.071,
+   "e": 15.151
+  },
+  {
+   "w": "lock,",
+   "s": 15.311,
+   "e": 15.871
+  },
+  {
+   "w": "so",
+   "s": 15.951,
+   "e": 16.031
+  },
+  {
+   "w": "they",
+   "s": 16.111,
+   "e": 16.271
+  },
+  {
+   "w": "sleep",
+   "s": 16.471,
+   "e": 16.671
+  },
+  {
+   "w": "one",
+   "s": 16.751,
+   "e": 16.911
+  },
+  {
+   "w": "after",
+   "s": 16.991,
+   "e": 17.231
+  },
+  {
+   "w": "another.",
+   "s": 17.791,
+   "e": 18.391
+  },
+  {
+   "w": "Drop",
+   "s": 18.431,
+   "e": 18.591
+  },
+  {
+   "w": "the",
+   "s": 18.671,
+   "e": 18.751
+  },
+  {
+   "w": "guard",
+   "s": 18.911,
+   "e": 19.071
+  },
+  {
+   "w": "first,",
+   "s": 19.151,
+   "e": 19.818
+  },
+  {
+   "w": "and",
+   "s": 19.844,
+   "e": 19.871
+  },
+  {
+   "w": "it",
+   "s": 19.951,
+   "e": 20.031
+  },
+  {
+   "w": "takes",
+   "s": 20.151,
+   "e": 20.271
+  },
+  {
+   "w": "about",
+   "s": 20.351,
+   "e": 20.671
+  },
+  {
+   "w": "one",
+   "s": 20.751,
+   "e": 20.991
+  },
+  {
+   "w": "second,",
+   "s": 21.311,
+   "e": 21.738
+  },
+  {
+   "w": "because",
+   "s": 21.844,
+   "e": 21.951
+  },
+  {
+   "w": "they",
+   "s": 22.031,
+   "e": 22.111
+  },
+  {
+   "w": "all",
+   "s": 22.191,
+   "e": 22.351
+  },
+  {
+   "w": "sleep",
+   "s": 22.431,
+   "e": 22.671
+  },
+  {
+   "w": "together.",
+   "s": 22.751,
+   "e": 23.831
+  },
+  {
+   "w": "Hold",
+   "s": 23.871,
+   "e": 24.031
+  },
+  {
+   "w": "a",
+   "s": 24.111,
+   "e": 24.191
+  },
+  {
+   "w": "lock",
+   "s": 24.311,
+   "e": 24.431
+  },
+  {
+   "w": "longer",
+   "s": 24.511,
+   "e": 24.751
+  },
+  {
+   "w": "than",
+   "s": 24.831,
+   "e": 24.911
+  },
+  {
+   "w": "you",
+   "s": 24.991,
+   "e": 25.151
+  },
+  {
+   "w": "need,",
+   "s": 25.471,
+   "e": 25.831
+  },
+  {
+   "w": "and",
+   "s": 25.871,
+   "e": 25.951
+  },
+  {
+   "w": "you've",
+   "s": 26.031,
+   "e": 26.191
+  },
+  {
+   "w": "turned",
+   "s": 26.351,
+   "e": 26.511
+  },
+  {
+   "w": "parallel",
+   "s": 26.591,
+   "e": 26.991
+  },
+  {
+   "w": "code",
+   "s": 27.071,
+   "e": 27.471
+  },
+  {
+   "w": "back",
+   "s": 27.551,
+   "e": 27.711
+  },
+  {
+   "w": "into",
+   "s": 27.791,
+   "e": 28.031
+  },
+  {
+   "w": "serial",
+   "s": 28.111,
+   "e": 28.511
+  },
+  {
+   "w": "code.",
+   "s": 28.711,
+   "e": 29.151
+  }
+ ]
+}

@@ -580,6 +580,15 @@ CATEGORIES: list[Category] = [
         ],
     ),
     Category(
+        "rust-atomics", "Rust Atomics and Locks", "",
+        "Concurrency in Rust from the ground up: threads, scopes, Arc and Send and Sync, mutexes and condition variables, then atomic operations, and the memory model that says what happens before what.",
+        [
+            Chapter("ch1", "Chapter 1", "Basics of Rust concurrency",
+                    [V("share-without-racing", "Share Without Racing", "Spawning and joining threads, scoped threads and the leak that shaped them, statics, leaking and Arc, borrowing rules and undefined behaviour, interior mutability, Send and Sync, mutexes and poisoning, reader-writer locks, thread parking and condition variables (rendered video)", "rust-atomics/part1")]),
+            # rust-atomics: end
+        ],
+    ),
+    Category(
         "verifying-software", "Verifying Software", "",
         "How programs are checked, a paper on checking chatbots, the IronOxide kernel, proof coverage for Verus, and how SPARK compares with other verifiers.",
         [

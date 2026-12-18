@@ -1,0 +1,437 @@
+{
+ "id": "S0504",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "df6afb6c1dcccde5",
+ "duration": 31.12,
+ "cues": {
+  "threads": 1.6,
+  "atomic": 2.92,
+  "rw": 12.16,
+  "wait": 16.96,
+  "mutex": 18.68,
+  "under": 22.64,
+  "built": 30.08
+ },
+ "gaps": [],
+ "text": "Each of these has a version for threads. The atomic types are the concurrent Cell: copy in, copy out, a whole value at a time, and only for small sizes the processor supports. The reader-writer lock is the concurrent ref cell. It doesn't panic; it makes you wait your turn. A mutex is simpler still: exclusive access only. Underneath all of them is unsafe cell, which hands you a raw pointer and makes no promises. The safe types are what's built around it.",
+ "script": "Each of these has a version for threads. The atomic types are the concurrent Cell: copy in, copy out, a whole value at a time, and only for small sizes the processor supports. The reader-writer lock is the concurrent ref cell. It doesn't panic; it makes you wait your turn. A mutex is simpler still: exclusive access only. Underneath all of them is unsafe cell, which hands you a raw pointer and makes no promises. The safe types are what's built around it.",
+ "words": [
+  {
+   "w": "Each",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "of",
+   "s": 0.32,
+   "e": 0.4
+  },
+  {
+   "w": "these",
+   "s": 0.56,
+   "e": 0.72
+  },
+  {
+   "w": "has",
+   "s": 0.8,
+   "e": 0.88
+  },
+  {
+   "w": "a",
+   "s": 0.96,
+   "e": 1
+  },
+  {
+   "w": "version",
+   "s": 1.04,
+   "e": 1.36
+  },
+  {
+   "w": "for",
+   "s": 1.44,
+   "e": 1.52
+  },
+  {
+   "w": "threads.",
+   "s": 1.6,
+   "e": 2.36
+  },
+  {
+   "w": "The",
+   "s": 2.64,
+   "e": 2.72
+  },
+  {
+   "w": "atomic",
+   "s": 2.92,
+   "e": 3.12
+  },
+  {
+   "w": "types",
+   "s": 3.2,
+   "e": 3.52
+  },
+  {
+   "w": "are",
+   "s": 3.68,
+   "e": 3.76
+  },
+  {
+   "w": "the",
+   "s": 3.8,
+   "e": 3.84
+  },
+  {
+   "w": "concurrent",
+   "s": 3.92,
+   "e": 4.48
+  },
+  {
+   "w": "Cell:",
+   "s": 4.56,
+   "e": 5.36
+  },
+  {
+   "w": "copy",
+   "s": 5.44,
+   "e": 5.68
+  },
+  {
+   "w": "in,",
+   "s": 5.76,
+   "e": 6.24
+  },
+  {
+   "w": "copy",
+   "s": 6.4,
+   "e": 6.56
+  },
+  {
+   "w": "out,",
+   "s": 6.64,
+   "e": 7.12
+  },
+  {
+   "w": "a",
+   "s": 7.16,
+   "e": 7.2
+  },
+  {
+   "w": "whole",
+   "s": 7.28,
+   "e": 7.52
+  },
+  {
+   "w": "value",
+   "s": 7.6,
+   "e": 7.84
+  },
+  {
+   "w": "at",
+   "s": 7.92,
+   "e": 8
+  },
+  {
+   "w": "a",
+   "s": 8.027,
+   "e": 8.053
+  },
+  {
+   "w": "time,",
+   "s": 8.08,
+   "e": 8.8
+  },
+  {
+   "w": "and",
+   "s": 8.88,
+   "e": 8.96
+  },
+  {
+   "w": "only",
+   "s": 9.04,
+   "e": 9.2
+  },
+  {
+   "w": "for",
+   "s": 9.28,
+   "e": 9.36
+  },
+  {
+   "w": "small",
+   "s": 9.44,
+   "e": 9.68
+  },
+  {
+   "w": "sizes",
+   "s": 9.84,
+   "e": 10.24
+  },
+  {
+   "w": "the",
+   "s": 10.32,
+   "e": 10.4
+  },
+  {
+   "w": "processor",
+   "s": 10.64,
+   "e": 10.88
+  },
+  {
+   "w": "supports.",
+   "s": 11.16,
+   "e": 12
+  },
+  {
+   "w": "The",
+   "s": 12.04,
+   "e": 12.08
+  },
+  {
+   "w": "reader-writer",
+   "s": 12.16,
+   "e": 12.8
+  },
+  {
+   "w": "lock",
+   "s": 12.96,
+   "e": 13.12
+  },
+  {
+   "w": "is",
+   "s": 13.28,
+   "e": 13.36
+  },
+  {
+   "w": "the",
+   "s": 13.4,
+   "e": 13.44
+  },
+  {
+   "w": "concurrent",
+   "s": 13.52,
+   "e": 14
+  },
+  {
+   "w": "ref",
+   "s": 14.16,
+   "e": 14.4
+  },
+  {
+   "w": "cell.",
+   "s": 14.48,
+   "e": 14.88
+  },
+  {
+   "w": "It",
+   "s": 15.28,
+   "e": 15.36
+  },
+  {
+   "w": "doesn't",
+   "s": 15.44,
+   "e": 15.68
+  },
+  {
+   "w": "panic;",
+   "s": 15.76,
+   "e": 16.4
+  },
+  {
+   "w": "it",
+   "s": 16.44,
+   "e": 16.48
+  },
+  {
+   "w": "makes",
+   "s": 16.56,
+   "e": 16.72
+  },
+  {
+   "w": "you",
+   "s": 16.8,
+   "e": 16.88
+  },
+  {
+   "w": "wait",
+   "s": 16.96,
+   "e": 17.12
+  },
+  {
+   "w": "your",
+   "s": 17.2,
+   "e": 17.28
+  },
+  {
+   "w": "turn.",
+   "s": 17.36,
+   "e": 17.84
+  },
+  {
+   "w": "A",
+   "s": 18.32,
+   "e": 18.4
+  },
+  {
+   "w": "mutex",
+   "s": 18.68,
+   "e": 18.96
+  },
+  {
+   "w": "is",
+   "s": 19.04,
+   "e": 19.2
+  },
+  {
+   "w": "simpler",
+   "s": 19.24,
+   "e": 19.52
+  },
+  {
+   "w": "still:",
+   "s": 19.6,
+   "e": 20.32
+  },
+  {
+   "w": "exclusive",
+   "s": 20.4,
+   "e": 21.04
+  },
+  {
+   "w": "access",
+   "s": 21.12,
+   "e": 21.52
+  },
+  {
+   "w": "only.",
+   "s": 21.68,
+   "e": 22.36
+  },
+  {
+   "w": "Underneath",
+   "s": 22.64,
+   "e": 23.12
+  },
+  {
+   "w": "all",
+   "s": 23.2,
+   "e": 23.28
+  },
+  {
+   "w": "of",
+   "s": 23.36,
+   "e": 23.44
+  },
+  {
+   "w": "them",
+   "s": 23.52,
+   "e": 23.76
+  },
+  {
+   "w": "is",
+   "s": 23.84,
+   "e": 24
+  },
+  {
+   "w": "unsafe",
+   "s": 24.16,
+   "e": 24.72
+  },
+  {
+   "w": "cell,",
+   "s": 24.8,
+   "e": 25.36
+  },
+  {
+   "w": "which",
+   "s": 25.44,
+   "e": 25.52
+  },
+  {
+   "w": "hands",
+   "s": 25.64,
+   "e": 25.76
+  },
+  {
+   "w": "you",
+   "s": 25.84,
+   "e": 25.92
+  },
+  {
+   "w": "a",
+   "s": 25.96,
+   "e": 26
+  },
+  {
+   "w": "raw",
+   "s": 26.08,
+   "e": 26.32
+  },
+  {
+   "w": "pointer",
+   "s": 26.4,
+   "e": 26.8
+  },
+  {
+   "w": "and",
+   "s": 26.96,
+   "e": 27.04
+  },
+  {
+   "w": "makes",
+   "s": 27.12,
+   "e": 27.36
+  },
+  {
+   "w": "no",
+   "s": 27.52,
+   "e": 27.6
+  },
+  {
+   "w": "promises.",
+   "s": 27.76,
+   "e": 28.32
+  },
+  {
+   "w": "The",
+   "s": 28.8,
+   "e": 28.88
+  },
+  {
+   "w": "safe",
+   "s": 28.96,
+   "e": 29.2
+  },
+  {
+   "w": "types",
+   "s": 29.28,
+   "e": 29.6
+  },
+  {
+   "w": "are",
+   "s": 29.68,
+   "e": 29.76
+  },
+  {
+   "w": "what's",
+   "s": 29.84,
+   "e": 30.04
+  },
+  {
+   "w": "built",
+   "s": 30.08,
+   "e": 30.24
+  },
+  {
+   "w": "around",
+   "s": 30.32,
+   "e": 30.64
+  },
+  {
+   "w": "it.",
+   "s": 30.72,
+   "e": 31.12
+  }
+ ]
+}

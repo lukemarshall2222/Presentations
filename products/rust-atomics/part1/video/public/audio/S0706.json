@@ -1,0 +1,466 @@
+{
+ "id": "S0706",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "f9fe40d4ccc598b7",
+ "duration": 31.92,
+ "cues": {
+  "look": 1.76,
+  "rw": 2.8,
+  "readers": 6.68,
+  "writer": 8.24,
+  "call": 9.68,
+  "worry": 17.28,
+  "hold": 24.56,
+  "waiting": 26.76,
+  "leave": 28,
+  "alone": 29.44,
+  "back": 31.44
+ },
+ "gaps": [],
+ "text": "Often threads only want to look. A reader-writer lock knows the difference. It lets in any number of readers, or a single writer. You call read or write instead of lock, and get a matching guard. It suits data that's read a lot and changed now and then. One worry: if readers keep coming, a writer could wait forever. That's writer starvation, so most versions hold back new readers once a writer is waiting. The readers leave, the writer goes in alone, and then everyone can come back.",
+ "script": "Often threads only want to look. A reader-writer lock knows the difference. It lets in any number of readers, or a single writer. You call read or write instead of lock, and get a matching guard. It suits data that's read a lot and changed now and then. One worry: if readers keep coming, a writer could wait forever. That's writer starvation, so most versions hold back new readers once a writer is waiting. The readers leave, the writer goes in alone, and then everyone can come back.",
+ "words": [
+  {
+   "w": "Often",
+   "s": 0,
+   "e": 0.4
+  },
+  {
+   "w": "threads",
+   "s": 0.48,
+   "e": 0.88
+  },
+  {
+   "w": "only",
+   "s": 1.04,
+   "e": 1.2
+  },
+  {
+   "w": "want",
+   "s": 1.36,
+   "e": 1.52
+  },
+  {
+   "w": "to",
+   "s": 1.56,
+   "e": 1.6
+  },
+  {
+   "w": "look.",
+   "s": 1.76,
+   "e": 2.16
+  },
+  {
+   "w": "A",
+   "s": 2.64,
+   "e": 2.72
+  },
+  {
+   "w": "reader-writer",
+   "s": 2.8,
+   "e": 3.44
+  },
+  {
+   "w": "lock",
+   "s": 3.52,
+   "e": 3.84
+  },
+  {
+   "w": "knows",
+   "s": 3.92,
+   "e": 4.16
+  },
+  {
+   "w": "the",
+   "s": 4.2,
+   "e": 4.24
+  },
+  {
+   "w": "difference.",
+   "s": 4.32,
+   "e": 5.04
+  },
+  {
+   "w": "It",
+   "s": 5.28,
+   "e": 5.36
+  },
+  {
+   "w": "lets",
+   "s": 5.48,
+   "e": 5.6
+  },
+  {
+   "w": "in",
+   "s": 5.68,
+   "e": 5.84
+  },
+  {
+   "w": "any",
+   "s": 5.92,
+   "e": 6.08
+  },
+  {
+   "w": "number",
+   "s": 6.16,
+   "e": 6.4
+  },
+  {
+   "w": "of",
+   "s": 6.48,
+   "e": 6.56
+  },
+  {
+   "w": "readers,",
+   "s": 6.68,
+   "e": 7.28
+  },
+  {
+   "w": "or",
+   "s": 7.44,
+   "e": 7.6
+  },
+  {
+   "w": "a",
+   "s": 7.76,
+   "e": 7.84
+  },
+  {
+   "w": "single",
+   "s": 7.92,
+   "e": 8.16
+  },
+  {
+   "w": "writer.",
+   "s": 8.24,
+   "e": 8.88
+  },
+  {
+   "w": "You",
+   "s": 9.12,
+   "e": 9.28
+  },
+  {
+   "w": "call",
+   "s": 9.4,
+   "e": 9.52
+  },
+  {
+   "w": "read",
+   "s": 9.68,
+   "e": 10.08
+  },
+  {
+   "w": "or",
+   "s": 10.16,
+   "e": 10.24
+  },
+  {
+   "w": "write",
+   "s": 10.32,
+   "e": 10.72
+  },
+  {
+   "w": "instead",
+   "s": 10.8,
+   "e": 11.12
+  },
+  {
+   "w": "of",
+   "s": 11.16,
+   "e": 11.2
+  },
+  {
+   "w": "lock,",
+   "s": 11.28,
+   "e": 11.84
+  },
+  {
+   "w": "and",
+   "s": 11.88,
+   "e": 11.92
+  },
+  {
+   "w": "get",
+   "s": 12,
+   "e": 12.08
+  },
+  {
+   "w": "a",
+   "s": 12.16,
+   "e": 12.2
+  },
+  {
+   "w": "matching",
+   "s": 12.24,
+   "e": 12.56
+  },
+  {
+   "w": "guard.",
+   "s": 12.64,
+   "e": 13.28
+  },
+  {
+   "w": "It",
+   "s": 13.52,
+   "e": 13.6
+  },
+  {
+   "w": "suits",
+   "s": 13.68,
+   "e": 13.92
+  },
+  {
+   "w": "data",
+   "s": 14,
+   "e": 14.24
+  },
+  {
+   "w": "that's",
+   "s": 14.32,
+   "e": 14.56
+  },
+  {
+   "w": "read",
+   "s": 14.64,
+   "e": 14.72
+  },
+  {
+   "w": "a",
+   "s": 14.8,
+   "e": 14.84
+  },
+  {
+   "w": "lot",
+   "s": 14.88,
+   "e": 15.12
+  },
+  {
+   "w": "and",
+   "s": 15.24,
+   "e": 15.36
+  },
+  {
+   "w": "changed",
+   "s": 15.6,
+   "e": 15.84
+  },
+  {
+   "w": "now",
+   "s": 15.92,
+   "e": 16
+  },
+  {
+   "w": "and",
+   "s": 16.08,
+   "e": 16.16
+  },
+  {
+   "w": "then.",
+   "s": 16.28,
+   "e": 16.72
+  },
+  {
+   "w": "One",
+   "s": 17.04,
+   "e": 17.2
+  },
+  {
+   "w": "worry:",
+   "s": 17.28,
+   "e": 18.08
+  },
+  {
+   "w": "if",
+   "s": 18.16,
+   "e": 18.24
+  },
+  {
+   "w": "readers",
+   "s": 18.36,
+   "e": 18.64
+  },
+  {
+   "w": "keep",
+   "s": 18.72,
+   "e": 18.8
+  },
+  {
+   "w": "coming,",
+   "s": 18.96,
+   "e": 19.52
+  },
+  {
+   "w": "a",
+   "s": 19.6,
+   "e": 19.68
+  },
+  {
+   "w": "writer",
+   "s": 19.88,
+   "e": 20.08
+  },
+  {
+   "w": "could",
+   "s": 20.16,
+   "e": 20.32
+  },
+  {
+   "w": "wait",
+   "s": 20.4,
+   "e": 20.48
+  },
+  {
+   "w": "forever.",
+   "s": 20.56,
+   "e": 21.28
+  },
+  {
+   "w": "That's",
+   "s": 21.52,
+   "e": 21.92
+  },
+  {
+   "w": "writer",
+   "s": 22,
+   "e": 22.32
+  },
+  {
+   "w": "starvation,",
+   "s": 22.4,
+   "e": 23.52
+  },
+  {
+   "w": "so",
+   "s": 23.6,
+   "e": 23.76
+  },
+  {
+   "w": "most",
+   "s": 23.88,
+   "e": 24
+  },
+  {
+   "w": "versions",
+   "s": 24.08,
+   "e": 24.48
+  },
+  {
+   "w": "hold",
+   "s": 24.56,
+   "e": 24.8
+  },
+  {
+   "w": "back",
+   "s": 24.92,
+   "e": 25.04
+  },
+  {
+   "w": "new",
+   "s": 25.12,
+   "e": 25.28
+  },
+  {
+   "w": "readers",
+   "s": 25.4,
+   "e": 25.76
+  },
+  {
+   "w": "once",
+   "s": 25.84,
+   "e": 25.92
+  },
+  {
+   "w": "a",
+   "s": 26,
+   "e": 26.08
+  },
+  {
+   "w": "writer",
+   "s": 26.24,
+   "e": 26.4
+  },
+  {
+   "w": "is",
+   "s": 26.48,
+   "e": 26.56
+  },
+  {
+   "w": "waiting.",
+   "s": 26.76,
+   "e": 27.44
+  },
+  {
+   "w": "The",
+   "s": 27.48,
+   "e": 27.52
+  },
+  {
+   "w": "readers",
+   "s": 27.64,
+   "e": 27.92
+  },
+  {
+   "w": "leave,",
+   "s": 28,
+   "e": 28.56
+  },
+  {
+   "w": "the",
+   "s": 28.64,
+   "e": 28.68
+  },
+  {
+   "w": "writer",
+   "s": 28.72,
+   "e": 29.04
+  },
+  {
+   "w": "goes",
+   "s": 29.08,
+   "e": 29.28
+  },
+  {
+   "w": "in",
+   "s": 29.32,
+   "e": 29.36
+  },
+  {
+   "w": "alone,",
+   "s": 29.44,
+   "e": 30.16
+  },
+  {
+   "w": "and",
+   "s": 30.24,
+   "e": 30.32
+  },
+  {
+   "w": "then",
+   "s": 30.4,
+   "e": 30.48
+  },
+  {
+   "w": "everyone",
+   "s": 30.56,
+   "e": 30.96
+  },
+  {
+   "w": "can",
+   "s": 31.04,
+   "e": 31.2
+  },
+  {
+   "w": "come",
+   "s": 31.28,
+   "e": 31.36
+  },
+  {
+   "w": "back.",
+   "s": 31.44,
+   "e": 31.92
+  }
+ ]
+}

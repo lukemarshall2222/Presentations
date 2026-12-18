@@ -1,0 +1,392 @@
+{
+ "id": "S0104",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "39b3ebbe37f26a97",
+ "duration": 26,
+ "cues": {
+  "closure": 1.28,
+  "move": 5.04,
+  "leave": 8.56,
+  "borrow": 12.56,
+  "outlive": 14.64,
+  "static": 17.6,
+  "fix": 22.8
+ },
+ "gaps": [],
+ "text": "Usually you spawn a closure, so you can hand the thread some data. The keyword move gives the thread ownership of what it captures. Leave move out, and this doesn't compile. The closure would only borrow numbers, and the new thread might outlive it. That's why spawn asks for something static: a function that could be kept forever, with no borrowed locals inside. Put move back, and the thread takes the numbers with it.",
+ "script": "Usually you spawn a closure, so you can hand the thread some data. The keyword move gives the thread ownership of what it captures. Leave move out, and this doesn't compile. The closure would only borrow numbers, and the new thread might outlive it. That's why spawn asks for something static: a function that could be kept forever, with no borrowed locals inside. Put move back, and the thread takes the numbers with it.",
+ "words": [
+  {
+   "w": "Usually",
+   "s": 0,
+   "e": 0.48
+  },
+  {
+   "w": "you",
+   "s": 0.64,
+   "e": 0.72
+  },
+  {
+   "w": "spawn",
+   "s": 0.8,
+   "e": 1.12
+  },
+  {
+   "w": "a",
+   "s": 1.173,
+   "e": 1.227
+  },
+  {
+   "w": "closure,",
+   "s": 1.28,
+   "e": 2
+  },
+  {
+   "w": "so",
+   "s": 2.08,
+   "e": 2.16
+  },
+  {
+   "w": "you",
+   "s": 2.2,
+   "e": 2.24
+  },
+  {
+   "w": "can",
+   "s": 2.32,
+   "e": 2.4
+  },
+  {
+   "w": "hand",
+   "s": 2.48,
+   "e": 2.64
+  },
+  {
+   "w": "the",
+   "s": 2.72,
+   "e": 2.8
+  },
+  {
+   "w": "thread",
+   "s": 2.88,
+   "e": 3.12
+  },
+  {
+   "w": "some",
+   "s": 3.2,
+   "e": 3.28
+  },
+  {
+   "w": "data.",
+   "s": 3.36,
+   "e": 4.04
+  },
+  {
+   "w": "The",
+   "s": 4.32,
+   "e": 4.4
+  },
+  {
+   "w": "keyword",
+   "s": 4.48,
+   "e": 4.88
+  },
+  {
+   "w": "move",
+   "s": 5.04,
+   "e": 5.52
+  },
+  {
+   "w": "gives",
+   "s": 5.68,
+   "e": 5.84
+  },
+  {
+   "w": "the",
+   "s": 5.92,
+   "e": 6
+  },
+  {
+   "w": "thread",
+   "s": 6.08,
+   "e": 6.32
+  },
+  {
+   "w": "ownership",
+   "s": 6.48,
+   "e": 6.96
+  },
+  {
+   "w": "of",
+   "s": 7,
+   "e": 7.04
+  },
+  {
+   "w": "what",
+   "s": 7.12,
+   "e": 7.2
+  },
+  {
+   "w": "it",
+   "s": 7.28,
+   "e": 7.36
+  },
+  {
+   "w": "captures.",
+   "s": 7.44,
+   "e": 8.28
+  },
+  {
+   "w": "Leave",
+   "s": 8.56,
+   "e": 8.8
+  },
+  {
+   "w": "move",
+   "s": 8.88,
+   "e": 9.12
+  },
+  {
+   "w": "out,",
+   "s": 9.2,
+   "e": 9.68
+  },
+  {
+   "w": "and",
+   "s": 9.76,
+   "e": 9.84
+  },
+  {
+   "w": "this",
+   "s": 9.92,
+   "e": 10.08
+  },
+  {
+   "w": "doesn't",
+   "s": 10.16,
+   "e": 10.36
+  },
+  {
+   "w": "compile.",
+   "s": 10.4,
+   "e": 11.04
+  },
+  {
+   "w": "The",
+   "s": 11.52,
+   "e": 11.6
+  },
+  {
+   "w": "closure",
+   "s": 11.8,
+   "e": 12
+  },
+  {
+   "w": "would",
+   "s": 12.08,
+   "e": 12.16
+  },
+  {
+   "w": "only",
+   "s": 12.28,
+   "e": 12.4
+  },
+  {
+   "w": "borrow",
+   "s": 12.56,
+   "e": 12.88
+  },
+  {
+   "w": "numbers,",
+   "s": 12.96,
+   "e": 13.6
+  },
+  {
+   "w": "and",
+   "s": 13.64,
+   "e": 13.68
+  },
+  {
+   "w": "the",
+   "s": 13.76,
+   "e": 13.8
+  },
+  {
+   "w": "new",
+   "s": 13.84,
+   "e": 14
+  },
+  {
+   "w": "thread",
+   "s": 14.08,
+   "e": 14.32
+  },
+  {
+   "w": "might",
+   "s": 14.4,
+   "e": 14.56
+  },
+  {
+   "w": "outlive",
+   "s": 14.64,
+   "e": 14.96
+  },
+  {
+   "w": "it.",
+   "s": 15.04,
+   "e": 15.48
+  },
+  {
+   "w": "That's",
+   "s": 15.76,
+   "e": 15.92
+  },
+  {
+   "w": "why",
+   "s": 16,
+   "e": 16.08
+  },
+  {
+   "w": "spawn",
+   "s": 16.16,
+   "e": 16.64
+  },
+  {
+   "w": "asks",
+   "s": 16.72,
+   "e": 17.04
+  },
+  {
+   "w": "for",
+   "s": 17.12,
+   "e": 17.2
+  },
+  {
+   "w": "something",
+   "s": 17.36,
+   "e": 17.52
+  },
+  {
+   "w": "static:",
+   "s": 17.6,
+   "e": 18.48
+  },
+  {
+   "w": "a",
+   "s": 18.52,
+   "e": 18.56
+  },
+  {
+   "w": "function",
+   "s": 18.64,
+   "e": 18.96
+  },
+  {
+   "w": "that",
+   "s": 19.04,
+   "e": 19.12
+  },
+  {
+   "w": "could",
+   "s": 19.2,
+   "e": 19.28
+  },
+  {
+   "w": "be",
+   "s": 19.32,
+   "e": 19.36
+  },
+  {
+   "w": "kept",
+   "s": 19.44,
+   "e": 19.68
+  },
+  {
+   "w": "forever,",
+   "s": 19.76,
+   "e": 20.4
+  },
+  {
+   "w": "with",
+   "s": 20.48,
+   "e": 20.56
+  },
+  {
+   "w": "no",
+   "s": 20.64,
+   "e": 20.88
+  },
+  {
+   "w": "borrowed",
+   "s": 20.96,
+   "e": 21.28
+  },
+  {
+   "w": "locals",
+   "s": 21.36,
+   "e": 21.76
+  },
+  {
+   "w": "inside.",
+   "s": 22.04,
+   "e": 22.4
+  },
+  {
+   "w": "Put",
+   "s": 22.8,
+   "e": 22.96
+  },
+  {
+   "w": "move",
+   "s": 23.04,
+   "e": 23.28
+  },
+  {
+   "w": "back,",
+   "s": 23.36,
+   "e": 23.92
+  },
+  {
+   "w": "and",
+   "s": 23.96,
+   "e": 24
+  },
+  {
+   "w": "the",
+   "s": 24.08,
+   "e": 24.16
+  },
+  {
+   "w": "thread",
+   "s": 24.24,
+   "e": 24.48
+  },
+  {
+   "w": "takes",
+   "s": 24.56,
+   "e": 24.8
+  },
+  {
+   "w": "the",
+   "s": 24.84,
+   "e": 24.88
+  },
+  {
+   "w": "numbers",
+   "s": 24.96,
+   "e": 25.28
+  },
+  {
+   "w": "with",
+   "s": 25.4,
+   "e": 25.52
+  },
+  {
+   "w": "it.",
+   "s": 25.6,
+   "e": 26
+  }
+ ]
+}

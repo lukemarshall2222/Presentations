@@ -1,0 +1,391 @@
+{
+ "id": "S0805",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "f6a760362d1d06cb",
+ "duration": 27.6,
+ "cues": {
+  "consumers": 1.04,
+  "items": 3.68,
+  "different": 9.2,
+  "empty": 15.12,
+  "single": 17.28,
+  "limit": 23.76
+ },
+ "gaps": [],
+ "text": "Now you can add consumers without changing the producer. Ten items, three consumers, and nothing is lost. If different threads wait for different things, use one condition variable for each: one for \"not empty\", one for \"empty\". Keep each one with a single mutex, because waiting on it with two different ones may panic. Both park and wait also come with a time limit, for when you'd rather give up waiting than wait forever.",
+ "script": "Now you can add consumers without changing the producer. Ten items, three consumers, and nothing is lost. If different threads wait for different things, use one condition variable for each: one for \"not empty\", one for \"empty\". Keep each one with a single mutex, because waiting on it with two different ones may panic. Both park and wait also come with a time limit, for when you'd rather give up waiting than wait forever.",
+ "words": [
+  {
+   "w": "Now",
+   "s": 0,
+   "e": 0.32
+  },
+  {
+   "w": "you",
+   "s": 0.36,
+   "e": 0.4
+  },
+  {
+   "w": "can",
+   "s": 0.48,
+   "e": 0.56
+  },
+  {
+   "w": "add",
+   "s": 0.64,
+   "e": 0.8
+  },
+  {
+   "w": "consumers",
+   "s": 1.04,
+   "e": 1.6
+  },
+  {
+   "w": "without",
+   "s": 1.68,
+   "e": 2
+  },
+  {
+   "w": "changing",
+   "s": 2.08,
+   "e": 2.48
+  },
+  {
+   "w": "the",
+   "s": 2.52,
+   "e": 2.56
+  },
+  {
+   "w": "producer.",
+   "s": 2.84,
+   "e": 3.2
+  },
+  {
+   "w": "Ten",
+   "s": 3.68,
+   "e": 3.84
+  },
+  {
+   "w": "items,",
+   "s": 3.92,
+   "e": 4.56
+  },
+  {
+   "w": "three",
+   "s": 4.64,
+   "e": 4.8
+  },
+  {
+   "w": "consumers,",
+   "s": 4.88,
+   "e": 5.76
+  },
+  {
+   "w": "and",
+   "s": 5.84,
+   "e": 5.92
+  },
+  {
+   "w": "nothing",
+   "s": 6.08,
+   "e": 6.32
+  },
+  {
+   "w": "is",
+   "s": 6.4,
+   "e": 6.48
+  },
+  {
+   "w": "lost.",
+   "s": 6.56,
+   "e": 7.4
+  },
+  {
+   "w": "If",
+   "s": 7.84,
+   "e": 7.92
+  },
+  {
+   "w": "different",
+   "s": 8,
+   "e": 8.32
+  },
+  {
+   "w": "threads",
+   "s": 8.4,
+   "e": 8.72
+  },
+  {
+   "w": "wait",
+   "s": 8.8,
+   "e": 8.96
+  },
+  {
+   "w": "for",
+   "s": 9.04,
+   "e": 9.12
+  },
+  {
+   "w": "different",
+   "s": 9.2,
+   "e": 9.52
+  },
+  {
+   "w": "things,",
+   "s": 9.6,
+   "e": 10.32
+  },
+  {
+   "w": "use",
+   "s": 10.4,
+   "e": 10.64
+  },
+  {
+   "w": "one",
+   "s": 10.72,
+   "e": 10.88
+  },
+  {
+   "w": "condition",
+   "s": 10.96,
+   "e": 11.36
+  },
+  {
+   "w": "variable",
+   "s": 11.44,
+   "e": 11.84
+  },
+  {
+   "w": "for",
+   "s": 11.92,
+   "e": 12.08
+  },
+  {
+   "w": "each:",
+   "s": 12.16,
+   "e": 12.88
+  },
+  {
+   "w": "one",
+   "s": 12.96,
+   "e": 13.12
+  },
+  {
+   "w": "for",
+   "s": 13.2,
+   "e": 13.36
+  },
+  {
+   "w": "\"not",
+   "s": 13.52,
+   "e": 13.68
+  },
+  {
+   "w": "empty\",",
+   "s": 13.76,
+   "e": 14.48
+  },
+  {
+   "w": "one",
+   "s": 14.56,
+   "e": 14.72
+  },
+  {
+   "w": "for",
+   "s": 14.8,
+   "e": 14.96
+  },
+  {
+   "w": "\"empty\".",
+   "s": 15.12,
+   "e": 15.6
+  },
+  {
+   "w": "Keep",
+   "s": 16.08,
+   "e": 16.32
+  },
+  {
+   "w": "each",
+   "s": 16.4,
+   "e": 16.64
+  },
+  {
+   "w": "one",
+   "s": 16.72,
+   "e": 16.88
+  },
+  {
+   "w": "with",
+   "s": 16.96,
+   "e": 17.04
+  },
+  {
+   "w": "a",
+   "s": 17.08,
+   "e": 17.12
+  },
+  {
+   "w": "single",
+   "s": 17.28,
+   "e": 17.52
+  },
+  {
+   "w": "mutex,",
+   "s": 17.6,
+   "e": 18.32
+  },
+  {
+   "w": "because",
+   "s": 18.44,
+   "e": 18.56
+  },
+  {
+   "w": "waiting",
+   "s": 18.64,
+   "e": 18.96
+  },
+  {
+   "w": "on",
+   "s": 19,
+   "e": 19.04
+  },
+  {
+   "w": "it",
+   "s": 19.08,
+   "e": 19.12
+  },
+  {
+   "w": "with",
+   "s": 19.2,
+   "e": 19.36
+  },
+  {
+   "w": "two",
+   "s": 19.44,
+   "e": 19.52
+  },
+  {
+   "w": "different",
+   "s": 19.68,
+   "e": 20
+  },
+  {
+   "w": "ones",
+   "s": 20.08,
+   "e": 20.32
+  },
+  {
+   "w": "may",
+   "s": 20.4,
+   "e": 20.56
+  },
+  {
+   "w": "panic.",
+   "s": 20.64,
+   "e": 21.12
+  },
+  {
+   "w": "Both",
+   "s": 21.68,
+   "e": 21.92
+  },
+  {
+   "w": "park",
+   "s": 22,
+   "e": 22.32
+  },
+  {
+   "w": "and",
+   "s": 22.36,
+   "e": 22.4
+  },
+  {
+   "w": "wait",
+   "s": 22.48,
+   "e": 22.8
+  },
+  {
+   "w": "also",
+   "s": 22.88,
+   "e": 23.2
+  },
+  {
+   "w": "come",
+   "s": 23.28,
+   "e": 23.44
+  },
+  {
+   "w": "with",
+   "s": 23.48,
+   "e": 23.52
+  },
+  {
+   "w": "a",
+   "s": 23.6,
+   "e": 23.68
+  },
+  {
+   "w": "time",
+   "s": 23.76,
+   "e": 24
+  },
+  {
+   "w": "limit,",
+   "s": 24.08,
+   "e": 24.56
+  },
+  {
+   "w": "for",
+   "s": 24.64,
+   "e": 24.72
+  },
+  {
+   "w": "when",
+   "s": 24.8,
+   "e": 24.88
+  },
+  {
+   "w": "you'd",
+   "s": 24.92,
+   "e": 25.04
+  },
+  {
+   "w": "rather",
+   "s": 25.16,
+   "e": 25.28
+  },
+  {
+   "w": "give",
+   "s": 25.44,
+   "e": 25.52
+  },
+  {
+   "w": "up",
+   "s": 25.6,
+   "e": 25.76
+  },
+  {
+   "w": "waiting",
+   "s": 26,
+   "e": 26.24
+  },
+  {
+   "w": "than",
+   "s": 26.32,
+   "e": 26.48
+  },
+  {
+   "w": "wait",
+   "s": 26.56,
+   "e": 26.8
+  },
+  {
+   "w": "forever.",
+   "s": 26.92,
+   "e": 27.6
+  }
+ ]
+}
