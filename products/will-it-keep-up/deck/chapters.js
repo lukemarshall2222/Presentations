@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"Buttons that share wires","t":25.13},{"name":"Seven lines make a digit","t":129.43},{"name":"Pictures made of dots","t":193.6},{"name":"Memory you can't write over","t":355.03},{"name":"What a sensor really says","t":588.2},{"name":"Follow the data","t":700.07},{"name":"Do the sums","t":881.8},{"name":"Close","t":1014.07}];

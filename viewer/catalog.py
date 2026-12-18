@@ -413,6 +413,8 @@ CATEGORIES: list[Category] = [
                     [V("what-runs-next", "What Runs Next", "Tasks that share memory, race conditions and priority inversion, state machines written five ways, a watchdog worth having, and six kinds of main loop, ending on a four-way stoplight (rendered video)", "what-runs-next")]),
             Chapter("ch7", "Chapter 7", "Communicating with peripherals",
                     [V("keep-the-bytes-moving", "Keep the Bytes Moving", "Serial buses compared by the questions to ask of each: UART and RS-232, SPI, I²C and 1-Wire, parallel buses, USB and the layers above, then interrupts, FIFOs, DMA and ping-pong buffers, and the circular buffer (rendered video)", "keep-the-bytes-moving")]),
+            Chapter("ch8", "Chapter 8", "Putting the pieces together",
+                    [V("will-it-keep-up", "Will It Keep Up?", "Key matrices and Charlieplexing, segment displays, fonts and pixel displays, flash and its quirks (erase sectors, wear, power loss), what a sensor really says, data-driven systems and pipelines, and the sums that show whether a design keeps up (rendered video)", "will-it-keep-up")]),
         ],
     ),
     Category(
