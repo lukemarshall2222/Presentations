@@ -1,0 +1,364 @@
+{
+ "id": "S0508",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "b7cfbed50406514e",
+ "duration": 25.44,
+ "cues": {
+  "loop": 0,
+  "spins": 5.84,
+  "gone": 10.8,
+  "spinlock": 21.6
+ },
+ "gaps": [],
+ "text": "Downgrade is a compare-and-exchange loop on the second counter. If it sees the locked value, it spins: it tells the processor it's waiting, reads again, and tries once the lock has gone. Its acquire pairs with get mut's release. And a successful downgrade locks get mut out, in effect, until that weak pointer is dropped again. It's a spin lock made of one special value, held for one load.",
+ "script": "Downgrade is a compare-and-exchange loop on the second counter. If it sees the locked value, it spins: it tells the processor it's waiting, reads again, and tries once the lock has gone. Its acquire pairs with get mut's release. And a successful downgrade locks get mut out, in effect, until that weak pointer is dropped again. It's a spin lock made of one special value, held for one load.",
+ "words": [
+  {
+   "w": "Downgrade",
+   "s": 0,
+   "e": 0.64
+  },
+  {
+   "w": "is",
+   "s": 0.72,
+   "e": 0.8
+  },
+  {
+   "w": "a",
+   "s": 0.88,
+   "e": 0.92
+  },
+  {
+   "w": "compare-and-exchange",
+   "s": 0.96,
+   "e": 2.08
+  },
+  {
+   "w": "loop",
+   "s": 2.16,
+   "e": 2.32
+  },
+  {
+   "w": "on",
+   "s": 2.4,
+   "e": 2.48
+  },
+  {
+   "w": "the",
+   "s": 2.52,
+   "e": 2.56
+  },
+  {
+   "w": "second",
+   "s": 2.64,
+   "e": 2.96
+  },
+  {
+   "w": "counter.",
+   "s": 3.04,
+   "e": 3.72
+  },
+  {
+   "w": "If",
+   "s": 4,
+   "e": 4.08
+  },
+  {
+   "w": "it",
+   "s": 4.12,
+   "e": 4.16
+  },
+  {
+   "w": "sees",
+   "s": 4.24,
+   "e": 4.48
+  },
+  {
+   "w": "the",
+   "s": 4.56,
+   "e": 4.64
+  },
+  {
+   "w": "locked",
+   "s": 4.72,
+   "e": 4.96
+  },
+  {
+   "w": "value,",
+   "s": 5.04,
+   "e": 5.6
+  },
+  {
+   "w": "it",
+   "s": 5.68,
+   "e": 5.76
+  },
+  {
+   "w": "spins:",
+   "s": 5.84,
+   "e": 6.8
+  },
+  {
+   "w": "it",
+   "s": 6.88,
+   "e": 6.96
+  },
+  {
+   "w": "tells",
+   "s": 7,
+   "e": 7.2
+  },
+  {
+   "w": "the",
+   "s": 7.24,
+   "e": 7.28
+  },
+  {
+   "w": "processor",
+   "s": 7.36,
+   "e": 7.84
+  },
+  {
+   "w": "it's",
+   "s": 7.92,
+   "e": 8.08
+  },
+  {
+   "w": "waiting,",
+   "s": 8.28,
+   "e": 8.8
+  },
+  {
+   "w": "reads",
+   "s": 8.88,
+   "e": 9.12
+  },
+  {
+   "w": "again,",
+   "s": 9.32,
+   "e": 9.76
+  },
+  {
+   "w": "and",
+   "s": 9.84,
+   "e": 9.92
+  },
+  {
+   "w": "tries",
+   "s": 10,
+   "e": 10.32
+  },
+  {
+   "w": "once",
+   "s": 10.4,
+   "e": 10.64
+  },
+  {
+   "w": "the",
+   "s": 10.68,
+   "e": 10.72
+  },
+  {
+   "w": "lock",
+   "s": 10.8,
+   "e": 10.96
+  },
+  {
+   "w": "has",
+   "s": 11.04,
+   "e": 11.12
+  },
+  {
+   "w": "gone.",
+   "s": 11.2,
+   "e": 11.6
+  },
+  {
+   "w": "Its",
+   "s": 12.16,
+   "e": 12.32
+  },
+  {
+   "w": "acquire",
+   "s": 12.4,
+   "e": 12.88
+  },
+  {
+   "w": "pairs",
+   "s": 13.04,
+   "e": 13.28
+  },
+  {
+   "w": "with",
+   "s": 13.36,
+   "e": 13.44
+  },
+  {
+   "w": "get",
+   "s": 13.6,
+   "e": 13.76
+  },
+  {
+   "w": "mut's",
+   "s": 13.84,
+   "e": 14.08
+  },
+  {
+   "w": "release.",
+   "s": 14.16,
+   "e": 14.72
+  },
+  {
+   "w": "And",
+   "s": 15.2,
+   "e": 15.28
+  },
+  {
+   "w": "a",
+   "s": 15.32,
+   "e": 15.36
+  },
+  {
+   "w": "successful",
+   "s": 15.64,
+   "e": 15.92
+  },
+  {
+   "w": "downgrade",
+   "s": 16,
+   "e": 16.56
+  },
+  {
+   "w": "locks",
+   "s": 16.64,
+   "e": 16.88
+  },
+  {
+   "w": "get",
+   "s": 16.96,
+   "e": 17.2
+  },
+  {
+   "w": "mut",
+   "s": 17.32,
+   "e": 17.44
+  },
+  {
+   "w": "out,",
+   "s": 17.52,
+   "e": 17.92
+  },
+  {
+   "w": "in",
+   "s": 17.96,
+   "e": 18
+  },
+  {
+   "w": "effect,",
+   "s": 18.08,
+   "e": 18.72
+  },
+  {
+   "w": "until",
+   "s": 18.88,
+   "e": 19.04
+  },
+  {
+   "w": "that",
+   "s": 19.12,
+   "e": 19.28
+  },
+  {
+   "w": "weak",
+   "s": 19.36,
+   "e": 19.52
+  },
+  {
+   "w": "pointer",
+   "s": 19.6,
+   "e": 19.92
+  },
+  {
+   "w": "is",
+   "s": 20,
+   "e": 20.08
+  },
+  {
+   "w": "dropped",
+   "s": 20.16,
+   "e": 20.4
+  },
+  {
+   "w": "again.",
+   "s": 20.56,
+   "e": 20.8
+  },
+  {
+   "w": "It's",
+   "s": 21.28,
+   "e": 21.44
+  },
+  {
+   "w": "a",
+   "s": 21.48,
+   "e": 21.52
+  },
+  {
+   "w": "spin",
+   "s": 21.6,
+   "e": 21.84
+  },
+  {
+   "w": "lock",
+   "s": 21.92,
+   "e": 22.16
+  },
+  {
+   "w": "made",
+   "s": 22.24,
+   "e": 22.4
+  },
+  {
+   "w": "of",
+   "s": 22.48,
+   "e": 22.56
+  },
+  {
+   "w": "one",
+   "s": 22.64,
+   "e": 22.8
+  },
+  {
+   "w": "special",
+   "s": 22.88,
+   "e": 23.28
+  },
+  {
+   "w": "value,",
+   "s": 23.36,
+   "e": 24
+  },
+  {
+   "w": "held",
+   "s": 24.08,
+   "e": 24.32
+  },
+  {
+   "w": "for",
+   "s": 24.4,
+   "e": 24.56
+  },
+  {
+   "w": "one",
+   "s": 24.64,
+   "e": 24.8
+  },
+  {
+   "w": "load.",
+   "s": 24.88,
+   "e": 25.44
+  }
+ ]
+}

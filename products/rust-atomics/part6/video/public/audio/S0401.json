@@ -1,0 +1,386 @@
+{
+ "id": "S0401",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "b6ffd8f8e265829b",
+ "duration": 25.6,
+ "cues": {
+  "trees": 1.44,
+  "dropnode": 5.44,
+  "back": 10.84,
+  "hold": 12.8,
+  "nothing": 17.28,
+  "weak": 23.52
+ },
+ "gaps": [],
+ "text": "Reference counting suits trees. Each node holds Arcs to its children, so dropping a node drops every child nobody else is using. But give a child an Arc back to its parent, and the two hold each other up. Drop the last handle on the parent from outside, and nothing is freed. I tried it. With an Arc back to the parent, neither node was dropped. With a weak pointer back, both were.",
+ "script": "Reference counting suits trees. Each node holds Arcs to its children, so dropping a node drops every child nobody else is using. But give a child an Arc back to its parent, and the two hold each other up. Drop the last handle on the parent from outside, and nothing is freed. I tried it. With an Arc back to the parent, neither node was dropped. With a weak pointer back, both were.",
+ "words": [
+  {
+   "w": "Reference",
+   "s": 0,
+   "e": 0.48
+  },
+  {
+   "w": "counting",
+   "s": 0.56,
+   "e": 0.88
+  },
+  {
+   "w": "suits",
+   "s": 1.04,
+   "e": 1.36
+  },
+  {
+   "w": "trees.",
+   "s": 1.44,
+   "e": 2.28
+  },
+  {
+   "w": "Each",
+   "s": 2.56,
+   "e": 2.8
+  },
+  {
+   "w": "node",
+   "s": 2.88,
+   "e": 3.2
+  },
+  {
+   "w": "holds",
+   "s": 3.28,
+   "e": 3.52
+  },
+  {
+   "w": "Arcs",
+   "s": 3.6,
+   "e": 3.92
+  },
+  {
+   "w": "to",
+   "s": 4,
+   "e": 4.08
+  },
+  {
+   "w": "its",
+   "s": 4.2,
+   "e": 4.32
+  },
+  {
+   "w": "children,",
+   "s": 4.56,
+   "e": 5.04
+  },
+  {
+   "w": "so",
+   "s": 5.12,
+   "e": 5.36
+  },
+  {
+   "w": "dropping",
+   "s": 5.44,
+   "e": 5.76
+  },
+  {
+   "w": "a",
+   "s": 5.84,
+   "e": 5.92
+  },
+  {
+   "w": "node",
+   "s": 6,
+   "e": 6.32
+  },
+  {
+   "w": "drops",
+   "s": 6.56,
+   "e": 6.88
+  },
+  {
+   "w": "every",
+   "s": 6.96,
+   "e": 7.2
+  },
+  {
+   "w": "child",
+   "s": 7.28,
+   "e": 7.68
+  },
+  {
+   "w": "nobody",
+   "s": 7.76,
+   "e": 8.08
+  },
+  {
+   "w": "else",
+   "s": 8.16,
+   "e": 8.32
+  },
+  {
+   "w": "is",
+   "s": 8.4,
+   "e": 8.48
+  },
+  {
+   "w": "using.",
+   "s": 8.56,
+   "e": 9.24
+  },
+  {
+   "w": "But",
+   "s": 9.52,
+   "e": 9.6
+  },
+  {
+   "w": "give",
+   "s": 9.68,
+   "e": 9.76
+  },
+  {
+   "w": "a",
+   "s": 9.84,
+   "e": 9.92
+  },
+  {
+   "w": "child",
+   "s": 10.08,
+   "e": 10.24
+  },
+  {
+   "w": "an",
+   "s": 10.32,
+   "e": 10.4
+  },
+  {
+   "w": "Arc",
+   "s": 10.48,
+   "e": 10.72
+  },
+  {
+   "w": "back",
+   "s": 10.84,
+   "e": 10.96
+  },
+  {
+   "w": "to",
+   "s": 11,
+   "e": 11.04
+  },
+  {
+   "w": "its",
+   "s": 11.16,
+   "e": 11.28
+  },
+  {
+   "w": "parent,",
+   "s": 11.36,
+   "e": 12.08
+  },
+  {
+   "w": "and",
+   "s": 12.12,
+   "e": 12.16
+  },
+  {
+   "w": "the",
+   "s": 12.24,
+   "e": 12.32
+  },
+  {
+   "w": "two",
+   "s": 12.4,
+   "e": 12.64
+  },
+  {
+   "w": "hold",
+   "s": 12.8,
+   "e": 12.96
+  },
+  {
+   "w": "each",
+   "s": 13.04,
+   "e": 13.2
+  },
+  {
+   "w": "other",
+   "s": 13.32,
+   "e": 13.44
+  },
+  {
+   "w": "up.",
+   "s": 13.52,
+   "e": 14.24
+  },
+  {
+   "w": "Drop",
+   "s": 14.36,
+   "e": 14.48
+  },
+  {
+   "w": "the",
+   "s": 14.56,
+   "e": 14.64
+  },
+  {
+   "w": "last",
+   "s": 14.76,
+   "e": 14.88
+  },
+  {
+   "w": "handle",
+   "s": 14.96,
+   "e": 15.28
+  },
+  {
+   "w": "on",
+   "s": 15.32,
+   "e": 15.36
+  },
+  {
+   "w": "the",
+   "s": 15.44,
+   "e": 15.52
+  },
+  {
+   "w": "parent",
+   "s": 15.68,
+   "e": 15.84
+  },
+  {
+   "w": "from",
+   "s": 15.92,
+   "e": 16
+  },
+  {
+   "w": "outside,",
+   "s": 16.28,
+   "e": 16.88
+  },
+  {
+   "w": "and",
+   "s": 17,
+   "e": 17.12
+  },
+  {
+   "w": "nothing",
+   "s": 17.28,
+   "e": 17.44
+  },
+  {
+   "w": "is",
+   "s": 17.52,
+   "e": 17.6
+  },
+  {
+   "w": "freed.",
+   "s": 17.68,
+   "e": 18.56
+  },
+  {
+   "w": "I",
+   "s": 18.64,
+   "e": 18.72
+  },
+  {
+   "w": "tried",
+   "s": 18.76,
+   "e": 18.96
+  },
+  {
+   "w": "it.",
+   "s": 19.04,
+   "e": 19.6
+  },
+  {
+   "w": "With",
+   "s": 19.68,
+   "e": 19.76
+  },
+  {
+   "w": "an",
+   "s": 19.84,
+   "e": 19.92
+  },
+  {
+   "w": "Arc",
+   "s": 20,
+   "e": 20.24
+  },
+  {
+   "w": "back",
+   "s": 20.32,
+   "e": 20.4
+  },
+  {
+   "w": "to",
+   "s": 20.48,
+   "e": 20.56
+  },
+  {
+   "w": "the",
+   "s": 20.6,
+   "e": 20.64
+  },
+  {
+   "w": "parent,",
+   "s": 20.72,
+   "e": 21.36
+  },
+  {
+   "w": "neither",
+   "s": 21.52,
+   "e": 21.84
+  },
+  {
+   "w": "node",
+   "s": 21.96,
+   "e": 22.08
+  },
+  {
+   "w": "was",
+   "s": 22.16,
+   "e": 22.32
+  },
+  {
+   "w": "dropped.",
+   "s": 22.4,
+   "e": 23.2
+  },
+  {
+   "w": "With",
+   "s": 23.24,
+   "e": 23.28
+  },
+  {
+   "w": "a",
+   "s": 23.36,
+   "e": 23.44
+  },
+  {
+   "w": "weak",
+   "s": 23.52,
+   "e": 23.68
+  },
+  {
+   "w": "pointer",
+   "s": 23.76,
+   "e": 24.08
+  },
+  {
+   "w": "back,",
+   "s": 24.2,
+   "e": 24.72
+  },
+  {
+   "w": "both",
+   "s": 24.8,
+   "e": 25.04
+  },
+  {
+   "w": "were.",
+   "s": 25.16,
+   "e": 25.6
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+// Every listing, message and output on screen, copied by part6/check/make_code.py from ../../check/cases, ../../check/expected
+// and part6/check/listings.rs (rustc 1.98.1, edition 2024). Nothing here is typed by hand. Regenerate; never edit.
+export const STRESS = ["stress: 100 runs, 8 threads, 2,000,000 clones and drops per run", "stress: every run allocated once, dropped the value once, freed once"];
+export const ARCDATA1 = "pub struct ArcData<T> {\n    ref_count: AtomicUsize,\n    data: T,\n}";
+export const ARC1 = "pub struct Arc<T> {\n    ptr: NonNull<ArcData<T>>,\n}";
+export const SIZES1 = ["size of Arc<u64>: 8 bytes", "size of Option<Arc<u64>>: 8 bytes"];
+export const SENDSYNC = "unsafe impl<T: Send + Sync> Send for Arc<T> {}\nunsafe impl<T: Send + Sync> Sync for Arc<T> {}";
+export const E_SYNC_HEAD = ["error[E0277]: `Cell<i32>` cannot be shared between threads safely"];
+export const E_SYNC_NOTE = ["21 | unsafe impl<T: Send + Sync> Send for Arc<T> {}", "   |                       ----  ^^^^     ^^^^^^"];
+export const E_SEND_HEAD = ["error[E0277]: `std::sync::MutexGuard<'_, i32>` cannot be sent between threads safely"];
+export const E_SEND_NOTE = ["21 | unsafe impl<T: Send + Sync> Send for Arc<T> {}", "   |                ----         ^^^^     ^^^^^^"];
+export const NEW1 = "pub fn new(data: T) -> Arc<T> {\n    Arc {\n        ptr: NonNull::from(Box::leak(Box::new(ArcData {\n            ref_count: AtomicUsize::new(1),\n            data,\n        }))),\n    }\n}";
+export const DATA1 = "fn data(&self) -> &ArcData<T> {\n    unsafe { self.ptr.as_ref() }\n}";
+export const DEREF1 = "impl<T> Deref for Arc<T> {\n    type Target = T;\n    fn deref(&self) -> &T {\n        &self.data().data\n    }\n}";
+export const CLONE0 = "impl<T> Clone for Arc<T> {\n    fn clone(&self) -> Self {\n        // TODO: Handle overflows.\n        self.data().ref_count.fetch_add(1, Relaxed);\n        Arc {\n            ptr: self.ptr,\n        }\n    }\n}";
+export const OVF = "if self.data().ref_count.fetch_add(1, Relaxed) > usize::MAX / 2 {\n    std::process::abort();\n}";
+export const OVF_OUT = ["count was half of usize::MAX: clone went through, value 5"];
+export const DROP0 = "impl<T> Drop for Arc<T> {\n    fn drop(&mut self) {\n        // TODO: Memory ordering.\n        if self.data().ref_count.fetch_sub(1, …) == 1 {\n            unsafe {\n                drop(Box::from_raw(self.ptr.as_ptr()));\n            }\n        }\n    }\n}";
+export const DROP1 = "impl<T> Drop for Arc<T> {\n    fn drop(&mut self) {\n        if self.data().ref_count.fetch_sub(1, Release) == 1 {\n            fence(Acquire);\n            unsafe {\n                drop(Box::from_raw(self.ptr.as_ptr()));\n            }\n        }\n    }\n}";
+export const DETECT = "struct DetectDrop;\n\nimpl Drop for DetectDrop {\n    fn drop(&mut self) {\n        NUM_DROPS.fetch_add(1, Relaxed);\n    }\n}";
+export const PASSED = ["test: passed"];
+export const GETMUT1 = "pub fn get_mut(arc: &mut Self) -> Option<&mut T> {\n    if arc.data().ref_count.load(Relaxed) == 1 {\n        fence(Acquire);\n        // Safety: Nothing else can access the data, since\n        // there's only one Arc, to which we have exclusive access.\n        unsafe { Some(&mut arc.ptr.as_mut().data) }\n    } else {\n        None\n    }\n}";
+export const GETMUT1_OUT = ["get_mut with one Arc: Some, now [1, 2, 3, 4]", "get_mut with two Arcs: None", "get_mut after the clone is dropped: Some"];
+export const CALLS = "*Arc::get_mut(&mut a).unwrap().get_mut().unwrap() += 1;\n*a.get_mut().unwrap() += 1;";
+export const E0596 = ["error[E0596]: cannot borrow data in dereference of `Arc<std::sync::Mutex<i32>>` as mutable", "  --> c6_method_call.rs:81:6", "   |", "81 |     *a.get_mut().unwrap() += 1;", "   |      ^ cannot borrow as mutable", "   |", "   = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<std::sync::Mutex<i32>>`"];
+export const CYCLE_OUT = ["child holds an Arc to its parent: nodes dropped 0 of 2", "child holds a Weak to its parent: nodes dropped 2 of 2"];
+export const UPG_SIG = "pub fn upgrade(&self) -> Option<Arc<T>> {";
+export const ARCDATA2 = "pub struct ArcData<T> {\n    /// Number of `Arc`s.\n    data_ref_count: AtomicUsize,\n    /// Number of `Arc`s and `Weak`s combined.\n    alloc_ref_count: AtomicUsize,\n    /// The data. `None` if there's only weak pointers left.\n    data: UnsafeCell<Option<T>>,\n}";
+export const ARC2 = "pub struct Arc<T> {\n    weak: Weak<T>,\n}";
+export const WEAK2 = "pub struct Weak<T> {\n    ptr: NonNull<ArcData<T>>,\n}";
+export const SIZE2 = ["size of ArcData<u64> here: 32 bytes"];
+export const SIZE3 = ["size of ArcData<u64> here: 24 bytes"];
+export const WCLONE2 = "if self.data().alloc_ref_count.fetch_add(1, Relaxed) > usize::MAX / 2 {";
+export const ACLONE2 = "let weak = self.weak.clone();\nif weak.data().data_ref_count.fetch_add(1, Relaxed) > usize::MAX / 2 {";
+export const WDROP2 = "if self.data().alloc_ref_count.fetch_sub(1, Release) == 1 {";
+export const ADROP2 = "if self.weak.data().data_ref_count.fetch_sub(1, Release) == 1 {";
+export const ADROP2_NONE = "(*ptr) = None;";
+export const GETMUT2_IF = "if arc.weak.data().alloc_ref_count.load(Relaxed) == 1 {";
+export const GETMUT2_OUT = ["get_mut with one Arc and no Weak: Some", "get_mut with one Arc and one Weak: None"];
+export const UPGRADE2 = "pub fn upgrade(&self) -> Option<Arc<T>> {\n    let mut n = self.data().data_ref_count.load(Relaxed);\n    loop {\n        if n == 0 {\n            return None;\n        }\n        assert!(n < usize::MAX);\n        if let Err(e) =\n            self.data()\n                .data_ref_count\n                .compare_exchange_weak(n, n + 1, Relaxed, Relaxed)\n        {\n            n = e;\n            continue;\n        }\n        return Some(Arc { weak: self.clone() });\n    }\n}";
+export const DOWNGRADE2 = "pub fn downgrade(arc: &Self) -> Weak<T> {\n    arc.weak.clone()\n}";
+export const WEAK_OUT = ["one Arc, one Weak:                 value dropped: 0, allocation freed: 0", "after the last Arc is dropped:     value dropped: 1, allocation freed: 0", "upgrade now: None", "after the last Weak is dropped:    value dropped: 1, allocation freed: 1"];
+export const ANNOYING = "fn annoying(mut arc: Arc<Something>) {\n    loop {\n        let weak = Arc::downgrade(&arc);\n        drop(arc);\n        println!(\"I have no Arc!\");\n        arc = weak.upgrade().unwrap();\n        drop(weak);\n        println!(\"I have no Weak!\");\n    }\n}";
+export const ARCDATA3 = "pub struct ArcData<T> {\n    /// Number of `Arc`s.\n    data_ref_count: AtomicUsize,\n    /// Number of `Weak`s, plus one if there are any `Arc`s.\n    alloc_ref_count: AtomicUsize,\n    /// The data. Dropped if there are only weak pointers left.\n    data: UnsafeCell<ManuallyDrop<T>>,\n}";
+export const ARC3 = "pub struct Arc<T> {\n    ptr: NonNull<ArcData<T>>,\n}";
+export const WEAK3 = "pub struct Weak<T> {\n    ptr: NonNull<ArcData<T>>,\n}";
+export const ACLONE3 = "impl<T> Clone for Arc<T> {\n    fn clone(&self) -> Self {\n        if self.data().data_ref_count.fetch_add(1, Relaxed) > usize::MAX / 2 {\n            std::process::abort();\n        }\n        Arc { ptr: self.ptr }\n    }\n}";
+export const DEREF3 = "unsafe { &*self.data().data.get() }";
+export const ADROP3 = "impl<T> Drop for Arc<T> {\n    fn drop(&mut self) {\n        if self.data().data_ref_count.fetch_sub(1, Release) == 1 {\n            fence(Acquire);\n            // Safety: The data reference counter is zero,\n            // so nothing will access the data anymore.\n            unsafe {\n                ManuallyDrop::drop(&mut *self.data().data.get());\n            }\n            // Now that there's no `Arc<T>`s left,\n            // drop the implicit weak pointer that represented all `Arc<T>`s.\n            drop(Weak { ptr: self.ptr });\n        }\n    }\n}";
+export const UPG3_LAST = "return Some(Arc { ptr: self.ptr });";
+export const LOCKCAS = "if arc.data().alloc_ref_count.compare_exchange(\n    1, usize::MAX, Acquire, Relaxed\n).is_err() {";
+export const WDROP3 = "if self.data().alloc_ref_count.fetch_sub(1, Release) == 1 {";
+export const DOWN_CAS = ".compare_exchange_weak(n, n + 1, Acquire, Relaxed)";
+export const ADROP3_LINE = "if self.data().data_ref_count.fetch_sub(1, Release) == 1 {";
+export const GETMUT3 = "pub fn get_mut(arc: &mut Self) -> Option<&mut T> {\n    // Acquire matches Weak::drop's Release decrement, to make sure any\n    // upgraded pointers are visible in the next data_ref_count.load.\n    if arc.data().alloc_ref_count.compare_exchange(\n        1, usize::MAX, Acquire, Relaxed\n    ).is_err() {\n        return None;\n    }\n    let is_unique = arc.data().data_ref_count.load(Relaxed) == 1;\n    // Release matches Acquire increment in `downgrade`, to make sure any\n    // changes to the data_ref_count that come after `downgrade` don't\n    // change the is_unique result above.\n    arc.data().alloc_ref_count.store(1, Release);\n    if !is_unique {\n        return None;\n    }\n    // Acquire to match Arc::drop's Release decrement, to make sure nothing\n    // else is accessing the data.\n    fence(Acquire);\n    unsafe { Some(&mut *arc.data().data.get()) }\n}";
+export const DOWNGRADE3 = "pub fn downgrade(arc: &Self) -> Weak<T> {\n    let mut n = arc.data().alloc_ref_count.load(Relaxed);\n    loop {\n        if n == usize::MAX {\n            std::hint::spin_loop();\n            n = arc.data().alloc_ref_count.load(Relaxed);\n            continue;\n        }\n        assert!(n < usize::MAX - 1);\n        // Acquire synchronises with get_mut's release-store.\n        if let Err(e) =\n            arc.data()\n                .alloc_ref_count\n                .compare_exchange_weak(n, n + 1, Acquire, Relaxed)\n        {\n            n = e;\n            continue;\n        }\n        return Weak { ptr: arc.ptr };\n    }\n}";
+export const OPT_RACE = ["get_mut while another thread keeps downgrading and upgrading: Some 0 times"];
+export const TEST_TRIM = "let x = Arc::new((\"hello\", DetectDrop));\nlet y = x.clone();\nlet t = std::thread::spawn(move || {\n    assert_eq!(x.0, \"hello\");\n});\nassert_eq!(y.0, \"hello\");\nt.join().unwrap();\nassert_eq!(NUM_DROPS.load(Relaxed), 0);\ndrop(y);\nassert_eq!(NUM_DROPS.load(Relaxed), 1);";
+export const GETMUT3_TRIM = "pub fn get_mut(arc: &mut Self) -> Option<&mut T> {\n    if arc.data().alloc_ref_count.compare_exchange(\n        1, usize::MAX, Acquire, Relaxed\n    ).is_err() {\n        return None;\n    }\n    let is_unique = arc.data().data_ref_count.load(Relaxed) == 1;\n    arc.data().alloc_ref_count.store(1, Release);\n    if !is_unique {\n        return None;\n    }\n    fence(Acquire);\n    unsafe { Some(&mut *arc.data().data.get()) }\n}";
+export const ILLUS: Record<string, string> = {
+ "TEST_TRIM": "the source's test with its comments removed: tagged 'trimmed' on screen",
+ "GETMUT3_TRIM": "the optimized get_mut with its comments removed, to fit beside its partners: tagged 'trimmed'"
+};

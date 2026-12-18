@@ -1,0 +1,521 @@
+{
+ "id": "S0103",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "20aeaeece0b4f261",
+ "duration": 39.624,
+ "cues": {
+  "promise": 7.2,
+  "sent": 14.44,
+  "both": 23.144,
+  "sync": 25.384,
+  "send": 29.704,
+  "sharing": 36.344
+ },
+ "gaps": [
+  {
+   "at": 19.148,
+   "d": 3.997
+  }
+ ],
+ "text": "With a raw pointer inside, the compiler assumes the worst: our Arc can't cross threads at all until we promise it can, with unsafe implementations of Send and Sync. So here's the question. An Arc is sent to another thread. What must the value inside allow, and why? Both things. It must be Sync, because two threads can now read the same value. And it must be Send, because the other thread might be the last to let go, and drop the value over there. The same goes for sharing an Arc, since a shared one can be cloned.",
+ "script": "With a raw pointer inside, the compiler assumes the worst: our Arc can't cross threads at all until we promise it can, with unsafe implementations of Send and Sync. So here's the question. An Arc is sent to another thread. What must the value inside allow, and why? Both things. It must be Sync, because two threads can now read the same value. And it must be Send, because the other thread might be the last to let go, and drop the value over there. The same goes for sharing an Arc, since a shared one can be cloned.",
+ "words": [
+  {
+   "w": "With",
+   "s": 0,
+   "e": 0.14
+  },
+  {
+   "w": "a",
+   "s": 0.16,
+   "e": 0.2
+  },
+  {
+   "w": "raw",
+   "s": 0.24,
+   "e": 0.48
+  },
+  {
+   "w": "pointer",
+   "s": 0.56,
+   "e": 0.983
+  },
+  {
+   "w": "inside,",
+   "s": 1.04,
+   "e": 1.6
+  },
+  {
+   "w": "the",
+   "s": 1.84,
+   "e": 1.973
+  },
+  {
+   "w": "compiler",
+   "s": 2,
+   "e": 2.56
+  },
+  {
+   "w": "assumes",
+   "s": 2.68,
+   "e": 3.04
+  },
+  {
+   "w": "the",
+   "s": 3.12,
+   "e": 3.2
+  },
+  {
+   "w": "worst:",
+   "s": 3.28,
+   "e": 4.24
+  },
+  {
+   "w": "our",
+   "s": 4.32,
+   "e": 4.48
+  },
+  {
+   "w": "Arc",
+   "s": 4.56,
+   "e": 4.88
+  },
+  {
+   "w": "can't",
+   "s": 5.04,
+   "e": 5.28
+  },
+  {
+   "w": "cross",
+   "s": 5.36,
+   "e": 5.6
+  },
+  {
+   "w": "threads",
+   "s": 5.76,
+   "e": 5.92
+  },
+  {
+   "w": "at",
+   "s": 6,
+   "e": 6.08
+  },
+  {
+   "w": "all",
+   "s": 6.16,
+   "e": 6.4
+  },
+  {
+   "w": "until",
+   "s": 6.56,
+   "e": 6.8
+  },
+  {
+   "w": "we",
+   "s": 6.88,
+   "e": 7.04
+  },
+  {
+   "w": "promise",
+   "s": 7.2,
+   "e": 7.36
+  },
+  {
+   "w": "it",
+   "s": 7.44,
+   "e": 7.52
+  },
+  {
+   "w": "can,",
+   "s": 7.6,
+   "e": 8.24
+  },
+  {
+   "w": "with",
+   "s": 8.36,
+   "e": 8.48
+  },
+  {
+   "w": "unsafe",
+   "s": 8.72,
+   "e": 8.96
+  },
+  {
+   "w": "implementations",
+   "s": 9.04,
+   "e": 9.92
+  },
+  {
+   "w": "of",
+   "s": 10,
+   "e": 10.08
+  },
+  {
+   "w": "Send",
+   "s": 10.16,
+   "e": 10.56
+  },
+  {
+   "w": "and",
+   "s": 10.64,
+   "e": 10.72
+  },
+  {
+   "w": "Sync.",
+   "s": 10.88,
+   "e": 11.28
+  },
+  {
+   "w": "So",
+   "s": 12,
+   "e": 12.08
+  },
+  {
+   "w": "here's",
+   "s": 12.16,
+   "e": 12.32
+  },
+  {
+   "w": "the",
+   "s": 12.4,
+   "e": 12.48
+  },
+  {
+   "w": "question.",
+   "s": 12.56,
+   "e": 13.04
+  },
+  {
+   "w": "An",
+   "s": 13.6,
+   "e": 13.68
+  },
+  {
+   "w": "Arc",
+   "s": 13.76,
+   "e": 14.08
+  },
+  {
+   "w": "is",
+   "s": 14.16,
+   "e": 14.32
+  },
+  {
+   "w": "sent",
+   "s": 14.44,
+   "e": 14.56
+  },
+  {
+   "w": "to",
+   "s": 14.6,
+   "e": 14.64
+  },
+  {
+   "w": "another",
+   "s": 14.72,
+   "e": 15.04
+  },
+  {
+   "w": "thread.",
+   "s": 15.12,
+   "e": 15.8
+  },
+  {
+   "w": "What",
+   "s": 16.08,
+   "e": 16.24
+  },
+  {
+   "w": "must",
+   "s": 16.32,
+   "e": 16.4
+  },
+  {
+   "w": "the",
+   "s": 16.48,
+   "e": 16.56
+  },
+  {
+   "w": "value",
+   "s": 16.64,
+   "e": 16.88
+  },
+  {
+   "w": "inside",
+   "s": 16.96,
+   "e": 17.44
+  },
+  {
+   "w": "allow,",
+   "s": 17.72,
+   "e": 18.32
+  },
+  {
+   "w": "and",
+   "s": 18.4,
+   "e": 18.48
+  },
+  {
+   "w": "why?",
+   "s": 18.56,
+   "e": 19.12
+  },
+  {
+   "w": "Both",
+   "s": 23.144,
+   "e": 23.464
+  },
+  {
+   "w": "things.",
+   "s": 23.704,
+   "e": 24.424
+  },
+  {
+   "w": "It",
+   "s": 24.504,
+   "e": 24.584
+  },
+  {
+   "w": "must",
+   "s": 24.704,
+   "e": 24.824
+  },
+  {
+   "w": "be",
+   "s": 24.944,
+   "e": 25.064
+  },
+  {
+   "w": "Sync,",
+   "s": 25.384,
+   "e": 25.837
+  },
+  {
+   "w": "because",
+   "s": 25.971,
+   "e": 26.104
+  },
+  {
+   "w": "two",
+   "s": 26.184,
+   "e": 26.264
+  },
+  {
+   "w": "threads",
+   "s": 26.344,
+   "e": 26.744
+  },
+  {
+   "w": "can",
+   "s": 26.824,
+   "e": 26.904
+  },
+  {
+   "w": "now",
+   "s": 26.984,
+   "e": 27.144
+  },
+  {
+   "w": "read",
+   "s": 27.224,
+   "e": 27.384
+  },
+  {
+   "w": "the",
+   "s": 27.464,
+   "e": 27.544
+  },
+  {
+   "w": "same",
+   "s": 27.624,
+   "e": 27.864
+  },
+  {
+   "w": "value.",
+   "s": 27.944,
+   "e": 28.931
+  },
+  {
+   "w": "And",
+   "s": 28.957,
+   "e": 28.984
+  },
+  {
+   "w": "it",
+   "s": 29.064,
+   "e": 29.144
+  },
+  {
+   "w": "must",
+   "s": 29.224,
+   "e": 29.384
+  },
+  {
+   "w": "be",
+   "s": 29.464,
+   "e": 29.624
+  },
+  {
+   "w": "Send,",
+   "s": 29.704,
+   "e": 30.451
+  },
+  {
+   "w": "because",
+   "s": 30.557,
+   "e": 30.664
+  },
+  {
+   "w": "the",
+   "s": 30.744,
+   "e": 30.824
+  },
+  {
+   "w": "other",
+   "s": 30.904,
+   "e": 31.064
+  },
+  {
+   "w": "thread",
+   "s": 31.144,
+   "e": 31.464
+  },
+  {
+   "w": "might",
+   "s": 31.544,
+   "e": 31.704
+  },
+  {
+   "w": "be",
+   "s": 31.784,
+   "e": 31.864
+  },
+  {
+   "w": "the",
+   "s": 31.944,
+   "e": 32.024
+  },
+  {
+   "w": "last",
+   "s": 32.184,
+   "e": 32.344
+  },
+  {
+   "w": "to",
+   "s": 32.384,
+   "e": 32.424
+  },
+  {
+   "w": "let",
+   "s": 32.504,
+   "e": 32.744
+  },
+  {
+   "w": "go,",
+   "s": 33.024,
+   "e": 33.357
+  },
+  {
+   "w": "and",
+   "s": 33.411,
+   "e": 33.464
+  },
+  {
+   "w": "drop",
+   "s": 33.584,
+   "e": 33.704
+  },
+  {
+   "w": "the",
+   "s": 33.744,
+   "e": 33.784
+  },
+  {
+   "w": "value",
+   "s": 33.864,
+   "e": 34.184
+  },
+  {
+   "w": "over",
+   "s": 34.264,
+   "e": 34.424
+  },
+  {
+   "w": "there.",
+   "s": 34.504,
+   "e": 35.424
+  },
+  {
+   "w": "The",
+   "s": 35.464,
+   "e": 35.544
+  },
+  {
+   "w": "same",
+   "s": 35.624,
+   "e": 35.784
+  },
+  {
+   "w": "goes",
+   "s": 35.864,
+   "e": 36.104
+  },
+  {
+   "w": "for",
+   "s": 36.184,
+   "e": 36.264
+  },
+  {
+   "w": "sharing",
+   "s": 36.344,
+   "e": 36.664
+  },
+  {
+   "w": "an",
+   "s": 36.704,
+   "e": 36.744
+  },
+  {
+   "w": "Arc,",
+   "s": 36.824,
+   "e": 37.437
+  },
+  {
+   "w": "since",
+   "s": 37.491,
+   "e": 37.544
+  },
+  {
+   "w": "a",
+   "s": 37.704,
+   "e": 37.744
+  },
+  {
+   "w": "shared",
+   "s": 37.784,
+   "e": 38.024
+  },
+  {
+   "w": "one",
+   "s": 38.104,
+   "e": 38.344
+  },
+  {
+   "w": "can",
+   "s": 38.424,
+   "e": 38.504
+  },
+  {
+   "w": "be",
+   "s": 38.584,
+   "e": 38.664
+  },
+  {
+   "w": "cloned.",
+   "s": 38.744,
+   "e": 39.624
+  }
+ ]
+}

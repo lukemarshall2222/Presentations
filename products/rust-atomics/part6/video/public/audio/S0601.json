@@ -1,0 +1,386 @@
+{
+ "id": "S0601",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "c54505f713650f40",
+ "duration": 26.72,
+ "cues": {
+  "l1": 3.68,
+  "l2": 5.6,
+  "l3": 9.84,
+  "l4": 12.56,
+  "l5": 15.92,
+  "l6": 21.96
+ },
+ "gaps": [],
+ "text": "So: an Arc is a pointer and a counter. Count up with relaxed. Count down with release, and let only the last one acquire. Abort long before the count could wrap. A weak pointer keeps the memory, not the value. Count all the Arcs as one weak pointer, and nobody pays for weak pointers they don't use. And when two counters must agree, a lock held for a single load can be enough.",
+ "script": "So: an Arc is a pointer and a counter. Count up with relaxed. Count down with release, and let only the last one acquire. Abort long before the count could wrap. A weak pointer keeps the memory, not the value. Count all the Arcs as one weak pointer, and nobody pays for weak pointers they don't use. And when two counters must agree, a lock held for a single load can be enough.",
+ "words": [
+  {
+   "w": "So:",
+   "s": 0,
+   "e": 0.64
+  },
+  {
+   "w": "an",
+   "s": 0.88,
+   "e": 0.96
+  },
+  {
+   "w": "Arc",
+   "s": 1.04,
+   "e": 1.36
+  },
+  {
+   "w": "is",
+   "s": 1.44,
+   "e": 1.52
+  },
+  {
+   "w": "a",
+   "s": 1.6,
+   "e": 1.68
+  },
+  {
+   "w": "pointer",
+   "s": 1.76,
+   "e": 2.24
+  },
+  {
+   "w": "and",
+   "s": 2.4,
+   "e": 2.48
+  },
+  {
+   "w": "a",
+   "s": 2.52,
+   "e": 2.56
+  },
+  {
+   "w": "counter.",
+   "s": 2.64,
+   "e": 3.4
+  },
+  {
+   "w": "Count",
+   "s": 3.68,
+   "e": 3.92
+  },
+  {
+   "w": "up",
+   "s": 4,
+   "e": 4.16
+  },
+  {
+   "w": "with",
+   "s": 4.32,
+   "e": 4.48
+  },
+  {
+   "w": "relaxed.",
+   "s": 4.6,
+   "e": 5.36
+  },
+  {
+   "w": "Count",
+   "s": 5.6,
+   "e": 5.84
+  },
+  {
+   "w": "down",
+   "s": 5.92,
+   "e": 6.32
+  },
+  {
+   "w": "with",
+   "s": 6.4,
+   "e": 6.56
+  },
+  {
+   "w": "release,",
+   "s": 6.84,
+   "e": 7.44
+  },
+  {
+   "w": "and",
+   "s": 7.48,
+   "e": 7.52
+  },
+  {
+   "w": "let",
+   "s": 7.6,
+   "e": 7.76
+  },
+  {
+   "w": "only",
+   "s": 7.84,
+   "e": 8.08
+  },
+  {
+   "w": "the",
+   "s": 8.16,
+   "e": 8.24
+  },
+  {
+   "w": "last",
+   "s": 8.32,
+   "e": 8.64
+  },
+  {
+   "w": "one",
+   "s": 8.72,
+   "e": 8.8
+  },
+  {
+   "w": "acquire.",
+   "s": 8.88,
+   "e": 9.6
+  },
+  {
+   "w": "Abort",
+   "s": 9.84,
+   "e": 10.32
+  },
+  {
+   "w": "long",
+   "s": 10.48,
+   "e": 10.72
+  },
+  {
+   "w": "before",
+   "s": 10.88,
+   "e": 11.04
+  },
+  {
+   "w": "the",
+   "s": 11.08,
+   "e": 11.12
+  },
+  {
+   "w": "count",
+   "s": 11.2,
+   "e": 11.44
+  },
+  {
+   "w": "could",
+   "s": 11.52,
+   "e": 11.6
+  },
+  {
+   "w": "wrap.",
+   "s": 11.68,
+   "e": 12.28
+  },
+  {
+   "w": "A",
+   "s": 12.56,
+   "e": 12.64
+  },
+  {
+   "w": "weak",
+   "s": 12.72,
+   "e": 12.96
+  },
+  {
+   "w": "pointer",
+   "s": 13.04,
+   "e": 13.44
+  },
+  {
+   "w": "keeps",
+   "s": 13.52,
+   "e": 13.68
+  },
+  {
+   "w": "the",
+   "s": 13.76,
+   "e": 13.84
+  },
+  {
+   "w": "memory,",
+   "s": 13.92,
+   "e": 14.56
+  },
+  {
+   "w": "not",
+   "s": 14.64,
+   "e": 14.8
+  },
+  {
+   "w": "the",
+   "s": 14.84,
+   "e": 14.88
+  },
+  {
+   "w": "value.",
+   "s": 14.96,
+   "e": 15.44
+  },
+  {
+   "w": "Count",
+   "s": 15.92,
+   "e": 16.24
+  },
+  {
+   "w": "all",
+   "s": 16.32,
+   "e": 16.48
+  },
+  {
+   "w": "the",
+   "s": 16.56,
+   "e": 16.64
+  },
+  {
+   "w": "Arcs",
+   "s": 16.72,
+   "e": 17.04
+  },
+  {
+   "w": "as",
+   "s": 17.12,
+   "e": 17.2
+  },
+  {
+   "w": "one",
+   "s": 17.28,
+   "e": 17.52
+  },
+  {
+   "w": "weak",
+   "s": 17.6,
+   "e": 17.84
+  },
+  {
+   "w": "pointer,",
+   "s": 17.92,
+   "e": 18.64
+  },
+  {
+   "w": "and",
+   "s": 18.72,
+   "e": 18.8
+  },
+  {
+   "w": "nobody",
+   "s": 18.84,
+   "e": 19.2
+  },
+  {
+   "w": "pays",
+   "s": 19.307,
+   "e": 19.52
+  },
+  {
+   "w": "for",
+   "s": 19.6,
+   "e": 19.68
+  },
+  {
+   "w": "weak",
+   "s": 19.76,
+   "e": 19.92
+  },
+  {
+   "w": "pointers",
+   "s": 20,
+   "e": 20.4
+  },
+  {
+   "w": "they",
+   "s": 20.44,
+   "e": 20.48
+  },
+  {
+   "w": "don't",
+   "s": 20.56,
+   "e": 20.72
+  },
+  {
+   "w": "use.",
+   "s": 20.88,
+   "e": 21.44
+  },
+  {
+   "w": "And",
+   "s": 21.68,
+   "e": 21.84
+  },
+  {
+   "w": "when",
+   "s": 21.96,
+   "e": 22.08
+  },
+  {
+   "w": "two",
+   "s": 22.16,
+   "e": 22.24
+  },
+  {
+   "w": "counters",
+   "s": 22.32,
+   "e": 22.72
+  },
+  {
+   "w": "must",
+   "s": 22.8,
+   "e": 22.88
+  },
+  {
+   "w": "agree,",
+   "s": 22.96,
+   "e": 23.76
+  },
+  {
+   "w": "a",
+   "s": 23.84,
+   "e": 23.92
+  },
+  {
+   "w": "lock",
+   "s": 24,
+   "e": 24.24
+  },
+  {
+   "w": "held",
+   "s": 24.32,
+   "e": 24.56
+  },
+  {
+   "w": "for",
+   "s": 24.64,
+   "e": 24.72
+  },
+  {
+   "w": "a",
+   "s": 24.8,
+   "e": 24.88
+  },
+  {
+   "w": "single",
+   "s": 25.04,
+   "e": 25.2
+  },
+  {
+   "w": "load",
+   "s": 25.28,
+   "e": 25.76
+  },
+  {
+   "w": "can",
+   "s": 25.84,
+   "e": 25.92
+  },
+  {
+   "w": "be",
+   "s": 25.96,
+   "e": 26
+  },
+  {
+   "w": "enough.",
+   "s": 26.08,
+   "e": 26.72
+  }
+ ]
+}

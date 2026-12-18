@@ -1,0 +1,456 @@
+{
+ "id": "S0404",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "9c351701ff07df57",
+ "duration": 29.6,
+ "cues": {
+  "weakclone": 0,
+  "arcclone": 3.76,
+  "weakdrop": 9.68,
+  "arcdrop": 14.64,
+  "none": 20.24,
+  "fields": 24.32
+ },
+ "gaps": [],
+ "text": "Cloning a weak pointer is our old clone, on the second counter. Cloning an Arc clones its weak pointer, then adds one to the Arc counter. Dropping a weak pointer is our old drop: the last one frees the block. Dropping an Arc subtracts from the Arc counter, and if it was the last, sets the value to None, which drops it. The second counter takes care of itself. After an Arc's own drop runs, its fields are dropped, and its one field is a weak pointer.",
+ "script": "Cloning a weak pointer is our old clone, on the second counter. Cloning an Arc clones its weak pointer, then adds one to the Arc counter. Dropping a weak pointer is our old drop: the last one frees the block. Dropping an Arc subtracts from the Arc counter, and if it was the last, sets the value to None, which drops it. The second counter takes care of itself. After an Arc's own drop runs, its fields are dropped, and its one field is a weak pointer.",
+ "words": [
+  {
+   "w": "Cloning",
+   "s": 0,
+   "e": 0.352
+  },
+  {
+   "w": "a",
+   "s": 0.4,
+   "e": 0.44
+  },
+  {
+   "w": "weak",
+   "s": 0.48,
+   "e": 0.74
+  },
+  {
+   "w": "pointer",
+   "s": 0.8,
+   "e": 1.223
+  },
+  {
+   "w": "is",
+   "s": 1.28,
+   "e": 1.48
+  },
+  {
+   "w": "our",
+   "s": 1.52,
+   "e": 1.707
+  },
+  {
+   "w": "old",
+   "s": 1.76,
+   "e": 2
+  },
+  {
+   "w": "clone,",
+   "s": 2.08,
+   "e": 2.56
+  },
+  {
+   "w": "on",
+   "s": 2.72,
+   "e": 2.82
+  },
+  {
+   "w": "the",
+   "s": 2.84,
+   "e": 2.907
+  },
+  {
+   "w": "second",
+   "s": 2.92,
+   "e": 3.227
+  },
+  {
+   "w": "counter.",
+   "s": 3.28,
+   "e": 3.68
+  },
+  {
+   "w": "Cloning",
+   "s": 3.76,
+   "e": 4.672
+  },
+  {
+   "w": "an",
+   "s": 4.72,
+   "e": 4.84
+  },
+  {
+   "w": "Arc",
+   "s": 4.88,
+   "e": 5.173
+  },
+  {
+   "w": "clones",
+   "s": 5.28,
+   "e": 5.84
+  },
+  {
+   "w": "its",
+   "s": 5.92,
+   "e": 6
+  },
+  {
+   "w": "weak",
+   "s": 6.08,
+   "e": 6.24
+  },
+  {
+   "w": "pointer,",
+   "s": 6.32,
+   "e": 7.04
+  },
+  {
+   "w": "then",
+   "s": 7.12,
+   "e": 7.28
+  },
+  {
+   "w": "adds",
+   "s": 7.36,
+   "e": 7.6
+  },
+  {
+   "w": "one",
+   "s": 7.68,
+   "e": 7.84
+  },
+  {
+   "w": "to",
+   "s": 7.92,
+   "e": 8
+  },
+  {
+   "w": "the",
+   "s": 8.08,
+   "e": 8.16
+  },
+  {
+   "w": "Arc",
+   "s": 8.24,
+   "e": 8.4
+  },
+  {
+   "w": "counter.",
+   "s": 8.48,
+   "e": 8.96
+  },
+  {
+   "w": "Dropping",
+   "s": 9.68,
+   "e": 10.12
+  },
+  {
+   "w": "a",
+   "s": 10.16,
+   "e": 10.24
+  },
+  {
+   "w": "weak",
+   "s": 10.4,
+   "e": 10.48
+  },
+  {
+   "w": "pointer",
+   "s": 10.96,
+   "e": 11.04
+  },
+  {
+   "w": "is",
+   "s": 11.12,
+   "e": 11.2
+  },
+  {
+   "w": "our",
+   "s": 11.36,
+   "e": 11.44
+  },
+  {
+   "w": "old",
+   "s": 11.68,
+   "e": 11.76
+  },
+  {
+   "w": "drop:",
+   "s": 12.08,
+   "e": 12.44
+  },
+  {
+   "w": "the",
+   "s": 12.48,
+   "e": 12.56
+  },
+  {
+   "w": "last",
+   "s": 12.8,
+   "e": 12.88
+  },
+  {
+   "w": "one",
+   "s": 13.12,
+   "e": 13.2
+  },
+  {
+   "w": "frees",
+   "s": 13.28,
+   "e": 13.6
+  },
+  {
+   "w": "the",
+   "s": 13.64,
+   "e": 13.68
+  },
+  {
+   "w": "block.",
+   "s": 14,
+   "e": 14.6
+  },
+  {
+   "w": "Dropping",
+   "s": 14.64,
+   "e": 15.04
+  },
+  {
+   "w": "an",
+   "s": 15.12,
+   "e": 15.2
+  },
+  {
+   "w": "Arc",
+   "s": 15.52,
+   "e": 15.68
+  },
+  {
+   "w": "subtracts",
+   "s": 15.92,
+   "e": 16.32
+  },
+  {
+   "w": "from",
+   "s": 16.4,
+   "e": 16.48
+  },
+  {
+   "w": "the",
+   "s": 16.52,
+   "e": 16.56
+  },
+  {
+   "w": "Arc",
+   "s": 16.8,
+   "e": 17
+  },
+  {
+   "w": "counter,",
+   "s": 17.2,
+   "e": 17.68
+  },
+  {
+   "w": "and",
+   "s": 17.76,
+   "e": 17.8
+  },
+  {
+   "w": "if",
+   "s": 17.84,
+   "e": 17.92
+  },
+  {
+   "w": "it",
+   "s": 17.96,
+   "e": 18
+  },
+  {
+   "w": "was",
+   "s": 18.08,
+   "e": 18.16
+  },
+  {
+   "w": "the",
+   "s": 18.24,
+   "e": 18.32
+  },
+  {
+   "w": "last,",
+   "s": 18.72,
+   "e": 18.96
+  },
+  {
+   "w": "sets",
+   "s": 19.2,
+   "e": 19.24
+  },
+  {
+   "w": "the",
+   "s": 19.28,
+   "e": 19.36
+  },
+  {
+   "w": "value",
+   "s": 19.68,
+   "e": 19.72
+  },
+  {
+   "w": "to",
+   "s": 19.76,
+   "e": 19.92
+  },
+  {
+   "w": "None,",
+   "s": 20.24,
+   "e": 20.52
+  },
+  {
+   "w": "which",
+   "s": 20.64,
+   "e": 20.8
+  },
+  {
+   "w": "drops",
+   "s": 20.96,
+   "e": 21.04
+  },
+  {
+   "w": "it.",
+   "s": 21.12,
+   "e": 21.72
+  },
+  {
+   "w": "The",
+   "s": 21.76,
+   "e": 21.92
+  },
+  {
+   "w": "second",
+   "s": 22.08,
+   "e": 22.16
+  },
+  {
+   "w": "counter",
+   "s": 22.48,
+   "e": 22.6
+  },
+  {
+   "w": "takes",
+   "s": 22.72,
+   "e": 22.8
+  },
+  {
+   "w": "care",
+   "s": 22.88,
+   "e": 22.96
+  },
+  {
+   "w": "of",
+   "s": 23.04,
+   "e": 23.12
+  },
+  {
+   "w": "itself.",
+   "s": 23.2,
+   "e": 24.16
+  },
+  {
+   "w": "After",
+   "s": 24.32,
+   "e": 24.4
+  },
+  {
+   "w": "an",
+   "s": 24.48,
+   "e": 24.6
+  },
+  {
+   "w": "Arc's",
+   "s": 24.72,
+   "e": 25
+  },
+  {
+   "w": "own",
+   "s": 25.12,
+   "e": 25.28
+  },
+  {
+   "w": "drop",
+   "s": 25.44,
+   "e": 25.52
+  },
+  {
+   "w": "runs,",
+   "s": 25.84,
+   "e": 26.16
+  },
+  {
+   "w": "its",
+   "s": 26.32,
+   "e": 26.4
+  },
+  {
+   "w": "fields",
+   "s": 26.72,
+   "e": 26.76
+  },
+  {
+   "w": "are",
+   "s": 26.8,
+   "e": 26.88
+  },
+  {
+   "w": "dropped,",
+   "s": 26.96,
+   "e": 27.4
+  },
+  {
+   "w": "and",
+   "s": 27.44,
+   "e": 27.52
+  },
+  {
+   "w": "its",
+   "s": 27.68,
+   "e": 27.76
+  },
+  {
+   "w": "one",
+   "s": 27.84,
+   "e": 28
+  },
+  {
+   "w": "field",
+   "s": 28.32,
+   "e": 28.4
+  },
+  {
+   "w": "is",
+   "s": 28.48,
+   "e": 28.52
+  },
+  {
+   "w": "a",
+   "s": 28.56,
+   "e": 28.64
+  },
+  {
+   "w": "weak",
+   "s": 28.88,
+   "e": 29.08
+  },
+  {
+   "w": "pointer.",
+   "s": 29.28,
+   "e": 29.6
+  }
+ ]
+}

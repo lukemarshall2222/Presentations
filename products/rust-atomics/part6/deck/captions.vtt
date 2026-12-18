@@ -1,0 +1,1210 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.430
+Eight threads share one value.
+
+2
+00:00:02.760 --> 00:00:06.350
+Between them they make 2,000,000 copies of a pointer to it,
+
+3
+00:00:06.280 --> 00:00:08.590
+and throw every copy away.
+
+4
+00:00:08.520 --> 00:00:11.737
+At the end, the value is dropped exactly once,
+
+5
+00:00:11.613 --> 00:00:15.950
+and its memory freed exactly once, by whichever thread happens to let
+
+6
+00:00:15.880 --> 00:00:17.390
+go last.
+
+7
+00:00:17.320 --> 00:00:19.470
+I ran it a hundred times.
+
+8
+00:00:19.480 --> 00:00:22.910
+Every one of the eight was last at least eight times,
+
+9
+00:00:22.840 --> 00:00:24.910
+and none of them knew in advance.
+
+10
+00:00:25.400 --> 00:00:27.310
+Something has to do the counting.
+
+11
+00:00:27.640 --> 00:00:31.070
+Let's build it three times, each better than the last,
+
+12
+00:00:31.000 --> 00:00:33.790
+and see why every ordering in it is there.
+
+13
+00:00:36.200 --> 00:00:38.270
+Arc gives you shared ownership.
+
+14
+00:00:38.600 --> 00:00:41.950
+Arc::new allocates memory, just like Box::new.
+
+15
+00:00:42.360 --> 00:00:45.390
+But cloning an Arc doesn't allocate again:
+
+16
+00:00:45.320 --> 00:00:47.630
+the clone points at the same memory,
+
+17
+00:00:47.560 --> 00:00:51.150
+and that memory is freed only when the last clone is gone.
+
+18
+00:00:51.320 --> 00:00:53.230
+We can't build that on a box,
+
+19
+00:00:53.200 --> 00:00:55.950
+because a box has exactly one owner.
+
+20
+00:00:55.840 --> 00:00:59.390
+And we can't use a reference, because "until the last clone is
+
+21
+00:00:59.320 --> 00:01:02.750
+dropped" isn't a lifetime the compiler can check.
+
+22
+00:01:02.680 --> 00:01:06.830
+So we'll use a raw pointer, and keep track of ownership ourselves.
+
+23
+00:01:07.333 --> 00:01:11.083
+Inside, an Arc is a pointer to a shared block,
+
+24
+00:01:11.013 --> 00:01:13.203
+which holds a counter and the data.
+
+25
+00:01:13.333 --> 00:01:17.643
+The pointer type is NonNull: a pointer that can never be null.
+
+26
+00:01:17.973 --> 00:01:20.843
+That costs nothing, and it buys something.
+
+27
+00:01:21.253 --> 00:01:25.643
+Since the all-zero value can't occur, an optional Arc can use it
+
+28
+00:01:25.573 --> 00:01:26.963
+to mean None.
+
+29
+00:01:27.093 --> 00:01:29.963
+On this laptop, both are eight bytes.
+
+30
+00:01:30.467 --> 00:01:34.857
+With a raw pointer inside, the compiler assumes the worst:
+
+31
+00:01:34.787 --> 00:01:38.857
+our Arc can't cross threads at all until we promise it can,
+
+32
+00:01:38.827 --> 00:01:41.897
+with unsafe implementations of Send and Sync.
+
+33
+00:01:42.467 --> 00:01:43.657
+So here's the question.
+
+34
+00:01:44.067 --> 00:01:46.417
+An Arc is sent to another thread.
+
+35
+00:01:46.547 --> 00:01:49.737
+What must the value inside allow, and why?
+
+36
+00:01:53.611 --> 00:01:55.041
+Both things.
+
+37
+00:01:54.971 --> 00:01:58.481
+It must be Sync, because two threads can now read the same
+
+38
+00:01:58.411 --> 00:01:59.548
+value.
+
+39
+00:01:59.424 --> 00:02:02.641
+And it must be Send, because the other thread might be the
+
+40
+00:02:02.651 --> 00:02:06.041
+last to let go, and drop the value over there.
+
+41
+00:02:05.931 --> 00:02:08.054
+The same goes for sharing an Arc,
+
+42
+00:02:07.958 --> 00:02:10.241
+since a shared one can be cloned.
+
+43
+00:02:10.733 --> 00:02:14.163
+To make one, we allocate the block with Box::new,
+
+44
+00:02:14.053 --> 00:02:15.603
+with the count at one.
+
+45
+00:02:15.773 --> 00:02:18.323
+Box::leak gives up the box's ownership,
+
+46
+00:02:18.253 --> 00:02:20.723
+so nothing will free it behind our back,
+
+47
+00:02:20.693 --> 00:02:24.483
+and NonNull::from turns what's left into our pointer.
+
+48
+00:02:24.373 --> 00:02:27.523
+A small helper turns the pointer back into a reference to the
+
+49
+00:02:27.533 --> 00:02:28.403
+block.
+
+50
+00:02:28.413 --> 00:02:31.523
+Then Deref lets an Arc be used like a reference to the
+
+51
+00:02:31.573 --> 00:02:32.403
+value.
+
+52
+00:02:32.333 --> 00:02:34.323
+But there's no DerefMut.
+
+53
+00:02:34.253 --> 00:02:38.003
+With shared ownership, nobody can change the value through an Arc whenever
+
+54
+00:02:37.933 --> 00:02:38.723
+they like.
+
+55
+00:02:40.633 --> 00:02:43.983
+Cloning adds one to the counter and copies the pointer.
+
+56
+00:02:44.313 --> 00:02:46.463
+Relaxed ordering is enough for that.
+
+57
+00:02:46.553 --> 00:02:49.823
+Nothing else has to happen before or after the increment.
+
+58
+00:02:50.153 --> 00:02:53.023
+Whoever clones could already reach the value,
+
+59
+00:02:52.953 --> 00:02:54.743
+through the Arc they were holding.
+
+60
+00:02:54.873 --> 00:02:57.903
+Afterwards, there are simply two ways to reach it.
+
+61
+00:02:58.400 --> 00:03:00.230
+Can the counter overflow?
+
+62
+00:03:00.320 --> 00:03:03.030
+Clone in a loop and forget every clone,
+
+63
+00:03:02.920 --> 00:03:04.790
+and the count only goes up.
+
+64
+00:03:04.880 --> 00:03:08.150
+So clone checks the old value, and if it's above half the
+
+65
+00:03:08.080 --> 00:03:11.190
+largest usize, it aborts the whole process.
+
+66
+00:03:11.600 --> 00:03:14.230
+Why half, and not just below the top?
+
+67
+00:03:14.400 --> 00:03:18.470
+Because an abort isn't instant: other threads can still be cloning for
+
+68
+00:03:18.360 --> 00:03:19.030
+a moment.
+
+69
+00:03:19.280 --> 00:03:22.630
+Half leaves far more room than there could ever be threads.
+
+70
+00:03:22.720 --> 00:03:26.630
+On this laptop, a forgotten clone takes under two nanoseconds.
+
+71
+00:03:26.880 --> 00:03:29.830
+Reaching half would take about 500 years.
+
+72
+00:03:30.080 --> 00:03:33.990
+A 32-bit counter would get there in under four seconds.
+
+73
+00:03:34.500 --> 00:03:36.810
+Dropping an Arc subtracts one.
+
+74
+00:03:37.220 --> 00:03:40.650
+The thread that sees the count go from one to zero knows
+
+75
+00:03:40.580 --> 00:03:42.090
+it dropped the last Arc.
+
+76
+00:03:42.420 --> 00:03:44.170
+It owns the block now.
+
+77
+00:03:44.340 --> 00:03:48.090
+So it turns the pointer back into a box with Box::from_raw,
+
+78
+00:03:48.020 --> 00:03:51.930
+and drops that box, which drops the value and frees the memory.
+
+79
+00:03:52.433 --> 00:03:54.823
+Which ordering does that subtraction need?
+
+80
+00:03:55.233 --> 00:03:56.503
+Not relaxed.
+
+81
+00:03:56.673 --> 00:03:59.943
+Every use of the value, through every former clone,
+
+82
+00:03:59.873 --> 00:04:02.383
+must happen before the final drop.
+
+83
+00:04:02.513 --> 00:04:06.823
+Otherwise one thread could still be reading as another frees the memory.
+
+84
+00:04:06.993 --> 00:04:10.663
+So each decrement releases, and the last one acquires,
+
+85
+00:04:10.593 --> 00:04:13.303
+which ties every earlier release to it.
+
+86
+00:04:13.273 --> 00:04:17.623
+Acquire-release on every decrement would do, but only the last one needs
+
+87
+00:04:17.553 --> 00:04:18.823
+the acquire.
+
+88
+00:04:18.753 --> 00:04:22.823
+So: release on the subtraction, and an acquire fence only in the
+
+89
+00:04:22.873 --> 00:04:24.263
+branch that frees.
+
+90
+00:04:24.767 --> 00:04:28.037
+To test it, put a value in the Arc that counts its
+
+91
+00:04:27.967 --> 00:04:29.077
+own drops.
+
+92
+00:04:29.167 --> 00:04:30.597
+Make two Arcs.
+
+93
+00:04:30.687 --> 00:04:32.517
+Use one in another thread.
+
+94
+00:04:32.847 --> 00:04:36.197
+When that thread is done, the count should still be zero,
+
+95
+00:04:36.167 --> 00:04:37.797
+because the second Arc lives.
+
+96
+00:04:38.207 --> 00:04:40.357
+Drop it, and the count should be one.
+
+97
+00:04:40.607 --> 00:04:41.797
+It passes.
+
+98
+00:04:41.967 --> 00:04:44.637
+A test like this can't prove the orderings right,
+
+99
+00:04:44.527 --> 00:04:45.197
+though.
+
+100
+00:04:45.327 --> 00:04:48.117
+Add a long stress test with many threads,
+
+101
+00:04:48.047 --> 00:04:51.237
+and an interpreter that checks for undefined behaviour,
+
+102
+00:04:51.167 --> 00:04:52.797
+data races included.
+
+103
+00:04:52.927 --> 00:04:57.077
+Our stress test freed the memory exactly once every time.
+
+104
+00:04:59.467 --> 00:05:03.297
+We can't hand out a mutable reference to the value unconditionally.
+
+105
+00:05:03.627 --> 00:05:05.937
+But we can when the count is one.
+
+106
+00:05:06.027 --> 00:05:08.297
+Then no other Arc exists.
+
+107
+00:05:08.347 --> 00:05:11.937
+And since get_mut takes a mutable reference to ours,
+
+108
+00:05:11.867 --> 00:05:14.297
+nobody can be using this one either.
+
+109
+00:05:14.587 --> 00:05:18.417
+One more thing: threads that dropped their clones a moment ago must
+
+110
+00:05:18.347 --> 00:05:19.857
+be finished with the value.
+
+111
+00:05:20.107 --> 00:05:23.057
+So it's a relaxed load, and if the count is one,
+
+112
+00:05:22.947 --> 00:05:26.577
+an acquire fence, which pairs with their release decrements.
+
+113
+00:05:27.067 --> 00:05:30.137
+Notice how it's called: Arc::get_mut,
+
+114
+00:05:30.187 --> 00:05:33.257
+with the Arc passed in, not with a dot.
+
+115
+00:05:33.467 --> 00:05:36.097
+An Arc also behaves like its value,
+
+116
+00:05:36.027 --> 00:05:39.297
+so with a dot, Rust looks for get_mut on the value
+
+117
+00:05:39.227 --> 00:05:39.777
+too.
+
+118
+00:05:40.187 --> 00:05:43.137
+Here the value is a mutex, which has a get_mut of
+
+119
+00:05:43.067 --> 00:05:43.977
+its own.
+
+120
+00:05:44.107 --> 00:05:46.697
+The dot finds that one, and fails.
+
+121
+00:05:46.827 --> 00:05:49.137
+And when the mutable reference is gone,
+
+122
+00:05:49.147 --> 00:05:52.417
+sharing the Arc again is ordered by whatever shares it:
+
+123
+00:05:52.307 --> 00:05:55.457
+a mutex, a channel, or spawning a thread.
+
+124
+00:05:57.367 --> 00:05:59.797
+Reference counting suits trees.
+
+125
+00:05:59.927 --> 00:06:02.557
+Each node holds Arcs to its children,
+
+126
+00:06:02.487 --> 00:06:06.757
+so dropping a node drops every child nobody else is using.
+
+127
+00:06:06.887 --> 00:06:09.597
+But give a child an Arc back to its parent,
+
+128
+00:06:09.487 --> 00:06:11.757
+and the two hold each other up.
+
+129
+00:06:11.727 --> 00:06:14.397
+Drop the last handle on the parent from outside,
+
+130
+00:06:14.367 --> 00:06:16.077
+and nothing is freed.
+
+131
+00:06:16.007 --> 00:06:17.117
+I tried it.
+
+132
+00:06:17.047 --> 00:06:18.877
+With an Arc back to the parent,
+
+133
+00:06:18.887 --> 00:06:20.717
+neither node was dropped.
+
+134
+00:06:20.607 --> 00:06:23.117
+With a weak pointer back, both were.
+
+135
+00:06:23.633 --> 00:06:25.623
+The fix is a weak pointer.
+
+136
+00:06:25.873 --> 00:06:28.983
+It points at the same block, but it doesn't keep the value
+
+137
+00:06:29.153 --> 00:06:29.863
+alive.
+
+138
+00:06:29.953 --> 00:06:32.983
+When the last Arc goes, the value is dropped,
+
+139
+00:06:32.913 --> 00:06:34.543
+weak pointers or not.
+
+140
+00:06:34.673 --> 00:06:37.903
+So a weak pointer can't simply hand you the value.
+
+141
+00:06:37.953 --> 00:06:39.303
+You upgrade it.
+
+142
+00:06:39.233 --> 00:06:42.983
+You get back an Arc, or None if the value is gone.
+
+143
+00:06:42.913 --> 00:06:45.463
+Give the children weak pointers to their parents,
+
+144
+00:06:45.393 --> 00:06:46.983
+and the cycle is broken.
+
+145
+00:06:47.467 --> 00:06:49.777
+So the block needs two counters.
+
+146
+00:06:49.867 --> 00:06:51.497
+One counts Arcs.
+
+147
+00:06:51.547 --> 00:06:54.577
+When it reaches zero, the value is dropped.
+
+148
+00:06:54.507 --> 00:06:57.937
+The other counts Arcs and weak pointers together.
+
+149
+00:06:57.867 --> 00:07:01.057
+When that one reaches zero, the memory is freed.
+
+150
+00:07:00.987 --> 00:07:04.497
+The value goes in an unsafe cell holding an option,
+
+151
+00:07:04.427 --> 00:07:08.417
+so it can become None while weak pointers still hold the block.
+
+152
+00:07:08.347 --> 00:07:10.977
+And since a weak pointer keeps the block alive,
+
+153
+00:07:10.907 --> 00:07:13.377
+an Arc can simply contain one.
+
+154
+00:07:13.307 --> 00:07:15.537
+It does everything a weak pointer does,
+
+155
+00:07:15.507 --> 00:07:16.417
+and more.
+
+156
+00:07:16.933 --> 00:07:19.643
+Cloning a weak pointer is our old clone,
+
+157
+00:07:19.653 --> 00:07:20.763
+on the second counter.
+
+158
+00:07:20.693 --> 00:07:24.123
+Cloning an Arc clones its weak pointer,
+
+159
+00:07:24.053 --> 00:07:26.043
+then adds one to the Arc counter.
+
+160
+00:07:26.613 --> 00:07:29.523
+Dropping a weak pointer is our old drop:
+
+161
+00:07:29.413 --> 00:07:31.683
+the last one frees the block.
+
+162
+00:07:31.573 --> 00:07:34.763
+Dropping an Arc subtracts from the Arc counter,
+
+163
+00:07:34.693 --> 00:07:37.603
+and if it was the last, sets the value to None,
+
+164
+00:07:37.573 --> 00:07:38.803
+which drops it.
+
+165
+00:07:38.693 --> 00:07:41.243
+The second counter takes care of itself.
+
+166
+00:07:41.253 --> 00:07:44.483
+After an Arc's own drop runs, its fields are dropped,
+
+167
+00:07:44.373 --> 00:07:46.683
+and its one field is a weak pointer.
+
+168
+00:07:47.200 --> 00:07:48.790
+get_mut changes a little.
+
+169
+00:07:49.120 --> 00:07:52.470
+It now checks the second counter, the one that counts both.
+
+170
+00:07:52.880 --> 00:07:55.270
+But weak pointers can't read the value,
+
+171
+00:07:55.200 --> 00:07:56.870
+so why should they stop us?
+
+172
+00:08:00.758 --> 00:08:04.481
+Because a weak pointer can be upgraded at any moment.
+
+173
+00:08:04.385 --> 00:08:07.788
+Whoever holds one could have an Arc right after we decided we
+
+174
+00:08:07.718 --> 00:08:08.948
+were alone.
+
+175
+00:08:08.838 --> 00:08:12.508
+So get_mut answers only when there's one Arc and no weak
+
+176
+00:08:12.478 --> 00:08:13.748
+pointers at all.
+
+177
+00:08:13.638 --> 00:08:17.068
+With one weak pointer about, it says None.
+
+178
+00:08:17.567 --> 00:08:20.277
+Upgrading adds one to the Arc counter,
+
+179
+00:08:20.207 --> 00:08:22.197
+but only if it isn't zero.
+
+180
+00:08:22.607 --> 00:08:25.637
+Once the value is gone, nothing may bring it back.
+
+181
+00:08:25.967 --> 00:08:30.677
+A plain add can't check first, so this is a compare-and-exchange loop.
+
+182
+00:08:30.847 --> 00:08:31.917
+Read the count.
+
+183
+00:08:31.967 --> 00:08:34.037
+If it's zero, return None.
+
+184
+00:08:34.367 --> 00:08:37.037
+Otherwise, try to swap in one more.
+
+185
+00:08:37.167 --> 00:08:39.477
+If another thread changed it in between,
+
+186
+00:08:39.407 --> 00:08:41.517
+try again with whatever it found.
+
+187
+00:08:41.647 --> 00:08:43.797
+Relaxed is fine, as with clone.
+
+188
+00:08:44.127 --> 00:08:48.597
+And downgrading is just cloning the weak pointer an Arc already holds.
+
+189
+00:08:49.100 --> 00:08:51.770
+The test now makes two weak pointers.
+
+190
+00:08:51.900 --> 00:08:54.130
+One is upgraded in another thread.
+
+191
+00:08:54.220 --> 00:08:57.330
+The other is upgraded afterwards, and still works.
+
+192
+00:08:57.740 --> 00:09:00.770
+Then the Arc is dropped: the value goes,
+
+193
+00:09:00.700 --> 00:09:02.610
+and upgrading returns None.
+
+194
+00:09:03.100 --> 00:09:05.730
+A counting allocator shows the rest of the story.
+
+195
+00:09:06.060 --> 00:09:09.490
+The memory stays until the last weak pointer is dropped,
+
+196
+00:09:09.420 --> 00:09:11.410
+and only then is it freed.
+
+197
+00:09:13.800 --> 00:09:15.270
+That version works.
+
+198
+00:09:15.400 --> 00:09:19.630
+But every clone and every drop now touches two counters,
+
+199
+00:09:19.600 --> 00:09:22.390
+even in a program that never makes a weak pointer.
+
+200
+00:09:22.520 --> 00:09:23.590
+Does it matter?
+
+201
+00:09:23.720 --> 00:09:26.510
+In one thread on this laptop, hardly:
+
+202
+00:09:26.520 --> 00:09:29.310
+about three and a half nanoseconds a clone and drop,
+
+203
+00:09:29.240 --> 00:09:30.230
+either way.
+
+204
+00:09:30.360 --> 00:09:32.910
+But give four threads one Arc to share,
+
+205
+00:09:32.800 --> 00:09:34.430
+and the counters are fought over.
+
+206
+00:09:34.760 --> 00:09:38.910
+Then it shows: about 17 nanoseconds with one counter,
+
+207
+00:09:38.840 --> 00:09:40.990
+and about 29 with two.
+
+208
+00:09:41.500 --> 00:09:44.810
+Why not count Arcs and weak pointers separately?
+
+209
+00:09:44.940 --> 00:09:47.890
+Because then get_mut must check two counters,
+
+210
+00:09:47.780 --> 00:09:50.290
+and it can't read both at the same moment.
+
+211
+00:09:50.460 --> 00:09:54.370
+Here's a thread that loops: downgrade, drop the Arc,
+
+212
+00:09:54.500 --> 00:09:57.250
+upgrade, drop the weak pointer, and round again.
+
+213
+00:09:57.740 --> 00:10:01.010
+get_mut reads the Arc counter, then the weak counter,
+
+214
+00:10:00.900 --> 00:10:03.610
+and finds one Arc and no weak pointers.
+
+215
+00:10:03.740 --> 00:10:06.210
+How can this thread still hold a pointer?
+
+216
+00:10:10.104 --> 00:10:12.814
+It always holds one or the other.
+
+217
+00:10:12.704 --> 00:10:16.521
+When the first counter was read, it had only a weak pointer.
+
+218
+00:10:16.397 --> 00:10:18.294
+By the time the second was read,
+
+219
+00:10:18.184 --> 00:10:20.174
+it had only an Arc.
+
+220
+00:10:20.104 --> 00:10:23.734
+I wrote that naive check and raced it against this loop.
+
+221
+00:10:23.624 --> 00:10:26.894
+In 19 runs out of 20, it was fooled.
+
+222
+00:10:27.400 --> 00:10:29.230
+The way out is subtler.
+
+223
+00:10:29.720 --> 00:10:33.350
+Count all the Arcs together as a single weak pointer.
+
+224
+00:10:33.480 --> 00:10:36.750
+The second counter then means: the weak pointers,
+
+225
+00:10:36.720 --> 00:10:39.270
+plus one if there are any Arcs at all.
+
+226
+00:10:39.400 --> 00:10:42.510
+It still can't reach zero while an Arc exists,
+
+227
+00:10:42.440 --> 00:10:44.990
+but cloning an Arc no longer touches it.
+
+228
+00:10:44.960 --> 00:10:47.390
+Only the very last Arc's drop does.
+
+229
+00:10:47.480 --> 00:10:50.270
+And the value can be held in a ManuallyDrop instead of
+
+230
+00:10:50.160 --> 00:10:51.230
+an option.
+
+231
+00:10:51.200 --> 00:10:54.750
+Whether it's still there, the Arc counter already tells us.
+
+232
+00:10:54.680 --> 00:10:57.390
+That makes the block eight bytes smaller here.
+
+233
+00:10:57.900 --> 00:11:01.610
+So an Arc can't just contain a weak pointer any more.
+
+234
+00:11:01.740 --> 00:11:05.490
+Both hold the same NonNull pointer, side by side,
+
+235
+00:11:05.420 --> 00:11:08.530
+and each gets its own little helper to reach the block.
+
+236
+00:11:08.700 --> 00:11:12.090
+Weak pointers clone and drop exactly as before.
+
+237
+00:11:12.220 --> 00:11:15.810
+Cloning an Arc now touches only the Arc counter:
+
+238
+00:11:15.740 --> 00:11:19.250
+one atomic operation, as in our very first version.
+
+239
+00:11:19.340 --> 00:11:21.530
+And reading the value is simpler too.
+
+240
+00:11:21.580 --> 00:11:25.010
+There's no option to unwrap, just the value itself.
+
+241
+00:11:25.500 --> 00:11:28.930
+Dropping an Arc touches only the Arc counter too,
+
+242
+00:11:28.860 --> 00:11:30.490
+unless it's the last one.
+
+243
+00:11:30.620 --> 00:11:33.210
+The last one drops the value by hand.
+
+244
+00:11:33.340 --> 00:11:35.810
+Then it makes a weak pointer on the spot,
+
+245
+00:11:35.740 --> 00:11:38.850
+out of the same pointer, and drops it straight away.
+
+246
+00:11:39.020 --> 00:11:41.730
+That's the weak pointer that stood for all the Arcs.
+
+247
+00:11:42.060 --> 00:11:45.210
+If real weak pointers remain, the block stays.
+
+248
+00:11:45.260 --> 00:11:47.330
+If not, that drop frees it.
+
+249
+00:11:47.660 --> 00:11:50.850
+And upgrading no longer clones a weak pointer:
+
+250
+00:11:50.780 --> 00:11:54.610
+if there's an Arc at all, the second counter already counts it.
+
+251
+00:11:55.100 --> 00:11:57.490
+The last two methods are the tricky ones.
+
+252
+00:11:57.900 --> 00:12:01.730
+A second counter of one can now stand for many Arcs,
+
+253
+00:12:01.660 --> 00:12:04.610
+so get_mut must check that both counters are one,
+
+254
+00:12:04.500 --> 00:12:06.690
+and it can't read both at once.
+
+255
+00:12:06.860 --> 00:12:10.450
+Read the Arc counter first, and it could miss an upgrade before
+
+256
+00:12:10.340 --> 00:12:11.650
+it reads the other.
+
+257
+00:12:11.820 --> 00:12:15.490
+Read the second counter first, and it could miss a downgrade.
+
+258
+00:12:15.660 --> 00:12:17.730
+The way out is a tiny lock.
+
+259
+00:12:18.060 --> 00:12:22.290
+get_mut swaps the second counter from one to the largest usize,
+
+260
+00:12:22.220 --> 00:12:23.610
+which means locked.
+
+261
+00:12:23.740 --> 00:12:26.050
+Downgrade waits while it sees that.
+
+262
+00:12:26.140 --> 00:12:29.330
+get_mut reads the Arc counter, then unlocks.
+
+263
+00:12:29.833 --> 00:12:32.383
+Each ordering in get_mut has a partner.
+
+264
+00:12:32.793 --> 00:12:36.623
+Locking is an acquire, matching the release when a weak pointer is
+
+265
+00:12:36.553 --> 00:12:37.343
+dropped.
+
+266
+00:12:37.433 --> 00:12:41.103
+Without it, the load that follows could miss an Arc just upgraded
+
+267
+00:12:41.033 --> 00:12:43.343
+from a weak pointer that's since been dropped.
+
+268
+00:12:43.753 --> 00:12:47.423
+Unlocking is a release, matching downgrade's acquire.
+
+269
+00:12:47.513 --> 00:12:50.463
+Without it, the load before it could see the effect of a
+
+270
+00:12:50.393 --> 00:12:53.343
+drop that really comes after a later downgrade.
+
+271
+00:12:53.673 --> 00:12:57.183
+And the acquire fence at the end matches the release decrements in
+
+272
+00:12:57.113 --> 00:13:01.983
+Arc's drop, as before: every former clone is finished with the value.
+
+273
+00:13:02.500 --> 00:13:06.370
+Downgrade is a compare-and-exchange loop on the second counter.
+
+274
+00:13:06.500 --> 00:13:09.450
+If it sees the locked value, it spins:
+
+275
+00:13:09.380 --> 00:13:12.410
+it tells the processor it's waiting, reads again,
+
+276
+00:13:12.340 --> 00:13:14.250
+and tries once the lock has gone.
+
+277
+00:13:14.660 --> 00:13:17.370
+Its acquire pairs with get_mut's release.
+
+278
+00:13:17.700 --> 00:13:20.570
+And a successful downgrade locks get_mut out,
+
+279
+00:13:20.460 --> 00:13:23.450
+in effect, until that weak pointer is dropped again.
+
+280
+00:13:23.780 --> 00:13:26.650
+It's a spin lock made of one special value,
+
+281
+00:13:26.580 --> 00:13:28.090
+held for one load.
+
+282
+00:13:28.600 --> 00:13:29.630
+And that's it.
+
+283
+00:13:29.880 --> 00:13:31.830
+The same tests pass.
+
+284
+00:13:31.960 --> 00:13:36.510
+Raced against that looping thread, this get_mut never once said yes
+
+285
+00:13:36.440 --> 00:13:41.230
+while the loop held a pointer: zero times in 2,000,000 tries,
+
+286
+00:13:41.160 --> 00:13:42.990
+in each of ten runs.
+
+287
+00:13:43.160 --> 00:13:46.670
+With four threads sharing one Arc, it's back to the cost of
+
+288
+00:13:46.600 --> 00:13:47.750
+one counter.
+
+289
+00:13:47.880 --> 00:13:51.230
+This version is nearly the same as the Arc in Rust's standard
+
+290
+00:13:51.160 --> 00:13:51.990
+library.
+
+291
+00:13:52.040 --> 00:13:54.590
+And if getting its orderings right felt hard,
+
+292
+00:13:54.520 --> 00:13:58.670
+it is: most concurrent data structures are simpler than this one.
+
+293
+00:14:00.567 --> 00:14:04.117
+So: an Arc is a pointer and a counter.
+
+294
+00:14:04.247 --> 00:14:06.077
+Count up with relaxed.
+
+295
+00:14:06.167 --> 00:14:10.317
+Count down with release, and let only the last one acquire.
+
+296
+00:14:10.407 --> 00:14:12.997
+Abort long before the count could wrap.
+
+297
+00:14:13.127 --> 00:14:16.157
+A weak pointer keeps the memory, not the value.
+
+298
+00:14:16.487 --> 00:14:19.357
+Count all the Arcs as one weak pointer,
+
+299
+00:14:19.287 --> 00:14:22.157
+and nobody pays for weak pointers they don't use.
+
+300
+00:14:22.247 --> 00:14:25.917
+And when two counters must agree, a lock held for a single
+
+301
+00:14:25.847 --> 00:14:27.437
+load can be enough.
+
+302
+00:14:27.933 --> 00:14:33.203
+Eight threads, 2,000,000 copies, and the value goes exactly once.
+

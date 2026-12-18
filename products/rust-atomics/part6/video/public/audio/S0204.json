@@ -1,0 +1,421 @@
+{
+ "id": "S0204",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "e0cef903dbeae2fd",
+ "duration": 31.68,
+ "cues": {
+  "not": 2.8,
+  "reading": 12,
+  "frees": 13.04,
+  "releases": 15.6,
+  "acquires": 17.2,
+  "fence": 28.8
+ },
+ "gaps": [],
+ "text": "Which ordering does that subtraction need? Not relaxed. Every use of the value, through every former clone, must happen before the final drop. Otherwise one thread could still be reading as another frees the memory. So each decrement releases, and the last one acquires, which ties every earlier release to it. Acquire-release on every decrement would do, but only the last one needs the acquire. So: release on the subtraction, and an acquire fence only in the branch that frees.",
+ "script": "Which ordering does that subtraction need? Not relaxed. Every use of the value, through every former clone, must happen before the final drop. Otherwise one thread could still be reading as another frees the memory. So each decrement releases, and the last one acquires, which ties every earlier release to it. Acquire-release on every decrement would do, but only the last one needs the acquire. So: release on the subtraction, and an acquire fence only in the branch that frees.",
+ "words": [
+  {
+   "w": "Which",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "ordering",
+   "s": 0.4,
+   "e": 0.8
+  },
+  {
+   "w": "does",
+   "s": 0.88,
+   "e": 0.96
+  },
+  {
+   "w": "that",
+   "s": 1.04,
+   "e": 1.12
+  },
+  {
+   "w": "subtraction",
+   "s": 1.2,
+   "e": 1.76
+  },
+  {
+   "w": "need?",
+   "s": 1.84,
+   "e": 2.24
+  },
+  {
+   "w": "Not",
+   "s": 2.8,
+   "e": 2.96
+  },
+  {
+   "w": "relaxed.",
+   "s": 3.04,
+   "e": 3.92
+  },
+  {
+   "w": "Every",
+   "s": 4.24,
+   "e": 4.56
+  },
+  {
+   "w": "use",
+   "s": 4.64,
+   "e": 4.8
+  },
+  {
+   "w": "of",
+   "s": 4.88,
+   "e": 4.96
+  },
+  {
+   "w": "the",
+   "s": 5,
+   "e": 5.04
+  },
+  {
+   "w": "value,",
+   "s": 5.12,
+   "e": 5.68
+  },
+  {
+   "w": "through",
+   "s": 5.8,
+   "e": 5.92
+  },
+  {
+   "w": "every",
+   "s": 6,
+   "e": 6.32
+  },
+  {
+   "w": "former",
+   "s": 6.4,
+   "e": 6.72
+  },
+  {
+   "w": "clone,",
+   "s": 6.92,
+   "e": 7.36
+  },
+  {
+   "w": "must",
+   "s": 7.44,
+   "e": 7.68
+  },
+  {
+   "w": "happen",
+   "s": 7.76,
+   "e": 8.08
+  },
+  {
+   "w": "before",
+   "s": 8.32,
+   "e": 8.56
+  },
+  {
+   "w": "the",
+   "s": 8.64,
+   "e": 8.72
+  },
+  {
+   "w": "final",
+   "s": 8.8,
+   "e": 9.04
+  },
+  {
+   "w": "drop.",
+   "s": 9.2,
+   "e": 9.8
+  },
+  {
+   "w": "Otherwise",
+   "s": 10.08,
+   "e": 10.56
+  },
+  {
+   "w": "one",
+   "s": 10.8,
+   "e": 10.96
+  },
+  {
+   "w": "thread",
+   "s": 11.04,
+   "e": 11.28
+  },
+  {
+   "w": "could",
+   "s": 11.36,
+   "e": 11.52
+  },
+  {
+   "w": "still",
+   "s": 11.64,
+   "e": 11.76
+  },
+  {
+   "w": "be",
+   "s": 11.84,
+   "e": 11.92
+  },
+  {
+   "w": "reading",
+   "s": 12,
+   "e": 12.4
+  },
+  {
+   "w": "as",
+   "s": 12.48,
+   "e": 12.56
+  },
+  {
+   "w": "another",
+   "s": 12.76,
+   "e": 12.96
+  },
+  {
+   "w": "frees",
+   "s": 13.04,
+   "e": 13.36
+  },
+  {
+   "w": "the",
+   "s": 13.4,
+   "e": 13.44
+  },
+  {
+   "w": "memory.",
+   "s": 13.52,
+   "e": 14.24
+  },
+  {
+   "w": "So",
+   "s": 14.56,
+   "e": 14.72
+  },
+  {
+   "w": "each",
+   "s": 14.8,
+   "e": 14.96
+  },
+  {
+   "w": "decrement",
+   "s": 15.04,
+   "e": 15.52
+  },
+  {
+   "w": "releases,",
+   "s": 15.6,
+   "e": 16.32
+  },
+  {
+   "w": "and",
+   "s": 16.36,
+   "e": 16.4
+  },
+  {
+   "w": "the",
+   "s": 16.48,
+   "e": 16.56
+  },
+  {
+   "w": "last",
+   "s": 16.64,
+   "e": 16.88
+  },
+  {
+   "w": "one",
+   "s": 16.96,
+   "e": 17.12
+  },
+  {
+   "w": "acquires,",
+   "s": 17.2,
+   "e": 18.08
+  },
+  {
+   "w": "which",
+   "s": 18.16,
+   "e": 18.24
+  },
+  {
+   "w": "ties",
+   "s": 18.32,
+   "e": 18.64
+  },
+  {
+   "w": "every",
+   "s": 18.72,
+   "e": 19.04
+  },
+  {
+   "w": "earlier",
+   "s": 19.12,
+   "e": 19.36
+  },
+  {
+   "w": "release",
+   "s": 19.44,
+   "e": 19.84
+  },
+  {
+   "w": "to",
+   "s": 19.92,
+   "e": 20
+  },
+  {
+   "w": "it.",
+   "s": 20.08,
+   "e": 20.72
+  },
+  {
+   "w": "Acquire-release",
+   "s": 20.84,
+   "e": 21.68
+  },
+  {
+   "w": "on",
+   "s": 21.76,
+   "e": 21.84
+  },
+  {
+   "w": "every",
+   "s": 21.92,
+   "e": 22.16
+  },
+  {
+   "w": "decrement",
+   "s": 22.24,
+   "e": 22.64
+  },
+  {
+   "w": "would",
+   "s": 22.72,
+   "e": 22.88
+  },
+  {
+   "w": "do,",
+   "s": 22.96,
+   "e": 23.6
+  },
+  {
+   "w": "but",
+   "s": 23.68,
+   "e": 23.76
+  },
+  {
+   "w": "only",
+   "s": 23.84,
+   "e": 24.08
+  },
+  {
+   "w": "the",
+   "s": 24.16,
+   "e": 24.24
+  },
+  {
+   "w": "last",
+   "s": 24.4,
+   "e": 24.56
+  },
+  {
+   "w": "one",
+   "s": 24.64,
+   "e": 24.8
+  },
+  {
+   "w": "needs",
+   "s": 24.88,
+   "e": 25.04
+  },
+  {
+   "w": "the",
+   "s": 25.12,
+   "e": 25.16
+  },
+  {
+   "w": "acquire.",
+   "s": 25.2,
+   "e": 26.24
+  },
+  {
+   "w": "So:",
+   "s": 26.32,
+   "e": 26.96
+  },
+  {
+   "w": "release",
+   "s": 27.16,
+   "e": 27.36
+  },
+  {
+   "w": "on",
+   "s": 27.4,
+   "e": 27.44
+  },
+  {
+   "w": "the",
+   "s": 27.48,
+   "e": 27.52
+  },
+  {
+   "w": "subtraction,",
+   "s": 27.6,
+   "e": 28.48
+  },
+  {
+   "w": "and",
+   "s": 28.52,
+   "e": 28.56
+  },
+  {
+   "w": "an",
+   "s": 28.64,
+   "e": 28.72
+  },
+  {
+   "w": "acquire",
+   "s": 28.8,
+   "e": 29.2
+  },
+  {
+   "w": "fence",
+   "s": 29.28,
+   "e": 29.68
+  },
+  {
+   "w": "only",
+   "s": 29.76,
+   "e": 30
+  },
+  {
+   "w": "in",
+   "s": 30.08,
+   "e": 30.16
+  },
+  {
+   "w": "the",
+   "s": 30.2,
+   "e": 30.24
+  },
+  {
+   "w": "branch",
+   "s": 30.44,
+   "e": 30.64
+  },
+  {
+   "w": "that",
+   "s": 30.72,
+   "e": 30.8
+  },
+  {
+   "w": "frees.",
+   "s": 30.88,
+   "e": 31.68
+  }
+ ]
+}

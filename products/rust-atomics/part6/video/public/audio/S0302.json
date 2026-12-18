@@ -1,0 +1,430 @@
+{
+ "id": "S0302",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "3293651c74e8c005",
+ "duration": 28.24,
+ "cues": {
+  "path": 1.6,
+  "dot": 5.36,
+  "mutex": 14.16,
+  "fails": 18.72,
+  "after": 22.08
+ },
+ "gaps": [],
+ "text": "Notice how it's called: Arc get mut, with the Arc passed in, not with a dot. An Arc also behaves like its value, so with a dot, Rust looks for get mut on the value too. Here the value is a mutex, which has a get mut of its own. The dot finds that one, and fails. And when the mutable reference is gone, sharing the Arc again is ordered by whatever shares it: a mutex, a channel, or spawning a thread.",
+ "script": "Notice how it's called: Arc get mut, with the Arc passed in, not with a dot. An Arc also behaves like its value, so with a dot, Rust looks for get mut on the value too. Here the value is a mutex, which has a get mut of its own. The dot finds that one, and fails. And when the mutable reference is gone, sharing the Arc again is ordered by whatever shares it: a mutex, a channel, or spawning a thread.",
+ "words": [
+  {
+   "w": "Notice",
+   "s": 0,
+   "e": 0.32
+  },
+  {
+   "w": "how",
+   "s": 0.4,
+   "e": 0.48
+  },
+  {
+   "w": "it's",
+   "s": 0.56,
+   "e": 0.72
+  },
+  {
+   "w": "called:",
+   "s": 0.92,
+   "e": 1.2
+  },
+  {
+   "w": "Arc",
+   "s": 1.6,
+   "e": 1.92
+  },
+  {
+   "w": "get",
+   "s": 2.08,
+   "e": 2.32
+  },
+  {
+   "w": "mut,",
+   "s": 2.4,
+   "e": 2.92
+  },
+  {
+   "w": "with",
+   "s": 3.12,
+   "e": 3.28
+  },
+  {
+   "w": "the",
+   "s": 3.32,
+   "e": 3.36
+  },
+  {
+   "w": "Arc",
+   "s": 3.44,
+   "e": 3.76
+  },
+  {
+   "w": "passed",
+   "s": 3.84,
+   "e": 4.16
+  },
+  {
+   "w": "in,",
+   "s": 4.24,
+   "e": 4.8
+  },
+  {
+   "w": "not",
+   "s": 4.88,
+   "e": 5.04
+  },
+  {
+   "w": "with",
+   "s": 5.12,
+   "e": 5.2
+  },
+  {
+   "w": "a",
+   "s": 5.253,
+   "e": 5.307
+  },
+  {
+   "w": "dot.",
+   "s": 5.36,
+   "e": 6.04
+  },
+  {
+   "w": "An",
+   "s": 6.4,
+   "e": 6.48
+  },
+  {
+   "w": "Arc",
+   "s": 6.56,
+   "e": 6.88
+  },
+  {
+   "w": "also",
+   "s": 6.96,
+   "e": 7.28
+  },
+  {
+   "w": "behaves",
+   "s": 7.36,
+   "e": 7.68
+  },
+  {
+   "w": "like",
+   "s": 7.76,
+   "e": 7.84
+  },
+  {
+   "w": "its",
+   "s": 7.92,
+   "e": 8.08
+  },
+  {
+   "w": "value,",
+   "s": 8.16,
+   "e": 8.88
+  },
+  {
+   "w": "so",
+   "s": 8.96,
+   "e": 9.12
+  },
+  {
+   "w": "with",
+   "s": 9.2,
+   "e": 9.36
+  },
+  {
+   "w": "a",
+   "s": 9.4,
+   "e": 9.44
+  },
+  {
+   "w": "dot,",
+   "s": 9.52,
+   "e": 10.16
+  },
+  {
+   "w": "Rust",
+   "s": 10.24,
+   "e": 10.48
+  },
+  {
+   "w": "looks",
+   "s": 10.56,
+   "e": 10.72
+  },
+  {
+   "w": "for",
+   "s": 10.76,
+   "e": 10.8
+  },
+  {
+   "w": "get",
+   "s": 10.96,
+   "e": 11.2
+  },
+  {
+   "w": "mut",
+   "s": 11.32,
+   "e": 11.44
+  },
+  {
+   "w": "on",
+   "s": 11.48,
+   "e": 11.52
+  },
+  {
+   "w": "the",
+   "s": 11.6,
+   "e": 11.68
+  },
+  {
+   "w": "value",
+   "s": 11.76,
+   "e": 12.08
+  },
+  {
+   "w": "too.",
+   "s": 12.16,
+   "e": 12.56
+  },
+  {
+   "w": "Here",
+   "s": 13.12,
+   "e": 13.36
+  },
+  {
+   "w": "the",
+   "s": 13.44,
+   "e": 13.52
+  },
+  {
+   "w": "value",
+   "s": 13.6,
+   "e": 13.84
+  },
+  {
+   "w": "is",
+   "s": 13.92,
+   "e": 14
+  },
+  {
+   "w": "a",
+   "s": 14.08,
+   "e": 14.12
+  },
+  {
+   "w": "mutex,",
+   "s": 14.16,
+   "e": 14.96
+  },
+  {
+   "w": "which",
+   "s": 15.04,
+   "e": 15.12
+  },
+  {
+   "w": "has",
+   "s": 15.2,
+   "e": 15.28
+  },
+  {
+   "w": "a",
+   "s": 15.32,
+   "e": 15.36
+  },
+  {
+   "w": "get",
+   "s": 15.44,
+   "e": 15.6
+  },
+  {
+   "w": "mut",
+   "s": 15.68,
+   "e": 15.84
+  },
+  {
+   "w": "of",
+   "s": 15.88,
+   "e": 15.92
+  },
+  {
+   "w": "its",
+   "s": 16,
+   "e": 16.08
+  },
+  {
+   "w": "own.",
+   "s": 16.16,
+   "e": 16.76
+  },
+  {
+   "w": "The",
+   "s": 17.04,
+   "e": 17.12
+  },
+  {
+   "w": "dot",
+   "s": 17.2,
+   "e": 17.44
+  },
+  {
+   "w": "finds",
+   "s": 17.52,
+   "e": 17.8
+  },
+  {
+   "w": "that",
+   "s": 17.84,
+   "e": 18
+  },
+  {
+   "w": "one,",
+   "s": 18.08,
+   "e": 18.48
+  },
+  {
+   "w": "and",
+   "s": 18.56,
+   "e": 18.64
+  },
+  {
+   "w": "fails.",
+   "s": 18.72,
+   "e": 19.48
+  },
+  {
+   "w": "And",
+   "s": 19.76,
+   "e": 19.84
+  },
+  {
+   "w": "when",
+   "s": 19.92,
+   "e": 20
+  },
+  {
+   "w": "the",
+   "s": 20.08,
+   "e": 20.12
+  },
+  {
+   "w": "mutable",
+   "s": 20.16,
+   "e": 20.56
+  },
+  {
+   "w": "reference",
+   "s": 20.64,
+   "e": 20.96
+  },
+  {
+   "w": "is",
+   "s": 21.04,
+   "e": 21.2
+  },
+  {
+   "w": "gone,",
+   "s": 21.4,
+   "e": 21.92
+  },
+  {
+   "w": "sharing",
+   "s": 22.08,
+   "e": 22.24
+  },
+  {
+   "w": "the",
+   "s": 22.32,
+   "e": 22.4
+  },
+  {
+   "w": "Arc",
+   "s": 22.48,
+   "e": 22.64
+  },
+  {
+   "w": "again",
+   "s": 22.72,
+   "e": 23.12
+  },
+  {
+   "w": "is",
+   "s": 23.2,
+   "e": 23.28
+  },
+  {
+   "w": "ordered",
+   "s": 23.36,
+   "e": 23.68
+  },
+  {
+   "w": "by",
+   "s": 23.76,
+   "e": 23.84
+  },
+  {
+   "w": "whatever",
+   "s": 23.92,
+   "e": 24.24
+  },
+  {
+   "w": "shares",
+   "s": 24.32,
+   "e": 24.64
+  },
+  {
+   "w": "it:",
+   "s": 24.72,
+   "e": 25.2
+  },
+  {
+   "w": "a",
+   "s": 25.24,
+   "e": 25.28
+  },
+  {
+   "w": "mutex,",
+   "s": 25.36,
+   "e": 26
+  },
+  {
+   "w": "a",
+   "s": 26.04,
+   "e": 26.08
+  },
+  {
+   "w": "channel,",
+   "s": 26.16,
+   "e": 26.8
+  },
+  {
+   "w": "or",
+   "s": 26.88,
+   "e": 26.96
+  },
+  {
+   "w": "spawning",
+   "s": 27.04,
+   "e": 27.44
+  },
+  {
+   "w": "a",
+   "s": 27.48,
+   "e": 27.52
+  },
+  {
+   "w": "thread.",
+   "s": 27.6,
+   "e": 28.24
+  }
+ ]
+}

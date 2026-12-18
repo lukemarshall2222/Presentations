@@ -1,0 +1,420 @@
+{
+ "id": "S0403",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "bb97bbe1b69a1816",
+ "duration": 28.8,
+ "cues": {
+  "two": 1.12,
+  "dropped": 5.6,
+  "freed": 12.08,
+  "cell": 14.92,
+  "contain": 23.68
+ },
+ "gaps": [],
+ "text": "So the block needs two counters. One counts Arcs. When it reaches zero, the value is dropped. The other counts Arcs and weak pointers together. When that one reaches zero, the memory is freed. The value goes in an unsafe cell holding an option, so it can become None while weak pointers still hold the block. And since a weak pointer keeps the block alive, an Arc can simply contain one. It does everything a weak pointer does, and more.",
+ "script": "So the block needs two counters. One counts Arcs. When it reaches zero, the value is dropped. The other counts Arcs and weak pointers together. When that one reaches zero, the memory is freed. The value goes in an unsafe cell holding an option, so it can become None while weak pointers still hold the block. And since a weak pointer keeps the block alive, an Arc can simply contain one. It does everything a weak pointer does, and more.",
+ "words": [
+  {
+   "w": "So",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "the",
+   "s": 0.32,
+   "e": 0.36
+  },
+  {
+   "w": "block",
+   "s": 0.4,
+   "e": 0.72
+  },
+  {
+   "w": "needs",
+   "s": 0.88,
+   "e": 1.12
+  },
+  {
+   "w": "two",
+   "s": 1.12,
+   "e": 1.28
+  },
+  {
+   "w": "counters.",
+   "s": 1.36,
+   "e": 2.16
+  },
+  {
+   "w": "One",
+   "s": 2.4,
+   "e": 2.64
+  },
+  {
+   "w": "counts",
+   "s": 2.72,
+   "e": 3.04
+  },
+  {
+   "w": "Arcs.",
+   "s": 3.2,
+   "e": 3.88
+  },
+  {
+   "w": "When",
+   "s": 4.08,
+   "e": 4.16
+  },
+  {
+   "w": "it",
+   "s": 4.24,
+   "e": 4.32
+  },
+  {
+   "w": "reaches",
+   "s": 4.4,
+   "e": 4.72
+  },
+  {
+   "w": "zero,",
+   "s": 4.8,
+   "e": 5.44
+  },
+  {
+   "w": "the",
+   "s": 5.48,
+   "e": 5.52
+  },
+  {
+   "w": "value",
+   "s": 5.6,
+   "e": 5.84
+  },
+  {
+   "w": "is",
+   "s": 5.92,
+   "e": 6
+  },
+  {
+   "w": "dropped.",
+   "s": 6.08,
+   "e": 6.96
+  },
+  {
+   "w": "The",
+   "s": 7.04,
+   "e": 7.12
+  },
+  {
+   "w": "other",
+   "s": 7.2,
+   "e": 7.36
+  },
+  {
+   "w": "counts",
+   "s": 7.52,
+   "e": 7.84
+  },
+  {
+   "w": "Arcs",
+   "s": 7.92,
+   "e": 8.32
+  },
+  {
+   "w": "and",
+   "s": 8.4,
+   "e": 8.56
+  },
+  {
+   "w": "weak",
+   "s": 8.64,
+   "e": 8.88
+  },
+  {
+   "w": "pointers",
+   "s": 8.96,
+   "e": 9.36
+  },
+  {
+   "w": "together.",
+   "s": 9.44,
+   "e": 10.32
+  },
+  {
+   "w": "When",
+   "s": 10.4,
+   "e": 10.48
+  },
+  {
+   "w": "that",
+   "s": 10.56,
+   "e": 10.72
+  },
+  {
+   "w": "one",
+   "s": 10.8,
+   "e": 10.88
+  },
+  {
+   "w": "reaches",
+   "s": 10.96,
+   "e": 11.28
+  },
+  {
+   "w": "zero,",
+   "s": 11.36,
+   "e": 11.92
+  },
+  {
+   "w": "the",
+   "s": 11.96,
+   "e": 12
+  },
+  {
+   "w": "memory",
+   "s": 12.08,
+   "e": 12.4
+  },
+  {
+   "w": "is",
+   "s": 12.48,
+   "e": 12.56
+  },
+  {
+   "w": "freed.",
+   "s": 12.64,
+   "e": 13.44
+  },
+  {
+   "w": "The",
+   "s": 13.52,
+   "e": 13.56
+  },
+  {
+   "w": "value",
+   "s": 13.6,
+   "e": 14
+  },
+  {
+   "w": "goes",
+   "s": 14.08,
+   "e": 14.32
+  },
+  {
+   "w": "in",
+   "s": 14.36,
+   "e": 14.4
+  },
+  {
+   "w": "an",
+   "s": 14.48,
+   "e": 14.64
+  },
+  {
+   "w": "unsafe",
+   "s": 14.92,
+   "e": 15.2
+  },
+  {
+   "w": "cell",
+   "s": 15.28,
+   "e": 15.6
+  },
+  {
+   "w": "holding",
+   "s": 15.68,
+   "e": 16
+  },
+  {
+   "w": "an",
+   "s": 16.08,
+   "e": 16.16
+  },
+  {
+   "w": "option,",
+   "s": 16.4,
+   "e": 16.88
+  },
+  {
+   "w": "so",
+   "s": 16.96,
+   "e": 17.04
+  },
+  {
+   "w": "it",
+   "s": 17.08,
+   "e": 17.12
+  },
+  {
+   "w": "can",
+   "s": 17.2,
+   "e": 17.28
+  },
+  {
+   "w": "become",
+   "s": 17.36,
+   "e": 17.6
+  },
+  {
+   "w": "None",
+   "s": 17.76,
+   "e": 18.32
+  },
+  {
+   "w": "while",
+   "s": 18.44,
+   "e": 18.56
+  },
+  {
+   "w": "weak",
+   "s": 18.64,
+   "e": 18.8
+  },
+  {
+   "w": "pointers",
+   "s": 18.88,
+   "e": 19.28
+  },
+  {
+   "w": "still",
+   "s": 19.44,
+   "e": 19.6
+  },
+  {
+   "w": "hold",
+   "s": 19.68,
+   "e": 19.84
+  },
+  {
+   "w": "the",
+   "s": 19.92,
+   "e": 20
+  },
+  {
+   "w": "block.",
+   "s": 20.16,
+   "e": 20.8
+  },
+  {
+   "w": "And",
+   "s": 20.88,
+   "e": 20.96
+  },
+  {
+   "w": "since",
+   "s": 21.04,
+   "e": 21.12
+  },
+  {
+   "w": "a",
+   "s": 21.2,
+   "e": 21.28
+  },
+  {
+   "w": "weak",
+   "s": 21.36,
+   "e": 21.52
+  },
+  {
+   "w": "pointer",
+   "s": 21.6,
+   "e": 22
+  },
+  {
+   "w": "keeps",
+   "s": 22.04,
+   "e": 22.24
+  },
+  {
+   "w": "the",
+   "s": 22.28,
+   "e": 22.32
+  },
+  {
+   "w": "block",
+   "s": 22.44,
+   "e": 22.56
+  },
+  {
+   "w": "alive,",
+   "s": 22.64,
+   "e": 23.36
+  },
+  {
+   "w": "an",
+   "s": 23.44,
+   "e": 23.6
+  },
+  {
+   "w": "Arc",
+   "s": 23.68,
+   "e": 24
+  },
+  {
+   "w": "can",
+   "s": 24.12,
+   "e": 24.24
+  },
+  {
+   "w": "simply",
+   "s": 24.32,
+   "e": 24.56
+  },
+  {
+   "w": "contain",
+   "s": 24.8,
+   "e": 25.04
+  },
+  {
+   "w": "one.",
+   "s": 25.16,
+   "e": 25.76
+  },
+  {
+   "w": "It",
+   "s": 25.84,
+   "e": 25.92
+  },
+  {
+   "w": "does",
+   "s": 26.08,
+   "e": 26.24
+  },
+  {
+   "w": "everything",
+   "s": 26.32,
+   "e": 26.64
+  },
+  {
+   "w": "a",
+   "s": 26.72,
+   "e": 26.8
+  },
+  {
+   "w": "weak",
+   "s": 26.92,
+   "e": 27.04
+  },
+  {
+   "w": "pointer",
+   "s": 27.2,
+   "e": 27.36
+  },
+  {
+   "w": "does,",
+   "s": 27.44,
+   "e": 27.92
+  },
+  {
+   "w": "and",
+   "s": 28.04,
+   "e": 28.16
+  },
+  {
+   "w": "more.",
+   "s": 28.24,
+   "e": 28.8
+  }
+ ]
+}

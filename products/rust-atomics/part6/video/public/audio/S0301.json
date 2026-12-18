@@ -1,0 +1,410 @@
+{
+ "id": "S0301",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "757acaed95fa7889",
+ "duration": 26.96,
+ "cues": {
+  "one": 5.28,
+  "two": 15.12,
+  "dropped": 16.88,
+  "load": 21.04,
+  "fence": 23.6
+ },
+ "gaps": [],
+ "text": "We can't hand out a mutable reference to the value unconditionally. But we can when the count is one. Then no other Arc exists. And since get mut takes a mutable reference to ours, nobody can be using this one either. One more thing: threads that dropped their clones a moment ago must be finished with the value. So it's a relaxed load, and if the count is one, an acquire fence, which pairs with their release decrements.",
+ "script": "We can't hand out a mutable reference to the value unconditionally. But we can when the count is one. Then no other Arc exists. And since get mut takes a mutable reference to ours, nobody can be using this one either. One more thing: threads that dropped their clones a moment ago must be finished with the value. So it's a relaxed load, and if the count is one, an acquire fence, which pairs with their release decrements.",
+ "words": [
+  {
+   "w": "We",
+   "s": 0,
+   "e": 0.16
+  },
+  {
+   "w": "can't",
+   "s": 0.24,
+   "e": 0.4
+  },
+  {
+   "w": "hand",
+   "s": 0.48,
+   "e": 0.64
+  },
+  {
+   "w": "out",
+   "s": 0.72,
+   "e": 0.8
+  },
+  {
+   "w": "a",
+   "s": 0.88,
+   "e": 0.96
+  },
+  {
+   "w": "mutable",
+   "s": 1.04,
+   "e": 1.44
+  },
+  {
+   "w": "reference",
+   "s": 1.52,
+   "e": 1.92
+  },
+  {
+   "w": "to",
+   "s": 1.96,
+   "e": 2
+  },
+  {
+   "w": "the",
+   "s": 2.08,
+   "e": 2.12
+  },
+  {
+   "w": "value",
+   "s": 2.16,
+   "e": 2.56
+  },
+  {
+   "w": "unconditionally.",
+   "s": 2.64,
+   "e": 3.68
+  },
+  {
+   "w": "But",
+   "s": 4.16,
+   "e": 4.24
+  },
+  {
+   "w": "we",
+   "s": 4.32,
+   "e": 4.48
+  },
+  {
+   "w": "can",
+   "s": 4.68,
+   "e": 4.88
+  },
+  {
+   "w": "when",
+   "s": 4.96,
+   "e": 5.12
+  },
+  {
+   "w": "the",
+   "s": 5.16,
+   "e": 5.2
+  },
+  {
+   "w": "count",
+   "s": 5.28,
+   "e": 5.52
+  },
+  {
+   "w": "is",
+   "s": 5.56,
+   "e": 5.6
+  },
+  {
+   "w": "one.",
+   "s": 5.76,
+   "e": 6.32
+  },
+  {
+   "w": "Then",
+   "s": 6.56,
+   "e": 6.8
+  },
+  {
+   "w": "no",
+   "s": 7.04,
+   "e": 7.2
+  },
+  {
+   "w": "other",
+   "s": 7.28,
+   "e": 7.44
+  },
+  {
+   "w": "Arc",
+   "s": 7.52,
+   "e": 7.76
+  },
+  {
+   "w": "exists.",
+   "s": 7.84,
+   "e": 8.68
+  },
+  {
+   "w": "And",
+   "s": 8.88,
+   "e": 9.04
+  },
+  {
+   "w": "since",
+   "s": 9.12,
+   "e": 9.36
+  },
+  {
+   "w": "get",
+   "s": 9.44,
+   "e": 9.68
+  },
+  {
+   "w": "mut",
+   "s": 9.76,
+   "e": 10.08
+  },
+  {
+   "w": "takes",
+   "s": 10.16,
+   "e": 10.32
+  },
+  {
+   "w": "a",
+   "s": 10.4,
+   "e": 10.48
+  },
+  {
+   "w": "mutable",
+   "s": 10.68,
+   "e": 10.88
+  },
+  {
+   "w": "reference",
+   "s": 10.96,
+   "e": 11.36
+  },
+  {
+   "w": "to",
+   "s": 11.4,
+   "e": 11.44
+  },
+  {
+   "w": "ours,",
+   "s": 11.6,
+   "e": 12.32
+  },
+  {
+   "w": "nobody",
+   "s": 12.4,
+   "e": 12.72
+  },
+  {
+   "w": "can",
+   "s": 12.8,
+   "e": 12.88
+  },
+  {
+   "w": "be",
+   "s": 12.96,
+   "e": 13
+  },
+  {
+   "w": "using",
+   "s": 13.04,
+   "e": 13.36
+  },
+  {
+   "w": "this",
+   "s": 13.44,
+   "e": 13.6
+  },
+  {
+   "w": "one",
+   "s": 13.68,
+   "e": 13.84
+  },
+  {
+   "w": "either.",
+   "s": 13.92,
+   "e": 14.68
+  },
+  {
+   "w": "One",
+   "s": 15.12,
+   "e": 15.2
+  },
+  {
+   "w": "more",
+   "s": 15.28,
+   "e": 15.44
+  },
+  {
+   "w": "thing:",
+   "s": 15.52,
+   "e": 16.24
+  },
+  {
+   "w": "threads",
+   "s": 16.32,
+   "e": 16.64
+  },
+  {
+   "w": "that",
+   "s": 16.72,
+   "e": 16.8
+  },
+  {
+   "w": "dropped",
+   "s": 16.88,
+   "e": 17.12
+  },
+  {
+   "w": "their",
+   "s": 17.2,
+   "e": 17.28
+  },
+  {
+   "w": "clones",
+   "s": 17.36,
+   "e": 17.68
+  },
+  {
+   "w": "a",
+   "s": 17.72,
+   "e": 17.76
+  },
+  {
+   "w": "moment",
+   "s": 17.84,
+   "e": 18.08
+  },
+  {
+   "w": "ago",
+   "s": 18.24,
+   "e": 18.4
+  },
+  {
+   "w": "must",
+   "s": 18.56,
+   "e": 18.8
+  },
+  {
+   "w": "be",
+   "s": 18.88,
+   "e": 18.96
+  },
+  {
+   "w": "finished",
+   "s": 19.12,
+   "e": 19.44
+  },
+  {
+   "w": "with",
+   "s": 19.52,
+   "e": 19.6
+  },
+  {
+   "w": "the",
+   "s": 19.64,
+   "e": 19.68
+  },
+  {
+   "w": "value.",
+   "s": 19.76,
+   "e": 20.24
+  },
+  {
+   "w": "So",
+   "s": 20.64,
+   "e": 20.72
+  },
+  {
+   "w": "it's",
+   "s": 20.76,
+   "e": 20.88
+  },
+  {
+   "w": "a",
+   "s": 20.92,
+   "e": 20.96
+  },
+  {
+   "w": "relaxed",
+   "s": 21.04,
+   "e": 21.44
+  },
+  {
+   "w": "load,",
+   "s": 21.52,
+   "e": 22.08
+  },
+  {
+   "w": "and",
+   "s": 22.12,
+   "e": 22.16
+  },
+  {
+   "w": "if",
+   "s": 22.24,
+   "e": 22.32
+  },
+  {
+   "w": "the",
+   "s": 22.36,
+   "e": 22.4
+  },
+  {
+   "w": "count",
+   "s": 22.52,
+   "e": 22.64
+  },
+  {
+   "w": "is",
+   "s": 22.72,
+   "e": 22.8
+  },
+  {
+   "w": "one,",
+   "s": 22.96,
+   "e": 23.44
+  },
+  {
+   "w": "an",
+   "s": 23.48,
+   "e": 23.52
+  },
+  {
+   "w": "acquire",
+   "s": 23.6,
+   "e": 24.08
+  },
+  {
+   "w": "fence,",
+   "s": 24.16,
+   "e": 24.72
+  },
+  {
+   "w": "which",
+   "s": 24.8,
+   "e": 24.88
+  },
+  {
+   "w": "pairs",
+   "s": 24.96,
+   "e": 25.28
+  },
+  {
+   "w": "with",
+   "s": 25.36,
+   "e": 25.44
+  },
+  {
+   "w": "their",
+   "s": 25.52,
+   "e": 25.6
+  },
+  {
+   "w": "release",
+   "s": 25.8,
+   "e": 26
+  },
+  {
+   "w": "decrements.",
+   "s": 26.08,
+   "e": 26.96
+  }
+ ]
+}

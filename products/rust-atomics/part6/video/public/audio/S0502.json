@@ -1,0 +1,621 @@
+{
+ "id": "S0502",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "43f1d1b6110aae77",
+ "duration": 45.244,
+ "cues": {
+  "apart": 2.32,
+  "loops": 9.84,
+  "arcs": 17.2,
+  "either": 29.724,
+  "by": 34.897,
+  "naive": 39.084
+ },
+ "gaps": [
+  {
+   "at": 24.607,
+   "d": 3.997
+  }
+ ],
+ "text": "Why not count Arcs and weak pointers separately? Because then get mut must check two counters, and it can't read both at the same moment. Here's a thread that loops: downgrade, drop the Arc, upgrade, drop the weak pointer, and round again. Get mut reads the Arc counter, then the weak counter, and finds one Arc and no weak pointers. How can this thread still hold a pointer? It always holds one or the other. When the first counter was read, it had only a weak pointer. By the time the second was read, it had only an Arc. I wrote that naive check and raced it against this loop. In nineteen runs out of twenty, it was fooled.",
+ "script": "Why not count Arcs and weak pointers separately? Because then get mut must check two counters, and it can't read both at the same moment. Here's a thread that loops: downgrade, drop the Arc, upgrade, drop the weak pointer, and round again. Get mut reads the Arc counter, then the weak counter, and finds one Arc and no weak pointers. How can this thread still hold a pointer? It always holds one or the other. When the first counter was read, it had only a weak pointer. By the time the second was read, it had only an Arc. I wrote that naive check and raced it against this loop. In nineteen runs out of twenty, it was fooled.",
+ "words": [
+  {
+   "w": "Why",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "not",
+   "s": 0.32,
+   "e": 0.4
+  },
+  {
+   "w": "count",
+   "s": 0.48,
+   "e": 0.8
+  },
+  {
+   "w": "Arcs",
+   "s": 0.88,
+   "e": 1.28
+  },
+  {
+   "w": "and",
+   "s": 1.36,
+   "e": 1.44
+  },
+  {
+   "w": "weak",
+   "s": 1.52,
+   "e": 1.76
+  },
+  {
+   "w": "pointers",
+   "s": 1.84,
+   "e": 2.24
+  },
+  {
+   "w": "separately?",
+   "s": 2.32,
+   "e": 3.16
+  },
+  {
+   "w": "Because",
+   "s": 3.44,
+   "e": 3.68
+  },
+  {
+   "w": "then",
+   "s": 3.76,
+   "e": 4
+  },
+  {
+   "w": "get",
+   "s": 4.24,
+   "e": 4.4
+  },
+  {
+   "w": "mut",
+   "s": 4.48,
+   "e": 4.64
+  },
+  {
+   "w": "must",
+   "s": 4.72,
+   "e": 4.88
+  },
+  {
+   "w": "check",
+   "s": 4.96,
+   "e": 5.2
+  },
+  {
+   "w": "two",
+   "s": 5.28,
+   "e": 5.44
+  },
+  {
+   "w": "counters,",
+   "s": 5.52,
+   "e": 6.24
+  },
+  {
+   "w": "and",
+   "s": 6.28,
+   "e": 6.32
+  },
+  {
+   "w": "it",
+   "s": 6.4,
+   "e": 6.48
+  },
+  {
+   "w": "can't",
+   "s": 6.56,
+   "e": 6.72
+  },
+  {
+   "w": "read",
+   "s": 6.8,
+   "e": 7.04
+  },
+  {
+   "w": "both",
+   "s": 7.2,
+   "e": 7.36
+  },
+  {
+   "w": "at",
+   "s": 7.4,
+   "e": 7.44
+  },
+  {
+   "w": "the",
+   "s": 7.52,
+   "e": 7.6
+  },
+  {
+   "w": "same",
+   "s": 7.72,
+   "e": 7.84
+  },
+  {
+   "w": "moment.",
+   "s": 7.92,
+   "e": 8.64
+  },
+  {
+   "w": "Here's",
+   "s": 8.96,
+   "e": 9.16
+  },
+  {
+   "w": "a",
+   "s": 9.2,
+   "e": 9.28
+  },
+  {
+   "w": "thread",
+   "s": 9.36,
+   "e": 9.6
+  },
+  {
+   "w": "that",
+   "s": 9.68,
+   "e": 9.76
+  },
+  {
+   "w": "loops:",
+   "s": 9.84,
+   "e": 10.8
+  },
+  {
+   "w": "downgrade,",
+   "s": 10.88,
+   "e": 11.68
+  },
+  {
+   "w": "drop",
+   "s": 11.8,
+   "e": 11.92
+  },
+  {
+   "w": "the",
+   "s": 11.96,
+   "e": 12
+  },
+  {
+   "w": "Arc,",
+   "s": 12.08,
+   "e": 12.72
+  },
+  {
+   "w": "upgrade,",
+   "s": 13,
+   "e": 13.52
+  },
+  {
+   "w": "drop",
+   "s": 13.64,
+   "e": 13.76
+  },
+  {
+   "w": "the",
+   "s": 13.8,
+   "e": 13.84
+  },
+  {
+   "w": "weak",
+   "s": 13.92,
+   "e": 14.08
+  },
+  {
+   "w": "pointer,",
+   "s": 14.16,
+   "e": 14.72
+  },
+  {
+   "w": "and",
+   "s": 14.8,
+   "e": 14.88
+  },
+  {
+   "w": "round",
+   "s": 15,
+   "e": 15.12
+  },
+  {
+   "w": "again.",
+   "s": 15.2,
+   "e": 15.6
+  },
+  {
+   "w": "Get",
+   "s": 16.24,
+   "e": 16.4
+  },
+  {
+   "w": "mut",
+   "s": 16.48,
+   "e": 16.64
+  },
+  {
+   "w": "reads",
+   "s": 16.72,
+   "e": 16.96
+  },
+  {
+   "w": "the",
+   "s": 17,
+   "e": 17.04
+  },
+  {
+   "w": "Arc",
+   "s": 17.2,
+   "e": 17.36
+  },
+  {
+   "w": "counter,",
+   "s": 17.44,
+   "e": 18.08
+  },
+  {
+   "w": "then",
+   "s": 18.16,
+   "e": 18.32
+  },
+  {
+   "w": "the",
+   "s": 18.36,
+   "e": 18.4
+  },
+  {
+   "w": "weak",
+   "s": 18.48,
+   "e": 18.64
+  },
+  {
+   "w": "counter,",
+   "s": 18.72,
+   "e": 19.36
+  },
+  {
+   "w": "and",
+   "s": 19.4,
+   "e": 19.44
+  },
+  {
+   "w": "finds",
+   "s": 19.52,
+   "e": 19.84
+  },
+  {
+   "w": "one",
+   "s": 19.92,
+   "e": 20.08
+  },
+  {
+   "w": "Arc",
+   "s": 20.16,
+   "e": 20.48
+  },
+  {
+   "w": "and",
+   "s": 20.56,
+   "e": 20.64
+  },
+  {
+   "w": "no",
+   "s": 20.72,
+   "e": 20.88
+  },
+  {
+   "w": "weak",
+   "s": 20.96,
+   "e": 21.12
+  },
+  {
+   "w": "pointers.",
+   "s": 21.2,
+   "e": 21.96
+  },
+  {
+   "w": "How",
+   "s": 22.24,
+   "e": 22.32
+  },
+  {
+   "w": "can",
+   "s": 22.4,
+   "e": 22.56
+  },
+  {
+   "w": "this",
+   "s": 22.64,
+   "e": 22.72
+  },
+  {
+   "w": "thread",
+   "s": 22.8,
+   "e": 23.12
+  },
+  {
+   "w": "still",
+   "s": 23.2,
+   "e": 23.52
+  },
+  {
+   "w": "hold",
+   "s": 23.6,
+   "e": 23.76
+  },
+  {
+   "w": "a",
+   "s": 23.84,
+   "e": 23.88
+  },
+  {
+   "w": "pointer?",
+   "s": 23.92,
+   "e": 24.56
+  },
+  {
+   "w": "It",
+   "s": 28.604,
+   "e": 28.764
+  },
+  {
+   "w": "always",
+   "s": 28.844,
+   "e": 29.164
+  },
+  {
+   "w": "holds",
+   "s": 29.244,
+   "e": 29.564
+  },
+  {
+   "w": "one",
+   "s": 29.724,
+   "e": 29.964
+  },
+  {
+   "w": "or",
+   "s": 30.044,
+   "e": 30.124
+  },
+  {
+   "w": "the",
+   "s": 30.204,
+   "e": 30.284
+  },
+  {
+   "w": "other.",
+   "s": 30.364,
+   "e": 31.164
+  },
+  {
+   "w": "When",
+   "s": 31.204,
+   "e": 31.244
+  },
+  {
+   "w": "the",
+   "s": 31.324,
+   "e": 31.404
+  },
+  {
+   "w": "first",
+   "s": 31.484,
+   "e": 31.724
+  },
+  {
+   "w": "counter",
+   "s": 31.804,
+   "e": 32.044
+  },
+  {
+   "w": "was",
+   "s": 32.124,
+   "e": 32.284
+  },
+  {
+   "w": "read,",
+   "s": 32.364,
+   "e": 32.804
+  },
+  {
+   "w": "it",
+   "s": 32.844,
+   "e": 32.924
+  },
+  {
+   "w": "had",
+   "s": 33.004,
+   "e": 33.164
+  },
+  {
+   "w": "only",
+   "s": 33.244,
+   "e": 33.484
+  },
+  {
+   "w": "a",
+   "s": 33.564,
+   "e": 33.644
+  },
+  {
+   "w": "weak",
+   "s": 33.724,
+   "e": 33.964
+  },
+  {
+   "w": "pointer.",
+   "s": 34.404,
+   "e": 34.871
+  },
+  {
+   "w": "By",
+   "s": 34.897,
+   "e": 34.924
+  },
+  {
+   "w": "the",
+   "s": 35.004,
+   "e": 35.084
+  },
+  {
+   "w": "time",
+   "s": 35.204,
+   "e": 35.324
+  },
+  {
+   "w": "the",
+   "s": 35.404,
+   "e": 35.484
+  },
+  {
+   "w": "second",
+   "s": 35.644,
+   "e": 35.804
+  },
+  {
+   "w": "was",
+   "s": 35.884,
+   "e": 36.044
+  },
+  {
+   "w": "read,",
+   "s": 36.324,
+   "e": 36.644
+  },
+  {
+   "w": "it",
+   "s": 36.684,
+   "e": 36.764
+  },
+  {
+   "w": "had",
+   "s": 36.884,
+   "e": 37.004
+  },
+  {
+   "w": "only",
+   "s": 37.084,
+   "e": 37.324
+  },
+  {
+   "w": "an",
+   "s": 37.404,
+   "e": 37.484
+  },
+  {
+   "w": "Arc.",
+   "s": 37.564,
+   "e": 38.524
+  },
+  {
+   "w": "I",
+   "s": 38.604,
+   "e": 38.664
+  },
+  {
+   "w": "wrote",
+   "s": 38.724,
+   "e": 38.844
+  },
+  {
+   "w": "that",
+   "s": 38.924,
+   "e": 39.004
+  },
+  {
+   "w": "naive",
+   "s": 39.084,
+   "e": 39.564
+  },
+  {
+   "w": "check",
+   "s": 39.724,
+   "e": 39.884
+  },
+  {
+   "w": "and",
+   "s": 39.964,
+   "e": 40.204
+  },
+  {
+   "w": "raced",
+   "s": 40.244,
+   "e": 40.444
+  },
+  {
+   "w": "it",
+   "s": 40.524,
+   "e": 40.604
+  },
+  {
+   "w": "against",
+   "s": 40.684,
+   "e": 40.924
+  },
+  {
+   "w": "this",
+   "s": 41.004,
+   "e": 41.164
+  },
+  {
+   "w": "loop.",
+   "s": 41.244,
+   "e": 42.084
+  },
+  {
+   "w": "In",
+   "s": 42.124,
+   "e": 42.204
+  },
+  {
+   "w": "nineteen",
+   "s": 42.284,
+   "e": 42.764
+  },
+  {
+   "w": "runs",
+   "s": 42.884,
+   "e": 43.004
+  },
+  {
+   "w": "out",
+   "s": 43.084,
+   "e": 43.164
+  },
+  {
+   "w": "of",
+   "s": 43.244,
+   "e": 43.324
+  },
+  {
+   "w": "twenty,",
+   "s": 43.684,
+   "e": 44.084
+  },
+  {
+   "w": "it",
+   "s": 44.124,
+   "e": 44.204
+  },
+  {
+   "w": "was",
+   "s": 44.284,
+   "e": 44.364
+  },
+  {
+   "w": "fooled.",
+   "s": 44.444,
+   "e": 45.244
+  }
+ ]
+}

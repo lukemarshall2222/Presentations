@@ -593,7 +593,7 @@ CATEGORIES: list[Category] = [
     ),
     Category(
         "rust-atomics", "Rust Atomics and Locks", "",
-        "Concurrency in Rust from the ground up: threads, scopes, Arc and Send and Sync, mutexes and condition variables, then atomic operations, the memory model that says what happens before what, and a spin lock and channels built from them.",
+        "Concurrency in Rust from the ground up: threads, scopes, Arc and Send and Sync, mutexes and condition variables, then atomic operations, the memory model that says what happens before what, and a spin lock, channels and an Arc built from them.",
         [
             Chapter("ch1", "Chapter 1", "Basics of Rust concurrency",
                     [V("share-without-racing", "Share Without Racing", "Spawning and joining threads, scoped threads and the leak that shaped them, statics, leaking and Arc, borrowing rules and undefined behaviour, interior mutability, Send and Sync, mutexes and poisoning, reader-writer locks, thread parking and condition variables (rendered video)", "rust-atomics/part1")]),
@@ -605,6 +605,8 @@ CATEGORIES: list[Category] = [
                     [V("spinning-in-place", "Spinning in Place", "Spinning against sleeping and what a waiting thread costs, a lock from one atomic boolean and swap, why look-then-set loses counts, spin_loop, acquire and release, holding the data in an UnsafeCell, the unsafe Sync promise and why Send is enough, the lifetime you can't write, and a guard with Deref, DerefMut and Drop (rendered video)", "rust-atomics/part4")]),
             Chapter("ch5", "Chapter 5", "Building our own channels",
                     [V("send-it-once", "Send It Once", "A channel as a queue behind a mutex and condition variable, a one-shot channel from an unsafe cell and a ready flag, release and acquire on the flag, what misuse costs, panicking instead of undefined behaviour, a sender and receiver as types, borrowing instead of an Arc, and blocking with park and unpark (rendered video)", "rust-atomics/part5")]),
+            Chapter("ch6", "Chapter 6", "Building our own \"Arc\"",
+                    [V("counted-out", "Counted Out", "An Arc built from a pointer and an atomic counter, Send and Sync for it, cloning with relaxed and the overflow guard, dropping with release and an acquire fence, a test that counts drops, get_mut for one owner, weak pointers and upgrade, cycles in trees, and an optimized Arc with two counters and a locked get_mut (rendered video)", "rust-atomics/part6")]),
             # rust-atomics: end
         ],
     ),

@@ -1,0 +1,518 @@
+{
+ "id": "S0506",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "034783a6675cd5f8",
+ "duration": 34.08,
+ "cues": {
+  "both": 7.84,
+  "arcfirst": 12.16,
+  "secondfirst": 17.12,
+  "tiny": 21.8,
+  "locked": 27.68,
+  "waits": 29.28,
+  "reads": 31.6,
+  "unlocks": 33.2
+ },
+ "gaps": [],
+ "text": "The last two methods are the tricky ones. A second counter of one can now stand for many Arcs, so get mut must check that both counters are one, and it can't read both at once. Read the Arc counter first, and it could miss an upgrade before it reads the other. Read the second counter first, and it could miss a downgrade. The way out is a tiny lock. Get mut swaps the second counter from one to the largest u-size, which means locked. Downgrade waits while it sees that. Get mut reads the Arc counter, then unlocks.",
+ "script": "The last two methods are the tricky ones. A second counter of one can now stand for many Arcs, so get mut must check that both counters are one, and it can't read both at once. Read the Arc counter first, and it could miss an upgrade before it reads the other. Read the second counter first, and it could miss a downgrade. The way out is a tiny lock. Get mut swaps the second counter from one to the largest u-size, which means locked. Downgrade waits while it sees that. Get mut reads the Arc counter, then unlocks.",
+ "words": [
+  {
+   "w": "The",
+   "s": 0,
+   "e": 0.16
+  },
+  {
+   "w": "last",
+   "s": 0.32,
+   "e": 0.48
+  },
+  {
+   "w": "two",
+   "s": 0.56,
+   "e": 0.64
+  },
+  {
+   "w": "methods",
+   "s": 0.72,
+   "e": 1.12
+  },
+  {
+   "w": "are",
+   "s": 1.2,
+   "e": 1.28
+  },
+  {
+   "w": "the",
+   "s": 1.32,
+   "e": 1.36
+  },
+  {
+   "w": "tricky",
+   "s": 1.44,
+   "e": 1.76
+  },
+  {
+   "w": "ones.",
+   "s": 1.84,
+   "e": 2.24
+  },
+  {
+   "w": "A",
+   "s": 2.8,
+   "e": 2.88
+  },
+  {
+   "w": "second",
+   "s": 2.96,
+   "e": 3.28
+  },
+  {
+   "w": "counter",
+   "s": 3.36,
+   "e": 3.68
+  },
+  {
+   "w": "of",
+   "s": 3.76,
+   "e": 3.84
+  },
+  {
+   "w": "one",
+   "s": 3.92,
+   "e": 4.16
+  },
+  {
+   "w": "can",
+   "s": 4.24,
+   "e": 4.4
+  },
+  {
+   "w": "now",
+   "s": 4.48,
+   "e": 4.56
+  },
+  {
+   "w": "stand",
+   "s": 4.72,
+   "e": 5.04
+  },
+  {
+   "w": "for",
+   "s": 5.16,
+   "e": 5.28
+  },
+  {
+   "w": "many",
+   "s": 5.4,
+   "e": 5.52
+  },
+  {
+   "w": "Arcs,",
+   "s": 5.68,
+   "e": 6.48
+  },
+  {
+   "w": "so",
+   "s": 6.56,
+   "e": 6.64
+  },
+  {
+   "w": "get",
+   "s": 6.72,
+   "e": 6.8
+  },
+  {
+   "w": "mut",
+   "s": 6.92,
+   "e": 7.04
+  },
+  {
+   "w": "must",
+   "s": 7.16,
+   "e": 7.28
+  },
+  {
+   "w": "check",
+   "s": 7.4,
+   "e": 7.52
+  },
+  {
+   "w": "that",
+   "s": 7.64,
+   "e": 7.76
+  },
+  {
+   "w": "both",
+   "s": 7.84,
+   "e": 8.08
+  },
+  {
+   "w": "counters",
+   "s": 8.16,
+   "e": 8.56
+  },
+  {
+   "w": "are",
+   "s": 8.64,
+   "e": 8.72
+  },
+  {
+   "w": "one,",
+   "s": 8.8,
+   "e": 9.36
+  },
+  {
+   "w": "and",
+   "s": 9.4,
+   "e": 9.44
+  },
+  {
+   "w": "it",
+   "s": 9.52,
+   "e": 9.6
+  },
+  {
+   "w": "can't",
+   "s": 9.68,
+   "e": 9.92
+  },
+  {
+   "w": "read",
+   "s": 10.04,
+   "e": 10.16
+  },
+  {
+   "w": "both",
+   "s": 10.24,
+   "e": 10.48
+  },
+  {
+   "w": "at",
+   "s": 10.56,
+   "e": 10.64
+  },
+  {
+   "w": "once.",
+   "s": 10.72,
+   "e": 11.44
+  },
+  {
+   "w": "Read",
+   "s": 11.76,
+   "e": 11.92
+  },
+  {
+   "w": "the",
+   "s": 12,
+   "e": 12.08
+  },
+  {
+   "w": "Arc",
+   "s": 12.16,
+   "e": 12.4
+  },
+  {
+   "w": "counter",
+   "s": 12.48,
+   "e": 12.8
+  },
+  {
+   "w": "first,",
+   "s": 12.96,
+   "e": 13.6
+  },
+  {
+   "w": "and",
+   "s": 13.64,
+   "e": 13.68
+  },
+  {
+   "w": "it",
+   "s": 13.76,
+   "e": 13.84
+  },
+  {
+   "w": "could",
+   "s": 13.92,
+   "e": 14.08
+  },
+  {
+   "w": "miss",
+   "s": 14.16,
+   "e": 14.24
+  },
+  {
+   "w": "an",
+   "s": 14.32,
+   "e": 14.4
+  },
+  {
+   "w": "upgrade",
+   "s": 14.64,
+   "e": 14.88
+  },
+  {
+   "w": "before",
+   "s": 15.04,
+   "e": 15.2
+  },
+  {
+   "w": "it",
+   "s": 15.24,
+   "e": 15.28
+  },
+  {
+   "w": "reads",
+   "s": 15.36,
+   "e": 15.6
+  },
+  {
+   "w": "the",
+   "s": 15.68,
+   "e": 15.76
+  },
+  {
+   "w": "other.",
+   "s": 15.84,
+   "e": 16.4
+  },
+  {
+   "w": "Read",
+   "s": 16.72,
+   "e": 16.88
+  },
+  {
+   "w": "the",
+   "s": 16.96,
+   "e": 17.04
+  },
+  {
+   "w": "second",
+   "s": 17.12,
+   "e": 17.36
+  },
+  {
+   "w": "counter",
+   "s": 17.44,
+   "e": 17.76
+  },
+  {
+   "w": "first,",
+   "s": 17.84,
+   "e": 18.48
+  },
+  {
+   "w": "and",
+   "s": 18.52,
+   "e": 18.56
+  },
+  {
+   "w": "it",
+   "s": 18.64,
+   "e": 18.72
+  },
+  {
+   "w": "could",
+   "s": 18.8,
+   "e": 18.88
+  },
+  {
+   "w": "miss",
+   "s": 18.96,
+   "e": 19.12
+  },
+  {
+   "w": "a",
+   "s": 19.16,
+   "e": 19.2
+  },
+  {
+   "w": "downgrade.",
+   "s": 19.28,
+   "e": 20.24
+  },
+  {
+   "w": "The",
+   "s": 20.56,
+   "e": 20.64
+  },
+  {
+   "w": "way",
+   "s": 20.72,
+   "e": 20.8
+  },
+  {
+   "w": "out",
+   "s": 20.88,
+   "e": 21.2
+  },
+  {
+   "w": "is",
+   "s": 21.36,
+   "e": 21.44
+  },
+  {
+   "w": "a",
+   "s": 21.52,
+   "e": 21.6
+  },
+  {
+   "w": "tiny",
+   "s": 21.8,
+   "e": 22
+  },
+  {
+   "w": "lock.",
+   "s": 22.08,
+   "e": 22.48
+  },
+  {
+   "w": "Get",
+   "s": 22.96,
+   "e": 23.12
+  },
+  {
+   "w": "mut",
+   "s": 23.24,
+   "e": 23.36
+  },
+  {
+   "w": "swaps",
+   "s": 23.44,
+   "e": 23.76
+  },
+  {
+   "w": "the",
+   "s": 23.84,
+   "e": 23.92
+  },
+  {
+   "w": "second",
+   "s": 24.08,
+   "e": 24.24
+  },
+  {
+   "w": "counter",
+   "s": 24.32,
+   "e": 24.72
+  },
+  {
+   "w": "from",
+   "s": 24.84,
+   "e": 24.96
+  },
+  {
+   "w": "one",
+   "s": 25.04,
+   "e": 25.28
+  },
+  {
+   "w": "to",
+   "s": 25.36,
+   "e": 25.44
+  },
+  {
+   "w": "the",
+   "s": 25.52,
+   "e": 25.6
+  },
+  {
+   "w": "largest",
+   "s": 25.68,
+   "e": 26.16
+  },
+  {
+   "w": "u-size,",
+   "s": 26.24,
+   "e": 27.04
+  },
+  {
+   "w": "which",
+   "s": 27.12,
+   "e": 27.2
+  },
+  {
+   "w": "means",
+   "s": 27.28,
+   "e": 27.52
+  },
+  {
+   "w": "locked.",
+   "s": 27.68,
+   "e": 28.36
+  },
+  {
+   "w": "Downgrade",
+   "s": 28.64,
+   "e": 29.2
+  },
+  {
+   "w": "waits",
+   "s": 29.28,
+   "e": 29.6
+  },
+  {
+   "w": "while",
+   "s": 29.68,
+   "e": 29.76
+  },
+  {
+   "w": "it",
+   "s": 29.84,
+   "e": 29.92
+  },
+  {
+   "w": "sees",
+   "s": 30,
+   "e": 30.24
+  },
+  {
+   "w": "that.",
+   "s": 30.32,
+   "e": 30.8
+  },
+  {
+   "w": "Get",
+   "s": 31.04,
+   "e": 31.2
+  },
+  {
+   "w": "mut",
+   "s": 31.32,
+   "e": 31.44
+  },
+  {
+   "w": "reads",
+   "s": 31.6,
+   "e": 31.76
+  },
+  {
+   "w": "the",
+   "s": 31.8,
+   "e": 31.84
+  },
+  {
+   "w": "Arc",
+   "s": 31.92,
+   "e": 32.16
+  },
+  {
+   "w": "counter,",
+   "s": 32.36,
+   "e": 32.88
+  },
+  {
+   "w": "then",
+   "s": 33,
+   "e": 33.12
+  },
+  {
+   "w": "unlocks.",
+   "s": 33.2,
+   "e": 34.08
+  }
+ ]
+}
