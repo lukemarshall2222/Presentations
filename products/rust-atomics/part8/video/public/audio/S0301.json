@@ -1,0 +1,326 @@
+{
+ "id": "S0301",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "457f5b064e9a60ed",
+ "duration": 23.68,
+ "cues": {
+  "futex": 5.84,
+  "atomic": 10.32,
+  "wait": 12.72,
+  "wake": 14.88,
+  "nothing": 18.64,
+  "list": 21.2
+ },
+ "gaps": [],
+ "text": "Linux takes a different route. Its P-thread locks are all built on one system call: the futex, short for fast user-space mutex. It works on a thirty-two-bit atomic integer. Wait puts the thread to sleep. Wake, on the same atomic, wakes it. The atomic itself holds nothing new. The kernel keeps its own list of which threads wait at which address.",
+ "script": "Linux takes a different route. Its P-thread locks are all built on one system call: the futex, short for fast user-space mutex. It works on a thirty-two-bit atomic integer. Wait puts the thread to sleep. Wake, on the same atomic, wakes it. The atomic itself holds nothing new. The kernel keeps its own list of which threads wait at which address.",
+ "words": [
+  {
+   "w": "Linux",
+   "s": 0,
+   "e": 0.48
+  },
+  {
+   "w": "takes",
+   "s": 0.56,
+   "e": 0.72
+  },
+  {
+   "w": "a",
+   "s": 0.8,
+   "e": 0.88
+  },
+  {
+   "w": "different",
+   "s": 0.96,
+   "e": 1.28
+  },
+  {
+   "w": "route.",
+   "s": 1.44,
+   "e": 1.68
+  },
+  {
+   "w": "Its",
+   "s": 2.16,
+   "e": 2.32
+  },
+  {
+   "w": "P-thread",
+   "s": 2.4,
+   "e": 2.88
+  },
+  {
+   "w": "locks",
+   "s": 3.04,
+   "e": 3.2
+  },
+  {
+   "w": "are",
+   "s": 3.28,
+   "e": 3.44
+  },
+  {
+   "w": "all",
+   "s": 3.52,
+   "e": 3.6
+  },
+  {
+   "w": "built",
+   "s": 3.68,
+   "e": 3.84
+  },
+  {
+   "w": "on",
+   "s": 3.92,
+   "e": 4.08
+  },
+  {
+   "w": "one",
+   "s": 4.16,
+   "e": 4.4
+  },
+  {
+   "w": "system",
+   "s": 4.48,
+   "e": 4.8
+  },
+  {
+   "w": "call:",
+   "s": 4.88,
+   "e": 5.6
+  },
+  {
+   "w": "the",
+   "s": 5.68,
+   "e": 5.76
+  },
+  {
+   "w": "futex,",
+   "s": 5.84,
+   "e": 6.72
+  },
+  {
+   "w": "short",
+   "s": 6.8,
+   "e": 7.04
+  },
+  {
+   "w": "for",
+   "s": 7.12,
+   "e": 7.2
+  },
+  {
+   "w": "fast",
+   "s": 7.36,
+   "e": 7.68
+  },
+  {
+   "w": "user-space",
+   "s": 7.76,
+   "e": 8.4
+  },
+  {
+   "w": "mutex.",
+   "s": 8.48,
+   "e": 9.12
+  },
+  {
+   "w": "It",
+   "s": 9.6,
+   "e": 9.68
+  },
+  {
+   "w": "works",
+   "s": 9.76,
+   "e": 10
+  },
+  {
+   "w": "on",
+   "s": 10.04,
+   "e": 10.08
+  },
+  {
+   "w": "a",
+   "s": 10.16,
+   "e": 10.24
+  },
+  {
+   "w": "thirty-two-bit",
+   "s": 10.32,
+   "e": 11.04
+  },
+  {
+   "w": "atomic",
+   "s": 11.12,
+   "e": 11.52
+  },
+  {
+   "w": "integer.",
+   "s": 11.6,
+   "e": 12.4
+  },
+  {
+   "w": "Wait",
+   "s": 12.72,
+   "e": 13.04
+  },
+  {
+   "w": "puts",
+   "s": 13.2,
+   "e": 13.36
+  },
+  {
+   "w": "the",
+   "s": 13.44,
+   "e": 13.52
+  },
+  {
+   "w": "thread",
+   "s": 13.6,
+   "e": 13.84
+  },
+  {
+   "w": "to",
+   "s": 13.88,
+   "e": 13.92
+  },
+  {
+   "w": "sleep.",
+   "s": 14,
+   "e": 14.48
+  },
+  {
+   "w": "Wake,",
+   "s": 14.88,
+   "e": 15.36
+  },
+  {
+   "w": "on",
+   "s": 15.4,
+   "e": 15.44
+  },
+  {
+   "w": "the",
+   "s": 15.52,
+   "e": 15.6
+  },
+  {
+   "w": "same",
+   "s": 15.68,
+   "e": 15.84
+  },
+  {
+   "w": "atomic,",
+   "s": 16.08,
+   "e": 16.48
+  },
+  {
+   "w": "wakes",
+   "s": 16.52,
+   "e": 16.8
+  },
+  {
+   "w": "it.",
+   "s": 16.88,
+   "e": 17.04
+  },
+  {
+   "w": "The",
+   "s": 17.52,
+   "e": 17.653
+  },
+  {
+   "w": "atomic",
+   "s": 17.787,
+   "e": 17.92
+  },
+  {
+   "w": "itself",
+   "s": 18.04,
+   "e": 18.48
+  },
+  {
+   "w": "holds",
+   "s": 18.64,
+   "e": 18.8
+  },
+  {
+   "w": "nothing",
+   "s": 18.88,
+   "e": 19.12
+  },
+  {
+   "w": "new.",
+   "s": 19.2,
+   "e": 19.72
+  },
+  {
+   "w": "The",
+   "s": 19.92,
+   "e": 20
+  },
+  {
+   "w": "kernel",
+   "s": 20.16,
+   "e": 20.32
+  },
+  {
+   "w": "keeps",
+   "s": 20.4,
+   "e": 20.56
+  },
+  {
+   "w": "its",
+   "s": 20.64,
+   "e": 20.8
+  },
+  {
+   "w": "own",
+   "s": 20.88,
+   "e": 21.04
+  },
+  {
+   "w": "list",
+   "s": 21.2,
+   "e": 21.36
+  },
+  {
+   "w": "of",
+   "s": 21.44,
+   "e": 21.52
+  },
+  {
+   "w": "which",
+   "s": 21.64,
+   "e": 21.76
+  },
+  {
+   "w": "threads",
+   "s": 21.84,
+   "e": 22.16
+  },
+  {
+   "w": "wait",
+   "s": 22.24,
+   "e": 22.48
+  },
+  {
+   "w": "at",
+   "s": 22.56,
+   "e": 22.64
+  },
+  {
+   "w": "which",
+   "s": 22.72,
+   "e": 22.8
+  },
+  {
+   "w": "address.",
+   "s": 22.88,
+   "e": 23.68
+  }
+ ]
+}

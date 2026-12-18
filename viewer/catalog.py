@@ -628,7 +628,7 @@ CATEGORIES: list[Category] = [
     ),
     Category(
         "rust-atomics", "Rust Atomics and Locks", "",
-        "Concurrency in Rust from the ground up: threads, scopes, Arc and Send and Sync, mutexes and condition variables, then atomic operations, the memory model that says what happens before what, a spin lock, channels and an Arc built from them, and what the processor does underneath.",
+        "Concurrency in Rust from the ground up: threads, scopes, Arc and Send and Sync, mutexes and condition variables, then atomic operations, the memory model that says what happens before what, a spin lock, channels and an Arc built from them, what the processor does underneath, the operating system's own sleep and wake, locks built on them, and ideas for more.",
         [
             Chapter("ch1", "Chapter 1", "Basics of Rust concurrency",
                     [V("share-without-racing", "Share Without Racing", "Spawning and joining threads, scoped threads and the leak that shaped them, statics, leaking and Arc, borrowing rules and undefined behaviour, interior mutability, Send and Sync, mutexes and poisoning, reader-writer locks, thread parking and condition variables (rendered video)", "rust-atomics/part1")]),
@@ -644,6 +644,8 @@ CATEGORIES: list[Category] = [
                     [V("counted-out", "Counted Out", "An Arc built from a pointer and an atomic counter, Send and Sync for it, cloning with relaxed and the overflow guard, dropping with release and an acquire fence, a test that counts drops, get_mut for one owner, weak pointers and upgrade, cycles in trees, and an optimized Arc with two counters and a locked get_mut (rendered video)", "rust-atomics/part6")]),
             Chapter("ch7", "Chapter 7", "Understanding the processor",
                     [V("two-letters-short", "Two Letters Short", "The machine's own words on x86-64 and ARM64, load and store, read-modify-write with the lock prefix, load-linked and store-conditional, compare-and-exchange loops, caches and cache lines, coherence and MESI, false sharing and alignment, reordering, how each memory ordering compiles, fences, and an experiment with a lock that uses the wrong orderings (rendered video)", "rust-atomics/part7")]),
+            Chapter("ch8", "Chapter 8", "Operating system primitives",
+                    [V("sleep-on-it", "Sleep on It", "Asking the kernel to put a thread to sleep, system calls and the system's libraries, the pthread mutex and its kinds, why a pthread lock can't move, the futex and its wait and wake, the lost wake-up it prevents, the other futex operations (bitsets, requeue, wake-op, priority inheritance), macOS's pthread locks and os_unfair_lock, and Windows's heavyweight objects, critical sections, slim reader-writer locks and WaitOnAddress (rendered video)", "rust-atomics/part8")]),
             # rust-atomics: end
         ],
     ),

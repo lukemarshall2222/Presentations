@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"Asking the kernel","t":30.4},{"name":"The pthread locks, from Rust","t":124.63},{"name":"The futex","t":272},{"name":"The other futex operations","t":414.87},{"name":"macOS","t":551.17},{"name":"Windows","t":617.73},{"name":"Close","t":722.7}];

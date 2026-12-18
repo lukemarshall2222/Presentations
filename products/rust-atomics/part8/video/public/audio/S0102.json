@@ -1,0 +1,264 @@
+{
+ "id": "S0102",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "36a4caf8455529ec",
+ "duration": 20.96,
+ "cues": {
+  "file": 4.48,
+  "open": 8.96,
+  "syscall": 11.76,
+  "literal": 19.6
+ },
+ "gaps": [],
+ "text": "Programs rarely talk to the kernel directly. In Rust, you call File open. The standard library calls the C library, which calls open, and that makes a system call, or syscall: a call into the kernel, usually through one special processor instruction. On some processors, it's literally called syscall.",
+ "script": "Programs rarely talk to the kernel directly. In Rust, you call File open. The standard library calls the C library, which calls open, and that makes a system call, or syscall: a call into the kernel, usually through one special processor instruction. On some processors, it's literally called syscall.",
+ "words": [
+  {
+   "w": "Programs",
+   "s": 0,
+   "e": 0.64
+  },
+  {
+   "w": "rarely",
+   "s": 0.72,
+   "e": 1.12
+  },
+  {
+   "w": "talk",
+   "s": 1.24,
+   "e": 1.36
+  },
+  {
+   "w": "to",
+   "s": 1.4,
+   "e": 1.44
+  },
+  {
+   "w": "the",
+   "s": 1.52,
+   "e": 1.56
+  },
+  {
+   "w": "kernel",
+   "s": 1.6,
+   "e": 1.92
+  },
+  {
+   "w": "directly.",
+   "s": 2,
+   "e": 2.64
+  },
+  {
+   "w": "In",
+   "s": 3.12,
+   "e": 3.2
+  },
+  {
+   "w": "Rust,",
+   "s": 3.28,
+   "e": 3.84
+  },
+  {
+   "w": "you",
+   "s": 3.92,
+   "e": 4
+  },
+  {
+   "w": "call",
+   "s": 4.12,
+   "e": 4.24
+  },
+  {
+   "w": "File",
+   "s": 4.48,
+   "e": 4.8
+  },
+  {
+   "w": "open.",
+   "s": 4.96,
+   "e": 5.6
+  },
+  {
+   "w": "The",
+   "s": 5.84,
+   "e": 5.92
+  },
+  {
+   "w": "standard",
+   "s": 6,
+   "e": 6.32
+  },
+  {
+   "w": "library",
+   "s": 6.4,
+   "e": 6.88
+  },
+  {
+   "w": "calls",
+   "s": 7.04,
+   "e": 7.2
+  },
+  {
+   "w": "the",
+   "s": 7.28,
+   "e": 7.36
+  },
+  {
+   "w": "C",
+   "s": 7.44,
+   "e": 7.6
+  },
+  {
+   "w": "library,",
+   "s": 7.68,
+   "e": 8.32
+  },
+  {
+   "w": "which",
+   "s": 8.4,
+   "e": 8.48
+  },
+  {
+   "w": "calls",
+   "s": 8.56,
+   "e": 8.8
+  },
+  {
+   "w": "open,",
+   "s": 8.96,
+   "e": 9.6
+  },
+  {
+   "w": "and",
+   "s": 9.68,
+   "e": 9.76
+  },
+  {
+   "w": "that",
+   "s": 9.88,
+   "e": 10
+  },
+  {
+   "w": "makes",
+   "s": 10.12,
+   "e": 10.24
+  },
+  {
+   "w": "a",
+   "s": 10.28,
+   "e": 10.32
+  },
+  {
+   "w": "system",
+   "s": 10.4,
+   "e": 10.72
+  },
+  {
+   "w": "call,",
+   "s": 10.8,
+   "e": 11.36
+  },
+  {
+   "w": "or",
+   "s": 11.44,
+   "e": 11.52
+  },
+  {
+   "w": "syscall:",
+   "s": 11.76,
+   "e": 12.72
+  },
+  {
+   "w": "a",
+   "s": 12.8,
+   "e": 12.88
+  },
+  {
+   "w": "call",
+   "s": 13.04,
+   "e": 13.2
+  },
+  {
+   "w": "into",
+   "s": 13.32,
+   "e": 13.44
+  },
+  {
+   "w": "the",
+   "s": 13.48,
+   "e": 13.52
+  },
+  {
+   "w": "kernel,",
+   "s": 13.68,
+   "e": 14.32
+  },
+  {
+   "w": "usually",
+   "s": 14.4,
+   "e": 14.8
+  },
+  {
+   "w": "through",
+   "s": 14.96,
+   "e": 15.12
+  },
+  {
+   "w": "one",
+   "s": 15.24,
+   "e": 15.36
+  },
+  {
+   "w": "special",
+   "s": 15.44,
+   "e": 15.84
+  },
+  {
+   "w": "processor",
+   "s": 15.92,
+   "e": 16.4
+  },
+  {
+   "w": "instruction.",
+   "s": 16.72,
+   "e": 17.44
+  },
+  {
+   "w": "On",
+   "s": 17.52,
+   "e": 17.6
+  },
+  {
+   "w": "some",
+   "s": 17.68,
+   "e": 17.84
+  },
+  {
+   "w": "processors,",
+   "s": 17.92,
+   "e": 18.64
+  },
+  {
+   "w": "it's",
+   "s": 18.72,
+   "e": 18.96
+  },
+  {
+   "w": "literally",
+   "s": 19.08,
+   "e": 19.44
+  },
+  {
+   "w": "called",
+   "s": 19.6,
+   "e": 19.76
+  },
+  {
+   "w": "syscall.",
+   "s": 20,
+   "e": 20.96
+  }
+ ]
+}

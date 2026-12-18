@@ -1,0 +1,994 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.990
+One thread waits one second for another.
+
+2
+00:00:03.160 --> 00:00:06.870
+First it waits by checking, over and over.
+
+3
+00:00:07.000 --> 00:00:11.310
+On this laptop, that used almost the whole second of processor time.
+
+4
+00:00:11.640 --> 00:00:13.710
+Then it waits by going to sleep,
+
+5
+00:00:13.640 --> 00:00:15.790
+and being woken when something changes.
+
+6
+00:00:16.120 --> 00:00:18.430
+That used a few millionths of a second.
+
+7
+00:00:18.760 --> 00:00:22.110
+Only the operating system can put a thread to sleep and wake
+
+8
+00:00:22.040 --> 00:00:22.670
+it.
+
+9
+00:00:22.840 --> 00:00:24.750
+So how do you ask?
+
+10
+00:00:25.233 --> 00:00:28.023
+Let's see what each operating system offers,
+
+11
+00:00:27.993 --> 00:00:30.103
+and how much of it fits Rust.
+
+12
+00:00:32.000 --> 00:00:35.270
+The part of the system that matters here is the kernel,
+
+13
+00:00:35.200 --> 00:00:37.350
+and inside it, the scheduler.
+
+14
+00:00:37.520 --> 00:00:40.550
+It decides which thread runs, on which core,
+
+15
+00:00:40.440 --> 00:00:41.510
+and for how long.
+
+16
+00:00:42.000 --> 00:00:45.830
+This laptop has fourteen cores, and far more threads than that.
+
+17
+00:00:46.320 --> 00:00:49.830
+While a thread is waiting, the scheduler can stop giving it any
+
+18
+00:00:49.760 --> 00:00:50.830
+time at all.
+
+19
+00:00:50.960 --> 00:00:54.470
+But first, the thread has to tell the kernel it's waiting.
+
+20
+00:00:54.967 --> 00:00:57.757
+Programs rarely talk to the kernel directly.
+
+21
+00:00:58.087 --> 00:01:00.717
+In Rust, you call File::open.
+
+22
+00:01:00.807 --> 00:01:03.437
+The standard library calls the C library,
+
+23
+00:01:03.367 --> 00:01:06.477
+which calls open, and that makes a system call,
+
+24
+00:01:06.407 --> 00:01:09.437
+or syscall: a call into the kernel,
+
+25
+00:01:09.367 --> 00:01:12.557
+usually through one special processor instruction.
+
+26
+00:01:12.487 --> 00:01:16.077
+On some processors, it's literally called syscall.
+
+27
+00:01:16.567 --> 00:01:19.757
+Whether you may skip the libraries depends on the system.
+
+28
+00:01:20.167 --> 00:01:23.517
+Linux promises its system calls won't change,
+
+29
+00:01:23.447 --> 00:01:25.677
+so a program may make them directly.
+
+30
+00:01:26.007 --> 00:01:28.477
+It's not the usual route, but it's allowed.
+
+31
+00:01:28.887 --> 00:01:31.517
+macOS makes no such promise:
+
+32
+00:01:31.487 --> 00:01:34.397
+its kernel interface can change with each version,
+
+33
+00:01:34.367 --> 00:01:37.677
+and only the libraries that ship with it are stable.
+
+34
+00:01:37.767 --> 00:01:39.197
+Windows is the same.
+
+35
+00:01:39.700 --> 00:01:43.770
+On Unix systems, the C library is the standard way in,
+
+36
+00:01:43.700 --> 00:01:46.370
+and a standard called POSIX adds to it.
+
+37
+00:01:46.500 --> 00:01:53.650
+For threads, that's pthreads: threads, mutexes, reader-writer locks and condition variables.
+
+38
+00:01:53.940 --> 00:01:57.610
+Some systems make a system call for every lock and unlock.
+
+39
+00:01:57.700 --> 00:02:00.090
+Others do most of the work in the library,
+
+40
+00:02:00.020 --> 00:02:02.690
+and only call the kernel to sleep or wake.
+
+41
+00:02:02.740 --> 00:02:04.330
+That's usually faster.
+
+42
+00:02:06.233 --> 00:02:10.703
+A pthread mutex has attributes, and one decides what happens if the
+
+43
+00:02:10.633 --> 00:02:13.023
+thread holding it locks it again.
+
+44
+00:02:12.953 --> 00:02:16.063
+By default, that's undefined behaviour.
+
+45
+00:02:15.953 --> 00:02:18.383
+You can ask for an error, a deadlock,
+
+46
+00:02:18.353 --> 00:02:21.263
+or a second lock that simply succeeds.
+
+47
+00:02:21.193 --> 00:02:23.183
+Which of those never comes back?
+
+48
+00:02:27.079 --> 00:02:30.589
+The normal kind: the second lock waits forever,
+
+49
+00:02:30.519 --> 00:02:31.949
+for itself.
+
+50
+00:02:31.879 --> 00:02:34.829
+On this laptop, the default did the same.
+
+51
+00:02:34.799 --> 00:02:36.829
+Error-check returned an error.
+
+52
+00:02:36.759 --> 00:02:40.589
+Recursive said yes, and then needed two unlocks.
+
+53
+00:02:41.100 --> 00:02:44.050
+The reader-writer lock has fewer options.
+
+54
+00:02:44.140 --> 00:02:47.890
+The rules say a thread that already reads may read again,
+
+55
+00:02:47.860 --> 00:02:49.250
+even with a writer waiting.
+
+56
+00:02:49.580 --> 00:02:53.970
+That rules out putting writers first, so most versions favour readers.
+
+57
+00:02:54.460 --> 00:02:58.370
+Not this laptop's: the second read waited behind the writer,
+
+58
+00:02:58.300 --> 00:02:59.610
+and never got in.
+
+59
+00:02:59.820 --> 00:03:02.930
+The condition variable works with a pthread mutex,
+
+60
+00:03:02.860 --> 00:03:06.290
+and its timed wait uses wall-clock time unless you ask for a
+
+61
+00:03:06.300 --> 00:03:07.170
+steady clock.
+
+62
+00:03:07.667 --> 00:03:09.417
+Can Rust just wrap these?
+
+63
+00:03:09.827 --> 00:03:13.257
+Locking changes the mutex, through a shared reference,
+
+64
+00:03:13.187 --> 00:03:15.257
+so it needs an unsafe cell.
+
+65
+00:03:15.347 --> 00:03:16.457
+That part is easy.
+
+66
+00:03:16.867 --> 00:03:18.617
+Moving is not.
+
+67
+00:03:18.787 --> 00:03:21.497
+In Rust, anything you own can move.
+
+68
+00:03:21.747 --> 00:03:25.337
+In C, a value may depend on staying at one address.
+
+69
+00:03:25.587 --> 00:03:29.337
+It may point into itself, or be registered by its address somewhere
+
+70
+00:03:29.387 --> 00:03:29.977
+else.
+
+71
+00:03:30.067 --> 00:03:32.977
+The pthread types don't promise they can move.
+
+72
+00:03:33.027 --> 00:03:36.537
+And even a plain new function moves what it returns.
+
+73
+00:03:37.033 --> 00:03:38.783
+The fix is a box.
+
+74
+00:03:39.113 --> 00:03:43.023
+The pthread mutex gets its own allocation and stays put,
+
+75
+00:03:42.953 --> 00:03:44.623
+and only a pointer moves.
+
+76
+00:03:44.953 --> 00:03:49.343
+Rust's own mutex did this on every Unix until 2022.
+
+77
+00:03:49.513 --> 00:03:52.223
+Here, 64 bytes stay where they are,
+
+78
+00:03:52.153 --> 00:03:53.343
+and eight move.
+
+79
+00:03:53.673 --> 00:03:56.463
+But every mutex now costs an allocation,
+
+80
+00:03:56.393 --> 00:03:59.823
+and new can't be const, so no static mutex.
+
+81
+00:04:00.073 --> 00:04:04.303
+And with only the default settings, locking twice is undefined behaviour,
+
+82
+00:04:04.233 --> 00:04:06.783
+so lock itself would have to be unsafe.
+
+83
+00:04:07.300 --> 00:04:08.730
+One more trap.
+
+84
+00:04:09.220 --> 00:04:12.010
+Rust lets you forget a guard without dropping it.
+
+85
+00:04:12.100 --> 00:04:15.250
+That's safe: the guard can never be used again.
+
+86
+00:04:15.380 --> 00:04:18.370
+So this mutex is dropped while it's still locked.
+
+87
+00:04:18.500 --> 00:04:22.330
+Destroying a locked pthread mutex isn't guaranteed to work,
+
+88
+00:04:22.300 --> 00:04:24.370
+and may be undefined behaviour.
+
+89
+00:04:24.500 --> 00:04:28.090
+On this laptop, it refused, with "busy".
+
+90
+00:04:28.020 --> 00:04:30.010
+These types are fine for C.
+
+91
+00:04:29.940 --> 00:04:31.690
+They just don't fit Rust.
+
+92
+00:04:33.600 --> 00:04:35.430
+Linux takes a different route.
+
+93
+00:04:35.760 --> 00:04:39.350
+Its pthread locks are all built on one system call:
+
+94
+00:04:39.280 --> 00:04:42.870
+the futex, short for fast user-space mutex.
+
+95
+00:04:43.200 --> 00:04:46.150
+It works on a 32-bit atomic integer.
+
+96
+00:04:46.320 --> 00:04:48.230
+Wait puts the thread to sleep.
+
+97
+00:04:48.480 --> 00:04:50.790
+Wake, on the same atomic, wakes it.
+
+98
+00:04:51.120 --> 00:04:53.470
+The atomic itself holds nothing new.
+
+99
+00:04:53.520 --> 00:04:56.550
+The kernel keeps its own list of which threads wait at which
+
+100
+00:04:56.480 --> 00:04:57.430
+address.
+
+101
+00:04:57.933 --> 00:04:59.363
+But there's a race.
+
+102
+00:04:59.453 --> 00:05:01.923
+You check the atomic, see you must wait,
+
+103
+00:05:01.853 --> 00:05:02.883
+and go to sleep.
+
+104
+00:05:03.213 --> 00:05:05.763
+If the wake comes in between, it's lost.
+
+105
+00:05:06.253 --> 00:05:09.603
+I tried it with the check and the sleep as two steps:
+
+106
+00:05:09.533 --> 00:05:12.323
+about one round in a hundred slept through its wake.
+
+107
+00:05:12.733 --> 00:05:15.923
+So the futex wait takes the value you expect,
+
+108
+00:05:15.813 --> 00:05:17.923
+and if the atomic holds anything else,
+
+109
+00:05:17.853 --> 00:05:19.083
+it doesn't sleep.
+
+110
+00:05:19.213 --> 00:05:21.683
+The check and the sleep happen as one step.
+
+111
+00:05:22.013 --> 00:05:25.123
+Change the value before you wake, and nothing is lost.
+
+112
+00:05:25.453 --> 00:05:27.763
+With that, every round finished.
+
+113
+00:05:28.267 --> 00:05:31.777
+In Rust, each operation becomes a small function.
+
+114
+00:05:32.107 --> 00:05:35.857
+Wait gives the futex system call the atomic's address,
+
+115
+00:05:35.747 --> 00:05:38.577
+the wait operation, the value we expect,
+
+116
+00:05:38.547 --> 00:05:39.857
+and no time limit.
+
+117
+00:05:40.187 --> 00:05:43.457
+Wake one gives the address, the wake operation,
+
+118
+00:05:43.387 --> 00:05:45.777
+and how many to wake: one.
+
+119
+00:05:46.267 --> 00:05:47.457
+Now use them.
+
+120
+00:05:47.867 --> 00:05:49.857
+The atomic starts at zero.
+
+121
+00:05:50.187 --> 00:05:53.617
+A spawned thread waits three seconds, stores one,
+
+122
+00:05:53.547 --> 00:05:54.337
+and wakes.
+
+123
+00:05:54.747 --> 00:05:57.137
+Main loops while the atomic is zero,
+
+124
+00:05:57.067 --> 00:05:57.857
+and waits.
+
+125
+00:05:58.267 --> 00:06:01.617
+Now, say the store lands right after main's check,
+
+126
+00:06:01.587 --> 00:06:02.897
+but before its wait.
+
+127
+00:06:03.227 --> 00:06:04.897
+Does main sleep forever?
+
+128
+00:06:08.785 --> 00:06:09.815
+No.
+
+129
+00:06:09.705 --> 00:06:13.122
+The wait sees one, not the zero it expected,
+
+130
+00:06:12.998 --> 00:06:14.895
+and returns at once.
+
+131
+00:06:14.785 --> 00:06:18.935
+On this laptop, with three small functions around the system's own wait
+
+132
+00:06:18.865 --> 00:06:22.962
+and wake, it printed "Waiting", and three seconds later,
+
+133
+00:06:22.838 --> 00:06:23.815
+"Done".
+
+134
+00:06:24.800 --> 00:06:27.910
+Notice that if the atomic is already one,
+
+135
+00:06:27.840 --> 00:06:30.310
+main never calls wait at all.
+
+136
+00:06:30.480 --> 00:06:32.630
+The waker could skip its call too,
+
+137
+00:06:32.560 --> 00:06:35.590
+if the sleeper first marked the atomic to say it's asleep.
+
+138
+00:06:36.000 --> 00:06:39.190
+On this laptop, an atomic load took about a third of a
+
+139
+00:06:39.120 --> 00:06:40.230
+nanosecond.
+
+140
+00:06:40.320 --> 00:06:42.790
+A wake call, with nobody to wake,
+
+141
+00:06:42.760 --> 00:06:43.910
+took over a hundred.
+
+142
+00:06:44.400 --> 00:06:47.910
+Keep the state yourself, and call the kernel only to sleep.
+
+143
+00:06:48.240 --> 00:06:51.230
+That's what makes futex-based locks fast.
+
+144
+00:06:51.360 --> 00:06:54.550
+Rust's own thread parking on Linux works this way.
+
+145
+00:06:56.467 --> 00:07:00.777
+The futex has more operations, each with optional flags.
+
+146
+00:07:00.947 --> 00:07:04.297
+Wait can take a time limit, on a steady clock unless you
+
+147
+00:07:04.227 --> 00:07:05.937
+ask for wall-clock time.
+
+148
+00:07:05.987 --> 00:07:08.457
+And it may return with no wake at all,
+
+149
+00:07:08.387 --> 00:07:09.977
+which is why it sits in a loop.
+
+150
+00:07:10.467 --> 00:07:13.097
+Wake takes how many threads to wake:
+
+151
+00:07:13.147 --> 00:07:16.457
+usually one, or the largest 32-bit integer,
+
+152
+00:07:16.387 --> 00:07:17.097
+for all.
+
+153
+00:07:17.427 --> 00:07:19.657
+It returns how many it woke.
+
+154
+00:07:20.167 --> 00:07:24.637
+With the bitset versions, each waiter also gives thirty-two bits,
+
+155
+00:07:24.527 --> 00:07:27.517
+and a wake only reaches waiters with a bit in common.
+
+156
+00:07:28.007 --> 00:07:31.837
+Zero one zero one reaches 0b1100,
+
+157
+00:07:31.767 --> 00:07:34.157
+but not 0b0010.
+
+158
+00:07:34.087 --> 00:07:37.037
+That could wake a writer without waking readers.
+
+159
+00:07:37.207 --> 00:07:39.997
+But two separate atomics are often better:
+
+160
+00:07:39.887 --> 00:07:42.477
+the kernel keeps one list per address.
+
+161
+00:07:42.647 --> 00:07:45.837
+And a bitset wait with all bits set is just a wait
+
+162
+00:07:45.767 --> 00:07:47.917
+with a deadline at a fixed time.
+
+163
+00:07:48.433 --> 00:07:52.103
+Requeue wakes some waiters, and moves the rest to wait on another
+
+164
+00:07:52.233 --> 00:07:53.703
+atomic, without waking them.
+
+165
+00:07:54.193 --> 00:07:57.543
+That suits a condition variable's notify all.
+
+166
+00:07:57.713 --> 00:08:01.383
+Waking every thread would send them all to fight over the mutex,
+
+167
+00:08:01.313 --> 00:08:03.423
+and all but one would sleep again.
+
+168
+00:08:03.553 --> 00:08:07.823
+Instead, wake one, and move the rest straight onto the mutex.
+
+169
+00:08:07.953 --> 00:08:12.023
+Compare and requeue does the same, if the first atomic still holds
+
+170
+00:08:11.913 --> 00:08:13.383
+the expected value.
+
+171
+00:08:14.400 --> 00:08:16.390
+WAKE_OP is the oddest.
+
+172
+00:08:16.720 --> 00:08:19.750
+In one step, it changes a second atomic,
+
+173
+00:08:19.640 --> 00:08:23.590
+wakes threads on the first, and if the second's old value passes
+
+174
+00:08:23.480 --> 00:08:25.830
+a test, wakes threads there too.
+
+175
+00:08:26.240 --> 00:08:29.670
+It was designed for one case in one C library,
+
+176
+00:08:29.640 --> 00:08:31.110
+which no longer uses it.
+
+177
+00:08:31.440 --> 00:08:35.350
+A private flag says the atomic isn't shared with other processes,
+
+178
+00:08:35.320 --> 00:08:36.950
+which saves the kernel work.
+
+179
+00:08:37.040 --> 00:08:40.310
+And newer Linux can wait on several atomics at once.
+
+180
+00:08:40.800 --> 00:08:45.030
+A high-priority thread waiting for a lock held by a low-priority one
+
+181
+00:08:45.120 --> 00:08:48.790
+is stuck at the low priority: priority inversion.
+
+182
+00:08:49.200 --> 00:08:54.070
+The fix is inheritance: the holder borrows the waiter's priority until it
+
+183
+00:08:54.000 --> 00:08:55.030
+unlocks.
+
+184
+00:08:55.120 --> 00:08:58.390
+For that, the kernel must read the atomic itself,
+
+185
+00:08:58.320 --> 00:09:00.310
+so its bits are fixed.
+
+186
+00:09:00.240 --> 00:09:02.710
+The top bit says threads are waiting.
+
+187
+00:09:02.600 --> 00:09:05.670
+The low thirty bits name the thread that holds it.
+
+188
+00:09:05.600 --> 00:09:07.750
+If that thread dies holding the lock,
+
+189
+00:09:07.680 --> 00:09:10.870
+and others wait, the kernel sets the second bit.
+
+190
+00:09:12.767 --> 00:09:15.997
+macOS has a full set of pthread locks.
+
+191
+00:09:16.127 --> 00:09:19.237
+A fair lock serves threads in order of arrival,
+
+192
+00:09:19.167 --> 00:09:20.517
+like a queue.
+
+193
+00:09:20.447 --> 00:09:23.637
+An unfair one lets whoever is ready take it.
+
+194
+00:09:23.807 --> 00:09:27.037
+Eight threads, 400,000 locks.
+
+195
+00:09:27.167 --> 00:09:29.877
+Which finishes first, and by how much?
+
+196
+00:09:33.769 --> 00:09:38.879
+Unfair, by hundreds of times: about six thousandths of a second,
+
+197
+00:09:38.929 --> 00:09:41.039
+against about three seconds.
+
+198
+00:09:40.929 --> 00:09:44.279
+The fair lock changed hands nearly every time.
+
+199
+00:09:44.169 --> 00:09:47.879
+macOS locks are often said to be fair by default.
+
+200
+00:09:47.769 --> 00:09:51.679
+On this laptop, the default behaved like the unfair one.
+
+201
+00:09:52.167 --> 00:09:55.117
+macOS also has its own lighter lock,
+
+202
+00:09:55.047 --> 00:09:58.397
+the os_unfair_lock: thirty-two bits,
+
+203
+00:09:58.367 --> 00:10:01.037
+set up from a constant, and never destroyed.
+
+204
+00:10:01.367 --> 00:10:03.597
+Lock, try-lock, unlock.
+
+205
+00:10:04.007 --> 00:10:06.557
+But there's no condition variable to go with it,
+
+206
+00:10:06.527 --> 00:10:08.717
+and no reader-writer version.
+
+207
+00:10:09.047 --> 00:10:12.637
+Newer versions of macOS also added waiting and waking on
+
+208
+00:10:12.527 --> 00:10:14.717
+an address, much like the futex.
+
+209
+00:10:15.047 --> 00:10:17.437
+That's what this video's examples ran on.
+
+210
+00:10:19.333 --> 00:10:24.043
+Windows has heavyweight objects, managed entirely by the kernel:
+
+211
+00:10:23.933 --> 00:10:27.083
+a mutex, an event, a waitable timer.
+
+212
+00:10:27.253 --> 00:10:30.603
+Like files, they can be named, found by name,
+
+213
+00:10:30.533 --> 00:10:35.243
+shared between processes, and given permissions, so one process may wait on
+
+214
+00:10:35.173 --> 00:10:37.083
+an object but not signal it.
+
+215
+00:10:37.413 --> 00:10:41.083
+You get each as a handle, and one family of wait functions
+
+216
+00:10:41.013 --> 00:10:42.523
+works on all of them.
+
+217
+00:10:43.033 --> 00:10:45.903
+The lighter one is called a critical section.
+
+218
+00:10:45.993 --> 00:10:50.623
+It's really a recursive mutex: you enter and leave instead of lock
+
+219
+00:10:50.553 --> 00:10:53.903
+and unlock, and the same thread may enter again.
+
+220
+00:10:54.073 --> 00:10:58.343
+So in Rust, entering must not hand out a mutable reference.
+
+221
+00:10:58.393 --> 00:11:03.103
+Enter twice, and you'd hold two exclusive references to the same data:
+
+222
+00:11:03.033 --> 00:11:04.383
+undefined behaviour.
+
+223
+00:11:04.713 --> 00:11:06.703
+And it mustn't be moved.
+
+224
+00:11:07.200 --> 00:11:12.110
+Windows Vista added something better: the slim reader-writer lock.
+
+225
+00:11:12.240 --> 00:11:15.670
+It's one pointer in size, initialized statically,
+
+226
+00:11:15.600 --> 00:11:19.270
+never destroyed, and may be moved while nobody uses it.
+
+227
+00:11:19.360 --> 00:11:21.670
+That makes it easy to wrap in Rust.
+
+228
+00:11:21.840 --> 00:11:25.350
+One rule: never take a second read lock on a thread that
+
+229
+00:11:25.400 --> 00:11:26.630
+already holds one.
+
+230
+00:11:26.720 --> 00:11:30.390
+If a writer queues in between, you'll wait behind the writer,
+
+231
+00:11:30.280 --> 00:11:32.070
+and the writer waits for you.
+
+232
+00:11:32.240 --> 00:11:35.830
+A condition variable came with it, with the same properties.
+
+233
+00:11:36.333 --> 00:11:39.803
+And since Windows 8: WaitOnAddress.
+
+234
+00:11:39.933 --> 00:11:44.003
+It takes the atomic's address, the address of the value you expect,
+
+235
+00:11:43.893 --> 00:11:46.883
+the size, from 8 to 64 bits,
+
+236
+00:11:46.813 --> 00:11:49.003
+and a time limit in milliseconds.
+
+237
+00:11:49.133 --> 00:11:52.483
+If they match, it sleeps, and no wake can be lost in
+
+238
+00:11:52.413 --> 00:11:53.363
+between.
+
+239
+00:11:53.533 --> 00:11:56.803
+WakeByAddressSingle wakes one waiter,
+
+240
+00:11:56.773 --> 00:12:00.163
+and WakeByAddressAll wakes every one.
+
+241
+00:12:00.053 --> 00:12:02.403
+It's the futex, by another name.
+
+242
+00:12:04.300 --> 00:12:04.930
+So.
+
+243
+00:12:05.260 --> 00:12:09.490
+A system call is slow, and usually goes through the system's libraries.
+
+244
+00:12:09.900 --> 00:12:13.970
+pthread types were built for C, and don't like being moved.
+
+245
+00:12:14.140 --> 00:12:17.570
+Linux, Windows, and newer macOS can all sleep on an
+
+246
+00:12:17.500 --> 00:12:21.090
+address, only while it still holds the value you expect.
+
+247
+00:12:21.500 --> 00:12:24.050
+With that, you keep the state yourself,
+
+248
+00:12:23.980 --> 00:12:26.530
+and only ask the kernel to put you to sleep.
+

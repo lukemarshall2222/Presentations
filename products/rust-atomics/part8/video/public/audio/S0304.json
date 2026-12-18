@@ -1,0 +1,428 @@
+{
+ "id": "S0304",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "f93566359f6229c3",
+ "duration": 37.398,
+ "cues": {
+  "zero": 2.96,
+  "store": 6.24,
+  "loop": 8.8,
+  "before": 15.52,
+  "gap": 22.518,
+  "no": 22.518,
+  "returns": 26.838,
+  "waiting": 34.238
+ },
+ "gaps": [
+  {
+   "at": 18.521,
+   "d": 3.997
+  }
+ ],
+ "text": "Now use them. The atomic starts at zero. A spawned thread waits three seconds, stores one, and wakes. Main loops while the atomic is zero, and waits. Now, say the store lands right after main's check, but before its wait. Does main sleep forever? No. The wait sees one, not the zero it expected, and returns at once. On this laptop, with three small functions around the system's own wait and wake, it printed \"Waiting\", and three seconds later, \"Done\".",
+ "script": "Now use them. The atomic starts at zero. A spawned thread waits three seconds, stores one, and wakes. Main loops while the atomic is zero, and waits. Now, say the store lands right after main's check, but before its wait. Does main sleep forever? No. The wait sees one, not the zero it expected, and returns at once. On this laptop, with three small functions around the system's own wait and wake, it printed \"Waiting\", and three seconds later, \"Done\".",
+ "words": [
+  {
+   "w": "Now",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "use",
+   "s": 0.4,
+   "e": 0.64
+  },
+  {
+   "w": "them.",
+   "s": 0.72,
+   "e": 1.04
+  },
+  {
+   "w": "The",
+   "s": 1.6,
+   "e": 1.68
+  },
+  {
+   "w": "atomic",
+   "s": 1.92,
+   "e": 2.16
+  },
+  {
+   "w": "starts",
+   "s": 2.24,
+   "e": 2.56
+  },
+  {
+   "w": "at",
+   "s": 2.64,
+   "e": 2.8
+  },
+  {
+   "w": "zero.",
+   "s": 2.96,
+   "e": 3.44
+  },
+  {
+   "w": "A",
+   "s": 3.92,
+   "e": 3.96
+  },
+  {
+   "w": "spawned",
+   "s": 4,
+   "e": 4.4
+  },
+  {
+   "w": "thread",
+   "s": 4.48,
+   "e": 4.8
+  },
+  {
+   "w": "waits",
+   "s": 4.88,
+   "e": 5.12
+  },
+  {
+   "w": "three",
+   "s": 5.2,
+   "e": 5.36
+  },
+  {
+   "w": "seconds,",
+   "s": 5.44,
+   "e": 6.16
+  },
+  {
+   "w": "stores",
+   "s": 6.24,
+   "e": 6.64
+  },
+  {
+   "w": "one,",
+   "s": 6.72,
+   "e": 7.2
+  },
+  {
+   "w": "and",
+   "s": 7.28,
+   "e": 7.36
+  },
+  {
+   "w": "wakes.",
+   "s": 7.44,
+   "e": 7.92
+  },
+  {
+   "w": "Main",
+   "s": 8.48,
+   "e": 8.72
+  },
+  {
+   "w": "loops",
+   "s": 8.8,
+   "e": 9.12
+  },
+  {
+   "w": "while",
+   "s": 9.2,
+   "e": 9.36
+  },
+  {
+   "w": "the",
+   "s": 9.4,
+   "e": 9.44
+  },
+  {
+   "w": "atomic",
+   "s": 9.64,
+   "e": 9.84
+  },
+  {
+   "w": "is",
+   "s": 9.92,
+   "e": 10
+  },
+  {
+   "w": "zero,",
+   "s": 10.08,
+   "e": 10.72
+  },
+  {
+   "w": "and",
+   "s": 10.8,
+   "e": 10.88
+  },
+  {
+   "w": "waits.",
+   "s": 10.96,
+   "e": 11.44
+  },
+  {
+   "w": "Now,",
+   "s": 12,
+   "e": 12.24
+  },
+  {
+   "w": "say",
+   "s": 12.64,
+   "e": 12.8
+  },
+  {
+   "w": "the",
+   "s": 12.84,
+   "e": 12.88
+  },
+  {
+   "w": "store",
+   "s": 12.96,
+   "e": 13.28
+  },
+  {
+   "w": "lands",
+   "s": 13.44,
+   "e": 13.6
+  },
+  {
+   "w": "right",
+   "s": 13.76,
+   "e": 13.92
+  },
+  {
+   "w": "after",
+   "s": 14,
+   "e": 14.24
+  },
+  {
+   "w": "main's",
+   "s": 14.32,
+   "e": 14.64
+  },
+  {
+   "w": "check,",
+   "s": 14.72,
+   "e": 15.2
+  },
+  {
+   "w": "but",
+   "s": 15.32,
+   "e": 15.44
+  },
+  {
+   "w": "before",
+   "s": 15.52,
+   "e": 15.84
+  },
+  {
+   "w": "its",
+   "s": 15.96,
+   "e": 16.08
+  },
+  {
+   "w": "wait.",
+   "s": 16.16,
+   "e": 16.48
+  },
+  {
+   "w": "Does",
+   "s": 16.96,
+   "e": 17.12
+  },
+  {
+   "w": "main",
+   "s": 17.2,
+   "e": 17.44
+  },
+  {
+   "w": "sleep",
+   "s": 17.52,
+   "e": 17.76
+  },
+  {
+   "w": "forever?",
+   "s": 17.84,
+   "e": 18.48
+  },
+  {
+   "w": "No.",
+   "s": 22.518,
+   "e": 23.398
+  },
+  {
+   "w": "The",
+   "s": 23.438,
+   "e": 23.478
+  },
+  {
+   "w": "wait",
+   "s": 23.558,
+   "e": 23.798
+  },
+  {
+   "w": "sees",
+   "s": 23.878,
+   "e": 24.198
+  },
+  {
+   "w": "one,",
+   "s": 24.278,
+   "e": 24.878
+  },
+  {
+   "w": "not",
+   "s": 24.918,
+   "e": 25.078
+  },
+  {
+   "w": "the",
+   "s": 25.158,
+   "e": 25.238
+  },
+  {
+   "w": "zero",
+   "s": 25.318,
+   "e": 25.638
+  },
+  {
+   "w": "it",
+   "s": 25.678,
+   "e": 25.718
+  },
+  {
+   "w": "expected,",
+   "s": 25.798,
+   "e": 26.705
+  },
+  {
+   "w": "and",
+   "s": 26.731,
+   "e": 26.758
+  },
+  {
+   "w": "returns",
+   "s": 26.838,
+   "e": 27.318
+  },
+  {
+   "w": "at",
+   "s": 27.398,
+   "e": 27.478
+  },
+  {
+   "w": "once.",
+   "s": 27.558,
+   "e": 28.478
+  },
+  {
+   "w": "On",
+   "s": 28.518,
+   "e": 28.598
+  },
+  {
+   "w": "this",
+   "s": 28.678,
+   "e": 28.838
+  },
+  {
+   "w": "laptop,",
+   "s": 28.878,
+   "e": 29.598
+  },
+  {
+   "w": "with",
+   "s": 29.638,
+   "e": 29.798
+  },
+  {
+   "w": "three",
+   "s": 29.878,
+   "e": 30.118
+  },
+  {
+   "w": "small",
+   "s": 30.198,
+   "e": 30.438
+  },
+  {
+   "w": "functions",
+   "s": 30.518,
+   "e": 30.998
+  },
+  {
+   "w": "around",
+   "s": 31.078,
+   "e": 31.238
+  },
+  {
+   "w": "the",
+   "s": 31.318,
+   "e": 31.398
+  },
+  {
+   "w": "system's",
+   "s": 31.558,
+   "e": 31.878
+  },
+  {
+   "w": "own",
+   "s": 31.958,
+   "e": 32.278
+  },
+  {
+   "w": "wait",
+   "s": 32.398,
+   "e": 32.518
+  },
+  {
+   "w": "and",
+   "s": 32.598,
+   "e": 32.678
+  },
+  {
+   "w": "wake,",
+   "s": 32.998,
+   "e": 33.358
+  },
+  {
+   "w": "it",
+   "s": 33.398,
+   "e": 33.558
+  },
+  {
+   "w": "printed",
+   "s": 33.878,
+   "e": 34.198
+  },
+  {
+   "w": "\"Waiting\",",
+   "s": 34.238,
+   "e": 35.038
+  },
+  {
+   "w": "and",
+   "s": 35.078,
+   "e": 35.238
+  },
+  {
+   "w": "three",
+   "s": 35.358,
+   "e": 35.478
+  },
+  {
+   "w": "seconds",
+   "s": 35.638,
+   "e": 35.798
+  },
+  {
+   "w": "later,",
+   "s": 35.878,
+   "e": 36.545
+  },
+  {
+   "w": "\"Done\".",
+   "s": 36.571,
+   "e": 37.398
+  }
+ ]
+}

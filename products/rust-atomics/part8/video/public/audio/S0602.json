@@ -1,0 +1,316 @@
+{
+ "id": "S0602",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "c497a8fb0d81e019",
+ "duration": 23.52,
+ "cues": {
+  "cs": 1.52,
+  "enter": 5.36,
+  "again": 9.68,
+  "twice": 15.36,
+  "ub": 20,
+  "moved": 22.8
+ },
+ "gaps": [],
+ "text": "The lighter one is called a critical section. It's really a recursive mutex: you enter and leave instead of lock and unlock, and the same thread may enter again. So in Rust, entering must not hand out a mutable reference. Enter twice, and you'd hold two exclusive references to the same data: undefined behaviour. And it mustn't be moved.",
+ "script": "The lighter one is called a critical section. It's really a recursive mutex: you enter and leave instead of lock and unlock, and the same thread may enter again. So in Rust, entering must not hand out a mutable reference. Enter twice, and you'd hold two exclusive references to the same data: undefined behaviour. And it mustn't be moved.",
+ "words": [
+  {
+   "w": "The",
+   "s": 0,
+   "e": 0.16
+  },
+  {
+   "w": "lighter",
+   "s": 0.28,
+   "e": 0.48
+  },
+  {
+   "w": "one",
+   "s": 0.56,
+   "e": 0.8
+  },
+  {
+   "w": "is",
+   "s": 0.88,
+   "e": 0.96
+  },
+  {
+   "w": "called",
+   "s": 1.04,
+   "e": 1.28
+  },
+  {
+   "w": "a",
+   "s": 1.36,
+   "e": 1.44
+  },
+  {
+   "w": "critical",
+   "s": 1.52,
+   "e": 1.92
+  },
+  {
+   "w": "section.",
+   "s": 2,
+   "e": 2.72
+  },
+  {
+   "w": "It's",
+   "s": 2.96,
+   "e": 3.12
+  },
+  {
+   "w": "really",
+   "s": 3.28,
+   "e": 3.44
+  },
+  {
+   "w": "a",
+   "s": 3.48,
+   "e": 3.52
+  },
+  {
+   "w": "recursive",
+   "s": 3.84,
+   "e": 4.16
+  },
+  {
+   "w": "mutex:",
+   "s": 4.24,
+   "e": 5.12
+  },
+  {
+   "w": "you",
+   "s": 5.2,
+   "e": 5.28
+  },
+  {
+   "w": "enter",
+   "s": 5.36,
+   "e": 5.68
+  },
+  {
+   "w": "and",
+   "s": 5.76,
+   "e": 5.92
+  },
+  {
+   "w": "leave",
+   "s": 6,
+   "e": 6.48
+  },
+  {
+   "w": "instead",
+   "s": 6.56,
+   "e": 6.88
+  },
+  {
+   "w": "of",
+   "s": 6.96,
+   "e": 7.04
+  },
+  {
+   "w": "lock",
+   "s": 7.12,
+   "e": 7.44
+  },
+  {
+   "w": "and",
+   "s": 7.52,
+   "e": 7.6
+  },
+  {
+   "w": "unlock,",
+   "s": 7.68,
+   "e": 8.48
+  },
+  {
+   "w": "and",
+   "s": 8.56,
+   "e": 8.64
+  },
+  {
+   "w": "the",
+   "s": 8.68,
+   "e": 8.72
+  },
+  {
+   "w": "same",
+   "s": 8.8,
+   "e": 9.04
+  },
+  {
+   "w": "thread",
+   "s": 9.12,
+   "e": 9.44
+  },
+  {
+   "w": "may",
+   "s": 9.52,
+   "e": 9.6
+  },
+  {
+   "w": "enter",
+   "s": 9.68,
+   "e": 9.92
+  },
+  {
+   "w": "again.",
+   "s": 10,
+   "e": 10.72
+  },
+  {
+   "w": "So",
+   "s": 11.04,
+   "e": 11.28
+  },
+  {
+   "w": "in",
+   "s": 11.36,
+   "e": 11.52
+  },
+  {
+   "w": "Rust,",
+   "s": 11.6,
+   "e": 12.24
+  },
+  {
+   "w": "entering",
+   "s": 12.32,
+   "e": 12.72
+  },
+  {
+   "w": "must",
+   "s": 12.84,
+   "e": 12.96
+  },
+  {
+   "w": "not",
+   "s": 13.04,
+   "e": 13.2
+  },
+  {
+   "w": "hand",
+   "s": 13.28,
+   "e": 13.52
+  },
+  {
+   "w": "out",
+   "s": 13.6,
+   "e": 13.68
+  },
+  {
+   "w": "a",
+   "s": 13.76,
+   "e": 13.84
+  },
+  {
+   "w": "mutable",
+   "s": 13.92,
+   "e": 14.32
+  },
+  {
+   "w": "reference.",
+   "s": 14.4,
+   "e": 15.16
+  },
+  {
+   "w": "Enter",
+   "s": 15.36,
+   "e": 15.6
+  },
+  {
+   "w": "twice,",
+   "s": 15.68,
+   "e": 16.24
+  },
+  {
+   "w": "and",
+   "s": 16.32,
+   "e": 16.4
+  },
+  {
+   "w": "you'd",
+   "s": 16.44,
+   "e": 16.56
+  },
+  {
+   "w": "hold",
+   "s": 16.64,
+   "e": 16.88
+  },
+  {
+   "w": "two",
+   "s": 17,
+   "e": 17.12
+  },
+  {
+   "w": "exclusive",
+   "s": 17.2,
+   "e": 17.84
+  },
+  {
+   "w": "references",
+   "s": 17.92,
+   "e": 18.4
+  },
+  {
+   "w": "to",
+   "s": 18.48,
+   "e": 18.56
+  },
+  {
+   "w": "the",
+   "s": 18.64,
+   "e": 18.72
+  },
+  {
+   "w": "same",
+   "s": 18.8,
+   "e": 19.04
+  },
+  {
+   "w": "data:",
+   "s": 19.12,
+   "e": 19.92
+  },
+  {
+   "w": "undefined",
+   "s": 20,
+   "e": 20.56
+  },
+  {
+   "w": "behaviour.",
+   "s": 20.64,
+   "e": 21.2
+  },
+  {
+   "w": "And",
+   "s": 21.68,
+   "e": 21.92
+  },
+  {
+   "w": "it",
+   "s": 22,
+   "e": 22.16
+  },
+  {
+   "w": "mustn't",
+   "s": 22.24,
+   "e": 22.64
+  },
+  {
+   "w": "be",
+   "s": 22.68,
+   "e": 22.72
+  },
+  {
+   "w": "moved.",
+   "s": 22.8,
+   "e": 23.52
+  }
+ ]
+}
