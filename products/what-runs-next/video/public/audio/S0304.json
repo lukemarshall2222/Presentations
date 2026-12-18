@@ -1,0 +1,458 @@
+{
+ "id": "S0304",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "0fca8938e709d7c9",
+ "duration": 31.6,
+ "cues": {
+  "t0": 0,
+  "obj": 3.6,
+  "enter": 6.24,
+  "exit": 8.24,
+  "go": 10.64,
+  "stop": 11.6,
+  "house": 12.88,
+  "ctx": 18.56,
+  "pass": 21.92,
+  "cexit": 26.08,
+  "pick": 27.16,
+  "center": 28.56,
+  "gone": 31.12
+ },
+ "gaps": [],
+ "text": "The fourth way is the state pattern. Each state is an object with the same set of functions. Enter turns its light on. Exit turns it off. There's one for go, one for stop, and one for housekeeping, called regularly, so a state can notice a timeout. A bigger object, the context, remembers which state is current and passes each call along. When a state says it's time to move, the context calls exit, picks the next state, and calls enter. The switch statement is gone.",
+ "script": "The fourth way is the state pattern. Each state is an object with the same set of functions. Enter turns its light on. Exit turns it off. There's one for go, one for stop, and one for housekeeping, called regularly, so a state can notice a timeout. A bigger object, the context, remembers which state is current and passes each call along. When a state says it's time to move, the context calls exit, picks the next state, and calls enter. The switch statement is gone.",
+ "words": [
+  {
+   "w": "The",
+   "s": 0,
+   "e": 0.16
+  },
+  {
+   "w": "fourth",
+   "s": 0.24,
+   "e": 0.48
+  },
+  {
+   "w": "way",
+   "s": 0.56,
+   "e": 0.88
+  },
+  {
+   "w": "is",
+   "s": 1.04,
+   "e": 1.12
+  },
+  {
+   "w": "the",
+   "s": 1.2,
+   "e": 1.28
+  },
+  {
+   "w": "state",
+   "s": 1.36,
+   "e": 1.68
+  },
+  {
+   "w": "pattern.",
+   "s": 1.76,
+   "e": 2.44
+  },
+  {
+   "w": "Each",
+   "s": 2.72,
+   "e": 2.88
+  },
+  {
+   "w": "state",
+   "s": 2.96,
+   "e": 3.36
+  },
+  {
+   "w": "is",
+   "s": 3.44,
+   "e": 3.52
+  },
+  {
+   "w": "an",
+   "s": 3.6,
+   "e": 3.68
+  },
+  {
+   "w": "object",
+   "s": 3.76,
+   "e": 4.16
+  },
+  {
+   "w": "with",
+   "s": 4.24,
+   "e": 4.32
+  },
+  {
+   "w": "the",
+   "s": 4.4,
+   "e": 4.48
+  },
+  {
+   "w": "same",
+   "s": 4.6,
+   "e": 4.72
+  },
+  {
+   "w": "set",
+   "s": 4.8,
+   "e": 4.96
+  },
+  {
+   "w": "of",
+   "s": 5.04,
+   "e": 5.12
+  },
+  {
+   "w": "functions.",
+   "s": 5.44,
+   "e": 6
+  },
+  {
+   "w": "Enter",
+   "s": 6.24,
+   "e": 6.64
+  },
+  {
+   "w": "turns",
+   "s": 6.8,
+   "e": 7.08
+  },
+  {
+   "w": "its",
+   "s": 7.12,
+   "e": 7.2
+  },
+  {
+   "w": "light",
+   "s": 7.28,
+   "e": 7.52
+  },
+  {
+   "w": "on.",
+   "s": 7.6,
+   "e": 8
+  },
+  {
+   "w": "Exit",
+   "s": 8.24,
+   "e": 8.64
+  },
+  {
+   "w": "turns",
+   "s": 8.8,
+   "e": 9.08
+  },
+  {
+   "w": "it",
+   "s": 9.12,
+   "e": 9.2
+  },
+  {
+   "w": "off.",
+   "s": 9.36,
+   "e": 9.76
+  },
+  {
+   "w": "There's",
+   "s": 10,
+   "e": 10.16
+  },
+  {
+   "w": "one",
+   "s": 10.24,
+   "e": 10.4
+  },
+  {
+   "w": "for",
+   "s": 10.48,
+   "e": 10.56
+  },
+  {
+   "w": "go,",
+   "s": 10.64,
+   "e": 11.2
+  },
+  {
+   "w": "one",
+   "s": 11.28,
+   "e": 11.36
+  },
+  {
+   "w": "for",
+   "s": 11.44,
+   "e": 11.52
+  },
+  {
+   "w": "stop,",
+   "s": 11.6,
+   "e": 12.24
+  },
+  {
+   "w": "and",
+   "s": 12.32,
+   "e": 12.4
+  },
+  {
+   "w": "one",
+   "s": 12.48,
+   "e": 12.56
+  },
+  {
+   "w": "for",
+   "s": 12.64,
+   "e": 12.72
+  },
+  {
+   "w": "housekeeping,",
+   "s": 12.88,
+   "e": 13.68
+  },
+  {
+   "w": "called",
+   "s": 13.84,
+   "e": 14
+  },
+  {
+   "w": "regularly,",
+   "s": 14.08,
+   "e": 14.88
+  },
+  {
+   "w": "so",
+   "s": 14.96,
+   "e": 15.04
+  },
+  {
+   "w": "a",
+   "s": 15.08,
+   "e": 15.12
+  },
+  {
+   "w": "state",
+   "s": 15.2,
+   "e": 15.44
+  },
+  {
+   "w": "can",
+   "s": 15.52,
+   "e": 15.68
+  },
+  {
+   "w": "notice",
+   "s": 15.84,
+   "e": 16
+  },
+  {
+   "w": "a",
+   "s": 16.04,
+   "e": 16.08
+  },
+  {
+   "w": "timeout.",
+   "s": 16.16,
+   "e": 16.92
+  },
+  {
+   "w": "A",
+   "s": 17.2,
+   "e": 17.36
+  },
+  {
+   "w": "bigger",
+   "s": 17.4,
+   "e": 17.6
+  },
+  {
+   "w": "object,",
+   "s": 17.68,
+   "e": 18.32
+  },
+  {
+   "w": "the",
+   "s": 18.4,
+   "e": 18.48
+  },
+  {
+   "w": "context,",
+   "s": 18.56,
+   "e": 19.44
+  },
+  {
+   "w": "remembers",
+   "s": 19.56,
+   "e": 20
+  },
+  {
+   "w": "which",
+   "s": 20.12,
+   "e": 20.24
+  },
+  {
+   "w": "state",
+   "s": 20.36,
+   "e": 20.48
+  },
+  {
+   "w": "is",
+   "s": 20.56,
+   "e": 20.72
+  },
+  {
+   "w": "current",
+   "s": 20.96,
+   "e": 21.2
+  },
+  {
+   "w": "and",
+   "s": 21.32,
+   "e": 21.44
+  },
+  {
+   "w": "passes",
+   "s": 21.64,
+   "e": 21.84
+  },
+  {
+   "w": "each",
+   "s": 21.92,
+   "e": 22
+  },
+  {
+   "w": "call",
+   "s": 22.08,
+   "e": 22.32
+  },
+  {
+   "w": "along.",
+   "s": 22.52,
+   "e": 23.28
+  },
+  {
+   "w": "When",
+   "s": 23.32,
+   "e": 23.36
+  },
+  {
+   "w": "a",
+   "s": 23.44,
+   "e": 23.52
+  },
+  {
+   "w": "state",
+   "s": 23.68,
+   "e": 23.84
+  },
+  {
+   "w": "says",
+   "s": 23.92,
+   "e": 24
+  },
+  {
+   "w": "it's",
+   "s": 24.08,
+   "e": 24.24
+  },
+  {
+   "w": "time",
+   "s": 24.36,
+   "e": 24.48
+  },
+  {
+   "w": "to",
+   "s": 24.56,
+   "e": 24.64
+  },
+  {
+   "w": "move,",
+   "s": 24.72,
+   "e": 25.28
+  },
+  {
+   "w": "the",
+   "s": 25.36,
+   "e": 25.44
+  },
+  {
+   "w": "context",
+   "s": 25.72,
+   "e": 26
+  },
+  {
+   "w": "calls",
+   "s": 26.08,
+   "e": 26.4
+  },
+  {
+   "w": "exit,",
+   "s": 26.48,
+   "e": 27.12
+  },
+  {
+   "w": "picks",
+   "s": 27.16,
+   "e": 27.36
+  },
+  {
+   "w": "the",
+   "s": 27.44,
+   "e": 27.52
+  },
+  {
+   "w": "next",
+   "s": 27.64,
+   "e": 27.76
+  },
+  {
+   "w": "state,",
+   "s": 27.92,
+   "e": 28.32
+  },
+  {
+   "w": "and",
+   "s": 28.4,
+   "e": 28.48
+  },
+  {
+   "w": "calls",
+   "s": 28.56,
+   "e": 28.8
+  },
+  {
+   "w": "enter.",
+   "s": 28.88,
+   "e": 29.76
+  },
+  {
+   "w": "The",
+   "s": 29.8,
+   "e": 29.84
+  },
+  {
+   "w": "switch",
+   "s": 29.92,
+   "e": 30.16
+  },
+  {
+   "w": "statement",
+   "s": 30.24,
+   "e": 30.72
+  },
+  {
+   "w": "is",
+   "s": 30.8,
+   "e": 30.96
+  },
+  {
+   "w": "gone.",
+   "s": 31.12,
+   "e": 31.6
+  }
+ ]
+}

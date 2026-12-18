@@ -409,6 +409,8 @@ CATEGORIES: list[Category] = [
             Chapter("ch5", "Chapter 5", "Interrupts",
                     [V("save-look-up-call-restore-video", "Save, Look Up, Call, Restore", "What happens, step by step, when an interrupt fires (rendered video)", "purpose-built/part10/remake"),
                      V("wait-for-the-tick-video", "Wait for the Tick", "Configuring interrupts, and when polling, a system tick or a small scheduler is better (rendered video)", "purpose-built/part11/remake")]),
+            Chapter("ch6", "Chapter 6", "Managing the flow of activity",
+                    [V("what-runs-next", "What Runs Next", "Tasks that share memory, race conditions and priority inversion, state machines written five ways, a watchdog worth having, and six kinds of main loop, ending on a four-way stoplight (rendered video)", "what-runs-next")]),
         ],
     ),
     Category(

@@ -1,0 +1,1486 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.790
+A small device has a lot to do.
+
+2
+00:00:02.920 --> 00:00:03.990
+Watch a button.
+
+3
+00:00:04.040 --> 00:00:04.910
+Blink a light.
+
+4
+00:00:05.160 --> 00:00:07.470
+Read a sensor, send a message.
+
+5
+00:00:07.560 --> 00:00:11.230
+But there is usually one processor, and it does one thing at
+
+6
+00:00:11.160 --> 00:00:12.070
+a time.
+
+7
+00:00:12.200 --> 00:00:15.550
+So somewhere in every program there's a decision,
+
+8
+00:00:15.560 --> 00:00:19.350
+made thousands of times a second: what runs next?
+
+9
+00:00:19.480 --> 00:00:22.830
+On a computer, an operating system decides.
+
+10
+00:00:22.760 --> 00:00:25.710
+On a small device, it may well be you.
+
+11
+00:00:26.200 --> 00:00:27.550
+Two ideas first.
+
+12
+00:00:28.040 --> 00:00:31.310
+A main loop is code that goes round and round for as
+
+13
+00:00:31.240 --> 00:00:32.750
+long as the device is on.
+
+14
+00:00:33.240 --> 00:00:36.990
+An interrupt is the hardware tapping the processor on the shoulder.
+
+15
+00:00:37.400 --> 00:00:40.510
+It stops what it was doing, runs a short function,
+
+16
+00:00:40.480 --> 00:00:44.430
+called a handler, and then carries on from exactly where it was.
+
+17
+00:00:46.333 --> 00:00:48.443
+Three words get mixed up.
+
+18
+00:00:48.573 --> 00:00:51.203
+A task is something the processor does.
+
+19
+00:00:51.533 --> 00:00:54.563
+A thread is a task plus some overhead,
+
+20
+00:00:54.493 --> 00:00:56.003
+such as memory of its own.
+
+21
+00:00:56.333 --> 00:01:00.523
+A process is a complete program with its own memory space.
+
+22
+00:01:00.653 --> 00:01:04.483
+People swap these around, so check what your system means by them.
+
+23
+00:01:04.733 --> 00:01:06.363
+We'll say task.
+
+24
+00:01:06.493 --> 00:01:09.683
+And whatever knows about all the tasks and picks the one to
+
+25
+00:01:09.613 --> 00:01:11.963
+do right now is the scheduler.
+
+26
+00:01:12.093 --> 00:01:15.443
+The simplest scheduler has one task: on,
+
+27
+00:01:15.373 --> 00:01:18.483
+wait, off, wait, repeat.
+
+28
+00:01:19.000 --> 00:01:21.790
+Here's a tiny system with two tasks.
+
+29
+00:01:21.880 --> 00:01:24.830
+A button interrupt sets a variable to true.
+
+30
+00:01:25.160 --> 00:01:27.630
+The main loop reads it, acts on it,
+
+31
+00:01:27.560 --> 00:01:28.430
+and clears it.
+
+32
+00:01:28.760 --> 00:01:30.110
+Press, set.
+
+33
+00:01:30.440 --> 00:01:32.430
+Loop, read, clear.
+
+34
+00:01:32.760 --> 00:01:34.590
+Press again, set again.
+
+35
+00:01:34.920 --> 00:01:38.350
+The two tasks are talking to each other through one shared piece
+
+36
+00:01:38.280 --> 00:01:39.310
+of memory.
+
+37
+00:01:39.800 --> 00:01:43.630
+Now suppose the button is pressed again at the very moment main
+
+38
+00:01:43.560 --> 00:01:45.230
+is clearing the variable.
+
+39
+00:01:45.400 --> 00:01:48.630
+Main has read it, but hasn't yet written false.
+
+40
+00:01:48.760 --> 00:01:51.950
+Does the variable end up set, or cleared?
+
+41
+00:01:51.840 --> 00:01:54.030
+And what happens to the second press?
+
+42
+00:01:58.467 --> 00:01:59.977
+It depends on the timing.
+
+43
+00:02:00.307 --> 00:02:02.457
+If the press lands after the clear,
+
+44
+00:02:02.347 --> 00:02:03.497
+it's kept.
+
+45
+00:02:03.387 --> 00:02:05.737
+If it lands between the read and the clear,
+
+46
+00:02:05.667 --> 00:02:09.017
+main wipes it out, and a button press is lost.
+
+47
+00:02:08.987 --> 00:02:11.657
+That uncertainty is called a race condition.
+
+48
+00:02:11.987 --> 00:02:13.857
+Here it's a small annoyance.
+
+49
+00:02:13.907 --> 00:02:16.617
+In a critical system it can be unsafe.
+
+50
+00:02:16.707 --> 00:02:18.937
+And this was one true-or-false value.
+
+51
+00:02:19.187 --> 00:02:22.217
+Imagine two variables, or a whole array.
+
+52
+00:02:22.733 --> 00:02:26.723
+Reading can be a problem too: main might read that the button
+
+53
+00:02:26.653 --> 00:02:31.123
+changed, then read its value, and an interrupt between the two changes
+
+54
+00:02:31.013 --> 00:02:31.763
+the answer.
+
+55
+00:02:32.413 --> 00:02:36.403
+Any code that touches a shared resource is a critical section,
+
+56
+00:02:36.333 --> 00:02:39.163
+and only one task may be in it at a time.
+
+57
+00:02:39.293 --> 00:02:42.803
+That's mutual exclusion, or a mutex.
+
+58
+00:02:42.973 --> 00:02:46.243
+With an operating system, a mutex can be as simple as a
+
+59
+00:02:46.373 --> 00:02:48.803
+variable saying who owns the resource.
+
+60
+00:02:48.973 --> 00:02:51.123
+But if one of the two is an interrupt,
+
+61
+00:02:51.133 --> 00:02:54.003
+even changing that variable has to be atomic,
+
+62
+00:02:53.933 --> 00:02:56.243
+which means nothing can interrupt it.
+
+63
+00:02:56.733 --> 00:02:59.603
+On a bare device the usual answer is simple.
+
+64
+00:02:59.933 --> 00:03:03.043
+Turn interrupts off, touch the shared data,
+
+65
+00:03:03.013 --> 00:03:04.003
+turn them back on.
+
+66
+00:03:04.333 --> 00:03:07.523
+A press in between isn't lost; it waits.
+
+67
+00:03:07.853 --> 00:03:09.603
+But waiting has a price.
+
+68
+00:03:09.933 --> 00:03:13.843
+The longer interrupts are off, the longer the system takes to respond.
+
+69
+00:03:14.093 --> 00:03:15.603
+That's its latency.
+
+70
+00:03:15.933 --> 00:03:19.523
+A real-time system has to respond within a fixed time,
+
+71
+00:03:19.533 --> 00:03:24.483
+often microseconds or milliseconds, so critical sections should be short.
+
+72
+00:03:25.000 --> 00:03:27.230
+Priorities bring their own trap.
+
+73
+00:03:27.640 --> 00:03:30.590
+A low-priority task is using a resource.
+
+74
+00:03:30.920 --> 00:03:33.790
+A high-priority task needs the same one,
+
+75
+00:03:33.720 --> 00:03:34.830
+so it waits.
+
+76
+00:03:34.920 --> 00:03:37.470
+That's fine: the low one will finish soon.
+
+77
+00:03:37.880 --> 00:03:41.630
+But then a medium task, which doesn't even want the resource,
+
+78
+00:03:41.760 --> 00:03:44.030
+starts, and pushes the low one aside.
+
+79
+00:03:44.440 --> 00:03:48.190
+Now the low task can't finish, so it can't let go,
+
+80
+00:03:48.120 --> 00:03:49.870
+so the high one can't run.
+
+81
+00:03:50.280 --> 00:03:53.710
+The medium task is holding up the most important thing in the
+
+82
+00:03:53.640 --> 00:03:54.270
+system.
+
+83
+00:03:54.680 --> 00:03:56.830
+That's priority inversion.
+
+84
+00:03:57.333 --> 00:04:00.123
+The same thing happens without an operating system.
+
+85
+00:04:00.533 --> 00:04:04.283
+Main turns off the button interrupt to use the shared variable.
+
+86
+00:04:04.373 --> 00:04:08.283
+Then a debug-output interrupt fires, and main stops.
+
+87
+00:04:08.373 --> 00:04:12.123
+The button can't be handled until the debug output is done and
+
+88
+00:04:12.133 --> 00:04:13.563
+main gets its turn back.
+
+89
+00:04:13.893 --> 00:04:17.563
+Nobody would say debug output matters more than the button.
+
+90
+00:04:17.733 --> 00:04:22.043
+So inside the critical section, turn off all interrupts,
+
+91
+00:04:21.933 --> 00:04:24.683
+or at least every one less important than the button.
+
+92
+00:04:24.933 --> 00:04:29.083
+And keep asking: is this the most important thing the processor could
+
+93
+00:04:29.013 --> 00:04:29.963
+be doing?
+
+94
+00:04:31.867 --> 00:04:34.577
+As soon as more than one thing is going on,
+
+95
+00:04:34.507 --> 00:04:38.257
+the same event should mean different things at different times.
+
+96
+00:04:38.187 --> 00:04:40.817
+A state machine is the pattern for that.
+
+97
+00:04:40.787 --> 00:04:44.097
+Call it, and what it does depends on two things:
+
+98
+00:04:44.027 --> 00:04:46.897
+its current state, which is its history,
+
+99
+00:04:46.827 --> 00:04:50.817
+and the event that just arrived, which comes from its surroundings.
+
+100
+00:04:50.747 --> 00:04:52.817
+If you can draw it as a flowchart,
+
+101
+00:04:52.747 --> 00:04:55.377
+you can probably build it as a state machine.
+
+102
+00:04:55.867 --> 00:04:58.457
+Our example is a stoplight controller.
+
+103
+00:04:58.507 --> 00:04:59.297
+It's red.
+
+104
+00:04:59.547 --> 00:05:01.537
+A go message turns it green.
+
+105
+00:05:01.787 --> 00:05:04.817
+It stays green until someone needs it to change.
+
+106
+00:05:04.907 --> 00:05:08.737
+A stop message, perhaps from a car arriving on the cross street,
+
+107
+00:05:08.707 --> 00:05:11.857
+turns it yellow for a time, and when the time runs out,
+
+108
+00:05:11.787 --> 00:05:12.577
+red.
+
+109
+00:05:12.747 --> 00:05:15.057
+Three states, three events.
+
+110
+00:05:15.227 --> 00:05:17.777
+The arrows matter as much as the circles,
+
+111
+00:05:17.747 --> 00:05:20.497
+because the arrows are the events you have to handle.
+
+112
+00:05:21.000 --> 00:05:22.670
+Here's a subtle one.
+
+113
+00:05:22.840 --> 00:05:25.910
+The light is yellow, and a go message arrives.
+
+114
+00:05:26.040 --> 00:05:27.630
+What should the light do?
+
+115
+00:05:32.067 --> 00:05:33.417
+It stays yellow.
+
+116
+00:05:33.827 --> 00:05:36.777
+Yellow should lead to red, never back to green.
+
+117
+00:05:37.107 --> 00:05:39.257
+And that's the catch with state machines.
+
+118
+00:05:39.587 --> 00:05:42.697
+Messages come from outside, whenever they like,
+
+119
+00:05:42.667 --> 00:05:46.057
+so every state has to have an answer for every event,
+
+120
+00:05:45.987 --> 00:05:48.217
+even the ones that should never happen.
+
+121
+00:05:48.387 --> 00:05:52.217
+With three states and three events that's nine answers:
+
+122
+00:05:52.187 --> 00:05:55.737
+three change the light, and six say stay where you are.
+
+123
+00:05:55.907 --> 00:05:59.257
+Ignoring an improper event is the easy answer.
+
+124
+00:05:59.387 --> 00:06:01.977
+Sometimes reporting an error is better.
+
+125
+00:06:01.907 --> 00:06:03.097
+Use your judgement.
+
+126
+00:06:05.000 --> 00:06:07.070
+There are several ways to write it,
+
+127
+00:06:06.960 --> 00:06:08.430
+and they all behave the same.
+
+128
+00:06:08.840 --> 00:06:11.390
+The first is what most people think of:
+
+129
+00:06:11.280 --> 00:06:13.470
+a big switch on the current state.
+
+130
+00:06:13.720 --> 00:06:16.590
+In green, if the event is stop,
+
+131
+00:06:16.560 --> 00:06:20.430
+turn off green, turn on yellow, set the state to yellow,
+
+132
+00:06:20.440 --> 00:06:21.390
+start the timer.
+
+133
+00:06:21.720 --> 00:06:24.190
+It's all in one place, and easy to follow.
+
+134
+00:06:24.520 --> 00:06:28.110
+The cost is that each state has to know about its neighbours.
+
+135
+00:06:28.600 --> 00:06:31.430
+The second way takes the transitions out.
+
+136
+00:06:31.560 --> 00:06:34.990
+Each state does its own job, and when it's time to leave,
+
+137
+00:06:34.920 --> 00:06:37.950
+it calls one function: next state.
+
+138
+00:06:38.120 --> 00:06:41.230
+That function is the only thing that knows the order.
+
+139
+00:06:41.400 --> 00:06:44.030
+Now every state looks nearly the same,
+
+140
+00:06:43.920 --> 00:06:45.870
+and there's one place to read the order.
+
+141
+00:06:46.200 --> 00:06:49.790
+It works well here because where you go next doesn't depend on
+
+142
+00:06:49.720 --> 00:06:50.670
+the event.
+
+143
+00:06:50.760 --> 00:06:54.750
+If it did, hiding the transitions would only hide the meaning.
+
+144
+00:06:55.267 --> 00:06:57.657
+The third way turns it on its side.
+
+145
+00:06:57.987 --> 00:07:01.337
+Switch on the event, and look at the state inside.
+
+146
+00:07:01.507 --> 00:07:05.417
+When stop arrives: if we're green, turn it off and go to
+
+147
+00:07:05.307 --> 00:07:06.217
+the next state.
+
+148
+00:07:06.467 --> 00:07:07.977
+Otherwise, nothing.
+
+149
+00:07:08.387 --> 00:07:11.577
+That can be neater when events are what your code is organised
+
+150
+00:07:11.627 --> 00:07:12.057
+around.
+
+151
+00:07:12.387 --> 00:07:16.777
+What it makes harder is housekeeping, like noticing that yellow's time is
+
+152
+00:07:16.707 --> 00:07:17.097
+up.
+
+153
+00:07:17.507 --> 00:07:20.137
+You can make housekeeping an event of its own.
+
+154
+00:07:20.633 --> 00:07:23.223
+The fourth way is the state pattern.
+
+155
+00:07:23.353 --> 00:07:26.783
+Each state is an object with the same set of functions.
+
+156
+00:07:26.873 --> 00:07:28.783
+Enter turns its light on.
+
+157
+00:07:28.873 --> 00:07:30.543
+Exit turns it off.
+
+158
+00:07:30.633 --> 00:07:33.023
+There's one for go, one for stop,
+
+159
+00:07:32.953 --> 00:07:36.863
+and one for housekeeping, called regularly, so a state can notice a
+
+160
+00:07:36.793 --> 00:07:37.703
+timeout.
+
+161
+00:07:37.833 --> 00:07:42.623
+A bigger object, the context, remembers which state is current and passes
+
+162
+00:07:42.553 --> 00:07:44.063
+each call along.
+
+163
+00:07:43.953 --> 00:07:46.063
+When a state says it's time to move,
+
+164
+00:07:45.993 --> 00:07:49.103
+the context calls exit, picks the next state,
+
+165
+00:07:49.033 --> 00:07:50.543
+and calls enter.
+
+166
+00:07:50.433 --> 00:07:52.383
+The switch statement is gone.
+
+167
+00:07:52.900 --> 00:07:54.970
+The fifth way starts on paper.
+
+168
+00:07:55.300 --> 00:07:58.730
+Give every state a row and every event a column,
+
+169
+00:07:58.660 --> 00:08:01.010
+and fill in where each pair leads.
+
+170
+00:08:01.140 --> 00:08:03.450
+One look shows you the whole machine,
+
+171
+00:08:03.380 --> 00:08:06.130
+and any gap is an event nobody thought about.
+
+172
+00:08:06.260 --> 00:08:08.970
+Toys with thirty buttons were designed this way,
+
+173
+00:08:08.980 --> 00:08:12.890
+because however odd the moment, someone will press that button.
+
+174
+00:08:13.400 --> 00:08:15.550
+And then the table can be the code.
+
+175
+00:08:15.880 --> 00:08:19.230
+Store it as data, and write one small engine that looks up
+
+176
+00:08:19.160 --> 00:08:22.110
+the current row, finds the column for the event,
+
+177
+00:08:22.040 --> 00:08:23.470
+and does what it says.
+
+178
+00:08:23.640 --> 00:08:26.350
+The engine doesn't know anything about stoplights,
+
+179
+00:08:26.280 --> 00:08:28.670
+so you can use it again for the next machine.
+
+180
+00:08:29.080 --> 00:08:31.510
+For three states it's hardly worth it.
+
+181
+00:08:31.560 --> 00:08:34.670
+For dozens of similar states it's excellent.
+
+182
+00:08:34.840 --> 00:08:36.830
+If the table lives in a spreadsheet,
+
+183
+00:08:36.760 --> 00:08:39.390
+a short script can write out the data for you,
+
+184
+00:08:39.360 --> 00:08:42.110
+which beats typing it in and slipping by one.
+
+185
+00:08:42.600 --> 00:08:44.430
+Real tables say more.
+
+186
+00:08:44.840 --> 00:08:47.870
+A go that arrives during yellow might be kept,
+
+187
+00:08:47.800 --> 00:08:49.710
+and handled once the light is red.
+
+188
+00:08:50.040 --> 00:08:52.990
+A timeout during green should be impossible,
+
+189
+00:08:52.960 --> 00:08:54.350
+so log an error.
+
+190
+00:08:54.520 --> 00:08:56.990
+Once the cells hold actions like these,
+
+191
+00:08:56.880 --> 00:08:59.790
+the table may be too rich to be plain data,
+
+192
+00:08:59.720 --> 00:09:01.950
+and you'll go back to one of the other forms.
+
+193
+00:09:02.040 --> 00:09:04.590
+It's still the best document you can have.
+
+194
+00:09:05.100 --> 00:09:06.450
+Which should you choose?
+
+195
+00:09:06.860 --> 00:09:07.730
+Be lazy.
+
+196
+00:09:07.980 --> 00:09:09.730
+Take the one with the least code.
+
+197
+00:09:09.980 --> 00:09:13.530
+If they're about the same, take the one that copies the least.
+
+198
+00:09:13.660 --> 00:09:14.450
+Still stuck?
+
+199
+00:09:14.780 --> 00:09:17.570
+Take the one someone else will read most easily.
+
+200
+00:09:17.980 --> 00:09:21.570
+Whichever it is, keep the states separate enough that a test can
+
+201
+00:09:21.540 --> 00:09:24.130
+call one on its own and check what comes back.
+
+202
+00:09:24.540 --> 00:09:28.210
+State machines can become a tangle, but for a system that reacts
+
+203
+00:09:28.100 --> 00:09:30.930
+to events, nothing handles it better.
+
+204
+00:09:32.833 --> 00:09:34.263
+Software crashes.
+
+205
+00:09:34.593 --> 00:09:36.183
+Even careful software.
+
+206
+00:09:36.593 --> 00:09:40.103
+Wires come loose, and stray radiation flips bits.
+
+207
+00:09:40.513 --> 00:09:44.103
+Many devices sit where nobody can turn them off and on again,
+
+208
+00:09:44.033 --> 00:09:46.223
+so they have to rescue themselves.
+
+209
+00:09:46.433 --> 00:09:51.063
+Most processors have a watchdog: a timer that your code must reset,
+
+210
+00:09:51.073 --> 00:09:53.663
+over and over, to say that all is well.
+
+211
+00:09:53.793 --> 00:09:55.863
+If the signal doesn't come in time,
+
+212
+00:09:55.793 --> 00:09:58.023
+the watchdog restarts the processor.
+
+213
+00:09:58.353 --> 00:10:00.183
+It isn't for ordinary errors.
+
+214
+00:10:00.193 --> 00:10:03.223
+It's for when nothing else can bring the system back.
+
+215
+00:10:03.733 --> 00:10:05.643
+So where do you signal it?
+
+216
+00:10:05.733 --> 00:10:09.963
+Ideally in one place: a point the code can only reach if
+
+217
+00:10:09.893 --> 00:10:12.003
+every part of the system is running.
+
+218
+00:10:12.133 --> 00:10:15.243
+Usually that's the main loop, once each time round.
+
+219
+00:10:15.573 --> 00:10:18.523
+That may mean a longer timeout, and that's fine.
+
+220
+00:10:18.613 --> 00:10:22.763
+Watching everything slowly is better than watching one corner quickly.
+
+221
+00:10:22.933 --> 00:10:25.963
+If some low-level code really has to signal it,
+
+222
+00:10:25.853 --> 00:10:29.643
+treat that code as dangerous ground, and check it twice.
+
+223
+00:10:30.133 --> 00:10:31.723
+Someone has an idea.
+
+224
+00:10:32.133 --> 00:10:35.803
+Use a timer interrupt, a little faster than the watchdog,
+
+225
+00:10:35.733 --> 00:10:37.083
+and signal it from there.
+
+226
+00:10:37.333 --> 00:10:38.963
+It never gets forgotten.
+
+227
+00:10:39.013 --> 00:10:40.283
+What's wrong with that?
+
+228
+00:10:44.733 --> 00:10:48.243
+The interrupt keeps firing even when the main code is stuck in
+
+229
+00:10:48.173 --> 00:10:49.363
+an endless loop.
+
+230
+00:10:49.693 --> 00:10:53.643
+The dog is perfectly happy, and the system is dead.
+
+231
+00:10:53.853 --> 00:10:55.363
+Never do this.
+
+232
+00:10:55.533 --> 00:10:58.323
+The same goes for hiding it in the delay function,
+
+233
+00:10:58.333 --> 00:11:01.523
+because code that's stuck may well be calling delay.
+
+234
+00:11:01.613 --> 00:11:05.123
+And sprinkling it through the five or six slowest functions gives you
+
+235
+00:11:05.093 --> 00:11:07.763
+five or six places to hang unnoticed.
+
+236
+00:11:08.267 --> 00:11:11.857
+In practice: turn it off while you bring up a board or
+
+237
+00:11:11.787 --> 00:11:15.297
+use a debugger, or every breakpoint becomes a reset.
+
+238
+00:11:15.787 --> 00:11:19.377
+Make that easy, and print a line at startup saying whether it's
+
+239
+00:11:19.307 --> 00:11:21.857
+on, because you don't want to ship without it.
+
+240
+00:11:22.267 --> 00:11:24.977
+Blink an LED each time you signal it,
+
+241
+00:11:24.867 --> 00:11:27.137
+and the device has a heartbeat you can see.
+
+242
+00:11:27.867 --> 00:11:28.737
+One more thing.
+
+243
+00:11:29.067 --> 00:11:31.577
+This used to be called kicking the dog.
+
+244
+00:11:31.707 --> 00:11:35.057
+One company found a function called KickTheDog() in its main
+
+245
+00:11:34.987 --> 00:11:37.497
+loop, and it became PetTheDog().
+
+246
+00:11:37.627 --> 00:11:40.977
+People also say feeding, or walking.
+
+247
+00:11:41.027 --> 00:11:43.217
+Words change, and they matter.
+
+248
+00:11:45.133 --> 00:11:47.203
+Now the main loop itself.
+
+249
+00:11:47.373 --> 00:11:50.563
+It usually starts as the simplest thing possible:
+
+250
+00:11:50.493 --> 00:11:54.523
+set up, then forever, toggle a light and wait.
+
+251
+00:11:54.733 --> 00:11:57.603
+Some beginner boards give you just the two pieces,
+
+252
+00:11:57.533 --> 00:12:02.243
+setup and loop, but somewhere behind them there's always a main like
+
+253
+00:12:02.173 --> 00:12:02.963
+this one.
+
+254
+00:12:03.467 --> 00:12:07.457
+Add real work: read inputs, write outputs,
+
+255
+00:12:07.387 --> 00:12:08.937
+toggle, wait.
+
+256
+00:12:09.067 --> 00:12:12.497
+It works, and it has one big problem.
+
+257
+00:12:12.587 --> 00:12:13.817
+It blocks.
+
+258
+00:12:13.947 --> 00:12:16.657
+If an input arrives just after we've looked,
+
+259
+00:12:16.587 --> 00:12:19.137
+it sits there through the whole delay.
+
+260
+00:12:19.067 --> 00:12:21.377
+Say the delay is half a second:
+
+261
+00:12:21.307 --> 00:12:25.217
+a press could wait 506 milliseconds before anyone looks
+
+262
+00:12:25.147 --> 00:12:25.937
+again.
+
+263
+00:12:26.433 --> 00:12:28.983
+Waiting is a silly job for a processor.
+
+264
+00:12:29.313 --> 00:12:31.703
+Let a timer interrupt toggle the light.
+
+265
+00:12:31.793 --> 00:12:34.023
+That's quick enough to be safe in an interrupt.
+
+266
+00:12:34.353 --> 00:12:38.063
+Now main just reads, writes and pets the watchdog.
+
+267
+00:12:38.273 --> 00:12:41.543
+One thing is lost: the light used to prove that the whole
+
+268
+00:12:41.473 --> 00:12:44.983
+loop was running, and now it only proves that the timer is.
+
+269
+00:12:45.393 --> 00:12:47.303
+That's why the watchdog has joined in.
+
+270
+00:12:47.713 --> 00:12:50.903
+This assumes reading and writing are both quick enough not to hold
+
+271
+00:12:50.833 --> 00:12:51.863
+each other up.
+
+272
+00:12:52.367 --> 00:12:55.837
+What if an input can't wait for an output to finish?
+
+273
+00:12:55.967 --> 00:12:57.957
+Then let interrupts do all the work.
+
+274
+00:12:58.287 --> 00:13:00.517
+Data arrived: copy it in.
+
+275
+00:13:00.607 --> 00:13:02.877
+Ready to send: copy it out.
+
+276
+00:13:03.007 --> 00:13:07.157
+Each one minds its own business, and main sleeps until something wakes
+
+277
+00:13:07.087 --> 00:13:08.917
+it, which saves power.
+
+278
+00:13:08.807 --> 00:13:11.797
+But it's harder to follow and harder to debug,
+
+279
+00:13:11.727 --> 00:13:14.117
+because things happen whenever they happen.
+
+280
+00:13:14.047 --> 00:13:17.397
+And copying a lot of data is exactly the kind of slow
+
+281
+00:13:17.327 --> 00:13:19.797
+job that doesn't belong in an interrupt.
+
+282
+00:13:20.300 --> 00:13:22.650
+The middle way is often the best.
+
+283
+00:13:22.780 --> 00:13:25.810
+Each interrupt only sets a flag and leaves.
+
+284
+00:13:26.220 --> 00:13:29.570
+Main wakes, looks at the flags, does the work,
+
+285
+00:13:29.540 --> 00:13:31.250
+pets the dog, and sleeps.
+
+286
+00:13:31.660 --> 00:13:35.250
+Interrupts stay short, the processor still sleeps,
+
+287
+00:13:35.180 --> 00:13:36.770
+and you control the order.
+
+288
+00:13:37.340 --> 00:13:38.370
+Two reminders.
+
+289
+00:13:38.700 --> 00:13:42.290
+The flags must be volatile, or the compiler may decide they never
+
+290
+00:13:42.220 --> 00:13:44.050
+change and remove your checks.
+
+291
+00:13:44.380 --> 00:13:48.050
+And change them with interrupts off, because that's the race we started
+
+292
+00:13:48.020 --> 00:13:48.370
+with.
+
+293
+00:13:48.860 --> 00:13:51.650
+And if all those ifs look like a state machine,
+
+294
+00:13:51.620 --> 00:13:52.690
+well spotted.
+
+295
+00:13:53.200 --> 00:13:55.030
+Or build it around time.
+
+296
+00:13:55.360 --> 00:13:57.350
+A timer tick counts up.
+
+297
+00:13:57.440 --> 00:13:59.590
+Main goes down a list of tasks,
+
+298
+00:13:59.520 --> 00:14:02.950
+and each one that's due gets called and given its next time.
+
+299
+00:14:03.040 --> 00:14:06.710
+Each task runs to completion: interrupts can break in,
+
+300
+00:14:06.640 --> 00:14:08.310
+but no other task can.
+
+301
+00:14:08.400 --> 00:14:11.350
+So one slow task delays the rest,
+
+302
+00:14:11.280 --> 00:14:14.230
+and in the worst case they all run back to back before
+
+303
+00:14:14.160 --> 00:14:17.750
+the dog is petted, so give the watchdog time for that.
+
+304
+00:14:17.920 --> 00:14:21.110
+A bigger system, a real-time operating system,
+
+305
+00:14:21.040 --> 00:14:25.510
+can be preemptive: a more important task can interrupt a less important
+
+306
+00:14:25.440 --> 00:14:26.230
+one.
+
+307
+00:14:26.160 --> 00:14:28.870
+This one can't, and often doesn't need to.
+
+308
+00:14:29.367 --> 00:14:32.237
+The last style needs an operating system,
+
+309
+00:14:32.167 --> 00:14:35.837
+and you'll meet it in code that comes with Bluetooth chips.
+
+310
+00:14:35.767 --> 00:14:39.197
+Every job is its own task, with private data,
+
+311
+00:14:39.127 --> 00:14:42.237
+and tasks only talk by sending messages.
+
+312
+00:14:42.127 --> 00:14:44.637
+An interrupt just posts a message.
+
+313
+00:14:44.567 --> 00:14:47.837
+The data task waits, gets one, handles it,
+
+314
+00:14:47.767 --> 00:14:50.397
+and posts another to the output task.
+
+315
+00:14:50.367 --> 00:14:52.797
+Your code no longer runs the show.
+
+316
+00:14:52.727 --> 00:14:56.397
+The framework does, and it calls you when it needs you.
+
+317
+00:14:56.287 --> 00:14:58.717
+Don't call us, we'll call you.
+
+318
+00:14:59.200 --> 00:15:00.470
+How do you spot one?
+
+319
+00:15:00.800 --> 00:15:03.910
+Look for the message pump: wait for a message,
+
+320
+00:15:03.840 --> 00:15:06.630
+then a big switch on which message it was,
+
+321
+00:15:06.560 --> 00:15:07.990
+then back to waiting.
+
+322
+00:15:08.320 --> 00:15:11.430
+That's the only place the task should ever wait.
+
+323
+00:15:11.600 --> 00:15:15.030
+Tracing a message through several tasks can feel like a lot of
+
+324
+00:15:14.960 --> 00:15:15.750
+digging.
+
+325
+00:15:15.840 --> 00:15:18.150
+From the vendor's side it makes sense:
+
+326
+00:15:18.040 --> 00:15:21.430
+the messages are a contract, and they can call your code without
+
+327
+00:15:21.360 --> 00:15:22.790
+knowing anything about it.
+
+328
+00:15:23.120 --> 00:15:26.550
+Another name for the same idea is the actor pattern,
+
+329
+00:15:26.480 --> 00:15:29.990
+and inside, each one is usually a state machine.
+
+330
+00:15:30.500 --> 00:15:33.730
+Six loops, and none of them is the right one.
+
+331
+00:15:33.860 --> 00:15:37.450
+They can be mixed, too: a small scheduler with a light on
+
+332
+00:15:37.380 --> 00:15:40.730
+its own timer, or a flag that moves a task to the
+
+333
+00:15:40.660 --> 00:15:41.890
+front of the list.
+
+334
+00:15:42.020 --> 00:15:46.010
+Start with the simplest, and move on only when something real makes
+
+335
+00:15:45.940 --> 00:15:46.570
+you.
+
+336
+00:15:48.467 --> 00:15:49.737
+Let's put it together.
+
+337
+00:15:50.067 --> 00:15:53.017
+A small town wants lights at its busiest corner.
+
+338
+00:15:53.347 --> 00:15:56.697
+Four lights, each with red, yellow and green,
+
+339
+00:15:56.627 --> 00:15:59.537
+and four sensors that know when a car is waiting.
+
+340
+00:15:59.667 --> 00:16:04.297
+Before any code: how many separate things are you really controlling?
+
+341
+00:16:08.767 --> 00:16:09.597
+Two.
+
+342
+00:16:09.727 --> 00:16:12.757
+Opposite lights always show the same thing,
+
+343
+00:16:12.687 --> 00:16:15.637
+so the problem is half the size it looked.
+
+344
+00:16:15.607 --> 00:16:17.797
+Name them before you write a line:
+
+345
+00:16:17.727 --> 00:16:20.117
+north-south and east-west.
+
+346
+00:16:20.127 --> 00:16:23.157
+Without names, any code is gibberish.
+
+347
+00:16:23.087 --> 00:16:24.677
+Then draw the states.
+
+348
+00:16:24.767 --> 00:16:28.117
+And ask what's missing: is there a left-turn light?
+
+349
+00:16:28.007 --> 00:16:29.157
+A crossing?
+
+350
+00:16:29.087 --> 00:16:30.597
+Here, neither.
+
+351
+00:16:30.767 --> 00:16:33.797
+As for where it starts, that hardly matters.
+
+352
+00:16:33.767 --> 00:16:35.877
+All red is a safe choice.
+
+353
+00:16:36.367 --> 00:16:38.277
+Then reality turns up.
+
+354
+00:16:38.687 --> 00:16:42.117
+What if a sensor breaks, or a bicycle doesn't set it off?
+
+355
+00:16:42.447 --> 00:16:45.237
+Without help, the light waits forever.
+
+356
+00:16:45.407 --> 00:16:48.437
+So add a timer, and no state can trap you.
+
+357
+00:16:48.847 --> 00:16:50.357
+What if people run the yellow?
+
+358
+00:16:50.687 --> 00:16:53.157
+Add a short spell when everything is red,
+
+359
+00:16:53.087 --> 00:16:55.677
+so the corner clears before the next green.
+
+360
+00:16:55.807 --> 00:16:59.477
+Both are easy to add, because the states were drawn first.
+
+361
+00:16:59.407 --> 00:17:01.237
+It makes a good question for a tester,
+
+362
+00:17:01.207 --> 00:17:04.037
+too: how would you test this controller?
+
+363
+00:17:05.933 --> 00:17:07.843
+So, what runs next?
+
+364
+00:17:08.253 --> 00:17:12.483
+If two tasks share something, let one at a time touch it,
+
+365
+00:17:12.413 --> 00:17:13.883
+and keep that short.
+
+366
+00:17:14.013 --> 00:17:16.963
+Write the behaviour down as states and events,
+
+367
+00:17:16.893 --> 00:17:18.803
+with an answer in every box.
+
+368
+00:17:19.133 --> 00:17:22.403
+Let the watchdog judge the whole system from one place.
+
+369
+00:17:22.733 --> 00:17:25.523
+And pick the simplest loop that answers in time.
+
+370
+00:17:25.853 --> 00:17:28.323
+One processor, one thing at a time.
+
+371
+00:17:28.653 --> 00:17:30.563
+The rest is deciding.
+
