@@ -1,0 +1,1574 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:04.510
+Before the polar winter, a research station gets its last delivery of
+
+2
+00:00:04.560 --> 00:00:05.550
+fuel.
+
+3
+00:00:05.560 --> 00:00:08.110
+Then the sun goes down for months,
+
+4
+00:00:08.040 --> 00:00:10.510
+and that tank is all there is.
+
+5
+00:00:10.440 --> 00:00:14.830
+Every hut, every heater, every instrument draws from it.
+
+6
+00:00:14.760 --> 00:00:17.630
+A battery-powered device lives the same way:
+
+7
+00:00:17.560 --> 00:00:21.710
+one fixed store, and everything you switch on spends it.
+
+8
+00:00:21.640 --> 00:00:25.790
+Making that store last is often harder than building the features.
+
+9
+00:00:25.720 --> 00:00:28.830
+And because the processor is one of the biggest users,
+
+10
+00:00:28.760 --> 00:00:31.230
+the software has a lot to say about it.
+
+11
+00:00:32.233 --> 00:00:34.143
+So where do you stop?
+
+12
+00:00:34.233 --> 00:00:36.703
+As low as possible takes forever.
+
+13
+00:00:36.873 --> 00:00:39.263
+Start with a goal you can measure:
+
+14
+00:00:39.233 --> 00:00:41.743
+this must run for a year on two batteries,
+
+15
+00:00:41.753 --> 00:00:42.383
+say.
+
+16
+00:00:42.553 --> 00:00:44.783
+The hardware team does the first part,
+
+17
+00:00:44.713 --> 00:00:47.823
+by choosing parts that sip rather than gulp.
+
+18
+00:00:47.793 --> 00:00:50.383
+Then the software squeezes out the rest.
+
+19
+00:00:50.553 --> 00:00:52.863
+And count the cost of your own time.
+
+20
+00:00:52.953 --> 00:00:56.783
+Hours spent saving a few cents on a processor only pay off
+
+21
+00:00:56.713 --> 00:00:58.863
+if you're building a great many of them.
+
+22
+00:01:00.767 --> 00:01:02.677
+First, some words.
+
+23
+00:01:02.847 --> 00:01:07.157
+Power, in watts, is voltage multiplied by current:
+
+24
+00:01:07.087 --> 00:01:08.997
+volts times amps.
+
+25
+00:01:09.167 --> 00:01:12.997
+That's why a processor's core often runs at one point eight volts
+
+26
+00:01:13.007 --> 00:01:16.037
+while the rest of the board runs at three or five.
+
+27
+00:01:16.207 --> 00:01:18.357
+The core draws a lot of current,
+
+28
+00:01:18.287 --> 00:01:20.877
+so a lower voltage means less power.
+
+29
+00:01:21.087 --> 00:01:25.397
+Ten milliamps at three point three volts is thirty-three milliwatts.
+
+30
+00:01:25.487 --> 00:01:27.637
+At one point eight, it's eighteen.
+
+31
+00:01:27.887 --> 00:01:29.477
+Nearly half gone.
+
+32
+00:01:29.967 --> 00:01:31.557
+Power is a rate.
+
+33
+00:01:31.687 --> 00:01:36.997
+What empties the battery is energy: power multiplied by time.
+
+34
+00:01:37.167 --> 00:01:41.557
+Forty milliwatts for one hour uses exactly as much as ten milliwatts
+
+35
+00:01:41.527 --> 00:01:42.197
+for four.
+
+36
+00:01:42.687 --> 00:01:45.317
+So there are two ways to make a battery last.
+
+37
+00:01:45.407 --> 00:01:47.077
+Draw less while you're on.
+
+38
+00:01:47.247 --> 00:01:49.437
+Or be on for less time.
+
+39
+00:01:49.567 --> 00:01:51.117
+Keep that pair in mind.
+
+40
+00:01:51.167 --> 00:01:54.357
+Nearly everything that follows is one or the other.
+
+41
+00:01:54.867 --> 00:02:00.137
+Put those together with Ohm's law, voltage equals current times resistance,
+
+42
+00:02:00.067 --> 00:02:02.697
+and you can list four things to reduce:
+
+43
+00:02:02.627 --> 00:02:06.337
+voltage, resistance, current and time.
+
+44
+00:02:06.627 --> 00:02:08.417
+Careful with resistance.
+
+45
+00:02:08.547 --> 00:02:12.697
+With the voltage fixed, a lower resistance lets more current through.
+
+46
+00:02:12.787 --> 00:02:15.057
+Halve it, and the power doubles.
+
+47
+00:02:15.187 --> 00:02:18.777
+What you really want is parts that draw less current.
+
+48
+00:02:18.827 --> 00:02:22.537
+Voltage and resistance are mostly settled when the parts are chosen.
+
+49
+00:02:22.547 --> 00:02:25.337
+Current and time are where the software comes in.
+
+50
+00:02:27.233 --> 00:02:29.863
+You can't improve what you can't measure,
+
+51
+00:02:29.793 --> 00:02:32.263
+and small currents are hard to measure.
+
+52
+00:02:32.433 --> 00:02:34.783
+Start by unplugging everything.
+
+53
+00:02:34.833 --> 00:02:38.423
+The debugger may be feeding the processor power from your computer,
+
+54
+00:02:38.353 --> 00:02:40.903
+and your reading will look better than it is.
+
+55
+00:02:40.873 --> 00:02:44.823
+Even a serial cable joins two grounds that aren't quite the same,
+
+56
+00:02:44.753 --> 00:02:46.663
+and that can shift the number.
+
+57
+00:02:46.593 --> 00:02:49.063
+One power wire and one ground.
+
+58
+00:02:49.073 --> 00:02:50.183
+Nothing else.
+
+59
+00:02:50.700 --> 00:02:53.770
+A good multimeter can measure current directly.
+
+60
+00:02:53.900 --> 00:02:56.130
+Put it in the line, in series,
+
+61
+00:02:56.060 --> 00:02:58.930
+so that everything the board draws goes through it.
+
+62
+00:02:59.100 --> 00:03:02.450
+Most meters need the probe moved to a different socket for this,
+
+63
+00:03:02.380 --> 00:03:04.050
+which is easy to forget.
+
+64
+00:03:04.220 --> 00:03:05.730
+Then choose a range.
+
+65
+00:03:06.060 --> 00:03:08.850
+Too high, and a small current reads zero.
+
+66
+00:03:09.180 --> 00:03:12.810
+Too low, and a large current blows the meter's fuse.
+
+67
+00:03:12.940 --> 00:03:15.210
+A cheap meter handles milliamps.
+
+68
+00:03:15.260 --> 00:03:18.170
+A good one reaches hundreds of microamps.
+
+69
+00:03:18.300 --> 00:03:20.690
+Sleep currents can be smaller still.
+
+70
+00:03:21.200 --> 00:03:22.870
+There's a gentler way.
+
+71
+00:03:23.040 --> 00:03:25.190
+Put a small resistor in the line,
+
+72
+00:03:25.120 --> 00:03:27.910
+and set the meter to measure the voltage across it.
+
+73
+00:03:28.080 --> 00:03:31.670
+Meters are better at voltage, and Ohm's law turns it back into
+
+74
+00:03:31.680 --> 00:03:32.230
+current.
+
+75
+00:03:32.720 --> 00:03:35.110
+Here the resistor is a hundred ohms,
+
+76
+00:03:35.040 --> 00:03:38.070
+and the meter reads four point five millivolts.
+
+77
+00:03:38.240 --> 00:03:40.550
+How much current is the board drawing?
+
+78
+00:03:45.000 --> 00:03:49.590
+Forty-five microamps: the voltage divided by the resistance.
+
+79
+00:03:49.720 --> 00:03:52.990
+The same current flows through the resistor and the board,
+
+80
+00:03:52.920 --> 00:03:55.150
+so measuring one measures the other.
+
+81
+00:03:55.560 --> 00:03:57.790
+The trick is choosing the resistor.
+
+82
+00:03:58.200 --> 00:04:01.870
+Twelve milliamps through one ohm gives twelve millivolts:
+
+83
+00:04:01.800 --> 00:04:02.550
+easy.
+
+84
+00:04:02.680 --> 00:04:06.990
+Twenty-three microamps through one ohm gives twenty-three microvolts,
+
+85
+00:04:06.920 --> 00:04:09.150
+and most meters can't see that.
+
+86
+00:04:09.080 --> 00:04:13.470
+Thirty-four microamps through ten ohms needs a very good meter.
+
+87
+00:04:13.400 --> 00:04:16.190
+Forty-five through a hundred is easy again.
+
+88
+00:04:16.700 --> 00:04:19.170
+But the resistor isn't just watching.
+
+89
+00:04:19.260 --> 00:04:22.490
+It's in the circuit, and it takes its own share.
+
+90
+00:04:22.700 --> 00:04:26.290
+Run the board at three milliamps through that hundred-ohm resistor,
+
+91
+00:04:26.220 --> 00:04:29.130
+and three hundred millivolts are lost across it.
+
+92
+00:04:29.260 --> 00:04:31.810
+That's a tenth of a three-volt supply.
+
+93
+00:04:31.980 --> 00:04:34.210
+The board now gets two point seven,
+
+94
+00:04:34.180 --> 00:04:36.130
+and may behave differently.
+
+95
+00:04:36.060 --> 00:04:38.370
+That's called burden voltage.
+
+96
+00:04:38.340 --> 00:04:40.770
+So keep the resistor on development boards,
+
+97
+00:04:40.660 --> 00:04:43.570
+and fit a zero-ohm one, which is just a wire,
+
+98
+00:04:43.500 --> 00:04:45.170
+on production boards.
+
+99
+00:04:45.100 --> 00:04:48.050
+And measure the resistor's real value afterwards.
+
+100
+00:04:47.940 --> 00:04:50.050
+They're only accurate to a few percent.
+
+101
+00:04:50.567 --> 00:04:51.917
+Now the hard part.
+
+102
+00:04:51.847 --> 00:04:55.757
+A board that sleeps might draw under a microamp,
+
+103
+00:04:55.687 --> 00:04:57.597
+and three milliamps when it's awake.
+
+104
+00:04:57.847 --> 00:05:00.557
+That's over three thousand times more.
+
+105
+00:05:00.727 --> 00:05:03.117
+A resistor big enough to see the sleep,
+
+106
+00:05:03.047 --> 00:05:07.117
+say a hundred thousand ohms, gives a healthy ninety millivolts.
+
+107
+00:05:07.207 --> 00:05:10.797
+But when the board wakes, it would need three hundred volts across
+
+108
+00:05:10.727 --> 00:05:11.597
+that resistor.
+
+109
+00:05:11.927 --> 00:05:14.117
+The board browns out instead.
+
+110
+00:05:14.247 --> 00:05:16.717
+And a meter shows only this instant.
+
+111
+00:05:16.887 --> 00:05:19.437
+It can't show the short blips of waking.
+
+112
+00:05:19.607 --> 00:05:22.237
+Power profilers exist for exactly this.
+
+113
+00:05:22.487 --> 00:05:25.917
+They switch ranges for you, and draw the current over time.
+
+114
+00:05:27.833 --> 00:05:29.623
+Next, the budget.
+
+115
+00:05:29.753 --> 00:05:33.223
+A battery is rated by its voltage and its capacity.
+
+116
+00:05:33.353 --> 00:05:37.023
+An alkaline AA is about one and a half volts and three
+
+117
+00:05:37.033 --> 00:05:38.743
+thousand milliamp hours.
+
+118
+00:05:38.873 --> 00:05:42.223
+Capacity is current multiplied by time.
+
+119
+00:05:42.193 --> 00:05:45.423
+At thirty milliamps, it lasts about a hundred hours,
+
+120
+00:05:45.353 --> 00:05:46.543
+four days.
+
+121
+00:05:46.473 --> 00:05:48.703
+At three hundred, ten hours.
+
+122
+00:05:48.633 --> 00:05:51.743
+At three thousand, the sum says one hour,
+
+123
+00:05:51.673 --> 00:05:53.023
+but you won't get it.
+
+124
+00:05:52.953 --> 00:05:56.223
+A battery can't deliver everything at any speed.
+
+125
+00:05:56.193 --> 00:05:59.183
+Its datasheet says how hard it can be drawn.
+
+126
+00:05:59.667 --> 00:06:03.097
+To fill in that sum, list the parts that use power,
+
+127
+00:06:03.027 --> 00:06:04.617
+and find their currents.
+
+128
+00:06:04.787 --> 00:06:08.577
+Currents add, as long as the parts run at the same voltage.
+
+129
+00:06:08.707 --> 00:06:12.777
+A screen at twelve milliamps and a processor at point six make
+
+130
+00:06:12.787 --> 00:06:14.137
+twelve point six.
+
+131
+00:06:14.307 --> 00:06:17.017
+But each part changes with what it's doing.
+
+132
+00:06:17.107 --> 00:06:20.937
+A screen that's off draws nothing; a sleeping processor,
+
+133
+00:06:20.947 --> 00:06:22.457
+about eighty microamps.
+
+134
+00:06:22.867 --> 00:06:26.537
+So give your spreadsheet a column for each state of the device:
+
+135
+00:06:26.467 --> 00:06:30.417
+on, asleep, and perhaps sending, if there's a radio.
+
+136
+00:06:30.547 --> 00:06:32.537
+These aren't the states in your code.
+
+137
+00:06:32.547 --> 00:06:35.177
+They're the few modes a user would notice.
+
+138
+00:06:35.667 --> 00:06:39.017
+Then decide how long the device spends in each state,
+
+139
+00:06:38.947 --> 00:06:40.537
+and work out the average.
+
+140
+00:06:40.707 --> 00:06:43.537
+Say it's on one percent of the time and asleep for the
+
+141
+00:06:43.427 --> 00:06:44.057
+rest.
+
+142
+00:06:44.467 --> 00:06:49.457
+On is twelve point six milliamps, and asleep is eighty microamps.
+
+143
+00:06:49.587 --> 00:06:54.377
+What's the average current, and roughly how long would one AA last?
+
+144
+00:06:58.833 --> 00:07:01.143
+About point two milliamps.
+
+145
+00:07:01.233 --> 00:07:05.383
+One percent of twelve point six is point one two six.
+
+146
+00:07:05.273 --> 00:07:09.143
+Ninety-nine percent of point oh eight is a little under point oh
+
+147
+00:07:09.073 --> 00:07:09.943
+eight.
+
+148
+00:07:10.033 --> 00:07:12.503
+Together, point two oh five.
+
+149
+00:07:12.433 --> 00:07:17.463
+Three thousand milliamp hours divided by that is about six hundred days.
+
+150
+00:07:17.393 --> 00:07:21.303
+Left on all the time, the same battery lasts ten.
+
+151
+00:07:21.233 --> 00:07:22.743
+And look at the sleep.
+
+152
+00:07:22.633 --> 00:07:25.063
+It's almost forty percent of the total,
+
+153
+00:07:24.993 --> 00:07:28.023
+so the sleep current matters nearly as much as the time spent
+
+154
+00:07:27.953 --> 00:07:28.663
+awake.
+
+155
+00:07:29.167 --> 00:07:31.237
+You can run the sum backwards too.
+
+156
+00:07:31.647 --> 00:07:33.917
+Say the battery must last a year.
+
+157
+00:07:34.047 --> 00:07:38.357
+Three thousand milliamp hours over 8,760 hours
+
+158
+00:07:38.527 --> 00:07:41.597
+allows an average of point three four milliamps.
+
+159
+00:07:41.727 --> 00:07:43.557
+Sleep takes its share first.
+
+160
+00:07:43.887 --> 00:07:46.917
+What's left buys about half an hour awake a day.
+
+161
+00:07:47.327 --> 00:07:49.957
+If that isn't enough, go back to the questions.
+
+162
+00:07:50.287 --> 00:07:53.477
+How big and how costly can the battery be?
+
+163
+00:07:53.567 --> 00:07:55.157
+How long between changes?
+
+164
+00:07:55.407 --> 00:07:56.757
+What draws the most?
+
+165
+00:07:57.087 --> 00:08:00.277
+What are the device's states, and how long can it spend in
+
+166
+00:08:00.287 --> 00:08:00.917
+each?
+
+167
+00:08:02.833 --> 00:08:04.183
+Now to save it.
+
+168
+00:08:04.593 --> 00:08:08.023
+The easiest saving is to switch off what isn't needed.
+
+169
+00:08:08.113 --> 00:08:10.703
+A chip with no power draws no current.
+
+170
+00:08:10.833 --> 00:08:14.343
+If you can't cut its power, holding it in reset nearly does
+
+171
+00:08:14.273 --> 00:08:16.783
+the job, but check its datasheet.
+
+172
+00:08:16.913 --> 00:08:20.663
+If there's external memory, copy what you need into the processor,
+
+173
+00:08:20.593 --> 00:08:22.463
+and power the memory down.
+
+174
+00:08:22.753 --> 00:08:24.783
+The catch is the way back.
+
+175
+00:08:24.913 --> 00:08:27.463
+Most chips need time to wake from reset,
+
+176
+00:08:27.393 --> 00:08:29.623
+and waking costs energy.
+
+177
+00:08:29.553 --> 00:08:32.743
+Analog to digital converters are slow to restart,
+
+178
+00:08:32.713 --> 00:08:36.103
+but they're often heavy users, so it's usually worth it.
+
+179
+00:08:36.033 --> 00:08:37.703
+Weigh it in that spreadsheet.
+
+180
+00:08:38.200 --> 00:08:40.630
+Unused pins leak a little too.
+
+181
+00:08:40.760 --> 00:08:45.230
+The best setting is usually an input with its internal pull-down resistor.
+
+182
+00:08:45.320 --> 00:08:48.070
+Next best, an output driven low.
+
+183
+00:08:48.200 --> 00:08:52.110
+Next, an input with a pull-up, which still leaks only slightly.
+
+184
+00:08:52.520 --> 00:08:56.190
+One pin saves almost nothing, but forty of them add up.
+
+185
+00:08:56.520 --> 00:08:59.230
+If a pin already has a resistor on the board,
+
+186
+00:08:59.160 --> 00:09:00.990
+set the internal one to match.
+
+187
+00:09:01.240 --> 00:09:06.270
+A pull-up inside fighting a pull-down outside wastes current all day.
+
+188
+00:09:06.360 --> 00:09:08.430
+And don't leave an input floating.
+
+189
+00:09:08.600 --> 00:09:11.070
+It can drift halfway and draw more,
+
+190
+00:09:11.000 --> 00:09:12.030
+not less.
+
+191
+00:09:12.533 --> 00:09:13.563
+One warning.
+
+192
+00:09:13.693 --> 00:09:17.243
+When a chip is switched off, look at the pins that connect
+
+193
+00:09:17.173 --> 00:09:17.643
+to it.
+
+194
+00:09:17.973 --> 00:09:21.003
+If the processor holds one of those lines high,
+
+195
+00:09:20.933 --> 00:09:24.523
+current can find its way into the unpowered chip through its protection
+
+196
+00:09:24.453 --> 00:09:25.443
+diodes.
+
+197
+00:09:25.573 --> 00:09:27.723
+It powers the chip from the side,
+
+198
+00:09:27.653 --> 00:09:29.963
+badly, and can damage it.
+
+199
+00:09:29.893 --> 00:09:32.843
+So lines to a switched-off chip go low:
+
+200
+00:09:32.773 --> 00:09:36.843
+an input with a pull-down, or an output driven low.
+
+201
+00:09:36.773 --> 00:09:39.243
+Never high, and not pulled up.
+
+202
+00:09:39.733 --> 00:09:42.563
+The same goes for the processor's own parts.
+
+203
+00:09:42.693 --> 00:09:45.483
+Are you using that second SPI port?
+
+204
+00:09:45.413 --> 00:09:49.243
+Many processors let you switch off blocks inside the chip.
+
+205
+00:09:49.413 --> 00:09:51.643
+Sometimes you can only stop its clock,
+
+206
+00:09:51.573 --> 00:09:55.003
+which is still pretty good: a block whose clock isn't ticking does
+
+207
+00:09:55.053 --> 00:09:57.643
+almost nothing, and draws very little.
+
+208
+00:09:57.573 --> 00:10:00.256
+Sometimes you can turn a block off completely,
+
+209
+00:10:00.160 --> 00:10:01.403
+which is best.
+
+210
+00:10:01.293 --> 00:10:03.803
+The processor's manual says which you get.
+
+211
+00:10:05.700 --> 00:10:08.370
+Slowing down saves power too.
+
+212
+00:10:08.500 --> 00:10:13.090
+Every clock you control counts, but the processor clock most of all.
+
+213
+00:10:13.220 --> 00:10:16.970
+The power a chip spends switching rises with its clock,
+
+214
+00:10:16.940 --> 00:10:20.530
+so ten percent slower saves up to about ten percent.
+
+215
+00:10:20.660 --> 00:10:23.850
+Of course, a slower clock gives you fewer cycles to get the
+
+216
+00:10:23.820 --> 00:10:24.890
+work done.
+
+217
+00:10:24.820 --> 00:10:27.290
+If the processor must always be on,
+
+218
+00:10:27.260 --> 00:10:31.410
+watching something, slowing it may be the biggest saving you have.
+
+219
+00:10:31.540 --> 00:10:33.770
+And you don't need a smooth range.
+
+220
+00:10:33.740 --> 00:10:38.330
+Three speeds, slow, medium and fast, chosen by what's happening,
+
+221
+00:10:38.260 --> 00:10:39.290
+often do.
+
+222
+00:10:39.800 --> 00:10:42.430
+But slow isn't always better.
+
+223
+00:10:42.600 --> 00:10:44.990
+Here's a job of a million cycles,
+
+224
+00:10:44.920 --> 00:10:46.030
+once a second.
+
+225
+00:10:46.360 --> 00:10:50.590
+Awake, the processor draws half a milliamp just for being on,
+
+226
+00:10:50.520 --> 00:10:53.230
+plus point two milliamps for every megahertz.
+
+227
+00:10:53.560 --> 00:10:55.630
+Asleep, one microamp.
+
+228
+00:10:56.120 --> 00:10:59.710
+Option one: run at eight megahertz, finish quickly,
+
+229
+00:10:59.600 --> 00:11:00.350
+and sleep.
+
+230
+00:11:00.760 --> 00:11:05.110
+Option two: run at one megahertz, and take the whole second.
+
+231
+00:11:05.240 --> 00:11:06.670
+Which uses less?
+
+232
+00:11:11.133 --> 00:11:12.963
+Sprint, then sleep.
+
+233
+00:11:13.453 --> 00:11:16.883
+At eight megahertz, the job takes an eighth of a second at
+
+234
+00:11:16.773 --> 00:11:20.243
+two point one milliamps, and then the processor sleeps.
+
+235
+00:11:20.573 --> 00:11:23.083
+That averages about a quarter of a milliamp.
+
+236
+00:11:23.213 --> 00:11:26.963
+At one megahertz, it's point seven for the whole second,
+
+237
+00:11:26.853 --> 00:11:28.843
+nearly three times as much.
+
+238
+00:11:28.973 --> 00:11:31.683
+The work itself costs the same either way.
+
+239
+00:11:31.773 --> 00:11:36.643
+What differs is the half milliamp the processor spends just being awake,
+
+240
+00:11:36.533 --> 00:11:39.363
+and the slow one pays it all second long.
+
+241
+00:11:39.533 --> 00:11:43.203
+That's also why the ten percent rule is "up to".
+
+242
+00:11:43.213 --> 00:11:46.483
+Here, ten percent slower saves under eight.
+
+243
+00:11:47.000 --> 00:11:49.830
+Many low-power systems have two clocks.
+
+244
+00:11:49.880 --> 00:11:54.750
+A slow one, 32,768 ticks a second,
+
+245
+00:11:54.680 --> 00:11:57.950
+keeps a real-time clock going while everything else sleeps.
+
+246
+00:11:58.280 --> 00:12:02.830
+That's 2¹⁵, so a fifteen-bit counter rolls over once
+
+247
+00:12:02.760 --> 00:12:03.710
+a second.
+
+248
+00:12:03.800 --> 00:12:06.430
+It's frugal, but it drifts with temperature.
+
+249
+00:12:06.840 --> 00:12:09.070
+A fast crystal is more accurate.
+
+250
+00:12:09.160 --> 00:12:12.030
+So use the fast clock to check the slow one:
+
+251
+00:12:12.000 --> 00:12:15.070
+count slow ticks during one accurate second.
+
+252
+00:12:15.240 --> 00:12:18.670
+Say you get 32,760.
+
+253
+00:12:18.600 --> 00:12:21.870
+Left alone, that's twenty-one seconds a day off.
+
+254
+00:12:21.960 --> 00:12:23.790
+Now you know to expect that many.
+
+255
+00:12:23.960 --> 00:12:26.190
+It's never better than your best clock,
+
+256
+00:12:26.120 --> 00:12:28.710
+and you'll redo it as the temperature changes.
+
+257
+00:12:28.840 --> 00:12:31.710
+A satellite receiver's pulse, once a second,
+
+258
+00:12:31.640 --> 00:12:33.070
+can do the same job.
+
+259
+00:12:34.967 --> 00:12:38.997
+Even slowed down, a running processor burns power.
+
+260
+00:12:39.127 --> 00:12:41.517
+If it spends most of its time waiting,
+
+261
+00:12:41.447 --> 00:12:44.157
+let it sleep, and let an interrupt wake it.
+
+262
+00:12:44.647 --> 00:12:46.477
+Processors offer a ladder.
+
+263
+00:12:46.887 --> 00:12:50.077
+Slow the clock right down, to hundreds of hertz.
+
+264
+00:12:50.567 --> 00:12:55.757
+Idle: the core stops, but timers, peripherals and memory stay on,
+
+265
+00:12:55.687 --> 00:12:57.277
+and any interrupt wakes it.
+
+266
+00:12:57.687 --> 00:13:01.997
+Deep sleep: some peripherals go too, so don't switch off the one
+
+267
+00:13:01.927 --> 00:13:03.037
+that's meant to wake you.
+
+268
+00:13:03.447 --> 00:13:08.477
+Deep hibernation: almost everything off, memory not to be trusted,
+
+269
+00:13:08.407 --> 00:13:11.517
+and only a wake pin or a few interrupts can start it.
+
+270
+00:13:11.847 --> 00:13:13.077
+And off.
+
+271
+00:13:13.207 --> 00:13:16.877
+Each step down saves more, and takes longer to wake.
+
+272
+00:13:17.367 --> 00:13:19.997
+So the program is built around sleeping.
+
+273
+00:13:19.927 --> 00:13:22.197
+The processor sleeps.
+
+274
+00:13:22.327 --> 00:13:25.597
+An interrupt arrives: a timer, a button,
+
+275
+00:13:25.527 --> 00:13:27.357
+a converter with a reading ready.
+
+276
+00:13:27.767 --> 00:13:31.437
+An interrupt is a signal that makes the processor stop and run
+
+277
+00:13:31.367 --> 00:13:32.717
+a short handler.
+
+278
+00:13:32.887 --> 00:13:34.957
+This handler does almost nothing.
+
+279
+00:13:35.207 --> 00:13:38.157
+It notes the cause, keeps the processor awake,
+
+280
+00:13:38.047 --> 00:13:38.957
+and returns.
+
+281
+00:13:39.367 --> 00:13:41.197
+Then the main loop runs.
+
+282
+00:13:41.527 --> 00:13:43.997
+It checks each cause, does the work,
+
+283
+00:13:43.927 --> 00:13:44.957
+and clears it.
+
+284
+00:13:45.047 --> 00:13:47.597
+When nothing is left, it goes back to sleep.
+
+285
+00:13:48.087 --> 00:13:51.917
+The aim is simple: spend as much of the time asleep as
+
+286
+00:13:51.847 --> 00:13:52.717
+you can.
+
+287
+00:13:53.233 --> 00:13:56.783
+Try it with a timer that toggles a light twice a second.
+
+288
+00:13:56.913 --> 00:13:59.223
+First, wait for the timer in a loop.
+
+289
+00:13:59.633 --> 00:14:02.983
+One test board drew three milliamps at three volts,
+
+290
+00:14:02.913 --> 00:14:07.303
+nine milliwatts, and the hundred-ohm resistor showed three hundred millivolts.
+
+291
+00:14:07.713 --> 00:14:10.263
+Then let it sleep between ticks.
+
+292
+00:14:10.353 --> 00:14:14.663
+From the outside, nothing changed: the light blinked just the same.
+
+293
+00:14:14.753 --> 00:14:16.903
+But the meter showed nothing at all.
+
+294
+00:14:17.233 --> 00:14:20.343
+The datasheet says about point nine microamps,
+
+295
+00:14:20.273 --> 00:14:21.863
+under three microwatts.
+
+296
+00:14:22.113 --> 00:14:25.063
+That's more than three thousand times less,
+
+297
+00:14:24.993 --> 00:14:27.703
+and each wake-up was too quick to register.
+
+298
+00:14:29.600 --> 00:14:31.510
+Here's that main loop in C.
+
+299
+00:14:31.920 --> 00:14:35.350
+Each interrupt sets one bit in a shared variable,
+
+300
+00:14:35.240 --> 00:14:36.070
+the cause.
+
+301
+00:14:36.480 --> 00:14:39.910
+The loop switches interrupts off, copies the cause,
+
+302
+00:14:39.840 --> 00:14:43.750
+and switches them on again, so the copy can't change halfway.
+
+303
+00:14:43.920 --> 00:14:47.990
+While the copy isn't zero, it handles each bit that's set,
+
+304
+00:14:47.920 --> 00:14:51.630
+0x01 for the slow timer, 0x02 for the converter.
+
+305
+00:14:51.760 --> 00:14:54.870
+It feeds the watchdog, and reads the cause again,
+
+306
+00:14:54.840 --> 00:14:57.430
+because new interrupts may have arrived in the meantime.
+
+307
+00:14:57.760 --> 00:15:00.870
+Then it checks once more, with interrupts off,
+
+308
+00:15:00.800 --> 00:15:02.230
+before going to sleep.
+
+309
+00:15:02.733 --> 00:15:04.323
+Look closely at the end.
+
+310
+00:15:04.573 --> 00:15:07.283
+Interrupts go off, the cause is checked,
+
+311
+00:15:07.173 --> 00:15:08.163
+and it's zero.
+
+312
+00:15:08.573 --> 00:15:12.523
+Then interrupts go back on, and the processor goes to sleep.
+
+313
+00:15:12.733 --> 00:15:16.243
+Suppose the timer fires just then: after the check,
+
+314
+00:15:16.173 --> 00:15:17.523
+but before the sleep.
+
+315
+00:15:17.853 --> 00:15:18.963
+What happens?
+
+316
+00:15:23.433 --> 00:15:26.103
+The handler sets its bit and returns.
+
+317
+00:15:26.233 --> 00:15:28.623
+Then the processor goes to sleep anyway,
+
+318
+00:15:28.553 --> 00:15:29.583
+with work waiting.
+
+319
+00:15:29.993 --> 00:15:33.823
+Nothing looks at that bit until some other interrupt comes along,
+
+320
+00:15:33.713 --> 00:15:35.423
+and if that was the only one,
+
+321
+00:15:35.353 --> 00:15:37.023
+it may wait forever.
+
+322
+00:15:37.353 --> 00:15:40.383
+Switching interrupts off first doesn't save it.
+
+323
+00:15:40.313 --> 00:15:43.383
+An interrupt that arrives after the check just waits,
+
+324
+00:15:43.273 --> 00:15:45.823
+and is let in right before the sleep.
+
+325
+00:15:45.753 --> 00:15:48.943
+The fix is to switch interrupts on and go to sleep in
+
+326
+00:15:48.953 --> 00:15:50.463
+a single step.
+
+327
+00:15:50.553 --> 00:15:54.063
+Most low-power processors have a way to do exactly that.
+
+328
+00:15:53.993 --> 00:15:55.423
+Look for it in the manual.
+
+329
+00:15:55.933 --> 00:15:58.483
+Why not do the work inside the interrupts?
+
+330
+00:15:58.813 --> 00:16:01.603
+Because short handlers keep the system responsive.
+
+331
+00:16:01.853 --> 00:16:04.163
+A long one holds everything else up.
+
+332
+00:16:04.413 --> 00:16:08.083
+And a loop that turns around sleeping and causes is easy to
+
+333
+00:16:08.013 --> 00:16:08.923
+debug.
+
+334
+00:16:09.053 --> 00:16:12.003
+Print the cause on every pass, and you get a record of
+
+335
+00:16:11.933 --> 00:16:13.843
+what woke the device, and when.
+
+336
+00:16:14.253 --> 00:16:17.763
+Interrupts that arrive while a handler is running aren't lost either.
+
+337
+00:16:18.093 --> 00:16:20.723
+They set their bits, and the loop picks them up on its
+
+338
+00:16:20.653 --> 00:16:21.603
+next look.
+
+339
+00:16:23.500 --> 00:16:27.010
+With several sleep levels, the loop has to choose one,
+
+340
+00:16:26.900 --> 00:16:30.290
+and the answer may depend on things scattered all over the code.
+
+341
+00:16:30.700 --> 00:16:32.770
+The radio is in the middle of sending.
+
+342
+00:16:33.020 --> 00:16:34.610
+A bus is still busy.
+
+343
+00:16:35.100 --> 00:16:38.530
+One tidy answer is a small power manager with a table of
+
+344
+00:16:38.540 --> 00:16:39.330
+callbacks.
+
+345
+00:16:39.740 --> 00:16:42.450
+Every module that might object registers one.
+
+346
+00:16:42.780 --> 00:16:45.810
+Before sleeping, the manager asks them all,
+
+347
+00:16:45.740 --> 00:16:48.050
+and each can rule out the deeper levels.
+
+348
+00:16:48.380 --> 00:16:52.210
+The device sleeps as deeply as the most cautious one allows.
+
+349
+00:16:52.700 --> 00:16:54.010
+And the watchdog?
+
+350
+00:16:54.140 --> 00:16:58.050
+It's a timer that resets the processor unless the code keeps feeding
+
+351
+00:16:57.980 --> 00:17:01.330
+it: a safety net for code that has gone wrong.
+
+352
+00:17:01.500 --> 00:17:03.690
+Asleep, you have to choose.
+
+353
+00:17:03.820 --> 00:17:07.250
+Let it keep running, which costs a little power and means waking
+
+354
+00:17:07.180 --> 00:17:08.290
+up to feed it.
+
+355
+00:17:08.380 --> 00:17:11.810
+Or let it sleep too, and go without the safety net while
+
+356
+00:17:11.700 --> 00:17:12.690
+you sleep.
+
+357
+00:17:12.860 --> 00:17:16.810
+If it runs, set a timer to wake you before it expires.
+
+358
+00:17:16.940 --> 00:17:20.770
+The timer only wakes the loop, and the loop does the feeding,
+
+359
+00:17:20.700 --> 00:17:23.890
+so the watchdog now checks that waking up still works.
+
+360
+00:17:24.300 --> 00:17:28.290
+Some processors simply stop their internal watchdog in deep sleep.
+
+361
+00:17:28.800 --> 00:17:32.390
+Every wake-up has a cost, and the deeper the sleep,
+
+362
+00:17:32.280 --> 00:17:33.430
+the bigger it is.
+
+363
+00:17:34.000 --> 00:17:38.790
+Say waking takes two milliseconds at three milliamps before any useful work.
+
+364
+00:17:39.120 --> 00:17:42.470
+Once a second, that's six microamps on average,
+
+365
+00:17:42.400 --> 00:17:45.030
+nearly seven times the sleep current itself.
+
+366
+00:17:45.440 --> 00:17:48.910
+Two housekeeping jobs on two timers wake you twice.
+
+367
+00:17:49.040 --> 00:17:52.230
+So if a job isn't urgent, let it ride along with another
+
+368
+00:17:52.160 --> 00:17:52.550
+one.
+
+369
+00:17:52.880 --> 00:17:56.390
+When you're awake anyway, check whether enough time has passed,
+
+370
+00:17:56.320 --> 00:17:58.430
+do it, and reset its timer.
+
+371
+00:17:58.560 --> 00:18:01.830
+One wake-up instead of two saves nearly half.
+
+372
+00:18:02.333 --> 00:18:05.643
+Some designs go further, with two processors.
+
+373
+00:18:05.773 --> 00:18:07.763
+A big one does the heavy work,
+
+374
+00:18:07.653 --> 00:18:09.683
+but it costs a lot to wake,
+
+375
+00:18:09.613 --> 00:18:12.443
+especially if it has an operating system to bring up.
+
+376
+00:18:12.573 --> 00:18:15.723
+A small, very frugal one keeps watch.
+
+377
+00:18:15.853 --> 00:18:19.683
+It checks the buttons, watches the battery and shuts things down when
+
+378
+00:18:19.573 --> 00:18:22.643
+it runs low, and keeps the alarm clock.
+
+379
+00:18:22.653 --> 00:18:25.043
+Both sleep as much as they can.
+
+380
+00:18:25.053 --> 00:18:27.763
+Every interrupt goes to the small one first,
+
+381
+00:18:27.693 --> 00:18:30.403
+and it decides: deal with it itself,
+
+382
+00:18:30.333 --> 00:18:32.163
+or wake its big partner.
+
+383
+00:18:34.067 --> 00:18:36.257
+So here's the plan for the winter.
+
+384
+00:18:36.387 --> 00:18:40.217
+Energy is power times time, so you work on both.
+
+385
+00:18:40.627 --> 00:18:44.377
+Measure honestly: one power wire, the right range,
+
+386
+00:18:44.307 --> 00:18:45.497
+and mind the burden.
+
+387
+00:18:45.827 --> 00:18:48.857
+Do the budget before you build: states,
+
+388
+00:18:48.907 --> 00:18:50.337
+currents, hours.
+
+389
+00:18:50.467 --> 00:18:54.177
+Switch off what isn't needed, and tie down the spare pins.
+
+390
+00:18:54.307 --> 00:18:57.017
+Slow the clock, or sprint and rest.
+
+391
+00:18:57.347 --> 00:18:59.177
+And above all, sleep.
+
+392
+00:18:59.507 --> 00:19:02.777
+The best device spends almost all its life asleep,
+
+393
+00:19:02.707 --> 00:19:05.017
+and wakes only when the bell rings.
+

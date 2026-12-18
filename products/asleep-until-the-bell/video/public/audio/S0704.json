@@ -1,0 +1,412 @@
+{
+ "id": "S0704",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "408b5176102772f0",
+ "duration": 25.52,
+ "cues": {
+  "t0": 0,
+  "short": 2.88,
+  "long": 5.92,
+  "debug": 8.48,
+  "print": 13.12,
+  "during": 18.32,
+  "bits": 22.16
+ },
+ "gaps": [],
+ "text": "Why not do the work inside the interrupts? Because short handlers keep the system responsive. A long one holds everything else up. And a loop that turns around sleeping and causes is easy to debug. Print the cause on every pass, and you get a record of what woke the device, and when. Interrupts that arrive while a handler is running aren't lost either. They set their bits, and the loop picks them up on its next look.",
+ "script": "Why not do the work inside the interrupts? Because short handlers keep the system responsive. A long one holds everything else up. And a loop that turns around sleeping and causes is easy to debug. Print the cause on every pass, and you get a record of what woke the device, and when. Interrupts that arrive while a handler is running aren't lost either. They set their bits, and the loop picks them up on its next look.",
+ "words": [
+  {
+   "w": "Why",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "not",
+   "s": 0.32,
+   "e": 0.4
+  },
+  {
+   "w": "do",
+   "s": 0.48,
+   "e": 0.56
+  },
+  {
+   "w": "the",
+   "s": 0.6,
+   "e": 0.64
+  },
+  {
+   "w": "work",
+   "s": 0.72,
+   "e": 0.96
+  },
+  {
+   "w": "inside",
+   "s": 1.04,
+   "e": 1.6
+  },
+  {
+   "w": "the",
+   "s": 1.64,
+   "e": 1.68
+  },
+  {
+   "w": "interrupts?",
+   "s": 1.76,
+   "e": 2.4
+  },
+  {
+   "w": "Because",
+   "s": 2.88,
+   "e": 3.12
+  },
+  {
+   "w": "short",
+   "s": 3.28,
+   "e": 3.44
+  },
+  {
+   "w": "handlers",
+   "s": 3.52,
+   "e": 4
+  },
+  {
+   "w": "keep",
+   "s": 4.08,
+   "e": 4.24
+  },
+  {
+   "w": "the",
+   "s": 4.28,
+   "e": 4.32
+  },
+  {
+   "w": "system",
+   "s": 4.4,
+   "e": 4.72
+  },
+  {
+   "w": "responsive.",
+   "s": 5.08,
+   "e": 5.52
+  },
+  {
+   "w": "A",
+   "s": 5.92,
+   "e": 6
+  },
+  {
+   "w": "long",
+   "s": 6.08,
+   "e": 6.32
+  },
+  {
+   "w": "one",
+   "s": 6.4,
+   "e": 6.64
+  },
+  {
+   "w": "holds",
+   "s": 6.72,
+   "e": 7.04
+  },
+  {
+   "w": "everything",
+   "s": 7.12,
+   "e": 7.44
+  },
+  {
+   "w": "else",
+   "s": 7.52,
+   "e": 7.68
+  },
+  {
+   "w": "up.",
+   "s": 7.76,
+   "e": 8.08
+  },
+  {
+   "w": "And",
+   "s": 8.48,
+   "e": 8.64
+  },
+  {
+   "w": "a",
+   "s": 8.68,
+   "e": 8.72
+  },
+  {
+   "w": "loop",
+   "s": 8.8,
+   "e": 9.04
+  },
+  {
+   "w": "that",
+   "s": 9.12,
+   "e": 9.2
+  },
+  {
+   "w": "turns",
+   "s": 9.28,
+   "e": 9.52
+  },
+  {
+   "w": "around",
+   "s": 9.68,
+   "e": 9.84
+  },
+  {
+   "w": "sleeping",
+   "s": 9.92,
+   "e": 10.4
+  },
+  {
+   "w": "and",
+   "s": 10.48,
+   "e": 10.56
+  },
+  {
+   "w": "causes",
+   "s": 10.64,
+   "e": 11.2
+  },
+  {
+   "w": "is",
+   "s": 11.36,
+   "e": 11.52
+  },
+  {
+   "w": "easy",
+   "s": 11.6,
+   "e": 11.92
+  },
+  {
+   "w": "to",
+   "s": 11.96,
+   "e": 12
+  },
+  {
+   "w": "debug.",
+   "s": 12.08,
+   "e": 12.84
+  },
+  {
+   "w": "Print",
+   "s": 13.12,
+   "e": 13.36
+  },
+  {
+   "w": "the",
+   "s": 13.4,
+   "e": 13.44
+  },
+  {
+   "w": "cause",
+   "s": 13.52,
+   "e": 13.76
+  },
+  {
+   "w": "on",
+   "s": 13.84,
+   "e": 13.92
+  },
+  {
+   "w": "every",
+   "s": 14,
+   "e": 14.24
+  },
+  {
+   "w": "pass,",
+   "s": 14.4,
+   "e": 14.88
+  },
+  {
+   "w": "and",
+   "s": 14.96,
+   "e": 15.04
+  },
+  {
+   "w": "you",
+   "s": 15.08,
+   "e": 15.12
+  },
+  {
+   "w": "get",
+   "s": 15.2,
+   "e": 15.28
+  },
+  {
+   "w": "a",
+   "s": 15.32,
+   "e": 15.36
+  },
+  {
+   "w": "record",
+   "s": 15.44,
+   "e": 15.76
+  },
+  {
+   "w": "of",
+   "s": 15.84,
+   "e": 15.92
+  },
+  {
+   "w": "what",
+   "s": 16,
+   "e": 16.16
+  },
+  {
+   "w": "woke",
+   "s": 16.24,
+   "e": 16.48
+  },
+  {
+   "w": "the",
+   "s": 16.52,
+   "e": 16.56
+  },
+  {
+   "w": "device,",
+   "s": 16.8,
+   "e": 17.12
+  },
+  {
+   "w": "and",
+   "s": 17.2,
+   "e": 17.28
+  },
+  {
+   "w": "when.",
+   "s": 17.36,
+   "e": 17.76
+  },
+  {
+   "w": "Interrupts",
+   "s": 18.32,
+   "e": 18.8
+  },
+  {
+   "w": "that",
+   "s": 18.84,
+   "e": 18.88
+  },
+  {
+   "w": "arrive",
+   "s": 18.96,
+   "e": 19.28
+  },
+  {
+   "w": "while",
+   "s": 19.36,
+   "e": 19.52
+  },
+  {
+   "w": "a",
+   "s": 19.56,
+   "e": 19.6
+  },
+  {
+   "w": "handler",
+   "s": 19.68,
+   "e": 20
+  },
+  {
+   "w": "is",
+   "s": 20.08,
+   "e": 20.16
+  },
+  {
+   "w": "running",
+   "s": 20.24,
+   "e": 20.56
+  },
+  {
+   "w": "aren't",
+   "s": 20.64,
+   "e": 20.88
+  },
+  {
+   "w": "lost",
+   "s": 20.96,
+   "e": 21.28
+  },
+  {
+   "w": "either.",
+   "s": 21.44,
+   "e": 21.68
+  },
+  {
+   "w": "They",
+   "s": 22.16,
+   "e": 22.32
+  },
+  {
+   "w": "set",
+   "s": 22.44,
+   "e": 22.56
+  },
+  {
+   "w": "their",
+   "s": 22.64,
+   "e": 22.72
+  },
+  {
+   "w": "bits,",
+   "s": 22.8,
+   "e": 23.28
+  },
+  {
+   "w": "and",
+   "s": 23.32,
+   "e": 23.36
+  },
+  {
+   "w": "the",
+   "s": 23.44,
+   "e": 23.48
+  },
+  {
+   "w": "loop",
+   "s": 23.52,
+   "e": 23.76
+  },
+  {
+   "w": "picks",
+   "s": 23.8,
+   "e": 24
+  },
+  {
+   "w": "them",
+   "s": 24.08,
+   "e": 24.16
+  },
+  {
+   "w": "up",
+   "s": 24.24,
+   "e": 24.32
+  },
+  {
+   "w": "on",
+   "s": 24.4,
+   "e": 24.48
+  },
+  {
+   "w": "its",
+   "s": 24.56,
+   "e": 24.64
+  },
+  {
+   "w": "next",
+   "s": 24.72,
+   "e": 24.96
+  },
+  {
+   "w": "look.",
+   "s": 25.04,
+   "e": 25.52
+  }
+ ]
+}

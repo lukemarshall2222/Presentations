@@ -1,0 +1,464 @@
+{
+ "id": "S0701",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "00daebf8295e353d",
+ "duration": 32.48,
+ "cues": {
+  "t0": 0,
+  "bit": 2.32,
+  "copy": 6.88,
+  "while": 14.32,
+  "hex1": 18.32,
+  "hex2": 20.28,
+  "feed": 22.16,
+  "again": 23.68,
+  "once": 28.16
+ },
+ "gaps": [],
+ "text": "Here's that main loop in C. Each interrupt sets one bit in a shared variable, the cause. The loop switches interrupts off, copies the cause, and switches them on again, so the copy can't change halfway. While the copy isn't zero, it handles each bit that's set, hex one for the slow timer, hex two for the converter. It feeds the watchdog, and reads the cause again, because new interrupts may have arrived in the meantime. Then it checks once more, with interrupts off, before going to sleep.",
+ "script": "Here's that main loop in C. Each interrupt sets one bit in a shared variable, the cause. The loop switches interrupts off, copies the cause, and switches them on again, so the copy can't change halfway. While the copy isn't zero, it handles each bit that's set, hex one for the slow timer, hex two for the converter. It feeds the watchdog, and reads the cause again, because new interrupts may have arrived in the meantime. Then it checks once more, with interrupts off, before going to sleep.",
+ "words": [
+  {
+   "w": "Here's",
+   "s": 0,
+   "e": 0.28
+  },
+  {
+   "w": "that",
+   "s": 0.32,
+   "e": 0.48
+  },
+  {
+   "w": "main",
+   "s": 0.56,
+   "e": 0.8
+  },
+  {
+   "w": "loop",
+   "s": 0.88,
+   "e": 1.12
+  },
+  {
+   "w": "in",
+   "s": 1.2,
+   "e": 1.28
+  },
+  {
+   "w": "C.",
+   "s": 1.36,
+   "e": 1.76
+  },
+  {
+   "w": "Each",
+   "s": 2.32,
+   "e": 2.48
+  },
+  {
+   "w": "interrupt",
+   "s": 2.56,
+   "e": 3.12
+  },
+  {
+   "w": "sets",
+   "s": 3.2,
+   "e": 3.44
+  },
+  {
+   "w": "one",
+   "s": 3.6,
+   "e": 3.76
+  },
+  {
+   "w": "bit",
+   "s": 3.84,
+   "e": 4.08
+  },
+  {
+   "w": "in",
+   "s": 4.16,
+   "e": 4.24
+  },
+  {
+   "w": "a",
+   "s": 4.32,
+   "e": 4.4
+  },
+  {
+   "w": "shared",
+   "s": 4.56,
+   "e": 4.72
+  },
+  {
+   "w": "variable,",
+   "s": 4.8,
+   "e": 5.6
+  },
+  {
+   "w": "the",
+   "s": 5.64,
+   "e": 5.68
+  },
+  {
+   "w": "cause.",
+   "s": 5.76,
+   "e": 6.32
+  },
+  {
+   "w": "The",
+   "s": 6.88,
+   "e": 6.92
+  },
+  {
+   "w": "loop",
+   "s": 6.96,
+   "e": 7.2
+  },
+  {
+   "w": "switches",
+   "s": 7.32,
+   "e": 7.68
+  },
+  {
+   "w": "interrupts",
+   "s": 7.92,
+   "e": 8.24
+  },
+  {
+   "w": "off,",
+   "s": 8.32,
+   "e": 8.96
+  },
+  {
+   "w": "copies",
+   "s": 9.16,
+   "e": 9.36
+  },
+  {
+   "w": "the",
+   "s": 9.4,
+   "e": 9.44
+  },
+  {
+   "w": "cause,",
+   "s": 9.52,
+   "e": 10.16
+  },
+  {
+   "w": "and",
+   "s": 10.24,
+   "e": 10.32
+  },
+  {
+   "w": "switches",
+   "s": 10.4,
+   "e": 10.72
+  },
+  {
+   "w": "them",
+   "s": 10.8,
+   "e": 10.88
+  },
+  {
+   "w": "on",
+   "s": 10.96,
+   "e": 11.04
+  },
+  {
+   "w": "again,",
+   "s": 11.12,
+   "e": 11.68
+  },
+  {
+   "w": "so",
+   "s": 11.76,
+   "e": 11.84
+  },
+  {
+   "w": "the",
+   "s": 11.88,
+   "e": 11.92
+  },
+  {
+   "w": "copy",
+   "s": 12,
+   "e": 12.32
+  },
+  {
+   "w": "can't",
+   "s": 12.4,
+   "e": 12.64
+  },
+  {
+   "w": "change",
+   "s": 12.72,
+   "e": 13.04
+  },
+  {
+   "w": "halfway.",
+   "s": 13.2,
+   "e": 14
+  },
+  {
+   "w": "While",
+   "s": 14.32,
+   "e": 14.48
+  },
+  {
+   "w": "the",
+   "s": 14.56,
+   "e": 14.6
+  },
+  {
+   "w": "copy",
+   "s": 14.64,
+   "e": 14.96
+  },
+  {
+   "w": "isn't",
+   "s": 15.04,
+   "e": 15.36
+  },
+  {
+   "w": "zero,",
+   "s": 15.44,
+   "e": 16.16
+  },
+  {
+   "w": "it",
+   "s": 16.24,
+   "e": 16.32
+  },
+  {
+   "w": "handles",
+   "s": 16.52,
+   "e": 16.72
+  },
+  {
+   "w": "each",
+   "s": 16.8,
+   "e": 17.04
+  },
+  {
+   "w": "bit",
+   "s": 17.12,
+   "e": 17.28
+  },
+  {
+   "w": "that's",
+   "s": 17.36,
+   "e": 17.6
+  },
+  {
+   "w": "set,",
+   "s": 17.76,
+   "e": 18.24
+  },
+  {
+   "w": "hex",
+   "s": 18.32,
+   "e": 18.56
+  },
+  {
+   "w": "one",
+   "s": 18.64,
+   "e": 18.88
+  },
+  {
+   "w": "for",
+   "s": 18.96,
+   "e": 19.04
+  },
+  {
+   "w": "the",
+   "s": 19.08,
+   "e": 19.12
+  },
+  {
+   "w": "slow",
+   "s": 19.2,
+   "e": 19.44
+  },
+  {
+   "w": "timer,",
+   "s": 19.64,
+   "e": 20.16
+  },
+  {
+   "w": "hex",
+   "s": 20.28,
+   "e": 20.4
+  },
+  {
+   "w": "two",
+   "s": 20.48,
+   "e": 20.72
+  },
+  {
+   "w": "for",
+   "s": 20.8,
+   "e": 20.88
+  },
+  {
+   "w": "the",
+   "s": 20.96,
+   "e": 21
+  },
+  {
+   "w": "converter.",
+   "s": 21.04,
+   "e": 21.88
+  },
+  {
+   "w": "It",
+   "s": 22.16,
+   "e": 22.32
+  },
+  {
+   "w": "feeds",
+   "s": 22.4,
+   "e": 22.64
+  },
+  {
+   "w": "the",
+   "s": 22.72,
+   "e": 22.76
+  },
+  {
+   "w": "watchdog,",
+   "s": 22.8,
+   "e": 23.44
+  },
+  {
+   "w": "and",
+   "s": 23.52,
+   "e": 23.6
+  },
+  {
+   "w": "reads",
+   "s": 23.68,
+   "e": 23.92
+  },
+  {
+   "w": "the",
+   "s": 24,
+   "e": 24.04
+  },
+  {
+   "w": "cause",
+   "s": 24.08,
+   "e": 24.32
+  },
+  {
+   "w": "again,",
+   "s": 24.4,
+   "e": 25.12
+  },
+  {
+   "w": "because",
+   "s": 25.24,
+   "e": 25.36
+  },
+  {
+   "w": "new",
+   "s": 25.44,
+   "e": 25.6
+  },
+  {
+   "w": "interrupts",
+   "s": 25.84,
+   "e": 26.16
+  },
+  {
+   "w": "may",
+   "s": 26.24,
+   "e": 26.32
+  },
+  {
+   "w": "have",
+   "s": 26.36,
+   "e": 26.4
+  },
+  {
+   "w": "arrived",
+   "s": 26.48,
+   "e": 26.8
+  },
+  {
+   "w": "in",
+   "s": 26.88,
+   "e": 26.92
+  },
+  {
+   "w": "the",
+   "s": 26.96,
+   "e": 27.04
+  },
+  {
+   "w": "meantime.",
+   "s": 27.08,
+   "e": 27.68
+  },
+  {
+   "w": "Then",
+   "s": 28.16,
+   "e": 28.4
+  },
+  {
+   "w": "it",
+   "s": 28.56,
+   "e": 28.64
+  },
+  {
+   "w": "checks",
+   "s": 28.72,
+   "e": 28.96
+  },
+  {
+   "w": "once",
+   "s": 29.04,
+   "e": 29.28
+  },
+  {
+   "w": "more,",
+   "s": 29.36,
+   "e": 29.84
+  },
+  {
+   "w": "with",
+   "s": 29.92,
+   "e": 30
+  },
+  {
+   "w": "interrupts",
+   "s": 30.2,
+   "e": 30.48
+  },
+  {
+   "w": "off,",
+   "s": 30.56,
+   "e": 31.12
+  },
+  {
+   "w": "before",
+   "s": 31.2,
+   "e": 31.44
+  },
+  {
+   "w": "going",
+   "s": 31.52,
+   "e": 31.76
+  },
+  {
+   "w": "to",
+   "s": 31.8,
+   "e": 31.84
+  },
+  {
+   "w": "sleep.",
+   "s": 31.92,
+   "e": 32.48
+  }
+ ]
+}

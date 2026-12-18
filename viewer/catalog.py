@@ -423,6 +423,8 @@ CATEGORIES: list[Category] = [
                     [V("weigh-it-first", "Weigh It First", "Doing more with less: every saving has a price, the map file as a packing list, code size tricks, macros or functions, why malloc fails, measuring the stack, overlaid RAM, profiling with pins and timers, a faster display loop, and one puzzle solved three ways (rendered video)", "weigh-it-first")]),
             Chapter("ch12", "Chapter 12", "Math",
                     [V("good-enough-to-steer-by", "Good Enough to Steer By", "Math on a small processor: what each operation costs, averages and how integer rounding breaks them, variance without overflow, Horner's scheme and a sine series, lookup tables and interpolation, and fixed point as a number and a shift (rendered video)", "good-enough-to-steer-by")]),
+            Chapter("ch13", "Chapter 13", "Reducing power consumption",
+                    [V("asleep-until-the-bell", "Asleep Until the Bell", "Reducing power consumption: power and energy, measuring small currents honestly, a battery budget by device state, switching off and slowing down, sprint then sleep, a main loop built around sleep and the race before it, and waking rarely (rendered video)", "asleep-until-the-bell")]),
         ],
     ),
     Category(

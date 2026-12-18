@@ -1,0 +1,390 @@
+{
+ "s1_1": {
+  "i_mA": 10,
+  "v_hi": 3.3,
+  "v_lo": 1.8,
+  "p_hi_mW": 33,
+  "p_lo_mW": 18,
+  "saving_pct": 45,
+  "frost_pct": 45
+ },
+ "s1_2": {
+  "a_mW": 40,
+  "a_h": 1,
+  "b_mW": 10,
+  "b_h": 4,
+  "joules": 144
+ },
+ "s1_3": [
+  {
+   "r_ohm": 1000,
+   "i_mA": 3.0,
+   "p_mW": 9.0
+  },
+  {
+   "r_ohm": 500,
+   "i_mA": 6.0,
+   "p_mW": 18.0
+  }
+ ],
+ "table": [
+  {
+   "i_A": 0.012,
+   "r_ohm": 1,
+   "v_V": 0.012
+  },
+  {
+   "i_A": 2.3e-05,
+   "r_ohm": 1,
+   "v_V": 2.3e-05
+  },
+  {
+   "i_A": 3.4e-05,
+   "r_ohm": 10,
+   "v_V": 0.00034
+  },
+  {
+   "i_A": 4.5e-05,
+   "r_ohm": 100,
+   "v_V": 0.0045
+  }
+ ],
+ "bands": {
+  "most": 0.001,
+  "good": 0.0001
+ },
+ "burden": {
+  "r_ohm": 100,
+  "i_mA": 3,
+  "drop_mV": 300,
+  "share_pct": 10,
+  "left_V": 2.7
+ },
+ "burden_small": {
+  "r_ohm": 10,
+  "drop_mV": 30,
+  "share_pct": 1,
+  "left_V": 2.97
+ },
+ "decades": {
+  "awake_A": 0.003,
+  "asleep_A": 9e-07,
+  "ratio": 3333,
+  "decades": 3.5
+ },
+ "duty": {
+  "on_mA": 12.6,
+  "sleep_mA": 0.08,
+  "duty": 0.01,
+  "avg_mA": 0.2052,
+  "on_part": 0.126,
+  "sleep_part": 0.0792,
+  "sleep_share_pct": 38.6,
+  "life_h": 14620,
+  "life_days": 609,
+  "always_on_days": 9.9,
+  "on_min_per_day": 14.4,
+  "on_share_pct": 61.4
+ },
+ "backwards": {
+  "hours": 8760,
+  "allowed_mA": 0.342,
+  "duty_pct": 2.1,
+  "minutes_per_day": 30
+ },
+ "ration": {
+  "per_day_mAh": 8.22,
+  "sleep_mAh": 1.92,
+  "left_mAh": 6.3,
+  "awake_min": 30,
+  "months": [
+   31,
+   28,
+   31,
+   30,
+   31,
+   30,
+   31,
+   31,
+   30,
+   31,
+   30,
+   31
+  ]
+ },
+ "sprint": {
+  "mhz_fast": 8,
+  "mhz_slow": 1,
+  "fixed_mA": 0.5,
+  "per_mhz_mA": 0.2,
+  "sleep_mA": 0.001,
+  "t_fast_s": 0.125,
+  "run_fast_mA": 2.1,
+  "run_slow_mA": 0.7,
+  "avg_fast_mA": 0.263,
+  "avg_slow_mA": 0.7,
+  "work_mAs": 0.2,
+  "idle_fast_mAs": 0.0625,
+  "idle_slow_mAs": 0.5,
+  "ratio": 2.7,
+  "ten_pct_slower_saving_pct": 7.6,
+  "work_fast_mA": 1.6,
+  "work_slow_mA": 0.2,
+  "slower_mA": 1.94,
+  "cycles": 1000000
+ },
+ "clocks": {
+  "nominal": 32768,
+  "counted": 32760,
+  "ppm": 244,
+  "s_per_day": 21.1,
+  "half_tick_s_per_day": 1.3,
+  "fast_hz": 50000000,
+  "fast_per_slow": 1526.25,
+  "half_tick_ppm": 15.3,
+  "bits": 15
+ },
+ "ladder": {
+  "slow down": [
+   "RAM",
+   "core",
+   "peripherals",
+   "registers",
+   "timers",
+   "wake pin"
+  ],
+  "idle / sleep": [
+   "RAM",
+   "peripherals",
+   "registers",
+   "timers",
+   "wake pin"
+  ],
+  "deep sleep": [
+   "RAM",
+   "registers",
+   "timers",
+   "wake pin"
+  ],
+  "deep hibernation": [
+   "registers",
+   "wake pin"
+  ],
+  "power off": []
+ },
+ "wakeups": {
+  "wake_ms": 2,
+  "wake_mA": 3,
+  "per_wake_uAs": 6,
+  "one_timer_uA": 6,
+  "two_timers_uA": 12,
+  "sleep_uA": 0.9,
+  "total_two_uA": 12.9,
+  "total_one_uA": 6.9,
+  "saving_pct": 47,
+  "ratio_to_sleep": 6.7
+ },
+ "watchdog": {
+  "timeout_s": 8,
+  "wake_s": 6,
+  "spare_pct": 25
+ },
+ "chase": {
+  "factor": 0.5,
+  "slower": 2,
+  "steps": 8
+ },
+ "s2_1": {
+  "flatter_mA": 1.9,
+  "honest_mA": 3.0,
+  "wobble_mA": 0.15
+ },
+ "s2_2": {
+  "reading_mA": 12.0,
+  "on_10A": "0.01",
+  "on_mA": "12.0"
+ },
+ "pause_s2": {
+  "r_ohm": 100,
+  "v_mV": 4.5,
+  "i_uA": 45
+ },
+ "axis": {
+  "lo_V": 1e-06,
+  "hi_V": 1.0,
+  "decades": 6
+ },
+ "verdict": [
+  "easy",
+  "too small",
+  "good meter",
+  "easy"
+ ],
+ "trace": {
+  "period_s": 0.5,
+  "asleep_uA": 0.9,
+  "awake_mA": 3,
+  "window_s": 2
+ },
+ "battery": {
+  "cap_mAh": 3000,
+  "volts": 1.5,
+  "runs": [
+   {
+    "mA": 30,
+    "h": 100.0
+   },
+   {
+    "mA": 300,
+    "h": 10.0
+   },
+   {
+    "mA": 3000,
+    "h": 1.0
+   }
+  ],
+  "days_30": 4.17
+ },
+ "log": {
+  "rows": [
+   [
+    "screen",
+    12,
+    0
+   ],
+   [
+    "processor",
+    0.6,
+    0.08
+   ]
+  ],
+  "on_total": 12.6,
+  "sleep_total": 0.08
+ },
+ "pins": {
+  "order": [
+   "input, pull-down",
+   "output low",
+   "input, pull-up"
+  ],
+  "pipes": [
+   "pull-down",
+   "pull-down",
+   "pull-down",
+   "output low",
+   "output low",
+   "pull-up",
+   "fighting",
+   "floating"
+  ]
+ },
+ "governor": {
+  "notches": [
+   "slow",
+   "medium",
+   "fast"
+  ],
+  "rel": [
+   0.45,
+   0.7,
+   1.0
+  ]
+ },
+ "rungs": [
+  "slow down",
+  "idle / sleep",
+  "deep sleep",
+  "deep hibernation",
+  "power off"
+ ],
+ "loop_board": {
+  "mA": 3,
+  "volts": 3,
+  "mW": 9,
+  "mV_100": 300,
+  "asleep_uA": 0.9,
+  "asleep_uW": 2.7,
+  "uV_100": 90,
+  "ratio": 3333,
+  "blink_hz": 2
+ },
+ "flags": [
+  "00000011",
+  "00000010",
+  "00000000"
+ ],
+ "race": {
+  "ops": [
+   "InterruptsOff",
+   "cause = ...",
+   "InterruptsOn",
+   "while (cause)",
+   "InterruptsOff",
+   "if (== 0)",
+   "InterruptsOn",
+   "GoToSleep",
+   "InterruptsOn"
+  ],
+  "orig": [
+   "handled",
+   "handled",
+   "handled",
+   "handled",
+   "handled",
+   "lost",
+   "lost",
+   "lost",
+   "handled",
+   "handled"
+  ],
+  "fixed": [
+   "handled",
+   "handled",
+   "handled",
+   "handled",
+   "handled",
+   "handled",
+   "handled",
+   "handled",
+   "handled"
+  ],
+  "gap": [
+   5,
+   6,
+   7
+  ]
+ },
+ "tape": [
+  "01",
+  "00",
+  "02",
+  "00",
+  "01",
+  "02",
+  "00"
+ ],
+ "veto": {
+  "levels": [
+   "idle / sleep",
+   "deep sleep",
+   "deep hibernation"
+  ],
+  "pegs": {
+   "radio": "idle / sleep",
+   "bus": "deep sleep",
+   "display": null
+  },
+  "first": "idle / sleep",
+  "after": "deep sleep"
+ },
+ "gate": {
+  "openings_two": 2,
+  "openings_one": 1,
+  "puff_uAs": 6.0
+ },
+ "gauge": {
+  "full": 1.0,
+  "winter": 0.93,
+  "margin": 0.22
+ }
+}
