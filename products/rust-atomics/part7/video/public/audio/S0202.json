@@ -1,0 +1,355 @@
+{
+ "id": "S0202",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "d894dee8b499fde0",
+ "duration": 25.68,
+ "cues": {
+  "mutref": 5.88,
+  "halves": 16.32,
+  "see": 19.04,
+  "atomic": 21.32,
+  "whole": 25.04
+ },
+ "gaps": [],
+ "text": "So why not just use plain references? Because the compiler sees a difference. A mutable reference promises that no other thread is looking, so the compiler may do the store any way it likes. It could, quite legally, write a thirty-two-bit number as two sixteen-bit halves. Nobody could see the gap between them. With an atomic, other threads can look, so each store has to stay whole.",
+ "script": "So why not just use plain references? Because the compiler sees a difference. A mutable reference promises that no other thread is looking, so the compiler may do the store any way it likes. It could, quite legally, write a thirty-two-bit number as two sixteen-bit halves. Nobody could see the gap between them. With an atomic, other threads can look, so each store has to stay whole.",
+ "words": [
+  {
+   "w": "So",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "why",
+   "s": 0.48,
+   "e": 0.64
+  },
+  {
+   "w": "not",
+   "s": 0.72,
+   "e": 0.8
+  },
+  {
+   "w": "just",
+   "s": 0.88,
+   "e": 1.04
+  },
+  {
+   "w": "use",
+   "s": 1.16,
+   "e": 1.28
+  },
+  {
+   "w": "plain",
+   "s": 1.44,
+   "e": 1.76
+  },
+  {
+   "w": "references?",
+   "s": 1.84,
+   "e": 2.48
+  },
+  {
+   "w": "Because",
+   "s": 2.96,
+   "e": 3.2
+  },
+  {
+   "w": "the",
+   "s": 3.28,
+   "e": 3.32
+  },
+  {
+   "w": "compiler",
+   "s": 3.36,
+   "e": 4
+  },
+  {
+   "w": "sees",
+   "s": 4.08,
+   "e": 4.32
+  },
+  {
+   "w": "a",
+   "s": 4.36,
+   "e": 4.4
+  },
+  {
+   "w": "difference.",
+   "s": 4.48,
+   "e": 5.32
+  },
+  {
+   "w": "A",
+   "s": 5.6,
+   "e": 5.68
+  },
+  {
+   "w": "mutable",
+   "s": 5.88,
+   "e": 6.08
+  },
+  {
+   "w": "reference",
+   "s": 6.16,
+   "e": 6.64
+  },
+  {
+   "w": "promises",
+   "s": 6.72,
+   "e": 7.2
+  },
+  {
+   "w": "that",
+   "s": 7.28,
+   "e": 7.44
+  },
+  {
+   "w": "no",
+   "s": 7.52,
+   "e": 7.68
+  },
+  {
+   "w": "other",
+   "s": 7.76,
+   "e": 7.92
+  },
+  {
+   "w": "thread",
+   "s": 8,
+   "e": 8.24
+  },
+  {
+   "w": "is",
+   "s": 8.32,
+   "e": 8.4
+  },
+  {
+   "w": "looking,",
+   "s": 8.48,
+   "e": 9.28
+  },
+  {
+   "w": "so",
+   "s": 9.36,
+   "e": 9.44
+  },
+  {
+   "w": "the",
+   "s": 9.48,
+   "e": 9.52
+  },
+  {
+   "w": "compiler",
+   "s": 9.6,
+   "e": 10.08
+  },
+  {
+   "w": "may",
+   "s": 10.16,
+   "e": 10.24
+  },
+  {
+   "w": "do",
+   "s": 10.32,
+   "e": 10.4
+  },
+  {
+   "w": "the",
+   "s": 10.48,
+   "e": 10.56
+  },
+  {
+   "w": "store",
+   "s": 10.64,
+   "e": 11.04
+  },
+  {
+   "w": "any",
+   "s": 11.16,
+   "e": 11.28
+  },
+  {
+   "w": "way",
+   "s": 11.36,
+   "e": 11.44
+  },
+  {
+   "w": "it",
+   "s": 11.52,
+   "e": 11.6
+  },
+  {
+   "w": "likes.",
+   "s": 11.68,
+   "e": 12.32
+  },
+  {
+   "w": "It",
+   "s": 12.56,
+   "e": 12.72
+  },
+  {
+   "w": "could,",
+   "s": 12.88,
+   "e": 13.28
+  },
+  {
+   "w": "quite",
+   "s": 13.4,
+   "e": 13.52
+  },
+  {
+   "w": "legally,",
+   "s": 13.6,
+   "e": 14.32
+  },
+  {
+   "w": "write",
+   "s": 14.44,
+   "e": 14.56
+  },
+  {
+   "w": "a",
+   "s": 14.64,
+   "e": 14.72
+  },
+  {
+   "w": "thirty-two-bit",
+   "s": 14.76,
+   "e": 15.44
+  },
+  {
+   "w": "number",
+   "s": 15.52,
+   "e": 15.84
+  },
+  {
+   "w": "as",
+   "s": 16,
+   "e": 16.16
+  },
+  {
+   "w": "two",
+   "s": 16.32,
+   "e": 16.64
+  },
+  {
+   "w": "sixteen-bit",
+   "s": 16.72,
+   "e": 17.36
+  },
+  {
+   "w": "halves.",
+   "s": 17.44,
+   "e": 18.16
+  },
+  {
+   "w": "Nobody",
+   "s": 18.4,
+   "e": 18.72
+  },
+  {
+   "w": "could",
+   "s": 18.8,
+   "e": 18.96
+  },
+  {
+   "w": "see",
+   "s": 19.04,
+   "e": 19.12
+  },
+  {
+   "w": "the",
+   "s": 19.2,
+   "e": 19.28
+  },
+  {
+   "w": "gap",
+   "s": 19.4,
+   "e": 19.52
+  },
+  {
+   "w": "between",
+   "s": 19.6,
+   "e": 19.92
+  },
+  {
+   "w": "them.",
+   "s": 20.04,
+   "e": 20.48
+  },
+  {
+   "w": "With",
+   "s": 20.8,
+   "e": 20.96
+  },
+  {
+   "w": "an",
+   "s": 21,
+   "e": 21.04
+  },
+  {
+   "w": "atomic,",
+   "s": 21.32,
+   "e": 21.84
+  },
+  {
+   "w": "other",
+   "s": 21.92,
+   "e": 22.16
+  },
+  {
+   "w": "threads",
+   "s": 22.24,
+   "e": 22.56
+  },
+  {
+   "w": "can",
+   "s": 22.64,
+   "e": 22.72
+  },
+  {
+   "w": "look,",
+   "s": 22.8,
+   "e": 23.36
+  },
+  {
+   "w": "so",
+   "s": 23.48,
+   "e": 23.6
+  },
+  {
+   "w": "each",
+   "s": 23.72,
+   "e": 23.84
+  },
+  {
+   "w": "store",
+   "s": 24.04,
+   "e": 24.24
+  },
+  {
+   "w": "has",
+   "s": 24.32,
+   "e": 24.48
+  },
+  {
+   "w": "to",
+   "s": 24.56,
+   "e": 24.64
+  },
+  {
+   "w": "stay",
+   "s": 24.72,
+   "e": 24.96
+  },
+  {
+   "w": "whole.",
+   "s": 25.04,
+   "e": 25.68
+  }
+ ]
+}

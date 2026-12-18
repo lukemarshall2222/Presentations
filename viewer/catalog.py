@@ -593,7 +593,7 @@ CATEGORIES: list[Category] = [
     ),
     Category(
         "rust-atomics", "Rust Atomics and Locks", "",
-        "Concurrency in Rust from the ground up: threads, scopes, Arc and Send and Sync, mutexes and condition variables, then atomic operations, the memory model that says what happens before what, and a spin lock, channels and an Arc built from them.",
+        "Concurrency in Rust from the ground up: threads, scopes, Arc and Send and Sync, mutexes and condition variables, then atomic operations, the memory model that says what happens before what, a spin lock, channels and an Arc built from them, and what the processor does underneath.",
         [
             Chapter("ch1", "Chapter 1", "Basics of Rust concurrency",
                     [V("share-without-racing", "Share Without Racing", "Spawning and joining threads, scoped threads and the leak that shaped them, statics, leaking and Arc, borrowing rules and undefined behaviour, interior mutability, Send and Sync, mutexes and poisoning, reader-writer locks, thread parking and condition variables (rendered video)", "rust-atomics/part1")]),
@@ -607,6 +607,8 @@ CATEGORIES: list[Category] = [
                     [V("send-it-once", "Send It Once", "A channel as a queue behind a mutex and condition variable, a one-shot channel from an unsafe cell and a ready flag, release and acquire on the flag, what misuse costs, panicking instead of undefined behaviour, a sender and receiver as types, borrowing instead of an Arc, and blocking with park and unpark (rendered video)", "rust-atomics/part5")]),
             Chapter("ch6", "Chapter 6", "Building our own \"Arc\"",
                     [V("counted-out", "Counted Out", "An Arc built from a pointer and an atomic counter, Send and Sync for it, cloning with relaxed and the overflow guard, dropping with release and an acquire fence, a test that counts drops, get_mut for one owner, weak pointers and upgrade, cycles in trees, and an optimized Arc with two counters and a locked get_mut (rendered video)", "rust-atomics/part6")]),
+            Chapter("ch7", "Chapter 7", "Understanding the processor",
+                    [V("two-letters-short", "Two Letters Short", "The machine's own words on x86-64 and ARM64, load and store, read-modify-write with the lock prefix, load-linked and store-conditional, compare-and-exchange loops, caches and cache lines, coherence and MESI, false sharing and alignment, reordering, how each memory ordering compiles, fences, and an experiment with a lock that uses the wrong orderings (rendered video)", "rust-atomics/part7")]),
             # rust-atomics: end
         ],
     ),

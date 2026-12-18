@@ -1,0 +1,1538 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.310
+Four threads share a counter.
+
+2
+00:00:02.440 --> 00:00:05.390
+Each one takes a small lock, adds one,
+
+3
+00:00:05.320 --> 00:00:08.030
+and lets go, a million times over.
+
+4
+00:00:08.360 --> 00:00:10.270
+So the answer is four million.
+
+5
+00:00:10.760 --> 00:00:14.590
+On this laptop, nineteen runs out of twenty came up short.
+
+6
+00:00:14.920 --> 00:00:19.150
+Never by much: twenty-four here, two hundred and thirty-three there.
+
+7
+00:00:19.560 --> 00:00:23.630
+On most desktop processors, this program can't go wrong at all:
+
+8
+00:00:23.560 --> 00:00:27.470
+there, the buggy loop turns into exactly the same instructions as a
+
+9
+00:00:27.520 --> 00:00:28.190
+correct one.
+
+10
+00:00:28.520 --> 00:00:31.630
+To see why, we have to go below the code.
+
+11
+00:00:32.633 --> 00:00:36.143
+So let's look at what the processor actually does.
+
+12
+00:00:38.533 --> 00:00:40.923
+We'll look at two kinds of processor.
+
+13
+00:00:41.093 --> 00:00:45.563
+One is x86-64, the family in most desktops,
+
+14
+00:00:45.453 --> 00:00:47.403
+laptops and servers.
+
+15
+00:00:47.333 --> 00:00:50.843
+The other is ARM64, in nearly every phone,
+
+16
+00:00:50.773 --> 00:00:54.363
+and in more and more laptops, including the one these examples ran
+
+17
+00:00:54.293 --> 00:00:55.163
+on.
+
+18
+00:00:55.093 --> 00:00:58.123
+They handle atomics in very different ways.
+
+19
+00:00:58.133 --> 00:01:01.163
+Seeing both gives you a picture that carries over to most other
+
+20
+00:01:01.333 --> 00:01:02.123
+processors.
+
+21
+00:01:02.633 --> 00:01:07.623
+A compiler turns Rust into machine instructions for one particular processor.
+
+22
+00:01:07.753 --> 00:01:10.943
+Assembly is those instructions written as text,
+
+23
+00:01:10.873 --> 00:01:14.703
+one per line: a short name, then what it works on.
+
+24
+00:01:14.873 --> 00:01:18.783
+Most of them work on registers, a handful of tiny storage slots
+
+25
+00:01:18.713 --> 00:01:20.703
+inside the processor itself.
+
+26
+00:01:20.793 --> 00:01:23.423
+You can ask the compiler for it directly:
+
+27
+00:01:23.353 --> 00:01:26.823
+optimise, emit assembly, and name the target.
+
+28
+00:01:26.953 --> 00:01:30.943
+Every piece of assembly in this video was made exactly that way.
+
+29
+00:01:31.433 --> 00:01:34.943
+Here's a function that adds ten to an integer through a mutable
+
+30
+00:01:34.873 --> 00:01:35.863
+reference.
+
+31
+00:01:35.993 --> 00:01:41.103
+On ARM64, it's three instructions: load the value into a register,
+
+32
+00:01:41.033 --> 00:01:42.943
+add ten, store it back.
+
+33
+00:01:43.353 --> 00:01:47.343
+On x86-64, it's one: an add,
+
+34
+00:01:47.233 --> 00:01:49.703
+with the memory address written right into it.
+
+35
+00:01:49.833 --> 00:01:53.663
+That's the old split between complex and reduced instruction sets.
+
+36
+00:01:54.153 --> 00:01:57.423
+x86 has many variants of each instruction,
+
+37
+00:01:57.353 --> 00:01:59.263
+some working on memory directly.
+
+38
+00:01:59.593 --> 00:02:03.743
+ARM's mostly work on registers only, with separate loads and stores.
+
+39
+00:02:04.073 --> 00:02:06.943
+For atomics, that difference matters a lot.
+
+40
+00:02:08.833 --> 00:02:11.463
+Start with the simplest atomic operations.
+
+41
+00:02:11.793 --> 00:02:15.143
+A plain store of zero, through a mutable reference,
+
+42
+00:02:15.073 --> 00:02:17.383
+is one instruction on each processor.
+
+43
+00:02:17.873 --> 00:02:20.903
+Now a relaxed store to an atomic integer.
+
+44
+00:02:20.993 --> 00:02:22.823
+The instructions are identical.
+
+45
+00:02:23.233 --> 00:02:24.063
+Loads?
+
+46
+00:02:24.113 --> 00:02:25.423
+Identical again.
+
+47
+00:02:25.553 --> 00:02:29.383
+An ordinary load or store of this size was already all-or-nothing.
+
+48
+00:02:29.713 --> 00:02:34.183
+On these two processors, a relaxed atomic load or store costs nothing
+
+49
+00:02:34.193 --> 00:02:35.303
+extra at all.
+
+50
+00:02:35.800 --> 00:02:38.430
+So why not just use plain references?
+
+51
+00:02:38.760 --> 00:02:41.270
+Because the compiler sees a difference.
+
+52
+00:02:41.400 --> 00:02:45.230
+A mutable reference promises that no other thread is looking,
+
+53
+00:02:45.160 --> 00:02:48.270
+so the compiler may do the store any way it likes.
+
+54
+00:02:48.360 --> 00:02:54.110
+It could, quite legally, write a thirty-two-bit number as two sixteen-bit halves.
+
+55
+00:02:54.200 --> 00:02:56.430
+Nobody could see the gap between them.
+
+56
+00:02:56.600 --> 00:02:59.310
+With an atomic, other threads can look,
+
+57
+00:02:59.280 --> 00:03:01.630
+so each store has to stay whole.
+
+58
+00:03:03.533 --> 00:03:06.203
+Adding is where the two part ways.
+
+59
+00:03:06.333 --> 00:03:10.003
+The x86 add looks like a single instruction,
+
+60
+00:03:09.933 --> 00:03:13.523
+but inside, the processor splits it into steps:
+
+61
+00:03:13.453 --> 00:03:15.523
+load, add, store.
+
+62
+00:03:15.933 --> 00:03:17.683
+On one core that's fine.
+
+63
+00:03:17.773 --> 00:03:21.363
+With several cores running at once, another can get in between.
+
+64
+00:03:21.693 --> 00:03:24.803
+So x86 has a prefix, lock,
+
+65
+00:03:24.733 --> 00:03:26.643
+that makes the instruction atomic.
+
+66
+00:03:26.973 --> 00:03:30.963
+Early processors did that by stopping every other core from touching memory
+
+67
+00:03:30.853 --> 00:03:31.443
+at all.
+
+68
+00:03:31.853 --> 00:03:34.803
+Newer ones only hold the bit of memory involved,
+
+69
+00:03:34.693 --> 00:03:36.683
+and let everything else carry on.
+
+70
+00:03:36.813 --> 00:03:40.243
+A relaxed fetch add of ten is exactly that:
+
+71
+00:03:40.173 --> 00:03:41.203
+lock add.
+
+72
+00:03:41.700 --> 00:03:44.650
+Lock add doesn't give back the old value.
+
+73
+00:03:44.740 --> 00:03:47.050
+If you use what fetch add returns,
+
+74
+00:03:46.940 --> 00:03:50.970
+the compiler picks a different instruction, exchange-and-add,
+
+75
+00:03:50.900 --> 00:03:53.290
+which leaves the old value in a register.
+
+76
+00:03:53.460 --> 00:03:57.370
+Swap has one too: exchange, which is always locked,
+
+77
+00:03:57.460 --> 00:03:58.650
+prefix or not.
+
+78
+00:03:58.820 --> 00:04:02.090
+For a single bit there are bit-test instructions:
+
+79
+00:04:02.180 --> 00:04:06.250
+fetch or with one becomes a locked bit-test-and-set.
+
+80
+00:04:06.140 --> 00:04:08.650
+But there's no exchange version of and,
+
+81
+00:04:08.580 --> 00:04:12.490
+or, or xor, and nothing at all for fetch max.
+
+82
+00:04:13.000 --> 00:04:18.510
+For those, the compiler builds a loop around x86's compare-and-exchange instruction.
+
+83
+00:04:18.920 --> 00:04:22.590
+Here's fetch or with ten, keeping the old value.
+
+84
+00:04:22.680 --> 00:04:24.230
+Load the current value.
+
+85
+00:04:24.280 --> 00:04:25.470
+Compute the new one.
+
+86
+00:04:25.720 --> 00:04:30.110
+Then compare-and-exchange: if nobody changed it, store;
+
+87
+00:04:30.040 --> 00:04:32.670
+if somebody did, jump back and try again.
+
+88
+00:04:33.240 --> 00:04:35.630
+Write that same loop yourself in Rust,
+
+89
+00:04:35.520 --> 00:04:38.070
+and you get exactly the same instructions.
+
+90
+00:04:38.120 --> 00:04:42.430
+And on x86, weak and strong compare-and-exchange are one and the
+
+91
+00:04:42.440 --> 00:04:45.790
+same instruction: lock compare-exchange.
+
+92
+00:04:47.700 --> 00:04:49.290
+ARM takes another route.
+
+93
+00:04:49.380 --> 00:04:53.690
+Instead of a compare-and-exchange instruction, it has a pair:
+
+94
+00:04:53.620 --> 00:04:55.770
+load-linked, and store-conditional.
+
+95
+00:04:56.100 --> 00:04:59.530
+The load reads a value and starts watching that address.
+
+96
+00:04:59.780 --> 00:05:03.690
+The store writes only if nobody else has written there since;
+
+97
+00:05:03.620 --> 00:05:06.090
+if it refuses, you start again.
+
+98
+00:05:06.260 --> 00:05:08.410
+Two things make that cheap to build.
+
+99
+00:05:08.660 --> 00:05:11.570
+A core watches only one address at a time.
+
+100
+00:05:11.620 --> 00:05:14.650
+And the store is allowed to refuse for no good reason.
+
+101
+00:05:14.980 --> 00:05:17.930
+So a processor may watch a whole block of memory,
+
+102
+00:05:17.860 --> 00:05:20.010
+or, if it has only one core,
+
+103
+00:05:19.940 --> 00:05:21.930
+just notice whether it was interrupted.
+
+104
+00:05:22.260 --> 00:05:26.650
+Rougher watching means more wasted retries, but simpler hardware.
+
+105
+00:05:27.167 --> 00:05:32.357
+On ARM64 the pair is called load exclusive and store exclusive.
+
+106
+00:05:32.767 --> 00:05:35.957
+Here's a relaxed fetch add of ten for the first version of
+
+107
+00:05:35.887 --> 00:05:36.997
+ARM64.
+
+108
+00:05:37.407 --> 00:05:38.597
+Load exclusive.
+
+109
+00:05:38.927 --> 00:05:39.797
+Add ten.
+
+110
+00:05:40.127 --> 00:05:44.357
+Store exclusive, which writes a status: zero if it worked,
+
+111
+00:05:44.327 --> 00:05:45.597
+one if it didn't.
+
+112
+00:05:45.727 --> 00:05:49.917
+Then: if the status isn't zero, branch back to the start.
+
+113
+00:05:50.047 --> 00:05:53.077
+Afterwards the old value is still in its register,
+
+114
+00:05:53.007 --> 00:05:55.637
+so no special instruction is needed to return it.
+
+115
+00:05:56.047 --> 00:05:59.237
+The pattern works for any operation you can fit in between,
+
+116
+00:05:59.207 --> 00:06:00.477
+even fetch max.
+
+117
+00:06:00.527 --> 00:06:03.557
+Just keep it short, or the loop may never get through.
+
+118
+00:06:04.067 --> 00:06:06.897
+Compare-and-exchange fits the same pattern.
+
+119
+00:06:07.027 --> 00:06:11.577
+Load exclusive, compare, and if it's not the value you expected,
+
+120
+00:06:11.507 --> 00:06:13.377
+stop watching and give up.
+
+121
+00:06:13.507 --> 00:06:15.777
+Otherwise, store exclusive.
+
+122
+00:06:15.907 --> 00:06:20.057
+But that store can refuse even when nothing changed.
+
+123
+00:06:20.147 --> 00:06:23.177
+Rust has two compare-and-exchange methods.
+
+124
+00:06:23.107 --> 00:06:25.017
+Which one is allowed to fail like that?
+
+125
+00:06:28.909 --> 00:06:30.339
+The weak one.
+
+126
+00:06:30.269 --> 00:06:34.899
+That's exactly why it exists: it can compile to just this.
+
+127
+00:06:34.829 --> 00:06:37.819
+The strong one must never fail without a reason,
+
+128
+00:06:37.709 --> 00:06:40.899
+so it adds a branch back to try again whenever the store
+
+129
+00:06:40.829 --> 00:06:42.019
+refuses.
+
+130
+00:06:42.533 --> 00:06:47.163
+Later versions of ARM64 added single instructions for the common atomic
+
+131
+00:06:47.093 --> 00:06:49.963
+operations, and this laptop has them.
+
+132
+00:06:50.133 --> 00:06:52.683
+Fetch add becomes load-add.
+
+133
+00:06:53.013 --> 00:06:55.843
+Fetch or becomes load-set.
+
+134
+00:06:55.973 --> 00:06:58.683
+Fetch max has its own instruction too,
+
+135
+00:06:58.653 --> 00:07:00.523
+which x86 doesn't.
+
+136
+00:07:00.613 --> 00:07:04.363
+And compare-and-exchange becomes one compare-and-swap.
+
+137
+00:07:04.693 --> 00:07:07.963
+With that, weak and strong are identical again,
+
+138
+00:07:07.893 --> 00:07:09.803
+just as on x86.
+
+139
+00:07:10.300 --> 00:07:13.170
+One thing still differs from x86.
+
+140
+00:07:13.500 --> 00:07:17.890
+A compare-and-exchange loop written by hand in Rust doesn't become the neat
+
+141
+00:07:17.820 --> 00:07:20.210
+loop the compiler makes for fetch or.
+
+142
+00:07:20.620 --> 00:07:24.850
+For the first ARM64, the method is seven instructions.
+
+143
+00:07:24.940 --> 00:07:28.530
+The hand-written loop is sixteen, with a loop inside a loop.
+
+144
+00:07:28.860 --> 00:07:31.330
+Today's compiler still does it that way.
+
+145
+00:07:31.420 --> 00:07:33.650
+So when there's a method for what you need,
+
+146
+00:07:33.580 --> 00:07:36.450
+use it, rather than writing the loop yourself.
+
+147
+00:07:38.367 --> 00:07:39.877
+Now, memory.
+
+148
+00:07:40.047 --> 00:07:42.437
+Reaching main memory is slow.
+
+149
+00:07:42.847 --> 00:07:45.557
+On this laptop, a load that has to go all the way
+
+150
+00:07:45.487 --> 00:07:48.357
+out took more than a hundred nanoseconds;
+
+151
+00:07:48.287 --> 00:07:50.597
+one from the nearest cache took about one.
+
+152
+00:07:51.007 --> 00:07:53.637
+So the processor keeps copies close by,
+
+153
+00:07:53.567 --> 00:07:54.437
+in caches.
+
+154
+00:07:54.767 --> 00:07:58.757
+It never talks to memory directly: every read and write goes through
+
+155
+00:07:58.727 --> 00:07:59.477
+its cache.
+
+156
+00:07:59.807 --> 00:08:02.997
+And it doesn't fetch single bytes, but whole blocks,
+
+157
+00:08:02.967 --> 00:08:04.357
+called cache lines.
+
+158
+00:08:04.447 --> 00:08:07.077
+On most processors that's sixty-four bytes.
+
+159
+00:08:07.247 --> 00:08:10.197
+On this laptop, it's a hundred and twenty-eight.
+
+160
+00:08:10.127 --> 00:08:12.997
+The name, by the way, is French for "hidden".
+
+161
+00:08:13.247 --> 00:08:14.837
+You're not meant to see it.
+
+162
+00:08:15.333 --> 00:08:18.283
+There are usually several levels: a small,
+
+163
+00:08:18.333 --> 00:08:21.803
+fast first level, a larger, slower second,
+
+164
+00:08:21.733 --> 00:08:23.403
+sometimes a third.
+
+165
+00:08:23.333 --> 00:08:27.003
+On this laptop, each fast core has its own hundred and twenty-eight
+
+166
+00:08:27.013 --> 00:08:31.643
+kilobytes of first-level cache, and a group of cores shares sixteen megabytes
+
+167
+00:08:31.573 --> 00:08:33.323
+at the second level.
+
+168
+00:08:33.253 --> 00:08:36.203
+More than one core is where it gets interesting.
+
+169
+00:08:36.213 --> 00:08:38.283
+Each keeps its own copies.
+
+170
+00:08:38.213 --> 00:08:41.003
+If one changes its copy and tells nobody,
+
+171
+00:08:40.933 --> 00:08:43.163
+the others go on reading old data,
+
+172
+00:08:43.093 --> 00:08:45.243
+or make changes that clash.
+
+173
+00:08:45.173 --> 00:08:48.283
+So caches follow rules for staying in step:
+
+174
+00:08:48.213 --> 00:08:50.363
+a cache coherence protocol.
+
+175
+00:08:50.867 --> 00:08:53.617
+The simplest protocol is write-through.
+
+176
+00:08:53.747 --> 00:08:56.057
+Writes aren't kept in the cache at all:
+
+177
+00:08:55.947 --> 00:08:57.977
+they go straight on to the next level,
+
+178
+00:08:57.947 --> 00:09:00.417
+over a channel every cache listens to.
+
+179
+00:09:00.547 --> 00:09:03.337
+When a cache hears a write to a line it holds,
+
+180
+00:09:03.267 --> 00:09:05.577
+it updates its copy or drops it.
+
+181
+00:09:05.667 --> 00:09:07.737
+Simple, and always consistent.
+
+182
+00:09:08.147 --> 00:09:11.657
+But it throws away everything caching could do for writes.
+
+183
+00:09:12.167 --> 00:09:18.077
+Most processors use something smarter, built on a protocol called MESI,
+
+184
+00:09:18.007 --> 00:09:19.757
+after its four states.
+
+185
+00:09:19.927 --> 00:09:23.557
+Modified: changed here, not yet written back.
+
+186
+00:09:23.687 --> 00:09:27.517
+Exclusive: unchanged, and nobody else has it.
+
+187
+00:09:27.687 --> 00:09:31.037
+Shared: unchanged, and others may have it too.
+
+188
+00:09:31.447 --> 00:09:34.717
+Invalid: empty, or thrown away.
+
+189
+00:09:35.047 --> 00:09:38.237
+On a miss, a cache asks the others first.
+
+190
+00:09:38.167 --> 00:09:41.037
+If nobody has the line, it comes from the next level,
+
+191
+00:09:40.967 --> 00:09:44.957
+as exclusive, so it can be changed later without telling anyone.
+
+192
+00:09:44.887 --> 00:09:46.957
+If others have it, they share.
+
+193
+00:09:46.967 --> 00:09:49.917
+And to write a shared line, a cache first tells all the
+
+194
+00:09:50.007 --> 00:09:51.757
+others to drop theirs.
+
+195
+00:09:51.847 --> 00:09:54.637
+Real processors use many variations of this.
+
+196
+00:09:55.133 --> 00:09:57.603
+Can we see any of this from Rust?
+
+197
+00:09:57.533 --> 00:10:00.643
+One atomic load takes well under a nanosecond,
+
+198
+00:10:00.573 --> 00:10:02.723
+so time a billion of them.
+
+199
+00:10:02.653 --> 00:10:07.043
+With optimisation on, the whole loop takes forty-two nanoseconds.
+
+200
+00:10:07.133 --> 00:10:10.083
+The compiler noticed nobody uses the values,
+
+201
+00:10:10.013 --> 00:10:11.683
+and deleted the loop.
+
+202
+00:10:11.613 --> 00:10:15.923
+The fix is black box, from the standard library's hint module:
+
+203
+00:10:15.813 --> 00:10:18.883
+the compiler has to assume it could do anything.
+
+204
+00:10:18.853 --> 00:10:21.283
+Pass it a reference to the atomic first,
+
+205
+00:10:21.213 --> 00:10:23.603
+then pass it each loaded value.
+
+206
+00:10:23.653 --> 00:10:27.763
+Now a billion loads take about two hundred and seventy milliseconds.
+
+207
+00:10:28.267 --> 00:10:31.857
+Now add a background thread that uses the same atomic,
+
+208
+00:10:31.787 --> 00:10:34.857
+while we keep timing only the main thread's loads.
+
+209
+00:10:34.987 --> 00:10:38.497
+If the background thread only loads, nothing changes:
+
+210
+00:10:38.427 --> 00:10:40.177
+about two hundred and seventy.
+
+211
+00:10:40.267 --> 00:10:42.257
+Both cores keep a shared copy.
+
+212
+00:10:42.667 --> 00:10:46.657
+If it stores instead, the same billion loads take about four hundred
+
+213
+00:10:46.587 --> 00:10:47.577
+and forty.
+
+214
+00:10:47.707 --> 00:10:50.257
+Every store needs the line for itself,
+
+215
+00:10:50.227 --> 00:10:52.177
+which takes it away from the reader,
+
+216
+00:10:52.307 --> 00:10:53.777
+again and again.
+
+217
+00:10:54.267 --> 00:10:58.097
+What if the background thread does compare-and-exchange instead,
+
+218
+00:10:58.027 --> 00:11:01.457
+one that always fails, because the value is never ten?
+
+219
+00:11:01.707 --> 00:11:03.217
+It never writes anything.
+
+220
+00:11:03.627 --> 00:11:08.257
+But on most processors, compare-and-exchange claims the line for itself even when
+
+221
+00:11:08.147 --> 00:11:11.457
+it fails, so you'd expect the same slowdown.
+
+222
+00:11:11.627 --> 00:11:15.697
+On this laptop, there was none: two hundred and seventy-eight.
+
+223
+00:11:15.787 --> 00:11:19.297
+A swap, which always writes, was as slow as a store.
+
+224
+00:11:19.707 --> 00:11:23.057
+Either way, the advice stands: in a spin loop,
+
+225
+00:11:23.027 --> 00:11:25.777
+check with a plain load before you try to swap.
+
+226
+00:11:26.267 --> 00:11:29.337
+Caches work in lines, not variables.
+
+227
+00:11:29.467 --> 00:11:32.137
+So take three atomics side by side.
+
+228
+00:11:32.267 --> 00:11:35.057
+The main thread loads only the middle one;
+
+229
+00:11:34.947 --> 00:11:37.697
+the background thread stores only to the other two.
+
+230
+00:11:38.187 --> 00:11:41.777
+Different variables, and still about four hundred and fifty:
+
+231
+00:11:41.707 --> 00:11:42.977
+they share a line.
+
+232
+00:11:43.307 --> 00:11:44.977
+That's called false sharing.
+
+233
+00:11:45.307 --> 00:11:47.537
+The fix is to space them out:
+
+234
+00:11:47.467 --> 00:11:50.737
+wrap each in a struct aligned to sixty-four bytes.
+
+235
+00:11:50.827 --> 00:11:54.097
+On this laptop, that gives three hundred and thirty.
+
+236
+00:11:54.147 --> 00:11:56.577
+Better, but not two seventy.
+
+237
+00:11:56.507 --> 00:11:57.217
+Why not?
+
+238
+00:12:01.114 --> 00:12:04.824
+Because the lines here are a hundred and twenty-eight bytes.
+
+239
+00:12:04.714 --> 00:12:09.064
+Sixty-four apart, the middle one still shares a line with a neighbour.
+
+240
+00:12:08.954 --> 00:12:13.184
+Align to a hundred and twenty-eight, and it's back to two sixty-six.
+
+241
+00:12:13.700 --> 00:12:18.570
+So don't pack unrelated atomics tightly: a dense array of small locks
+
+242
+00:12:18.500 --> 00:12:20.810
+can be slower than one spaced out.
+
+243
+00:12:20.980 --> 00:12:22.890
+But it cuts both ways.
+
+244
+00:12:22.820 --> 00:12:26.170
+A spin lock that keeps its data right next to its flag
+
+245
+00:12:26.100 --> 00:12:28.410
+usually gets both in one line.
+
+246
+00:12:28.340 --> 00:12:31.690
+Whoever takes the lock gets the data in the same move.
+
+247
+00:12:34.100 --> 00:12:37.290
+Coherent caches change how long things take,
+
+248
+00:12:37.220 --> 00:12:39.370
+never what a program sees.
+
+249
+00:12:39.540 --> 00:12:42.330
+But processors have other tricks that can.
+
+250
+00:12:42.500 --> 00:12:44.770
+The first is a store buffer.
+
+251
+00:12:44.900 --> 00:12:48.170
+A write goes into a small queue inside the core,
+
+252
+00:12:48.100 --> 00:12:51.530
+and the core carries straight on, while the write makes its way
+
+253
+00:12:51.500 --> 00:12:53.610
+into the cache in the background.
+
+254
+00:12:53.540 --> 00:12:56.170
+The core checks its own queue when it reads,
+
+255
+00:12:56.100 --> 00:12:58.570
+so its own thread never notices.
+
+256
+00:12:58.460 --> 00:13:01.930
+For a moment, though, the other cores can't see the write.
+
+257
+00:13:02.433 --> 00:13:05.063
+The second is the invalidation queue.
+
+258
+00:13:05.473 --> 00:13:08.343
+A request to drop a line doesn't have to be handled the
+
+259
+00:13:08.353 --> 00:13:09.863
+moment it arrives.
+
+260
+00:13:09.793 --> 00:13:12.663
+It can wait in a queue, and for a moment,
+
+261
+00:13:12.593 --> 00:13:15.983
+the cache keeps serving a copy that's already out of date.
+
+262
+00:13:16.113 --> 00:13:18.663
+A thread on its own never notices.
+
+263
+00:13:18.633 --> 00:13:21.703
+Other cores' writes just seem to arrive a little late.
+
+264
+00:13:22.200 --> 00:13:24.470
+The third is pipelining.
+
+265
+00:13:24.600 --> 00:13:28.830
+A core starts the next instruction before the last one has finished,
+
+266
+00:13:28.840 --> 00:13:30.310
+often many at once.
+
+267
+00:13:30.360 --> 00:13:33.550
+And if an instruction doesn't depend on the ones before it,
+
+268
+00:13:33.480 --> 00:13:35.310
+it can even finish first.
+
+269
+00:13:35.400 --> 00:13:39.310
+Adding to a register is quick; a load from memory may not
+
+270
+00:13:39.240 --> 00:13:39.630
+be.
+
+271
+00:13:39.960 --> 00:13:42.990
+So memory operations can complete out of order.
+
+272
+00:13:43.500 --> 00:13:47.930
+All three share one property: a single thread can't tell.
+
+273
+00:13:48.060 --> 00:13:50.770
+It sees its own operations in order,
+
+274
+00:13:50.780 --> 00:13:53.810
+every time; only the timing changes.
+
+275
+00:13:53.980 --> 00:13:57.170
+Other threads, though, can see them out of order.
+
+276
+00:13:57.220 --> 00:14:01.410
+Processors that allow this also have special instructions to stop it:
+
+277
+00:14:01.340 --> 00:14:05.090
+to drain the store buffer, say, or to wait for earlier instructions
+
+278
+00:14:05.020 --> 00:14:06.130
+to finish.
+
+279
+00:14:06.100 --> 00:14:08.610
+Which ones exist, and what they forbid,
+
+280
+00:14:08.660 --> 00:14:10.210
+depends on the processor.
+
+281
+00:14:12.100 --> 00:14:15.210
+This is where memory orderings meet the hardware.
+
+282
+00:14:15.380 --> 00:14:17.890
+Relaxed allows any reordering.
+
+283
+00:14:17.940 --> 00:14:20.490
+Sequentially consistent allows none.
+
+284
+00:14:20.820 --> 00:14:24.890
+An acquire operation must not be reordered with anything after it,
+
+285
+00:14:24.820 --> 00:14:28.330
+and a release must not be reordered with anything before it.
+
+286
+00:14:28.420 --> 00:14:32.250
+Otherwise, data protected by a lock could be touched before the lock
+
+287
+00:14:32.180 --> 00:14:34.970
+is taken, or after it's given back.
+
+288
+00:14:35.140 --> 00:14:38.570
+On x86-64 and ARM64,
+
+289
+00:14:38.500 --> 00:14:42.810
+that's the whole story, because both are other-multi-copy atomic:
+
+290
+00:14:42.780 --> 00:14:45.290
+once a write is visible to any other core,
+
+291
+00:14:45.180 --> 00:14:47.210
+it's visible to all of them.
+
+292
+00:14:47.180 --> 00:14:51.450
+Some processors, graphics cards for instance, don't even promise that.
+
+293
+00:14:51.967 --> 00:14:55.237
+x86-64 is strongly ordered.
+
+294
+00:14:55.327 --> 00:14:58.837
+A load is never moved after a later memory operation,
+
+295
+00:14:58.727 --> 00:15:01.997
+and a store is never moved before an earlier one.
+
+296
+00:15:02.127 --> 00:15:05.957
+The one reordering it allows is a store being delayed past a
+
+297
+00:15:05.967 --> 00:15:07.157
+later load.
+
+298
+00:15:07.087 --> 00:15:10.677
+That already covers everything acquire and release ask for.
+
+299
+00:15:10.687 --> 00:15:14.277
+So on x86-64, they come free:
+
+300
+00:15:14.167 --> 00:15:18.677
+a release store, an acquire load, an acquire-release fetch add are exactly
+
+301
+00:15:18.607 --> 00:15:20.917
+the same instructions as relaxed.
+
+302
+00:15:20.887 --> 00:15:25.237
+Or, if you prefer: relaxed operations there cost as much as acquire
+
+303
+00:15:25.167 --> 00:15:26.197
+and release.
+
+304
+00:15:26.700 --> 00:15:31.170
+Sequentially consistent is different, but only for stores.
+
+305
+00:15:31.060 --> 00:15:34.530
+A sequentially consistent store becomes an exchange:
+
+306
+00:15:34.460 --> 00:15:37.730
+zero a register, then swap it into memory.
+
+307
+00:15:37.660 --> 00:15:40.450
+A plain move could slip past a later load,
+
+308
+00:15:40.380 --> 00:15:43.970
+and that would break the one order every thread must agree on.
+
+309
+00:15:43.860 --> 00:15:47.010
+An exchange also loads, so it can't.
+
+310
+00:15:46.940 --> 00:15:50.530
+The sequentially consistent load is still a plain move.
+
+311
+00:15:50.460 --> 00:15:55.570
+That's enough, because every sequentially consistent store was already an exchange.
+
+312
+00:15:56.067 --> 00:16:01.577
+ARM64 is weakly ordered: any memory operation may be reordered with
+
+313
+00:16:01.547 --> 00:16:02.457
+any other.
+
+314
+00:16:02.627 --> 00:16:05.697
+So acquire and release cost something there.
+
+315
+00:16:05.827 --> 00:16:08.497
+A release store becomes store-release.
+
+316
+00:16:08.547 --> 00:16:11.337
+An acquire load becomes load-acquire.
+
+317
+00:16:11.427 --> 00:16:15.657
+In a fetch add, the exclusive load and store take their acquire
+
+318
+00:16:15.587 --> 00:16:16.897
+and release forms.
+
+319
+00:16:16.947 --> 00:16:20.777
+And these special instructions are never reordered with each other.
+
+320
+00:16:20.747 --> 00:16:25.817
+So on ARM64, sequentially consistent costs nothing more than acquire and
+
+321
+00:16:25.907 --> 00:16:28.217
+release: the same instructions.
+
+322
+00:16:28.147 --> 00:16:30.937
+Relaxed, though, is genuinely cheaper.
+
+323
+00:16:31.433 --> 00:16:35.023
+The newer single instructions come in four flavours each:
+
+324
+00:16:35.073 --> 00:16:38.303
+plain, acquire, release, and both.
+
+325
+00:16:38.473 --> 00:16:45.903
+Load-add becomes load-add-acquire, load-add-release, and load-add-acquire-release; compare-and-swap,
+
+326
+00:16:45.793 --> 00:16:46.463
+the same.
+
+327
+00:16:46.873 --> 00:16:49.503
+And this laptop has one more twist.
+
+328
+00:16:49.433 --> 00:16:53.183
+Its acquire load is a newer, slightly weaker instruction,
+
+329
+00:16:53.113 --> 00:16:56.263
+which may let an earlier release store slip past it.
+
+330
+00:16:56.393 --> 00:17:00.343
+Acquire allows that, sequentially consistent doesn't.
+
+331
+00:17:00.473 --> 00:17:03.343
+So here, the two loads finally differ.
+
+332
+00:17:03.833 --> 00:17:05.903
+Last, fences.
+
+333
+00:17:06.073 --> 00:17:11.503
+On x86-64, acquire and release fences compile to nothing at
+
+334
+00:17:11.433 --> 00:17:15.023
+all: the processor never does the reordering they forbid.
+
+335
+00:17:15.433 --> 00:17:19.983
+A sequentially consistent fence used to be a dedicated memory-fence instruction.
+
+336
+00:17:20.313 --> 00:17:23.903
+Today's compiler emits a locked or, of zero,
+
+337
+00:17:23.833 --> 00:17:25.503
+into a spot on the stack.
+
+338
+00:17:25.593 --> 00:17:29.823
+It changes nothing, but nothing can be reordered across a locked instruction.
+
+339
+00:17:30.313 --> 00:17:34.623
+On ARM64, an acquire fence is a data memory barrier for
+
+340
+00:17:34.553 --> 00:17:40.863
+loads; release, acquire-release and sequentially consistent all get the full barrier.
+
+341
+00:17:42.767 --> 00:17:44.877
+Back to the bug from the start.
+
+342
+00:17:45.007 --> 00:17:46.917
+A spin lock guards a counter.
+
+343
+00:17:47.247 --> 00:17:50.757
+The lock is a flag that's true while some thread holds it.
+
+344
+00:17:51.087 --> 00:17:54.757
+Taking it should be acquire, and letting go should be release.
+
+345
+00:17:55.087 --> 00:17:57.197
+Here, both are relaxed.
+
+346
+00:17:57.327 --> 00:18:02.277
+In their place stand compiler fences: they stop the compiler from reordering,
+
+347
+00:18:02.207 --> 00:18:04.037
+but tell the processor nothing.
+
+348
+00:18:04.127 --> 00:18:07.317
+In the machine code, all that's left of them is a comment.
+
+349
+00:18:07.807 --> 00:18:11.957
+Four threads each lock, add one with a plain load and store,
+
+350
+00:18:11.887 --> 00:18:14.037
+and unlock, a million times.
+
+351
+00:18:14.287 --> 00:18:16.917
+If the lock works, that's four million.
+
+352
+00:18:17.433 --> 00:18:21.583
+On x86-64, this can't go wrong:
+
+353
+00:18:21.513 --> 00:18:24.463
+the wrong loop and the right one compile to the very same
+
+354
+00:18:24.713 --> 00:18:28.063
+instructions, so it prints four million every time.
+
+355
+00:18:28.233 --> 00:18:32.543
+On this laptop, twenty runs, and nineteen of them came up short,
+
+356
+00:18:32.473 --> 00:18:36.063
+by between twenty-four and two hundred and thirty-three.
+
+357
+00:18:35.993 --> 00:18:39.663
+Tiny: never more than six thousandths of a percent.
+
+358
+00:18:39.993 --> 00:18:44.463
+With acquire and release, twenty runs, four million every time.
+
+359
+00:18:44.713 --> 00:18:47.983
+A mistake like this can hide for years on a strongly ordered
+
+360
+00:18:48.073 --> 00:18:48.783
+machine.
+
+361
+00:18:49.267 --> 00:18:52.457
+Here's the heart of that loop, wrong and right,
+
+362
+00:18:52.387 --> 00:18:53.817
+as this laptop runs it.
+
+363
+00:18:54.307 --> 00:18:56.577
+Leave aside the two comment lines.
+
+364
+00:18:56.707 --> 00:18:59.337
+How many letters in the instructions are different?
+
+365
+00:19:03.216 --> 00:19:04.326
+Two.
+
+366
+00:19:04.256 --> 00:19:09.766
+Swap becomes swap-acquire, and the store becomes store-release:
+
+367
+00:19:09.696 --> 00:19:12.406
+one letter "a", one letter "l".
+
+368
+00:19:12.336 --> 00:19:14.726
+That's all the processor needed to be told.
+
+369
+00:19:16.633 --> 00:19:18.223
+Here it is on one card.
+
+370
+00:19:18.353 --> 00:19:21.903
+Relaxed loads and stores are plain loads and stores.
+
+371
+00:19:22.313 --> 00:19:26.943
+Read-modify-write operations have their own instructions on x86,
+
+372
+00:19:26.873 --> 00:19:27.983
+and on newer ARM.
+
+373
+00:19:28.313 --> 00:19:32.303
+Anything else on x86 is a compare-and-exchange loop;
+
+374
+00:19:32.233 --> 00:19:36.223
+on the first ARM64, everything is a load-exclusive,
+
+375
+00:19:36.233 --> 00:19:37.503
+store-exclusive loop.
+
+376
+00:19:37.993 --> 00:19:41.343
+x86 gives you acquire and release for free,
+
+377
+00:19:41.233 --> 00:19:45.103
+and charges only for sequentially consistent stores and fences.
+
+378
+00:19:45.193 --> 00:19:49.743
+ARM charges for acquire and release, and then gives you sequentially consistent
+
+379
+00:19:49.673 --> 00:19:50.703
+for nothing.
+
+380
+00:19:51.200 --> 00:19:54.070
+Most of the time, you can forget all of this,
+
+381
+00:19:54.000 --> 00:19:57.430
+and pick orderings by the rules, not by the machine you happen
+
+382
+00:19:57.360 --> 00:19:58.230
+to test on.
+
+383
+00:19:58.720 --> 00:20:02.150
+But when something is slow, or works on one machine and not
+
+384
+00:20:02.200 --> 00:20:04.710
+another, now you know where to look.
+

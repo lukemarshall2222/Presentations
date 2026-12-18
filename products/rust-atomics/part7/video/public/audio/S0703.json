@@ -1,0 +1,374 @@
+{
+ "id": "S0703",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "2d2ff4568270f5a2",
+ "duration": 28.72,
+ "cues": {
+  "xchg": 6.48,
+  "slip": 11.96,
+  "also": 18,
+  "load": 21.68
+ },
+ "gaps": [],
+ "text": "Sequentially consistent is different, but only for stores. A sequentially consistent store becomes an exchange: zero a register, then swap it into memory. A plain move could slip past a later load, and that would break the one order every thread must agree on. An exchange also loads, so it can't. The sequentially consistent load is still a plain move. That's enough, because every sequentially consistent store was already an exchange.",
+ "script": "Sequentially consistent is different, but only for stores. A sequentially consistent store becomes an exchange: zero a register, then swap it into memory. A plain move could slip past a later load, and that would break the one order every thread must agree on. An exchange also loads, so it can't. The sequentially consistent load is still a plain move. That's enough, because every sequentially consistent store was already an exchange.",
+ "words": [
+  {
+   "w": "Sequentially",
+   "s": 0,
+   "e": 0.6
+  },
+  {
+   "w": "consistent",
+   "s": 0.64,
+   "e": 1.296
+  },
+  {
+   "w": "is",
+   "s": 1.36,
+   "e": 1.52
+  },
+  {
+   "w": "different,",
+   "s": 1.6,
+   "e": 2.48
+  },
+  {
+   "w": "but",
+   "s": 2.6,
+   "e": 2.72
+  },
+  {
+   "w": "only",
+   "s": 2.8,
+   "e": 2.96
+  },
+  {
+   "w": "for",
+   "s": 3.04,
+   "e": 3.12
+  },
+  {
+   "w": "stores.",
+   "s": 3.2,
+   "e": 4.32
+  },
+  {
+   "w": "A",
+   "s": 4.36,
+   "e": 4.4
+  },
+  {
+   "w": "sequentially",
+   "s": 4.52,
+   "e": 4.96
+  },
+  {
+   "w": "consistent",
+   "s": 5.04,
+   "e": 5.6
+  },
+  {
+   "w": "store",
+   "s": 5.68,
+   "e": 6
+  },
+  {
+   "w": "becomes",
+   "s": 6.08,
+   "e": 6.32
+  },
+  {
+   "w": "an",
+   "s": 6.4,
+   "e": 6.44
+  },
+  {
+   "w": "exchange:",
+   "s": 6.48,
+   "e": 7.68
+  },
+  {
+   "w": "zero",
+   "s": 7.76,
+   "e": 8.08
+  },
+  {
+   "w": "a",
+   "s": 8.12,
+   "e": 8.16
+  },
+  {
+   "w": "register,",
+   "s": 8.24,
+   "e": 8.96
+  },
+  {
+   "w": "then",
+   "s": 9.08,
+   "e": 9.2
+  },
+  {
+   "w": "swap",
+   "s": 9.28,
+   "e": 9.52
+  },
+  {
+   "w": "it",
+   "s": 9.6,
+   "e": 9.68
+  },
+  {
+   "w": "into",
+   "s": 9.8,
+   "e": 9.92
+  },
+  {
+   "w": "memory.",
+   "s": 10.12,
+   "e": 10.88
+  },
+  {
+   "w": "A",
+   "s": 10.96,
+   "e": 11.04
+  },
+  {
+   "w": "plain",
+   "s": 11.2,
+   "e": 11.36
+  },
+  {
+   "w": "move",
+   "s": 11.52,
+   "e": 11.68
+  },
+  {
+   "w": "could",
+   "s": 11.8,
+   "e": 11.92
+  },
+  {
+   "w": "slip",
+   "s": 11.96,
+   "e": 12.24
+  },
+  {
+   "w": "past",
+   "s": 12.4,
+   "e": 12.56
+  },
+  {
+   "w": "a",
+   "s": 12.64,
+   "e": 12.72
+  },
+  {
+   "w": "later",
+   "s": 12.88,
+   "e": 13.04
+  },
+  {
+   "w": "load,",
+   "s": 13.2,
+   "e": 13.6
+  },
+  {
+   "w": "and",
+   "s": 13.68,
+   "e": 13.76
+  },
+  {
+   "w": "that",
+   "s": 13.84,
+   "e": 13.92
+  },
+  {
+   "w": "would",
+   "s": 14,
+   "e": 14.08
+  },
+  {
+   "w": "break",
+   "s": 14.16,
+   "e": 14.4
+  },
+  {
+   "w": "the",
+   "s": 14.48,
+   "e": 14.56
+  },
+  {
+   "w": "one",
+   "s": 14.64,
+   "e": 14.8
+  },
+  {
+   "w": "order",
+   "s": 15,
+   "e": 15.2
+  },
+  {
+   "w": "every",
+   "s": 15.36,
+   "e": 15.52
+  },
+  {
+   "w": "thread",
+   "s": 15.6,
+   "e": 15.84
+  },
+  {
+   "w": "must",
+   "s": 15.92,
+   "e": 16.08
+  },
+  {
+   "w": "agree",
+   "s": 16.24,
+   "e": 16.4
+  },
+  {
+   "w": "on.",
+   "s": 16.52,
+   "e": 17.12
+  },
+  {
+   "w": "An",
+   "s": 17.16,
+   "e": 17.2
+  },
+  {
+   "w": "exchange",
+   "s": 17.28,
+   "e": 17.92
+  },
+  {
+   "w": "also",
+   "s": 18,
+   "e": 18.32
+  },
+  {
+   "w": "loads,",
+   "s": 18.4,
+   "e": 18.96
+  },
+  {
+   "w": "so",
+   "s": 19.04,
+   "e": 19.12
+  },
+  {
+   "w": "it",
+   "s": 19.2,
+   "e": 19.28
+  },
+  {
+   "w": "can't.",
+   "s": 19.4,
+   "e": 20.16
+  },
+  {
+   "w": "The",
+   "s": 20.24,
+   "e": 20.32
+  },
+  {
+   "w": "sequentially",
+   "s": 20.44,
+   "e": 20.88
+  },
+  {
+   "w": "consistent",
+   "s": 21.2,
+   "e": 21.52
+  },
+  {
+   "w": "load",
+   "s": 21.68,
+   "e": 21.84
+  },
+  {
+   "w": "is",
+   "s": 21.92,
+   "e": 22.08
+  },
+  {
+   "w": "still",
+   "s": 22.24,
+   "e": 22.4
+  },
+  {
+   "w": "a",
+   "s": 22.48,
+   "e": 22.56
+  },
+  {
+   "w": "plain",
+   "s": 22.72,
+   "e": 22.88
+  },
+  {
+   "w": "move.",
+   "s": 23.08,
+   "e": 23.68
+  },
+  {
+   "w": "That's",
+   "s": 23.76,
+   "e": 23.92
+  },
+  {
+   "w": "enough,",
+   "s": 24,
+   "e": 24.56
+  },
+  {
+   "w": "because",
+   "s": 24.64,
+   "e": 24.88
+  },
+  {
+   "w": "every",
+   "s": 24.96,
+   "e": 25.28
+  },
+  {
+   "w": "sequentially",
+   "s": 25.4,
+   "e": 25.84
+  },
+  {
+   "w": "consistent",
+   "s": 26.12,
+   "e": 26.4
+  },
+  {
+   "w": "store",
+   "s": 26.48,
+   "e": 26.88
+  },
+  {
+   "w": "was",
+   "s": 26.96,
+   "e": 27.2
+  },
+  {
+   "w": "already",
+   "s": 27.44,
+   "e": 27.68
+  },
+  {
+   "w": "an",
+   "s": 27.72,
+   "e": 27.76
+  },
+  {
+   "w": "exchange.",
+   "s": 27.84,
+   "e": 28.72
+  }
+ ]
+}

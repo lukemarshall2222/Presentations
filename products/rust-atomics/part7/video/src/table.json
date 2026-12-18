@@ -1,0 +1,162 @@
+[
+ {
+  "op": "load",
+  "cells": [
+   {
+    "x86": "mov",
+    "a8": "ldr",
+    "m4": "ldr"
+   },
+   {
+    "x86": "mov",
+    "a8": "ldar",
+    "m4": "ldapr"
+   },
+   null,
+   null,
+   {
+    "x86": "mov",
+    "a8": "ldar",
+    "m4": "ldar"
+   }
+  ]
+ },
+ {
+  "op": "store",
+  "cells": [
+   {
+    "x86": "mov",
+    "a8": "str",
+    "m4": "str"
+   },
+   null,
+   {
+    "x86": "mov",
+    "a8": "stlr",
+    "m4": "stlr"
+   },
+   null,
+   {
+    "x86": "xchg",
+    "a8": "stlr",
+    "m4": "stlr"
+   }
+  ]
+ },
+ {
+  "op": "swap",
+  "cells": [
+   {
+    "x86": "xchg",
+    "a8": "ldxr + stxr",
+    "m4": "swp"
+   },
+   {
+    "x86": "xchg",
+    "a8": "ldaxr + stxr",
+    "m4": "swpa"
+   },
+   {
+    "x86": "xchg",
+    "a8": "ldxr + stlxr",
+    "m4": "swpl"
+   },
+   {
+    "x86": "xchg",
+    "a8": "ldaxr + stlxr",
+    "m4": "swpal"
+   },
+   {
+    "x86": "xchg",
+    "a8": "ldaxr + stlxr",
+    "m4": "swpal"
+   }
+  ]
+ },
+ {
+  "op": "fetch-and-modify",
+  "cells": [
+   {
+    "x86": "lock add",
+    "a8": "ldxr + stxr",
+    "m4": "ldadd"
+   },
+   {
+    "x86": "lock add",
+    "a8": "ldaxr + stxr",
+    "m4": "ldadda"
+   },
+   {
+    "x86": "lock add",
+    "a8": "ldxr + stlxr",
+    "m4": "ldaddl"
+   },
+   {
+    "x86": "lock add",
+    "a8": "ldaxr + stlxr",
+    "m4": "ldaddal"
+   },
+   {
+    "x86": "lock add",
+    "a8": "ldaxr + stlxr",
+    "m4": "ldaddal"
+   }
+  ]
+ },
+ {
+  "op": "compare-and-exchange",
+  "cells": [
+   {
+    "x86": "lock cmpxchg",
+    "a8": "ldxr + stxr",
+    "m4": "cas"
+   },
+   {
+    "x86": "lock cmpxchg",
+    "a8": "ldaxr + stxr",
+    "m4": "casa"
+   },
+   {
+    "x86": "lock cmpxchg",
+    "a8": "ldxr + stlxr",
+    "m4": "casl"
+   },
+   {
+    "x86": "lock cmpxchg",
+    "a8": "ldaxr + stlxr",
+    "m4": "casal"
+   },
+   {
+    "x86": "lock cmpxchg",
+    "a8": "ldaxr + stlxr",
+    "m4": "casal"
+   }
+  ]
+ },
+ {
+  "op": "fence",
+  "cells": [
+   null,
+   {
+    "x86": "(nothing)",
+    "a8": "dmb ishld",
+    "m4": "dmb ishld"
+   },
+   {
+    "x86": "(nothing)",
+    "a8": "dmb ish",
+    "m4": "dmb ish"
+   },
+   {
+    "x86": "(nothing)",
+    "a8": "dmb ish",
+    "m4": "dmb ish"
+   },
+   {
+    "x86": "lock or",
+    "a8": "dmb ish",
+    "m4": "dmb ish"
+   }
+  ]
+ }
+]

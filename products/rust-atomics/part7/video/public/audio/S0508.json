@@ -1,0 +1,591 @@
+{
+ "id": "S0508",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "4af5aacaaf5d54cd",
+ "duration": 46.767,
+ "cues": {
+  "three": 3.68,
+  "fourfifty": 13.92,
+  "space": 20.08,
+  "threethirty": 26.16,
+  "neighbour": 41.647,
+  "onetwoeight": 43.167
+ },
+ "gaps": [
+  {
+   "at": 30.851,
+   "d": 3.997
+  }
+ ],
+ "text": "Caches work in lines, not variables. So take three atomics side by side. The main thread loads only the middle one; the background thread stores only to the other two. Different variables, and still about four hundred and fifty: they share a line. That's called false sharing. The fix is to space them out: wrap each in a struct aligned to sixty-four bytes. On this laptop, that gives three hundred and thirty. Better, but not two seventy. Why not? Because the lines here are a hundred and twenty-eight bytes. Sixty-four apart, the middle one still shares a line with a neighbour. Align to a hundred and twenty-eight, and it's back to two sixty-six.",
+ "script": "Caches work in lines, not variables. So take three atomics side by side. The main thread loads only the middle one; the background thread stores only to the other two. Different variables, and still about four hundred and fifty: they share a line. That's called false sharing. The fix is to space them out: wrap each in a struct aligned to sixty-four bytes. On this laptop, that gives three hundred and thirty. Better, but not two seventy. Why not? Because the lines here are a hundred and twenty-eight bytes. Sixty-four apart, the middle one still shares a line with a neighbour. Align to a hundred and twenty-eight, and it's back to two sixty-six.",
+ "words": [
+  {
+   "w": "Caches",
+   "s": 0,
+   "e": 0.48
+  },
+  {
+   "w": "work",
+   "s": 0.6,
+   "e": 0.72
+  },
+  {
+   "w": "in",
+   "s": 0.8,
+   "e": 0.88
+  },
+  {
+   "w": "lines,",
+   "s": 0.96,
+   "e": 1.68
+  },
+  {
+   "w": "not",
+   "s": 1.8,
+   "e": 1.92
+  },
+  {
+   "w": "variables.",
+   "s": 2,
+   "e": 2.92
+  },
+  {
+   "w": "So",
+   "s": 3.2,
+   "e": 3.36
+  },
+  {
+   "w": "take",
+   "s": 3.48,
+   "e": 3.6
+  },
+  {
+   "w": "three",
+   "s": 3.68,
+   "e": 3.84
+  },
+  {
+   "w": "atomics",
+   "s": 4.04,
+   "e": 4.48
+  },
+  {
+   "w": "side",
+   "s": 4.6,
+   "e": 4.72
+  },
+  {
+   "w": "by",
+   "s": 4.8,
+   "e": 4.88
+  },
+  {
+   "w": "side.",
+   "s": 5.04,
+   "e": 5.72
+  },
+  {
+   "w": "The",
+   "s": 6,
+   "e": 6.08
+  },
+  {
+   "w": "main",
+   "s": 6.16,
+   "e": 6.32
+  },
+  {
+   "w": "thread",
+   "s": 6.4,
+   "e": 6.72
+  },
+  {
+   "w": "loads",
+   "s": 6.8,
+   "e": 7.12
+  },
+  {
+   "w": "only",
+   "s": 7.2,
+   "e": 7.44
+  },
+  {
+   "w": "the",
+   "s": 7.52,
+   "e": 7.6
+  },
+  {
+   "w": "middle",
+   "s": 7.68,
+   "e": 7.92
+  },
+  {
+   "w": "one;",
+   "s": 8,
+   "e": 8.64
+  },
+  {
+   "w": "the",
+   "s": 8.68,
+   "e": 8.72
+  },
+  {
+   "w": "background",
+   "s": 8.8,
+   "e": 9.28
+  },
+  {
+   "w": "thread",
+   "s": 9.36,
+   "e": 9.6
+  },
+  {
+   "w": "stores",
+   "s": 9.68,
+   "e": 10.08
+  },
+  {
+   "w": "only",
+   "s": 10.16,
+   "e": 10.4
+  },
+  {
+   "w": "to",
+   "s": 10.48,
+   "e": 10.56
+  },
+  {
+   "w": "the",
+   "s": 10.6,
+   "e": 10.64
+  },
+  {
+   "w": "other",
+   "s": 10.72,
+   "e": 10.88
+  },
+  {
+   "w": "two.",
+   "s": 10.96,
+   "e": 11.28
+  },
+  {
+   "w": "Different",
+   "s": 11.92,
+   "e": 12.16
+  },
+  {
+   "w": "variables,",
+   "s": 12.24,
+   "e": 13.04
+  },
+  {
+   "w": "and",
+   "s": 13.12,
+   "e": 13.2
+  },
+  {
+   "w": "still",
+   "s": 13.28,
+   "e": 13.52
+  },
+  {
+   "w": "about",
+   "s": 13.64,
+   "e": 13.76
+  },
+  {
+   "w": "four",
+   "s": 13.92,
+   "e": 14
+  },
+  {
+   "w": "hundred",
+   "s": 14.08,
+   "e": 14.32
+  },
+  {
+   "w": "and",
+   "s": 14.44,
+   "e": 14.56
+  },
+  {
+   "w": "fifty:",
+   "s": 14.693,
+   "e": 15.36
+  },
+  {
+   "w": "they",
+   "s": 15.44,
+   "e": 15.6
+  },
+  {
+   "w": "share",
+   "s": 15.68,
+   "e": 15.92
+  },
+  {
+   "w": "a",
+   "s": 15.96,
+   "e": 16
+  },
+  {
+   "w": "line.",
+   "s": 16.08,
+   "e": 16.56
+  },
+  {
+   "w": "That's",
+   "s": 17.04,
+   "e": 17.2
+  },
+  {
+   "w": "called",
+   "s": 17.28,
+   "e": 17.52
+  },
+  {
+   "w": "false",
+   "s": 17.68,
+   "e": 18
+  },
+  {
+   "w": "sharing.",
+   "s": 18.08,
+   "e": 18.56
+  },
+  {
+   "w": "The",
+   "s": 19.04,
+   "e": 19.12
+  },
+  {
+   "w": "fix",
+   "s": 19.2,
+   "e": 19.52
+  },
+  {
+   "w": "is",
+   "s": 19.6,
+   "e": 19.76
+  },
+  {
+   "w": "to",
+   "s": 19.84,
+   "e": 19.92
+  },
+  {
+   "w": "space",
+   "s": 20.08,
+   "e": 20.24
+  },
+  {
+   "w": "them",
+   "s": 20.32,
+   "e": 20.4
+  },
+  {
+   "w": "out:",
+   "s": 20.48,
+   "e": 21.12
+  },
+  {
+   "w": "wrap",
+   "s": 21.2,
+   "e": 21.44
+  },
+  {
+   "w": "each",
+   "s": 21.56,
+   "e": 21.68
+  },
+  {
+   "w": "in",
+   "s": 21.72,
+   "e": 21.76
+  },
+  {
+   "w": "a",
+   "s": 21.84,
+   "e": 21.92
+  },
+  {
+   "w": "struct",
+   "s": 22.12,
+   "e": 22.32
+  },
+  {
+   "w": "aligned",
+   "s": 22.4,
+   "e": 22.8
+  },
+  {
+   "w": "to",
+   "s": 22.88,
+   "e": 22.96
+  },
+  {
+   "w": "sixty-four",
+   "s": 23.04,
+   "e": 23.52
+  },
+  {
+   "w": "bytes.",
+   "s": 23.68,
+   "e": 24.32
+  },
+  {
+   "w": "On",
+   "s": 24.56,
+   "e": 24.64
+  },
+  {
+   "w": "this",
+   "s": 24.72,
+   "e": 24.88
+  },
+  {
+   "w": "laptop,",
+   "s": 24.92,
+   "e": 25.6
+  },
+  {
+   "w": "that",
+   "s": 25.68,
+   "e": 25.76
+  },
+  {
+   "w": "gives",
+   "s": 25.84,
+   "e": 26.08
+  },
+  {
+   "w": "three",
+   "s": 26.16,
+   "e": 26.32
+  },
+  {
+   "w": "hundred",
+   "s": 26.4,
+   "e": 26.56
+  },
+  {
+   "w": "and",
+   "s": 26.64,
+   "e": 26.8
+  },
+  {
+   "w": "thirty.",
+   "s": 26.84,
+   "e": 27.68
+  },
+  {
+   "w": "Better,",
+   "s": 27.88,
+   "e": 28.4
+  },
+  {
+   "w": "but",
+   "s": 28.48,
+   "e": 28.56
+  },
+  {
+   "w": "not",
+   "s": 28.64,
+   "e": 28.88
+  },
+  {
+   "w": "two",
+   "s": 28.96,
+   "e": 29.04
+  },
+  {
+   "w": "seventy.",
+   "s": 29.2,
+   "e": 30.16
+  },
+  {
+   "w": "Why",
+   "s": 30.24,
+   "e": 30.32
+  },
+  {
+   "w": "not?",
+   "s": 30.4,
+   "e": 30.8
+  },
+  {
+   "w": "Because",
+   "s": 34.847,
+   "e": 35.167
+  },
+  {
+   "w": "the",
+   "s": 35.207,
+   "e": 35.247
+  },
+  {
+   "w": "lines",
+   "s": 35.327,
+   "e": 35.647
+  },
+  {
+   "w": "here",
+   "s": 35.727,
+   "e": 36.047
+  },
+  {
+   "w": "are",
+   "s": 36.127,
+   "e": 36.207
+  },
+  {
+   "w": "a",
+   "s": 36.287,
+   "e": 36.367
+  },
+  {
+   "w": "hundred",
+   "s": 36.407,
+   "e": 36.687
+  },
+  {
+   "w": "and",
+   "s": 36.767,
+   "e": 36.847
+  },
+  {
+   "w": "twenty-eight",
+   "s": 37.007,
+   "e": 37.407
+  },
+  {
+   "w": "bytes.",
+   "s": 37.887,
+   "e": 38.407
+  },
+  {
+   "w": "Sixty-four",
+   "s": 38.447,
+   "e": 38.927
+  },
+  {
+   "w": "apart,",
+   "s": 39.007,
+   "e": 39.78
+  },
+  {
+   "w": "the",
+   "s": 39.834,
+   "e": 39.887
+  },
+  {
+   "w": "middle",
+   "s": 40.007,
+   "e": 40.127
+  },
+  {
+   "w": "one",
+   "s": 40.207,
+   "e": 40.447
+  },
+  {
+   "w": "still",
+   "s": 40.527,
+   "e": 40.767
+  },
+  {
+   "w": "shares",
+   "s": 40.847,
+   "e": 41.087
+  },
+  {
+   "w": "a",
+   "s": 41.127,
+   "e": 41.167
+  },
+  {
+   "w": "line",
+   "s": 41.247,
+   "e": 41.487
+  },
+  {
+   "w": "with",
+   "s": 41.527,
+   "e": 41.567
+  },
+  {
+   "w": "a",
+   "s": 41.647,
+   "e": 41.727
+  },
+  {
+   "w": "neighbour.",
+   "s": 41.767,
+   "e": 42.647
+  },
+  {
+   "w": "Align",
+   "s": 42.687,
+   "e": 43.007
+  },
+  {
+   "w": "to",
+   "s": 43.047,
+   "e": 43.087
+  },
+  {
+   "w": "a",
+   "s": 43.167,
+   "e": 43.207
+  },
+  {
+   "w": "hundred",
+   "s": 43.247,
+   "e": 43.487
+  },
+  {
+   "w": "and",
+   "s": 43.567,
+   "e": 43.647
+  },
+  {
+   "w": "twenty-eight,",
+   "s": 43.807,
+   "e": 44.647
+  },
+  {
+   "w": "and",
+   "s": 44.687,
+   "e": 44.767
+  },
+  {
+   "w": "it's",
+   "s": 44.807,
+   "e": 45.007
+  },
+  {
+   "w": "back",
+   "s": 45.087,
+   "e": 45.167
+  },
+  {
+   "w": "to",
+   "s": 45.247,
+   "e": 45.327
+  },
+  {
+   "w": "two",
+   "s": 45.407,
+   "e": 45.567
+  },
+  {
+   "w": "sixty-six.",
+   "s": 45.647,
+   "e": 46.767
+  }
+ ]
+}

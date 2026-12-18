@@ -1,0 +1,433 @@
+{
+ "id": "S0403",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "28d5b8ae332b4532",
+ "duration": 37.802,
+ "cues": {
+  "refuse": 12.72,
+  "weak": 24.842,
+  "adds": 33.962
+ },
+ "gaps": [
+  {
+   "at": 20.846,
+   "d": 3.997
+  }
+ ],
+ "text": "Compare-and-exchange fits the same pattern. Load exclusive, compare, and if it's not the value you expected, stop watching and give up. Otherwise, store exclusive. But that store can refuse even when nothing changed. Rust has two compare-and-exchange methods. Which one is allowed to fail like that? The weak one. That's exactly why it exists: it can compile to just this. The strong one must never fail without a reason, so it adds a branch back to try again whenever the store refuses.",
+ "script": "Compare-and-exchange fits the same pattern. Load exclusive, compare, and if it's not the value you expected, stop watching and give up. Otherwise, store exclusive. But that store can refuse even when nothing changed. Rust has two compare-and-exchange methods. Which one is allowed to fail like that? The weak one. That's exactly why it exists: it can compile to just this. The strong one must never fail without a reason, so it adds a branch back to try again whenever the store refuses.",
+ "words": [
+  {
+   "w": "Compare-and-exchange",
+   "s": 0,
+   "e": 1.2
+  },
+  {
+   "w": "fits",
+   "s": 1.28,
+   "e": 1.52
+  },
+  {
+   "w": "the",
+   "s": 1.6,
+   "e": 1.68
+  },
+  {
+   "w": "same",
+   "s": 1.8,
+   "e": 1.92
+  },
+  {
+   "w": "pattern.",
+   "s": 2,
+   "e": 2.68
+  },
+  {
+   "w": "Load",
+   "s": 2.96,
+   "e": 3.12
+  },
+  {
+   "w": "exclusive,",
+   "s": 3.48,
+   "e": 4.08
+  },
+  {
+   "w": "compare,",
+   "s": 4.16,
+   "e": 5.04
+  },
+  {
+   "w": "and",
+   "s": 5.16,
+   "e": 5.28
+  },
+  {
+   "w": "if",
+   "s": 5.36,
+   "e": 5.44
+  },
+  {
+   "w": "it's",
+   "s": 5.48,
+   "e": 5.6
+  },
+  {
+   "w": "not",
+   "s": 5.68,
+   "e": 5.84
+  },
+  {
+   "w": "the",
+   "s": 5.88,
+   "e": 5.92
+  },
+  {
+   "w": "value",
+   "s": 6,
+   "e": 6.24
+  },
+  {
+   "w": "you",
+   "s": 6.32,
+   "e": 6.4
+  },
+  {
+   "w": "expected,",
+   "s": 6.48,
+   "e": 7.36
+  },
+  {
+   "w": "stop",
+   "s": 7.44,
+   "e": 7.68
+  },
+  {
+   "w": "watching",
+   "s": 7.76,
+   "e": 8.24
+  },
+  {
+   "w": "and",
+   "s": 8.32,
+   "e": 8.4
+  },
+  {
+   "w": "give",
+   "s": 8.48,
+   "e": 8.64
+  },
+  {
+   "w": "up.",
+   "s": 8.72,
+   "e": 9.16
+  },
+  {
+   "w": "Otherwise,",
+   "s": 9.44,
+   "e": 10.24
+  },
+  {
+   "w": "store",
+   "s": 10.32,
+   "e": 10.64
+  },
+  {
+   "w": "exclusive.",
+   "s": 10.96,
+   "e": 11.56
+  },
+  {
+   "w": "But",
+   "s": 11.84,
+   "e": 11.92
+  },
+  {
+   "w": "that",
+   "s": 12,
+   "e": 12.16
+  },
+  {
+   "w": "store",
+   "s": 12.32,
+   "e": 12.48
+  },
+  {
+   "w": "can",
+   "s": 12.56,
+   "e": 12.64
+  },
+  {
+   "w": "refuse",
+   "s": 12.72,
+   "e": 13.36
+  },
+  {
+   "w": "even",
+   "s": 13.52,
+   "e": 13.68
+  },
+  {
+   "w": "when",
+   "s": 13.8,
+   "e": 13.92
+  },
+  {
+   "w": "nothing",
+   "s": 14.12,
+   "e": 14.32
+  },
+  {
+   "w": "changed.",
+   "s": 14.6,
+   "e": 15.84
+  },
+  {
+   "w": "Rust",
+   "s": 16.08,
+   "e": 16.4
+  },
+  {
+   "w": "has",
+   "s": 16.52,
+   "e": 16.64
+  },
+  {
+   "w": "two",
+   "s": 16.72,
+   "e": 17.12
+  },
+  {
+   "w": "compare-and-exchange",
+   "s": 17.2,
+   "e": 18.24
+  },
+  {
+   "w": "methods.",
+   "s": 18.72,
+   "e": 18.96
+  },
+  {
+   "w": "Which",
+   "s": 19.04,
+   "e": 19.12
+  },
+  {
+   "w": "one",
+   "s": 19.16,
+   "e": 19.2
+  },
+  {
+   "w": "is",
+   "s": 19.28,
+   "e": 19.6
+  },
+  {
+   "w": "allowed",
+   "s": 19.68,
+   "e": 19.76
+  },
+  {
+   "w": "to",
+   "s": 19.84,
+   "e": 20.08
+  },
+  {
+   "w": "fail",
+   "s": 20.16,
+   "e": 20.32
+  },
+  {
+   "w": "like",
+   "s": 20.4,
+   "e": 20.64
+  },
+  {
+   "w": "that?",
+   "s": 20.8,
+   "e": 20.8
+  },
+  {
+   "w": "The",
+   "s": 24.842,
+   "e": 24.922
+  },
+  {
+   "w": "weak",
+   "s": 25.082,
+   "e": 25.322
+  },
+  {
+   "w": "one.",
+   "s": 25.402,
+   "e": 26.122
+  },
+  {
+   "w": "That's",
+   "s": 26.202,
+   "e": 26.322
+  },
+  {
+   "w": "exactly",
+   "s": 26.362,
+   "e": 26.922
+  },
+  {
+   "w": "why",
+   "s": 27.002,
+   "e": 27.162
+  },
+  {
+   "w": "it",
+   "s": 27.202,
+   "e": 27.242
+  },
+  {
+   "w": "exists:",
+   "s": 27.562,
+   "e": 28.202
+  },
+  {
+   "w": "it",
+   "s": 28.282,
+   "e": 28.362
+  },
+  {
+   "w": "can",
+   "s": 28.442,
+   "e": 28.602
+  },
+  {
+   "w": "compile",
+   "s": 28.882,
+   "e": 29.162
+  },
+  {
+   "w": "to",
+   "s": 29.282,
+   "e": 29.402
+  },
+  {
+   "w": "just",
+   "s": 29.482,
+   "e": 29.722
+  },
+  {
+   "w": "this.",
+   "s": 29.802,
+   "e": 30.682
+  },
+  {
+   "w": "The",
+   "s": 30.762,
+   "e": 30.842
+  },
+  {
+   "w": "strong",
+   "s": 30.922,
+   "e": 31.162
+  },
+  {
+   "w": "one",
+   "s": 31.242,
+   "e": 31.402
+  },
+  {
+   "w": "must",
+   "s": 31.482,
+   "e": 31.722
+  },
+  {
+   "w": "never",
+   "s": 31.802,
+   "e": 32.042
+  },
+  {
+   "w": "fail",
+   "s": 32.122,
+   "e": 32.362
+  },
+  {
+   "w": "without",
+   "s": 32.442,
+   "e": 32.682
+  },
+  {
+   "w": "a",
+   "s": 32.762,
+   "e": 32.842
+  },
+  {
+   "w": "reason,",
+   "s": 33.202,
+   "e": 33.602
+  },
+  {
+   "w": "so",
+   "s": 33.642,
+   "e": 33.722
+  },
+  {
+   "w": "it",
+   "s": 33.802,
+   "e": 33.882
+  },
+  {
+   "w": "adds",
+   "s": 33.962,
+   "e": 34.122
+  },
+  {
+   "w": "a",
+   "s": 34.202,
+   "e": 34.242
+  },
+  {
+   "w": "branch",
+   "s": 34.282,
+   "e": 34.602
+  },
+  {
+   "w": "back",
+   "s": 34.682,
+   "e": 35.082
+  },
+  {
+   "w": "to",
+   "s": 35.162,
+   "e": 35.242
+  },
+  {
+   "w": "try",
+   "s": 35.322,
+   "e": 35.402
+  },
+  {
+   "w": "again",
+   "s": 35.562,
+   "e": 35.962
+  },
+  {
+   "w": "whenever",
+   "s": 36.069,
+   "e": 36.282
+  },
+  {
+   "w": "the",
+   "s": 36.362,
+   "e": 36.442
+  },
+  {
+   "w": "store",
+   "s": 36.522,
+   "e": 36.682
+  },
+  {
+   "w": "refuses.",
+   "s": 36.762,
+   "e": 37.802
+  }
+ ]
+}

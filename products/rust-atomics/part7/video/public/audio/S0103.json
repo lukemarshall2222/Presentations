@@ -1,0 +1,457 @@
+{
+ "id": "S0103",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "74f7bef6e4f79c67",
+ "duration": 35.36,
+ "cues": {
+  "arm": 4.72,
+  "load": 7.8,
+  "add": 9.6,
+  "store": 10.68,
+  "x86": 12.16,
+  "split": 19.84,
+  "matters": 34.24
+ },
+ "gaps": [],
+ "text": "Here's a function that adds ten to an integer through a mutable reference. On arm sixty-four, it's three instructions: load the value into a register, add ten, store it back. On x eighty-six sixty-four, it's one: an add, with the memory address written right into it. That's the old split between complex and reduced instruction sets. x eighty-six has many variants of each instruction, some working on memory directly. ARM's mostly work on registers only, with separate loads and stores. For atomics, that difference matters a lot.",
+ "script": "Here's a function that adds ten to an integer through a mutable reference. On arm sixty-four, it's three instructions: load the value into a register, add ten, store it back. On x eighty-six sixty-four, it's one: an add, with the memory address written right into it. That's the old split between complex and reduced instruction sets. x eighty-six has many variants of each instruction, some working on memory directly. ARM's mostly work on registers only, with separate loads and stores. For atomics, that difference matters a lot.",
+ "words": [
+  {
+   "w": "Here's",
+   "s": 0,
+   "e": 0.32
+  },
+  {
+   "w": "a",
+   "s": 0.36,
+   "e": 0.4
+  },
+  {
+   "w": "function",
+   "s": 0.48,
+   "e": 0.88
+  },
+  {
+   "w": "that",
+   "s": 0.96,
+   "e": 1.04
+  },
+  {
+   "w": "adds",
+   "s": 1.12,
+   "e": 1.36
+  },
+  {
+   "w": "ten",
+   "s": 1.44,
+   "e": 1.76
+  },
+  {
+   "w": "to",
+   "s": 1.8,
+   "e": 1.84
+  },
+  {
+   "w": "an",
+   "s": 1.92,
+   "e": 2
+  },
+  {
+   "w": "integer",
+   "s": 2.08,
+   "e": 2.56
+  },
+  {
+   "w": "through",
+   "s": 2.64,
+   "e": 2.8
+  },
+  {
+   "w": "a",
+   "s": 2.84,
+   "e": 2.88
+  },
+  {
+   "w": "mutable",
+   "s": 2.96,
+   "e": 3.36
+  },
+  {
+   "w": "reference.",
+   "s": 3.44,
+   "e": 4.28
+  },
+  {
+   "w": "On",
+   "s": 4.56,
+   "e": 4.64
+  },
+  {
+   "w": "arm",
+   "s": 4.72,
+   "e": 4.96
+  },
+  {
+   "w": "sixty-four,",
+   "s": 5.04,
+   "e": 5.92
+  },
+  {
+   "w": "it's",
+   "s": 6,
+   "e": 6.16
+  },
+  {
+   "w": "three",
+   "s": 6.24,
+   "e": 6.4
+  },
+  {
+   "w": "instructions:",
+   "s": 6.48,
+   "e": 7.68
+  },
+  {
+   "w": "load",
+   "s": 7.8,
+   "e": 7.92
+  },
+  {
+   "w": "the",
+   "s": 7.96,
+   "e": 8
+  },
+  {
+   "w": "value",
+   "s": 8.08,
+   "e": 8.32
+  },
+  {
+   "w": "into",
+   "s": 8.4,
+   "e": 8.56
+  },
+  {
+   "w": "a",
+   "s": 8.64,
+   "e": 8.68
+  },
+  {
+   "w": "register,",
+   "s": 8.72,
+   "e": 9.52
+  },
+  {
+   "w": "add",
+   "s": 9.6,
+   "e": 9.76
+  },
+  {
+   "w": "ten,",
+   "s": 9.84,
+   "e": 10.56
+  },
+  {
+   "w": "store",
+   "s": 10.68,
+   "e": 10.8
+  },
+  {
+   "w": "it",
+   "s": 10.88,
+   "e": 10.96
+  },
+  {
+   "w": "back.",
+   "s": 11.04,
+   "e": 11.36
+  },
+  {
+   "w": "On",
+   "s": 11.92,
+   "e": 12.08
+  },
+  {
+   "w": "x",
+   "s": 12.16,
+   "e": 12.4
+  },
+  {
+   "w": "eighty-six",
+   "s": 12.48,
+   "e": 12.96
+  },
+  {
+   "w": "sixty-four,",
+   "s": 13.04,
+   "e": 13.92
+  },
+  {
+   "w": "it's",
+   "s": 14,
+   "e": 14.16
+  },
+  {
+   "w": "one:",
+   "s": 14.24,
+   "e": 14.96
+  },
+  {
+   "w": "an",
+   "s": 15,
+   "e": 15.04
+  },
+  {
+   "w": "add,",
+   "s": 15.2,
+   "e": 15.76
+  },
+  {
+   "w": "with",
+   "s": 15.8,
+   "e": 15.84
+  },
+  {
+   "w": "the",
+   "s": 15.92,
+   "e": 16
+  },
+  {
+   "w": "memory",
+   "s": 16.08,
+   "e": 16.32
+  },
+  {
+   "w": "address",
+   "s": 16.4,
+   "e": 16.72
+  },
+  {
+   "w": "written",
+   "s": 16.8,
+   "e": 17.04
+  },
+  {
+   "w": "right",
+   "s": 17.12,
+   "e": 17.36
+  },
+  {
+   "w": "into",
+   "s": 17.48,
+   "e": 17.6
+  },
+  {
+   "w": "it.",
+   "s": 17.68,
+   "e": 18.12
+  },
+  {
+   "w": "That's",
+   "s": 18.4,
+   "e": 18.56
+  },
+  {
+   "w": "the",
+   "s": 18.64,
+   "e": 18.72
+  },
+  {
+   "w": "old",
+   "s": 18.84,
+   "e": 18.96
+  },
+  {
+   "w": "split",
+   "s": 19.04,
+   "e": 19.36
+  },
+  {
+   "w": "between",
+   "s": 19.44,
+   "e": 19.76
+  },
+  {
+   "w": "complex",
+   "s": 19.84,
+   "e": 20.4
+  },
+  {
+   "w": "and",
+   "s": 20.44,
+   "e": 20.48
+  },
+  {
+   "w": "reduced",
+   "s": 20.56,
+   "e": 21.04
+  },
+  {
+   "w": "instruction",
+   "s": 21.32,
+   "e": 21.6
+  },
+  {
+   "w": "sets.",
+   "s": 21.68,
+   "e": 22.08
+  },
+  {
+   "w": "x",
+   "s": 22.72,
+   "e": 22.88
+  },
+  {
+   "w": "eighty-six",
+   "s": 22.96,
+   "e": 23.52
+  },
+  {
+   "w": "has",
+   "s": 23.6,
+   "e": 23.68
+  },
+  {
+   "w": "many",
+   "s": 23.84,
+   "e": 24
+  },
+  {
+   "w": "variants",
+   "s": 24.16,
+   "e": 24.56
+  },
+  {
+   "w": "of",
+   "s": 24.64,
+   "e": 24.72
+  },
+  {
+   "w": "each",
+   "s": 24.8,
+   "e": 24.88
+  },
+  {
+   "w": "instruction,",
+   "s": 24.96,
+   "e": 25.84
+  },
+  {
+   "w": "some",
+   "s": 25.92,
+   "e": 26.16
+  },
+  {
+   "w": "working",
+   "s": 26.24,
+   "e": 26.48
+  },
+  {
+   "w": "on",
+   "s": 26.56,
+   "e": 26.64
+  },
+  {
+   "w": "memory",
+   "s": 26.72,
+   "e": 27.04
+  },
+  {
+   "w": "directly.",
+   "s": 27.24,
+   "e": 27.68
+  },
+  {
+   "w": "ARM's",
+   "s": 28.16,
+   "e": 28.56
+  },
+  {
+   "w": "mostly",
+   "s": 28.76,
+   "e": 28.96
+  },
+  {
+   "w": "work",
+   "s": 29.08,
+   "e": 29.2
+  },
+  {
+   "w": "on",
+   "s": 29.28,
+   "e": 29.36
+  },
+  {
+   "w": "registers",
+   "s": 29.44,
+   "e": 29.92
+  },
+  {
+   "w": "only,",
+   "s": 30,
+   "e": 30.48
+  },
+  {
+   "w": "with",
+   "s": 30.56,
+   "e": 30.64
+  },
+  {
+   "w": "separate",
+   "s": 30.72,
+   "e": 31.12
+  },
+  {
+   "w": "loads",
+   "s": 31.2,
+   "e": 31.44
+  },
+  {
+   "w": "and",
+   "s": 31.52,
+   "e": 31.6
+  },
+  {
+   "w": "stores.",
+   "s": 31.68,
+   "e": 32.16
+  },
+  {
+   "w": "For",
+   "s": 32.64,
+   "e": 32.8
+  },
+  {
+   "w": "atomics,",
+   "s": 32.96,
+   "e": 33.6
+  },
+  {
+   "w": "that",
+   "s": 33.68,
+   "e": 33.76
+  },
+  {
+   "w": "difference",
+   "s": 33.84,
+   "e": 34.16
+  },
+  {
+   "w": "matters",
+   "s": 34.24,
+   "e": 34.56
+  },
+  {
+   "w": "a",
+   "s": 34.6,
+   "e": 34.64
+  },
+  {
+   "w": "lot.",
+   "s": 34.8,
+   "e": 35.36
+  }
+ ]
+}

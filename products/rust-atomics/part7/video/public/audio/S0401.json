@@ -1,0 +1,531 @@
+{
+ "id": "S0401",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "57b4a07dc489cccb",
+ "duration": 38.8,
+ "cues": {
+  "ll": 5.92,
+  "watching": 10.48,
+  "refuses": 16.16,
+  "block": 28.64,
+  "one": 31.08,
+  "rougher": 34.56
+ },
+ "gaps": [],
+ "text": "ARM takes another route. Instead of a compare-and-exchange instruction, it has a pair: load-linked, and store-conditional. The load reads a value and starts watching that address. The store writes only if nobody else has written there since; if it refuses, you start again. Two things make that cheap to build. A core watches only one address at a time. And the store is allowed to refuse for no good reason. So a processor may watch a whole block of memory, or, if it has only one core, just notice whether it was interrupted. Rougher watching means more wasted retries, but simpler hardware.",
+ "script": "ARM takes another route. Instead of a compare-and-exchange instruction, it has a pair: load-linked, and store-conditional. The load reads a value and starts watching that address. The store writes only if nobody else has written there since; if it refuses, you start again. Two things make that cheap to build. A core watches only one address at a time. And the store is allowed to refuse for no good reason. So a processor may watch a whole block of memory, or, if it has only one core, just notice whether it was interrupted. Rougher watching means more wasted retries, but simpler hardware.",
+ "words": [
+  {
+   "w": "ARM",
+   "s": 0,
+   "e": 0.333
+  },
+  {
+   "w": "takes",
+   "s": 0.4,
+   "e": 0.616
+  },
+  {
+   "w": "another",
+   "s": 0.64,
+   "e": 0.994
+  },
+  {
+   "w": "route.",
+   "s": 1.04,
+   "e": 1.44
+  },
+  {
+   "w": "Instead",
+   "s": 1.68,
+   "e": 2.24
+  },
+  {
+   "w": "of",
+   "s": 2.28,
+   "e": 2.32
+  },
+  {
+   "w": "a",
+   "s": 2.36,
+   "e": 2.4
+  },
+  {
+   "w": "compare-and-exchange",
+   "s": 2.64,
+   "e": 3.52
+  },
+  {
+   "w": "instruction,",
+   "s": 3.6,
+   "e": 4.48
+  },
+  {
+   "w": "it",
+   "s": 4.52,
+   "e": 4.56
+  },
+  {
+   "w": "has",
+   "s": 4.64,
+   "e": 4.72
+  },
+  {
+   "w": "a",
+   "s": 4.8,
+   "e": 4.88
+  },
+  {
+   "w": "pair:",
+   "s": 4.96,
+   "e": 5.84
+  },
+  {
+   "w": "load-linked,",
+   "s": 5.92,
+   "e": 6.72
+  },
+  {
+   "w": "and",
+   "s": 6.76,
+   "e": 6.8
+  },
+  {
+   "w": "store-conditional.",
+   "s": 6.96,
+   "e": 7.92
+  },
+  {
+   "w": "The",
+   "s": 8.4,
+   "e": 8.48
+  },
+  {
+   "w": "load",
+   "s": 8.56,
+   "e": 8.88
+  },
+  {
+   "w": "reads",
+   "s": 9.04,
+   "e": 9.28
+  },
+  {
+   "w": "a",
+   "s": 9.32,
+   "e": 9.36
+  },
+  {
+   "w": "value",
+   "s": 9.44,
+   "e": 9.84
+  },
+  {
+   "w": "and",
+   "s": 9.92,
+   "e": 10
+  },
+  {
+   "w": "starts",
+   "s": 10.08,
+   "e": 10.4
+  },
+  {
+   "w": "watching",
+   "s": 10.48,
+   "e": 10.88
+  },
+  {
+   "w": "that",
+   "s": 10.96,
+   "e": 11.04
+  },
+  {
+   "w": "address.",
+   "s": 11.32,
+   "e": 11.68
+  },
+  {
+   "w": "The",
+   "s": 12.08,
+   "e": 12.16
+  },
+  {
+   "w": "store",
+   "s": 12.24,
+   "e": 12.64
+  },
+  {
+   "w": "writes",
+   "s": 12.8,
+   "e": 13.12
+  },
+  {
+   "w": "only",
+   "s": 13.2,
+   "e": 13.44
+  },
+  {
+   "w": "if",
+   "s": 13.52,
+   "e": 13.6
+  },
+  {
+   "w": "nobody",
+   "s": 13.68,
+   "e": 14
+  },
+  {
+   "w": "else",
+   "s": 14.08,
+   "e": 14.24
+  },
+  {
+   "w": "has",
+   "s": 14.32,
+   "e": 14.4
+  },
+  {
+   "w": "written",
+   "s": 14.48,
+   "e": 14.72
+  },
+  {
+   "w": "there",
+   "s": 14.84,
+   "e": 14.96
+  },
+  {
+   "w": "since;",
+   "s": 15.04,
+   "e": 15.84
+  },
+  {
+   "w": "if",
+   "s": 15.92,
+   "e": 16
+  },
+  {
+   "w": "it",
+   "s": 16.04,
+   "e": 16.08
+  },
+  {
+   "w": "refuses,",
+   "s": 16.16,
+   "e": 17.04
+  },
+  {
+   "w": "you",
+   "s": 17.12,
+   "e": 17.2
+  },
+  {
+   "w": "start",
+   "s": 17.28,
+   "e": 17.44
+  },
+  {
+   "w": "again.",
+   "s": 17.52,
+   "e": 18.24
+  },
+  {
+   "w": "Two",
+   "s": 18.56,
+   "e": 18.72
+  },
+  {
+   "w": "things",
+   "s": 18.8,
+   "e": 19.12
+  },
+  {
+   "w": "make",
+   "s": 19.2,
+   "e": 19.36
+  },
+  {
+   "w": "that",
+   "s": 19.44,
+   "e": 19.6
+  },
+  {
+   "w": "cheap",
+   "s": 19.68,
+   "e": 19.92
+  },
+  {
+   "w": "to",
+   "s": 19.96,
+   "e": 20
+  },
+  {
+   "w": "build.",
+   "s": 20.08,
+   "e": 20.56
+  },
+  {
+   "w": "A",
+   "s": 20.96,
+   "e": 21.04
+  },
+  {
+   "w": "core",
+   "s": 21.12,
+   "e": 21.44
+  },
+  {
+   "w": "watches",
+   "s": 21.52,
+   "e": 21.84
+  },
+  {
+   "w": "only",
+   "s": 21.92,
+   "e": 22.16
+  },
+  {
+   "w": "one",
+   "s": 22.32,
+   "e": 22.4
+  },
+  {
+   "w": "address",
+   "s": 22.48,
+   "e": 22.8
+  },
+  {
+   "w": "at",
+   "s": 22.88,
+   "e": 22.96
+  },
+  {
+   "w": "a",
+   "s": 23,
+   "e": 23.04
+  },
+  {
+   "w": "time.",
+   "s": 23.12,
+   "e": 23.72
+  },
+  {
+   "w": "And",
+   "s": 23.92,
+   "e": 24
+  },
+  {
+   "w": "the",
+   "s": 24.08,
+   "e": 24.16
+  },
+  {
+   "w": "store",
+   "s": 24.24,
+   "e": 24.56
+  },
+  {
+   "w": "is",
+   "s": 24.64,
+   "e": 24.72
+  },
+  {
+   "w": "allowed",
+   "s": 24.88,
+   "e": 25.04
+  },
+  {
+   "w": "to",
+   "s": 25.08,
+   "e": 25.12
+  },
+  {
+   "w": "refuse",
+   "s": 25.28,
+   "e": 25.68
+  },
+  {
+   "w": "for",
+   "s": 25.76,
+   "e": 25.84
+  },
+  {
+   "w": "no",
+   "s": 25.92,
+   "e": 26.08
+  },
+  {
+   "w": "good",
+   "s": 26.16,
+   "e": 26.32
+  },
+  {
+   "w": "reason.",
+   "s": 26.4,
+   "e": 26.8
+  },
+  {
+   "w": "So",
+   "s": 27.28,
+   "e": 27.36
+  },
+  {
+   "w": "a",
+   "s": 27.4,
+   "e": 27.44
+  },
+  {
+   "w": "processor",
+   "s": 27.52,
+   "e": 28
+  },
+  {
+   "w": "may",
+   "s": 28.08,
+   "e": 28.24
+  },
+  {
+   "w": "watch",
+   "s": 28.36,
+   "e": 28.48
+  },
+  {
+   "w": "a",
+   "s": 28.52,
+   "e": 28.56
+  },
+  {
+   "w": "whole",
+   "s": 28.64,
+   "e": 28.88
+  },
+  {
+   "w": "block",
+   "s": 28.96,
+   "e": 29.28
+  },
+  {
+   "w": "of",
+   "s": 29.32,
+   "e": 29.36
+  },
+  {
+   "w": "memory,",
+   "s": 29.44,
+   "e": 30.08
+  },
+  {
+   "w": "or,",
+   "s": 30.16,
+   "e": 30.56
+  },
+  {
+   "w": "if",
+   "s": 30.6,
+   "e": 30.64
+  },
+  {
+   "w": "it",
+   "s": 30.72,
+   "e": 30.76
+  },
+  {
+   "w": "has",
+   "s": 30.8,
+   "e": 30.96
+  },
+  {
+   "w": "only",
+   "s": 31.08,
+   "e": 31.2
+  },
+  {
+   "w": "one",
+   "s": 31.28,
+   "e": 31.52
+  },
+  {
+   "w": "core,",
+   "s": 31.6,
+   "e": 32.16
+  },
+  {
+   "w": "just",
+   "s": 32.24,
+   "e": 32.4
+  },
+  {
+   "w": "notice",
+   "s": 32.48,
+   "e": 32.8
+  },
+  {
+   "w": "whether",
+   "s": 32.88,
+   "e": 33.04
+  },
+  {
+   "w": "it",
+   "s": 33.12,
+   "e": 33.2
+  },
+  {
+   "w": "was",
+   "s": 33.24,
+   "e": 33.28
+  },
+  {
+   "w": "interrupted.",
+   "s": 33.36,
+   "e": 34.08
+  },
+  {
+   "w": "Rougher",
+   "s": 34.56,
+   "e": 34.88
+  },
+  {
+   "w": "watching",
+   "s": 35,
+   "e": 35.36
+  },
+  {
+   "w": "means",
+   "s": 35.48,
+   "e": 35.6
+  },
+  {
+   "w": "more",
+   "s": 35.68,
+   "e": 35.92
+  },
+  {
+   "w": "wasted",
+   "s": 36,
+   "e": 36.32
+  },
+  {
+   "w": "retries,",
+   "s": 36.4,
+   "e": 37.28
+  },
+  {
+   "w": "but",
+   "s": 37.36,
+   "e": 37.52
+  },
+  {
+   "w": "simpler",
+   "s": 37.56,
+   "e": 37.92
+  },
+  {
+   "w": "hardware.",
+   "s": 38.2,
+   "e": 38.8
+  }
+ ]
+}

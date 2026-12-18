@@ -1,0 +1,455 @@
+{
+ "id": "S0505",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "d87937a052188d94",
+ "duration": 32.48,
+ "cues": {
+  "billion": 6.32,
+  "fortytwo": 10.08,
+  "deleted": 15.2,
+  "bb": 17.28,
+  "about": 30
+ },
+ "gaps": [],
+ "text": "Can we see any of this from Rust? One atomic load takes well under a nanosecond, so time a billion of them. With optimisation on, the whole loop takes forty-two nanoseconds. The compiler noticed nobody uses the values, and deleted the loop. The fix is black box, from the standard library's hint module: the compiler has to assume it could do anything. Pass it a reference to the atomic first, then pass it each loaded value. Now a billion loads take about two hundred and seventy milliseconds.",
+ "script": "Can we see any of this from Rust? One atomic load takes well under a nanosecond, so time a billion of them. With optimisation on, the whole loop takes forty-two nanoseconds. The compiler noticed nobody uses the values, and deleted the loop. The fix is black box, from the standard library's hint module: the compiler has to assume it could do anything. Pass it a reference to the atomic first, then pass it each loaded value. Now a billion loads take about two hundred and seventy milliseconds.",
+ "words": [
+  {
+   "w": "Can",
+   "s": 0,
+   "e": 0.16
+  },
+  {
+   "w": "we",
+   "s": 0.24,
+   "e": 0.32
+  },
+  {
+   "w": "see",
+   "s": 0.4,
+   "e": 0.56
+  },
+  {
+   "w": "any",
+   "s": 0.64,
+   "e": 0.8
+  },
+  {
+   "w": "of",
+   "s": 0.84,
+   "e": 0.88
+  },
+  {
+   "w": "this",
+   "s": 0.96,
+   "e": 1.12
+  },
+  {
+   "w": "from",
+   "s": 1.2,
+   "e": 1.28
+  },
+  {
+   "w": "Rust?",
+   "s": 1.36,
+   "e": 2.32
+  },
+  {
+   "w": "One",
+   "s": 2.4,
+   "e": 2.56
+  },
+  {
+   "w": "atomic",
+   "s": 2.76,
+   "e": 2.96
+  },
+  {
+   "w": "load",
+   "s": 3.04,
+   "e": 3.36
+  },
+  {
+   "w": "takes",
+   "s": 3.52,
+   "e": 3.68
+  },
+  {
+   "w": "well",
+   "s": 3.76,
+   "e": 3.84
+  },
+  {
+   "w": "under",
+   "s": 3.92,
+   "e": 4.08
+  },
+  {
+   "w": "a",
+   "s": 4.16,
+   "e": 4.24
+  },
+  {
+   "w": "nanosecond,",
+   "s": 4.32,
+   "e": 5.36
+  },
+  {
+   "w": "so",
+   "s": 5.44,
+   "e": 5.6
+  },
+  {
+   "w": "time",
+   "s": 5.84,
+   "e": 6.16
+  },
+  {
+   "w": "a",
+   "s": 6.2,
+   "e": 6.24
+  },
+  {
+   "w": "billion",
+   "s": 6.32,
+   "e": 6.64
+  },
+  {
+   "w": "of",
+   "s": 6.72,
+   "e": 6.8
+  },
+  {
+   "w": "them.",
+   "s": 6.88,
+   "e": 7.44
+  },
+  {
+   "w": "With",
+   "s": 7.52,
+   "e": 7.6
+  },
+  {
+   "w": "optimisation",
+   "s": 7.76,
+   "e": 8.4
+  },
+  {
+   "w": "on,",
+   "s": 8.48,
+   "e": 8.88
+  },
+  {
+   "w": "the",
+   "s": 8.96,
+   "e": 9.04
+  },
+  {
+   "w": "whole",
+   "s": 9.16,
+   "e": 9.28
+  },
+  {
+   "w": "loop",
+   "s": 9.36,
+   "e": 9.6
+  },
+  {
+   "w": "takes",
+   "s": 9.68,
+   "e": 9.92
+  },
+  {
+   "w": "forty-two",
+   "s": 10.08,
+   "e": 10.56
+  },
+  {
+   "w": "nanoseconds.",
+   "s": 10.72,
+   "e": 11.76
+  },
+  {
+   "w": "The",
+   "s": 12,
+   "e": 12.08
+  },
+  {
+   "w": "compiler",
+   "s": 12.36,
+   "e": 12.64
+  },
+  {
+   "w": "noticed",
+   "s": 12.88,
+   "e": 13.12
+  },
+  {
+   "w": "nobody",
+   "s": 13.2,
+   "e": 13.6
+  },
+  {
+   "w": "uses",
+   "s": 13.68,
+   "e": 14
+  },
+  {
+   "w": "the",
+   "s": 14.08,
+   "e": 14.16
+  },
+  {
+   "w": "values,",
+   "s": 14.44,
+   "e": 14.8
+  },
+  {
+   "w": "and",
+   "s": 14.88,
+   "e": 14.96
+  },
+  {
+   "w": "deleted",
+   "s": 15.2,
+   "e": 15.44
+  },
+  {
+   "w": "the",
+   "s": 15.48,
+   "e": 15.52
+  },
+  {
+   "w": "loop.",
+   "s": 15.6,
+   "e": 16.4
+  },
+  {
+   "w": "The",
+   "s": 16.48,
+   "e": 16.56
+  },
+  {
+   "w": "fix",
+   "s": 16.76,
+   "e": 16.96
+  },
+  {
+   "w": "is",
+   "s": 17.04,
+   "e": 17.12
+  },
+  {
+   "w": "black",
+   "s": 17.28,
+   "e": 17.52
+  },
+  {
+   "w": "box,",
+   "s": 17.6,
+   "e": 18.16
+  },
+  {
+   "w": "from",
+   "s": 18.24,
+   "e": 18.32
+  },
+  {
+   "w": "the",
+   "s": 18.36,
+   "e": 18.4
+  },
+  {
+   "w": "standard",
+   "s": 18.48,
+   "e": 18.8
+  },
+  {
+   "w": "library's",
+   "s": 18.88,
+   "e": 19.36
+  },
+  {
+   "w": "hint",
+   "s": 19.44,
+   "e": 19.68
+  },
+  {
+   "w": "module:",
+   "s": 19.76,
+   "e": 20.64
+  },
+  {
+   "w": "the",
+   "s": 20.68,
+   "e": 20.72
+  },
+  {
+   "w": "compiler",
+   "s": 21,
+   "e": 21.28
+  },
+  {
+   "w": "has",
+   "s": 21.36,
+   "e": 21.44
+  },
+  {
+   "w": "to",
+   "s": 21.52,
+   "e": 21.56
+  },
+  {
+   "w": "assume",
+   "s": 21.6,
+   "e": 22
+  },
+  {
+   "w": "it",
+   "s": 22.08,
+   "e": 22.16
+  },
+  {
+   "w": "could",
+   "s": 22.24,
+   "e": 22.32
+  },
+  {
+   "w": "do",
+   "s": 22.44,
+   "e": 22.56
+  },
+  {
+   "w": "anything.",
+   "s": 22.64,
+   "e": 23.6
+  },
+  {
+   "w": "Pass",
+   "s": 23.72,
+   "e": 23.84
+  },
+  {
+   "w": "it",
+   "s": 23.88,
+   "e": 23.92
+  },
+  {
+   "w": "a",
+   "s": 24,
+   "e": 24.04
+  },
+  {
+   "w": "reference",
+   "s": 24.08,
+   "e": 24.48
+  },
+  {
+   "w": "to",
+   "s": 24.52,
+   "e": 24.56
+  },
+  {
+   "w": "the",
+   "s": 24.64,
+   "e": 24.68
+  },
+  {
+   "w": "atomic",
+   "s": 24.72,
+   "e": 25.2
+  },
+  {
+   "w": "first,",
+   "s": 25.28,
+   "e": 26
+  },
+  {
+   "w": "then",
+   "s": 26.08,
+   "e": 26.32
+  },
+  {
+   "w": "pass",
+   "s": 26.44,
+   "e": 26.56
+  },
+  {
+   "w": "it",
+   "s": 26.64,
+   "e": 26.8
+  },
+  {
+   "w": "each",
+   "s": 26.92,
+   "e": 27.04
+  },
+  {
+   "w": "loaded",
+   "s": 27.12,
+   "e": 27.44
+  },
+  {
+   "w": "value.",
+   "s": 27.64,
+   "e": 28.32
+  },
+  {
+   "w": "Now",
+   "s": 28.52,
+   "e": 28.72
+  },
+  {
+   "w": "a",
+   "s": 28.8,
+   "e": 28.96
+  },
+  {
+   "w": "billion",
+   "s": 29.067,
+   "e": 29.28
+  },
+  {
+   "w": "loads",
+   "s": 29.36,
+   "e": 29.76
+  },
+  {
+   "w": "take",
+   "s": 29.84,
+   "e": 29.92
+  },
+  {
+   "w": "about",
+   "s": 30,
+   "e": 30.32
+  },
+  {
+   "w": "two",
+   "s": 30.4,
+   "e": 30.48
+  },
+  {
+   "w": "hundred",
+   "s": 30.56,
+   "e": 30.8
+  },
+  {
+   "w": "and",
+   "s": 30.92,
+   "e": 31.04
+  },
+  {
+   "w": "seventy",
+   "s": 31.12,
+   "e": 31.4
+  },
+  {
+   "w": "milliseconds.",
+   "s": 31.44,
+   "e": 32.48
+  }
+ ]
+}
