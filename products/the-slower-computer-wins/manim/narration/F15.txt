@@ -1,0 +1,2 @@
+# F15 · Parts before the parts that use them
+A mechanical design is built from a library of parts, and a part can include other parts. {s1} We need to list the parts so that each one comes before anything that uses it. {s2} With n parts, there are n factorial possible orders, and the factorial grows faster than even an exponential. So we can't just generate every order and check it. {s3} This is called topological sorting, and it, too, can be solved efficiently.

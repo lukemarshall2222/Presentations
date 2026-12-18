@@ -1,0 +1,2 @@
+# F15 · n lg n against n²
+Insertion sort can be written recursively too: sort the first n minus one keys, then insert the last. That's T of n equals T of n minus one, plus theta of n. {s1} Its tree is a single chain, n levels deep, costing n, then n minus one, and so on: about n squared over two. {s2} Merge sort's tree is wide and short: log n plus one levels of n each. {s3} At a thousand and twenty-four keys, that's eleven levels against a thousand and twenty-four. Since log n grows more slowly than n, merge sort wins on large inputs.

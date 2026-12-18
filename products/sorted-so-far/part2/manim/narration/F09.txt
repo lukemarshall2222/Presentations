@@ -1,0 +1,2 @@
+# F09 · MERGE-SORT
+Now merge sort itself. Merge sort of A, p and r sorts A of p through r. {s1} If p isn't less than r, there's at most one key: nothing to do. {s2} Otherwise, find the middle: q is p plus r over two, rounded down. {s3} Sort the left part, from p to q, sort the right part, from q plus one to r, then merge them. {s4} With an odd count, the halves differ by one: from one to five, q is three, with three keys on the left and two on the right.

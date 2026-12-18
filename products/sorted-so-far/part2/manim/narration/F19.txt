@@ -1,0 +1,2 @@
+# F19 · Small leaves
+Insertion sort is quick on small inputs, so practical merge sorts stop recursing early. {s1} Cut the list into n over k pieces of length k, and insertion sort each one: theta of n k in all. {s2} Then merge them up the tree: about log of n over k levels, of n each. {s3} As long as k grows no faster than log n, the total is still theta of n log n. {s4} In practice, pick k by measuring where insertion sort stops winning.

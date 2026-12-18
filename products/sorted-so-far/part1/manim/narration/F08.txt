@@ -1,0 +1,2 @@
+# F08 · Initialization and maintenance
+For insertion sort, initialization is easy. When j is two, the sorted part is just A of one: a single card, the one that was there, and trivially sorted. {s1} Maintenance: during a pass, the loop moves A of j minus one, then A of j minus two, and so on, one place to the right, {s2} until it finds where the key belongs, {s3} and drops it in. {s4} Now A of one through j holds the same keys as before, in sorted order. Adding one to j makes the invariant true again.

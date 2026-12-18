@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0.0},{"name":"Divide and conquer","t":73.5},{"name":"Merge, line by line","t":162.43},{"name":"Merge sort","t":284.96},{"name":"The recursion tree","t":402.15},{"name":"Other sorts, other searches","t":567.12},{"name":"Merge sort, tuned","t":680.91},{"name":"Outro","t":752.31}];

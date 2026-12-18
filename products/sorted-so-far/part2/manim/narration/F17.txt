@@ -1,0 +1,2 @@
+# F17 · Searching: linear and binary
+Searching tells the same story. Linear search scans from the start for a value. Its invariant: none of the keys checked so far is the value. {s1} In the worst case it checks all n keys, and n plus one over two on average, if the value is there: theta of n either way. {s2} But if the array is sorted, check the middle key first, and throw away the half that can't hold the value. {s3} Keep halving, and a thousand keys need at most ten checks. That's binary search: theta of log n.

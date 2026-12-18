@@ -1,0 +1,2 @@
+# F06 · Sorted so far
+Why does it always work? Look at the array at the start of each pass. {s1} Everything left of j, A of one through j minus one, is your hand: {s2} the keys that started there, now in sorted order. {s3} A of j is the card in your fingers, and the rest is the pile on the table. {s4} A statement that's true at the start of every pass is called a loop invariant. {s5} Here it is at j equals two, three, four, five and six. Each time, the sorted part holds exactly the keys that started there.

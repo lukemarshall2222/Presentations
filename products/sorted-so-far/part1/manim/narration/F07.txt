@@ -1,0 +1,2 @@
+# F07 · Three things to show
+A loop invariant needs three things. {s1} Initialization: it's true before the first pass. {s2} Maintenance: if it's true before one pass, it's true before the next. {s3} Together, those make it true before every pass, like a proof by induction: a base case and an inductive step. {s4} Third, termination: when the loop ends, the invariant tells us something useful. {s5} Unlike induction, which goes on forever, we stop when the loop stops, and read off the answer.

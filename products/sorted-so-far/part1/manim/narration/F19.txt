@@ -1,0 +1,2 @@
+# F19 · Lower order wins on large inputs
+A lower order of growth means a more efficient algorithm. {s1} On small inputs, constants can hide that: at ten, a thousand n squared is a hundred thousand, but n cubed is only a thousand. {s2} On large inputs, growth wins: at ten thousand, it's ten to the eleven against ten to the twelve. {s3} So even n cubed over a thousand, minus a hundred n squared, minus a hundred n, plus three, is theta of n cubed. {s4} At a thousand, it's below zero. At a million, the cube term is nearly ten times all the rest.

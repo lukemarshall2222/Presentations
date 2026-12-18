@@ -668,6 +668,20 @@ CATEGORIES: list[Category] = [
             # rtic: end
         ],
     ),
+    Category(
+        "algorithms", "Introduction to Algorithms", "",
+        "What an algorithm is and why the method matters as much as the machine, insertion sort and merge sort proved correct and counted, and the notation for growth: Θ, O, Ω and the standard functions ranked from slowest to fastest.",
+        [
+            Chapter("ch1", "Chapter 1", "The role of algorithms in computing",
+                    [V("the-slower-computer-wins", "The Slower Computer Wins", "Algorithms, instances and correctness, where algorithms work, many candidates and few answers, hard problems, n against log n, and algorithms as a technology (rendered video, Manim)", "the-slower-computer-wins/remake")]),
+            Chapter("ch2", "Chapter 2", "Getting started",
+                    [V("sorted-so-far", "Sorted So Far", "Insertion sort, its loop invariant, pseudocode conventions, the RAM model, counting the steps, best, worst and average case, and order of growth (rendered video, Manim)", "sorted-so-far/part1/remake"),
+                     V("cut-the-deck", "Cut the Deck", "Divide and conquer, merging with sentinels, merge sort and its recurrence, the recursion tree, other sorts and searches, small leaves, and counting inversions (rendered video, Manim)", "sorted-so-far/part2/remake")]),
+            Chapter("ch3", "Chapter 3", "Growth of functions",
+                    [V("between-two-curves", "Between Two Curves", "Θ as a sandwich between two multiples of g, O as a ceiling and Ω as a floor, asymptotic notation inside formulas, little-o and little-ω, and which properties hold (rendered video, Manim)", "between-two-curves/part1/remake"),
+                     V("a-rung-for-every-function", "A Rung for Every Function", "Floors and ceilings, modular arithmetic, polynomials and exponentials, logarithms, factorials and Stirling, the iterated logarithm, Fibonacci and the golden ratio, and ranking functions by growth (rendered video, Manim)", "between-two-curves/part2/remake")]),
+        ],
+    ),
 ]
 
 

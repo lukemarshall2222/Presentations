@@ -1,0 +1,2 @@
+# F11 · Insertion sort, between n and n²
+A running time that's omega of g means every input takes at least a constant times g of n: a best-case bound. {s1} Insertion sort's best case is omega of n, so its running time is omega of n. {s2} It's also O of n squared: depending on the input, it lands anywhere between linear and quadratic. {s3} Both are tight. It's not omega of n squared, since sorted input finishes in linear time. {s4} But its worst case is omega of n squared. No contradiction: the worst case is one particular input at each size.

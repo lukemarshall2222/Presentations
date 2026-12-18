@@ -1,0 +1,1321 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.550
+Two computers each have to sort the same ten million numbers.
+
+2
+00:00:04.400 --> 00:00:07.630
+Computer A is a thousand times faster,
+
+3
+00:00:07.480 --> 00:00:11.030
+and the world's craftiest programmer wrote its code.
+
+4
+00:00:10.880 --> 00:00:15.670
+Computer B is slow, and its code came from an average programmer,
+
+5
+00:00:15.520 --> 00:00:17.510
+through a poor compiler.
+
+6
+00:00:17.440 --> 00:00:20.310
+B finishes in under twenty minutes.
+
+7
+00:00:20.160 --> 00:00:23.110
+A takes more than five and a half hours.
+
+8
+00:00:23.533 --> 00:00:25.843
+The difference wasn't the hardware.
+
+9
+00:00:25.693 --> 00:00:27.443
+It was the method.
+
+10
+00:00:27.293 --> 00:00:31.763
+A used one way of sorting, and B used a cleverer one.
+
+11
+00:00:31.613 --> 00:00:34.563
+A method like that is an algorithm.
+
+12
+00:00:34.493 --> 00:00:37.523
+So: what exactly is an algorithm?
+
+13
+00:00:37.373 --> 00:00:40.403
+What kinds of problems do algorithms solve?
+
+14
+00:00:40.253 --> 00:00:44.323
+And why can choosing one matter as much as choosing fast hardware?
+
+15
+00:00:44.766 --> 00:00:51.076
+Informally, an algorithm is any well-defined computational procedure that takes some value,
+
+16
+00:00:50.926 --> 00:00:54.916
+or set of values, as input, and produces some value,
+
+17
+00:00:54.766 --> 00:00:57.556
+or set of values, as output.
+
+18
+00:00:57.486 --> 00:01:01.796
+In other words, it's a sequence of computational steps that transform the
+
+19
+00:01:01.646 --> 00:01:03.476
+input into the output.
+
+20
+00:01:03.899 --> 00:01:07.169
+You can also see an algorithm as a tool for solving a
+
+21
+00:01:07.019 --> 00:01:10.049
+well-specified computational problem.
+
+22
+00:01:09.899 --> 00:01:13.129
+The problem statement says, in general terms,
+
+23
+00:01:12.979 --> 00:01:15.809
+what output should go with each input.
+
+24
+00:01:15.659 --> 00:01:19.649
+The algorithm is one specific procedure for getting there.
+
+25
+00:01:19.499 --> 00:01:22.929
+And a single problem can have many different algorithms.
+
+26
+00:01:23.364 --> 00:01:26.474
+Here's the classic example: sorting.
+
+27
+00:01:26.324 --> 00:01:29.194
+The input is a sequence of n numbers,
+
+28
+00:01:29.044 --> 00:01:31.354
+a one through a n.
+
+29
+00:01:31.204 --> 00:01:33.634
+The output is a reordering of them,
+
+30
+00:01:33.484 --> 00:01:37.994
+a permutation, in which each number is no bigger than the next.
+
+31
+00:01:37.844 --> 00:01:42.034
+Give a sorting algorithm thirty-one, forty-one, fifty-nine,
+
+32
+00:01:41.884 --> 00:01:46.754
+twenty-six, forty-one, fifty-eight, and it returns twenty-six,
+
+33
+00:01:46.604 --> 00:01:51.074
+thirty-one, forty-one, forty-one, fifty-eight, fifty-nine.
+
+34
+00:01:51.044 --> 00:01:55.114
+One particular input like that is called an instance of the problem.
+
+35
+00:01:55.531 --> 00:02:00.401
+Sorting is fundamental, because so many programs use it as an intermediate
+
+36
+00:02:00.251 --> 00:02:04.881
+step, so there are plenty of good sorting algorithms to choose from.
+
+37
+00:02:04.731 --> 00:02:07.521
+Which one is best depends on the job:
+
+38
+00:02:07.371 --> 00:02:10.961
+how many items there are, how sorted they already are,
+
+39
+00:02:10.811 --> 00:02:14.321
+what values they can take, the computer's architecture,
+
+40
+00:02:14.171 --> 00:02:17.161
+and where the data lives: main memory,
+
+41
+00:02:17.011 --> 00:02:18.881
+disks, or even tapes.
+
+42
+00:02:19.296 --> 00:02:23.286
+An algorithm is correct if, for every input instance,
+
+43
+00:02:23.136 --> 00:02:25.766
+it halts with the correct output.
+
+44
+00:02:25.616 --> 00:02:28.566
+Then we say it solves the problem.
+
+45
+00:02:28.416 --> 00:02:32.086
+An incorrect algorithm might never halt on some inputs,
+
+46
+00:02:31.936 --> 00:02:34.886
+or it might halt with a wrong answer.
+
+47
+00:02:34.736 --> 00:02:38.646
+Surprisingly, an incorrect algorithm can still be useful,
+
+48
+00:02:38.496 --> 00:02:41.486
+if we can control how often it's wrong.
+
+49
+00:02:41.336 --> 00:02:45.166
+Some methods for finding large prime numbers work that way.
+
+50
+00:02:45.016 --> 00:02:48.486
+Ordinarily, though, we want algorithms that are correct.
+
+51
+00:02:48.927 --> 00:02:52.037
+You can write an algorithm down in plain English,
+
+52
+00:02:51.887 --> 00:02:55.637
+as a computer program, or even as a hardware design.
+
+53
+00:02:55.487 --> 00:02:59.157
+The only requirement is that the description is precise:
+
+54
+00:02:59.007 --> 00:03:02.277
+it has to say exactly which procedure to follow.
+
+55
+00:03:02.726 --> 00:03:06.796
+Sorting is far from the only problem algorithms solve.
+
+56
+00:03:06.646 --> 00:03:11.676
+Take the human genome: about three billion chemical base pairs.
+
+57
+00:03:11.526 --> 00:03:14.956
+Working out that sequence, storing it in databases,
+
+58
+00:03:14.806 --> 00:03:19.436
+and building tools to analyse it all take sophisticated algorithms.
+
+59
+00:03:19.366 --> 00:03:23.436
+The savings are in time, for people and for machines,
+
+60
+00:03:23.286 --> 00:03:27.436
+and in money, because more information comes out of the same laboratory
+
+61
+00:03:27.286 --> 00:03:27.916
+work.
+
+62
+00:03:28.359 --> 00:03:32.669
+The internet lets people all over the world find and retrieve huge
+
+63
+00:03:32.519 --> 00:03:34.829
+amounts of information quickly.
+
+64
+00:03:34.679 --> 00:03:38.829
+Behind it, algorithms find good routes for the data to travel,
+
+65
+00:03:38.679 --> 00:03:41.229
+and search engines use them to find,
+
+66
+00:03:41.079 --> 00:03:44.909
+fast, the pages where a particular piece of information lives.
+
+67
+00:03:45.324 --> 00:03:50.314
+Electronic commerce lets people buy and sell goods and services online,
+
+68
+00:03:50.164 --> 00:03:53.714
+and it depends on keeping personal information private:
+
+69
+00:03:53.564 --> 00:03:57.314
+credit card numbers, passwords, bank statements.
+
+70
+00:03:57.164 --> 00:04:01.874
+Its core technologies, public-key cryptography and digital signatures,
+
+71
+00:04:01.724 --> 00:04:05.474
+are built on numerical algorithms and on number theory.
+
+72
+00:04:05.890 --> 00:04:11.080
+Businesses often need to spend scarce resources in the best possible way.
+
+73
+00:04:10.930 --> 00:04:15.720
+An oil company choosing where to drill to maximize its expected profit.
+
+74
+00:04:15.570 --> 00:04:20.160
+A political campaign choosing where to buy advertising to maximize its chance
+
+75
+00:04:20.010 --> 00:04:21.160
+of winning.
+
+76
+00:04:21.010 --> 00:04:25.040
+An airline assigning crews to flights as cheaply as possible,
+
+77
+00:04:24.890 --> 00:04:28.280
+with every flight covered and every crew rule met.
+
+78
+00:04:28.130 --> 00:04:31.720
+An internet provider choosing where to add capacity.
+
+79
+00:04:31.650 --> 00:04:35.720
+All of these can be solved with a technique called linear programming.
+
+80
+00:04:36.157 --> 00:04:40.467
+Some problems are easy to state and hopeless to solve by trying
+
+81
+00:04:40.317 --> 00:04:41.627
+everything.
+
+82
+00:04:41.477 --> 00:04:44.867
+You're given a road map, with the distance between each pair of
+
+83
+00:04:44.717 --> 00:04:49.307
+neighbouring intersections, and you want the shortest route from one intersection to
+
+84
+00:04:49.157 --> 00:04:50.227
+another.
+
+85
+00:04:50.077 --> 00:04:52.867
+Even if no route is allowed to cross itself,
+
+86
+00:04:52.717 --> 00:04:55.867
+the number of possible routes can be enormous.
+
+87
+00:04:55.757 --> 00:04:58.307
+So we model the map as a graph,
+
+88
+00:04:58.157 --> 00:05:01.827
+and look for the shortest path from one vertex to another.
+
+89
+00:05:01.677 --> 00:05:03.587
+And that can be done efficiently.
+
+90
+00:05:04.023 --> 00:05:08.813
+Next: two sequences of symbols, X and Y.
+
+91
+00:05:08.663 --> 00:05:13.213
+A subsequence of X is X with some of its elements removed,
+
+92
+00:05:13.063 --> 00:05:15.773
+or all of them, or none.
+
+93
+00:05:15.623 --> 00:05:20.413
+B, C, E, G is a subsequence of A through G.
+
+94
+00:05:20.263 --> 00:05:24.733
+We want a longest common subsequence: the longest one that appears in
+
+95
+00:05:24.583 --> 00:05:25.693
+both.
+
+96
+00:05:25.543 --> 00:05:28.493
+Its length measures how similar the two are:
+
+97
+00:05:28.343 --> 00:05:30.893
+two strands of DNA, say.
+
+98
+00:05:30.743 --> 00:05:35.213
+But a sequence of m symbols has two to the m subsequences,
+
+99
+00:05:35.143 --> 00:05:39.533
+so matching them all up is hopeless unless the sequences are tiny.
+
+100
+00:05:39.383 --> 00:05:44.093
+A general technique called dynamic programming does it far more efficiently.
+
+101
+00:05:44.523 --> 00:05:48.233
+A mechanical design is built from a library of parts,
+
+102
+00:05:48.083 --> 00:05:50.913
+and a part can include other parts.
+
+103
+00:05:50.763 --> 00:05:54.193
+We need to list the parts so that each one comes before
+
+104
+00:05:54.043 --> 00:05:55.953
+anything that uses it.
+
+105
+00:05:55.803 --> 00:05:59.993
+With n parts, there are n factorial possible orders,
+
+106
+00:05:59.843 --> 00:06:03.593
+and the factorial grows faster than even an exponential.
+
+107
+00:06:03.483 --> 00:06:06.993
+So we can't just generate every order and check it.
+
+108
+00:06:06.843 --> 00:06:09.793
+This is called topological sorting, and it,
+
+109
+00:06:09.643 --> 00:06:11.713
+too, can be solved efficiently.
+
+110
+00:06:12.156 --> 00:06:15.266
+One more: n points in the plane.
+
+111
+00:06:15.116 --> 00:06:20.466
+Their convex hull is the smallest convex polygon that contains them all.
+
+112
+00:06:20.316 --> 00:06:23.746
+Picture each point as a nail sticking out of a board,
+
+113
+00:06:23.596 --> 00:06:26.706
+then stretch a rubber band around all of them and let it
+
+114
+00:06:26.556 --> 00:06:27.586
+go.
+
+115
+00:06:27.436 --> 00:06:30.426
+Each nail where the band makes a turn is a corner of
+
+116
+00:06:30.276 --> 00:06:31.666
+the hull.
+
+117
+00:06:31.516 --> 00:06:34.386
+Any of the two to the n subsets of the points might
+
+118
+00:06:34.236 --> 00:06:37.186
+be the corners, and we need them in the right order,
+
+119
+00:06:37.036 --> 00:06:37.906
+too.
+
+120
+00:06:37.756 --> 00:06:39.986
+There are good methods that find it quickly.
+
+121
+00:06:40.423 --> 00:06:43.413
+These problems have two things in common.
+
+122
+00:06:43.263 --> 00:06:48.653
+First, they have many candidate solutions, and the overwhelming majority don't solve
+
+123
+00:06:48.503 --> 00:06:49.973
+the problem.
+
+124
+00:06:49.823 --> 00:06:52.440
+Finding one that does, or the best one,
+
+125
+00:06:52.290 --> 00:06:54.253
+is the real challenge.
+
+126
+00:06:54.103 --> 00:06:56.493
+Second, they're practical.
+
+127
+00:06:56.343 --> 00:07:00.053
+A trucking or rail company pays less for labour and fuel on
+
+128
+00:06:59.903 --> 00:07:01.293
+shorter routes.
+
+129
+00:07:01.143 --> 00:07:04.013
+A router on the internet needs a short path to send a
+
+130
+00:07:03.863 --> 00:07:05.373
+message quickly.
+
+131
+00:07:05.223 --> 00:07:09.453
+And someone driving from New York to Boston just wants good directions.
+
+132
+00:07:09.890 --> 00:07:13.800
+Not every problem has a set of candidates to search through.
+
+133
+00:07:13.650 --> 00:07:15.640
+Take samples of a signal.
+
+134
+00:07:15.490 --> 00:07:19.640
+The discrete Fourier transform converts them from the time domain to the
+
+135
+00:07:19.490 --> 00:07:23.560
+frequency domain: a set of numbers that tells you how strong each
+
+136
+00:07:23.410 --> 00:07:25.000
+frequency is.
+
+137
+00:07:24.850 --> 00:07:27.240
+It's at the heart of signal processing,
+
+138
+00:07:27.090 --> 00:07:31.320
+and it's used in data compression and to multiply huge polynomials and
+
+139
+00:07:31.170 --> 00:07:32.440
+integers.
+
+140
+00:07:32.290 --> 00:07:36.040
+An efficient algorithm for it, the fast Fourier transform,
+
+141
+00:07:35.890 --> 00:07:39.880
+or F-F-T, can even be laid out as a hardware circuit.
+
+142
+00:07:40.323 --> 00:07:45.513
+Algorithms work on data, and how that data is kept matters.
+
+143
+00:07:45.363 --> 00:07:48.953
+A data structure is a way to store and organize data so
+
+144
+00:07:48.803 --> 00:07:51.753
+that it's easy to get at and to change.
+
+145
+00:07:51.603 --> 00:07:55.113
+No single data structure works well for every purpose,
+
+146
+00:07:54.963 --> 00:07:58.153
+so it pays to know the strengths and limits of several.
+
+147
+00:07:58.589 --> 00:08:02.659
+You can treat known algorithms like recipes in a cookbook.
+
+148
+00:08:02.509 --> 00:08:07.219
+But someday you'll meet a problem nobody has published an algorithm for.
+
+149
+00:08:07.069 --> 00:08:11.779
+Then you need technique: ways to design an algorithm yourself,
+
+150
+00:08:11.629 --> 00:08:13.859
+show that it gives the correct answer,
+
+151
+00:08:13.709 --> 00:08:16.419
+and understand how efficient it is.
+
+152
+00:08:16.269 --> 00:08:19.299
+Some of these ideas belong to particular problems,
+
+153
+00:08:19.149 --> 00:08:23.939
+like finding medians, minimum spanning trees, or the maximum flow through a
+
+154
+00:08:23.789 --> 00:08:24.979
+network.
+
+155
+00:08:24.829 --> 00:08:28.339
+Others are general techniques: divide and conquer,
+
+156
+00:08:28.189 --> 00:08:31.299
+dynamic programming, amortized analysis.
+
+157
+00:08:31.721 --> 00:08:35.071
+Most of the time the goal is an efficient algorithm,
+
+158
+00:08:34.921 --> 00:08:38.271
+and the usual measure of efficiency is speed.
+
+159
+00:08:38.121 --> 00:08:42.031
+But for some problems, no efficient solution is known.
+
+160
+00:08:41.881 --> 00:08:45.951
+An interesting family of them is called N-P complete.
+
+161
+00:08:45.881 --> 00:08:49.071
+No one has ever found an efficient algorithm for one,
+
+162
+00:08:48.921 --> 00:08:52.511
+and no one has ever proved that one can't exist.
+
+163
+00:08:52.361 --> 00:08:55.871
+And if an efficient algorithm exists for any one of them,
+
+164
+00:08:55.721 --> 00:08:59.551
+then efficient algorithms exist for all of them.
+
+165
+00:08:59.401 --> 00:09:03.631
+Some look almost exactly like problems we can solve efficiently.
+
+166
+00:09:03.481 --> 00:09:06.831
+A small change to the problem statement can make a big change
+
+167
+00:09:06.681 --> 00:09:08.431
+to the best known algorithm.
+
+168
+00:09:08.855 --> 00:09:12.365
+These problems come up surprisingly often in practice.
+
+169
+00:09:12.215 --> 00:09:14.845
+Try to find an efficient algorithm for one,
+
+170
+00:09:14.695 --> 00:09:18.445
+and you'll probably spend a long time searching for nothing.
+
+171
+00:09:18.295 --> 00:09:22.085
+Show that it's N-P complete instead, and you can spend that time
+
+172
+00:09:21.935 --> 00:09:24.805
+on an efficient algorithm that gives a good answer,
+
+173
+00:09:24.655 --> 00:09:26.845
+if not the best possible.
+
+174
+00:09:26.775 --> 00:09:27.965
+Here's one.
+
+175
+00:09:27.815 --> 00:09:32.365
+A delivery company loads each truck at a central depot every morning.
+
+176
+00:09:32.215 --> 00:09:35.565
+The truck visits several addresses, and must be back at the depot
+
+177
+00:09:35.415 --> 00:09:36.845
+by evening.
+
+178
+00:09:36.695 --> 00:09:40.045
+To cut costs, the company wants the order of stops with the
+
+179
+00:09:39.895 --> 00:09:42.045
+lowest total distance.
+
+180
+00:09:41.895 --> 00:09:46.205
+That's the travelling salesman problem, and it's N-P complete.
+
+181
+00:09:46.055 --> 00:09:50.445
+But under certain assumptions, there are efficient algorithms whose routes are not
+
+182
+00:09:50.295 --> 00:09:52.365
+much longer than the shortest.
+
+183
+00:09:52.215 --> 00:09:54.925
+They're called approximation algorithms.
+
+184
+00:09:55.355 --> 00:10:00.225
+How are the shortest path problem and the travelling salesman problem alike,
+
+185
+00:10:00.075 --> 00:10:02.225
+and how are they different?
+
+186
+00:10:02.075 --> 00:10:03.665
+Your turn.
+
+187
+00:10:06.823 --> 00:10:11.213
+Alike: both look for the least total distance through a network of
+
+188
+00:10:11.063 --> 00:10:15.373
+roads, and both have an enormous number of candidate routes.
+
+189
+00:10:15.223 --> 00:10:19.773
+Different: a shortest path just gets from one point to another,
+
+190
+00:10:19.623 --> 00:10:23.613
+while the salesman has to visit every stop and come home again.
+
+191
+00:10:23.463 --> 00:10:25.453
+And that difference matters.
+
+192
+00:10:25.303 --> 00:10:28.306
+Shortest paths have efficient algorithms.
+
+193
+00:10:28.156 --> 00:10:31.133
+For the travelling salesman, none is known.
+
+194
+00:10:31.555 --> 00:10:36.025
+For many years, processor clock speeds rose at a steady rate.
+
+195
+00:10:35.875 --> 00:10:39.065
+But power density grows faster than clock speed,
+
+196
+00:10:38.915 --> 00:10:42.905
+so beyond a certain speed, a chip risks melting.
+
+197
+00:10:42.755 --> 00:10:45.825
+So chips now carry several processing cores:
+
+198
+00:10:45.675 --> 00:10:49.145
+in effect, several computers on a single chip,
+
+199
+00:10:48.995 --> 00:10:51.465
+a kind of parallel computer.
+
+200
+00:10:51.315 --> 00:10:53.012
+To get the best out of them,
+
+201
+00:10:52.862 --> 00:10:56.585
+algorithms have to be designed with parallelism in mind.
+
+202
+00:10:56.435 --> 00:11:00.185
+One model of multithreaded algorithms has even been the basis of a
+
+203
+00:11:00.035 --> 00:11:02.025
+championship chess program.
+
+204
+00:11:02.455 --> 00:11:07.405
+Suppose computers were infinitely fast, and memory was free.
+
+205
+00:11:07.255 --> 00:11:10.845
+Would there be any reason left to study algorithms?
+
+206
+00:11:10.855 --> 00:11:11.965
+Yes.
+
+207
+00:11:11.815 --> 00:11:14.605
+You'd still want to show that your method finishes,
+
+208
+00:11:14.455 --> 00:11:16.845
+and that it gives the correct answer.
+
+209
+00:11:16.695 --> 00:11:19.085
+But any correct method would do.
+
+210
+00:11:18.935 --> 00:11:21.965
+You'd probably pick whichever was easiest to implement,
+
+211
+00:11:21.815 --> 00:11:24.525
+as long as it was well designed and documented.
+
+212
+00:11:24.955 --> 00:11:29.505
+Of course, computers are fast, but not infinitely fast,
+
+213
+00:11:29.355 --> 00:11:32.425
+and memory is cheap, but not free.
+
+214
+00:11:32.275 --> 00:11:36.985
+Computing time is a bounded resource, and so is space in memory.
+
+215
+00:11:36.835 --> 00:11:40.345
+Algorithms that are efficient in time, or in space,
+
+216
+00:11:40.195 --> 00:11:42.065
+help you spend them wisely.
+
+217
+00:11:42.487 --> 00:11:47.277
+Different algorithms for the same problem often differ in efficiency far more
+
+218
+00:11:47.127 --> 00:11:50.557
+than differences in hardware and software ever do.
+
+219
+00:11:50.407 --> 00:11:55.357
+Insertion sort takes time roughly c one times n squared to sort
+
+220
+00:11:55.207 --> 00:11:59.197
+n items, where c one is a constant that doesn't depend on
+
+221
+00:11:59.047 --> 00:12:00.237
+n.
+
+222
+00:12:00.087 --> 00:12:04.157
+Merge sort takes roughly c two times n log n.
+
+223
+00:12:04.007 --> 00:12:06.957
+Here, log means log base two.
+
+224
+00:12:06.807 --> 00:12:10.317
+And insertion sort usually has the smaller constant.
+
+225
+00:12:10.167 --> 00:12:13.437
+Write them as c one times n times n,
+
+226
+00:12:13.287 --> 00:12:16.717
+and c two times n times log n.
+
+227
+00:12:16.567 --> 00:12:20.037
+Then the real difference is a factor of n against a factor
+
+228
+00:12:19.887 --> 00:12:21.277
+of log n.
+
+229
+00:12:21.127 --> 00:12:24.637
+When n is a thousand, log n is about ten.
+
+230
+00:12:24.487 --> 00:12:28.077
+When n is a million, log n is only about twenty.
+
+231
+00:12:28.520 --> 00:12:32.830
+For small inputs, insertion sort usually runs faster.
+
+232
+00:12:32.680 --> 00:12:36.910
+But once n is big enough, merge sort's log n beats insertion
+
+233
+00:12:36.760 --> 00:12:40.190
+sort's n by more than enough to make up for its bigger
+
+234
+00:12:40.040 --> 00:12:41.190
+constant.
+
+235
+00:12:41.040 --> 00:12:43.550
+Make c one as small as you like.
+
+236
+00:12:43.400 --> 00:12:47.550
+The crossover moves further out, but there's always a point beyond which
+
+237
+00:12:47.400 --> 00:12:48.990
+merge sort wins.
+
+238
+00:12:49.420 --> 00:12:51.490
+Now back to the race.
+
+239
+00:12:51.340 --> 00:12:54.450
+Each computer sorts ten million numbers.
+
+240
+00:12:54.300 --> 00:12:57.890
+As eight-byte integers, that's about eighty megabytes,
+
+241
+00:12:57.740 --> 00:13:00.930
+which fits easily in an ordinary laptop's memory.
+
+242
+00:13:00.780 --> 00:13:05.010
+Imagine computer A does ten billion instructions a second,
+
+243
+00:13:04.860 --> 00:13:09.490
+and its hand-tuned insertion sort needs two n squared instructions.
+
+244
+00:13:09.500 --> 00:13:12.570
+Computer B does just ten million a second,
+
+245
+00:13:12.420 --> 00:13:15.730
+and its merge sort needs fifty n log n.
+
+246
+00:13:15.580 --> 00:13:18.850
+So A takes two times ten million squared,
+
+247
+00:13:18.700 --> 00:13:22.610
+divided by ten billion: twenty thousand seconds.
+
+248
+00:13:22.460 --> 00:13:25.250
+That's more than five and a half hours.
+
+249
+00:13:25.100 --> 00:13:29.090
+B takes fifty times ten million times log of ten million,
+
+250
+00:13:28.940 --> 00:13:33.490
+divided by ten million: about eleven hundred and sixty-three seconds.
+
+251
+00:13:33.340 --> 00:13:35.330
+That's under twenty minutes.
+
+252
+00:13:35.180 --> 00:13:39.490
+The slower computer wins, by a factor of more than seventeen.
+
+253
+00:13:39.920 --> 00:13:42.470
+Now make it a hundred million numbers,
+
+254
+00:13:42.320 --> 00:13:44.390
+and the gap gets wider.
+
+255
+00:13:44.240 --> 00:13:48.950
+Insertion sort on computer A takes more than twenty-three days.
+
+256
+00:13:48.800 --> 00:13:53.070
+Merge sort on computer B takes less than four hours.
+
+257
+00:13:52.920 --> 00:13:56.470
+The bigger the problem, the bigger merge sort's advantage.
+
+258
+00:13:56.920 --> 00:14:01.790
+On the same machine, insertion sort takes eight n squared steps,
+
+259
+00:14:01.640 --> 00:14:05.310
+and merge sort takes sixty-four n log n.
+
+260
+00:14:05.160 --> 00:14:08.990
+For which values of n does insertion sort win?
+
+261
+00:14:08.840 --> 00:14:10.430
+Your turn.
+
+262
+00:14:13.586 --> 00:14:16.696
+Divide both sides by eight n.
+
+263
+00:14:16.546 --> 00:14:20.696
+Insertion sort wins as long as n is less than eight log
+
+264
+00:14:20.546 --> 00:14:21.576
+n.
+
+265
+00:14:21.426 --> 00:14:25.816
+At forty-three, eight log n is about forty-three point four:
+
+266
+00:14:25.666 --> 00:14:27.176
+still a win.
+
+267
+00:14:27.026 --> 00:14:30.669
+At forty-four, it's about forty-three point seven:
+
+268
+00:14:30.519 --> 00:14:31.816
+a loss.
+
+269
+00:14:31.666 --> 00:14:36.616
+So insertion sort wins for every n from two up to forty-three.
+
+270
+00:14:37.052 --> 00:14:38.402
+One more.
+
+271
+00:14:38.252 --> 00:14:43.042
+On the same machine, one algorithm takes a hundred n squared steps,
+
+272
+00:14:42.892 --> 00:14:45.602
+and another takes two to the n.
+
+273
+00:14:45.452 --> 00:14:49.202
+What's the smallest n for which the hundred n squared one is
+
+274
+00:14:49.052 --> 00:14:50.402
+faster?
+
+275
+00:14:50.252 --> 00:14:51.842
+Your turn.
+
+276
+00:14:54.998 --> 00:14:59.948
+At fourteen, a hundred n squared is nineteen thousand six hundred,
+
+277
+00:14:59.798 --> 00:15:04.428
+and two to the n is sixteen thousand three hundred and eighty-four.
+
+278
+00:15:04.278 --> 00:15:05.975
+Still slower.
+
+279
+00:15:05.825 --> 00:15:11.148
+At fifteen, it's twenty-two thousand five hundred against thirty-two thousand seven hundred
+
+280
+00:15:10.998 --> 00:15:12.348
+and sixty-eight.
+
+281
+00:15:12.198 --> 00:15:15.508
+Faster, and it stays faster from then on.
+
+282
+00:15:15.358 --> 00:15:17.388
+The answer is fifteen.
+
+283
+00:15:17.818 --> 00:15:20.128
+Now turn the question round.
+
+284
+00:15:19.978 --> 00:15:23.888
+If each step takes a microsecond, how big a problem can you
+
+285
+00:15:23.738 --> 00:15:25.728
+solve in a given time?
+
+286
+00:15:25.578 --> 00:15:30.608
+In one second, an n squared algorithm can handle a thousand items.
+
+287
+00:15:30.458 --> 00:15:32.448
+n cubed, a hundred.
+
+288
+00:15:32.298 --> 00:15:34.528
+Two to the n, nineteen.
+
+289
+00:15:34.378 --> 00:15:36.928
+n factorial, nine.
+
+290
+00:15:36.778 --> 00:15:39.408
+Now give each of them a whole century:
+
+291
+00:15:39.258 --> 00:15:42.208
+over three billion times as long.
+
+292
+00:15:42.058 --> 00:15:45.328
+n squared now reaches about fifty-six million,
+
+293
+00:15:45.178 --> 00:15:48.928
+and n cubed about a hundred and forty-seven thousand.
+
+294
+00:15:48.778 --> 00:15:51.728
+But two to the n only reaches fifty-one,
+
+295
+00:15:51.578 --> 00:15:54.208
+and n factorial seventeen.
+
+296
+00:15:54.058 --> 00:15:58.928
+For exponential running times, a century of waiting buys almost nothing.
+
+297
+00:15:59.352 --> 00:16:03.982
+So algorithms are a technology, just like computer hardware.
+
+298
+00:16:03.832 --> 00:16:07.902
+How well a whole system performs depends as much on choosing efficient
+
+299
+00:16:07.752 --> 00:16:11.102
+algorithms as on choosing fast hardware.
+
+300
+00:16:10.952 --> 00:16:15.022
+And algorithms are advancing just as fast as the rest of computing.
+
+301
+00:16:15.450 --> 00:16:20.840
+With fast processors, easy graphical interfaces, object-oriented systems,
+
+302
+00:16:20.690 --> 00:16:25.920
+web technologies, and fast networks, do algorithms still matter?
+
+303
+00:16:25.770 --> 00:16:26.800
+Yes.
+
+304
+00:16:26.650 --> 00:16:30.440
+A web service that plans journeys needs all of those things,
+
+305
+00:16:30.290 --> 00:16:33.720
+and it also needs algorithms: to find routes,
+
+306
+00:16:33.570 --> 00:16:37.920
+to draw maps, and to pin down where an address actually is.
+
+307
+00:16:37.770 --> 00:16:41.520
+And even an application with no algorithms of its own rests on
+
+308
+00:16:41.370 --> 00:16:42.160
+them.
+
+309
+00:16:42.010 --> 00:16:45.480
+The hardware it runs on was designed with algorithms.
+
+310
+00:16:45.330 --> 00:16:47.960
+Its graphical interface relies on them.
+
+311
+00:16:47.810 --> 00:16:50.440
+Its network routes its data with them.
+
+312
+00:16:50.290 --> 00:16:52.560
+And unless it was written in machine code,
+
+313
+00:16:52.410 --> 00:16:54.920
+it went through a compiler, an interpreter,
+
+314
+00:16:54.770 --> 00:16:58.480
+or an assembler, and those are full of algorithms.
+
+315
+00:16:58.917 --> 00:17:02.987
+And as computers keep growing, we use them on larger problems than
+
+316
+00:17:02.837 --> 00:17:08.507
+ever before, which is exactly where the differences between algorithms show most.
+
+317
+00:17:08.357 --> 00:17:12.107
+A solid grounding in algorithms is one of the things that separates
+
+318
+00:17:11.957 --> 00:17:15.147
+truly skilled programmers from novices.
+
+319
+00:17:14.997 --> 00:17:18.547
+With modern tools, you can get some things done without knowing much
+
+320
+00:17:18.397 --> 00:17:19.947
+about algorithms.
+
+321
+00:17:19.837 --> 00:17:22.947
+With a good background in them, you can do much,
+
+322
+00:17:22.797 --> 00:17:23.787
+much more.
+
+323
+00:17:24.217 --> 00:17:28.207
+An algorithm is a precise procedure that turns an input into an
+
+324
+00:17:28.057 --> 00:17:28.714
+output.
+
+325
+00:17:28.564 --> 00:17:33.567
+It's correct if it halts with the right answer on every instance.
+
+326
+00:17:33.417 --> 00:17:37.527
+The interesting problems have many candidates and few answers,
+
+327
+00:17:37.377 --> 00:17:40.767
+and for some, nobody knows an efficient solution.
+
+328
+00:17:40.617 --> 00:17:44.247
+And how a method's running time grows can matter more than a
+
+329
+00:17:44.097 --> 00:17:46.607
+machine a thousand times faster.
+
+330
+00:17:46.457 --> 00:17:48.527
+The slower computer won.

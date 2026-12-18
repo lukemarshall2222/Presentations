@@ -1,0 +1,2 @@
+# F04 · Merge sort in three steps
+Merge sort follows that pattern exactly. {s1} Divide: split the n keys into two halves of n over two. {s2} Conquer: sort each half, recursively, with merge sort. {s3} Combine: merge the two sorted halves into one sorted answer. {s4} The recursion bottoms out at a single key, which is already sorted, so there's nothing to do.

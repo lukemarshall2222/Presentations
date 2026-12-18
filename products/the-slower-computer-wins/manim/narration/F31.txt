@@ -1,0 +1,2 @@
+# F31 · Your turn: when does insertion sort win?
+On the same machine, insertion sort takes eight n squared steps, and merge sort takes sixty-four n log n. For which values of n does insertion sort win? {s1} Your turn. <gap 4> {s2} Divide both sides by eight n. Insertion sort wins as long as n is less than eight log n. {s3} At forty-three, eight log n is about forty-three point four: still a win. At forty-four, it's about forty-three point seven: a loss. {s4} So insertion sort wins for every n from two up to forty-three.

@@ -1,0 +1,2 @@
+# F03 · Incremental, or divide and conquer
+Insertion sort is incremental: with A of one through j minus one sorted, it inserts one more key. {s1} Here's another design. Many algorithms are recursive: they call themselves on smaller pieces of the problem. {s2} Divide the problem into smaller instances of the same problem. {s3} Conquer them recursively, or directly, if they're small enough. {s4} Then combine their answers into an answer for the whole. That's divide and conquer.

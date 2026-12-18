@@ -1,0 +1,2 @@
+# F06 · Sentinels
+In code, merge takes an array and three positions, p, q and r, where A of p through q and A of q plus one through r are each sorted. {s1} It copies the two runs into new arrays, L and R, each with one extra slot. {s2} In that slot goes a sentinel: a card marked infinity. {s3} Now the code never asks whether a pile is empty. Infinity can't be the smaller card until both sentinels show, and by then every real card is placed. {s4} So the loop just runs r minus p plus one steps.

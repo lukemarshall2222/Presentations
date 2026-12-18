@@ -1,0 +1,2 @@
+# F21 · Cut the deck
+So: insertion sort builds its answer one card at a time, and a loop invariant, sorted so far, proves it right. But in the worst case, its work grows like n squared. {s1} Merge sort cuts the deck instead. It divides, conquers and combines, and its merge places one card per step. {s2} Its recursion tree has log n plus one levels, each costing c n, so it runs in theta of n log n. {s3} Prove it correct. Count its steps. Compare how they grow. Cut the deck, and a square of work becomes a strip.

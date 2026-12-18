@@ -1,0 +1,1041 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.150
+Insertion sort works the way most people sort a hand of cards:
+
+2
+00:00:04.000 --> 00:00:06.070
+one card at a time.
+
+3
+00:00:05.920 --> 00:00:08.470
+With the keys in an array, A,
+
+4
+00:00:08.320 --> 00:00:11.750
+it takes each key A of j in turn,
+
+5
+00:00:11.600 --> 00:00:14.950
+slides the bigger keys on its left one place right,
+
+6
+00:00:14.800 --> 00:00:17.110
+and drops the key into the gap.
+
+7
+00:00:16.960 --> 00:00:20.870
+At the start of every pass, A of one through j minus
+
+8
+00:00:20.720 --> 00:00:23.270
+one holds the keys that started there,
+
+9
+00:00:23.120 --> 00:00:24.950
+sorted so far.
+
+10
+00:00:24.800 --> 00:00:26.950
+That's a loop invariant.
+
+11
+00:00:26.800 --> 00:00:30.430
+It's true before the first pass: initialization.
+
+12
+00:00:30.400 --> 00:00:33.350
+Each pass keeps it true: maintenance.
+
+13
+00:00:33.200 --> 00:00:36.630
+And when the loop ends, the whole array is sorted:
+
+14
+00:00:36.480 --> 00:00:37.830
+termination.
+
+15
+00:00:37.680 --> 00:00:39.750
+So the sort is correct.
+
+16
+00:00:40.200 --> 00:00:42.110
+How long does it take?
+
+17
+00:00:41.960 --> 00:00:44.990
+The worst case is keys in reverse order.
+
+18
+00:00:44.840 --> 00:00:49.230
+Then every pair is an inversion: the bigger key comes first.
+
+19
+00:00:49.080 --> 00:00:53.150
+Each move insertion sort makes fixes exactly one.
+
+20
+00:00:53.000 --> 00:00:57.070
+Six keys make fifteen pairs, so fifteen moves;
+
+21
+00:00:56.920 --> 00:00:59.910
+n keys make n times n minus one,
+
+22
+00:00:59.760 --> 00:01:00.910
+over two.
+
+23
+00:01:00.760 --> 00:01:04.590
+That grows like n squared: theta of n squared.
+
+24
+00:01:04.440 --> 00:01:08.110
+Double the keys, and the work goes up about four times.
+
+25
+00:01:07.960 --> 00:01:09.710
+Is there a faster way?
+
+26
+00:01:09.560 --> 00:01:13.070
+There is, and it starts by cutting the deck in two.
+
+27
+00:01:13.499 --> 00:01:18.449
+Insertion sort is incremental: with A of one through j minus one
+
+28
+00:01:18.299 --> 00:01:21.729
+sorted, it inserts one more key.
+
+29
+00:01:21.659 --> 00:01:23.729
+Here's another design.
+
+30
+00:01:23.579 --> 00:01:28.569
+Many algorithms are recursive: they call themselves on smaller pieces of the
+
+31
+00:01:28.419 --> 00:01:29.249
+problem.
+
+32
+00:01:29.099 --> 00:01:32.849
+Divide the problem into smaller instances of the same problem.
+
+33
+00:01:32.699 --> 00:01:36.769
+Conquer them recursively, or directly, if they're small enough.
+
+34
+00:01:36.619 --> 00:01:40.129
+Then combine their answers into an answer for the whole.
+
+35
+00:01:39.979 --> 00:01:41.569
+That's divide and conquer.
+
+36
+00:01:41.997 --> 00:01:45.187
+Merge sort follows that pattern exactly.
+
+37
+00:01:45.197 --> 00:01:50.547
+Divide: split the n keys into two halves of n over two.
+
+38
+00:01:50.397 --> 00:01:55.027
+Conquer: sort each half, recursively, with merge sort.
+
+39
+00:01:54.877 --> 00:01:59.907
+Combine: merge the two sorted halves into one sorted answer.
+
+40
+00:01:59.757 --> 00:02:02.547
+The recursion bottoms out at a single key,
+
+41
+00:02:02.397 --> 00:02:05.267
+which is already sorted, so there's nothing to do.
+
+42
+00:02:05.697 --> 00:02:08.327
+The real work is the merge.
+
+43
+00:02:08.257 --> 00:02:11.247
+Picture two piles of cards, face up,
+
+44
+00:02:11.097 --> 00:02:13.847
+each sorted with its smallest on top.
+
+45
+00:02:13.697 --> 00:02:16.847
+Compare the two top cards, take the smaller,
+
+46
+00:02:16.697 --> 00:02:19.607
+and put it face down on an output pile.
+
+47
+00:02:19.457 --> 00:02:22.567
+Repeat: four, then five.
+
+48
+00:02:22.417 --> 00:02:25.447
+When one pile runs out, put the rest of the other on
+
+49
+00:02:25.297 --> 00:02:26.727
+the output.
+
+50
+00:02:26.577 --> 00:02:31.127
+Each step compares just two cards, so it takes constant time,
+
+51
+00:02:30.977 --> 00:02:33.687
+and there are at most n steps:
+
+52
+00:02:33.537 --> 00:02:36.087
+merging is theta of n.
+
+53
+00:02:35.937 --> 00:02:39.767
+Machines that merged two decks of punched cards in one pass were
+
+54
+00:02:39.617 --> 00:02:42.007
+built as early as nineteen thirty-eight.
+
+55
+00:02:42.430 --> 00:02:46.420
+In code, merge takes an array and three positions,
+
+56
+00:02:46.270 --> 00:02:50.460
+p, q and r, where A of p through q and A
+
+57
+00:02:50.310 --> 00:02:53.700
+of q plus one through r are each sorted.
+
+58
+00:02:53.550 --> 00:02:56.100
+It copies the two runs into new arrays,
+
+59
+00:02:55.950 --> 00:02:59.300
+L and R, each with one extra slot.
+
+60
+00:02:59.150 --> 00:03:03.540
+In that slot goes a sentinel: a card marked infinity.
+
+61
+00:03:03.470 --> 00:03:06.980
+Now the code never asks whether a pile is empty.
+
+62
+00:03:06.830 --> 00:03:10.580
+Infinity can't be the smaller card until both sentinels show,
+
+63
+00:03:10.430 --> 00:03:13.540
+and by then every real card is placed.
+
+64
+00:03:13.390 --> 00:03:16.980
+So the loop just runs r minus p plus one steps.
+
+65
+00:03:17.396 --> 00:03:20.626
+Here's merge on positions nine to sixteen,
+
+66
+00:03:20.476 --> 00:03:24.146
+holding two, four, five, seven, and one,
+
+67
+00:03:23.996 --> 00:03:26.106
+two, three, six.
+
+68
+00:03:25.956 --> 00:03:30.186
+L gets two, four, five, seven and infinity.
+
+69
+00:03:30.036 --> 00:03:34.266
+R gets one, two, three, six and infinity.
+
+70
+00:03:34.196 --> 00:03:37.626
+One is smaller than two, so one goes down,
+
+71
+00:03:37.476 --> 00:03:38.746
+from R.
+
+72
+00:03:38.596 --> 00:03:42.746
+Two against two: on a tie, L's card goes first.
+
+73
+00:03:42.596 --> 00:03:44.346
+Then R's two.
+
+74
+00:03:44.196 --> 00:03:46.026
+Three comes from R.
+
+75
+00:03:45.876 --> 00:03:48.826
+Then four, then five, from L.
+
+76
+00:03:48.676 --> 00:03:52.106
+Six from R, and now R shows infinity.
+
+77
+00:03:51.956 --> 00:03:53.946
+And seven, from L.
+
+78
+00:03:53.796 --> 00:03:57.146
+Eight steps for eight cards, and all that's left are the two
+
+79
+00:03:56.996 --> 00:03:58.026
+sentinels.
+
+80
+00:03:58.459 --> 00:04:02.209
+The same three-part argument proves merge correct.
+
+81
+00:04:02.059 --> 00:04:05.249
+The invariant: at the start of each step,
+
+82
+00:04:05.099 --> 00:04:08.769
+A of p through k minus one holds the k minus p
+
+83
+00:04:08.619 --> 00:04:13.089
+smallest cards, in order, and L of i and R of j
+
+84
+00:04:12.939 --> 00:04:15.729
+are the smallest cards not yet placed.
+
+85
+00:04:15.579 --> 00:04:20.609
+Initialization: k equals p, so that part is empty.
+
+86
+00:04:20.859 --> 00:04:24.449
+Maintenance: the smaller of L of i and R of j is
+
+87
+00:04:24.299 --> 00:04:28.609
+the smallest card left, so placing it keeps the invariant.
+
+88
+00:04:28.459 --> 00:04:33.649
+Termination: k is r plus one, so all r minus p plus
+
+89
+00:04:33.499 --> 00:04:35.969
+one smallest cards are in place.
+
+90
+00:04:35.819 --> 00:04:38.049
+Only the two sentinels are left.
+
+91
+00:04:37.899 --> 00:04:41.089
+And each of the n steps takes constant time,
+
+92
+00:04:40.939 --> 00:04:44.529
+after a linear copy, so merge runs in theta of n.
+
+93
+00:04:44.959 --> 00:04:47.429
+Now merge sort itself.
+
+94
+00:04:47.279 --> 00:04:51.509
+Merge sort of A, p and r sorts A of p through
+
+95
+00:04:51.359 --> 00:04:52.389
+r.
+
+96
+00:04:52.239 --> 00:04:55.989
+If p isn't less than r, there's at most one key:
+
+97
+00:04:55.839 --> 00:04:57.189
+nothing to do.
+
+98
+00:04:57.039 --> 00:05:01.669
+Otherwise, find the middle: q is p plus r over two,
+
+99
+00:05:01.519 --> 00:05:03.029
+rounded down.
+
+100
+00:05:02.879 --> 00:05:05.669
+Sort the left part, from p to q,
+
+101
+00:05:05.519 --> 00:05:08.869
+sort the right part, from q plus one to r,
+
+102
+00:05:08.719 --> 00:05:10.229
+then merge them.
+
+103
+00:05:10.079 --> 00:05:13.349
+With an odd count, the halves differ by one:
+
+104
+00:05:13.199 --> 00:05:15.789
+from one to five, q is three,
+
+105
+00:05:15.639 --> 00:05:18.309
+with three keys on the left and two on the right.
+
+106
+00:05:18.726 --> 00:05:21.836
+Here's the whole run, seen from the bottom up,
+
+107
+00:05:21.686 --> 00:05:26.116
+on five, two, four, seven, one, three,
+
+108
+00:05:25.966 --> 00:05:27.676
+two, six.
+
+109
+00:05:27.526 --> 00:05:32.156
+First, single keys merge in pairs into sorted runs of two:
+
+110
+00:05:32.006 --> 00:05:36.076
+two five, four seven, one three, two six.
+
+111
+00:05:35.926 --> 00:05:39.236
+Then runs of two merge into runs of four:
+
+112
+00:05:39.086 --> 00:05:42.716
+two four five seven, and one two three six.
+
+113
+00:05:42.566 --> 00:05:45.356
+And the last merge, the one we just watched,
+
+114
+00:05:45.206 --> 00:05:48.716
+makes one, two, two, three, four, five,
+
+115
+00:05:48.566 --> 00:05:49.996
+six, seven.
+
+116
+00:05:49.846 --> 00:05:52.476
+The runs double in length at each level,
+
+117
+00:05:52.326 --> 00:05:54.636
+until one run holds everything.
+
+118
+00:05:55.054 --> 00:05:56.044
+Try one.
+
+119
+00:05:55.894 --> 00:06:01.164
+Merge sort gets three, forty-one, fifty-two, twenty-six,
+
+120
+00:06:01.014 --> 00:06:05.164
+thirty-eight, fifty-seven, nine, forty-nine.
+
+121
+00:06:05.214 --> 00:06:09.604
+Just before the last merge, what are the two sorted halves?
+
+122
+00:06:09.454 --> 00:06:11.124
+Your turn.
+
+123
+00:06:14.202 --> 00:06:17.712
+The runs of two are three and forty-one,
+
+124
+00:06:17.562 --> 00:06:23.912
+twenty-six and fifty-two, thirty-eight and fifty-seven, and nine and forty-nine.
+
+125
+00:06:23.962 --> 00:06:28.165
+So the halves are three, twenty-six, forty-one,
+
+126
+00:06:28.015 --> 00:06:33.045
+fifty-two, and nine, thirty-eight, forty-nine, fifty-seven.
+
+127
+00:06:33.135 --> 00:06:37.232
+The last merge gives three, nine, twenty-six,
+
+128
+00:06:37.082 --> 00:06:41.712
+thirty-eight, forty-one, forty-nine, fifty-two, fifty-seven.
+
+129
+00:06:42.150 --> 00:06:46.260
+When an algorithm calls itself, we describe its running time with a
+
+130
+00:06:46.110 --> 00:06:50.460
+recurrence: the time on size n, in terms of the time on
+
+131
+00:06:50.310 --> 00:06:52.060
+smaller sizes.
+
+132
+00:06:51.910 --> 00:06:56.620
+For divide and conquer: a small enough problem takes constant time.
+
+133
+00:06:56.470 --> 00:07:00.940
+Otherwise, splitting into a pieces of size n over b costs a
+
+134
+00:07:00.790 --> 00:07:04.660
+times T of n over b, plus D of n to divide,
+
+135
+00:07:04.510 --> 00:07:06.940
+plus C of n to combine.
+
+136
+00:07:06.790 --> 00:07:09.900
+For merge sort, with n a power of two,
+
+137
+00:07:09.750 --> 00:07:13.180
+dividing just finds the middle: constant time.
+
+138
+00:07:13.030 --> 00:07:17.420
+Conquering solves two halves: two T of n over two.
+
+139
+00:07:17.270 --> 00:07:20.460
+Combining is the merge: theta of n.
+
+140
+00:07:20.310 --> 00:07:23.500
+So T of n is two T of n over two,
+
+141
+00:07:23.350 --> 00:07:24.620
+plus theta of n.
+
+142
+00:07:25.050 --> 00:07:27.520
+Call that constant c.
+
+143
+00:07:27.370 --> 00:07:31.360
+Then T of n is two T of n over two,
+
+144
+00:07:31.210 --> 00:07:33.040
+plus c n.
+
+145
+00:07:32.890 --> 00:07:34.560
+Draw it as a tree.
+
+146
+00:07:34.410 --> 00:07:37.800
+The root costs c n, and has two children:
+
+147
+00:07:37.650 --> 00:07:40.320
+the problems of size n over two.
+
+148
+00:07:40.170 --> 00:07:44.120
+Expand each child: it costs c n over two,
+
+149
+00:07:43.970 --> 00:07:46.880
+with two children of size n over four.
+
+150
+00:07:46.730 --> 00:07:49.720
+Keep going until the problems have size one,
+
+151
+00:07:49.570 --> 00:07:51.360
+each costing c.
+
+152
+00:07:51.210 --> 00:07:53.520
+Now add across each level.
+
+153
+00:07:53.370 --> 00:07:55.360
+The top is c n.
+
+154
+00:07:55.210 --> 00:07:58.320
+The next is two times c n over two:
+
+155
+00:07:58.170 --> 00:07:59.600
+c n again.
+
+156
+00:07:59.450 --> 00:08:02.160
+Then four times c n over four:
+
+157
+00:08:02.010 --> 00:08:03.280
+c n.
+
+158
+00:08:03.130 --> 00:08:06.800
+Every level costs c n, all the way down to the n
+
+159
+00:08:06.650 --> 00:08:07.520
+leaves.
+
+160
+00:08:07.949 --> 00:08:09.699
+How many levels?
+
+161
+00:08:09.549 --> 00:08:11.859
+One leaf makes one level.
+
+162
+00:08:11.709 --> 00:08:15.939
+Each time n doubles, the tree gets one more level on top.
+
+163
+00:08:15.789 --> 00:08:19.459
+So n leaves make log n plus one levels:
+
+164
+00:08:19.309 --> 00:08:21.659
+eight leaves, four levels.
+
+165
+00:08:21.509 --> 00:08:25.779
+Every level costs c n, so the total is c n times
+
+166
+00:08:25.629 --> 00:08:28.699
+log n plus one: c n log n,
+
+167
+00:08:28.549 --> 00:08:29.939
+plus c n.
+
+168
+00:08:29.789 --> 00:08:32.419
+Drop the lower-order term and the constant:
+
+169
+00:08:32.269 --> 00:08:35.779
+merge sort runs in theta of n log n.
+
+170
+00:08:35.629 --> 00:08:38.739
+Start instead from T of two equals two,
+
+171
+00:08:38.589 --> 00:08:42.019
+with T of n equals two T of n over two plus
+
+172
+00:08:41.869 --> 00:08:45.619
+n, and the totals are exactly n log n:
+
+173
+00:08:45.469 --> 00:08:48.819
+two, eight, twenty-four, sixty-four.
+
+174
+00:08:49.249 --> 00:08:52.599
+Insertion sort can be written recursively too:
+
+175
+00:08:52.449 --> 00:08:55.119
+sort the first n minus one keys,
+
+176
+00:08:54.969 --> 00:08:56.839
+then insert the last.
+
+177
+00:08:56.689 --> 00:09:00.079
+That's T of n equals T of n minus one,
+
+178
+00:08:59.929 --> 00:09:01.559
+plus theta of n.
+
+179
+00:09:01.409 --> 00:09:04.679
+Its tree is a single chain, n levels deep,
+
+180
+00:09:04.529 --> 00:09:08.199
+costing n, then n minus one, and so on:
+
+181
+00:09:08.049 --> 00:09:10.839
+about n squared over two.
+
+182
+00:09:10.689 --> 00:09:13.559
+Merge sort's tree is wide and short:
+
+183
+00:09:13.409 --> 00:09:16.119
+log n plus one levels of n each.
+
+184
+00:09:15.969 --> 00:09:20.359
+At a thousand and twenty-four keys, that's eleven levels against a thousand
+
+185
+00:09:20.209 --> 00:09:21.799
+and twenty-four.
+
+186
+00:09:21.649 --> 00:09:24.519
+Since log n grows more slowly than n,
+
+187
+00:09:24.369 --> 00:09:26.679
+merge sort wins on large inputs.
+
+188
+00:09:27.116 --> 00:09:29.826
+The same tools work on other sorts.
+
+189
+00:09:29.676 --> 00:09:33.866
+Selection sort finds the smallest key and swaps it to the front,
+
+190
+00:09:33.716 --> 00:09:36.146
+then the next smallest, and so on.
+
+191
+00:09:35.996 --> 00:09:39.906
+Bubble sort swaps out-of-order neighbours, sweeping from the right,
+
+192
+00:09:39.756 --> 00:09:42.546
+so the smallest key bubbles to the front.
+
+193
+00:09:42.396 --> 00:09:47.106
+Both keep one invariant: the first i minus one places hold the
+
+194
+00:09:46.956 --> 00:09:50.226
+i minus one smallest keys, in order.
+
+195
+00:09:50.076 --> 00:09:54.226
+But both make n times n minus one over two comparisons on
+
+196
+00:09:54.076 --> 00:09:59.506
+every input, even a sorted one: theta of n squared every time.
+
+197
+00:09:59.356 --> 00:10:02.746
+And proving a sort correct takes more than showing the output is
+
+198
+00:10:02.596 --> 00:10:03.586
+in order.
+
+199
+00:10:03.436 --> 00:10:06.306
+It must also be a reordering of the input.
+
+200
+00:10:06.748 --> 00:10:09.298
+Searching tells the same story.
+
+201
+00:10:09.148 --> 00:10:12.418
+Linear search scans from the start for a value.
+
+202
+00:10:12.268 --> 00:10:16.898
+Its invariant: none of the keys checked so far is the value.
+
+203
+00:10:16.748 --> 00:10:19.938
+In the worst case it checks all n keys,
+
+204
+00:10:19.788 --> 00:10:22.498
+and n plus one over two on average,
+
+205
+00:10:22.348 --> 00:10:26.018
+if the value is there: theta of n either way.
+
+206
+00:10:25.868 --> 00:10:29.218
+But if the array is sorted, check the middle key first,
+
+207
+00:10:29.068 --> 00:10:32.058
+and throw away the half that can't hold the value.
+
+208
+00:10:31.908 --> 00:10:35.938
+Keep halving, and a thousand keys need at most ten checks.
+
+209
+00:10:35.788 --> 00:10:39.058
+That's binary search: theta of log n.
+
+210
+00:10:39.481 --> 00:10:41.551
+Now put the two together.
+
+211
+00:10:41.401 --> 00:10:45.471
+Insertion sort finds each key's place with a linear scan,
+
+212
+00:10:45.321 --> 00:10:47.631
+backward through the sorted part.
+
+213
+00:10:47.481 --> 00:10:50.031
+Use binary search there instead.
+
+214
+00:10:49.881 --> 00:10:53.231
+Does the worst case become theta of n log n?
+
+215
+00:10:53.081 --> 00:10:54.671
+Your turn.
+
+216
+00:10:57.923 --> 00:10:59.113
+No.
+
+217
+00:10:58.963 --> 00:11:03.593
+Binary search finds the place with only about log j comparisons.
+
+218
+00:11:03.603 --> 00:11:06.233
+But the key still has to get there.
+
+219
+00:11:06.083 --> 00:11:09.673
+Every bigger key in the sorted part moves one place right to
+
+220
+00:11:09.523 --> 00:11:10.953
+make room.
+
+221
+00:11:10.803 --> 00:11:14.793
+In reverse order, that's still n times n minus one,
+
+222
+00:11:14.643 --> 00:11:16.713
+over two, moves.
+
+223
+00:11:16.563 --> 00:11:20.473
+Fewer comparisons, but the same theta of n squared.
+
+224
+00:11:20.913 --> 00:11:24.023
+Insertion sort is quick on small inputs,
+
+225
+00:11:23.873 --> 00:11:27.623
+so practical merge sorts stop recursing early.
+
+226
+00:11:27.473 --> 00:11:31.063
+Cut the list into n over k pieces of length k,
+
+227
+00:11:30.913 --> 00:11:35.383
+and insertion sort each one: theta of n k in all.
+
+228
+00:11:35.233 --> 00:11:38.903
+Then merge them up the tree: about log of n over k
+
+229
+00:11:38.753 --> 00:11:40.823
+levels, of n each.
+
+230
+00:11:40.673 --> 00:11:43.783
+As long as k grows no faster than log n,
+
+231
+00:11:43.633 --> 00:11:46.903
+the total is still theta of n log n.
+
+232
+00:11:46.753 --> 00:11:51.383
+In practice, pick k by measuring where insertion sort stops winning.
+
+233
+00:11:51.812 --> 00:11:56.922
+One last trick: counting inversions without checking every pair.
+
+234
+00:11:56.772 --> 00:11:59.882
+In a merge, when a card from R goes down ahead of
+
+235
+00:11:59.732 --> 00:12:03.962
+cards still waiting in L, it jumps over every one of them,
+
+236
+00:12:03.812 --> 00:12:06.362
+and each jump is an inversion.
+
+237
+00:12:06.372 --> 00:12:09.642
+In the merge we watched, one jumps four cards,
+
+238
+00:12:09.492 --> 00:12:14.082
+two jumps three, three jumps three, and six jumps one:
+
+239
+00:12:13.932 --> 00:12:15.242
+eleven.
+
+240
+00:12:15.092 --> 00:12:17.602
+Add the jumps from every merge in the tree,
+
+241
+00:12:17.452 --> 00:12:20.842
+and you count all the inversions in theta of n log n
+
+242
+00:12:20.692 --> 00:12:21.802
+time.
+
+243
+00:12:21.652 --> 00:12:25.842
+For five, two, four, seven, one, three,
+
+244
+00:12:25.692 --> 00:12:28.522
+two, six: two in the left half,
+
+245
+00:12:28.372 --> 00:12:31.082
+one in the right, eleven across.
+
+246
+00:12:30.932 --> 00:12:31.882
+Fourteen.
+
+247
+00:12:32.310 --> 00:12:37.020
+So: insertion sort builds its answer one card at a time,
+
+248
+00:12:36.870 --> 00:12:39.580
+and a loop invariant, sorted so far,
+
+249
+00:12:39.430 --> 00:12:40.860
+proves it right.
+
+250
+00:12:40.710 --> 00:12:44.780
+But in the worst case, its work grows like n squared.
+
+251
+00:12:44.870 --> 00:12:47.260
+Merge sort cuts the deck instead.
+
+252
+00:12:47.110 --> 00:12:52.300
+It divides, conquers and combines, and its merge places one card per
+
+253
+00:12:52.150 --> 00:12:52.940
+step.
+
+254
+00:12:52.790 --> 00:12:56.140
+Its recursion tree has log n plus one levels,
+
+255
+00:12:55.990 --> 00:13:00.140
+each costing c n, so it runs in theta of n log
+
+256
+00:12:59.990 --> 00:13:00.780
+n.
+
+257
+00:13:00.630 --> 00:13:02.140
+Prove it correct.
+
+258
+00:13:01.990 --> 00:13:03.580
+Count its steps.
+
+259
+00:13:03.430 --> 00:13:05.020
+Compare how they grow.
+
+260
+00:13:04.870 --> 00:13:07.980
+Cut the deck, and a square of work becomes a strip.

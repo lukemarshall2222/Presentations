@@ -1,0 +1,953 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.790
+Suppose an algorithm takes exactly two n squared,
+
+2
+00:00:03.640 --> 00:00:06.550
+plus three n, plus one steps.
+
+3
+00:00:06.400 --> 00:00:10.470
+At n equals ten, that's two hundred and thirty-one steps,
+
+4
+00:00:10.320 --> 00:00:14.390
+and the two n squared part is about eighty-seven percent of them.
+
+5
+00:00:14.240 --> 00:00:17.670
+At a hundred, it's ninety-eight and a half percent.
+
+6
+00:00:17.520 --> 00:00:21.110
+At a thousand, ninety-nine point eight five.
+
+7
+00:00:20.960 --> 00:00:25.230
+The smaller terms hardly matter, and the constant in front only scales
+
+8
+00:00:25.080 --> 00:00:25.990
+things.
+
+9
+00:00:25.840 --> 00:00:28.310
+What's left is the shape of the growth.
+
+10
+00:00:28.733 --> 00:00:31.443
+That shape is the order of growth.
+
+11
+00:00:31.293 --> 00:00:34.563
+It's why merge sort, growing like n log n,
+
+12
+00:00:34.413 --> 00:00:37.763
+beats insertion sort, growing like n squared,
+
+13
+00:00:37.613 --> 00:00:39.603
+once inputs are large enough.
+
+14
+00:00:39.453 --> 00:00:43.603
+Looking only at growth as the input grows without bound is studying
+
+15
+00:00:43.453 --> 00:00:45.603
+asymptotic efficiency.
+
+16
+00:00:45.453 --> 00:00:50.563
+So we need a precise language: five notations for comparing functions,
+
+17
+00:00:50.413 --> 00:00:54.403
+what each one promises, and how they behave inside formulas.
+
+18
+00:00:54.833 --> 00:00:57.303
+What does the notation describe?
+
+19
+00:00:57.153 --> 00:00:58.503
+Functions.
+
+20
+00:00:58.433 --> 00:01:02.983
+Saying insertion sort's worst case is theta of n squared names a
+
+21
+00:01:02.833 --> 00:01:06.823
+function, a n squared plus b n plus c,
+
+22
+00:01:06.673 --> 00:01:08.903
+with the details thrown away.
+
+23
+00:01:08.753 --> 00:01:13.463
+It might count time, or memory, or nothing to do with algorithms.
+
+24
+00:01:13.393 --> 00:01:16.063
+And for running times, say which one:
+
+25
+00:01:15.913 --> 00:01:19.463
+the worst case, or a statement covering every input.
+
+26
+00:01:19.899 --> 00:01:22.049
+Here's theta exactly.
+
+27
+00:01:22.059 --> 00:01:25.329
+Theta of g of n is a set of functions.
+
+28
+00:01:25.179 --> 00:01:28.769
+f of n belongs to it if there are positive constants c
+
+29
+00:01:28.619 --> 00:01:31.889
+one, c two and n nought such that,
+
+30
+00:01:31.739 --> 00:01:34.369
+for every n from n nought on,
+
+31
+00:01:34.219 --> 00:01:37.649
+f of n lies between c one g of n and c
+
+32
+00:01:37.499 --> 00:01:39.249
+two g of n.
+
+33
+00:01:39.099 --> 00:01:41.729
+Before n nought, anything goes.
+
+34
+00:01:41.579 --> 00:01:44.369
+We write f equals theta of g,
+
+35
+00:01:44.219 --> 00:01:47.569
+though the equals sign means "is a member of":
+
+36
+00:01:47.419 --> 00:01:50.929
+g is an asymptotically tight bound for f.
+
+37
+00:01:50.779 --> 00:01:54.209
+And f must be nonnegative once n is large.
+
+38
+00:01:54.633 --> 00:01:58.703
+Let's sandwich a real function: one half n squared,
+
+39
+00:01:58.553 --> 00:02:00.303
+minus three n.
+
+40
+00:02:00.153 --> 00:02:02.383
+Is it theta of n squared?
+
+41
+00:02:02.233 --> 00:02:05.783
+We need c one n squared below it and c two n
+
+42
+00:02:05.633 --> 00:02:07.103
+squared above it.
+
+43
+00:02:06.953 --> 00:02:09.263
+Divide through by n squared.
+
+44
+00:02:09.113 --> 00:02:12.703
+The middle becomes one half minus three over n.
+
+45
+00:02:12.553 --> 00:02:16.943
+That's never above one half, so c two equals one half works
+
+46
+00:02:16.793 --> 00:02:18.223
+for every n.
+
+47
+00:02:18.073 --> 00:02:21.743
+From n equals seven on, it's at least one fourteenth,
+
+48
+00:02:21.593 --> 00:02:25.103
+so c one equals one fourteenth works from there.
+
+49
+00:02:24.953 --> 00:02:29.103
+With n nought equal to seven, the function is trapped for good.
+
+50
+00:02:28.953 --> 00:02:33.023
+Other constants work too; what matters is that some exist.
+
+51
+00:02:33.466 --> 00:02:37.856
+Now a function that won't fit: six n cubed.
+
+52
+00:02:37.706 --> 00:02:40.336
+Could it be theta of n squared?
+
+53
+00:02:40.186 --> 00:02:44.256
+We'd need six n cubed at most c two n squared,
+
+54
+00:02:44.106 --> 00:02:45.696
+from some point on.
+
+55
+00:02:45.546 --> 00:02:49.616
+Divide by n squared: n would have to stay at most c
+
+56
+00:02:49.466 --> 00:02:51.216
+two over six.
+
+57
+00:02:51.066 --> 00:02:53.696
+Take c two equal to six hundred:
+
+58
+00:02:53.546 --> 00:02:56.056
+that holds up to n equals a hundred,
+
+59
+00:02:55.906 --> 00:02:58.216
+and fails at a hundred and one.
+
+60
+00:02:58.066 --> 00:03:00.176
+Any constant fails somewhere.
+
+61
+00:03:00.026 --> 00:03:02.176
+No ceiling of that form can hold it.
+
+62
+00:03:02.598 --> 00:03:05.628
+That's why lower-order terms can be dropped:
+
+63
+00:03:05.478 --> 00:03:09.948
+for large n, a small slice of the leading term outweighs them.
+
+64
+00:03:09.798 --> 00:03:13.228
+For a quadratic with positive leading coefficient a,
+
+65
+00:03:13.078 --> 00:03:15.828
+take c one as a over four,
+
+66
+00:03:15.678 --> 00:03:18.788
+and c two as seven a over four.
+
+67
+00:03:18.638 --> 00:03:22.508
+For n nought, twice the larger of b over a and root
+
+68
+00:03:22.358 --> 00:03:25.068
+c over a, ignoring signs.
+
+69
+00:03:24.918 --> 00:03:28.188
+For two n squared plus three n plus one:
+
+70
+00:03:28.038 --> 00:03:31.068
+one half, seven halves, and three.
+
+71
+00:03:30.918 --> 00:03:34.988
+At three it's twenty-eight, between four and a half and thirty-one and
+
+72
+00:03:34.838 --> 00:03:36.028
+a half.
+
+73
+00:03:35.878 --> 00:03:40.188
+Any polynomial with positive leading coefficient is theta of n to its
+
+74
+00:03:40.038 --> 00:03:43.228
+degree; a constant is theta of one.
+
+75
+00:03:43.665 --> 00:03:46.055
+Theta bounds from both sides.
+
+76
+00:03:45.905 --> 00:03:49.655
+With only a bound from above, we use big O.
+
+77
+00:03:49.505 --> 00:03:52.375
+f of n is O of g of n if,
+
+78
+00:03:52.225 --> 00:03:54.935
+for some positive c and n nought,
+
+79
+00:03:54.785 --> 00:03:57.775
+f of n is at most c g of n from n
+
+80
+00:03:57.625 --> 00:03:59.175
+nought on.
+
+81
+00:03:59.025 --> 00:04:01.895
+Is a hundred n O of n squared?
+
+82
+00:04:01.745 --> 00:04:03.895
+Try c equal to one.
+
+83
+00:04:03.745 --> 00:04:06.695
+For small n, a hundred n is bigger.
+
+84
+00:04:06.545 --> 00:04:08.775
+But from n equals a hundred on,
+
+85
+00:04:08.625 --> 00:04:11.735
+n squared is on top, and stays there.
+
+86
+00:04:11.585 --> 00:04:14.215
+Every theta bound is an O bound,
+
+87
+00:04:14.065 --> 00:04:16.695
+but O claims nothing about tightness.
+
+88
+00:04:17.131 --> 00:04:20.321
+You can often read an O bound off the code.
+
+89
+00:04:20.171 --> 00:04:24.401
+Two nested loops, each index going up to at most n,
+
+90
+00:04:24.251 --> 00:04:28.401
+with constant work inside: at most n squared pairs,
+
+91
+00:04:28.251 --> 00:04:30.601
+so O of n squared.
+
+92
+00:04:30.451 --> 00:04:32.801
+That bounds the worst case from above,
+
+93
+00:04:32.651 --> 00:04:35.681
+so it bounds the running time on every input.
+
+94
+00:04:35.531 --> 00:04:39.201
+That's what "the running time is O of n squared" means.
+
+95
+00:04:39.631 --> 00:04:43.621
+Big omega is the mirror image: a lower bound.
+
+96
+00:04:43.471 --> 00:04:46.581
+f of n is omega of g of n if,
+
+97
+00:04:46.431 --> 00:04:49.381
+for some positive c and n nought,
+
+98
+00:04:49.231 --> 00:04:52.461
+f of n is at least c g of n from n
+
+99
+00:04:52.311 --> 00:04:53.781
+nought on.
+
+100
+00:04:53.631 --> 00:04:57.981
+Put the two together: a function is theta of g exactly when
+
+101
+00:04:57.831 --> 00:05:01.221
+it's both O of g and omega of g.
+
+102
+00:05:01.071 --> 00:05:05.461
+So every quadratic with a positive leading coefficient is both.
+
+103
+00:05:05.311 --> 00:05:08.941
+In practice: prove a ceiling, prove a floor,
+
+104
+00:05:08.791 --> 00:05:10.661
+and the tight bound follows.
+
+105
+00:05:11.097 --> 00:05:15.167
+A running time that's omega of g means every input takes at
+
+106
+00:05:15.017 --> 00:05:17.607
+least a constant times g of n:
+
+107
+00:05:17.457 --> 00:05:19.487
+a best-case bound.
+
+108
+00:05:19.337 --> 00:05:22.447
+Insertion sort's best case is omega of n,
+
+109
+00:05:22.297 --> 00:05:25.087
+so its running time is omega of n.
+
+110
+00:05:24.937 --> 00:05:28.687
+It's also O of n squared: depending on the input,
+
+111
+00:05:28.537 --> 00:05:31.807
+it lands anywhere between linear and quadratic.
+
+112
+00:05:31.657 --> 00:05:33.167
+Both are tight.
+
+113
+00:05:33.017 --> 00:05:37.167
+It's not omega of n squared, since sorted input finishes in linear
+
+114
+00:05:37.017 --> 00:05:37.967
+time.
+
+115
+00:05:37.817 --> 00:05:41.007
+But its worst case is omega of n squared.
+
+116
+00:05:40.857 --> 00:05:45.807
+No contradiction: the worst case is one particular input at each size.
+
+117
+00:05:46.231 --> 00:05:49.581
+Is two to the n plus one O of two to the
+
+118
+00:05:49.431 --> 00:05:50.381
+n?
+
+119
+00:05:50.231 --> 00:05:53.421
+And is two to the two n O of two to the
+
+120
+00:05:53.271 --> 00:05:54.301
+n?
+
+121
+00:05:54.151 --> 00:05:55.741
+Your turn.
+
+122
+00:05:58.900 --> 00:06:01.250
+The first: yes.
+
+123
+00:06:01.100 --> 00:06:04.410
+Two to the n plus one is two times two to the
+
+124
+00:06:04.260 --> 00:06:07.637
+n, so c equals two works.
+
+125
+00:06:07.487 --> 00:06:09.690
+The second: no.
+
+126
+00:06:09.540 --> 00:06:12.090
+Two to the two n is two to the n,
+
+127
+00:06:11.940 --> 00:06:13.957
+times two to the n.
+
+128
+00:06:13.807 --> 00:06:18.170
+At n equals ten, that's one thousand and twenty-four copies.
+
+129
+00:06:18.020 --> 00:06:21.450
+And the number of copies doubles with each step of n.
+
+130
+00:06:21.300 --> 00:06:23.290
+No constant can keep up.
+
+131
+00:06:23.730 --> 00:06:26.920
+Notation also sits inside formulas.
+
+132
+00:06:26.770 --> 00:06:31.160
+Alone on the right, as in n equals O of n squared,
+
+133
+00:06:31.010 --> 00:06:33.960
+the equals sign means "is in".
+
+134
+00:06:33.810 --> 00:06:37.240
+Inside a formula, it stands for a function we don't bother to
+
+135
+00:06:37.090 --> 00:06:38.120
+name.
+
+136
+00:06:37.970 --> 00:06:42.120
+Two n squared plus three n plus one equals two n squared
+
+137
+00:06:41.970 --> 00:06:45.920
+plus theta of n means some function in theta of n makes
+
+138
+00:06:45.770 --> 00:06:49.320
+it true: here, three n plus one.
+
+139
+00:06:49.170 --> 00:06:52.040
+Merge sort's running time is written this way:
+
+140
+00:06:51.890 --> 00:06:55.040
+T of n equals two T of n over two,
+
+141
+00:06:54.890 --> 00:06:56.600
+plus theta of n.
+
+142
+00:06:56.450 --> 00:07:00.840
+One unnamed function per appearance: the sum of O of i,
+
+143
+00:07:00.690 --> 00:07:03.720
+for i up to n, hides one function,
+
+144
+00:07:03.570 --> 00:07:04.760
+not n of them.
+
+145
+00:07:05.197 --> 00:07:07.907
+The notation can sit on the left too:
+
+146
+00:07:07.757 --> 00:07:12.387
+two n squared plus theta of n equals theta of n squared.
+
+147
+00:07:12.237 --> 00:07:16.387
+The rule: however the unnamed functions on the left are chosen,
+
+148
+00:07:16.237 --> 00:07:19.027
+some choice on the right makes it true.
+
+149
+00:07:18.877 --> 00:07:21.027
+The right side is coarser.
+
+150
+00:07:20.877 --> 00:07:25.267
+So we can chain: two n squared plus three n plus one,
+
+151
+00:07:25.117 --> 00:07:27.987
+equals two n squared plus theta of n,
+
+152
+00:07:27.837 --> 00:07:30.067
+equals theta of n squared.
+
+153
+00:07:29.917 --> 00:07:32.227
+Each step loses detail.
+
+154
+00:07:32.077 --> 00:07:35.827
+And "at least O of n squared" says nothing:
+
+155
+00:07:35.677 --> 00:07:39.147
+O of n squared contains functions as small as you like,
+
+156
+00:07:38.997 --> 00:07:40.147
+even zero.
+
+157
+00:07:40.563 --> 00:07:43.753
+Big O may or may not be tight:
+
+158
+00:07:43.603 --> 00:07:46.353
+two n squared is O of n squared,
+
+159
+00:07:46.203 --> 00:07:49.633
+tightly; two n is O of n squared,
+
+160
+00:07:49.483 --> 00:07:50.713
+loosely.
+
+161
+00:07:50.563 --> 00:07:53.993
+For a bound that's not tight, we use little o:
+
+162
+00:07:53.843 --> 00:07:59.273
+for every positive c, however small, f eventually stays below c times
+
+163
+00:07:59.123 --> 00:08:00.153
+g.
+
+164
+00:08:00.003 --> 00:08:04.313
+Big O needs some c; little o needs every c.
+
+165
+00:08:04.163 --> 00:08:07.113
+So f over g shrinks to zero.
+
+166
+00:08:06.963 --> 00:08:10.233
+Two n over n squared is two over n:
+
+167
+00:08:10.083 --> 00:08:14.073
+zero point two at ten, zero point zero two at a hundred,
+
+168
+00:08:13.923 --> 00:08:15.513
+heading for zero.
+
+169
+00:08:15.363 --> 00:08:19.033
+But two n squared over n squared is always two,
+
+170
+00:08:18.883 --> 00:08:21.513
+never below one: not little o.
+
+171
+00:08:21.963 --> 00:08:25.233
+Little omega is the same idea from below:
+
+172
+00:08:25.083 --> 00:08:30.273
+for every positive c, f eventually stays above c times g.
+
+173
+00:08:30.123 --> 00:08:34.353
+Equivalently, f over g grows without bound.
+
+174
+00:08:34.363 --> 00:08:37.953
+n squared over two is little omega of n:
+
+175
+00:08:37.803 --> 00:08:41.593
+divide by n, and n over two is five at ten,
+
+176
+00:08:41.443 --> 00:08:44.193
+fifty at a hundred, and still climbing.
+
+177
+00:08:44.043 --> 00:08:48.593
+But against n squared, the ratio sits at one half forever.
+
+178
+00:08:48.443 --> 00:08:52.353
+And nothing is both little o and little omega of the same
+
+179
+00:08:52.203 --> 00:08:52.993
+g.
+
+180
+00:08:53.430 --> 00:08:56.940
+These relations follow rules you know from numbers.
+
+181
+00:08:56.790 --> 00:09:00.740
+Transitivity: n is O of n log n,
+
+182
+00:09:00.590 --> 00:09:03.580
+and n log n is O of n squared,
+
+183
+00:09:03.430 --> 00:09:05.980
+so n is O of n squared.
+
+184
+00:09:05.830 --> 00:09:08.100
+That holds for all five.
+
+185
+00:09:07.950 --> 00:09:13.500
+Reflexivity: every function is theta, O and omega of itself.
+
+186
+00:09:13.350 --> 00:09:18.220
+Symmetry: f is theta of g exactly when g is theta of
+
+187
+00:09:18.070 --> 00:09:19.020
+f.
+
+188
+00:09:18.870 --> 00:09:24.060
+Transpose symmetry: f is O of g exactly when g is omega
+
+189
+00:09:23.910 --> 00:09:27.740
+of f; likewise little o with little omega.
+
+190
+00:09:27.590 --> 00:09:32.060
+So read O as at most, omega as at least,
+
+191
+00:09:31.910 --> 00:09:35.740
+theta as equal, little o as strictly less,
+
+192
+00:09:35.590 --> 00:09:38.060
+and little omega as strictly more.
+
+193
+00:09:38.496 --> 00:09:41.766
+One rule from numbers doesn't carry over:
+
+194
+00:09:41.616 --> 00:09:43.846
+any two numbers compare.
+
+195
+00:09:43.696 --> 00:09:46.006
+Functions don't always.
+
+196
+00:09:45.856 --> 00:09:50.006
+Compare n with n to the power one plus sine n.
+
+197
+00:09:49.856 --> 00:09:52.926
+The exponent swings between zero and two,
+
+198
+00:09:52.776 --> 00:09:53.846
+forever.
+
+199
+00:09:53.696 --> 00:09:56.726
+At n equals eleven it's almost zero,
+
+200
+00:09:56.576 --> 00:10:00.086
+so the function is about one, far below n.
+
+201
+00:09:59.936 --> 00:10:04.166
+At thirty-three it's almost two, so the function is about a thousand
+
+202
+00:10:04.016 --> 00:10:06.806
+and eighty-nine, far above n.
+
+203
+00:10:06.656 --> 00:10:10.326
+It keeps doing that, so neither is O of the other,
+
+204
+00:10:10.176 --> 00:10:11.926
+nor omega of the other.
+
+205
+00:10:12.363 --> 00:10:14.833
+A quick round of true or false.
+
+206
+00:10:14.683 --> 00:10:19.313
+If f is O of g, is g O of f?
+
+207
+00:10:19.323 --> 00:10:22.433
+False: n is O of n squared,
+
+208
+00:10:22.283 --> 00:10:24.193
+not the other way round.
+
+209
+00:10:24.043 --> 00:10:28.433
+If f is O of g, is g omega of f?
+
+210
+00:10:28.283 --> 00:10:30.833
+True: transpose symmetry.
+
+211
+00:10:30.683 --> 00:10:34.273
+If f is O of g, is two to the f O
+
+212
+00:10:34.123 --> 00:10:36.193
+of two to the g?
+
+213
+00:10:36.043 --> 00:10:38.673
+False: two n is O of n,
+
+214
+00:10:38.523 --> 00:10:41.313
+but four to the n is not O of two to the
+
+215
+00:10:41.163 --> 00:10:42.273
+n.
+
+216
+00:10:42.123 --> 00:10:45.473
+Is f theta of f of n over two?
+
+217
+00:10:45.323 --> 00:10:47.713
+False: four to the n again.
+
+218
+00:10:47.563 --> 00:10:51.233
+Is f plus little o of f theta of f?
+
+219
+00:10:51.083 --> 00:10:51.553
+True.
+
+220
+00:10:51.996 --> 00:10:56.066
+Finally, not everyone defines these the same way.
+
+221
+00:10:55.916 --> 00:11:01.106
+Some let omega need c times g below f only infinitely often.
+
+222
+00:11:00.956 --> 00:11:04.466
+Then every pair of nonnegative functions compares.
+
+223
+00:11:04.316 --> 00:11:07.826
+Even n and n to the one plus sine n are each
+
+224
+00:11:07.676 --> 00:11:10.066
+omega-infinity of the other.
+
+225
+00:11:09.916 --> 00:11:12.626
+Some apply O to absolute values.
+
+226
+00:11:12.476 --> 00:11:17.826
+And soft-O ignores log factors: n times log cubed n is soft-O
+
+227
+00:11:17.676 --> 00:11:18.786
+of n.
+
+228
+00:11:18.636 --> 00:11:21.826
+Before trusting a symbol, read its definition.
+
+229
+00:11:22.262 --> 00:11:25.132
+So, to say how a function grows,
+
+230
+00:11:24.982 --> 00:11:26.252
+trap it.
+
+231
+00:11:26.102 --> 00:11:30.572
+Theta holds it between two multiples of g from n nought on;
+
+232
+00:11:30.422 --> 00:11:33.452
+O gives the ceiling, omega the floor,
+
+233
+00:11:33.302 --> 00:11:37.692
+and little o and little omega a gap that grows without limit.
+
+234
+00:11:37.542 --> 00:11:40.492
+They behave like at most, at least,
+
+235
+00:11:40.342 --> 00:11:45.052
+equal, strictly less and strictly more, except that some pairs can't be
+
+236
+00:11:44.902 --> 00:11:46.092
+compared.
+
+237
+00:11:45.942 --> 00:11:49.132
+Constants and lower-order terms fall away.
+
+238
+00:11:48.982 --> 00:11:52.572
+What's left is the shape, between two curves.

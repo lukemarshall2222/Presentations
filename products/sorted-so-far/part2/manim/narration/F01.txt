@@ -1,0 +1,2 @@
+# F01 · Sorted so far
+Insertion sort works the way most people sort a hand of cards: one card at a time. {s1} With the keys in an array, A, it takes each key A of j in turn, slides the bigger keys on its left one place right, and drops the key into the gap. {s2} At the start of every pass, A of one through j minus one holds the keys that started there, sorted so far. That's a loop invariant. {s3} It's true before the first pass: initialization. Each pass keeps it true: maintenance. {s4} And when the loop ends, the whole array is sorted: termination. So the sort is correct.

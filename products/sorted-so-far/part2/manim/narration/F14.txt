@@ -1,0 +1,2 @@
+# F14 · lg n + 1 levels
+How many levels? One leaf makes one level. {s1} Each time n doubles, the tree gets one more level on top. So n leaves make log n plus one levels: eight leaves, four levels. {s2} Every level costs c n, so the total is c n times log n plus one: c n log n, plus c n. {s3} Drop the lower-order term and the constant: merge sort runs in theta of n log n. {s4} Start instead from T of two equals two, with T of n equals two T of n over two plus n, and the totals are exactly n log n: two, eight, twenty-four, sixty-four.

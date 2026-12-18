@@ -1,0 +1,993 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.710
+Pick up a hand of cards one at a time,
+
+2
+00:00:02.560 --> 00:00:05.350
+and you probably sort it without thinking.
+
+3
+00:00:05.200 --> 00:00:08.790
+Your left hand starts empty, and the cards lie face down on
+
+4
+00:00:08.640 --> 00:00:09.910
+the table.
+
+5
+00:00:09.760 --> 00:00:12.870
+You take one card at a time and slide it into its
+
+6
+00:00:12.720 --> 00:00:13.910
+place.
+
+7
+00:00:13.760 --> 00:00:14.990
+Five.
+
+8
+00:00:14.840 --> 00:00:16.950
+Then two, in front of it.
+
+9
+00:00:16.800 --> 00:00:19.030
+Then ten, at the end.
+
+10
+00:00:18.880 --> 00:00:21.590
+Then four, between two and five.
+
+11
+00:00:21.440 --> 00:00:23.110
+Now the seven.
+
+12
+00:00:22.960 --> 00:00:25.150
+Compare it with the cards in your hand,
+
+13
+00:00:25.000 --> 00:00:27.990
+from right to left: smaller than ten,
+
+14
+00:00:27.840 --> 00:00:29.510
+bigger than five.
+
+15
+00:00:29.360 --> 00:00:31.190
+So it goes between them.
+
+16
+00:00:31.040 --> 00:00:34.470
+And at every moment, the cards in your hand are sorted.
+
+17
+00:00:34.899 --> 00:00:38.329
+That method has a name: insertion sort.
+
+18
+00:00:38.179 --> 00:00:41.609
+But does it work every time, for every hand?
+
+19
+00:00:41.459 --> 00:00:44.489
+How long does it take, as the hand gets bigger?
+
+20
+00:00:44.339 --> 00:00:48.329
+And if someone offers another way, how would you know it's faster?
+
+21
+00:00:48.179 --> 00:00:52.169
+Those three questions are what analysing algorithms is about:
+
+22
+00:00:52.019 --> 00:00:54.729
+proving, counting and comparing.
+
+23
+00:00:55.166 --> 00:00:57.156
+Let's make it precise.
+
+24
+00:00:57.006 --> 00:00:59.956
+The input is a sequence of n numbers,
+
+25
+00:00:59.806 --> 00:01:02.356
+a one through a n.
+
+26
+00:01:02.206 --> 00:01:04.636
+The output is a reordering of them,
+
+27
+00:01:04.486 --> 00:01:07.716
+in which each number is no bigger than the next.
+
+28
+00:01:07.566 --> 00:01:10.316
+The numbers being sorted are called keys,
+
+29
+00:01:10.166 --> 00:01:12.676
+and they arrive in an array, A,
+
+30
+00:01:12.526 --> 00:01:14.996
+with positions one through n.
+
+31
+00:01:14.846 --> 00:01:18.676
+Insertion sort rearranges the keys inside that array,
+
+32
+00:01:18.526 --> 00:01:22.036
+and keeps at most a constant number of them anywhere else at
+
+33
+00:01:21.886 --> 00:01:23.236
+any time.
+
+34
+00:01:23.086 --> 00:01:25.476
+That's called sorting in place.
+
+35
+00:01:25.899 --> 00:01:28.689
+We'll write algorithms in pseudocode.
+
+36
+00:01:28.619 --> 00:01:31.769
+It says each step in whatever way is clearest,
+
+37
+00:01:31.619 --> 00:01:32.929
+even in English.
+
+38
+00:01:32.779 --> 00:01:36.649
+And it leaves out software engineering, like data abstraction,
+
+39
+00:01:36.499 --> 00:01:40.689
+modularity and error handling, so the idea stands out.
+
+40
+00:01:40.539 --> 00:01:42.609
+Here's insertion sort.
+
+41
+00:01:42.459 --> 00:01:45.369
+For each position j from two to n,
+
+42
+00:01:45.219 --> 00:01:47.729
+take the key at A of j.
+
+43
+00:01:47.579 --> 00:01:49.889
+While the value to its left is bigger,
+
+44
+00:01:49.739 --> 00:01:52.129
+move that value one place right.
+
+45
+00:01:51.979 --> 00:01:54.209
+Then drop the key into the gap.
+
+46
+00:01:54.630 --> 00:01:57.860
+Watch it run on five, two, four,
+
+47
+00:01:57.710 --> 00:01:59.740
+six, one, three.
+
+48
+00:01:59.590 --> 00:02:03.100
+First, j is two, so the key is two,
+
+49
+00:02:02.950 --> 00:02:05.100
+and i starts at one.
+
+50
+00:02:04.950 --> 00:02:08.380
+Five is bigger than the key, so five moves right,
+
+51
+00:02:08.230 --> 00:02:10.300
+and i drops to zero.
+
+52
+00:02:10.150 --> 00:02:13.980
+Now the loop test fails, and the key drops into place.
+
+53
+00:02:13.830 --> 00:02:15.900
+Next, the key is four.
+
+54
+00:02:15.750 --> 00:02:18.700
+It passes five, and lands after two.
+
+55
+00:02:18.550 --> 00:02:21.180
+The key six is already bigger than five,
+
+56
+00:02:21.030 --> 00:02:22.620
+so nothing moves.
+
+57
+00:02:22.470 --> 00:02:24.900
+The key one has to pass six,
+
+58
+00:02:24.750 --> 00:02:27.980
+five, four and two, all the way to the front.
+
+59
+00:02:27.830 --> 00:02:31.340
+And the key three passes six, five and four,
+
+60
+00:02:31.190 --> 00:02:33.580
+and stops just after two.
+
+61
+00:02:33.430 --> 00:02:37.340
+One, two, three, four, five, six.
+
+62
+00:02:37.190 --> 00:02:39.020
+Sorted, in place.
+
+63
+00:02:39.459 --> 00:02:42.009
+Why does it always work?
+
+64
+00:02:41.859 --> 00:02:44.729
+Look at the array at the start of each pass.
+
+65
+00:02:44.579 --> 00:02:48.729
+Everything left of j, A of one through j minus one,
+
+66
+00:02:48.579 --> 00:02:51.729
+is your hand: the keys that started there,
+
+67
+00:02:51.579 --> 00:02:53.529
+now in sorted order.
+
+68
+00:02:53.379 --> 00:02:56.049
+A of j is the card in your fingers,
+
+69
+00:02:55.899 --> 00:02:58.649
+and the rest is the pile on the table.
+
+70
+00:02:58.499 --> 00:03:01.929
+A statement that's true at the start of every pass is called
+
+71
+00:03:01.779 --> 00:03:03.529
+a loop invariant.
+
+72
+00:03:03.379 --> 00:03:05.769
+Here it is at j equals two,
+
+73
+00:03:05.619 --> 00:03:08.649
+three, four, five and six.
+
+74
+00:03:08.499 --> 00:03:12.889
+Each time, the sorted part holds exactly the keys that started there.
+
+75
+00:03:13.326 --> 00:03:16.276
+A loop invariant needs three things.
+
+76
+00:03:16.126 --> 00:03:20.276
+Initialization: it's true before the first pass.
+
+77
+00:03:20.126 --> 00:03:23.236
+Maintenance: if it's true before one pass,
+
+78
+00:03:23.086 --> 00:03:25.076
+it's true before the next.
+
+79
+00:03:24.926 --> 00:03:28.116
+Together, those make it true before every pass,
+
+80
+00:03:27.966 --> 00:03:32.596
+like a proof by induction: a base case and an inductive step.
+
+81
+00:03:32.446 --> 00:03:38.356
+Third, termination: when the loop ends, the invariant tells us something useful.
+
+82
+00:03:38.206 --> 00:03:42.836
+Unlike induction, which goes on forever, we stop when the loop stops,
+
+83
+00:03:42.686 --> 00:03:44.196
+and read off the answer.
+
+84
+00:03:44.626 --> 00:03:48.456
+For insertion sort, initialization is easy.
+
+85
+00:03:48.306 --> 00:03:52.456
+When j is two, the sorted part is just A of one:
+
+86
+00:03:52.306 --> 00:03:54.896
+a single card, the one that was there,
+
+87
+00:03:54.746 --> 00:03:56.776
+and trivially sorted.
+
+88
+00:03:57.266 --> 00:04:01.976
+Maintenance: during a pass, the loop moves A of j minus one,
+
+89
+00:04:01.826 --> 00:04:04.616
+then A of j minus two, and so on,
+
+90
+00:04:04.466 --> 00:04:07.896
+one place to the right, until it finds where the key belongs,
+
+91
+00:04:07.746 --> 00:04:09.576
+and drops it in.
+
+92
+00:04:09.426 --> 00:04:13.256
+Now A of one through j holds the same keys as before,
+
+93
+00:04:13.106 --> 00:04:14.856
+in sorted order.
+
+94
+00:04:14.706 --> 00:04:17.656
+Adding one to j makes the invariant true again.
+
+95
+00:04:18.091 --> 00:04:19.121
+Termination.
+
+96
+00:04:18.971 --> 00:04:23.521
+The outer loop stops when j goes past n.
+
+97
+00:04:23.371 --> 00:04:26.081
+Since j goes up by one each time,
+
+98
+00:04:25.931 --> 00:04:29.841
+at that moment j is exactly n plus one.
+
+99
+00:04:29.691 --> 00:04:33.441
+Put n plus one in place of j in the invariant:
+
+100
+00:04:33.291 --> 00:04:36.801
+A of one through n holds the keys that started there,
+
+101
+00:04:36.651 --> 00:04:38.321
+in sorted order.
+
+102
+00:04:38.171 --> 00:04:41.441
+But A of one through n is the whole array.
+
+103
+00:04:41.291 --> 00:04:45.441
+So the whole array is sorted, and insertion sort is correct.
+
+104
+00:04:45.858 --> 00:04:47.528
+A few conventions.
+
+105
+00:04:47.538 --> 00:04:51.128
+Indentation shows which lines belong to which block,
+
+106
+00:04:50.978 --> 00:04:54.808
+so the while loop's body is just lines six and seven.
+
+107
+00:04:54.658 --> 00:04:57.168
+A for loop counts up with to,
+
+108
+00:04:57.018 --> 00:04:59.208
+or down with downto.
+
+109
+00:04:59.058 --> 00:05:02.968
+When it ends, its counter keeps the first value past the bound,
+
+110
+00:05:02.818 --> 00:05:05.928
+which is why j ended at n plus one.
+
+111
+00:05:05.778 --> 00:05:08.168
+Two slashes start a comment.
+
+112
+00:05:08.018 --> 00:05:12.528
+Compound data are objects with attributes, like A dot length,
+
+113
+00:05:12.378 --> 00:05:16.088
+and a variable holding an object is really a pointer to it.
+
+114
+00:05:15.938 --> 00:05:20.408
+After y equals x, setting x dot f to three makes y
+
+115
+00:05:20.258 --> 00:05:22.088
+dot f three as well.
+
+116
+00:05:21.938 --> 00:05:26.488
+Parameters are passed by value, and the boolean operators short-circuit.
+
+117
+00:05:26.924 --> 00:05:30.994
+Analysing an algorithm means predicting what it costs,
+
+118
+00:05:30.844 --> 00:05:32.514
+usually in time.
+
+119
+00:05:32.364 --> 00:05:35.154
+For that we need a model of the machine:
+
+120
+00:05:35.004 --> 00:05:40.674
+the random-access machine, one processor running one instruction after another.
+
+121
+00:05:40.524 --> 00:05:43.714
+Its instructions are the ones real computers have:
+
+122
+00:05:43.564 --> 00:05:48.434
+arithmetic, moving data, and control, like branches and calls.
+
+123
+00:05:48.284 --> 00:05:50.434
+Each takes constant time.
+
+124
+00:05:50.284 --> 00:05:52.594
+There's no instruction that sorts.
+
+125
+00:05:52.444 --> 00:05:55.274
+If there were, sorting would take one step,
+
+126
+00:05:55.124 --> 00:05:57.314
+and the model would tell us nothing.
+
+127
+00:05:57.164 --> 00:06:00.834
+A word holds a constant times log n bits:
+
+128
+00:06:00.684 --> 00:06:03.474
+enough to index the input, but no more.
+
+129
+00:06:03.324 --> 00:06:06.514
+And the model ignores caches and virtual memory,
+
+130
+00:06:06.364 --> 00:06:08.994
+yet still predicts real performance well.
+
+131
+00:06:09.423 --> 00:06:14.253
+Bigger inputs take longer, and even inputs of one size can differ,
+
+132
+00:06:14.103 --> 00:06:16.693
+depending on how sorted they already are.
+
+133
+00:06:16.543 --> 00:06:20.293
+So running time is a function of the input's size.
+
+134
+00:06:20.143 --> 00:06:23.093
+What size means depends on the problem.
+
+135
+00:06:22.943 --> 00:06:25.493
+For sorting, it's the number of items.
+
+136
+00:06:25.343 --> 00:06:28.773
+For multiplying two integers, it's the number of bits.
+
+137
+00:06:28.623 --> 00:06:33.013
+For a graph, it's two numbers: vertices and edges.
+
+138
+00:06:32.863 --> 00:06:35.653
+The running time counts primitive steps.
+
+139
+00:06:35.503 --> 00:06:39.813
+We'll say each execution of line i takes a constant time,
+
+140
+00:06:39.663 --> 00:06:40.773
+c sub i.
+
+141
+00:06:41.189 --> 00:06:42.619
+Now count.
+
+142
+00:06:42.469 --> 00:06:45.259
+Give each line of insertion sort a cost,
+
+143
+00:06:45.109 --> 00:06:47.659
+and count how many times it runs.
+
+144
+00:06:47.509 --> 00:06:50.459
+The for loop's test runs n times:
+
+145
+00:06:50.309 --> 00:06:52.859
+once for each j from two to n,
+
+146
+00:06:52.709 --> 00:06:55.419
+plus the final test that ends the loop.
+
+147
+00:06:55.269 --> 00:06:58.619
+The lines inside run n minus one times.
+
+148
+00:06:58.469 --> 00:07:00.699
+The comment costs nothing.
+
+149
+00:07:00.549 --> 00:07:03.179
+The while test is the interesting one.
+
+150
+00:07:03.029 --> 00:07:05.979
+Call the number of times it runs for a given j,
+
+151
+00:07:05.829 --> 00:07:07.339
+t sub j.
+
+152
+00:07:07.189 --> 00:07:10.739
+So that line runs t sub j times for each j,
+
+153
+00:07:10.589 --> 00:07:13.579
+and the two lines in its body run one fewer:
+
+154
+00:07:13.429 --> 00:07:15.659
+t sub j minus one.
+
+155
+00:07:15.509 --> 00:07:19.299
+Multiply each cost by its count, and add them all up.
+
+156
+00:07:19.149 --> 00:07:21.659
+That's T of n, the running time.
+
+157
+00:07:22.089 --> 00:07:25.959
+Even for one size, the running time depends on which input you
+
+158
+00:07:25.809 --> 00:07:26.639
+get.
+
+159
+00:07:26.489 --> 00:07:29.839
+The best case is an array that's already sorted.
+
+160
+00:07:29.689 --> 00:07:33.879
+Each key looks left once, sees a value no bigger than itself,
+
+161
+00:07:33.729 --> 00:07:35.199
+and stays put.
+
+162
+00:07:35.049 --> 00:07:38.639
+So t sub j is one, for every j.
+
+163
+00:07:38.489 --> 00:07:41.839
+Add it up, and the running time is a times n,
+
+164
+00:07:41.689 --> 00:07:45.199
+plus b, for constants a and b that depend on the line
+
+165
+00:07:45.049 --> 00:07:46.079
+costs.
+
+166
+00:07:45.929 --> 00:07:48.319
+That's a linear function of n.
+
+167
+00:07:48.169 --> 00:07:51.359
+Six sorted keys take just five while-tests,
+
+168
+00:07:51.209 --> 00:07:52.799
+and not a single move.
+
+169
+00:07:53.223 --> 00:07:56.653
+The worst case is an array in reverse order.
+
+170
+00:07:56.503 --> 00:08:00.293
+Now every key has to pass every key to its left,
+
+171
+00:08:00.143 --> 00:08:01.853
+all the way to the front.
+
+172
+00:08:01.703 --> 00:08:04.733
+So t sub j equals j.
+
+173
+00:08:04.583 --> 00:08:08.933
+Adding j from two to n gives n times n plus one,
+
+174
+00:08:08.783 --> 00:08:10.733
+over two, minus one.
+
+175
+00:08:10.583 --> 00:08:14.733
+And adding j minus one gives n times n minus one,
+
+176
+00:08:14.583 --> 00:08:15.773
+over two.
+
+177
+00:08:15.623 --> 00:08:18.893
+Put those in, and the running time is a n squared,
+
+178
+00:08:18.743 --> 00:08:23.133
+plus b n, plus c: a quadratic function of n.
+
+179
+00:08:22.983 --> 00:08:27.853
+Six keys in reverse order take twenty while-tests and fifteen moves.
+
+180
+00:08:28.289 --> 00:08:32.199
+Usually we study the worst case, for three reasons.
+
+181
+00:08:32.049 --> 00:08:36.119
+It's a guarantee: the algorithm never takes longer.
+
+182
+00:08:35.969 --> 00:08:39.239
+It happens often: search for something that isn't there,
+
+183
+00:08:39.089 --> 00:08:41.079
+and you check everything.
+
+184
+00:08:40.929 --> 00:08:44.759
+And the average case is often nearly as bad.
+
+185
+00:08:44.609 --> 00:08:48.239
+In a random order, each key passes about half the keys to
+
+186
+00:08:48.089 --> 00:08:52.439
+its left, so t sub j is about j over two:
+
+187
+00:08:52.289 --> 00:08:53.959
+still quadratic.
+
+188
+00:08:53.809 --> 00:08:57.399
+Over all seven hundred and twenty orders of six keys,
+
+189
+00:08:57.249 --> 00:09:00.599
+insertion sort averages seven and a half moves:
+
+190
+00:09:00.449 --> 00:09:03.799
+exactly half the worst case's fifteen.
+
+191
+00:09:03.729 --> 00:09:06.759
+A good best case, though, promises little.
+
+192
+00:09:06.609 --> 00:09:10.919
+Almost any algorithm can get one, by checking first for one special
+
+193
+00:09:10.769 --> 00:09:11.559
+input.
+
+194
+00:09:11.989 --> 00:09:16.059
+An inversion is a pair of positions where the earlier value is
+
+195
+00:09:15.909 --> 00:09:17.979
+bigger than the later one.
+
+196
+00:09:17.829 --> 00:09:22.699
+Two, three, eight, six, one has five inversions.
+
+197
+00:09:22.549 --> 00:09:24.059
+Can you find them?
+
+198
+00:09:23.909 --> 00:09:25.499
+Your turn.
+
+199
+00:09:28.733 --> 00:09:30.563
+Two and one.
+
+200
+00:09:30.413 --> 00:09:32.323
+Three and one.
+
+201
+00:09:32.173 --> 00:09:34.003
+Eight and six.
+
+202
+00:09:33.853 --> 00:09:35.443
+Eight and one.
+
+203
+00:09:35.293 --> 00:09:37.523
+And six and one.
+
+204
+00:09:37.453 --> 00:09:41.843
+Each move insertion sort makes carries a bigger key past a smaller
+
+205
+00:09:41.693 --> 00:09:45.123
+one, undoing exactly one inversion.
+
+206
+00:09:44.973 --> 00:09:47.763
+So its moves equal the inversions.
+
+207
+00:09:47.773 --> 00:09:50.963
+Reverse order has the most: every pair,
+
+208
+00:09:50.813 --> 00:09:54.083
+n times n minus one, over two.
+
+209
+00:09:53.933 --> 00:09:56.243
+Fifteen, for six keys.
+
+210
+00:09:56.686 --> 00:10:02.196
+We've simplified twice already: real costs became constants c sub i,
+
+211
+00:10:02.046 --> 00:10:05.316
+and those became a, b and c.
+
+212
+00:10:05.166 --> 00:10:08.676
+One more step: what matters is the rate of growth,
+
+213
+00:10:08.526 --> 00:10:12.116
+so keep only the leading term, a n squared.
+
+214
+00:10:11.966 --> 00:10:14.356
+Say every line costs one.
+
+215
+00:10:14.206 --> 00:10:17.276
+Then the worst case is one and a half n squared,
+
+216
+00:10:17.126 --> 00:10:19.876
+plus three and a half n, minus four.
+
+217
+00:10:19.726 --> 00:10:23.476
+At ten keys, the n squared term is about eighty-three percent of
+
+218
+00:10:23.326 --> 00:10:24.116
+that.
+
+219
+00:10:23.966 --> 00:10:26.356
+At a hundred, about ninety-eight.
+
+220
+00:10:26.206 --> 00:10:29.516
+At a thousand, over ninety-nine point seven.
+
+221
+00:10:29.366 --> 00:10:33.236
+Drop its constant, too, and what's left is n squared.
+
+222
+00:10:33.086 --> 00:10:36.916
+Insertion sort's worst case is theta of n squared.
+
+223
+00:10:37.353 --> 00:10:41.263
+A lower order of growth means a more efficient algorithm.
+
+224
+00:10:41.113 --> 00:10:44.343
+On small inputs, constants can hide that:
+
+225
+00:10:44.193 --> 00:10:47.983
+at ten, a thousand n squared is a hundred thousand,
+
+226
+00:10:47.833 --> 00:10:50.543
+but n cubed is only a thousand.
+
+227
+00:10:50.393 --> 00:10:54.303
+On large inputs, growth wins: at ten thousand,
+
+228
+00:10:54.153 --> 00:10:57.503
+it's ten to the eleven against ten to the twelve.
+
+229
+00:10:57.353 --> 00:10:59.863
+So even n cubed over a thousand,
+
+230
+00:10:59.713 --> 00:11:02.703
+minus a hundred n squared, minus a hundred n,
+
+231
+00:11:02.553 --> 00:11:05.743
+plus three, is theta of n cubed.
+
+232
+00:11:05.593 --> 00:11:08.223
+At a thousand, it's below zero.
+
+233
+00:11:08.073 --> 00:11:11.583
+At a million, the cube term is nearly ten times all the
+
+234
+00:11:11.433 --> 00:11:12.223
+rest.
+
+235
+00:11:12.653 --> 00:11:17.363
+So: insertion sort builds its answer one card at a time,
+
+236
+00:11:17.213 --> 00:11:19.923
+and a loop invariant, sorted so far,
+
+237
+00:11:19.773 --> 00:11:21.203
+proves it right.
+
+238
+00:11:21.053 --> 00:11:24.923
+Counting its steps line by line gives a linear best case and
+
+239
+00:11:24.773 --> 00:11:26.883
+a quadratic worst case.
+
+240
+00:11:26.733 --> 00:11:30.323
+Keep only how the count grows, and the worst case is theta
+
+241
+00:11:30.173 --> 00:11:31.763
+of n squared.
+
+242
+00:11:31.613 --> 00:11:34.523
+Any method that grows more slowly will beat it,
+
+243
+00:11:34.373 --> 00:11:36.403
+once the input is large enough.
+
+244
+00:11:36.253 --> 00:11:37.683
+Prove it correct.
+
+245
+00:11:37.533 --> 00:11:38.963
+Count its steps.
+
+246
+00:11:38.813 --> 00:11:40.643
+Compare how they grow.
+
+247
+00:11:40.493 --> 00:11:44.123
+That's the method for every algorithm, and it starts with a hand
+
+248
+00:11:43.973 --> 00:11:45.043
+of cards.

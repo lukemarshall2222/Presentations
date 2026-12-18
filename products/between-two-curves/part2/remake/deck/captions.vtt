@@ -1,0 +1,1037 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.110
+Which grows faster: n to the tenth,
+
+2
+00:00:02.960 --> 00:00:05.110
+or two to the n?
+
+3
+00:00:04.960 --> 00:00:09.750
+To answer that exactly, we compare growth while ignoring constant factors and
+
+4
+00:00:09.600 --> 00:00:11.350
+small inputs.
+
+5
+00:00:11.200 --> 00:00:13.990
+Take n squared plus six n.
+
+6
+00:00:13.840 --> 00:00:17.830
+From n equals six on, it stays between n squared and two
+
+7
+00:00:17.680 --> 00:00:18.950
+n squared.
+
+8
+00:00:18.800 --> 00:00:23.590
+That's theta of n squared: held between two constant multiples of n
+
+9
+00:00:23.440 --> 00:00:26.710
+squared, from some point n nought on.
+
+10
+00:00:26.560 --> 00:00:29.430
+Keep only the upper multiple, a ceiling,
+
+11
+00:00:29.280 --> 00:00:30.870
+and that's O.
+
+12
+00:00:30.720 --> 00:00:33.190
+Keep only the lower one, a floor,
+
+13
+00:00:33.040 --> 00:00:34.550
+and that's omega.
+
+14
+00:00:34.967 --> 00:00:37.197
+Two more are strict.
+
+15
+00:00:37.047 --> 00:00:40.957
+Little o means f over g heads to zero:
+
+16
+00:00:40.807 --> 00:00:43.717
+n over n squared is a tenth at ten,
+
+17
+00:00:43.567 --> 00:00:45.757
+and a hundredth at a hundred.
+
+18
+00:00:45.607 --> 00:00:49.837
+Little omega means f over g grows without bound:
+
+19
+00:00:49.687 --> 00:00:52.317
+n squared over n is ten at ten,
+
+20
+00:00:52.167 --> 00:00:54.237
+and a hundred at a hundred.
+
+21
+00:00:54.087 --> 00:00:57.997
+With these five, we can meet the functions that keep turning up:
+
+22
+00:00:57.847 --> 00:01:04.157
+floors, polynomials, exponentials, logarithms, factorials and a few stranger ones,
+
+23
+00:01:04.007 --> 00:01:06.397
+and rank them, rung by rung.
+
+24
+00:01:06.831 --> 00:01:12.661
+Monotonically increasing means a larger input never gives a smaller output;
+
+25
+00:01:12.511 --> 00:01:16.181
+strictly increasing, always a larger one.
+
+26
+00:01:16.031 --> 00:01:20.181
+The floor of x is the greatest integer at most x;
+
+27
+00:01:20.031 --> 00:01:23.701
+the ceiling, the least integer at least x.
+
+28
+00:01:23.551 --> 00:01:27.941
+For three point seven, the floor is three and the ceiling four.
+
+29
+00:01:27.791 --> 00:01:32.181
+For minus two point three, they're minus three and minus two:
+
+30
+00:01:32.031 --> 00:01:34.501
+the floor always goes down.
+
+31
+00:01:34.351 --> 00:01:36.981
+Both are within one of x.
+
+32
+00:01:36.831 --> 00:01:40.981
+And the ceiling of n over two plus its floor is n:
+
+33
+00:01:40.831 --> 00:01:42.981
+for seven, four plus three.
+
+34
+00:01:43.398 --> 00:01:48.388
+Floors and ceilings nest: rounding up after dividing by a,
+
+35
+00:01:48.238 --> 00:01:52.748
+then by b, matches dividing by a times b and rounding up
+
+36
+00:01:52.598 --> 00:01:53.788
+once.
+
+37
+00:01:53.638 --> 00:01:57.268
+Twenty-three over two, rounded up, is twelve;
+
+38
+00:01:57.118 --> 00:02:00.908
+twelve over three is four; twenty-three over six,
+
+39
+00:02:00.758 --> 00:02:03.228
+rounded up, is four as well.
+
+40
+00:02:03.078 --> 00:02:08.068
+The floor gives remainders: a mod n is a minus n times
+
+41
+00:02:07.918 --> 00:02:10.108
+the floor of a over n.
+
+42
+00:02:09.958 --> 00:02:12.588
+Seventeen mod five is two.
+
+43
+00:02:12.438 --> 00:02:16.108
+Even minus seven gets a remainder from zero to four:
+
+44
+00:02:15.958 --> 00:02:18.908
+minus seven mod five is three.
+
+45
+00:02:18.758 --> 00:02:22.268
+Seventeen and twenty-two are equivalent mod five:
+
+46
+00:02:22.118 --> 00:02:25.388
+same remainder, and five divides their difference.
+
+47
+00:02:25.831 --> 00:02:30.221
+A polynomial of degree d sums terms a i times n to
+
+48
+00:02:30.071 --> 00:02:32.381
+the i, up to n to the d,
+
+49
+00:02:32.231 --> 00:02:35.021
+with a nonzero leading coefficient.
+
+50
+00:02:34.871 --> 00:02:38.941
+If that's positive, it's theta of n to the d.
+
+51
+00:02:38.791 --> 00:02:42.941
+Compare four n cubed minus two n plus seven with n to
+
+52
+00:02:42.791 --> 00:02:44.061
+the k.
+
+53
+00:02:43.911 --> 00:02:47.501
+With k equal to four, at a hundred the ratio is about
+
+54
+00:02:47.351 --> 00:02:51.581
+zero point zero four, and shrinking: little o.
+
+55
+00:02:51.431 --> 00:02:54.461
+With k equal to three, it's about four:
+
+56
+00:02:54.311 --> 00:02:55.421
+theta.
+
+57
+00:02:55.271 --> 00:02:59.101
+With k equal to two, about four hundred and climbing:
+
+58
+00:02:58.951 --> 00:03:00.621
+little omega.
+
+59
+00:03:00.631 --> 00:03:04.381
+A function is polynomially bounded if it's O of n to the
+
+60
+00:03:04.231 --> 00:03:06.381
+k for some constant k.
+
+61
+00:03:06.798 --> 00:03:10.908
+Exponentials follow the familiar rules: a to the m,
+
+62
+00:03:10.758 --> 00:03:14.068
+all to the n, is a to the m n.
+
+63
+00:03:13.918 --> 00:03:17.188
+The key fact: for any base above one,
+
+64
+00:03:17.038 --> 00:03:20.868
+n to the b over a to the n goes to zero.
+
+65
+00:03:20.718 --> 00:03:23.988
+Any exponential beats any polynomial.
+
+66
+00:03:23.918 --> 00:03:26.868
+Try n to the tenth against two to the n,
+
+67
+00:03:26.718 --> 00:03:29.028
+and follow the log of their ratio:
+
+68
+00:03:28.878 --> 00:03:31.428
+ten log n, minus n.
+
+69
+00:03:31.278 --> 00:03:35.388
+It climbs at first: near fourteen, n to the tenth leads by
+
+70
+00:03:35.238 --> 00:03:37.988
+a factor of over seventeen million.
+
+71
+00:03:37.838 --> 00:03:41.348
+Then it heads downhill: from fifty-nine on,
+
+72
+00:03:41.198 --> 00:03:43.268
+two to the n leads for good.
+
+73
+00:03:43.698 --> 00:03:46.728
+One base comes up again and again:
+
+74
+00:03:46.578 --> 00:03:49.928
+e, about two point seven one eight.
+
+75
+00:03:49.778 --> 00:03:52.528
+e to the x is one, plus x,
+
+76
+00:03:52.378 --> 00:03:56.168
+plus x squared over two factorial, and so on.
+
+77
+00:03:56.018 --> 00:03:59.248
+At x equals one the sums climb:
+
+78
+00:03:59.098 --> 00:04:02.648
+two, two point five, two point six six seven,
+
+79
+00:04:02.498 --> 00:04:04.568
+two point seven oh eight.
+
+80
+00:04:04.418 --> 00:04:07.608
+e to the x is never below one plus x,
+
+81
+00:04:07.458 --> 00:04:11.208
+and between minus one and one it's at most one plus x
+
+82
+00:04:11.058 --> 00:04:12.968
+plus x squared.
+
+83
+00:04:12.858 --> 00:04:16.888
+So near zero, e to the x is one plus x plus
+
+84
+00:04:16.738 --> 00:04:22.168
+theta of x squared: here the notation describes x going to zero.
+
+85
+00:04:22.018 --> 00:04:24.968
+Another route: one plus one over n,
+
+86
+00:04:24.818 --> 00:04:26.168
+to the n.
+
+87
+00:04:26.018 --> 00:04:29.128
+At ten it's two point five nine four;
+
+88
+00:04:28.978 --> 00:04:32.008
+at a thousand, two point seven one seven.
+
+89
+00:04:32.431 --> 00:04:33.781
+Logarithms.
+
+90
+00:04:33.631 --> 00:04:37.781
+Base two gets a short name, and so does base e,
+
+91
+00:04:37.631 --> 00:04:39.381
+the natural log.
+
+92
+00:04:39.231 --> 00:04:41.941
+Log squared of n is log n,
+
+93
+00:04:41.791 --> 00:04:45.621
+squared; log log n is the log of the log.
+
+94
+00:04:45.471 --> 00:04:48.981
+At two hundred and fifty-six, log n is eight,
+
+95
+00:04:48.831 --> 00:04:53.021
+its square sixty-four, and log log n three.
+
+96
+00:04:52.871 --> 00:04:55.781
+A log applies only to the next term:
+
+97
+00:04:55.631 --> 00:04:58.261
+log n plus two is ten.
+
+98
+00:04:58.111 --> 00:05:00.861
+The key rule is change of base:
+
+99
+00:05:00.711 --> 00:05:04.261
+log base b of a is log base c of a,
+
+100
+00:05:04.111 --> 00:05:06.421
+over log base c of b.
+
+101
+00:05:06.271 --> 00:05:10.421
+Log base two of four thousand and ninety-six is twelve;
+
+102
+00:05:10.271 --> 00:05:13.061
+log base eight is twelve over three:
+
+103
+00:05:12.911 --> 00:05:13.941
+four.
+
+104
+00:05:13.791 --> 00:05:16.501
+The base only changes a constant factor,
+
+105
+00:05:16.351 --> 00:05:18.821
+so inside O it doesn't matter.
+
+106
+00:05:19.265 --> 00:05:21.575
+Logs grow slowly.
+
+107
+00:05:21.425 --> 00:05:25.455
+For small x, the natural log of one plus x is close
+
+108
+00:05:25.305 --> 00:05:30.295
+to x: at one half, about zero point four oh five.
+
+109
+00:05:30.145 --> 00:05:31.575
+How slowly?
+
+110
+00:05:31.425 --> 00:05:36.615
+Put log n for n in the fact that exponentials beat polynomials:
+
+111
+00:05:36.745 --> 00:05:40.775
+any power of log n is little o of any positive power
+
+112
+00:05:40.625 --> 00:05:41.735
+of n.
+
+113
+00:05:41.585 --> 00:05:44.775
+Any polynomial beats any polylogarithm.
+
+114
+00:05:44.945 --> 00:05:48.215
+Take log squared n against root n.
+
+115
+00:05:48.065 --> 00:05:52.135
+At sixty-five thousand five hundred and thirty-six they tie,
+
+116
+00:05:51.985 --> 00:05:54.215
+both two hundred and fifty-six.
+
+117
+00:05:54.065 --> 00:05:57.895
+From there on, root n pulls ahead and stays ahead.
+
+118
+00:05:58.331 --> 00:06:02.241
+Compare n to the power log c with c to the power
+
+119
+00:06:02.091 --> 00:06:05.841
+log n, for a constant c above one.
+
+120
+00:06:05.691 --> 00:06:11.361
+Which of O, little o, omega, little omega and theta hold?
+
+121
+00:06:11.211 --> 00:06:12.801
+Your turn.
+
+122
+00:06:15.964 --> 00:06:19.954
+They're the same function: a log rule says a to the log
+
+123
+00:06:19.804 --> 00:06:22.834
+c equals c to the log a.
+
+124
+00:06:22.684 --> 00:06:26.354
+Try c equals three and n equals eight.
+
+125
+00:06:26.204 --> 00:06:30.034
+Log of eight is three, so c to the log n is
+
+126
+00:06:29.884 --> 00:06:32.274
+three cubed: twenty-seven.
+
+127
+00:06:32.204 --> 00:06:35.634
+And eight to the log of three is twenty-seven too.
+
+128
+00:06:35.484 --> 00:06:41.234
+So O, omega and theta hold; little o and little omega don't.
+
+129
+00:06:41.664 --> 00:06:45.174
+n factorial is one times two times three,
+
+130
+00:06:45.024 --> 00:06:48.694
+up to n; zero factorial is one.
+
+131
+00:06:48.544 --> 00:06:52.854
+Each factor is at most n, so n factorial is at most
+
+132
+00:06:52.704 --> 00:06:55.654
+n to the n: a weak bound.
+
+133
+00:06:55.504 --> 00:07:00.054
+Stirling's approximation is much closer: root two pi n,
+
+134
+00:06:59.904 --> 00:07:02.454
+times n over e, to the n.
+
+135
+00:07:02.304 --> 00:07:06.134
+Watch the ratio of n factorial to it as n climbs.
+
+136
+00:07:05.984 --> 00:07:08.694
+At one, about one point oh eight.
+
+137
+00:07:08.544 --> 00:07:11.374
+At five, one point oh one seven.
+
+138
+00:07:11.224 --> 00:07:14.054
+At ten, one point oh oh eight:
+
+139
+00:07:13.904 --> 00:07:16.854
+the formula is under one percent short.
+
+140
+00:07:16.704 --> 00:07:20.174
+The ratio is e to a power between one over twelve n
+
+141
+00:07:20.024 --> 00:07:22.614
+plus one, and one over twelve n.
+
+142
+00:07:23.064 --> 00:07:26.094
+So where does n factorial sit?
+
+143
+00:07:25.944 --> 00:07:29.854
+Faster than two to the n, slower than n to the n:
+
+144
+00:07:29.704 --> 00:07:33.214
+little omega of one, little o of the other.
+
+145
+00:07:33.064 --> 00:07:37.974
+At ten: a thousand and twenty-four, about three point six million,
+
+146
+00:07:37.824 --> 00:07:39.614
+and ten billion.
+
+147
+00:07:39.464 --> 00:07:42.414
+Take logs, though, and the gap closes:
+
+148
+00:07:42.264 --> 00:07:46.174
+log of n factorial is theta of n log n.
+
+149
+00:07:46.024 --> 00:07:49.494
+Every factor is at most n, a ceiling;
+
+150
+00:07:49.344 --> 00:07:51.374
+half are at least n over two,
+
+151
+00:07:51.224 --> 00:07:54.494
+a floor; both are about n log n.
+
+152
+00:07:54.931 --> 00:07:59.321
+We write f with a bracketed i on top for f applied
+
+153
+00:07:59.171 --> 00:08:01.001
+i times in a row.
+
+154
+00:08:00.851 --> 00:08:05.241
+If f doubles its input, applying it three times to five gives
+
+155
+00:08:05.091 --> 00:08:10.761
+ten, twenty, forty: in general, two to the i times n.
+
+156
+00:08:10.611 --> 00:08:12.521
+Careful with logs.
+
+157
+00:08:12.371 --> 00:08:15.801
+Log, applied twice to sixteen, gives four,
+
+158
+00:08:15.651 --> 00:08:17.001
+then two.
+
+159
+00:08:16.851 --> 00:08:20.561
+But log of sixteen, squared, is four times four:
+
+160
+00:08:20.411 --> 00:08:21.561
+sixteen.
+
+161
+00:08:21.411 --> 00:08:26.521
+A bracketed i means applied; a plain power means raised to.
+
+162
+00:08:26.964 --> 00:08:29.034
+Now count the applications.
+
+163
+00:08:29.044 --> 00:08:32.394
+Log star of n is how many times you take the log
+
+164
+00:08:32.244 --> 00:08:34.714
+before reaching one or less.
+
+165
+00:08:34.564 --> 00:08:37.914
+Log star of two is one; of four,
+
+166
+00:08:37.764 --> 00:08:40.634
+two; of sixteen, three.
+
+167
+00:08:40.484 --> 00:08:43.914
+Of sixty-five thousand five hundred and thirty-six,
+
+168
+00:08:43.764 --> 00:08:47.674
+four: sixteen, four, two, one.
+
+169
+00:08:47.524 --> 00:08:51.434
+And of two to the sixty-five thousand five hundred and thirty-six,
+
+170
+00:08:51.284 --> 00:08:52.794
+just five.
+
+171
+00:08:52.644 --> 00:08:55.954
+That number has nearly twenty thousand digits;
+
+172
+00:08:55.804 --> 00:08:59.994
+the observable universe has about ten to the eighty atoms.
+
+173
+00:08:59.844 --> 00:09:03.594
+In practice, log star of n is at most five.
+
+174
+00:09:04.029 --> 00:09:07.379
+The same count works for any increasing function:
+
+175
+00:09:07.229 --> 00:09:11.299
+how many applications bring n down to some constant c?
+
+176
+00:09:11.149 --> 00:09:14.979
+Start from sixty-five thousand five hundred and thirty-six.
+
+177
+00:09:14.909 --> 00:09:18.739
+Subtracting one takes about n steps to reach zero.
+
+178
+00:09:18.589 --> 00:09:21.699
+Halving takes sixteen steps to reach one:
+
+179
+00:09:21.549 --> 00:09:22.739
+log n.
+
+180
+00:09:22.589 --> 00:09:25.499
+Square roots go two hundred and fifty-six,
+
+181
+00:09:25.349 --> 00:09:28.899
+sixteen, four, two: four steps to two,
+
+182
+00:09:28.749 --> 00:09:30.739
+which is log log n.
+
+183
+00:09:30.589 --> 00:09:33.139
+But square roots never get down to one,
+
+184
+00:09:32.989 --> 00:09:35.619
+so for that pair the count isn't defined.
+
+185
+00:09:36.062 --> 00:09:40.052
+Which grows faster: the log of log star n,
+
+186
+00:09:39.902 --> 00:09:42.532
+or log star of log n?
+
+187
+00:09:42.382 --> 00:09:43.892
+Your turn.
+
+188
+00:09:47.060 --> 00:09:49.730
+Log star of log n is easy:
+
+189
+00:09:49.580 --> 00:09:52.650
+taking one log first uses up one step,
+
+190
+00:09:52.500 --> 00:09:55.490
+so it's log star n, minus one.
+
+191
+00:09:55.340 --> 00:09:57.650
+The other is only a log.
+
+192
+00:09:57.500 --> 00:10:02.090
+At n equals two to the sixty-five thousand five hundred and thirty-six,
+
+193
+00:10:01.940 --> 00:10:06.730
+log star n is five, log star of log n is four,
+
+194
+00:10:06.580 --> 00:10:09.850
+and the log of log star n is log five,
+
+195
+00:10:09.700 --> 00:10:11.637
+about two point three.
+
+196
+00:10:11.487 --> 00:10:15.370
+So log star of log n is asymptotically larger.
+
+197
+00:10:15.795 --> 00:10:19.345
+Fibonacci numbers start with zero and one;
+
+198
+00:10:19.195 --> 00:10:22.505
+each one after is the sum of the two before.
+
+199
+00:10:22.355 --> 00:10:27.265
+Zero, one, one, two, three, five, eight,
+
+200
+00:10:27.115 --> 00:10:31.225
+thirteen, twenty-one, thirty-four, fifty-five.
+
+201
+00:10:31.235 --> 00:10:33.945
+Lay squares with those sides edge to edge,
+
+202
+00:10:33.795 --> 00:10:35.865
+with a quarter circle in each.
+
+203
+00:10:35.715 --> 00:10:41.025
+The rectangle's shape settles: thirty-four by twenty-one is about one point six
+
+204
+00:10:40.875 --> 00:10:42.185
+one nine.
+
+205
+00:10:42.035 --> 00:10:45.145
+The limit is the golden ratio, phi,
+
+206
+00:10:44.995 --> 00:10:49.745
+one plus root five over two, about one point six one eight.
+
+207
+00:10:49.595 --> 00:10:53.465
+Phi and its partner, phi hat, are the roots of x squared
+
+208
+00:10:53.315 --> 00:10:55.065
+equals x plus one.
+
+209
+00:10:55.495 --> 00:10:59.725
+The exact formula: F i is phi to the i,
+
+210
+00:10:59.575 --> 00:11:03.005
+minus phi hat to the i, over root five.
+
+211
+00:11:02.855 --> 00:11:05.885
+Phi hat's powers flip sign and shrink:
+
+212
+00:11:05.735 --> 00:11:09.525
+minus zero point six one eight, zero point three eight two,
+
+213
+00:11:09.375 --> 00:11:10.765
+toward zero.
+
+214
+00:11:10.615 --> 00:11:15.245
+Divided by root five, that correction is always under one half.
+
+215
+00:11:15.095 --> 00:11:19.005
+So F i is phi to the i over root five,
+
+216
+00:11:18.855 --> 00:11:19.885
+rounded.
+
+217
+00:11:19.735 --> 00:11:23.645
+For F ten, that's fifty-five point oh oh three six,
+
+218
+00:11:23.495 --> 00:11:25.525
+which rounds to fifty-five.
+
+219
+00:11:25.375 --> 00:11:29.325
+Fibonacci numbers grow exponentially, like powers of phi.
+
+220
+00:11:29.761 --> 00:11:32.871
+Now rank thirty functions by growth.
+
+221
+00:11:32.721 --> 00:11:36.631
+Many are in disguise, so unmask them first.
+
+222
+00:11:36.481 --> 00:11:39.351
+Two to the log n is just n.
+
+223
+00:11:39.201 --> 00:11:41.991
+Four to the log n is n squared.
+
+224
+00:11:41.841 --> 00:11:45.031
+Root two to the log n is root n.
+
+225
+00:11:44.881 --> 00:11:47.991
+n to the one over log n is a constant:
+
+226
+00:11:47.841 --> 00:11:48.711
+two.
+
+227
+00:11:48.561 --> 00:11:51.751
+Log n to the log n is n to the log log
+
+228
+00:11:51.601 --> 00:11:52.631
+n.
+
+229
+00:11:52.481 --> 00:11:56.431
+Check at two hundred and fifty-six, where log n is eight:
+
+230
+00:11:56.281 --> 00:11:58.751
+root two to the eighth is sixteen,
+
+231
+00:11:58.601 --> 00:12:01.031
+the square root of two fifty-six.
+
+232
+00:12:00.881 --> 00:12:03.951
+Four to the eighth is two fifty-six squared,
+
+233
+00:12:03.801 --> 00:12:06.911
+and eight to the eighth is two fifty-six cubed,
+
+234
+00:12:06.761 --> 00:12:08.951
+since log log n is three.
+
+235
+00:12:09.395 --> 00:12:12.345
+Here's the ranking, fastest first.
+
+236
+00:12:12.195 --> 00:12:16.025
+At the top, two to the two to the n plus one,
+
+237
+00:12:15.875 --> 00:12:18.265
+then two to the two to the n,
+
+238
+00:12:18.115 --> 00:12:21.625
+then the two factorials, then the exponentials:
+
+239
+00:12:21.555 --> 00:12:24.425
+e to the n, n times two to the n,
+
+240
+00:12:24.275 --> 00:12:27.465
+two to the n, and three halves to the n.
+
+241
+00:12:27.315 --> 00:12:31.865
+Next, two that beat every polynomial without being exponential:
+
+242
+00:12:31.755 --> 00:12:35.225
+n to the log log n, and log n factorial.
+
+243
+00:12:35.075 --> 00:12:38.905
+Then n cubed, n squared, n log n,
+
+244
+00:12:38.755 --> 00:12:40.665
+n, and root n.
+
+245
+00:12:40.515 --> 00:12:43.145
+Then two to the root of two log n,
+
+246
+00:12:42.995 --> 00:12:46.505
+and the logs: log squared n, natural log,
+
+247
+00:12:46.355 --> 00:12:49.145
+root log n, and log log n.
+
+248
+00:12:48.995 --> 00:12:51.945
+At the bottom: two to the log star n,
+
+249
+00:12:51.795 --> 00:12:54.825
+log star n, log of log star n,
+
+250
+00:12:54.675 --> 00:12:56.585
+and the constant one.
+
+251
+00:12:56.435 --> 00:12:59.305
+Thirty functions, twenty-four classes.
+
+252
+00:12:59.728 --> 00:13:03.398
+So every function that keeps turning up has a rung.
+
+253
+00:13:03.248 --> 00:13:06.038
+Log star barely moves at the bottom;
+
+254
+00:13:05.888 --> 00:13:08.518
+then come the logs and the polynomials.
+
+255
+00:13:08.448 --> 00:13:13.718
+Every exponential beats every polynomial, and n factorial beats two to the
+
+256
+00:13:13.568 --> 00:13:14.598
+n.
+
+257
+00:13:14.448 --> 00:13:18.198
+To place a new function, clamp it between two multiples of one
+
+258
+00:13:18.048 --> 00:13:19.158
+you know.
+
+259
+00:13:19.008 --> 00:13:22.918
+The constants fall away, and what's left is its rung.

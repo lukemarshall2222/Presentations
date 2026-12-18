@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0.0},{"name":"Floors, ceilings and remainders","t":66.83},{"name":"Polynomials and exponentials","t":145.83},{"name":"Logarithms","t":272.43},{"name":"Factorials","t":401.66},{"name":"Applied again","t":474.93},{"name":"Fibonacci and the golden ratio","t":615.8},{"name":"The whole ladder","t":689.76},{"name":"Outro","t":779.73}];

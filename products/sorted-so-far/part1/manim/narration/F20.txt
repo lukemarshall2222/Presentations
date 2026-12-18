@@ -1,0 +1,2 @@
+# F20 · Sorted so far
+So: insertion sort builds its answer one card at a time, and a loop invariant, sorted so far, proves it right. {s1} Counting its steps line by line gives a linear best case and a quadratic worst case. {s2} Keep only how the count grows, and the worst case is theta of n squared. Any method that grows more slowly will beat it, once the input is large enough. {s3} Prove it correct. Count its steps. Compare how they grow. That's the method for every algorithm, and it starts with a hand of cards.

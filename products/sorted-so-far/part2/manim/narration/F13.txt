@@ -1,0 +1,2 @@
+# F13 · The recursion tree
+Call that constant c. Then T of n is two T of n over two, plus c n. {s1} Draw it as a tree. The root costs c n, and has two children: the problems of size n over two. {s2} Expand each child: it costs c n over two, with two children of size n over four. {s3} Keep going until the problems have size one, each costing c. {s4} Now add across each level. The top is c n. The next is two times c n over two: c n again. Then four times c n over four: c n. {s5} Every level costs c n, all the way down to the n leaves.

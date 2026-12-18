@@ -1,0 +1,2 @@
+# F09 · Termination
+Termination. The outer loop stops when j goes past n. Since j goes up by one each time, at that moment j is exactly n plus one. {s1} Put n plus one in place of j in the invariant: A of one through n holds the keys that started there, in sorted order. {s2} But A of one through n is the whole array. {s3} So the whole array is sorted, and insertion sort is correct.

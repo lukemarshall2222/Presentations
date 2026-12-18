@@ -1,0 +1,2 @@
+# F05 · Merging two piles
+The real work is the merge. Picture two piles of cards, face up, each sorted with its smallest on top. {s1} Compare the two top cards, take the smaller, and put it face down on an output pile. {s2} Repeat: four, then five. When one pile runs out, put the rest of the other on the output. {s3} Each step compares just two cards, so it takes constant time, and there are at most n steps: merging is theta of n. {s4} Machines that merged two decks of punched cards in one pass were built as early as nineteen thirty-eight.

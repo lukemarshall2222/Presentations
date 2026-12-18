@@ -1,0 +1,2 @@
+# F02 · Four times the work
+How long does it take? The worst case is keys in reverse order. {s1} Then every pair is an inversion: the bigger key comes first. Each move insertion sort makes fixes exactly one. {s2} Six keys make fifteen pairs, so fifteen moves; n keys make n times n minus one, over two. {s3} That grows like n squared: theta of n squared. Double the keys, and the work goes up about four times. {s4} Is there a faster way? There is, and it starts by cutting the deck in two.

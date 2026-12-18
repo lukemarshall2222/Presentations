@@ -1,0 +1,2 @@
+# F14 · The best case
+Even for one size, the running time depends on which input you get. {s1} The best case is an array that's already sorted. Each key looks left once, sees a value no bigger than itself, and stays put. So t sub j is one, for every j. {s2} Add it up, and the running time is a times n, plus b, for constants a and b that depend on the line costs. {s3} That's a linear function of n. Six sorted keys take just five while-tests, and not a single move.
