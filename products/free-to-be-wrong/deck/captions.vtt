@@ -1,0 +1,1474 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.470
+Here are three hundred orders from a small web shop,
+
+2
+00:00:03.400 --> 00:00:05.150
+one JSON document each.
+
+3
+00:00:05.640 --> 00:00:08.030
+Nobody wrote down what an order looks like.
+
+4
+00:00:08.440 --> 00:00:11.030
+Which fields does every order have?
+
+5
+00:00:11.160 --> 00:00:14.350
+Is status free text, or one of a few words?
+
+6
+00:00:14.680 --> 00:00:16.190
+Is that string a date?
+
+7
+00:00:16.600 --> 00:00:19.150
+You could read all three hundred and guess.
+
+8
+00:00:19.240 --> 00:00:22.430
+Or you could ask a tool to write the description for you.
+
+9
+00:00:22.760 --> 00:00:25.310
+That description is called a schema.
+
+10
+00:00:26.300 --> 00:00:28.850
+This tool is called jsinfer.
+
+11
+00:00:29.180 --> 00:00:32.450
+You give it documents, and it writes a JSON Schema for them.
+
+12
+00:00:32.780 --> 00:00:34.370
+It makes three promises.
+
+13
+00:00:34.700 --> 00:00:37.730
+The schema accepts every document you gave it.
+
+14
+00:00:37.820 --> 00:00:40.930
+Every line of the schema has a reason you can ask for.
+
+15
+00:00:41.260 --> 00:00:44.050
+And the same data gives the same file,
+
+16
+00:00:43.980 --> 00:00:45.250
+byte for byte.
+
+17
+00:00:45.420 --> 00:00:48.450
+It's a research project, and about half of it is built.
+
+18
+00:00:48.780 --> 00:00:50.610
+I'll say which half as we go.
+
+19
+00:00:52.500 --> 00:00:55.890
+A JSON Schema is a blank form for JSON.
+
+20
+00:00:56.020 --> 00:00:58.210
+Each keyword is one rule.
+
+21
+00:00:58.340 --> 00:01:01.610
+Status is a string, and one of three words.
+
+22
+00:01:01.700 --> 00:01:03.290
+Placed is a date.
+
+23
+00:01:03.380 --> 00:01:06.730
+Discount is a whole number from five to fifty.
+
+24
+00:01:06.660 --> 00:01:08.890
+These five fields are required.
+
+25
+00:01:09.060 --> 00:01:12.970
+A validator lays the schema over a document and says yes or
+
+26
+00:01:12.900 --> 00:01:13.650
+no.
+
+27
+00:01:13.780 --> 00:01:16.170
+Each such rule is called a constraint,
+
+28
+00:01:16.140 --> 00:01:18.650
+and choosing the constraints is the hard part.
+
+29
+00:01:19.167 --> 00:01:22.437
+The easy way is to note every field you've seen and its
+
+30
+00:01:22.487 --> 00:01:23.117
+type.
+
+31
+00:01:23.247 --> 00:01:25.957
+Fields that every document has are required.
+
+32
+00:01:26.207 --> 00:01:29.957
+That schema is never wrong, and it says very little.
+
+33
+00:01:30.127 --> 00:01:33.397
+Status could be any string, placed any text,
+
+34
+00:01:33.487 --> 00:01:34.997
+discount any number at all.
+
+35
+00:01:35.407 --> 00:01:39.997
+jsinfer gives you exactly this if you switch every technique off.
+
+36
+00:01:40.127 --> 00:01:43.157
+Everything it does beyond this is a judgment call.
+
+37
+00:01:43.667 --> 00:01:46.457
+The judgment calls come in three kinds.
+
+38
+00:01:46.627 --> 00:01:50.617
+Structure: is this object a record with fixed fields,
+
+39
+00:01:50.547 --> 00:01:52.537
+or a map whose keys are data?
+
+40
+00:01:52.947 --> 00:01:55.937
+Are there several kinds of object in the same place?
+
+41
+00:01:56.067 --> 00:01:59.737
+Is this array a list, or a tuple where each position means
+
+42
+00:01:59.667 --> 00:02:00.297
+something?
+
+43
+00:02:00.867 --> 00:02:05.657
+Rules between fields: which are required, and which always come together?
+
+44
+00:02:06.147 --> 00:02:09.817
+And values: is this string really a date,
+
+45
+00:02:09.747 --> 00:02:11.897
+is this a closed set of choices,
+
+46
+00:02:11.827 --> 00:02:13.817
+and what range is plausible?
+
+47
+00:02:15.733 --> 00:02:19.003
+How do you choose between a loose schema and a tight one?
+
+48
+00:02:19.413 --> 00:02:22.283
+Too loose, and it tells you nothing about the data.
+
+49
+00:02:22.613 --> 00:02:25.243
+Too tight, and it's just the data again,
+
+50
+00:02:25.173 --> 00:02:26.683
+every value listed.
+
+51
+00:02:27.093 --> 00:02:30.923
+The tool's answer is an old idea from information theory:
+
+52
+00:02:30.853 --> 00:02:33.563
+the best description is the shortest one.
+
+53
+00:02:33.653 --> 00:02:35.283
+Not the shortest schema.
+
+54
+00:02:35.333 --> 00:02:39.243
+The shortest schema plus data, written down together.
+
+55
+00:02:39.733 --> 00:02:41.283
+Here's how it's measured.
+
+56
+00:02:41.413 --> 00:02:44.243
+Count the bits it takes to write down the schema.
+
+57
+00:02:44.373 --> 00:02:48.123
+Then count the bits it takes to write down every document,
+
+58
+00:02:48.053 --> 00:02:50.243
+if the reader already has the schema.
+
+59
+00:02:50.373 --> 00:02:54.043
+A loose schema is cheap, but then every value has to be
+
+60
+00:02:53.933 --> 00:02:55.643
+spelled out in full.
+
+61
+00:02:55.573 --> 00:02:57.803
+A tight one costs more to write,
+
+62
+00:02:57.733 --> 00:02:59.723
+but the data becomes cheap.
+
+63
+00:02:59.653 --> 00:03:02.923
+Add the two, and somewhere there's a lowest total.
+
+64
+00:03:03.093 --> 00:03:05.723
+This needs no hand-tuned limits.
+
+65
+00:03:05.653 --> 00:03:09.243
+The tool counts bits from how often each value occurs,
+
+66
+00:03:09.173 --> 00:03:12.283
+so the order of the documents doesn't change the answer.
+
+67
+00:03:12.800 --> 00:03:13.870
+Your turn.
+
+68
+00:03:14.000 --> 00:03:17.670
+Three hundred orders, and status was only ever new,
+
+69
+00:03:17.720 --> 00:03:21.030
+paid or shipped, each about a hundred times.
+
+70
+00:03:21.200 --> 00:03:23.670
+Should the schema list those three words,
+
+71
+00:03:23.600 --> 00:03:25.950
+or leave status open to any string?
+
+72
+00:03:26.080 --> 00:03:28.070
+Which is the shorter description?
+
+73
+00:03:32.533 --> 00:03:33.323
+List them.
+
+74
+00:03:33.733 --> 00:03:37.163
+Writing the three words into the schema costs about a hundred and
+
+75
+00:03:37.133 --> 00:03:38.203
+sixty bits.
+
+76
+00:03:38.293 --> 00:03:41.883
+After that, each order's status is just a choice of one in
+
+77
+00:03:41.813 --> 00:03:43.723
+three, under two bits each.
+
+78
+00:03:44.053 --> 00:03:48.723
+Leaving status open means spelling out every word in every order.
+
+79
+00:03:48.853 --> 00:03:51.963
+Closed comes to 645 bits.
+
+80
+00:03:52.293 --> 00:03:55.123
+Open comes to more than twelve thousand.
+
+81
+00:03:55.253 --> 00:03:58.843
+The shorter one wins, and the schema says enum.
+
+82
+00:04:00.733 --> 00:04:03.283
+Some strings aren't really strings.
+
+83
+00:04:03.693 --> 00:04:06.643
+Every placed value in these orders is a date,
+
+84
+00:04:06.573 --> 00:04:07.923
+written as text.
+
+85
+00:04:08.013 --> 00:04:11.843
+The tool notices, adds format date, and leaves a note for the
+
+86
+00:04:11.893 --> 00:04:15.723
+reader, x-latent-type, which validators ignore.
+
+87
+00:04:15.853 --> 00:04:21.203
+Emails, web addresses, UUIDs and IP addresses are found the same way.
+
+88
+00:04:21.533 --> 00:04:25.283
+Here too, the choice to add a format is made on bits.
+
+89
+00:04:25.767 --> 00:04:27.757
+Is a set of values closed?
+
+90
+00:04:28.167 --> 00:04:31.757
+The trick is to count the values you saw only once.
+
+91
+00:04:31.927 --> 00:04:35.997
+If most values repeat, you've probably seen nearly all of them.
+
+92
+00:04:35.927 --> 00:04:39.917
+If most were seen once, there are many more you haven't met.
+
+93
+00:04:40.247 --> 00:04:45.357
+Seventy-four orders had a coupon, and all seventy-four coupons were different.
+
+94
+00:04:45.247 --> 00:04:48.957
+A standard estimate from those counts says there are about two thousand
+
+95
+00:04:48.887 --> 00:04:51.117
+eight hundred coupons out there.
+
+96
+00:04:51.047 --> 00:04:55.037
+So the set stays open, and the schema gives a range instead.
+
+97
+00:04:55.533 --> 00:04:58.643
+Any rule that closes something, a set,
+
+98
+00:04:58.533 --> 00:05:02.323
+a record, a range, has to pass one more test.
+
+99
+00:05:02.813 --> 00:05:06.643
+Leave out one document, and ask whether the rule would still let
+
+100
+00:05:06.613 --> 00:05:07.763
+that document in.
+
+101
+00:05:08.493 --> 00:05:12.723
+The order ids run from a thousand to 1299.
+
+102
+00:05:12.733 --> 00:05:15.603
+Only one order has 1299.
+
+103
+00:05:15.533 --> 00:05:19.283
+Leave it out, and the largest id is 1298,
+
+104
+00:05:19.213 --> 00:05:23.523
+so a maximum of 1299 would rest on a single document.
+
+105
+00:05:23.453 --> 00:05:25.363
+That candidate is withheld.
+
+106
+00:05:25.867 --> 00:05:28.657
+The tool offers a ladder of candidates:
+
+107
+00:05:28.587 --> 00:05:31.937
+no maximum at all, the largest value seen,
+
+108
+00:05:31.867 --> 00:05:36.577
+zero, that value rounded outward, and the largest number of each common
+
+109
+00:05:36.587 --> 00:05:38.017
+integer size.
+
+110
+00:05:37.947 --> 00:05:40.097
+1299 is out.
+
+111
+00:05:40.067 --> 00:05:42.897
+Which maximum gives the shortest description?
+
+112
+00:05:47.367 --> 00:05:48.957
+1300.
+
+113
+00:05:48.887 --> 00:05:52.877
+It's 1299 rounded up, and leaving out the one order still
+
+114
+00:05:52.807 --> 00:05:55.437
+rounds to it, so it passes the test.
+
+115
+00:05:55.847 --> 00:05:59.277
+It's close enough to make each id cheap to write down,
+
+116
+00:05:59.247 --> 00:06:01.437
+and it costs a few bits to state.
+
+117
+00:06:01.607 --> 00:06:03.197
+Two thousand is looser.
+
+118
+00:06:03.527 --> 00:06:05.917
+No maximum at all is worse still,
+
+119
+00:06:05.807 --> 00:06:08.077
+and the integer limits are far worse.
+
+120
+00:06:08.167 --> 00:06:13.597
+So the schema says 1300, a bound slightly beyond anything seen.
+
+121
+00:06:15.500 --> 00:06:19.090
+Before any judgment, the documents are taken apart.
+
+122
+00:06:19.260 --> 00:06:22.290
+Every value becomes one row in a table,
+
+123
+00:06:22.220 --> 00:06:24.450
+filed under its place in the document,
+
+124
+00:06:24.380 --> 00:06:28.050
+such as items, any element, sku.
+
+125
+00:06:28.620 --> 00:06:32.130
+Every key of an object is filed under one place too.
+
+126
+00:06:32.300 --> 00:06:36.530
+So an object with a hundred thousand different keys fills one table,
+
+127
+00:06:36.460 --> 00:06:38.130
+not a hundred thousand fields.
+
+128
+00:06:38.700 --> 00:06:41.570
+Then the tool walks the places from the top down,
+
+129
+00:06:41.500 --> 00:06:43.650
+and asks its questions at each.
+
+130
+00:06:44.167 --> 00:06:48.317
+Here's another collection: two hundred days of game scores.
+
+131
+00:06:48.487 --> 00:06:51.197
+In a record, the keys are field names,
+
+132
+00:06:51.127 --> 00:06:52.717
+fixed in advance.
+
+133
+00:06:52.607 --> 00:06:55.197
+In a map, the keys are data.
+
+134
+00:06:55.167 --> 00:06:57.597
+Is scores a record or a map?
+
+135
+00:07:02.067 --> 00:07:02.857
+A map.
+
+136
+00:07:03.267 --> 00:07:07.977
+The keys are user ids, and almost every day brings new ones.
+
+137
+00:07:08.147 --> 00:07:11.497
+As a record, the schema would have to list nearly a thousand
+
+138
+00:07:11.427 --> 00:07:14.537
+field names, one per user ever seen.
+
+139
+00:07:14.707 --> 00:07:18.217
+As a map, it says once: any key,
+
+140
+00:07:18.147 --> 00:07:21.337
+and each value a whole number from nought to fifty,
+
+141
+00:07:21.387 --> 00:07:23.337
+between two and eight entries.
+
+142
+00:07:23.427 --> 00:07:24.937
+That's far shorter.
+
+143
+00:07:25.107 --> 00:07:29.257
+A pattern for the keys themselves, the letter u and five digits,
+
+144
+00:07:29.187 --> 00:07:31.497
+is planned, and not written yet.
+
+145
+00:07:32.000 --> 00:07:35.590
+Sometimes there are several kinds of object in one place.
+
+146
+00:07:35.760 --> 00:07:38.870
+Three hundred events: clicks with a position,
+
+147
+00:07:38.840 --> 00:07:41.790
+and purchases with an amount and a currency.
+
+148
+00:07:41.920 --> 00:07:44.870
+Merge them, and every field becomes optional,
+
+149
+00:07:44.760 --> 00:07:46.470
+and the schema loses the point.
+
+150
+00:07:46.800 --> 00:07:50.310
+So the tool groups objects by which fields they have,
+
+151
+00:07:50.200 --> 00:07:53.270
+and decides on bits whether to keep the groups apart.
+
+152
+00:07:53.360 --> 00:07:56.950
+Here it keeps two, each with its own required fields.
+
+153
+00:07:57.200 --> 00:07:59.110
+They're joined with anyOf.
+
+154
+00:07:59.200 --> 00:08:02.070
+oneOf would say no event fits both,
+
+155
+00:08:02.000 --> 00:08:04.790
+and that needs a proof the core can't make yet.
+
+156
+00:08:04.720 --> 00:08:05.750
+It's planned.
+
+157
+00:08:06.767 --> 00:08:08.917
+Arrays have the same question.
+
+158
+00:08:09.007 --> 00:08:11.477
+In a list, every element is alike.
+
+159
+00:08:11.807 --> 00:08:14.997
+In a tuple, each position means something:
+
+160
+00:08:14.927 --> 00:08:19.157
+here a latitude, a longitude, and the name of the map system.
+
+161
+00:08:19.327 --> 00:08:22.357
+The tool sees three elements in every place,
+
+162
+00:08:22.407 --> 00:08:25.077
+always numbers first and a word last,
+
+163
+00:08:25.007 --> 00:08:28.357
+and writes a tuple: a schema for each position,
+
+164
+00:08:28.287 --> 00:08:30.037
+and nothing after the third.
+
+165
+00:08:30.533 --> 00:08:32.923
+Then the rules between fields.
+
+166
+00:08:33.013 --> 00:08:36.803
+Required is easy: fields every document has.
+
+167
+00:08:36.933 --> 00:08:41.243
+A subtler rule: coupon and discount always come together,
+
+168
+00:08:41.173 --> 00:08:42.523
+in this data.
+
+169
+00:08:42.453 --> 00:08:45.403
+To write that as a rule, the tool must know how much
+
+170
+00:08:45.333 --> 00:08:49.243
+evidence is enough, because with little data such a rule can hold
+
+171
+00:08:49.213 --> 00:08:50.523
+by chance.
+
+172
+00:08:50.493 --> 00:08:53.243
+That limit is learned from real schemas.
+
+173
+00:08:53.253 --> 00:08:56.203
+Without a trained limit, it writes no rule,
+
+174
+00:08:56.133 --> 00:08:57.723
+which is the careful answer.
+
+175
+00:08:59.633 --> 00:09:02.903
+Every judgment you've seen goes through one place,
+
+176
+00:09:03.033 --> 00:09:04.423
+always in the same order.
+
+177
+00:09:04.753 --> 00:09:07.543
+If there's a trained model for this kind of question,
+
+178
+00:09:07.473 --> 00:09:08.343
+ask it.
+
+179
+00:09:08.433 --> 00:09:11.143
+If not, take the shortest description.
+
+180
+00:09:11.233 --> 00:09:15.343
+If that's switched off, take the answer of the highest-ranked technique.
+
+181
+00:09:15.393 --> 00:09:18.943
+And if nothing can decide, take the careful fallback.
+
+182
+00:09:19.073 --> 00:09:22.663
+Whatever happens, write down the question, every candidate,
+
+183
+00:09:22.593 --> 00:09:24.423
+and why one won.
+
+184
+00:09:24.753 --> 00:09:27.783
+On the orders, twenty-nine decisions were made,
+
+185
+00:09:27.673 --> 00:09:30.423
+and description length made all but two of them.
+
+186
+00:09:30.933 --> 00:09:33.883
+Each method of finding something is a technique,
+
+187
+00:09:33.813 --> 00:09:35.283
+with its own switch.
+
+188
+00:09:35.413 --> 00:09:38.603
+There are thirty-five registered, and fifteen are built.
+
+189
+00:09:39.013 --> 00:09:42.443
+Switch one off, and its question falls to the next in line,
+
+190
+00:09:42.373 --> 00:09:43.843
+or to the fallback.
+
+191
+00:09:43.973 --> 00:09:47.003
+The fallbacks are always the careful answer:
+
+192
+00:09:46.893 --> 00:09:50.043
+an open object, a plain list, no rule,
+
+193
+00:09:49.973 --> 00:09:50.763
+no bound.
+
+194
+00:09:51.173 --> 00:09:54.843
+Switch them all off, and you get exactly the easy schema from
+
+195
+00:09:54.773 --> 00:09:55.723
+the start.
+
+196
+00:09:56.233 --> 00:09:58.463
+Not every call is a landslide.
+
+197
+00:09:58.793 --> 00:10:02.223
+Should the order object be closed, so that no other field may
+
+198
+00:10:02.273 --> 00:10:02.943
+appear?
+
+199
+00:10:03.113 --> 00:10:07.103
+Here are the two totals: about a hundred and eighteen thousand bits
+
+200
+00:10:07.033 --> 00:10:09.263
+each, and they differ by four.
+
+201
+00:10:09.593 --> 00:10:13.303
+Closed wins, so the schema forbids extra fields.
+
+202
+00:10:13.353 --> 00:10:15.343
+That's a fair answer for these orders.
+
+203
+00:10:15.673 --> 00:10:18.543
+But it's a thin margin, and this is one of the calls
+
+204
+00:10:18.473 --> 00:10:20.383
+a trained model is meant to make.
+
+205
+00:10:20.713 --> 00:10:23.423
+The trained models aren't in the default bundle,
+
+206
+00:10:23.353 --> 00:10:26.623
+so here, description length decided alone.
+
+207
+00:10:28.533 --> 00:10:31.963
+Some questions are easier if you've seen many schemas.
+
+208
+00:10:32.053 --> 00:10:34.283
+Record or map is one.
+
+209
+00:10:34.693 --> 00:10:36.403
+So the tool can learn.
+
+210
+00:10:36.533 --> 00:10:39.723
+It takes thousands of real, published schemas,
+
+211
+00:10:39.613 --> 00:10:42.203
+and writes random documents that fit each one.
+
+212
+00:10:42.533 --> 00:10:45.963
+Now the right answer is known, because the schema is known.
+
+213
+00:10:46.293 --> 00:10:50.043
+Run the inference on those documents, and at every judgment call,
+
+214
+00:10:50.133 --> 00:10:53.403
+record what it saw and what the schema really says.
+
+215
+00:10:53.900 --> 00:10:56.610
+Five small classifiers come out of that,
+
+216
+00:10:56.540 --> 00:11:00.130
+one for each hard call: record or map,
+
+217
+00:11:00.220 --> 00:11:03.570
+closed or open record, tuple or list,
+
+218
+00:11:03.620 --> 00:11:07.170
+closed or open set, and merge or split.
+
+219
+00:11:07.340 --> 00:11:10.450
+They're classical models over features someone designed.
+
+220
+00:11:10.700 --> 00:11:12.770
+No language model is used anywhere.
+
+221
+00:11:13.260 --> 00:11:17.090
+Each one also gives a probability that has been calibrated:
+
+222
+00:11:17.020 --> 00:11:19.970
+of the answers it gives with eighty percent confidence,
+
+223
+00:11:19.980 --> 00:11:22.210
+about eighty percent should be right.
+
+224
+00:11:22.700 --> 00:11:26.130
+The only figures so far come from a small test collection of
+
+225
+00:11:26.140 --> 00:11:27.970
+twenty-five schemas.
+
+226
+00:11:27.900 --> 00:11:32.610
+On that, record or map was right ninety-six percent of the time,
+
+227
+00:11:32.540 --> 00:11:37.890
+tuple or list ninety, and closed or open set eighty-two.
+
+228
+00:11:37.820 --> 00:11:42.370
+Two models learned nothing: they gave the same answer every time.
+
+229
+00:11:42.300 --> 00:11:45.890
+Now a model like that is left out of the bundle automatically,
+
+230
+00:11:45.820 --> 00:11:49.730
+with the reason, and description length decides instead.
+
+231
+00:11:49.740 --> 00:11:51.943
+Training on the full collection is set up,
+
+232
+00:11:51.847 --> 00:11:54.610
+and is meant to fit in six hours on a laptop.
+
+233
+00:11:55.100 --> 00:11:57.090
+One rule keeps this honest.
+
+234
+00:11:57.500 --> 00:12:01.330
+Schemas used to test the tool, and near copies of them,
+
+235
+00:12:01.340 --> 00:12:03.530
+must never be used to train it.
+
+236
+00:12:03.660 --> 00:12:06.370
+So similar schemas are found and grouped,
+
+237
+00:12:06.260 --> 00:12:09.490
+and a whole group goes to training or to testing,
+
+238
+00:12:09.420 --> 00:12:10.290
+never both.
+
+239
+00:12:10.620 --> 00:12:15.010
+Before any benchmark starts, the tool checks this and refuses to go
+
+240
+00:12:14.940 --> 00:12:16.050
+on if it fails.
+
+241
+00:12:16.380 --> 00:12:19.970
+The benchmarks themselves, which will compare it with other tools,
+
+242
+00:12:19.900 --> 00:12:20.850
+are planned.
+
+243
+00:12:22.767 --> 00:12:25.317
+Here's the idea the whole design rests on.
+
+244
+00:12:25.647 --> 00:12:29.797
+The search, all the clustering and counting and learned models,
+
+245
+00:12:29.887 --> 00:12:31.397
+can't be proven right.
+
+246
+00:12:31.887 --> 00:12:35.797
+Nobody can prove that a model picks the schema an author meant.
+
+247
+00:12:35.967 --> 00:12:38.437
+So the tool doesn't trust the search.
+
+248
+00:12:38.527 --> 00:12:40.757
+The search is free to be wrong.
+
+249
+00:12:40.847 --> 00:12:44.037
+Whatever it proposes is checked by a small core,
+
+250
+00:12:44.007 --> 00:12:47.637
+called the Kernel, and the Kernel is proven correct.
+
+251
+00:12:47.567 --> 00:12:50.037
+The check is not free to be wrong.
+
+252
+00:12:50.533 --> 00:12:55.323
+The Kernel is written in Dafny, a programming language whose verifier checks
+
+253
+00:12:55.253 --> 00:12:58.283
+that the code does what its specification says,
+
+254
+00:12:58.253 --> 00:12:59.803
+for every input.
+
+255
+00:12:59.973 --> 00:13:03.723
+Then it's compiled to Python, so the code that was proven is
+
+256
+00:13:03.613 --> 00:13:05.043
+the code that runs.
+
+257
+00:13:05.093 --> 00:13:08.643
+There's no second, hand-written copy that could drift.
+
+258
+00:13:08.933 --> 00:13:12.163
+The first version of this tool had no proven core.
+
+259
+00:13:12.213 --> 00:13:14.763
+It was started again from an empty folder,
+
+260
+00:13:14.693 --> 00:13:16.603
+with the core built first.
+
+261
+00:13:17.100 --> 00:13:19.890
+The Kernel answers a few precise questions.
+
+262
+00:13:20.300 --> 00:13:22.610
+Does this schema accept this document?
+
+263
+00:13:23.020 --> 00:13:26.810
+Both answers, yes and no, are proven right.
+
+264
+00:13:26.940 --> 00:13:30.850
+Does a loosened schema still accept everything the old one did?
+
+265
+00:13:30.820 --> 00:13:34.370
+And does one schema accept only what another accepts?
+
+266
+00:13:34.780 --> 00:13:38.610
+For those two, the Kernel may say "not shown" when the answer
+
+267
+00:13:38.540 --> 00:13:39.730
+is really yes.
+
+268
+00:13:40.060 --> 00:13:42.690
+But it never says yes when the answer is no.
+
+269
+00:13:43.180 --> 00:13:46.610
+A fourth question, whether two branches can overlap,
+
+270
+00:13:46.540 --> 00:13:49.090
+is the planned proof behind oneOf.
+
+271
+00:13:49.600 --> 00:13:51.110
+How much is proven?
+
+272
+00:13:51.440 --> 00:13:55.910
+About seventeen thousand lines of Dafny, and more than two thousand proofs
+
+273
+00:13:55.840 --> 00:13:59.190
+that pass, with no step simply assumed.
+
+274
+00:13:59.120 --> 00:14:02.630
+What's left is trusted, and the project lists it:
+
+275
+00:14:02.520 --> 00:14:06.470
+the Dafny verifier and its solver, the compiler to Python,
+
+276
+00:14:06.400 --> 00:14:09.830
+Python itself, the parsers that read the JSON,
+
+277
+00:14:09.760 --> 00:14:13.190
+and a small adapter that passes values to the Kernel.
+
+278
+00:14:13.160 --> 00:14:15.030
+Even the proofs are tested.
+
+279
+00:14:14.960 --> 00:14:17.750
+Deliberately broken versions of the code are checked,
+
+280
+00:14:17.680 --> 00:14:20.470
+to make sure the proofs or tests notice.
+
+281
+00:14:20.967 --> 00:14:23.677
+Why build this, when checkers exist?
+
+282
+00:14:24.087 --> 00:14:25.437
+The project tried one.
+
+283
+00:14:25.767 --> 00:14:30.237
+A widely used open-source checker for "does A accept only what B
+
+284
+00:14:30.167 --> 00:14:34.237
+accepts" turned out to give wrong answers in eleven different kinds of
+
+285
+00:14:34.167 --> 00:14:37.717
+case, mostly a yes where the answer was no.
+
+286
+00:14:37.847 --> 00:14:40.637
+Refusing all those cases kept it safe,
+
+287
+00:14:40.567 --> 00:14:43.837
+and left thirty-two of forty-eight test questions open.
+
+288
+00:14:44.247 --> 00:14:47.997
+The Kernel's proven check, plus a search for a counterexample that the
+
+289
+00:14:47.927 --> 00:14:50.957
+Kernel then confirms, leaves none open.
+
+290
+00:14:52.867 --> 00:14:57.857
+Before anything is written, every document is checked against the finished schema.
+
+291
+00:14:57.987 --> 00:15:01.897
+If one fails, the rule it breaks is loosened by the smallest
+
+292
+00:15:01.907 --> 00:15:05.497
+step that helps, say by adding a value to an enum.
+
+293
+00:15:05.907 --> 00:15:10.137
+The Kernel confirms that the loosened schema still accepts everything it did
+
+294
+00:15:10.227 --> 00:15:10.937
+before.
+
+295
+00:15:11.107 --> 00:15:13.417
+Then all the documents are checked again.
+
+296
+00:15:13.827 --> 00:15:17.937
+After five passes, a rule that still fails is removed.
+
+297
+00:15:18.067 --> 00:15:21.817
+Each removal leaves fewer rules, so the loop must end.
+
+298
+00:15:22.307 --> 00:15:26.057
+In these examples, the first pass found nothing to fix.
+
+299
+00:15:26.567 --> 00:15:29.037
+What if the data has a mistake in it?
+
+300
+00:15:28.967 --> 00:15:33.237
+A thousand people, and one age is the word unknown.
+
+301
+00:15:33.527 --> 00:15:36.317
+Today, the tool does the faithful thing:
+
+302
+00:15:36.247 --> 00:15:38.717
+age becomes a number or a string,
+
+303
+00:15:38.727 --> 00:15:40.717
+because every document must fit.
+
+304
+00:15:41.047 --> 00:15:43.597
+That's honest, and not very useful.
+
+305
+00:15:44.087 --> 00:15:46.717
+Flagging that one document as an outlier,
+
+306
+00:15:46.727 --> 00:15:50.157
+inferring from the rest, and telling you about it is planned.
+
+307
+00:15:50.407 --> 00:15:53.357
+A certificate would then name the flagged documents,
+
+308
+00:15:53.287 --> 00:15:55.597
+so it never claims more than it checked.
+
+309
+00:15:56.100 --> 00:15:58.730
+Every run also writes a certificate.
+
+310
+00:15:58.820 --> 00:16:02.410
+It names the input files, the schema and the Kernel by their
+
+311
+00:16:02.340 --> 00:16:05.650
+digests, and says how many documents there were.
+
+312
+00:16:05.780 --> 00:16:09.210
+A separate command, certify, checks it again,
+
+313
+00:16:09.140 --> 00:16:12.050
+and uses none of the code that inferred the schema.
+
+314
+00:16:12.180 --> 00:16:15.130
+It runs the Kernel's check on every document.
+
+315
+00:16:15.220 --> 00:16:17.770
+Three hundred orders take under half a second.
+
+316
+00:16:18.180 --> 00:16:21.650
+Now change one character of the schema and run it again.
+
+317
+00:16:21.780 --> 00:16:23.010
+It refuses.
+
+318
+00:16:23.140 --> 00:16:26.170
+A certificate says the schema accepts the documents.
+
+319
+00:16:26.340 --> 00:16:28.810
+It doesn't say the schema is a good one.
+
+320
+00:16:30.700 --> 00:16:33.650
+Every constraint in the schema has an address,
+
+321
+00:16:33.580 --> 00:16:35.250
+and you can ask why it's there.
+
+322
+00:16:35.580 --> 00:16:40.450
+For status's enum: it came from the method that estimates closed sets.
+
+323
+00:16:40.700 --> 00:16:42.850
+All three hundred values agree with it.
+
+324
+00:16:43.180 --> 00:16:45.890
+Two answers were compared by description length,
+
+325
+00:16:45.860 --> 00:16:47.450
+and here are their scores.
+
+326
+00:16:47.580 --> 00:16:50.450
+If a trained model had decided, it would say so,
+
+327
+00:16:50.380 --> 00:16:53.890
+with its probability, and if a fallback had decided,
+
+328
+00:16:53.820 --> 00:16:55.490
+it would name the fallback.
+
+329
+00:16:56.000 --> 00:17:00.150
+And the same data, settings and models give the same files,
+
+330
+00:17:00.160 --> 00:17:03.830
+byte for byte, whatever the number of processor cores.
+
+331
+00:17:03.760 --> 00:17:07.350
+The documents are split across workers, and the results are put back
+
+332
+00:17:07.280 --> 00:17:09.350
+together in a fixed order.
+
+333
+00:17:09.280 --> 00:17:13.670
+Scores are computed from counts, never from the order of the documents.
+
+334
+00:17:13.560 --> 00:17:16.870
+The schema is always written in one fixed layout,
+
+335
+00:17:16.800 --> 00:17:20.230
+so two runs can be compared with an ordinary diff.
+
+336
+00:17:20.120 --> 00:17:22.630
+A run never asks you anything.
+
+337
+00:17:22.560 --> 00:17:25.750
+It finishes on its own, or tells you why not.
+
+338
+00:17:27.667 --> 00:17:29.657
+So where does it stand?
+
+339
+00:17:29.827 --> 00:17:32.857
+Fifteen of the thirty-five techniques are built,
+
+340
+00:17:32.787 --> 00:17:35.657
+and so is everything around them: reading,
+
+341
+00:17:35.627 --> 00:17:40.137
+deciding, training, the Kernel, certificates, explanations.
+
+342
+00:17:40.547 --> 00:17:45.097
+Planned are outliers; finding where the data changed over time;
+
+343
+00:17:45.027 --> 00:17:49.177
+groups of fields; tagged unions; shared definitions,
+
+344
+00:17:49.267 --> 00:17:53.337
+including shapes that contain themselves; patterns for map keys;
+
+345
+00:17:53.267 --> 00:17:58.417
+keys and references; oneOf; and the benchmarks against other tools.
+
+346
+00:17:58.547 --> 00:18:02.270
+The speed targets, a hundred thousand documents in ten minutes on a
+
+347
+00:18:02.147 --> 00:18:04.377
+laptop, aren't measured yet.
+
+348
+00:18:04.867 --> 00:18:06.417
+Two things to watch.
+
+349
+00:18:06.547 --> 00:18:08.617
+Bounds come from the data you gave.
+
+350
+00:18:08.947 --> 00:18:13.337
+In the click events, the largest x seen was 1897,
+
+351
+00:18:13.227 --> 00:18:15.817
+and the schema says 1900.
+
+352
+00:18:15.747 --> 00:18:20.457
+If the screen is wider, tomorrow's click at 1910 will be refused.
+
+353
+00:18:20.547 --> 00:18:23.017
+Add data, or switch bounds off.
+
+354
+00:18:23.187 --> 00:18:28.217
+And enums, bounds, the report and the explanations all contain values from
+
+355
+00:18:28.147 --> 00:18:29.297
+your documents.
+
+356
+00:18:29.427 --> 00:18:33.497
+If the data is confidential, read them before you share the schema.
+
+357
+00:18:34.000 --> 00:18:37.030
+And one limit no tool can remove.
+
+358
+00:18:37.280 --> 00:18:40.990
+jsinfer sees examples, not intentions.
+
+359
+00:18:41.120 --> 00:18:44.870
+It can promise that the schema accepts the documents it was given,
+
+360
+00:18:44.880 --> 00:18:47.910
+and it can tell you why each line is there.
+
+361
+00:18:47.880 --> 00:18:50.790
+It can't promise that the schema is the one the author of
+
+362
+00:18:50.680 --> 00:18:52.230
+the data had in mind.
+
+363
+00:18:54.133 --> 00:18:55.723
+That's the whole cycle.
+
+364
+00:18:55.813 --> 00:19:00.203
+Infer a schema, read it, ask why about any line,
+
+365
+00:19:00.133 --> 00:19:02.923
+certify it, and use it with any validator.
+
+366
+00:19:03.333 --> 00:19:06.283
+The search makes guesses, and is free to be wrong.
+
+367
+00:19:06.613 --> 00:19:09.723
+The check is small, proven, and is not.
+
+368
+00:19:10.053 --> 00:19:12.523
+And every line comes with its reason.
+

@@ -594,7 +594,7 @@ CATEGORIES: list[Category] = [
     ),
     Category(
         "verifying-software", "Verifying Software", "",
-        "How programs are checked, a paper on checking chatbots, the IronOxide kernel, proof coverage for Verus, and how SPARK compares with other verifiers.",
+        "How programs are checked, a paper on checking chatbots, the IronOxide kernel, proof coverage for Verus, schema inference with a proven core, and how SPARK compares with other verifiers.",
         [
             Chapter("ways-to-verify", "Topic", "Ways to verify programs",
                     [V("three-ways-to-trust-code-video", "Three Ways to Trust Code", "Model checkers vs deductive verifiers vs proof assistants (rendered video)", "proving-programs/remake")]),
@@ -609,6 +609,8 @@ CATEGORIES: list[Category] = [
                     [V("switch-it-off", "Switch It Off", "verus-cov as built: switches in the query, three checks per goal, statuses, vacuity and trust, replaceable elements, workspaces, cost and determinism, how it was built (rendered video)", "switch-it-off")]),
             Chapter("evc", "Project", "Requirement coverage for Verus",
                     [V("nobody-promised-that", "Nobody Promised That", "evc: do a crate's verified contracts guarantee its written requirements? Formulas, bindings, a sealed harness, nine verdicts, tests of the tester, an honest score and approvals tied to text (rendered video)", "nobody-promised-that")]),
+            Chapter("jsinfer", "Project", "JSON Schema inference with a proven core",
+                    [V("free-to-be-wrong", "Free to Be Wrong", "jsinfer: choosing a schema by description length, leave-one-out bounds, records and maps, lists and tuples, one decision order, learned models, a Dafny-proven Kernel that checks the search, the soundness loop, certificates, explanations, and what is still planned (rendered video)", "free-to-be-wrong")]),
             Chapter("spark-compared", "Topic", "SPARK against other verifiers",
                     [V("no-ranking-yet", "No Ranking Yet", "What the evidence says about SPARK against Frama-C, the SMT solvers, C and Rust on speed, proof effort, AI-written proofs, design and ownership, and the same-program benchmark nobody has run (rendered video)", "no-ranking-yet")]),
         ],

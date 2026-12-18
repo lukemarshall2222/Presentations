@@ -1,0 +1,755 @@
+{
+ "all_off": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+   "coupon": {
+    "type": "integer"
+   },
+   "discount": {
+    "type": "integer"
+   },
+   "email": {
+    "type": "string"
+   },
+   "id": {
+    "type": "integer"
+   },
+   "items": {
+    "items": {
+     "properties": {
+      "quantity": {
+       "type": "integer"
+      },
+      "sku": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "quantity",
+      "sku"
+     ],
+     "type": "object"
+    },
+    "type": "array"
+   },
+   "placed": {
+    "type": "string"
+   },
+   "status": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "email",
+   "id",
+   "items",
+   "placed",
+   "status"
+  ],
+  "type": "object"
+ },
+ "certificate": {
+  "claim": "every covered document that is not flagged is accepted by its schema, and by the combined schema when one is listed, in the sense of the Kernel's Valid",
+  "combined": null,
+  "documents": 300,
+  "flagged": [],
+  "format": 1,
+  "format_oracle": {
+   "name": "jsonschema-rs",
+   "version": "0.61.2"
+  },
+  "inputs": [
+   {
+    "path": "orders.jsonl",
+    "sha256": "0166eabd65d3d14b5dc5429d01084ed765989f514d3f052b8bfeea3a7b4ee8c4"
+   }
+  ],
+  "kernel": {
+   "source_sha256": "e606a9bf4eb87fee1da1db8d3cb067083dd3e8de211957649ea6d6245d9bb801",
+   "verified": true,
+   "version": "0.1.0"
+  },
+  "opaque_patterns": [],
+  "options": {
+   "unwrap_arrays": false
+  },
+  "schemas": [
+   {
+    "covers": [
+     [
+      0,
+      299
+     ]
+    ],
+    "file": "schema.json",
+    "sha256": "d61094f18bd86f1fd1a8efeff239c6b9898ec65b1f1d7397c844a6776cdd9771"
+   }
+  ]
+ },
+ "certify": {
+  "documents": 300,
+  "seconds": 0.378,
+  "tampered": {
+   "exit": 4,
+   "message": "jsinfer: schema-digest: schema.json has another content"
+  },
+  "under_half_second": true,
+  "note": "idle re-time 2026-12-17: 0.373, 0.378, 0.397 s; 0.904 s was measured under load"
+ },
+ "coupon": {
+  "chao1": 2775,
+  "distinct": 74,
+  "max": 1000000,
+  "min": 0,
+  "n": 74,
+  "once": 74,
+  "twice": 0
+ },
+ "coupons": [
+  924041,
+  348857,
+  696001,
+  114808,
+  524079,
+  795992,
+  577945,
+  577005,
+  47975,
+  647818,
+  21364,
+  10399,
+  995338,
+  216784,
+  7841,
+  262769,
+  199061,
+  551751,
+  336982,
+  726283,
+  286881,
+  262153,
+  967875,
+  68014,
+  155562,
+  10073,
+  224816,
+  341843,
+  930354,
+  363881,
+  533231,
+  132198,
+  493632,
+  27498,
+  607489,
+  61078,
+  555273,
+  537027,
+  241267,
+  231283,
+  306245,
+  9398,
+  342556,
+  329106,
+  93603,
+  976995,
+  239156,
+  509311,
+  932869,
+  73947,
+  398475,
+  813402,
+  513122,
+  562623,
+  172747,
+  817018,
+  952477,
+  451082,
+  548772,
+  650562,
+  526220,
+  121983,
+  418075,
+  255213,
+  705687,
+  569157,
+  172703,
+  909959,
+  799664,
+  88565,
+  292293,
+  564551,
+  872588,
+  364189
+ ],
+ "decisions": {
+  "fallback": 2,
+  "mdl": 27,
+  "total": 29
+ },
+ "discount": [
+  5,
+  50
+ ],
+ "email": {
+  "format": "email",
+  "type": "string"
+ },
+ "events": {
+  "clicks": 147,
+  "n": 300,
+  "x_seen": 1897
+ },
+ "events_schema": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+   {
+    "additionalProperties": false,
+    "properties": {
+     "amount": {
+      "maximum": 500,
+      "minimum": 1,
+      "type": "integer"
+     },
+     "currency": {
+      "enum": [
+       "EUR",
+       "GBP",
+       "USD"
+      ],
+      "type": "string"
+     },
+     "kind": {
+      "const": "purchase",
+      "type": "string"
+     }
+    },
+    "required": [
+     "amount",
+     "currency",
+     "kind"
+    ],
+    "type": "object"
+   },
+   {
+    "additionalProperties": false,
+    "properties": {
+     "kind": {
+      "const": "click",
+      "type": "string"
+     },
+     "x": {
+      "maximum": 1900,
+      "minimum": 0,
+      "type": "integer"
+     },
+     "y": {
+      "maximum": 1100,
+      "minimum": 0,
+      "type": "integer"
+     }
+    },
+    "required": [
+     "kind",
+     "x",
+     "y"
+    ],
+    "type": "object"
+   }
+  ]
+ },
+ "facts": {
+  "escapes": 0,
+  "fixture_schemas": 25,
+  "max_passes": 5,
+  "max_schemas": 2000,
+  "models": {
+   "closed_or_open_enum": 0.821,
+   "closed_or_open_record": null,
+   "merge_or_split": null,
+   "record_or_map": 0.965,
+   "tuple_or_list": 0.903
+  },
+  "mutants": [
+   48,
+   46
+  ],
+  "outside_kinds": 11,
+  "outside_questions": [
+   48,
+   32
+  ],
+  "proofs": 2132,
+  "target_docs": 100000,
+  "target_minutes": 10,
+  "tests": 3099,
+  "train_hours": 6
+ },
+ "id_max": {
+  "candidates": [
+   [
+    "1300",
+    2510.6
+   ],
+   [
+    "2000",
+    3027.0
+   ],
+   [
+    "32767",
+    4517.1
+   ],
+   [
+    "65535",
+    4823.9
+   ],
+   [
+    "2147483647",
+    9330.5
+   ],
+   [
+    "4294967295",
+    9630.5
+   ],
+   [
+    "9223372036854775807",
+    18930.5
+   ],
+   [
+    "18446744073709551615",
+    19230.5
+   ],
+   [
+    "omit",
+    3919.6
+   ]
+  ],
+  "extreme": 1299,
+  "selected": "1300"
+ },
+ "id_min": 1000,
+ "id_range": [
+  1000,
+  1299
+ ],
+ "id_without_top": 1298,
+ "kernel_lines": 17249,
+ "kinds": {
+  "bound": 12,
+  "closed_or_open_enum": 6,
+  "closed_or_open_record": 2,
+  "document_outlier": 1,
+  "merge_or_split": 1,
+  "record_or_map": 2,
+  "string_constraint": 2,
+  "tuple_or_list": 1,
+  "variant_grouping": 1,
+  "version_split": 1
+ },
+ "order_line": {
+  "coupon": 924041,
+  "discount": 29,
+  "email": "user6@example.com",
+  "id": 1002,
+  "items": [
+   {
+    "quantity": 9,
+    "sku": 333
+   }
+  ],
+  "placed": "2026-02-11",
+  "status": "new"
+ },
+ "orders_n": 300,
+ "orders_schema": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+   "coupon": {
+    "maximum": 1000000,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "discount": {
+    "maximum": 50,
+    "minimum": 5,
+    "type": "integer"
+   },
+   "email": {
+    "format": "email",
+    "type": "string"
+   },
+   "id": {
+    "maximum": 1300,
+    "minimum": 1000,
+    "type": "integer"
+   },
+   "items": {
+    "items": {
+     "additionalProperties": false,
+     "properties": {
+      "quantity": {
+       "maximum": 9,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "sku": {
+       "maximum": 500,
+       "minimum": 0,
+       "type": "integer"
+      }
+     },
+     "required": [
+      "quantity",
+      "sku"
+     ],
+     "type": "object"
+    },
+    "maxItems": 5,
+    "minItems": 1,
+    "type": "array"
+   },
+   "placed": {
+    "format": "date",
+    "type": "string",
+    "x-latent-type": "date"
+   },
+   "status": {
+    "enum": [
+     "new",
+     "paid",
+     "shipped"
+    ],
+    "type": "string"
+   }
+  },
+  "required": [
+   "email",
+   "id",
+   "items",
+   "placed",
+   "status"
+  ],
+  "type": "object"
+ },
+ "people_age": {
+  "maximum": 90,
+  "minimum": 18,
+  "type": [
+   "integer",
+   "string"
+  ]
+ },
+ "people_n": 1000,
+ "placed": {
+  "format": "date",
+  "type": "string",
+  "x-latent-type": "date"
+ },
+ "placed_first": [
+  "2026-03-19",
+  "2026-07-26",
+  "2026-02-11",
+  "2026-11-07",
+  "2026-08-18",
+  "2026-01-14",
+  "2026-09-14",
+  "2026-09-13"
+ ],
+ "places_line": {
+  "at": [
+   43.6,
+   10.1,
+   "wgs84"
+  ],
+  "name": "p0"
+ },
+ "places_schema": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+   "at": {
+    "items": false,
+    "maxItems": 3,
+    "minItems": 3,
+    "prefixItems": [
+     {
+      "maximum": 55,
+      "minimum": 40,
+      "type": "number"
+     },
+     {
+      "maximum": 15,
+      "minimum": 5,
+      "type": "number"
+     },
+     {
+      "const": "wgs84",
+      "type": "string"
+     }
+    ],
+    "type": "array"
+   },
+   "name": {
+    "maxLength": 4,
+    "minLength": 2,
+    "type": "string"
+   }
+  },
+  "required": [
+   "at",
+   "name"
+  ],
+  "type": "object"
+ },
+ "record": {
+  "closed": 117718.01,
+  "margin": 3.94,
+  "open": 117721.95
+ },
+ "scores_keys": 980,
+ "scores_line": {
+  "day": 0,
+  "scores": {
+   "u17094": 23,
+   "u77678": 34,
+   "u79157": 30
+  }
+ },
+ "scores_lines": [
+  {
+   "day": 0,
+   "scores": {
+    "u17094": 23,
+    "u77678": 34,
+    "u79157": 30
+   }
+  },
+  {
+   "day": 1,
+   "scores": {
+    "u25132": 45,
+    "u61503": 16,
+    "u61638": 34,
+    "u72041": 30,
+    "u72192": 14,
+    "u76133": 4,
+    "u79377": 0
+   }
+  },
+  {
+   "day": 2,
+   "scores": {
+    "u01985": 42,
+    "u19873": 33,
+    "u30398": 40,
+    "u51109": 47,
+    "u83763": 9
+   }
+  }
+ ],
+ "scores_schema": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+   "day": {
+    "maximum": 200,
+    "minimum": 0,
+    "type": "integer"
+   },
+   "scores": {
+    "additionalProperties": {
+     "maximum": 50,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "maxProperties": 8,
+    "minProperties": 2,
+    "type": "object"
+   }
+  },
+  "required": [
+   "day",
+   "scores"
+  ],
+  "type": "object"
+ },
+ "soundness": {
+  "failed_first_pass": 0,
+  "flagged": 0,
+  "kind": "counts",
+  "limit_reached": false,
+  "passes": 1,
+  "relaxations": 0,
+  "removals": 0,
+  "validated": 300,
+  "version": 0
+ },
+ "status": {
+  "closed": 645.06,
+  "counts": {
+   "new": 91,
+   "paid": 104,
+   "shipped": 105
+  },
+  "method": "mdl",
+  "model_bits": 161.2,
+  "open": 12136.77,
+  "producer": "values.enum_estimation",
+  "support": [
+   300,
+   300
+  ],
+  "values": [
+   "new",
+   "paid",
+   "shipped"
+  ]
+ },
+ "techniques": [
+  {
+   "id": "corpus.cf_suggest",
+   "on": false
+  },
+  {
+   "id": "corpus.name_suggest",
+   "on": false
+  },
+  {
+   "id": "corpus.nearest_schema",
+   "on": false
+  },
+  {
+   "id": "decide.dm_closed_enum",
+   "on": true
+  },
+  {
+   "id": "decide.dm_closed_record",
+   "on": true
+  },
+  {
+   "id": "decide.dm_merge_split",
+   "on": true
+  },
+  {
+   "id": "decide.dm_record_map",
+   "on": true
+  },
+  {
+   "id": "decide.dm_tuple_list",
+   "on": true
+  },
+  {
+   "id": "decide.mdl",
+   "on": true
+  },
+  {
+   "id": "decide.weak_supervision",
+   "on": false
+  },
+  {
+   "id": "groups.bmf",
+   "on": false
+  },
+  {
+   "id": "groups.fpgrowth_slim",
+   "on": false
+  },
+  {
+   "id": "robust.change_point",
+   "on": false
+  },
+  {
+   "id": "robust.isolation_forest",
+   "on": false
+  },
+  {
+   "id": "robust.lof",
+   "on": false
+  },
+  {
+   "id": "robust.mdl_exceptions",
+   "on": false
+  },
+  {
+   "id": "rules.cooccurrence",
+   "on": true
+  },
+  {
+   "id": "rules.decision_trees",
+   "on": false
+  },
+  {
+   "id": "rules.exclusion",
+   "on": false
+  },
+  {
+   "id": "rules.fd_ind",
+   "on": false
+  },
+  {
+   "id": "rules.keys",
+   "on": false
+  },
+  {
+   "id": "structure.array_grammar",
+   "on": false
+  },
+  {
+   "id": "structure.hybrid_record_map",
+   "on": false
+  },
+  {
+   "id": "structure.recursion",
+   "on": false
+  },
+  {
+   "id": "structure.shared_defs",
+   "on": false
+  },
+  {
+   "id": "values.bounds",
+   "on": true
+  },
+  {
+   "id": "values.enum_estimation",
+   "on": true
+  },
+  {
+   "id": "values.format",
+   "on": true
+  },
+  {
+   "id": "values.latent_type",
+   "on": true
+  },
+  {
+   "id": "values.pattern",
+   "on": false
+  },
+  {
+   "id": "values.semantic_type",
+   "on": false
+  },
+  {
+   "id": "variants.bernoulli_mixture",
+   "on": true
+  },
+  {
+   "id": "variants.dbscan",
+   "on": true
+  },
+  {
+   "id": "variants.hdbscan",
+   "on": true
+  },
+  {
+   "id": "variants.minhash_lsh",
+   "on": true
+  }
+ ],
+ "workers_identical": {
+  "certificate.json": true,
+  "explanation.json": true,
+  "schema.json": true
+ }
+}
