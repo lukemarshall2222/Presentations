@@ -1,0 +1,922 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.350
+Four threads share one counter.
+
+2
+00:00:02.680 --> 00:00:06.390
+Each adds one to it, a quarter of a million times.
+
+3
+00:00:06.520 --> 00:00:07.790
+That should make a million.
+
+4
+00:00:08.120 --> 00:00:11.790
+I ran it, and got 318,000.
+
+5
+00:00:11.720 --> 00:00:13.470
+No crash, no warning.
+
+6
+00:00:13.880 --> 00:00:16.670
+Two thirds of the work just vanished.
+
+7
+00:00:17.000 --> 00:00:19.550
+Each thread reads the number, adds one,
+
+8
+00:00:19.480 --> 00:00:20.990
+and writes it back.
+
+9
+00:00:20.920 --> 00:00:23.470
+In between, another thread did the same.
+
+10
+00:00:24.467 --> 00:00:28.377
+What's missing is an operation that can't be interrupted.
+
+11
+00:00:30.767 --> 00:00:34.517
+Atomic comes from a Greek word for something that can't be cut.
+
+12
+00:00:34.927 --> 00:00:38.117
+An atomic operation has either finished completely,
+
+13
+00:00:38.047 --> 00:00:39.317
+or hasn't happened yet.
+
+14
+00:00:39.727 --> 00:00:41.957
+Nobody can see it half done.
+
+15
+00:00:42.207 --> 00:00:45.557
+So two threads can work on the same variable at once,
+
+16
+00:00:45.487 --> 00:00:49.717
+and each operation lands wholly before or wholly after the other.
+
+17
+00:00:49.887 --> 00:00:54.277
+Everything else threads use, locks included, is built from these.
+
+18
+00:00:54.767 --> 00:00:58.117
+In Rust these are types: AtomicBool,
+
+19
+00:00:58.207 --> 00:01:02.237
+AtomicI32, AtomicUsize, and so on.
+
+20
+00:01:02.367 --> 00:01:05.077
+Which ones you get depends on the processor,
+
+21
+00:01:05.007 --> 00:01:07.877
+but nearly every platform has them up to the size of a
+
+22
+00:01:07.807 --> 00:01:08.917
+pointer.
+
+23
+00:01:08.847 --> 00:01:11.317
+They can be changed through a shared reference,
+
+24
+00:01:11.287 --> 00:01:13.957
+so many threads can hold one at once.
+
+25
+00:01:13.847 --> 00:01:17.157
+And they all offer the same three kinds of operation:
+
+26
+00:01:17.087 --> 00:01:21.957
+load and store, fetch and modify, and compare and exchange.
+
+27
+00:01:22.467 --> 00:01:26.057
+Every atomic operation takes one more argument:
+
+28
+00:01:26.027 --> 00:01:27.337
+its memory ordering.
+
+29
+00:01:27.667 --> 00:01:30.217
+We'll use the simplest, relaxed.
+
+30
+00:01:30.387 --> 00:01:33.817
+Relaxed keeps each single variable consistent.
+
+31
+00:01:33.747 --> 00:01:37.097
+It promises nothing about two variables together.
+
+32
+00:01:37.027 --> 00:01:40.217
+If one thread writes to this one and then that one,
+
+33
+00:01:40.267 --> 00:01:43.417
+another thread might see the changes the other way round.
+
+34
+00:01:43.387 --> 00:01:47.417
+So everything here is built so that only one variable matters.
+
+35
+00:01:47.347 --> 00:01:51.177
+When that stops being true, relaxed stops being enough.
+
+36
+00:01:53.067 --> 00:01:54.777
+Load reads the value.
+
+37
+00:01:54.827 --> 00:01:56.417
+Store replaces it.
+
+38
+00:01:56.507 --> 00:01:58.017
+Both are atomic.
+
+39
+00:01:58.187 --> 00:02:00.977
+Notice that store takes a shared reference,
+
+40
+00:02:00.907 --> 00:02:02.497
+though it changes the value.
+
+41
+00:02:02.587 --> 00:02:05.377
+An ordinary integer would never let you do that.
+
+42
+00:02:05.867 --> 00:02:07.577
+Here's the classic use.
+
+43
+00:02:07.707 --> 00:02:10.017
+A background thread works in a loop.
+
+44
+00:02:10.107 --> 00:02:12.577
+Before each round, it checks a flag.
+
+45
+00:02:12.907 --> 00:02:15.057
+The main thread listens for commands.
+
+46
+00:02:15.387 --> 00:02:18.737
+Type stop, and main sets the flag to true,
+
+47
+00:02:18.667 --> 00:02:20.977
+then waits for the worker to finish its round.
+
+48
+00:02:21.307 --> 00:02:24.097
+It works well as long as the flag is checked often.
+
+49
+00:02:24.347 --> 00:02:28.097
+If one round takes a minute, stopping can take a minute too.
+
+50
+00:02:28.600 --> 00:02:29.790
+Or use a number.
+
+51
+00:02:29.720 --> 00:02:33.070
+A background thread works through a hundred items,
+
+52
+00:02:33.000 --> 00:02:35.070
+and stores how many it has done.
+
+53
+00:02:35.240 --> 00:02:38.750
+Once a second, main loads that number and prints it.
+
+54
+00:02:38.840 --> 00:02:41.510
+When it reaches a hundred, main stops.
+
+55
+00:02:41.640 --> 00:02:45.470
+One thread writes, one reads, and no lock in sight.
+
+56
+00:02:45.967 --> 00:02:47.477
+There's a small flaw.
+
+57
+00:02:47.887 --> 00:02:51.317
+If the last item finishes just after main looks,
+
+58
+00:02:51.247 --> 00:02:53.917
+main sleeps on, for up to a second.
+
+59
+00:02:54.047 --> 00:02:58.597
+In my test it noticed 342 milliseconds late.
+
+60
+00:02:58.567 --> 00:03:00.117
+So let the worker wake it.
+
+61
+00:03:00.447 --> 00:03:03.557
+Main parks with a time limit instead of sleeping,
+
+62
+00:03:03.447 --> 00:03:06.317
+and the worker unparks it after every item.
+
+63
+00:03:06.447 --> 00:03:08.517
+Now it notices at once.
+
+64
+00:03:08.607 --> 00:03:10.597
+And if nothing happens for a second,
+
+65
+00:03:10.527 --> 00:03:14.597
+main still wakes and prints, so you know the program is alive.
+
+66
+00:03:15.100 --> 00:03:18.450
+Some values never change while a program runs,
+
+67
+00:03:18.460 --> 00:03:20.690
+but take a while to work out.
+
+68
+00:03:20.660 --> 00:03:22.930
+So work it out the first time it's needed,
+
+69
+00:03:22.860 --> 00:03:24.130
+and remember it.
+
+70
+00:03:24.300 --> 00:03:27.250
+Zero means "not known yet".
+
+71
+00:03:27.220 --> 00:03:30.210
+Now, two threads call this at the same moment,
+
+72
+00:03:30.180 --> 00:03:31.970
+and nothing is stored.
+
+73
+00:03:31.860 --> 00:03:34.210
+How many times is the value calculated?
+
+74
+00:03:38.088 --> 00:03:39.198
+Twice.
+
+75
+00:03:39.128 --> 00:03:41.798
+Both see zero, both do the work,
+
+76
+00:03:41.688 --> 00:03:43.998
+and one overwrites the other.
+
+77
+00:03:43.928 --> 00:03:45.398
+That's a race.
+
+78
+00:03:45.288 --> 00:03:49.038
+It's not a data race, which would be undefined behaviour and can't
+
+79
+00:03:48.968 --> 00:03:50.931
+happen in safe Rust.
+
+80
+00:03:50.835 --> 00:03:54.718
+And here it does no harm, because both got the same answer.
+
+81
+00:03:55.233 --> 00:03:57.703
+If the calculation takes a long time,
+
+82
+00:03:57.673 --> 00:03:59.383
+doing it twice is a waste.
+
+83
+00:03:59.793 --> 00:04:02.863
+Better to let one thread work while the others wait.
+
+84
+00:04:02.993 --> 00:04:05.543
+You could build that from a condition variable,
+
+85
+00:04:05.473 --> 00:04:06.583
+but you don't have to.
+
+86
+00:04:06.913 --> 00:04:10.743
+The standard library has it: Once, and OnceLock.
+
+87
+00:04:13.133 --> 00:04:15.043
+Back to our missing two thirds.
+
+88
+00:04:15.453 --> 00:04:18.643
+What we need is to read and change the value in one
+
+89
+00:04:18.573 --> 00:04:19.123
+go.
+
+90
+00:04:19.373 --> 00:04:20.963
+That's fetch_add.
+
+91
+00:04:21.293 --> 00:04:24.643
+It adds to the atomic, and returns the value from before.
+
+92
+00:04:24.973 --> 00:04:29.923
+A hundred, plus twenty-three: the atomic now says 123,
+
+93
+00:04:29.813 --> 00:04:31.283
+but you get a hundred back.
+
+94
+00:04:31.613 --> 00:04:34.403
+There's a small family of these: subtract;
+
+95
+00:04:34.653 --> 00:04:39.043
+and, or, not-and and exclusive or, on bits;
+
+96
+00:04:38.973 --> 00:04:40.483
+maximum and minimum.
+
+97
+00:04:40.813 --> 00:04:43.763
+The one that just replaces the value is called swap.
+
+98
+00:04:44.013 --> 00:04:45.763
+If you don't need the old value,
+
+99
+00:04:45.693 --> 00:04:46.643
+ignore it.
+
+100
+00:04:47.633 --> 00:04:50.583
+So split our hundred items over four threads.
+
+101
+00:04:50.833 --> 00:04:54.103
+Store won't do any more, because each thread would wipe out the
+
+102
+00:04:54.033 --> 00:04:54.903
+others' count.
+
+103
+00:04:55.233 --> 00:04:56.823
+fetch_add does.
+
+104
+00:04:56.913 --> 00:04:59.543
+We don't know what order the threads will finish in,
+
+105
+00:04:59.513 --> 00:05:00.663
+and we don't need to.
+
+106
+00:05:00.913 --> 00:05:03.703
+Each add is whole, so the total is right.
+
+107
+00:05:04.433 --> 00:05:08.343
+One Rust detail: each closure is a move closure,
+
+108
+00:05:08.273 --> 00:05:10.623
+because it needs its own copy of t.
+
+109
+00:05:10.753 --> 00:05:13.863
+So num_done is made a reference first.
+
+110
+00:05:13.740 --> 00:05:16.583
+The reference is copied, and the counter is shared.
+
+111
+00:05:17.100 --> 00:05:18.930
+Now add statistics.
+
+112
+00:05:19.020 --> 00:05:23.210
+fetch_add for the total time, fetch_max for the longest.
+
+113
+00:05:23.340 --> 00:05:25.010
+Each one is right on its own.
+
+114
+00:05:25.260 --> 00:05:28.130
+But main reads three separate variables.
+
+115
+00:05:28.220 --> 00:05:31.970
+It might catch the count after it changed and the total before.
+
+116
+00:05:32.060 --> 00:05:34.530
+Then the average is briefly a little wrong,
+
+117
+00:05:34.460 --> 00:05:37.970
+and with relaxed ordering it can be off in either direction.
+
+118
+00:05:38.140 --> 00:05:40.770
+For a progress line, who cares?
+
+119
+00:05:40.700 --> 00:05:43.730
+If you do care, put all three in a mutex,
+
+120
+00:05:43.620 --> 00:05:45.810
+and the three updates become one.
+
+121
+00:05:46.300 --> 00:05:49.490
+Sometimes the old value is the whole point.
+
+122
+00:05:49.980 --> 00:05:52.370
+You want a different ID every time,
+
+123
+00:05:52.300 --> 00:05:53.570
+whoever asks.
+
+124
+00:05:53.660 --> 00:05:55.730
+Keep the next number in a static,
+
+125
+00:05:55.660 --> 00:05:57.170
+and fetch_add one.
+
+126
+00:05:57.580 --> 00:06:01.050
+The first caller gets zero, the second gets one.
+
+127
+00:06:01.180 --> 00:06:03.970
+No two callers can ever get the same number,
+
+128
+00:06:03.980 --> 00:06:05.410
+until you run out of them.
+
+129
+00:06:05.900 --> 00:06:09.650
+A thirty-two bit counter has about four billion values.
+
+130
+00:06:09.980 --> 00:06:12.770
+Atomic addition doesn't complain at the end.
+
+131
+00:06:12.860 --> 00:06:17.930
+It wraps round to zero, silently, even where ordinary addition would panic.
+
+132
+00:06:18.060 --> 00:06:21.570
+And a modern computer can get through four billion in seconds.
+
+133
+00:06:21.980 --> 00:06:23.490
+So let's add a limit.
+
+134
+00:06:23.580 --> 00:06:25.650
+After a thousand, panic.
+
+135
+00:06:25.740 --> 00:06:27.410
+A thousand calls succeed.
+
+136
+00:06:27.660 --> 00:06:29.370
+Two more panic.
+
+137
+00:06:29.500 --> 00:06:30.850
+What does the counter say?
+
+138
+00:06:34.739 --> 00:06:36.649
+A thousand and two.
+
+139
+00:06:36.579 --> 00:06:39.049
+The assert comes after the add.
+
+140
+00:06:38.979 --> 00:06:41.876
+The counter keeps climbing with every panic,
+
+141
+00:06:41.752 --> 00:06:46.009
+and about four billion panics later, it hands out zero again.
+
+142
+00:06:46.500 --> 00:06:48.490
+There are three usual fixes.
+
+143
+00:06:48.620 --> 00:06:53.290
+One: abort the whole process, so nothing is left to keep counting.
+
+144
+00:06:53.540 --> 00:06:56.970
+The standard library does this if you somehow clone an Arc too
+
+145
+00:06:56.900 --> 00:06:58.090
+many times.
+
+146
+00:06:58.260 --> 00:07:01.610
+Two: take the one off again before you panic.
+
+147
+00:07:01.540 --> 00:07:03.690
+The counter can go over for a moment,
+
+148
+00:07:03.620 --> 00:07:06.170
+but only by as many threads as you have.
+
+149
+00:07:06.100 --> 00:07:08.890
+Scoped threads count themselves that way.
+
+150
+00:07:08.820 --> 00:07:13.530
+Three, the only fully correct one: don't add in the first place,
+
+151
+00:07:13.420 --> 00:07:15.130
+if it would go too far.
+
+152
+00:07:15.060 --> 00:07:17.450
+For that, we need a new operation.
+
+153
+00:07:19.367 --> 00:07:20.397
+Think of a bid.
+
+154
+00:07:20.727 --> 00:07:25.357
+"If it's still at forty, I'll make it forty-five." That's compare and
+
+155
+00:07:25.287 --> 00:07:26.157
+exchange.
+
+156
+00:07:26.567 --> 00:07:28.477
+You say what you expect to find,
+
+157
+00:07:28.407 --> 00:07:29.997
+and what to put there instead.
+
+158
+00:07:30.407 --> 00:07:32.477
+If the value is what you expected,
+
+159
+00:07:32.407 --> 00:07:34.557
+it's replaced, and you get Ok.
+
+160
+00:07:34.967 --> 00:07:38.957
+If not, nothing changes, and you get an error holding the value
+
+161
+00:07:38.887 --> 00:07:40.237
+that's really there.
+
+162
+00:07:40.407 --> 00:07:44.797
+The look, the comparison and the change are a single operation.
+
+163
+00:07:44.847 --> 00:07:46.637
+Nobody can bid in between.
+
+164
+00:07:47.133 --> 00:07:49.763
+Now you can make any change at all.
+
+165
+00:07:49.693 --> 00:07:51.123
+Load the value.
+
+166
+00:07:51.093 --> 00:07:54.323
+Work out what it should become, and take your time.
+
+167
+00:07:54.333 --> 00:07:56.643
+Then compare and exchange.
+
+168
+00:07:56.573 --> 00:07:59.123
+If nobody has touched it, you're done.
+
+169
+00:07:59.053 --> 00:08:01.843
+If somebody has, you're told the new value,
+
+170
+00:08:01.773 --> 00:08:04.163
+so work it out again from there.
+
+171
+00:08:04.093 --> 00:08:07.523
+Every other atomic operation could be written this way.
+
+172
+00:08:07.493 --> 00:08:10.243
+With four threads fighting over one counter,
+
+173
+00:08:10.253 --> 00:08:14.563
+400,000 increments took about 40,000 retries,
+
+174
+00:08:14.493 --> 00:08:16.483
+and the total was exact.
+
+175
+00:08:17.467 --> 00:08:19.217
+One thing it can't see.
+
+176
+00:08:19.787 --> 00:08:22.417
+Suppose the value goes from A to B,
+
+177
+00:08:22.307 --> 00:08:24.417
+and back to A, while you were thinking.
+
+178
+00:08:24.747 --> 00:08:28.177
+Compare and exchange finds A, as expected,
+
+179
+00:08:28.107 --> 00:08:29.057
+and succeeds.
+
+180
+00:08:29.387 --> 00:08:31.137
+For a counter, that's fine.
+
+181
+00:08:31.467 --> 00:08:34.737
+For some algorithms, often with pointers, it isn't.
+
+182
+00:08:35.067 --> 00:08:37.617
+It's called the ABA problem.
+
+183
+00:08:38.133 --> 00:08:40.523
+There's a second form, called weak.
+
+184
+00:08:40.853 --> 00:08:43.563
+It's allowed to fail now and then for no reason,
+
+185
+00:08:43.493 --> 00:08:45.283
+even when the value matched.
+
+186
+00:08:45.413 --> 00:08:46.923
+Why would you want that?
+
+187
+00:08:47.093 --> 00:08:50.163
+Here's the machine code for a basic ARM processor.
+
+188
+00:08:50.293 --> 00:08:53.003
+The strong one has to contain a loop of its own,
+
+189
+00:08:52.933 --> 00:08:54.763
+in case the store doesn't go through.
+
+190
+00:08:55.173 --> 00:08:57.323
+The weak one just reports failure.
+
+191
+00:08:57.813 --> 00:09:00.443
+If you're already in a loop, as we were,
+
+192
+00:09:00.373 --> 00:09:02.763
+one loop is enough: use weak.
+
+193
+00:09:03.093 --> 00:09:05.403
+If you aren't, use the strong one.
+
+194
+00:09:06.400 --> 00:09:07.990
+Back to our IDs.
+
+195
+00:09:08.080 --> 00:09:09.030
+Load the next one.
+
+196
+00:09:09.280 --> 00:09:10.630
+Check the limit first.
+
+197
+00:09:10.640 --> 00:09:13.030
+Only then, compare and exchange.
+
+198
+00:09:13.440 --> 00:09:16.070
+Now the counter can't go past a thousand,
+
+199
+00:09:16.120 --> 00:09:19.350
+however many threads ask and however often they panic.
+
+200
+00:09:19.520 --> 00:09:22.390
+So you could raise the limit to the very last number and
+
+201
+00:09:22.320 --> 00:09:23.350
+still be safe.
+
+202
+00:09:23.840 --> 00:09:27.910
+This load, compute, retry pattern is so common that there's a method
+
+203
+00:09:27.840 --> 00:09:29.670
+for it, fetch_update.
+
+204
+00:09:30.000 --> 00:09:32.710
+The newest compilers call it try_update.
+
+205
+00:09:33.700 --> 00:09:34.570
+Last one.
+
+206
+00:09:34.980 --> 00:09:38.410
+A program needs a random key, made once,
+
+207
+00:09:38.340 --> 00:09:39.690
+the first time it's needed.
+
+208
+00:09:40.100 --> 00:09:43.850
+If two threads arrive together, they'll make two different keys.
+
+209
+00:09:44.180 --> 00:09:47.770
+We can't just store, or one thread might already be using a
+
+210
+00:09:47.700 --> 00:09:49.370
+key that's about to be overwritten.
+
+211
+00:09:49.700 --> 00:09:52.650
+So store it only if the slot is still zero.
+
+212
+00:09:53.140 --> 00:09:56.970
+Two threads each make a key, and one gets in first.
+
+213
+00:09:56.940 --> 00:09:58.810
+Which key does the other return?
+
+214
+00:10:02.696 --> 00:10:04.206
+The stored one.
+
+215
+00:10:04.136 --> 00:10:07.806
+Its exchange fails, the error holds the winning key,
+
+216
+00:10:07.696 --> 00:10:09.886
+and its own is thrown away.
+
+217
+00:10:09.816 --> 00:10:12.006
+Everyone has the same key.
+
+218
+00:10:11.896 --> 00:10:15.326
+There's no loop here, so we use the strong version:
+
+219
+00:10:15.256 --> 00:10:18.686
+a failure for no reason would hand back a zero.
+
+220
+00:10:20.600 --> 00:10:22.470
+So which one do you need?
+
+221
+00:10:22.600 --> 00:10:26.030
+To pass on a simple message, load and store.
+
+222
+00:10:26.120 --> 00:10:28.830
+To let many threads update one value,
+
+223
+00:10:28.760 --> 00:10:30.190
+fetch and modify.
+
+224
+00:10:30.440 --> 00:10:33.150
+To make a change that depends on what's there,
+
+225
+00:10:33.280 --> 00:10:34.990
+compare and exchange.
+
+226
+00:10:35.080 --> 00:10:37.630
+And if two values have to change together,
+
+227
+00:10:37.560 --> 00:10:39.950
+that's no longer a job for one atomic.
+
+228
+00:10:40.040 --> 00:10:40.990
+Use a lock.
+
+229
+00:10:41.320 --> 00:10:44.910
+Our million, by the way, with one line changed:
+
+230
+00:10:44.840 --> 00:10:45.870
+a million.
+

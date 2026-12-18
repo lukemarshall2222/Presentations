@@ -585,6 +585,8 @@ CATEGORIES: list[Category] = [
         [
             Chapter("ch1", "Chapter 1", "Basics of Rust concurrency",
                     [V("share-without-racing", "Share Without Racing", "Spawning and joining threads, scoped threads and the leak that shaped them, statics, leaking and Arc, borrowing rules and undefined behaviour, interior mutability, Send and Sync, mutexes and poisoning, reader-writer locks, thread parking and condition variables (rendered video)", "rust-atomics/part1")]),
+            Chapter("ch2", "Chapter 2", "Atomics",
+                    [V("all-or-nothing", "All or Nothing", "Atomic load and store, a stop flag, progress reporting and lazy initialization, fetch-and-modify and the overflow trap in an ID allocator, compare and exchange, the ABA problem, weak versus strong, and a key made once (rendered video)", "rust-atomics/part2")]),
             # rust-atomics: end
         ],
     ),

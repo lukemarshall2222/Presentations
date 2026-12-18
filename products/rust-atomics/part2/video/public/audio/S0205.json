@@ -1,0 +1,508 @@
+{
+ "id": "S0205",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "589aca5f45448de6",
+ "duration": 39.468,
+ "cues": {
+  "first": 5.76,
+  "zero": 9.2,
+  "two": 12.72,
+  "twice": 22.988,
+  "work": 25.708,
+  "over": 27.228,
+  "race": 28.828,
+  "noharm": 36.468
+ },
+ "gaps": [
+  {
+   "at": 18.991,
+   "d": 3.997
+  }
+ ],
+ "text": "Some values never change while a program runs, but take a while to work out. So work it out the first time it's needed, and remember it. Zero means \"not known yet\". Now, two threads call this at the same moment, and nothing is stored. How many times is the value calculated? Twice. Both see zero, both do the work, and one overwrites the other. That's a race. It's not a data race, which would be undefined behaviour and can't happen in safe Rust. And here it does no harm, because both got the same answer.",
+ "script": "Some values never change while a program runs, but take a while to work out. So work it out the first time it's needed, and remember it. Zero means \"not known yet\". Now, two threads call this at the same moment, and nothing is stored. How many times is the value calculated? Twice. Both see zero, both do the work, and one overwrites the other. That's a race. It's not a data race, which would be undefined behaviour and can't happen in safe Rust. And here it does no harm, because both got the same answer.",
+ "words": [
+  {
+   "w": "Some",
+   "s": 0,
+   "e": 0.32
+  },
+  {
+   "w": "values",
+   "s": 0.56,
+   "e": 0.8
+  },
+  {
+   "w": "never",
+   "s": 0.88,
+   "e": 1.2
+  },
+  {
+   "w": "change",
+   "s": 1.44,
+   "e": 1.68
+  },
+  {
+   "w": "while",
+   "s": 1.76,
+   "e": 1.84
+  },
+  {
+   "w": "a",
+   "s": 1.92,
+   "e": 2
+  },
+  {
+   "w": "program",
+   "s": 2.24,
+   "e": 2.48
+  },
+  {
+   "w": "runs,",
+   "s": 2.72,
+   "e": 3.2
+  },
+  {
+   "w": "but",
+   "s": 3.36,
+   "e": 3.52
+  },
+  {
+   "w": "take",
+   "s": 3.6,
+   "e": 3.68
+  },
+  {
+   "w": "a",
+   "s": 3.76,
+   "e": 3.84
+  },
+  {
+   "w": "while",
+   "s": 4,
+   "e": 4.16
+  },
+  {
+   "w": "to",
+   "s": 4.24,
+   "e": 4.32
+  },
+  {
+   "w": "work",
+   "s": 4.44,
+   "e": 4.56
+  },
+  {
+   "w": "out.",
+   "s": 4.64,
+   "e": 5.44
+  },
+  {
+   "w": "So",
+   "s": 5.56,
+   "e": 5.68
+  },
+  {
+   "w": "work",
+   "s": 5.76,
+   "e": 5.84
+  },
+  {
+   "w": "it",
+   "s": 5.92,
+   "e": 6
+  },
+  {
+   "w": "out",
+   "s": 6.08,
+   "e": 6.16
+  },
+  {
+   "w": "the",
+   "s": 6.28,
+   "e": 6.4
+  },
+  {
+   "w": "first",
+   "s": 6.52,
+   "e": 6.64
+  },
+  {
+   "w": "time",
+   "s": 6.72,
+   "e": 6.88
+  },
+  {
+   "w": "it's",
+   "s": 6.96,
+   "e": 7.12
+  },
+  {
+   "w": "needed,",
+   "s": 7.28,
+   "e": 7.68
+  },
+  {
+   "w": "and",
+   "s": 7.76,
+   "e": 7.84
+  },
+  {
+   "w": "remember",
+   "s": 8.08,
+   "e": 8.32
+  },
+  {
+   "w": "it.",
+   "s": 8.4,
+   "e": 8.88
+  },
+  {
+   "w": "Zero",
+   "s": 9.2,
+   "e": 9.68
+  },
+  {
+   "w": "means",
+   "s": 9.76,
+   "e": 10.08
+  },
+  {
+   "w": "\"not",
+   "s": 10.4,
+   "e": 10.64
+  },
+  {
+   "w": "known",
+   "s": 10.72,
+   "e": 11.04
+  },
+  {
+   "w": "yet\".",
+   "s": 11.16,
+   "e": 12
+  },
+  {
+   "w": "Now,",
+   "s": 12.12,
+   "e": 12.64
+  },
+  {
+   "w": "two",
+   "s": 12.72,
+   "e": 12.88
+  },
+  {
+   "w": "threads",
+   "s": 12.96,
+   "e": 13.36
+  },
+  {
+   "w": "call",
+   "s": 13.48,
+   "e": 13.6
+  },
+  {
+   "w": "this",
+   "s": 13.68,
+   "e": 13.76
+  },
+  {
+   "w": "at",
+   "s": 13.84,
+   "e": 13.92
+  },
+  {
+   "w": "the",
+   "s": 14,
+   "e": 14.08
+  },
+  {
+   "w": "same",
+   "s": 14.2,
+   "e": 14.32
+  },
+  {
+   "w": "moment,",
+   "s": 14.4,
+   "e": 14.96
+  },
+  {
+   "w": "and",
+   "s": 15.08,
+   "e": 15.2
+  },
+  {
+   "w": "nothing",
+   "s": 15.36,
+   "e": 15.52
+  },
+  {
+   "w": "is",
+   "s": 15.6,
+   "e": 15.68
+  },
+  {
+   "w": "stored.",
+   "s": 15.76,
+   "e": 16.72
+  },
+  {
+   "w": "How",
+   "s": 16.76,
+   "e": 16.8
+  },
+  {
+   "w": "many",
+   "s": 16.88,
+   "e": 17.04
+  },
+  {
+   "w": "times",
+   "s": 17.12,
+   "e": 17.44
+  },
+  {
+   "w": "is",
+   "s": 17.48,
+   "e": 17.52
+  },
+  {
+   "w": "the",
+   "s": 17.6,
+   "e": 17.68
+  },
+  {
+   "w": "value",
+   "s": 17.84,
+   "e": 18
+  },
+  {
+   "w": "calculated?",
+   "s": 18.08,
+   "e": 18.96
+  },
+  {
+   "w": "Twice.",
+   "s": 22.988,
+   "e": 23.948
+  },
+  {
+   "w": "Both",
+   "s": 24.028,
+   "e": 24.268
+  },
+  {
+   "w": "see",
+   "s": 24.348,
+   "e": 24.508
+  },
+  {
+   "w": "zero,",
+   "s": 24.588,
+   "e": 25.308
+  },
+  {
+   "w": "both",
+   "s": 25.388,
+   "e": 25.628
+  },
+  {
+   "w": "do",
+   "s": 25.708,
+   "e": 25.788
+  },
+  {
+   "w": "the",
+   "s": 25.868,
+   "e": 25.948
+  },
+  {
+   "w": "work,",
+   "s": 26.228,
+   "e": 26.548
+  },
+  {
+   "w": "and",
+   "s": 26.588,
+   "e": 26.748
+  },
+  {
+   "w": "one",
+   "s": 26.908,
+   "e": 27.148
+  },
+  {
+   "w": "overwrites",
+   "s": 27.228,
+   "e": 27.788
+  },
+  {
+   "w": "the",
+   "s": 27.828,
+   "e": 27.868
+  },
+  {
+   "w": "other.",
+   "s": 27.948,
+   "e": 28.748
+  },
+  {
+   "w": "That's",
+   "s": 28.828,
+   "e": 28.988
+  },
+  {
+   "w": "a",
+   "s": 29.068,
+   "e": 29.108
+  },
+  {
+   "w": "race.",
+   "s": 29.148,
+   "e": 30.148
+  },
+  {
+   "w": "It's",
+   "s": 30.188,
+   "e": 30.308
+  },
+  {
+   "w": "not",
+   "s": 30.348,
+   "e": 30.428
+  },
+  {
+   "w": "a",
+   "s": 30.508,
+   "e": 30.668
+  },
+  {
+   "w": "data",
+   "s": 30.828,
+   "e": 30.988
+  },
+  {
+   "w": "race,",
+   "s": 31.228,
+   "e": 31.508
+  },
+  {
+   "w": "which",
+   "s": 31.548,
+   "e": 31.708
+  },
+  {
+   "w": "would",
+   "s": 31.788,
+   "e": 31.868
+  },
+  {
+   "w": "be",
+   "s": 31.988,
+   "e": 32.108
+  },
+  {
+   "w": "undefined",
+   "s": 32.188,
+   "e": 32.748
+  },
+  {
+   "w": "behaviour",
+   "s": 32.868,
+   "e": 33.308
+  },
+  {
+   "w": "and",
+   "s": 33.388,
+   "e": 33.548
+  },
+  {
+   "w": "can't",
+   "s": 33.628,
+   "e": 33.788
+  },
+  {
+   "w": "happen",
+   "s": 33.868,
+   "e": 34.108
+  },
+  {
+   "w": "in",
+   "s": 34.188,
+   "e": 34.348
+  },
+  {
+   "w": "safe",
+   "s": 34.468,
+   "e": 34.588
+  },
+  {
+   "w": "Rust.",
+   "s": 34.668,
+   "e": 35.681
+  },
+  {
+   "w": "And",
+   "s": 35.735,
+   "e": 35.788
+  },
+  {
+   "w": "here",
+   "s": 35.868,
+   "e": 36.188
+  },
+  {
+   "w": "it",
+   "s": 36.268,
+   "e": 36.348
+  },
+  {
+   "w": "does",
+   "s": 36.468,
+   "e": 36.588
+  },
+  {
+   "w": "no",
+   "s": 36.668,
+   "e": 36.748
+  },
+  {
+   "w": "harm,",
+   "s": 36.828,
+   "e": 37.415
+  },
+  {
+   "w": "because",
+   "s": 37.521,
+   "e": 37.628
+  },
+  {
+   "w": "both",
+   "s": 37.708,
+   "e": 37.948
+  },
+  {
+   "w": "got",
+   "s": 38.028,
+   "e": 38.108
+  },
+  {
+   "w": "the",
+   "s": 38.188,
+   "e": 38.268
+  },
+  {
+   "w": "same",
+   "s": 38.348,
+   "e": 38.508
+  },
+  {
+   "w": "answer.",
+   "s": 38.588,
+   "e": 39.468
+  }
+ ]
+}
