@@ -95,7 +95,7 @@ export const S0702: React.FC = () => {
   const tagX = g2.col(7.5), tagTop = g2.line(comment ? 4 : 3) + 24 * 0.5 + 2;
   return (<>
     <H color={C.blue}>An example</H>
-    {S.on('eval') ? <Lab x={90} y={222} s={28} c={C.text} wt={700} o={S.ease('eval', 12)}>hash-eval needs:</Lab> : null}
+    {S.on('eval') ? <Lab x={90} y={222} s={28} c={C.text} wt={700} o={S.ease('eval', 12)}><Code>#eval</Code> needs:</Lab> : null}
     {S.on('eval') ? <Lab x={340} y={226} s={24} c={C.green} wt={700} o={S.ease('eval', 12, 8)}>a type Lean can work out</Lab> : null}
     {S.on('print') ? <Lab x={680} y={226} s={24} c={C.green} wt={700} o={S.ease('print', 12)}>a value it can print</Lab> : null}
     {S.on('fns') ? <Lab x={980} y={226} s={24} c={C.red} wt={700} o={S.ease('fns', 12)}>functions can't be printed</Lab> : null}

@@ -203,7 +203,7 @@ export const S0204: React.FC = () => {
   const cIn = S.on('helper', 10) ? S.sp('helper', 10) : 0;
   const qd = S.on('qd') ? S.sp('qd') : 0;
   return (<>
-    <H at="helper">and-Then</H>
+    <H at="helper">andThen</H>
     <LeanCard x={AC.x} y={AC.y} w={codeW(AL, AC.s)} s={AC.s} at="helper" lines={AL.map((t, i) => (i === 5 ? {t, at: 'none'} : i === 6 ? {t, at: 'some'} : t))}
       hl={[{at: 'none', a: 3, b: 3, c: C.violet, until: 'some'}, {at: 'some', a: 4, b: 4, c: C.violet, until: 'qd'}]} />
     <Info x={1200} y={AC.y} w={420} s={28} at="none" d={30} lines={[{t: ANDTHEN_OUT.split('\n')[0], at: S.at('none', 30)}, {t: ANDTHEN_OUT.split('\n')[1], at: S.at('some', 52)}]} />
