@@ -1,0 +1,423 @@
+{
+ "id": "S0502",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "2efcceedea8b72c2",
+ "duration": 31.68,
+ "cues": {
+  "next": 0,
+  "quest": 5.4,
+  "evalfirst": 8.08,
+  "takes": 9.68,
+  "accessor": 16.56,
+  "value": 20.96,
+  "exec": 25.04,
+  "noname": 28.16
+ },
+ "gaps": [],
+ "text": "Next comes a plain expression: standard out, dot put-string-line, and the question. To execute it, Lean first evaluates it. Put-string-line takes a stream and a string, and returns an I-O action. The dot after standard out is accessor notation: the stream is passed as the first argument. So the value is an action that will write the question and a newline. Then the action is executed, and the question appears. A statement that's only an expression makes no new name.",
+ "script": "Next comes a plain expression: standard out, dot put-string-line, and the question. To execute it, Lean first evaluates it. Put-string-line takes a stream and a string, and returns an I-O action. The dot after standard out is accessor notation: the stream is passed as the first argument. So the value is an action that will write the question and a newline. Then the action is executed, and the question appears. A statement that's only an expression makes no new name.",
+ "words": [
+  {
+   "w": "Next",
+   "s": 0,
+   "e": 0.4
+  },
+  {
+   "w": "comes",
+   "s": 0.48,
+   "e": 0.64
+  },
+  {
+   "w": "a",
+   "s": 0.72,
+   "e": 0.8
+  },
+  {
+   "w": "plain",
+   "s": 0.88,
+   "e": 1.12
+  },
+  {
+   "w": "expression:",
+   "s": 1.2,
+   "e": 2.24
+  },
+  {
+   "w": "standard",
+   "s": 2.32,
+   "e": 2.72
+  },
+  {
+   "w": "out,",
+   "s": 2.8,
+   "e": 3.36
+  },
+  {
+   "w": "dot",
+   "s": 3.44,
+   "e": 3.68
+  },
+  {
+   "w": "put-string-line,",
+   "s": 3.92,
+   "e": 5.2
+  },
+  {
+   "w": "and",
+   "s": 5.28,
+   "e": 5.36
+  },
+  {
+   "w": "the",
+   "s": 5.4,
+   "e": 5.44
+  },
+  {
+   "w": "question.",
+   "s": 5.52,
+   "e": 6.28
+  },
+  {
+   "w": "To",
+   "s": 6.56,
+   "e": 6.64
+  },
+  {
+   "w": "execute",
+   "s": 6.72,
+   "e": 7.12
+  },
+  {
+   "w": "it,",
+   "s": 7.2,
+   "e": 7.6
+  },
+  {
+   "w": "Lean",
+   "s": 7.68,
+   "e": 8
+  },
+  {
+   "w": "first",
+   "s": 8.08,
+   "e": 8.32
+  },
+  {
+   "w": "evaluates",
+   "s": 8.48,
+   "e": 8.96
+  },
+  {
+   "w": "it.",
+   "s": 9.04,
+   "e": 9.2
+  },
+  {
+   "w": "Put-string-line",
+   "s": 9.68,
+   "e": 10.56
+  },
+  {
+   "w": "takes",
+   "s": 10.64,
+   "e": 10.88
+  },
+  {
+   "w": "a",
+   "s": 10.92,
+   "e": 10.96
+  },
+  {
+   "w": "stream",
+   "s": 11.04,
+   "e": 11.52
+  },
+  {
+   "w": "and",
+   "s": 11.6,
+   "e": 11.68
+  },
+  {
+   "w": "a",
+   "s": 11.72,
+   "e": 11.76
+  },
+  {
+   "w": "string,",
+   "s": 11.84,
+   "e": 12.48
+  },
+  {
+   "w": "and",
+   "s": 12.52,
+   "e": 12.56
+  },
+  {
+   "w": "returns",
+   "s": 12.64,
+   "e": 13.04
+  },
+  {
+   "w": "an",
+   "s": 13.12,
+   "e": 13.2
+  },
+  {
+   "w": "I-O",
+   "s": 13.28,
+   "e": 13.6
+  },
+  {
+   "w": "action.",
+   "s": 13.68,
+   "e": 14.32
+  },
+  {
+   "w": "The",
+   "s": 14.56,
+   "e": 14.64
+  },
+  {
+   "w": "dot",
+   "s": 14.72,
+   "e": 15.04
+  },
+  {
+   "w": "after",
+   "s": 15.12,
+   "e": 15.36
+  },
+  {
+   "w": "standard",
+   "s": 15.44,
+   "e": 15.84
+  },
+  {
+   "w": "out",
+   "s": 15.92,
+   "e": 16.24
+  },
+  {
+   "w": "is",
+   "s": 16.32,
+   "e": 16.48
+  },
+  {
+   "w": "accessor",
+   "s": 16.56,
+   "e": 17.04
+  },
+  {
+   "w": "notation:",
+   "s": 17.32,
+   "e": 18.08
+  },
+  {
+   "w": "the",
+   "s": 18.12,
+   "e": 18.16
+  },
+  {
+   "w": "stream",
+   "s": 18.24,
+   "e": 18.64
+  },
+  {
+   "w": "is",
+   "s": 18.72,
+   "e": 18.8
+  },
+  {
+   "w": "passed",
+   "s": 18.88,
+   "e": 19.12
+  },
+  {
+   "w": "as",
+   "s": 19.2,
+   "e": 19.28
+  },
+  {
+   "w": "the",
+   "s": 19.36,
+   "e": 19.44
+  },
+  {
+   "w": "first",
+   "s": 19.52,
+   "e": 19.76
+  },
+  {
+   "w": "argument.",
+   "s": 19.84,
+   "e": 20.32
+  },
+  {
+   "w": "So",
+   "s": 20.8,
+   "e": 20.88
+  },
+  {
+   "w": "the",
+   "s": 20.96,
+   "e": 21.04
+  },
+  {
+   "w": "value",
+   "s": 21.12,
+   "e": 21.44
+  },
+  {
+   "w": "is",
+   "s": 21.52,
+   "e": 21.6
+  },
+  {
+   "w": "an",
+   "s": 21.68,
+   "e": 21.76
+  },
+  {
+   "w": "action",
+   "s": 21.84,
+   "e": 22.16
+  },
+  {
+   "w": "that",
+   "s": 22.24,
+   "e": 22.32
+  },
+  {
+   "w": "will",
+   "s": 22.4,
+   "e": 22.48
+  },
+  {
+   "w": "write",
+   "s": 22.56,
+   "e": 22.72
+  },
+  {
+   "w": "the",
+   "s": 22.8,
+   "e": 22.88
+  },
+  {
+   "w": "question",
+   "s": 22.96,
+   "e": 23.44
+  },
+  {
+   "w": "and",
+   "s": 23.52,
+   "e": 23.6
+  },
+  {
+   "w": "a",
+   "s": 23.68,
+   "e": 23.72
+  },
+  {
+   "w": "newline.",
+   "s": 23.76,
+   "e": 24.4
+  },
+  {
+   "w": "Then",
+   "s": 24.8,
+   "e": 24.96
+  },
+  {
+   "w": "the",
+   "s": 25.04,
+   "e": 25.08
+  },
+  {
+   "w": "action",
+   "s": 25.12,
+   "e": 25.36
+  },
+  {
+   "w": "is",
+   "s": 25.44,
+   "e": 25.52
+  },
+  {
+   "w": "executed,",
+   "s": 25.6,
+   "e": 26.48
+  },
+  {
+   "w": "and",
+   "s": 26.52,
+   "e": 26.56
+  },
+  {
+   "w": "the",
+   "s": 26.64,
+   "e": 26.72
+  },
+  {
+   "w": "question",
+   "s": 26.8,
+   "e": 27.12
+  },
+  {
+   "w": "appears.",
+   "s": 27.24,
+   "e": 27.76
+  },
+  {
+   "w": "A",
+   "s": 28.16,
+   "e": 28.24
+  },
+  {
+   "w": "statement",
+   "s": 28.44,
+   "e": 28.64
+  },
+  {
+   "w": "that's",
+   "s": 28.72,
+   "e": 28.96
+  },
+  {
+   "w": "only",
+   "s": 29.08,
+   "e": 29.2
+  },
+  {
+   "w": "an",
+   "s": 29.28,
+   "e": 29.36
+  },
+  {
+   "w": "expression",
+   "s": 29.72,
+   "e": 30.08
+  },
+  {
+   "w": "makes",
+   "s": 30.24,
+   "e": 30.48
+  },
+  {
+   "w": "no",
+   "s": 30.56,
+   "e": 30.72
+  },
+  {
+   "w": "new",
+   "s": 30.8,
+   "e": 30.96
+  },
+  {
+   "w": "name.",
+   "s": 31.04,
+   "e": 31.68
+  }
+ ]
+}

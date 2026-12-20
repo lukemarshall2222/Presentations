@@ -1,0 +1,642 @@
+{
+ "id": "S0501",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "7049153c7e6a49bd",
+ "duration": 47.28,
+ "cues": {
+  "now": 0,
+  "first": 4.88,
+  "arrowlet": 10.16,
+  "evals": 12.72,
+  "lookup": 16.72,
+  "then": 20.24,
+  "returns": 22.4,
+  "type": 26.32,
+  "base": 32.24,
+  "global": 37.28,
+  "replace": 40.64,
+  "second": 44.24
+ },
+ "gaps": [],
+ "text": "Now let's execute the do block one statement at a time. The first is let standard in, left arrow, I-O-dot-get-standard-in. To execute a let with an arrow, Lean first evaluates the expression on the right. It's just a name, so its value is looked up: a built-in primitive action. Then that action is executed, and it returns a value standing for the standard input stream, of type I-O-F-S-Stream. That value gets the name standard in for the rest of the block. Lean writes its type with Base-I-O: an I-O action that can't fail. It's an action, not a global variable as in C, because a program can replace its standard streams for a while. The second statement gets standard out the same way.",
+ "script": "Now let's execute the do block one statement at a time. The first is let standard in, left arrow, I-O-dot-get-standard-in. To execute a let with an arrow, Lean first evaluates the expression on the right. It's just a name, so its value is looked up: a built-in primitive action. Then that action is executed, and it returns a value standing for the standard input stream, of type I-O-F-S-Stream. That value gets the name standard in for the rest of the block. Lean writes its type with Base-I-O: an I-O action that can't fail. It's an action, not a global variable as in C, because a program can replace its standard streams for a while. The second statement gets standard out the same way.",
+ "words": [
+  {
+   "w": "Now",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "let's",
+   "s": 0.32,
+   "e": 0.48
+  },
+  {
+   "w": "execute",
+   "s": 0.72,
+   "e": 0.96
+  },
+  {
+   "w": "the",
+   "s": 1,
+   "e": 1.04
+  },
+  {
+   "w": "do",
+   "s": 1.2,
+   "e": 1.36
+  },
+  {
+   "w": "block",
+   "s": 1.44,
+   "e": 1.76
+  },
+  {
+   "w": "one",
+   "s": 1.92,
+   "e": 2.08
+  },
+  {
+   "w": "statement",
+   "s": 2.16,
+   "e": 2.56
+  },
+  {
+   "w": "at",
+   "s": 2.64,
+   "e": 2.72
+  },
+  {
+   "w": "a",
+   "s": 2.76,
+   "e": 2.8
+  },
+  {
+   "w": "time.",
+   "s": 2.88,
+   "e": 3.56
+  },
+  {
+   "w": "The",
+   "s": 3.84,
+   "e": 3.92
+  },
+  {
+   "w": "first",
+   "s": 4,
+   "e": 4.32
+  },
+  {
+   "w": "is",
+   "s": 4.48,
+   "e": 4.64
+  },
+  {
+   "w": "let",
+   "s": 4.88,
+   "e": 5.12
+  },
+  {
+   "w": "standard",
+   "s": 5.2,
+   "e": 5.6
+  },
+  {
+   "w": "in,",
+   "s": 5.68,
+   "e": 6.32
+  },
+  {
+   "w": "left",
+   "s": 6.4,
+   "e": 6.64
+  },
+  {
+   "w": "arrow,",
+   "s": 6.8,
+   "e": 7.44
+  },
+  {
+   "w": "I-O-dot-get-standard-in.",
+   "s": 7.52,
+   "e": 9.6
+  },
+  {
+   "w": "To",
+   "s": 10.16,
+   "e": 10.24
+  },
+  {
+   "w": "execute",
+   "s": 10.32,
+   "e": 10.72
+  },
+  {
+   "w": "a",
+   "s": 10.8,
+   "e": 10.88
+  },
+  {
+   "w": "let",
+   "s": 10.96,
+   "e": 11.2
+  },
+  {
+   "w": "with",
+   "s": 11.28,
+   "e": 11.36
+  },
+  {
+   "w": "an",
+   "s": 11.44,
+   "e": 11.52
+  },
+  {
+   "w": "arrow,",
+   "s": 11.6,
+   "e": 12.32
+  },
+  {
+   "w": "Lean",
+   "s": 12.4,
+   "e": 12.64
+  },
+  {
+   "w": "first",
+   "s": 12.72,
+   "e": 12.96
+  },
+  {
+   "w": "evaluates",
+   "s": 13.04,
+   "e": 13.6
+  },
+  {
+   "w": "the",
+   "s": 13.64,
+   "e": 13.68
+  },
+  {
+   "w": "expression",
+   "s": 13.76,
+   "e": 14.32
+  },
+  {
+   "w": "on",
+   "s": 14.36,
+   "e": 14.4
+  },
+  {
+   "w": "the",
+   "s": 14.48,
+   "e": 14.52
+  },
+  {
+   "w": "right.",
+   "s": 14.56,
+   "e": 14.96
+  },
+  {
+   "w": "It's",
+   "s": 15.44,
+   "e": 15.6
+  },
+  {
+   "w": "just",
+   "s": 15.68,
+   "e": 15.84
+  },
+  {
+   "w": "a",
+   "s": 15.88,
+   "e": 15.92
+  },
+  {
+   "w": "name,",
+   "s": 16,
+   "e": 16.48
+  },
+  {
+   "w": "so",
+   "s": 16.56,
+   "e": 16.64
+  },
+  {
+   "w": "its",
+   "s": 16.72,
+   "e": 16.8
+  },
+  {
+   "w": "value",
+   "s": 16.88,
+   "e": 17.2
+  },
+  {
+   "w": "is",
+   "s": 17.28,
+   "e": 17.36
+  },
+  {
+   "w": "looked",
+   "s": 17.44,
+   "e": 17.6
+  },
+  {
+   "w": "up:",
+   "s": 17.68,
+   "e": 18.24
+  },
+  {
+   "w": "a",
+   "s": 18.28,
+   "e": 18.32
+  },
+  {
+   "w": "built-in",
+   "s": 18.4,
+   "e": 18.8
+  },
+  {
+   "w": "primitive",
+   "s": 18.88,
+   "e": 19.28
+  },
+  {
+   "w": "action.",
+   "s": 19.36,
+   "e": 19.76
+  },
+  {
+   "w": "Then",
+   "s": 20.24,
+   "e": 20.48
+  },
+  {
+   "w": "that",
+   "s": 20.56,
+   "e": 20.72
+  },
+  {
+   "w": "action",
+   "s": 20.8,
+   "e": 21.12
+  },
+  {
+   "w": "is",
+   "s": 21.2,
+   "e": 21.28
+  },
+  {
+   "w": "executed,",
+   "s": 21.36,
+   "e": 22.24
+  },
+  {
+   "w": "and",
+   "s": 22.28,
+   "e": 22.32
+  },
+  {
+   "w": "it",
+   "s": 22.4,
+   "e": 22.48
+  },
+  {
+   "w": "returns",
+   "s": 22.68,
+   "e": 22.88
+  },
+  {
+   "w": "a",
+   "s": 22.92,
+   "e": 22.96
+  },
+  {
+   "w": "value",
+   "s": 23.04,
+   "e": 23.36
+  },
+  {
+   "w": "standing",
+   "s": 23.44,
+   "e": 23.84
+  },
+  {
+   "w": "for",
+   "s": 23.92,
+   "e": 23.96
+  },
+  {
+   "w": "the",
+   "s": 24,
+   "e": 24.08
+  },
+  {
+   "w": "standard",
+   "s": 24.16,
+   "e": 24.56
+  },
+  {
+   "w": "input",
+   "s": 24.64,
+   "e": 24.96
+  },
+  {
+   "w": "stream,",
+   "s": 25.04,
+   "e": 25.6
+  },
+  {
+   "w": "of",
+   "s": 25.64,
+   "e": 25.68
+  },
+  {
+   "w": "type",
+   "s": 25.76,
+   "e": 26.08
+  },
+  {
+   "w": "I-O-F-S-Stream.",
+   "s": 26.32,
+   "e": 27.84
+  },
+  {
+   "w": "That",
+   "s": 28.32,
+   "e": 28.48
+  },
+  {
+   "w": "value",
+   "s": 28.56,
+   "e": 28.88
+  },
+  {
+   "w": "gets",
+   "s": 28.96,
+   "e": 29.12
+  },
+  {
+   "w": "the",
+   "s": 29.2,
+   "e": 29.28
+  },
+  {
+   "w": "name",
+   "s": 29.36,
+   "e": 29.52
+  },
+  {
+   "w": "standard",
+   "s": 29.76,
+   "e": 30.16
+  },
+  {
+   "w": "in",
+   "s": 30.24,
+   "e": 30.56
+  },
+  {
+   "w": "for",
+   "s": 30.64,
+   "e": 30.72
+  },
+  {
+   "w": "the",
+   "s": 30.8,
+   "e": 30.84
+  },
+  {
+   "w": "rest",
+   "s": 30.88,
+   "e": 31.12
+  },
+  {
+   "w": "of",
+   "s": 31.16,
+   "e": 31.2
+  },
+  {
+   "w": "the",
+   "s": 31.24,
+   "e": 31.28
+  },
+  {
+   "w": "block.",
+   "s": 31.36,
+   "e": 31.76
+  },
+  {
+   "w": "Lean",
+   "s": 32.24,
+   "e": 32.48
+  },
+  {
+   "w": "writes",
+   "s": 32.6,
+   "e": 32.72
+  },
+  {
+   "w": "its",
+   "s": 32.8,
+   "e": 32.96
+  },
+  {
+   "w": "type",
+   "s": 33.04,
+   "e": 33.28
+  },
+  {
+   "w": "with",
+   "s": 33.36,
+   "e": 33.52
+  },
+  {
+   "w": "Base-I-O:",
+   "s": 33.6,
+   "e": 34.88
+  },
+  {
+   "w": "an",
+   "s": 34.96,
+   "e": 35.04
+  },
+  {
+   "w": "I-O",
+   "s": 35.12,
+   "e": 35.44
+  },
+  {
+   "w": "action",
+   "s": 35.64,
+   "e": 35.84
+  },
+  {
+   "w": "that",
+   "s": 35.92,
+   "e": 36
+  },
+  {
+   "w": "can't",
+   "s": 36.16,
+   "e": 36.4
+  },
+  {
+   "w": "fail.",
+   "s": 36.48,
+   "e": 36.88
+  },
+  {
+   "w": "It's",
+   "s": 37.28,
+   "e": 37.44
+  },
+  {
+   "w": "an",
+   "s": 37.48,
+   "e": 37.52
+  },
+  {
+   "w": "action,",
+   "s": 37.6,
+   "e": 38.24
+  },
+  {
+   "w": "not",
+   "s": 38.32,
+   "e": 38.4
+  },
+  {
+   "w": "a",
+   "s": 38.48,
+   "e": 38.52
+  },
+  {
+   "w": "global",
+   "s": 38.56,
+   "e": 38.88
+  },
+  {
+   "w": "variable",
+   "s": 38.96,
+   "e": 39.44
+  },
+  {
+   "w": "as",
+   "s": 39.52,
+   "e": 39.6
+  },
+  {
+   "w": "in",
+   "s": 39.68,
+   "e": 39.84
+  },
+  {
+   "w": "C,",
+   "s": 39.92,
+   "e": 40.56
+  },
+  {
+   "w": "because",
+   "s": 40.64,
+   "e": 40.8
+  },
+  {
+   "w": "a",
+   "s": 40.88,
+   "e": 40.96
+  },
+  {
+   "w": "program",
+   "s": 41.16,
+   "e": 41.36
+  },
+  {
+   "w": "can",
+   "s": 41.44,
+   "e": 41.6
+  },
+  {
+   "w": "replace",
+   "s": 41.8,
+   "e": 42
+  },
+  {
+   "w": "its",
+   "s": 42.08,
+   "e": 42.16
+  },
+  {
+   "w": "standard",
+   "s": 42.24,
+   "e": 42.56
+  },
+  {
+   "w": "streams",
+   "s": 42.64,
+   "e": 43.04
+  },
+  {
+   "w": "for",
+   "s": 43.12,
+   "e": 43.2
+  },
+  {
+   "w": "a",
+   "s": 43.24,
+   "e": 43.28
+  },
+  {
+   "w": "while.",
+   "s": 43.36,
+   "e": 43.96
+  },
+  {
+   "w": "The",
+   "s": 44.24,
+   "e": 44.32
+  },
+  {
+   "w": "second",
+   "s": 44.4,
+   "e": 44.64
+  },
+  {
+   "w": "statement",
+   "s": 44.72,
+   "e": 45.12
+  },
+  {
+   "w": "gets",
+   "s": 45.2,
+   "e": 45.44
+  },
+  {
+   "w": "standard",
+   "s": 45.64,
+   "e": 45.84
+  },
+  {
+   "w": "out",
+   "s": 45.92,
+   "e": 46.24
+  },
+  {
+   "w": "the",
+   "s": 46.32,
+   "e": 46.4
+  },
+  {
+   "w": "same",
+   "s": 46.52,
+   "e": 46.64
+  },
+  {
+   "w": "way.",
+   "s": 46.72,
+   "e": 47.28
+  }
+ ]
+}

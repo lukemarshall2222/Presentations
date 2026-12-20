@@ -1,0 +1,31 @@
+{
+  "name": "describe-then-do",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Main ../out/describe-then-do.mp4 --gl=angle"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.2",
+    "@react-three/postprocessing": "3.2.2",
+    "@remotion/cli": "^4.0.548",
+    "@remotion/google-fonts": "^4.0.548",
+    "@remotion/media-utils": "^4.0.548",
+    "@remotion/paths": "^4.0.548",
+    "@remotion/three": "4.0.548",
+    "@remotion/transitions": "^4.0.548",
+    "@types/react": "^19.3.3",
+    "d3": "7.9.2",
+    "matter-js": "0.20.0",
+    "postprocessing": "6.39.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.548",
+    "roughjs": "4.6.6",
+    "three": "0.187.0",
+    "typescript": "^7.0.2"
+  }
+}

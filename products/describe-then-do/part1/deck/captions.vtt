@@ -1,0 +1,1022 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.550
+Ask Lean for one plus two, and it answers three.
+
+2
+00:00:03.880 --> 00:00:06.670
+Ask again tomorrow, and it's still three.
+
+3
+00:00:06.840 --> 00:00:11.710
+In Lean, evaluating the same expression always gives the same result,
+
+4
+00:00:11.600 --> 00:00:14.670
+and that's a big part of what makes Lean programs easy to
+
+5
+00:00:14.600 --> 00:00:15.710
+reason about.
+
+6
+00:00:15.880 --> 00:00:18.590
+But here's a Lean program that asks for your name.
+
+7
+00:00:18.920 --> 00:00:21.990
+Run it twice, and it greets two different people.
+
+8
+00:00:22.120 --> 00:00:24.670
+The world it talks to keeps changing:
+
+9
+00:00:24.600 --> 00:00:27.070
+what people type, what's in a file,
+
+10
+00:00:27.000 --> 00:00:28.750
+whether it's raining at the launch pad.
+
+11
+00:00:29.160 --> 00:00:32.670
+So how does a language where nothing changes run a program like
+
+12
+00:00:32.680 --> 00:00:33.230
+this?
+
+13
+00:00:33.733 --> 00:00:39.083
+This is Describe, Then Do: how a language that never changes talks
+
+14
+00:00:38.973 --> 00:00:40.683
+to a world that does.
+
+15
+00:00:42.600 --> 00:00:45.390
+First, what you need to know about Lean.
+
+16
+00:00:46.040 --> 00:00:49.390
+You write an expression, and Lean evaluates it:
+
+17
+00:00:49.320 --> 00:00:53.070
+it replaces each part by its value until a single value is
+
+18
+00:00:53.240 --> 00:00:55.870
+left, the way you'd work out arithmetic.
+
+19
+00:00:55.800 --> 00:01:00.470
+A name, once defined, always stands for the same value.
+
+20
+00:01:00.440 --> 00:01:04.390
+Every expression has a type, checked before anything runs.
+
+21
+00:01:04.280 --> 00:01:07.150
+And a function's type has an arrow in it.
+
+22
+00:01:07.240 --> 00:01:12.270
+Nat.succ has type Nat, arrow, Nat: give it a natural number,
+
+23
+00:01:12.200 --> 00:01:14.670
+such as four, and it gives one back,
+
+24
+00:01:14.920 --> 00:01:15.310
+five.
+
+25
+00:01:17.200 --> 00:01:20.390
+The simplest way to run a Lean program is from the command
+
+26
+00:01:20.320 --> 00:01:21.110
+line.
+
+27
+00:01:21.280 --> 00:01:24.710
+Put this in a file called Hello.lean:
+
+28
+00:01:24.640 --> 00:01:27.150
+one definition, named main.
+
+29
+00:01:27.280 --> 00:01:31.350
+Then run lean --run Hello.lean.
+
+30
+00:01:31.760 --> 00:01:35.030
+Lean finds the definition called main and runs it.
+
+31
+00:01:35.120 --> 00:01:37.510
+The program prints Hello, world!
+
+32
+00:01:37.440 --> 00:01:38.550
+and exits.
+
+33
+00:01:39.033 --> 00:01:41.903
+Look at main's type: IO Unit.
+
+34
+00:01:42.153 --> 00:01:45.263
+There's no arrow in it, so main isn't a function.
+
+35
+00:01:45.513 --> 00:01:47.103
+It takes no argument at all.
+
+36
+00:01:47.433 --> 00:01:49.903
+And Unit is the simplest type there is.
+
+37
+00:01:50.153 --> 00:01:53.663
+It has just one value, written as ().
+
+38
+00:01:54.073 --> 00:01:58.623
+Where C has void functions, every Lean function takes an argument and
+
+39
+00:01:58.673 --> 00:02:02.463
+returns a value, and Unit stands in when there's nothing interesting to
+
+40
+00:02:02.393 --> 00:02:03.023
+pass.
+
+41
+00:02:03.433 --> 00:02:06.063
+A Bool carries one bit of information.
+
+42
+00:02:06.153 --> 00:02:10.063
+A Unit carries none: you know what it is before you look.
+
+43
+00:02:10.567 --> 00:02:12.797
+So what is IO Unit?
+
+44
+00:02:13.287 --> 00:02:17.357
+For any type alpha, IO α is the type of a program
+
+45
+00:02:17.327 --> 00:02:20.637
+that, when it's executed, may have side effects,
+
+46
+00:02:20.567 --> 00:02:24.397
+and then either throws an exception or returns a value of type
+
+47
+00:02:24.327 --> 00:02:24.957
+alpha.
+
+48
+00:02:25.447 --> 00:02:28.157
+These programs are called IO actions.
+
+49
+00:02:28.647 --> 00:02:32.077
+Evaluating an expression follows the mathematical rules,
+
+50
+00:02:32.007 --> 00:02:33.277
+with no side effects.
+
+51
+00:02:33.767 --> 00:02:38.237
+Executing an IO action relies on something outside Lean to act on
+
+52
+00:02:38.127 --> 00:02:39.117
+the world.
+
+53
+00:02:39.287 --> 00:02:43.117
+IO.println takes a string and gives back an action.
+
+54
+00:02:43.527 --> 00:02:47.037
+Evaluate it on Hello, world, and you have a value of type
+
+55
+00:02:47.047 --> 00:02:49.517
+IO Unit, and nothing has been printed.
+
+56
+00:02:49.927 --> 00:02:53.517
+Only when that action is executed is the text written to standard
+
+57
+00:02:53.447 --> 00:02:54.077
+output.
+
+58
+00:02:54.407 --> 00:02:58.317
+It returns Unit, because writing reads nothing interesting back.
+
+59
+00:03:00.233 --> 00:03:02.303
+That raises a real puzzle.
+
+60
+00:03:02.793 --> 00:03:07.743
+In Lean's model of computation, a variable gets exactly one value,
+
+61
+00:03:07.633 --> 00:03:09.263
+and it never changes.
+
+62
+00:03:09.433 --> 00:03:12.943
+Evaluate an expression again, and you get the same result.
+
+63
+00:03:13.113 --> 00:03:16.863
+But a program with no input or output can't ask anyone for
+
+64
+00:03:16.793 --> 00:03:20.463
+data, create a file, or open a network connection.
+
+65
+00:03:20.633 --> 00:03:23.343
+Lean's own compiler is written in Lean,
+
+66
+00:03:23.233 --> 00:03:25.023
+and it reads and writes files.
+
+67
+00:03:25.513 --> 00:03:28.863
+So how can a language where the same expression always has the
+
+68
+00:03:28.833 --> 00:03:32.623
+same value read a file whose contents change over time?
+
+69
+00:03:33.433 --> 00:03:37.143
+The answer is to think about side effects a little differently.
+
+70
+00:03:37.273 --> 00:03:39.263
+There are two good ways to do it.
+
+71
+00:03:39.767 --> 00:03:42.717
+Picture a café with two people working in it.
+
+72
+00:03:43.047 --> 00:03:44.837
+A cook fills the orders.
+
+73
+00:03:44.887 --> 00:03:47.477
+A counter worker deals with the customers.
+
+74
+00:03:47.687 --> 00:03:51.917
+The cook is surly, wants no contact with the world outside,
+
+75
+00:03:51.847 --> 00:03:55.917
+and needs peace and quiet, but makes the same excellent coffee and
+
+76
+00:03:55.927 --> 00:03:58.157
+sandwiches every time.
+
+77
+00:03:58.087 --> 00:04:01.917
+The counter worker is friendly, and hopeless in the kitchen.
+
+78
+00:04:01.927 --> 00:04:04.877
+So customers only ever talk to the counter worker,
+
+79
+00:04:04.807 --> 00:04:07.517
+who passes every order back to the cook.
+
+80
+00:04:07.407 --> 00:04:09.837
+And when the cook has a question for a customer,
+
+81
+00:04:09.767 --> 00:04:13.197
+say about an allergy, the cook writes a note.
+
+82
+00:04:13.127 --> 00:04:16.717
+The counter worker asks the customer, and passes back a note with
+
+83
+00:04:16.607 --> 00:04:17.597
+the answer.
+
+84
+00:04:18.100 --> 00:04:21.690
+In this picture, the cook is the Lean language:
+
+85
+00:04:21.620 --> 00:04:25.050
+give it an order, and it delivers exactly what was asked,
+
+86
+00:04:24.980 --> 00:04:25.930
+every time.
+
+87
+00:04:26.340 --> 00:04:29.850
+The counter worker is the run-time system around a program,
+
+88
+00:04:29.820 --> 00:04:33.050
+which takes payments, hands out food and talks to people.
+
+89
+00:04:33.460 --> 00:04:38.730
+The cook's notes are IO actions, produced by evaluating Lean expressions.
+
+90
+00:04:38.820 --> 00:04:42.650
+The counter worker's replies are the values that come back from carrying
+
+91
+00:04:42.580 --> 00:04:43.210
+them out.
+
+92
+00:04:43.540 --> 00:04:46.890
+Keeping customers away lets the cook concentrate.
+
+93
+00:04:46.980 --> 00:04:50.970
+In the same way, having no side effects lets Lean programs be
+
+94
+00:04:50.900 --> 00:04:55.130
+used in proofs, and lets you understand each part on its own.
+
+95
+00:04:55.633 --> 00:04:58.183
+That's close to how Lean really works.
+
+96
+00:04:58.273 --> 00:05:02.823
+The run-time system, the RTS, is written in C,
+
+97
+00:05:02.713 --> 00:05:05.823
+and its primitives carry out all the basic effects.
+
+98
+00:05:05.953 --> 00:05:09.863
+When a program runs, the run-time system takes the main action and
+
+99
+00:05:09.793 --> 00:05:13.783
+executes it, handing work back to the Lean code whenever there's something
+
+100
+00:05:13.673 --> 00:05:14.743
+to compute.
+
+101
+00:05:14.913 --> 00:05:18.343
+Seen from inside Lean, there are no side effects:
+
+102
+00:05:18.273 --> 00:05:20.503
+IO actions are only descriptions.
+
+103
+00:05:20.913 --> 00:05:24.823
+Seen from outside, there's a layer of effects wrapped round a pure
+
+104
+00:05:24.833 --> 00:05:25.623
+core.
+
+105
+00:05:26.133 --> 00:05:28.123
+Here's the second way to think about it.
+
+106
+00:05:28.453 --> 00:05:32.763
+Imagine an IO action as a function that takes the entire world
+
+107
+00:05:32.693 --> 00:05:36.443
+as its argument, and returns a value paired with a new world.
+
+108
+00:05:36.933 --> 00:05:40.843
+Then reading a line of input is a pure function after all:
+
+109
+00:05:40.773 --> 00:05:42.923
+it's given a different world each time.
+
+110
+00:05:43.333 --> 00:05:47.243
+Writing a line is pure too: the world it gives back differs
+
+111
+00:05:47.173 --> 00:05:48.803
+from the one it was given.
+
+112
+00:05:49.093 --> 00:05:51.323
+Only two things must never happen.
+
+113
+00:05:51.653 --> 00:05:54.843
+A program must never use the same world twice,
+
+114
+00:05:54.773 --> 00:05:56.043
+which would be time travel.
+
+115
+00:05:56.373 --> 00:05:59.163
+And it must never fail to hand a world on,
+
+116
+00:05:59.093 --> 00:06:00.923
+which would be the end of the world.
+
+117
+00:06:01.093 --> 00:06:04.923
+If every basic action takes one world and returns one,
+
+118
+00:06:04.813 --> 00:06:08.123
+and actions are only combined in ways that keep that rule,
+
+119
+00:06:08.053 --> 00:06:09.403
+neither can happen.
+
+120
+00:06:09.900 --> 00:06:12.770
+This model can't be built as it stands:
+
+121
+00:06:12.660 --> 00:06:14.770
+the whole universe won't fit in memory.
+
+122
+00:06:15.100 --> 00:06:17.890
+But a token that stands for the world can.
+
+123
+00:06:18.300 --> 00:06:21.690
+When a program starts, it's given the world token.
+
+124
+00:06:21.820 --> 00:06:25.730
+Each IO primitive takes the token and returns the next one,
+
+125
+00:06:25.660 --> 00:06:27.490
+which goes on to the next step,
+
+126
+00:06:27.380 --> 00:06:30.370
+and at the end the token is handed back to the operating
+
+127
+00:06:30.300 --> 00:06:31.290
+system.
+
+128
+00:06:31.580 --> 00:06:34.130
+Lean's own definitions work this way.
+
+129
+00:06:34.300 --> 00:06:36.370
+Follow what IO means.
+
+130
+00:06:36.460 --> 00:06:43.090
+It's EIO, which is EST over IO.RealWorld,
+
+131
+00:06:43.020 --> 00:06:46.930
+and EST is a function from a world token to a result
+
+132
+00:06:46.860 --> 00:06:48.690
+that carries a world back.
+
+133
+00:06:48.780 --> 00:06:52.850
+The real functions that change the world stay behind that boundary.
+
+134
+00:06:54.767 --> 00:06:57.797
+Real programs carry out a sequence of effects,
+
+135
+00:06:57.727 --> 00:07:01.957
+not just one, and they make decisions based on what they read.
+
+136
+00:07:01.887 --> 00:07:04.837
+For that, Lean has a small language inside it,
+
+137
+00:07:04.807 --> 00:07:09.557
+called do notation, for putting IO actions together safely.
+
+138
+00:07:09.527 --> 00:07:12.837
+This program asks for your name, then greets you.
+
+139
+00:07:12.807 --> 00:07:14.997
+Its main is a do block.
+
+140
+00:07:14.927 --> 00:07:17.317
+Run it the same way, type David,
+
+141
+00:07:17.247 --> 00:07:19.557
+and it answers: Hello, David!
+
+142
+00:07:20.067 --> 00:07:22.537
+The first line is like the one in Hello,
+
+143
+00:07:22.467 --> 00:07:25.337
+except that it ends with the keyword do.
+
+144
+00:07:25.507 --> 00:07:29.737
+That starts a sequence of statements, and every indented line after it
+
+145
+00:07:29.787 --> 00:07:31.977
+belongs to the same sequence.
+
+146
+00:07:31.907 --> 00:07:34.457
+A statement is either a local definition,
+
+147
+00:07:34.427 --> 00:07:37.737
+made with let, or an action to execute.
+
+148
+00:07:37.707 --> 00:07:41.497
+As SQL is a special-purpose language for databases,
+
+149
+00:07:41.427 --> 00:07:45.417
+do notation is one for describing imperative programs.
+
+150
+00:07:45.347 --> 00:07:49.657
+An action built with do is executed by executing its statements,
+
+151
+00:07:49.587 --> 00:07:51.497
+one at a time, in order.
+
+152
+00:07:52.000 --> 00:07:55.350
+Inside a do block, let works a little differently.
+
+153
+00:07:55.840 --> 00:07:59.750
+Normally a local definition is used only in the one expression that
+
+154
+00:07:59.680 --> 00:08:00.710
+follows it.
+
+155
+00:08:00.880 --> 00:08:04.070
+In a do block, a name made with let can be used
+
+156
+00:08:04.040 --> 00:08:06.950
+in every statement after it, to the end of the block.
+
+157
+00:08:07.280 --> 00:08:10.150
+And some of these lets use colon-equals,
+
+158
+00:08:10.120 --> 00:08:11.830
+while others use a left arrow.
+
+159
+00:08:12.240 --> 00:08:16.470
+The arrow means: the expression on the right is an IO action;
+
+160
+00:08:16.400 --> 00:08:19.110
+execute it, and give its result this name.
+
+161
+00:08:19.520 --> 00:08:22.470
+If the right side has type IO α,
+
+162
+00:08:22.400 --> 00:08:24.070
+the name has type alpha.
+
+163
+00:08:24.720 --> 00:08:29.190
+stdin, stdout and input all come from arrows.
+
+164
+00:08:29.360 --> 00:08:35.110
+Name uses colon-equals, because dropEndWhile is an ordinary function on strings,
+
+165
+00:08:35.040 --> 00:08:36.230
+not an action.
+
+166
+00:08:36.733 --> 00:08:38.083
+Here's a question.
+
+167
+00:08:38.253 --> 00:08:41.843
+Change the arrow on the input line to colon-equals,
+
+168
+00:08:41.773 --> 00:08:43.443
+and leave everything else alone.
+
+169
+00:08:43.853 --> 00:08:45.683
+Does the program still compile?
+
+170
+00:08:49.559 --> 00:08:50.909
+It doesn't.
+
+171
+00:08:50.839 --> 00:08:54.789
+With colon-equals, input isn't the line someone typed.
+
+172
+00:08:54.679 --> 00:08:56.856
+It's the action that would read it,
+
+173
+00:08:56.732 --> 00:08:59.762
+and an action has no dropEndWhile.
+
+174
+00:08:59.666 --> 00:09:02.349
+Look at the type Lean prints for input:
+
+175
+00:09:02.279 --> 00:09:05.709
+a function from the real world to a result that carries a
+
+176
+00:09:05.639 --> 00:09:07.202
+world back.
+
+177
+00:09:07.106 --> 00:09:10.789
+That's the world token, right there in an error message.
+
+178
+00:09:10.679 --> 00:09:12.882
+The other way round fails too.
+
+179
+00:09:12.786 --> 00:09:16.549
+An arrow in front of dropEndWhile gives a type mismatch,
+
+180
+00:09:16.439 --> 00:09:19.469
+because a string slice isn't an IO action.
+
+181
+00:09:21.367 --> 00:09:25.077
+Now let's execute the do block one statement at a time.
+
+182
+00:09:25.207 --> 00:09:31.117
+The first is let stdin ← IO.getStdin.
+
+183
+00:09:31.527 --> 00:09:33.837
+To execute a let with an arrow,
+
+184
+00:09:33.767 --> 00:09:36.477
+Lean first evaluates the expression on the right.
+
+185
+00:09:36.807 --> 00:09:39.757
+It's just a name, so its value is looked up:
+
+186
+00:09:39.647 --> 00:09:41.277
+a built-in primitive action.
+
+187
+00:09:41.607 --> 00:09:45.477
+Then that action is executed, and it returns a value standing for
+
+188
+00:09:45.367 --> 00:09:49.357
+the standard input stream, of type IO.FS.Stream.
+
+189
+00:09:49.687 --> 00:09:52.797
+That value gets the name stdin for the rest of the
+
+190
+00:09:52.727 --> 00:09:53.277
+block.
+
+191
+00:09:53.607 --> 00:09:58.397
+Lean writes its type with BaseIO: an IO action that can't fail.
+
+192
+00:09:58.647 --> 00:10:02.077
+It's an action, not a global variable as in C,
+
+193
+00:10:02.007 --> 00:10:05.477
+because a program can replace its standard streams for a while.
+
+194
+00:10:05.607 --> 00:10:08.797
+The second statement gets stdout the same way.
+
+195
+00:10:09.300 --> 00:10:14.650
+Next comes a plain expression: stdout.putStrLn,
+
+196
+00:10:14.580 --> 00:10:15.730
+and the question.
+
+197
+00:10:15.860 --> 00:10:18.650
+To execute it, Lean first evaluates it.
+
+198
+00:10:18.980 --> 00:10:21.930
+putStrLn takes a stream and a string,
+
+199
+00:10:21.820 --> 00:10:23.770
+and returns an IO action.
+
+200
+00:10:23.860 --> 00:10:27.530
+The dot after stdout is accessor notation:
+
+201
+00:10:27.420 --> 00:10:29.770
+the stream is passed as the first argument.
+
+202
+00:10:30.100 --> 00:10:33.050
+So the value is an action that will write the question and
+
+203
+00:10:32.980 --> 00:10:33.850
+a newline.
+
+204
+00:10:34.100 --> 00:10:37.210
+Then the action is executed, and the question appears.
+
+205
+00:10:37.460 --> 00:10:41.130
+A statement that's only an expression makes no new name.
+
+206
+00:10:41.633 --> 00:10:46.983
+Next: let input ← stdin.getLine.
+
+207
+00:10:47.473 --> 00:10:51.783
+getLine takes a stream and returns an action that produces a string.
+
+208
+00:10:52.113 --> 00:10:55.543
+Executing it waits until the user has typed a whole line.
+
+209
+00:10:55.873 --> 00:10:57.383
+Say they type David.
+
+210
+00:10:57.633 --> 00:11:00.983
+The line, David followed by a newline character,
+
+211
+00:11:00.913 --> 00:11:02.223
+becomes input.
+
+212
+00:11:02.353 --> 00:11:05.223
+Then comes let name :=.
+
+213
+00:11:05.473 --> 00:11:09.143
+This statement is only evaluated, never executed.
+
+214
+00:11:09.313 --> 00:11:12.343
+dropEndWhile takes a string and a pattern,
+
+215
+00:11:12.233 --> 00:11:15.543
+and removes characters from the end for as long as they match.
+
+216
+00:11:15.633 --> 00:11:21.223
+Here the pattern is Char.isWhitespace, and a newline counts as whitespace,
+
+217
+00:11:21.153 --> 00:11:22.903
+so name is David.
+
+218
+00:11:23.400 --> 00:11:26.870
+dropEndWhile works with any test on characters.
+
+219
+00:11:27.000 --> 00:11:31.630
+Hello with three exclamation marks, dropping exclamation marks from the end,
+
+220
+00:11:31.520 --> 00:11:32.990
+gives plain Hello.
+
+221
+00:11:33.480 --> 00:11:37.950
+Lean shows it without quotation marks, because the result is a slice:
+
+222
+00:11:37.840 --> 00:11:40.470
+a view of part of the original string.
+
+223
+00:11:40.760 --> 00:11:42.110
+Now one for you.
+
+224
+00:11:42.360 --> 00:11:45.550
+Hello, then three dots, then three spaces.
+
+225
+00:11:45.640 --> 00:11:48.670
+Drop from the end every character that isn't a letter or a
+
+226
+00:11:49.000 --> 00:11:49.630
+digit.
+
+227
+00:11:49.640 --> 00:11:50.510
+What's left?
+
+228
+00:11:54.303 --> 00:11:55.413
+Hello.
+
+229
+00:11:55.343 --> 00:11:58.426
+The three spaces go, then the three dots,
+
+230
+00:11:58.330 --> 00:12:00.533
+and the letter O stops it.
+
+231
+00:12:01.033 --> 00:12:02.463
+One statement left.
+
+232
+00:12:02.553 --> 00:12:07.343
+Its string is built by interpolation: s! in front of the quotes,
+
+233
+00:12:07.313 --> 00:12:10.343
+and name inside the braces, gives Hello,
+
+234
+00:12:10.313 --> 00:12:12.663
+David, with an exclamation mark.
+
+235
+00:12:12.793 --> 00:12:16.463
+The statement is an expression, so Lean evaluates it,
+
+236
+00:12:16.433 --> 00:12:18.463
+getting an action that prints that line,
+
+237
+00:12:18.393 --> 00:12:20.263
+and then executes the action.
+
+238
+00:12:20.393 --> 00:12:21.863
+The greeting appears.
+
+239
+00:12:21.993 --> 00:12:25.743
+Five statements were executed, one was only evaluated,
+
+240
+00:12:25.633 --> 00:12:27.183
+and the program is done.
+
+241
+00:12:29.100 --> 00:12:32.650
+So evaluating Lean never has side effects.
+
+242
+00:12:32.860 --> 00:12:36.970
+Evaluation produces descriptions: IO actions.
+
+243
+00:12:37.100 --> 00:12:40.450
+The run-time system executes them, starting with main,
+
+244
+00:12:40.380 --> 00:12:42.250
+and hands their results back.
+
+245
+00:12:42.380 --> 00:12:45.090
+A do block lists actions in order:
+
+246
+00:12:45.020 --> 00:12:48.530
+a left arrow executes an action and names its result,
+
+247
+00:12:48.460 --> 00:12:51.650
+while colon-equals only names a value.
+
+248
+00:12:51.580 --> 00:12:54.050
+And main, with no arrow in its type,
+
+249
+00:12:53.980 --> 00:12:55.650
+isn't a function at all.
+
+250
+00:12:55.580 --> 00:12:58.130
+It's the description of a whole program.
+
+251
+00:12:58.633 --> 00:13:02.543
+That's how a language in which one plus two is always three
+
+252
+00:13:02.633 --> 00:13:05.303
+can greet a different person every time.
+
+253
+00:13:05.433 --> 00:13:08.863
+Evaluating main always gives the same thing:
+
+254
+00:13:08.793 --> 00:13:11.103
+the same description of what to do.
+
+255
+00:13:11.273 --> 00:13:14.303
+What changes is the world it's carried out in.
+
