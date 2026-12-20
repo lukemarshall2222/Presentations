@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"Hashing","t":27.87},{"name":"Deriving","t":93.5},{"name":"Appending","t":164.83},{"name":"Functors","t":198.07},{"name":"Coercions","t":365.63},{"name":"Types and functions","t":580.9},{"name":"Two conveniences","t":749.33},{"name":"Close","t":815.8}];

@@ -1,0 +1,1110 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:04.590
+Here's a binary tree, with a hand-written equality test and a hand-written
+
+2
+00:00:04.520 --> 00:00:05.150
+hash.
+
+3
+00:00:05.480 --> 00:00:08.750
+Nearly thirty lines of careful, dull code.
+
+4
+00:00:09.240 --> 00:00:11.230
+Lean can write all of it for you,
+
+5
+00:00:11.160 --> 00:00:12.270
+from one line.
+
+6
+00:00:12.600 --> 00:00:14.510
+And that's not the only thing it writes.
+
+7
+00:00:14.760 --> 00:00:16.910
+It fills in methods you leave out,
+
+8
+00:00:16.840 --> 00:00:20.990
+and quietly converts one type into another when the types don't match.
+
+9
+00:00:21.500 --> 00:00:25.650
+This is Written for You: hashing, deriving,
+
+10
+00:00:25.580 --> 00:00:27.570
+functors and coercions.
+
+11
+00:00:29.467 --> 00:00:32.817
+For hash tables, Lean has the class Hashable,
+
+12
+00:00:32.747 --> 00:00:36.257
+whose method turns a value into a UInt64,
+
+13
+00:00:36.227 --> 00:00:38.177
+like hashCode in Java.
+
+14
+00:00:38.067 --> 00:00:41.937
+The rule: if two values are equal by ==,
+
+15
+00:00:41.907 --> 00:00:44.257
+their hashes must be equal too.
+
+16
+00:00:44.187 --> 00:00:46.817
+Unequal values may share a hash.
+
+17
+00:00:46.747 --> 00:00:50.257
+There are infinitely more Nats than 64-bit numbers,
+
+18
+00:00:50.227 --> 00:00:51.777
+so some must.
+
+19
+00:00:51.667 --> 00:00:56.817
+But hash tables run faster when unequal values usually get unequal hashes.
+
+20
+00:00:57.300 --> 00:01:01.450
+The library has mixHash, which combines two hashes into one.
+
+21
+00:01:01.940 --> 00:01:04.490
+To hash a type with several constructors,
+
+22
+00:01:04.420 --> 00:01:07.690
+give each constructor a number, and mix it with the hashes of
+
+23
+00:01:07.660 --> 00:01:08.770
+its fields.
+
+24
+00:01:08.900 --> 00:01:13.130
+For Pos, the positive numbers built from one by successors,
+
+25
+00:01:13.060 --> 00:01:17.050
+one hashes to zero, and a successor mixes one with the hash
+
+26
+00:01:16.980 --> 00:01:18.410
+of what's inside.
+
+27
+00:01:18.580 --> 00:01:22.170
+A non-empty list can be hashed only if its entries can,
+
+28
+00:01:22.100 --> 00:01:25.210
+so its instance asks for Hashable alpha.
+
+29
+00:01:25.140 --> 00:01:28.170
+A binary tree does the same, with recursion:
+
+30
+00:01:28.100 --> 00:01:31.770
+a leaf is zero, and a branch mixes one with the hashes
+
+31
+00:01:31.700 --> 00:01:33.210
+of its three parts.
+
+32
+00:01:35.100 --> 00:01:38.050
+Instances like these are tedious to write,
+
+33
+00:01:37.980 --> 00:01:40.050
+so Lean can derive them for you,
+
+34
+00:01:39.980 --> 00:01:41.170
+in two ways.
+
+35
+00:01:41.340 --> 00:01:44.610
+When you declare a structure or an inductive type,
+
+36
+00:01:44.540 --> 00:01:47.650
+put deriving and the class names at the end,
+
+37
+00:01:47.580 --> 00:01:51.730
+as in deriving Repr, which lets #eval show a value.
+
+38
+00:01:52.220 --> 00:01:56.170
+For a type that already exists, write deriving instance,
+
+39
+00:01:56.140 --> 00:01:58.970
+the classes, for, and the type.
+
+40
+00:01:59.180 --> 00:02:04.530
+Two lines give BEq and Hashable for Pos and for non-empty lists.
+
+41
+00:02:04.700 --> 00:02:08.130
+Lean can derive at least Inhabited, BEq,
+
+42
+00:02:08.060 --> 00:02:10.610
+Repr, Hashable and Ord.
+
+43
+00:02:10.780 --> 00:02:13.490
+A derived order might not be the one you want,
+
+44
+00:02:13.420 --> 00:02:15.570
+and then you write Ord yourself.
+
+45
+00:02:16.067 --> 00:02:19.257
+Deriving also keeps code easy to maintain.
+
+46
+00:02:19.587 --> 00:02:23.097
+When a type changes, the derived instances change with it.
+
+47
+00:02:23.427 --> 00:02:25.657
+Reviewers see the change to the type,
+
+48
+00:02:25.587 --> 00:02:29.817
+not line after line of matching edits to equality tests and hashes.
+
+49
+00:02:30.387 --> 00:02:32.617
+But not every class can be derived.
+
+50
+00:02:33.027 --> 00:02:37.977
+Ask for ToString, and Lean says: no deriving handlers have been implemented
+
+51
+00:02:37.907 --> 00:02:39.337
+for class ToString.
+
+52
+00:02:39.747 --> 00:02:42.537
+Deriving looks in a table of code generators,
+
+53
+00:02:42.467 --> 00:02:44.537
+and there isn't one for ToString.
+
+54
+00:02:46.433 --> 00:02:49.607
+++ is shorthand for HAppend, which,
+
+55
+00:02:49.489 --> 00:02:53.343
+like HAdd for plus, allows mixed types.
+
+56
+00:02:53.473 --> 00:02:55.623
+For the same type on both sides,
+
+57
+00:02:55.713 --> 00:02:56.983
+Append is enough.
+
+58
+00:02:57.153 --> 00:03:00.663
+To append two non-empty lists, keep the first head,
+
+59
+00:03:00.553 --> 00:03:02.663
+and make the tail the first tail,
+
+60
+00:03:02.593 --> 00:03:05.063
+then the second head, then the second tail.
+
+61
+00:03:05.473 --> 00:03:09.383
+idahoSpiders appended to itself is ten spiders.
+
+62
+00:03:09.553 --> 00:03:13.143
+And an HAppend instance lets you append an ordinary list to a
+
+63
+00:03:13.073 --> 00:03:17.783
+non-empty list: idahoSpiders ++ trapdoor spider.
+
+64
+00:03:19.667 --> 00:03:22.777
+A type is a functor if it has map:
+
+65
+00:03:22.667 --> 00:03:26.377
+a way to apply a function to every entry inside it.
+
+66
+00:03:26.427 --> 00:03:29.097
+Mapping over an option leaves none alone,
+
+67
+00:03:29.027 --> 00:03:31.497
+and changes what's inside a some.
+
+68
+00:03:31.467 --> 00:03:35.017
+Add five, mapped over one, two, three,
+
+69
+00:03:34.947 --> 00:03:37.257
+is six, seven, eight.
+
+70
+00:03:37.187 --> 00:03:40.937
+ToString mapped over some of a list with five gives some of
+
+71
+00:03:40.827 --> 00:03:41.577
+a string.
+
+72
+00:03:41.907 --> 00:03:44.857
+Functor.map has an operator form,
+
+73
+00:03:44.867 --> 00:03:48.057
+<$>, read map.
+
+74
+00:03:48.467 --> 00:03:52.457
+Reverse, mapped over two lists, reverses each one.
+
+75
+00:03:52.967 --> 00:03:57.117
+To make non-empty lists a functor, map applies the function to the
+
+76
+00:03:57.047 --> 00:04:00.477
+head, and maps it over the tail with the list's own map.
+
+77
+00:04:00.807 --> 00:04:05.437
+The instance is for non-empty list, not non-empty list of alpha.
+
+78
+00:04:05.847 --> 00:04:08.237
+Map has to work whatever the entries are,
+
+79
+00:04:08.167 --> 00:04:10.957
+so the entry type can't be part of the instance.
+
+80
+00:04:11.127 --> 00:04:13.597
+For a point, with its two fields,
+
+81
+00:04:13.527 --> 00:04:15.757
+map applies the function to both.
+
+82
+00:04:15.847 --> 00:04:18.317
+Map only goes one layer down.
+
+83
+00:04:18.487 --> 00:04:21.117
+Take a course, a list of points on a map.
+
+84
+00:04:21.447 --> 00:04:25.037
+Mapping over the list hands each whole point to the function.
+
+85
+00:04:25.127 --> 00:04:28.157
+To scale every coordinate by one and a half,
+
+86
+00:04:28.087 --> 00:04:31.677
+map over each point, inside a map over the list.
+
+87
+00:04:32.167 --> 00:04:36.237
+A functor's map should change the entries and nothing else.
+
+88
+00:04:36.167 --> 00:04:37.917
+There are two rules.
+
+89
+00:04:37.927 --> 00:04:41.437
+Mapping the identity function, which returns its argument,
+
+90
+00:04:41.367 --> 00:04:43.597
+gives back what you started with.
+
+91
+00:04:43.527 --> 00:04:47.277
+And mapping one function after another gives the same as mapping the
+
+92
+00:04:47.207 --> 00:04:48.797
+two combined.
+
+93
+00:04:48.767 --> 00:04:51.597
+Now here's a map for points that puts the function of the
+
+94
+00:04:51.527 --> 00:04:53.997
+x field into both fields.
+
+95
+00:04:53.967 --> 00:04:56.530
+Map the identity over the point three,
+
+96
+00:04:56.674 --> 00:04:57.157
+five.
+
+97
+00:04:57.047 --> 00:04:58.317
+What comes out?
+
+98
+00:05:02.208 --> 00:05:03.878
+Three, three.
+
+99
+00:05:03.808 --> 00:05:07.398
+Not the point you started with, so this map breaks the first
+
+100
+00:05:07.328 --> 00:05:08.398
+rule.
+
+101
+00:05:08.288 --> 00:05:11.158
+Swapping the fields breaks it too: five,
+
+102
+00:05:11.488 --> 00:05:12.198
+three.
+
+103
+00:05:12.168 --> 00:05:14.558
+Map the careless version over the course,
+
+104
+00:05:14.448 --> 00:05:17.691
+and every control slides onto the diagonal.
+
+105
+00:05:17.595 --> 00:05:20.638
+The rules stop a map from moving entries around,
+
+106
+00:05:20.528 --> 00:05:21.958
+or losing them.
+
+107
+00:05:22.467 --> 00:05:25.497
+Usually a class lists a few operations,
+
+108
+00:05:25.387 --> 00:05:28.337
+and functions with square brackets build on them.
+
+109
+00:05:28.467 --> 00:05:32.657
+Concat joins the entries of any non-empty list whose entries can be
+
+110
+00:05:32.547 --> 00:05:37.817
+appended: wolf, a space, and spider make wolf spider.
+
+111
+00:05:37.987 --> 00:05:41.657
+But some operations can be done faster by an instance that knows
+
+112
+00:05:41.587 --> 00:05:43.017
+the type's insides.
+
+113
+00:05:43.347 --> 00:05:46.377
+For those, a class can give a default method:
+
+114
+00:05:46.307 --> 00:05:48.377
+written in terms of the other methods,
+
+115
+00:05:48.307 --> 00:05:50.617
+with := in the class.
+
+116
+00:05:50.787 --> 00:05:54.137
+An instance can use it, or replace it with something faster.
+
+117
+00:05:54.547 --> 00:05:59.617
+Functor has one, mapConst, which maps a function that ignores its argument.
+
+118
+00:05:59.747 --> 00:06:04.217
+mapConst zero over seven, eight, nine gives zero,
+
+119
+00:06:04.267 --> 00:06:05.337
+zero, zero.
+
+120
+00:06:07.233 --> 00:06:12.503
+Many languages convert between types automatically: Java turns a byte into an
+
+121
+00:06:12.433 --> 00:06:16.503
+int, and Kotlin accepts a non-null value where a nullable one is
+
+122
+00:06:16.433 --> 00:06:17.223
+expected.
+
+123
+00:06:17.713 --> 00:06:19.463
+Lean has coercions.
+
+124
+00:06:19.793 --> 00:06:22.903
+When an expression has a different type from the one its context
+
+125
+00:06:23.073 --> 00:06:26.743
+expects, Lean tries to coerce it before reporting an error.
+
+126
+00:06:27.073 --> 00:06:29.623
+And you can add coercions, with instances.
+
+127
+00:06:29.873 --> 00:06:32.023
+You may have used one without noticing.
+
+128
+00:06:32.193 --> 00:06:36.023
+This program reads a file name and passes it to readFile,
+
+129
+00:06:35.993 --> 00:06:37.383
+which takes a file path.
+
+130
+00:06:37.633 --> 00:06:41.143
+The name is a string, and Lean coerces the string to a
+
+131
+00:06:41.073 --> 00:06:41.863
+path.
+
+132
+00:06:41.953 --> 00:06:44.423
+Run it, and the file's lines print.
+
+133
+00:06:44.933 --> 00:06:48.683
+List.drop removes the first few entries of a list,
+
+134
+00:06:48.573 --> 00:06:49.723
+and it takes a Nat.
+
+135
+00:06:50.053 --> 00:06:52.763
+Give it two, as a Pos, and Lean says:
+
+136
+00:06:53.093 --> 00:06:55.163
+application type mismatch.
+
+137
+00:06:55.253 --> 00:06:57.323
+Drop isn't a method of a class,
+
+138
+00:06:57.253 --> 00:06:59.283
+so you can't give it a new instance.
+
+139
+00:06:59.413 --> 00:07:03.723
+But the class Coe describes ways to convert one type into another.
+
+140
+00:07:03.813 --> 00:07:07.163
+An instance of Coe Pos Nat, using toNat,
+
+141
+00:07:07.053 --> 00:07:08.003
+is enough.
+
+142
+00:07:08.133 --> 00:07:11.243
+Now dropping two, as a Pos, gives three,
+
+143
+00:07:11.253 --> 00:07:11.643
+four.
+
+144
+00:07:11.893 --> 00:07:16.443
+And #check shows what Lean did: it put a call to Pos.toNat
+
+145
+00:07:16.373 --> 00:07:17.803
+in front of the two.
+
+146
+00:07:18.300 --> 00:07:22.010
+Lean can build a coercion out of a chain of smaller ones.
+
+147
+00:07:22.140 --> 00:07:25.010
+With the library's Nat to Int, one,
+
+148
+00:07:24.940 --> 00:07:27.170
+as a Pos, can be an Int:
+
+149
+00:07:27.140 --> 00:07:29.570
+Pos to Nat, then Nat to Int.
+
+150
+00:07:29.740 --> 00:07:31.370
+Circles don't trap it.
+
+151
+00:07:31.500 --> 00:07:34.610
+Here two little types each coerce to the other,
+
+152
+00:07:34.540 --> 00:07:37.410
+and the unit value coerces to the first.
+
+153
+00:07:37.420 --> 00:07:39.570
+Ask for unit as the second type,
+
+154
+00:07:39.500 --> 00:07:42.610
+and Lean finds the path, unit, first,
+
+155
+00:07:42.660 --> 00:07:45.490
+second, and gives that type's one value,
+
+156
+00:07:45.540 --> 00:07:47.170
+without going round for ever.
+
+157
+00:07:47.667 --> 00:07:51.577
+The library coerces any type alpha to option alpha,
+
+158
+00:07:51.507 --> 00:07:53.657
+by wrapping the value in some.
+
+159
+00:07:53.827 --> 00:07:57.097
+So an option works much like a nullable type in C sharp
+
+160
+00:07:56.987 --> 00:07:59.977
+or Kotlin: you can leave out the some.
+
+161
+00:08:00.147 --> 00:08:04.777
+List.last? can return the entry x itself,
+
+162
+00:08:04.707 --> 00:08:06.777
+and Lean puts the some round it.
+
+163
+00:08:07.187 --> 00:08:11.097
+Coercions chain here too: a string can be the value of an
+
+164
+00:08:11.027 --> 00:08:13.977
+option of an option of an option of a string.
+
+165
+00:08:14.387 --> 00:08:17.737
+Lean adds three somes, one for each option,
+
+166
+00:08:17.667 --> 00:08:19.897
+and #eval prints all three.
+
+167
+00:08:20.400 --> 00:08:25.350
+Coercions fire only when an expression's type doesn't match the type expected.
+
+168
+00:08:25.840 --> 00:08:29.510
+Now try the number 392 as an option of an
+
+169
+00:08:29.440 --> 00:08:31.590
+option of an option of a Nat.
+
+170
+00:08:32.000 --> 00:08:34.070
+Will Lean add the three somes?
+
+171
+00:08:37.954 --> 00:08:39.144
+It won't.
+
+172
+00:08:39.074 --> 00:08:42.264
+The error is failed to synthesize, OfNat,
+
+173
+00:08:42.154 --> 00:08:45.344
+for the triple option, 392.
+
+174
+00:08:45.234 --> 00:08:48.784
+Lean tried to read the numeral directly as that type.
+
+175
+00:08:48.674 --> 00:08:51.744
+That's a missing instance, not a type mismatch,
+
+176
+00:08:51.634 --> 00:08:53.984
+so no coercion is tried.
+
+177
+00:08:53.874 --> 00:08:56.784
+Say the number is a Nat, and it works.
+
+178
+00:08:56.674 --> 00:08:58.744
+Or put ↑ in front,
+
+179
+00:08:58.674 --> 00:09:02.264
+which asks for a coercion and makes your intention clear.
+
+180
+00:09:02.767 --> 00:09:06.677
+A coercion makes sense when the target can represent every value of
+
+181
+00:09:06.607 --> 00:09:10.517
+the source: Nat to Int, yes; Int to Nat,
+
+182
+00:09:10.447 --> 00:09:11.237
+no.
+
+183
+00:09:11.407 --> 00:09:14.197
+A non-empty list can always be a list,
+
+184
+00:09:14.127 --> 00:09:17.157
+so that coercion opens up the whole list library.
+
+185
+00:09:17.247 --> 00:09:21.477
+But no Coe instance can turn every list into a non-empty list,
+
+186
+00:09:21.447 --> 00:09:22.597
+because of the empty one.
+
+187
+00:09:23.087 --> 00:09:28.597
+A dependent coercion, CoeDep, takes the value being coerced as a parameter,
+
+188
+00:09:28.527 --> 00:09:30.597
+just as OfNat takes its number.
+
+189
+00:09:30.927 --> 00:09:33.797
+Its instance is for a list with a head and a tail.
+
+190
+00:09:34.127 --> 00:09:36.997
+So a list of birds becomes a non-empty list.
+
+191
+00:09:37.327 --> 00:09:40.597
+And the empty list doesn't: type mismatch.
+
+192
+00:09:42.500 --> 00:09:45.450
+In mathematics, a monoid is a set,
+
+193
+00:09:45.340 --> 00:09:50.570
+a neutral element, and an associative operation the neutral element doesn't change.
+
+194
+00:09:50.900 --> 00:09:55.290
+Nats with zero and plus; Nats with one and times;
+
+195
+00:09:55.220 --> 00:09:56.930
+strings with append.
+
+196
+00:09:57.140 --> 00:10:00.330
+A monoid can be a structure: a carrier type,
+
+197
+00:10:00.220 --> 00:10:02.410
+the neutral value, and the operation.
+
+198
+00:10:02.820 --> 00:10:06.490
+foldMap uses one to turn every entry of a list into the
+
+199
+00:10:06.580 --> 00:10:09.290
+carrier and combine them, in one pass:
+
+200
+00:10:09.300 --> 00:10:12.930
+lengths added, multiplied, or first letters joined.
+
+201
+00:10:13.060 --> 00:10:17.210
+People say "elements of the monoid", meaning elements of its carrier.
+
+202
+00:10:17.620 --> 00:10:20.010
+CoeSort lets Lean do the same.
+
+203
+00:10:20.260 --> 00:10:23.290
+It's like Coe, but its target is a sort:
+
+204
+00:10:23.300 --> 00:10:24.570
+Type or Prop.
+
+205
+00:10:24.660 --> 00:10:28.250
+With that, a monoid can stand where a type is expected.
+
+206
+00:10:28.767 --> 00:10:32.397
+CoeSort also bridges Booleans and propositions.
+
+207
+00:10:32.527 --> 00:10:37.877
+An if expects a decidable proposition, but programs branch on Booleans all
+
+208
+00:10:37.807 --> 00:10:38.717
+the time.
+
+209
+00:10:38.847 --> 00:10:42.837
+Instead of two kinds of if, the library coerces a Boolean to
+
+210
+00:10:42.727 --> 00:10:44.917
+the proposition that it equals true.
+
+211
+00:10:45.247 --> 00:10:48.517
+#check if true then one else two,
+
+212
+00:10:48.447 --> 00:10:51.317
+and Lean shows the condition it really used:
+
+213
+00:10:51.367 --> 00:10:52.917
+true equals true.
+
+214
+00:10:53.433 --> 00:10:56.463
+An adder can be just the amount it adds:
+
+215
+00:10:56.433 --> 00:10:58.223
+add5 holds five.
+
+216
+00:10:58.553 --> 00:11:02.543
+But it isn't a function, so add5 three gives:
+
+217
+00:11:02.593 --> 00:11:03.743
+function expected.
+
+218
+00:11:04.153 --> 00:11:07.023
+CoeFun turns values into functions.
+
+219
+00:11:07.113 --> 00:11:11.183
+Its second parameter is an outParam, and it's a function that computes
+
+220
+00:11:11.113 --> 00:11:12.423
+the function type.
+
+221
+00:11:12.553 --> 00:11:17.103
+Every adder becomes Nat → Nat, so here it ignores its argument.
+
+222
+00:11:17.433 --> 00:11:22.143
+Now add5 three is eight: the adder is called like a function.
+
+223
+00:11:22.633 --> 00:11:25.663
+Sometimes the value decides the function type.
+
+224
+00:11:25.993 --> 00:11:29.663
+A JSON serializer holds a type, its contents,
+
+225
+00:11:29.553 --> 00:11:32.143
+and a function from that type to JSON.
+
+226
+00:11:32.233 --> 00:11:35.823
+The one for strings wraps a string in JSON.string.
+
+227
+00:11:36.073 --> 00:11:40.383
+Its CoeFun instance computes the function type from the serializer:
+
+228
+00:11:40.313 --> 00:11:42.623
+its contents, arrow JSON.
+
+229
+00:11:42.713 --> 00:11:47.103
+Now buildResponse can apply the serializer it's given straight to a record
+
+230
+00:11:47.033 --> 00:11:48.063
+of its contents.
+
+231
+00:11:48.313 --> 00:11:52.303
+Passing the string serializer gives a JSON object with a title,
+
+232
+00:11:52.193 --> 00:11:54.223
+a status, and the record.
+
+233
+00:11:54.733 --> 00:11:58.003
+Coercions can make a program read like its subject,
+
+234
+00:11:58.013 --> 00:12:00.243
+without conversion calls everywhere.
+
+235
+00:12:00.413 --> 00:12:02.003
+But they have limits.
+
+236
+00:12:02.093 --> 00:12:05.203
+There are no outParams in the coercion classes,
+
+237
+00:12:05.133 --> 00:12:08.243
+so they apply only when every type is already known.
+
+238
+00:12:08.653 --> 00:12:11.443
+lastSpider works with its return type written.
+
+239
+00:12:11.693 --> 00:12:14.403
+Leave it off, and it's a type mismatch:
+
+240
+00:12:14.293 --> 00:12:16.003
+the coercion is never tried.
+
+241
+00:12:16.333 --> 00:12:20.003
+When a coercion isn't applied, you get the original type error,
+
+242
+00:12:19.933 --> 00:12:21.923
+which makes chains hard to debug.
+
+243
+00:12:22.253 --> 00:12:25.523
+And coercions aren't applied in field notation:
+
+244
+00:12:25.453 --> 00:12:29.043
+idahoSpiders dot length is an invalid field.
+
+245
+00:12:30.933 --> 00:12:33.403
+A type class is a structure type,
+
+246
+00:12:33.333 --> 00:12:35.563
+and an instance is a value of it,
+
+247
+00:12:35.493 --> 00:12:38.923
+with a little more stored: which parameters are outputs,
+
+248
+00:12:38.853 --> 00:12:40.963
+and which instances to search.
+
+249
+00:12:41.173 --> 00:12:44.363
+So the three ways to write a structure value all work for
+
+250
+00:12:44.293 --> 00:12:45.683
+instances too.
+
+251
+00:12:45.813 --> 00:12:48.683
+A tree record can be written with angle brackets,
+
+252
+00:12:48.613 --> 00:12:51.403
+with braces and field names, or with where.
+
+253
+00:12:51.813 --> 00:12:54.443
+So can an instance of a Display class.
+
+254
+00:12:54.613 --> 00:12:57.003
+Where is usual for instances.
+
+255
+00:12:57.093 --> 00:13:00.123
+Angle brackets suit a structure that's really a tuple.
+
+256
+00:13:00.373 --> 00:13:04.843
+And := suits a library function that builds an instance for you.
+
+257
+00:13:05.333 --> 00:13:08.203
+#eval needs a type Lean can work out,
+
+258
+00:13:08.133 --> 00:13:11.243
+and a value it can print, which functions aren't.
+
+259
+00:13:11.413 --> 00:13:14.323
+An example is a definition with no name.
+
+260
+00:13:14.453 --> 00:13:17.483
+It's checked like any definition, and prints nothing.
+
+261
+00:13:17.813 --> 00:13:20.283
+Here's a non-empty list of birds.
+
+262
+00:13:20.453 --> 00:13:25.883
+An example can even take arguments: n + k == k + n.
+
+263
+00:13:25.973 --> 00:13:28.123
+That makes a function with no name,
+
+264
+00:13:28.053 --> 00:13:31.643
+which nobody can call, but it shows how a library is used
+
+265
+00:13:31.613 --> 00:13:33.243
+with any values.
+
+266
+00:13:33.173 --> 00:13:35.483
+Add a comment saying what it shows.
+
+267
+00:13:37.400 --> 00:13:40.430
+So: a hash must agree with equality.
+
+268
+00:13:40.840 --> 00:13:44.670
+Deriving writes instances from the type, and keeps them up to date.
+
+269
+00:13:45.000 --> 00:13:48.030
+A functor maps a function over every entry,
+
+270
+00:13:47.960 --> 00:13:49.670
+and changes nothing else.
+
+271
+00:13:49.800 --> 00:13:52.990
+Default methods fill in what an instance leaves out.
+
+272
+00:13:53.080 --> 00:13:56.910
+And when a type doesn't fit, a coercion is tried first:
+
+273
+00:13:56.840 --> 00:14:00.750
+Coe, CoeDep, CoeSort and CoeFun.
+
+274
+00:14:01.233 --> 00:14:03.943
+The course on the map is still a list of points.
+
+275
+00:14:04.273 --> 00:14:07.303
+Map over it, and every control moves together.
+
+276
+00:14:07.713 --> 00:14:11.303
+Lean writes the instances, the conversions and the defaults.
+
+277
+00:14:11.633 --> 00:14:13.303
+You write the course.
+
