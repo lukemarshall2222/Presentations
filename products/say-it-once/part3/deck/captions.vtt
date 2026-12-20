@@ -1,0 +1,890 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.870
+In Lean, a monad is a type with two operations.
+
+2
+00:00:04.280 --> 00:00:07.230
+Pure wraps a plain value, with no effect.
+
+3
+00:00:07.640 --> 00:00:13.550
+Bind, written >>=, runs one step and hands its result
+
+4
+00:00:13.440 --> 00:00:16.030
+to a function that says what to do next.
+
+5
+00:00:16.200 --> 00:00:20.310
+Here's an evaluator for arithmetic, written with only those two.
+
+6
+00:00:20.520 --> 00:00:25.350
+An expression is a constant, or an operator applied to two expressions.
+
+7
+00:00:25.480 --> 00:00:29.710
+Evaluate both sides, bind; then apply the operator.
+
+8
+00:00:30.200 --> 00:00:32.630
+Division is passed in from outside.
+
+9
+00:00:32.760 --> 00:00:35.470
+Pass in a division that gives none for zero,
+
+10
+00:00:35.360 --> 00:00:38.110
+and the evaluator fails quietly.
+
+11
+00:00:38.040 --> 00:00:40.030
+Pass in one that gives an error,
+
+12
+00:00:39.920 --> 00:00:41.310
+and it says why.
+
+13
+00:00:41.800 --> 00:00:45.630
+This is Bring Your Own Effects: no effects,
+
+14
+00:00:45.520 --> 00:00:49.470
+a search, and a shared environment, from one evaluator.
+
+15
+00:00:51.367 --> 00:00:54.797
+Writing effects as monads costs some syntax.
+
+16
+00:00:54.887 --> 00:00:57.237
+In return you get two things.
+
+17
+00:00:57.367 --> 00:01:01.037
+First, a program has to be honest about its effects,
+
+18
+00:01:00.927 --> 00:01:02.077
+in its type.
+
+19
+00:01:02.247 --> 00:01:05.597
+One glance at a signature tells you everything it can do,
+
+20
+00:01:05.527 --> 00:01:07.597
+not only what it takes and returns.
+
+21
+00:01:08.567 --> 00:01:11.037
+Second, you choose your effects.
+
+22
+00:01:11.127 --> 00:01:13.557
+Only some languages have exceptions.
+
+23
+00:01:13.607 --> 00:01:17.517
+Others have rarer ones: Icon can search through many values,
+
+24
+00:01:17.447 --> 00:01:20.477
+and Scheme and Ruby have continuations.
+
+25
+00:01:20.487 --> 00:01:22.957
+Since a monad can encode any effect,
+
+26
+00:01:22.967 --> 00:01:25.077
+you pick the ones that fit the job,
+
+27
+00:01:25.127 --> 00:01:27.517
+instead of the set a language happened to ship with.
+
+28
+00:01:29.433 --> 00:01:32.183
+Division's only effect is failure.
+
+29
+00:01:32.313 --> 00:01:36.383
+To allow other effects, take division out of the list of operators.
+
+30
+00:01:36.873 --> 00:01:40.543
+Prim of special has plus, minus and times,
+
+31
+00:01:40.473 --> 00:01:44.463
+and one more case, other, which holds a special operator of some
+
+32
+00:01:44.393 --> 00:01:45.503
+type you choose.
+
+33
+00:01:45.993 --> 00:01:48.383
+CanFail is a type with just one,
+
+34
+00:01:48.313 --> 00:01:48.863
+div.
+
+35
+00:01:49.273 --> 00:01:53.663
+The function passed to the evaluator now handles any special operator,
+
+36
+00:01:53.593 --> 00:01:54.943
+not just division.
+
+37
+00:01:55.433 --> 00:01:58.103
+What if you want no effects whatsoever?
+
+38
+00:01:58.233 --> 00:02:02.343
+The type Empty has no constructors, so it has no values.
+
+39
+00:02:02.473 --> 00:02:06.543
+Like Nothing in Scala or Kotlin, it marks code that can never
+
+40
+00:02:06.473 --> 00:02:07.743
+be reached.
+
+41
+00:02:07.673 --> 00:02:11.103
+Use Empty as the special type, and there's nothing you could ever
+
+42
+00:02:11.033 --> 00:02:12.703
+put in the other case.
+
+43
+00:02:12.633 --> 00:02:15.903
+So the function for special operators can never be called,
+
+44
+00:02:15.793 --> 00:02:17.943
+and it doesn't need to return a result.
+
+45
+00:02:18.073 --> 00:02:21.743
+Writing nomatch op tells Lean exactly that,
+
+46
+00:02:21.633 --> 00:02:23.863
+and the function fits any monad.
+
+47
+00:02:23.993 --> 00:02:29.583
+With the identity monad, Id, five plus minus fourteen evaluates to minus
+
+48
+00:02:29.513 --> 00:02:30.303
+nine.
+
+49
+00:02:32.200 --> 00:02:35.070
+Instead of failing at a division by zero,
+
+50
+00:02:35.000 --> 00:02:38.110
+the evaluator could back up and try something else.
+
+51
+00:02:38.280 --> 00:02:42.830
+Add an operator, choose, that picks either of its two arguments.
+
+52
+00:02:43.000 --> 00:02:46.830
+Now an expression has a collection of possible results.
+
+53
+00:02:46.760 --> 00:02:49.470
+A constant gives just its own value.
+
+54
+00:02:49.520 --> 00:02:53.710
+Plus, minus or times combine every result on the left with every
+
+55
+00:02:53.760 --> 00:02:55.150
+result on the right.
+
+56
+00:02:55.240 --> 00:02:59.230
+Division does the same, but throws out every zero on the right.
+
+57
+00:02:59.200 --> 00:03:01.910
+And choose of two values gives both.
+
+58
+00:03:02.040 --> 00:03:06.750
+So one plus choose of two and five gives three and six,
+
+59
+00:03:06.680 --> 00:03:10.110
+and one plus two divided by zero gives nothing at all.
+
+60
+00:03:10.440 --> 00:03:13.470
+Duplicates are kept, which makes the code simpler.
+
+61
+00:03:13.967 --> 00:03:16.917
+The monad for this needs two cases:
+
+62
+00:03:16.847 --> 00:03:20.437
+no answers at all, and one answer together with the rest.
+
+63
+00:03:20.927 --> 00:03:24.917
+Many has none, and more, which holds a value and a function
+
+64
+00:03:24.847 --> 00:03:26.997
+from unit that produces the rest.
+
+65
+00:03:27.487 --> 00:03:28.757
+It looks like a list.
+
+66
+00:03:29.087 --> 00:03:31.797
+The difference is that the rest isn't stored.
+
+67
+00:03:32.047 --> 00:03:35.077
+It's computed only when that function is called,
+
+68
+00:03:35.007 --> 00:03:38.117
+so whoever uses a Many can stop as soon as it has
+
+69
+00:03:38.047 --> 00:03:39.237
+enough answers.
+
+70
+00:03:39.733 --> 00:03:43.643
+One answer is more, with a function that gives none.
+
+71
+00:03:43.813 --> 00:03:47.163
+The union of two collections takes the first one's answers,
+
+72
+00:03:47.093 --> 00:03:48.523
+and then the second's.
+
+73
+00:03:48.693 --> 00:03:51.323
+fromList turns a list into a Many.
+
+74
+00:03:51.733 --> 00:03:54.843
+Take gives back the first few answers as a list,
+
+75
+00:03:54.773 --> 00:03:58.643
+as many as you ask for, and takeAll gives back all of
+
+76
+00:03:58.533 --> 00:03:59.243
+them.
+
+77
+00:03:59.733 --> 00:04:04.443
+In a search, bind means: take every possible answer from the first
+
+78
+00:04:04.373 --> 00:04:07.483
+step, run the rest of the program on each of them,
+
+79
+00:04:07.413 --> 00:04:09.803
+and pool everything that comes back.
+
+80
+00:04:09.973 --> 00:04:12.363
+If the first step has three answers,
+
+81
+00:04:12.253 --> 00:04:15.883
+the rest runs three times, and each run can give any number
+
+82
+00:04:15.813 --> 00:04:17.563
+of answers of its own.
+
+83
+00:04:17.493 --> 00:04:19.963
+Their union is the whole search.
+
+84
+00:04:20.467 --> 00:04:22.777
+These obey the monad contract.
+
+85
+00:04:23.107 --> 00:04:27.177
+Take the first law: bind of one v and f should be
+
+86
+00:04:27.187 --> 00:04:28.217
+f of v.
+
+87
+00:04:28.627 --> 00:04:32.057
+Unfold one, and bind gives f of v,
+
+88
+00:04:31.987 --> 00:04:34.897
+unioned with the bind of none, which is none.
+
+89
+00:04:35.027 --> 00:04:37.817
+And a union with nothing on the right is the same as
+
+90
+00:04:37.707 --> 00:04:38.737
+the left.
+
+91
+00:04:38.947 --> 00:04:41.657
+The other two laws hold for the same reason:
+
+92
+00:04:41.707 --> 00:04:45.577
+binding with one wraps each answer and unwraps it again,
+
+93
+00:04:45.507 --> 00:04:48.777
+and regrouping the binds leaves the answers in the same order.
+
+94
+00:04:49.267 --> 00:04:53.017
+So Many is a monad: pure is one,
+
+95
+00:04:52.947 --> 00:04:55.737
+and bind is Many.bind.
+
+96
+00:04:56.233 --> 00:04:59.423
+With the instance, bind is the usual arrow.
+
+97
+00:04:59.833 --> 00:05:03.423
+fromList one, two, three, bind fun x,
+
+98
+00:05:03.673 --> 00:05:07.983
+fromList of x times ten and x times ten plus one.
+
+99
+00:05:08.553 --> 00:05:11.103
+Which answers come out, and in what order?
+
+100
+00:05:14.989 --> 00:05:20.499
+Ten, eleven, twenty, twenty-one, thirty, thirty-one.
+
+101
+00:05:20.429 --> 00:05:23.219
+Each of the three answers goes through the function,
+
+102
+00:05:23.149 --> 00:05:26.499
+which gives two answers for it, and the union keeps them in
+
+103
+00:05:26.429 --> 00:05:29.779
+order: all of one's first, then two's,
+
+104
+00:05:29.709 --> 00:05:30.979
+then three's.
+
+105
+00:05:31.467 --> 00:05:35.057
+Here's a search with Many: every way to pick numbers from a
+
+106
+00:05:34.987 --> 00:05:36.897
+list that add up to a goal.
+
+107
+00:05:37.227 --> 00:05:40.497
+An empty list succeeds only if the goal is zero.
+
+108
+00:05:40.747 --> 00:05:43.617
+Otherwise look at the first number, x.
+
+109
+00:05:43.867 --> 00:05:46.817
+If it's bigger than the goal, it can't be used:
+
+110
+00:05:46.827 --> 00:05:47.937
+search the rest.
+
+111
+00:05:48.027 --> 00:05:50.497
+If not, there are two kinds of answer,
+
+112
+00:05:50.387 --> 00:05:53.777
+and the union takes both: the ones without x,
+
+113
+00:05:53.707 --> 00:05:56.577
+from searching the rest, and the ones with x,
+
+114
+00:05:56.507 --> 00:05:59.057
+from searching the rest for the goal minus x,
+
+115
+00:05:58.987 --> 00:06:00.737
+and putting x in front.
+
+116
+00:06:01.233 --> 00:06:04.303
+A small helper prints one answer per line.
+
+117
+00:06:04.433 --> 00:06:07.943
+Ask for every answer that adds up to fifteen from one to
+
+118
+00:06:07.873 --> 00:06:11.143
+ten, and there are twenty: seven and eight;
+
+119
+00:06:11.113 --> 00:06:13.943
+six and nine; five and ten; four,
+
+120
+00:06:13.913 --> 00:06:16.743
+five and six; and so on, down to one,
+
+121
+00:06:16.753 --> 00:06:18.783
+two, three, four and five.
+
+122
+00:06:18.913 --> 00:06:22.343
+Because the rest of the search is computed only on demand,
+
+123
+00:06:22.273 --> 00:06:25.303
+take three would stop after the first three.
+
+124
+00:06:25.800 --> 00:06:27.310
+Back to the evaluator.
+
+125
+00:06:27.720 --> 00:06:30.830
+The special operators are now div and choose.
+
+126
+00:06:31.320 --> 00:06:34.110
+Choose gives both of its arguments, from a list.
+
+127
+00:06:34.520 --> 00:06:36.910
+Div gives no answers for a zero,
+
+128
+00:06:36.840 --> 00:06:38.430
+and one answer otherwise.
+
+129
+00:06:38.920 --> 00:06:41.470
+The evaluator itself doesn't change at all.
+
+130
+00:06:41.960 --> 00:06:45.870
+One plus choose of two and five gives three and six.
+
+131
+00:06:46.200 --> 00:06:50.190
+And one plus two divided by zero gives an empty list.
+
+132
+00:06:50.700 --> 00:06:51.810
+One more.
+
+133
+00:06:51.980 --> 00:06:56.770
+Ninety, divided by: choose of minus five and five,
+
+134
+00:06:56.740 --> 00:06:57.810
+plus five.
+
+135
+00:06:57.980 --> 00:06:59.170
+What are the answers?
+
+136
+00:07:03.056 --> 00:07:05.366
+Just one: nine.
+
+137
+00:07:05.296 --> 00:07:08.726
+If choose picks minus five, the sum is zero,
+
+138
+00:07:08.656 --> 00:07:11.579
+and dividing by zero gives no answers,
+
+139
+00:07:11.483 --> 00:07:13.406
+so that choice is dropped.
+
+140
+00:07:13.296 --> 00:07:16.086
+If it picks five, the sum is ten,
+
+141
+00:07:16.016 --> 00:07:18.966
+and ninety divided by ten is nine.
+
+142
+00:07:20.867 --> 00:07:24.697
+The evaluator could also let users add their own operators,
+
+143
+00:07:24.707 --> 00:07:29.017
+named by strings: a remainder, say, or a maximum.
+
+144
+00:07:29.187 --> 00:07:32.617
+A table from names to functions is called an environment.
+
+145
+00:07:32.947 --> 00:07:34.937
+Every recursive call needs it.
+
+146
+00:07:35.427 --> 00:07:38.617
+You might think evaluateM needs another argument,
+
+147
+00:07:38.627 --> 00:07:39.977
+passed down at each call.
+
+148
+00:07:40.307 --> 00:07:43.977
+But passing an argument along like that is itself a monad,
+
+149
+00:07:43.987 --> 00:07:45.497
+called the reader monad.
+
+150
+00:07:45.907 --> 00:07:49.737
+A constant evaluates to a function that ignores the environment.
+
+151
+00:07:49.987 --> 00:07:54.097
+An operator, to a function that passes the environment to both sides.
+
+152
+00:07:54.147 --> 00:07:57.577
+And a custom operator looks itself up in the environment,
+
+153
+00:07:57.507 --> 00:07:59.577
+giving zero if it isn't there.
+
+154
+00:08:00.067 --> 00:08:03.977
+A Reader of ρ and α is a function from an environment,
+
+155
+00:08:03.907 --> 00:08:05.417
+ρ, to an α.
+
+156
+00:08:05.907 --> 00:08:09.257
+Rho is the Greek letter usually used for environments.
+
+157
+00:08:09.347 --> 00:08:11.977
+Read hands you the environment itself.
+
+158
+00:08:12.147 --> 00:08:15.337
+And pure of x is a constant function:
+
+159
+00:08:15.347 --> 00:08:18.297
+whatever the environment, the answer is x.
+
+160
+00:08:18.800 --> 00:08:20.670
+Bind is trickier.
+
+161
+00:08:20.800 --> 00:08:24.470
+Unfold Reader in its type, and it takes a function from ρ
+
+162
+00:08:24.480 --> 00:08:28.230
+to α, and a function from α to a function from ρ
+
+163
+00:08:28.160 --> 00:08:31.270
+to β, and gives a function from ρ to β.
+
+164
+00:08:31.760 --> 00:08:33.350
+Lean can help you write it.
+
+165
+00:08:33.440 --> 00:08:37.190
+Put an underscore for the body, and Lean says what's in scope,
+
+166
+00:08:37.080 --> 00:08:39.910
+and above a turnstile symbol, what it wants:
+
+167
+00:08:39.800 --> 00:08:41.950
+a function from ρ to β.
+
+168
+00:08:42.080 --> 00:08:45.350
+A function is wanted, so start with fun env.
+
+169
+00:08:45.440 --> 00:08:49.030
+Now Lean wants just a β, and env is in scope.
+
+170
+00:08:49.533 --> 00:08:53.283
+Only next can make a β, and it needs two arguments,
+
+171
+00:08:53.213 --> 00:08:55.243
+so give it two underscores.
+
+172
+00:08:55.373 --> 00:08:57.763
+Lean says the first must be an α,
+
+173
+00:08:57.653 --> 00:08:59.243
+and the second a ρ.
+
+174
+00:08:59.373 --> 00:09:03.603
+Only result makes an α, so the first becomes result of another
+
+175
+00:09:03.533 --> 00:09:04.243
+underscore.
+
+176
+00:09:04.653 --> 00:09:08.323
+Now both holes want a ρ, and env is a ρ.
+
+177
+00:09:08.253 --> 00:09:11.683
+So bind is: fun env, next of,
+
+178
+00:09:11.613 --> 00:09:14.163
+result of env, and env.
+
+179
+00:09:14.173 --> 00:09:17.363
+Fold Reader back into the type, and that's the definition.
+
+180
+00:09:17.867 --> 00:09:21.457
+Following the types won't always give a correct program,
+
+181
+00:09:21.427 --> 00:09:24.177
+and you can end up with code you don't understand.
+
+182
+00:09:24.347 --> 00:09:27.537
+But reading finished code is easier than writing it,
+
+183
+00:09:27.467 --> 00:09:30.017
+and filling holes can teach you something.
+
+184
+00:09:30.347 --> 00:09:34.177
+Here, Reader's bind is the identity monad's bind,
+
+185
+00:09:34.147 --> 00:09:38.097
+which just applies the function, with one extra argument passed down to
+
+186
+00:09:38.067 --> 00:09:39.457
+both sides.
+
+187
+00:09:39.387 --> 00:09:42.817
+It keeps the contract too: unfold each law,
+
+188
+00:09:42.787 --> 00:09:45.457
+and both sides end up as the same function.
+
+189
+00:09:45.967 --> 00:09:48.917
+So Reader of ρ is a monad:
+
+190
+00:09:48.847 --> 00:09:53.237
+pure gives a constant function, and bind passes the environment to both
+
+191
+00:09:53.167 --> 00:09:54.077
+sides.
+
+192
+00:09:54.207 --> 00:09:56.917
+An environment here is a list of pairs:
+
+193
+00:09:56.847 --> 00:10:00.197
+a name, and a function on two whole numbers.
+
+194
+00:10:00.087 --> 00:10:02.277
+The example has max and mod.
+
+195
+00:10:02.687 --> 00:10:06.597
+applyPrimReader reads the environment, looks the name up,
+
+196
+00:10:06.527 --> 00:10:08.557
+and gives zero if it isn't there.
+
+197
+00:10:08.687 --> 00:10:12.597
+Evaluate max of five plus four and three times two,
+
+198
+00:10:12.527 --> 00:10:15.157
+hand it the environment, and it gives nine.
+
+199
+00:10:15.667 --> 00:10:20.057
+With the same environment, what does min of seventeen and five give?
+
+200
+00:10:23.948 --> 00:10:25.138
+Zero.
+
+201
+00:10:25.028 --> 00:10:28.738
+The environment has max and mod, but no min.
+
+202
+00:10:28.668 --> 00:10:33.818
+Looking up min gives none, so applyPrimReader returns its fallback,
+
+203
+00:10:33.708 --> 00:10:34.898
+zero.
+
+204
+00:10:34.828 --> 00:10:37.378
+Mod of seventeen and five, on the other hand,
+
+205
+00:10:37.308 --> 00:10:38.418
+gives two.
+
+206
+00:10:38.933 --> 00:10:42.683
+Like Many, Reader is an effect that's hard to write in most
+
+207
+00:10:42.613 --> 00:10:46.043
+languages, but here it's as easy as any other.
+
+208
+00:10:46.213 --> 00:10:50.603
+The dynamic variables of Common Lisp, Clojure and Emacs Lisp can be
+
+209
+00:10:50.533 --> 00:10:55.083
+used the same way, and Scheme and Racket's parameter objects are exactly
+
+210
+00:10:55.013 --> 00:10:56.043
+this effect.
+
+211
+00:10:56.213 --> 00:10:59.403
+Kotlin's context objects solve a similar problem,
+
+212
+00:10:59.333 --> 00:11:02.123
+but they're a way of passing arguments automatically,
+
+213
+00:11:02.053 --> 00:11:05.403
+which is closer to the reader monad's encoding than to an effect
+
+214
+00:11:05.373 --> 00:11:06.763
+built into a language.
+
+215
+00:11:08.667 --> 00:11:12.097
+The same evaluator has now run in five monads.
+
+216
+00:11:12.187 --> 00:11:15.697
+Option and Except, where a division can fail.
+
+217
+00:11:15.627 --> 00:11:18.097
+Id, with no effects at all.
+
+218
+00:11:18.027 --> 00:11:20.737
+Many, which searches every choice.
+
+219
+00:11:20.667 --> 00:11:24.417
+And Reader, which hands an environment to every step.
+
+220
+00:11:24.427 --> 00:11:26.577
+Not one line of it changed.
+
+221
+00:11:26.507 --> 00:11:29.057
+Each time, the effect came from the monad,
+
+222
+00:11:28.987 --> 00:11:30.817
+and the type said which.
+

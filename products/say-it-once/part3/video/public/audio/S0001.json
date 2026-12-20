@@ -1,0 +1,526 @@
+{
+ "id": "S0001",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "9ce9edeeed866a05",
+ "duration": 40.96,
+ "cues": {
+  "cls": 0,
+  "pure": 4.08,
+  "bind": 7.44,
+  "next": 12.44,
+  "eval": 16,
+  "expr": 20.32,
+  "both": 25.28,
+  "apply": 28.32,
+  "div": 30,
+  "opt": 33.76,
+  "exc": 37.84
+ },
+ "gaps": [],
+ "text": "In Lean, a monad is a type with two operations. Pure wraps a plain value, with no effect. Bind, written greater-than, greater-than, equals, runs one step and hands its result to a function that says what to do next. Here's an evaluator for arithmetic, written with only those two. An expression is a constant, or an operator applied to two expressions. Evaluate both sides, bind; then apply the operator. Division is passed in from outside. Pass in a division that gives none for zero, and the evaluator fails quietly. Pass in one that gives an error, and it says why.",
+ "script": "In Lean, a monad is a type with two operations. Pure wraps a plain value, with no effect. Bind, written greater-than, greater-than, equals, runs one step and hands its result to a function that says what to do next. Here's an evaluator for arithmetic, written with only those two. An expression is a constant, or an operator applied to two expressions. Evaluate both sides, bind; then apply the operator. Division is passed in from outside. Pass in a division that gives none for zero, and the evaluator fails quietly. Pass in one that gives an error, and it says why.",
+ "words": [
+  {
+   "w": "In",
+   "s": 0,
+   "e": 0.16
+  },
+  {
+   "w": "Lean,",
+   "s": 0.24,
+   "e": 0.96
+  },
+  {
+   "w": "a",
+   "s": 1,
+   "e": 1.04
+  },
+  {
+   "w": "monad",
+   "s": 1.12,
+   "e": 1.52
+  },
+  {
+   "w": "is",
+   "s": 1.6,
+   "e": 1.68
+  },
+  {
+   "w": "a",
+   "s": 1.72,
+   "e": 1.76
+  },
+  {
+   "w": "type",
+   "s": 1.84,
+   "e": 2.16
+  },
+  {
+   "w": "with",
+   "s": 2.28,
+   "e": 2.4
+  },
+  {
+   "w": "two",
+   "s": 2.48,
+   "e": 2.64
+  },
+  {
+   "w": "operations.",
+   "s": 2.72,
+   "e": 3.52
+  },
+  {
+   "w": "Pure",
+   "s": 4.08,
+   "e": 4.4
+  },
+  {
+   "w": "wraps",
+   "s": 4.64,
+   "e": 4.88
+  },
+  {
+   "w": "a",
+   "s": 4.96,
+   "e": 5.04
+  },
+  {
+   "w": "plain",
+   "s": 5.12,
+   "e": 5.36
+  },
+  {
+   "w": "value,",
+   "s": 5.44,
+   "e": 6
+  },
+  {
+   "w": "with",
+   "s": 6.08,
+   "e": 6.16
+  },
+  {
+   "w": "no",
+   "s": 6.24,
+   "e": 6.32
+  },
+  {
+   "w": "effect.",
+   "s": 6.4,
+   "e": 6.88
+  },
+  {
+   "w": "Bind,",
+   "s": 7.44,
+   "e": 8.08
+  },
+  {
+   "w": "written",
+   "s": 8.24,
+   "e": 8.56
+  },
+  {
+   "w": "greater-than,",
+   "s": 8.72,
+   "e": 9.36
+  },
+  {
+   "w": "greater-than,",
+   "s": 9.44,
+   "e": 10
+  },
+  {
+   "w": "equals,",
+   "s": 10.08,
+   "e": 10.96
+  },
+  {
+   "w": "runs",
+   "s": 11.04,
+   "e": 11.36
+  },
+  {
+   "w": "one",
+   "s": 11.44,
+   "e": 11.6
+  },
+  {
+   "w": "step",
+   "s": 11.68,
+   "e": 12
+  },
+  {
+   "w": "and",
+   "s": 12.16,
+   "e": 12.32
+  },
+  {
+   "w": "hands",
+   "s": 12.44,
+   "e": 12.56
+  },
+  {
+   "w": "its",
+   "s": 12.64,
+   "e": 12.72
+  },
+  {
+   "w": "result",
+   "s": 12.8,
+   "e": 13.2
+  },
+  {
+   "w": "to",
+   "s": 13.24,
+   "e": 13.28
+  },
+  {
+   "w": "a",
+   "s": 13.36,
+   "e": 13.44
+  },
+  {
+   "w": "function",
+   "s": 13.52,
+   "e": 14
+  },
+  {
+   "w": "that",
+   "s": 14.08,
+   "e": 14.16
+  },
+  {
+   "w": "says",
+   "s": 14.24,
+   "e": 14.4
+  },
+  {
+   "w": "what",
+   "s": 14.48,
+   "e": 14.64
+  },
+  {
+   "w": "to",
+   "s": 14.68,
+   "e": 14.72
+  },
+  {
+   "w": "do",
+   "s": 14.8,
+   "e": 14.88
+  },
+  {
+   "w": "next.",
+   "s": 14.96,
+   "e": 15.68
+  },
+  {
+   "w": "Here's",
+   "s": 16,
+   "e": 16.24
+  },
+  {
+   "w": "an",
+   "s": 16.28,
+   "e": 16.32
+  },
+  {
+   "w": "evaluator",
+   "s": 16.48,
+   "e": 17.04
+  },
+  {
+   "w": "for",
+   "s": 17.08,
+   "e": 17.12
+  },
+  {
+   "w": "arithmetic,",
+   "s": 17.2,
+   "e": 18.08
+  },
+  {
+   "w": "written",
+   "s": 18.24,
+   "e": 18.4
+  },
+  {
+   "w": "with",
+   "s": 18.52,
+   "e": 18.64
+  },
+  {
+   "w": "only",
+   "s": 18.72,
+   "e": 18.96
+  },
+  {
+   "w": "those",
+   "s": 19.04,
+   "e": 19.28
+  },
+  {
+   "w": "two.",
+   "s": 19.44,
+   "e": 19.96
+  },
+  {
+   "w": "An",
+   "s": 20.32,
+   "e": 20.4
+  },
+  {
+   "w": "expression",
+   "s": 20.72,
+   "e": 21.04
+  },
+  {
+   "w": "is",
+   "s": 21.12,
+   "e": 21.2
+  },
+  {
+   "w": "a",
+   "s": 21.28,
+   "e": 21.36
+  },
+  {
+   "w": "constant,",
+   "s": 21.64,
+   "e": 22.16
+  },
+  {
+   "w": "or",
+   "s": 22.28,
+   "e": 22.4
+  },
+  {
+   "w": "an",
+   "s": 22.48,
+   "e": 22.56
+  },
+  {
+   "w": "operator",
+   "s": 22.64,
+   "e": 23.12
+  },
+  {
+   "w": "applied",
+   "s": 23.2,
+   "e": 23.6
+  },
+  {
+   "w": "to",
+   "s": 23.68,
+   "e": 23.76
+  },
+  {
+   "w": "two",
+   "s": 23.84,
+   "e": 23.92
+  },
+  {
+   "w": "expressions.",
+   "s": 24,
+   "e": 25
+  },
+  {
+   "w": "Evaluate",
+   "s": 25.28,
+   "e": 25.84
+  },
+  {
+   "w": "both",
+   "s": 25.92,
+   "e": 26.16
+  },
+  {
+   "w": "sides,",
+   "s": 26.24,
+   "e": 26.96
+  },
+  {
+   "w": "bind;",
+   "s": 27.04,
+   "e": 27.92
+  },
+  {
+   "w": "then",
+   "s": 28.08,
+   "e": 28.24
+  },
+  {
+   "w": "apply",
+   "s": 28.32,
+   "e": 28.64
+  },
+  {
+   "w": "the",
+   "s": 28.68,
+   "e": 28.72
+  },
+  {
+   "w": "operator.",
+   "s": 28.8,
+   "e": 29.36
+  },
+  {
+   "w": "Division",
+   "s": 30,
+   "e": 30.48
+  },
+  {
+   "w": "is",
+   "s": 30.56,
+   "e": 30.64
+  },
+  {
+   "w": "passed",
+   "s": 30.72,
+   "e": 30.96
+  },
+  {
+   "w": "in",
+   "s": 31.04,
+   "e": 31.12
+  },
+  {
+   "w": "from",
+   "s": 31.2,
+   "e": 31.28
+  },
+  {
+   "w": "outside.",
+   "s": 31.36,
+   "e": 32.28
+  },
+  {
+   "w": "Pass",
+   "s": 32.56,
+   "e": 32.8
+  },
+  {
+   "w": "in",
+   "s": 32.88,
+   "e": 32.92
+  },
+  {
+   "w": "a",
+   "s": 32.96,
+   "e": 33
+  },
+  {
+   "w": "division",
+   "s": 33.04,
+   "e": 33.52
+  },
+  {
+   "w": "that",
+   "s": 33.6,
+   "e": 33.68
+  },
+  {
+   "w": "gives",
+   "s": 33.76,
+   "e": 33.92
+  },
+  {
+   "w": "none",
+   "s": 34,
+   "e": 34.24
+  },
+  {
+   "w": "for",
+   "s": 34.32,
+   "e": 34.4
+  },
+  {
+   "w": "zero,",
+   "s": 34.48,
+   "e": 35.12
+  },
+  {
+   "w": "and",
+   "s": 35.16,
+   "e": 35.2
+  },
+  {
+   "w": "the",
+   "s": 35.28,
+   "e": 35.32
+  },
+  {
+   "w": "evaluator",
+   "s": 35.36,
+   "e": 36
+  },
+  {
+   "w": "fails",
+   "s": 36.16,
+   "e": 36.56
+  },
+  {
+   "w": "quietly.",
+   "s": 36.64,
+   "e": 37.76
+  },
+  {
+   "w": "Pass",
+   "s": 37.84,
+   "e": 38.08
+  },
+  {
+   "w": "in",
+   "s": 38.16,
+   "e": 38.24
+  },
+  {
+   "w": "one",
+   "s": 38.32,
+   "e": 38.4
+  },
+  {
+   "w": "that",
+   "s": 38.48,
+   "e": 38.56
+  },
+  {
+   "w": "gives",
+   "s": 38.64,
+   "e": 38.8
+  },
+  {
+   "w": "an",
+   "s": 38.88,
+   "e": 38.96
+  },
+  {
+   "w": "error,",
+   "s": 39.04,
+   "e": 39.68
+  },
+  {
+   "w": "and",
+   "s": 39.72,
+   "e": 39.76
+  },
+  {
+   "w": "it",
+   "s": 39.84,
+   "e": 39.92
+  },
+  {
+   "w": "says",
+   "s": 40,
+   "e": 40.24
+  },
+  {
+   "w": "why.",
+   "s": 40.32,
+   "e": 40.96
+  }
+ ]
+}
