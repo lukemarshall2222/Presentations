@@ -1,0 +1,608 @@
+{
+ "id": "S0401",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "1f170b96e50dbcf8",
+ "duration": 43.52,
+ "cues": {
+  "tire": 0,
+  "fn": 2.96,
+  "cant": 6.88,
+  "bigger": 9.76,
+  "opt": 11.64,
+  "clumsy": 13.28,
+  "stop": 19.04,
+  "three": 23.72,
+  "zero": 27.92,
+  "none": 32.84,
+  "one": 34.48,
+  "posone": 38.48,
+  "print": 41.12
+ },
+ "gaps": [],
+ "text": "Writing out constructors is tiresome. A function from Nat to Pos would have problems of its own. Pos can't be zero, so the function would have to give a bigger number than you asked for, or an option. And calling it everywhere would make Pos much clumsier than Nat. When an exact type is clumsy, people stop using it. So Lean lets you overload the numbers themselves, with three classes: Zero, One, and Of-Nat. Zero is for types with a value naturally written zero. Pos has none, so it gets no instance. One is for a value naturally written one, and for Pos that's Pos dot one. With that instance, one, as a Pos, prints one.",
+ "script": "Writing out constructors is tiresome. A function from Nat to Pos would have problems of its own. Pos can't be zero, so the function would have to give a bigger number than you asked for, or an option. And calling it everywhere would make Pos much clumsier than Nat. When an exact type is clumsy, people stop using it. So Lean lets you overload the numbers themselves, with three classes: Zero, One, and Of-Nat. Zero is for types with a value naturally written zero. Pos has none, so it gets no instance. One is for a value naturally written one, and for Pos that's Pos dot one. With that instance, one, as a Pos, prints one.",
+ "words": [
+  {
+   "w": "Writing",
+   "s": 0,
+   "e": 0.4
+  },
+  {
+   "w": "out",
+   "s": 0.48,
+   "e": 0.56
+  },
+  {
+   "w": "constructors",
+   "s": 0.64,
+   "e": 1.36
+  },
+  {
+   "w": "is",
+   "s": 1.48,
+   "e": 1.6
+  },
+  {
+   "w": "tiresome.",
+   "s": 1.68,
+   "e": 2.68
+  },
+  {
+   "w": "A",
+   "s": 2.96,
+   "e": 3.04
+  },
+  {
+   "w": "function",
+   "s": 3.12,
+   "e": 3.44
+  },
+  {
+   "w": "from",
+   "s": 3.52,
+   "e": 3.68
+  },
+  {
+   "w": "Nat",
+   "s": 3.76,
+   "e": 4.08
+  },
+  {
+   "w": "to",
+   "s": 4.12,
+   "e": 4.16
+  },
+  {
+   "w": "Pos",
+   "s": 4.32,
+   "e": 4.8
+  },
+  {
+   "w": "would",
+   "s": 4.88,
+   "e": 5.04
+  },
+  {
+   "w": "have",
+   "s": 5.12,
+   "e": 5.2
+  },
+  {
+   "w": "problems",
+   "s": 5.28,
+   "e": 5.6
+  },
+  {
+   "w": "of",
+   "s": 5.68,
+   "e": 5.76
+  },
+  {
+   "w": "its",
+   "s": 5.84,
+   "e": 5.92
+  },
+  {
+   "w": "own.",
+   "s": 6,
+   "e": 6.32
+  },
+  {
+   "w": "Pos",
+   "s": 6.88,
+   "e": 7.2
+  },
+  {
+   "w": "can't",
+   "s": 7.28,
+   "e": 7.52
+  },
+  {
+   "w": "be",
+   "s": 7.56,
+   "e": 7.6
+  },
+  {
+   "w": "zero,",
+   "s": 7.76,
+   "e": 8.48
+  },
+  {
+   "w": "so",
+   "s": 8.56,
+   "e": 8.64
+  },
+  {
+   "w": "the",
+   "s": 8.68,
+   "e": 8.72
+  },
+  {
+   "w": "function",
+   "s": 8.8,
+   "e": 9.12
+  },
+  {
+   "w": "would",
+   "s": 9.2,
+   "e": 9.28
+  },
+  {
+   "w": "have",
+   "s": 9.36,
+   "e": 9.44
+  },
+  {
+   "w": "to",
+   "s": 9.48,
+   "e": 9.52
+  },
+  {
+   "w": "give",
+   "s": 9.6,
+   "e": 9.68
+  },
+  {
+   "w": "a",
+   "s": 9.76,
+   "e": 9.84
+  },
+  {
+   "w": "bigger",
+   "s": 9.88,
+   "e": 10.08
+  },
+  {
+   "w": "number",
+   "s": 10.16,
+   "e": 10.4
+  },
+  {
+   "w": "than",
+   "s": 10.48,
+   "e": 10.56
+  },
+  {
+   "w": "you",
+   "s": 10.6,
+   "e": 10.64
+  },
+  {
+   "w": "asked",
+   "s": 10.72,
+   "e": 11
+  },
+  {
+   "w": "for,",
+   "s": 11.04,
+   "e": 11.52
+  },
+  {
+   "w": "or",
+   "s": 11.64,
+   "e": 11.76
+  },
+  {
+   "w": "an",
+   "s": 11.84,
+   "e": 11.92
+  },
+  {
+   "w": "option.",
+   "s": 12.12,
+   "e": 12.4
+  },
+  {
+   "w": "And",
+   "s": 12.96,
+   "e": 13.12
+  },
+  {
+   "w": "calling",
+   "s": 13.28,
+   "e": 13.44
+  },
+  {
+   "w": "it",
+   "s": 13.52,
+   "e": 13.6
+  },
+  {
+   "w": "everywhere",
+   "s": 13.68,
+   "e": 14.16
+  },
+  {
+   "w": "would",
+   "s": 14.24,
+   "e": 14.32
+  },
+  {
+   "w": "make",
+   "s": 14.4,
+   "e": 14.56
+  },
+  {
+   "w": "Pos",
+   "s": 14.64,
+   "e": 14.96
+  },
+  {
+   "w": "much",
+   "s": 15.04,
+   "e": 15.28
+  },
+  {
+   "w": "clumsier",
+   "s": 15.36,
+   "e": 15.84
+  },
+  {
+   "w": "than",
+   "s": 15.92,
+   "e": 16
+  },
+  {
+   "w": "Nat.",
+   "s": 16.08,
+   "e": 16.68
+  },
+  {
+   "w": "When",
+   "s": 16.96,
+   "e": 17.04
+  },
+  {
+   "w": "an",
+   "s": 17.12,
+   "e": 17.2
+  },
+  {
+   "w": "exact",
+   "s": 17.4,
+   "e": 17.6
+  },
+  {
+   "w": "type",
+   "s": 17.68,
+   "e": 17.92
+  },
+  {
+   "w": "is",
+   "s": 18,
+   "e": 18.08
+  },
+  {
+   "w": "clumsy,",
+   "s": 18.16,
+   "e": 18.88
+  },
+  {
+   "w": "people",
+   "s": 19.04,
+   "e": 19.2
+  },
+  {
+   "w": "stop",
+   "s": 19.32,
+   "e": 19.44
+  },
+  {
+   "w": "using",
+   "s": 19.52,
+   "e": 19.76
+  },
+  {
+   "w": "it.",
+   "s": 19.84,
+   "e": 20.28
+  },
+  {
+   "w": "So",
+   "s": 20.56,
+   "e": 20.72
+  },
+  {
+   "w": "Lean",
+   "s": 20.8,
+   "e": 21.12
+  },
+  {
+   "w": "lets",
+   "s": 21.24,
+   "e": 21.36
+  },
+  {
+   "w": "you",
+   "s": 21.44,
+   "e": 21.52
+  },
+  {
+   "w": "overload",
+   "s": 21.6,
+   "e": 22
+  },
+  {
+   "w": "the",
+   "s": 22.04,
+   "e": 22.08
+  },
+  {
+   "w": "numbers",
+   "s": 22.16,
+   "e": 22.48
+  },
+  {
+   "w": "themselves,",
+   "s": 22.52,
+   "e": 23.36
+  },
+  {
+   "w": "with",
+   "s": 23.44,
+   "e": 23.6
+  },
+  {
+   "w": "three",
+   "s": 23.72,
+   "e": 23.84
+  },
+  {
+   "w": "classes:",
+   "s": 23.92,
+   "e": 24.88
+  },
+  {
+   "w": "Zero,",
+   "s": 25.04,
+   "e": 25.44
+  },
+  {
+   "w": "One,",
+   "s": 25.76,
+   "e": 26.32
+  },
+  {
+   "w": "and",
+   "s": 26.4,
+   "e": 26.48
+  },
+  {
+   "w": "Of-Nat.",
+   "s": 26.64,
+   "e": 27.2
+  },
+  {
+   "w": "Zero",
+   "s": 27.92,
+   "e": 28.32
+  },
+  {
+   "w": "is",
+   "s": 28.4,
+   "e": 28.48
+  },
+  {
+   "w": "for",
+   "s": 28.56,
+   "e": 28.64
+  },
+  {
+   "w": "types",
+   "s": 28.72,
+   "e": 29.04
+  },
+  {
+   "w": "with",
+   "s": 29.08,
+   "e": 29.12
+  },
+  {
+   "w": "a",
+   "s": 29.2,
+   "e": 29.24
+  },
+  {
+   "w": "value",
+   "s": 29.28,
+   "e": 29.6
+  },
+  {
+   "w": "naturally",
+   "s": 29.68,
+   "e": 30.16
+  },
+  {
+   "w": "written",
+   "s": 30.32,
+   "e": 30.48
+  },
+  {
+   "w": "zero.",
+   "s": 30.64,
+   "e": 31.28
+  },
+  {
+   "w": "Pos",
+   "s": 31.52,
+   "e": 31.76
+  },
+  {
+   "w": "has",
+   "s": 31.84,
+   "e": 32
+  },
+  {
+   "w": "none,",
+   "s": 32.08,
+   "e": 32.56
+  },
+  {
+   "w": "so",
+   "s": 32.68,
+   "e": 32.8
+  },
+  {
+   "w": "it",
+   "s": 32.84,
+   "e": 32.88
+  },
+  {
+   "w": "gets",
+   "s": 32.96,
+   "e": 33.12
+  },
+  {
+   "w": "no",
+   "s": 33.2,
+   "e": 33.28
+  },
+  {
+   "w": "instance.",
+   "s": 33.36,
+   "e": 34.16
+  },
+  {
+   "w": "One",
+   "s": 34.48,
+   "e": 34.8
+  },
+  {
+   "w": "is",
+   "s": 34.88,
+   "e": 34.96
+  },
+  {
+   "w": "for",
+   "s": 35.04,
+   "e": 35.12
+  },
+  {
+   "w": "a",
+   "s": 35.16,
+   "e": 35.2
+  },
+  {
+   "w": "value",
+   "s": 35.28,
+   "e": 35.6
+  },
+  {
+   "w": "naturally",
+   "s": 35.68,
+   "e": 36.08
+  },
+  {
+   "w": "written",
+   "s": 36.24,
+   "e": 36.4
+  },
+  {
+   "w": "one,",
+   "s": 36.56,
+   "e": 37.12
+  },
+  {
+   "w": "and",
+   "s": 37.2,
+   "e": 37.28
+  },
+  {
+   "w": "for",
+   "s": 37.32,
+   "e": 37.36
+  },
+  {
+   "w": "Pos",
+   "s": 37.44,
+   "e": 37.84
+  },
+  {
+   "w": "that's",
+   "s": 38,
+   "e": 38.32
+  },
+  {
+   "w": "Pos",
+   "s": 38.48,
+   "e": 38.72
+  },
+  {
+   "w": "dot",
+   "s": 38.8,
+   "e": 38.96
+  },
+  {
+   "w": "one.",
+   "s": 39.04,
+   "e": 39.64
+  },
+  {
+   "w": "With",
+   "s": 39.92,
+   "e": 40.08
+  },
+  {
+   "w": "that",
+   "s": 40.16,
+   "e": 40.24
+  },
+  {
+   "w": "instance,",
+   "s": 40.32,
+   "e": 41.04
+  },
+  {
+   "w": "one,",
+   "s": 41.12,
+   "e": 41.6
+  },
+  {
+   "w": "as",
+   "s": 41.68,
+   "e": 41.76
+  },
+  {
+   "w": "a",
+   "s": 41.8,
+   "e": 41.84
+  },
+  {
+   "w": "Pos,",
+   "s": 41.92,
+   "e": 42.56
+  },
+  {
+   "w": "prints",
+   "s": 42.72,
+   "e": 42.88
+  },
+  {
+   "w": "one.",
+   "s": 42.96,
+   "e": 43.52
+  }
+ ]
+}

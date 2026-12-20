@@ -254,7 +254,8 @@ CATEGORIES: list[Category] = [
                     [V("describe-then-do-video", "Describe, Then Do", "Evaluation versus execution, IO actions and main, Unit, the café and world-passing models, the world token behind IO, do blocks with let and left arrow, stepping through a program that reads a name (rendered video, part 1 of 3)", "describe-then-do/part1"),
                      V("run-it-later-video", "Run It Later", "IO actions as values, twice and nTimes, pure, #eval on actions, lists of actions and runActions, evaluate-then-execute, Lake projects and lakefile.toml, targets, modules versus namespaces, open with a name list (rendered video, part 2 of 3)", "describe-then-do/part2")]),
             Chapter("ch3", "Interlude and Chapter 3", "Proofs, overloading and type classes",
-                    [V("evidence-please-video", "Evidence, Please", "Propositions as types, evidence and rfl, tactics like simp and decide, And, Or, Not and implication as data, proofs passed as arguments, Inhabited and crashing with !, lookups that need an in-bounds proof (rendered video, part 1 of 4)", "evidence-please/part1")]),
+                    [V("evidence-please-video", "Evidence, Please", "Propositions as types, evidence and rfl, tactics like simp and decide, And, Or, Not and implication as data, proofs passed as arguments, Inhabited and crashing with !, lookups that need an in-bounds proof (rendered video, part 1 of 4)", "evidence-please/part1"),
+                     V("count-from-one-video", "Count from One", "A positive-number type Pos, type classes and instances, Plus and HAdd, ToString and Mul instances, OfNat for numeric literals, instance implicits and how Lean searches its instance table (rendered video, part 2 of 4)", "evidence-please/part2")]),
         ],
     ),
     Category(

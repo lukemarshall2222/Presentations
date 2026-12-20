@@ -1,0 +1,982 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:04.110
+In many languages, the built-in types get special treatment.
+
+2
+00:00:04.200 --> 00:00:08.510
+In C or Java, plus adds whole numbers and decimals,
+
+3
+00:00:08.440 --> 00:00:11.310
+but not the big numbers from someone else's library.
+
+4
+00:00:11.480 --> 00:00:14.270
+Some languages let you overload an operator,
+
+5
+00:00:14.200 --> 00:00:16.110
+or a method, for a new type,
+
+6
+00:00:16.000 --> 00:00:18.590
+and the compiler picks the version by the types.
+
+7
+00:00:18.920 --> 00:00:20.750
+But overloading has a limit.
+
+8
+00:00:21.080 --> 00:00:23.630
+Suppose a method is overloaded for strings,
+
+9
+00:00:23.560 --> 00:00:25.310
+byte arrays and files.
+
+10
+00:00:25.560 --> 00:00:28.750
+A second method that should work for any of those can't say
+
+11
+00:00:28.680 --> 00:00:29.150
+so.
+
+12
+00:00:29.400 --> 00:00:32.590
+It has to be overloaded again, once per type,
+
+13
+00:00:32.520 --> 00:00:34.430
+and so on, all the way up,
+
+14
+00:00:34.400 --> 00:00:36.830
+each copy good for its one type only.
+
+15
+00:00:37.160 --> 00:00:40.590
+And some operators end up defined for every pair of types,
+
+16
+00:00:40.520 --> 00:00:43.550
+sensible or not, like equality in Java,
+
+17
+00:00:43.480 --> 00:00:46.590
+which can crash or quietly give a wrong answer.
+
+18
+00:00:47.100 --> 00:00:51.570
+Lean's answer is the type class, an idea that comes from Haskell.
+
+19
+00:00:51.980 --> 00:00:55.890
+A type class describes a set of operations that can be overloaded.
+
+20
+00:00:56.380 --> 00:00:59.650
+To overload them for a type, you write an instance:
+
+21
+00:00:59.540 --> 00:01:02.690
+an implementation of each operation for that type.
+
+22
+00:01:03.180 --> 00:01:06.690
+The class Add describes types that can be added,
+
+23
+00:01:06.580 --> 00:01:09.410
+and the instance of Add for Nat says how.
+
+24
+00:01:10.060 --> 00:01:14.050
+The words class and instance have little to do with classes and
+
+25
+00:01:13.980 --> 00:01:16.450
+objects in object-oriented languages.
+
+26
+00:01:16.860 --> 00:01:20.930
+A type class is closer to an interface in Java or C#.
+
+27
+00:01:21.420 --> 00:01:24.930
+One difference: you can write an instance for a type you didn't
+
+28
+00:01:24.860 --> 00:01:25.890
+write yourself.
+
+29
+00:01:26.220 --> 00:01:28.930
+That makes it most like a trait in Rust.
+
+30
+00:01:29.433 --> 00:01:32.543
+This is Count from One: type classes,
+
+31
+00:01:32.753 --> 00:01:35.183
+instances, and the search that finds them.
+
+32
+00:01:37.100 --> 00:01:39.410
+Some numbers are never zero.
+
+33
+00:01:39.820 --> 00:01:43.490
+Line and column numbers in a compiler's messages start at one.
+
+34
+00:01:43.900 --> 00:01:47.130
+The length of a non-empty list is never zero.
+
+35
+00:01:47.260 --> 00:01:49.810
+Controls on a course are numbered from one.
+
+36
+00:01:50.300 --> 00:01:54.690
+Instead of using Nat and checking everywhere that the number isn't zero,
+
+37
+00:01:54.620 --> 00:01:57.770
+you can make a type that has only positive numbers.
+
+38
+00:01:57.900 --> 00:02:02.210
+It's like Nat, with one difference: the starting case is one,
+
+39
+00:02:02.140 --> 00:02:03.250
+not zero.
+
+40
+00:02:03.420 --> 00:02:07.410
+A Pos is either one, or the successor of another Pos.
+
+41
+00:02:07.900 --> 00:02:11.450
+The type is exact, but awkward to use.
+
+42
+00:02:11.580 --> 00:02:14.370
+Writing seven as a number is rejected:
+
+43
+00:02:14.300 --> 00:02:17.890
+failed to synthesize, OfNat, Pos, seven.
+
+44
+00:02:18.380 --> 00:02:21.250
+Numerals in Lean can stand for many types,
+
+45
+00:02:21.180 --> 00:02:23.410
+but this one has no way to be a Pos.
+
+46
+00:02:23.820 --> 00:02:26.690
+So you write seven as six successors of one.
+
+47
+00:02:27.100 --> 00:02:30.930
+Adding with plus fails too, failed to synthesize,
+
+48
+00:02:30.940 --> 00:02:34.610
+HAdd, Pos, Pos, and so does multiplying.
+
+49
+00:02:34.940 --> 00:02:37.890
+Each message starts with failed to synthesize.
+
+50
+00:02:38.220 --> 00:02:42.050
+That means an overloaded operation hasn't been implemented for this type.
+
+51
+00:02:42.300 --> 00:02:45.010
+And it names the class that needs an instance.
+
+52
+00:02:46.900 --> 00:02:49.850
+A type class has a name, some parameters,
+
+53
+00:02:49.780 --> 00:02:50.810
+and some methods.
+
+54
+00:02:51.140 --> 00:02:52.810
+Here's one called Plus.
+
+55
+00:02:53.060 --> 00:02:56.890
+Its parameter, α, is the type being overloaded.
+
+56
+00:02:56.980 --> 00:03:01.530
+Its one method, plus, takes two alphas and returns an α.
+
+57
+00:03:01.700 --> 00:03:04.450
+Method doesn't mean what it means for objects.
+
+58
+00:03:04.500 --> 00:03:06.890
+There's no object and no private state.
+
+59
+00:03:07.140 --> 00:03:09.770
+It's simply an operation that can be overloaded.
+
+60
+00:03:10.100 --> 00:03:12.570
+And a type class is itself a type.
+
+61
+00:03:12.900 --> 00:03:16.330
+The type of Plus is Type arrow Type:
+
+62
+00:03:16.260 --> 00:03:19.290
+give it a type, α, and you get the type of ways
+
+63
+00:03:19.180 --> 00:03:21.450
+to overload plus for α.
+
+64
+00:03:21.967 --> 00:03:25.557
+To overload plus for Nat, write an instance.
+
+65
+00:03:25.727 --> 00:03:29.717
+The colon after the word instance is there because Plus Nat is
+
+66
+00:03:29.647 --> 00:03:30.557
+a type.
+
+67
+00:03:30.687 --> 00:03:35.357
+Each method gets a value; here plus is Nat.add.
+
+68
+00:03:35.487 --> 00:03:38.597
+Methods live in a namespace named after the class,
+
+69
+00:03:38.527 --> 00:03:40.637
+so it's Plus.plus.
+
+70
+00:03:40.767 --> 00:03:44.837
+Open just that one name, and plus five three is eight.
+
+71
+00:03:45.007 --> 00:03:49.957
+For Pos, write the addition: one plus anything is its successor,
+
+72
+00:03:49.887 --> 00:03:53.797
+and a successor plus anything is the successor of the smaller sum.
+
+73
+00:03:53.887 --> 00:03:57.877
+Add an instance for Pos, and plus works on both types.
+
+74
+00:03:57.807 --> 00:04:00.277
+Fourteen is plus seven seven.
+
+75
+00:04:00.767 --> 00:04:04.997
+With those two instances, what does plus five point two,
+
+76
+00:04:04.927 --> 00:04:08.597
+nine hundred seventeen point two five eight six one give?
+
+77
+00:04:12.470 --> 00:04:13.820
+An error.
+
+78
+00:04:13.750 --> 00:04:16.500
+There's no instance of Plus for Float,
+
+79
+00:04:16.390 --> 00:04:20.593
+so Lean says: failed to synthesize, Plus Float.
+
+80
+00:04:20.497 --> 00:04:23.580
+It looked in its table and found nothing for that type.
+
+81
+00:04:24.067 --> 00:04:28.377
+Lean's own plus sign is shorthand for a class named HAdd,
+
+82
+00:04:28.307 --> 00:04:30.137
+for heterogeneous addition.
+
+83
+00:04:30.547 --> 00:04:34.777
+Writing x + y means HAdd.hAdd,
+
+84
+00:04:34.707 --> 00:04:35.817
+x, y.
+
+85
+00:04:36.227 --> 00:04:40.137
+Heterogeneous means the two sides may have different types:
+
+86
+00:04:40.067 --> 00:04:42.977
+an instance could add a Nat to a Float and give a
+
+87
+00:04:42.867 --> 00:04:43.737
+Float.
+
+88
+00:04:43.907 --> 00:04:48.137
+There's a simpler class, Add, where both sides have the same type,
+
+89
+00:04:48.067 --> 00:04:50.777
+and the library is set up so that an Add instance is
+
+90
+00:04:50.707 --> 00:04:53.737
+found when HAdd's two types match.
+
+91
+00:04:53.707 --> 00:04:56.697
+So an instance of Add for Pos is enough,
+
+92
+00:04:56.627 --> 00:04:58.697
+and seven plus seven works.
+
+93
+00:05:00.600 --> 00:05:03.150
+Another built-in class is ToString.
+
+94
+00:05:03.480 --> 00:05:08.110
+Its instance decides how a value appears inside an interpolated string,
+
+95
+00:05:08.040 --> 00:05:10.950
+and how IO.println shows it.
+
+96
+00:05:11.240 --> 00:05:14.750
+One way to show a Pos is to reveal its structure.
+
+97
+00:05:14.760 --> 00:05:18.430
+posToString takes a Boolean that says whether it's at the top,
+
+98
+00:05:18.360 --> 00:05:21.630
+and wraps each inner successor in parentheses.
+
+99
+00:05:21.640 --> 00:05:25.470
+Use it for a ToString instance, and the result is informative,
+
+100
+00:05:25.480 --> 00:05:26.670
+but overwhelming.
+
+101
+00:05:27.167 --> 00:05:29.317
+Every Pos has a matching Nat.
+
+102
+00:05:29.647 --> 00:05:34.077
+Pos.toNat converts it, and then ToString for Nat does the rest.
+
+103
+00:05:34.207 --> 00:05:36.517
+Write a second instance that does that,
+
+104
+00:05:36.407 --> 00:05:37.557
+and there are seven.
+
+105
+00:05:37.647 --> 00:05:41.317
+When there's more than one instance, the most recent takes precedence.
+
+106
+00:05:41.407 --> 00:05:44.277
+And because Pos now has a ToString instance,
+
+107
+00:05:44.207 --> 00:05:46.757
+#eval seven just prints seven.
+
+108
+00:05:47.267 --> 00:05:52.537
+Multiplication works the same way: times is shorthand for HMul,
+
+109
+00:05:52.467 --> 00:05:54.697
+and for two arguments of the same type,
+
+110
+00:05:54.627 --> 00:05:56.777
+an instance of Mul is enough.
+
+111
+00:05:56.947 --> 00:05:58.537
+Here it is for Pos.
+
+112
+00:05:58.627 --> 00:06:02.297
+Now: seven times one, seven times seven,
+
+113
+00:06:02.227 --> 00:06:03.817
+and two times seven.
+
+114
+00:06:03.987 --> 00:06:05.497
+What does Lean print?
+
+115
+00:06:09.393 --> 00:06:14.983
+Seven, forty-nine, and fourteen, each shown through the ToString instance.
+
+116
+00:06:16.867 --> 00:06:19.697
+Writing out constructors is tiresome.
+
+117
+00:06:19.827 --> 00:06:23.337
+A function from Nat to Pos would have problems of its own.
+
+118
+00:06:23.747 --> 00:06:26.857
+Pos can't be zero, so the function would have to give a
+
+119
+00:06:26.747 --> 00:06:29.417
+bigger number than you asked for, or an option.
+
+120
+00:06:29.827 --> 00:06:33.697
+And calling it everywhere would make Pos much clumsier than Nat.
+
+121
+00:06:33.827 --> 00:06:37.297
+When an exact type is clumsy, people stop using it.
+
+122
+00:06:37.427 --> 00:06:40.377
+So Lean lets you overload the numbers themselves,
+
+123
+00:06:40.307 --> 00:06:44.217
+with three classes: Zero, One, and OfNat.
+
+124
+00:06:44.787 --> 00:06:48.297
+Zero is for types with a value naturally written zero.
+
+125
+00:06:48.387 --> 00:06:51.177
+Pos has none, so it gets no instance.
+
+126
+00:06:51.347 --> 00:06:54.137
+One is for a value naturally written one,
+
+127
+00:06:54.067 --> 00:06:56.657
+and for Pos that's Pos.one.
+
+128
+00:06:56.787 --> 00:06:59.577
+With that instance, one, as a Pos,
+
+129
+00:06:59.587 --> 00:07:00.537
+prints one.
+
+130
+00:07:01.033 --> 00:07:03.983
+Every other numeral goes through OfNat.
+
+131
+00:07:04.153 --> 00:07:06.383
+This class has two parameters.
+
+132
+00:07:06.473 --> 00:07:08.223
+The first is the type.
+
+133
+00:07:08.313 --> 00:07:10.783
+The second isn't a type at all:
+
+134
+00:07:10.713 --> 00:07:12.783
+it's the number written in the program.
+
+135
+00:07:13.113 --> 00:07:16.463
+So an instance can be for one particular number and not the
+
+136
+00:07:16.393 --> 00:07:16.943
+others.
+
+137
+00:07:17.433 --> 00:07:20.303
+Types in Lean are values like any other,
+
+138
+00:07:20.233 --> 00:07:23.383
+so nothing stops a class from taking a plain number.
+
+139
+00:07:23.513 --> 00:07:26.223
+It also lets the library connect the classes.
+
+140
+00:07:26.553 --> 00:07:29.663
+Wherever there's an instance of OfNat for zero,
+
+141
+00:07:29.553 --> 00:07:32.303
+there's a Zero instance, and the other way round.
+
+142
+00:07:32.633 --> 00:07:35.743
+The same goes for OfNat one, and One.
+
+143
+00:07:36.233 --> 00:07:40.183
+Here's a type with four values, the numbers below four.
+
+144
+00:07:40.313 --> 00:07:43.103
+Any numeral at all would make no sense for it,
+
+145
+00:07:43.033 --> 00:07:44.783
+but zero to three do.
+
+146
+00:07:45.113 --> 00:07:51.263
+So write four instances: OfNat LT4 zero is LT4 zero,
+
+147
+00:07:51.153 --> 00:07:52.943
+and so on up to three.
+
+148
+00:07:52.993 --> 00:07:56.863
+Three, as an LT4, is LT4 three.
+
+149
+00:07:56.793 --> 00:07:59.343
+Zero is LT4 zero.
+
+150
+00:07:59.233 --> 00:08:03.023
+And four is still rejected: failed to synthesize,
+
+151
+00:08:02.953 --> 00:08:05.583
+OfNat, LT4, four.
+
+152
+00:08:06.067 --> 00:08:10.777
+For Pos, an instance should work for every number except zero.
+
+153
+00:08:10.947 --> 00:08:13.737
+Put another way: for any natural number,
+
+154
+00:08:13.667 --> 00:08:17.937
+call it n, the instance works for n + 1.
+
+155
+00:08:18.147 --> 00:08:22.857
+Instances can take automatic implicit arguments, just as functions do.
+
+156
+00:08:22.787 --> 00:08:25.577
+So the instance is written for n + 1,
+
+157
+00:08:25.467 --> 00:08:30.297
+and its helper, natPlusOne, builds a Pos one bigger than n.
+
+158
+00:08:30.467 --> 00:08:32.337
+Now eight is a Pos.
+
+159
+00:08:32.467 --> 00:08:36.057
+And zero is rejected: failed to synthesize,
+
+160
+00:08:35.987 --> 00:08:38.297
+OfNat, Pos, zero.
+
+161
+00:08:40.200 --> 00:08:43.910
+A function can work with any type that has a certain instance.
+
+162
+00:08:44.040 --> 00:08:47.910
+IO.println works for any type with ToString.
+
+163
+00:08:48.040 --> 00:08:51.310
+Ask Lean for its type, and you get a question mark:
+
+164
+00:08:51.240 --> 00:08:53.510
+the input type is still unknown.
+
+165
+00:08:53.640 --> 00:08:56.430
+That's Lean trying to fill in the hidden arguments,
+
+166
+00:08:56.440 --> 00:08:57.630
+without enough to go on.
+
+167
+00:08:57.960 --> 00:09:00.110
+Put an at sign in front of the name,
+
+168
+00:09:00.040 --> 00:09:01.470
+and you see the whole type.
+
+169
+00:09:01.720 --> 00:09:04.670
+Curly braces, α, for a hidden type.
+
+170
+00:09:04.920 --> 00:09:09.670
+Square brackets, ToString α: an instance Lean has to find.
+
+171
+00:09:09.720 --> 00:09:12.030
+Then α, and an IO action.
+
+172
+00:09:12.280 --> 00:09:15.550
+Ignore the u_1 after Type;
+
+173
+00:09:15.440 --> 00:09:16.670
+it doesn't matter here.
+
+174
+00:09:17.167 --> 00:09:20.357
+To sum a list, you need two instances:
+
+175
+00:09:20.287 --> 00:09:24.197
+Add, to add the entries, and OfNat zero,
+
+176
+00:09:24.087 --> 00:09:25.717
+for the empty list's answer.
+
+177
+00:09:26.287 --> 00:09:29.637
+Zero α says the same thing, and reads more easily.
+
+178
+00:09:29.967 --> 00:09:33.237
+The standard library has this as List.sum.
+
+179
+00:09:33.727 --> 00:09:36.997
+On four Nats, one to four, the sum is ten.
+
+180
+00:09:37.487 --> 00:09:40.437
+Now take four Pos values, one to four.
+
+181
+00:09:40.527 --> 00:09:41.797
+Does the sum work?
+
+182
+00:09:45.693 --> 00:09:47.043
+It doesn't.
+
+183
+00:09:47.053 --> 00:09:51.283
+Lean says: failed to synthesize, Zero Pos.
+
+184
+00:09:51.213 --> 00:09:54.443
+An empty list of Pos would need a sum of zero,
+
+185
+00:09:54.333 --> 00:09:56.483
+and zero isn't a Pos.
+
+186
+00:09:56.967 --> 00:10:00.637
+Arguments in square brackets are called instance implicits.
+
+187
+00:10:01.127 --> 00:10:04.957
+Behind the scenes, every type class defines a structure,
+
+188
+00:10:04.887 --> 00:10:06.717
+with one field for each method.
+
+189
+00:10:07.127 --> 00:10:09.917
+An instance is a value of that structure,
+
+190
+00:10:09.847 --> 00:10:11.637
+with each field filled in.
+
+191
+00:10:11.767 --> 00:10:15.517
+At each call, Lean finds a value to pass for every instance
+
+192
+00:10:15.647 --> 00:10:16.157
+implicit.
+
+193
+00:10:16.487 --> 00:10:18.837
+How it finds it is the difference.
+
+194
+00:10:18.967 --> 00:10:22.957
+For ordinary hidden arguments, Lean uses unification:
+
+195
+00:10:22.887 --> 00:10:26.077
+it solves for the one value that makes the types fit,
+
+196
+00:10:26.087 --> 00:10:27.757
+using only the types at hand.
+
+197
+00:10:28.087 --> 00:10:31.757
+For instance implicits, it looks in its table of instances.
+
+198
+00:10:32.267 --> 00:10:36.977
+Instances can ask for instances too, just as the OfNat instance took
+
+199
+00:10:36.907 --> 00:10:37.857
+a number.
+
+200
+00:10:38.027 --> 00:10:40.337
+Take the point type with two fields,
+
+201
+00:10:40.387 --> 00:10:43.017
+x and y, of any type α.
+
+202
+00:10:43.147 --> 00:10:47.297
+Adding two points should add their x fields and their y fields.
+
+203
+00:10:47.467 --> 00:10:51.777
+So an Add instance for points needs an Add instance for α.
+
+204
+00:10:51.947 --> 00:10:54.897
+When Lean meets a sum of two points of Nats,
+
+205
+00:10:54.827 --> 00:10:58.577
+it finds the point instance, and that starts a second search,
+
+206
+00:10:58.507 --> 00:10:59.737
+for Add Nat.
+
+207
+00:10:59.867 --> 00:11:02.977
+The result is a structure that holds a reference to the Add
+
+208
+00:11:02.907 --> 00:11:04.657
+Nat instance it found.
+
+209
+00:11:05.167 --> 00:11:08.757
+This is what failed to synthesize really means.
+
+210
+00:11:08.927 --> 00:11:12.917
+For Zero Pos, Lean tries a route through OfNat zero,
+
+211
+00:11:12.847 --> 00:11:16.197
+and the Pos instance, which only fits a number plus one.
+
+212
+00:11:16.607 --> 00:11:19.397
+Then routes through the library's general classes,
+
+213
+00:11:19.367 --> 00:11:20.837
+each one a dead end.
+
+214
+00:11:21.247 --> 00:11:24.117
+Only when every route has failed does it give up.
+
+215
+00:11:24.367 --> 00:11:28.597
+And when it succeeds, it has put the pieces together by itself.
+
+216
+00:11:28.847 --> 00:11:32.597
+A library of instances that take instances is a set of building
+
+217
+00:11:32.527 --> 00:11:36.597
+blocks, and Lean assembles them given nothing but the type you need.
+
+218
+00:11:37.007 --> 00:11:40.837
+A function with square brackets is a standing request to do that,
+
+219
+00:11:40.767 --> 00:11:42.997
+so nobody wires it up by hand.
+
+220
+00:11:43.500 --> 00:11:44.690
+One more detail.
+
+221
+00:11:45.020 --> 00:11:49.970
+Declaring a class makes three things: a structure for the implementations,
+
+222
+00:11:49.860 --> 00:11:53.090
+a namespace with the class's name, and in it,
+
+223
+00:11:53.020 --> 00:11:57.250
+one function per method that takes its implementation from an instance.
+
+224
+00:11:57.420 --> 00:11:59.890
+That's like the field functions of a structure,
+
+225
+00:11:59.900 --> 00:12:02.290
+except that the instance is found by Lean,
+
+226
+00:12:02.260 --> 00:12:03.650
+not passed by you.
+
+227
+00:12:03.820 --> 00:12:07.250
+Add.add's type starts with a hidden α:
+
+228
+00:12:07.180 --> 00:12:09.530
+the arguments show which type you meant.
+
+229
+00:12:09.660 --> 00:12:13.570
+But the OfNat method takes its number as an ordinary argument.
+
+230
+00:12:13.500 --> 00:12:16.210
+The number isn't part of any other argument's type,
+
+231
+00:12:16.140 --> 00:12:17.970
+so Lean couldn't work it out.
+
+232
+00:12:17.860 --> 00:12:19.250
+It has to be given.
+
+233
+00:12:21.167 --> 00:12:24.437
+So: a type class names some operations,
+
+234
+00:12:24.367 --> 00:12:27.197
+and an instance supplies them for one type.
+
+235
+00:12:27.327 --> 00:12:32.357
+Plus, times, ToString and numerals are all overloaded this way,
+
+236
+00:12:32.287 --> 00:12:34.277
+and the newest instance wins.
+
+237
+00:12:34.367 --> 00:12:36.997
+A class can take a number as well as a type,
+
+238
+00:12:36.927 --> 00:12:40.117
+so a numeral can work for some numbers and not others.
+
+239
+00:12:40.207 --> 00:12:43.717
+And a function asks for instances in square brackets.
+
+240
+00:12:43.807 --> 00:12:47.397
+Lean finds them in its table, building them from other instances when
+
+241
+00:12:47.287 --> 00:12:48.277
+it has to.
+
+242
+00:12:48.767 --> 00:12:52.197
+Pos counts from one, like the controls on a course.
+
+243
+00:12:52.527 --> 00:12:55.317
+And now it reads like any other number type:
+
+244
+00:12:55.247 --> 00:12:57.637
+seven plus seven, eight times two.
+
+245
+00:12:58.287 --> 00:13:01.477
+Lean found every instance it needed in its table.
+

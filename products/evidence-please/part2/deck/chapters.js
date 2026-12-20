@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"Positive numbers","t":95.5},{"name":"Classes and instances","t":165.3},{"name":"Strings and multiplication","t":299},{"name":"Numbers you can type","t":375.27},{"name":"Type classes and polymorphism","t":518.6},{"name":"Close","t":739.57}];
