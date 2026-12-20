@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"Propositions and evidence","t":38.27},{"name":"Tactics","t":226.87},{"name":"Connectives","t":316.6},{"name":"Evidence as an argument","t":464.47},{"name":"Messages you may meet","t":591.83},{"name":"Arrays, and lists that can't be empty","t":701.93},{"name":"Close","t":813.47}];

@@ -1,0 +1,592 @@
+{
+ "id": "S0201",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "1733684cb1da44b8",
+ "duration": 42.48,
+ "cues": {
+  "writing": 0,
+  "tactics": 4.88,
+  "small": 6.16,
+  "state": 10.8,
+  "turn": 14.32,
+  "facts": 16.88,
+  "split": 19.8,
+  "by": 24.8,
+  "decide": 29.24,
+  "proc": 32.24,
+  "either": 37.2,
+  "concrete": 39.88
+ },
+ "gaps": [],
+ "text": "Writing evidence out by hand gets tedious, so proofs are usually written with tactics. A tactic is a small program that builds evidence for you. It works on the proof state: the goal, which is what's left to prove, shown after a turnstile sign, and the facts you're allowed to assume. Each tactic turns the goal into new goals, and the proof is complete when there are none left. The word by starts tactic mode. Here one tactic, decide, finishes the goal. It runs a decision procedure: a program that works out whether a statement is true or false, and builds the evidence either way. It's for concrete values, like one and two.",
+ "script": "Writing evidence out by hand gets tedious, so proofs are usually written with tactics. A tactic is a small program that builds evidence for you. It works on the proof state: the goal, which is what's left to prove, shown after a turnstile sign, and the facts you're allowed to assume. Each tactic turns the goal into new goals, and the proof is complete when there are none left. The word by starts tactic mode. Here one tactic, decide, finishes the goal. It runs a decision procedure: a program that works out whether a statement is true or false, and builds the evidence either way. It's for concrete values, like one and two.",
+ "words": [
+  {
+   "w": "Writing",
+   "s": 0,
+   "e": 0.4
+  },
+  {
+   "w": "evidence",
+   "s": 0.48,
+   "e": 0.88
+  },
+  {
+   "w": "out",
+   "s": 0.96,
+   "e": 1.04
+  },
+  {
+   "w": "by",
+   "s": 1.12,
+   "e": 1.28
+  },
+  {
+   "w": "hand",
+   "s": 1.36,
+   "e": 1.76
+  },
+  {
+   "w": "gets",
+   "s": 1.84,
+   "e": 2.08
+  },
+  {
+   "w": "tedious,",
+   "s": 2.16,
+   "e": 3.12
+  },
+  {
+   "w": "so",
+   "s": 3.24,
+   "e": 3.36
+  },
+  {
+   "w": "proofs",
+   "s": 3.52,
+   "e": 3.76
+  },
+  {
+   "w": "are",
+   "s": 3.84,
+   "e": 3.92
+  },
+  {
+   "w": "usually",
+   "s": 4,
+   "e": 4.32
+  },
+  {
+   "w": "written",
+   "s": 4.48,
+   "e": 4.64
+  },
+  {
+   "w": "with",
+   "s": 4.72,
+   "e": 4.8
+  },
+  {
+   "w": "tactics.",
+   "s": 4.88,
+   "e": 5.84
+  },
+  {
+   "w": "A",
+   "s": 6.16,
+   "e": 6.24
+  },
+  {
+   "w": "tactic",
+   "s": 6.28,
+   "e": 6.8
+  },
+  {
+   "w": "is",
+   "s": 6.88,
+   "e": 6.96
+  },
+  {
+   "w": "a",
+   "s": 7.04,
+   "e": 7.12
+  },
+  {
+   "w": "small",
+   "s": 7.28,
+   "e": 7.44
+  },
+  {
+   "w": "program",
+   "s": 7.52,
+   "e": 8
+  },
+  {
+   "w": "that",
+   "s": 8.12,
+   "e": 8.24
+  },
+  {
+   "w": "builds",
+   "s": 8.36,
+   "e": 8.56
+  },
+  {
+   "w": "evidence",
+   "s": 8.64,
+   "e": 9.04
+  },
+  {
+   "w": "for",
+   "s": 9.12,
+   "e": 9.28
+  },
+  {
+   "w": "you.",
+   "s": 9.36,
+   "e": 10
+  },
+  {
+   "w": "It",
+   "s": 10.08,
+   "e": 10.16
+  },
+  {
+   "w": "works",
+   "s": 10.32,
+   "e": 10.48
+  },
+  {
+   "w": "on",
+   "s": 10.52,
+   "e": 10.56
+  },
+  {
+   "w": "the",
+   "s": 10.64,
+   "e": 10.72
+  },
+  {
+   "w": "proof",
+   "s": 10.8,
+   "e": 11.04
+  },
+  {
+   "w": "state:",
+   "s": 11.12,
+   "e": 11.84
+  },
+  {
+   "w": "the",
+   "s": 11.92,
+   "e": 12
+  },
+  {
+   "w": "goal,",
+   "s": 12.2,
+   "e": 12.64
+  },
+  {
+   "w": "which",
+   "s": 12.72,
+   "e": 12.8
+  },
+  {
+   "w": "is",
+   "s": 12.84,
+   "e": 12.88
+  },
+  {
+   "w": "what's",
+   "s": 12.96,
+   "e": 13.2
+  },
+  {
+   "w": "left",
+   "s": 13.28,
+   "e": 13.36
+  },
+  {
+   "w": "to",
+   "s": 13.44,
+   "e": 13.52
+  },
+  {
+   "w": "prove,",
+   "s": 13.6,
+   "e": 14.24
+  },
+  {
+   "w": "shown",
+   "s": 14.32,
+   "e": 14.56
+  },
+  {
+   "w": "after",
+   "s": 14.64,
+   "e": 14.8
+  },
+  {
+   "w": "a",
+   "s": 14.88,
+   "e": 14.96
+  },
+  {
+   "w": "turnstile",
+   "s": 15.04,
+   "e": 15.6
+  },
+  {
+   "w": "sign,",
+   "s": 15.68,
+   "e": 16.4
+  },
+  {
+   "w": "and",
+   "s": 16.48,
+   "e": 16.56
+  },
+  {
+   "w": "the",
+   "s": 16.64,
+   "e": 16.72
+  },
+  {
+   "w": "facts",
+   "s": 16.88,
+   "e": 17.04
+  },
+  {
+   "w": "you're",
+   "s": 17.08,
+   "e": 17.2
+  },
+  {
+   "w": "allowed",
+   "s": 17.28,
+   "e": 17.52
+  },
+  {
+   "w": "to",
+   "s": 17.6,
+   "e": 17.68
+  },
+  {
+   "w": "assume.",
+   "s": 17.92,
+   "e": 18.88
+  },
+  {
+   "w": "Each",
+   "s": 19,
+   "e": 19.12
+  },
+  {
+   "w": "tactic",
+   "s": 19.2,
+   "e": 19.68
+  },
+  {
+   "w": "turns",
+   "s": 19.8,
+   "e": 20
+  },
+  {
+   "w": "the",
+   "s": 20.04,
+   "e": 20.08
+  },
+  {
+   "w": "goal",
+   "s": 20.16,
+   "e": 20.48
+  },
+  {
+   "w": "into",
+   "s": 20.56,
+   "e": 20.72
+  },
+  {
+   "w": "new",
+   "s": 20.88,
+   "e": 21.04
+  },
+  {
+   "w": "goals,",
+   "s": 21.12,
+   "e": 21.76
+  },
+  {
+   "w": "and",
+   "s": 21.8,
+   "e": 21.84
+  },
+  {
+   "w": "the",
+   "s": 21.92,
+   "e": 22
+  },
+  {
+   "w": "proof",
+   "s": 22.08,
+   "e": 22.24
+  },
+  {
+   "w": "is",
+   "s": 22.32,
+   "e": 22.4
+  },
+  {
+   "w": "complete",
+   "s": 22.68,
+   "e": 22.96
+  },
+  {
+   "w": "when",
+   "s": 23.12,
+   "e": 23.2
+  },
+  {
+   "w": "there",
+   "s": 23.28,
+   "e": 23.36
+  },
+  {
+   "w": "are",
+   "s": 23.44,
+   "e": 23.52
+  },
+  {
+   "w": "none",
+   "s": 23.6,
+   "e": 23.68
+  },
+  {
+   "w": "left.",
+   "s": 23.76,
+   "e": 24.48
+  },
+  {
+   "w": "The",
+   "s": 24.8,
+   "e": 24.88
+  },
+  {
+   "w": "word",
+   "s": 25.04,
+   "e": 25.2
+  },
+  {
+   "w": "by",
+   "s": 25.36,
+   "e": 25.84
+  },
+  {
+   "w": "starts",
+   "s": 25.92,
+   "e": 26.32
+  },
+  {
+   "w": "tactic",
+   "s": 26.4,
+   "e": 26.8
+  },
+  {
+   "w": "mode.",
+   "s": 26.88,
+   "e": 27.2
+  },
+  {
+   "w": "Here",
+   "s": 27.68,
+   "e": 28
+  },
+  {
+   "w": "one",
+   "s": 28.24,
+   "e": 28.4
+  },
+  {
+   "w": "tactic,",
+   "s": 28.48,
+   "e": 29.12
+  },
+  {
+   "w": "decide,",
+   "s": 29.24,
+   "e": 30
+  },
+  {
+   "w": "finishes",
+   "s": 30.08,
+   "e": 30.48
+  },
+  {
+   "w": "the",
+   "s": 30.52,
+   "e": 30.56
+  },
+  {
+   "w": "goal.",
+   "s": 30.64,
+   "e": 31.24
+  },
+  {
+   "w": "It",
+   "s": 31.52,
+   "e": 31.6
+  },
+  {
+   "w": "runs",
+   "s": 31.68,
+   "e": 31.92
+  },
+  {
+   "w": "a",
+   "s": 31.96,
+   "e": 32
+  },
+  {
+   "w": "decision",
+   "s": 32.24,
+   "e": 32.48
+  },
+  {
+   "w": "procedure:",
+   "s": 32.56,
+   "e": 33.44
+  },
+  {
+   "w": "a",
+   "s": 33.52,
+   "e": 33.6
+  },
+  {
+   "w": "program",
+   "s": 33.84,
+   "e": 34.08
+  },
+  {
+   "w": "that",
+   "s": 34.16,
+   "e": 34.24
+  },
+  {
+   "w": "works",
+   "s": 34.32,
+   "e": 34.56
+  },
+  {
+   "w": "out",
+   "s": 34.64,
+   "e": 34.8
+  },
+  {
+   "w": "whether",
+   "s": 34.92,
+   "e": 35.04
+  },
+  {
+   "w": "a",
+   "s": 35.08,
+   "e": 35.12
+  },
+  {
+   "w": "statement",
+   "s": 35.2,
+   "e": 35.6
+  },
+  {
+   "w": "is",
+   "s": 35.68,
+   "e": 35.76
+  },
+  {
+   "w": "true",
+   "s": 35.84,
+   "e": 36.16
+  },
+  {
+   "w": "or",
+   "s": 36.24,
+   "e": 36.32
+  },
+  {
+   "w": "false,",
+   "s": 36.4,
+   "e": 37.12
+  },
+  {
+   "w": "and",
+   "s": 37.2,
+   "e": 37.28
+  },
+  {
+   "w": "builds",
+   "s": 37.4,
+   "e": 37.6
+  },
+  {
+   "w": "the",
+   "s": 37.68,
+   "e": 37.72
+  },
+  {
+   "w": "evidence",
+   "s": 37.76,
+   "e": 38.16
+  },
+  {
+   "w": "either",
+   "s": 38.24,
+   "e": 38.48
+  },
+  {
+   "w": "way.",
+   "s": 38.56,
+   "e": 39.16
+  },
+  {
+   "w": "It's",
+   "s": 39.44,
+   "e": 39.6
+  },
+  {
+   "w": "for",
+   "s": 39.68,
+   "e": 39.76
+  },
+  {
+   "w": "concrete",
+   "s": 39.88,
+   "e": 40.16
+  },
+  {
+   "w": "values,",
+   "s": 40.24,
+   "e": 40.88
+  },
+  {
+   "w": "like",
+   "s": 41,
+   "e": 41.12
+  },
+  {
+   "w": "one",
+   "s": 41.28,
+   "e": 41.52
+  },
+  {
+   "w": "and",
+   "s": 41.68,
+   "e": 41.84
+  },
+  {
+   "w": "two.",
+   "s": 41.92,
+   "e": 42.48
+  }
+ ]
+}

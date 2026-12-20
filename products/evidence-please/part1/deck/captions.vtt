@@ -1,0 +1,1114 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.270
+Here's a list of three animals.
+
+2
+00:00:02.360 --> 00:00:06.110
+Square brackets after it pick out one entry by position,
+
+3
+00:00:06.080 --> 00:00:07.150
+counting from zero.
+
+4
+00:00:07.480 --> 00:00:09.550
+Position zero is the hedgehog.
+
+5
+00:00:09.800 --> 00:00:12.070
+Position two is the snail.
+
+6
+00:00:12.200 --> 00:00:14.110
+Now ask for position three.
+
+7
+00:00:14.520 --> 00:00:18.830
+In most languages that compiles, and the program fails when it runs.
+
+8
+00:00:19.240 --> 00:00:20.670
+Lean won't compile it.
+
+9
+00:00:20.920 --> 00:00:23.790
+It says it tried to prove that three is less than the
+
+10
+00:00:23.720 --> 00:00:25.790
+length of the list, and couldn't.
+
+11
+00:00:25.960 --> 00:00:29.630
+Behind that message are three ideas: propositions,
+
+12
+00:00:29.640 --> 00:00:31.470
+proofs, and tactics.
+
+13
+00:00:31.967 --> 00:00:37.957
+This is Evidence, Please: propositions, proofs, and lookups that can't miss.
+
+14
+00:00:39.867 --> 00:00:43.537
+A proposition is a statement that can be true or false.
+
+15
+00:00:43.867 --> 00:00:46.817
+One plus one equals two is a proposition.
+
+16
+00:00:47.147 --> 00:00:50.017
+So is one plus one equals fifteen;
+
+17
+00:00:49.947 --> 00:00:50.977
+it's just false.
+
+18
+00:00:51.307 --> 00:00:55.217
+All birds can fly; Paris is the capital of France.
+
+19
+00:00:55.307 --> 00:00:56.857
+All propositions.
+
+20
+00:00:56.987 --> 00:00:59.497
+But some grammatical sentences aren't.
+
+21
+00:00:59.627 --> 00:01:02.017
+One plus green equals ice cream.
+
+22
+00:01:02.267 --> 00:01:04.497
+At least one gorg is a fleep.
+
+23
+00:01:04.587 --> 00:01:05.897
+They aren't false.
+
+24
+00:01:05.947 --> 00:01:07.497
+They don't mean anything.
+
+25
+00:01:07.627 --> 00:01:10.977
+And Lean is about one kind of proposition only:
+
+26
+00:01:10.867 --> 00:01:14.857
+the mathematical kind, which depends on nothing but definitions.
+
+27
+00:01:14.907 --> 00:01:18.017
+It has nothing to say about birds or capitals.
+
+28
+00:01:18.533 --> 00:01:22.523
+A proof is a convincing argument that a proposition is true.
+
+29
+00:01:22.853 --> 00:01:26.003
+Proofs written for people skip the tedious steps.
+
+30
+00:01:26.133 --> 00:01:29.963
+Lean lets you skip them too, then fills in every missing step
+
+31
+00:01:29.933 --> 00:01:33.123
+itself, and checks each one by machine.
+
+32
+00:01:33.413 --> 00:01:35.483
+Think of an orienteering race.
+
+33
+00:01:35.493 --> 00:01:37.923
+Runners find control points in a forest,
+
+34
+00:01:37.813 --> 00:01:40.843
+and at each one they punch a box on their card.
+
+35
+00:01:40.773 --> 00:01:43.563
+If a runner says they visited control three,
+
+36
+00:01:43.493 --> 00:01:46.123
+the punch in box three is the evidence.
+
+37
+00:01:46.053 --> 00:01:48.203
+For a control that isn't on the course,
+
+38
+00:01:48.133 --> 00:01:50.203
+there's no punch anyone could show.
+
+39
+00:01:50.700 --> 00:01:54.290
+In Lean, this idea is built into the type system.
+
+40
+00:01:54.700 --> 00:01:57.890
+A type says what counts as a program of that type.
+
+41
+00:01:58.300 --> 00:02:02.850
+Nat arrow List String: anything with that type is a function from
+
+42
+00:02:02.780 --> 00:02:05.170
+a number to a list of strings.
+
+43
+00:02:05.340 --> 00:02:07.330
+A proposition is a type too.
+
+44
+00:02:07.660 --> 00:02:11.090
+It says what counts as evidence that the statement is true.
+
+45
+00:02:11.500 --> 00:02:14.370
+To prove it, you give Lean a piece of evidence,
+
+46
+00:02:14.300 --> 00:02:17.650
+and Lean checks it, the same way it checks any value against
+
+47
+00:02:17.580 --> 00:02:18.290
+its type.
+
+48
+00:02:18.620 --> 00:02:21.730
+If the statement is false, there's no evidence to give.
+
+49
+00:02:22.233 --> 00:02:24.463
+Here's the simplest piece of evidence.
+
+50
+00:02:24.633 --> 00:02:28.623
+One plus one equals two can be written in Lean directly,
+
+51
+00:02:28.553 --> 00:02:29.343
+as a type.
+
+52
+00:02:29.673 --> 00:02:34.383
+Its evidence is rfl, short for reflexivity:
+
+53
+00:02:34.313 --> 00:02:36.383
+everything is equal to itself.
+
+54
+00:02:36.873 --> 00:02:41.663
+rfl proves an equality when both sides are already the same value.
+
+55
+00:02:41.993 --> 00:02:45.903
+One plus one computes to two, so the definition is accepted.
+
+56
+00:02:46.313 --> 00:02:49.343
+Try it on one plus one equals fifteen,
+
+57
+00:02:49.273 --> 00:02:53.823
+and Lean says type mismatch: rfl has the type,
+
+58
+00:02:53.753 --> 00:02:58.143
+something equals the same something, but the type expected has two different
+
+59
+00:02:58.073 --> 00:02:58.943
+sides.
+
+60
+00:02:59.033 --> 00:03:02.783
+It adds that one plus one isn't the same as fifteen.
+
+61
+00:03:03.300 --> 00:03:05.530
+So what's the type of a proposition?
+
+62
+00:03:05.860 --> 00:03:09.450
+#check one plus one equals two, and Lean says:
+
+63
+00:03:09.620 --> 00:03:10.250
+Prop.
+
+64
+00:03:10.580 --> 00:03:12.810
+Type is the type of data types,
+
+65
+00:03:12.780 --> 00:03:14.250
+like Nat and String.
+
+66
+00:03:14.580 --> 00:03:16.730
+Prop is the type of propositions.
+
+67
+00:03:17.060 --> 00:03:20.250
+A proposition that's been proved is called a theorem,
+
+68
+00:03:20.180 --> 00:03:22.250
+and Lean has a keyword for it:
+
+69
+00:03:22.180 --> 00:03:24.170
+theorem, instead of def.
+
+70
+00:03:24.260 --> 00:03:26.410
+It tells readers this is a proof,
+
+71
+00:03:26.300 --> 00:03:27.650
+and it helps Lean.
+
+72
+00:03:27.780 --> 00:03:31.130
+With a definition, which value you chose matters:
+
+73
+00:03:31.020 --> 00:03:34.090
+an addition that always returns zero is wrong.
+
+74
+00:03:34.180 --> 00:03:37.850
+With a proof, only the fact that there is evidence matters.
+
+75
+00:03:37.740 --> 00:03:40.330
+So nothing after it waits for its details,
+
+76
+00:03:40.260 --> 00:03:43.130
+and Lean can check proofs side by side.
+
+77
+00:03:43.140 --> 00:03:46.570
+Today's Lean even warns you when a def holds a proof.
+
+78
+00:03:48.467 --> 00:03:51.737
+Writing evidence out by hand gets tedious,
+
+79
+00:03:51.707 --> 00:03:54.457
+so proofs are usually written with tactics.
+
+80
+00:03:54.627 --> 00:03:58.617
+A tactic is a small program that builds evidence for you.
+
+81
+00:03:58.547 --> 00:04:01.257
+It works on the proof state: the goal,
+
+82
+00:04:01.187 --> 00:04:05.017
+which is what's left to prove, shown after a turnstile sign,
+
+83
+00:04:04.947 --> 00:04:07.497
+and the facts you're allowed to assume.
+
+84
+00:04:07.467 --> 00:04:10.377
+Each tactic turns the goal into new goals,
+
+85
+00:04:10.267 --> 00:04:13.097
+and the proof is complete when there are none left.
+
+86
+00:04:13.267 --> 00:04:15.817
+The word by starts tactic mode.
+
+87
+00:04:16.147 --> 00:04:19.857
+Here one tactic, decide, finishes the goal.
+
+88
+00:04:19.987 --> 00:04:23.737
+It runs a decision procedure: a program that works out whether a
+
+89
+00:04:23.667 --> 00:04:27.777
+statement is true or false, and builds the evidence either way.
+
+90
+00:04:27.907 --> 00:04:31.097
+It's for concrete values, like one and two.
+
+91
+00:04:31.600 --> 00:04:34.710
+Tactics take care of the boring parts of a proof.
+
+92
+00:04:34.800 --> 00:04:37.750
+They keep working when a definition changes a little.
+
+93
+00:04:37.840 --> 00:04:41.270
+And because one tactic proves many different statements,
+
+94
+00:04:41.280 --> 00:04:43.830
+Lean can run them for you, behind the scenes.
+
+95
+00:04:44.160 --> 00:04:46.710
+That's what happens when you index a list:
+
+96
+00:04:46.640 --> 00:04:49.750
+a tactic tries to prove the position is in bounds,
+
+97
+00:04:49.680 --> 00:04:52.870
+using facts about arithmetic and anything already known.
+
+98
+00:04:53.680 --> 00:04:55.590
+Two more tactics matter.
+
+99
+00:04:55.760 --> 00:05:00.070
+One is simp, short for simplify: it rewrites the goal into the
+
+100
+00:05:00.160 --> 00:05:03.750
+simplest form it can, often until it's plainly true.
+
+101
+00:05:03.920 --> 00:05:06.870
+Behind it, a long, detailed proof is built,
+
+102
+00:05:06.800 --> 00:05:08.390
+but you never see it.
+
+103
+00:05:08.400 --> 00:05:11.670
+And grind uses methods from automatic solvers.
+
+104
+00:05:11.600 --> 00:05:15.350
+It never stops halfway: it proves the whole goal,
+
+105
+00:05:15.280 --> 00:05:16.310
+or fails.
+
+106
+00:05:18.200 --> 00:05:21.990
+Logic has building blocks too: and, or,
+
+107
+00:05:22.040 --> 00:05:25.470
+not, true, false, and implies.
+
+108
+00:05:25.960 --> 00:05:30.110
+They're called connectives, and each one says what counts as its evidence.
+
+109
+00:05:30.440 --> 00:05:33.510
+To prove this and that, you prove both.
+
+110
+00:05:33.640 --> 00:05:36.510
+So evidence for an and is a pair:
+
+111
+00:05:36.440 --> 00:05:39.470
+evidence for the left side, and evidence for the right.
+
+112
+00:05:39.960 --> 00:05:42.590
+In Lean, it's built by a constructor,
+
+113
+00:05:42.520 --> 00:05:45.670
+And.intro, which takes the two pieces.
+
+114
+00:05:45.800 --> 00:05:52.510
+One plus one equals two, and "Str".append "ing" equals String:
+
+115
+00:05:52.440 --> 00:05:56.030
+And.intro, rfl, rfl.
+
+116
+00:05:56.520 --> 00:05:58.990
+And decide finds that proof on its own,
+
+117
+00:05:59.000 --> 00:05:59.630
+too.
+
+118
+00:06:00.133 --> 00:06:01.923
+Or is different.
+
+119
+00:06:02.053 --> 00:06:05.323
+To prove this or that, you need only one side,
+
+120
+00:06:05.253 --> 00:06:09.643
+so there are two constructors: Or.inl takes evidence for the
+
+121
+00:06:09.573 --> 00:06:12.923
+left side, and Or.inr for the right.
+
+122
+00:06:13.493 --> 00:06:15.403
+Implication is a function.
+
+123
+00:06:15.733 --> 00:06:20.123
+Evidence that this implies that is a function turning evidence for this
+
+124
+00:06:20.133 --> 00:06:21.483
+into evidence for that.
+
+125
+00:06:21.813 --> 00:06:25.203
+And because evidence is data, you can take it apart.
+
+126
+00:06:25.413 --> 00:06:28.443
+Here's a proof that an and implies an or.
+
+127
+00:06:28.533 --> 00:06:29.483
+It's a function.
+
+128
+00:06:29.733 --> 00:06:32.843
+It matches on the pair, takes out the left evidence,
+
+129
+00:06:32.773 --> 00:06:34.483
+and hands it to inl.
+
+130
+00:06:34.613 --> 00:06:38.763
+The right evidence is never used, and Lean even warns about that.
+
+131
+00:06:39.267 --> 00:06:40.137
+Two more.
+
+132
+00:06:40.547 --> 00:06:43.417
+True has exactly one piece of evidence,
+
+133
+00:06:43.347 --> 00:06:44.697
+True.intro.
+
+134
+00:06:45.107 --> 00:06:48.297
+False has none at all; that's what makes it false.
+
+135
+00:06:48.787 --> 00:06:52.137
+Not, in front of a statement, is a function that would turn
+
+136
+00:06:52.147 --> 00:06:54.777
+evidence for it into evidence for False.
+
+137
+00:06:55.187 --> 00:06:59.257
+Since nothing is evidence for False, that function can exist only if
+
+138
+00:06:59.147 --> 00:07:01.257
+the statement has no evidence either.
+
+139
+00:07:01.747 --> 00:07:05.977
+And decide handles all of these when everything is concrete,
+
+140
+00:07:05.907 --> 00:07:10.057
+from one plus one equals two or three is less than five,
+
+141
+00:07:10.027 --> 00:07:12.297
+to False implies True.
+
+142
+00:07:12.800 --> 00:07:14.070
+A question.
+
+143
+00:07:14.240 --> 00:07:18.390
+rfl proves two plus three equals five,
+
+144
+00:07:18.320 --> 00:07:20.870
+and fifteen minus eight equals seven.
+
+145
+00:07:21.440 --> 00:07:25.270
+Does rfl prove that five is less than eighteen?
+
+146
+00:07:29.153 --> 00:07:30.503
+It doesn't.
+
+147
+00:07:30.433 --> 00:07:36.463
+rfl proves equalities only, and five is less than eighteen isn't one.
+
+148
+00:07:36.353 --> 00:07:40.223
+Lean says so: the conclusion should be an equality.
+
+149
+00:07:40.113 --> 00:07:44.183
+The statement is still true, and by decide proves it.
+
+150
+00:07:46.067 --> 00:07:47.417
+Back to lookups.
+
+151
+00:07:47.507 --> 00:07:51.897
+Here's a function, third, that returns the entry at position two of
+
+152
+00:07:51.827 --> 00:07:52.617
+any list.
+
+153
+00:07:53.107 --> 00:07:56.697
+Lean rejects it, with the same message as before.
+
+154
+00:07:56.667 --> 00:08:00.137
+This time the goal is: two is less than the length of
+
+155
+00:08:00.067 --> 00:08:01.337
+xs.
+
+156
+00:08:01.347 --> 00:08:04.537
+Above the goal are the facts Lean has to work with:
+
+157
+00:08:04.467 --> 00:08:08.617
+alpha is a type, and xs is a list of alphas.
+
+158
+00:08:08.547 --> 00:08:11.417
+Nothing there says how long xs is.
+
+159
+00:08:11.347 --> 00:08:13.017
+It might have three entries.
+
+160
+00:08:12.907 --> 00:08:15.977
+It might have none, or one, or two.
+
+161
+00:08:15.947 --> 00:08:18.457
+So there's nothing to prove the goal from.
+
+162
+00:08:18.967 --> 00:08:21.437
+So make the caller bring the evidence.
+
+163
+00:08:21.527 --> 00:08:24.957
+Add an argument named ok, whose type is:
+
+164
+00:08:24.887 --> 00:08:27.597
+the length of xs is greater than two.
+
+165
+00:08:27.767 --> 00:08:29.677
+That isn't a test that runs.
+
+166
+00:08:29.567 --> 00:08:33.997
+It's a proposition, and ok must be evidence that it's true.
+
+167
+00:08:34.047 --> 00:08:37.677
+Inside the function, ok is a fact Lean can use,
+
+168
+00:08:37.567 --> 00:08:39.677
+and the lookup is accepted.
+
+169
+00:08:39.607 --> 00:08:43.597
+Now whoever calls third has to prove their list is long enough.
+
+170
+00:08:43.527 --> 00:08:46.957
+For a list you can see, by decide does that,
+
+171
+00:08:46.927 --> 00:08:49.517
+and third of woodlandCritters is snail.
+
+172
+00:08:50.000 --> 00:08:53.030
+Now call third on a list with one entry,
+
+173
+00:08:52.960 --> 00:08:56.270
+rabbit, and ask decide for the evidence again.
+
+174
+00:08:56.400 --> 00:08:57.350
+What happens?
+
+175
+00:09:01.233 --> 00:09:05.303
+It fails, and the message says more than "I couldn't".
+
+176
+00:09:05.233 --> 00:09:08.783
+The decide tactic works out the answer either way.
+
+177
+00:09:08.673 --> 00:09:13.903
+Here it found the statement false: tactic decide proved that the proposition,
+
+178
+00:09:13.793 --> 00:09:16.343
+the length of the list with rabbit in it is greater than
+
+179
+00:09:16.273 --> 00:09:18.183
+two, is false.
+
+180
+00:09:18.667 --> 00:09:22.017
+When a proof isn't practical, there are two other ways to write
+
+181
+00:09:21.947 --> 00:09:22.657
+a lookup.
+
+182
+00:09:23.067 --> 00:09:26.337
+A question mark after the brackets gives you an option:
+
+183
+00:09:26.267 --> 00:09:28.177
+some of the entry if it's there,
+
+184
+00:09:28.107 --> 00:09:29.857
+and none if it isn't.
+
+185
+00:09:30.027 --> 00:09:33.057
+thirdOption of woodlandCritters is some snail.
+
+186
+00:09:33.387 --> 00:09:35.897
+Of a list of two, it's none.
+
+187
+00:09:36.187 --> 00:09:41.217
+An exclamation mark, read bang, also checks while the program runs,
+
+188
+00:09:41.147 --> 00:09:44.177
+but instead of an option it gives the entry itself,
+
+189
+00:09:44.107 --> 00:09:47.137
+and stops the program with an error if it's out of bounds.
+
+190
+00:09:47.627 --> 00:09:51.537
+woodlandCritters, position one, bang, is deer.
+
+191
+00:09:53.433 --> 00:09:58.143
+The tactics simp and decide don't look inside a definition made with
+
+192
+00:09:58.073 --> 00:09:58.703
+def.
+
+193
+00:09:59.193 --> 00:10:03.103
+Name the proposition one plus one is two with def,
+
+194
+00:10:03.033 --> 00:10:05.983
+as before, and try to prove it by simp.
+
+195
+00:10:06.393 --> 00:10:09.263
+Lean says: simp made no progress.
+
+196
+00:10:09.513 --> 00:10:13.183
+And by decide: failed to synthesize Decidable,
+
+197
+00:10:13.113 --> 00:10:14.703
+one plus one is two.
+
+198
+00:10:15.113 --> 00:10:17.663
+Neither can see the equation behind the name.
+
+199
+00:10:17.993 --> 00:10:21.663
+Change one word in the definition, and both proofs go through.
+
+200
+00:10:22.153 --> 00:10:23.023
+Which word?
+
+201
+00:10:26.896 --> 00:10:28.726
+The word is abbrev.
+
+202
+00:10:29.136 --> 00:10:33.686
+A definition made with abbrev is unfolded wherever it's used,
+
+203
+00:10:33.616 --> 00:10:37.926
+so simp and decide see one plus one equals two,
+
+204
+00:10:37.856 --> 00:10:39.286
+and both succeed.
+
+205
+00:10:39.800 --> 00:10:40.910
+A stranger one.
+
+206
+00:10:40.840 --> 00:10:45.470
+unsafeThird uses bang, so it needs no evidence at all.
+
+207
+00:10:45.560 --> 00:10:49.230
+Yet Lean refuses it: failed to synthesize,
+
+208
+00:10:49.200 --> 00:10:50.430
+Inhabited alpha.
+
+209
+00:10:50.840 --> 00:10:53.550
+The reason: Lean is a logic too.
+
+210
+00:10:53.800 --> 00:10:56.270
+A crashing program still has a type,
+
+211
+00:10:56.160 --> 00:10:58.350
+and must stand for some value of it.
+
+212
+00:10:58.440 --> 00:11:01.790
+If a type had no values, like a false proposition,
+
+213
+00:11:01.720 --> 00:11:04.830
+a crash would conjure one: fake evidence.
+
+214
+00:11:04.920 --> 00:11:08.270
+So only types known to have at least one value may crash.
+
+215
+00:11:08.600 --> 00:11:12.030
+Lean keeps a table of them, and an unknown alpha isn't in
+
+216
+00:11:11.960 --> 00:11:12.270
+it.
+
+217
+00:11:12.520 --> 00:11:15.790
+Ask for it in square brackets, Inhabited alpha,
+
+218
+00:11:15.680 --> 00:11:17.470
+and the function compiles.
+
+219
+00:11:17.967 --> 00:11:19.637
+And one that's easy to make.
+
+220
+00:11:19.967 --> 00:11:22.917
+Put a space between the list and the brackets,
+
+221
+00:11:22.847 --> 00:11:24.997
+and Lean reads the line another way.
+
+222
+00:11:25.167 --> 00:11:28.197
+A space means a function is being applied.
+
+223
+00:11:28.127 --> 00:11:31.557
+So Lean thinks you're calling woodlandCritters as a function,
+
+224
+00:11:31.487 --> 00:11:34.437
+with a list holding the number one as its argument.
+
+225
+00:11:34.527 --> 00:11:36.837
+It says: function expected.
+
+226
+00:11:37.167 --> 00:11:40.157
+woodlandCritters has the type List String.
+
+227
+00:11:40.207 --> 00:11:41.637
+It's not a function.
+
+228
+00:11:43.533 --> 00:11:46.363
+Lists aren't the only things with positions.
+
+229
+00:11:46.493 --> 00:11:48.643
+Lean's arrays are usually faster.
+
+230
+00:11:49.053 --> 00:11:51.123
+A list is a chain of cells,
+
+231
+00:11:51.093 --> 00:11:55.603
+each pointing to the next, so reaching position ninety means following ninety
+
+232
+00:11:55.613 --> 00:11:56.603
+pointers.
+
+233
+00:11:56.733 --> 00:12:00.003
+An array is one unbroken block of memory,
+
+234
+00:11:59.933 --> 00:12:02.843
+so every position is a single step away.
+
+235
+00:12:02.973 --> 00:12:04.883
+You write an array like a list,
+
+236
+00:12:04.773 --> 00:12:06.243
+with a hash sign in front.
+
+237
+00:12:06.653 --> 00:12:10.963
+northernTrees has size four, and at position two is elm.
+
+238
+00:12:11.293 --> 00:12:15.923
+Position eight doesn't compile: Lean can't prove that eight is less than
+
+239
+00:12:15.813 --> 00:12:16.843
+the size.
+
+240
+00:12:16.973 --> 00:12:20.483
+Changing an array normally means making a changed copy,
+
+241
+00:12:20.413 --> 00:12:22.243
+but if nothing else refers to it,
+
+242
+00:12:22.173 --> 00:12:24.163
+Lean changes it in place.
+
+243
+00:12:24.667 --> 00:12:27.697
+You can write your own lookups that ask for evidence.
+
+244
+00:12:28.187 --> 00:12:31.137
+A non-empty list is a structure with a head,
+
+245
+00:12:31.107 --> 00:12:35.057
+its first entry, and a tail, an ordinary list that may be
+
+246
+00:12:34.987 --> 00:12:35.857
+empty.
+
+247
+00:12:36.027 --> 00:12:38.537
+So it always has at least one entry.
+
+248
+00:12:38.667 --> 00:12:40.977
+idahoSpiders has five.
+
+249
+00:12:41.147 --> 00:12:44.497
+A lookup that returns an option has three cases.
+
+250
+00:12:44.667 --> 00:12:46.577
+Position zero is the head.
+
+251
+00:12:46.907 --> 00:12:49.937
+Past zero with an empty tail, there's nothing.
+
+252
+00:12:50.267 --> 00:12:53.457
+Otherwise, look one position earlier in the tail.
+
+253
+00:12:53.547 --> 00:12:57.217
+Or, shorter: after zero, look in the tail,
+
+254
+00:12:57.147 --> 00:12:59.617
+one place earlier, with a question mark.
+
+255
+00:13:00.133 --> 00:13:01.643
+Which positions are valid?
+
+256
+00:13:01.573 --> 00:13:04.523
+With one entry, only zero.
+
+257
+00:13:04.453 --> 00:13:06.843
+With two, zero and one.
+
+258
+00:13:07.013 --> 00:13:10.283
+In general, a position is valid if it's no more than the
+
+259
+00:13:10.213 --> 00:13:11.643
+length of the tail.
+
+260
+00:13:11.813 --> 00:13:16.043
+Write that as a proposition, inBounds, and write it with abbrev,
+
+261
+00:13:15.973 --> 00:13:18.323
+so the tactics can see through the name.
+
+262
+00:13:18.533 --> 00:13:23.083
+Now decide proves that two is in bounds for idahoSpiders,
+
+263
+00:13:22.973 --> 00:13:24.363
+and that five isn't.
+
+264
+00:13:24.773 --> 00:13:27.483
+The not sign reaches over everything after it.
+
+265
+00:13:27.893 --> 00:13:30.043
+And a lookup can now take evidence,
+
+266
+00:13:29.933 --> 00:13:33.163
+and return the entry itself, not an option.
+
+267
+00:13:35.067 --> 00:13:39.537
+So: a proposition is a statement, and in Lean it's a type.
+
+268
+00:13:39.867 --> 00:13:42.257
+Evidence is a value of that type,
+
+269
+00:13:42.147 --> 00:13:44.977
+and a proof is giving Lean that value to check.
+
+270
+00:13:45.227 --> 00:13:49.217
+And-evidence is a pair, or-evidence is one side,
+
+271
+00:13:49.147 --> 00:13:51.217
+an implication is a function.
+
+272
+00:13:51.307 --> 00:13:53.457
+Tactics build evidence for you.
+
+273
+00:13:53.787 --> 00:13:56.977
+And a lookup in square brackets is a small theorem,
+
+274
+00:13:56.987 --> 00:14:00.657
+proved behind the scenes, or handed back to the caller to prove.
+
+275
+00:14:01.167 --> 00:14:04.037
+Next time Lean stops you at a lookup and shows you a
+
+276
+00:14:04.047 --> 00:14:06.357
+goal, you'll know what it's asking for.
+
+277
+00:14:06.687 --> 00:14:07.637
+Not a test.
+
+278
+00:14:07.887 --> 00:14:11.877
+A piece of evidence: that the position is really there.
+
