@@ -246,7 +246,7 @@ export const S0205: React.FC = () => {
     <div style={{position: 'absolute', inset: 0, opacity: dim}}><H at="call">Counting from seven</H></div>
     <Ring x={1720} y={250} />
     <LeanCard x={C5.x} y={C5.y} s={C5.s} w={W} lines={[MAPM7]} at="call" marks={[{at: 'map', line: 1, a: 45, b: 60, c: C.gold}, {at: 'seven', line: 1, a: 62, b: 63, c: C.gold}]} />
-    <Lab x={C5.x} y={C5.y + cardH(1, C5.s) + 12} s={22} c={C.dim} o={S.ease('call', 10, 10)} wt={600}>mapM' is the short map-M: for example</Lab>
+    <Lab x={C5.x} y={C5.y + cardH(1, C5.s) + 12} s={22} c={C.dim} o={S.ease('call', 10, 10)} wt={600}>mapM' is the short mapM: for example</Lab>
     {chips.map((c, i) => {
       const p = S.sp('map', i * 5);
       if (!S.on('map', i * 5)) return null;

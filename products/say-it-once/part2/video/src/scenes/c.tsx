@@ -191,7 +191,7 @@ export const S0103: React.FC = () => {
           opacity: helperIn}}>{paintLean(t, 'hb' + i)}</div>;
       })}
     </>) : null}
-    {helperIn > 0 && !S.on('moved') ? <Lab x={HP.x} y={HP.y - 44} s={24} c={C.dim}>the and-Then helper for Option</Lab> : null}
+    {helperIn > 0 && !S.on('moved') ? <Lab x={HP.x} y={HP.y - 44} s={24} c={C.dim}>the <span style={{fontFamily: mono, fontVariantLigatures: 'none'}}>andThen</span> helper for Option</Lab> : null}
     <Tick x={IO.x + wOf(OL, IO.s) - 50} y={IO.y - 52} at="lib" />
     <Tick x={IE.x + wOf(EL, IE.s) - 50} y={IE.y - 52} at="lib" d={6} />
     {S.on('lib') ? <Lab x={IO.x} y={OG.line(7) + 34} s={26} c={C.green} o={S.ease('lib', 12)}>in Lean's library</Lab> : null}

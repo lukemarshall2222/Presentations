@@ -49,7 +49,7 @@ export const S0101: React.FC = () => {
     {lit('arrow', C.violet, [2, 4])}{lit('coleq', C.gold, [5])}{lit('own', C.blue, [3, 6])}
     {/* an IO action: a description */}
     {actO > 0 ? <div style={{position: 'absolute', left: g.col(11), top: g.under(1), width: 7 * g.cw, height: 4, background: C.teal, opacity: actO}} /> : null}
-    <Lab x={C1.x} y={700} s={32} c={C.teal} o={actO}>an I-O action: a description of something to do</Lab>
+    <Lab x={C1.x} y={700} s={32} c={C.teal} o={actO}>an IO action: a description of something to do</Lab>
     {legend.map((l, i) => <Lab key={l.k} x={C1.x} y={700 + i * 56} s={32} c={l.c} o={S.ease(l.k, 12)} mono={false} style={{transform: `translateX(${(1 - S.ease(l.k, 14)) * -20}px)`}}>
       <span style={{display: 'inline-block', width: 14, height: 14, borderRadius: 7, background: l.c, marginRight: 14}} />{l.t}</Lab>)}
     <TerminalCard x={TX} y={TY} w={760} s={32} at="rts" cmd="lean --run recap_io.lean" lines={[
