@@ -257,6 +257,8 @@ CATEGORIES: list[Category] = [
                     [V("evidence-please-video", "Evidence, Please", "Propositions as types, evidence and rfl, tactics like simp and decide, And, Or, Not and implication as data, proofs passed as arguments, Inhabited and crashing with !, lookups that need an in-bounds proof (rendered video, part 1 of 4)", "evidence-please/part1"),
                      V("count-from-one-video", "Count from One", "A positive-number type Pos, type classes and instances, Plus and HAdd, ToString and Mul instances, OfNat for numeric literals, instance implicits and how Lean searches its instance table (rendered video, part 2 of 4)", "evidence-please/part2"),
                      V("written-for-you-video", "Written for You", "Hashable and the hash rule, mixHash, deriving clauses and deriving instance, Append and HAppend for non-empty lists, functors and the two functor laws, default methods and mapConst, coercions with Coe, chains, CoeDep, CoeSort and CoeFun, their limits, instances as structures and examples (rendered video, part 4 of 4)", "evidence-please/part4")]),
+            Chapter("ch4", "Chapter 4", "Monads",
+                    [V("say-it-once-video", "Say It Once", "Nested Option matches and the andThen helper, defining the ~~> infix operator with associativity and precedence, Except for errors that say why, ok and fail, logging with WithLog and save, numbering a tree with State, get and set, the shared shape called a monad (rendered video, part 1 of 4)", "say-it-once/part1")]),
         ],
     ),
     Category(

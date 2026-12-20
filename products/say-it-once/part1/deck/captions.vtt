@@ -1,0 +1,1046 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:05.150
+In C sharp or Kotlin, ?. calls a method only if the
+
+2
+00:00:05.080 --> 00:00:08.750
+value isn't null, and a chain of them stops at the first
+
+3
+00:00:08.760 --> 00:00:09.350
+null.
+
+4
+00:00:09.480 --> 00:00:13.950
+Exceptions spare you from checking error codes by hand after every call.
+
+5
+00:00:14.040 --> 00:00:17.630
+And a logging framework lets any function write to a log without
+
+6
+00:00:17.560 --> 00:00:18.830
+handing the log back.
+
+7
+00:00:19.240 --> 00:00:21.550
+Each of these is built into a language,
+
+8
+00:00:21.520 --> 00:00:23.430
+or works by side effects.
+
+9
+00:00:23.560 --> 00:00:27.110
+Lean is pure: it has none of them built in.
+
+10
+00:00:27.240 --> 00:00:30.270
+Yet all three can be written as ordinary code,
+
+11
+00:00:30.160 --> 00:00:32.510
+and they turn out to share one shape.
+
+12
+00:00:33.000 --> 00:00:37.070
+This is Say It Once: one shape for missing values,
+
+13
+00:00:37.160 --> 00:00:39.310
+errors, logs and counters.
+
+14
+00:00:41.200 --> 00:00:43.710
+First, a few pieces of Lean.
+
+15
+00:00:43.840 --> 00:00:47.750
+An Option either holds a value, written some of the value,
+
+16
+00:00:47.680 --> 00:00:50.230
+or holds nothing, written none.
+
+17
+00:00:50.400 --> 00:00:53.790
+Lean uses it where other languages use null.
+
+18
+00:00:54.080 --> 00:00:57.670
+Looking up a list entry with a question mark gives an Option:
+
+19
+00:00:57.680 --> 00:00:59.510
+some of the entry if it's there,
+
+20
+00:00:59.760 --> 00:01:01.830
+none if the list is too short.
+
+21
+00:01:01.840 --> 00:01:06.070
+A match takes an Option apart, with one arm for each case.
+
+22
+00:01:06.000 --> 00:01:09.110
+A pair of two values has a type written with a times
+
+23
+00:01:09.280 --> 00:01:09.990
+sign.
+
+24
+00:01:10.000 --> 00:01:14.070
+And fun x =>, makes a function with no name.
+
+25
+00:01:15.967 --> 00:01:18.477
+Say you want the first entry of a list.
+
+26
+00:01:18.607 --> 00:01:21.797
+Index zero, with the question mark, does it,
+
+27
+00:01:21.727 --> 00:01:25.157
+and the answer is an Option, because an empty list has no
+
+28
+00:01:25.087 --> 00:01:26.397
+first entry.
+
+29
+00:01:26.687 --> 00:01:29.157
+Now take the first and the third.
+
+30
+00:01:29.167 --> 00:01:32.757
+Either lookup might fail, so each one needs a match.
+
+31
+00:01:32.767 --> 00:01:35.797
+If the first is none, the answer is none.
+
+32
+00:01:35.727 --> 00:01:39.717
+If it's some of first, look up the third and match again:
+
+33
+00:01:39.887 --> 00:01:43.877
+none gives none, and some of third gives back the pair.
+
+34
+00:01:44.047 --> 00:01:47.877
+Ten, twenty, thirty gives some of ten and thirty.
+
+35
+00:01:47.887 --> 00:01:51.397
+And ten, twenty gives none: there's no third entry.
+
+36
+00:01:51.900 --> 00:01:56.450
+Add the fifth entry, and a third match nests inside the second.
+
+37
+00:01:56.380 --> 00:01:59.410
+Add the seventh, and a fourth nests inside that.
+
+38
+00:01:59.740 --> 00:02:03.730
+Each lookup adds the same three lines and pushes everything after it
+
+39
+00:02:03.660 --> 00:02:05.250
+further to the right.
+
+40
+00:02:05.180 --> 00:02:09.090
+Four lookups already take fourteen lines, and most of them say the
+
+41
+00:02:09.100 --> 00:02:12.450
+same thing: if it's none, give back none.
+
+42
+00:02:12.933 --> 00:02:16.683
+The trouble is that this code does two jobs at once.
+
+43
+00:02:16.693 --> 00:02:18.843
+One is getting the entries out.
+
+44
+00:02:18.773 --> 00:02:22.043
+The other is checking that every one of them is there.
+
+45
+00:02:22.013 --> 00:02:25.243
+That second job is done by copying and pasting:
+
+46
+00:02:25.173 --> 00:02:28.043
+the same none line, four times.
+
+47
+00:02:27.973 --> 00:02:31.723
+When code repeats like that, you'd normally lift the repeated part out
+
+48
+00:02:31.653 --> 00:02:33.003
+into a helper.
+
+49
+00:02:32.933 --> 00:02:33.883
+So do that.
+
+50
+00:02:34.400 --> 00:02:36.630
+The helper is called andThen.
+
+51
+00:02:36.960 --> 00:02:40.230
+It takes an optional value, and a function that says what to
+
+52
+00:02:40.160 --> 00:02:41.990
+do next with the value inside.
+
+53
+00:02:42.320 --> 00:02:46.070
+If the optional value is none, andThen gives back none,
+
+54
+00:02:46.000 --> 00:02:47.430
+and never calls the function.
+
+55
+00:02:47.680 --> 00:02:51.110
+If it's some of x, it calls the function on x.
+
+56
+00:02:51.200 --> 00:02:55.430
+In C sharp or Kotlin, that's the job ?. does.
+
+57
+00:02:55.933 --> 00:02:58.883
+Now firstThird reads differently.
+
+58
+00:02:58.973 --> 00:03:02.723
+It's andThen on the entry at index zero,
+
+59
+00:03:02.653 --> 00:03:07.603
+with fun first; then andThen on the entry at index two,
+
+60
+00:03:07.533 --> 00:03:10.523
+with fun third; then some of the pair.
+
+61
+00:03:10.653 --> 00:03:14.003
+A function passed as the last argument needs no brackets.
+
+62
+00:03:14.253 --> 00:03:17.763
+Put the brackets back, and indent each function's body,
+
+63
+00:03:17.653 --> 00:03:19.683
+and you can see what's going on:
+
+64
+00:03:19.613 --> 00:03:22.003
+each value flows into the next step,
+
+65
+00:03:21.933 --> 00:03:23.603
+as if down a pipeline.
+
+66
+00:03:24.100 --> 00:03:28.330
+Lean lets you make andThen an infix operator,
+
+67
+00:03:28.260 --> 00:03:31.010
+written between its arguments, like plus.
+
+68
+00:03:31.220 --> 00:03:36.090
+Write infixl, colon, fifty-five, the symbol in quotes,
+
+69
+00:03:36.020 --> 00:03:40.170
+here a ~~> made of two tildes and a greater-than sign,
+
+70
+00:03:40.100 --> 00:03:43.210
+then a double arrow and the function it stands for.
+
+71
+00:03:43.380 --> 00:03:48.330
+Infix-l means left-associative: in a chain, the brackets pile up on the
+
+72
+00:03:48.260 --> 00:03:50.090
+left, as they do for plus.
+
+73
+00:03:50.500 --> 00:03:54.330
+The power sign is right-associative, written infixr.
+
+74
+00:03:54.580 --> 00:03:59.690
+And plain infix picks neither, so x < y < z
+
+75
+00:03:59.700 --> 00:04:00.810
+is an error.
+
+76
+00:04:00.980 --> 00:04:04.090
+The number is the precedence: higher goes first.
+
+77
+00:04:04.420 --> 00:04:07.770
+Plus is sixty-five and times is seventy,
+
+78
+00:04:07.700 --> 00:04:11.370
+so at fifty-five, the ~~> waits for the arithmetic on both
+
+79
+00:04:11.300 --> 00:04:12.250
+sides.
+
+80
+00:04:12.767 --> 00:04:13.797
+A quick question.
+
+81
+00:04:14.127 --> 00:04:16.837
+The power sign is right-associative.
+
+82
+00:04:16.927 --> 00:04:19.717
+So what is two, to the power three,
+
+83
+00:04:19.607 --> 00:04:20.837
+to the power two?
+
+84
+00:04:24.731 --> 00:04:26.801
+Five hundred and twelve.
+
+85
+00:04:26.731 --> 00:04:28.841
+The brackets pile up on the right,
+
+86
+00:04:28.731 --> 00:04:31.881
+so it's two to the power of three squared:
+
+87
+00:04:31.771 --> 00:04:33.441
+two to the ninth.
+
+88
+00:04:33.371 --> 00:04:35.494
+Put the brackets on the left instead,
+
+89
+00:04:35.398 --> 00:04:37.041
+and you get sixty-four.
+
+90
+00:04:37.533 --> 00:04:41.843
+With the operator, firstThird is three short lines:
+
+91
+00:04:41.733 --> 00:04:45.763
+the entry at zero, ~~>, fun first;
+
+92
+00:04:45.693 --> 00:04:49.523
+the entry at two, ~~>, fun third;
+
+93
+00:04:49.453 --> 00:04:50.403
+some of the pair.
+
+94
+00:04:50.733 --> 00:04:54.083
+And four lookups take five lines instead of fourteen.
+
+95
+00:04:54.573 --> 00:04:56.723
+Run it on a list of five numbers.
+
+96
+00:04:56.813 --> 00:04:59.843
+Indexes zero, two and four are there.
+
+97
+00:05:00.093 --> 00:05:04.403
+Index six isn't, so that andThen gives none,
+
+98
+00:05:04.293 --> 00:05:06.403
+and the steps after it never run.
+
+99
+00:05:06.493 --> 00:05:08.243
+The answer is none.
+
+100
+00:05:08.413 --> 00:05:11.203
+Give it seven numbers, and it's some of one,
+
+101
+00:05:11.213 --> 00:05:13.043
+three, five and seven.
+
+102
+00:05:14.933 --> 00:05:18.203
+None says something went wrong, but not what.
+
+103
+00:05:18.693 --> 00:05:21.083
+Here you'd want to know how long the list was,
+
+104
+00:05:21.013 --> 00:05:22.683
+and which index failed.
+
+105
+00:05:23.013 --> 00:05:25.163
+Most languages would throw an exception.
+
+106
+00:05:25.493 --> 00:05:28.683
+But throwing and catching don't fit Lean's model,
+
+107
+00:05:28.653 --> 00:05:32.763
+where running a program means evaluating an expression step by step.
+
+108
+00:05:33.093 --> 00:05:36.923
+Instead, a function returns a value that is either an error or
+
+109
+00:05:36.813 --> 00:05:37.643
+a result.
+
+110
+00:05:37.973 --> 00:05:39.643
+That type is Except.
+
+111
+00:05:39.973 --> 00:05:43.643
+Except of ε and α has two constructors:
+
+112
+00:05:43.573 --> 00:05:47.803
+error, holding an ε, and ok, holding an α.
+
+113
+00:05:48.213 --> 00:05:50.603
+Epsilon is the type of the errors,
+
+114
+00:05:50.493 --> 00:05:53.563
+a little like the exceptions a Java method declares.
+
+115
+00:05:54.067 --> 00:05:56.617
+Here's a lookup that returns an Except,
+
+116
+00:05:56.547 --> 00:05:58.377
+with a string as its error.
+
+117
+00:05:58.547 --> 00:06:01.977
+If the entry is missing, the message says which index,
+
+118
+00:06:01.867 --> 00:06:03.977
+and what the largest index is.
+
+119
+00:06:04.147 --> 00:06:06.937
+This list of edible plants has four entries.
+
+120
+00:06:07.267 --> 00:06:10.697
+Index two gives ok, sea buckthorn.
+
+121
+00:06:10.787 --> 00:06:14.857
+Index four gives an error: index four not found,
+
+122
+00:06:14.987 --> 00:06:16.377
+maximum is three.
+
+123
+00:06:16.867 --> 00:06:20.537
+Take two lookups, or four, and the nesting is back.
+
+124
+00:06:20.947 --> 00:06:24.377
+Every match now has an error arm that passes the message on
+
+125
+00:06:24.307 --> 00:06:27.817
+unchanged, and an ok arm that carries on.
+
+126
+00:06:27.987 --> 00:06:32.377
+The fix is the same too: an andThen for Except.
+
+127
+00:06:32.707 --> 00:06:34.617
+If the first step is an error,
+
+128
+00:06:34.587 --> 00:06:35.537
+pass it on.
+
+129
+00:06:35.587 --> 00:06:39.337
+If it's ok of x, call the next step on x.
+
+130
+00:06:39.833 --> 00:06:43.423
+Option and Except share two repeating parts:
+
+131
+00:06:43.313 --> 00:06:47.983
+the check at each step, which andThen now does,
+
+132
+00:06:47.993 --> 00:06:52.663
+and the final success, some or Except.ok.
+
+133
+00:06:52.793 --> 00:06:55.223
+So give success a name: ok.
+
+134
+00:06:55.273 --> 00:06:57.423
+And give failure one: fail.
+
+135
+00:06:57.673 --> 00:06:59.823
+With them, get reads more plainly.
+
+136
+00:07:00.153 --> 00:07:05.023
+After the same infix declaration, firstThird with errors is as short as
+
+137
+00:07:04.913 --> 00:07:08.703
+the Option one: get index zero, ~~>,
+
+138
+00:07:08.673 --> 00:07:12.223
+fun first; get index two, ~~>,
+
+139
+00:07:12.193 --> 00:07:14.703
+fun third; ok of the pair.
+
+140
+00:07:15.200 --> 00:07:18.950
+The four-lookup version with errors is just as short.
+
+141
+00:07:18.880 --> 00:07:20.790
+Run it on the edible plants.
+
+142
+00:07:20.840 --> 00:07:22.950
+Remember, there are four of them.
+
+143
+00:07:22.880 --> 00:07:23.910
+What comes back?
+
+144
+00:07:27.791 --> 00:07:32.821
+An error: index four not found, maximum is three.
+
+145
+00:07:32.751 --> 00:07:35.581
+Indexes zero and two are fine.
+
+146
+00:07:35.471 --> 00:07:38.461
+Index four is the first lookup that fails,
+
+147
+00:07:38.351 --> 00:07:42.421
+so its message is the answer, and the lookup of index six
+
+148
+00:07:42.391 --> 00:07:43.701
+never happens.
+
+149
+00:07:45.600 --> 00:07:47.070
+A different job.
+
+150
+00:07:47.200 --> 00:07:49.990
+This function adds up a list of whole numbers,
+
+151
+00:07:49.920 --> 00:07:52.870
+and also collects the even ones it passes.
+
+152
+00:07:53.040 --> 00:07:55.910
+It returns a pair: the even numbers,
+
+153
+00:07:55.840 --> 00:07:56.630
+and the sum.
+
+154
+00:07:57.040 --> 00:07:59.990
+For one to five, that's two and four,
+
+155
+00:07:59.920 --> 00:08:01.230
+and fifteen.
+
+156
+00:08:01.520 --> 00:08:06.150
+Programs often walk through data once, working out one main result while
+
+157
+00:08:06.080 --> 00:08:08.230
+collecting something on the side.
+
+158
+00:08:08.120 --> 00:08:10.550
+A log is the usual example.
+
+159
+00:08:10.440 --> 00:08:13.750
+A Lean program that does IO can write its log to a
+
+160
+00:08:13.800 --> 00:08:14.710
+file.
+
+161
+00:08:14.600 --> 00:08:18.150
+But a file sits outside Lean's world of functions,
+
+162
+00:08:18.080 --> 00:08:21.430
+so proving anything about that log gets much harder.
+
+163
+00:08:21.933 --> 00:08:24.563
+Here's another, on a binary tree.
+
+164
+00:08:24.733 --> 00:08:27.843
+A tree is either a leaf, which holds nothing,
+
+165
+00:08:27.773 --> 00:08:30.323
+or a branch, which holds a left tree,
+
+166
+00:08:30.253 --> 00:08:32.563
+a value, and a right tree.
+
+167
+00:08:32.813 --> 00:08:37.123
+inorderSum adds up the values, and records each one it visits:
+
+168
+00:08:37.013 --> 00:08:39.843
+the left side first, then the value here,
+
+169
+00:08:39.773 --> 00:08:41.083
+then the right side.
+
+170
+00:08:41.293 --> 00:08:44.883
+Each step returns a pair: a list of what was saved,
+
+171
+00:08:44.813 --> 00:08:46.243
+and a result.
+
+172
+00:08:46.133 --> 00:08:49.683
+The lists are appended, and the results combined.
+
+173
+00:08:49.573 --> 00:08:54.723
+And a small rewrite shows that sumAndFindEvens has exactly the same shape.
+
+174
+00:08:55.233 --> 00:08:56.983
+So name the pair.
+
+175
+00:08:57.153 --> 00:09:00.743
+A WithLog is a structure with two fields:
+
+176
+00:09:00.673 --> 00:09:03.223
+log, a list of the things saved,
+
+177
+00:09:03.193 --> 00:09:04.903
+and val, the value.
+
+178
+00:09:05.233 --> 00:09:10.023
+Its andThen runs the first step, hands its value to the next,
+
+179
+00:09:09.953 --> 00:09:13.903
+and appends the two logs, the first one's then the next one's.
+
+180
+00:09:14.033 --> 00:09:17.583
+Here ok means a value with an empty log.
+
+181
+00:09:17.713 --> 00:09:21.623
+And there's one new operation, save, which puts one item in the
+
+182
+00:09:21.633 --> 00:09:25.223
+log and returns nothing interesting: the unit value,
+
+183
+00:09:25.153 --> 00:09:27.063
+a pair of empty brackets.
+
+184
+00:09:27.567 --> 00:09:31.637
+With the ~~>, both programs say only what they compute.
+
+185
+00:09:32.047 --> 00:09:35.797
+sumAndFindEvens: if the first number is even,
+
+186
+00:09:35.727 --> 00:09:40.117
+save it, otherwise ok of unit; then sum the rest;
+
+187
+00:09:40.127 --> 00:09:43.157
+then ok of the first number plus that sum.
+
+188
+00:09:43.247 --> 00:09:46.197
+All the appending happens inside andThen.
+
+189
+00:09:46.527 --> 00:09:50.357
+And in inorderSum, saving the value is one line,
+
+190
+00:09:50.367 --> 00:09:52.357
+between the left half and the right.
+
+191
+00:09:52.867 --> 00:09:54.377
+Here's a small one.
+
+192
+00:09:54.547 --> 00:09:59.137
+Save seven, ~~>, fun unit; save eight,
+
+193
+00:09:59.187 --> 00:10:03.417
+~~>, fun unit; ok of the word done.
+
+194
+00:10:03.667 --> 00:10:06.057
+What's the log, and what's the value?
+
+195
+00:10:09.873 --> 00:10:13.863
+The log is seven, then eight, and the value is the string
+
+196
+00:10:13.793 --> 00:10:14.863
+done.
+
+197
+00:10:14.753 --> 00:10:20.023
+Each save adds one entry, and andThen appends the first step's log
+
+198
+00:10:20.073 --> 00:10:23.143
+before the next one's, so the entries come out in the order
+
+199
+00:10:23.073 --> 00:10:24.423
+they were saved.
+
+200
+00:10:26.333 --> 00:10:27.923
+Last, a counter.
+
+201
+00:10:27.853 --> 00:10:31.763
+To number a tree in order is to label each value with
+
+202
+00:10:31.693 --> 00:10:34.723
+the step at which an in-order walk reaches it.
+
+203
+00:10:34.893 --> 00:10:38.723
+In this tree, the walk reaches the letters in alphabetical order,
+
+204
+00:10:38.653 --> 00:10:41.603
+so they're numbered zero to four: a,
+
+205
+00:10:41.573 --> 00:10:43.363
+b, c, d, e.
+
+206
+00:10:44.013 --> 00:10:45.763
+Recursion makes this awkward.
+
+207
+00:10:46.093 --> 00:10:49.843
+A value's number depends on the highest number used anywhere in its
+
+208
+00:10:49.853 --> 00:10:53.843
+left subtree, and the right subtree has to carry on from there.
+
+209
+00:10:54.333 --> 00:10:57.763
+In Python, you'd keep a variable holding the next number,
+
+210
+00:10:57.693 --> 00:11:00.883
+and change it as you go: number the left side,
+
+211
+00:11:00.813 --> 00:11:02.963
+take the current number for this value,
+
+212
+00:11:02.933 --> 00:11:05.323
+add one, number the right side.
+
+213
+00:11:05.533 --> 00:11:08.203
+Lean has no variables you can change.
+
+214
+00:11:08.333 --> 00:11:11.323
+But look at such a variable from outside the function.
+
+215
+00:11:11.453 --> 00:11:14.483
+What matters is its value when the function starts,
+
+216
+00:11:14.373 --> 00:11:16.403
+and its value when it ends.
+
+217
+00:11:16.333 --> 00:11:19.656
+So a Lean helper can take the starting number as an argument,
+
+218
+00:11:19.560 --> 00:11:22.563
+and hand back the final number along with its result.
+
+219
+00:11:23.067 --> 00:11:24.737
+That pattern gets a name.
+
+220
+00:11:25.067 --> 00:11:28.417
+A State of σ and α is a function from a starting
+
+221
+00:11:28.347 --> 00:11:31.217
+state to a pair: the final state,
+
+222
+00:11:31.147 --> 00:11:32.017
+and a value.
+
+223
+00:11:32.427 --> 00:11:35.457
+Here ok hands the state back untouched.
+
+224
+00:11:35.787 --> 00:11:40.017
+Reading the variable, get, puts the state in both places:
+
+225
+00:11:39.947 --> 00:11:43.137
+as the state, unchanged, and as the value.
+
+226
+00:11:43.467 --> 00:11:46.577
+Writing it, set, ignores the old state,
+
+227
+00:11:46.507 --> 00:11:47.977
+and puts the new one in.
+
+228
+00:11:48.107 --> 00:11:52.097
+And andThen runs the first step on the starting state,
+
+229
+00:11:52.067 --> 00:11:55.217
+then passes both its new state and its value on to the
+
+230
+00:11:55.267 --> 00:11:55.857
+next.
+
+231
+00:11:56.367 --> 00:11:58.597
+Now the helper reads like the Python.
+
+232
+00:11:59.007 --> 00:12:00.557
+Number the left side.
+
+233
+00:12:00.607 --> 00:12:02.197
+Get the counter, n.
+
+234
+00:12:02.447 --> 00:12:04.277
+Set it to n plus one.
+
+235
+00:12:04.687 --> 00:12:05.957
+Number the right side.
+
+236
+00:12:06.207 --> 00:12:09.597
+Then return a branch with that number paired with the value.
+
+237
+00:12:09.727 --> 00:12:12.597
+Start the counter at zero, keep the tree,
+
+238
+00:12:12.527 --> 00:12:15.877
+drop the final count, and the numbering is the same as before.
+
+239
+00:12:16.207 --> 00:12:18.757
+And since State has only the one variable,
+
+240
+00:12:18.687 --> 00:12:21.157
+get and set don't need a name for it.
+
+241
+00:12:23.067 --> 00:12:24.417
+Look back at the four.
+
+242
+00:12:24.827 --> 00:12:27.937
+Each had a type that takes one more type:
+
+243
+00:12:28.027 --> 00:12:32.017
+Option; Except of ε; WithLog of logged;
+
+244
+00:12:32.267 --> 00:12:33.857
+State of σ.
+
+245
+00:12:34.027 --> 00:12:38.017
+Each had an andThen, which takes care of one repetitive part of
+
+246
+00:12:38.027 --> 00:12:39.457
+running steps in sequence.
+
+247
+00:12:39.787 --> 00:12:43.377
+Each had an ok, the most boring way to use the type.
+
+248
+00:12:43.627 --> 00:12:46.257
+And each had a few operations of its own:
+
+249
+00:12:46.187 --> 00:12:49.537
+none, fail, save, get and set.
+
+250
+00:12:49.867 --> 00:12:53.057
+An API with that shape is called a monad.
+
+251
+00:12:53.567 --> 00:12:57.877
+The idea comes from a branch of mathematics called category theory,
+
+252
+00:12:57.807 --> 00:13:00.117
+but you don't need any of that to use one.
+
+253
+00:13:00.207 --> 00:13:05.237
+What matters is this: each monad encodes one kind of side effect,
+
+254
+00:13:05.167 --> 00:13:07.877
+using nothing but pure functions and data.
+
+255
+00:13:08.447 --> 00:13:10.837
+Option is a program that might fail.
+
+256
+00:13:11.167 --> 00:13:13.877
+Except, one that can throw an error.
+
+257
+00:13:14.047 --> 00:13:16.997
+WithLog, one that keeps a log as it runs.
+
+258
+00:13:17.407 --> 00:13:20.757
+State, one with a single variable it can change.
+
+259
+00:13:21.247 --> 00:13:24.197
+In each case, the bookkeeping is written once,
+
+260
+00:13:24.127 --> 00:13:28.357
+in andThen, and every program that uses it says only what it
+
+261
+00:13:28.287 --> 00:13:29.157
+means.
+
