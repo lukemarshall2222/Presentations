@@ -180,7 +180,7 @@ export const S0203: React.FC = () => {
       marks={[{at: 'shown', line: 1, a: 14, b: 20, c: C.teal, out: 'limits'}]} />
     {/* the usual case: an expression's value */}
     <Info x={1300} y={220} w={420} s={28} at="value" title="usually" lines={[EVAL12, {t: THREE, c: C.gold}]} />
-    {S.on('text') ? <Lab x={1300} y={392} w={540} s={26} c={C.teal} o={S.ease('text', 12)} style={{lineHeight: 1.3}}>an I-O action has no text form, so it is executed</Lab> : null}
+    {S.on('text') ? <Lab x={1300} y={392} w={540} s={26} c={C.teal} o={S.ease('text', 12)} style={{lineHeight: 1.3}}>an IO action has no text form, so it is executed</Lab> : null}
     {S.on('unit') ? <Lab x={RI.x} y={RI.y - 46} s={24} c={C.dim} o={S.ease('unit', 12)}>Unit result: nothing more shown</Lab> : null}
     {/* rollDie's replies */}
     <div style={{opacity: reset}}>

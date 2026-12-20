@@ -131,7 +131,7 @@ export const S0101: React.FC = () => {
       <div key={n} style={{position: 'absolute', left: EX + colW / 2 - 13, top: g.mid(n) - 13, width: 26, height: 26, borderRadius: 6, background: C.gold, transform: `scale(${p}) rotate(45deg)`, boxShadow: `0 0 18px ${rgba(C.gold, 0.5)}`}} />
     ); })}
     {S.on('desc') ? <Lab x={1420} y={HN.y + 40} w={430} s={30} wt={600} c={C.text} o={S.ease('desc', 12)} style={{lineHeight: 1.3}}>
-      <span style={{color: C.teal}}>an I-O action</span>: a description of a program, run later
+      <span style={{color: C.teal}}>an IO action</span>: a description of a program, run later
     </Lab> : null}
     <Term x={TX} y={TY} w={760} s={26} at="exec" d={-4} lines={tlines} rows={4} />
     {S.on('exec') ? <Illus x={TX} y={TY + termG({x: TX, y: TY, w: 760, s: 26, lines: tlines}).h + 14} t="illustration of an interactive run" o={S.ease('exec', 12)} /> : null}
