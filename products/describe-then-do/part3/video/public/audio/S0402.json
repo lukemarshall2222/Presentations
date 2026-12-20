@@ -1,0 +1,624 @@
+{
+ "id": "S0402",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "c1f2f298678e688d",
+ "duration": 50.64,
+ "cues": {
+  "short": 0,
+  "order": 4.88,
+  "mixed": 7.76,
+  "rules": 11.6,
+  "two": 13.52,
+  "a": 15.2,
+  "b": 19.2,
+  "test": 23.12,
+  "inside": 28.16,
+  "meant": 31.84,
+  "run": 34.08,
+  "brun": 38.64,
+  "refuse": 42.4,
+  "msg": 45.52
+ },
+ "gaps": [],
+ "text": "A nested action is only shorthand for a statement of the surrounding do. Its effects still happen in the same order, and executing them is never mixed into evaluating an expression. That rules one thing out. Take two helpers. Get-Num-A prints the letter A and returns five. Get-Num-B prints the letter B and returns seven. This test wants zero if the first number is five, and the second number otherwise, with both as nested actions inside an if expression. If Lean allowed it, it would mean: run get-Num-A, run get-Num-B, and then choose. So get-Num-B would run even when its number isn't needed. To prevent that confusion, Lean refuses: nested action, get-Num-B, must be nested inside a do expression.",
+ "script": "A nested action is only shorthand for a statement of the surrounding do. Its effects still happen in the same order, and executing them is never mixed into evaluating an expression. That rules one thing out. Take two helpers. Get-Num-A prints the letter A and returns five. Get-Num-B prints the letter B and returns seven. This test wants zero if the first number is five, and the second number otherwise, with both as nested actions inside an if expression. If Lean allowed it, it would mean: run get-Num-A, run get-Num-B, and then choose. So get-Num-B would run even when its number isn't needed. To prevent that confusion, Lean refuses: nested action, get-Num-B, must be nested inside a do expression.",
+ "words": [
+  {
+   "w": "A",
+   "s": 0,
+   "e": 0.04
+  },
+  {
+   "w": "nested",
+   "s": 0.08,
+   "e": 0.427
+  },
+  {
+   "w": "action",
+   "s": 0.48,
+   "e": 0.893
+  },
+  {
+   "w": "is",
+   "s": 0.96,
+   "e": 1.08
+  },
+  {
+   "w": "only",
+   "s": 1.12,
+   "e": 1.38
+  },
+  {
+   "w": "shorthand",
+   "s": 1.44,
+   "e": 2.16
+  },
+  {
+   "w": "for",
+   "s": 2.2,
+   "e": 2.24
+  },
+  {
+   "w": "a",
+   "s": 2.32,
+   "e": 2.4
+  },
+  {
+   "w": "statement",
+   "s": 2.48,
+   "e": 2.88
+  },
+  {
+   "w": "of",
+   "s": 2.92,
+   "e": 2.96
+  },
+  {
+   "w": "the",
+   "s": 3.04,
+   "e": 3.12
+  },
+  {
+   "w": "surrounding",
+   "s": 3.24,
+   "e": 3.76
+  },
+  {
+   "w": "do.",
+   "s": 3.92,
+   "e": 4.32
+  },
+  {
+   "w": "Its",
+   "s": 4.88,
+   "e": 5.04
+  },
+  {
+   "w": "effects",
+   "s": 5.28,
+   "e": 5.52
+  },
+  {
+   "w": "still",
+   "s": 5.68,
+   "e": 5.92
+  },
+  {
+   "w": "happen",
+   "s": 6,
+   "e": 6.32
+  },
+  {
+   "w": "in",
+   "s": 6.36,
+   "e": 6.4
+  },
+  {
+   "w": "the",
+   "s": 6.48,
+   "e": 6.56
+  },
+  {
+   "w": "same",
+   "s": 6.68,
+   "e": 6.8
+  },
+  {
+   "w": "order,",
+   "s": 6.88,
+   "e": 7.52
+  },
+  {
+   "w": "and",
+   "s": 7.6,
+   "e": 7.68
+  },
+  {
+   "w": "executing",
+   "s": 7.76,
+   "e": 8.32
+  },
+  {
+   "w": "them",
+   "s": 8.44,
+   "e": 8.56
+  },
+  {
+   "w": "is",
+   "s": 8.64,
+   "e": 8.72
+  },
+  {
+   "w": "never",
+   "s": 8.88,
+   "e": 9.04
+  },
+  {
+   "w": "mixed",
+   "s": 9.12,
+   "e": 9.44
+  },
+  {
+   "w": "into",
+   "s": 9.56,
+   "e": 9.68
+  },
+  {
+   "w": "evaluating",
+   "s": 9.84,
+   "e": 10.32
+  },
+  {
+   "w": "an",
+   "s": 10.4,
+   "e": 10.44
+  },
+  {
+   "w": "expression.",
+   "s": 10.48,
+   "e": 11.12
+  },
+  {
+   "w": "That",
+   "s": 11.6,
+   "e": 11.76
+  },
+  {
+   "w": "rules",
+   "s": 11.84,
+   "e": 12.08
+  },
+  {
+   "w": "one",
+   "s": 12.16,
+   "e": 12.32
+  },
+  {
+   "w": "thing",
+   "s": 12.4,
+   "e": 12.56
+  },
+  {
+   "w": "out.",
+   "s": 12.68,
+   "e": 12.88
+  },
+  {
+   "w": "Take",
+   "s": 13.52,
+   "e": 13.68
+  },
+  {
+   "w": "two",
+   "s": 13.84,
+   "e": 14
+  },
+  {
+   "w": "helpers.",
+   "s": 14.08,
+   "e": 14.88
+  },
+  {
+   "w": "Get-Num-A",
+   "s": 15.2,
+   "e": 16
+  },
+  {
+   "w": "prints",
+   "s": 16.16,
+   "e": 16.4
+  },
+  {
+   "w": "the",
+   "s": 16.48,
+   "e": 16.52
+  },
+  {
+   "w": "letter",
+   "s": 16.56,
+   "e": 16.8
+  },
+  {
+   "w": "A",
+   "s": 16.96,
+   "e": 17.2
+  },
+  {
+   "w": "and",
+   "s": 17.44,
+   "e": 17.52
+  },
+  {
+   "w": "returns",
+   "s": 17.6,
+   "e": 18.08
+  },
+  {
+   "w": "five.",
+   "s": 18.16,
+   "e": 18.92
+  },
+  {
+   "w": "Get-Num-B",
+   "s": 19.2,
+   "e": 20
+  },
+  {
+   "w": "prints",
+   "s": 20.16,
+   "e": 20.4
+  },
+  {
+   "w": "the",
+   "s": 20.44,
+   "e": 20.48
+  },
+  {
+   "w": "letter",
+   "s": 20.6,
+   "e": 20.72
+  },
+  {
+   "w": "B",
+   "s": 20.88,
+   "e": 21.2
+  },
+  {
+   "w": "and",
+   "s": 21.36,
+   "e": 21.44
+  },
+  {
+   "w": "returns",
+   "s": 21.52,
+   "e": 22
+  },
+  {
+   "w": "seven.",
+   "s": 22.08,
+   "e": 22.48
+  },
+  {
+   "w": "This",
+   "s": 23.12,
+   "e": 23.28
+  },
+  {
+   "w": "test",
+   "s": 23.36,
+   "e": 23.6
+  },
+  {
+   "w": "wants",
+   "s": 23.68,
+   "e": 23.92
+  },
+  {
+   "w": "zero",
+   "s": 24.08,
+   "e": 24.48
+  },
+  {
+   "w": "if",
+   "s": 24.56,
+   "e": 24.64
+  },
+  {
+   "w": "the",
+   "s": 24.72,
+   "e": 24.8
+  },
+  {
+   "w": "first",
+   "s": 24.88,
+   "e": 25.04
+  },
+  {
+   "w": "number",
+   "s": 25.12,
+   "e": 25.36
+  },
+  {
+   "w": "is",
+   "s": 25.44,
+   "e": 25.52
+  },
+  {
+   "w": "five,",
+   "s": 25.6,
+   "e": 26.24
+  },
+  {
+   "w": "and",
+   "s": 26.32,
+   "e": 26.4
+  },
+  {
+   "w": "the",
+   "s": 26.44,
+   "e": 26.48
+  },
+  {
+   "w": "second",
+   "s": 26.56,
+   "e": 26.8
+  },
+  {
+   "w": "number",
+   "s": 26.88,
+   "e": 27.12
+  },
+  {
+   "w": "otherwise,",
+   "s": 27.2,
+   "e": 28.08
+  },
+  {
+   "w": "with",
+   "s": 28.16,
+   "e": 28.24
+  },
+  {
+   "w": "both",
+   "s": 28.32,
+   "e": 28.72
+  },
+  {
+   "w": "as",
+   "s": 28.8,
+   "e": 28.88
+  },
+  {
+   "w": "nested",
+   "s": 28.96,
+   "e": 29.28
+  },
+  {
+   "w": "actions",
+   "s": 29.36,
+   "e": 29.76
+  },
+  {
+   "w": "inside",
+   "s": 29.84,
+   "e": 30.32
+  },
+  {
+   "w": "an",
+   "s": 30.36,
+   "e": 30.4
+  },
+  {
+   "w": "if",
+   "s": 30.48,
+   "e": 30.64
+  },
+  {
+   "w": "expression.",
+   "s": 30.72,
+   "e": 31.28
+  },
+  {
+   "w": "If",
+   "s": 31.84,
+   "e": 31.92
+  },
+  {
+   "w": "Lean",
+   "s": 32,
+   "e": 32.24
+  },
+  {
+   "w": "allowed",
+   "s": 32.44,
+   "e": 32.64
+  },
+  {
+   "w": "it,",
+   "s": 32.72,
+   "e": 32.96
+  },
+  {
+   "w": "it",
+   "s": 33.04,
+   "e": 33.08
+  },
+  {
+   "w": "would",
+   "s": 33.12,
+   "e": 33.28
+  },
+  {
+   "w": "mean:",
+   "s": 33.4,
+   "e": 33.6
+  },
+  {
+   "w": "run",
+   "s": 34.08,
+   "e": 34.32
+  },
+  {
+   "w": "get-Num-A,",
+   "s": 34.4,
+   "e": 35.2
+  },
+  {
+   "w": "run",
+   "s": 35.6,
+   "e": 35.84
+  },
+  {
+   "w": "get-Num-B,",
+   "s": 35.92,
+   "e": 36.96
+  },
+  {
+   "w": "and",
+   "s": 37.04,
+   "e": 37.12
+  },
+  {
+   "w": "then",
+   "s": 37.2,
+   "e": 37.36
+  },
+  {
+   "w": "choose.",
+   "s": 37.52,
+   "e": 38
+  },
+  {
+   "w": "So",
+   "s": 38.64,
+   "e": 38.72
+  },
+  {
+   "w": "get-Num-B",
+   "s": 38.8,
+   "e": 39.52
+  },
+  {
+   "w": "would",
+   "s": 39.64,
+   "e": 39.76
+  },
+  {
+   "w": "run",
+   "s": 39.92,
+   "e": 40.08
+  },
+  {
+   "w": "even",
+   "s": 40.24,
+   "e": 40.4
+  },
+  {
+   "w": "when",
+   "s": 40.48,
+   "e": 40.56
+  },
+  {
+   "w": "its",
+   "s": 40.64,
+   "e": 40.72
+  },
+  {
+   "w": "number",
+   "s": 40.8,
+   "e": 41.12
+  },
+  {
+   "w": "isn't",
+   "s": 41.2,
+   "e": 41.44
+  },
+  {
+   "w": "needed.",
+   "s": 41.52,
+   "e": 41.92
+  },
+  {
+   "w": "To",
+   "s": 42.4,
+   "e": 42.48
+  },
+  {
+   "w": "prevent",
+   "s": 42.64,
+   "e": 42.8
+  },
+  {
+   "w": "that",
+   "s": 42.88,
+   "e": 42.96
+  },
+  {
+   "w": "confusion,",
+   "s": 43.04,
+   "e": 43.84
+  },
+  {
+   "w": "Lean",
+   "s": 43.92,
+   "e": 44.16
+  },
+  {
+   "w": "refuses:",
+   "s": 44.24,
+   "e": 44.96
+  },
+  {
+   "w": "nested",
+   "s": 45.52,
+   "e": 45.84
+  },
+  {
+   "w": "action,",
+   "s": 45.92,
+   "e": 46.56
+  },
+  {
+   "w": "get-Num-B,",
+   "s": 46.64,
+   "e": 47.84
+  },
+  {
+   "w": "must",
+   "s": 47.92,
+   "e": 48.16
+  },
+  {
+   "w": "be",
+   "s": 48.24,
+   "e": 48.28
+  },
+  {
+   "w": "nested",
+   "s": 48.32,
+   "e": 48.72
+  },
+  {
+   "w": "inside",
+   "s": 48.88,
+   "e": 49.36
+  },
+  {
+   "w": "a",
+   "s": 49.44,
+   "e": 49.52
+  },
+  {
+   "w": "do",
+   "s": 49.6,
+   "e": 49.76
+  },
+  {
+   "w": "expression.",
+   "s": 49.84,
+   "e": 50.64
+  }
+ ]
+}

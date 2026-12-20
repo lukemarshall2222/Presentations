@@ -1,0 +1,518 @@
+{
+ "id": "S0205",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "7db886c04e11e88e",
+ "duration": 38.96,
+ "cues": {
+  "what": 0,
+  "struct": 7.48,
+  "flush": 13.12,
+  "read": 14,
+  "write": 15.28,
+  "getline": 16.4,
+  "put": 17.52,
+  "tty": 18.8,
+  "base": 22.12,
+  "std": 25.84,
+  "actions": 29.36,
+  "replace": 32.56,
+  "capture": 34.4
+ },
+ "gaps": [],
+ "text": "What is a stream, exactly? I-O-F-S-Stream stands for a POSIX stream, and inside it's a structure with one field for each stream operation, each one an I-O action: flush; read some bytes; write bytes; get a line; put a string; and ask whether the stream is a terminal. That last one is a Base-I-O action, a kind that can't fail. Lean fetches the standard input, output and error streams with actions, rather than fixed definitions, because a program can replace them, for instance to capture what some code prints into a string with a stream of its own.",
+ "script": "What is a stream, exactly? I-O-F-S-Stream stands for a POSIX stream, and inside it's a structure with one field for each stream operation, each one an I-O action: flush; read some bytes; write bytes; get a line; put a string; and ask whether the stream is a terminal. That last one is a Base-I-O action, a kind that can't fail. Lean fetches the standard input, output and error streams with actions, rather than fixed definitions, because a program can replace them, for instance to capture what some code prints into a string with a stream of its own.",
+ "words": [
+  {
+   "w": "What",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "is",
+   "s": 0.4,
+   "e": 0.56
+  },
+  {
+   "w": "a",
+   "s": 0.6,
+   "e": 0.64
+  },
+  {
+   "w": "stream,",
+   "s": 0.8,
+   "e": 1.36
+  },
+  {
+   "w": "exactly?",
+   "s": 1.48,
+   "e": 2
+  },
+  {
+   "w": "I-O-F-S-Stream",
+   "s": 2.72,
+   "e": 4
+  },
+  {
+   "w": "stands",
+   "s": 4.08,
+   "e": 4.48
+  },
+  {
+   "w": "for",
+   "s": 4.56,
+   "e": 4.64
+  },
+  {
+   "w": "a",
+   "s": 4.68,
+   "e": 4.72
+  },
+  {
+   "w": "POSIX",
+   "s": 4.88,
+   "e": 5.28
+  },
+  {
+   "w": "stream,",
+   "s": 5.36,
+   "e": 6.24
+  },
+  {
+   "w": "and",
+   "s": 6.32,
+   "e": 6.4
+  },
+  {
+   "w": "inside",
+   "s": 6.68,
+   "e": 6.96
+  },
+  {
+   "w": "it's",
+   "s": 7.28,
+   "e": 7.44
+  },
+  {
+   "w": "a",
+   "s": 7.48,
+   "e": 7.52
+  },
+  {
+   "w": "structure",
+   "s": 7.6,
+   "e": 8
+  },
+  {
+   "w": "with",
+   "s": 8.12,
+   "e": 8.24
+  },
+  {
+   "w": "one",
+   "s": 8.32,
+   "e": 8.48
+  },
+  {
+   "w": "field",
+   "s": 8.56,
+   "e": 8.88
+  },
+  {
+   "w": "for",
+   "s": 8.96,
+   "e": 9.04
+  },
+  {
+   "w": "each",
+   "s": 9.12,
+   "e": 9.36
+  },
+  {
+   "w": "stream",
+   "s": 9.44,
+   "e": 9.76
+  },
+  {
+   "w": "operation,",
+   "s": 10.08,
+   "e": 10.8
+  },
+  {
+   "w": "each",
+   "s": 10.88,
+   "e": 11.04
+  },
+  {
+   "w": "one",
+   "s": 11.12,
+   "e": 11.36
+  },
+  {
+   "w": "an",
+   "s": 11.52,
+   "e": 11.6
+  },
+  {
+   "w": "I-O",
+   "s": 11.76,
+   "e": 12.08
+  },
+  {
+   "w": "action:",
+   "s": 12.16,
+   "e": 13.04
+  },
+  {
+   "w": "flush;",
+   "s": 13.12,
+   "e": 13.6
+  },
+  {
+   "w": "read",
+   "s": 14,
+   "e": 14.16
+  },
+  {
+   "w": "some",
+   "s": 14.24,
+   "e": 14.4
+  },
+  {
+   "w": "bytes;",
+   "s": 14.64,
+   "e": 14.96
+  },
+  {
+   "w": "write",
+   "s": 15.28,
+   "e": 15.52
+  },
+  {
+   "w": "bytes;",
+   "s": 15.6,
+   "e": 16.2
+  },
+  {
+   "w": "get",
+   "s": 16.4,
+   "e": 16.48
+  },
+  {
+   "w": "a",
+   "s": 16.56,
+   "e": 16.64
+  },
+  {
+   "w": "line;",
+   "s": 16.84,
+   "e": 17.44
+  },
+  {
+   "w": "put",
+   "s": 17.52,
+   "e": 17.6
+  },
+  {
+   "w": "a",
+   "s": 17.68,
+   "e": 17.72
+  },
+  {
+   "w": "string;",
+   "s": 17.76,
+   "e": 18.56
+  },
+  {
+   "w": "and",
+   "s": 18.64,
+   "e": 18.72
+  },
+  {
+   "w": "ask",
+   "s": 18.8,
+   "e": 19.12
+  },
+  {
+   "w": "whether",
+   "s": 19.24,
+   "e": 19.36
+  },
+  {
+   "w": "the",
+   "s": 19.44,
+   "e": 19.48
+  },
+  {
+   "w": "stream",
+   "s": 19.52,
+   "e": 19.84
+  },
+  {
+   "w": "is",
+   "s": 19.92,
+   "e": 19.96
+  },
+  {
+   "w": "a",
+   "s": 20,
+   "e": 20.08
+  },
+  {
+   "w": "terminal.",
+   "s": 20.16,
+   "e": 20.64
+  },
+  {
+   "w": "That",
+   "s": 21.2,
+   "e": 21.36
+  },
+  {
+   "w": "last",
+   "s": 21.44,
+   "e": 21.68
+  },
+  {
+   "w": "one",
+   "s": 21.76,
+   "e": 21.92
+  },
+  {
+   "w": "is",
+   "s": 22,
+   "e": 22.08
+  },
+  {
+   "w": "a",
+   "s": 22.12,
+   "e": 22.16
+  },
+  {
+   "w": "Base-I-O",
+   "s": 22.24,
+   "e": 22.88
+  },
+  {
+   "w": "action,",
+   "s": 23.08,
+   "e": 23.6
+  },
+  {
+   "w": "a",
+   "s": 23.68,
+   "e": 23.72
+  },
+  {
+   "w": "kind",
+   "s": 23.76,
+   "e": 24
+  },
+  {
+   "w": "that",
+   "s": 24.08,
+   "e": 24.16
+  },
+  {
+   "w": "can't",
+   "s": 24.24,
+   "e": 24.48
+  },
+  {
+   "w": "fail.",
+   "s": 24.64,
+   "e": 25.4
+  },
+  {
+   "w": "Lean",
+   "s": 25.84,
+   "e": 26.08
+  },
+  {
+   "w": "fetches",
+   "s": 26.16,
+   "e": 26.56
+  },
+  {
+   "w": "the",
+   "s": 26.6,
+   "e": 26.64
+  },
+  {
+   "w": "standard",
+   "s": 26.72,
+   "e": 27.12
+  },
+  {
+   "w": "input,",
+   "s": 27.2,
+   "e": 27.76
+  },
+  {
+   "w": "output",
+   "s": 28,
+   "e": 28.24
+  },
+  {
+   "w": "and",
+   "s": 28.32,
+   "e": 28.4
+  },
+  {
+   "w": "error",
+   "s": 28.56,
+   "e": 28.8
+  },
+  {
+   "w": "streams",
+   "s": 29.04,
+   "e": 29.28
+  },
+  {
+   "w": "with",
+   "s": 29.36,
+   "e": 29.44
+  },
+  {
+   "w": "actions,",
+   "s": 29.52,
+   "e": 30.24
+  },
+  {
+   "w": "rather",
+   "s": 30.4,
+   "e": 30.56
+  },
+  {
+   "w": "than",
+   "s": 30.64,
+   "e": 30.72
+  },
+  {
+   "w": "fixed",
+   "s": 30.8,
+   "e": 31.12
+  },
+  {
+   "w": "definitions,",
+   "s": 31.48,
+   "e": 32.24
+  },
+  {
+   "w": "because",
+   "s": 32.32,
+   "e": 32.48
+  },
+  {
+   "w": "a",
+   "s": 32.56,
+   "e": 32.64
+  },
+  {
+   "w": "program",
+   "s": 32.88,
+   "e": 33.12
+  },
+  {
+   "w": "can",
+   "s": 33.2,
+   "e": 33.28
+  },
+  {
+   "w": "replace",
+   "s": 33.52,
+   "e": 33.76
+  },
+  {
+   "w": "them,",
+   "s": 33.84,
+   "e": 34.32
+  },
+  {
+   "w": "for",
+   "s": 34.4,
+   "e": 34.48
+  },
+  {
+   "w": "instance",
+   "s": 34.72,
+   "e": 34.96
+  },
+  {
+   "w": "to",
+   "s": 35.04,
+   "e": 35.12
+  },
+  {
+   "w": "capture",
+   "s": 35.2,
+   "e": 35.52
+  },
+  {
+   "w": "what",
+   "s": 35.64,
+   "e": 35.76
+  },
+  {
+   "w": "some",
+   "s": 35.88,
+   "e": 36
+  },
+  {
+   "w": "code",
+   "s": 36.08,
+   "e": 36.32
+  },
+  {
+   "w": "prints",
+   "s": 36.4,
+   "e": 36.64
+  },
+  {
+   "w": "into",
+   "s": 36.72,
+   "e": 36.88
+  },
+  {
+   "w": "a",
+   "s": 36.92,
+   "e": 36.96
+  },
+  {
+   "w": "string",
+   "s": 37.04,
+   "e": 37.44
+  },
+  {
+   "w": "with",
+   "s": 37.6,
+   "e": 37.68
+  },
+  {
+   "w": "a",
+   "s": 37.72,
+   "e": 37.76
+  },
+  {
+   "w": "stream",
+   "s": 37.84,
+   "e": 38.08
+  },
+  {
+   "w": "of",
+   "s": 38.12,
+   "e": 38.16
+  },
+  {
+   "w": "its",
+   "s": 38.28,
+   "e": 38.4
+  },
+  {
+   "w": "own.",
+   "s": 38.48,
+   "e": 38.96
+  }
+ ]
+}

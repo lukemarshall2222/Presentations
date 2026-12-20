@@ -1,0 +1,525 @@
+{
+ "id": "S0301",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "bea208cfd68608f4",
+ "duration": 38.08,
+ "cues": {
+  "dump": 0,
+  "fs": 5.76,
+  "exists": 9.28,
+  "not": 11.92,
+  "none": 17.12,
+  "does": 18.64,
+  "mk": 22.08,
+  "of": 27.28,
+  "fill": 32.24,
+  "some": 36.12
+ },
+ "gaps": [],
+ "text": "Dump can copy standard input as it is. To read the files named on the command line, file-Stream opens one. Given a file path, it first checks whether the path exists. If it doesn't, it writes File not found, and the name, to standard error, and returns none. If it does, opening the file takes two steps. Handle-dot-em-kay opens the file in read mode and gives back a handle. Then Stream-dot-of-Handle gives that handle the same interface as any POSIX stream, by filling each field of the structure with the matching action on the handle. The result is some stream.",
+ "script": "Dump can copy standard input as it is. To read the files named on the command line, file-Stream opens one. Given a file path, it first checks whether the path exists. If it doesn't, it writes File not found, and the name, to standard error, and returns none. If it does, opening the file takes two steps. Handle-dot-em-kay opens the file in read mode and gives back a handle. Then Stream-dot-of-Handle gives that handle the same interface as any POSIX stream, by filling each field of the structure with the matching action on the handle. The result is some stream.",
+ "words": [
+  {
+   "w": "Dump",
+   "s": 0,
+   "e": 0.32
+  },
+  {
+   "w": "can",
+   "s": 0.4,
+   "e": 0.48
+  },
+  {
+   "w": "copy",
+   "s": 0.56,
+   "e": 0.88
+  },
+  {
+   "w": "standard",
+   "s": 0.96,
+   "e": 1.36
+  },
+  {
+   "w": "input",
+   "s": 1.44,
+   "e": 1.84
+  },
+  {
+   "w": "as",
+   "s": 1.92,
+   "e": 2
+  },
+  {
+   "w": "it",
+   "s": 2.08,
+   "e": 2.16
+  },
+  {
+   "w": "is.",
+   "s": 2.24,
+   "e": 2.88
+  },
+  {
+   "w": "To",
+   "s": 3.2,
+   "e": 3.28
+  },
+  {
+   "w": "read",
+   "s": 3.36,
+   "e": 3.44
+  },
+  {
+   "w": "the",
+   "s": 3.52,
+   "e": 3.6
+  },
+  {
+   "w": "files",
+   "s": 3.68,
+   "e": 4
+  },
+  {
+   "w": "named",
+   "s": 4.08,
+   "e": 4.4
+  },
+  {
+   "w": "on",
+   "s": 4.44,
+   "e": 4.48
+  },
+  {
+   "w": "the",
+   "s": 4.52,
+   "e": 4.56
+  },
+  {
+   "w": "command",
+   "s": 4.64,
+   "e": 4.96
+  },
+  {
+   "w": "line,",
+   "s": 5.04,
+   "e": 5.68
+  },
+  {
+   "w": "file-Stream",
+   "s": 5.76,
+   "e": 6.56
+  },
+  {
+   "w": "opens",
+   "s": 6.72,
+   "e": 7.04
+  },
+  {
+   "w": "one.",
+   "s": 7.12,
+   "e": 7.64
+  },
+  {
+   "w": "Given",
+   "s": 7.92,
+   "e": 8.08
+  },
+  {
+   "w": "a",
+   "s": 8.16,
+   "e": 8.24
+  },
+  {
+   "w": "file",
+   "s": 8.32,
+   "e": 8.56
+  },
+  {
+   "w": "path,",
+   "s": 8.64,
+   "e": 9.2
+  },
+  {
+   "w": "it",
+   "s": 9.28,
+   "e": 9.36
+  },
+  {
+   "w": "first",
+   "s": 9.44,
+   "e": 9.68
+  },
+  {
+   "w": "checks",
+   "s": 9.76,
+   "e": 10.08
+  },
+  {
+   "w": "whether",
+   "s": 10.2,
+   "e": 10.32
+  },
+  {
+   "w": "the",
+   "s": 10.4,
+   "e": 10.48
+  },
+  {
+   "w": "path",
+   "s": 10.56,
+   "e": 10.8
+  },
+  {
+   "w": "exists.",
+   "s": 11.12,
+   "e": 11.68
+  },
+  {
+   "w": "If",
+   "s": 11.92,
+   "e": 12
+  },
+  {
+   "w": "it",
+   "s": 12.08,
+   "e": 12.16
+  },
+  {
+   "w": "doesn't,",
+   "s": 12.28,
+   "e": 12.8
+  },
+  {
+   "w": "it",
+   "s": 12.88,
+   "e": 12.96
+  },
+  {
+   "w": "writes",
+   "s": 13.12,
+   "e": 13.28
+  },
+  {
+   "w": "File",
+   "s": 13.6,
+   "e": 13.84
+  },
+  {
+   "w": "not",
+   "s": 14,
+   "e": 14.16
+  },
+  {
+   "w": "found,",
+   "s": 14.24,
+   "e": 14.88
+  },
+  {
+   "w": "and",
+   "s": 14.96,
+   "e": 15.04
+  },
+  {
+   "w": "the",
+   "s": 15.08,
+   "e": 15.12
+  },
+  {
+   "w": "name,",
+   "s": 15.2,
+   "e": 15.76
+  },
+  {
+   "w": "to",
+   "s": 15.8,
+   "e": 15.84
+  },
+  {
+   "w": "standard",
+   "s": 15.92,
+   "e": 16.32
+  },
+  {
+   "w": "error,",
+   "s": 16.4,
+   "e": 16.96
+  },
+  {
+   "w": "and",
+   "s": 17,
+   "e": 17.04
+  },
+  {
+   "w": "returns",
+   "s": 17.12,
+   "e": 17.6
+  },
+  {
+   "w": "none.",
+   "s": 17.76,
+   "e": 18.36
+  },
+  {
+   "w": "If",
+   "s": 18.64,
+   "e": 18.72
+  },
+  {
+   "w": "it",
+   "s": 18.8,
+   "e": 18.88
+  },
+  {
+   "w": "does,",
+   "s": 18.96,
+   "e": 19.6
+  },
+  {
+   "w": "opening",
+   "s": 19.68,
+   "e": 20
+  },
+  {
+   "w": "the",
+   "s": 20.08,
+   "e": 20.16
+  },
+  {
+   "w": "file",
+   "s": 20.32,
+   "e": 20.48
+  },
+  {
+   "w": "takes",
+   "s": 20.56,
+   "e": 20.88
+  },
+  {
+   "w": "two",
+   "s": 20.96,
+   "e": 21.04
+  },
+  {
+   "w": "steps.",
+   "s": 21.12,
+   "e": 21.84
+  },
+  {
+   "w": "Handle-dot-em-kay",
+   "s": 22.08,
+   "e": 23.36
+  },
+  {
+   "w": "opens",
+   "s": 23.44,
+   "e": 23.76
+  },
+  {
+   "w": "the",
+   "s": 23.84,
+   "e": 23.92
+  },
+  {
+   "w": "file",
+   "s": 24,
+   "e": 24.24
+  },
+  {
+   "w": "in",
+   "s": 24.32,
+   "e": 24.4
+  },
+  {
+   "w": "read",
+   "s": 24.48,
+   "e": 24.72
+  },
+  {
+   "w": "mode",
+   "s": 24.8,
+   "e": 25.2
+  },
+  {
+   "w": "and",
+   "s": 25.28,
+   "e": 25.36
+  },
+  {
+   "w": "gives",
+   "s": 25.44,
+   "e": 25.6
+  },
+  {
+   "w": "back",
+   "s": 25.68,
+   "e": 25.76
+  },
+  {
+   "w": "a",
+   "s": 25.84,
+   "e": 25.88
+  },
+  {
+   "w": "handle.",
+   "s": 25.92,
+   "e": 26.72
+  },
+  {
+   "w": "Then",
+   "s": 26.88,
+   "e": 27.04
+  },
+  {
+   "w": "Stream-dot-of-Handle",
+   "s": 27.28,
+   "e": 28.72
+  },
+  {
+   "w": "gives",
+   "s": 28.8,
+   "e": 28.96
+  },
+  {
+   "w": "that",
+   "s": 29.04,
+   "e": 29.2
+  },
+  {
+   "w": "handle",
+   "s": 29.36,
+   "e": 29.52
+  },
+  {
+   "w": "the",
+   "s": 29.6,
+   "e": 29.76
+  },
+  {
+   "w": "same",
+   "s": 29.88,
+   "e": 30
+  },
+  {
+   "w": "interface",
+   "s": 30.28,
+   "e": 30.56
+  },
+  {
+   "w": "as",
+   "s": 30.68,
+   "e": 30.8
+  },
+  {
+   "w": "any",
+   "s": 30.92,
+   "e": 31.04
+  },
+  {
+   "w": "POSIX",
+   "s": 31.12,
+   "e": 31.52
+  },
+  {
+   "w": "stream,",
+   "s": 31.68,
+   "e": 32.08
+  },
+  {
+   "w": "by",
+   "s": 32.12,
+   "e": 32.16
+  },
+  {
+   "w": "filling",
+   "s": 32.24,
+   "e": 32.64
+  },
+  {
+   "w": "each",
+   "s": 32.72,
+   "e": 32.8
+  },
+  {
+   "w": "field",
+   "s": 32.96,
+   "e": 33.12
+  },
+  {
+   "w": "of",
+   "s": 33.2,
+   "e": 33.28
+  },
+  {
+   "w": "the",
+   "s": 33.32,
+   "e": 33.36
+  },
+  {
+   "w": "structure",
+   "s": 33.64,
+   "e": 33.92
+  },
+  {
+   "w": "with",
+   "s": 33.96,
+   "e": 34
+  },
+  {
+   "w": "the",
+   "s": 34.08,
+   "e": 34.16
+  },
+  {
+   "w": "matching",
+   "s": 34.24,
+   "e": 34.56
+  },
+  {
+   "w": "action",
+   "s": 34.64,
+   "e": 34.96
+  },
+  {
+   "w": "on",
+   "s": 35.04,
+   "e": 35.12
+  },
+  {
+   "w": "the",
+   "s": 35.16,
+   "e": 35.2
+  },
+  {
+   "w": "handle.",
+   "s": 35.28,
+   "e": 36.08
+  },
+  {
+   "w": "The",
+   "s": 36.12,
+   "e": 36.16
+  },
+  {
+   "w": "result",
+   "s": 36.4,
+   "e": 36.64
+  },
+  {
+   "w": "is",
+   "s": 36.88,
+   "e": 37.04
+  },
+  {
+   "w": "some",
+   "s": 37.16,
+   "e": 37.28
+  },
+  {
+   "w": "stream.",
+   "s": 37.36,
+   "e": 38.08
+  }
+ ]
+}
