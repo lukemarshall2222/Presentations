@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"What do means","t":43.7},{"name":"Do in any monad","t":183.9},{"name":"The IO monad","t":334.63},{"name":"More conveniences","t":558.33},{"name":"Close","t":698.1}];

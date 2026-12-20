@@ -1,0 +1,922 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:04.110
+In Lean, a monad is a type with two operations:
+
+2
+00:00:04.040 --> 00:00:06.910
+pure, which wraps a value with no effect,
+
+3
+00:00:06.840 --> 00:00:10.350
+and bind, which runs one step and hands its result to a
+
+4
+00:00:10.440 --> 00:00:11.110
+function.
+
+5
+00:00:11.240 --> 00:00:13.550
+Option, for programs that can fail.
+
+6
+00:00:13.960 --> 00:00:17.510
+State, for programs with one variable they can change.
+
+7
+00:00:17.560 --> 00:00:18.990
+And many more.
+
+8
+00:00:19.160 --> 00:00:22.670
+Written with the bind operator and a fun for every step,
+
+9
+00:00:22.600 --> 00:00:25.710
+a monadic program says exactly what it does,
+
+10
+00:00:25.640 --> 00:00:27.150
+but it's noisy.
+
+11
+00:00:27.080 --> 00:00:29.710
+Lean has a gentler syntax for it:
+
+12
+00:00:29.720 --> 00:00:30.110
+do.
+
+13
+00:00:30.440 --> 00:00:33.790
+It's the same do you write for programs that do IO,
+
+14
+00:00:33.800 --> 00:00:36.030
+because IO is a monad too.
+
+15
+00:00:36.533 --> 00:00:41.083
+This is Behind the Do: how do turns into bind,
+
+16
+00:00:41.013 --> 00:00:43.403
+and what IO really is.
+
+17
+00:00:45.300 --> 00:00:49.050
+Here's do as it usually appears, in an IO program.
+
+18
+00:00:49.540 --> 00:00:52.890
+An IO action is a description of something to do,
+
+19
+00:00:52.820 --> 00:00:55.210
+which the run-time system carries out.
+
+20
+00:00:55.380 --> 00:00:58.370
+Inside do, statements run in order.
+
+21
+00:00:58.500 --> 00:01:01.930
+A let with a left arrow runs an action and names its
+
+22
+00:01:02.020 --> 00:01:02.490
+result.
+
+23
+00:01:02.820 --> 00:01:06.250
+A let with := names an ordinary value,
+
+24
+00:01:06.180 --> 00:01:07.130
+and runs nothing.
+
+25
+00:01:07.540 --> 00:01:10.490
+A line on its own runs an action for its effect.
+
+26
+00:01:10.820 --> 00:01:12.970
+That much works in any monad.
+
+27
+00:01:13.467 --> 00:01:17.217
+Do is a shorthand, and it translates into bind.
+
+28
+00:01:17.547 --> 00:01:18.977
+There are four rules.
+
+29
+00:01:19.307 --> 00:01:23.137
+First: a do with a single expression in it is just that
+
+30
+00:01:23.067 --> 00:01:23.857
+expression.
+
+31
+00:01:24.347 --> 00:01:28.417
+Second: when the first statement is a let with a left arrow,
+
+32
+00:01:28.307 --> 00:01:32.417
+the do becomes the action, bind, and a function that takes the
+
+33
+00:01:32.347 --> 00:01:35.617
+very same name, with the rest of the block inside it,
+
+34
+00:01:35.627 --> 00:01:36.737
+still a do.
+
+35
+00:01:37.233 --> 00:01:40.583
+Third: when the first statement is an expression,
+
+36
+00:01:40.513 --> 00:01:42.503
+it's an action that returns unit.
+
+37
+00:01:42.833 --> 00:01:47.223
+So it becomes the action, bind, and a function that matches unit,
+
+38
+00:01:47.113 --> 00:01:49.143
+the empty brackets, before the rest.
+
+39
+00:01:50.113 --> 00:01:54.303
+Fourth: a let with := isn't an action at all.
+
+40
+00:01:54.193 --> 00:01:57.943
+It becomes an ordinary let, outside the rest of the do.
+
+41
+00:01:58.113 --> 00:02:02.143
+Apply the rules again and again, and any do block becomes binds
+
+42
+00:02:02.033 --> 00:02:03.223
+and functions.
+
+43
+00:02:03.733 --> 00:02:06.163
+The third rule has a consequence.
+
+44
+00:02:06.293 --> 00:02:09.243
+A line on its own has to be an action that returns
+
+45
+00:02:09.173 --> 00:02:14.203
+unit, because its result goes into a function that matches only unit.
+
+46
+00:02:14.133 --> 00:02:17.163
+In State, get returns a number.
+
+47
+00:02:17.173 --> 00:02:20.363
+So a do block with get on a line by itself,
+
+48
+00:02:20.293 --> 00:02:25.963
+and then pure zero, doesn't compile: Lean expected a State returning unit,
+
+49
+00:02:25.893 --> 00:02:27.403
+and get isn't one.
+
+50
+00:02:27.900 --> 00:02:32.210
+Here's increment in do: let n, left arrow,
+
+51
+00:02:32.140 --> 00:02:35.650
+get; set n plus one; pure n.
+
+52
+00:02:36.220 --> 00:02:38.210
+What is it with bind written out?
+
+53
+00:02:42.084 --> 00:02:46.554
+Get, bind, fun n; set n plus one,
+
+54
+00:02:46.484 --> 00:02:49.514
+bind, fun unit; pure n.
+
+55
+00:02:49.844 --> 00:02:53.274
+The let with the arrow becomes bind with fun n.
+
+56
+00:02:53.684 --> 00:02:56.714
+The set line becomes bind with fun unit.
+
+57
+00:02:57.044 --> 00:02:58.954
+And the last line stays as it is.
+
+58
+00:02:59.364 --> 00:03:03.594
+Both versions, started at five, give six and five.
+
+59
+00:03:05.500 --> 00:03:08.770
+Take a function that looks up four entries of a list,
+
+60
+00:03:08.700 --> 00:03:12.370
+the first, third, fifth and seventh, in any monad.
+
+61
+00:03:12.780 --> 00:03:16.050
+With do, it reads like an ordinary program:
+
+62
+00:03:15.980 --> 00:03:19.970
+let first, left arrow, look up index zero;
+
+63
+00:03:19.900 --> 00:03:24.130
+then two, four and six; then pure of all four.
+
+64
+00:03:24.620 --> 00:03:27.650
+With Option and a list of seven fast birds,
+
+65
+00:03:27.580 --> 00:03:30.450
+it gives four of them: peregrine falcon,
+
+66
+00:03:30.500 --> 00:03:34.210
+golden eagle, spur-winged goose and Anna's hummingbird.
+
+67
+00:03:34.700 --> 00:03:38.130
+To number a tree in order is to label each value with
+
+68
+00:03:38.020 --> 00:03:41.090
+the step at which an in-order walk reaches it.
+
+69
+00:03:41.260 --> 00:03:43.410
+Here it is with State and do.
+
+70
+00:03:43.900 --> 00:03:45.250
+Number the left side.
+
+71
+00:03:45.580 --> 00:03:47.410
+Let n be the counter.
+
+72
+00:03:47.500 --> 00:03:49.330
+Set it to n plus one.
+
+73
+00:03:49.820 --> 00:03:51.090
+Number the right side.
+
+74
+00:03:51.340 --> 00:03:54.690
+And return the branch, with n paired with the value,
+
+75
+00:03:54.700 --> 00:03:57.890
+using ok, which here is another name for pure.
+
+76
+00:03:58.620 --> 00:04:08.210
+Numbering the five-letter tree gives: a, 0; b, 1; c, 2; d, 3; and e, 4.
+
+77
+00:04:08.700 --> 00:04:12.290
+mapM with do has a let for each step:
+
+78
+00:04:12.220 --> 00:04:17.250
+let hd be f x, let tl be mapM of the
+
+79
+00:04:17.300 --> 00:04:21.090
+rest, then pure of hd joined to tl.
+
+80
+00:04:21.580 --> 00:04:24.050
+But do has a shorthand for that too:
+
+81
+00:04:23.940 --> 00:04:25.450
+a nested action.
+
+82
+00:04:25.580 --> 00:04:28.210
+Write a left arrow and an action in brackets,
+
+83
+00:04:28.180 --> 00:04:29.730
+right where its value is wanted.
+
+84
+00:04:30.140 --> 00:04:32.610
+Lean lifts it out into a let of its own,
+
+85
+00:04:32.540 --> 00:04:34.850
+just before the line, in the order they appear.
+
+86
+00:04:35.260 --> 00:04:38.610
+Now mapM is nearly as short as plain map.
+
+87
+00:04:39.100 --> 00:04:42.250
+Nested actions shorten the tree numbering too.
+
+88
+00:04:42.380 --> 00:04:45.410
+Increment gets the counter, sets it one higher,
+
+89
+00:04:45.300 --> 00:04:46.930
+and returns the old value.
+
+90
+00:04:47.420 --> 00:04:50.370
+Then the helper is a single expression:
+
+91
+00:04:50.380 --> 00:04:54.290
+pure of a branch, whose left side is the left subtree numbered,
+
+92
+00:04:54.220 --> 00:04:56.930
+whose value is increment paired with x,
+
+93
+00:04:56.860 --> 00:04:59.490
+and whose right side is the right subtree numbered.
+
+94
+00:04:59.900 --> 00:05:02.850
+The nested actions are lifted out left to right,
+
+95
+00:05:02.780 --> 00:05:04.850
+so the left side is numbered first,
+
+96
+00:05:04.780 --> 00:05:06.450
+and the result is the same.
+
+97
+00:05:06.933 --> 00:05:11.163
+Use the short mapM with a function that ignores its argument and
+
+98
+00:05:11.093 --> 00:05:12.443
+just calls increment.
+
+99
+00:05:12.933 --> 00:05:16.683
+Map it over three strings, "a", "b" and "c",
+
+100
+00:05:16.613 --> 00:05:18.203
+starting the counter at seven.
+
+101
+00:05:18.613 --> 00:05:20.043
+What pair comes back?
+
+102
+00:05:23.939 --> 00:05:27.689
+Ten, paired with seven, eight and nine.
+
+103
+00:05:27.619 --> 00:05:30.196
+Each string gets the counter's old value,
+
+104
+00:05:30.072 --> 00:05:32.769
+and the counter goes up by one each time,
+
+105
+00:05:32.659 --> 00:05:34.329
+so it ends at ten.
+
+106
+00:05:36.233 --> 00:05:39.583
+IO is a monad, and there are two ways to see what
+
+107
+00:05:39.513 --> 00:05:40.383
+that means.
+
+108
+00:05:40.713 --> 00:05:43.983
+From outside, as the operating system sees it,
+
+109
+00:05:43.913 --> 00:05:47.743
+an IO action is an instruction to the run-time system:
+
+110
+00:05:47.673 --> 00:05:51.263
+read a line, say, and then call the pure Lean code again
+
+111
+00:05:51.193 --> 00:05:52.343
+with that line.
+
+112
+00:05:52.473 --> 00:05:54.063
+Pure requests nothing.
+
+113
+00:05:54.393 --> 00:05:56.943
+Bind tells it to carry out one step,
+
+114
+00:05:56.913 --> 00:05:59.263
+then call the rest of the program with the result.
+
+115
+00:06:00.073 --> 00:06:04.463
+From inside, as Lean represents it, an IO action is a pure
+
+116
+00:06:04.793 --> 00:06:05.503
+function.
+
+117
+00:06:05.433 --> 00:06:07.743
+It takes the whole world as an argument,
+
+118
+00:06:07.673 --> 00:06:10.023
+and returns a changed world.
+
+119
+00:06:09.913 --> 00:06:13.743
+The world is a token, and the monad makes sure each token
+
+120
+00:06:13.673 --> 00:06:15.663
+is used exactly once.
+
+121
+00:06:16.167 --> 00:06:19.997
+To see how that's built, peel back one definition at a time.
+
+122
+00:06:20.487 --> 00:06:23.997
+The #print command shows how something is defined.
+
+123
+00:06:23.927 --> 00:06:28.717
+For Nat, it lists two constructors, zero and successor.
+
+124
+00:06:28.647 --> 00:06:31.837
+For String.toLower, it shows the function's body.
+
+125
+00:06:32.967 --> 00:06:35.677
+Sometimes it shows things you can ignore for now.
+
+126
+00:06:35.847 --> 00:06:40.397
+List.head? has a dot and u after its name,
+
+127
+00:06:40.487 --> 00:06:43.037
+and Type u instead of Type.
+
+128
+00:06:43.047 --> 00:06:46.237
+That's about universes, and it doesn't matter here.
+
+129
+00:06:46.733 --> 00:06:53.203
+#print IO, and it says: IO is EIO of IO.Error.
+
+130
+00:06:53.613 --> 00:06:57.683
+IO.Error is a type with one constructor for each kind of thing
+
+131
+00:06:57.613 --> 00:07:01.683
+that can go wrong: already exists, resource busy,
+
+132
+00:07:01.613 --> 00:07:04.483
+no such file or directory, permission denied,
+
+133
+00:07:04.413 --> 00:07:08.643
+and so on, nineteen in all, ending with user error,
+
+134
+00:07:08.533 --> 00:07:09.843
+for a message of your own.
+
+135
+00:07:10.333 --> 00:07:14.243
+EIO of epsilon and alpha is an action that ends in an
+
+136
+00:07:14.253 --> 00:07:17.363
+error of type epsilon or a value of type alpha.
+
+137
+00:07:17.773 --> 00:07:22.003
+So, like Except, IO can throw and handle errors.
+
+138
+00:07:22.500 --> 00:07:23.450
+Peel again.
+
+139
+00:07:23.780 --> 00:07:29.290
+EIO of epsilon and alpha is EST of epsilon,
+
+140
+00:07:29.220 --> 00:07:33.010
+IO.RealWorld, and alpha.
+
+141
+00:07:33.140 --> 00:07:37.130
+And EST is the monad with both errors and state,
+
+142
+00:07:37.060 --> 00:07:39.610
+like Except and State together.
+
+143
+00:07:39.700 --> 00:07:43.530
+A program of type EST is a function that takes a starting
+
+144
+00:07:43.460 --> 00:07:46.650
+state and returns an EST.Out.
+
+145
+00:07:46.980 --> 00:07:49.370
+Here, the state is the world.
+
+146
+00:07:49.867 --> 00:07:54.097
+The state is wrapped in Void, a primitive that erases a value
+
+147
+00:07:54.027 --> 00:07:59.017
+from compiled code: Void of sigma is represented just like unit.
+
+148
+00:07:59.147 --> 00:08:04.577
+And EST.Out is very like Except, with an ok holding a result
+
+149
+00:08:04.587 --> 00:08:06.817
+and an error holding an exception.
+
+150
+00:08:06.987 --> 00:08:10.497
+The difference is that both also hold the final state.
+
+151
+00:08:11.000 --> 00:08:15.950
+EST's pure takes the starting state and returns it unchanged,
+
+152
+00:08:15.880 --> 00:08:19.950
+as State's did, inside ok, as Except's did.
+
+153
+00:08:20.120 --> 00:08:23.550
+Its bind passes the starting state to the first action,
+
+154
+00:08:23.480 --> 00:08:25.110
+then checks the result.
+
+155
+00:08:25.240 --> 00:08:28.270
+The ok case, with a value and a new state,
+
+156
+00:08:28.200 --> 00:08:29.910
+goes to the second action.
+
+157
+00:08:30.040 --> 00:08:32.590
+An error is passed on, with its state,
+
+158
+00:08:32.480 --> 00:08:35.070
+and the second action is never used.
+
+159
+00:08:35.400 --> 00:08:38.350
+Protected means you have to write the full name,
+
+160
+00:08:38.280 --> 00:08:40.270
+even with the namespace open.
+
+161
+00:08:40.767 --> 00:08:45.157
+Put together, IO is a monad that tracks state and errors at
+
+162
+00:08:45.087 --> 00:08:45.917
+once.
+
+163
+00:08:46.047 --> 00:08:50.877
+The errors are IO.Error, the many things that can go wrong.
+
+164
+00:08:51.007 --> 00:08:54.157
+The state is IO.RealWorld.
+
+165
+00:08:54.287 --> 00:08:57.797
+Each basic action takes the world and returns another one,
+
+166
+00:08:57.727 --> 00:09:00.037
+with either an error or a result.
+
+167
+00:09:00.207 --> 00:09:04.997
+Pure hands the world back unchanged, and bind passes the changed world
+
+168
+00:09:04.927 --> 00:09:06.197
+into the next action.
+
+169
+00:09:06.687 --> 00:09:10.117
+Of course, the whole universe doesn't fit in a computer's memory.
+
+170
+00:09:10.367 --> 00:09:13.317
+The world being passed around is only a stand-in,
+
+171
+00:09:13.207 --> 00:09:16.357
+and as long as no world token is ever used twice,
+
+172
+00:09:16.287 --> 00:09:18.037
+that stand-in is safe.
+
+173
+00:09:19.933 --> 00:09:22.603
+A few small conveniences to finish.
+
+174
+00:09:22.733 --> 00:09:26.003
+When a function takes several arguments of the same type,
+
+175
+00:09:25.933 --> 00:09:30.403
+they can share one colon: x y : α,
+
+176
+00:09:30.453 --> 00:09:34.523
+instead of x : α and y : α.
+
+177
+00:09:34.653 --> 00:09:37.283
+That's worth having when a signature gets long.
+
+178
+00:09:37.767 --> 00:09:40.717
+A type's constructors live in its namespace,
+
+179
+00:09:40.647 --> 00:09:45.717
+so you often write BinTree.leaf and BinTree.branch.
+
+180
+00:09:45.847 --> 00:09:48.957
+Where Lean already knows which type is expected,
+
+181
+00:09:48.847 --> 00:09:51.757
+you can leave the namespace out and start the name with a
+
+182
+00:09:51.687 --> 00:09:52.157
+dot.
+
+183
+00:09:52.567 --> 00:09:56.237
+Mirror gets much shorter, though harder to read in a tool that
+
+184
+00:09:56.167 --> 00:09:58.877
+doesn't run Lean, like a code review page.
+
+185
+00:09:59.207 --> 00:10:01.757
+It works for other names in the namespace too,
+
+186
+00:10:01.687 --> 00:10:03.277
+not just constructors.
+
+187
+00:10:03.767 --> 00:10:07.277
+In a match, several patterns can share one result.
+
+188
+00:10:07.447 --> 00:10:10.717
+Is-Weekend checks for Saturday and for Sunday,
+
+189
+00:10:10.647 --> 00:10:12.477
+with the same result, true.
+
+190
+00:10:12.967 --> 00:10:16.317
+With a bar between them, the two arms become one:
+
+191
+00:10:16.247 --> 00:10:21.037
+dot saturday, bar, dot sunday, arrow, true.
+
+192
+00:10:21.207 --> 00:10:25.677
+And with the argument left unnamed, the whole function is three lines.
+
+193
+00:10:26.167 --> 00:10:30.157
+Behind the scenes, the shared result is copied into each pattern.
+
+194
+00:10:30.567 --> 00:10:35.357
+So the patterns can bind variables: condense takes a value from either
+
+195
+00:10:35.287 --> 00:10:36.317
+side of a sum.
+
+196
+00:10:36.647 --> 00:10:39.197
+The variables can even have different types,
+
+197
+00:10:39.127 --> 00:10:40.957
+if the result works for both.
+
+198
+00:10:41.047 --> 00:10:44.877
+But the result can only use names bound in every pattern.
+
+199
+00:10:44.967 --> 00:10:49.037
+In getTheAlpha, x is bound only on the left,
+
+200
+00:10:48.967 --> 00:10:53.277
+so the right-hand copy fails: unknown identifier x.
+
+201
+00:10:53.767 --> 00:10:55.837
+That copying can surprise you.
+
+202
+00:10:56.247 --> 00:11:00.877
+There's a global definition, str, the words some string.
+
+203
+00:11:01.287 --> 00:11:04.797
+getTheString binds str only on the left.
+
+204
+00:11:04.887 --> 00:11:07.837
+On the right, the copy refers to the global one.
+
+205
+00:11:08.167 --> 00:11:12.237
+So what does getTheString give, called with the right-hand case,
+
+206
+00:11:12.327 --> 00:11:13.997
+twenty and the word twenty?
+
+207
+00:11:17.878 --> 00:11:18.988
+Some string.
+
+208
+00:11:19.318 --> 00:11:22.748
+On the left, str is bound by the pattern,
+
+209
+00:11:22.678 --> 00:11:25.468
+and the left-hand case would give twenty.
+
+210
+00:11:25.358 --> 00:11:28.748
+On the right, there's no str in the pattern,
+
+211
+00:11:28.678 --> 00:11:31.708
+so the copied result means the global str.
+
+212
+00:11:32.198 --> 00:11:36.428
+Or-patterns are clearest when every pattern binds the same names,
+
+213
+00:11:36.318 --> 00:11:37.788
+of the same types.
+
+214
+00:11:39.700 --> 00:11:43.770
+Lean is pure, so it has no built-in mutable variables,
+
+215
+00:11:43.700 --> 00:11:45.490
+logging or exceptions.
+
+216
+00:11:45.620 --> 00:11:49.450
+But almost any effect can be encoded with functions and data,
+
+217
+00:11:49.380 --> 00:11:51.210
+and then it shows in the type.
+
+218
+00:11:51.620 --> 00:11:54.650
+Functional programming doesn't mean you can't have effects.
+
+219
+00:11:54.900 --> 00:11:58.170
+It means you have to be honest about which ones you use.
+
+220
+00:11:58.340 --> 00:12:01.610
+The Monad class captures the two things that matter:
+
+221
+00:12:01.540 --> 00:12:05.290
+pure, a program with no effects, and bind,
+
+222
+00:12:05.220 --> 00:12:07.610
+which says in what order effects happen.
+
+223
+00:12:08.180 --> 00:12:10.730
+Do lets you write that order as statements,
+
+224
+00:12:10.660 --> 00:12:11.690
+in any monad.
+
+225
+00:12:12.020 --> 00:12:14.890
+And IO is one monad among many,
+
+226
+00:12:14.820 --> 00:12:16.810
+with the world as its state.
+
+227
+00:12:17.300 --> 00:12:19.850
+So the next time you write a do block,
+
+228
+00:12:19.740 --> 00:12:23.530
+you'll know what's behind it: a bind for every arrow,
+
+229
+00:12:23.460 --> 00:12:27.930
+a function for every name, and a monad deciding what happens between
+
+230
+00:12:27.860 --> 00:12:28.890
+the steps.
+

@@ -260,7 +260,8 @@ CATEGORIES: list[Category] = [
             Chapter("ch4", "Chapter 4", "Monads",
                     [V("say-it-once-video", "Say It Once", "Nested Option matches and the andThen helper, defining the ~~> infix operator with associativity and precedence, Except for errors that say why, ok and fail, logging with WithLog and save, numbering a tree with State, get and set, the shared shape called a monad (rendered video, part 1 of 4)", "say-it-once/part1"),
                      V("pure-and-bind-video", "Pure and Bind", "The Monad class with pure and bind, the >>= operator, one function for every monad, mapM, State and WithLog instances, the identity monad Id, the three monad laws, an arithmetic evaluator for Option and Except (rendered video, part 2 of 4)", "say-it-once/part2"),
-                     V("bring-your-own-effects-video", "Bring Your Own Effects", "Why encode effects as monads, opening up the evaluator's operators, Empty and the identity monad, the Many monad for search, subset sums, the reader monad built by following the types, environments of named operators (rendered video, part 3 of 4)", "say-it-once/part3")]),
+                     V("bring-your-own-effects-video", "Bring Your Own Effects", "Why encode effects as monads, opening up the evaluator's operators, Empty and the identity monad, the Many monad for search, subset sums, the reader monad built by following the types, environments of named operators (rendered video, part 3 of 4)", "say-it-once/part3"),
+                     V("behind-the-do-video", "Behind the Do", "The four rules that turn do into bind, unit lines, do in any monad, nested actions, tree numbering with State, what IO really is as EIO and EST over the real world, shared colons, leading dots, or-patterns (rendered video, part 4 of 4)", "say-it-once/part4")]),
         ],
     ),
     Category(
