@@ -1,0 +1,990 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.910
+Three as a Pos, plus five as a Nat,
+
+2
+00:00:02.920 --> 00:00:03.630
+is eight.
+
+3
+00:00:03.560 --> 00:00:08.030
+Turn it round, three as a Nat plus five as a Pos:
+
+4
+00:00:08.000 --> 00:00:08.750
+eight again.
+
+5
+00:00:09.240 --> 00:00:12.510
+Two different types on the two sides of one plus sign.
+
+6
+00:00:12.840 --> 00:00:16.270
+An Add instance can't do that, and the one Lean picks here
+
+7
+00:00:16.200 --> 00:00:18.110
+was chosen without being named.
+
+8
+00:00:18.600 --> 00:00:21.310
+This is about how Lean searches for instances,
+
+9
+00:00:21.400 --> 00:00:23.390
+and how you steer that search.
+
+10
+00:00:23.900 --> 00:00:29.090
+This is Found by Search: steering how Lean picks an instance.
+
+11
+00:00:31.000 --> 00:00:34.550
+Adding a Nat to a Pos always gives a Pos.
+
+12
+00:00:34.680 --> 00:00:36.750
+So does adding a Pos to a Nat.
+
+13
+00:00:36.840 --> 00:00:41.150
+Here are both: addNatPos and addPosNat.
+
+14
+00:00:41.480 --> 00:00:45.310
+Each counts down the Nat, wrapping the Pos in one more successor
+
+15
+00:00:45.240 --> 00:00:46.110
+each time.
+
+16
+00:00:46.440 --> 00:00:48.430
+But the Add class can't use them.
+
+17
+00:00:48.680 --> 00:00:52.430
+Its one method takes two arguments of the same type and returns
+
+18
+00:00:52.360 --> 00:00:53.310
+that type.
+
+19
+00:00:53.800 --> 00:00:56.590
+HAdd, the class behind the plus sign,
+
+20
+00:00:56.600 --> 00:01:00.510
+takes three types: the left argument's, the right argument's,
+
+21
+00:01:00.400 --> 00:01:01.550
+and the result's.
+
+22
+00:01:01.640 --> 00:01:03.430
+So write two instances.
+
+23
+00:01:03.560 --> 00:01:07.190
+HAdd Nat Pos Pos uses addNatPos.
+
+24
+00:01:07.320 --> 00:01:10.350
+HAdd Pos Nat Pos uses addPosNat.
+
+25
+00:01:10.600 --> 00:01:12.910
+And both mixed sums give eight.
+
+26
+00:01:14.800 --> 00:01:16.870
+Write your own copy of that class,
+
+27
+00:01:16.880 --> 00:01:19.830
+called HPlus, with the same two instances.
+
+28
+00:01:20.080 --> 00:01:21.350
+It ought to work the same.
+
+29
+00:01:21.840 --> 00:01:22.710
+It doesn't.
+
+30
+00:01:23.200 --> 00:01:26.870
+Lean says: typeclass instance problem is stuck,
+
+31
+00:01:26.840 --> 00:01:28.950
+HPlus Pos Nat, question mark.
+
+32
+00:01:29.280 --> 00:01:31.750
+It won't search, because the third type,
+
+33
+00:01:31.640 --> 00:01:33.550
+the result, is unknown.
+
+34
+00:01:33.680 --> 00:01:36.550
+Every type of the class has to be known before the search
+
+35
+00:01:36.480 --> 00:01:37.430
+begins.
+
+36
+00:01:37.933 --> 00:01:39.283
+Why is it stuck?
+
+37
+00:01:39.773 --> 00:01:44.363
+After #eval, Lean works out the type of the expression by itself.
+
+38
+00:01:44.493 --> 00:01:45.763
+Here it can't.
+
+39
+00:01:46.173 --> 00:01:50.243
+The instance HPlus Pos Nat Pos would say the answer is a
+
+40
+00:01:50.173 --> 00:01:51.003
+Pos.
+
+41
+00:01:51.133 --> 00:01:53.763
+But only the search could find that instance,
+
+42
+00:01:53.653 --> 00:01:56.883
+and the search won't start until the answer's type is known.
+
+43
+00:01:57.213 --> 00:02:00.363
+Nothing else in the program says it should be a Pos.
+
+44
+00:02:00.653 --> 00:02:03.123
+One way out is to say it yourself:
+
+45
+00:02:03.053 --> 00:02:05.843
+a type annotation on the whole expression.
+
+46
+00:02:05.853 --> 00:02:07.283
+That gives eight.
+
+47
+00:02:07.213 --> 00:02:10.163
+But it's a nuisance for everyone who uses Pos.
+
+48
+00:02:10.667 --> 00:02:14.257
+The better way is to mark the result as an output parameter.
+
+49
+00:02:14.747 --> 00:02:17.457
+Most parameters of a class are inputs:
+
+50
+00:02:17.387 --> 00:02:19.497
+they're used to choose an instance.
+
+51
+00:02:19.627 --> 00:02:22.977
+For OfNat, both the type and the number choose.
+
+52
+00:02:23.227 --> 00:02:27.057
+But sometimes the search should start before every type is known,
+
+53
+00:02:26.947 --> 00:02:29.537
+and let the instance it finds fill in the rest.
+
+54
+00:02:29.867 --> 00:02:33.857
+Write outParam before the third type, and the call gives eight with
+
+55
+00:02:33.787 --> 00:02:34.817
+no annotation.
+
+56
+00:02:35.227 --> 00:02:36.817
+Think of it as a function.
+
+57
+00:02:36.907 --> 00:02:40.737
+Each instance tells Lean how to get the outputs from the inputs.
+
+58
+00:02:40.827 --> 00:02:44.017
+So the search can decide types elsewhere in the program,
+
+59
+00:02:43.947 --> 00:02:47.697
+and build a program of that type from the instances it finds.
+
+60
+00:02:49.600 --> 00:02:53.750
+So inputs and outputs decide when the search starts:
+
+61
+00:02:53.680 --> 00:02:55.750
+not until all the inputs are known.
+
+62
+00:02:56.240 --> 00:03:00.070
+Sometimes even that's too strict, and the search should run with some
+
+63
+00:03:00.160 --> 00:03:01.670
+inputs still unknown.
+
+64
+00:03:01.840 --> 00:03:03.990
+That's what a default instance is for.
+
+65
+00:03:04.320 --> 00:03:07.590
+It's a bit like a default value for an optional argument in
+
+66
+00:03:07.600 --> 00:03:11.110
+Python or Kotlin, except it picks a type.
+
+67
+00:03:11.280 --> 00:03:13.590
+When a default instance can be used,
+
+68
+00:03:13.520 --> 00:03:14.510
+it will be.
+
+69
+00:03:14.640 --> 00:03:19.070
+That can let a program type-check instead of failing on unknown types.
+
+70
+00:03:19.200 --> 00:03:21.670
+But it makes the choice harder to predict.
+
+71
+00:03:21.760 --> 00:03:25.510
+If an unwanted default is picked, an expression gets a type you
+
+72
+00:03:25.440 --> 00:03:29.590
+didn't expect, and the error turns up somewhere else entirely.
+
+73
+00:03:29.520 --> 00:03:32.550
+So use default instances sparingly.
+
+74
+00:03:33.067 --> 00:03:34.857
+Here's where one helps.
+
+75
+00:03:34.987 --> 00:03:38.337
+Ordinary addition is a special case of HPlus,
+
+76
+00:03:38.267 --> 00:03:40.177
+where all three types are the same.
+
+77
+00:03:40.667 --> 00:03:44.097
+So any type with Add gets an HPlus instance,
+
+78
+00:03:44.107 --> 00:03:45.617
+α α α.
+
+79
+00:03:45.787 --> 00:03:48.657
+HPlus of three and five, both Nats,
+
+80
+00:03:48.667 --> 00:03:49.457
+gives eight.
+
+81
+00:03:49.867 --> 00:03:53.017
+#check it with both arguments, and the type is Nat.
+
+82
+00:03:53.147 --> 00:03:55.217
+But give it only the first argument,
+
+83
+00:03:55.147 --> 00:03:59.057
+five, as a Nat, and the type has two question marks:
+
+84
+00:03:58.987 --> 00:04:01.737
+one for the other argument, one for the result.
+
+85
+00:04:01.867 --> 00:04:05.777
+The instance is used only when both arguments' types are known.
+
+86
+00:04:06.267 --> 00:04:10.417
+Almost always, when someone gives one argument to an addition,
+
+87
+00:04:10.307 --> 00:04:12.097
+the other one has the same type.
+
+88
+00:04:12.427 --> 00:04:17.377
+So make this instance a default, with the attribute default_instance in front
+
+89
+00:04:17.307 --> 00:04:18.017
+of it.
+
+90
+00:04:18.187 --> 00:04:21.817
+Now the same #check gives Nat → Nat.
+
+91
+00:04:22.107 --> 00:04:25.297
+Lean filled in the unknown types with the default,
+
+92
+00:04:25.347 --> 00:04:26.977
+α α α.
+
+93
+00:04:27.467 --> 00:04:31.297
+Every operator that comes in a mixed version and a same-type version
+
+94
+00:04:31.467 --> 00:04:33.777
+has a default instance like this.
+
+95
+00:04:34.027 --> 00:04:37.377
+Now ask Lean for the type of a function that takes x
+
+96
+00:04:37.387 --> 00:04:39.857
+and returns x plus five.
+
+97
+00:04:40.027 --> 00:04:41.937
+Nothing says what x is.
+
+98
+00:04:42.267 --> 00:04:43.937
+What type does Lean give it?
+
+99
+00:04:47.816 --> 00:04:49.406
+Nat → Nat.
+
+100
+00:04:49.896 --> 00:04:54.766
+The default same-type instance makes x the same type as five.
+
+101
+00:04:54.696 --> 00:04:57.166
+And five by itself is a Nat,
+
+102
+00:04:57.096 --> 00:05:00.926
+because the OfNat instance for Nat is a default instance too.
+
+103
+00:05:01.496 --> 00:05:04.286
+Write five as an Int, and it's an Int.
+
+104
+00:05:04.800 --> 00:05:09.430
+In Lean, unlike C++, an operator is shorthand for a
+
+105
+00:05:09.360 --> 00:05:10.470
+named function.
+
+106
+00:05:10.800 --> 00:05:13.430
+So you overload the name, not the symbol.
+
+107
+00:05:13.920 --> 00:05:19.750
+Plus, minus, times, divide, remainder and power each have a mixed class:
+
+108
+00:05:19.680 --> 00:05:25.270
+HAdd, HSub, HMul, HDiv, HMod and HPow.
+
+109
+00:05:25.440 --> 00:05:28.390
+Drop the first letter for the same-type version:
+
+110
+00:05:28.320 --> 00:05:31.670
+HAdd.hAdd becomes Add.add.
+
+111
+00:05:32.160 --> 00:05:34.630
+Minus in front of one value is Neg.
+
+112
+00:05:35.040 --> 00:05:37.590
+The bitwise operators work the same way,
+
+113
+00:05:37.520 --> 00:05:41.510
+for fixed-width types like UInt8: and, or,
+
+114
+00:05:41.680 --> 00:05:44.470
+exclusive or, complement, and the two shifts.
+
+115
+00:05:44.800 --> 00:05:48.470
+The names And and Or were already taken by logic,
+
+116
+00:05:48.400 --> 00:05:52.150
+so their same-type classes are AndOp and OrOp.
+
+117
+00:05:52.320 --> 00:05:55.350
+Twelve and ten, bitwise, is eight.
+
+118
+00:05:57.267 --> 00:06:00.537
+Back to the non-empty list of idahoSpiders,
+
+119
+00:06:00.507 --> 00:06:04.697
+its inBounds proposition, and get, which takes evidence.
+
+120
+00:06:04.867 --> 00:06:07.097
+To let square brackets work on it,
+
+121
+00:06:07.027 --> 00:06:09.537
+write an instance of GetElem.
+
+122
+00:06:09.827 --> 00:06:13.737
+GetElem has four parameters: the type of the collection,
+
+123
+00:06:13.667 --> 00:06:16.857
+the type of the index, the type of the entries,
+
+124
+00:06:16.747 --> 00:06:20.137
+and a function that says what counts as evidence that an index
+
+125
+00:06:20.067 --> 00:06:21.737
+is in bounds.
+
+126
+00:06:21.667 --> 00:06:25.097
+The entry type and the evidence function are outputs.
+
+127
+00:06:25.027 --> 00:06:28.857
+The one method takes a collection, an index and the evidence,
+
+128
+00:06:28.747 --> 00:06:30.377
+and returns an entry.
+
+129
+00:06:30.867 --> 00:06:34.857
+For non-empty lists, the collection is the non-empty list,
+
+130
+00:06:34.787 --> 00:06:38.177
+the index is a Nat, the entry is α,
+
+131
+00:06:38.147 --> 00:06:40.417
+and the evidence is inBounds.
+
+132
+00:06:40.547 --> 00:06:42.617
+The instance just hands over to get.
+
+133
+00:06:43.187 --> 00:06:46.537
+Now a non-empty list is as easy to use as a list.
+
+134
+00:06:47.027 --> 00:06:50.617
+idahoSpiders at zero is the banded garden spider.
+
+135
+00:06:50.867 --> 00:06:52.697
+At two, the wolf spider.
+
+136
+00:06:52.947 --> 00:06:57.337
+And at nine, it doesn't compile: Lean can't prove that nine is
+
+137
+00:06:57.267 --> 00:06:58.297
+in bounds.
+
+138
+00:06:58.800 --> 00:07:01.750
+The collection and the index are inputs,
+
+139
+00:07:01.680 --> 00:07:04.790
+so you can index an old collection with a new type.
+
+140
+00:07:04.960 --> 00:07:08.630
+Here's an instance that lets a Pos index into a list:
+
+141
+00:07:08.560 --> 00:07:11.830
+it turns the Pos into a Nat and looks that up.
+
+142
+00:07:12.000 --> 00:07:15.550
+Woodland critters is hedgehog, deer and snail.
+
+143
+00:07:15.680 --> 00:07:18.470
+What does woodlandCritters at one, as a Pos,
+
+144
+00:07:18.400 --> 00:07:19.110
+give?
+
+145
+00:07:22.989 --> 00:07:24.099
+Deer.
+
+146
+00:07:24.029 --> 00:07:26.979
+One as a Pos is one as a Nat,
+
+147
+00:07:26.909 --> 00:07:29.912
+and position one is the second entry.
+
+148
+00:07:29.896 --> 00:07:33.299
+Two gives snail, and three doesn't compile.
+
+149
+00:07:33.229 --> 00:07:36.779
+And nothing gives the hedgehog: a Pos can't be zero,
+
+150
+00:07:36.669 --> 00:07:39.139
+so it can never point at the first entry.
+
+151
+00:07:39.633 --> 00:07:42.183
+An index needn't be a number at all.
+
+152
+00:07:42.273 --> 00:07:44.903
+A Boolean can pick a field of a point:
+
+153
+00:07:44.833 --> 00:07:47.503
+false for x, true for y.
+
+154
+00:07:47.633 --> 00:07:50.023
+On a map, that's a grid reference:
+
+155
+00:07:50.033 --> 00:07:52.703
+false for the easting, true for the northing.
+
+156
+00:07:52.833 --> 00:07:57.543
+Both Booleans are always valid, so the evidence is the proposition True,
+
+157
+00:07:57.473 --> 00:07:59.143
+which is always proved.
+
+158
+00:07:59.233 --> 00:08:02.343
+A point with three and five gives three at false,
+
+159
+00:08:02.233 --> 00:08:03.703
+and five at true.
+
+160
+00:08:05.600 --> 00:08:10.070
+Lean has two kinds of equality, because it's a theorem prover too.
+
+161
+00:08:10.240 --> 00:08:15.350
+Boolean equality, written double equals, is the one from other languages:
+
+162
+00:08:15.240 --> 00:08:19.110
+a function that takes two values and returns a Boolean.
+
+163
+00:08:19.160 --> 00:08:22.070
+Lean is pure, and pointers can't be seen,
+
+164
+00:08:22.000 --> 00:08:25.430
+so there's no separate test for being the same object.
+
+165
+00:08:25.360 --> 00:08:28.790
+Octopus double-equals cuttlefish is false.
+
+166
+00:08:28.760 --> 00:08:33.430
+Octopodes double-equals octo appended with podes is true.
+
+167
+00:08:33.400 --> 00:08:36.950
+Double equals is a type class, BEq.
+
+168
+00:08:36.880 --> 00:08:39.670
+Some values can't be compared that way.
+
+169
+00:08:39.600 --> 00:08:45.110
+Two functions: failed to synthesize, BEq, Nat → Nat.
+
+170
+00:08:45.280 --> 00:08:49.590
+Propositional equality, a single equals sign, is a statement,
+
+171
+00:08:49.520 --> 00:08:50.870
+not a program.
+
+172
+00:08:50.760 --> 00:08:53.750
+It's a type, whose values are evidence.
+
+173
+00:08:54.267 --> 00:08:58.097
+Any two expressions of the same type can be stated equal.
+
+174
+00:08:58.267 --> 00:09:01.697
+One plus x, and the successor of x:
+
+175
+00:09:01.627 --> 00:09:05.337
+as functions, their equality is a perfectly good statement.
+
+176
+00:09:05.467 --> 00:09:10.417
+In mathematics, two functions are equal if equal inputs always give equal
+
+177
+00:09:10.347 --> 00:09:11.297
+outputs.
+
+178
+00:09:11.387 --> 00:09:12.897
+So this one is even true.
+
+179
+00:09:13.307 --> 00:09:15.697
+But it can't be checked by running something,
+
+180
+00:09:15.667 --> 00:09:18.257
+since there are infinitely many inputs.
+
+181
+00:09:18.187 --> 00:09:20.817
+Instead, it takes a one-line proof.
+
+182
+00:09:21.300 --> 00:09:24.530
+In programs, Booleans are usually easier.
+
+183
+00:09:24.660 --> 00:09:28.170
+But the line between Booleans and propositions blurs.
+
+184
+00:09:28.340 --> 00:09:32.570
+Some propositions are decidable: they can be checked like a Boolean,
+
+185
+00:09:32.500 --> 00:09:35.890
+by a decision procedure that returns evidence either way.
+
+186
+00:09:36.020 --> 00:09:39.610
+Equality and order on Nats, equality of strings,
+
+187
+00:09:39.540 --> 00:09:43.850
+and ands and ors of decidable propositions are all decidable.
+
+188
+00:09:44.180 --> 00:09:47.210
+And an if works with decidable propositions.
+
+189
+00:09:47.540 --> 00:09:50.330
+Two is less than four is a proposition,
+
+190
+00:09:50.300 --> 00:09:52.570
+yet if two is less than four,
+
+191
+00:09:52.540 --> 00:09:55.050
+then one, else two, gives one.
+
+192
+00:09:55.620 --> 00:09:57.850
+Not every proposition is decidable.
+
+193
+00:09:58.100 --> 00:10:01.610
+If it were, a computer could prove anything true just by running
+
+194
+00:10:01.500 --> 00:10:02.610
+a procedure.
+
+195
+00:10:02.740 --> 00:10:06.650
+A decidable proposition has an instance of the Decidable class,
+
+196
+00:10:06.580 --> 00:10:08.010
+which holds its procedure.
+
+197
+00:10:08.420 --> 00:10:10.810
+Use an undecidable one in an if,
+
+198
+00:10:10.780 --> 00:10:14.650
+like function equality, and Lean can't find that instance.
+
+199
+00:10:15.167 --> 00:10:20.277
+Less than, less or equal, greater than and greater or equal are
+
+200
+00:10:20.287 --> 00:10:23.477
+also classes: LT and LE.
+
+201
+00:10:23.887 --> 00:10:26.837
+Greater than just flips the arguments of less than.
+
+202
+00:10:27.167 --> 00:10:30.757
+For Pos, define both by converting to Nat:
+
+203
+00:10:30.687 --> 00:10:33.557
+x is less than y if their Nats are.
+
+204
+00:10:34.047 --> 00:10:38.117
+Now: if three, as a Pos, is less than five,
+
+205
+00:10:38.047 --> 00:10:40.437
+then less, else not less.
+
+206
+00:10:40.607 --> 00:10:42.037
+What does Lean say?
+
+207
+00:10:45.913 --> 00:10:51.583
+An error: failed to synthesize, Decidable, three less than five.
+
+208
+00:10:51.633 --> 00:10:55.823
+Searching for an instance, Lean doesn't look inside the definition of less
+
+209
+00:10:55.753 --> 00:10:59.983
+than for Pos, so it never sees the Nat comparison underneath.
+
+210
+00:11:00.467 --> 00:11:05.177
+To bridge the gap, use inferInstance, which finds an instance if one
+
+211
+00:11:05.107 --> 00:11:06.137
+exists.
+
+212
+00:11:06.307 --> 00:11:10.057
+The type annotation points it at the unfolded proposition:
+
+213
+00:11:10.027 --> 00:11:13.337
+Decidable, x.toNat less than y.toNat.
+
+214
+00:11:13.587 --> 00:11:16.377
+That's a comparison of Nats, which is decidable.
+
+215
+00:11:16.867 --> 00:11:19.977
+Now three is less than five gives less,
+
+216
+00:11:19.907 --> 00:11:22.617
+and five less or equal three gives more.
+
+217
+00:11:23.027 --> 00:11:26.057
+Lean also checks that you unfolded the right thing.
+
+218
+00:11:26.467 --> 00:11:29.577
+Pair less or equal with the less than comparison,
+
+219
+00:11:29.467 --> 00:11:31.177
+and it's a type mismatch.
+
+220
+00:11:31.667 --> 00:11:35.977
+Checking less than, and then equals, can mean two trips over a
+
+221
+00:11:35.907 --> 00:11:36.857
+large value.
+
+222
+00:11:37.267 --> 00:11:41.417
+Java and C# have compareTo methods that do all three at
+
+223
+00:11:41.347 --> 00:11:44.537
+once and return a negative number, zero,
+
+224
+00:11:44.467 --> 00:11:45.657
+or a positive number.
+
+225
+00:11:46.147 --> 00:11:48.297
+Lean doesn't give numbers that job.
+
+226
+00:11:48.547 --> 00:11:50.937
+It has a type with three values:
+
+227
+00:11:50.987 --> 00:11:53.297
+less, equal and greater.
+
+228
+00:11:53.427 --> 00:11:55.697
+The Ord class gives you compare.
+
+229
+00:11:55.827 --> 00:11:59.337
+For Pos, compare one with one is equal,
+
+230
+00:11:59.267 --> 00:12:03.817
+one with a successor is less, a successor with one is greater,
+
+231
+00:12:03.747 --> 00:12:06.297
+and two successors compare what's inside.
+
+232
+00:12:06.627 --> 00:12:09.177
+Compare three and five: less.
+
+233
+00:12:09.507 --> 00:12:11.337
+Seven and seven: equal.
+
+234
+00:12:11.667 --> 00:12:13.897
+Nine and two: greater.
+
+235
+00:12:15.800 --> 00:12:20.510
+So: a class's parameters are inputs, which choose the instance,
+
+236
+00:12:20.440 --> 00:12:24.030
+or outParams, which the instance decides.
+
+237
+00:12:23.960 --> 00:12:26.750
+The search starts only when the inputs are known,
+
+238
+00:12:26.760 --> 00:12:29.230
+unless a default instance steps in.
+
+239
+00:12:29.240 --> 00:12:33.150
+Every operator, from plus to square brackets to less than,
+
+240
+00:12:33.080 --> 00:12:35.470
+is a class you can give instances.
+
+241
+00:12:35.400 --> 00:12:39.310
+And for an if, a proposition needs a Decidable instance:
+
+242
+00:12:39.200 --> 00:12:40.510
+a way to check it.
+
+243
+00:12:41.000 --> 00:12:43.870
+Three as a Pos, plus five as a Nat,
+
+244
+00:12:43.800 --> 00:12:44.750
+is eight.
+
+245
+00:12:44.920 --> 00:12:47.070
+Now you know how Lean found that:
+
+246
+00:12:47.000 --> 00:12:49.630
+by the inputs, through the instance table,
+
+247
+00:12:49.520 --> 00:12:50.670
+to a Pos.
+

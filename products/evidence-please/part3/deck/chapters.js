@@ -1,0 +1,1 @@
+const CHAPTERS = [{"name":"Cold open","t":0},{"name":"Mixing types","t":29.4},{"name":"Inputs and outputs","t":73.2},{"name":"Defaults","t":168},{"name":"Overloading indexing","t":355.67},{"name":"Equality and ordering","t":484},{"name":"Close","t":734.2}];
