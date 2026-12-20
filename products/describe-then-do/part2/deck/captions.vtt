@@ -1,0 +1,862 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.550
+In Lean, an IO action is a value.
+
+2
+00:00:03.640 --> 00:00:05.870
+It's a description of something to do,
+
+3
+00:00:05.800 --> 00:00:08.470
+and nothing happens until it's executed.
+
+4
+00:00:08.600 --> 00:00:12.590
+That sounds like a technicality, but it changes what you can write.
+
+5
+00:00:12.680 --> 00:00:15.150
+You can hold an action without running it:
+
+6
+00:00:15.120 --> 00:00:17.550
+pass it to a function, keep it in a list,
+
+7
+00:00:17.480 --> 00:00:19.350
+run it twice, or never.
+
+8
+00:00:19.480 --> 00:00:23.230
+So ordinary functions can do the work that loops and other control
+
+9
+00:00:23.160 --> 00:00:25.310
+structures do in other languages.
+
+10
+00:00:25.800 --> 00:00:29.550
+This is Run It Later: actions you can hold,
+
+11
+00:00:29.440 --> 00:00:31.230
+and a program of your own.
+
+12
+00:00:33.133 --> 00:00:34.883
+A reminder of the basics.
+
+13
+00:00:34.813 --> 00:00:39.043
+Evaluating a Lean expression never has side effects.
+
+14
+00:00:39.533 --> 00:00:44.323
+An expression whose type is IO of something evaluates to an IO
+
+15
+00:00:44.253 --> 00:00:47.363
+action: a description of a program which,
+
+16
+00:00:47.253 --> 00:00:50.883
+when it's executed, may act on the world and then returns a
+
+17
+00:00:50.813 --> 00:00:51.643
+value.
+
+18
+00:00:51.773 --> 00:00:54.403
+A program's main is such an action,
+
+19
+00:00:54.333 --> 00:00:56.803
+and Lean's run-time system executes it.
+
+20
+00:00:57.293 --> 00:01:00.963
+Inside a do block, statements are executed in order.
+
+21
+00:01:01.373 --> 00:01:05.043
+A let with a left arrow executes an action and names its
+
+22
+00:01:05.133 --> 00:01:05.603
+result.
+
+23
+00:01:05.853 --> 00:01:09.443
+A let with := only names a value.
+
+24
+00:01:11.333 --> 00:01:15.643
+In that program, each action runs as soon as it's produced.
+
+25
+00:01:15.573 --> 00:01:19.083
+So why keep evaluation and execution apart at all,
+
+26
+00:01:19.093 --> 00:01:21.883
+instead of carrying out effects during evaluation,
+
+27
+00:01:21.813 --> 00:01:23.163
+as most languages do?
+
+28
+00:01:23.733 --> 00:01:25.003
+There are two reasons.
+
+29
+00:01:25.413 --> 00:01:29.803
+First, the separation makes a program say which functions can have side
+
+30
+00:01:29.733 --> 00:01:31.923
+effects: it's in their types.
+
+31
+00:01:32.053 --> 00:01:35.403
+Functions without effects are much easier to reason about,
+
+32
+00:01:35.293 --> 00:01:37.803
+in your head or with Lean's proofs,
+
+33
+00:01:37.733 --> 00:01:40.563
+so the separation helps you avoid bugs.
+
+34
+00:01:40.853 --> 00:01:45.243
+Second, an action needn't be executed when it comes into existence.
+
+35
+00:01:45.333 --> 00:01:48.283
+You can mention an action without carrying it out,
+
+36
+00:01:48.173 --> 00:01:51.723
+and that lets ordinary functions work as control structures.
+
+37
+00:01:52.233 --> 00:01:53.663
+Here's a first one.
+
+38
+00:01:53.833 --> 00:01:57.263
+The function twice takes an action as its argument,
+
+39
+00:01:57.193 --> 00:02:01.023
+and returns a new action that executes it two times:
+
+40
+00:02:00.993 --> 00:02:05.103
+its body is a do block with the same action written twice.
+
+41
+00:02:05.033 --> 00:02:08.143
+Give it IO.println of shy.
+
+42
+00:02:08.313 --> 00:02:12.863
+Evaluating that argument prints nothing: twice receives the action,
+
+43
+00:02:12.793 --> 00:02:13.743
+not the printing.
+
+44
+00:02:14.153 --> 00:02:18.143
+The result, twice of print shy, is itself an action,
+
+45
+00:02:18.033 --> 00:02:19.503
+of type IO Unit.
+
+46
+00:02:19.913 --> 00:02:22.623
+Run it with #eval, and it prints shy,
+
+47
+00:02:22.513 --> 00:02:24.063
+and then shy again.
+
+48
+00:02:24.567 --> 00:02:27.317
+You've just seen #eval run an action.
+
+49
+00:02:27.447 --> 00:02:31.717
+Normally #eval evaluates an expression and shows you its value.
+
+50
+00:02:31.847 --> 00:02:34.717
+An IO action can't be shown as text,
+
+51
+00:02:34.647 --> 00:02:37.677
+so for an action #eval does more:
+
+52
+00:02:37.647 --> 00:02:40.237
+it executes it, and the effects happen.
+
+53
+00:02:40.647 --> 00:02:43.597
+If the result is Unit, nothing more is shown.
+
+54
+00:02:43.687 --> 00:02:45.437
+If it's something that can be shown,
+
+55
+00:02:45.367 --> 00:02:48.637
+it is: this rollDie action prints rolling,
+
+56
+00:02:48.527 --> 00:02:51.677
+and returns four, and #eval shows the four.
+
+57
+00:02:52.087 --> 00:02:54.477
+That's quicker than building a whole program,
+
+58
+00:02:54.367 --> 00:02:55.517
+but it has limits.
+
+59
+00:02:55.767 --> 00:02:58.717
+Reading standard input just gives an empty line.
+
+60
+00:02:58.807 --> 00:03:02.557
+And the editor runs the action again whenever it rechecks the file,
+
+61
+00:03:02.487 --> 00:03:06.397
+at moments you don't choose, so an action that writes files might
+
+62
+00:03:06.287 --> 00:03:07.917
+do it when you don't expect.
+
+63
+00:03:08.433 --> 00:03:12.103
+The idea behind twice works for any number of times.
+
+64
+00:03:12.513 --> 00:03:15.623
+nTimes takes an action and a natural number.
+
+65
+00:03:15.953 --> 00:03:19.943
+For zero, the result is pure ().
+
+66
+00:03:20.273 --> 00:03:24.423
+The function pure makes an action that has no side effects and
+
+67
+00:03:24.353 --> 00:03:28.263
+simply returns its argument, here the one value of Unit.
+
+68
+00:03:28.513 --> 00:03:31.463
+It does nothing and returns nothing interesting,
+
+69
+00:03:31.393 --> 00:03:34.583
+which makes it utterly boring and very useful.
+
+70
+00:03:34.753 --> 00:03:38.903
+For one more than some number, a do block executes the action
+
+71
+00:03:38.833 --> 00:03:42.103
+once, then executes nTimes for the rest.
+
+72
+00:03:42.193 --> 00:03:46.743
+nTimes of print Hello, three, prints Hello three times.
+
+73
+00:03:48.633 --> 00:03:53.183
+Because actions are values, they can also be kept in data structures,
+
+74
+00:03:53.073 --> 00:03:54.783
+to be executed later.
+
+75
+00:03:54.953 --> 00:03:59.023
+Countdown takes a number and returns a list of IO actions,
+
+76
+00:03:58.953 --> 00:04:02.303
+none of them executed: one that prints each number,
+
+77
+00:04:02.273 --> 00:04:05.503
+counting down, and one that prints Blast off.
+
+78
+00:04:05.673 --> 00:04:08.783
+Applying it has no side effects, and prints nothing.
+
+79
+00:04:09.353 --> 00:04:12.303
+Countdown five is a list of six actions,
+
+80
+00:04:12.233 --> 00:04:15.103
+one for each number from five down to one,
+
+81
+00:04:15.073 --> 00:04:16.863
+plus Blast off for zero.
+
+82
+00:04:17.193 --> 00:04:18.863
+Its length is six.
+
+83
+00:04:18.953 --> 00:04:22.143
+And if you ask #eval to show you the list itself,
+
+84
+00:04:22.073 --> 00:04:25.663
+it can't: an action is a description of what to do,
+
+85
+00:04:25.553 --> 00:04:27.343
+and it has no text form.
+
+86
+00:04:27.833 --> 00:04:31.743
+runActions takes a list of actions and builds one action that runs
+
+87
+00:04:31.673 --> 00:04:33.183
+them all in order.
+
+88
+00:04:33.353 --> 00:04:35.983
+It has the same shape as nTimes:
+
+89
+00:04:35.953 --> 00:04:39.903
+where nTimes runs one action for each step down in a number,
+
+90
+00:04:39.833 --> 00:04:43.183
+runActions runs the action in each cell of the list.
+
+91
+00:04:43.353 --> 00:04:47.183
+And again, runActions doesn't run anything itself.
+
+92
+00:04:47.153 --> 00:04:49.983
+It builds a new action, which has to be placed where it
+
+93
+00:04:49.873 --> 00:04:52.543
+will be executed: as part of main.
+
+94
+00:04:52.713 --> 00:04:55.903
+Here main is runActions of from5.
+
+95
+00:04:56.393 --> 00:04:58.863
+Run the program, and it counts down:
+
+96
+00:04:58.793 --> 00:05:03.983
+five, four, three, two, one, Blast off!
+
+97
+00:05:04.500 --> 00:05:08.130
+What happens, exactly, when this program runs?
+
+98
+00:05:08.340 --> 00:05:11.450
+First, main is evaluated, all the way,
+
+99
+00:05:11.380 --> 00:05:12.970
+with no side effects.
+
+100
+00:05:13.140 --> 00:05:16.250
+Main becomes runActions of from5.
+
+101
+00:05:16.580 --> 00:05:22.010
+That becomes runActions of countdown five, and countdown five becomes the list
+
+102
+00:05:21.940 --> 00:05:23.650
+of six print actions.
+
+103
+00:05:23.780 --> 00:05:27.690
+Then runActions of that list becomes one do block:
+
+104
+00:05:27.620 --> 00:05:31.530
+print five, print four, and so on down to Blast off,
+
+105
+00:05:31.500 --> 00:05:33.690
+then pure ().
+
+106
+00:05:34.020 --> 00:05:36.450
+Only now does execution start.
+
+107
+00:05:36.580 --> 00:05:40.010
+The statements of the do block are executed one at a time,
+
+108
+00:05:39.940 --> 00:05:41.290
+and that's the countdown.
+
+109
+00:05:41.620 --> 00:05:44.570
+The last one, pure, has no effects:
+
+110
+00:05:44.500 --> 00:05:47.770
+it's there only because runActions needs a base case.
+
+111
+00:05:48.267 --> 00:05:50.817
+Here's a program to step through yourself.
+
+112
+00:05:50.907 --> 00:05:54.097
+Its main is a do block with three statements.
+
+113
+00:05:54.187 --> 00:06:00.977
+First: let englishGreeting, :=, IO.println of Hello.
+
+114
+00:06:01.467 --> 00:06:04.177
+Second: println of Bonjour.
+
+115
+00:06:04.587 --> 00:06:07.457
+Third: englishGreeting on its own.
+
+116
+00:06:07.627 --> 00:06:09.937
+What does it print, and in what order?
+
+117
+00:06:13.815 --> 00:06:16.045
+Bonjour, then Hello.
+
+118
+00:06:16.535 --> 00:06:20.765
+The first statement is only evaluated: it gives an action a name
+
+119
+00:06:20.695 --> 00:06:22.525
+without executing it.
+
+120
+00:06:22.455 --> 00:06:25.005
+The second prints Bonjour.
+
+121
+00:06:24.935 --> 00:06:27.565
+The third is a statement that's an expression,
+
+122
+00:06:27.495 --> 00:06:31.485
+so its action is executed, and Hello comes last.
+
+123
+00:06:33.400 --> 00:06:37.190
+lean --run is fine for a single file.
+
+124
+00:06:37.320 --> 00:06:40.750
+As a program gets more serious, you'll want to compile it ahead
+
+125
+00:06:40.680 --> 00:06:44.670
+of time into an executable, split it over several files,
+
+126
+00:06:44.600 --> 00:06:46.990
+and use code from other packages.
+
+127
+00:06:46.920 --> 00:06:50.190
+Lean's standard build tool for this is called Lake,
+
+128
+00:06:50.120 --> 00:06:52.030
+short for Lean Make.
+
+129
+00:06:51.920 --> 00:06:55.310
+A Lake project is usually configured with a TOML file,
+
+130
+00:06:55.240 --> 00:06:58.270
+which says what to build and what it depends on.
+
+131
+00:06:58.200 --> 00:07:02.430
+For unusual needs, the configuration can be written in Lean itself.
+
+132
+00:07:02.933 --> 00:07:07.803
+To start, run lake new greeting, somewhere with no file or folder
+
+133
+00:07:07.733 --> 00:07:08.923
+called greeting yet.
+
+134
+00:07:09.253 --> 00:07:12.363
+That makes a folder called greeting, with these files.
+
+135
+00:07:12.693 --> 00:07:15.803
+Main.lean is where the compiler looks for main.
+
+136
+00:07:16.133 --> 00:07:20.123
+Greeting.lean, and Basic.lean in a Greeting folder,
+
+137
+00:07:20.013 --> 00:07:22.283
+are the start of a library for the program.
+
+138
+00:07:22.613 --> 00:07:29.723
+lakefile.toml holds the configuration, and lean-toolchain names the exact Lean version the
+
+139
+00:07:29.653 --> 00:07:30.923
+project uses.
+
+140
+00:07:31.013 --> 00:07:33.803
+Lake also makes the folder a Git repository,
+
+141
+00:07:33.733 --> 00:07:37.203
+with a .gitignore file that leaves out the build products.
+
+142
+00:07:37.413 --> 00:07:41.163
+Usually most of a program's logic lives in its libraries,
+
+143
+00:07:41.093 --> 00:07:44.283
+and Main is a small wrapper that reads the command line and
+
+144
+00:07:44.213 --> 00:07:45.123
+calls them.
+
+145
+00:07:45.253 --> 00:07:49.323
+In a folder that already exists, use lake init instead.
+
+146
+00:07:49.833 --> 00:07:54.983
+Basic.lean has one definition: hello is the string world.
+
+147
+00:07:55.113 --> 00:08:01.823
+Greeting.lean imports Greeting.Basic, so anything defined in Basic is available to every
+
+148
+00:08:01.753 --> 00:08:03.423
+file that imports Greeting.
+
+149
+00:08:03.753 --> 00:08:07.463
+In an import, the dots stand for folders on disk.
+
+150
+00:08:07.593 --> 00:08:11.343
+And Main imports Greeting, so main can use hello.
+
+151
+00:08:11.673 --> 00:08:16.143
+It prints Hello, then hello's value, then an exclamation mark.
+
+152
+00:08:16.633 --> 00:08:19.703
+To build the package, run lake build.
+
+153
+00:08:19.833 --> 00:08:21.983
+A list of build steps goes by,
+
+154
+00:08:21.873 --> 00:08:26.383
+and the program ends up in .lake/build/bin.
+
+155
+00:08:26.313 --> 00:08:28.623
+Run it from there, and it prints Hello,
+
+156
+00:08:28.553 --> 00:08:29.183
+world!
+
+157
+00:08:29.513 --> 00:08:33.983
+Or use lake exe greeting, which builds the program if it needs
+
+158
+00:08:33.913 --> 00:08:35.583
+to, and then runs it.
+
+159
+00:08:36.100 --> 00:08:40.970
+The lakefile describes a package: a collection of Lean code to distribute,
+
+160
+00:08:40.940 --> 00:08:44.010
+like an npm package or a Rust crate.
+
+161
+00:08:43.940 --> 00:08:47.530
+This one has three parts: package settings at the top,
+
+162
+00:08:47.460 --> 00:08:50.810
+a library called Greeting, with a capital G,
+
+163
+00:08:50.740 --> 00:08:53.930
+and an executable called greeting, in lower case,
+
+164
+00:08:53.900 --> 00:08:55.930
+whose root file is Main.
+
+165
+00:08:55.860 --> 00:09:00.330
+That's the convention: packages and executables start with a small letter,
+
+166
+00:09:00.260 --> 00:09:02.010
+libraries with a capital.
+
+167
+00:09:02.180 --> 00:09:06.410
+A lakefile has exactly one package, but any number of libraries,
+
+168
+00:09:06.340 --> 00:09:11.130
+executables, and dependencies on other packages, local or from Git.
+
+169
+00:09:11.300 --> 00:09:14.170
+Libraries and executables are called targets.
+
+170
+00:09:14.580 --> 00:09:18.170
+Lake build builds the targets listed in defaultTargets.
+
+171
+00:09:18.420 --> 00:09:21.050
+Name another target to build that instead:
+
+172
+00:09:21.020 --> 00:09:24.810
+lake build Greeting builds the library, and no program.
+
+173
+00:09:26.700 --> 00:09:29.570
+A Lean library is a set of source files,
+
+174
+00:09:29.540 --> 00:09:32.450
+called modules, arranged in a hierarchy.
+
+175
+00:09:32.620 --> 00:09:35.490
+By default a library has one root file,
+
+176
+00:09:35.420 --> 00:09:37.010
+named like the library.
+
+177
+00:09:37.180 --> 00:09:40.450
+To add a module, put a new file in the Greeting folder.
+
+178
+00:09:40.860 --> 00:09:46.410
+Here, Smile.lean defines Expression.happy: a big smile.
+
+179
+00:09:46.540 --> 00:09:51.650
+Main imports Greeting and Greeting.Smile, opens the Expression namespace,
+
+180
+00:09:51.660 --> 00:09:55.410
+and prints: Hello, world, with a big smile!
+
+181
+00:09:55.900 --> 00:10:00.530
+Notice that happy isn't called Greeting.Smile.happy.
+
+182
+00:10:01.020 --> 00:10:04.210
+Module names and namespaces are separate things.
+
+183
+00:10:04.620 --> 00:10:07.730
+A module is a unit of code distribution:
+
+184
+00:10:07.660 --> 00:10:10.210
+import makes a file's contents available.
+
+185
+00:10:10.620 --> 00:10:13.810
+A namespace is a unit of organisation:
+
+186
+00:10:13.740 --> 00:10:17.170
+open lets you use the names in it without their prefix.
+
+187
+00:10:17.340 --> 00:10:20.890
+A module can put its names into any namespace it likes.
+
+188
+00:10:21.020 --> 00:10:26.050
+Write Greeting.Smile.happy in main, and the build fails:
+
+189
+00:10:25.980 --> 00:10:27.570
+unknown identifier.
+
+190
+00:10:28.067 --> 00:10:31.577
+You can also open only some of a namespace's names,
+
+191
+00:10:31.667 --> 00:10:33.577
+by naming them in parentheses.
+
+192
+00:10:34.067 --> 00:10:38.137
+Nat.toFloat turns a natural number into a Float.
+
+193
+00:10:38.307 --> 00:10:41.817
+After open Nat, with toFloat in parentheses,
+
+194
+00:10:41.907 --> 00:10:46.017
+you can write toFloat of three, and get three point zero.
+
+195
+00:10:46.227 --> 00:10:47.257
+Here's the question.
+
+196
+00:10:47.667 --> 00:10:51.257
+After that same line, does succ of three work?
+
+197
+00:10:55.130 --> 00:10:58.800
+It doesn't: unknown identifier, succ.
+
+198
+00:10:58.970 --> 00:11:02.520
+Only the names in the parentheses lose their prefix.
+
+199
+00:11:02.410 --> 00:11:06.080
+Nat.succ is still there, under its full name.
+
+200
+00:11:07.967 --> 00:11:10.597
+So an IO action is a value.
+
+201
+00:11:10.847 --> 00:11:12.597
+You can pass it to a function,
+
+202
+00:11:12.527 --> 00:11:16.117
+like twice and nTimes, keep it in a list,
+
+203
+00:11:16.087 --> 00:11:19.157
+like countdown, and combine many into one,
+
+204
+00:11:19.087 --> 00:11:20.437
+like runActions.
+
+205
+00:11:20.847 --> 00:11:24.837
+Nothing happens until an action reaches a place where it's executed:
+
+206
+00:11:24.767 --> 00:11:27.077
+in main, or under #eval.
+
+207
+00:11:27.327 --> 00:11:31.237
+The whole program is evaluated first, and executed after.
+
+208
+00:11:31.567 --> 00:11:35.557
+And when one file isn't enough, Lake builds a package:
+
+209
+00:11:35.687 --> 00:11:38.837
+libraries of modules that import each other by file,
+
+210
+00:11:38.887 --> 00:11:43.557
+names organised by namespace, and an executable whose main runs when you
+
+211
+00:11:43.487 --> 00:11:44.357
+start it.
+
+212
+00:11:44.867 --> 00:11:47.577
+A countdown list is only six descriptions.
+
+213
+00:11:47.827 --> 00:11:50.857
+Clip it on the board today, and it can be run tomorrow,
+
+214
+00:11:50.827 --> 00:11:52.097
+and the day after.
+
+215
+00:11:52.227 --> 00:11:55.257
+Put it where it's executed, and it counts down.
+

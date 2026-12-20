@@ -1,0 +1,623 @@
+{
+ "id": "S0203",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "7a7e922bcbc54150",
+ "duration": 43.2,
+ "cues": {
+  "seen": 0,
+  "value": 4.16,
+  "text": 7.28,
+  "exec": 13.08,
+  "unit": 16.08,
+  "shown": 19.12,
+  "prints": 23.04,
+  "four": 26.08,
+  "limits": 29.92,
+  "stdin": 31.2,
+  "empty": 32.56,
+  "again": 34.96,
+  "writes": 39.96
+ },
+ "gaps": [],
+ "text": "You've just seen hash-eval run an action. Normally hash-eval evaluates an expression and shows you its value. An I-O action can't be shown as text, so for an action hash-eval does more: it executes it, and the effects happen. If the result is Unit, nothing more is shown. If it's something that can be shown, it is: this roll-die action prints rolling, and returns four, and hash-eval shows the four. That's quicker than building a whole program, but it has limits. Reading standard input just gives an empty line. And the editor runs the action again whenever it rechecks the file, at moments you don't choose, so an action that writes files might do it when you don't expect.",
+ "script": "You've just seen hash-eval run an action. Normally hash-eval evaluates an expression and shows you its value. An I-O action can't be shown as text, so for an action hash-eval does more: it executes it, and the effects happen. If the result is Unit, nothing more is shown. If it's something that can be shown, it is: this roll-die action prints rolling, and returns four, and hash-eval shows the four. That's quicker than building a whole program, but it has limits. Reading standard input just gives an empty line. And the editor runs the action again whenever it rechecks the file, at moments you don't choose, so an action that writes files might do it when you don't expect.",
+ "words": [
+  {
+   "w": "You've",
+   "s": 0,
+   "e": 0.24
+  },
+  {
+   "w": "just",
+   "s": 0.36,
+   "e": 0.48
+  },
+  {
+   "w": "seen",
+   "s": 0.6,
+   "e": 0.72
+  },
+  {
+   "w": "hash-eval",
+   "s": 0.8,
+   "e": 1.44
+  },
+  {
+   "w": "run",
+   "s": 1.52,
+   "e": 1.6
+  },
+  {
+   "w": "an",
+   "s": 1.68,
+   "e": 1.76
+  },
+  {
+   "w": "action.",
+   "s": 1.84,
+   "e": 2.6
+  },
+  {
+   "w": "Normally",
+   "s": 2.88,
+   "e": 3.28
+  },
+  {
+   "w": "hash-eval",
+   "s": 3.52,
+   "e": 4.08
+  },
+  {
+   "w": "evaluates",
+   "s": 4.16,
+   "e": 4.8
+  },
+  {
+   "w": "an",
+   "s": 4.84,
+   "e": 4.88
+  },
+  {
+   "w": "expression",
+   "s": 5.2,
+   "e": 5.52
+  },
+  {
+   "w": "and",
+   "s": 5.64,
+   "e": 5.76
+  },
+  {
+   "w": "shows",
+   "s": 5.88,
+   "e": 6
+  },
+  {
+   "w": "you",
+   "s": 6.04,
+   "e": 6.08
+  },
+  {
+   "w": "its",
+   "s": 6.16,
+   "e": 6.24
+  },
+  {
+   "w": "value.",
+   "s": 6.32,
+   "e": 7
+  },
+  {
+   "w": "An",
+   "s": 7.28,
+   "e": 7.44
+  },
+  {
+   "w": "I-O",
+   "s": 7.52,
+   "e": 7.84
+  },
+  {
+   "w": "action",
+   "s": 7.92,
+   "e": 8.32
+  },
+  {
+   "w": "can't",
+   "s": 8.4,
+   "e": 8.64
+  },
+  {
+   "w": "be",
+   "s": 8.68,
+   "e": 8.72
+  },
+  {
+   "w": "shown",
+   "s": 8.8,
+   "e": 9.04
+  },
+  {
+   "w": "as",
+   "s": 9.12,
+   "e": 9.2
+  },
+  {
+   "w": "text,",
+   "s": 9.28,
+   "e": 10
+  },
+  {
+   "w": "so",
+   "s": 10.08,
+   "e": 10.32
+  },
+  {
+   "w": "for",
+   "s": 10.4,
+   "e": 10.48
+  },
+  {
+   "w": "an",
+   "s": 10.56,
+   "e": 10.64
+  },
+  {
+   "w": "action",
+   "s": 10.72,
+   "e": 11.12
+  },
+  {
+   "w": "hash-eval",
+   "s": 11.36,
+   "e": 11.92
+  },
+  {
+   "w": "does",
+   "s": 12.04,
+   "e": 12.16
+  },
+  {
+   "w": "more:",
+   "s": 12.24,
+   "e": 12.96
+  },
+  {
+   "w": "it",
+   "s": 13.08,
+   "e": 13.2
+  },
+  {
+   "w": "executes",
+   "s": 13.28,
+   "e": 13.84
+  },
+  {
+   "w": "it,",
+   "s": 13.92,
+   "e": 14.24
+  },
+  {
+   "w": "and",
+   "s": 14.28,
+   "e": 14.32
+  },
+  {
+   "w": "the",
+   "s": 14.4,
+   "e": 14.44
+  },
+  {
+   "w": "effects",
+   "s": 14.48,
+   "e": 14.96
+  },
+  {
+   "w": "happen.",
+   "s": 15.12,
+   "e": 15.52
+  },
+  {
+   "w": "If",
+   "s": 16.08,
+   "e": 16.16
+  },
+  {
+   "w": "the",
+   "s": 16.24,
+   "e": 16.28
+  },
+  {
+   "w": "result",
+   "s": 16.32,
+   "e": 16.64
+  },
+  {
+   "w": "is",
+   "s": 16.72,
+   "e": 16.8
+  },
+  {
+   "w": "Unit,",
+   "s": 16.96,
+   "e": 17.52
+  },
+  {
+   "w": "nothing",
+   "s": 17.6,
+   "e": 17.84
+  },
+  {
+   "w": "more",
+   "s": 17.92,
+   "e": 18.08
+  },
+  {
+   "w": "is",
+   "s": 18.16,
+   "e": 18.24
+  },
+  {
+   "w": "shown.",
+   "s": 18.44,
+   "e": 18.88
+  },
+  {
+   "w": "If",
+   "s": 19.12,
+   "e": 19.2
+  },
+  {
+   "w": "it's",
+   "s": 19.24,
+   "e": 19.36
+  },
+  {
+   "w": "something",
+   "s": 19.52,
+   "e": 19.68
+  },
+  {
+   "w": "that",
+   "s": 19.76,
+   "e": 19.84
+  },
+  {
+   "w": "can",
+   "s": 19.92,
+   "e": 20.08
+  },
+  {
+   "w": "be",
+   "s": 20.16,
+   "e": 20.2
+  },
+  {
+   "w": "shown,",
+   "s": 20.24,
+   "e": 20.72
+  },
+  {
+   "w": "it",
+   "s": 20.8,
+   "e": 20.88
+  },
+  {
+   "w": "is:",
+   "s": 21.04,
+   "e": 21.68
+  },
+  {
+   "w": "this",
+   "s": 21.8,
+   "e": 21.92
+  },
+  {
+   "w": "roll-die",
+   "s": 22,
+   "e": 22.56
+  },
+  {
+   "w": "action",
+   "s": 22.76,
+   "e": 22.96
+  },
+  {
+   "w": "prints",
+   "s": 23.04,
+   "e": 23.36
+  },
+  {
+   "w": "rolling,",
+   "s": 23.44,
+   "e": 23.92
+  },
+  {
+   "w": "and",
+   "s": 23.96,
+   "e": 24
+  },
+  {
+   "w": "returns",
+   "s": 24.08,
+   "e": 24.48
+  },
+  {
+   "w": "four,",
+   "s": 24.64,
+   "e": 25.2
+  },
+  {
+   "w": "and",
+   "s": 25.28,
+   "e": 25.36
+  },
+  {
+   "w": "hash-eval",
+   "s": 25.44,
+   "e": 26
+  },
+  {
+   "w": "shows",
+   "s": 26.08,
+   "e": 26.4
+  },
+  {
+   "w": "the",
+   "s": 26.44,
+   "e": 26.48
+  },
+  {
+   "w": "four.",
+   "s": 26.56,
+   "e": 26.96
+  },
+  {
+   "w": "That's",
+   "s": 27.52,
+   "e": 27.76
+  },
+  {
+   "w": "quicker",
+   "s": 27.8,
+   "e": 28
+  },
+  {
+   "w": "than",
+   "s": 28.08,
+   "e": 28.16
+  },
+  {
+   "w": "building",
+   "s": 28.24,
+   "e": 28.48
+  },
+  {
+   "w": "a",
+   "s": 28.56,
+   "e": 28.6
+  },
+  {
+   "w": "whole",
+   "s": 28.64,
+   "e": 28.8
+  },
+  {
+   "w": "program,",
+   "s": 28.96,
+   "e": 29.76
+  },
+  {
+   "w": "but",
+   "s": 29.8,
+   "e": 29.84
+  },
+  {
+   "w": "it",
+   "s": 29.92,
+   "e": 30
+  },
+  {
+   "w": "has",
+   "s": 30.12,
+   "e": 30.24
+  },
+  {
+   "w": "limits.",
+   "s": 30.32,
+   "e": 30.8
+  },
+  {
+   "w": "Reading",
+   "s": 31.2,
+   "e": 31.52
+  },
+  {
+   "w": "standard",
+   "s": 31.6,
+   "e": 32
+  },
+  {
+   "w": "input",
+   "s": 32.24,
+   "e": 32.48
+  },
+  {
+   "w": "just",
+   "s": 32.56,
+   "e": 32.72
+  },
+  {
+   "w": "gives",
+   "s": 32.76,
+   "e": 32.88
+  },
+  {
+   "w": "an",
+   "s": 32.96,
+   "e": 33.04
+  },
+  {
+   "w": "empty",
+   "s": 33.16,
+   "e": 33.28
+  },
+  {
+   "w": "line.",
+   "s": 33.36,
+   "e": 34
+  },
+  {
+   "w": "And",
+   "s": 34.24,
+   "e": 34.32
+  },
+  {
+   "w": "the",
+   "s": 34.36,
+   "e": 34.4
+  },
+  {
+   "w": "editor",
+   "s": 34.48,
+   "e": 34.88
+  },
+  {
+   "w": "runs",
+   "s": 34.96,
+   "e": 35.2
+  },
+  {
+   "w": "the",
+   "s": 35.24,
+   "e": 35.28
+  },
+  {
+   "w": "action",
+   "s": 35.36,
+   "e": 35.6
+  },
+  {
+   "w": "again",
+   "s": 35.68,
+   "e": 36.08
+  },
+  {
+   "w": "whenever",
+   "s": 36.16,
+   "e": 36.48
+  },
+  {
+   "w": "it",
+   "s": 36.56,
+   "e": 36.64
+  },
+  {
+   "w": "rechecks",
+   "s": 36.76,
+   "e": 37.12
+  },
+  {
+   "w": "the",
+   "s": 37.16,
+   "e": 37.2
+  },
+  {
+   "w": "file,",
+   "s": 37.28,
+   "e": 37.84
+  },
+  {
+   "w": "at",
+   "s": 37.92,
+   "e": 38
+  },
+  {
+   "w": "moments",
+   "s": 38.08,
+   "e": 38.48
+  },
+  {
+   "w": "you",
+   "s": 38.52,
+   "e": 38.56
+  },
+  {
+   "w": "don't",
+   "s": 38.64,
+   "e": 38.88
+  },
+  {
+   "w": "choose,",
+   "s": 38.96,
+   "e": 39.76
+  },
+  {
+   "w": "so",
+   "s": 39.84,
+   "e": 39.92
+  },
+  {
+   "w": "an",
+   "s": 39.96,
+   "e": 40
+  },
+  {
+   "w": "action",
+   "s": 40.08,
+   "e": 40.32
+  },
+  {
+   "w": "that",
+   "s": 40.4,
+   "e": 40.48
+  },
+  {
+   "w": "writes",
+   "s": 40.56,
+   "e": 40.88
+  },
+  {
+   "w": "files",
+   "s": 41.12,
+   "e": 41.36
+  },
+  {
+   "w": "might",
+   "s": 41.44,
+   "e": 41.68
+  },
+  {
+   "w": "do",
+   "s": 41.72,
+   "e": 41.76
+  },
+  {
+   "w": "it",
+   "s": 41.84,
+   "e": 41.92
+  },
+  {
+   "w": "when",
+   "s": 42,
+   "e": 42.08
+  },
+  {
+   "w": "you",
+   "s": 42.12,
+   "e": 42.16
+  },
+  {
+   "w": "don't",
+   "s": 42.24,
+   "e": 42.4
+  },
+  {
+   "w": "expect.",
+   "s": 42.68,
+   "e": 43.2
+  }
+ ]
+}

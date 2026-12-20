@@ -1,0 +1,479 @@
+{
+ "id": "S0302",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "4c969af51f212701",
+ "duration": 36,
+ "cues": {
+  "code": 0,
+  "shape": 5.84,
+  "num": 9.92,
+  "cell": 13.56,
+  "doesnt": 17.12,
+  "builds": 19.32,
+  "main": 23.36,
+  "run": 28.56,
+  "c5": 30.96
+ },
+ "gaps": [],
+ "text": "Run-Actions takes a list of actions and builds one action that runs them all in order. It has the same shape as en-times: where en-times runs one action for each step down in a number, run-Actions runs the action in each cell of the list. And again, run-Actions doesn't run anything itself. It builds a new action, which has to be placed where it will be executed: as part of main. Here main is run-Actions of from-five. Run the program, and it counts down: five, four, three, two, one, Blast off!",
+ "script": "Run-Actions takes a list of actions and builds one action that runs them all in order. It has the same shape as en-times: where en-times runs one action for each step down in a number, run-Actions runs the action in each cell of the list. And again, run-Actions doesn't run anything itself. It builds a new action, which has to be placed where it will be executed: as part of main. Here main is run-Actions of from-five. Run the program, and it counts down: five, four, three, two, one, Blast off!",
+ "words": [
+  {
+   "w": "Run-Actions",
+   "s": 0,
+   "e": 0.72
+  },
+  {
+   "w": "takes",
+   "s": 0.8,
+   "e": 1.04
+  },
+  {
+   "w": "a",
+   "s": 1.08,
+   "e": 1.12
+  },
+  {
+   "w": "list",
+   "s": 1.24,
+   "e": 1.36
+  },
+  {
+   "w": "of",
+   "s": 1.4,
+   "e": 1.44
+  },
+  {
+   "w": "actions",
+   "s": 1.52,
+   "e": 2
+  },
+  {
+   "w": "and",
+   "s": 2.16,
+   "e": 2.32
+  },
+  {
+   "w": "builds",
+   "s": 2.44,
+   "e": 2.72
+  },
+  {
+   "w": "one",
+   "s": 2.8,
+   "e": 2.88
+  },
+  {
+   "w": "action",
+   "s": 2.96,
+   "e": 3.36
+  },
+  {
+   "w": "that",
+   "s": 3.44,
+   "e": 3.52
+  },
+  {
+   "w": "runs",
+   "s": 3.6,
+   "e": 3.76
+  },
+  {
+   "w": "them",
+   "s": 3.84,
+   "e": 4.08
+  },
+  {
+   "w": "all",
+   "s": 4.16,
+   "e": 4.32
+  },
+  {
+   "w": "in",
+   "s": 4.4,
+   "e": 4.48
+  },
+  {
+   "w": "order.",
+   "s": 4.56,
+   "e": 5.2
+  },
+  {
+   "w": "It",
+   "s": 5.52,
+   "e": 5.6
+  },
+  {
+   "w": "has",
+   "s": 5.68,
+   "e": 5.76
+  },
+  {
+   "w": "the",
+   "s": 5.84,
+   "e": 5.92
+  },
+  {
+   "w": "same",
+   "s": 6,
+   "e": 6.24
+  },
+  {
+   "w": "shape",
+   "s": 6.32,
+   "e": 6.56
+  },
+  {
+   "w": "as",
+   "s": 6.6,
+   "e": 6.64
+  },
+  {
+   "w": "en-times:",
+   "s": 6.8,
+   "e": 8
+  },
+  {
+   "w": "where",
+   "s": 8.12,
+   "e": 8.24
+  },
+  {
+   "w": "en-times",
+   "s": 8.32,
+   "e": 8.88
+  },
+  {
+   "w": "runs",
+   "s": 8.96,
+   "e": 9.2
+  },
+  {
+   "w": "one",
+   "s": 9.36,
+   "e": 9.44
+  },
+  {
+   "w": "action",
+   "s": 9.52,
+   "e": 9.84
+  },
+  {
+   "w": "for",
+   "s": 9.92,
+   "e": 10
+  },
+  {
+   "w": "each",
+   "s": 10.08,
+   "e": 10.24
+  },
+  {
+   "w": "step",
+   "s": 10.32,
+   "e": 10.56
+  },
+  {
+   "w": "down",
+   "s": 10.64,
+   "e": 10.88
+  },
+  {
+   "w": "in",
+   "s": 10.92,
+   "e": 10.96
+  },
+  {
+   "w": "a",
+   "s": 11.04,
+   "e": 11.08
+  },
+  {
+   "w": "number,",
+   "s": 11.12,
+   "e": 11.92
+  },
+  {
+   "w": "run-Actions",
+   "s": 12,
+   "e": 12.64
+  },
+  {
+   "w": "runs",
+   "s": 12.72,
+   "e": 12.96
+  },
+  {
+   "w": "the",
+   "s": 13,
+   "e": 13.04
+  },
+  {
+   "w": "action",
+   "s": 13.12,
+   "e": 13.44
+  },
+  {
+   "w": "in",
+   "s": 13.56,
+   "e": 13.68
+  },
+  {
+   "w": "each",
+   "s": 13.8,
+   "e": 13.92
+  },
+  {
+   "w": "cell",
+   "s": 14,
+   "e": 14.24
+  },
+  {
+   "w": "of",
+   "s": 14.28,
+   "e": 14.32
+  },
+  {
+   "w": "the",
+   "s": 14.4,
+   "e": 14.44
+  },
+  {
+   "w": "list.",
+   "s": 14.48,
+   "e": 15.2
+  },
+  {
+   "w": "And",
+   "s": 15.52,
+   "e": 15.6
+  },
+  {
+   "w": "again,",
+   "s": 15.8,
+   "e": 16.32
+  },
+  {
+   "w": "run-Actions",
+   "s": 16.4,
+   "e": 17.04
+  },
+  {
+   "w": "doesn't",
+   "s": 17.12,
+   "e": 17.44
+  },
+  {
+   "w": "run",
+   "s": 17.56,
+   "e": 17.68
+  },
+  {
+   "w": "anything",
+   "s": 17.76,
+   "e": 18.08
+  },
+  {
+   "w": "itself.",
+   "s": 18.16,
+   "e": 19.2
+  },
+  {
+   "w": "It",
+   "s": 19.32,
+   "e": 19.44
+  },
+  {
+   "w": "builds",
+   "s": 19.56,
+   "e": 19.76
+  },
+  {
+   "w": "a",
+   "s": 19.84,
+   "e": 19.92
+  },
+  {
+   "w": "new",
+   "s": 20,
+   "e": 20.08
+  },
+  {
+   "w": "action,",
+   "s": 20.16,
+   "e": 20.72
+  },
+  {
+   "w": "which",
+   "s": 20.8,
+   "e": 20.88
+  },
+  {
+   "w": "has",
+   "s": 20.96,
+   "e": 21.04
+  },
+  {
+   "w": "to",
+   "s": 21.08,
+   "e": 21.12
+  },
+  {
+   "w": "be",
+   "s": 21.2,
+   "e": 21.28
+  },
+  {
+   "w": "placed",
+   "s": 21.36,
+   "e": 21.68
+  },
+  {
+   "w": "where",
+   "s": 21.76,
+   "e": 21.84
+  },
+  {
+   "w": "it",
+   "s": 21.92,
+   "e": 22
+  },
+  {
+   "w": "will",
+   "s": 22.04,
+   "e": 22.08
+  },
+  {
+   "w": "be",
+   "s": 22.16,
+   "e": 22.24
+  },
+  {
+   "w": "executed:",
+   "s": 22.4,
+   "e": 23.28
+  },
+  {
+   "w": "as",
+   "s": 23.36,
+   "e": 23.44
+  },
+  {
+   "w": "part",
+   "s": 23.52,
+   "e": 23.68
+  },
+  {
+   "w": "of",
+   "s": 23.72,
+   "e": 23.76
+  },
+  {
+   "w": "main.",
+   "s": 23.92,
+   "e": 24.56
+  },
+  {
+   "w": "Here",
+   "s": 24.88,
+   "e": 25.2
+  },
+  {
+   "w": "main",
+   "s": 25.44,
+   "e": 25.76
+  },
+  {
+   "w": "is",
+   "s": 25.84,
+   "e": 26
+  },
+  {
+   "w": "run-Actions",
+   "s": 26.08,
+   "e": 26.72
+  },
+  {
+   "w": "of",
+   "s": 26.8,
+   "e": 26.96
+  },
+  {
+   "w": "from-five.",
+   "s": 27.04,
+   "e": 27.92
+  },
+  {
+   "w": "Run",
+   "s": 28.56,
+   "e": 28.64
+  },
+  {
+   "w": "the",
+   "s": 28.72,
+   "e": 28.8
+  },
+  {
+   "w": "program,",
+   "s": 28.88,
+   "e": 29.44
+  },
+  {
+   "w": "and",
+   "s": 29.48,
+   "e": 29.52
+  },
+  {
+   "w": "it",
+   "s": 29.6,
+   "e": 29.68
+  },
+  {
+   "w": "counts",
+   "s": 29.76,
+   "e": 30
+  },
+  {
+   "w": "down:",
+   "s": 30.08,
+   "e": 30.88
+  },
+  {
+   "w": "five,",
+   "s": 30.96,
+   "e": 31.76
+  },
+  {
+   "w": "four,",
+   "s": 31.96,
+   "e": 32.56
+  },
+  {
+   "w": "three,",
+   "s": 32.76,
+   "e": 33.36
+  },
+  {
+   "w": "two,",
+   "s": 33.52,
+   "e": 34.16
+  },
+  {
+   "w": "one,",
+   "s": 34.24,
+   "e": 34.96
+  },
+  {
+   "w": "Blast",
+   "s": 35,
+   "e": 35.36
+  },
+  {
+   "w": "off!",
+   "s": 35.44,
+   "e": 36
+  }
+ ]
+}

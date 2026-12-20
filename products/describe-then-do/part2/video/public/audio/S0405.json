@@ -1,0 +1,612 @@
+{
+ "id": "S0405",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "f98efe21d8abb499",
+ "duration": 48.56,
+ "cues": {
+  "file": 0,
+  "like": 4.84,
+  "three": 8.6,
+  "cap": 13.16,
+  "lower": 16.72,
+  "conv": 19.76,
+  "one": 26.08,
+  "many": 28.8,
+  "targets": 35.2,
+  "default": 38.48,
+  "another": 42.32,
+  "named": 44.92
+ },
+ "gaps": [],
+ "text": "The lakefile describes a package: a collection of Lean code to distribute, like an N-P-M package or a Rust crate. This one has three parts: package settings at the top, a library called Greeting, with a capital G, and an executable called greeting, in lower case, whose root file is Main. That's the convention: packages and executables start with a small letter, libraries with a capital. A lakefile has exactly one package, but any number of libraries, executables, and dependencies on other packages, local or from Git. Libraries and executables are called targets. Lake build builds the targets listed in default-Targets. Name another target to build that instead: lake build Greeting builds the library, and no program.",
+ "script": "The lakefile describes a package: a collection of Lean code to distribute, like an N-P-M package or a Rust crate. This one has three parts: package settings at the top, a library called Greeting, with a capital G, and an executable called greeting, in lower case, whose root file is Main. That's the convention: packages and executables start with a small letter, libraries with a capital. A lakefile has exactly one package, but any number of libraries, executables, and dependencies on other packages, local or from Git. Libraries and executables are called targets. Lake build builds the targets listed in default-Targets. Name another target to build that instead: lake build Greeting builds the library, and no program.",
+ "words": [
+  {
+   "w": "The",
+   "s": 0,
+   "e": 0.16
+  },
+  {
+   "w": "lakefile",
+   "s": 0.32,
+   "e": 0.72
+  },
+  {
+   "w": "describes",
+   "s": 0.8,
+   "e": 1.28
+  },
+  {
+   "w": "a",
+   "s": 1.36,
+   "e": 1.44
+  },
+  {
+   "w": "package:",
+   "s": 1.72,
+   "e": 2.4
+  },
+  {
+   "w": "a",
+   "s": 2.44,
+   "e": 2.48
+  },
+  {
+   "w": "collection",
+   "s": 2.68,
+   "e": 2.88
+  },
+  {
+   "w": "of",
+   "s": 2.96,
+   "e": 3.04
+  },
+  {
+   "w": "Lean",
+   "s": 3.12,
+   "e": 3.36
+  },
+  {
+   "w": "code",
+   "s": 3.44,
+   "e": 3.76
+  },
+  {
+   "w": "to",
+   "s": 3.8,
+   "e": 3.84
+  },
+  {
+   "w": "distribute,",
+   "s": 3.92,
+   "e": 4.72
+  },
+  {
+   "w": "like",
+   "s": 4.84,
+   "e": 4.96
+  },
+  {
+   "w": "an",
+   "s": 5.08,
+   "e": 5.2
+  },
+  {
+   "w": "N-P-M",
+   "s": 5.28,
+   "e": 5.68
+  },
+  {
+   "w": "package",
+   "s": 5.76,
+   "e": 6.24
+  },
+  {
+   "w": "or",
+   "s": 6.32,
+   "e": 6.4
+  },
+  {
+   "w": "a",
+   "s": 6.48,
+   "e": 6.52
+  },
+  {
+   "w": "Rust",
+   "s": 6.56,
+   "e": 6.8
+  },
+  {
+   "w": "crate.",
+   "s": 6.88,
+   "e": 7.76
+  },
+  {
+   "w": "This",
+   "s": 7.84,
+   "e": 7.92
+  },
+  {
+   "w": "one",
+   "s": 8,
+   "e": 8.16
+  },
+  {
+   "w": "has",
+   "s": 8.24,
+   "e": 8.48
+  },
+  {
+   "w": "three",
+   "s": 8.6,
+   "e": 8.72
+  },
+  {
+   "w": "parts:",
+   "s": 8.8,
+   "e": 9.6
+  },
+  {
+   "w": "package",
+   "s": 9.8,
+   "e": 10
+  },
+  {
+   "w": "settings",
+   "s": 10.08,
+   "e": 10.4
+  },
+  {
+   "w": "at",
+   "s": 10.44,
+   "e": 10.48
+  },
+  {
+   "w": "the",
+   "s": 10.56,
+   "e": 10.64
+  },
+  {
+   "w": "top,",
+   "s": 10.8,
+   "e": 11.28
+  },
+  {
+   "w": "a",
+   "s": 11.36,
+   "e": 11.44
+  },
+  {
+   "w": "library",
+   "s": 11.52,
+   "e": 12
+  },
+  {
+   "w": "called",
+   "s": 12.08,
+   "e": 12.32
+  },
+  {
+   "w": "Greeting,",
+   "s": 12.48,
+   "e": 13.12
+  },
+  {
+   "w": "with",
+   "s": 13.16,
+   "e": 13.2
+  },
+  {
+   "w": "a",
+   "s": 13.28,
+   "e": 13.36
+  },
+  {
+   "w": "capital",
+   "s": 13.56,
+   "e": 13.76
+  },
+  {
+   "w": "G,",
+   "s": 13.92,
+   "e": 14.56
+  },
+  {
+   "w": "and",
+   "s": 14.64,
+   "e": 14.72
+  },
+  {
+   "w": "an",
+   "s": 14.8,
+   "e": 14.88
+  },
+  {
+   "w": "executable",
+   "s": 15.28,
+   "e": 15.68
+  },
+  {
+   "w": "called",
+   "s": 15.8,
+   "e": 15.92
+  },
+  {
+   "w": "greeting,",
+   "s": 16.08,
+   "e": 16.64
+  },
+  {
+   "w": "in",
+   "s": 16.72,
+   "e": 16.8
+  },
+  {
+   "w": "lower",
+   "s": 16.88,
+   "e": 17.04
+  },
+  {
+   "w": "case,",
+   "s": 17.12,
+   "e": 17.68
+  },
+  {
+   "w": "whose",
+   "s": 17.8,
+   "e": 17.92
+  },
+  {
+   "w": "root",
+   "s": 18.04,
+   "e": 18.16
+  },
+  {
+   "w": "file",
+   "s": 18.24,
+   "e": 18.56
+  },
+  {
+   "w": "is",
+   "s": 18.64,
+   "e": 18.72
+  },
+  {
+   "w": "Main.",
+   "s": 18.88,
+   "e": 19.68
+  },
+  {
+   "w": "That's",
+   "s": 19.76,
+   "e": 19.96
+  },
+  {
+   "w": "the",
+   "s": 20,
+   "e": 20.08
+  },
+  {
+   "w": "convention:",
+   "s": 20.16,
+   "e": 21.04
+  },
+  {
+   "w": "packages",
+   "s": 21.28,
+   "e": 21.52
+  },
+  {
+   "w": "and",
+   "s": 21.6,
+   "e": 21.68
+  },
+  {
+   "w": "executables",
+   "s": 21.76,
+   "e": 22.56
+  },
+  {
+   "w": "start",
+   "s": 22.72,
+   "e": 22.88
+  },
+  {
+   "w": "with",
+   "s": 22.92,
+   "e": 22.96
+  },
+  {
+   "w": "a",
+   "s": 23.04,
+   "e": 23.08
+  },
+  {
+   "w": "small",
+   "s": 23.12,
+   "e": 23.44
+  },
+  {
+   "w": "letter,",
+   "s": 23.6,
+   "e": 24.08
+  },
+  {
+   "w": "libraries",
+   "s": 24.16,
+   "e": 24.72
+  },
+  {
+   "w": "with",
+   "s": 24.8,
+   "e": 24.88
+  },
+  {
+   "w": "a",
+   "s": 24.933,
+   "e": 24.987
+  },
+  {
+   "w": "capital.",
+   "s": 25.04,
+   "e": 25.76
+  },
+  {
+   "w": "A",
+   "s": 26.08,
+   "e": 26.12
+  },
+  {
+   "w": "lakefile",
+   "s": 26.16,
+   "e": 26.72
+  },
+  {
+   "w": "has",
+   "s": 26.8,
+   "e": 26.88
+  },
+  {
+   "w": "exactly",
+   "s": 26.96,
+   "e": 27.44
+  },
+  {
+   "w": "one",
+   "s": 27.52,
+   "e": 27.68
+  },
+  {
+   "w": "package,",
+   "s": 27.84,
+   "e": 28.48
+  },
+  {
+   "w": "but",
+   "s": 28.6,
+   "e": 28.72
+  },
+  {
+   "w": "any",
+   "s": 28.8,
+   "e": 28.88
+  },
+  {
+   "w": "number",
+   "s": 29.04,
+   "e": 29.28
+  },
+  {
+   "w": "of",
+   "s": 29.36,
+   "e": 29.44
+  },
+  {
+   "w": "libraries,",
+   "s": 29.52,
+   "e": 30.16
+  },
+  {
+   "w": "executables,",
+   "s": 30.24,
+   "e": 31.12
+  },
+  {
+   "w": "and",
+   "s": 31.16,
+   "e": 31.2
+  },
+  {
+   "w": "dependencies",
+   "s": 31.28,
+   "e": 32
+  },
+  {
+   "w": "on",
+   "s": 32.08,
+   "e": 32.16
+  },
+  {
+   "w": "other",
+   "s": 32.24,
+   "e": 32.4
+  },
+  {
+   "w": "packages,",
+   "s": 32.48,
+   "e": 33.28
+  },
+  {
+   "w": "local",
+   "s": 33.36,
+   "e": 33.76
+  },
+  {
+   "w": "or",
+   "s": 33.84,
+   "e": 34
+  },
+  {
+   "w": "from",
+   "s": 34.08,
+   "e": 34.24
+  },
+  {
+   "w": "Git.",
+   "s": 34.32,
+   "e": 34.88
+  },
+  {
+   "w": "Libraries",
+   "s": 35.2,
+   "e": 35.68
+  },
+  {
+   "w": "and",
+   "s": 35.72,
+   "e": 35.76
+  },
+  {
+   "w": "executables",
+   "s": 35.84,
+   "e": 36.64
+  },
+  {
+   "w": "are",
+   "s": 36.72,
+   "e": 36.8
+  },
+  {
+   "w": "called",
+   "s": 36.96,
+   "e": 37.12
+  },
+  {
+   "w": "targets.",
+   "s": 37.28,
+   "e": 37.92
+  },
+  {
+   "w": "Lake",
+   "s": 38.48,
+   "e": 38.72
+  },
+  {
+   "w": "build",
+   "s": 38.8,
+   "e": 39.12
+  },
+  {
+   "w": "builds",
+   "s": 39.28,
+   "e": 39.6
+  },
+  {
+   "w": "the",
+   "s": 39.64,
+   "e": 39.68
+  },
+  {
+   "w": "targets",
+   "s": 39.76,
+   "e": 40.16
+  },
+  {
+   "w": "listed",
+   "s": 40.24,
+   "e": 40.56
+  },
+  {
+   "w": "in",
+   "s": 40.64,
+   "e": 40.72
+  },
+  {
+   "w": "default-Targets.",
+   "s": 40.8,
+   "e": 41.92
+  },
+  {
+   "w": "Name",
+   "s": 42.32,
+   "e": 42.48
+  },
+  {
+   "w": "another",
+   "s": 42.56,
+   "e": 42.8
+  },
+  {
+   "w": "target",
+   "s": 42.88,
+   "e": 43.2
+  },
+  {
+   "w": "to",
+   "s": 43.28,
+   "e": 43.36
+  },
+  {
+   "w": "build",
+   "s": 43.48,
+   "e": 43.6
+  },
+  {
+   "w": "that",
+   "s": 43.68,
+   "e": 43.76
+  },
+  {
+   "w": "instead:",
+   "s": 43.84,
+   "e": 44.8
+  },
+  {
+   "w": "lake",
+   "s": 44.92,
+   "e": 45.04
+  },
+  {
+   "w": "build",
+   "s": 45.12,
+   "e": 45.44
+  },
+  {
+   "w": "Greeting",
+   "s": 45.52,
+   "e": 46
+  },
+  {
+   "w": "builds",
+   "s": 46.16,
+   "e": 46.48
+  },
+  {
+   "w": "the",
+   "s": 46.52,
+   "e": 46.56
+  },
+  {
+   "w": "library,",
+   "s": 46.64,
+   "e": 47.28
+  },
+  {
+   "w": "and",
+   "s": 47.36,
+   "e": 47.44
+  },
+  {
+   "w": "no",
+   "s": 47.52,
+   "e": 47.68
+  },
+  {
+   "w": "program.",
+   "s": 47.76,
+   "e": 48.56
+  }
+ ]
+}

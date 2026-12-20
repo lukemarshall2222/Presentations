@@ -1,0 +1,464 @@
+{
+ "id": "S0101",
+ "model": "eleven_v4",
+ "voice": "clyde",
+ "voiceId": "wyWA56cQNU2KqUW4eCsI",
+ "hash": "67d50418be771d0e",
+ "duration": 36.16,
+ "cues": {
+  "prog": 0,
+  "eval": 1.68,
+  "type": 8.08,
+  "desc": 12.12,
+  "main": 18.64,
+  "exec": 21.36,
+  "order": 25.68,
+  "arrow": 28.24,
+  "assign": 32.72
+ },
+ "gaps": [],
+ "text": "A reminder of the basics. Evaluating a Lean expression never has side effects. An expression whose type is I-O of something evaluates to an I-O action: a description of a program which, when it's executed, may act on the world and then returns a value. A program's main is such an action, and Lean's run-time system executes it. Inside a do block, statements are executed in order. A let with a left arrow executes an action and names its result. A let with colon-equals only names a value.",
+ "script": "A reminder of the basics. Evaluating a Lean expression never has side effects. An expression whose type is I-O of something evaluates to an I-O action: a description of a program which, when it's executed, may act on the world and then returns a value. A program's main is such an action, and Lean's run-time system executes it. Inside a do block, statements are executed in order. A let with a left arrow executes an action and names its result. A let with colon-equals only names a value.",
+ "words": [
+  {
+   "w": "A",
+   "s": 0,
+   "e": 0.04
+  },
+  {
+   "w": "reminder",
+   "s": 0.08,
+   "e": 0.605
+  },
+  {
+   "w": "of",
+   "s": 0.64,
+   "e": 0.76
+  },
+  {
+   "w": "the",
+   "s": 0.8,
+   "e": 0.933
+  },
+  {
+   "w": "basics.",
+   "s": 0.96,
+   "e": 1.6
+  },
+  {
+   "w": "Evaluating",
+   "s": 1.68,
+   "e": 2.912
+  },
+  {
+   "w": "a",
+   "s": 2.96,
+   "e": 3.04
+  },
+  {
+   "w": "Lean",
+   "s": 3.12,
+   "e": 3.44
+  },
+  {
+   "w": "expression",
+   "s": 3.52,
+   "e": 4.16
+  },
+  {
+   "w": "never",
+   "s": 4.32,
+   "e": 4.56
+  },
+  {
+   "w": "has",
+   "s": 4.72,
+   "e": 4.88
+  },
+  {
+   "w": "side",
+   "s": 4.96,
+   "e": 5.12
+  },
+  {
+   "w": "effects.",
+   "s": 5.2,
+   "e": 5.76
+  },
+  {
+   "w": "An",
+   "s": 6.4,
+   "e": 6.48
+  },
+  {
+   "w": "expression",
+   "s": 6.56,
+   "e": 7.04
+  },
+  {
+   "w": "whose",
+   "s": 7.12,
+   "e": 7.36
+  },
+  {
+   "w": "type",
+   "s": 7.52,
+   "e": 7.68
+  },
+  {
+   "w": "is",
+   "s": 7.8,
+   "e": 7.92
+  },
+  {
+   "w": "I-O",
+   "s": 8.08,
+   "e": 8.64
+  },
+  {
+   "w": "of",
+   "s": 8.72,
+   "e": 8.8
+  },
+  {
+   "w": "something",
+   "s": 9.04,
+   "e": 9.28
+  },
+  {
+   "w": "evaluates",
+   "s": 9.52,
+   "e": 10.16
+  },
+  {
+   "w": "to",
+   "s": 10.24,
+   "e": 10.32
+  },
+  {
+   "w": "an",
+   "s": 10.4,
+   "e": 10.48
+  },
+  {
+   "w": "I-O",
+   "s": 10.64,
+   "e": 11.04
+  },
+  {
+   "w": "action:",
+   "s": 11.12,
+   "e": 12.08
+  },
+  {
+   "w": "a",
+   "s": 12.12,
+   "e": 12.16
+  },
+  {
+   "w": "description",
+   "s": 12.44,
+   "e": 12.72
+  },
+  {
+   "w": "of",
+   "s": 12.76,
+   "e": 12.8
+  },
+  {
+   "w": "a",
+   "s": 12.84,
+   "e": 12.88
+  },
+  {
+   "w": "program",
+   "s": 12.96,
+   "e": 13.52
+  },
+  {
+   "w": "which,",
+   "s": 13.6,
+   "e": 14.08
+  },
+  {
+   "w": "when",
+   "s": 14.12,
+   "e": 14.16
+  },
+  {
+   "w": "it's",
+   "s": 14.24,
+   "e": 14.4
+  },
+  {
+   "w": "executed,",
+   "s": 14.56,
+   "e": 15.36
+  },
+  {
+   "w": "may",
+   "s": 15.44,
+   "e": 15.6
+  },
+  {
+   "w": "act",
+   "s": 15.68,
+   "e": 15.92
+  },
+  {
+   "w": "on",
+   "s": 15.96,
+   "e": 16
+  },
+  {
+   "w": "the",
+   "s": 16.08,
+   "e": 16.16
+  },
+  {
+   "w": "world",
+   "s": 16.24,
+   "e": 16.64
+  },
+  {
+   "w": "and",
+   "s": 16.72,
+   "e": 16.88
+  },
+  {
+   "w": "then",
+   "s": 16.96,
+   "e": 17.04
+  },
+  {
+   "w": "returns",
+   "s": 17.28,
+   "e": 17.52
+  },
+  {
+   "w": "a",
+   "s": 17.56,
+   "e": 17.6
+  },
+  {
+   "w": "value.",
+   "s": 17.68,
+   "e": 18.36
+  },
+  {
+   "w": "A",
+   "s": 18.64,
+   "e": 18.72
+  },
+  {
+   "w": "program's",
+   "s": 18.8,
+   "e": 19.36
+  },
+  {
+   "w": "main",
+   "s": 19.56,
+   "e": 19.76
+  },
+  {
+   "w": "is",
+   "s": 19.92,
+   "e": 20.08
+  },
+  {
+   "w": "such",
+   "s": 20.2,
+   "e": 20.32
+  },
+  {
+   "w": "an",
+   "s": 20.36,
+   "e": 20.4
+  },
+  {
+   "w": "action,",
+   "s": 20.48,
+   "e": 21.12
+  },
+  {
+   "w": "and",
+   "s": 21.2,
+   "e": 21.28
+  },
+  {
+   "w": "Lean's",
+   "s": 21.36,
+   "e": 21.68
+  },
+  {
+   "w": "run-time",
+   "s": 21.76,
+   "e": 22.24
+  },
+  {
+   "w": "system",
+   "s": 22.32,
+   "e": 22.64
+  },
+  {
+   "w": "executes",
+   "s": 22.72,
+   "e": 23.28
+  },
+  {
+   "w": "it.",
+   "s": 23.36,
+   "e": 23.52
+  },
+  {
+   "w": "Inside",
+   "s": 24.16,
+   "e": 24.56
+  },
+  {
+   "w": "a",
+   "s": 24.6,
+   "e": 24.64
+  },
+  {
+   "w": "do",
+   "s": 24.8,
+   "e": 24.96
+  },
+  {
+   "w": "block,",
+   "s": 25.04,
+   "e": 25.6
+  },
+  {
+   "w": "statements",
+   "s": 25.68,
+   "e": 26.16
+  },
+  {
+   "w": "are",
+   "s": 26.24,
+   "e": 26.32
+  },
+  {
+   "w": "executed",
+   "s": 26.48,
+   "e": 26.96
+  },
+  {
+   "w": "in",
+   "s": 27.04,
+   "e": 27.2
+  },
+  {
+   "w": "order.",
+   "s": 27.28,
+   "e": 27.68
+  },
+  {
+   "w": "A",
+   "s": 28.24,
+   "e": 28.32
+  },
+  {
+   "w": "let",
+   "s": 28.4,
+   "e": 28.72
+  },
+  {
+   "w": "with",
+   "s": 28.8,
+   "e": 28.96
+  },
+  {
+   "w": "a",
+   "s": 29,
+   "e": 29.04
+  },
+  {
+   "w": "left",
+   "s": 29.12,
+   "e": 29.36
+  },
+  {
+   "w": "arrow",
+   "s": 29.44,
+   "e": 29.76
+  },
+  {
+   "w": "executes",
+   "s": 29.92,
+   "e": 30.4
+  },
+  {
+   "w": "an",
+   "s": 30.48,
+   "e": 30.56
+  },
+  {
+   "w": "action",
+   "s": 30.64,
+   "e": 31.04
+  },
+  {
+   "w": "and",
+   "s": 31.12,
+   "e": 31.28
+  },
+  {
+   "w": "names",
+   "s": 31.44,
+   "e": 31.6
+  },
+  {
+   "w": "its",
+   "s": 31.68,
+   "e": 31.76
+  },
+  {
+   "w": "result.",
+   "s": 32,
+   "e": 32.32
+  },
+  {
+   "w": "A",
+   "s": 32.72,
+   "e": 32.8
+  },
+  {
+   "w": "let",
+   "s": 32.88,
+   "e": 33.12
+  },
+  {
+   "w": "with",
+   "s": 33.2,
+   "e": 33.36
+  },
+  {
+   "w": "colon-equals",
+   "s": 33.44,
+   "e": 34.48
+  },
+  {
+   "w": "only",
+   "s": 34.72,
+   "e": 34.96
+  },
+  {
+   "w": "names",
+   "s": 35.04,
+   "e": 35.28
+  },
+  {
+   "w": "a",
+   "s": 35.36,
+   "e": 35.4
+  },
+  {
+   "w": "value.",
+   "s": 35.44,
+   "e": 36.16
+  }
+ ]
+}
