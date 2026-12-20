@@ -258,7 +258,8 @@ CATEGORIES: list[Category] = [
                      V("count-from-one-video", "Count from One", "A positive-number type Pos, type classes and instances, Plus and HAdd, ToString and Mul instances, OfNat for numeric literals, instance implicits and how Lean searches its instance table (rendered video, part 2 of 4)", "evidence-please/part2"),
                      V("written-for-you-video", "Written for You", "Hashable and the hash rule, mixHash, deriving clauses and deriving instance, Append and HAppend for non-empty lists, functors and the two functor laws, default methods and mapConst, coercions with Coe, chains, CoeDep, CoeSort and CoeFun, their limits, instances as structures and examples (rendered video, part 4 of 4)", "evidence-please/part4")]),
             Chapter("ch4", "Chapter 4", "Monads",
-                    [V("say-it-once-video", "Say It Once", "Nested Option matches and the andThen helper, defining the ~~> infix operator with associativity and precedence, Except for errors that say why, ok and fail, logging with WithLog and save, numbering a tree with State, get and set, the shared shape called a monad (rendered video, part 1 of 4)", "say-it-once/part1")]),
+                    [V("say-it-once-video", "Say It Once", "Nested Option matches and the andThen helper, defining the ~~> infix operator with associativity and precedence, Except for errors that say why, ok and fail, logging with WithLog and save, numbering a tree with State, get and set, the shared shape called a monad (rendered video, part 1 of 4)", "say-it-once/part1"),
+                     V("pure-and-bind-video", "Pure and Bind", "The Monad class with pure and bind, the >>= operator, one function for every monad, mapM, State and WithLog instances, the identity monad Id, the three monad laws, an arithmetic evaluator for Option and Except (rendered video, part 2 of 4)", "say-it-once/part2")]),
         ],
     ),
     Category(
