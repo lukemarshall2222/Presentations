@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% import "_icons.html" as I %}
+{% block title %}{{ title }} · Library{% endblock %}
+{% block crumbs %}<span class="sep">/</span><span aria-current="page">{{ title }}</span>{% endblock %}
+{% block main %}
+<section class="head">
+  <p class="kicker">{{ tagline }}</p>
+  <h1>{{ title }}</h1>
+  <label class="search">
+    {{ I.icon('search') }}
+    <input id="q" type="search" placeholder="Search {{ title|lower }}, chapters and videos" autocomplete="off" spellcheck="false" aria-label="Search {{ title|lower }}">
+    <kbd aria-hidden="true">/</kbd>
+  </label>
+</section>
+<ul class="items" id="items">
+{% for it in items %}
+  {% set one = it.single %}
+  <li data-q="{{ it.search_text }}"><a class="item" href="{{ item_link(it) }}" style="--hue: {{ it.hue }}">
+    <span class="tile">{{ I.icon(it.icon) }}</span>
+    <span class="item-body">
+      <span class="item-title">{{ it.title }}</span>
+      {% if it.byline %}<span class="item-by">{{ it.byline }}</span>{% endif %}
+      <span class="item-desc">{{ it.blurb }}</span>
+      <span class="item-meta">
+        {% if shelf == 'books' %}<span>{{ it.groups|length|plural('chapter') }}</span>{% endif %}
+        <span>{{ it.video_count|plural('video') }}</span>
+        <span>{{ fmt_hours(it.seconds) }}</span>
+      </span>
+    </span>
+    <span class="go{{ ' play' if one }}" aria-hidden="true">{{ I.icon('play' if one else 'chev') }}</span>
+  </a></li>
+{% endfor %}
+</ul>
+<p class="none" id="none" hidden>Nothing matches “<span></span>”.</p>
+{% endblock %}
+{% block scripts %}
+<script>
+(() => {
+  const q = document.getElementById('q'), list = [...document.querySelectorAll('#items > li')];
+  const none = document.getElementById('none');
+  const run = () => {
+    const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const li of list) {
+      const hit = words.every(w => li.dataset.q.includes(w));
+      li.hidden = !hit; if (hit) shown++;
+    }
+    none.hidden = shown > 0; none.querySelector('span').textContent = q.value;
+    history.replaceState(null, '', q.value ? '?q=' + encodeURIComponent(q.value) : location.pathname);
+  };
+  q.addEventListener('input', run);
+  q.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { q.value = ''; run(); }
+    if (e.key === 'Enter') { const first = list.find(li => !li.hidden); if (first) first.querySelector('a').click(); }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); q.select(); }
+  });
+  const pre = new URLSearchParams(location.search).get('q');
+  if (pre) { q.value = pre; run(); }
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% import "_icons.html" as I %}
+{% block title %}{{ it.title }} · Library{% endblock %}
+{% block crumbs %}<span class="sep">/</span><a href="{{ url_for('shelf', shelf='books') }}">Books</a><span class="sep">/</span><span aria-current="page">{{ it.title }}</span>{% endblock %}
+{% block main %}
+<section class="head with-tile" style="--hue: {{ it.hue }}">
+  <span class="tile big">{{ I.icon(it.icon) }}</span>
+  <div>
+    <p class="kicker">Book · {{ it.groups|length|plural('chapter') }} · {{ it.video_count|plural('video') }} · {{ fmt_hours(it.seconds) }}</p>
+    <h1>{{ it.title }}</h1>
+    {% if it.blurb %}<p class="sub">{{ it.blurb }}</p>{% endif %}
+  </div>
+</section>
+<ul class="rows" style="--hue: {{ it.hue }}">
+{% for g in it.groups %}
+  {% set one = g.single %}
+  {% set num = g.label.replace('Chapters ', '').replace('Chapter ', '') %}
+  <li><a class="row" href="{{ group_link(it, g) }}">
+    <span class="badge{{ ' wide' if num|length > 2 }}">{% if num|length <= 5 %}{{ num }}{% else %}{{ I.icon('book') }}{% endif %}</span>
+    <span class="row-body">
+      <span class="row-kicker">{{ g.label }}</span>
+      <span class="row-title">{{ g.title }}</span>
+      <span class="row-desc">{% if one %}<b>{{ one.title }}</b> · {{ one.covers|clean }}{% else %}{{ g.everything|map(attribute='title')|join(' · ') }}{% endif %}</span>
+    </span>
+    <span class="row-meta">{% if one %}{{ one.runtime }}{% else %}{{ g.everything|length }} videos<br>{{ fmt_hours(g.seconds) }}{% endif %}</span>
+    <span class="go{{ ' play' if one }}" aria-hidden="true">{{ I.icon('play' if one else 'chev') }}</span>
+  </a></li>
+{% endfor %}
+</ul>
+{% endblock %}

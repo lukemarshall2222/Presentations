@@ -1,19 +1,115 @@
 {% extends "base.html" %}
-{% block head %}
-<h1>Videos</h1>
-<p class="sub">{{ count|plural('video') }} · about {{ fmt_hours(total) }} · pick a book or topic</p>
-{% endblock %}
-{% block menu %}
-<ul class="cards">
-{% for cat in cats %}
-  <li><a class="card" href="{{ url_for('category', cat_slug=cat.slug) }}">
-    <span class="body">
-      <span class="kicker">{{ cat.scope }}</span>
-      <span class="title">{{ cat.title }}</span>
-      <span class="desc">{{ cat.blurb }}</span>
+{% import "_icons.html" as I %}
+{% block body_class %}home{% endblock %}
+{% macro art(key) %}
+{% if key == 'books' %}
+<svg class="art" viewBox="0 0 260 180" aria-hidden="true">
+  <ellipse cx="130" cy="160" rx="96" ry="10" fill="#000" opacity=".28"/>
+  <!-- the stack -->
+  <g stroke="#15171c" stroke-width="4" stroke-linejoin="round">
+    <rect x="52" y="124" width="132" height="30" rx="6" fill="#ff8f7a"/>
+    <path d="M64 130h108v18H64z" fill="#fff6ea" stroke-width="3"/>
+    <rect x="62" y="96" width="120" height="28" rx="6" fill="#5ee0c8"/>
+    <path d="M74 102h96v16H74z" fill="#fff6ea" stroke-width="3"/>
+    <rect x="48" y="70" width="126" height="26" rx="6" fill="#ffbf5e"/>
+    <path d="M60 76h102v14H60z" fill="#fff6ea" stroke-width="3"/>
+    <!-- leaning book -->
+    <g transform="rotate(12 200 150)">
+      <rect x="186" y="44" width="30" height="110" rx="6" fill="#8fb3ff"/>
+      <path d="M192 62h18M192 70h18" stroke-width="3"/>
+    </g>
+    <!-- open book on top -->
+    <path d="M70 70c14-16 34-18 48-8 14-10 34-8 48 8" fill="#fff6ea"/>
+    <path d="M118 62v8" stroke-width="3"/>
+  </g>
+  <g stroke="#15171c" stroke-width="2.5" stroke-linecap="round" opacity=".5">
+    <path d="M84 64c8-6 18-7 26-3M126 61c8-4 18-3 26 3"/>
+  </g>
+  <path d="M140 44v34l8-7 8 7V44z" fill="#ff5c7a" stroke="#15171c" stroke-width="4" stroke-linejoin="round" transform="translate(-6 -6)"/>
+  <g fill="#ffd36e"><path d="M42 40l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M216 24l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>
+</svg>
+{% elif key == 'papers' %}
+<svg class="art" viewBox="0 0 260 180" aria-hidden="true">
+  <ellipse cx="130" cy="162" rx="92" ry="9" fill="#000" opacity=".28"/>
+  <g stroke="#15171c" stroke-width="4" stroke-linejoin="round">
+    <rect x="70" y="30" width="104" height="128" rx="8" fill="#d9e4ff" transform="rotate(-9 122 94)"/>
+    <rect x="86" y="22" width="104" height="134" rx="8" fill="#fffaf2"/>
+    <path d="M168 22h22v22" fill="#e9eefb" stroke-width="3"/>
+  </g>
+  <g stroke="#15171c" stroke-linecap="round">
+    <path d="M100 44h56" stroke-width="6"/>
+    <path d="M100 60h76M100 70h70M100 80h74" stroke-width="3" opacity=".55"/>
+  </g>
+  <!-- a small figure -->
+  <g stroke="#15171c" stroke-width="3" stroke-linejoin="round">
+    <rect x="100" y="94" width="76" height="46" rx="5" fill="#fff"/>
+    <rect x="110" y="118" width="10" height="16" fill="#7cc4ff"/>
+    <rect x="126" y="108" width="10" height="26" fill="#ffbf5e"/>
+    <rect x="142" y="100" width="10" height="34" fill="#ff8f7a"/>
+    <rect x="158" y="114" width="10" height="20" fill="#9be37c"/>
+  </g>
+  <!-- paperclip -->
+  <path d="M110 12v30a7 7 0 0 0 14 0V16a4 4 0 0 0-8 0v24" fill="none" stroke="#9aa4b8" stroke-width="5" stroke-linecap="round"/>
+  <!-- pencil -->
+  <g transform="rotate(38 206 110)" stroke="#15171c" stroke-width="4" stroke-linejoin="round">
+    <rect x="198" y="50" width="18" height="90" rx="3" fill="#ffd36e"/>
+    <path d="M198 140l9 20 9-20z" fill="#ffe7c2"/>
+    <path d="M203.5 152l3.5 8 3.5-8z" fill="#15171c" stroke-width="2"/>
+    <rect x="198" y="42" width="18" height="12" rx="3" fill="#ff9ccf"/>
+  </g>
+  <g fill="#ffd36e"><path d="M40 70l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></g>
+</svg>
+{% else %}
+<svg class="art" viewBox="0 0 260 180" aria-hidden="true">
+  <ellipse cx="130" cy="162" rx="98" ry="9" fill="#000" opacity=".28"/>
+  <!-- terminal window -->
+  <g stroke="#15171c" stroke-width="4" stroke-linejoin="round">
+    <rect x="40" y="22" width="150" height="104" rx="10" fill="#232a36"/>
+    <path d="M40 44h150" />
+    <path d="M50 22h130a10 10 0 0 1 10 10v12H40V32a10 10 0 0 1 10-10z" fill="#3a4354"/>
+  </g>
+  <circle cx="54" cy="33" r="4" fill="#ff8f7a"/><circle cx="66" cy="33" r="4" fill="#ffd36e"/><circle cx="78" cy="33" r="4" fill="#9be37c"/>
+  <g stroke-width="5" stroke-linecap="round">
+    <path d="M54 60l8 6-8 6" stroke="#5ee0c8" fill="none" stroke-linejoin="round"/>
+    <path d="M70 72h40" stroke="#ffbf5e"/>
+    <path d="M54 88h28" stroke="#c9a2ff"/><path d="M90 88h44" stroke="#7cc4ff"/>
+    <path d="M64 102h56" stroke="#9aa4b8"/><path d="M128 102h20" stroke="#ff9ccf"/>
+  </g>
+  <!-- ring-bound manual -->
+  <g stroke="#15171c" stroke-width="4" stroke-linejoin="round">
+    <rect x="148" y="70" width="76" height="88" rx="8" fill="#5ee0c8"/>
+    <rect x="160" y="84" width="52" height="24" rx="5" fill="#fffaf2" stroke-width="3"/>
+  </g>
+  <text x="186" y="102" text-anchor="middle" font-family="Figtree, sans-serif" font-weight="900" font-size="17" fill="#15171c">DOCS</text>
+  <g fill="none" stroke="#15171c" stroke-width="3.5" stroke-linecap="round">
+    <path d="M156 66v10M170 66v10M184 66v10M198 66v10M212 66v10"/>
+  </g>
+  <circle cx="186" cy="132" r="13" fill="#fffaf2" stroke="#15171c" stroke-width="3.5"/>
+  <path d="M181.5 128a4.5 4.5 0 1 1 6.5 4c-1.3.7-2 1.6-2 3" fill="none" stroke="#15171c" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="186" cy="139" r="1.8" fill="#15171c"/>
+  <!-- gear -->
+  <g transform="translate(36 128)">
+    <path d="M0-18l4 0 1.5 5 4.5 2 4.6-2.6 2.8 2.8-2.6 4.6 2 4.5 5 1.5v4l-5 1.5-2 4.5 2.6 4.6-2.8 2.8-4.6-2.6-4.5 2-1.5 5h-4l-1.5-5-4.5-2-4.6 2.6-2.8-2.8 2.6-4.6-2-4.5-5-1.5v-4l5-1.5 2-4.5-2.6-4.6 2.8-2.8 4.6 2.6 4.5-2 1.5-5z" fill="#ffbf5e" stroke="#15171c" stroke-width="3.5" stroke-linejoin="round" transform="translate(2 2)"/>
+    <circle cx="2" cy="2" r="5" fill="#232a36" stroke="#15171c" stroke-width="3"/>
+  </g>
+  <g fill="#ffd36e"><path d="M226 30l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5z"/></g>
+</svg>
+{% endif %}
+{% endmacro %}
+{% block main %}
+<section class="hero">
+  <h1>What do you want to watch?</h1>
+  <p class="sub">{{ count|plural('video') }} · about {{ fmt_hours(total) }}</p>
+</section>
+<ul class="shelves">
+{% for s in shelves %}
+  <li><a class="shelf shelf-{{ s.key }}" href="{{ url_for('shelf', shelf=s.key) }}">
+    <span class="shelf-art">{{ art(s.key) }}</span>
+    <span class="shelf-body">
+      <span class="shelf-head"><span class="shelf-title">{{ s.title }}</span><span class="shelf-go" aria-hidden="true">{{ I.icon('chev') }}</span></span>
+      <span class="shelf-tag">{{ s.tagline }}</span>
+      <span class="shelf-meta">{{ s.count }} {{ {'books': 'book', 'papers': 'paper', 'docs': 'guide'}[s.key] }}{{ '' if s.count == 1 else 's' }} · {{ s.videos|plural('video') }} · {{ fmt_hours(s.seconds) }}</span>
     </span>
-    <span class="meta">{{ cat.video_count|plural('video') }}<br>{{ fmt_hours(cat.seconds) }}</span>
-    <span class="chev" aria-hidden="true">›</span>
   </a></li>
 {% endfor %}
 </ul>

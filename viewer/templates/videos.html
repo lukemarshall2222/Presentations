@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% import "_icons.html" as I %}
+{% set shelf_title = SHELVES[it.shelf][0] %}
+{% block title %}{{ group.title if group else it.title }} · Library{% endblock %}
+{% block crumbs %}<span class="sep">/</span><a href="{{ url_for('shelf', shelf=it.shelf) }}">{{ shelf_title }}</a><span class="sep">/</span>{% if group %}<a href="{{ url_for('item', shelf=it.shelf, slug=it.slug) }}">{{ it.title }}</a><span class="sep">/</span><span aria-current="page">{{ group.label }}</span>{% else %}<span aria-current="page">{{ it.title }}</span>{% endif %}{% endblock %}
+{% macro video_rows(items, kicker=None) %}
+{% for v in items %}
+  <li><a class="row video" href="{{ url_for('watch', slug=v.slug) }}">
+    <span class="thumb"><img src="{{ url_for('deck_file', slug=v.slug, filename='thumb.jpg') }}" alt="" loading="lazy"><span class="thumb-play">{{ I.icon('play') }}</span><span class="dur">{{ v.runtime }}</span></span>
+    <span class="row-body">
+      {% if kicker %}<span class="row-kicker">{{ kicker }}</span>{% endif %}
+      <span class="row-title">{{ v.title }}</span>
+      <span class="row-desc">{{ v.covers|clean }}</span>
+    </span>
+  </a></li>
+{% endfor %}
+{% endmacro %}
+{% block main %}
+<section class="head with-tile" style="--hue: {{ it.hue }}">
+  <span class="tile big">{{ I.icon(it.icon) }}</span>
+  <div>
+    {% if group %}
+    <p class="kicker">{{ it.title }} · {{ group.label }}</p>
+    <h1>{{ group.title }}</h1>
+    <p class="sub">{{ group.everything|length|plural('video') }} · {{ fmt_hours(group.seconds) }}</p>
+    {% else %}
+    <p class="kicker">{{ {'papers': 'Paper', 'docs': 'Documentation'}.get(it.shelf, '') }}{% if it.byline %} · {{ it.byline }}{% endif %}</p>
+    <h1>{{ it.title }}</h1>
+    <p class="sub">{{ it.video_count|plural('video') }} · {{ fmt_hours(it.seconds) }}</p>
+    {% endif %}
+  </div>
+</section>
+<div class="lists" style="--hue: {{ it.hue }}">
+{% if group %}
+  {% if group.videos and group.problem_sets %}
+  <h2>Videos</h2><ul class="rows">{{ video_rows(group.videos) }}</ul>
+  <h2>Worked problems</h2><ul class="rows">{{ video_rows(group.problem_sets) }}</ul>
+  {% else %}
+  <ul class="rows">{{ video_rows(group.everything) }}</ul>
+  {% endif %}
+{% else %}
+  {% set many = it.groups|length > 1 %}
+  <ul class="rows">
+  {% for g in it.groups %}{{ video_rows(g.everything, g.label if many else None) }}{% endfor %}
+  </ul>
+{% endif %}
+</div>
+{% endblock %}
