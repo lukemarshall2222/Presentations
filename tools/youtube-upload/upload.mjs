@@ -14,6 +14,9 @@
      --dry-run                           show what would be uploaded, send nothing
      --force                             upload again even if a record of an upload exists
      --finish                            for videos already uploaded: add a thumbnail or captions that failed earlier
+     --channel <name>                    upload to another channel: keeps its own sign-in (.token.<name>.json) and its
+                                         own upload records (<name>.youtube.<name>.json); also YT_CHANNEL=<name>
+     --who                               sign in if needed, print which YouTube channel uploads go to, and stop
 
    For each video it uploads the MP4, then (if found next to it) the thumbnail and the captions, and
    writes <name>.youtube.json beside the MP4 with the video id, so a second run skips it.
@@ -28,18 +31,21 @@ import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const products = join(here, '..', '..', 'products');
 const SECRET = process.env.YT_CLIENT_SECRET || join(here, 'client_secret.json');
-const TOKEN = join(here, '.token.json');
-const SCOPES = ['https://www.googleapis.com/auth/youtube.upload', 'https://www.googleapis.com/auth/youtube.force-ssl'];
-const CHUNK = 32 * 1024 * 1024; // a multiple of 256 KiB, as resumable uploads require
-
+const VALUE = new Set(['--privacy', '--title', '--playlist', '--category', '--channel']);
 const argv = process.argv.slice(2);
-const VALUE = new Set(['--privacy', '--title', '--playlist', '--category']);
 const flags = {}, pos = [];
 for (let i = 0; i < argv.length; i++) {
   if (VALUE.has(argv[i])) flags[argv[i]] = argv[++i];
   else if (argv[i].startsWith('--')) flags[argv[i]] = true;
   else pos.push(argv[i]);
 }
+// no --channel: the original channel, with .token.json and <name>.youtube.json as before
+const CHANNEL = flags['--channel'] || process.env.YT_CHANNEL || '';
+if (CHANNEL && !/^[a-z0-9][a-z0-9_-]{0,39}$/i.test(CHANNEL)) die(`--channel must be a short name of letters, digits, - or _, not "${CHANNEL}"`);
+const TOKEN = join(here, CHANNEL ? `.token.${CHANNEL}.json` : '.token.json');
+const SCOPES = ['https://www.googleapis.com/auth/youtube.upload', 'https://www.googleapis.com/auth/youtube.force-ssl'];
+const CHUNK = 32 * 1024 * 1024; // a multiple of 256 KiB, as resumable uploads require
+
 const privacy = flags['--privacy'] || 'private';
 if (!['private', 'unlisted', 'public'].includes(privacy)) die(`--privacy must be private, unlisted or public, not "${privacy}"`);
 function die(msg) { console.error(msg); process.exit(1); }
@@ -57,12 +63,13 @@ function allVideos() {
   return list;
 }
 let videos;
-if (flags['--all']) videos = allVideos().filter(v => !pos.length || pos.some(f => basename(v).includes(f)));
+if (flags['--who']) videos = [];
+else if (flags['--all']) videos = allVideos().filter(v => !pos.length || pos.some(f => basename(v).includes(f)));
 else {
   if (!pos.length) die('usage: node upload.mjs <video.mp4 | project folder> ... | --all   (see the top of this file)');
   videos = pos.flatMap(p => { const a = resolve(p); if (!existsSync(a)) die(`not found: ${p}`); return statSync(a).isDirectory() ? mp4sIn(a) : [a]; });
 }
-if (!videos.length) die('no videos found');
+if (!videos.length && !flags['--who']) die('no videos found');
 if (flags['--title'] && videos.length > 1) die('--title only makes sense with one video');
 
 // ---------------------------------------------------------------- what to say about each
@@ -93,7 +100,7 @@ function describe(mp4) {
     mp4, stem, title: title.replace(/[<>]/g, '').slice(0, 100), description,
     srt: flags['--no-captions'] ? null : first(`${stem}.srt`) || null,
     thumb: flags['--no-thumbnail'] ? null : first(`${stem}.thumbnail.png`, `${stem}.png`, join(out, 'thumbnail.png'), join(out, 'thumbnail.jpg'), join(project, 'deck', 'thumb.jpg')) || null,
-    record: `${stem}.youtube.json`,
+    record: `${stem}.youtube${CHANNEL ? `.${CHANNEL}` : ''}.json`,
   };
 }
 
@@ -126,8 +133,8 @@ async function signIn(c) {
     });
     srv.listen(0, '127.0.0.1', () => {
       const redirect = `http://127.0.0.1:${srv.address().port}`;
-      const url = 'https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({ client_id: c.client_id, redirect_uri: redirect, response_type: 'code', scope: SCOPES.join(' '), access_type: 'offline', prompt: 'consent', state, code_challenge: challenge, code_challenge_method: 'S256' });
-      console.log(`Opening your browser to sign in to YouTube. If it does not open, visit:\n${url}\n`);
+      const url = 'https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({ client_id: c.client_id, redirect_uri: redirect, response_type: 'code', scope: SCOPES.join(' '), access_type: 'offline', prompt: 'select_account consent', state, code_challenge: challenge, code_challenge_method: 'S256' });
+      console.log(`Opening your browser to sign in to YouTube${CHANNEL ? ` for --channel ${CHANNEL}` : ''}. Pick the account and channel to upload to. If it does not open, visit:\n${url}\n`);
       execFile(process.platform === 'darwin' ? 'open' : process.platform === 'win32' ? 'explorer' : 'xdg-open', [url], () => {});
     });
   });
@@ -161,6 +168,12 @@ async function api(url, init = {}) {
   }
   return j;
 }
+async function whoAmI() {
+  const ch = (await api('https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true'))?.items?.[0];
+  return ch ? `${ch.snippet.title} (https://www.youtube.com/channel/${ch.id})` : 'this Google account has no YouTube channel';
+}
+let shown = false;
+async function showChannel() { if (shown) return; shown = true; console.log(`Channel: ${await whoAmI()}${CHANNEL ? `   [--channel ${CHANNEL}]` : ''}`); }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function uploadVideo(v) {
@@ -213,12 +226,14 @@ async function addToPlaylist(id, playlist) {
 
 // the local viewer sends a rendered video to YouTube once its file is deleted: it reads the link from deck/video.json
 function tellViewer(mp4, url) {
+  if (CHANNEL) return; // the viewer links to the original channel only
   const meta = join(dirname(dirname(mp4)), 'deck', 'video.json');
   if (!existsSync(meta)) return;
   try { writeFileSync(meta, JSON.stringify({ ...JSON.parse(readFileSync(meta, 'utf8')), youtube: url }) + '\n'); } catch { /* leave it */ }
 }
 
 // ---------------------------------------------------------------- run
+if (flags['--who']) { await showChannel(); process.exit(0); }
 const todo = [];
 for (const mp4 of videos) {
   const v = describe(mp4);
@@ -226,6 +241,7 @@ for (const mp4 of videos) {
     const rec = JSON.parse(readFileSync(v.record, 'utf8'));
     if (!flags['--finish']) { console.log(`skip  ${basename(mp4)}: already uploaded (${rec.url})`); continue; }
     // --finish: add the thumbnail or captions an earlier run could not, without uploading the video again
+    if (!flags['--dry-run']) await showChannel();
     if (flags['--dry-run']) { console.log(`${basename(mp4)}: would add${v.thumb && !rec.thumbnail ? ' thumbnail' : ''}${v.srt && !rec.captions ? ' captions' : ''}`); continue; }
     if (v.thumb && !rec.thumbnail) try { await setThumbnail(rec.id, v.thumb); rec.thumbnail = true; console.log(`${basename(mp4)}: thumbnail set`); } catch (e) { console.log(`${basename(mp4)}: thumbnail not set: ${e.message}`); }
     if (v.srt && !rec.captions) try { await addCaptions(rec.id, v.srt); rec.captions = true; console.log(`${basename(mp4)}: captions added`); } catch (e) { console.log(`${basename(mp4)}: captions not added: ${e.message}`); }
@@ -239,6 +255,7 @@ if (flags['--dry-run']) {
   console.log(`\n${todo.length} to upload, nothing sent (dry run)`);
   process.exit(0);
 }
+if (todo.length) await showChannel();
 let ok = 0;
 for (const v of todo) {
   console.log(`\n${basename(v.mp4)} → "${v.title}" (${privacy})`);
@@ -246,7 +263,7 @@ for (const v of todo) {
   try { id = (await uploadVideo(v)).id; }
   catch (e) {
     console.error(`\n  ${e.message}`);
-    if (/quota|uploadLimitExceeded/i.test(e.message)) { console.error('  The daily upload limit is used up. Run this again tomorrow: finished uploads are skipped.'); break; }
+    if (/quota|uploadLimitExceeded|exceeded the number of videos/i.test(e.message)) { console.error('  The upload limit is used up (YouTube counts it over a rolling day). Run this again later: finished uploads are skipped.'); break; }
     continue;
   }
   const rec = { id, url: `https://youtu.be/${id}`, title: v.title, privacy, uploaded: new Date().toISOString(), thumbnail: false, captions: false };

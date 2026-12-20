@@ -29,6 +29,19 @@ For each video it sends the MP4 (resumable, in 32 MB pieces), then the thumbnail
 - **Description**: the deck's intro paragraph, then the chapter list. YouTube shows chapters when the first is `0:00`, there are at least three, and each lasts 10 s or more.
 - **Category**: Education (27). Not marked as made for kids. Subscribers are not notified.
 
+## Another channel
+
+Give it a short name with `--channel` (or `YT_CHANNEL=name`):
+
+```
+node upload.mjs --channel second --who                  # sign in once, choosing that account or brand channel; prints the channel
+node upload.mjs ../../products/never-late --channel second
+```
+
+Each name keeps its own sign-in in `.token.<name>.json` and its own records in `<video>.youtube.<name>.json`, so a video already on the first channel still uploads to the second. Without `--channel` nothing changes: `.token.json` and `<video>.youtube.json` as before. Only uploads to the original channel are written into `deck/video.json` for the viewer. Every run prints the channel before it uploads.
+
+The same `client_secret.json` works for any account that is a test user on the OAuth consent screen. For a channel owned by an account that isn't, either add that account as a test user, or point `YT_CLIENT_SECRET` at another project's client file. Upload limits are per channel; the API quota is per Google Cloud project.
+
 ## Limits
 
 - Google limits uploads per project per day. When the limit is hit the script stops and tells you; run it again the next day.
